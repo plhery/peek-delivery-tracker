@@ -91,9 +91,11 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
  * the open box in the middle (`hero`), or not at all when the map beside the
  * card has him.
  */
-export function LinkCard({ parcel, stage, carrier, likely, delivery, headline, name, detail, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
+export function LinkCard({ parcel, stage, written, carrier, likely, delivery, headline, name, detail, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
   parcel: ParcelWithEvents;
   stage: Stage | null;
+  /** The stage the carrier's route written in advance reaches past the scans (`writtenAheadStep`), dashed on the track. */
+  written?: Stage | null;
   /** Null while no carrier is known. */
   carrier: CarrierInfo | null;
   /** While none is, the carrier the number's own format points to, which the card names as probable. */
@@ -164,6 +166,6 @@ export function LinkCard({ parcel, stage, carrier, likely, delivery, headline, n
     </div>
     {outage ? <p className="peekp-card__flag peekp-card__flag--calm"><Icon name="refresh" /><span>{outage}</span></p>
       : flag && <p className="peekp-card__flag">{FLAG_ICONS[flag]}<span>{attentionLabel(flag, parcel, t, languageTag)}</span></p>}
-    {gift !== 'opened' && <div className="peekp-card__progress"><ProgressTrack stage={stage} /></div>}
+    {gift !== 'opened' && <div className="peekp-card__progress"><ProgressTrack stage={stage} written={written} /></div>}
   </section>;
 }

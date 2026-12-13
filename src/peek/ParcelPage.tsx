@@ -28,7 +28,7 @@ import { localizedCalendarDate } from '../lib/format';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { focusClickedButton } from '../lib/modal';
-import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly } from '../lib/parcelStatus';
+import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { awaitingHandover, currentEvent, followedReturn, heldReturn, isFinal, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
@@ -292,12 +292,15 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const outage = carrierKnown && !placeholder && !present && stage !== 'delivered' && stage !== 'returned' ? parcel.carrierOutage : undefined;
   const outageFlag = outage && !scan?.recipientAction && stage !== 'failed_attempt' && stage !== 'exception'
     ? t('attention.carrier_outage', { carrier: carrierInfo(outage.carrier, locale).name }) : null;
-  // A carrier that wrote the whole timeline ahead, with nothing confirmed past the order's registration: the card's flag
-  // says so when the parcel is flagged and the carrier's site is up, a note on the card otherwise, and the history shows
-  // the pre-written steps open.
-  const writtenOnly = carrierKnown && !placeholder && !present && !wrapped && writtenAheadOnly(parcel);
-  const flagSaysWritten = writtenOnly && !outageFlag && (flag === 'stalled' || flag === 'not_announced');
-  useWrittenAheadShown(parcel.id, writtenOnly);
+  // A carrier that wrote its route ahead past the scans: the card's flag names how far it goes, as no real scan, when the
+  // parcel is flagged and the carrier's site is up, a note on the card otherwise, its progress runs on dashed, and the
+  // history shows the pre-written steps open. With no such step and nothing confirmed past the order's registration,
+  // the line says the timeline is pre-written.
+  const writtenShown = carrierKnown && !placeholder && !present && !wrapped;
+  const writtenOnly = writtenShown && writtenAheadOnly(parcel);
+  const writtenStep = writtenShown ? writtenAheadStep(parcel) : null;
+  const flagSaysWritten = (writtenOnly || !!writtenStep) && !outageFlag && (flag === 'stalled' || flag === 'not_announced');
+  useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
 
   const afterwards = journeyEndedBefore(parcel, now);
   // Later, a phone's card has no map: the page winds down.
@@ -333,8 +336,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
     // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
     // keeps following it.
-    writtenOnly && !flagSaysWritten ? writtenAheadLine(parcel, t) : null,
-    writtenOnly ? (writtenDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} askOnly /> : null)
+    flagSaysWritten ? null : writtenStep ? writtenAheadStepLine(parcel, writtenStep, t) : writtenOnly ? writtenAheadLine(parcel, t) : null,
+    writtenOnly || writtenStep ? (writtenDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} askOnly /> : null)
       : checking ? null : !wrapped && writtenDelivery(parcel, stage)
       ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} />
       : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
@@ -628,7 +631,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
       <div className="peekp-column">
         {followed && <AlreadyFollowed name={followed.label || t('common.parcel')} onOpen={() => { trackAction('parcel-link-open-existing'); openDeliveries?.(followed.id); }} />}
         {sample ? <SampleNote landingPath={landingPath} onLanding={toLanding} /> : !owner && !present && <SharedWithYou visitor={!signedIn} until={worksUntil} />}
-        <LinkCard parcel={parcel} stage={stage} carrier={carrierKnown ? displayed : null} likely={likelyName} delivery={delivering}
+        <LinkCard parcel={parcel} stage={stage} written={writtenStep?.stage} carrier={carrierKnown ? displayed : null} likely={likelyName} delivery={delivering}
           headline={headline} name={name} detail={detail} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}
           sweep={sweeping} check={rechecking === 'slow' ? { words: t('check.still', { carrier: displayed.name }) }
             : rechecking === 'failed' ? { words: t('check.noAnswer', { carrier: displayed.name }), failed: true } : null}
@@ -677,7 +680,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         <ShipmentFacts parcel={parcel} stage={stage} />
         {carrierKnown && (automatic || moving) && <section className="peekp-journal">
           <TrackingJournal events={wrapped ? collapseGiftRows(parcel.events) : parcel.events} planned={wrapped ? undefined : parcel.plannedEvents}
-            written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} planOpen={writtenOnly} syncing={checking} fold
+            written={wrapped ? undefined : parcel.writtenAheadEvents} writtenAheadBy={wrapped || !parcel.writtenAheadBy ? undefined : carrierInfo(parcel.writtenAheadBy, locale).name} planOpen={writtenOnly || !!writtenStep} syncing={checking} fold
             checkingWith={sweeping ? displayed.name : undefined} />
         </section>}
         {!final && !frozen && freshness.kind !== 'live' && <FreshnessLine freshness={freshness} busy={refreshing} onCheck={() => void check()} />}

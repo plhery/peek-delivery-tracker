@@ -23,7 +23,8 @@ const LISTED_DAYS = 3;
  * the line names it and says its site lists the whole route in advance, delivery
  * included, and it shows even with no step to list. With `planOpen`, the steps
  * show at first, still greyed and apart from the scans: the page says under the
- * status that the carrier posts a pre-written timeline (`writtenAheadOnly`).
+ * status how far the carrier's pre-written route goes (`writtenAheadStep`), or
+ * that it posts a pre-written timeline (`writtenAheadOnly`).
  */
 export function TrackingJournal({ events: allEvents, planned = [], written = [], writtenAheadBy, planOpen = false, syncing = false, fold = false, returnHeld = false, checkingWith }: {
   events: TrackingEvent[]; planned?: PlannedEvent[]; written?: PlannedEvent[]; writtenAheadBy?: string; planOpen?: boolean; syncing?: boolean; fold?: boolean;

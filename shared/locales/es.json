@@ -126,6 +126,7 @@
   "attention.stalled": "Sin novedades desde hace cuatro días",
   "attention.noDeliveryYet": "Aún no consta la entrega",
   "attention.writtenAhead": "{{carrier}} publica un seguimiento escrito de antemano, no escaneos reales",
+  "attention.writtenAheadStep": "Escrito de antemano por {{carrier}}, no es un escaneo real: {{stage}}",
   "attention.stalledSince": "Sin novedades desde el {{date}}",
   "attention.sync_error": "No se ha podido obtener la última actualización",
   "auth.code": "Código de acceso",

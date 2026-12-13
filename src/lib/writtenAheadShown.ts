@@ -3,18 +3,24 @@ import { trackAction } from './analytics';
 
 const counted = new Set<string>();
 
+/** Which written-ahead line a card or a parcel's page shows: the pre-written timeline's, or the written step's. */
+export type WrittenAheadShown = 'timeline' | 'step';
+
+const ACTIONS = { timeline: 'parcel-written-ahead-shown', step: 'parcel-written-ahead-step-shown' } as const;
+
 /**
- * Counts `parcel-written-ahead-shown` when a card or a parcel's page says the carrier posts a pre-written timeline, not
- * real scans (`writtenAheadOnly`): at most once a day for each parcel on this page load.
+ * Counts what a card or a parcel's page says of a carrier that writes its route ahead: `parcel-written-ahead-shown` for
+ * its pre-written timeline, not real scans (`writtenAheadOnly`), `parcel-written-ahead-step-shown` for how far that
+ * route goes, as no real scan (`writtenAheadStep`). Each at most once a day for each parcel on this page load.
  */
-export function useWrittenAheadShown(parcelId: string, shown: boolean): void {
+export function useWrittenAheadShown(parcelId: string, shown: WrittenAheadShown | null): void {
   useEffect(() => {
     if (!shown) return;
     const today = new Date();
-    const key = `${parcelId}:${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+    const key = `${shown}:${parcelId}:${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
     if (counted.has(key)) return;
     counted.add(key);
-    trackAction('parcel-written-ahead-shown');
+    trackAction(ACTIONS[shown]);
   }, [parcelId, shown]);
 }
 

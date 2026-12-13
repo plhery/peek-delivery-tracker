@@ -1187,12 +1187,17 @@ number, which no carrier tracks.
   are never scans either: a written "Delivered" sets no stage, status, estimate, alert, email,
   count, map or drawing. Once one has come while no scan says the parcel arrived, the apps say
   under the status that the carrier's site shows a delivery written in advance and to ask
-  the seller if nothing came (`writtenDelivery`). While nothing is confirmed past the order's
-  registration (`writtenAheadOnly`), the stage stays at the label and one line says the carrier
-  posts a pre-written timeline, not real scans: on the card in place of the flag's words (the
-  carrier's outage takes its place while its site is down), on the page under the status, where
-  the note under it keeps only who to ask, and the history shows the steps open rather than
-  folded. A wrapped gift's link shows neither the line nor the steps.
+  the seller if nothing came (`writtenDelivery`). Readers expect to see the parcel move, so for
+  every carrier that writes its route ahead, the newest written step dated after the carrier's
+  scans and no step back from the parcel's stage (`writtenAheadStep`) is named by its stage as
+  pre-written and no real scan ("Pre-written by Meiteshun Logistics, not a real scan: In
+  transit"), while the stage stays the scans'. With no such step and nothing confirmed past the
+  order's registration (`writtenAheadOnly`), the line says instead that the carrier posts a
+  pre-written timeline, not real scans. Either line shows on the card in place of the flag's
+  words (the carrier's outage takes its place while its site is down) and on the page under
+  the status, where the note under it keeps only who to ask; the progress track runs on dashed
+  to the written step's stage, and the history shows the steps open rather than folded. A
+  wrapped gift's link shows neither the line nor the steps.
 - **Peek AI**: when Peek has a strong hint of when a parcel will come, its row is served with
   `peek_ai` (`src/server/peekAi.ts`), Peek's own estimate beside the carrier's: not today, by
   a time, by a day, today or tomorrow, this week, by the end of next week or maybe sooner,

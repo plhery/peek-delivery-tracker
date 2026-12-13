@@ -126,6 +126,7 @@
   "attention.stalled": "Nessun aggiornamento da quattro giorni",
   "attention.noDeliveryYet": "Nessuna consegna registrata finora",
   "attention.writtenAhead": "{{carrier}} pubblica un percorso scritto in anticipo, non scansioni reali",
+  "attention.writtenAheadStep": "Scritto in anticipo da {{carrier}}, non è una scansione reale: {{stage}}",
   "attention.stalledSince": "Nessun aggiornamento da {{date}}",
   "attention.sync_error": "Ultimo aggiornamento non disponibile",
   "auth.code": "Codice di accesso",

@@ -4,12 +4,14 @@ import type { Stage } from '../types';
 
 /**
  * Six little steps from "tracked" to "delivered", filled up to the
- * parcel's current position.
+ * parcel's current position, and dashed on to the stage a carrier's route
+ * written in advance reaches (`written`, `writtenAheadStep`): no real scan.
  */
-export function ProgressTrack({ stage }: { stage: Stage | null }) {
+export function ProgressTrack({ stage, written }: { stage: Stage | null; written?: Stage | null }) {
   const { t } = useI18n();
   const meta = stage ? stageMeta(stage) : null;
   const position = meta?.progress ?? -1;
+  const reach = written ? stageMeta(written).progress : -1;
   const label = meta
     ? t('progress.step', {
       step: position + 1,
@@ -28,7 +30,7 @@ export function ProgressTrack({ stage }: { stage: Stage | null }) {
         <span
           key={coreStage}
           className={`progress-track__dot${
-            i <= position ? ' progress-track__dot--filled' : ''
+            i <= position ? ' progress-track__dot--filled' : i <= reach ? ' progress-track__dot--written' : ''
           }${i === position ? ' progress-track__dot--current' : ''}`}
         />
       ))}

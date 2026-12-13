@@ -71,9 +71,11 @@ are virtual names, never real URLs.
   recorded yet") counts `parcel-round-over-shown` once per parcel and day as a card or its page
   shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per
   platform, what the session did next: the carrier's link or help page, "never came", archive.
-  A parcel whose carrier writes its timeline in advance, with nothing confirmed past the order's registration
-  ("Yusuda posts a pre-written timeline, not real scans"), counts `parcel-written-ahead-shown` the same way; the
-  "Written in advance" table adds the "is this right?" answers to what the session did next.
+  A parcel whose carrier writes its timeline in advance counts `parcel-written-ahead-step-shown` the same way when
+  a card or its page names how far that route goes ("Pre-written by Meiteshun Logistics, not a real scan: In
+  transit"), and `parcel-written-ahead-shown` when, with nothing confirmed past the order's registration, it says
+  "Yusuda posts a pre-written timeline, not real scans"; the "Written in advance" table splits them by line and adds
+  the "is this right?" answers to what the session did next.
   A parcel checked with its carrier as the app opens (its status words shimmer) counts `parcel-checking-shown`
   once per check as it shows, and once as it ends: `parcel-checking-news`, `parcel-checking-no-news`, or
   `parcel-checking-no-answer` when the carrier didn't answer in time; a link's page counts the same events for the

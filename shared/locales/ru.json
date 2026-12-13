@@ -126,6 +126,7 @@
   "attention.stalled": "Обновлений нет уже четыре дня",
   "attention.noDeliveryYet": "Доставка пока не зафиксирована",
   "attention.writtenAhead": "{{carrier}} выкладывает заранее написанную историю, а не настоящие отметки",
+  "attention.writtenAheadStep": "Заранее написано {{carrier}}, это не настоящая отметка: {{stage}}",
   "attention.stalledSince": "Нет обновлений с {{date}}",
   "attention.sync_error": "Не удалось получить последнее обновление",
   "auth.code": "Код для входа",

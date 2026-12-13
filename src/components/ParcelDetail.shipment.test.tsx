@@ -126,8 +126,9 @@ describe('shipment details', () => {
     expect(document.querySelector('.detail__state')).not.toHaveTextContent(/Delivered/);
     expect(screen.queryByText(/^Delivered (on|today|yesterday)/)).not.toBeInTheDocument();
     expect(screen.getByText('0 updates')).toBeInTheDocument();
-    // Under the status: the carrier posts a pre-written timeline, and the seller is who to ask, GZYL having no help page.
-    expect(screen.getByText(`${name} posts a pre-written timeline, not real scans`)).toHaveClass('detail__arrival--passed');
+    // Under the status: how far the carrier's pre-written route goes, as no real scan, and the seller is who to ask, GZYL
+    // having no help page.
+    expect(screen.getByText(`Pre-written by ${name}, not a real scan: Delivered`)).toHaveClass('detail__arrival--passed');
     expect(screen.getByText('If you have any questions, contact the seller.')).toHaveClass('detail__handover');
   });
 
@@ -135,7 +136,7 @@ describe('shipment details', () => {
     const written: Partial<ParcelWithEvents> = { carrier: 'jetspeed', writtenAheadBy: 'jetspeed', writtenAheadEvents: [
       { stage: 'delivered', description: 'Delivered', occurredAt: '2026-09-14T07:00:00Z' },
     ] };
-    // Nothing confirmed past the order: the line above says the timeline is pre-written, the note only who to ask.
+    // The line above names the written delivery as no real scan, the note only who to ask.
     const view = show(written);
     let note = document.querySelector('.detail__handover')!;
     expect(note).toHaveTextContent(/^If you have any questions, contact the seller or JETSPEED\.$/);
@@ -143,7 +144,14 @@ describe('shipment details', () => {
       .toHaveAttribute('href', 'https://www.jetspeed-express.com/cms/c/contactus');
     view.unmount();
 
-    show({ ...written, events: [{ id: 'scan', parcelId: 'parcel', stage: 'in_transit', description: 'Arrived at the sorting centre', occurredAt: '2026-09-12T07:00:00Z' }] });
+    const scanned = show({ ...written, events: [{ id: 'scan', parcelId: 'parcel', stage: 'in_transit', description: 'Arrived at the sorting centre', occurredAt: '2026-09-12T07:00:00Z' }] });
+    expect(screen.getByText('Pre-written by JETSPEED, not a real scan: Delivered')).toHaveClass('detail__arrival--passed');
+    expect(document.querySelector('.detail__handover')).toHaveTextContent(/^If you have any questions, contact the seller or JETSPEED\.$/);
+    scanned.unmount();
+
+    // A scan after the written delivery: no step is left to name, and the note says the carrier shows estimates.
+    show({ ...written, events: [{ id: 'scan', parcelId: 'parcel', stage: 'in_transit', description: 'Arrived at the sorting centre', occurredAt: '2026-09-15T07:00:00Z' }] });
+    expect(screen.queryByText(/^Pre-written by/)).toBeNull();
     note = document.querySelector('.detail__handover')!;
     expect(note).toHaveTextContent('JETSPEED shows estimates rather than real scans. If you have any questions, contact the seller or JETSPEED.');
     expect(within(note as HTMLElement).getByRole('link', { name: 'JETSPEED' }))

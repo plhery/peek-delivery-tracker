@@ -126,6 +126,7 @@
   "attention.stalled": "Seit vier Tagen keine Aktualisierung",
   "attention.noDeliveryYet": "Noch keine Zustellung erfasst",
   "attention.writtenAhead": "{{carrier}} zeigt einen vorab geschriebenen Verlauf, keine echten Scans",
+  "attention.writtenAheadStep": "Von {{carrier}} vorab geschrieben, kein echter Scan: {{stage}}",
   "attention.stalledSince": "Keine Aktualisierung seit {{date}}",
   "attention.sync_error": "Aktualisierung fehlgeschlagen",
   "auth.code": "Anmeldecode",

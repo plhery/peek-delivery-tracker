@@ -126,6 +126,7 @@
   "attention.stalled": "Оновлень немає вже чотири дні",
   "attention.noDeliveryYet": "Доставку ще не зафіксовано",
   "attention.writtenAhead": "{{carrier}} публікує заздалегідь написану історію, а не справжні відмітки",
+  "attention.writtenAheadStep": "Заздалегідь написано {{carrier}}, це не справжня відмітка: {{stage}}",
   "attention.stalledSince": "Немає оновлень з {{date}}",
   "attention.sync_error": "Не вдалося отримати останнє оновлення",
   "auth.code": "Код для входу",

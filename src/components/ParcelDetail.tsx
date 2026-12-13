@@ -61,6 +61,8 @@ import {
   providerRequestText,
   writtenAheadLine,
   writtenAheadOnly,
+  writtenAheadStep,
+  writtenAheadStepLine,
 } from '../lib/parcelStatus';
 import { awaitingHandover, currentEvent, heldReturn } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
@@ -210,11 +212,13 @@ export function ParcelDetail({
   // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
   // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and the
   // seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek keeps
-  // following it. With nothing confirmed past the order's registration, a line says the timeline is pre-written, and the
-  // note only who to ask once that timeline holds the delivery.
+  // following it. A carrier that wrote its route ahead past the scans: a line names how far it goes, as no real scan; with
+  // no such step and nothing confirmed past the order's registration, it says the timeline is pre-written. The note then
+  // says only who to ask, once that route holds the delivery.
   const writtenOnly = writtenAheadOnly(parcel);
-  useWrittenAheadShown(parcel.id, writtenOnly);
-  const stageNote = writtenOnly ? (writtenDelivery(parcel, current?.stage) ? <EstimatesNote carrier={parcel.writtenAheadBy!} askOnly /> : null)
+  const writtenStep = writtenAheadStep(parcel);
+  useWrittenAheadShown(parcel.id, writtenStep ? 'step' : writtenOnly ? 'timeline' : null);
+  const stageNote = writtenOnly || writtenStep ? (writtenDelivery(parcel, current?.stage) ? <EstimatesNote carrier={parcel.writtenAheadBy!} askOnly /> : null)
     : !parcel.archivedAt && writtenDelivery(parcel, current?.stage)
     ? <EstimatesNote carrier={parcel.writtenAheadBy!} />
     : !parcel.archivedAt && awaitingHandover(parcel.events)
@@ -813,7 +817,8 @@ export function ParcelDetail({
         {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',
           { carrier: displayedCarrier.name })}</p>}
         {roundOver && <p className="detail__arrival detail__arrival--passed">{t('attention.noDeliveryYet')}</p>}
-        {writtenOnly && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
+        {writtenStep ? <p className="detail__arrival detail__arrival--passed">{writtenAheadStepLine(parcel, writtenStep, t)}</p>
+          : writtenOnly && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}
         {carrierWaits && <p className="parcel-card__notice detail__flag"><Glyph name="warning" />{t(carrierWaits.recipientAction ? `attention.customs_${carrierWaits.recipientAction}`
           : carrierWaits.stage === 'failed_attempt' ? 'attention.failed_attempt' : 'attention.exception')}</p>}
@@ -826,7 +831,7 @@ export function ParcelDetail({
           </p>
         )}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
-        <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} /></div>
+        <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} /></div>
       </section>
       <PeekAiCard parcel={parcel} auth={apiAuth} className="detail__quiet" />
       {waitingAt && <PickupPointCard point={waitingAt} />}
@@ -959,7 +964,7 @@ export function ParcelDetail({
       {(automaticTracking || parcelHasCarrierUpdate(parcel)) && (
         <section className="detail__timeline">
           <TrackingJournal events={parcel.events} planned={parcel.plannedEvents} written={parcel.writtenAheadEvents}
-            writtenAheadBy={parcel.writtenAheadBy ? carrierInfo(parcel.writtenAheadBy, locale).name : undefined} planOpen={writtenOnly} syncing={status.syncing}
+            writtenAheadBy={parcel.writtenAheadBy ? carrierInfo(parcel.writtenAheadBy, locale).name : undefined} planOpen={writtenOnly || !!writtenStep} syncing={status.syncing}
             returnHeld={parcel.returnHeld} checkingWith={sweeping ? displayedCarrier.name : undefined} />
         </section>
       )}

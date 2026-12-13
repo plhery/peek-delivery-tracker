@@ -161,6 +161,8 @@ button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke:
 .progress-track { display: flex; align-items: center; width: 100%; height: 3px; gap: 5px; }
 .progress-track__dot { display: block; flex: 1; height: 3px; background: color-mix(in srgb, var(--ink) 14%, transparent); border-radius: 4px; transition: background .25s; }
 .progress-track__dot--filled { background: var(--tone, var(--blue)); }
+/* A stage the carrier's route reaches only as written in advance: dashed, never filled. */
+.progress-track .progress-track__dot.progress-track__dot--written { background: repeating-linear-gradient(90deg, color-mix(in srgb, var(--tone, var(--blue)) 45%, transparent) 0 4px, transparent 4px 7px); }
 /* The parcel's stamp: a die-cut globe in the card's colours, postmarked once the parcel is delivered. */
 .parcel-stamp { --stamp-paper: light-dark(#fffefa, #d9d0bc); flex: 0 0 auto; width: 46px; height: 58px; overflow: visible; fill: none; stroke: none; rotate: -2deg; }
 .parcel-stamp__paper { fill: var(--stamp-paper); }
@@ -700,7 +702,7 @@ button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke:
 @media (forced-colors: active) {
   .parcel-card, .passport-cover, .stamp-card, .country-ink, .button, .app__navigation, .sheet, .settings-row { border: 1px solid ButtonText; }
   .app__navigation-selection { outline: 2px solid Highlight; outline-offset: -2px; }
-  .passport-seal, .progress-track__dot--filled { forced-color-adjust: none; }
+  .passport-seal, .progress-track__dot--filled, .progress-track__dot--written { forced-color-adjust: none; }
 }
 
 .auth-flow__heading h1:focus { outline: none; }

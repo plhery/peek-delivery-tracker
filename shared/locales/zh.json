@@ -126,6 +126,7 @@
   "attention.stalled": "已 4 天没有物流更新",
   "attention.noDeliveryYet": "尚无签收记录",
   "attention.writtenAhead": "{{carrier}} 发布的是预先写好的轨迹，并非真实扫描",
+  "attention.writtenAheadStep": "{{carrier}} 预先写好，并非真实扫描：{{stage}}",
   "attention.stalledSince": "自{{date}}起没有物流更新",
   "attention.sync_error": "无法获取最新动态",
   "auth.code": "登录验证码",

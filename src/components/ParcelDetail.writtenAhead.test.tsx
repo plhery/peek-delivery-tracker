@@ -15,6 +15,7 @@ const DAY = 86_400_000;
 const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
 const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
 const LINE = 'Yusuda posts a pre-written timeline, not real scans';
+const STEP = 'Pre-written by Yusuda, not a real scan: Delivered';
 /** Yusuda's order entry 20 days ago, its script written ahead behind it, its "Delivered" passed nine days ago. */
 const parcel: ParcelWithEvents = {
   id: 'parcel-script', carrier: 'yusuda', trackingNumber: 'SYNTH0009C3LOCAL', label: 'Garden lights', createdAt: ago(20),
@@ -25,7 +26,10 @@ const parcel: ParcelWithEvents = {
     { stage: 'delivered', description: 'Delivered', occurredAt: ago(9) },
   ],
 };
-const shown = () => tracked.mock.calls.filter(([name]) => name === 'parcel-written-ahead-shown').length;
+const shown = (name = 'parcel-written-ahead-step-shown') => tracked.mock.calls.filter(([action]) => action === name).length;
+/** The progress track's dots, as filled (#), dashed (~) or empty (.). */
+const track = () => [...document.querySelectorAll('.detail__progress .progress-track__dot')].map((dot) =>
+  dot.classList.contains('progress-track__dot--filled') ? '#' : dot.classList.contains('progress-track__dot--written') ? '~' : '.').join('');
 
 function show(values: Partial<ParcelWithEvents> = {}) {
   return render(<ParcelDetail parcel={{ ...parcel, ...values }} onBack={vi.fn()} onRename={vi.fn()} onChangeCarrier={vi.fn()}
@@ -36,12 +40,16 @@ beforeEach(() => { resetWrittenAheadShown(); tracked.mockClear(); });
 afterEach(() => { resetWrittenAheadShown(); });
 
 describe('a timeline its carrier wrote in advance', () => {
-  it('stays at the label on the page, says why under the status, and shows the carrier’s steps open, greyed, as no scans', () => {
+  it('stays at the label on the page, names how far the written route goes as no scan, and shows the carrier’s steps open, greyed', () => {
     show();
     expect(document.querySelector('.detail__state')).toHaveTextContent(/^Label created$/);
-    expect(screen.getByText(LINE)).toHaveClass('detail__arrival--passed');
-    // The line takes the estimates note's place.
+    expect(screen.getByText(STEP)).toHaveClass('detail__arrival--passed');
+    expect(screen.queryByText(LINE)).toBeNull();
+    // The line takes the estimates note's place: the note says only who to ask about the written delivery.
     expect(screen.queryByText(/shows estimates rather than real scans/)).toBeNull();
+    expect(document.querySelector('.detail__handover')).toHaveTextContent(/^If you have any questions, contact the seller or Yusuda\.$/u);
+    // The track runs on dashed from the label to the written delivery.
+    expect(track()).toBe('##~~~~');
     const plan = document.querySelector('details.tracking-journal__predicted') as HTMLDetailsElement;
     expect(plan.open).toBe(true);
     expect(plan.querySelector('summary')).toHaveTextContent(/^Yusuda’s site lists the whole route in advance, delivery included\. Those steps aren’t real scans\./u);
@@ -52,14 +60,43 @@ describe('a timeline its carrier wrote in advance', () => {
     expect(screen.getByText(/^Last shipment update: /)).not.toHaveTextContent(/today|yesterday/);
   });
 
+  it('says the timeline is pre-written when no written step has passed, the track filled to the label alone', () => {
+    show({ writtenAheadEvents: [] });
+    expect(screen.getByText(LINE)).toHaveClass('detail__arrival--passed');
+    expect(screen.queryByText(STEP)).toBeNull();
+    expect(track()).toBe('##....');
+    expect(shown('parcel-written-ahead-shown')).toBe(1);
+    expect(shown()).toBe(0);
+  });
+
+  it('names the written step after a real scan too, as no scan, and no step back from the parcel’s stage', () => {
+    // Meiteshun's collection was scanned; its route, written when the order was made, runs on to the destination.
+    const collected: Partial<ParcelWithEvents> = {
+      carrier: 'mtscn', writtenAheadBy: 'mtscn',
+      events: [{ id: 'collected', parcelId: 'parcel-script', stage: 'accepted', description: 'Collected', occurredAt: ago(30) }],
+      writtenAheadEvents: [
+        { stage: 'registered', description: 'Order created', occurredAt: ago(31) },
+        { stage: 'in_transit', description: 'Departed from the sorting centre', occurredAt: ago(28) },
+        { stage: 'customs', description: 'Customs clearance', occurredAt: ago(20) },
+        { stage: 'registered', description: 'Information updated', occurredAt: ago(19) },
+      ],
+    };
+    show(collected);
+    expect(document.querySelector('.detail__state')).toHaveTextContent(/^Received by carrier$/);
+    expect(screen.getByText('Pre-written by Meiteshun Logistics, not a real scan: At customs')).toHaveClass('detail__arrival--passed');
+    expect(track()).toBe('###~..');
+    expect((document.querySelector('details.tracking-journal__predicted') as HTMLDetailsElement).open).toBe(true);
+    expect(shown()).toBe(1);
+  });
+
   it('says it on the card in place of the flag’s words, unless the carrier’s site is down', () => {
     const { rerender } = render(<ParcelCard parcel={parcel} onOpen={vi.fn()} notice={attentionLabel('stalled', parcel, t, 'en-GB')} />);
-    expect(screen.getByText(LINE)).toBeInTheDocument();
+    expect(screen.getByText(STEP)).toBeInTheDocument();
     expect(screen.queryByText(/No tracking update since/)).toBeNull();
     const down = { ...parcel, carrierOutage: { carrier: 'yusuda' as const, since: ago(1) } };
     rerender(<ParcelCard parcel={down} onOpen={vi.fn()} notice={attentionLabel('stalled', down, t, 'en-GB')} />);
     expect(screen.getByText('Yusuda’s tracking is having problems')).toBeInTheDocument();
-    expect(screen.queryByText(LINE)).toBeNull();
+    expect(screen.queryByText(STEP)).toBeNull();
   });
 
   it('is counted shown once a day for each parcel, by its card or its page, and not while the outage shows on the card', () => {
@@ -69,12 +106,16 @@ describe('a timeline its carrier wrote in advance', () => {
     render(<ParcelCard parcel={parcel} onOpen={vi.fn()} notice={attentionLabel('stalled', parcel, t, 'en-GB')} />);
     show();
     expect(shown()).toBe(1);
+    expect(shown('parcel-written-ahead-shown')).toBe(0);
   });
 
   it('keeps the steps folded and says nothing under the status once a scan takes the parcel further', () => {
     show({ events: [...parcel.events, { id: 'scan', parcelId: 'parcel-script', stage: 'in_transit', description: 'Arrived at the destination country', occurredAt: ago(2) }] });
     expect(screen.queryByText(LINE)).toBeNull();
+    expect(screen.queryByText(STEP)).toBeNull();
+    expect(track()).toBe('####..');
     expect((document.querySelector('details.tracking-journal__predicted') as HTMLDetailsElement).open).toBe(false);
     expect(shown()).toBe(0);
+    expect(shown('parcel-written-ahead-shown')).toBe(0);
   });
 });

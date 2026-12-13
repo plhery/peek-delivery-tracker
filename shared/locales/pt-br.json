@@ -126,6 +126,7 @@
   "attention.stalled": "Sem atualizações há quatro dias",
   "attention.noDeliveryYet": "Nenhuma entrega registrada ainda",
   "attention.writtenAhead": "{{carrier}} publica um histórico escrito com antecedência, não movimentações reais",
+  "attention.writtenAheadStep": "Escrito com antecedência por {{carrier}}, não é uma movimentação real: {{stage}}",
   "attention.stalledSince": "Sem atualizações desde {{date}}",
   "attention.sync_error": "Não foi possível obter a última atualização",
   "auth.code": "Código de acesso",

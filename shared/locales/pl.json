@@ -126,6 +126,7 @@
   "attention.stalled": "Brak aktualizacji od czterech dni",
   "attention.noDeliveryYet": "Doręczenia jeszcze nie odnotowano",
   "attention.writtenAhead": "{{carrier}} publikuje z góry napisaną historię, a nie prawdziwe skany",
+  "attention.writtenAheadStep": "Napisane z góry przez {{carrier}}, to nie prawdziwy skan: {{stage}}",
   "attention.stalledSince": "Brak aktualizacji od {{date}}",
   "attention.sync_error": "Najnowsza aktualizacja jest niedostępna",
   "auth.code": "Kod logowania",

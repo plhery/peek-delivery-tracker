@@ -126,6 +126,7 @@
   "attention.stalled": "No tracking update for four days",
   "attention.noDeliveryYet": "No delivery recorded yet",
   "attention.writtenAhead": "{{carrier}} posts a pre-written timeline, not real scans",
+  "attention.writtenAheadStep": "Pre-written by {{carrier}}, not a real scan: {{stage}}",
   "attention.stalledSince": "No tracking update since {{date}}",
   "attention.sync_error": "Couldn’t get the latest update",
   "auth.code": "Sign-in code",

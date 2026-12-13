@@ -377,7 +377,7 @@ describe('ParcelPage stages and troubles', () => {
       .toBeVisible();
   });
 
-  it('shows the steps the carrier wrote in advance open while nothing past the label is confirmed, the line above who to ask', async () => {
+  it('shows the steps the carrier wrote in advance open, names how far they go as no real scan, the line above who to ask', async () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     onTestFinished(() => counted.mockRestore());
     await shown(view([scan('registered', 30)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', writtenAheadEvents: [
@@ -385,8 +385,9 @@ describe('ParcelPage stages and troubles', () => {
       { stage: 'delivered', description: 'Delivered', occurredAt: ago(5) },
     ] }));
     expect(screen.getByRole('heading', { level: 1, name: 'Label created' })).toBeVisible();
-    // Not flagged yet: the line is a note on the card.
-    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a pre-written timeline, not real scans`)).toHaveClass('peekp-card__note');
+    // Not flagged yet: the line is a note on the card, and the track runs on dashed to the written delivery.
+    expect(within(card()).getByText(`Pre-written by ${carrierInfo('gzyl', 'en').name}, not a real scan: Delivered`)).toHaveClass('peekp-card__note');
+    expect(card().querySelectorAll('.progress-track__dot--written')).toHaveLength(4);
     // The timeline holds the delivery: the seller is who to ask, GZYL having no help page; the line said the rest.
     expect(screen.queryByText(/shows estimates rather than real scans/)).toBeNull();
     expect(within(card()).getByText('If you have any questions, contact the seller.')).toHaveClass('peekp-card__note');
@@ -394,7 +395,8 @@ describe('ParcelPage stages and troubles', () => {
     expect(predicted).toHaveAttribute('open');
     expect([...predicted.querySelectorAll('li p')].map(line => line.textContent)).toEqual(['Delivered', 'Departed from the origin hub']);
     expect(screen.getByText('1 update')).toBeVisible();
-    expect(counted.mock.calls.filter(([name]) => name === 'parcel-written-ahead-shown')).toHaveLength(1);
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-written-ahead-step-shown')).toHaveLength(1);
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-written-ahead-shown')).toHaveLength(0);
   });
 
   it('shows the carrier’s outage on the card’s flag and the pre-written line as a note while its site is down', async () => {
@@ -403,8 +405,19 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a pre-written timeline, not real scans`)).toHaveClass('peekp-card__note');
   });
 
-  it('folds the steps the carrier wrote in advance whose time has passed behind the predictions line, and stays in transit', async () => {
+  it('names a written delivery after a real scan as no real scan, and stays in transit', async () => {
     await shown(view([scan('in_transit', 30)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', writtenAheadEvents: [
+      { stage: 'delivered', description: 'Delivered', occurredAt: ago(5) },
+    ] }));
+    expect(screen.getByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
+    expect(within(card()).getByText(`Pre-written by ${carrierInfo('gzyl', 'en').name}, not a real scan: Delivered`)).toHaveClass('peekp-card__note');
+    expect(within(card()).getByText('If you have any questions, contact the seller.')).toHaveClass('peekp-card__note');
+    expect(document.querySelector<HTMLDetailsElement>('.tracking-journal__predicted')).toHaveAttribute('open');
+    expect(screen.getByText('1 update')).toBeVisible();
+  });
+
+  it('folds the steps the carrier wrote in advance behind the predictions line once a scan is newer, and stays in transit', async () => {
+    await shown(view([scan('in_transit', 2)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', writtenAheadEvents: [
       { stage: 'delivered', description: 'Delivered', occurredAt: ago(5) },
     ] }));
     expect(screen.getByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();

@@ -126,6 +126,7 @@
   "attention.stalled": "Aucune mise à jour depuis quatre jours",
   "attention.noDeliveryYet": "Aucune livraison enregistrée pour l’instant",
   "attention.writtenAhead": "{{carrier}} publie un suivi écrit à l’avance, pas de vrais scans",
+  "attention.writtenAheadStep": "Écrit à l’avance par {{carrier}}, pas un vrai scan : {{stage}}",
   "attention.stalledSince": "Aucune mise à jour depuis {{date}}",
   "attention.sync_error": "Dernière mise à jour indisponible",
   "auth.code": "Code de connexion",

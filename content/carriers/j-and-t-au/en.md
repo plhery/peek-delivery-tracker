@@ -52,13 +52,13 @@ On J&T's tracker, some sentences end with J&T's customer service number or an in
 
 J&T recruits delivery partners across Australia for last-mile delivery and collection. On the live parcels behind Peek's code, J&T's tracker follows the parcel to delivery or a failed attempt, with no hand-over to another carrier.
 
-**Parcels from overseas lines.** [Yanwen](carrier:yanwen) hands parcels over to J&T in batches at the Australian port of arrival, and Yanwen's tracking then relays J&T's lines (sometimes with J&T's phone number). Keep following your Yanwen number: Peek shows J&T's scans without the phone number and marks J&T's pickup as "In transit".
+**Parcels from overseas lines.** [Yanwen](carrier:yanwen) hands parcels over to J&T in batches at the Australian port of arrival, and Yanwen's tracking then relays J&T's lines (sometimes with J&T's phone number). If your order came with a Yanwen number, keep following it: Peek shows J&T's scans without the phone number and marks J&T's pickup as "In transit".
 
 **Out for delivery.** `Your parcel is out for delivery.` means it's on a delivery round. J&T's tracker gives no delivery window or expected day, so Peek shows none.
 
-**Building closed.** `The building was closed when we arrived. We'll try again.` means J&T will retry later. If your address is often closed during the day, ask the shop about another address.
+**Building closed.** `The building was closed when we arrived. We'll try again.` means J&T will retry later. If your building is often closed during the day, ask the shop about another address.
 
-**Address problem.** After `We couldn't deliver - the address details appear to be incorrect. Please update your delivery address.`, check your order address (unit number, postcode) and tell the shop at once. See [how to change a delivery address](guide:change-delivery-address) and [missed deliveries](guide:missed-delivery).
+**Address problem.** After `We couldn't deliver - the address details appear to be incorrect. Please update your delivery address.`, check the address on your order (unit number, postcode) and tell the shop at once. See [how to change a delivery address](guide:change-delivery-address) and [missed deliveries](guide:missed-delivery).
 
 **Attempts, safe places and pickup points.** J&T doesn't say on its website how many times it tries, whether it leaves parcels in a safe place, or how long it keeps a parcel it couldn't deliver. Among the J&T Express Australia lines Peek's code knows, none sends a parcel to a pickup point or locker. Ask the shop, or look at your delivery messages.
 
@@ -102,7 +102,7 @@ Peek shows the status, each scan at its exact time and the delivery time. J&T gi
 
 When J&T's tracker can't be reached or has no record yet, Peek asks tracking services and shows their history in their own words.
 
-While the parcel is open, or on delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 minutes from 6 a.m. on the carrier's clock on the day J&T scans it out for delivery, while J&T answers (through tracking services alone: hourly, every 3 hours after a quiet day, up to every 15 minutes that day); otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. After two quiet days (12 hours at "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. If a tracking service shows only "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to J&T Express Australia yet." instead of the quiet notes and help link, while keeping the four-day flag. Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact J&T or the shop, change the address or rebook delivery.
+While the parcel is open, or on delivery day with notifications on, Peek checks up to every 10 minutes, and every 2 minutes from 6 a.m. on the carrier's clock on the day J&T scans it out for delivery, while J&T answers (through tracking services alone: hourly, every 3 hours after a quiet day, up to every 15 minutes that day); otherwise hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After two quiet days (12 hours at "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. If a tracking service shows only "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to J&T Express Australia yet." instead of the quiet notes and help link, while keeping the four-day flag. Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact J&T or the shop, change the address or rebook delivery.
 
 ## Questions about J&T Express Australia tracking
 

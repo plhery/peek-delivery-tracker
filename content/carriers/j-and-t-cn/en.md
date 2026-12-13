@@ -75,10 +75,10 @@ Mainland China's Express Market Administration Measures, in force since 1 March 
 As read on 13 December 2026, J&T Express China lists:
 
 - **956025**: its customer service hotline (`服务热线`). People answer from 08:30 to 20:00 in China.
-- **Online customer service** (`在线客服`) on jtexpress.com.cn: people answer from 08:30 to 21:00. J&T also lists an automated customer service around the clock (`00:00-24:00`).
+- **Online customer service** (`在线客服`) on jtexpress.com.cn: people answer from 08:30 to 21:00. J&T also lists an automated customer service (`智能客服`) around the clock.
 - **jtservice@jtexpress.com**: its customer service mailbox (`服务邮箱`).
 - **WeChat**: the 极兔速递+ mini program, for sending parcels and for more tracking details.
-- **Headquarters address:** Room 1003, Building No. 5, No. 1777 Hualong Road, Huaxin Town, Qingpu District, Shanghai (`上海市青浦区华新镇华隆路1777号`; headquarters business hours Monday to Friday, 08:30 to 18:00).
+- **Address** on its website: Room 1003, Building No. 5, No. 1777 Hualong Road, Huaxin Town, Qingpu District, Shanghai (its Chinese pages give `上海市青浦区华新镇华隆路1777号`). Its head office (`总部公司`) is open Monday to Friday, 08:30 to 18:00 China time.
 
 For the order itself, ask the seller.
 
@@ -96,7 +96,7 @@ Its shape alone doesn't tell Peek that a JT number is J&T China's rather than J&
 
 **Another carrier delivering.** If a tracking service names another carrier for your parcel, with that carrier's number, and Peek reads that carrier's own tracking, Peek asks it too. Once that carrier shows a scan at least as recent as the service's latest, Peek follows the parcel there. A forwarder's number is another parcel to add.
 
-**Checks and alerts.** With the phone digits, while you have the parcel open or on its delivery day with notifications on, Peek checks J&T's tracker up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock (China time) on the day it's out for delivery; otherwise hourly. That 2-minute pace drops to every 5 minutes once the newest scan Peek has stored is 4 hours old, and to the regular pace once it is 8 hours old. After two days without news (12 hours at "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open. While a tracking service has the parcel, Peek checks it hourly, every 3 hours once a day passes without a new step, and up to every 15 minutes on the day it's out for delivery, only while you have it open or notifications are on. In either case, it checks every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". For a parcel that may wait at a collection point or locker, choose "Important steps": "Delivery only" doesn't tell you when it's ready to collect. Peek can't contact J&T, the forwarder or the seller for you.
+**Checks and alerts.** With the phone digits, while you have the parcel open or on its delivery day with notifications on, Peek checks J&T's tracker up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the carrier's clock (China time) on the day it's out for delivery; otherwise hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After two days without news (12 hours at "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open. While a tracking service has the parcel, Peek checks it hourly, every 3 hours once a day passes without a new step, and up to every 15 minutes on the day it's out for delivery, only while you have it open or notifications are on. In either case, it checks every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". For a parcel that may wait at a collection point or locker, choose "Important steps": "Delivery only" doesn't tell you when it's ready to collect. Peek can't contact J&T, the forwarder or the seller for you.
 
 ## Questions about J&T Express China tracking
 

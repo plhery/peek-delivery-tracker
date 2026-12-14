@@ -279,6 +279,10 @@ Self-hosted instances can follow a slower channel of the published image. Every 
 week's commits; a channel stays where it is while `main`'s latest CI run failed
 ([server-channels.yml](../.github/workflows/server-channels.yml)). Pull the channel's tag to
 follow it, or pin a dated tag: Renovate updates a dated tag only to newer ones with the same suffix.
+GitHub runs that schedule late or not at all, so two timers on the netcup server,
+`peek-channel-dispatch-nightly.timer` and `peek-channel-dispatch-weekly.timer`, also start the workflow
+at its scheduled times, 02:17 UTC every day and 02:47 UTC on Mondays. The schedule stays as a backup: a
+second run for a channel that has already moved ends at once.
 
 [Suite selection](../scripts/ci-changes.mjs) compares each target with the nearest
 successful `main` ancestor of that workflow, or with the pull request base. This includes

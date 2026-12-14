@@ -932,7 +932,7 @@ final class ParcelLinkTests: XCTestCase {
         LinkTestURLProtocol.handler = { request in requests.append(request); return (status, [:], status == 404 ? notFound : Data()) }
         let client = DeviceParcelClient.api(configuration: LinkTestURLProtocol.configuration, transport: transport)
         let key = String(repeating: "K", count: 43)
-        let alert = ParcelAppAlertRequest(token: "a1b2c3d4", environment: .production, preset: .all, locale: .fr)
+        let alert = ParcelAppAlertRequest(token: "a1b2c3d4", environment: .production, preset: .all, locale: .fr, timezone: "America/Toronto")
 
         let owned = try await client.setAlert(linkID, key, alert)
         let read = try await client.setAlert(linkID, nil, alert)
@@ -945,7 +945,7 @@ final class ParcelLinkTests: XCTestCase {
             XCTAssertFalse(request.httpShouldHandleCookies)
             XCTAssertNil(request.value(forHTTPHeaderField: "Authorization"))
             let body = try XCTUnwrap(JSONSerialization.jsonObject(with: LinkTestURLProtocol.body(of: request)) as? [String: String])
-            XCTAssertEqual(body, ["token": "a1b2c3d4", "environment": "production", "preset": "all", "locale": "fr"])
+            XCTAssertEqual(body, ["token": "a1b2c3d4", "environment": "production", "preset": "all", "locale": "fr", "timezone": "America/Toronto"])
         }
 
         for (code, expected) in [(404, DeviceAlertAnswer.gone), (409, .full), (410, .stopped), (503, .unavailable)] {

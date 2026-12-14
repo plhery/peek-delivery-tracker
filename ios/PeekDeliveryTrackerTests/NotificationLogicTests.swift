@@ -764,7 +764,8 @@ final class PushRelayTests: XCTestCase {
         let serverKey = "B" + UUID().uuidString
         let relay = PushRelay(serverKey: serverKey, suffix: suffix, keysFile: file, relay: URL(string: "https://relay.test")!, transport: transport)
 
-        let alert = try await relay.relayed(ParcelAppAlertRequest(token: apnsToken, environment: .development, preset: .important, locale: .fr))
+        let alert = try await relay.relayed(ParcelAppAlertRequest(token: apnsToken, environment: .development, preset: .important, locale: .fr,
+                                                                  timezone: "Asia/Tokyo"))
         XCTAssertEqual(RelayProtocol.asked, [["path": "/api/public/relay", "transport": "apns", "token": apnsToken, "environment": "development",
                                               "serverKey": serverKey, "locale": "fr"]])
         XCTAssertEqual(alert.transport, .unifiedpush)
@@ -772,6 +773,7 @@ final class PushRelayTests: XCTestCase {
         XCTAssertEqual(alert.environment, .production)
         XCTAssertEqual(alert.preset, .important)
         XCTAssertEqual(alert.locale, .fr)
+        XCTAssertEqual(alert.timezone, "Asia/Tokyo", "The server words the alert on the device's clock")
         XCTAssertNotNil(alert.token.range(of: "^[A-Za-z0-9_-]{43}$", options: .regularExpression), "An installation token, as the server takes")
         XCTAssertFalse(alert.token.contains(apnsToken))
         // The keys the server encrypts to are those the notification service opens with.

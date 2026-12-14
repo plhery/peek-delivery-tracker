@@ -523,8 +523,8 @@ final class DeviceParcels {
     private var desiredAlert: String?
     private var alertGeneration = 0
     private var alertRounds: Set<Int> = []
-    /// The token and language each parcel's notifications were asked for since launch, and the preset when one is
-    /// chosen for every parcel (`alertKey`). Each launch asks again, in case the service lost them.
+    /// The token, language and time zone each parcel's notifications were asked for since launch, and the preset when
+    /// one is chosen for every parcel (`alertKey`). Each launch asks again, in case the service lost them.
     private var alertsAsked: [String: String] = [:]
     /// The last round, when it was cut short: tried again on its token and in its language once its time comes.
     private var alertRetry: AlertRetry?
@@ -537,6 +537,8 @@ final class DeviceParcels {
         let locale: NativePushLocale
         let environment: NativePushEnvironment
         let preset: ParcelAlertPreset?
+        /// The device's IANA time zone, which the server words the notifications' times in.
+        let timeZone: String
     }
 
     private struct AlertRetry {
@@ -1329,10 +1331,11 @@ final class DeviceParcels {
     /// Each parcel's notifications tell what `preset` says, the one chosen for every parcel in Settings: a new one asks
     /// again for those already on, and the service replaces what they told. Until one is chosen (nil), a parcel keeps
     /// what it was first asked for, or is given `alertPreset(for:)`'s. A parcel turned off with its bell is passed over,
-    /// and so is a copy no longer updated.
+    /// and so is a copy no longer updated. The service words their times in the device's time zone, which a round
+    /// sends each time: one on another zone asks every parcel again.
     func registerAlerts(token: String, locale: NativePushLocale, environment: NativePushEnvironment = .current,
-                        preset chosen: ParcelAlertPreset? = nil) async {
-        let wanted = AlertsWanted(token: token, locale: locale, environment: environment, preset: chosen)
+                        preset chosen: ParcelAlertPreset? = nil, timeZone: String = TimeZone.current.identifier) async {
+        let wanted = AlertsWanted(token: token, locale: locale, environment: environment, preset: chosen, timeZone: timeZone)
         let asked = Self.alertKey(wanted)
         alertsWanted = wanted
         if desiredAlert != asked {
@@ -1361,7 +1364,8 @@ final class DeviceParcels {
             let answer: DeviceAlertAnswer
             do {
                 answer = try await client.setAlert(entry.linkID, keys[entry.linkID],
-                                                   ParcelAppAlertRequest(token: token, environment: environment, preset: preset, locale: locale))
+                                                   ParcelAppAlertRequest(token: token, environment: environment, preset: preset, locale: locale,
+                                                                         timezone: timeZone))
             } catch {
                 if case DeliveryAPIError.rateLimited(let after) = error { pause = after } else { pause = 0 }
                 break
@@ -1399,10 +1403,11 @@ final class DeviceParcels {
         }
     }
 
-    /// What `alertsAsked` notes for a link asked for on the token, in the language and with the preset when one is
-    /// chosen for every parcel: a new choice asks every link again.
+    /// What `alertsAsked` notes for a link asked for on the token, in the language and time zone and with the preset
+    /// when one is chosen for every parcel: a new choice asks every link again.
     private static func alertKey(_ wanted: AlertsWanted) -> String {
-        "\(wanted.token) \(wanted.locale.rawValue) \(wanted.environment.rawValue)" + (wanted.preset.map { " \($0.rawValue)" } ?? "")
+        "\(wanted.token) \(wanted.locale.rawValue) \(wanted.environment.rawValue) \(wanted.timeZone)"
+            + (wanted.preset.map { " \($0.rawValue)" } ?? "")
     }
 
     /// When the last round, cut short, is to be tried again; nil once a round went through.
@@ -1413,7 +1418,8 @@ final class DeviceParcels {
     func retryAlerts() async {
         guard let retry = alertRetry, now() >= retry.at else { return }
         let wanted = retry.wanted
-        await registerAlerts(token: wanted.token, locale: wanted.locale, environment: wanted.environment, preset: wanted.preset)
+        await registerAlerts(token: wanted.token, locale: wanted.locale, environment: wanted.environment, preset: wanted.preset,
+                             timeZone: wanted.timeZone)
     }
 
     /// Asks again, on the last round's token and in its language, for the notifications still missing, with `preset`

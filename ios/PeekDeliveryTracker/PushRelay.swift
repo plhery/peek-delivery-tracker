@@ -38,7 +38,7 @@ struct PushRelay: Sendable {
     func relayed(_ alert: ParcelAppAlertRequest) async throws -> ParcelAppAlertRequest {
         let device = try await device(alert.token, environment: alert.environment, locale: alert.locale)
         return ParcelAppAlertRequest(token: device.token, environment: .production, preset: alert.preset, locale: alert.locale,
-                                     transport: .unifiedpush, endpoint: device.endpoint, keys: device.keys)
+                                     transport: .unifiedpush, endpoint: device.endpoint, keys: device.keys, timezone: alert.timezone)
     }
 
     func relayed(_ registration: NativePushDeviceRequest) async throws -> NativePushDeviceRequest {

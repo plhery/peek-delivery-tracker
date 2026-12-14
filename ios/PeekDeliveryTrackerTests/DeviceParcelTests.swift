@@ -3295,6 +3295,22 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all, ["alert 33333333333A token1", "unalert 33333333333A token1"])
     }
 
+    /// The service words a parcel's notifications in the device's time zone, which each round sends: another zone asks again.
+    func testNotificationRequestsCarryTheDeviceTimeZone() async throws {
+        let calls = Calls()
+        var zoned = client(calls)
+        zoned.setAlert = { linkID, _, request in
+            calls.add("alert \(linkID) \(request.timezone ?? "-")")
+            return .on
+        }
+        let device = DeviceParcels(client: zoned, storage: Memory())
+        _ = try device.follow(PublicParcelResponse(link: reader("33333333333A"), package: package(UUID())), key: nil, label: nil)
+        await device.registerAlerts(token: "token1", locale: .en, environment: .development)
+        await device.registerAlerts(token: "token1", locale: .en, environment: .development, timeZone: "Pacific/Chatham")
+        await device.registerAlerts(token: "token1", locale: .en, environment: .development, timeZone: "Pacific/Chatham")
+        XCTAssertEqual(calls.all, ["alert 33333333333A \(TimeZone.current.identifier)", "alert 33333333333A Pacific/Chatham"])
+    }
+
     /// Forgotten and followed again in the same run, a parcel is signed up again.
     func testAParcelFollowedAgainAfterBeingForgottenIsSignedUpAgain() async throws {
         let id = UUID()

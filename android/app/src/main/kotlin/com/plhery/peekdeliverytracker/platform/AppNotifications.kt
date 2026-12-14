@@ -47,7 +47,8 @@ import java.util.UUID
  * friends' are bundled under a summary of their own ([FRIENDS_SUMMARY]), as iOS stacks their thread; a parcel's or a
  * link's group only ever holds one. A friend who accepted while the app is on screen comes into the shade without a
  * sound or a banner (`willPresent`'s `[.list]`) and [friendActivity] refreshes the friends' notices on the main thread
- * (`.didReceiveFriendActivity`).
+ * (`.didReceiveFriendActivity`). A link's, whatever the app is doing, has [linkArrived] read its parcel on the main
+ * thread (`.didReceiveLinkNotification`), posted or not.
  *
  * Opening one opens the app's window with the push's data, whose route the window follows
  * ([com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesInbox]), through [OPENING], an alias of MainActivity that
@@ -71,6 +72,8 @@ class AppNotifications(
     private val parcelName: (String) -> String? = { linkId ->
         DeviceParcelFiles.name(DeviceParcelsFile.of(context, BuildSettings.configuration.storageSuffix).read(), linkId)
     },
+    /** `.didReceiveLinkNotification`: news of the parcel behind a link, with the link's id. On the main thread. */
+    private val linkArrived: (String) -> Unit = {},
 ) {
     private val manager = NotificationManagerCompat.from(context)
     private val main = Handler(Looper.getMainLooper())
@@ -88,11 +91,16 @@ class AppNotifications(
 
     /**
      * Posts the push with data `data`, on the thread it comes on: nothing without a title or a body, nor where the phone
-     * doesn't allow it. Its times are on the clock chosen in Settings, else the phone's as it is now
-     * ([Device.appUses24HourTime]). A link's line leads with the name this phone gave its parcel ([named]). The channels
-     * are made first if the app never made them, in the language last saved.
+     * doesn't allow it, though a link's has its parcel read all the same ([linkArrived]). Its times are on the clock
+     * chosen in Settings, else the phone's as it is now ([Device.appUses24HourTime]). A link's line leads with the name
+     * this phone gave its parcel ([named]). The channels are made first if the app never made them, in the language last
+     * saved.
      */
     fun post(data: Map<String, String>) {
+        val route = NativeRoute(remoteNotification = data)
+        if (route is NativeRoute.Link) {
+            if (Looper.myLooper() == Looper.getMainLooper()) linkArrived(route.id) else main.post { linkArrived(route.id) }
+        }
         val title = data["title"].orEmpty()
         val told = deviceClockBody(data, use24HourTime = Device.appUses24HourTime(context)) ?: data["body"].orEmpty()
         if (title.isEmpty() && told.isEmpty()) return
@@ -108,7 +116,6 @@ class AppNotifications(
             val defaults = PreferencesDefaults.standard(context)
             updateChannels(Localizer(AppLanguage.current(defaults.string(AppLanguage.storageKey), Device.preferredLanguages()), variant = "android"))
         }
-        val route = NativeRoute(remoteNotification = data)
         val friend = route is NativeRoute.Friend
         val tag = tag(route) ?: "$OWN_TAG${UUID.randomUUID()}"
         val quiet = friend && onScreen()

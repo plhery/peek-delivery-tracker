@@ -475,7 +475,11 @@ Key server modules:
   - The iPhone app follows a link without an account and holds its alert with its APNs
     device token in place of a browser's subscription (`/api/public/parcels/{id}/app-alerts`),
     the Android app with its FCM token, or its installation token with a UnifiedPush
-    endpoint and keys or for its inbox. In both apps the bell on a parcel's page turns that
+    endpoint and keys or for its inbox. A link's alert has the apps read its parcel at once,
+    however fresh, so the list, the page and the widget say what it said: as it shows over
+    the iPhone or iPad app, as it reaches the Mac or Android app, out of sight
+    (`hidden=true`) while the app is away, and when it is opened; twice within ten seconds
+    reads it once. In both apps the bell on a parcel's page turns that
     link's alert off and passes over the parcel until it is turned on again. Without an
     account, their Notifications page keeps one preset on the phone for every link, and asks
     again with it for those already on; its switch turns every link's alert off and keeps

@@ -299,6 +299,12 @@ class DeviceParcelClient(
      * stands, null when the service has no such parcel for the key (404). None for a client that can't.
      */
     val shopReading: (suspend (linkId: String, key: String, ShopReadingRequest) -> PublicParcelResponse?)? = null,
+    /**
+     * A read out of sight (`hidden=true`), as [read] answers: the service neither records the link opened nor queues a
+     * check, as for a notification that came in while the app is away. None for a client that can't, which reads as
+     * usual.
+     */
+    val hiddenRead: (suspend (linkId: String, key: String?) -> PublicParcelResponse?)? = null,
 ) {
     companion object {
         /**
@@ -372,6 +378,16 @@ class DeviceParcelClient(
                 },
                 read = { linkId, key ->
                     val response = send("api/public/parcels/$linkId", "GET", key, withNotice = true)
+                    if (response.statusCode == 410 || response.isServiceNotFound) {
+                        null
+                    } else {
+                        if (response.statusCode != 200) throw failure(response)
+                        decode(PublicParcelResponse.serializer(), response).also { if (app != null) notices?.heard(it.notice) }
+                    }
+                },
+                hiddenRead = { linkId, key ->
+                    val hidden = listOf(UrlComponents.QueryItem("hidden", "true"))
+                    val response = send("api/public/parcels/$linkId", "GET", key, query = hidden, withNotice = true)
                     if (response.statusCode == 410 || response.isServiceNotFound) {
                         null
                     } else {
@@ -876,7 +892,8 @@ class DeviceParcels(
      * The first trouble ends the round and is thrown; the list keeps what the device has. A parcel whose check is on
      * its way is stale after [waitingFresh]. `check` is the reader's refresh by hand, of one parcel or the list: this
      * phone's own lookups ask for a check before one is due ([DeviceParcelClient.check]); someone else's parcel is read
-     * as on screen.
+     * as on screen. `hidden`: read out of sight ([DeviceParcelClient.hiddenRead]), for a notification that came in while
+     * the app is away.
      *
      * First the service is told again of the links forgotten here that it could not be told about, and, unless `only`
      * one parcel is read, the keys whose parcels were lost on this phone (a file this build could not read, say) read
@@ -886,7 +903,7 @@ class DeviceParcels(
      * Returns whether the service answered anything, a forget or a notification turned off included: a guest who
      * removed their last parcel while it was down has nothing left to read.
      */
-    suspend fun refresh(all: Boolean = false, only: UUID? = null, check: Boolean = false): Boolean {
+    suspend fun refresh(all: Boolean = false, only: UUID? = null, check: Boolean = false, hidden: Boolean = false): Boolean {
         val client = client ?: return false
         var told = stopForgottenAlerts(client)
         val recovery = try {
@@ -913,7 +930,8 @@ class DeviceParcels(
             if (!(all || only != null || age < 0 || age >= fresh)) continue
             try {
                 val forced = client.check.takeIf { check && !entry.isViewer }
-                val response = if (forced != null && key != null) forced(entry.linkId, key) else client.read(entry.linkId, key)
+                val read = client.hiddenRead.takeIf { hidden } ?: client.read
+                val response = if (forced != null && key != null) forced(entry.linkId, key) else read(entry.linkId, key)
                 contacted = true
                 val index = entries.indexOfFirst { it.linkId.equalsCanonically(entry.linkId) }
                 if (index < 0) continue

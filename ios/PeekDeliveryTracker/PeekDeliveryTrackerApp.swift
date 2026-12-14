@@ -260,12 +260,14 @@ struct RootView: View {
     }
 
     /// A notification about a parcel followed through its link: the parcel opens among the ones
-    /// this iPhone follows itself, or the link opens when this iPhone no longer has it there.
+    /// this iPhone follows itself, read at once for what the notification said, or the link opens when this iPhone no
+    /// longer has it there.
     private func openLinkNotification() {
         guard sessionIdentity != "loading", let linkID = AppDelegate.consumePendingLinkID() else { return }
         if session.user == nil, let parcelID = parcels.followedHere(linkID: linkID) {
             parcels.showDeviceParcels()
             AppDelegate.openParcel(parcelID)
+            Task { await parcels.readNotifiedLink(linkID, opened: true) }
         } else {
             links.open(ParcelLinkRoute(id: linkID))
         }

@@ -73,6 +73,9 @@ interface ParcelLinkSource {
     /** `parcels.followedHere(linkID:)`: the parcel this phone follows through link `linkId`, for a notification about it. */
     fun followedHere(linkId: String): UUID?
 
+    /** `parcels.readNotifiedLink(_:opened: true)`: the parcel behind link `linkId`, whose notification was opened, read at once. */
+    fun readNotifiedLink(linkId: String) {}
+
     /** `parcels.showDeviceParcels()`: the parcels this phone follows itself come forward. */
     fun showDeviceParcels()
 
@@ -130,6 +133,10 @@ class ContainerParcelLinks(private val container: AppContainer) : ParcelLinkSour
     override fun followedHere(response: PublicParcelResponse) = container.parcels.followedHere(response)
 
     override fun followedHere(linkId: String) = container.parcels.followedHere(linkId)
+
+    override fun readNotifiedLink(linkId: String) {
+        container.scope.launch { container.parcels.readNotifiedLink(linkId, opened = true) }
+    }
 
     override fun showDeviceParcels() = container.parcels.showDeviceParcels()
 

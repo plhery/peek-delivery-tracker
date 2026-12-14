@@ -323,8 +323,9 @@ internal fun PeekRoot(
 /**
  * RootView's `openLinkNotification()` (A-L10): the notification of a parcel followed through its link
  * ([DeliveriesInbox.notifiedLink]), taken once the session is read. Nobody signed in and the parcel followed on this
- * phone, it opens among this phone's parcels (`showDeviceParcels()`, `openParcel`); otherwise the link's sheet opens.
- * The tap was counted where it arrived ([DeliveriesInbox]).
+ * phone, it opens among this phone's parcels (`showDeviceParcels()`, `openParcel`) and is read at once
+ * ([ParcelLinkSource.readNotifiedLink]); otherwise the link's sheet opens. The tap was counted where it arrived
+ * ([DeliveriesInbox]).
  */
 @Composable
 internal fun NotificationLinkEffects(links: ParcelLinkSource?, inbox: DeliveriesInbox?) {
@@ -337,6 +338,7 @@ internal fun NotificationLinkEffects(links: ParcelLinkSource?, inbox: Deliveries
             if (parcelId != null) {
                 links.showDeviceParcels()
                 inbox.open(parcelId)
+                links.readNotifiedLink(link)
             } else {
                 links.links.open(ParcelLinkRoute(link))
             }

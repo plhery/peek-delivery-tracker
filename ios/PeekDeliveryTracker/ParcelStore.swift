@@ -218,6 +218,9 @@ final class ParcelStore: ObservableObject {
     private var identityObservation: AnyCancellable?
     private var timeZoneObservation: AnyCancellable?
     private var deviceTokenFailureObservation: AnyCancellable?
+    private var linkNotificationObservation: AnyCancellable?
+    /// When a notification last had each link's parcel read (`readNotifiedLink`).
+    private var notifiedReads: [String: Date] = [:]
     private var cacheOwnerID: UUID?
     private var mutationRevision = 0
     private var loadSequence = 0
@@ -298,6 +301,15 @@ final class ParcelStore: ObservableObject {
         deviceTokenFailureObservation = NotificationCenter.default.publisher(for: .didFailToReceiveAPNSToken)
             .receive(on: DispatchQueue.main)
             .sink { [weak self] _ in MainActor.assumeIsolated { self?.nativePushRegistrationFailed = true } }
+        linkNotificationObservation = NotificationCenter.default.publisher(for: .didReceiveLinkNotification)
+            .compactMap { $0.object as? String }
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] linkID in
+                MainActor.assumeIsolated {
+                    guard let self else { return }
+                    Task { await self.readNotifiedLink(linkID) }
+                }
+            }
         unitsObservation = localizer.$use24HourTime.map { _ in () }.merge(with: localizer.$distanceUnit.map { _ in () })
             .dropFirst(2)
             .receive(on: DispatchQueue.main)
@@ -342,6 +354,7 @@ final class ParcelStore: ObservableObject {
         checkTickTask?.cancel()
         checkTickTask = nil
         followedChecks.removeAll()
+        notifiedReads.removeAll()
         checks.forget()
         parcelChecks = [:]
         noteUp()
@@ -769,6 +782,22 @@ final class ParcelStore: ObservableObject {
         // The links forgotten on this iPhone before the service could be told reach it as a guest's refresh sends them,
         // rather than wait for a sign-out with their parcels and pushes.
         if session.isAuthenticated && !isDemo { await device.tellForgotten() }
+    }
+
+    /// Two notifications about one link this close together have its parcel read once: one shown over the app, then
+    /// tapped, say, or one a Mac hears both as it comes and as it shows.
+    static let notifiedReadGap: TimeInterval = 10
+
+    /// A notification about a parcel this device follows through its link reached the running app, or was tapped
+    /// (`opened`): that parcel is read at once, however fresh its last answer, so the list, its page and the widget say
+    /// what the notification said rather than what was read up to 5 minutes before it. A plain read, as the list's own:
+    /// no check is asked for, and it counts as a look only with the app in front or the notification opened.
+    func readNotifiedLink(_ linkID: String, opened: Bool = false) async {
+        guard isGuest, !retired, let id = device.parcelID(linkID: linkID) else { return }
+        let now = Date()
+        if let last = notifiedReads[linkID], now >= last, now.timeIntervalSince(last) < Self.notifiedReadGap { return }
+        notifiedReads[linkID] = now
+        await loadDeviceParcels(hidden: !opened && !isActive, only: id)
     }
 
     /// Reads the account's waits for shops to ship; a failed read keeps those shown. One gone without the reader
@@ -3073,11 +3102,12 @@ final class ParcelStore: ObservableObject {
 
     /// Brings the device's own parcels up to date, quietly: trouble leaves the list as it is. A round of notification
     /// requests cut short is tried again once its time comes.
-    private func loadDeviceParcels(hidden: Bool = false) async {
+    /// `only`: that parcel alone, read whatever the age of its answer.
+    private func loadDeviceParcels(hidden: Bool = false, only id: UUID? = nil) async {
         let generation = session.generation
         var trouble: Error?
         var contacted = false
-        do { contacted = try await device.refresh(all: serverDown != nil, read: hidden ? .hidden : .shown) } catch { trouble = error }
+        do { contacted = try await device.refresh(all: serverDown != nil, only: id, read: hidden ? .hidden : .shown) } catch { trouble = error }
         guard generation == session.generation, isGuest else { return }
         // A round the service answered nothing says nothing of it; one that failed for it says it is down.
         if let down = trouble as? ServerDown { noteDown(down) } else if trouble == nil, contacted { noteUp() }

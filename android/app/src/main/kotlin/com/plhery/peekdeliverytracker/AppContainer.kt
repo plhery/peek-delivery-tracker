@@ -732,6 +732,14 @@ class AppContainer(
         scope.launch { friendsActivity.refresh() }
     }
 
+    /**
+     * `.didReceiveLinkNotification`: news of the parcel behind link `linkId` came in, so a guest's copy is read at once
+     * rather than when it is next due ([ParcelStore.readNotifiedLink]). On the main thread.
+     */
+    fun linkNotified(linkId: String) {
+        scope.launch { parcels.readNotifiedLink(linkId) }
+    }
+
     /** `notification-open`: a notification was opened, with what it was about ([PeekApplication.notificationOpened]). */
     fun notificationOpened(kind: PushKind) = analytics.action("notification-open", spot = kind.rawValue)
 

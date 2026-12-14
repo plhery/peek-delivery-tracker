@@ -989,6 +989,44 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(store.nextDeliveries.map(\.id), [liveID])
     }
 
+    /// A link's notification that reaches the running app, or is tapped, has its parcel read at once, though its answer is
+    /// a minute old: the list shows the delivery the notification told of. A plain read, no check asked for; the same
+    /// notification heard again moments later reads nothing more, and one about a link not followed here reads nothing.
+    func testALinkNotificationReadsItsParcelAtOnce() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let id = UUID(), other = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key, "22222222222B": key]
+        storage.parcels = [ownLookup("22222222222A", id, label: "Trainers", checkedAt: Date().addingTimeInterval(-60)),
+                           ownLookup("22222222222B", other, number: "TESTPARCEL999", checkedAt: Date().addingTimeInterval(-60))]
+        let calls = Calls()
+        let delivered = PublicParcelResponse(link: link("22222222222A"), package: package(id, stage: .delivered))
+        let device = DeviceParcels(client: client(calls, read: { $0 == "22222222222A" ? delivered : nil }), storage: storage)
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceNotifications: quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+        session.showWelcome()
+        XCTAssertEqual(store.parcels.first { $0.id == id }?.trackingEvents.last?.stage, .inTransit)
+
+        // Shown over the app: posted as AppDelegate posts it.
+        NotificationCenter.default.post(name: .didReceiveLinkNotification, object: "22222222222A")
+        for _ in 0..<200 where !calls.all.contains("read 22222222222A k") { await Task.yield() }
+        for _ in 0..<200 where store.parcels.first(where: { $0.id == id })?.trackingEvents.last?.stage != .delivered { await Task.yield() }
+        XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k"])
+        XCTAssertEqual(store.parcels.first { $0.id == id }?.label, "Trainers")
+        XCTAssertEqual(store.parcels.first { $0.id == id }?.trackingEvents.last?.stage, .delivered)
+
+        // Then tapped: read once already.
+        await store.readNotifiedLink("22222222222A", opened: true)
+        await store.readNotifiedLink("33333333333A")
+        XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k"])
+    }
+
     func testAForgottenCopyNeedsNoKeyOnFileAndOneBesideItOpensNothing() throws {
         var copy = DeviceParcel(linkID: "22222222222A", label: "", archivedAt: nil, parcel: Parcel(shared: package(UUID())), checkedAt: Date())
         copy.frozen = "2026-11-20T08:00:00Z"

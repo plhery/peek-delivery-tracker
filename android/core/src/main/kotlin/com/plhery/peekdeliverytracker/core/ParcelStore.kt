@@ -570,6 +570,9 @@ class ParcelStore(
 
     /** Swift's `isActive`: the app is in front. */
     private var appActive = true
+
+    /** When a notification last had each link's parcel read ([readNotifiedLink]). */
+    private val notifiedReads = mutableMapOf<String, Instant>()
     private val identityObservation: AutoCloseable
     private var cacheOwnerId: UUID? = null
     private var mutationRevision = 0
@@ -634,6 +637,7 @@ class ParcelStore(
         checkTickTask?.cancel()
         checkTickTask = null
         followedChecks.clear()
+        notifiedReads.clear()
         checks.forget()
         noteUp()
         appNotices?.heard(null)
@@ -881,6 +885,23 @@ class ParcelStore(
         // What was forgotten on this phone before signing in, while the service couldn't be told, is told now rather
         // than at the sign-out's first refresh.
         if (session.isAuthenticated && !isDemo) tryQuietly { device.tellForgotten() }
+    }
+
+    /**
+     * A notification about a parcel this phone follows through its link came in, or was `opened`: that parcel is read at
+     * once, however fresh its last answer, so the list, its page and the widget say what the notification said rather
+     * than what was read up to 5 minutes before it. A plain read, as the list's own: no check is asked for, and one that
+     * came in while the app is away reads out of sight (`hidden=true`). Two notifications about one link within
+     * [NOTIFIED_READ_GAP], one that came in and was then opened, read it once.
+     */
+    suspend fun readNotifiedLink(linkId: String, opened: Boolean = false) {
+        if (!isGuest) return
+        val id = device.parcelId(linkId) ?: return
+        val at = now()
+        val last = notifiedReads[linkId]
+        if (last != null && !at.isBefore(last) && at.isBefore(last.plusSeconds(NOTIFIED_READ_GAP))) return
+        notifiedReads[linkId] = at
+        loadDeviceParcels(only = id, hidden = !opened && !appActive)
     }
 
     /** Reads the account's list and says how the read ended, so a refresh compares parcels only with a list it read. */
@@ -2558,14 +2579,15 @@ class ParcelStore(
 
     /**
      * Brings the device's own parcels up to date, quietly: trouble leaves the list as it is. A round of notification
-     * requests cut short is tried again once its time comes.
+     * requests cut short is tried again once its time comes. `only`: that parcel alone, read whatever the age of its
+     * answer, out of sight when `hidden`.
      */
-    private suspend fun loadDeviceParcels() {
+    private suspend fun loadDeviceParcels(only: UUID? = null, hidden: Boolean = false) {
         val generation = session.generation
         var trouble: Exception? = null
         var contacted = false
         try {
-            contacted = device.refresh(all = serverDown != null)
+            contacted = device.refresh(all = serverDown != null, only = only, hidden = hidden)
         } catch (error: Exception) {
             if (error is CancellationException) currentCoroutineContext().ensureActive()
             trouble = error
@@ -2782,6 +2804,12 @@ class ParcelStore(
         private val exportEncoder = JsonEncoder(sortedKeys = true, swiftKeys = true)
 
         /** `midnights` are those the details are also worded for, as the widgets show them while the app stays closed. */
+        /**
+         * Two notifications about one link this close together, in seconds, have its parcel read once: one that came in
+         * and was then opened, say.
+         */
+        const val NOTIFIED_READ_GAP = 10L
+
         fun nextDeliveries(
             parcels: List<Parcel>,
             localizer: Localizer,

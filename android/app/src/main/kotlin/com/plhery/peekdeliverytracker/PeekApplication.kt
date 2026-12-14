@@ -101,13 +101,14 @@ open class PeekApplication : Application(), Configuration.Provider {
     /**
      * The notifications posted from a push ([AppNotifications]), on whatever thread it comes: whether the app is on
      * screen is its windows', read from the state they publish to any thread, and a friend's that comes then refreshes
-     * the stores' notices on the main thread, once there are stores.
+     * the stores' notices on the main thread, once there are stores. A link's has its parcel read then.
      */
     internal val posted by lazy {
         AppNotifications(
             this,
             onScreen = { foreground.lifecycle.currentStateFlow.value.isAtLeast(Lifecycle.State.STARTED) },
             friendActivity = { container.value?.friendActivity() },
+            linkArrived = { container.value?.linkNotified(it) },
         )
     }
 

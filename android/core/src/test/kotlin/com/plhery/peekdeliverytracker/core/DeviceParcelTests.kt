@@ -166,6 +166,7 @@ class DeviceParcelTests {
         lookup: PublicLookupResponse? = null,
         read: (String) -> PublicParcelResponse? = { null },
         check: ((String) -> PublicParcelResponse?)? = null,
+        hidden: ((String) -> PublicParcelResponse?)? = null,
         alert: (String) -> DeviceAlertAnswer = { DeviceAlertAnswer.On },
         unalert: (String) -> Unit = {},
         move: ((String, ParcelLinkCarrierRequest) -> PublicParcelResponse?)? = null,
@@ -188,6 +189,12 @@ class DeviceParcelTests {
         check = check?.let { answer ->
             { linkId, key ->
                 calls.add("check $linkId ${key.take(1)}")
+                answer(linkId)
+            }
+        },
+        hiddenRead = hidden?.let { answer ->
+            { linkId, key ->
+                calls.add("hidden read $linkId ${(key ?: "-").take(1)}")
                 answer(linkId)
             }
         },
@@ -1587,6 +1594,52 @@ class DeviceParcelTests {
 
         store.add(trackingNumber = "1234567899", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null)
         assertEquals(listOf(fresh), store.parcels.map { it.id })
+    }
+
+    /**
+     * `readNotifiedLink`: a notification about a parcel followed through its link has that parcel alone read at once,
+     * however fresh its answer: out of sight while the app is away, on screen once opened, and once for two within
+     * [ParcelStore.NOTIFIED_READ_GAP]. A link this phone doesn't follow reads nothing.
+     */
+    @Test
+    fun aLinkNotificationReadsItsParcelAtOnce() = runTest {
+        val transport = RecordingTransport { jsonResponse(404) }
+        var now = Instant.parse("2026-11-20T10:00:00Z")
+        val (shoes, books) = UUID.randomUUID() to UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key, "22222222222B" to key)
+        storage.parcels = listOf(
+            parcel("22222222222A", "Trainers", shoes, date(now.minusSeconds(60))),
+            parcel("22222222222B", "Books", books, date(now.minusSeconds(60))),
+        )
+        val calls = Calls()
+        val delivered = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(shoes, stage = TrackingStage.Delivered))
+        val answer = { linkId: String -> delivered.takeIf { linkId == "22222222222A" } }
+        val device = device(client(calls, read = answer, hidden = answer), storage, backgroundScope, now = { now })
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val store = testParcelStore(
+            postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications(), now = { now },
+        )
+        store.setDeliveryLiveActivitiesEnabled(false)
+        store.load()
+        assertEquals(emptyList<String>(), calls.all)
+
+        store.setActive(false)
+        store.readNotifiedLink("22222222222A")
+        assertEquals(listOf("hidden read 22222222222A k"), calls.all)
+        assertEquals(TrackingStage.Delivered, store.parcels.single { it.id == shoes }.currentStage)
+        assertEquals("Trainers", store.parcels.single { it.id == shoes }.label)
+
+        // Opened straight after: read already.
+        store.setActive(true)
+        store.readNotifiedLink("22222222222A", opened = true)
+        assertEquals(1, calls.all.size)
+
+        now = now.plusSeconds(ParcelStore.NOTIFIED_READ_GAP)
+        store.readNotifiedLink("22222222222A", opened = true)
+        store.readNotifiedLink("33333333333A")
+        assertEquals(listOf("hidden read 22222222222A k", "read 22222222222A k"), calls.all)
     }
 
     @Test

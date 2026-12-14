@@ -60,8 +60,8 @@ private fun mutedByItsGroup(notification: Notification): Boolean =
  * the service's collapse id and thread, the mark's eyes in the accent, the window opened with the push's data through
  * an alias no other app can start, a later one for the same parcel in place of the first, one without a parcel or a
  * friend beside those before, the friends' stacked under a summary that never alerts, and a friend who accepted while
- * the app is on screen posted without a sound or a banner, the friends' notices refreshed on the main thread.
- * Synthetic ids only.
+ * the app is on screen posted without a sound or a banner, the friends' notices refreshed on the main thread, and a
+ * link's parcel read on the main thread. Synthetic ids only.
  */
 @RunWith(AndroidJUnit4::class)
 class AppNotificationsTest {
@@ -274,6 +274,22 @@ class AppNotificationsTest {
         AppNotifications(context, parcelName = { "Books" }).post(push)
         val written = AppNotifications.deviceClockBody(push)!!
         assertEquals("Books · ${written.replaceFirstChar { it.lowercase() }}", posted("link-$link").extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+    }
+
+    /** `.didReceiveLinkNotification`: a link's has its parcel read on the main thread, even where none may be posted. */
+    @Test
+    fun aLinksNotificationHasItsParcelReadOnTheMainThread() {
+        val read = mutableListOf<Pair<String, Thread>>()
+        val handed = AppNotifications(context, linkArrived = { read += it to Thread.currentThread() })
+        Thread { handed.post(mapOf("title" to "Books", "body" to "Delivered", "link_id" to link)) }.apply {
+            start()
+            join()
+        }
+        shadowOf(context as Application).denyPermissions(Manifest.permission.POST_NOTIFICATIONS)
+        handed.post(mapOf("title" to "Books", "body" to "Out for delivery", "link_id" to link))
+        handed.post(parcelPush())
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(listOf(link to Looper.getMainLooper().thread, link to Looper.getMainLooper().thread), read)
     }
 
     @Test

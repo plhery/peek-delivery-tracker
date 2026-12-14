@@ -14,6 +14,9 @@ extension Notification.Name {
     static let didFailToReceiveAPNSToken = Notification.Name("SDTDidFailToReceiveAPNSToken")
     static let didOpenParcelNotification = Notification.Name("SDTDidOpenParcelNotification")
     static let didOpenLinkNotification = Notification.Name("SDTDidOpenLinkNotification")
+    /// A notification about a parcel followed through its link reached the running app (its link's id is the object):
+    /// shown over the app, or on a Mac, any that came in. The parcel is read at once (`ParcelStore.readNotifiedLink`).
+    static let didReceiveLinkNotification = Notification.Name("SDTDidReceiveLinkNotification")
     static let didOpenFriendNotification = Notification.Name("SDTDidOpenFriendNotification")
     static let didReceiveFriendActivity = Notification.Name("SDTDidReceiveFriendActivity")
 }
@@ -114,11 +117,13 @@ final class AppDelegate: NSObject, PlatformApplicationDelegate, UNUserNotificati
         return true
     }
 
-    /// Every notification that reaches the running app, in front or not: one about a parcel brings the menu bar's
-    /// deliveries up to date.
+    /// Every notification that reaches the running app, in front or not: one about an account's parcel brings the menu
+    /// bar's deliveries up to date, and one about a parcel followed through its link has that parcel read at once.
     func application(_ application: NSApplication, didReceiveRemoteNotification userInfo: [String: Any]) {
-        if case .parcel = NativeRoute(remoteNotification: userInfo) {
-            NotificationCenter.default.post(name: .didReceiveParcelNotification, object: nil)
+        switch NativeRoute(remoteNotification: userInfo) {
+        case .parcel: NotificationCenter.default.post(name: .didReceiveParcelNotification, object: nil)
+        case .link(let linkID): NotificationCenter.default.post(name: .didReceiveLinkNotification, object: linkID)
+        default: break
         }
     }
 
@@ -150,9 +155,16 @@ final class AppDelegate: NSObject, PlatformApplicationDelegate, UNUserNotificati
         _ center: UNUserNotificationCenter,
         willPresent notification: UNNotification
     ) async -> UNNotificationPresentationOptions {
-        if case .friend = NativeRoute(remoteNotification: notification.request.content.userInfo) {
+        switch NativeRoute(remoteNotification: notification.request.content.userInfo) {
+        case .friend:
             NotificationCenter.default.post(name: .didReceiveFriendActivity, object: nil)
             return [.list]
+        #if os(iOS)
+        // A Mac hears it as it reaches the app, in front or not (`didReceiveRemoteNotification`).
+        case .link(let linkID):
+            NotificationCenter.default.post(name: .didReceiveLinkNotification, object: linkID)
+        #endif
+        default: break
         }
         return [.banner, .list, .sound]
     }

@@ -117,7 +117,23 @@ export async function deviceAlert(linkId: string): Promise<DeviceAlert | null> {
 }
 
 function sameAlert(one: DeviceAlert | undefined, other: DeviceAlert): boolean {
-  return one?.endpoint === other.endpoint && one.preset === other.preset && one.locale === other.locale && !one.move;
+  return one?.endpoint === other.endpoint && one.preset === other.preset && one.locale === other.locale
+    && one.timezone === other.timezone && !one.move;
+}
+
+/** The browser's IANA time zone, which the server words a link's alert in, or none where the browser has no name for it. */
+export function deviceTimeZone(): string | undefined {
+  try {
+    const zone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    return typeof zone === 'string' && zone.length > 0 && zone.length <= 64 ? zone : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/** The alert as noted once the server was given its language and the browser's zone. */
+function noted(alert: Omit<DeviceAlert, 'timezone'>, timezone: string | undefined): DeviceAlert {
+  return { ...alert, ...timezone ? { timezone } : {} };
 }
 
 /**
@@ -160,14 +176,15 @@ export async function turnOnAlert({ linkId, key, alerts, preset, locale }: {
     address = { endpoint: noted?.startsWith(LOCAL_ENDPOINT) ? noted : `${LOCAL_ENDPOINT}${uid()}`, keys: { p256dh: 'demo', auth: 'demo' } };
   }
 
+  const timezone = deviceTimeZone();
   try {
-    await setParcelAlert(linkId, { subscription: address, preset, locale }, key);
+    await setParcelAlert(linkId, { subscription: address, preset, locale, timezone }, key);
   } catch (error) {
     // A subscription made for this alert alone does not outlive its refusal.
     if (created) await subscription?.unsubscribe().catch(() => false);
     throw error;
   }
-  const alert = { preset, endpoint: address.endpoint, locale };
+  const alert = noted({ preset, endpoint: address.endpoint, locale }, timezone);
   noteLink(linkId, { alert });
   return alert;
 }
@@ -177,14 +194,17 @@ const SETTLED: readonly string[] = ['unavailable', 'stopped', 'full', 'validatio
 
 /**
  * Gives this browser's alerts on parcel links the app's language, which the
- * server writes them in, as when the reader turned them on. It asks the
- * browser for nothing, and the server only about an alert last given another
- * language that this browser still receives. One link at a time; a failure
- * leaves the rest for the next start or change of language.
+ * server writes them in, as when the reader turned them on, and the browser's
+ * time zone, which it words their times in. It asks the browser for nothing,
+ * and the server only about an alert last given another language or zone that
+ * this browser still receives. One link at a time; a failure leaves the rest
+ * for the next start or change of language.
  */
 export async function followAlertLanguage(locale: Locale): Promise<void> {
   if (pendingMoves().length) await retryMoves();
-  const stale = () => notedAlerts().filter(([, alert]) => !alert.move && alert.locale !== locale && !alert.endpoint.startsWith(LOCAL_ENDPOINT));
+  const timezone = deviceTimeZone();
+  const behind = (alert: DeviceAlert) => alert.locale !== locale || (timezone !== undefined && alert.timezone !== timezone);
+  const stale = () => notedAlerts().filter(([, alert]) => !alert.move && behind(alert) && !alert.endpoint.startsWith(LOCAL_ENDPOINT));
   if (stale().length === 0 || !hasNotifications() || Notification.permission !== 'granted' || !hasPush()) return;
   const subscription = await (await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription();
   if (!subscription) return;
@@ -193,14 +213,14 @@ export async function followAlertLanguage(locale: Locale): Promise<void> {
     // Read as it is now: the reader may have changed or turned off the alert while an earlier link was asked.
     const alert = linkNote(linkId).alert;
     // An alert on another subscription no longer reaches this browser: the parcel page forgets it.
-    if (!alert || alert.locale === locale || alert.endpoint !== address.endpoint) continue;
+    if (!alert || !behind(alert) || alert.endpoint !== address.endpoint) continue;
     try {
-      await setParcelAlert(linkId, { subscription: address, preset: alert.preset, locale }, recentFor(linkId)?.key);
+      await setParcelAlert(linkId, { subscription: address, preset: alert.preset, locale, timezone }, recentFor(linkId)?.key);
     } catch (error) {
       if (!(error instanceof ParcelLinkError) || !SETTLED.includes(error.kind)) throw error;
     }
     const current = linkNote(linkId).alert;
-    if (current?.endpoint === alert.endpoint) noteLink(linkId, { alert: { ...current, locale } });
+    if (current?.endpoint === alert.endpoint) noteLink(linkId, { alert: noted({ ...current, locale }, timezone) });
   }
 }
 
@@ -268,13 +288,14 @@ async function deliverMoves(subscription?: PushSubscription) {
     });
   }
   const address = pushKeys(subscription);
+  const timezone = deviceTimeZone();
   for (const [id] of due) {
     const alert = linkNote(id).alert;
     if (!alert?.move) continue;
     const locale = alert.locale ?? pageLocale() ?? 'en';
     noteLink(id, { alert: { ...alert, endpoint: address.endpoint } });
     try {
-      await setParcelAlert(id, { subscription: address, preset: alert.preset, locale }, ownerKeyFor(id));
+      await setParcelAlert(id, { subscription: address, preset: alert.preset, locale, timezone }, ownerKeyFor(id));
     } catch (error) {
       // A shared throttle pauses the batch. A refusal for this link leaves the other links free to move: one that
       // holds for as long as the link does ends its alert, which the old subscription no longer receives either.
@@ -288,7 +309,7 @@ async function deliverMoves(subscription?: PushSubscription) {
     }
     const current = linkNote(id).alert;
     if (current?.move && current.endpoint === address.endpoint) {
-      noteLink(id, { alert: { endpoint: address.endpoint, preset: alert.preset, locale } });
+      noteLink(id, { alert: noted({ endpoint: address.endpoint, preset: alert.preset, locale }, timezone) });
     }
   }
 }

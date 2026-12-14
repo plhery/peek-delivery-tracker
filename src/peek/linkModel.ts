@@ -39,11 +39,13 @@ export interface ParcelLinkChanges {
   giftWords?: ApiGiftWords;
 }
 
-/** A browser's push subscription with what it wants to hear about, and in which language. */
+/** A browser's push subscription with what it wants to hear about, in which language and on which clock. */
 export interface ParcelAlertInput {
   subscription: { endpoint: string; keys: { p256dh: string; auth: string } };
   preset: ParcelAlertPreset;
   locale: Locale;
+  /** The browser's IANA time zone, which the server words the alert's times in. */
+  timezone?: string;
 }
 
 /** Sharing one of an account's parcels. The demo keeps its links in this browser. */

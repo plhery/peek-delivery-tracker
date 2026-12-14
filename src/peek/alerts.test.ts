@@ -75,9 +75,10 @@ describe('turning alerts on', () => {
     expect(requestPermission).toHaveBeenCalledTimes(1);
     expect(pushManager.subscribe).toHaveBeenCalledExactlyOnceWith({ userVisibleOnly: true, applicationServerKey: expect.any(ArrayBuffer) });
     expect(mocks.set).toHaveBeenCalledExactlyOnceWith(LINK_ID, {
-      subscription: { endpoint: ENDPOINT, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } }, preset: 'important', locale: 'de',
+      subscription: { endpoint: ENDPOINT, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } }, preset: 'important', locale: 'de', timezone: 'UTC',
     }, OWNER_KEY);
-    expect(alert).toEqual({ preset: 'important', endpoint: ENDPOINT, locale: 'de' });
+    // The server words the alert's times on the browser's clock, here the tests' UTC.
+    expect(alert).toEqual({ preset: 'important', endpoint: ENDPOINT, locale: 'de', timezone: 'UTC' });
     expect(linkNote(LINK_ID).alert).toEqual(alert);
   });
 
@@ -88,7 +89,7 @@ describe('turning alerts on', () => {
     expect(requestPermission).not.toHaveBeenCalled();
     expect(pushManager.subscribe).not.toHaveBeenCalled();
     expect(mocks.set).toHaveBeenLastCalledWith(LINK_ID, expect.objectContaining({ preset: 'delivery' }), null);
-    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: ENDPOINT, locale: 'de' });
+    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: ENDPOINT, locale: 'de', timezone: 'UTC' });
   });
 
   it('stops at a refusal or a closed prompt, before any subscription', async () => {
@@ -165,7 +166,7 @@ describe('turning alerts on', () => {
     expect(requestPermission).toHaveBeenCalledTimes(1);
     expect(pushManager.subscribe).not.toHaveBeenCalled();
     expect(alert.endpoint).toMatch(/^demo:/);
-    expect(mocks.set).toHaveBeenCalledWith(LINK_ID, { subscription: { endpoint: alert.endpoint, keys: { p256dh: 'demo', auth: 'demo' } }, preset: 'all', locale: 'en' }, null);
+    expect(mocks.set).toHaveBeenCalledWith(LINK_ID, { subscription: { endpoint: alert.endpoint, keys: { p256dh: 'demo', auth: 'demo' } }, preset: 'all', locale: 'en', timezone: 'UTC' }, null);
     // Changing the preset keeps the same stand-in address.
     expect((await turnOn({ alerts: DEMO, preset: 'delivery' })).endpoint).toBe(alert.endpoint);
   });
@@ -239,7 +240,7 @@ describe('the alert a browser has', () => {
   });
 });
 
-describe('the language of a browser’s alerts', () => {
+describe('the language and time zone of a browser’s alerts', () => {
   const KEYS = { endpoint: ENDPOINT, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } };
 
   it('gives an alert in another language the app’s, with what it announces, and asks nothing once it has it', async () => {
@@ -250,11 +251,11 @@ describe('the language of a browser’s alerts', () => {
     noteLink(OTHER_LINK_ID, { alert: { preset: 'all', endpoint: ENDPOINT } });
     await followAlertLanguage('fr');
     expect(mocks.set.mock.calls).toEqual([
-      [LINK_ID, { subscription: KEYS, preset: 'delivery', locale: 'fr' }, OWNER_KEY],
-      [OTHER_LINK_ID, { subscription: KEYS, preset: 'all', locale: 'fr' }, undefined],
+      [LINK_ID, { subscription: KEYS, preset: 'delivery', locale: 'fr', timezone: 'UTC' }, OWNER_KEY],
+      [OTHER_LINK_ID, { subscription: KEYS, preset: 'all', locale: 'fr', timezone: 'UTC' }, undefined],
     ]);
-    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: ENDPOINT, locale: 'fr' });
-    expect(linkNote(OTHER_LINK_ID).alert).toEqual({ preset: 'all', endpoint: ENDPOINT, locale: 'fr' });
+    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: ENDPOINT, locale: 'fr', timezone: 'UTC' });
+    expect(linkNote(OTHER_LINK_ID).alert).toEqual({ preset: 'all', endpoint: ENDPOINT, locale: 'fr', timezone: 'UTC' });
 
     mocks.set.mockClear();
     pushManager.getSubscription.mockClear();
@@ -294,9 +295,9 @@ describe('the language of a browser’s alerts', () => {
     expect(linkNote(OTHER_LINK_ID).alert?.locale).toBe('de');
 
     await followAlertLanguage('pl');
-    expect(mocks.set).toHaveBeenLastCalledWith(OTHER_LINK_ID, { subscription: KEYS, preset: 'important', locale: 'pl' }, undefined);
+    expect(mocks.set).toHaveBeenLastCalledWith(OTHER_LINK_ID, { subscription: KEYS, preset: 'important', locale: 'pl', timezone: 'UTC' }, undefined);
     expect(mocks.set).toHaveBeenCalledTimes(3);
-    expect(linkNote(OTHER_LINK_ID).alert).toEqual({ preset: 'important', endpoint: ENDPOINT, locale: 'pl' });
+    expect(linkNote(OTHER_LINK_ID).alert).toEqual({ preset: 'important', endpoint: ENDPOINT, locale: 'pl', timezone: 'UTC' });
   });
 
   it('keeps a preset chosen while it asked, and leaves an alert turned off meanwhile off', async () => {
@@ -309,7 +310,34 @@ describe('the language of a browser’s alerts', () => {
     });
     await followAlertLanguage('es');
     expect(mocks.set).toHaveBeenCalledTimes(1);
-    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: ENDPOINT, locale: 'es' });
+    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: ENDPOINT, locale: 'es', timezone: 'UTC' });
     expect(linkNote(OTHER_LINK_ID).alert).toBeUndefined();
+  });
+
+  it('gives an alert the browser’s time zone once it is somewhere else, and none where the browser names no zone', async () => {
+    browser({ permission: 'granted', existing: true });
+    noteLink(LINK_ID, { alert: { preset: 'all', endpoint: ENDPOINT, locale: 'de', timezone: 'UTC' } });
+    noteLink(OTHER_LINK_ID, { alert: { preset: 'important', endpoint: ENDPOINT, locale: 'de', timezone: 'UTC' } });
+    await followAlertLanguage('de');
+    expect(mocks.set).not.toHaveBeenCalled();
+
+    const zone = vi.spyOn(Intl.DateTimeFormat.prototype, 'resolvedOptions');
+    zone.mockReturnValue({ ...new Intl.DateTimeFormat().resolvedOptions(), timeZone: 'America/Bogota' });
+    noteLink(OTHER_LINK_ID, { alert: { preset: 'important', endpoint: ENDPOINT, locale: 'de', timezone: 'America/Bogota' } });
+    await followAlertLanguage('de');
+    expect(mocks.set.mock.calls).toEqual([[LINK_ID, { subscription: KEYS, preset: 'all', locale: 'de', timezone: 'America/Bogota' }, undefined]]);
+    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'all', endpoint: ENDPOINT, locale: 'de', timezone: 'America/Bogota' });
+
+    // A browser without a zone's name keeps what the server was last given.
+    zone.mockReturnValue({ ...new Intl.DateTimeFormat().resolvedOptions(), timeZone: undefined as unknown as string });
+    mocks.set.mockClear();
+    await followAlertLanguage('de');
+    await followAlertLanguage('fr');
+    expect(mocks.set.mock.calls.map(([id, input]) => [id, input]).sort()).toEqual([
+      [LINK_ID, { subscription: KEYS, preset: 'all', locale: 'fr' }],
+      [OTHER_LINK_ID, { subscription: KEYS, preset: 'important', locale: 'fr' }],
+    ].sort());
+    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'all', endpoint: ENDPOINT, locale: 'fr', timezone: 'America/Bogota' });
+    zone.mockRestore();
   });
 });

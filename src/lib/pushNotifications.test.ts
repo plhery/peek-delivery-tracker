@@ -363,10 +363,10 @@ describe('the browser subscription that parcel links’ alerts share with the ac
     expect(shared.unsubscribe).toHaveBeenCalledOnce();
     expect(subscribe).toHaveBeenCalledExactlyOnceWith({ userVisibleOnly: true, applicationServerKey: KEY });
     expect(links.setParcelAlert).toHaveBeenCalledWith(LINK_ID, {
-      subscription: { endpoint: FRESH, keys: { p256dh: `${FRESH}#p256dh`, auth: `${FRESH}#auth` } }, preset: 'important', locale: 'de',
+      subscription: { endpoint: FRESH, keys: { p256dh: `${FRESH}#p256dh`, auth: `${FRESH}#auth` } }, preset: 'important', locale: 'de', timezone: 'UTC',
     }, OWNER_KEY);
     expect(links.setParcelAlert).toHaveBeenCalledWith(OTHER_LINK_ID, expect.anything(), null);
-    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'important', endpoint: FRESH, locale: 'de' });
+    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'important', endpoint: FRESH, locale: 'de', timezone: 'UTC' });
     expect(linkNote(OTHER_LINK_ID).alert).toMatchObject({ endpoint: FRESH, move: expect.anything() });
     expect(fresh.unsubscribe).not.toHaveBeenCalled();
   });
@@ -418,7 +418,7 @@ describe('the browser subscription that parcel links’ alerts share with the ac
     clock.mockReturnValue(now + 90_000);
     await followAlertLanguage('de');
     expect(links.setParcelAlert).toHaveBeenCalledTimes(22);
-    expect(linkNote(others[19]!).alert).toEqual({ preset: 'important', endpoint: FRESH, locale: 'de' });
+    expect(linkNote(others[19]!).alert).toEqual({ preset: 'important', endpoint: FRESH, locale: 'de', timezone: 'UTC' });
     clock.mockRestore();
   });
 

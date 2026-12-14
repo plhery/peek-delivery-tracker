@@ -286,6 +286,7 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
       const { endpoint, keys } = alert.subscription;
       const body: ApiParcelAlertRequest = {
         subscription: { endpoint, keys: { p256dh: keys.p256dh, auth: keys.auth } }, preset: alert.preset, locale: alert.locale,
+        ...alert.timezone ? { timezone: alert.timezone } : {},
       };
       const response = await write('PUT', `/api/public/parcels/${id}/alerts`, body, undefined, key);
       if (!response.ok) throw await failure(response);

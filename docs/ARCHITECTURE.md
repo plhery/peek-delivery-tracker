@@ -1600,7 +1600,8 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   that code, show the server's sentence, in the timezone the account saved with its
   notification settings, or else on the scan's own clock when the carrier gave its UTC
   offset, or else in Zurich's. A link's alert is worded in the time zone its browser or phone sent when it was turned
-  on or asked for again, which each request replaces; one without, or with a zone the server does not know, is worded
+  on or asked for again, which each request replaces (the web sends its zone again at each start once it differs
+  from the one it noted, as it does the language); one without, or with a zone the server does not know, is worded
   as for an account without one. A save that sends no timezone, as the apps'
   clock and units do, saves none (`timezone_chosen`): the row's Zurich is only the column's default.
 - A link's alert never carries the parcel's name: a name given without an account stays on its

@@ -381,19 +381,21 @@ describe('the API backend', () => {
       new Response(null, { status: 204 }),
       json({ error: 'Invalid endpoint' }, 400),
     );
-    await expect(links.setParcelAlert(ID, { subscription: { ...subscription, expirationTime: null } as never, preset: 'important', locale: 'de' }, KEY)).resolves.toBeUndefined();
+    await expect(links.setParcelAlert(ID, { subscription: { ...subscription, expirationTime: null } as never, preset: 'important', locale: 'de', timezone: 'Europe/Lisbon' }, KEY)).resolves.toBeUndefined();
     const [path, init] = request.mock.calls[0];
     expect(path).toBe(`/api/public/parcels/${ID}/alerts`);
     expect(init).toMatchObject({ method: 'PUT', credentials: 'omit', referrerPolicy: 'no-referrer' });
     expect(new Headers(init!.headers).get('X-Parcel-Key')).toBe(KEY);
-    expect(JSON.parse(String(init!.body))).toEqual({ subscription, preset: 'important', locale: 'de' });
+    expect(JSON.parse(String(init!.body))).toEqual({ subscription, preset: 'important', locale: 'de', timezone: 'Europe/Lisbon' });
 
+    // Without a zone, none is sent: the server words the alert as before.
     const alert = { subscription, preset: 'all' as const, locale: 'en' as const };
     const full = await failure(links.setParcelAlert(ID, alert));
     expect(full.kind).toBe('full');
     expect(parcelLinkErrorKey(full)).toBe('alerts.error.full');
     // A viewer sends no key.
     expect(new Headers(request.mock.calls[1][1]!.headers).has('X-Parcel-Key')).toBe(false);
+    expect(JSON.parse(String(request.mock.calls[1][1]!.body))).not.toHaveProperty('timezone');
     expect((await failure(links.setParcelAlert(ID, alert))).kind).toBe('unconfigured');
     expect((await failure(links.setParcelAlert(ID, alert))).kind).toBe('stopped');
     expect((await failure(links.setParcelAlert(ID, alert))).kind).toBe('unavailable');

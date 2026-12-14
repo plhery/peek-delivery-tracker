@@ -61,11 +61,11 @@ describe('the Notify me sheet', () => {
     await user.click(screen.getByRole('button', { name: 'Turn on' }));
     expect(requestPermission).toHaveBeenCalledTimes(1);
     expect(mocks.set).toHaveBeenCalledExactlyOnceWith(LINK_ID, {
-      subscription: { endpoint: TEST_PUSH_ENDPOINT, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } }, preset: 'delivery', locale: 'en',
+      subscription: { endpoint: TEST_PUSH_ENDPOINT, keys: { p256dh: 'p256dh-key', auth: 'auth-secret' } }, preset: 'delivery', locale: 'en', timezone: 'UTC',
     }, OWNER_KEY);
     expect(await screen.findByText('Notifications are on in this browser')).toBeVisible();
     expect(screen.getByText('Peek notifies this browser until the parcel is delivered.')).toBeVisible();
-    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: TEST_PUSH_ENDPOINT, locale: 'en' });
+    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: TEST_PUSH_ENDPOINT, locale: 'en', timezone: 'UTC' });
     expect(mocks.track).toHaveBeenCalledWith('parcel-link-alerts', 'success');
     expect(screen.queryByRole('button', { name: 'Turn on' })).toBeNull();
   });

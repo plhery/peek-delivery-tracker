@@ -280,10 +280,27 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-device__cancel { background: transparent; color: var(--ink-soft); }
 .door-device__confirm { background: var(--control); font-weight: 600; }
 /* A parcel that has just arrived says so on its card; when the list is then led by another, each card travels to its new place. */
-.door-device__list { position: relative; }
-.door-device__list .delivered-moves { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.door-device__list .delivered-move { position: absolute; --delivered-shadow: drop-shadow(0 16px 22px light-dark(rgb(18 20 14 / 20%), rgb(0 0 0 / 55%))); }
-.door-device__list :is(.delivered-move__clip, .delivered-move__next, .delivered-move__ground) { position: absolute; inset: 0; }
+.door-device__cards { position: relative; display: grid; gap: 8px; }
+.door-device__cards .delivered-moves { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.door-device__cards .delivered-move { position: absolute; --delivered-shadow: drop-shadow(0 16px 22px light-dark(rgb(18 20 14 / 20%), rgb(0 0 0 / 55%))); }
+.door-device__cards :is(.delivered-move__clip, .delivered-move__next, .delivered-move__ground) { position: absolute; inset: 0; }
+/* The sections the deliveries have, under their headings and counts; the past ones on paler cards. */
+.door-device__cards > .parcel-section__heading, .door-section .parcel-section__heading { margin: 0 2px; }
+.door-device__cards .parcel-section__heading h3 { margin: 0; font-size: 14px; font-weight: 600; letter-spacing: 0; }
+.door-device__cards .parcel-section__heading > span { min-width: 20px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 400; }
+.door-section { display: grid; gap: 8px; }
+.door-device__cards > .door-section--past { margin-top: 10px; }
+.door-device__cards > .door-orders { margin-top: 0; }
+.door-section--past .door-parcel { background: color-mix(in srgb, var(--tone-surface) 35%, var(--paper)); }
+.door-section--past .card-route { --tone-surface: color-mix(in srgb, light-dark(var(--carrier-surface-light), var(--carrier-surface-dark)) 35%, var(--paper)); }
+/* A card swipes away to archive, as on the deliveries: it fills its row, and lets go of its press as a swipe starts. */
+.door-device__list > li { display: grid; }
+.door-swipe--lead .parcel-card-swipe__clip { border-radius: 24px; }
+.door-swipe :is(.door-parcel, .door-nextup) { z-index: 1; touch-action: pan-y pinch-zoom; }
+.door-swipe[data-swipe] :is(.door-parcel, .door-nextup) { scale: none; transition: none; }
+.door-swipe[data-swipe="dragging"] :is(.door-parcel, .door-nextup) { cursor: grabbing; -webkit-user-select: none; user-select: none; }
+/* What a parcel needs, or why no update comes, under its status. */
+.door-parcel .parcel-card__notice, .door-nextup .parcel-card__notice { justify-self: start; margin-top: 2px; }
 @media (prefers-reduced-motion: no-preference) {
   [data-arrived]:is(.door-nextup, .door-parcel) :is(.door-nextup__text strong, .door-parcel__state) { animation: door-arrived .3s ease-out both; }
   [data-arrived]:is(.door-nextup, .door-parcel) { animation: door-arrived-press .5s ease-out .3s; }
@@ -301,7 +318,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-parcel__state { font-size: 12px; }
 /* The words keep clear of the route; the date above it stands on the land only. */
 .door-parcel--route > :not(.card-route) { position: relative; }
-.door-parcel--route > :is(strong, .parcel-card__sender, .door-parcel__state) { max-width: calc(100% - 116px); }
+.door-parcel--route > :is(strong, .parcel-card__sender, .door-parcel__state, .parcel-card__notice) { max-width: calc(100% - 116px); }
 /* The parcel that matters now leads the list on the card its own page gives it: the words beside its route. */
 .door-device__lead { grid-column: 1 / -1; }
 .door-nextup { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; min-height: 236px; padding: 18px 20px 20px; border-radius: 24px; background: var(--tone-surface); color: var(--ink); text-decoration: none; transition: scale .2s var(--spring); }

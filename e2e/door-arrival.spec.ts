@@ -36,9 +36,9 @@ async function door(page: Page) {
   await track(page, 'DEMOCHOC20260001');
   await expect(page.getByRole('heading', { level: 1, name: 'Out for delivery' })).toBeVisible();
   await page.goto('/');
-  await expect(page.locator('li > .door-nextup')).toContainText('Out for delivery');
-  await expect(page.locator('li > .door-nextup [data-pip]')).toHaveAttribute('data-pip', 'eager');
-  await expect(page.locator('li > .door-parcel')).toContainText('In transit');
+  await expect(page.locator('li .door-nextup')).toContainText('Out for delivery');
+  await expect(page.locator('li .door-nextup [data-pip]')).toHaveAttribute('data-pip', 'eager');
+  await expect(page.locator('li .door-parcel')).toContainText('In transit');
 }
 
 /** The device learns that the parcel leading its list was delivered, as it does when it asks again. */
@@ -62,11 +62,11 @@ test('a parcel of this device that has arrived says so on the card that leads th
   await deliver(page);
 
   // The news, in place: the same card leads, Pip's box opens on its map and paper comes out of it.
-  const lead = page.locator('li > .door-nextup');
+  const lead = page.locator('li .door-nextup');
   await expect(lead).toHaveAttribute('data-arrived', '');
   await expect(lead.locator('strong')).toHaveText('Delivered');
   await expect(lead.locator('[data-pip]')).toHaveAttribute('data-pip', 'joy');
-  await expect(page.locator('li > .door-parcel')).toContainText('In transit');
+  await expect(page.locator('li .door-parcel')).toContainText('In transit');
   await expect(page.locator('body')).toHaveAttribute('data-paper', '58 6 none');
 
   // The cards in the list itself are told from the pictures of them that fly over it.
@@ -75,7 +75,7 @@ test('a parcel of this device that has arrived says so on the card that leads th
   await expect(page.locator('body')).toHaveAttribute('data-flown', '');
   await expect(lead).toContainText('In transit');
   await expect(lead).not.toHaveAttribute('data-arrived');
-  await expect(page.locator('li > .door-parcel')).toContainText('Delivered');
+  await expect(page.locator('li .door-parcel')).toContainText('Delivered');
   await expect(page.locator('.door-device [data-parcel-link]')).toHaveCount(2);
   await expect(page.locator('.delivered-moves, .delivered-confetti')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
@@ -85,8 +85,8 @@ test('the door’s list changes at once for someone who asked for less motion', 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await door(page);
   await deliver(page);
-  await expect(page.locator('li > .door-nextup')).toContainText('In transit');
-  await expect(page.locator('li > .door-parcel')).toContainText('Delivered');
+  await expect(page.locator('li .door-nextup')).toContainText('In transit');
+  await expect(page.locator('li .door-parcel')).toContainText('Delivered');
   await expect(page.locator('body')).not.toHaveAttribute('data-news');
   await expect(page.locator('body')).not.toHaveAttribute('data-paper');
 });

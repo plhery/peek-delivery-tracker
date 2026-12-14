@@ -269,7 +269,8 @@ Key server modules:
     The Android app's list without an account asks for it from a parcel's page, and reads a
     parcel whose check is on its way again soon, until the check lands or a minute has passed.
     The iPhone app's does the same from a parcel's page and from the list's refresh, which waits
-    for the checks as an account's refresh does.
+    for the checks as an account's refresh does, and so does the web's list of the device's parcels
+    from its refresh button and a pull (`refreshDeviceParcelsNow`); a link someone shared is read as it stands.
   - `parcel_links` and the lookup counters are service-role only. An unknown, forgotten,
     expired or malformed link and a wrong key all get the same answer: a 404 with the
     service's JSON error. The web app and the iPhone and Android apps forget a parcel, or
@@ -331,8 +332,12 @@ Key server modules:
     after the first check and the account's other devices at their next read, and drop it
     there, with its widget rows; a parcel with no scan has no Live Activity or alert. A token
     without a session and parcels added another way replace nothing.
+  - The web's list of the device's parcels has the deliveries' sections: the parcel the deliveries would call Next
+    up leads on a card of its own (else one delivered within the day), then those that need attention, each card
+    flagged with what it needs as an account's is, the rest on their way, the orders, Past deliveries and Returned.
   - Archiving a parcel is the browser's alone, as in the apps: its page offers Archive among
-    its actions once the journey is over, and at its foot before then. The list folds the
+    its actions once the journey is over, and at its foot before then, and its card swipes away
+    on the list, with a few seconds to undo it, as an account's does. The list folds the
     archived parcels at its end, never leads with one and doesn't read them in the
     background; their alerts stay as they were, but turning alerts on for every parcel
     passes them over. Kept in an account, a parcel archived here is archived there too, and

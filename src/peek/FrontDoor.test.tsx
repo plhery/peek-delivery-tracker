@@ -1120,9 +1120,84 @@ describe('FrontDoor: on this device', () => {
     // With every parcel archived, the list is the fold, and Forget all still counts them all.
     archiveRecent(LINK_ID, true);
     await waitFor(() => expect(within(archived).getByText('2')).toBeVisible());
-    expect(list.querySelector('.door-device__list')).not.toBeVisible();
+    expect(list.querySelector('.door-device__cards')).not.toBeVisible();
     await user.click(within(list).getByRole('button', { name: 'Forget all' }));
     expect(within(list).getByText(/2 parcels/)).toBeVisible();
+  });
+
+  it('lays the list out in the deliveries’ sections, each parcel that needs attention flagged with what it needs, and none leading', async () => {
+    const [missed, arrived, returned] = ['s3Qm2xHd9RtA', 's3Qm2xHd9RtB', 's3Qm2xHd9RtC'];
+    // Its last scan is weeks old: the carrier hasn't moved it since.
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: placedView(LINK_ID, ['accepted', 'in_transit']), now: Date.now() });
+    rememberParcel({ id: OTHER_LINK_ID, view: placedView(OTHER_LINK_ID, ['accepted', 'out_for_delivery'], false), now: Date.now() - 60_000 });
+    rememberParcel({ id: missed, view: placedView(missed, ['accepted', 'failed_attempt'], false), now: Date.now() - 2 * 60_000 });
+    rememberParcel({ id: arrived, view: testView({ id: arrived, owner: false, stages: ['accepted', 'delivered'] }), now: Date.now() - 3 * 60_000 });
+    rememberParcel({ id: returned, view: testView({ id: returned, owner: false, stages: ['accepted', 'returned'] }), now: Date.now() - 4 * 60_000 });
+    door();
+    const list = screen.getByRole('region', { name: 'On this device' });
+    const onTheWay = within(list).getByRole('heading', { name: 'On the way' });
+    expect(onTheWay.nextElementSibling).toHaveTextContent('3');
+    // Out for delivery, it leads; those needing attention follow under a heading for screen readers.
+    expect(deviceLinks()[0]).toHaveAttribute('href', `/p/${OTHER_LINK_ID}`);
+    expect(deviceLinks()[0]).toHaveClass('door-nextup');
+    const attention = within(list).getByRole('region', { name: 'Needs attention' });
+    expect(within(attention).getByRole('heading', { name: 'Needs attention' })).toHaveClass('sr-only');
+    const [first, second] = [LINK_ID, missed].map((id) => within(attention).getAllByRole('link').find((link) => link.getAttribute('href') === `/p/${id}`)!);
+    expect(first).toHaveTextContent(/No tracking update/);
+    expect(second).toHaveTextContent('Check the carrier’s next steps');
+    expect(second.querySelector('.parcel-card__notice svg')).not.toBeNull();
+    const past = within(list).getByRole('region', { name: 'Past deliveries' });
+    expect(within(past).getByRole('link')).toHaveAttribute('href', `/p/${arrived}`);
+    expect(within(past).getByRole('heading', { name: 'Past deliveries' }).nextElementSibling).toHaveTextContent('1');
+    expect(within(within(list).getByRole('region', { name: 'Returned' })).getByRole('link')).toHaveAttribute('href', `/p/${returned}`);
+  });
+
+  it('archives a parcel its card is swiped away from, with a moment to undo it, each counted', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    renameParcel(LINK_ID, 'New sneakers');
+    rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID, owner: false }), now: Date.now() - 60_000 });
+    const { user } = door();
+    const card = deviceLinks()[0];
+    expect(card).toHaveAttribute('href', `/p/${LINK_ID}`);
+    // The action waits beside the card, out of reach until a swipe shows it.
+    const action = card.closest('.parcel-card-swipe')!.querySelector('.parcel-card-swipe__archive');
+    expect(action).toHaveAttribute('aria-label', 'Archive New sneakers');
+    expect(action).toHaveAttribute('aria-hidden', 'true');
+    expect(action).toHaveAttribute('tabindex', '-1');
+    const pointer = (type: string, clientX: number) => card.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, pointerType: 'touch', clientX, clientY: 100 }));
+    act(() => { pointer('pointerdown', 300); pointer('pointermove', 20); pointer('pointerup', 20); });
+    // The click that ends the swipe opens nothing.
+    fireEvent.click(card);
+    expect(location.pathname).toBe('/');
+    await waitFor(() => expect(recentFor(LINK_ID)?.archivedAt).toBeTruthy());
+    expect(counted).toHaveBeenCalledWith('parcel-archive', 'success');
+    const toast = document.querySelector<HTMLElement>('.undo-toast')!;
+    expect(toast).toHaveAttribute('role', 'status');
+    expect(toast).toHaveTextContent('New sneakers archived');
+    // It waits in the fold at the end.
+    const listed = () => [...document.querySelectorAll('.door-device__cards [data-parcel-link]')].map((link) => link.getAttribute('href'));
+    await waitFor(() => expect(listed()).toEqual([`/p/${OTHER_LINK_ID}`]));
+    expect(document.querySelector('.door-archived [data-parcel-link]')).toHaveAttribute('href', `/p/${LINK_ID}`);
+    await user.click(within(toast).getByRole('button', { name: 'Undo' }));
+    expect(recentFor(LINK_ID)?.archivedAt).toBeUndefined();
+    expect(counted).toHaveBeenCalledWith('parcel-restore', 'success');
+    expect(document.querySelector('.undo-toast')).toBeNull();
+    await waitFor(() => expect(listed()).toEqual([`/p/${LINK_ID}`, `/p/${OTHER_LINK_ID}`]));
+  });
+
+  it('refreshes from its button: the owner asks for a check, a shared link is read as it stands, and it says how it went', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID, owner: false }), now: Date.now() - 60_000 });
+    mocks.read.mockImplementation(async (id: string) => testView({ id, owner: id === LINK_ID, stages: ['registered', 'in_transit', 'out_for_delivery'] }));
+    const { user } = door();
+    await user.click(within(screen.getByRole('region', { name: 'On this device' })).getByRole('button', { name: 'Refresh tracking' }));
+    await waitFor(() => expect(document.querySelector('.action-toast')).toHaveTextContent('Tracking updated'));
+    expect(mocks.read).toHaveBeenCalledWith(LINK_ID, { key: OWNER_KEY, signal: expect.any(AbortSignal), advance: true });
+    expect(mocks.read).toHaveBeenCalledWith(OTHER_LINK_ID, { key: null, signal: expect.any(AbortSignal), advance: true });
+    expect(counted).toHaveBeenCalledWith('parcels-refresh', 'success');
+    expect(recentFor(LINK_ID)?.stage).toBe('out_for_delivery');
   });
 
   it('lists a visitor’s parcels on the Widgets Board under the names this device gave them, each opening its link', async () => {

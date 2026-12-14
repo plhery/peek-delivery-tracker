@@ -38,8 +38,7 @@ import {
   prioritizeActiveParcels,
   type ParcelAttention,
 } from './lib/parcelPriority';
-import { numberToCheck } from './lib/messages';
-import { attentionLabel } from './lib/parcelStatus';
+import { attentionNotice } from './lib/cardFlag';
 import { useMarkNewUpdatesChoice, useSeenWhileOpen } from './lib/newUpdate';
 import { useShowPeekAiChoice } from './lib/peekAi';
 import {
@@ -558,9 +557,7 @@ export default function App({
   // A card held where it stood is flagged for what its parcel needs now, which may be nothing. One just delivered keeps
   // the flag it showed, to let it go as its card turns Delivered.
   const noticeFor = (parcel: ParcelWithEvents, reason: ParcelAttention) => {
-    const now = listed === parcels ? reason : parcelAttention(parcel, viewNow);
-    // A number to check says so in its status line: no update was missed.
-    return now && !(now === 'sync_error' && numberToCheck(parcel.syncError)) ? attentionLabel(now, parcel, t, languageTag, viewNow) : undefined;
+    return attentionNotice(parcel, listed === parcels ? reason : parcelAttention(parcel, viewNow), t, languageTag, viewNow);
   };
   const remainingDeliveries = [...prioritized.arrivingToday, ...prioritized.onTheWay];
   // A shop that hasn't shipped yet is still to come, as in the apps.

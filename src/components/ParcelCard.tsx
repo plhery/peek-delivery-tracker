@@ -2,11 +2,12 @@ import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { deliveringCarrierId, deliveryLineKey, displayedCarrierId, carrierInfo } from '../lib/carriers';
 import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n';
-import { estimateDays, localizedRelativeTime, numberToCheck } from '../lib/messages';
+import { estimateDays, localizedRelativeTime } from '../lib/messages';
+import { cardFlag } from '../lib/cardFlag';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useDateTitle } from '../lib/dateTitle';
 import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
-import { awaitedCarrier, listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
+import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { trackAction } from '../lib/analytics';
 import { shopReason, useShopLine } from '../lib/shopShown';
@@ -89,17 +90,9 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const hero = variant === 'hero';
   // Next up draws its route across the card; every other card carries it small, at its end.
   const { placed, route } = useParcelRoute(parcel, languageTag);
-  // Customs and a pickup say all they need in the status line; after a missed delivery or a problem, or while customs asks
-  // the reader for something, the carrier waits on the reader.
-  const actionNeeded = Boolean(current?.recipientAction) || ['failed_attempt', 'exception'].includes(current?.stage ?? '');
-  const carrierIssue = !actionNeeded && ['customs', 'ready_for_pickup'].includes(current?.stage ?? '');
-  // The carrier's site being down tells why no update comes, unless the carrier waits on the reader.
-  const outage = parcel.carrierOutage && !actionNeeded
-    ? t('attention.carrier_outage', { carrier: carrierInfo(parcel.carrierOutage.carrier, locale).name }) : null;
-  // A number to check, or a carrier that could not be reached yet, says so in the status line: no update was missed.
-  const flag = (notice && !carrierIssue && !outage ? notice : null) ?? outage
-    ?? (parcel.syncStatus === 'error' && !numberToCheck(parcel.syncError) && !awaitedCarrier(parcel) ? t('attention.sync_error') : null);
-  const flagIcon = notice && actionNeeded ? <Glyph name="warning" /> : <Icon name={parcel.syncStatus === 'error' || outage ? 'refresh' : 'clock'} />;
+  const flagged = cardFlag(parcel, notice, t, locale);
+  const flag = flagged?.text ?? null;
+  const flagIcon = flagged?.icon === 'warning' ? <Glyph name="warning" /> : <Icon name={flagged?.icon ?? 'clock'} />;
   // Counted when the chip says how far the carrier's pre-written route goes, or that it posts a pre-written timeline, not
   // while the carrier's site down takes its place.
   const writtenStep = writtenAheadStep(parcel);
@@ -122,7 +115,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
     ], { duration: 320, easing: 'cubic-bezier(.3, 0, .2, 1)', fill: 'forwards' });
     return () => leaving.cancel();
   }, [unflagging]);
-  const flagChip = flag && <span ref={chip} className={`parcel-card__notice${flag === outage ? ' parcel-card__notice--calm' : ''}`}
+  const flagChip = flag && <span ref={chip} className={`parcel-card__notice${flagged?.calm ? ' parcel-card__notice--calm' : ''}`}
     data-leaving={unflagging ? '' : undefined}>{flagIcon}{flag}</span>;
   const row = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);

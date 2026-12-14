@@ -1,11 +1,11 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../../test/parcelLinks';
-import type { EventPlace, ParcelWithEvents, Stage } from '../../types';
+import { RefreshTimeoutError, type EventPlace, type ParcelWithEvents, type Stage } from '../../types';
 import { linkNote, noteLink } from '../deviceNotes';
 import { ParcelLinkError } from '../links';
 import { archiveRecent, forgetAllRecents, forgetRecent, freezeRecent, MAX_RECENTS, recentFor, RECENTS_STORAGE_KEY, rememberParcel, strandedParcels, useRecents, type RecentParcel } from '../recents';
-import { deviceListDown, deviceListReadAt, forgetDeviceChecks, forgetDeviceParcels, leadParcel, onDeviceListDown, watchDeviceParcels } from './deviceList';
+import { deviceListDown, deviceListReadAt, forgetDeviceChecks, forgetDeviceParcels, leadParcel, onDeviceListDown, refreshDeviceParcelsNow, watchDeviceParcels } from './deviceList';
 
 const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), removeAlert: vi.fn() }));
 vi.mock('../links', async (original) => ({
@@ -45,10 +45,15 @@ describe('leadParcel', () => {
     expect(leadParcel([], now)).toBeNull();
   });
 
-  it('leads with a parcel that needs attention when nothing else is on its way', () => {
+  it('leaves a parcel that needs attention to its section, as the deliveries do', () => {
     const held = recent(LINK_ID, ['accepted', 'customs']);
     const arrived = recent(OTHER_LINK_ID, ['accepted', 'delivered']);
-    expect(leadParcel([arrived, held], now)).toBe(held);
+    expect(leadParcel([held, arrived], now)).toBe(arrived);
+    expect(leadParcel([held], now)).toBeNull();
+    // Nor does one the carrier hasn't moved for days.
+    const moving = recent(OTHER_LINK_ID, ['accepted', 'in_transit']);
+    expect(leadParcel([moving], now)).toBe(moving);
+    expect(leadParcel([moving], now + 5 * 24 * HOUR)).toBeNull();
   });
 
   it('leads with a parcel that just arrived, for a day', () => {
@@ -297,6 +302,68 @@ describe('watchDeviceParcels', () => {
     window.dispatchEvent(new Event('online'));
     await pass(60 * MINUTE);
     expect(mocks.read).toHaveBeenCalledOnce();
+  });
+});
+
+describe('refreshDeviceParcelsNow', () => {
+  const pass = (milliseconds: number) => vi.advanceTimersByTimeAsync(milliseconds);
+  const listed = () => [LINK_ID, OTHER_LINK_ID, THIRD_LINK_ID].map(recentFor).filter((recent) => recent !== null);
+
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    mocks.read.mockReset();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    forgetAllRecents();
+    forgetDeviceChecks();
+  });
+
+  it('asks for a check of each parcel on its way, fresh or not, and leaves archived, arrived and frozen ones', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ stages: ['registered', 'in_transit'] }), now: Date.now() });
+    rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID, owner: false, stages: ['registered', 'in_transit'] }), now: Date.now() });
+    rememberParcel({ id: THIRD_LINK_ID, key: OWNER_KEY, view: testView({ id: THIRD_LINK_ID, stages: ['registered', 'delivered'] }), now: Date.now() });
+    mocks.read.mockImplementation(async (id: string) => testView({ id, owner: id === LINK_ID, stages: ['registered', 'in_transit', 'out_for_delivery'] }));
+    await expect(refreshDeviceParcelsNow(listed())).resolves.toBe(true);
+    // A shared link's copy is read without a key, which the server reads as it stands.
+    expect(mocks.read.mock.calls).toEqual([
+      [LINK_ID, { key: OWNER_KEY, signal: expect.any(AbortSignal), advance: true }],
+      [OTHER_LINK_ID, { key: null, signal: expect.any(AbortSignal), advance: true }],
+    ]);
+    expect(recentFor(LINK_ID)?.stage).toBe('out_for_delivery');
+    // Nothing new the second time.
+    mocks.read.mockClear();
+    archiveRecent(OTHER_LINK_ID, true);
+    await expect(refreshDeviceParcelsNow(listed())).resolves.toBe(false);
+    expect(mocks.read.mock.calls.map(([id]) => id)).toEqual([LINK_ID]);
+  });
+
+  it('reads a parcel whose check is on its way again until it lands, then gives up after a minute', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ stages: ['registered', 'in_transit'] }), now: Date.now() });
+    mocks.read.mockResolvedValueOnce({ ...testView({ stages: ['registered', 'in_transit'] }), checkQueued: true })
+      .mockResolvedValueOnce({ ...testView({ stages: ['registered', 'in_transit'] }), checkQueued: true })
+      .mockResolvedValueOnce(testView({ stages: ['registered', 'in_transit', 'out_for_delivery'] }));
+    const landed = refreshDeviceParcelsNow(listed());
+    await pass(2_000);
+    expect(mocks.read).toHaveBeenCalledTimes(2);
+    expect(mocks.read).toHaveBeenLastCalledWith(LINK_ID, { key: OWNER_KEY, signal: expect.any(AbortSignal), advance: false });
+    await pass(3_000);
+    await expect(landed).resolves.toBe(true);
+
+    mocks.read.mockReset();
+    mocks.read.mockResolvedValue({ ...testView({ stages: ['registered', 'in_transit', 'out_for_delivery'] }), checkQueued: true });
+    const waited = refreshDeviceParcelsNow(listed());
+    const failed = expect(waited).rejects.toBeInstanceOf(RefreshTimeoutError);
+    await pass(61_000);
+    await failed;
+  });
+
+  it('stops at the first trouble, saying when the server is down for maintenance', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ stages: ['registered', 'in_transit'] }), now: Date.now() });
+    const down = new ParcelLinkError('server', { down: { planned: false, backAround: null } });
+    mocks.read.mockRejectedValue(down);
+    await expect(refreshDeviceParcelsNow(listed())).rejects.toBe(down);
+    expect(deviceListDown()).not.toBeNull();
   });
 });
 

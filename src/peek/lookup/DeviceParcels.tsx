@@ -1,9 +1,12 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
 import { MaintenanceStrip } from '../../components/MaintenanceStrip';
+import { PullToRefresh } from '../../components/PullToRefresh';
+import { ToastMark } from '../../components/ToastMark';
 import { listedOrders, OrderCard } from '../../components/orders/OrderCards';
 import { OrderPage } from '../../components/orders/OrderPage';
+import { attentionNotice, cardFlag } from '../../lib/cardFlag';
 import { captureCardOrigin, type CardOrigin } from '../../lib/cardTransition';
 import { usePageStep } from '../../lib/pageStep';
 import { NameWithMark } from '../../components/note/NoteMark';
@@ -21,12 +24,13 @@ import { ON_THE_WAY, useDeliveredHold } from '../../lib/deliveredHold';
 import type { CardList } from '../../lib/deliveredMove';
 import { carrierInfo, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber } from '../../lib/carriers';
 import { useMarkNewUpdates } from '../../lib/newUpdate';
-import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { isActiveParcel, prioritizeActiveParcels } from '../../lib/parcelPriority';
+import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
 import { useWidgetBoard } from '../../lib/widgetBoardPage';
 import { noteSearchText } from '../../lib/parcelNote';
-import { parcelMatchesSearch } from '../../lib/parcelView';
+import { parcelMatchesSearch, sortPastParcels } from '../../lib/parcelView';
 import { peekAiCardLikely, peekAiCardWords } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import type { Translate } from '../../lib/messages';
@@ -35,18 +39,23 @@ import { shopReason, useShopLine } from '../../lib/shopShown';
 import { shopStopped, useShopStoppedShown } from '../../lib/shopStopped';
 import { ShopCardLine } from '../../components/ShopStoppedNotice';
 import { fromShop, type FromShop } from '../../lib/shops';
-import { isFinal } from '../../lib/stages';
+import { currentStage, isDelivered, isFinal } from '../../lib/stages';
+import { bindSwipeRow, type SwipeRow } from '../../lib/swipeRow';
+import { useRefreshAnimation } from '../../lib/useRefreshAnimation';
+import { REFRESH_MESSAGES, refreshOutcome, type RefreshOutcome } from '../../lib/userMessages';
+import type { ParcelWithEvents } from '../../types';
 import { maskedNumber } from '../links';
 import { asParcelOrder, changeDeviceOrder, forgetAllDeviceOrders, forgetDeviceOrder, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles, type DeviceNoteFile } from '../noteFiles';
+import { Glyph } from '../parcel/glyphs';
 import { useMedia, useNow } from '../parcel/hooks';
 import { parcelDetail, parcelFreshness, parcelHeadline, parcelStage } from '../parcel/summary';
-import { frozenOnTheWay, hasUnopenedNews, strandedParcels, useRecents, type RecentParcel } from '../recents';
+import { archiveRecent, frozenOnTheWay, hasUnopenedNews, strandedParcels, useRecents, type RecentParcel } from '../recents';
 import { openParcelLink, parcelLinkPath } from '../route';
 import { usePeekSession } from '../session';
 import { downloadDeviceExport } from './deviceExport';
 import { MoveSheet } from './MoveSheet';
-import { deviceListDown, deviceListReadAt, forgetDeviceParcels, leadParcel, onDeviceListDown, watchDeviceParcels } from './deviceList';
+import { deviceListDown, deviceListReadAt, forgetDeviceParcels, leadParcel, onDeviceListDown, refreshDeviceParcelsNow, watchDeviceParcels } from './deviceList';
 
 /** A long number as a card writes it: its two ends. A short one stays whole. */
 export function shortNumber(number: string, carrier: RecentParcel['carrier']): string {
@@ -121,14 +130,99 @@ function openOnClick(id: string, shop: FromShop | null = null) {
   };
 }
 
-/** The list's cards, for what moves when one of its parcels has arrived. */
-const DOOR_CARDS: CardList = { card: '[data-parcel-link]', id: 'data-parcel-link', name: '.door-nextup__name, strong', large: '.door-nextup', blocks: '.door-device__list > li' };
+/** The list's cards, for what moves when one of its parcels has arrived: a card, and the headings and sections around. */
+const DOOR_CARDS: CardList = {
+  card: '[data-parcel-link]', id: 'data-parcel-link', name: '.door-nextup__name, strong', large: '.door-nextup',
+  blocks: '.door-device__list > li, .door-section, .door-device__cards > .parcel-section__heading',
+};
+
+/** Archives a parcel from its card, under the name the card gives it. */
+type Archive = (recent: RecentParcel, title: string) => void;
+
+/**
+ * A card the reader swipes left to archive, as an account's: the action shows beside it, and a long swipe or a throw
+ * archives at once. The click that ends a swipe opens nothing.
+ */
+function Swipeable({ recent, title, lead = false, onArchive, children }: {
+  recent: RecentParcel;
+  title: string;
+  lead?: boolean;
+  onArchive?: Archive;
+  children: ReactNode;
+}) {
+  const { t } = useI18n();
+  const row = useRef<HTMLDivElement>(null);
+  const tray = useRef<HTMLDivElement>(null);
+  const block = useRef<HTMLDivElement>(null);
+  const ears = useRef<HTMLSpanElement>(null);
+  const action = useRef<HTMLButtonElement>(null);
+  const swipe = useRef<SwipeRow | null>(null);
+  const [open, setOpen] = useState(false);
+  const [archiving, setArchiving] = useState(false);
+  const latest = useRef({ recent, title, onArchive });
+  useEffect(() => { latest.current = { recent, title, onArchive }; });
+  const swipeable = Boolean(onArchive);
+  useEffect(() => {
+    const card = row.current?.querySelector<HTMLElement>('[data-parcel-link]');
+    if (!swipeable || !row.current || !card || !tray.current || !block.current || !ears.current || !action.current) return;
+    const controller = bindSwipeRow({ row: row.current, card, tray: tray.current, block: block.current, ears: ears.current, action: action.current }, {
+      // The card leaves the list as its parcel does, and the cards after it take its place.
+      reflow: false,
+      onOpenChange: setOpen,
+      onArchiveStart: () => setArchiving(true),
+      onArchive: async () => {
+        const { recent, title, onArchive } = latest.current;
+        onArchive?.(recent, title);
+        return true;
+      },
+    });
+    swipe.current = controller;
+    return () => { controller.destroy(); swipe.current = null; };
+  }, [swipeable, lead]);
+  if (!onArchive) return children;
+  return <div ref={row} className={`parcel-card-swipe door-swipe${lead ? ' door-swipe--lead' : ''}`}>
+    <div className="parcel-card-swipe__clip" onClickCapture={(event) => {
+      if (!(event.target instanceof Element) || !event.target.closest('[data-parcel-link]') || !swipe.current?.consumeClick()) return;
+      event.preventDefault();
+      event.stopPropagation();
+    }}>
+      <div ref={tray} className="parcel-card-swipe__tray">
+        <div ref={block} className="parcel-card-swipe__block">
+          <span ref={ears} className="parcel-card-swipe__ears" />
+          <button ref={action} type="button" className="parcel-card-swipe__archive" aria-label={t('parcel.archiveAria', { name: title })}
+            aria-hidden={!open} tabIndex={open ? 0 : -1} disabled={archiving} onClick={() => swipe.current?.archive()}><Icon name="archive" /><span>{t('parcel.archive')}</span></button>
+        </div>
+      </div>
+      {children}
+    </div>
+  </div>;
+}
+
+/**
+ * The chip a card shows under its status, as an account's card does: what a parcel needing attention needs, the
+ * carrier's site being down, or a check that failed. None on a copy no longer updated or a card turning Delivered.
+ */
+function CardFlag({ parcel, notice }: { parcel: ParcelWithEvents; notice?: string }) {
+  const { t, locale } = useI18n();
+  const flagged = cardFlag(parcel, notice, t, locale);
+  if (!flagged) return null;
+  return <span className={`parcel-card__notice${flagged.calm ? ' parcel-card__notice--calm' : ''}`}>
+    {flagged.icon === 'warning' ? <Glyph name="warning" /> : <Icon name={flagged.icon} />}{flagged.text}
+  </span>;
+}
 
 /**
  * A card of the list, with the parcel's route small at its end once a scan has a place. `arrived` marks one whose
- * parcel has just been delivered; `archived`, one found by a search though archived.
+ * parcel has just been delivered; `archived`, one found by a search though archived. `notice` says what a parcel that
+ * needs attention needs, and `onArchive` lets the card be swiped away.
  */
-function DeviceParcel({ recent, arrived = false, archived = false }: { recent: RecentParcel; arrived?: boolean; archived?: boolean }) {
+function DeviceParcel({ recent, arrived = false, archived = false, notice, onArchive }: {
+  recent: RecentParcel;
+  arrived?: boolean;
+  archived?: boolean;
+  notice?: string;
+  onArchive?: Archive;
+}) {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const { parcel } = recent.snapshot;
   useRoundOverShown(parcel.id, parcelRoundOver(parcel));
@@ -144,7 +238,9 @@ function DeviceParcel({ recent, arrived = false, archived = false }: { recent: R
   const peekAi = useParcelPeekAi(parcel);
   const peekAiWords = peekAi && !stale ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime }) !== null);
-  return <a className={`door-parcel${placed ? ' door-parcel--route' : ''}`} style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined} onClick={openOnClick(recent.id, shop.shop)}>
+  const flagged = !stale && !arrived && cardFlag(parcel, notice, t, locale) !== null;
+  return <Swipeable recent={recent} title={title} onArchive={onArchive}><a className={`door-parcel${placed ? ' door-parcel--route' : ''}`} style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined}
+    draggable={onArchive ? false : undefined} onClick={openOnClick(recent.id, shop.shop)}>
     {placed && <CardRoute route={route} />}
     <span className="door-parcel__top">{news.said}<CarrierMark carrier={carrier} />{peekAiWords
       ? <span className="door-parcel__dates">{when && <span className="door-parcel__when">{when}</span>}<PeekAiPhrase words={peekAiWords} /></span>
@@ -152,8 +248,10 @@ function DeviceParcel({ recent, arrived = false, archived = false }: { recent: R
     <strong><CardName recent={recent} title={title} /></strong>
     <CardNoteMatch recent={recent} />
     <ShopCardLine line={shop.line} stopped={shop.stopped} />
-    <span className="door-parcel__state">{news.dot}{parcelStatusLabel(parcel, t, locale, languageTag)}{stale && ` · ${t('link.frozen.label')}`}{archived && ` · ${t('app.archived')}`}</span>
-  </a>;
+    {/* A chip that says it all stands in for the status, unless the carrier has scanned the parcel. */}
+    {(!flagged || archived || parcelHasCarrierUpdate(parcel)) && <span className="door-parcel__state">{news.dot}{parcelStatusLabel(parcel, t, locale, languageTag)}{stale && ` · ${t('link.frozen.label')}`}{archived && ` · ${t('app.archived')}`}</span>}
+    {flagged && <CardFlag parcel={parcel} notice={notice} />}
+  </a></Swipeable>;
 }
 
 /** The door's phone layout ends at this width: from here the lead card writes beside its map instead of under it. */
@@ -172,7 +270,7 @@ const LEAD_FLOOR = 150;
  * status as the headline, what is known about its arrival, and its route in
  * the carrier's colours with Pip beside the parcel.
  */
-function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived?: boolean }) {
+function LeadParcel({ recent, arrived = false, onArchive }: { recent: RecentParcel; arrived?: boolean; onArchive?: Archive }) {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const now = useNow();
   useRoundOverShown(recent.snapshot.parcel.id, parcelRoundOver(recent.snapshot.parcel, now));
@@ -194,7 +292,8 @@ function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived
   const estimate = parcelDeliveryEstimate(parcel, now);
   const peekAiWords = peekAi && !frozenOnTheWay(recent) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime, now }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime, now }) !== null);
-  return <a className="door-nextup" style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined} onClick={openOnClick(recent.id, shop.shop)}>
+  return <Swipeable recent={recent} title={title} lead onArchive={onArchive}><a className="door-nextup" style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined}
+    draggable={onArchive ? false : undefined} onClick={openOnClick(recent.id, shop.shop)}>
     <span className="door-nextup__map" aria-hidden="true">
       {route && <WorldMap route={route} mode={defaultMode(route, stage ?? undefined)} time={time} look="tint" labels="ends" context={false}
         live={!stage || !isFinal(stage)} pip={mood && { mood, ceiling: LEAD_CEILING, floor: beside ? undefined : LEAD_FLOOR }} languageTag={languageTag}
@@ -211,10 +310,11 @@ function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived
       <strong>{news.dot}{parcelHeadline(parcel, t, languageTag, now)}</strong>
       {detail && <span className="door-nextup__detail">{detail}</span>}
       {peekAiWords && <PeekAiPhrase words={peekAiWords} className="door-nextup__ai" />}
+      {!arrived && <CardFlag parcel={parcel} />}
     </span>
     {/* The headline already says how far the parcel is. */}
     <div className="door-nextup__progress" aria-hidden="true"><ProgressTrack stage={stage} /></div>
-  </a>;
+  </a></Swipeable>;
 }
 
 /** From this many parcels on the device, the list can be searched. */
@@ -252,6 +352,14 @@ function DeviceOrders({ orders, onOpen, className = '' }: {
   </ul>;
 }
 
+/** A section of the list under its heading and count, as the deliveries have them. */
+function DeviceSection({ id, title, count, className = '', children }: { id: string; title: string; count: number; className?: string; children: ReactNode }) {
+  return <section className={`door-section ${className}`.trim()} aria-labelledby={id}>
+    <div className="parcel-section__heading"><h3 id={id}>{title}</h3><span>{count}</span></div>
+    <ul className="door-device__list">{children}</ul>
+  </section>;
+}
+
 /** The parcels archived on this device, folded away at the end of the list. */
 function ArchivedParcels({ archived }: { archived: RecentParcel[] }) {
   const { t } = useI18n();
@@ -270,12 +378,15 @@ function ArchivedParcels({ archived }: { archived: RecentParcel[] }) {
 
 /**
  * "On this device": the parcels this browser looked up or opened, each in its
- * carrier's colours with its route. The one that matters now leads the list
- * on a card of its own, the orders still waiting for a tracking number follow
- * the parcels, and the archived ones wait folded at its end. A longer list can
- * be searched, archived parcels included, and any downloads as a file. They
- * live in the browser only; forgetting them all also forgets, on the server,
- * the lookups this device made.
+ * carrier's colours with its route, in the sections the deliveries have. The
+ * one that matters now leads on a card of its own; those that need attention
+ * follow, flagged with what they need, then the rest on their way, the orders
+ * still waiting for a tracking number, the past deliveries and the returns.
+ * The archived ones wait folded at its end. A card swipes away to archive,
+ * with a moment to undo it, and the list refreshes by its button or a pull. A
+ * longer list can be searched, archived parcels included, and any downloads
+ * as a file. They live in the browser only; forgetting them all also forgets,
+ * on the server, the lookups this device made.
  */
 export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = false }: {
   onSignIn: () => void;
@@ -286,7 +397,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   /** A parcel's page lies over the list, and reads its parcel itself. */
   covered?: boolean;
 }) {
-  const { t, locale } = useI18n();
+  const { t, locale, languageTag } = useI18n();
   const { account } = usePeekSession();
   const recents = useRecents();
   const orders = useDeviceOrders();
@@ -312,7 +423,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   // Which parcel Forget all has reached, of how many: the server takes a few a minute, and the rest wait their turn.
   const [forgetting, setForgetting] = useState<{ done: number; count: number } | null>(null);
   const [failed, setFailed] = useState(false);
-  const [moving, setMoving] = useState(false);
+  const [movingSheet, setMovingSheet] = useState(false);
   // A frozen copy cannot go: its link is gone. The orders go by their names.
   const movable = recents.some((recent) => !recent.frozen) || orders.length > 0;
   const down = useSyncExternalStore(onDeviceListDown, deviceListDown, () => null);
@@ -332,7 +443,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   useEffect(() => watching ? watchDeviceParcels(() => list.current) : undefined, [watching]);
   useEffect(() => { if (asking) question.current?.focus(); }, [asking]);
   // A parcel delivered since the list was last shown says so where its card stands, before the list is led by another.
-  const cards = useRef<HTMLUListElement>(null);
+  const cards = useRef<HTMLDivElement>(null);
   const parcels = useMemo(() => active.map((recent) => ({ ...recent.snapshot.parcel, id: recent.id })), [active]);
   // The Widgets Board's widget lists a visitor's parcels still updated, under the names this device gave them; an
   // account's list writes its own.
@@ -340,6 +451,52 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
     .map((recent) => ({ ...recent.snapshot.parcel, id: recent.id, label: recent.name || recent.snapshot.parcel.label })), [active]);
   useWidgetBoard(account === 'visitor' ? board : null, true);
   const delivered = useDeliveredHold(parcels, watching && !asking && !matches, cards, DOOR_CARDS, ON_THE_WAY.device);
+  // What a parcel needs, and whether it is due today, as of the minute.
+  const now = useNow();
+  // A card swiped away says so for a moment, with a way to bring it back.
+  const [undo, setUndo] = useState<{ id: string; title: string } | null>(null);
+  useEffect(() => {
+    if (!undo) return;
+    const timer = setTimeout(() => setUndo(null), 7_000);
+    return () => clearTimeout(timer);
+  }, [undo]);
+  const archive: Archive = (recent, title) => {
+    archiveRecent(recent.id, true);
+    trackAction('parcel-archive', 'success');
+    setRefreshNotice(null);
+    setUndo({ id: recent.id, title });
+  };
+  function restore() {
+    if (!undo) return;
+    archiveRecent(undo.id, false);
+    trackAction('parcel-restore', 'success');
+    setUndo(null);
+  }
+  // The button says how a refresh went in a toast; a pull, in its own mark.
+  const { icon: refreshIcon, busy: refreshing, run: animateRefresh } = useRefreshAnimation();
+  const [refreshNotice, setRefreshNotice] = useState<{ text: string; mark: 'pending' | 'success'; working?: boolean } | null>(null);
+  useEffect(() => {
+    if (!refreshNotice || refreshNotice.working) return;
+    const timer = setTimeout(() => setRefreshNotice(null), 4_000);
+    return () => clearTimeout(timer);
+  }, [refreshNotice]);
+  const refreshes = useRef<AbortController | null>(null);
+  useEffect(() => () => refreshes.current?.abort(), []);
+  async function refreshNow(): Promise<RefreshOutcome> {
+    refreshes.current?.abort();
+    const controller = new AbortController();
+    refreshes.current = controller;
+    const outcome = await refreshOutcome(refreshDeviceParcelsNow(list.current, controller.signal));
+    if (!controller.signal.aborted) trackAction('parcels-refresh', outcome === 'failed' ? 'error' : 'success');
+    return outcome;
+  }
+  function refreshWithButton() {
+    return animateRefresh(async () => {
+      setRefreshNotice({ text: t('app.refreshing'), mark: 'pending', working: true });
+      const outcome = await refreshNow();
+      setRefreshNotice({ text: t(REFRESH_MESSAGES[outcome]), mark: outcome === 'updated' || outcome === 'unchanged' ? 'success' : 'pending' });
+    });
+  }
   function closeSearch() {
     setSearching(false);
     setQuery('');
@@ -358,10 +515,30 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   }
 
   if (!kept && !stranded) return null;
+  // The list is arranged from the parcels as its cards showed them: one just delivered stays where it stood a moment.
   const shown = new Map(delivered.arranged.map((parcel) => [parcel.id, parcel]));
-  const led = leadParcel(active.map((recent) => ({ ...recent, snapshot: { ...recent.snapshot, parcel: shown.get(recent.id) ?? recent.snapshot.parcel } })));
+  const arranged = active.map((recent) => ({ ...recent, snapshot: { ...recent.snapshot, parcel: shown.get(recent.id) ?? recent.snapshot.parcel } }));
+  const byParcel = new Map(arranged.map((recent) => [recent.snapshot.parcel, recent]));
+  const led = leadParcel(arranged, now);
   const lead = active.find((recent) => recent.id === led?.id) ?? null;
+  const others = arranged.filter((recent) => recent.id !== lead?.id);
   const arrived = (recent: RecentParcel) => delivered.arrived({ ...recent.snapshot.parcel, id: recent.id });
+  const card = (recent: RecentParcel) => active.find(({ id }) => id === recent.id) ?? recent;
+  // As on the deliveries: those that need attention, then those arriving today and the rest on their way. A copy no
+  // longer updated waits at the end, unflagged: what it needed may have passed.
+  const moving = others.filter((recent) => isActiveParcel(recent.snapshot.parcel));
+  const sorted = prioritizeActiveParcels(moving.filter((recent) => !recent.frozen).map((recent) => recent.snapshot.parcel), now);
+  const attention = sorted.attention.map(({ parcel, reason }) => ({ recent: byParcel.get(parcel)!, reason }));
+  const coming = [...sorted.arrivingToday, ...sorted.onTheWay].map((parcel) => byParcel.get(parcel)!).concat(moving.filter((recent) => recent.frozen));
+  const past = (wanted: (parcel: ParcelWithEvents) => boolean) => {
+    const parcels = others.filter((recent) => wanted(recent.snapshot.parcel)).map((recent) => recent.snapshot.parcel);
+    return sortPastParcels(parcels).map((parcel) => byParcel.get(parcel)!);
+  };
+  const deliveredOnes = past((parcel) => isDelivered(parcel.events));
+  const returned = past((parcel) => currentStage(parcel.events, parcel.returnHeld) === 'returned');
+  const leadMoving = lead !== null && isActiveParcel(led!.snapshot.parcel);
+  const onTheWay = moving.length + Number(leadMoving);
+  const leadCard = lead && <ul className="door-device__list"><li key={lead.id} className="door-device__lead"><LeadParcel recent={lead} arrived={arrived(lead)} onArchive={archive} /></li></ul>;
   return <section className="door-device" aria-labelledby="door-device-title">
     <div className="door-device__heading">
       <h2 id="door-device-title">{t('peek.onThisDevice')}</h2>
@@ -372,6 +549,12 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
         </button>}
         {kept && <button type="button" className="door-device__icon" aria-label={t('account.export')} onClick={() => void downloadDeviceExport(recents, orders)}>
           <Icon name="download" />
+        </button>}
+        {/* Unlike the deliveries', it stays on a touch screen: below the door, the list is seldom at the top of the
+            page, where a pull refreshes it. */}
+        {active.length > 0 && <button type="button" className="door-device__icon" aria-label={t(refreshing ? 'app.refreshing' : 'app.refresh')}
+          aria-busy={refreshing} disabled={refreshing} data-refreshing={refreshing || undefined} onClick={() => void refreshWithButton()}>
+          <span ref={refreshIcon} className="refresh-glyph"><Icon name="refresh" /></span>
         </button>}
         <button type="button" className="door-device__forget" onClick={() => { setFailed(false); setAsking(true); }}>{t('door.recents.forgetAll')}</button>
       </div>}
@@ -409,18 +592,40 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
       </ul></ListSearch.Provider>
       : <p className="door-message">{t('view.noResultsTitle')}</p>)}
     {orderMatches && <DeviceOrders orders={orderMatches} onOpen={openOrderPage} className="door-device__found" />}
-    <ul ref={cards} className="door-device__list" hidden={!active.length || !!matches}>
-      {lead && <li key={lead.id} className="door-device__lead"><LeadParcel recent={lead} arrived={arrived(lead)} /></li>}
-      {active.filter((recent) => recent !== lead).map((recent) => <li key={recent.id}><DeviceParcel recent={recent} arrived={arrived(recent)} /></li>)}
-    </ul>
-    {!matches && <DeviceOrders orders={orders} onOpen={openOrderPage} />}
+    {/* Hidden under a search, which lists what it found instead; the parcel's page over the list leaves it be. */}
+    <PullToRefresh hidden={!!matches || !kept} enabled={active.length > 0 && !covered && !asking && !forgetting && !refreshing && !openOrder} onRefresh={refreshNow}>
+      <div ref={cards} className="door-device__cards" hidden={!active.length && !orders.length}>
+        {!leadMoving && leadCard}
+        {onTheWay > 0 && <div className="parcel-section__heading"><h3 id="door-moving-title">{t('app.onTheWaySection')}</h3><span>{onTheWay}</span></div>}
+        {leadMoving && leadCard}
+        {attention.length > 0 && <section className="door-section" aria-labelledby="door-attention-title">
+          <h3 id="door-attention-title" className="sr-only">{t('app.needsAttention')}</h3>
+          <ul className="door-device__list">
+            {attention.map(({ recent, reason }) => <li key={recent.id}>
+              <DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive}
+                notice={arrived(recent) ? undefined : attentionNotice(recent.snapshot.parcel, reason, t, languageTag, now)} />
+            </li>)}
+          </ul>
+        </section>}
+        {coming.length > 0 && <ul className="door-device__list">
+          {coming.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} /></li>)}
+        </ul>}
+        {!matches && <DeviceOrders orders={orders} onOpen={openOrderPage} />}
+        {deliveredOnes.length > 0 && <DeviceSection id="door-past-title" title={t('app.pastDeliveries')} count={deliveredOnes.length} className="door-section--past">
+          {deliveredOnes.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} /></li>)}
+        </DeviceSection>}
+        {returned.length > 0 && <DeviceSection id="door-returned-title" title={t('app.returned')} count={returned.length} className="door-section--past">
+          {returned.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} /></li>)}
+        </DeviceSection>}
+      </div>
+    </PullToRefresh>
     {archived.length > 0 && !matches && <ArchivedParcels archived={archived} />}
     <p className="door-aside">
       {t('door.recents.kept')}
       {account !== 'signed-in' && kept && <>{' '}<button type="button" className="door-link" onClick={onSignIn}>{t('door.recents.signIn')}</button></>}
-      {movable && <>{account !== 'signed-in' ? <span aria-hidden="true"> · </span> : ' '}<button type="button" className="door-link" onClick={() => { trackAction('parcels-move', 'started'); setMoving(true); }}>{t('door.recents.move')}</button></>}
+      {movable && <>{account !== 'signed-in' ? <span aria-hidden="true"> · </span> : ' '}<button type="button" className="door-link" onClick={() => { trackAction('parcels-move', 'started'); setMovingSheet(true); }}>{t('door.recents.move')}</button></>}
     </p>
-    {moving && <MoveSheet recents={recents} orders={orders} onClose={() => setMoving(false)} />}
+    {movingSheet && <MoveSheet recents={recents} orders={orders} onClose={() => setMovingSheet(false)} />}
     {orderPage && openOrder && <OrderPage
       key={openOrder.id}
       order={asParcelOrder(openOrder)}
@@ -448,5 +653,14 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
         onAddNumber(openOrder, text);
       }}
     />}
+    {undo && !covered && <div className="undo-toast" role="status">
+      <ToastMark kind="archive" />
+      <span className="undo-toast__message"><span>{t('app.archivedToast', { name: undo.title })}</span></span>
+      <button type="button" onClick={restore}>{t('app.undo')}</button>
+    </div>}
+    {refreshNotice && !undo && !covered && <div className="action-toast" role="status">
+      <ToastMark kind={refreshNotice.mark} />
+      <span>{refreshNotice.text}</span>
+    </div>}
   </section>;
 }

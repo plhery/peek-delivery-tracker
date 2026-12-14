@@ -1,8 +1,9 @@
 import { readMaintenance, type MaintenanceNotice } from '../../lib/maintenance';
 import { isActiveParcel, nextPriorityParcel } from '../../lib/parcelPriority';
-import { isFinal } from '../../lib/stages';
+import { currentEvent, isFinal } from '../../lib/stages';
 import { turnOffAlert } from '../alerts';
-import { forgetParcelLink, ParcelLinkError, readParcelLink } from '../links';
+import { RefreshTimeoutError } from '../../types';
+import { forgetParcelLink, ParcelLinkError, readParcelLink, type ParcelLinkView } from '../links';
 import { journeyEndedBefore } from '../parcel/summary';
 import { forgetRecent, freezeRecent, recentFor, rememberParcel, strandedParcels, type RecentParcel } from '../recents';
 import { onServerUpdate } from '../serverUpdates';
@@ -67,16 +68,16 @@ const waiting = (recent: Pick<RecentParcel, 'syncStatus'>) => recent.syncStatus 
 
 /**
  * The parcel the list leads with, on a card that draws its route: the one the
- * deliveries would call Next up, else the newest one still on its way, else
- * one that arrived within the last day. Only a parcel with a located scan can
- * lead; a day after its journey ended it rests among the others, as does one
- * no longer updated.
+ * deliveries would call Next up, else one that arrived within the last day.
+ * One that needs attention stands among the others under Needs attention, as
+ * on the deliveries. Only a parcel with a located scan can lead; a day after
+ * its journey ended it rests among the others, as does one no longer updated.
  */
 export function leadParcel(recents: readonly RecentParcel[], now = Date.now()): RecentParcel | null {
   const candidates = recents.filter(({ snapshot: { parcel }, frozen }) => !frozen && parcel.events.some((event) => event.place) && !journeyEndedBefore(parcel, now));
   const next = nextPriorityParcel(candidates.map((recent) => recent.snapshot.parcel), now);
   return candidates.find((recent) => recent.snapshot.parcel === next)
-    ?? candidates.find((recent) => isActiveParcel(recent.snapshot.parcel)) ?? candidates[0] ?? null;
+    ?? candidates.find((recent) => !isActiveParcel(recent.snapshot.parcel)) ?? null;
 }
 
 /**
@@ -126,6 +127,66 @@ export async function refreshDeviceParcels(recents: readonly RecentParcel[], sig
     }
   }
   return unanswered;
+}
+
+/** How long the list's refresh waits for the checks it brought forward, reading again after 2 s, then more slowly. */
+const REFRESH_WAIT_MS = 60_000;
+
+/** The scan a parcel is at, for whether a read brought a new one. */
+const latestScan = ({ parcel }: ParcelLinkView) => currentEvent(parcel.events, parcel.returnHeld)?.id ?? null;
+
+const wait = (milliseconds: number, signal: AbortSignal) => new Promise<void>((resolve, reject) => {
+  const timer = setTimeout(resolve, milliseconds);
+  signal.addEventListener('abort', () => { clearTimeout(timer); reject(signal.reason); }, { once: true });
+});
+
+/**
+ * The list's refresh, pulled or from its button: each parcel still on its way, archived and no longer updated ones
+ * aside, is read at once, one after the other. With its owner key the read asks for a check before it is due
+ * (`refresh=true`), which the server allows every 2 minutes per parcel, 10 times a minute per client and as often as
+ * the carrier lets it, and otherwise reads as it is; someone the link was shared with reads it as it is. A parcel whose
+ * check is on its way is read again until it lands. Resolves whether a parcel got a new scan; rejects on the first
+ * trouble, as a round does, and with RefreshTimeoutError when a check had not landed after a minute.
+ */
+export async function refreshDeviceParcelsNow(recents: readonly RecentParcel[], signal: AbortSignal = new AbortController().signal): Promise<boolean> {
+  let news = false;
+  // Reads one parcel; says whether its check is still on its way.
+  const read = async (recent: RecentParcel, advance: boolean): Promise<boolean> => {
+    let answer: Awaited<ReturnType<typeof readParcelLink>>;
+    try {
+      answer = await readParcelLink(recent.id, { key: recent.key, signal, advance });
+    } catch (error) {
+      if (!signal.aborted && error instanceof ParcelLinkError && error.down) noteDown(error.down);
+      throw error;
+    }
+    signal.throwIfAborted();
+    checkedAt.set(recent.id, Date.now());
+    pushed.delete(recent.id);
+    answeredAt = Date.now();
+    setDown(null);
+    const current = recentFor(recent.id);
+    if (!current || current.key !== recent.key) return false;
+    if (answer === 'unavailable') {
+      freezeRecent(recent.id);
+      return false;
+    }
+    news ||= latestScan(answer) !== null && latestScan(answer) !== latestScan(current.snapshot);
+    rememberParcel({ id: recent.id, view: answer, now: Date.parse(current.lastSeenAt) || Date.now() });
+    return answer.checkQueued === true;
+  };
+  const due = recents.filter((recent) => !recent.frozen && !recent.archivedAt
+    && !(recent.stage && isFinal(recent.stage) && !recent.snapshot.parcel.returnHeld));
+  let queued: RecentParcel[] = [];
+  for (const recent of due) if (await read(recent, true)) queued.push(recent);
+  const deadline = Date.now() + REFRESH_WAIT_MS;
+  for (let waits = 0; queued.length; waits += 1) {
+    if (Date.now() >= deadline) throw new RefreshTimeoutError();
+    await wait(Math.min(FIRST_CHECK_MAX_MS, FIRST_CHECK_MS * 1.5 ** waits, Math.max(0, deadline - Date.now())), signal);
+    const still: RecentParcel[] = [];
+    for (const recent of queued) if (await read(recent, false)) still.push(recent);
+    queued = still;
+  }
+  return news;
 }
 
 /**

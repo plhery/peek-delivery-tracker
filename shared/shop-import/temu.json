@@ -2,9 +2,8 @@
   "shop": "temu",
   "name": "Temu",
   "schema": 1,
-  "version": "2026-12-14.1",
-  "enabled": false,
-  "reason": "unchecked",
+  "version": "2026-12-14.2",
+  "enabled": true,
   "paths": {
     "signIn": ["/login.html"],
     "checks": [],
@@ -18,8 +17,7 @@
       "site": "temu.com",
       "hosts": ["www.temu.com"],
       "locales": ["en-US", "en-GB", "de-DE", "fr-FR", "it-IT", "es-ES", "nl-NL", "pl-PL", "pt-PT"],
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     }
   ],
   "read": {

@@ -34,15 +34,16 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
 - [rules.ts](../src/server/shopImport/rules.ts) lists the shops the server serves
   (`SHOP_RULES`) and checks each file's shape.
 
-A site nobody has checked on a real account is served off with the reason `unchecked`, and
-the apps don't offer it. A pull request that checks one turns it on (`"enabled": true` on the
-site and on the shop) and says what it was checked with.
+A site can be served on before anyone checked it on a real account: readers' reads and the
+pages they send show what is left to fix. One that would mislead readers is served off with
+the reason `unchecked`, which the apps don't offer, until a pull request checks it and turns it
+on (`"enabled": true` on the site and on the shop).
 
 ## What to work on
 
 The open tasks are the issues labelled
 [shop import](https://github.com/plhery/peek-delivery-tracker/issues?q=is%3Aopen+label%3A%22shop+import%22):
-finishing a shop that is served off, reading a page it doesn't read yet, a site that changed.
+finishing a shop, reading a page it doesn't read yet, a site that changed.
 For another shop, open one first with the shop and its countries, so two people don't write
 the same rules.
 

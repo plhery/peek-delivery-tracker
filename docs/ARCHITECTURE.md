@@ -847,9 +847,9 @@ Key server modules:
     packages, and a package it marks as a placeholder (what the warehouse is still preparing)
     is none, so that order is kept as not shipped yet. Where that JSON gives a package's
     tracking number, carrier and stage (Temu's, Shein's), the package carries them and the
-    apps open no Track page for it. Temu's, eBay's and Shein's rules are served with their
-    sites off as `unchecked`, which no app offers, until their pages are read on a shipped
-    order with a tracking number ([SHOPS.md](SHOPS.md) says how to finish one). Shein's sites
+    apps open no Track page for it. Temu's, eBay's and Shein's rules are served on before
+    anyone checked them on a shipped order: readers' reads and the pages they send show what
+    is left to fix ([SHOPS.md](SHOPS.md)). Shein's sites
     share one phone host, `m.shein.com/<site>/`: a site's first host is its computer's
     (`fr.shein.com`), which sends a phone there, and a site named that way is its first
     label's country.

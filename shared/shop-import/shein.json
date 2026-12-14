@@ -2,9 +2,8 @@
   "shop": "shein",
   "name": "Shein",
   "schema": 1,
-  "version": "2026-12-14.1",
-  "enabled": false,
-  "reason": "unchecked",
+  "version": "2026-12-14.2",
+  "enabled": true,
   "paths": {
     "signIn": [
       "/user/login",
@@ -27,8 +26,7 @@
         "fr-FR"
       ],
       "timeZone": "Europe/Paris",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "de.shein.com",
@@ -40,8 +38,7 @@
         "de-DE"
       ],
       "timeZone": "Europe/Berlin",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "it.shein.com",
@@ -53,8 +50,7 @@
         "it-IT"
       ],
       "timeZone": "Europe/Rome",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "es.shein.com",
@@ -66,8 +62,7 @@
         "es-ES"
       ],
       "timeZone": "Europe/Madrid",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "nl.shein.com",
@@ -79,8 +74,7 @@
         "nl-NL"
       ],
       "timeZone": "Europe/Amsterdam",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "shein.co.uk",
@@ -92,8 +86,7 @@
         "en-GB"
       ],
       "timeZone": "Europe/London",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "at.shein.com",
@@ -105,8 +98,7 @@
         "de-AT"
       ],
       "timeZone": "Europe/Vienna",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ch.shein.com",
@@ -121,8 +113,7 @@
         "en-GB"
       ],
       "timeZone": "Europe/Zurich",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "shein.se",
@@ -134,8 +125,7 @@
         "sv-SE"
       ],
       "timeZone": "Europe/Stockholm",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "pl.shein.com",
@@ -147,8 +137,7 @@
         "pl-PL"
       ],
       "timeZone": "Europe/Warsaw",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "pt.shein.com",
@@ -160,8 +149,7 @@
         "pt-PT"
       ],
       "timeZone": "Europe/Lisbon",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ro.shein.com",
@@ -173,8 +161,7 @@
         "ro-RO"
       ],
       "timeZone": "Europe/Bucharest",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "us.shein.com",
@@ -187,8 +174,7 @@
         "es-US"
       ],
       "timeZone": "America/New_York",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ca.shein.com",
@@ -201,8 +187,7 @@
         "fr-CA"
       ],
       "timeZone": "America/Toronto",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "shein.com.mx",
@@ -214,8 +199,7 @@
         "es-MX"
       ],
       "timeZone": "America/Mexico_City",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "br.shein.com",
@@ -227,8 +211,7 @@
         "pt-BR"
       ],
       "timeZone": "America/Sao_Paulo",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "au.shein.com",
@@ -240,8 +223,7 @@
         "en-AU"
       ],
       "timeZone": "Australia/Sydney",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     }
   ],
   "read": {

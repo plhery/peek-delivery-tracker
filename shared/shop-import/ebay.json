@@ -2,9 +2,8 @@
   "shop": "ebay",
   "name": "eBay",
   "schema": 1,
-  "version": "2026-12-14.1",
-  "enabled": false,
-  "reason": "unchecked",
+  "version": "2026-12-14.2",
+  "enabled": true,
   "paths": {
     "signIn": [
       "/signin",
@@ -32,8 +31,7 @@
         "en-US"
       ],
       "timeZone": "America/Los_Angeles",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.co.uk",
@@ -46,8 +44,7 @@
         "en-GB"
       ],
       "timeZone": "Europe/London",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.de",
@@ -60,8 +57,7 @@
         "de-DE"
       ],
       "timeZone": "Europe/Berlin",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.fr",
@@ -74,8 +70,7 @@
         "fr-FR"
       ],
       "timeZone": "Europe/Paris",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.it",
@@ -88,8 +83,7 @@
         "it-IT"
       ],
       "timeZone": "Europe/Rome",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.es",
@@ -102,8 +96,7 @@
         "es-ES"
       ],
       "timeZone": "Europe/Madrid",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.at",
@@ -116,8 +109,7 @@
         "de-AT"
       ],
       "timeZone": "Europe/Vienna",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.ch",
@@ -132,8 +124,7 @@
         "it-CH"
       ],
       "timeZone": "Europe/Zurich",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.nl",
@@ -146,8 +137,7 @@
         "nl-NL"
       ],
       "timeZone": "Europe/Amsterdam",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.pl",
@@ -160,8 +150,7 @@
         "pl-PL"
       ],
       "timeZone": "Europe/Warsaw",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.ie",
@@ -174,8 +163,7 @@
         "en-IE"
       ],
       "timeZone": "Europe/Dublin",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.ca",
@@ -189,8 +177,7 @@
         "fr-CA"
       ],
       "timeZone": "America/Toronto",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     },
     {
       "site": "ebay.com.au",
@@ -203,8 +190,7 @@
         "en-AU"
       ],
       "timeZone": "Australia/Sydney",
-      "enabled": false,
-      "reason": "unchecked"
+      "enabled": true
     }
   ],
   "read": {

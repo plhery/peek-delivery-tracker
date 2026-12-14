@@ -129,32 +129,32 @@ describe('the rules', () => {
     expect(served.signed).toEqual({ rules: JSON.stringify(json('amazon.json')), signature: signatures.amazon });
   });
 
-  it('serve Temu off, its site not checked yet, so no app offers it and the server takes none of its reads', () => {
+  it('serve Temu on, its one site for every country', () => {
     const rules = SHOP_RULES.find((entry) => entry.shop === 'temu');
 
-    expect(rules).toMatchObject({ enabled: false, reason: 'unchecked' });
-    expect(rules?.sites.map(({ site, enabled, reason }) => ({ site, enabled, reason }))).toEqual([{ site: 'temu.com', enabled: false, reason: 'unchecked' }]);
+    expect(rules).toMatchObject({ enabled: true });
+    expect(rules?.sites.map(({ site, enabled, reason }) => ({ site, enabled, reason }))).toEqual([{ site: 'temu.com', enabled: true, reason: undefined }]);
     expect(siteShop('temu.com')?.shop).toBe('temu');
   });
 
-  it('serve AliExpress on, one site for every country\'s address, and eBay off on each of its sites until it is checked', () => {
+  it('serve AliExpress on, one site for every country\'s address, and eBay on each of its sites', () => {
     const ali = SHOP_RULES.find((entry) => entry.shop === 'aliexpress');
     const bay = SHOP_RULES.find((entry) => entry.shop === 'ebay');
 
     expect(ali).toMatchObject({ name: 'AliExpress', enabled: true });
     expect(ali?.sites.map(({ site, enabled }) => ({ site, enabled }))).toEqual([{ site: 'aliexpress.com', enabled: true }]);
     expect(siteShop('aliexpress.com')?.shop).toBe('aliexpress');
-    expect(bay).toMatchObject({ name: 'eBay', enabled: false, reason: 'unchecked' });
+    expect(bay).toMatchObject({ name: 'eBay', enabled: true });
     expect(bay?.sites.length).toBeGreaterThan(10);
-    expect(bay?.sites.every((site) => !site.enabled && site.reason === 'unchecked')).toBe(true);
+    expect(bay?.sites.every((site) => site.enabled && site.reason === undefined)).toBe(true);
     expect(siteShop('ebay.fr')?.shop).toBe('ebay');
   });
 
-  it('serve Shein off on each of its sites until an account with an order checks it, a country\'s site on its own address', () => {
+  it('serve Shein on each of its sites, a country\'s site on its own address', () => {
     const rules = SHOP_RULES.find((entry) => entry.shop === 'shein');
 
-    expect(rules).toMatchObject({ name: 'Shein', enabled: false, reason: 'unchecked' });
-    expect(rules?.sites.every((site) => !site.enabled && site.reason === 'unchecked')).toBe(true);
+    expect(rules).toMatchObject({ name: 'Shein', enabled: true });
+    expect(rules?.sites.every((site) => site.enabled && site.reason === undefined)).toBe(true);
     expect(rules?.sites.find((site) => site.site === 'fr.shein.com')?.hosts).toEqual(['fr.shein.com', 'm.shein.com']);
     expect(siteShop('shein.co.uk')?.shop).toBe('shein');
   });

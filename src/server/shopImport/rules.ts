@@ -123,9 +123,8 @@ export function checkShopRules(rules: unknown): ShopRules {
 }
 
 /**
- * Every shop's rules, as committed, in the order the apps list them. A site not checked yet on a real account is served
- * off with the reason `unchecked`, which the apps don't offer (Temu, Shein and eBay: their pages with a shipped order and
- * its tracking number wait for one to be checked on). docs/SHOPS.md says how to finish one.
+ * Every shop's rules, as committed, in the order the apps list them. A site served off with the reason `unchecked` isn't
+ * offered by the apps. docs/SHOPS.md says how to finish one.
  */
 export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon), checkShopRules(aliexpress), checkShopRules(temu), checkShopRules(ebay),
   checkShopRules(shein)];

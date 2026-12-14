@@ -1748,7 +1748,7 @@
       "type": "timeseries",
       "id": 100,
       "title": "Peek AI estimates right, weekly",
-      "description": "Each week from Monday, by the day an estimate was served on the parcel's clock: of Peek AI's estimates of each kind whose outcome is known, the share that was right. An estimate counts once for each parcel and day. It is known once the parcel arrived (its first delivered, pickup or attempt scan) or was checked an hour after the estimate's end with no arrival. \"Not today\" is right when the parcel had not arrived by the end of that day; every other call is right when it had arrived by its end (the hour, or the end of the day it names; \"maybe sooner\" before the carrier's day). A kind shows from 10 known estimates in a week; recent weeks fill in as parcels arrive. The definition is in supabase/migrations/20261206000000_peek_ai_estimates.sql.",
+      "description": "Each week from Monday, by the day an estimate was served on the parcel's clock: of Peek AI's estimates of each kind whose window has closed, the share that was right; the dashed grey line is every kind together. An estimate counts once for each parcel and day. Its window has closed an hour after the estimate's end, once the parcel arrived (its first delivered, pickup or attempt scan) or was checked since with no arrival. \"Not today\" is right when the parcel had not arrived by the end of that day; every other call is right when it had arrived by its end (the hour, or the end of the day it names; \"maybe sooner\" before the carrier's day). Only closed windows count, as a call whose parcel comes early is known before one whose parcel is late. A kind shows from 10 closed estimates in a week; the latest week fills in as windows close. These are the stored estimates; the served counter in Prometheus (peek_ai_served_total) counts each again after a deploy restarts the server, so it reads higher. The definitions are in supabase/migrations/20261206000000_peek_ai_estimates.sql and 20261214010000_peek_ai_estimate_closed_windows.sql.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
       "gridPos": {"x": 0, "y": 105, "w": 12, "h": 8},
       "timeFrom": "90d",
@@ -1759,7 +1759,15 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "time_series",
-          "rawSql": "select (week::timestamp at time zone 'UTC') as time, kind as metric,\n  sum(\"right\")::float / sum(known) as value\nfrom metrics.peek_ai_estimate_weeks\nwhere week >= date_trunc('week', $__timeFrom()::timestamptz at time zone 'UTC')::date\n  and week <= $__timeTo()::date\ngroup by 1, 2\nhaving sum(known) >= 10\norder by 1, 2"
+          "rawSql": "select (week::timestamp at time zone 'UTC') as time, kind as metric,\n  sum(closed_right)::float / sum(closed) as value\nfrom metrics.peek_ai_estimate_weeks\nwhere week >= date_trunc('week', $__timeFrom()::timestamptz at time zone 'UTC')::date\n  and week <= $__timeTo()::date\ngroup by 1, 2\nhaving sum(closed) >= 10\norder by 1, 2"
+        },
+        {
+          "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
+          "refId": "B",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (week::timestamp at time zone 'UTC') as time, 'Every kind' as metric,\n  sum(closed_right)::float / sum(closed) as value\nfrom metrics.peek_ai_estimate_weeks\nwhere week >= date_trunc('week', $__timeFrom()::timestamptz at time zone 'UTC')::date\n  and week <= $__timeTo()::date\ngroup by 1\nhaving sum(closed) >= 10\norder by 1"
         }
       ],
       "fieldConfig": {
@@ -1778,7 +1786,15 @@
           },
           "color": {"mode": "palette-classic"}
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {"id": "byName", "options": "Every kind"},
+            "properties": [
+              {"id": "color", "value": {"mode": "fixed", "fixedColor": "#8e8e8e"}},
+              {"id": "custom.lineStyle", "value": {"fill": "dash", "dash": [6, 4]}}
+            ]
+          }
+        ]
       },
       "options": {
         "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},

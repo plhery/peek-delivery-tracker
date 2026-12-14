@@ -111,6 +111,17 @@ begin
   if (select count(*) from metrics.peek_ai_estimate_weeks where week = monday) <> 3 then
     raise exception 'Peek AI''s week has the wrong kinds';
   end if;
+  -- Those weeks' windows have all closed; one still open this week is known, its parcel came already, but not closed.
+  if (select (closed, closed_right) from metrics.peek_ai_estimate_weeks where week = monday and says = 'by_day') <> (2::bigint, 1::bigint)
+      or (select (closed, closed_right) from metrics.peek_ai_estimate_weeks where week = monday and says = 'this_week') <> (0::bigint, 0::bigint) then
+    raise exception 'Peek AI''s closed windows scored wrong';
+  end if;
+  insert into public.peek_ai_estimates (package_id, shown_on, utc_offset, says, why, ends_at, sure, carrier, model_version, arrived_at, arrived_stage)
+    values (late.id, current_date, 60, 'this_week', 'no_date', now() + interval '3 days', 0.9, 'swiss-post', 'test', now() - interval '1 hour', 'delivered');
+  if (select (known, "right", closed, closed_right) from metrics.peek_ai_estimate_weeks
+      where week = date_trunc('week', current_date)::date and says = 'this_week') <> (1::bigint, 1::bigint, 0::bigint, 0::bigint) then
+    raise exception 'Peek AI counted an open window as closed';
+  end if;
   -- The likeliest day: the day itself, the day after it (near), and one still to come. Estimates that named none stay out.
   if (select (shown, known, "right", near) from metrics.peek_ai_likely_weeks where week = monday and says = 'by_day') <> (2::bigint, 2::bigint, 1::bigint, 2::bigint)
       or (select (kind, shown, known, "right", near) from metrics.peek_ai_likely_weeks where week = monday and says = 'this_week') <> ('This week'::text, 1::bigint, 0::bigint, 0::bigint, 0::bigint)

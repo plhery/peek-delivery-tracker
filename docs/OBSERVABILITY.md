@@ -412,7 +412,11 @@ Each Peek AI estimate served is kept once a day for each parcel and call (`peek_
 with what it stood on, how sure it was, the carrier's date then and, later, the parcel's
 arrival. `metrics.peek_ai_estimate_weeks` counts each week and kind those shown, known and
 right, as [the migration that adds it](../supabase/migrations/20261206000000_peek_ai_estimates.sql)
-defines them; the carrier dashboard draws the share right. `metrics.peek_ai_likely_weeks` counts
+defines them, and of those known the ones whose window has closed, an hour past the estimate's end
+([migration](../supabase/migrations/20261214010000_peek_ai_estimate_closed_windows.sql)); the carrier
+dashboard draws the share right among closed windows, as a call whose parcel comes early is known
+before one whose parcel is late. `peek_ai_served_total` counts more than the rows: it skips a repeat
+only until a deploy restarts the server. `metrics.peek_ai_likely_weeks` counts
 the same for the day an estimate found likeliest (`basis.likely_day`): right when the parcel arrived
 on that day, near when a day off at most, as
 [its migration](../supabase/migrations/20261213190000_peek_ai_likely_day.sql) defines them, drawn

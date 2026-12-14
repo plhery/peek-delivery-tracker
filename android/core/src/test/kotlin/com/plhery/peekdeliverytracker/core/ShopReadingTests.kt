@@ -1,6 +1,9 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
+import com.plhery.peekdeliverytracker.core.api.ShopLinkParcelConfidence
+import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopPageCensusPage
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
@@ -343,6 +346,79 @@ class ShopReadingTests {
         )
         assertEquals(listOf("402-0000000-0000001/SynthShip02/0" to order), byPackage.map { it.first.key to it.third })
         assertEquals(emptyList<Triple<ShopPick, ShopPickOrder, UUID>>(), shopNumbering(list, emptyMap()))
+    }
+
+    /**
+     * A line added as a parcel Peek follows without the phone needs no Track page: it shows in Peek as the orders page
+     * says. One the phone follows has its page opened, to move it on.
+     */
+    @Test
+    fun aLineAddedAsAParcelPeekFollowsOpensNoTrackPage() {
+        val boxes = trackPages(orders)
+        val (kettle, filters) = boxes[0].key to boxes[1].key
+        val byServer = UUID.randomUUID()
+        val byPhone = UUID.randomUUID()
+        val added = mapOf(
+            kettle to ShopImport(parcel = byServer.toString()), filters to ShopImport(parcel = byPhone.toString()),
+            boxes[2].key to ShopImport(order = UUID.randomUUID().toString()),
+        )
+        val settled = shopSettled(added, setOf(byPhone))
+        assertEquals(setOf(kettle), settled)
+        assertEquals(listOf("SynthShip02", "SynthShip03"), trackPages(orders, settled).map { it.shipment })
+
+        val list = shopPickList(orders, read.filterKeys { it != kettle }, emptySet(), "Amazon", added)
+        val line = list.picks.single { it.key == kettle }
+        assertEquals(ShopPick.Kind.InPeek, line.kind)
+        assertEquals("Livré le 9 décembre", line.status)
+        assertNull(line.number)
+    }
+
+    /**
+     * A package on its way that only the phone could follow, the shop's own delivery or one without a number, and not
+     * added yet, is asked for its share link; with one, it is on its way, and gives an order kept its parcel.
+     */
+    @Test
+    fun aShareLinkIsAskedForAPackageOnlyThePhoneCouldFollow() {
+        val parcel = { json: String -> ShopReaderAnswer.of(json)!!.parcel!! }
+        val onItsWay = parcel(amazonDelivered.replace("\"stage\":\"delivered\",\"text\"", "\"stage\":\"in_transit\",\"text\""))
+        val key = trackPages(orders)[0].key
+        assertTrue(shopShares(onItsWay, key, "Amazon", emptySet(), emptyMap()))
+        assertFalse(shopShares(onItsWay, key, "Amazon", setOf("TBA312345678901"), emptyMap()))
+        assertFalse(shopShares(onItsWay, key, "Amazon", emptySet(), mapOf(key to ShopImport(parcel = UUID.randomUUID().toString()))))
+        assertTrue(shopShares(onItsWay, key, "Amazon", emptySet(), mapOf(key to ShopImport(order = UUID.randomUUID().toString()))))
+        assertFalse(shopShares(parcel(amazonDelivered), key, "Amazon", emptySet(), emptyMap()))
+        assertFalse(shopShares(parcel(upsOutForDelivery), key, "Amazon", emptySet(), emptyMap()))
+        assertFalse(shopShares(parcel(notShipped), key, "Amazon", emptySet(), emptyMap()))
+        val shippedJson = notShipped.replace("\"stage\":\"registered\"", "\"stage\":\"in_transit\"")
+        assertTrue(shopShares(parcel(shippedJson), key, "Amazon", emptySet(), emptyMap()))
+
+        assertNull(ShopShared.of(null))
+        assertNull(ShopShared.of("null"))
+        assertEquals(ShopShared(null), ShopShared.of("""{"link":null}"""))
+        assertEquals(ShopShared("https://amzn.eu/d/synthLink"), ShopShared.of("""{"link":"https://amzn.eu/d/synthLink"}"""))
+        val script = shopReaderScript("(function(){})", "{}", "amazon.fr", share = true)
+        assertTrue(script.contains(""",{"share":true})""") && script.contains("\"amazon.fr\""))
+
+        val shareUrl = "https://www.amazon.fr/progress-tracker/package/share/?shareToken=synth-link&vt=SHARED_PACKAGE_TRACKING"
+        val named = ShopLinkResponse(
+            links = 1, unresolved = emptyList(),
+            parcels = listOf(
+                ShopLinkParcel(trackingNumber = "TBA312345678901", carrier = "amazon-logistics", confidence = ShopLinkParcelConfidence.High),
+                ShopLinkParcel(trackingNumber = "synth-link", trackingUrl = shareUrl, carrier = "amazon-order", confidence = ShopLinkParcelConfidence.High),
+            ),
+        )
+        assertEquals("synth-link", shopSharedParcel(named)?.trackingNumber)
+        assertNull(shopSharedParcel(named.copy(parcels = named.parcels.take(1))))
+
+        val lamp = trackPages(orders)[2].key
+        val shipped = readings(amazonDelivered, upsOutForDelivery, shippedJson)
+        assertEquals(ShopPick.Kind.NotShipped, shopPickList(orders, shipped, emptySet(), "Amazon").picks.single { it.key == lamp }.kind)
+        val with = shopPickList(orders, shipped, emptySet(), "Amazon", shares = mapOf(lamp to "https://amzn.eu/d/synthLink"))
+        val line = with.picks.single { it.key == lamp }
+        assertEquals(ShopPick.Kind.OnTheWay, line.kind)
+        assertEquals("https://amzn.eu/d/synthLink", line.share)
+        val kept = UUID.randomUUID()
+        assertEquals(listOf(lamp), shopNumbering(with, mapOf(shopOrderKey("402-0000000-0000002") to kept)).map { it.first.key })
     }
 
     @Test

@@ -4548,7 +4548,7 @@ final class DeviceParcelTests: XCTestCase {
 
         // A package of the site: looked up as from the shop, and the shop's.
         let adder = ShopRead.adder(store, client: client, pace: ShopLookupPace(sleep: { _ in XCTFail("No wait for one") }))
-        let parcel = try await adder.add("TESTPARCEL123789", "Desk lamp", .dhl, "amazon.fr", nil)
+        let parcel = try await adder.add("TESTPARCEL123789", "Desk lamp", .dhl, "amazon.fr", nil, nil)
         XCTAssertEqual(lookups.map(\.addedBy), [.shop])
         XCTAssertEqual(lookups.map(\.shopSite), ["amazon.fr"])
         XCTAssertEqual(parcel.id, parcelID)

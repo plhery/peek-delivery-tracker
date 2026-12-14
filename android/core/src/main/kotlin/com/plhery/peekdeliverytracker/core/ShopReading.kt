@@ -3,6 +3,8 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.OrderStage
+import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
+import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopPageCensus
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
@@ -43,6 +45,11 @@ data class ShopReaderAnswer(
     val census: JsonObject? = null,
     /** The page masked, where it was asked to mask it; null where it refused (a sign-in or check page, one off the site). */
     val sample: ShopReaderSample? = null,
+    /**
+     * Whether it asked the shop for the parcel's share link, asked to on a Track page: the shop's answer comes in later
+     * ([SHOP_SHARED]). Null where the shop's rules have no way to ask.
+     */
+    val share: Boolean? = null,
 ) {
     /** [census] as the server takes it; null where there is none, or it isn't one (a sign-in page's). */
     val pageCensus: ShopPageCensus?
@@ -145,13 +152,36 @@ data class ShopReaderUpdate(
  * [rules] as the server serves them (a JSON object, which is JavaScript too) and the [site]. It answers the reader's
  * object, or null where it throws. With [sample], the reader masks the page in place and answers its layout too, and
  * the page is watched from then on: a word, node or picture its own scripts put back means it is no longer all masked
- * ([SHOP_PAGE_MASKED]).
+ * ([SHOP_PAGE_MASKED]). With [share], on a Track page, the reader asks the shop for the parcel's share link, whose
+ * answer [SHOP_SHARED] then reads.
  */
-fun shopReaderScript(source: String, rules: String, site: String, sample: Boolean = false): String {
+fun shopReaderScript(source: String, rules: String, site: String, sample: Boolean = false, share: Boolean = false): String {
     val call = "($source)(document,location.href,$rules,${JsonPrimitive(site)},Date.now()"
+    if (share) return "(function(){try{return $call,{\"share\":true});}catch(e){return null;}})()"
     if (!sample) return "(function(){try{return $call);}catch(e){return null;}})()"
     return "(function(){try{var a=$call,{\"sample\":true});$SHOP_PAGE_WATCH;return a;}catch(e){return null;}})()"
 }
+
+/** Answers the shop's answer to a share link asked for once it has come, `{"link": …}` (null where it gave none), else null. */
+const val SHOP_SHARED =
+    "(function(){var s=window.peekShare;return s&&s.done===true?{link:typeof s.link==='string'?s.link:null}:null;})()"
+
+/** The shop's answer to a share link asked for, as [SHOP_SHARED] reads it: its [link], null where it gave none. */
+@Serializable
+data class ShopShared(val link: String? = null) {
+    companion object {
+        /** The answer in the JSON the web view hands back: null while it hasn't come. */
+        fun of(json: String?): ShopShared? = try {
+            json?.takeIf { it != "null" }?.let { ApiJson.decodeFromString(serializer(), it) }
+        } catch (_: Exception) {
+            null
+        }
+    }
+}
+
+/** The parcel Peek's server follows by a shop's share link, among what Peek read of the link: null where it names none. */
+fun shopSharedParcel(answer: ShopLinkResponse): ShopLinkParcel? =
+    answer.parcels.firstOrNull { it.carrier == CarrierId.AmazonOrder.rawValue && !it.trackingUrl.isNullOrEmpty() }
 
 /** Watches the page the reader has just masked (`a`): `window.peekMasked` turns false once its scripts put anything back. */
 private const val SHOP_PAGE_WATCH =
@@ -212,12 +242,44 @@ fun shopPageSample(site: String, why: ShopPageSampleRequestWhy, answer: ShopRead
 /** The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon"). */
 const val MOST_TRACK_PAGES = 10
 
+/** The most orders pages one read opens: the newest orders, then the next ones (Amazon's phone page shows ten). */
+const val MOST_ORDERS_PAGES = 3
+
+/** The most share links one read asks the shop for, and how long each is waited for, past the reader's own wait. */
+const val MOST_SHARES = 5
+const val SHARE_TIMEOUT = 10_000L
+
 /**
  * The packages of [orders] whose Track page a read opens: on the site, at most [MOST_TRACK_PAGES], newest first, and none
- * whose number the orders page names.
+ * whose number the orders page names, nor one added as a parcel Peek follows without the phone ([settled]).
  */
-fun trackPages(orders: List<ShopReaderOrder>): List<ShopReaderPackage> =
-    orders.flatMap { it.packages.orEmpty() }.filter { it.track != null && it.number == null }.distinctBy { it.key }.take(MOST_TRACK_PAGES)
+fun trackPages(orders: List<ShopReaderOrder>, settled: Set<String> = emptySet()): List<ShopReaderPackage> =
+    orders.flatMap { it.packages.orEmpty() }.filter { it.track != null && it.number == null && it.key !in settled }
+        .distinctBy { it.key }.take(MOST_TRACK_PAGES)
+
+/**
+ * The site's lines added as parcels that Peek follows without the phone ([added], by key; [followed], the parcels the
+ * phone follows): their Track pages would tell Peek nothing, so a read opens none for them.
+ */
+fun shopSettled(added: Map<String, ShopImport>, followed: Set<UUID>): Set<String> =
+    added.filter { (_, line) -> line.parcelId?.let { it !in followed } == true }.keys
+
+/**
+ * Whether a read asks the shop for the share link of a package whose Track page it read ([parcel], by [key]): one on its
+ * way, not in Peek yet, that the shop delivers itself ([shop] being its name) or whose page names no carrier's number,
+ * so that only the phone could follow it. Peek's server follows it from its share link.
+ */
+fun shopShares(parcel: ShopReaderParcel, key: String, shop: String, inPeek: Set<String>, added: Map<String, ShopImport>): Boolean {
+    if (added[key]?.parcel != null || parcel.trackingStage !in SHIPPED) return false
+    val number = parcel.number?.let(::shopNumber)?.takeIf { it.isNotEmpty() } ?: return true
+    return number !in inPeek && parcel.carrier?.let { fold(it) == fold(shop) } == true
+}
+
+/** A package's stages between leaving the shop and being delivered. */
+private val SHIPPED = setOf(
+    TrackingStage.Accepted, TrackingStage.InTransit, TrackingStage.OutForDelivery, TrackingStage.Customs,
+    TrackingStage.FailedAttempt, TrackingStage.ReadyForPickup,
+)
 
 /** One line of the pick list: a package, or an order that has none yet. */
 data class ShopPick(
@@ -240,6 +302,8 @@ data class ShopPick(
     val items: List<String>,
     /** Its Track page, as read, for the parcels the phone follows. */
     val reading: ShopReaderParcel?,
+    /** The share link the shop gave for it (Amazon's own delivery): Add adds the parcel by it, and Peek's server follows it. */
+    val share: String? = null,
 ) {
     enum class Kind {
         /** On its way: ticked. */
@@ -291,8 +355,10 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
  * Peek already ([inPeek], numbers as [shopNumber] writes them) is shown as such, and so is a line added from an earlier
  * list ([added], by key: a package added as a parcel, or a line not shipped yet kept as an order, whose order's own line
  * keeps its packages not shipped too); one its shop delivers itself is the shop's, [shop] being its name ("Amazon"). A
- * package whose number the orders page names is read from it ([ShopReaderPackage.said]); one whose page wasn't read this
- * time (past [MOST_TRACK_PAGES], or it didn't answer) is left for the next read, and so is an order left with none.
+ * package whose number the orders page names is read from it ([ShopReaderPackage.said]); one added as a parcel whose page
+ * wasn't read is in Peek; another whose page wasn't read this time (past [MOST_TRACK_PAGES], or it didn't answer) is
+ * left for the next read, and so is an order left with none. A package the shop gave a share link for ([shares], by
+ * key) is on its way, with or without a number.
  */
 fun shopPickList(
     orders: List<ShopReaderOrder>,
@@ -300,6 +366,7 @@ fun shopPickList(
     inPeek: Set<String>,
     shop: String,
     added: Map<String, ShopImport> = emptyMap(),
+    shares: Map<String, String> = emptyMap(),
 ): ShopPickList {
     val made = orders.map { order ->
         val packages = order.packages.orEmpty()
@@ -311,12 +378,19 @@ fun shopPickList(
         } else {
             packages.mapIndexedNotNull { index, box ->
                 val read = readings[box.key]
-                val reading = read ?: box.said ?: return@mapIndexedNotNull null
+                val items = box.items.orEmpty().ifEmpty { if (packages.size == 1) order.items.orEmpty() else emptyList() }
+                val reading = read ?: box.said
+                if (reading == null) {
+                    if (added[box.key]?.parcel == null) return@mapIndexedNotNull null
+                    return@mapIndexedNotNull ShopPick(box.key, ShopPick.Kind.InPeek, index + 1, packages.size, null, false, null, box.status, null, items, null)
+                }
                 val number = reading.number?.let(::shopNumber)?.takeIf { it.isNotEmpty() }
                 val stage = reading.trackingStage
+                val share = shares[box.key]
                 val kind = when {
                     number != null && (number in inPeek || added[box.key]?.parcel != null) -> ShopPick.Kind.InPeek
                     number != null -> if (stage == TrackingStage.Delivered) ShopPick.Kind.Delivered else ShopPick.Kind.OnTheWay
+                    share != null && stage != TrackingStage.Delivered -> ShopPick.Kind.OnTheWay
                     stage == TrackingStage.Delivered -> ShopPick.Kind.Nothing
                     else -> waiting(box.key)
                 }
@@ -330,8 +404,9 @@ fun shopPickList(
                     number = number,
                     status = reading.text ?: box.status,
                     stage = stage,
-                    items = box.items.orEmpty().ifEmpty { if (packages.size == 1) order.items.orEmpty() else emptyList() },
+                    items = items,
                     reading = read,
+                    share = share,
                 )
             }
         }
@@ -345,14 +420,15 @@ fun shopOrderKey(order: String?): String = "${order.orEmpty()}/"
 
 /**
  * The packages of [list] that give an order Peek keeps without a number ([kept], the order's id by the key of the line
- * it was kept from, for the orders still waiting) its number: in each order, the first package with a number, on its
- * way or delivered, whose own line was kept, or whose order's was. Each order is given one number.
+ * it was kept from, for the orders still waiting) its number: in each order, the first package with a number or a share
+ * link, on its way or delivered, whose own line was kept, or whose order's was. Each order is given one number.
  */
 fun shopNumbering(list: ShopPickList, kept: Map<String, UUID>): List<Triple<ShopPick, ShopPickOrder, UUID>> {
     val given = mutableSetOf<UUID>()
     return list.orders.flatMap { order ->
         order.picks.mapNotNull { pick ->
-            if (pick.number == null || (pick.kind != ShopPick.Kind.OnTheWay && pick.kind != ShopPick.Kind.Delivered)) return@mapNotNull null
+            if (pick.number == null && pick.share == null) return@mapNotNull null
+            if (pick.kind != ShopPick.Kind.OnTheWay && pick.kind != ShopPick.Kind.Delivered) return@mapNotNull null
             val id = kept[pick.key] ?: kept[shopOrderKey(order.order)] ?: return@mapNotNull null
             if (!given.add(id)) return@mapNotNull null
             Triple(pick, order, id)

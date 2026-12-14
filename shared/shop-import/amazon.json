@@ -2,7 +2,7 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-14.1",
+  "version": "2026-12-14.2",
   "enabled": true,
   "samples": true,
   "paths": {
@@ -227,6 +227,12 @@
         ".past-purchase-tile__asin-information-primary-text-container"
       ],
       "next": ["ul.a-pagination li.a-last a"],
+      "more": {
+        "state": { "css": "script[type='a-state']", "attr": "data-a-state", "key": "chunkState" },
+        "token": "nextContinuationToken",
+        "param": "page",
+        "carry": ["orderFilter", "timeFilter"]
+      },
       "list": ["#your-orders-mobile-content-container__end-of-items-divider", ".your-orders-content-container__content"]
     },
     "track": {
@@ -240,6 +246,14 @@
         "timeZone": "timezone"
       },
       "none": ["NOT_APPLICABLE", "NONE"],
+      "share": {
+        "path": "/progress-tracker/package/actions/share-tracking-url",
+        "token": "\\bcsrfToken\\s*=\\s*'([^'\\s]{8,400})'",
+        "form": { "csrfToken": "token", "orderId": "order", "shipmentId": "shipment", "packageIndex": "index" },
+        "fixed": { "baseUrl": "/progress-tracker/package/share/?unauthenticated=1&vt=SHARED_PACKAGE_TRACKING" },
+        "ok": "success",
+        "link": "value"
+      },
       "promise": ["h1.pt-promise-main-slot"],
       "number": [".pt-delivery-card-trackingId"],
       "numberPattern": "^(?=[A-Z]*\\d)[A-Z0-9]{8,40}$",

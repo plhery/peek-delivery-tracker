@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInThisContext } from 'node:vm';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import aliexpress from '../../shared/shop-import/aliexpress.json';
 import amazon from '../../shared/shop-import/amazon.json';
 import ebay from '../../shared/shop-import/ebay.json';
@@ -12,7 +12,7 @@ import temu from '../../shared/shop-import/temu.json';
  * The shop reader the apps run in a shop's web view (shared/shop-import/reader.js), with each shop's rules, on pages
  * written by hand with made-up orders (shared/shop-import/fixtures/<shop>). Nothing here comes from a real account.
  */
-type Reader = (doc: Document, url: string, rules: unknown, site: string, now: number, options?: { sample?: boolean }) => Record<string, unknown>;
+type Reader = (doc: Document, url: string, rules: unknown, site: string, now: number, options?: { sample?: boolean; share?: boolean }) => Record<string, unknown>;
 
 const shared = join(__dirname, '..', '..', 'shared', 'shop-import');
 const reader = runInThisContext(readFileSync(join(shared, 'reader.js'), 'utf8')) as Reader;
@@ -184,6 +184,19 @@ describe('the shop reader on Amazon', () => {
         }],
       },
     ]);
+  });
+
+  it('takes the next orders of the page a phone gets from its state: the page with its token and filters', () => {
+    const chunk = (state: object) => fixture('orders-mobile.html').replace('</body>',
+      `<script type="a-state" data-a-state="{&quot;key&quot;:&quot;chunkState&quot;}">${JSON.stringify(state)}</script></body>`);
+    const at = 'https://www.amazon.fr/-/en/your-orders/orders?ref_=ppx_yo_mob_b_more';
+
+    expect(read(chunk({ nextStartIndex: 10, nextContinuationToken: '1', orderFilter: 'UNIFIED', timeFilter: 'months-3' }), at))
+      .toMatchObject({ understood: true, next: `${at}&page=1&orderFilter=UNIFIED&timeFilter=months-3` });
+    expect(read(chunk({ nextContinuationToken: 2, orderFilter: 'UNIFIED' }), `${at}&page=1&timeFilter=year-2025`).next)
+      .toBe(`${at}&page=2&timeFilter=year-2025&orderFilter=UNIFIED`);
+    // The last orders: the state names no token.
+    expect(read(chunk({ orderFilter: 'UNIFIED', timeFilter: 'months-3' }), at).next).toBeNull();
   });
 
   it('lists a package once with every item when a tile per item links to it, and an overview link by its own index', () => {
@@ -497,6 +510,104 @@ describe('the shop reader on Amazon', () => {
     expect(new RegExp(one.numberPattern).test('TRACKING')).toBe(false);
     expect(new RegExp(list.orderPattern).test('402-0000000-0000001')).toBe(true);
     expect('/-/en/your-orders/orders'.replace(new RegExp(amazon.paths.language), '')).toBe('/your-orders/orders');
+  });
+});
+
+describe('the shop reader asked for a parcel\'s share link on Amazon\'s Track page', () => {
+  /** XMLHttpRequest as the page's window holds it: what the reader asked, answered by the test. */
+  class Request {
+    static made: Request[] = [];
+    method = '';
+    url = '';
+    headers: Record<string, string> = {};
+    body = '';
+    timeout = 0;
+    responseText = '';
+    onload: (() => void) | null = null;
+    onerror: (() => void) | null = null;
+    ontimeout: (() => void) | null = null;
+    constructor() { Request.made.push(this); }
+    open(method: string, url: string) { this.method = method; this.url = url; }
+    setRequestHeader(name: string, value: string) { this.headers[name] = value; }
+    send(body: string) { this.body = body; }
+  }
+
+  type Shared = { done: boolean; link?: string | null } | undefined;
+  const view = window as unknown as { XMLHttpRequest: unknown; peekShare?: Shared };
+  const token = '<script>window.ue_csm = window; var csrfToken = \'SynthToken0000000000\';</script>';
+  /** The Track page in the window's own document, as the apps' web views hold it, with its token or without. */
+  const asked = (html: string, options: { share?: boolean } = { share: true }, url = track) => {
+    document.body.innerHTML = html;
+    return reader(document, url, amazon, 'amazon.fr', now, options);
+  };
+
+  let real: unknown;
+  beforeEach(() => {
+    real = view.XMLHttpRequest;
+    view.XMLHttpRequest = Request;
+    Request.made = [];
+    delete view.peekShare;
+  });
+  afterEach(() => {
+    view.XMLHttpRequest = real;
+    document.body.innerHTML = '';
+  });
+
+  it('posts the page\'s token and the parcel\'s order, shipment and package as its Share button does, and keeps the link', () => {
+    const answer = asked(fixture('track-amazon.html') + token);
+    expect(answer).toMatchObject({ page: 'track', understood: true, share: true });
+    expect(Request.made).toHaveLength(1);
+    const [request] = Request.made;
+    expect(request).toMatchObject({
+      method: 'POST', url: 'https://www.amazon.fr/progress-tracker/package/actions/share-tracking-url', timeout: 8000,
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' },
+    });
+    expect(Object.fromEntries(new URLSearchParams(request!.body))).toEqual({
+      csrfToken: 'SynthToken0000000000', orderId: '402-0000000-0000001', shipmentId: 'SynthShip01', packageIndex: '0',
+      baseUrl: '/progress-tracker/package/share/?unauthenticated=1&vt=SHARED_PACKAGE_TRACKING',
+    });
+    expect(view.peekShare).toEqual({ done: false });
+
+    request!.responseText = '{"value":"https://amzn.eu/d/SynthLink1","responseCode":"SUCCESS","success":true}';
+    request!.onload!();
+    expect(view.peekShare).toEqual({ done: true, link: 'https://amzn.eu/d/SynthLink1' });
+  });
+
+  it('keeps no link where the shop refuses, fails or answers something else', () => {
+    const answers: [string, (request: Request) => void][] = [
+      ['a refusal', (request) => {
+        request.responseText = '{"value":"https://www.amazon.fr/gp/sign-in.html","responseCode":"INVALID_TOKEN"}';
+        request.onload!();
+      }],
+      ['a page', (request) => {
+        request.responseText = '<html></html>';
+        request.onload!();
+      }],
+      ['no address', (request) => {
+        request.responseText = '{"value":"javascript:alert(1)","success":true}';
+        request.onload!();
+      }],
+      ['an error', (request) => request.onerror!()],
+      ['no answer in time', (request) => request.ontimeout!()],
+    ];
+    for (const [what, answer] of answers) {
+      Request.made = [];
+      expect(asked(fixture('track-amazon.html') + token).share, what).toBe(true);
+      answer(Request.made[0]!);
+      expect(view.peekShare, what).toEqual({ done: true, link: null });
+    }
+  });
+
+  it('asks nothing unless asked to, on a page without its token, on another page, or for a shop without a way to', () => {
+    expect(asked(fixture('track-amazon.html') + token, {})).not.toHaveProperty('share');
+    expect(asked(fixture('track-amazon.html')).share).toBe(false);
+    expect(asked(fixture('orders-mobile.html') + token, { share: true }, orders).share).toBe(false);
+    expect(asked(fixture('track-amazon.html') + token, { share: true }, track.replace('www.amazon.fr', 'www.example.com')).share).toBe(false);
+    const silent = structuredClone(amazon) as { read: { track: { share?: unknown } } };
+    delete silent.read.track.share;
+    document.body.innerHTML = fixture('track-amazon.html') + token;
+    expect(reader(document, track, silent, 'amazon.fr', now, { share: true })).not.toHaveProperty('share');
+    expect(Request.made).toEqual([]);
   });
 });
 

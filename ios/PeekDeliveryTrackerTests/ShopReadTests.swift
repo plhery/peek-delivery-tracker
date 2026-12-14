@@ -3,10 +3,11 @@ import WebKit
 import XCTest
 @testable import PeekDeliveryTracker
 
-/// A read of Amazon's site: the orders page, then the Track pages of the newest packages, each read once it has loaded,
-/// and again while it builds itself, in a page the read's screen holds; the packages offered to pick, those on their
-/// way ticked; Add adds them as the shop's parcels, sends what the Track page said of one the phone follows and keeps an
-/// order not shipped yet. A page the reader doesn't recognise in time fails; a sign-in or check stops the read. The
+/// A read of Amazon's site: the orders page and the next ones, then the Track pages of the newest packages but those
+/// Peek follows without the phone, each read once it has loaded, and again while it builds itself, in a page the read's
+/// screen holds; the packages offered to pick, those on their way ticked; Add adds them as the shop's parcels, by the
+/// share link the shop gave for one only the phone could follow, sends what the Track page said of one the phone
+/// follows and keeps an order not shipped yet. A page the reader doesn't recognise in time fails; a sign-in or check stops the read. The
 /// pages are fakes answering what the reader would, and the shared fixtures (shared/shop-import/fixtures/amazon) under a
 /// made-up address for the reader itself. A read that fails reports the census of the last page it saw; where the
 /// shop's rules ask for pages, the page is sent masked, with its picture. Android's is ui/settings/ShopReadTest.kt.
@@ -39,6 +40,10 @@ final class ShopReadTests: XCTestCase {
         var sampled: ((URL) -> String?)?
         /// What each check of the masked page answers in turn, then "masked".
         var checks: [String] = []
+        /// What the reader answers asked for a share link, by address: nil answers as for a read.
+        var sharing: ((URL) -> String?)?
+        /// What the shop's answer to a share link reads in turn, by a part of the Track page's address, the last again.
+        var shared: [String: [String?]] = [:]
         /// The page's picture.
         var image: CGImage?
         /// How many times the page was masked.
@@ -63,6 +68,13 @@ final class ShopReadTests: XCTestCase {
             scripts.append(script)
             guard let current else { return nil }
             if script == ShopReading.masked { return checks.isEmpty ? "masked" : checks.removeFirst() }
+            if script == ShopReading.shared {
+                guard let part = shared.keys.first(where: { current.absoluteString.contains($0) }),
+                      let answers = shared[part], let first = answers.first else { return nil }
+                if answers.count > 1 { shared[part]?.removeFirst() }
+                return first
+            }
+            if script.contains("{share:true}"), let sharing { return sharing(current) }
             if script.contains("{sample:true}"), let sampled {
                 samples += 1
                 return sampled(current)
@@ -78,10 +90,11 @@ final class ShopReadTests: XCTestCase {
         func picture() async -> CGImage? { image }
     }
 
-    /// Amazon's pages for the made-up orders of ShopReadingTests: the orders page, then each package's Track page.
+    /// Amazon's pages for the made-up orders of ShopReadingTests: the orders page and the next one, with none, then each
+    /// package's Track page.
     private static func pages(orders: String = ShopReadingTests.ordersJSON, skipping: String? = nil) -> (URL) -> String? {
         { url in
-            if url.path == "/your-orders/orders" { return orders }
+            if url.path == "/your-orders/orders" { return url.query?.contains("startIndex=10") == true ? noMore : orders }
             let query = url.query ?? ""
             if let skipping, query.contains(skipping) { return nil }
             if query.contains("SynthShip01") { return ShopReadingTests.amazonDelivered }
@@ -90,6 +103,9 @@ final class ShopReadTests: XCTestCase {
             return nil
         }
     }
+
+    /// An orders page without orders.
+    private static let noMore = #"{"schema":1,"page":"orders","understood":true,"orders":[]}"#
 
     private func read(_ page: ShopWebPage, timeout: Duration = .seconds(5), served: String = ShopReadTests.served,
                       imports: ShopImports? = nil) -> ShopRead {
@@ -113,7 +129,7 @@ final class ShopReadTests: XCTestCase {
     /// A fake of ParcelStore's adding: what it was asked, and the parcels it answers, followed by the server unless
     /// `unsupported` names them.
     private final class Added {
-        var parcels: [(number: String, label: String, site: String, order: UUID?, parcel: Parcel)] = []
+        var parcels: [(number: String, label: String, site: String, order: UUID?, url: String?, parcel: Parcel)] = []
         var orders: [ParcelOrder] = []
         var orderDetails: [ShopOrderDetails] = []
         var readings: [(UUID, ShopReadingRequest)] = []
@@ -121,16 +137,21 @@ final class ShopReadTests: XCTestCase {
         var unsupported: Set<String> = []
         var keepFailure: Error?
         var addFailure: Error?
+        /// The parcels share links name, by link; the links read; parcels added by them, by site; links that failed.
+        var links: [String: ShopLinkOutcome.Found] = [:]
+        var linksRead: [String] = []
+        var shared: [String] = []
+        var shareFailed: [String] = []
 
         var adder: ShopRead.Adder {
             ShopRead.Adder(
-                add: { [self] number, label, carrier, site, order in
+                add: { [self] number, label, carrier, site, order, url in
                     if let addFailure { throw addFailure }
                     let parcel = Parcel(id: UUID(), trackingNumber: number, label: label, carrier: carrier,
                                         createdAt: "2026-12-13T10:00:00Z",
                                         syncStatus: unsupported.contains(number) ? .unsupported : .pending,
                                         notificationsMuted: false)
-                    parcels.append((number, label, site, order, parcel))
+                    parcels.append((number, label, site, order, url, parcel))
                     return parcel
                 },
                 keepOrder: { [self] label, details in
@@ -141,7 +162,13 @@ final class ShopReadTests: XCTestCase {
                     return order
                 },
                 reading: { [self] parcel, value in readings.append((parcel, value)) },
-                numbered: { [self] site in numbered.append(site) }
+                numbered: { [self] site in numbered.append(site) },
+                link: { [self] link in
+                    linksRead.append(link)
+                    return links[link]
+                },
+                shared: { [self] site in shared.append(site) },
+                shareFailed: { [self] why in shareFailed.append(why) }
             )
         }
     }
@@ -162,10 +189,11 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(read.outcome, .read)
         XCTAssertEqual(read.progress, 1)
 
-        // The orders, then the Track pages, each read for amazon.fr with the rules as served.
+        // The orders, the next orders page, then the Track pages, each read for amazon.fr with the rules as served.
         XCTAssertEqual(page.loads.first, read.start)
-        XCTAssertEqual(page.loads.dropFirst().map { $0.query?.contains("SynthShip0") }, [true, true, true])
-        XCTAssertEqual(page.loads.count, 4)
+        XCTAssertEqual(page.loads.dropFirst().first?.query?.contains("startIndex=10"), true)
+        XCTAssertEqual(page.loads.dropFirst(2).map { $0.query?.contains("SynthShip0") }, [true, true, true])
+        XCTAssertEqual(page.loads.count, 5)
         XCTAssertTrue(!page.scripts.isEmpty && page.scripts.allSatisfy { $0.contains(#""amazon.fr""#) && $0.contains(#""shop": "amazon""#) })
 
         // On their way and not shipped ticked; delivered not; the e-book can't be.
@@ -224,9 +252,9 @@ final class ShopReadTests: XCTestCase {
         var adder = added.adder
         let add = adder.add
         var steps: [String] = []
-        adder.add = { number, label, carrier, site, order in
+        adder.add = { number, label, carrier, site, order, url in
             steps.append("\(read.addingDone)/\(read.addingOf)")
-            return try await add(number, label, carrier, site, order)
+            return try await add(number, label, carrier, site, order, url)
         }
         let (count, failure) = await read.add(list, with: adder)
         XCTAssertNil(failure)
@@ -352,9 +380,9 @@ final class ShopReadTests: XCTestCase {
         let read = read(page)
         let outcome = await read.run(inPeek: [])
         XCTAssertEqual(outcome, .read)
-        XCTAssertEqual(page.loads.count, 4)
-        // The orders page read three times, the UPS package's Track page twice, the two others once.
-        XCTAssertEqual(page.scripts.count, 3 + 2 + 1 + 1)
+        XCTAssertEqual(page.loads.count, 5)
+        // The orders page read three times, the next once, the UPS package's Track page twice, the two others once.
+        XCTAssertEqual(page.scripts.count, 3 + 1 + 2 + 1 + 1)
         XCTAssertTrue(page.building.values.allSatisfy(\.isEmpty))
         // The UPS package, read once its Track page showed it.
         let list = try list(read)
@@ -444,9 +472,12 @@ final class ShopReadTests: XCTestCase {
         XCTAssertTrue(imports.of(account, site: "amazon.de").isEmpty)
 
         // The next read offers nothing of it again, even where the parcel has left Peek since, and says it is all in Peek.
-        let next = read(AnswerPage(Self.pages()))
+        // The parcels Peek follows without the phone need no Track page: only the lamp's is opened.
+        let nextPage = AnswerPage(Self.pages())
+        let next = read(nextPage)
         let outcome = await next.run(ShopRead.Holding(added: kept, waiting: added.orders), with: Added().adder)
         XCTAssertEqual(outcome, .nothing)
+        XCTAssertEqual(nextPage.loads.dropFirst(2).map { $0.query?.contains("SynthShip03") }, [true])
         guard case .allInPeek(let shown) = next.state else { return XCTFail("\(next.state)") }
         XCTAssertFalse(shown.picks.contains(where: \.pickable))
         for line in [kettle, filters, lamp] {
@@ -512,6 +543,171 @@ final class ShopReadTests: XCTestCase {
         ), with: none.adder)
         XCTAssertTrue(none.parcels.isEmpty)
     }
+
+    // MARK: - More orders, and share links
+
+    /// The orders page names the next, which names the next: a read opens three at most, and takes no order twice.
+    func testAReadOpensTheNextOrdersPagesThreeAtMost() async throws {
+        let first = #"""
+            {"schema":1,"page":"orders","understood":true,"orders":[
+              {"order":"402-0000000-0000001","placed":"2026-12-08","items":["Bouilloire électrique 1,7 L"],"packages":[
+                {"order":"402-0000000-0000001","shipment":"SynthShip01","index":"0","items":["Bouilloire électrique 1,7 L"],
+                 "track":"https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000001&shipmentId=SynthShip01&packageIndex=0"}]}],
+             "next":"https://www.amazon.fr/your-orders/orders?page=synthPage1&timeFilter=months-3"}
+            """#
+        let second = #"""
+            {"schema":1,"page":"orders","understood":true,"orders":[
+              {"order":"402-0000000-0000002","placed":"2026-12-12","items":["Lampe de bureau LED"],"packages":[
+                {"order":"402-0000000-0000002","shipment":"SynthShip03","index":"0","items":["Lampe de bureau LED"],
+                 "track":"https://www.amazon.fr/progress-tracker/package?orderId=402-0000000-0000002&shipmentId=SynthShip03&packageIndex=0"}]}],
+             "next":"https://www.amazon.fr/your-orders/orders?page=synthPage2&timeFilter=months-3"}
+            """#
+        let third = #"""
+            {"schema":1,"page":"orders","understood":true,"orders":[
+              {"order":"402-0000000-0000001","placed":"2026-12-08","items":["Bouilloire électrique 1,7 L"],"packages":[]},
+              {"order":"D01-0000000-0000003","placed":"2026-12-02","items":["Livre numérique : Un roman inventé"],"packages":[],"nothing":true}],
+             "next":"https://www.amazon.fr/your-orders/orders?page=synthPage3&timeFilter=months-3"}
+            """#
+        let page = AnswerPage { url in
+            let query = url.query ?? ""
+            if url.path == "/your-orders/orders" {
+                if query.contains("synthPage1") { return second }
+                if query.contains("synthPage2") { return third }
+                if query.contains("synthPage3") { return Self.noMore }
+                return first
+            }
+            if query.contains("SynthShip01") { return ShopReadingTests.amazonDelivered }
+            if query.contains("SynthShip03") { return ShopReadingTests.notShipped }
+            return nil
+        }
+        let read = read(page)
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .read)
+        XCTAssertEqual(page.loads.prefix(3).map { $0.path }, Array(repeating: "/your-orders/orders", count: 3))
+        XCTAssertFalse(page.loads.contains { ($0.query ?? "").contains("synthPage3") }, "A fourth orders page is opened")
+        XCTAssertEqual(page.loads.dropFirst(3).map { ($0.query ?? "").contains("SynthShip0") }, [true, true])
+        let list = try list(read)
+        XCTAssertEqual(list.orders.compactMap(\.order).sorted(), ["402-0000000-0000001", "402-0000000-0000002", "D01-0000000-0000003"])
+    }
+
+    /// Amazon delivers the kettle itself, and the lamp's page names no number: the shop is asked for their share links,
+    /// as its Share button does, and Add adds them as parcels Peek's server follows by those links. The UPS package is
+    /// added by its number. A link the shop gave is not asked for again.
+    func testAReadAsksForTheShareLinksOfPackagesOnlyThePhoneCouldFollowAndAddsThemByThem() async throws {
+        ShopRead.links = [:]
+        let page = AnswerPage(Self.sharing)
+        page.sharing = { _ in Self.asked(true) }
+        page.shared = ["SynthShip01": [nil, #"{"link":"https://amzn.eu/d/synthKettle"}"#],
+                       "SynthShip03": [#"{"link":"https://amzn.eu/d/synthLamp"}"#]]
+        let read = read(page)
+        let added = Added()
+        let outcome = await read.run(ShopRead.Holding(), with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertEqual(page.scripts.filter { $0.contains("{share:true}") }.count, 2)
+        XCTAssertTrue(added.shareFailed.isEmpty)
+        let list = try list(read)
+        let (kettle, filters, lamp) = (list.onTheWay[0].picks[0], list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+        XCTAssertEqual([kettle.share, filters.share, lamp.share], ["https://amzn.eu/d/synthKettle", nil, "https://amzn.eu/d/synthLamp"])
+        XCTAssertEqual([kettle.kind, filters.kind, lamp.kind], [.onTheWay, .onTheWay, .onTheWay])
+        XCTAssertEqual(read.picked(list).count, 3)
+
+        let shareURL = { (token: String) in "https://www.amazon.fr/progress-tracker/package/share/?shareToken=\(token)&vt=SHARED_PACKAGE_TRACKING" }
+        added.links = [
+            "https://amzn.eu/d/synthKettle": ShopLinkOutcome.Found(trackingNumber: "synth-kettle", carrier: .amazonOrder,
+                                                                    trackingURL: shareURL("synth-kettle")),
+            "https://amzn.eu/d/synthLamp": ShopLinkOutcome.Found(trackingNumber: "synth-lamp", carrier: .amazonOrder,
+                                                                  trackingURL: shareURL("synth-lamp"))
+        ]
+        let (count, failure) = await read.add(list, with: added.adder)
+        XCTAssertNil(failure)
+        XCTAssertEqual(count, 3)
+        XCTAssertEqual(added.parcels.map(\.number), ["synth-kettle", "1Z999AA10123456784", "synth-lamp"])
+        XCTAssertEqual(added.parcels.map(\.parcel.carrier), [.amazonOrder, .ups, .amazonOrder])
+        XCTAssertEqual(added.parcels.map(\.url), [shareURL("synth-kettle"), nil, shareURL("synth-lamp")])
+        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "Filtres à eau, lot de 3", "Lampe de bureau LED"])
+        XCTAssertEqual(added.shared, ["amazon.fr", "amazon.fr"])
+        XCTAssertTrue(added.orders.isEmpty)
+        XCTAssertTrue(added.readings.isEmpty, "Peek's server follows them")
+
+        // The next read takes the links it was given.
+        let again = AnswerPage(Self.sharing)
+        again.sharing = { _ in Self.asked(true) }
+        let next = self.read(again)
+        _ = await next.run(inPeek: [])
+        XCTAssertFalse(again.scripts.contains { $0.contains("{share:true}") })
+        XCTAssertEqual(try self.list(next).onTheWay[0].picks[0].share, "https://amzn.eu/d/synthKettle")
+    }
+
+    /// No share link: the shop gave none, the reader couldn't ask, nothing came in time, or Peek couldn't read the
+    /// link. Each is counted, and the package is offered as without one. Rules without a way to ask stop the asking.
+    func testAShareLinkThatDoesntComeIsCountedAndThePackageOfferedAsBefore() async throws {
+        ShopRead.links = [:]
+        let page = AnswerPage(Self.sharing)
+        page.sharing = { url in Self.asked(!(url.query ?? "").contains("SynthShip03")) }
+        page.shared = ["SynthShip01": [#"{"link":null}"#]]
+        let read = read(page)
+        let added = Added()
+        _ = await read.run(ShopRead.Holding(), with: added.adder)
+        XCTAssertEqual(added.shareFailed, ["refused", "unasked"])
+        let list = try list(read)
+        XCTAssertEqual(list.picks.map(\.share), [nil, nil, nil, nil])
+        XCTAssertEqual(list.picks.map(\.kind), [.onTheWay, .onTheWay, .notShipped, .nothing])
+
+        let slow = AnswerPage(Self.sharing)
+        slow.sharing = { _ in Self.asked(true) }
+        slow.shared = ["SynthShip03": [#"{"link":"https://amzn.eu/d/synthLamp"}"#]]
+        let late = self.read(slow, timeout: .milliseconds(600))
+        let lateAdded = Added()
+        _ = await late.run(ShopRead.Holding(), with: lateAdded.adder)
+        XCTAssertEqual(lateAdded.shareFailed, ["timeout"])
+        let lateList = try self.list(late)
+        XCTAssertEqual(lateList.picks.map(\.share), [nil, nil, "https://amzn.eu/d/synthLamp", nil])
+
+        // A link Peek can't read: the kettle is added by its number, the lamp kept as an order.
+        lateAdded.unsupported = ["TBA312345678901"]
+        let (count, failure) = await late.add(lateList, with: lateAdded.adder)
+        XCTAssertNil(failure)
+        XCTAssertEqual(count, 3)
+        XCTAssertEqual(lateAdded.linksRead, ["https://amzn.eu/d/synthLamp"])
+        XCTAssertEqual(lateAdded.shareFailed, ["timeout", "unresolved"])
+        XCTAssertEqual(lateAdded.parcels.map(\.number), ["TBA312345678901", "1Z999AA10123456784"])
+        XCTAssertEqual(lateAdded.orders.map(\.label), ["Lampe de bureau LED"])
+        XCTAssertTrue(lateAdded.shared.isEmpty)
+
+        // Rules that say nothing of share links: the reader answers none, and no other package is asked for.
+        let silent = AnswerPage(Self.sharing)
+        silent.sharing = { _ in #"{"schema":1,"page":"track","understood":true}"# }
+        let quiet = self.read(silent)
+        let quietAdded = Added()
+        _ = await quiet.run(ShopRead.Holding(), with: quietAdded.adder)
+        XCTAssertEqual(silent.scripts.filter { $0.contains("{share:true}") }.count, 1)
+        XCTAssertTrue(quietAdded.shareFailed.isEmpty)
+    }
+
+    /// The made-up orders with the kettle on its way, delivered by Amazon, and the lamp shipped without a number.
+    private static func sharing(_ url: URL) -> String? {
+        let query = url.query ?? ""
+        if query.contains("SynthShip01") { return amazonOnItsWay }
+        if query.contains("SynthShip03") { return shippedWithoutNumber }
+        return pages()(url)
+    }
+
+    /// The reader's answer asked for a share link: whether it asked.
+    private static func asked(_ asked: Bool) -> String {
+        #"{"schema":1,"page":"track","understood":true,"share":\#(asked)}"#
+    }
+
+    private static let amazonOnItsWay = #"""
+        {"schema":1,"page":"track","understood":true,"parcel":{"order":"402-0000000-0000001","shipment":"SynthShip01","index":"0",
+          "code":"IN_TRANSIT","stage":"in_transit","text":"Arrive demain","number":"TBA312345678901","carrier":"Amazon",
+          "timeZone":"Europe/Paris","updates":[],"dropped":0}}
+        """#
+
+    private static let shippedWithoutNumber = #"""
+        {"schema":1,"page":"track","understood":true,"parcel":{"order":"402-0000000-0000002","shipment":"SynthShip03","index":"0",
+          "code":"IN_TRANSIT","stage":"in_transit","text":"Arrive vendredi","number":null,"carrier":null,
+          "timeZone":"Europe/Paris","updates":[],"dropped":0}}
+        """#
 
     func testTheReadFollowsNoLinkOffTheSite() {
         let read = read(AnswerPage { _ in nil })
@@ -888,7 +1084,8 @@ final class ShopReadTests: XCTestCase {
         let readOutcome = await read.run(inPeek: [])
 
         XCTAssertEqual(readOutcome, .read)
-        XCTAssertEqual(page.loads.map(\.host), Array(repeating: "shop.invalid", count: 4))
+        // The orders page, its next (the same fixture: no order twice), then the three Track pages.
+        XCTAssertEqual(page.loads.map(\.host), Array(repeating: "shop.invalid", count: 5))
         let list = try list(read)
         XCTAssertEqual(list.onTheWay.map(\.order), ["402-0000000-0000001", "402-0000000-0000002"])
         XCTAssertEqual(list.delivered.map(\.order), ["D01-0000000-0000003"])

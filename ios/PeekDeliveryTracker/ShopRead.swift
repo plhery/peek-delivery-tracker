@@ -25,11 +25,13 @@ enum ShopReadState: Equatable {
 }
 
 /// One read of `site`, in a page of the reader's data store for it that the read's screen holds out of sight
-/// (`page`): the orders page the rules name, then the Track pages of the newest packages (at most ten), each read by the
-/// shop reader (`reader`, with the shop's rules as served, `served`) once it has loaded, and given up after
-/// `pageTimeout`. An orders or Track page the reader doesn't understand yet is read again every half second until it
-/// does or that time is up: some shops build those pages in the browser after they have loaded. A sign-in or check page
-/// stops it. It ends with the pick list, or why there is none (`state`), and what the server is told (`outcome`), with
+/// (`page`): the orders page the rules name and the next ones (at most three), then the Track pages of the newest
+/// packages (at most ten) but those added as parcels Peek follows without the phone, each read by the shop reader
+/// (`reader`, with the shop's rules as served, `served`) once it has loaded, and given up after `pageTimeout`. Where
+/// the rules say how, the shop is asked for the share link of a package on its way that only the phone could follow
+/// (at most five), which Peek's server follows once it is added. An orders or Track page the reader doesn't understand
+/// yet is read again every half second until it does or that time is up: some shops build those pages in the browser
+/// after they have loaded. A sign-in or check page stops it. It ends with the pick list, or why there is none (`state`), and what the server is told (`outcome`), with
 /// the census of the page it ended on where it failed or didn't understand it (`report`). The page stays on the shop's
 /// site, and nothing leaves the device during a read but what it moves on in Peek: an order kept without a number takes
 /// the first one its packages show, and the parcels the phone follows from the site hear what their Track pages say.
@@ -87,6 +89,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private var errorPage = false
     private lazy var script = ShopReading.script(source: reader, rules: served, site: site.site)
     private lazy var sampleScript = ShopReading.sampleScript(source: reader, rules: served, site: site.site)
+    private lazy var shareScript = ShopReading.shareScript(source: reader, rules: served, site: site.site)
+    /// The share links the shops gave on this device, by site and package: a package's link is asked for once.
+    static var links: [String: String] = [:]
 
     /// What the read waits for, in the order it came.
     private enum Event {
@@ -176,23 +181,55 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         guard let first = await open(page, start) else { return cancelled ? nil : end(.failed, .failed) }
         if let stop = stopped(first) { return stop }
         guard first.page == Self.orders, first.understood == true else { return end(.failed, .notUnderstood) }
-        let orders = first.orders ?? []
-        let tracks = ShopReading.trackPages(orders)
+        var orders = first.orders ?? []
+        // The next orders pages, while the shop has more: one that fails or isn't understood ends them.
+        var opened: Set<URL> = [start]
+        var more = first.next
+        while opened.count < ShopReading.mostOrdersPages, let next = more.flatMap(URL.init(string:)),
+              opened.insert(next).inserted {
+            guard let answer = await open(page, next) else {
+                if cancelled { return nil }
+                break
+            }
+            if let stop = stopped(answer) { return stop }
+            guard answer.page == Self.orders, answer.understood == true else { break }
+            let known = Set(orders.compactMap(\.order))
+            orders += (answer.orders ?? []).filter { $0.order.map { !known.contains($0) } ?? true }
+            more = answer.next
+        }
+        let pages = opened.count
+        let settled = ShopReading.settled(holding.added, followed: Set(holding.followed.values))
+        let tracks = ShopReading.trackPages(orders, settled: settled)
         var readings: [String: ShopReaderParcel] = [:]
+        var shares: [String: String] = [:]
+        var asked = 0
+        var sharing = true
         readAt = now()
         for (index, box) in tracks.enumerated() {
-            progress = Double(index + 1) / Double(tracks.count + 1)
+            progress = Double(pages + index) / Double(pages + tracks.count)
             guard let track = box.track.flatMap(URL.init(string:)) else { continue }
             guard let answer = await open(page, track) else {
                 if cancelled { return nil }
                 continue
             }
             if let stop = stopped(answer) { return stop }
-            if answer.page == Self.track, answer.understood == true, let parcel = answer.parcel { readings[box.key] = parcel }
+            guard answer.page == Self.track, answer.understood == true, let parcel = answer.parcel else { continue }
+            readings[box.key] = parcel
+            guard sharing, asked < ShopReading.mostShares,
+                  ShopReading.shares(parcel, key: box.key, shop: rules.name, inPeek: holding.inPeek, added: holding.added)
+            else { continue }
+            asked += 1
+            let shared = await share(page, key: box.key)
+            if cancelled { return nil }
+            switch shared {
+            case .link(let link): shares[box.key] = link
+            case .none: sharing = false
+            case .failed(let why): adder?.shareFailed(why)
+            }
         }
         progress = 1
         let list = ShopReading.pickList(orders, readings: readings, inPeek: holding.inPeek, shop: rules.name,
-                                        added: holding.added)
+                                        added: holding.added, shares: shares)
         if let adder {
             await follow(list, holding.followed, adder)
             await number(list, holding, adder)
@@ -238,6 +275,49 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         guard case .picking(let list) = state else { return [] }
         return list.picks.filter { $0.pickable && !done.contains($0.key) && !seen.contains($0.key) }
     }
+
+    /// What the shop answered when asked for a package's share link.
+    private enum Shared: Equatable {
+        case link(String)
+        /// The shop's rules have no way to ask.
+        case none
+        /// Why none came: the reader couldn't ask (`unasked`), the shop gave none (`refused`), or nothing came in time
+        /// (`timeout`).
+        case failed(String)
+    }
+
+    /// Asks the shop for the share link of the package whose Track page `page` shows (`key`), as its Share button does,
+    /// and waits for it, at most `ShopReading.shareTimeout` and no longer than a page. A link the shop gave before on
+    /// this device isn't asked for again.
+    private func share(_ page: ShopWebPage, key: String) async -> Shared {
+        let saved = "\(site.site) \(key)"
+        if let link = Self.links[saved] { return .link(link) }
+        switch ShopReaderAnswer.of(await page.evaluate(shareScript))?.share {
+        case nil: return .none
+        case false?: return .failed("unasked")
+        case true?: break
+        }
+        let deadline = arm(min(ShopReading.shareTimeout, pageTimeout))
+        while true {
+            if let answer = ShopReading.sharedLink(await page.evaluate(ShopReading.shared)) {
+                guard let link = answer else { return .failed("refused") }
+                Self.links[saved] = link
+                return .link(link)
+            }
+            let again = arm(Self.shareAgain)
+            pause: while true {
+                switch await next() {
+                case .timer(let at) where at == again: break pause
+                case .timer(let at) where at == deadline: return .failed("timeout")
+                case .cancelled: return .failed("cancelled")
+                default: continue
+                }
+            }
+        }
+    }
+
+    /// How often a share link asked for is looked for.
+    private static let shareAgain: Duration = .milliseconds(250)
 
     /// The end of a read that a sign-in or check page stops, else nil.
     private func stopped(_ answer: ShopReaderAnswer) -> ShopReadResultRequestOutcome? {
@@ -368,9 +448,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     /// How a read adds what the reader ticked, and numbers the orders kept: `ParcelStore`'s, or a test's fake.
     struct Adder {
-        /// Adds a parcel of the shop's site: the number, its name, its carrier and the site; in place of the order kept
-        /// without a number (`order`) where it is that order's.
-        var add: @MainActor (_ number: String, _ label: String, _ carrier: CarrierID, _ site: String, _ order: UUID?) async throws -> Parcel
+        /// Adds a parcel of the shop's site: the number, its name, its carrier and the site, and the link the carrier
+        /// tracks it by where it needs one; in place of the order kept without a number (`order`) where it is that
+        /// order's.
+        var add: @MainActor (_ number: String, _ label: String, _ carrier: CarrierID, _ site: String, _ order: UUID?,
+                             _ trackingURL: String?) async throws -> Parcel
         /// Keeps an order without a number yet, by its name, with its shop, day and stage, and answers it.
         var keepOrder: @MainActor (_ label: String, _ details: ShopOrderDetails) async throws -> ParcelOrder
         /// What the phone read on the Track page of a parcel the server can't follow.
@@ -379,6 +461,14 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var carrier: @MainActor (_ number: String, _ named: String?) -> CarrierID = { ShopReading.carrier($0, named: $1) }
         /// An order kept without a number took one, on a site.
         var numbered: @MainActor (_ site: String) -> Void = { DeliveryAnalytics.shared.action("shop-import-numbered", reason: $0) }
+        /// The parcel a shop's share link names, as Peek reads it: nil where it names none Peek follows by its link.
+        var link: @MainActor (_ link: String) async -> ShopLinkOutcome.Found? = { _ in nil }
+        /// A parcel was added by its share link, on a site.
+        var shared: @MainActor (_ site: String) -> Void = { DeliveryAnalytics.shared.action("shop-import-shared", reason: $0) }
+        /// A share link didn't come (`unasked`, `refused`, `timeout`), or Peek couldn't read it (`unresolved`).
+        var shareFailed: @MainActor (_ why: String) -> Void = {
+            DeliveryAnalytics.shared.action("shop-import-share-failed", reason: $0)
+        }
     }
 
     /// `ParcelStore`'s: what is added goes to the account signed in, or to this iPhone for a guest, whose lookups go
@@ -386,15 +476,25 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     static func adder(_ parcels: ParcelStore, client: ShopImportStore.Client?, pace: ShopLookupPace? = nil) -> Adder {
         let pace = pace ?? .shared
         return Adder(
-            add: { [parcels] number, label, carrier, site, order in
+            add: { [parcels] number, label, carrier, site, order, trackingURL in
                 let add = {
-                    try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: nil,
+                    try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: trackingURL,
                                           dpdPostcode: nil, orderID: order, shopSite: site)
                 }
                 return parcels.isGuest ? try await pace.run(add) : try await add()
             },
             keepOrder: { [parcels] label, details in try await parcels.keepOrder(label: label, details: details) },
-            reading: { parcel, value in try await client?.reading(parcel, value) }
+            reading: { parcel, value in try await client?.reading(parcel, value) },
+            link: { [parcels] link in
+                let read = CarrierCatalog.shared.readTrackingInput(link)
+                if read.source == .link, read.carrier == .amazonOrder, let url = read.trackingURL {
+                    return ShopLinkOutcome.Found(trackingNumber: read.trackingNumber, carrier: .amazonOrder, trackingURL: url)
+                }
+                guard case .found(let found) = await parcels.readShopLink(link), found.carrier == .amazonOrder,
+                      found.trackingURL != nil
+                else { return nil }
+                return found
+            }
         )
     }
 
@@ -426,10 +526,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
     }
 
-    /// Adds what the reader ticked in `list` to their account: a package with a number as a parcel of the shop's site,
-    /// named after its items and filed under the carrier its number or the shop names; one Peek's server can't follow
-    /// (the shop's own delivery, as Amazon's) followed from the phone, with what its Track page said; and an order
-    /// without a number as an order, which takes its number when it ships. A line that can't be added is left ticked;
+    /// Adds what the reader ticked in `list` to their account: a package the shop gave a share link for as a parcel
+    /// Peek's server follows by it; another with a number as a parcel of the shop's site, named after its items and
+    /// filed under the carrier its number or the shop names; one Peek's server can't follow (the shop's own delivery, as
+    /// Amazon's) followed from the phone, with what its Track page said; and an order without a number as an order,
+    /// which takes its number when it ships. A line that can't be added is left ticked;
     /// the others leave the list as Already in Peek. Answers how many were added, and the first failure.
     func add(_ list: ShopPickList, with adder: Adder) async -> (added: Int, failure: Error?) {
         let picked = picked(list)
@@ -455,17 +556,30 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         return (added, first)
     }
 
-    /// Adds `pick` of `order`: its number as a parcel, which takes the place of the order `kept` waiting for it, named
-    /// `label` (its items where none); without a number, an order. This device keeps what it became.
+    /// Adds `pick` of `order`: by its share link where the shop gave one Peek reads, else its number, as a parcel,
+    /// which takes the place of the order `kept` waiting for it, named `label` (its items where none); without either,
+    /// an order. This device keeps what it became.
     private func addOne(_ pick: ShopPick, _ order: ShopPickOrder, _ adder: Adder, label: String? = nil,
                         kept: UUID? = nil) async throws {
         let name = label ?? ShopReading.label(pick, in: order, shop: rules.name)
+        if let share = pick.share {
+            if let found = await adder.link(share) {
+                let parcel = try await adder.add(found.trackingNumber, name, found.carrier ?? .amazonOrder, site.site, kept,
+                                                 found.trackingURL)
+                imports?.parcel(account, site: site.site, key: pick.key, id: parcel.id)
+                adder.shared(site.site)
+                return
+            }
+            adder.shareFailed("unresolved")
+        }
         guard let number = pick.number else {
+            // An order kept already waits on for its number.
+            if kept != nil { throw Unnumbered() }
             let order = try await adder.keepOrder(name, ShopReading.orderDetails(pick, in: order, shop: rules.name))
             imports?.order(account, site: site.site, key: pick.key, id: order.id)
             return
         }
-        let parcel = try await adder.add(number, name, adder.carrier(number, pick.carrier), site.site, kept)
+        let parcel = try await adder.add(number, name, adder.carrier(number, pick.carrier), site.site, kept, nil)
         imports?.parcel(account, site: site.site, key: pick.key, id: parcel.id)
         guard parcel.syncStatus == .unsupported,
               let reading = ShopReading.readingRequest(pick, site: site.site, rulesVersion: rules.version, readAt: readAt)
@@ -473,6 +587,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         // The parcel is added: a reading that doesn't reach the server waits for the next read.
         try? await adder.reading(parcel.id, reading)
     }
+
+    /// A package of an order kept without a number still has none.
+    private struct Unnumbered: Error {}
 
     /// What the server is told of a read that ended with `outcome`: where it failed or didn't understand its page, the
     /// census of the last page the shop reader answered on, as it gave it, and the rules' version.

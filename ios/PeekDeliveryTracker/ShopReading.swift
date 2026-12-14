@@ -23,11 +23,14 @@ struct ShopReaderAnswer: Decodable, Equatable {
     /// The page masked, asked with `{sample: true}`: nil where it refused (a sign-in or check page, a page off the site
     /// or with a password field).
     var sample: ShopReaderSample?
+    /// Whether it asked the shop for the parcel's share link, asked with `{share: true}` on a Track page: its answer
+    /// comes in later (`ShopReading.shared`). Nil where the shop's rules have no way to ask.
+    var share: Bool?
 
     private var pageCensus: Lenient<ShopPageCensus>?
 
     private enum CodingKeys: String, CodingKey {
-        case schema, rules, page, understood, orders, next, parcel, sample
+        case schema, rules, page, understood, orders, next, parcel, sample, share
         case pageCensus = "census"
     }
 
@@ -148,6 +151,9 @@ struct ShopPick: Equatable, Identifiable {
     let items: [String]
     /// Its Track page, as read, for the parcels the phone follows.
     let reading: ShopReaderParcel?
+    /// The share link the shop gave for it (Amazon's own delivery): Add adds the parcel by it, and Peek's server follows
+    /// it.
+    var share: String? = nil
 
     var id: String { key }
 
@@ -189,6 +195,11 @@ struct ShopPickList: Equatable {
 enum ShopReading {
     /// The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon").
     static let mostTrackPages = 10
+    /// The most orders pages one read opens: the newest orders, then the next ones (Amazon's phone page shows ten).
+    static let mostOrdersPages = 3
+    /// The most share links one read asks the shop for, and how long each is waited for: past the reader's own wait.
+    static let mostShares = 5
+    static let shareTimeout: Duration = .seconds(10)
     /// How many of a Track page's updates the server takes.
     static let mostReadingUpdates = 50
     /// How long the name of a parcel added from the pick list may be.
@@ -229,11 +240,55 @@ enum ShopReading {
     /// page.
     static let masked = "(function(){return window.peekMasked===true?'masked':'changed';})()"
 
+    /// The script that asks the shop for the share link of the parcel a Track page shows (the reader with
+    /// `{share: true}`), whose answer `shared` then reads.
+    static func shareScript(source: String, rules: String, site: String) -> String {
+        let name = (try? JSONEncoder().encode(site)).flatMap { String(data: $0, encoding: .utf8) } ?? "\"\""
+        return "(function(){try{return JSON.stringify((\(source))(document,location.href,\(rules),\(name),Date.now(),{share:true}));}"
+            + "catch(e){return null;}})()"
+    }
+
+    /// Answers the shop's answer to `shareScript` once it has come, `{"link": …}` (null where it gave none), else null.
+    static let shared = "(function(){var s=window.peekShare;return s&&s.done===true?"
+        + "JSON.stringify({link:typeof s.link==='string'?s.link:null}):null;})()"
+
+    /// The shop's answer that `shared` read: nil while it hasn't come, `.some(nil)` where it gave no link.
+    static func sharedLink(_ json: String?) -> String?? {
+        struct Answer: Decodable { var link: String? }
+        guard let data = json?.data(using: .utf8), let answer = try? JSONDecoder().decode(Answer.self, from: data) else { return nil }
+        return .some(answer.link)
+    }
+
+    /// Whether a read asks the shop for the share link of a package whose Track page it read (`parcel`, by `key`): one
+    /// on its way, not in Peek yet, that the shop delivers itself (`shop` being its name) or whose page names no
+    /// carrier's number, so that only the phone could follow it. Peek's server follows it from its share link.
+    static func shares(_ parcel: ShopReaderParcel, key: String, shop: String, inPeek: Set<String>,
+                       added: [String: ShopImport]) -> Bool {
+        guard added[key]?.parcel == nil, let stage = parcel.trackingStage, shipped.contains(stage) else { return false }
+        guard let number = parcel.number.map(Self.number), !number.isEmpty else { return true }
+        return !inPeek.contains(number) && parcel.carrier.map { fold($0) == fold(shop) } == true
+    }
+
+    /// A package's stages between leaving the shop and being delivered.
+    private static let shipped: Set<TrackingStage> = [.accepted, .inTransit, .outForDelivery, .customs, .failedAttempt,
+                                                      .readyForPickup]
+
+    /// The site's lines added as parcels that Peek follows without the phone (`added`, by key; `followed`, the parcels
+    /// the phone follows): their Track pages would tell Peek nothing, so a read opens none for them.
+    static func settled(_ added: [String: ShopImport], followed: Set<UUID>) -> Set<String> {
+        Set(added.compactMap { key, line in
+            guard let parcel = line.parcel, !followed.contains(parcel) else { return nil }
+            return key
+        })
+    }
+
     /// The packages of `orders` whose Track page a read opens: on the site, at most `mostTrackPages`, newest first, and
-    /// none whose number the orders page names.
-    static func trackPages(_ orders: [ShopReaderOrder]) -> [ShopReaderPackage] {
+    /// none whose number the orders page names, nor one added as a parcel Peek follows without the phone (`settled`).
+    static func trackPages(_ orders: [ShopReaderOrder], settled: Set<String> = []) -> [ShopReaderPackage] {
         var seen: Set<String> = []
-        let boxes = orders.flatMap { $0.packages ?? [] }.filter { $0.track != nil && $0.number == nil && seen.insert($0.key).inserted }
+        let boxes = orders.flatMap { $0.packages ?? [] }.filter {
+            $0.track != nil && $0.number == nil && !settled.contains($0.key) && seen.insert($0.key).inserted
+        }
         return Array(boxes.prefix(mostTrackPages))
     }
 
@@ -242,10 +297,11 @@ enum ShopReading {
     /// earlier list (`added`, by key: a package added as a parcel, or a line not shipped yet kept as an order, whose
     /// order's own line keeps its packages not shipped too); one its shop delivers itself is the shop's, `shop` being its
     /// name ("Amazon"). A package whose number the orders page names is read from it (`ShopReaderPackage.said`); one
-    /// whose page wasn't read this time (past `mostTrackPages`, or it didn't answer) is left for the next read, and so is
-    /// an order left with none.
+    /// added as a parcel whose page wasn't read is in Peek; another whose page wasn't read this time (past
+    /// `mostTrackPages`, or it didn't answer) is left for the next read, and so is an order left with none. A package the
+    /// shop gave a share link for (`shares`, by key) is on its way, with or without a number.
     static func pickList(_ orders: [ShopReaderOrder], readings: [String: ShopReaderParcel], inPeek: Set<String>,
-                         shop: String, added: [String: ShopImport] = [:]) -> ShopPickList {
+                         shop: String, added: [String: ShopImport] = [:], shares: [String: String] = [:]) -> ShopPickList {
         let made = orders.map { order -> ShopPickOrder in
             let packages = order.packages ?? []
             let own = orderKey(order.order)
@@ -260,23 +316,30 @@ enum ShopReading {
             } else {
                 picks = packages.enumerated().compactMap { index, box in
                     let read = readings[box.key]
-                    guard let reading = read ?? box.said else { return nil }
+                    let boxItems = box.items ?? []
+                    let items = boxItems.isEmpty && packages.count == 1 ? order.items ?? [] : boxItems
+                    guard let reading = read ?? box.said else {
+                        guard added[box.key]?.parcel != nil else { return nil }
+                        return ShopPick(key: box.key, kind: .inPeek, index: index + 1, of: packages.count, carrier: nil,
+                                        byShop: false, number: nil, status: box.status, stage: nil, items: items, reading: nil)
+                    }
                     let number = reading.number.map(Self.number).flatMap { $0.isEmpty ? nil : $0 }
                     let stage = reading.trackingStage
+                    let share = shares[box.key]
                     let kind: ShopPick.Kind
                     if let number, inPeek.contains(number) || added[box.key]?.parcel != nil {
                         kind = .inPeek
                     } else if number != nil {
                         kind = stage == .delivered ? .delivered : .onTheWay
+                    } else if share != nil, stage != .delivered {
+                        kind = .onTheWay
                     } else {
                         kind = stage == .delivered ? .nothing : waiting(box.key)
                     }
-                    let boxItems = box.items ?? []
                     return ShopPick(
                         key: box.key, kind: kind, index: index + 1, of: packages.count, carrier: reading.carrier,
                         byShop: reading.carrier.map { fold($0) == fold(shop) } == true, number: number,
-                        status: reading.text ?? box.status, stage: stage,
-                        items: boxItems.isEmpty && packages.count == 1 ? order.items ?? [] : boxItems, reading: read
+                        status: reading.text ?? box.status, stage: stage, items: items, reading: read, share: share
                     )
                 }
             }
@@ -296,7 +359,7 @@ enum ShopReading {
         var given: Set<UUID> = []
         return list.orders.flatMap { order in
             order.picks.compactMap { pick -> (pick: ShopPick, order: ShopPickOrder, id: UUID)? in
-                guard pick.number != nil, pick.kind == .onTheWay || pick.kind == .delivered,
+                guard pick.number != nil || pick.share != nil, pick.kind == .onTheWay || pick.kind == .delivered,
                       let id = kept[pick.key] ?? kept[orderKey(order.order)], given.insert(id).inserted else { return nil }
                 return (pick, order, id)
             }

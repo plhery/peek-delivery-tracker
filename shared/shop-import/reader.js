@@ -11,7 +11,10 @@
  * An answer that didn't understand its page carries the page's `census`: what the page is made of, in counts and
  * shapes, without its words. `{ sample: true }` in `options`, for a reader who chose to send the page, masks the page
  * in place (every word and number turns into its shape, pictures turn grey) and answers its layout as `sample`, or
- * `sample: null` on a page with a password field, a check or a page off the site.
+ * `sample: null` on a page with a password field, a check or a page off the site. `{ share: true }` on a Track page
+ * asks the shop for the parcel's share link, as its Share button does, where the rules say how (`read.track.share`):
+ * `share` says whether it asked, and the shop's answer comes into `window.peekShare`. A shop whose rules say nothing of
+ * it answers no `share`.
  */
 // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- the apps evaluate this file as an expression.
 (function peekShopReader(doc, url, rules, siteName, now, options) {
@@ -551,6 +554,7 @@
       next = target ? target.href : null;
       return next !== null;
     });
+    if (next === null && rule.more) next = moreOf(rule.more);
     // No order on the page: an empty list (none in the period it shows) where the rules' `list` is there and no link
     // names an order; otherwise the shop changed its page.
     var empty = !orders.length && all(doc, rule.list).length > 0 && !select(doc, 'a[href]').some(function (link) {
@@ -560,14 +564,36 @@
     return { page: 'orders', understood: orders.length > 0 || empty, orders: orders, next: next };
   }
 
+  /**
+   * The next orders of a page that loads them as the reader scrolls, without a link to them (Amazon's phone page): the
+   * page's state (`more.state`) names a token (`more.token`), and the next orders are this page with the token as its
+   * `more.param` and the state's `more.carry` values as theirs. Null where the state names no token: the last orders.
+   */
+  function moreOf(more) {
+    var state = stateBy(more.state);
+    var token = state ? codeAt(state, more.token) : null;
+    if (token === null || !here || typeof more.param !== 'string' || !more.param) return null;
+    var target = new URL(here.href);
+    target.searchParams.set(more.param, token);
+    list(more.carry).forEach(function (name) {
+      var value = typeof name === 'string' ? codeAt(state, name) : null;
+      if (value !== null) target.searchParams.set(name, value);
+    });
+    return onSite(target.href) ? target.href : null;
+  }
+
   // A Track page: the state the shop renders it from (JSON in a script), the number and carrier it shows, its updates.
 
-  /**
-   * The JSON a Track page is rendered from: a script's whole text (`{ css }`, Amazon's tagged with `attr` and `key`), or
-   * the object a script assigns (`{ script }`, eBay's `window.__APP_INITIAL_STATE__`). Null where the rules name none.
-   */
+  /** The JSON a Track page is rendered from (`read.track.state`), as `stateBy` reads it. */
   function pageState() {
-    var rule = (read.track || {}).state;
+    return stateBy((read.track || {}).state);
+  }
+
+  /**
+   * The JSON a rule names on the page: a script's whole text (`{ css }`, Amazon's tagged with `attr` and `key`), or the
+   * object a script assigns (`{ script }`, eBay's `window.__APP_INITIAL_STATE__`). Null where the rule names none.
+   */
+  function stateBy(rule) {
     if (!rule) return null;
     if (rule.script) return assigned(rule.script);
     var state = null;
@@ -1037,6 +1063,66 @@
     return { page: 'track', understood: state !== null || all(doc, track.page).length > 0, parcel: parcel };
   }
 
+  /**
+   * Asks the shop for the parcel's share link, as its Share button does (`read.track.share`, Amazon's): a POST of the
+   * form the rules name to a path under the Track page's, with the page's own token (`token`, the first group of a
+   * pattern over its inline scripts) and the parcel's order, shipment and package. Its answer lands in `peekShare` on
+   * the reader's window: `{ done: true, link }`, the link where the shop's JSON answer says it worked (`ok`) and gives
+   * an https address (`link`), else null. Answers whether it asked.
+   */
+  function share(parcel) {
+    var rule = (read.track || {}).share || {};
+    var view = doc.defaultView;
+    if (!view || !view.XMLHttpRequest || !here || typeof rule.path !== 'string' || !under(rule.path, paths.track)) return false;
+    var token = null;
+    try {
+      var pattern = new RegExp(rule.token);
+      select(doc, 'script:not([src])').some(function (script) {
+        var found = pattern.exec(script.textContent || '');
+        token = found && found[1] ? found[1] : null;
+        return token !== null;
+      });
+    } catch {
+      return false;
+    }
+    var form = {};
+    var missing = false;
+    Object.keys(rule.form || {}).forEach(function (name) {
+      var from = rule.form[name];
+      var value = from === 'token' ? token : Object.prototype.hasOwnProperty.call(parcel, from) ? parcel[from] : null;
+      if (typeof value === 'string' && value) form[name] = value;
+      else missing = true;
+    });
+    if (missing || token === null) return false;
+    Object.keys(rule.fixed || {}).forEach(function (name) {
+      if (typeof rule.fixed[name] === 'string') form[name] = rule.fixed[name];
+    });
+    var body = Object.keys(form).map(function (name) {
+      return encodeURIComponent(name) + '=' + encodeURIComponent(form[name]);
+    }).join('&');
+    var request = new view.XMLHttpRequest();
+    var ended = function (link) { view.peekShare = { done: true, link: link }; };
+    view.peekShare = { done: false };
+    request.open('POST', here.origin + rule.path);
+    request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+    request.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+    request.timeout = 8000;
+    request.onload = function () {
+      var link = null;
+      try {
+        var answer = JSON.parse(request.responseText);
+        link = answer && answer[rule.ok] === true ? clean(answer[rule.link], 300) : null;
+      } catch {
+        link = null;
+      }
+      ended(link && /^https:\/\/[^\s/]+\/\S+$/.test(link) ? link : null);
+    };
+    request.onerror = function () { ended(null); };
+    request.ontimeout = function () { ended(null); };
+    request.send(body);
+    return true;
+  }
+
   // A page the reader didn't understand: what it is made of, in counts and shapes, so a shop's change shows without
   // anyone sending the page. No word of the page goes in it.
 
@@ -1407,5 +1493,8 @@
   answer.rules = rules.version || null;
   if (answer.understood !== true || options.sample === true) answer.census = census(answer.page);
   if (options.sample === true) answer.sample = sample(answer);
+  if (options.share === true && (read.track || {}).share) {
+    answer.share = answer.page === 'track' && answer.understood === true && share(answer.parcel);
+  }
   return answer;
 })

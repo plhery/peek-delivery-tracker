@@ -7,6 +7,7 @@ import android.os.Handler
 import android.os.Looper
 import android.view.View
 import com.plhery.peekdeliverytracker.core.SHOP_PAGE_MASKED
+import com.plhery.peekdeliverytracker.core.SHOP_SHARED
 import com.plhery.peekdeliverytracker.core.ShopImportAnswer
 import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
@@ -110,8 +111,9 @@ object ShopImportFixtures {
  * The shop's pages as a test drives them: each page made lands in [made], a plain view that loads nothing; a test tells
  * the frame where the page is through its [FakeShopWebPage.events]. With [failing], no page can be made. With [shop],
  * a local fake shop: a page loads each address at once, and the shop reader answers there what [shop] gives for it
- * (null for a page that never loads), what [sampled] gives where it is asked to mask the page, and whether a masked page
- * is still all masked as [masked] says, asked each time in turn.
+ * (null for a page that never loads), what [sampled] gives where it is asked to mask the page, whether a masked page
+ * is still all masked as [masked] says, asked each time in turn, what [sharing] gives where it is asked for a share
+ * link, and the shop's answer to it as [shared] gives it.
  */
 class FakeShopWebPages : ShopWebPages {
     val made = mutableListOf<FakeShopWebPage>()
@@ -119,10 +121,12 @@ class FakeShopWebPages : ShopWebPages {
     var shop: ((String) -> String?)? = null
     var sampled: ((String) -> String?)? = null
     var masked: (Int) -> Boolean = { true }
+    var sharing: ((String) -> String?)? = null
+    var shared: ((String) -> String?)? = null
 
     override fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         if (failing) throw IllegalStateException("No WebView.")
-        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked).also { made += it }
+        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared).also { made += it }
     }
 
     /** The profiles forgotten, in order. */
@@ -142,7 +146,8 @@ class FakeShopWebPages : ShopWebPages {
  * A page the frame or a read holds: what it was asked to load, its reloads, a history a test sets, the scripts run on
  * it, the pictures taken of it and whether it was torn down. On a [shop]'s page an address loads on the main thread's
  * next turn; a script that masks it answers what [sampled] gives, the page stays masked as [masked] says for each time
- * it is asked, and its picture is a grey page.
+ * it is asked, and its picture is a grey page. Asked for a share link, the reader answers what [sharing] gives (as for a
+ * read where none), and the shop's answer reads as [shared] gives it.
  */
 class FakeShopWebPage(
     override val view: View,
@@ -152,6 +157,8 @@ class FakeShopWebPage(
     private val shop: ((String) -> String?)? = null,
     private val sampled: ((String) -> String?)? = null,
     private val masked: (Int) -> Boolean = { true },
+    private val sharing: ((String) -> String?)? = null,
+    private val shared: ((String) -> String?)? = null,
 ) : ShopWebPage {
     val loads = mutableListOf<String>()
     var reloads = 0
@@ -183,7 +190,12 @@ class FakeShopWebPage(
             main.post { answer(if (torn > 0 || at == null) null else if (still) "\"masked\"" else "\"changed\"") }
             return
         }
-        val reader = if (script.contains(SAMPLE)) sampled else shop
+        val reader = when {
+            script == SHOP_SHARED -> shared
+            script.contains(SAMPLE) -> sampled
+            script.contains(SHARE) && sharing != null -> sharing
+            else -> shop
+        }
         main.post { answer(if (torn > 0 || at == null) null else reader?.invoke(at)) }
     }
 
@@ -211,6 +223,9 @@ class FakeShopWebPage(
     private companion object {
         /** What the reader is called with to mask the page. */
         const val SAMPLE = "{\"sample\":true}"
+
+        /** What the reader is called with to ask for a share link. */
+        const val SHARE = "{\"share\":true}"
         const val PICTURE_WIDTH = 360
         const val PICTURE_HEIGHT = 640
     }

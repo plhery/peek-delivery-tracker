@@ -876,11 +876,20 @@ Key server modules:
     follows open in the browser), runs none of Peek's scripts, and the rules' orders page
     reached means the reader is signed in, unless the shop answered it with an error (its
     robot page) or it didn't load.
-  - A read opens the orders page, then the Track pages of the newest packages whose number the
-    orders page doesn't give (at most ten),
+  - A read opens the orders page and the next ones (at most three: the page's next link, or
+    on Amazon's phone page the next chunk its page state names, `read.orders.more`), then the
+    Track pages of the newest packages whose number the orders page doesn't give (at most ten),
+    but none of a package added as a parcel that Peek follows without the phone,
     in a page of the same web data that stays out of sight (on iPhone, iPad and Mac under
     the read's sheet), each read by the reader once it has loaded (30 seconds each). A
-    sign-in or check page stops it and opens the sign-in frame on it. The packages found make a list to pick from, by order: those on
+    sign-in or check page stops it and opens the sign-in frame on it.
+  - Where the rules' `read.track.share` says how, a read asks the shop for the share link of a
+    package on its way that only the phone could follow (the shop's own delivery, or one whose
+    Track page names no number), as the page's Share button does: one request from the Track
+    page to the shop, at most five a read, each waited for 10 seconds at most, and a link
+    asked once per device. Add adds such a package by its link, as an `amazon-order` parcel
+    the server follows; where none came or the server can't read it, by its number, else as
+    an order. The packages found make a list to pick from, by order: those on
     their way and orders not shipped yet ticked, delivered ones not, numbers already in Peek
     greyed; where all it found is in Peek already, it says so over the list, and with nothing
     to follow, that no order is on its way. Nothing leaves the phone during a read but what moves on in Peek: an order kept

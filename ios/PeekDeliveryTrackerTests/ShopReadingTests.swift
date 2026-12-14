@@ -312,6 +312,65 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertTrue(ShopReading.numbering(all, kept: [:]).isEmpty)
     }
 
+    // MARK: - Parcels Peek follows, and share links
+
+    /// A line added as a parcel Peek follows without the phone needs no Track page: it shows in Peek as the orders page
+    /// says. One the phone follows has its page opened, to move it on.
+    func testALineAddedAsAParcelPeekFollowsOpensNoTrackPage() {
+        let boxes = ShopReading.trackPages(orders)
+        let (kettle, filters) = (boxes[0].key, boxes[1].key)
+        let byServer = UUID()
+        let byPhone = UUID()
+        let added = [kettle: ShopImport(parcel: byServer), filters: ShopImport(parcel: byPhone), boxes[2].key: ShopImport(order: UUID())]
+        let settled = ShopReading.settled(added, followed: [byPhone])
+        XCTAssertEqual(settled, [kettle])
+        XCTAssertEqual(ShopReading.trackPages(orders, settled: settled).map(\.shipment), ["SynthShip02", "SynthShip03"])
+
+        let unread = readings(Self.amazonDelivered, Self.upsOutForDelivery, Self.notShipped).filter { $0.key != kettle }
+        let list = ShopReading.pickList(orders, readings: unread, inPeek: [], shop: "Amazon", added: added)
+        let line = list.picks.first { $0.key == kettle }
+        XCTAssertEqual(line?.kind, .inPeek)
+        XCTAssertEqual(line?.status, "Livré le 9 décembre")
+        XCTAssertNil(line?.number)
+    }
+
+    /// A package on its way that only the phone could follow, the shop's own delivery or one without a number, and not
+    /// added yet, is asked for its share link; with one, it is on its way, and gives an order kept its parcel.
+    func testAShareLinkIsAskedForAPackageOnlyThePhoneCouldFollow() throws {
+        let parcel = { (json: String) in ShopReaderAnswer.of(json)!.parcel! }
+        let onItsWay = parcel(Self.amazonDelivered.replacingOccurrences(of: #""stage":"delivered","text""#, with: #""stage":"in_transit","text""#))
+        let key = ShopReading.trackPages(orders)[0].key
+        XCTAssertTrue(ShopReading.shares(onItsWay, key: key, shop: "Amazon", inPeek: [], added: [:]))
+        XCTAssertFalse(ShopReading.shares(onItsWay, key: key, shop: "Amazon", inPeek: ["TBA312345678901"], added: [:]))
+        XCTAssertFalse(ShopReading.shares(onItsWay, key: key, shop: "Amazon", inPeek: [], added: [key: ShopImport(parcel: UUID())]))
+        XCTAssertTrue(ShopReading.shares(onItsWay, key: key, shop: "Amazon", inPeek: [], added: [key: ShopImport(order: UUID())]))
+        XCTAssertFalse(ShopReading.shares(parcel(Self.amazonDelivered), key: key, shop: "Amazon", inPeek: [], added: [:]))
+        XCTAssertFalse(ShopReading.shares(parcel(Self.upsOutForDelivery), key: key, shop: "Amazon", inPeek: [], added: [:]))
+        XCTAssertFalse(ShopReading.shares(parcel(Self.notShipped), key: key, shop: "Amazon", inPeek: [], added: [:]))
+        let shipped = parcel(Self.notShipped.replacingOccurrences(of: #""stage":"registered""#, with: #""stage":"in_transit""#))
+        XCTAssertTrue(ShopReading.shares(shipped, key: key, shop: "Amazon", inPeek: [], added: [:]))
+
+        XCTAssertNil(ShopReading.sharedLink(nil))
+        XCTAssertNil(ShopReading.sharedLink("null"))
+        XCTAssertEqual(ShopReading.sharedLink(#"{"link":null}"#), .some(nil))
+        XCTAssertEqual(ShopReading.sharedLink(#"{"link":"https://amzn.eu/d/synthLink"}"#), .some("https://amzn.eu/d/synthLink"))
+
+        let script = ShopReading.shareScript(source: "(function(){})", rules: "{}", site: "amazon.fr")
+        XCTAssertTrue(script.contains(#",{share:true}))"#) && script.contains(#""amazon.fr""#))
+
+        let lamp = ShopReading.trackPages(orders)[2].key
+        let shippedReadings = readings(Self.amazonDelivered, Self.upsOutForDelivery,
+                                       Self.notShipped.replacingOccurrences(of: #""stage":"registered""#, with: #""stage":"in_transit""#))
+        let without = ShopReading.pickList(orders, readings: shippedReadings, inPeek: [], shop: "Amazon")
+        XCTAssertEqual(without.picks.first { $0.key == lamp }?.kind, .notShipped)
+        let with = ShopReading.pickList(orders, readings: shippedReadings, inPeek: [], shop: "Amazon", shares: [lamp: "https://amzn.eu/d/synthLink"])
+        let line = try XCTUnwrap(with.picks.first { $0.key == lamp })
+        XCTAssertEqual(line.kind, .onTheWay)
+        XCTAssertEqual(line.share, "https://amzn.eu/d/synthLink")
+        let kept = UUID()
+        XCTAssertEqual(ShopReading.numbering(with, kept: [ShopReading.orderKey("402-0000000-0000002"): kept]).map(\.pick.key), [lamp])
+    }
+
     func testWhatALineBecameAndTheLinesShownAreKeptByAccountAndSite() throws {
         let suite = "ShopReadingTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

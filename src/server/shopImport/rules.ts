@@ -50,13 +50,17 @@ const HOST = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
 /** The longest regular expression the rules may hold: the apps and the reader run them on every page. */
 const PATTERN_LENGTH = 300;
 
-/** The regular expressions in a rules file, by path: `paths.language`, `read.orders.nothingToSend` and every `…Pattern`. */
+/**
+ * The regular expressions in a rules file, by path: `paths.language`, `read.orders.nothingToSend`,
+ * `read.track.share.token` and every `…Pattern`.
+ */
 function patterns(value: unknown, at = ''): [string, unknown][] {
   if (Array.isArray(value)) return value.flatMap((entry, index) => patterns(entry, `${at}[${index}]`));
   if (!value || typeof value !== 'object') return [];
   return Object.entries(value).flatMap(([key, entry]) => {
     const where = at ? `${at}.${key}` : key;
-    const pattern = key.endsWith('Pattern') || where === 'paths.language' || where === 'read.orders.nothingToSend';
+    const pattern = key.endsWith('Pattern') || where === 'paths.language' || where === 'read.orders.nothingToSend'
+      || where === 'read.track.share.token';
     return pattern ? [[where, entry] as [string, unknown]] : patterns(entry, where);
   });
 }
@@ -100,6 +104,12 @@ export function checkShopRules(rules: unknown): ShopRules {
   }
   if (stageCodes((state?.package as { stage?: unknown } | undefined)?.stage).some((stage) => typeof stage !== 'string' || !STAGES.has(stage))) {
     fail('read.orders.state.package.stage.codes must map each code to a stage');
+  }
+  // A share link is asked of the shop by a POST under its Track pages' path, as their Share button does.
+  const share = (value.read as { track?: { share?: { path?: unknown } } } | undefined)?.track?.share;
+  const track = (value.paths as { track?: unknown } | undefined)?.track;
+  if (share && (typeof share.path !== 'string' || typeof track !== 'string' || !share.path.startsWith(`${track.replace(/\/$/, '')}/`))) {
+    fail('read.track.share.path must be under paths.track');
   }
   for (const [where, pattern] of patterns(value)) {
     if (typeof pattern !== 'string' || pattern.length > PATTERN_LENGTH) fail(`${where} must be a regular expression of at most ${PATTERN_LENGTH} characters`);

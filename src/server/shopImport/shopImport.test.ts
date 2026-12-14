@@ -86,6 +86,13 @@ describe('the rules', () => {
     expect(() => checkShopRules(withState({ stage: { path: 'parentStatus', codes: { 2: 'in_transit' } } }))).toThrow('order stage');
     expect(() => checkShopRules(withState({ package: { stage: { path: 'isDelivered', codes: { true: 'preparing' } } } })))
       .toThrow('read.orders.state.package.stage.codes');
+    // A share link is asked for under the Track pages' path only, with a token pattern that compiles.
+    const track = (amazon.read as { track: { share: Record<string, unknown> } }).track;
+    const withShare = (changed: Record<string, unknown>) => ({ ...amazon, read: { ...amazon.read as object, track: { ...track, share: { ...track.share, ...changed } } } });
+    expect(() => checkShopRules(withShare({}))).not.toThrow();
+    expect(() => checkShopRules(withShare({ path: '/gp/your-account/order-history' }))).toThrow('read.track.share.path');
+    expect(() => checkShopRules(withShare({ path: '/progress-tracker/packages' }))).toThrow('read.track.share.path');
+    expect(() => checkShopRules(withShare({ token: '(' }))).toThrow('read.track.share.token');
   });
 
   it('hold only regular expressions that compile, of 300 characters at most', () => {

@@ -20,6 +20,11 @@ import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.OrdersOwner
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.api.OrderStage
+import com.plhery.peekdeliverytracker.core.SHOP_SHARED
+import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
+import com.plhery.peekdeliverytracker.core.api.ShopLinkParcelConfidence
+import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -63,8 +68,10 @@ import org.robolectric.annotation.GraphicsMode
  * A read of Amazon's site, against a local fake shop ([FakeShop]): Read now on Amazon's screen, once a site is connected
  * on this device, reads its orders and their Track pages in a page out of sight, then offers the packages to pick, those
  * on their way ticked; Add adds them as the shop's parcels, sends what the Track page said of one the phone follows, and
- * keeps an order not shipped yet. Each later read sends it again. A page the reader doesn't recognise fails; a sign-in
- * or check hands over to the sign-in frame. The server hears how each read ended, and the pick list and Add are counted.
+ * keeps an order not shipped yet. Each later read sends it again. Where the shop gives a share link for the package it
+ * delivers itself, Add adds it by that link, for Peek's server to follow. A page the reader doesn't recognise fails; a
+ * sign-in or check hands over to the sign-in frame. The server hears how each read ended, and the pick list and Add are
+ * counted.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -146,6 +153,10 @@ class ShopReadTest {
     private val notebook = shopReadPickTag("$NOTEBOOK/")
     private val giftCard = shopReadPickTag("$GIFT_CARD/")
     private val lamp = shopReadPickTag(key(LAMP, "S4"))
+
+    private companion object {
+        const val SHARE_URL = "https://www.amazon.fr/progress-tracker/package/share/?shareToken=synth-tea&vt=SHARED_PACKAGE_TRACKING"
+    }
 
     @Test
     fun aReadOffersThePackagesAndAddsThoseTicked() {
@@ -258,6 +269,65 @@ class ShopReadTest {
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read, "amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
     }
 
+    /**
+     * Amazon delivers the tea itself: the shop is asked for its share link, as its Share button does, and Add adds it as
+     * a parcel Peek's server follows by that link, counted. Nothing is sent of its Track page.
+     */
+    @Test
+    fun aParcelTheShopDeliversIsAddedByItsShareLink() {
+        ShopRead.links.clear()
+        read(FakeShop.pages()) {
+            shopPages.sharing = { """{"schema":1,"page":"track","understood":true,"share":true}""" }
+            shopPages.shared = { url -> if (url == track(KETTLE, "S2")) """{"link":"https://amzn.eu/d/synthTea"}""" else null }
+            shopLinkAnswer = ShopLinkResponse(
+                links = 1, unresolved = emptyList(),
+                parcels = listOf(ShopLinkParcel(trackingNumber = "synth-tea", trackingUrl = SHARE_URL, carrier = "amazon-order", confidence = ShopLinkParcelConfidence.High)),
+            )
+        }
+        assertTrue(exists(SHOP_READ_PICK))
+        assertEquals(1, source.shopPages.made.single().scripts.count { it == SHOP_SHARED })
+        assertEquals(ToggleableState.On, tick(tea))
+        press(SHOP_READ_ADD)
+        assertEquals(listOf(CARRIER_NUMBER, "synth-tea"), source.additions.map { it.trackingNumber })
+        val byLink = source.additions.last()
+        assertEquals(CarrierId.AmazonOrder, byLink.carrier)
+        assertEquals(SHARE_URL, byLink.trackingUrl)
+        assertEquals(listOf("https://amzn.eu/d/synthTea"), source.shopLinkReads.map { it.first })
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-shared"))
+        assertTrue(counted("shop-import-share-failed").isEmpty())
+        assertTrue(source.shopImportFake.readings.isEmpty())
+    }
+
+    /** The shop gives no link: counted, and the tea is added by its number as before, followed from the phone. */
+    @Test
+    fun aShareLinkTheShopDoesntGiveIsCountedAndTheParcelAddedByItsNumber() {
+        ShopRead.links.clear()
+        read(FakeShop.pages()) {
+            addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending }
+            shopPages.sharing = { """{"schema":1,"page":"track","understood":true,"share":true}""" }
+            shopPages.shared = { """{"link":null}""" }
+        }
+        assertEquals(listOf<String?>("refused"), counted("shop-import-share-failed"))
+        press(SHOP_READ_ADD)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(1, source.shopImportFake.readings.size)
+    }
+
+    /** A link Peek can't read: counted, and the tea is added by its number. */
+    @Test
+    fun aShareLinkPeekCantReadIsCountedAndTheParcelAddedByItsNumber() {
+        ShopRead.links.clear()
+        read(FakeShop.pages()) {
+            shopPages.sharing = { """{"schema":1,"page":"track","understood":true,"share":true}""" }
+            shopPages.shared = { """{"link":"https://amzn.eu/d/synthTea"}""" }
+            shopLinkFailure = IOException("Offline")
+        }
+        press(SHOP_READ_ADD)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(listOf<String?>("unresolved"), counted("shop-import-share-failed"))
+        assertTrue(counted("shop-import-shared").isEmpty())
+    }
+
     /** A number already in Peek is greyed as such; Not now closes, adding nothing. */
     @Test
     fun aNumberInPeekIsGreyedAndNotNowAddsNothing() {
@@ -354,8 +424,9 @@ class ShopReadTest {
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
         val page = source.shopPages.made.single()
         assertEquals(listOf(ORDERS, track(KETTLE, "S1"), track(KETTLE, "S2"), track(LAMP, "S4")), page.loads)
-        // Three reads of the orders, then one of each Track page.
-        assertEquals(6, page.scripts.size)
+        // Three reads of the orders, then one of each Track page, and one asking for the share link of the package Amazon
+        // delivers itself: the reader answers that it can't, so the read asks no more.
+        assertEquals(7, page.scripts.size)
     }
 
     /**

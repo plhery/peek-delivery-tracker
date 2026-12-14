@@ -19,7 +19,9 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
   scripts assigns is read from that JSON (`read.orders.state`, `read.track.state`), by JSON
   paths where `*` is each item of a list and `-1` its last. Where the orders page's JSON
   gives a package's number, carrier and stage, take them from there: the apps then open no
-  Track page for it. Compare with the other shops' files:
+  Track page for it. `read.orders.next` (a link) or `read.orders.more` (a token in the page's
+  state) gives the next orders page; `read.track.share` says how the Track page's Share
+  button asks the shop for a share link, for a shop whose share links Peek's server follows. Compare with the other shops' files:
   [reader.js](../shared/shop-import/reader.js) says what each field does.
 - [reader.js](../shared/shop-import/reader.js), the only **code**, ships inside the apps.
   Change it only when no rule can say what a page needs, and keep every other shop's tests

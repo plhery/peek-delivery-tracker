@@ -35245,6 +35245,16 @@
     ]
   },
   {
+    "input": "21319743",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colisweb",
+      "heppner"
+    ]
+  },
+  {
     "input": "21354733",
     "carrier": "unknown",
     "confidence": "low",
@@ -133892,6 +133902,14 @@
     "candidates": []
   },
   {
+    "input": "YL7388168418YQ",
+    "carrier": "gzyl",
+    "confidence": "high",
+    "candidates": [
+      "gzyl"
+    ]
+  },
+  {
     "input": "YL7389999980YQ",
     "carrier": "gzyl",
     "confidence": "high",
@@ -134369,6 +134387,14 @@
     "confidence": "high",
     "candidates": [
       "yanwen"
+    ]
+  },
+  {
+    "input": "YY197616467CN",
+    "carrier": "yypost",
+    "confidence": "high",
+    "candidates": [
+      "yypost"
     ]
   },
   {

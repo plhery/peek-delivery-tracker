@@ -57,12 +57,13 @@ describe('alerts for every parcel', () => {
   });
 
   it('turns an alert the server ended on again, with what it announced', async () => {
-    noteLink('BeepParcAB23', { alert: { preset: 'delivery', endpoint: 'https://push.example/1' } });
+    const ended = recent('BeepParcAB23');
+    noteLink(ended.id, { alert: { preset: 'delivery', endpoint: 'https://push.example/1' } });
     vi.mocked(deviceAlert).mockImplementationOnce(async (id) => { noteLink(id, { alert: null }); return null; });
     setAlertsForAll('all');
-    await alertParcels([recent('BeepParcAB23')], 'de');
-    expect(linkNote('BeepParcAB23').alert).toBeUndefined();
-    expect(turnOnAlert).toHaveBeenCalledExactlyOnceWith({ linkId: 'BeepParcAB23', key: 'key-BeepParcAB23', alerts: ALERTS, preset: 'delivery', locale: 'de' });
+    await alertParcels([ended], 'de');
+    expect(linkNote(ended.id).alert).toBeUndefined();
+    expect(turnOnAlert).toHaveBeenCalledExactlyOnceWith({ linkId: ended.id, key: ended.key, alerts: ALERTS, preset: 'delivery', locale: 'de' });
   });
 
   it('asks the browser nothing: without its yes, no parcel is turned on', async () => {

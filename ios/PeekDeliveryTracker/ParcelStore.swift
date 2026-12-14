@@ -176,6 +176,8 @@ final class ParcelStore: ObservableObject {
     private var downRetries = 0
     private var downRetryTask: Task<Void, Never>?
     private var askedEdge = false
+    /// When a request first got no answer while the notice was not shown (`noteDown`).
+    private var unansweredSince: Date?
     private var pollingTask: Task<Void, Never>?
     private var jobMonitoringTask: Task<Void, Never>?
     private var refreshTask: Task<Void, Never>?
@@ -694,6 +696,8 @@ final class ParcelStore: ObservableObject {
     func setActive(_ active: Bool) {
         let returning = active && !isActive
         isActive = active
+        // A request left without an answer as the app went away is asked again on its return, as a new one.
+        if returning, serverDown == nil { unansweredSince = nil }
         if active { liveActivityRevocations.retry() }
         #if DEBUG
         // `-sdt.debug.demoRefreshOnReturn YES`: the demo moves its parcels on a stage a moment after the app comes back,
@@ -2991,10 +2995,20 @@ final class ParcelStore: ObservableObject {
     }
 
     /// The server is down: no error, and a quiet retry, as soon as it asked for and at least once a minute. The edge
-    /// is asked once whether the maintenance was announced, and until when.
+    /// is asked once whether the maintenance was announced, and until when. A request that got no answer is asked
+    /// again a second later before the notice shows, and others failing meanwhile wait for that one: the first
+    /// requests after the app comes back can go out on a connection iOS closed while the app was suspended.
     private func noteDown(_ down: ServerDown) {
         if errorMessage != nil { errorMessage = nil }
         if authenticationRequired { authenticationRequired = false }
+        if down.unanswered, serverDown == nil {
+            guard let since = unansweredSince else {
+                unansweredSince = Date()
+                askAgain(after: Maintenance.unansweredRecheck)
+                return
+            }
+            if Date().timeIntervalSince(since) < Maintenance.unansweredRecheck { return }
+        }
         let notice = down.notice ?? serverDown ?? .unannounced
         if serverDown != notice { serverDown = notice }
         if down.notice == nil, !askedEdge {
@@ -3006,9 +3020,12 @@ final class ParcelStore: ObservableObject {
                 self.serverDown = announced
             }
         }
-        downRetryTask?.cancel()
-        let delay = Maintenance.retryDelay(attempt: downRetries, retryAfter: down.retryAfter)
+        askAgain(after: Maintenance.retryDelay(attempt: downRetries, retryAfter: down.retryAfter))
         downRetries += 1
+    }
+
+    private func askAgain(after delay: TimeInterval) {
+        downRetryTask?.cancel()
         downRetryTask = Task { [weak self] in
             try? await Task.sleep(for: .seconds(delay))
             guard !Task.isCancelled, let self, self.isActive else { return }
@@ -3022,6 +3039,7 @@ final class ParcelStore: ObservableObject {
         downRetryTask = nil
         downRetries = 0
         askedEdge = false
+        unansweredSince = nil
         if serverDown != nil { serverDown = nil }
     }
 

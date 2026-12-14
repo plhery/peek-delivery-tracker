@@ -5111,6 +5111,61 @@ extension SessionIsolationTests {
         XCTAssertFalse(shared.liveActivitiesEnabled)
     }
 
+    /// The app back from the background: its first read goes out on a connection iOS closed while it was suspended
+    /// and gets no answer. It is asked again a second later, and the list never says Peek is down.
+    @MainActor func testARequestLostOnAClosedConnectionIsAskedAgainWithoutSayingPeekIsDown() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        let parcel = parcel()
+        let list = try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [parcel]))
+        nonisolated(unsafe) var reads = 0
+        SessionTestURLProtocol.handler = { request, complete in
+            guard request.url?.path == "/api/packages" else { return complete(.success((404, Data(#"{"error":"Not found"}"#.utf8)))) }
+            reads += 1
+            if reads == 1 { complete(.failure(URLError(.networkConnectionLost))) } else { complete(.success((200, list))) }
+        }
+        var shown: [MaintenanceNotice?] = []
+        let watching = store.$serverDown.sink { shown.append($0) }
+        defer { watching.cancel() }
+
+        await store.load()
+        XCTAssertNil(store.serverDown)
+        XCTAssertNil(store.errorMessage)
+        await waitUntil { store.parcels.map(\.id) == [parcel.id] }
+        XCTAssertEqual(store.parcels.map(\.id), [parcel.id])
+        XCTAssertEqual(reads, 2)
+        XCTAssertEqual(shown.compactMap { $0 }, [], "The list said Peek was down for a lost connection")
+    }
+
+    /// A server that still gives no answer a second later is down: the list says so then.
+    @MainActor func testARequestStillUnansweredASecondLaterSaysPeekIsDown() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        nonisolated(unsafe) var asked: [String] = []
+        SessionTestURLProtocol.handler = { request, complete in
+            asked.append(request.url?.path ?? "")
+            complete(.failure(URLError(.cannotConnectToHost)))
+        }
+
+        await store.load()
+        XCTAssertNil(store.serverDown)
+        XCTAssertNil(store.errorMessage)
+        await waitUntil { store.serverDown != nil }
+        XCTAssertEqual(store.serverDown, .unannounced)
+        XCTAssertNil(store.errorMessage)
+        XCTAssertEqual(asked.filter { $0 == "/api/packages" }.count, 2)
+        await waitUntil { asked.contains("/maintenance.json") }
+        XCTAssertTrue(asked.contains("/maintenance.json"))
+    }
+
     @MainActor func testAuthOutageDoesNotForceSignOut() async throws {
         let transport = transport()
         defer { transport.invalidateAndCancel() }
@@ -7931,7 +7986,7 @@ final class MaintenanceTests: XCTestCase {
         XCTAssertFalse(Maintenance.unanswered(URLError(.cancelled)))
         XCTAssertFalse(Maintenance.unanswered(CancellationError()))
         XCTAssertTrue(Maintenance.failure(URLError(.notConnectedToInternet)) is URLError)
-        XCTAssertEqual(Maintenance.failure(URLError(.timedOut)) as? ServerDown, ServerDown())
+        XCTAssertEqual(Maintenance.failure(URLError(.timedOut)) as? ServerDown, ServerDown(unanswered: true))
     }
 
     func testOnlyAnAnnouncedMaintenanceSaysWhenItEnds() {

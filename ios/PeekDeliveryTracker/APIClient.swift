@@ -160,6 +160,8 @@ struct ServerDown: Error, Equatable {
     var retryAfter: TimeInterval = 0
     /// The edge's own answer says whether the maintenance was announced; a database's or a proxy's does not.
     var notice: MaintenanceNotice?
+    /// No answer came at all: the request failed on its way, rather than a proxy or the edge answering for the server.
+    var unanswered = false
 }
 
 /// Tells the server down for maintenance from the server refusing or failing, as the web app does (docs/ARCHITECTURE.md).
@@ -211,8 +213,11 @@ enum Maintenance {
 
     /// The error to throw for a request that failed on its way: the server down when it got no answer.
     static func failure(_ error: Error) -> Error {
-        unanswered(error) ? ServerDown() : error
+        unanswered(error) ? ServerDown(unanswered: true) : error
     }
+
+    /// How long after a request that got no answer it is asked again, before the server counts as down.
+    static let unansweredRecheck: TimeInterval = 1
 
     /// How long to wait before asking again: what the server asked for and the backoff from 5 s, whichever is longer,
     /// at most a minute.

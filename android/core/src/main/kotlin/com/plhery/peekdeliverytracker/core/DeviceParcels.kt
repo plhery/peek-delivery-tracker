@@ -34,6 +34,7 @@ import com.plhery.peekdeliverytracker.core.api.UpdateParcelLinkRequest
 import com.plhery.peekdeliverytracker.core.api.UuidSerializer
 import java.time.Instant
 import java.util.Locale
+import java.util.TimeZone
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -708,8 +709,8 @@ class DeviceParcels(
     private val alertRounds = mutableSetOf<Long>()
 
     /**
-     * The token and language each parcel's notifications were asked for since launch, and the preset when one is chosen
-     * for every parcel ([alertKey]). Each launch asks again, in case the service lost them.
+     * The token, language and time zone each parcel's notifications were asked for since launch, and the preset when one
+     * is chosen for every parcel ([alertKey]). Each launch asks again, in case the service lost them.
      */
     private var alertsAsked: Map<String, String> = emptyMap()
 
@@ -1509,11 +1510,11 @@ class DeviceParcels(
     private fun removal(token: String) = PushAddress.of(token).let { DeleteParcelAppAlertRequest(token = it.token, transport = it.transport) }
 
     /**
-     * What [alertsAsked] notes for a link asked for on [token] and in [locale], with [preset] when one is chosen for
-     * every parcel: a new choice asks every link again.
+     * What [alertsAsked] notes for a link asked for on [token], in [locale] and [timeZone], with [preset] when one is
+     * chosen for every parcel: a new choice asks every link again.
      */
-    private fun alertKey(token: String, locale: NativePushLocale, preset: ParcelAlertPreset?): String =
-        "$token ${locale.rawValue}" + (preset?.let { " ${it.rawValue}" } ?: "")
+    private fun alertKey(token: String, locale: NativePushLocale, preset: ParcelAlertPreset?, timeZone: String): String =
+        "$token ${locale.rawValue} $timeZone" + (preset?.let { " ${it.rawValue}" } ?: "")
 
     /**
      * Turns notifications on, on this phone's token and in its language, for every parcel still on its way: once a
@@ -1524,13 +1525,19 @@ class DeviceParcels(
      *
      * Each parcel's notifications tell what [preset] says, the one chosen for every parcel on the Delivery updates
      * page: a new one asks again for those already on, and the service replaces what they told. Until one is chosen
-     * (null), a parcel keeps what it was first asked for, or is given [alertPreset]'s.
+     * (null), a parcel keeps what it was first asked for, or is given [alertPreset]'s. The service words their times in
+     * the phone's [timeZone], which a round sends each time: one on another zone asks every parcel again.
      *
      * On Android the token is this phone's address ([PushAddress]), which has one environment. Called from the main
      * thread: `FirebaseMessagingService.onNewToken` runs on another, and the app hands its token over to the main one.
      */
-    suspend fun registerAlerts(token: String, locale: NativePushLocale, preset: ParcelAlertPreset? = null) {
-        val asked = alertKey(token, locale, preset)
+    suspend fun registerAlerts(
+        token: String,
+        locale: NativePushLocale,
+        preset: ParcelAlertPreset? = null,
+        timeZone: String = TimeZone.getDefault().id,
+    ) {
+        val asked = alertKey(token, locale, preset, timeZone)
         val client = client ?: return
         alertsWanted = token to locale
         if (desiredAlert != asked) {
@@ -1558,7 +1565,7 @@ class DeviceParcels(
                         entry.linkId, keys.keyOf(entry.linkId),
                         ParcelAppAlertRequest(
                             token = address.token, environment = NativePushEnvironment.Production, preset = sent, locale = locale,
-                            transport = address.transport, endpoint = address.endpoint, keys = address.keys,
+                            transport = address.transport, endpoint = address.endpoint, keys = address.keys, timezone = timeZone,
                         ),
                     )
                 } catch (cancellation: CancellationException) {
@@ -1600,18 +1607,23 @@ class DeviceParcels(
                 }
             }
             // Parcels past this round, and those added or turned back on while it ran, wait for the next one.
-            if (round == alertGeneration) holdAlerts(pause, token, locale, more = !alertsSettled(token, locale, preset))
+            if (round == alertGeneration) holdAlerts(pause, token, locale, more = !alertsSettled(token, locale, preset, timeZone))
         } finally {
             alertRounds.remove(round)
         }
     }
 
     /**
-     * Whether every parcel that can still hear news has asked for it on this token, language and preset; frozen copies,
-     * muted parcels and parcels that are over need nothing.
+     * Whether every parcel that can still hear news has asked for it on this token, language, preset and time zone;
+     * frozen copies, muted parcels and parcels that are over need nothing.
      */
-    fun alertsSettled(token: String, locale: NativePushLocale, preset: ParcelAlertPreset? = null): Boolean = entries.all {
-        it.isFrozen || it.isMuted || it.parcel.isOver(now()) || alertsAsked.keyOf(it.linkId) == alertKey(token, locale, preset)
+    fun alertsSettled(
+        token: String,
+        locale: NativePushLocale,
+        preset: ParcelAlertPreset? = null,
+        timeZone: String = TimeZone.getDefault().id,
+    ): Boolean = entries.all {
+        it.isFrozen || it.isMuted || it.parcel.isOver(now()) || alertsAsked.keyOf(it.linkId) == alertKey(token, locale, preset, timeZone)
     }
 
     /**

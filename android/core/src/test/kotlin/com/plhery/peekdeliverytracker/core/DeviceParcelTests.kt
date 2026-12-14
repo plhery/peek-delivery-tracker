@@ -3470,6 +3470,28 @@ class DeviceParcelTests {
         assertEquals(keys, storage.load().keys)
     }
 
+    /** The service words a parcel's notifications in the phone's time zone, which each round sends: another zone asks again. */
+    @Test
+    fun notificationRequestsCarryThePhonesTimeZone() = runTest {
+        val calls = Calls()
+        val zoned = client(calls, lookup = PublicLookupResponse(link = link("22222222222A"), key = key, parcel = pkg(UUID.randomUUID())))
+            .replacing(setAlert = { linkId, _, request ->
+                calls.add("alert $linkId ${request.timezone}")
+                DeviceAlertAnswer.On
+            })
+        val device = device(zoned, Memory(), this)
+        device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl))
+        device.registerAlerts(token = "token1", locale = NativePushLocale.En)
+        device.registerAlerts(token = "token1", locale = NativePushLocale.En, timeZone = "Pacific/Chatham")
+        device.registerAlerts(token = "token1", locale = NativePushLocale.En, timeZone = "Pacific/Chatham")
+        assertEquals(
+            listOf("alert 22222222222A ${java.util.TimeZone.getDefault().id}", "alert 22222222222A Pacific/Chatham"),
+            calls.all.filter { it.startsWith("alert") },
+        )
+        assertTrue(device.alertsSettled("token1", NativePushLocale.En, timeZone = "Pacific/Chatham"))
+        assertFalse(device.alertsSettled("token1", NativePushLocale.En, timeZone = "Asia/Tokyo"))
+    }
+
     @Test
     fun aRoundEndingLeavesAnotherUnderWayMarked() = runTest {
         val calls = Calls()

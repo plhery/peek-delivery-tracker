@@ -388,6 +388,11 @@ which may be another step there. The day dates no answer for routing.
 The scraper dates a scan on a wall clock in no zone on a zone it deduces: the scan's place,
 a neighbouring scan's, the destination the carrier delivers in, or the carrier's home
 (`time_zone_basis`), keeping the wall clock in `local_time`. Such an answer counts as dated.
+A universal provider keeps a scan it can't place on its wall clock alone, as Ship24 and ParcelsApp
+do most of a history for a number filed under no carrier. The check dates the answer it takes the
+same way, with no carrier's home, as the stored-scan replay dates the provider's rows: else it
+stored only the scans the provider dated and saw the newest stage without a time. UPU's local
+clocks are its milestones.
 A provider's copy that states the carrier's own offset for that wall clock, to the minute and in
 the same wording (17TRACK's `carrier_reported` times for USPS), replaces the deduced zone: the
 copy takes the carrier's row over, and the carrier's scan keeps that offset from then on

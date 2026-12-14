@@ -2718,6 +2718,32 @@ describe('TrackingSyncService', () => {
     expect(saved.carrier_data).not.toHaveProperty('auto_changed_from');
   });
 
+  it('dates the scans a provider gives on wall clocks alone for an unknown parcel, so the check stores them and sees each stage at its scan', async () => {
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+    // Ship24's answer for a number it can't tie to a carrier: one scan with its offset, the others on the clock of
+    // their place.
+    const adapter = { fetch: vi.fn().mockRejectedValue(new Error('carrier blocked')),
+      fetchUniversal: vi.fn().mockResolvedValue({ status: 'delivered', current_stage: 'delivered', timezone: 'UTC',
+        last_status_text: 'Delivered', destination_country: 'FR', events: [
+          { local_time: '2026-11-28T14:05:00', description: 'Delivered', location: 'Lyon, France', stage: 'delivered' },
+          { local_time: '2026-11-27T08:10:00', description: 'Out for delivery', location: 'Lyon, France', stage: 'out_for_delivery' },
+          { local_time: '2026-11-25T22:40:00', description: 'Arrived at destination hub', stage: 'in_transit' },
+          { time: '2026-11-20T03:00:00.000Z', description: 'Departed origin facility', location: 'Shenzhen, China', stage: 'in_transit' },
+          { local_time: '2026-11-19T09:00:00', description: 'Accepted by carrier', location: 'Shenzhen, China', stage: 'accepted' },
+        ] }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null,
+      () => new Date('2026-11-29T10:00:00Z'));
+    await service.syncPackage({ id: 'walled', carrier: 'unknown', tracking_number: 'TEST5830271946', current_stage: 'pending' });
+    const rows = client.insertEvents.mock.calls.flat(2) as JsonObject[];
+    expect(rows.map((row) => [row.stage, row.occurred_at])).toEqual([
+      ['delivered', '2026-11-28T13:05:00Z'], ['out_for_delivery', '2026-11-27T07:10:00Z'],
+      ['in_transit', '2026-11-25T21:40:00Z'], ['in_transit', '2026-11-20T03:00:00Z'], ['accepted', '2026-11-19T01:00:00Z']]);
+    expect(rows.filter((row) => (row.raw_data as JsonObject).observed_without_provider_timestamp === true)).toEqual([]);
+    expect((client.completeSyncAttempt.mock.calls.at(-1)![1] as JsonObject).anomaly_codes).not.toContain('observed_without_timestamp');
+  });
+
   it('follows a delivery only a provider reported under the carrier it files an unknown parcel under', async () => {
     const client = { ...fakeClient(),
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),

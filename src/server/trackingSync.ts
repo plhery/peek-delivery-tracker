@@ -3265,6 +3265,13 @@ export class TrackingSyncService {
             ? { earlierResult: earlierInOutage.answer, earlierCarrierId: earlierInOutage.carrier, earlierFollowUp: true } : {}) };
       }
       ({ result, sourceCarrierId } = fetched);
+      // A universal provider keeps a scan it can't place on its wall clock alone (`local_time`), as Ship24 and ParcelsApp
+      // do most of a history for a number filed under no carrier: such a scan is dated on the zone the scraper deduces,
+      // as a carrier's own answer is and as the stored-scan replay dates the provider's rows, or the check kept only the
+      // scans the provider dated and saw the newest stage without a time. UPU's local clocks are its milestones.
+      if (typeof result!.tracking_provider === 'string' && result!.tracking_provider !== 'UPU') {
+        result = dateLocalClocks('unknown', result!, now.getTime());
+      }
       // A scan dated hours after the check is stored and flagged, but sets neither status line nor stage.
       result = withoutFutureSummary(result!, sourceCarrierId!, now, storedEventIdentities(parcel));
       const { swissPostReady, handoffFallbackErrorType } = fetched;

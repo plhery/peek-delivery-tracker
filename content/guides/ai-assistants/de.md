@@ -4,7 +4,7 @@ description: Verbinde Peek mit ChatGPT, Claude oder Gemini und frag, wo deine Pa
 slug: pakete-verfolgen-chatgpt-claude-gemini
 picture: Pip, das Paket mit Gesicht, lehnt sich aus einem Chatfenster auf einem Laptop, in dem eine Frage zu den Paketen dieser Woche mit einer kurzen Liste beantwortet wird.
 published: 2026-11-19
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 Du kannst deine Pakete in Claude, ChatGPT oder Gemini verfolgen, wenn du sie mit [Peek](/) verbindest, einem kostenlosen Paket-Tracker: Der Assistent kann dir dann sagen, wo deine Pakete sind, und die Sendungsnummern hinzufügen, die du ihm gibst. Du brauchst ein Peek-Konto, und wer es nutzen kann, legt jeder Assistent selbst fest: Claude mit jedem Tarif, ChatGPT auf chatgpt.com und in seinen Apps (mit jedem Tarif, auch Free und Go, auch in den Apps für iPhone und Android), Gemini auf Englisch (in den USA für Erwachsene mit einem privaten Google-Konto, anderswo über seinen „Developer Mode“) und OpenClaw für alle, die es selbst betreiben.
@@ -104,13 +104,13 @@ Amazons E-Mails enthalten meist keine Sendungsnummer. Der Assistent muss deshalb
 
 ## Kann der Assistent meine Pakete löschen oder ändern?
 
-Löschen kann er nie ein Paket: Das machst du in Peek. Eine noch nicht verschickte Bestellung, die keine Sendungsnummer hat, kann er aus deiner Liste entfernen. Den Rest bestimmst du: Wenn du ihn verbindest, zeigt Peeks Bildschirm (zum Beispiel „Claude mit Peek verbinden?“) deine E-Mail-Adresse und ein Kästchen für jede Berechtigung, um die der Assistent bittet:
+Ein Paket löscht er samt seinem Verlauf dauerhaft nur, wenn du ihn darum bittest: Er ist angewiesen, dich vorher zu fragen und das Paket dabei zu nennen, und es stattdessen zu archivieren, wenn du es nur nicht mehr in deiner Liste haben willst. Eine noch nicht verschickte Bestellung, die keine Sendungsnummer hat, kann er aus deiner Liste entfernen. Den Rest bestimmst du: Wenn du ihn verbindest, zeigt Peeks Bildschirm (zum Beispiel „Claude mit Peek verbinden?“) deine E-Mail-Adresse und ein Kästchen für jede Berechtigung, um die der Assistent bittet:
 
 | Berechtigung auf Peeks Bildschirm | Was der Assistent dann tun kann |
 | --- | --- |
-| „Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird, seinen Verlauf, deine Notiz und was Peek aus deinen E-Mails behalten hat“ | Deine Pakete und noch nicht verschickten Bestellungen auflisten, eines mit seinen Scans, deiner Notiz und dem, was Peek aus deinen E-Mails behalten hat, öffnen, den Paketdienst gleich nach Neuigkeiten fragen und Peek melden, wenn die Sendungsverfolgung auf der Website des Paketdienstes ein Paket anders zeigt |
+| „Deine Pakete sehen: wo jedes gerade ist, wann es erwartet wird, seinen Verlauf, deine Notiz und was Peek aus deinen E-Mails behalten hat“ | Deine Pakete, die noch nicht verschickten Bestellungen und die Shops, auf die Peek wartet, auflisten, eines mit seinen Scans, deiner Notiz und dem, was Peek aus deinen E-Mails behalten hat, öffnen und sehen, ob es geteilt ist und ob seine Mitteilungen eingeschaltet sind, den Paketdienst gleich nach Neuigkeiten fragen und Peek melden, wenn die Sendungsverfolgung auf der Website des Paketdienstes ein Paket anders zeigt |
 | „Pakete aus den Sendungsnummern hinzufügen, die du ihm gibst“ | Pakete hinzufügen |
-| „Name, Notiz, Paketdienst oder Mitteilungen deiner Pakete ändern, sie teilen, archivieren oder wiederherstellen und noch nicht verschickte Bestellungen entfernen“ | Ein Paket oder eine noch nicht verschickte Bestellung umbenennen, seine Notiz schreiben, Fotos oder PDFs daran anhängen oder entfernen und entfernen, was Peek aus einer E-Mail behalten hat, seinen Paketdienst ändern, seine Mitteilungen oder Peeks E-Mails aus- oder einschalten, es per Link teilen, es archivieren oder wiederherstellen und eine noch nicht verschickte Bestellung aus deiner Liste entfernen |
+| „Name, Notiz, Shop, Paketdienst oder Mitteilungen deiner Pakete ändern, sie teilen, archivieren, wiederherstellen oder löschen und noch nicht verschickte Bestellungen entfernen“ | Ein Paket oder eine noch nicht verschickte Bestellung umbenennen, seine Notiz schreiben, Fotos oder PDFs daran anhängen oder entfernen und entfernen, was Peek aus einer E-Mail behalten hat, seinen Shop oder Paketdienst ändern, bei einer Bestellung den Bestelltag und den Stand ändern, seine Mitteilungen oder Peeks E-Mails aus- oder einschalten, es per Link teilen, es archivieren oder wiederherstellen, zwei Nummern desselben Pakets als ein Paket verfolgen oder getrennt lassen, nicht mehr auf einen Shop warten, ein Paket dauerhaft löschen und eine noch nicht verschickte Bestellung aus deiner Liste entfernen |
 
 Nimm den Haken bei allem heraus, was du nicht willst; „Erlauben“ bleibt ausgegraut, bis mindestens ein Kästchen angehakt ist. Bittest du später um etwas, das du nicht erlaubt hast, wird der Assistent angewiesen, Peek mit dieser Berechtigung neu zu verbinden.
 
@@ -143,7 +143,7 @@ Weitere Fälle stehen unter „Wenn etwas nicht klappt“ auf [Peeks Seite zu As
 - [Peek: Peek mit Claude, ChatGPT oder Gemini verbinden](https://peektracker.com/de/assistants) – wer es nutzen kann, die Schritte für jeden Assistenten, was du fragen kannst, was Peek teilt, Hilfe bei Problemen
 - [Peek auf GitHub: Einrichtung der einzelnen Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – Schritte und Menünamen, Anmeldung vor dem letzten Schritt
 - [Peek auf GitHub: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – Tarife und Orte, Berechtigungen, Hilfe bei Problemen
-- [Peek auf GitHub: die Werkzeuge der Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – was ein Assistent auflisten, hinzufügen und bearbeiten kann, kein Löschen von Paketen, Amazon
+- [Peek auf GitHub: die Werkzeuge der Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – was ein Assistent auflisten, hinzufügen, bearbeiten und löschen kann, Amazon
 - [ChatGPT: Meet dots (auf Englisch)](https://learn.chatgpt.com/docs/dots) – der eigene Browser eines Dots in der Cloud und seine Anmeldeanfrage
 - [Peek auf GitHub: der Zustimmungsbildschirm](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – Kästchen, Erlauben, frische Anmeldung
 - [Peek auf GitHub: Einstellungen, Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – Adresse, verbundene Assistenten, Trennen

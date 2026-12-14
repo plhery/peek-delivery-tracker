@@ -170300,7 +170300,7 @@
           "parcels:write",
           "parcels:edit"
         ],
-        "description": "parcels:read lists parcels and reads their tracking; parcels:write adds parcels; parcels:edit renames them, changes their carrier or notifications, and archives or restores them."
+        "description": "parcels:read lists parcels and reads their tracking; parcels:write adds parcels; parcels:edit renames them, changes their note, shop, carrier or notifications, shares them, and archives, restores or deletes them."
       },
       "AssistantConnection": {
         "type": "object",

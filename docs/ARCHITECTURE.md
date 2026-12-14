@@ -939,8 +939,10 @@ Key server modules:
     `keep_order`, `add_order_number`, `amazon_import_steps`) and `parcels:edit`
     (`rename_parcel`, `set_parcel_note`, `update_order`, `remove_email_note`, `add_parcel_file`, `remove_parcel_file`, `change_carrier`,
     `set_parcel_notifications`, `share_parcel`, `stop_sharing_parcel`, `archive_parcel`,
-    `restore_parcel`, `remove_order`). A grant without `parcels:edit` keeps adding, and a call to edit, share or
-    archive asks the owner for a new consent. It sends the browser nowhere before
+    `restore_parcel`, `answer_same_parcel`, `delete_parcel`, `remove_order`, `stop_shop_wait`). Deleting
+    goes under `parcels:edit` rather than a scope of its own, which the apps' fixed list of
+    scopes wouldn't read. A grant without `parcels:edit` keeps adding, and a call to edit, share,
+    archive or delete asks the owner for a new consent. It sends the browser nowhere before
     the owner answers: a request it can't take is shown as one. A request without `scope`
     asks for every scope; one whose `scope` names none of them gets `invalid_scope`. The
     answer is a code valid once for ten minutes; one used twice ends its grant. An exchange
@@ -1018,12 +1020,22 @@ Key server modules:
     controller's review lists it with readers' answers; reader-answer weeks and
     `goals_daily.feedback_7d` leave it out.
     `rename_parcel` and `set_parcel_note` change an order's title and note when no parcel
-    answers to the id or name given.
-  - No tool deletes a parcel: deleting for good is too easy for an assistant to get wrong, and
-    archive and restore cover what it needs. The owner deletes one in Peek. An order without a
-    number has no archive, so `remove_order` removes it, as "Remove from my list" does, and
-    answers all it held (title, note, shop, day and stage) for `keep_order` to keep it again;
-    `archive_parcel` given an order says so.
+    answers to the id or name given, and `get_parcel` reads an order by its id or title.
+    `get_parcel` also says whether a link shares the parcel, whether its notifications and
+    emails are on, and the parcel whose scans match it (`sameParcelAs`) or the second number
+    merged into it; `answer_same_parcel` answers as the parcel's page does
+    (`answer_account_same_parcel` over the owner's merge, keep-apart, undo and dismiss).
+  - `delete_parcel` deletes a parcel for good as the app's Delete does (`delete_account_package`
+    over `delete_owned_package`), counted and logged as it (`parcel_deleted_soon`), and only
+    when the call also gives the parcel's own tracking number: its description asks the
+    assistant to name the parcel to the user and wait for a yes, and to archive when the user
+    only wants it off the list. The answer gives the number, carrier and note to add it again.
+    An order without a number has no archive, so `remove_order` removes it, as "Remove from my
+    list" does, and answers all it held (title, note, shop, day and stage) for `keep_order` to
+    keep it again; `archive_parcel` and `delete_parcel` given an order say so. `keep_order`
+    given a title kept already sets the shop, day and stage it is given that differ, and
+    `update_order` changes an order's title and note too and forgets its shop, day or stage
+    when told to (`forget`).
     `/api/parcels` only reads. `keep_order` keeps an order without a number once a title, and
     `add_order_number` finds one by its id or its title, never on a guess (several orders of one
     title list them all), and takes one number a call. `add_parcels` is the step email uses (`src/server/parcelsFromText.ts`), with
@@ -1036,7 +1048,9 @@ Key server modules:
     checked. The server's instructions and `add_parcels`' description ask for an email's links to
     track the parcel or view the order, whole, beside its numbers: a shop's tracking or order page
     and an Amazon Share tracking link are read as in Add, and a page that names no parcel yet is
-    kept as a wait, which needs no `keep_order`. A mailing tool's click link is followed only for
+    kept as a wait, which needs no `keep_order`: `list_parcels` lists the waits with their ids,
+    and `stop_shop_wait` stops one as the app's "Stop waiting" does. `add_parcels` writes the
+    note it is given on each parcel it adds. A mailing tool's click link is followed only for
     an email received, not for a text an assistant sends.
   - Each parcel an assistant adds starts unseen and is notified once, "Added by <assistant>"
     then its name and carrier, to each browser and phone of the account, after quiet hours

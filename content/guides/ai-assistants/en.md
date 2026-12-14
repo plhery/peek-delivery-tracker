@@ -4,7 +4,7 @@ description: Connect Peek to ChatGPT, Claude or Gemini and ask where your parcel
 slug: track-parcels-chatgpt-claude-gemini
 picture: Pip, the parcel with a face, leaning out of a chat window on a laptop, where a question about this week's parcels gets a short list in reply.
 published: 2026-11-19
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 You can track your parcels in Claude, ChatGPT or Gemini by connecting them to [Peek](/), a free parcel tracker: the assistant can then tell you where your parcels are and add the tracking numbers you give it. You need a Peek account, and each assistant decides who can: Claude on any plan, ChatGPT at chatgpt.com and in its apps (on any plan, Free and Go too, iPhone and Android apps included), Gemini in English (in the US for adults with a personal Google Account, elsewhere through its Developer Mode), and OpenClaw for whoever runs it.
@@ -104,13 +104,13 @@ Amazon's emails usually hold no tracking number. So the assistant needs to open 
 
 ## Can the assistant delete or change my parcels?
 
-It can never delete a parcel: you do that in Peek. An order not shipped yet, which has no tracking number, it can remove from your list. The rest is up to you: when you connect it, Peek's screen ("Connect Claude to Peek?", for example) shows your email address and a tick box for each permission the assistant asks for:
+It deletes a parcel for good, with its history, only when you ask: it's told to ask you first, naming the parcel, and to archive it instead when you only want it off your list. An order not shipped yet, which has no tracking number, it can remove from your list. The rest is up to you: when you connect it, Peek's screen ("Connect Claude to Peek?", for example) shows your email address and a tick box for each permission the assistant asks for:
 
 | Permission on Peek's screen | What the assistant can then do |
 | --- | --- |
-| "See your parcels: where each one is, when it’s expected, its history, your note and what Peek kept from your emails" | List your parcels and the orders not shipped yet, open one with its scans, your note and what Peek kept from your emails, ask the carrier for news now, and tell Peek when the carrier's own tracking website shows a parcel otherwise |
+| "See your parcels: where each one is, when it’s expected, its history, your note and what Peek kept from your emails" | List your parcels, the orders not shipped yet and the shops Peek waits for, open one with its scans, your note, what Peek kept from your emails, whether it's shared and whether its notifications are on, ask the carrier for news now, and tell Peek when the carrier's own tracking website shows a parcel otherwise |
 | "Add parcels from the tracking numbers you give it" | Add parcels |
-| "Change your parcels’ name, note, carrier or notifications, share them, archive or restore them, and remove orders not shipped yet" | Rename a parcel or an order not shipped yet, write its note, add or remove its photos and PDFs and remove what Peek kept from an email, change its carrier, turn its notifications or Peek's emails off or on, share it through a link, archive or restore it, and remove an order not shipped yet from your list |
+| "Change your parcels’ name, note, shop, carrier or notifications, share them, archive, restore or delete them, and remove orders not shipped yet" | Rename a parcel or an order not shipped yet, write its note, add or remove its photos and PDFs and remove what Peek kept from an email, change its shop or carrier, change an order's day and stage, turn its notifications or Peek's emails off or on, share it through a link, archive or restore it, follow two numbers of one parcel as one or keep them apart, stop waiting for a shop, delete a parcel for good, and remove an order not shipped yet from your list |
 
 Untick what you don't want; "Allow" stays greyed out until one box is ticked. If you later ask for something you didn't allow, the assistant is told to connect Peek again with that permission.
 
@@ -143,7 +143,7 @@ More cases are under "If something goes wrong" on [Peek's assistants page](https
 - [Peek: Connect Peek to Claude, ChatGPT or Gemini](https://peektracker.com/assistants) – who can, each assistant's steps, what to ask, what Peek shares, troubleshooting
 - [Peek on GitHub: each assistant's setup](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – steps and menu names, signing in before the last step
 - [Peek on GitHub: English wording](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – plans and places, permissions, troubleshooting
-- [Peek on GitHub: the assistants' tools](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – what an assistant can list, add and edit, no deleting a parcel, Amazon
+- [Peek on GitHub: the assistants' tools](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – what an assistant can list, add, edit and delete, Amazon
 - [ChatGPT: Meet dots](https://learn.chatgpt.com/docs/dots) – a dot's own browser in the cloud and its sign-in request
 - [Peek on GitHub: the consent screen](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – tick boxes, Allow, recent sign-in
 - [Peek on GitHub: Settings, Assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – address, connected assistants, Disconnect

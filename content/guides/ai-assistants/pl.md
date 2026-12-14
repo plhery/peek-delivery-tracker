@@ -4,7 +4,7 @@ description: Połącz Peek z ChatGPT, Claude lub Gemini i pytaj, gdzie są twoje
 slug: sledzenie-przesylek-chatgpt-claude-gemini
 picture: Pip, paczka z buzią, wychyla się z okna czatu na laptopie, a na pytanie o przesyłki z tego tygodnia przychodzi tam krótka lista.
 published: 2026-11-19
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 Swoje przesyłki możesz śledzić w Claude, ChatGPT lub Gemini, jeśli połączysz je z [Peek](/), darmowym trackerem przesyłek: asystent może ci wtedy powiedzieć, gdzie są twoje przesyłki, i dodać numery śledzenia, które mu podasz. Potrzebujesz konta Peek, a o tym, kto może z tego korzystać, decyduje każdy asystent: Claude w każdym planie, ChatGPT na chatgpt.com i w jego aplikacjach (w każdym planie, również Free i Go, także w aplikacjach na iPhone’a i Androida), w przypadku Gemini po angielsku (w USA dorośli z osobistym kontem Google, w innych krajach przez jego „Developer Mode”), a w przypadku OpenClaw ten, kto go uruchamia.
@@ -104,13 +104,13 @@ E-maile od Amazona zwykle nie zawierają numeru śledzenia. Asystent musi więc 
 
 ## Czy asystent może usunąć lub zmienić moje przesyłki?
 
-Nigdy nie może usunąć przesyłki: to robisz ty w Peek. Jeszcze niewysłane zamówienie, które nie ma numeru śledzenia, może usunąć z twojej listy. Reszta zależy od ciebie: gdy go łączysz, ekran Peek (na przykład „Połączyć Claude z Peek?”) pokazuje twój adres e-mail i pole wyboru przy każdym uprawnieniu, o które prosi asystent:
+Trwale usuwa przesyłkę razem z jej historią tylko wtedy, gdy go o to poprosisz: ma polecenie najpierw cię zapytać, podając, o którą przesyłkę chodzi, a jeśli chcesz ją tylko zdjąć z listy, zarchiwizować ją zamiast tego. Jeszcze niewysłane zamówienie, które nie ma numeru śledzenia, może usunąć z twojej listy. Reszta zależy od ciebie: gdy go łączysz, ekran Peek (na przykład „Połączyć Claude z Peek?”) pokazuje twój adres e-mail i pole wyboru przy każdym uprawnieniu, o które prosi asystent:
 
 | Uprawnienie na ekranie Peek | Co asystent może wtedy robić |
 | --- | --- |
-| „Widzieć twoje przesyłki: gdzie jest każda z nich, kiedy ma dotrzeć, jej historię, twoją notatkę i to, co Peek zachował z twoich e-maili” | Wyświetlać listę twoich przesyłek i jeszcze niewysłanych zamówień, otwierać pojedynczą przesyłkę z jej skanami, twoją notatką i tym, co Peek zachował z twoich e-maili, od razu pytać przewoźnika o nowe informacje i zgłaszać Peek, gdy strona śledzenia przewoźnika pokazuje przesyłkę inaczej |
+| „Widzieć twoje przesyłki: gdzie jest każda z nich, kiedy ma dotrzeć, jej historię, twoją notatkę i to, co Peek zachował z twoich e-maili” | Wyświetlać listę twoich przesyłek, jeszcze niewysłanych zamówień i sklepów, na które czeka Peek, otwierać pojedynczą przesyłkę z jej skanami, twoją notatką, tym, co Peek zachował z twoich e-maili, oraz informacją, czy jest udostępniona i czy ma włączone powiadomienia, od razu pytać przewoźnika o nowe informacje i zgłaszać Peek, gdy strona śledzenia przewoźnika pokazuje przesyłkę inaczej |
 | „Dodawać przesyłki na podstawie numerów śledzenia, które mu podasz” | Dodawać przesyłki |
-| „Zmieniać nazwę, notatkę, przewoźnika lub powiadomienia twoich przesyłek, udostępniać je, archiwizować i przywracać z archiwum oraz usuwać jeszcze niewysłane zamówienia” | Zmieniać nazwę przesyłki lub jeszcze niewysłanego zamówienia, pisać jej notatkę, dodawać do niej lub usuwać z niej zdjęcia i pliki PDF oraz usuwać to, co Peek zachował z e-maila, zmieniać jej przewoźnika, wyłączać lub włączać jej powiadomienia albo e-maile od Peek, udostępniać ją linkiem, archiwizować ją i przywracać z archiwum oraz usuwać z twojej listy jeszcze niewysłane zamówienie |
+| „Zmieniać nazwę, notatkę, sklep, przewoźnika lub powiadomienia twoich przesyłek, udostępniać je, archiwizować, przywracać z archiwum i usuwać, a także usuwać z listy jeszcze niewysłane zamówienia” | Zmieniać nazwę przesyłki lub jeszcze niewysłanego zamówienia, pisać jej notatkę, dodawać do niej lub usuwać z niej zdjęcia i pliki PDF oraz usuwać to, co Peek zachował z e-maila, zmieniać jej sklep lub przewoźnika, zmieniać datę i etap zamówienia, wyłączać lub włączać jej powiadomienia albo e-maile od Peek, udostępniać ją linkiem, archiwizować ją i przywracać z archiwum, śledzić dwa numery jednej przesyłki jako jedną albo trzymać je osobno, przestać czekać na sklep, trwale usuwać przesyłkę oraz usuwać z twojej listy jeszcze niewysłane zamówienie |
 
 Odznacz to, czego nie chcesz; przycisk „Zezwól” pozostaje wyszarzony, dopóki nie zaznaczysz co najmniej jednego pola. Jeśli później poprosisz o coś, na co nie było zgody, asystent dostanie informację, że ma ponownie połączyć Peek z tym uprawnieniem.
 
@@ -143,7 +143,7 @@ Więcej przypadków znajdziesz w części „Gdy coś nie działa” na [stronie
 - [Peek: Połącz Peek z Claude, ChatGPT lub Gemini](https://peektracker.com/pl/assistants) – kto może, kroki dla każdego asystenta, o co go poprosić, co Peek udostępnia, gdy coś nie działa
 - [Peek na GitHubie: konfiguracja każdego asystenta](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – kroki i nazwy menu, logowanie przed ostatnim krokiem
 - [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – plany i miejsca, uprawnienia, gdy coś nie działa
-- [Peek na GitHubie: narzędzia asystentów](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – co asystent może wyświetlać, dodawać i edytować, bez usuwania przesyłek, Amazon
+- [Peek na GitHubie: narzędzia asystentów](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – co asystent może wyświetlać, dodawać, edytować i usuwać, Amazon
 - [ChatGPT: Meet dots (po angielsku)](https://learn.chatgpt.com/docs/dots) – własna przeglądarka dota w chmurze i jego prośba o zalogowanie
 - [Peek na GitHubie: ekran zgody](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – pola wyboru, Zezwól, niedawne logowanie
 - [Peek na GitHubie: Ustawienia, Asystenci](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – adres, połączeni asystenci, Odłącz

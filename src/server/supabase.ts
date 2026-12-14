@@ -2295,6 +2295,36 @@ export class SupabaseServiceClient extends SupabaseClient {
   }
 
   /**
+   * Deletes the account's parcel for good with the owner's own function (delete_owned_package), as Delete does in the
+   * app: its scans, note, files and links go, and its numbers' hashes stay 90 days, so a forwarded email doesn't add it
+   * back. False when the parcel is not the account's.
+   */
+  async deleteAccountPackage(userId: string, packageId: string): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/delete_account_package', {
+      method: 'POST', body: { p_user_id: userId, p_package_id: packageId },
+    }) === true;
+  }
+
+  /**
+   * The account's answer about one parcel under two numbers, with the owner's own functions (answerSameParcel): the
+   * kept parcel's id after a merge, the id of the parcel put back after an undo, true after keep_both or dismiss; null
+   * when nothing is suggested or merged any more. Undo is refused with 23505 while the other number was added again.
+   */
+  async answerAccountSameParcel(userId: string, packageId: string, answer: SameParcelAnswer): Promise<string | true | null> {
+    const result = await this.request('/rest/v1/rpc/answer_account_same_parcel', {
+      method: 'POST', body: { p_user_id: userId, p_package_id: packageId, p_answer: answer },
+    });
+    if (typeof result !== 'string' || !result) return null;
+    return result === 'true' ? true : result;
+  }
+
+  /** Whether the account shares its parcel through a live link (share_parcel, or Share… in the app). */
+  async accountPackageShared(userId: string, packageId: string): Promise<boolean> {
+    const params = query({ select: 'id', package_id: `eq.${packageId}`, created_by: `eq.${userId}`, shared: 'is.true', limit: '1' });
+    return rows(await this.request(`/rest/v1/parcel_links?${params}`)).length > 0;
+  }
+
+  /**
    * Shares the account's parcel with the owner's own function (share_owned_package): makes its link when none is live,
    * else changes what the live one shows. Throws P0002 when the parcel is not the account's.
    */

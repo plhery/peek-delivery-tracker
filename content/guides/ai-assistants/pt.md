@@ -4,7 +4,7 @@ description: Liga o Peek ao ChatGPT, Claude ou Gemini e pergunta onde estão as 
 slug: seguir-encomendas-chatgpt-claude-gemini
 picture: O Pip, a encomenda com cara, a espreitar de uma janela de conversa num portátil, onde uma pergunta sobre as encomendas desta semana recebe uma lista curta como resposta.
 published: 2026-11-19
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 Podes seguir as tuas encomendas no Claude, no ChatGPT ou no Gemini se os ligares ao [Peek](/), um serviço gratuito de seguimento de encomendas: o assistente pode então dizer-te onde estão as tuas encomendas e adicionar os números de seguimento que lhe deres. Precisas de uma conta Peek, e cada assistente decide quem pode: o Claude em qualquer plano, o ChatGPT no chatgpt.com e nas suas apps (com qualquer plano, Free e Go incluídos, apps de iPhone e Android incluídas), o Gemini em inglês (nos EUA para adultos com uma conta Google pessoal, noutros países através do seu «Developer Mode»), e o OpenClaw para quem o executa.
@@ -104,13 +104,13 @@ Os e-mails da Amazon normalmente não trazem número de seguimento. Por isso o a
 
 ## O assistente pode apagar ou alterar as minhas encomendas?
 
-Nunca pode apagar uma encomenda: isso fazes tu no Peek. Um pedido ainda por enviar, que não tem número de seguimento, pode tirá-lo da tua lista. O resto depende de ti: quando o ligas, o ecrã do Peek («Ligar Claude ao Peek?», por exemplo) mostra o teu endereço de e-mail e uma caixa de seleção para cada permissão que o assistente pede:
+Só apaga uma encomenda de vez, com o histórico, quando lho pedes: é-lhe indicado que te pergunte antes, dizendo qual é a encomenda, e que a arquive em vez disso quando só a queres tirar da tua lista. Um pedido ainda por enviar, que não tem número de seguimento, pode tirá-lo da tua lista. O resto depende de ti: quando o ligas, o ecrã do Peek («Ligar Claude ao Peek?», por exemplo) mostra o teu endereço de e-mail e uma caixa de seleção para cada permissão que o assistente pede:
 
 | Permissão no ecrã do Peek | O que o assistente pode então fazer |
 | --- | --- |
-| «Ver as tuas encomendas: onde está cada uma, quando está prevista, o seu histórico, a tua nota e o que o Peek guardou dos teus e-mails» | Listar as tuas encomendas e os pedidos ainda por enviar, abrir uma com as suas leituras, a tua nota e o que o Peek guardou dos teus e-mails, pedir já notícias à transportadora, e avisar o Peek quando o site de seguimento da transportadora mostra uma encomenda de outra forma |
+| «Ver as tuas encomendas: onde está cada uma, quando está prevista, o seu histórico, a tua nota e o que o Peek guardou dos teus e-mails» | Listar as tuas encomendas, os pedidos ainda por enviar e as lojas de que o Peek está à espera, abrir uma com as suas leituras, a tua nota, o que o Peek guardou dos teus e-mails, se está partilhada e se tem as notificações ligadas, pedir já notícias à transportadora, e avisar o Peek quando o site de seguimento da transportadora mostra uma encomenda de outra forma |
 | «Adicionar encomendas a partir dos números de seguimento que lhe deres» | Adicionar encomendas |
-| «Alterar o nome, a nota, a transportadora ou as notificações das tuas encomendas, partilhá-las, arquivá-las ou restaurá-las, e remover pedidos ainda por enviar» | Mudar o nome de uma encomenda ou de um pedido ainda por enviar, escrever a sua nota, juntar-lhe ou tirar-lhe fotos e PDF e tirar o que o Peek guardou de um e-mail, mudar a sua transportadora, desligar ou ligar as notificações dela ou os e-mails do Peek, partilhá-la por um link, arquivá-la ou restaurá-la, e tirar da tua lista um pedido ainda por enviar |
+| «Alterar o nome, a nota, a loja, a transportadora ou as notificações das tuas encomendas, partilhá-las, arquivá-las, restaurá-las ou eliminá-las, e remover pedidos ainda por enviar» | Mudar o nome de uma encomenda ou de um pedido ainda por enviar, escrever a sua nota, juntar-lhe ou tirar-lhe fotos e PDF e tirar o que o Peek guardou de um e-mail, mudar a sua loja ou transportadora, mudar a data e o estado de um pedido, desligar ou ligar as notificações dela ou os e-mails do Peek, partilhá-la por um link, arquivá-la ou restaurá-la, seguir dois números da mesma encomenda como um só ou mantê-los separados, deixar de esperar por uma loja, apagar uma encomenda de vez, e tirar da tua lista um pedido ainda por enviar |
 
 Desmarca o que não quiseres; «Permitir» fica a cinzento até haver pelo menos uma caixa marcada. Se mais tarde pedires algo que não permitiste, o assistente recebe a indicação de ligar o Peek outra vez com essa permissão.
 
@@ -143,7 +143,7 @@ Há mais casos em «Se algo correr mal», na [página dos assistentes do Peek](h
 - [Peek: Ligar o Peek ao Claude, ao ChatGPT ou ao Gemini](https://peektracker.com/pt/assistants) – quem pode, os passos de cada assistente, o que lhe pedir, o que o Peek partilha, se algo correr mal
 - [Peek no GitHub: a configuração de cada assistente](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – passos e nomes dos menus, iniciar sessão antes do último passo
 - [Peek no GitHub: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – planos e locais, permissões, se algo correr mal
-- [Peek no GitHub: as ferramentas dos assistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – o que um assistente pode listar, adicionar e editar, nada de apagar encomendas, Amazon
+- [Peek no GitHub: as ferramentas dos assistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – o que um assistente pode listar, adicionar, editar e apagar, Amazon
 - [ChatGPT: Meet dots (em inglês)](https://learn.chatgpt.com/docs/dots) – o navegador próprio de um dot na nuvem e o seu pedido de início de sessão
 - [Peek no GitHub: o ecrã de consentimento](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – caixas de seleção, Permitir, início de sessão recente
 - [Peek no GitHub: Definições, Assistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – endereço, assistentes ligados, Desligar

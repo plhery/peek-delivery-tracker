@@ -4,7 +4,7 @@ description: Conecta Peek a ChatGPT, Claude o Gemini y pregúntale dónde están
 slug: seguimiento-paquetes-chatgpt-claude-gemini
 picture: Pip, el paquete con cara, asomado a la ventana de un chat en un portátil, donde una pregunta sobre los paquetes de esta semana recibe una lista corta como respuesta.
 published: 2026-11-19
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 Puedes seguir tus paquetes en Claude, ChatGPT o Gemini si los conectas a [Peek](/), un localizador de paquetes gratuito: el asistente podrá decirte dónde están tus paquetes y añadir los números de seguimiento que le des. Necesitas una cuenta de Peek, y cada asistente decide quién puede: Claude con cualquier plan, ChatGPT en chatgpt.com y en sus apps (con cualquier plan, también Free y Go, apps de iPhone y Android incluidas), Gemini en inglés (en EE. UU. para adultos con una cuenta de Google personal, en otros países a través de su «Developer Mode»), y OpenClaw para quien lo ejecuta.
@@ -104,13 +104,13 @@ Los correos de Amazon no suelen llevar número de seguimiento. Por eso el asiste
 
 ## ¿Puede el asistente borrar o cambiar mis paquetes?
 
-Nunca puede borrar un paquete: eso lo haces tú en Peek. Un pedido aún sin enviar, que no tiene número de seguimiento, sí puede quitarlo de tu lista. Lo demás lo decides tú: al conectarlo, la pantalla de Peek («¿Conectar Claude a Peek?», por ejemplo) muestra tu dirección de correo y una casilla por cada permiso que pide el asistente:
+Borra un paquete definitivamente, con su historial, solo cuando se lo pides: se le indica que te pregunte antes, diciendo qué paquete es, y que lo archive en vez de borrarlo cuando solo quieres quitarlo de tu lista. Un pedido aún sin enviar, que no tiene número de seguimiento, puede quitarlo de tu lista. Lo demás lo decides tú: al conectarlo, la pantalla de Peek («¿Conectar Claude a Peek?», por ejemplo) muestra tu dirección de correo y una casilla por cada permiso que pide el asistente:
 
 | Permiso en la pantalla de Peek | Lo que el asistente puede hacer entonces |
 | --- | --- |
-| «Ver tus paquetes: dónde está cada uno, cuándo está previsto, su historial, tu nota y lo que Peek guardó de tus correos» | Ver la lista de tus paquetes y de los pedidos aún sin enviar, abrir uno con sus escaneos, tu nota y lo que Peek guardó de tus correos, pedir noticias al transportista al momento, y avisar a Peek cuando la web de seguimiento del transportista muestra un paquete de otra forma |
+| «Ver tus paquetes: dónde está cada uno, cuándo está previsto, su historial, tu nota y lo que Peek guardó de tus correos» | Ver la lista de tus paquetes, de los pedidos aún sin enviar y de las tiendas a las que Peek espera, abrir uno con sus escaneos, tu nota, lo que Peek guardó de tus correos, si está compartido y si tiene las notificaciones activadas, pedir noticias al transportista al momento, y avisar a Peek cuando la web de seguimiento del transportista muestra un paquete de otra forma |
 | «Añadir paquetes a partir de los números de seguimiento que le des» | Añadir paquetes |
-| «Cambiar el nombre, la nota, el transportista o las notificaciones de tus paquetes, compartirlos, archivarlos o restaurarlos, y quitar pedidos aún sin enviar» | Cambiar el nombre de un paquete o de un pedido aún sin enviar, escribir su nota, añadirle o quitarle fotos y PDF y quitar lo que Peek guardó de un correo, cambiar su transportista, desactivar o activar sus notificaciones o los correos de Peek, compartirlo con un enlace, archivarlo o restaurarlo, y quitar de tu lista un pedido aún sin enviar |
+| «Cambiar el nombre, la nota, la tienda, el transportista o las notificaciones de tus paquetes, compartirlos, archivarlos, restaurarlos o eliminarlos, y quitar pedidos aún sin enviar» | Cambiar el nombre de un paquete o de un pedido aún sin enviar, escribir su nota, añadirle o quitarle fotos y PDF y quitar lo que Peek guardó de un correo, cambiar su tienda o su transportista, cambiar la fecha y el estado de un pedido, desactivar o activar sus notificaciones o los correos de Peek, compartirlo con un enlace, archivarlo o restaurarlo, seguir dos números de un mismo paquete como uno solo o mantenerlos separados, dejar de esperar a una tienda, borrar un paquete definitivamente, y quitar de tu lista un pedido aún sin enviar |
 
 Desmarca lo que no quieras; «Permitir» sigue en gris hasta que marques al menos una casilla. Si más adelante pides algo que no permitiste, al asistente se le indica que vuelva a conectar Peek con ese permiso.
 
@@ -143,7 +143,7 @@ Hay más casos en «Si algo falla», en la [página de asistentes de Peek](https
 - [Peek: Conectar Peek a Claude, ChatGPT o Gemini](https://peektracker.com/es/assistants) – quién puede, los pasos de cada asistente, qué pedirle, qué comparte Peek, si algo falla
 - [Peek en GitHub: la configuración de cada asistente](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – pasos y nombres de los menús, iniciar sesión antes del último paso
 - [Peek en GitHub: textos en español](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/es.json) – planes y lugares, permisos, si algo falla
-- [Peek en GitHub: las herramientas de los asistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – lo que un asistente puede ver, añadir y editar, sin borrar paquetes, Amazon
+- [Peek en GitHub: las herramientas de los asistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – lo que un asistente puede ver, añadir, editar y borrar, Amazon
 - [ChatGPT: Meet dots (en inglés)](https://learn.chatgpt.com/docs/dots) – el navegador propio de un dot en la nube y su solicitud de inicio de sesión
 - [Peek en GitHub: la pantalla de consentimiento](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – casillas, Permitir, inicio de sesión reciente
 - [Peek en GitHub: Ajustes, Asistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – dirección, asistentes conectados, Desconectar

@@ -179,9 +179,49 @@ end;
 $$;
 reset role;
 
+-- The same-parcel answer and the delete, for the owner only: another account finds nothing, an answer without a merge
+-- answers null, and the delete keeps the number's hash as the owner's own delete does.
+set local role service_role;
+do $$
+declare
+  parcel_id uuid := (select id from public.packages where tracking_number = 'XE999999999999');
+  answered text;
+  done boolean;
+begin
+  begin
+    perform public.answer_account_same_parcel('19000000-0000-0000-0000-000000000054', parcel_id, 'forget');
+    raise exception 'An unknown answer was taken';
+  exception when sqlstate '22023' then null;
+  end;
+  answered := public.answer_account_same_parcel('19000000-0000-0000-0000-000000000054', parcel_id, 'dismiss');
+  if answered is not null then raise exception 'A parcel without a merge dismissed one'; end if;
+  answered := public.answer_account_same_parcel('19000000-0000-0000-0000-000000000054', parcel_id, 'keep_both');
+  if answered is not null then raise exception 'A parcel suggesting no other kept two apart'; end if;
+  if auth.uid() is not null then raise exception 'The named account outlived the answer'; end if;
+
+  done := public.delete_account_package('19000000-0000-0000-0000-000000000055', parcel_id);
+  if done or not exists (select 1 from public.packages where id = parcel_id) then
+    raise exception 'Another account deleted the parcel';
+  end if;
+  done := public.delete_account_package('19000000-0000-0000-0000-000000000054', parcel_id);
+  if not done or exists (select 1 from public.packages where id = parcel_id) then
+    raise exception 'The owner could not delete the parcel';
+  end if;
+  if not exists (select 1 from public.account_deleted_numbers('19000000-0000-0000-0000-000000000054', array['XE999999999999'])) then
+    raise exception 'The delete did not remember the number';
+  end if;
+  if auth.uid() is not null then raise exception 'The named account outlived the delete'; end if;
+end;
+$$;
+reset role;
+
 do $$
 begin
-  if has_function_privilege('authenticated', 'public.change_account_package_carrier(uuid,uuid,text,text,text)', 'EXECUTE')
+  if has_function_privilege('authenticated', 'public.delete_account_package(uuid,uuid)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.delete_account_package(uuid,uuid)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.answer_account_same_parcel(uuid,uuid,text)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.answer_account_same_parcel(uuid,uuid,text)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.change_account_package_carrier(uuid,uuid,text,text,text)', 'EXECUTE')
       or has_function_privilege('anon', 'public.change_account_package_carrier(uuid,uuid,text,text,text)', 'EXECUTE')
       or has_function_privilege('authenticated', 'public.set_account_package_archived(uuid,uuid,boolean)', 'EXECUTE')
       or has_function_privilege('anon', 'public.set_account_package_archived(uuid,uuid,boolean)', 'EXECUTE')

@@ -26,13 +26,14 @@ import { serverName } from './assistants/tools';
 import { SupabaseAuthenticator } from './auth';
 import { HttpError } from './api';
 import { downloadedFile } from './assistants/noteFile';
-import { recordAssistantToolCall, recordParcelOrder, recordParcelShare } from './metrics';
+import { recordAssistantToolCall, recordEmailDoubtfulParcel, recordParcelOrder, recordParcelShare } from './metrics';
 import { addParcelsFromText } from './parcelsFromText';
 import { SupabaseError, SupabaseServiceClient, type AssistantGrant, type AssistantTokenOwner } from './supabase';
 
 vi.mock('./metrics', async (importOriginal) => ({
   ...await importOriginal<typeof import('./metrics')>(),
   recordAssistantToolCall: vi.fn(),
+  recordEmailDoubtfulParcel: vi.fn(),
   recordParcelOrder: vi.fn(),
   recordParcelShare: vi.fn(),
 }));
@@ -107,10 +108,11 @@ beforeEach(() => {
   vi.spyOn(service, 'accountTimeZone').mockResolvedValue(Intl.DateTimeFormat().resolvedOptions().timeZone);
   vi.spyOn(service, 'accountShowsPeekAi').mockResolvedValue(true);
   vi.spyOn(service, 'clearToVerify').mockResolvedValue(false);
-  // list_parcels lists the account's orders too: none unless a test keeps some with orders().
+  vi.spyOn(service, 'accountPackageShared').mockResolvedValue(false);
+  // list_parcels lists the account's orders and shop waits too: none unless a test keeps some with orders().
   const request = service.request;
   vi.spyOn(service, 'request').mockImplementation(async function (this: SupabaseServiceClient, path, init) {
-    return String(path).startsWith('/rest/v1/parcel_orders?') ? [] : request.call(this, path, init);
+    return /^\/rest\/v1\/(?:parcel_orders|shop_waits)\?/.test(String(path)) ? [] : request.call(this, path, init);
   });
   peekAiSays.value = null;
   vi.mocked(addParcelsFromText).mockReset();
@@ -221,6 +223,7 @@ function orders(...kept: Array<{ id: string; label: string; note: string | null;
       kept.push(order);
       return order;
     }
+    if (String(path).startsWith('/rest/v1/shop_waits?')) return [];
     throw new Error(`Unexpected request ${String(path)}`);
   });
 }
@@ -318,7 +321,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.8.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.9.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -362,7 +365,10 @@ describe('the MCP endpoint', () => {
       stop_sharing_parcel: edit,
       archive_parcel: edit,
       restore_parcel: edit,
+      answer_same_parcel: edit,
+      delete_parcel: edit,
       remove_order: edit,
+      stop_shop_wait: edit,
       get_parcel: read,
       list_parcels: read,
       check_parcel: read,
@@ -374,21 +380,25 @@ describe('the MCP endpoint', () => {
     expect(await listed(reader, 'modern')).toEqual(schemes);
   });
 
-  it('can archive a parcel but never delete one: these tools, the ones that overwrite a value marked so, and a token API that only reads', async () => {
+  it('lists these tools, marks those that delete or overwrite something, and serves a token API that only reads', async () => {
     const response = await mcp(connect(['parcels:read', 'parcels:write']), 'tools/list');
     const tools = (await rpc(response)).result!.tools! as Array<{
       name: string; annotations?: { readOnlyHint?: boolean; destructiveHint?: boolean; idempotentHint?: boolean };
     }>;
     expect(tools.map(({ name }) => name).sort()).toEqual([
-      'add_order_number', 'add_parcel_file', 'add_parcels', 'amazon_import_steps', 'archive_parcel', 'change_carrier', 'check_parcel',
-      'find_carriers', 'get_parcel', 'keep_order', 'list_parcels', 'remove_email_note', 'remove_order', 'remove_parcel_file', 'rename_parcel',
-      'report_tracking_difference', 'restore_parcel', 'set_parcel_note', 'set_parcel_notifications', 'share_parcel', 'stop_sharing_parcel',
-      'update_order',
+      'add_order_number', 'add_parcel_file', 'add_parcels', 'amazon_import_steps', 'answer_same_parcel', 'archive_parcel', 'change_carrier',
+      'check_parcel', 'delete_parcel', 'find_carriers', 'get_parcel', 'keep_order', 'list_parcels', 'remove_email_note', 'remove_order',
+      'remove_parcel_file', 'rename_parcel', 'report_tracking_difference', 'restore_parcel', 'set_parcel_note', 'set_parcel_notifications',
+      'share_parcel', 'stop_sharing_parcel', 'stop_shop_wait', 'update_order',
     ]);
-    // A new name, note or carrier replaces the old one, a file or an email's list removed, an order without a number
-    // removed or a link stopped is gone; nothing else is lost, and every call may be repeated.
+    // A new name, note or carrier replaces the old one, a parcel deleted, a file or an email's list removed, an order
+    // without a number removed, a wait or a link stopped is gone, and a merge or its undo changes which parcels there
+    // are; nothing else is lost, and every call may be repeated.
     expect(tools.filter(({ annotations }) => annotations?.destructiveHint !== false).map(({ name }) => name).sort())
-      .toEqual(['change_carrier', 'remove_email_note', 'remove_order', 'remove_parcel_file', 'rename_parcel', 'set_parcel_note', 'stop_sharing_parcel']);
+      .toEqual([
+        'answer_same_parcel', 'change_carrier', 'delete_parcel', 'remove_email_note', 'remove_order', 'remove_parcel_file', 'rename_parcel',
+        'set_parcel_note', 'stop_sharing_parcel', 'stop_shop_wait',
+      ]);
     expect(tools.filter(({ annotations }) => annotations?.readOnlyHint).map(({ name }) => name).sort())
       .toEqual(['amazon_import_steps', 'check_parcel', 'find_carriers', 'get_parcel', 'list_parcels']);
     // A share is the one call that shows a parcel to people outside the account.
@@ -959,7 +969,7 @@ describe('the MCP endpoint', () => {
       return [];
     });
     const answer = (await call(connect(['parcels:write']), 'add_parcels', { text: 'https://hm.delivery-status.com/?orderNo=x', name: 'Coat' })).result!;
-    const waiting = [{ shop: 'H&M', via: 'parcelLab', until: '2026-12-10T00:00:00.000Z' }];
+    const waiting = [{ id: '7d000000-0000-4000-a000-0000000000ae', shop: 'H&M', via: 'parcelLab', title: 'Coat', until: '2026-12-10T00:00:00.000Z' }];
     expect(answer.structuredContent).toEqual({ parcels: [], waiting });
     expect(answer.isError).toBeFalsy();
     expect(answer.content![0]!.text).toMatch(/^H&M: the shop's tracking page names no parcel yet/);
@@ -1137,6 +1147,8 @@ describe('the MCP endpoint', () => {
       ['set_parcel_note', { parcel: UPS, note: 'Size 42' }], ['add_parcel_file', { parcel: UPS, link: 'https://files.example/receipt.pdf' }],
       ['remove_parcel_file', { parcel: UPS, file: 'receipt.pdf' }], ['remove_email_note', { parcel: UPS }],
       ['share_parcel', { parcel: UPS }], ['stop_sharing_parcel', { parcel: UPS }], ['remove_order', { order: 'Shoes' }],
+      ['delete_parcel', { parcel: UPS, trackingNumber: UPS }], ['answer_same_parcel', { parcel: UPS, answer: 'merge' }],
+      ['stop_shop_wait', { wait: '7d000000-0000-4000-a000-0000000000b1' }],
     ] as const;
     for (const era of ['legacy', 'modern'] as const) {
       for (const [name, args] of writes) {
@@ -1149,16 +1161,16 @@ describe('the MCP endpoint', () => {
       for (const [name, args] of edits) {
         expect((await call(reader, name, args, era)).result).toMatchObject({
           isError: true,
-          content: [{ type: 'text', text: expect.stringContaining('allow it to change their name, note, carrier or notifications, share them') }],
-          _meta: { 'mcp/www_authenticate': [challenge('This connection may not edit or archive parcels')] },
+          content: [{ type: 'text', text: expect.stringContaining('allow it to change their name, note, shop, carrier or notifications, share them') }],
+          _meta: { 'mcp/www_authenticate': [challenge('This connection may not edit, archive or delete parcels')] },
         });
       }
     }
-    // A grant that may see and add parcels, as those made before editing had a scope of its own, may not edit or archive them.
+    // A grant that may see and add parcels, as those made before editing had a scope of its own, may not edit, archive or delete them.
     const earlier = connect(['parcels:read', 'parcels:write']);
     for (const [name, args] of edits) {
       expect((await call(earlier, name, args)).result).toMatchObject({
-        isError: true, _meta: { 'mcp/www_authenticate': [challenge('This connection may not edit or archive parcels')] },
+        isError: true, _meta: { 'mcp/www_authenticate': [challenge('This connection may not edit, archive or delete parcels')] },
       });
     }
     expect(owned).not.toHaveBeenCalled();
@@ -1180,7 +1192,7 @@ describe('the MCP endpoint', () => {
     expect(list).not.toHaveBeenCalled();
     expect(archive).not.toHaveBeenCalled();
     // A tool Peek doesn't have is still a protocol error.
-    expect((await call(reader, 'delete_parcel', { parcel: UPS })).error).toMatchObject({ code: -32602 });
+    expect((await call(reader, 'empty_trash', { parcel: UPS })).error).toMatchObject({ code: -32602 });
   });
 
   it('masks the embedded postcode in a C Chez Vous parcel detail', async () => {
@@ -1212,7 +1224,7 @@ describe('the MCP endpoint', () => {
     expect(archive).toHaveBeenCalledExactlyOnceWith(userId, parcel.id, true);
 
     const elsewhere = await call(secret, 'get_parcel', { parcel: '7d000000-0000-4000-a000-0000000000ff' });
-    expect(elsewhere.result).toMatchObject({ isError: true, content: [{ text: 'No such parcel in this Peek account.' }] });
+    expect(elsewhere.result).toMatchObject({ isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }] });
     const other = await call(connect(['parcels:read', 'parcels:edit'], otherUser), 'archive_parcel', { parcel: parcel.id });
     expect(other.result).toMatchObject({ isError: true });
     expect(archive).toHaveBeenCalledTimes(1);
@@ -1423,6 +1435,194 @@ describe('the MCP endpoint', () => {
     expect(removals()).toHaveLength(1);
     expect((await call(secret, 'remove_order', { order: boots.id })).result!.structuredContent).toMatchObject({ removed: true });
     expect(removals()).toHaveLength(2);
+  });
+
+  it('reads an order by its title, and says whether a parcel is shared, notified and one of two numbers', async () => {
+    const twin = stored(31, 'in_transit', { trackingNumber: 'SYNTHETIC31' });
+    const parcel = {
+      ...stored(30, 'in_transit', { trackingNumber: UPS }), notifications_muted: true, email_muted: false,
+      carrier_data: {
+        ...stored(30, 'in_transit').carrier_data, same_parcel_as: twin.id,
+        merged_package_id: '7d000000-0000-4000-a000-000000000032', merged_tracking_number: 'SYNTHETIC32', merged_at: ago(5), merged_reason: 'scans',
+      },
+    };
+    vi.spyOn(service, 'getOwnedPackage').mockImplementation(async (id, owner) => (owner === userId ? [parcel, twin].find((row) => row.id === id) ?? null : null));
+    vi.spyOn(service, 'accountTrackingNumbers').mockResolvedValue(new Map());
+    const shared = vi.spyOn(service, 'accountPackageShared').mockResolvedValue(true);
+    orders({ ...SHOES, shop_name: 'Temu', stage: 'preparing' });
+    const secret = connect(['parcels:read']);
+
+    expect((await call(secret, 'get_parcel', { parcel: parcel.id })).result!.structuredContent).toMatchObject({
+      id: parcel.id, shared: true, notifications: false, emails: true,
+      sameParcelAs: { id: twin.id, trackingNumber: 'SYNTHETIC31', name: twin.label },
+      mergedParcel: { trackingNumber: 'SYNTHETIC32', name: null, by: 'scans' },
+    });
+    expect(shared).toHaveBeenCalledWith(userId, parcel.id);
+    expect((await call(secret, 'get_parcel', { parcel: ' shoes from example shop' })).result!.structuredContent).toEqual({
+      order: { id: SHOES.id, title: SHOES.label, note: 'Size 42', shop: 'Temu', stage: 'preparing' },
+    });
+    expect((await call(otherAccount(), 'get_parcel', { parcel: SHOES.label })).result).toMatchObject({
+      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
+    });
+  });
+
+  it('merges two numbers of one parcel or keeps them apart, and undoes a merge, as the parcel\'s page does', async () => {
+    const parcel = stored(33, 'in_transit', { trackingNumber: UPS });
+    const kept = stored(34, 'in_transit');
+    vi.spyOn(service, 'getOwnedPackage').mockImplementation(async (id, owner) => (owner === userId ? [parcel, kept].find((row) => row.id === id) ?? null : null));
+    vi.spyOn(service, 'accountTrackingNumbers').mockImplementation(async (owner, numbers) => (
+      new Map(owner === userId && numbers.includes(UPS) ? [[UPS, parcel.id]] : [])
+    ));
+    const answered = vi.spyOn(service, 'answerAccountSameParcel').mockResolvedValue(kept.id);
+    const secret = connect(['parcels:edit']);
+
+    expect((await call(secret, 'answer_same_parcel', { parcel: UPS, answer: 'merge' })).result!.structuredContent).toEqual({
+      id: parcel.id, answer: 'merge', kept: { id: kept.id, trackingNumber: kept.tracking_number, name: kept.label },
+    });
+    expect(answered).toHaveBeenLastCalledWith(userId, parcel.id, 'merge');
+    answered.mockResolvedValueOnce(true);
+    expect((await call(secret, 'answer_same_parcel', { parcel: parcel.id, answer: 'keep_both' })).result!.structuredContent)
+      .toEqual({ id: parcel.id, answer: 'keep_both' });
+    answered.mockResolvedValueOnce(null);
+    expect((await call(secret, 'answer_same_parcel', { parcel: parcel.id, answer: 'merge' })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('no longer finds another parcel') }],
+    });
+    answered.mockResolvedValueOnce(null);
+    expect((await call(secret, 'answer_same_parcel', { parcel: parcel.id, answer: 'undo' })).result).toMatchObject({
+      isError: true, content: [{ text: 'No second number is merged into this parcel.' }],
+    });
+    answered.mockRejectedValueOnce(new SupabaseError('duplicate key', 409, '23505'));
+    expect((await call(secret, 'answer_same_parcel', { parcel: parcel.id, answer: 'undo' })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('among the user\'s parcels again') }],
+    });
+    expect((await call(otherAccount(), 'answer_same_parcel', { parcel: parcel.id, answer: 'merge' })).result).toMatchObject({ isError: true });
+    expect(answered).toHaveBeenCalledTimes(5);
+  });
+
+  it('deletes the caller\'s own parcel for good only when its tracking number confirms it, and gives what re-adds it', async () => {
+    const parcel = { ...stored(35, 'in_transit', { trackingNumber: UPS, label: 'Sofa' }), package_notes: { body: 'Gate code 1234' }, package_files: [] };
+    const owned = ownParcel(parcel);
+    const deleted = vi.spyOn(service, 'deleteAccountPackage').mockResolvedValue(true);
+    orders({ ...SHOES });
+    const secret = connect(['parcels:read', 'parcels:edit']);
+
+    // Another parcel's number, or a guess, deletes nothing.
+    expect((await call(secret, 'delete_parcel', { parcel: parcel.id, trackingNumber: 'SYNTHETIC36' })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining(`this parcel's tracking number is ${UPS}`) }],
+    });
+    expect(deleted).not.toHaveBeenCalled();
+
+    const answer = (await call(secret, 'delete_parcel', { parcel: parcel.id, trackingNumber: ` ${UPS.toLowerCase()} ` })).result!;
+    expect(answer.structuredContent).toEqual({
+      id: parcel.id, deleted: true, trackingNumber: UPS, carrier: 'ups', carrierName: 'UPS', name: 'Sofa', note: 'Gate code 1234',
+    });
+    expect(answer.content![0]!.text).toContain('To follow it again, give add_parcels its number with carrier "ups"');
+    expect(owned).toHaveBeenCalledWith(parcel.id, userId, { note: true });
+    expect(deleted).toHaveBeenCalledExactlyOnceWith(userId, parcel.id);
+    // Added three days ago and never marked to verify: neither logged nor counted as the app's Delete would.
+    expect(recordEmailDoubtfulParcel).not.toHaveBeenCalled();
+    expect(vi.mocked(console.log).mock.calls.flat().join('\n')).not.toContain('parcel_deleted_soon');
+
+    // An order goes with remove_order; another account's parcel is none.
+    expect((await call(secret, 'delete_parcel', { parcel: SHOES.label, trackingNumber: UPS })).result).toMatchObject({
+      isError: true, content: [{ text: `"${SHOES.label}" is an order without a tracking number: remove_order removes it.` }],
+    });
+    expect((await call(otherAccount(), 'delete_parcel', { parcel: parcel.id, trackingNumber: UPS })).result).toMatchObject({ isError: true });
+    // Deleting is an edit: a grant that may only see and add parcels is asked to connect again.
+    expect((await call(connect(['parcels:read', 'parcels:write']), 'delete_parcel', { parcel: parcel.id, trackingNumber: UPS })).result)
+      .toMatchObject({ isError: true, content: [{ text: expect.stringContaining('may not edit, archive or delete parcels') }] });
+    expect(deleted).toHaveBeenCalledTimes(1);
+  });
+
+  it('logs a parcel deleted within a day of its add, and counts one an email added to verify', async () => {
+    const parcel = { ...stored(37, 'in_transit', { trackingNumber: UPS }), created_at: ago(2), package_notes: null, package_files: [] };
+    ownParcel(parcel);
+    vi.spyOn(service, 'deleteAccountPackage').mockResolvedValue(true);
+    vi.mocked(service.clearToVerify).mockResolvedValueOnce(true);
+    vi.mocked(recordEmailDoubtfulParcel).mockClear();
+
+    expect((await call(connect(['parcels:edit']), 'delete_parcel', { parcel: UPS, trackingNumber: UPS })).result!.structuredContent)
+      .toMatchObject({ deleted: true, note: null });
+    expect(recordEmailDoubtfulParcel).toHaveBeenCalledExactlyOnceWith('reader_deleted');
+    const logged = vi.mocked(console.log).mock.calls.flat().map(String).find((line) => line.includes('parcel_deleted_soon'));
+    expect(JSON.parse(logged!)).toMatchObject({ user_id: userId, package_id: parcel.id, minutes: 120, carrier: 'ups', stage: 'in_transit' });
+    expect(logged).not.toContain(UPS);
+  });
+
+  it('lists the shops Peek waits for, and stops a wait by its id', async () => {
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([]);
+    const open = {
+      id: '7d000000-0000-4000-a000-0000000000b1', platform: 'shopify', shop: 'example-shop.myshopify.com', label: 'Lamp',
+      created_at: ago(24), expires_at: '2026-12-20T00:00:00.000Z', expired_at: null,
+    };
+    const ended = { ...open, id: '7d000000-0000-4000-a000-0000000000b2', label: 'Rug', expired_at: ago(1) };
+    const waits = [open, ended];
+    const request = vi.spyOn(service, 'request').mockImplementation(async (path, init) => {
+      if (String(path).startsWith('/rest/v1/parcel_orders?')) return [];
+      if (!String(path).startsWith('/rest/v1/shop_waits?')) throw new Error(`Unexpected request ${String(path)}`);
+      const params = new URLSearchParams(String(path).split('?')[1]);
+      if (params.get('user_id') !== `eq.${userId}`) return [];
+      if ((init as { method?: string } | undefined)?.method !== 'DELETE') return waits;
+      const found = waits.find(({ id }) => params.get('id') === `eq.${id}`);
+      return found ? waits.splice(waits.indexOf(found), 1).map(({ id }) => ({ id })) : [];
+    });
+    const secret = connect(['parcels:read', 'parcels:edit']);
+    const listed = async (status?: string) => (await call(secret, 'list_parcels', status ? { status } : {})).result!.structuredContent as { waiting?: Array<{ id: string }> };
+
+    const [first, ...rest] = (await listed()).waiting!;
+    expect(rest).toEqual([]);
+    expect(first).toMatchObject({ id: open.id, via: 'Shopify', title: 'Lamp', until: open.expires_at });
+    expect(first).not.toHaveProperty('ranOut');
+    expect((await listed('all')).waiting).toMatchObject([{ id: open.id }, { id: ended.id, title: 'Rug', ranOut: ended.expired_at }]);
+    expect(await listed('delivered')).not.toHaveProperty('waiting');
+
+    expect((await call(secret, 'stop_shop_wait', { wait: open.id.toUpperCase() })).result!.structuredContent).toEqual({ id: open.id, stopped: true });
+    expect(request).toHaveBeenCalledWith(`/rest/v1/shop_waits?id=eq.${open.id}&user_id=eq.${userId}&select=id`, { method: 'DELETE', prefer: 'return=representation' });
+    expect((await call(secret, 'stop_shop_wait', { wait: open.id })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('No such wait') }],
+    });
+    expect((await call(otherAccount(), 'stop_shop_wait', { wait: ended.id })).result).toMatchObject({ isError: true });
+    expect((await listed('all')).waiting).toMatchObject([{ id: ended.id }]);
+  });
+
+  it('writes the note given with add_parcels on each parcel it adds, never on one the user follows already', async () => {
+    vi.mocked(addParcelsFromText).mockResolvedValue([
+      { trackingNumber: UPS, carrier: 'ups', outcome: 'added', packageId: ADDED_ID, jobId: null },
+      { trackingNumber: 'SYNTHETIC9', carrier: 'unknown', outcome: 'known', packageId: '7d000000-0000-4000-a000-0000000000ad' },
+    ]);
+    const write = vi.spyOn(service, 'setAccountPackageNote').mockResolvedValue(true);
+    const writer = connect(['parcels:write']);
+
+    await call(writer, 'add_parcels', { text: `${UPS} SYNTHETIC9`, note: '  Size 42  ' });
+    expect(write).toHaveBeenCalledExactlyOnceWith(userId, ADDED_ID, 'Size 42');
+    expect((await call(writer, 'add_parcels', { text: UPS, note: '📦'.repeat(1001) })).result).toMatchObject({
+      isError: true, content: [{ text: 'Notes can be at most 1,000 characters' }],
+    });
+    await call(writer, 'add_parcels', { text: UPS, note: '' });
+    expect(write).toHaveBeenCalledTimes(1);
+  });
+
+  it('takes the news given again with a kept title, and changes or forgets an order\'s title, note, day and stage', async () => {
+    const request = orders({ ...SHOES, shop_name: 'Temu', ordered_on: '2026-12-01', stage: 'ordered', stage_at: ADDED });
+    const editor = connect(['parcels:read', 'parcels:write', 'parcels:edit']);
+    const patches = () => request.mock.calls.filter(([, init]) => (init as { method?: string } | undefined)?.method === 'PATCH')
+      .map(([, init]) => (init as { body: object }).body);
+
+    // What is already so changes nothing, and the note stays the user's.
+    const again = await call(editor, 'keep_order', { title: SHOES.label, note: 'Size 43', shop: 'temu', stage: 'ordered' });
+    expect(again.result!.structuredContent).toMatchObject({ order: { id: SHOES.id, note: 'Size 42', stage: 'ordered' }, outcome: 'known' });
+    const moved = await call(editor, 'keep_order', { title: SHOES.label, stage: 'shipped' });
+    expect(moved.result!.structuredContent).toMatchObject({ order: { id: SHOES.id, stage: 'shipped' }, outcome: 'updated' });
+    expect(patches()).toEqual([{ stage: 'shipped', stage_at: expect.any(String) }]);
+
+    const forgot = await call(editor, 'update_order', { order: SHOES.id, title: 'Running shoes', note: 'Size 43', forget: ['ordered', 'stage'] });
+    expect(forgot.result!.structuredContent).toEqual({ order: { id: SHOES.id, title: 'Running shoes', note: 'Size 43', shop: 'Temu' } });
+    expect(patches().at(-1)).toEqual({ label: 'Running shoes', note: 'Size 43', ordered_on: null, stage: null, stage_at: null });
+    // An empty title or note is none given.
+    expect((await call(editor, 'update_order', { order: SHOES.id, title: '', note: '' })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('Nothing to change') }],
+    });
+    expect(patches()).toHaveLength(2);
   });
 
   it('checks the caller\'s own parcel now, as the app\'s refresh does, and answers once the check ends', async () => {

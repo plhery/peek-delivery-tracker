@@ -4,7 +4,7 @@ description: Connecte Peek à ChatGPT, Claude ou Gemini pour savoir où sont tes
 slug: suivre-colis-chatgpt-claude-gemini
 picture: Pip, le colis avec un visage, se penche hors d'une fenêtre de discussion sur un ordinateur portable, où une question sur les colis de la semaine reçoit une courte liste en réponse.
 published: 2026-11-19
-updated: 2026-12-13
+updated: 2026-12-14
 ---
 
 Tu peux suivre tes colis dans Claude, ChatGPT ou Gemini en les connectant à [Peek](/), un suivi de colis gratuit : l'assistant peut alors te dire où sont tes colis et ajouter les numéros de suivi que tu lui donnes. Il te faut un compte Peek, et chaque assistant décide qui y a droit : Claude avec n'importe quelle offre, ChatGPT sur chatgpt.com et dans ses apps (avec n'importe quelle offre, Free et Go compris, apps iPhone et Android comprises), Gemini en anglais (aux États-Unis pour les adultes avec un compte Google personnel, ailleurs via son « Developer Mode »), et OpenClaw pour qui le fait tourner.
@@ -104,13 +104,13 @@ Les e-mails d'Amazon ne contiennent en général aucun numéro de suivi. L'assis
 
 ## L'assistant peut-il supprimer ou modifier mes colis ?
 
-Il ne peut jamais supprimer un colis : ça, tu le fais dans Peek. Une commande pas encore expédiée, qui n'a pas de numéro de suivi, il peut la retirer de ta liste. Pour le reste, c'est toi qui décides : quand tu le connectes, l'écran de Peek (« Connecter Claude à Peek ? », par exemple) affiche ton adresse e-mail et une case à cocher pour chaque autorisation que l'assistant demande :
+Il ne supprime définitivement un colis, avec son historique, que si tu le lui demandes : il a pour consigne de te poser d'abord la question, en nommant le colis, et de l'archiver plutôt quand tu veux seulement le retirer de ta liste. Une commande pas encore expédiée, qui n'a pas de numéro de suivi, il peut la retirer de ta liste. Pour le reste, c'est toi qui décides : quand tu le connectes, l'écran de Peek (« Connecter Claude à Peek ? », par exemple) affiche ton adresse e-mail et une case à cocher pour chaque autorisation que l'assistant demande :
 
 | Autorisation sur l'écran de Peek | Ce que l'assistant peut alors faire |
 | --- | --- |
-| « Voir tes colis : où chacun se trouve, quand il est prévu, son historique, ta note et ce que Peek a gardé de tes e-mails » | Lister tes colis et les commandes pas encore expédiées, en ouvrir un avec ses scans, ta note et ce que Peek a gardé de tes e-mails, demander tout de suite des nouvelles au transporteur, et signaler à Peek quand le site de suivi du transporteur montre un colis autrement |
+| « Voir tes colis : où chacun se trouve, quand il est prévu, son historique, ta note et ce que Peek a gardé de tes e-mails » | Lister tes colis, les commandes pas encore expédiées et les boutiques que Peek attend, en ouvrir un avec ses scans, ta note, ce que Peek a gardé de tes e-mails, s'il est partagé et si ses notifications sont activées, demander tout de suite des nouvelles au transporteur, et signaler à Peek quand le site de suivi du transporteur montre un colis autrement |
 | « Ajouter des colis à partir des numéros de suivi que tu lui donnes » | Ajouter des colis |
-| « Changer le nom, la note, le transporteur ou les notifications de tes colis, les partager, les archiver ou les restaurer, et retirer les commandes pas encore expédiées » | Renommer un colis ou une commande pas encore expédiée, écrire sa note, y ajouter ou en retirer des photos et des PDF et retirer ce que Peek a gardé d'un e-mail, changer son transporteur, couper ou réactiver ses notifications ou les e-mails de Peek, le partager par un lien, l'archiver ou le restaurer, et retirer de ta liste une commande pas encore expédiée |
+| « Changer le nom, la note, la boutique, le transporteur ou les notifications de tes colis, les partager, les archiver, les restaurer ou les supprimer, et retirer les commandes pas encore expédiées » | Renommer un colis ou une commande pas encore expédiée, écrire sa note, y ajouter ou en retirer des photos et des PDF et retirer ce que Peek a gardé d'un e-mail, changer sa boutique ou son transporteur, changer la date et l'étape d'une commande, couper ou réactiver ses notifications ou les e-mails de Peek, le partager par un lien, l'archiver ou le restaurer, suivre deux numéros d'un même colis comme un seul ou les garder séparés, arrêter d'attendre une boutique, supprimer définitivement un colis, et retirer de ta liste une commande pas encore expédiée |
 
 Décoche ce que tu ne veux pas ; « Autoriser » reste grisé tant qu'aucune case n'est cochée. Si tu demandes plus tard quelque chose que tu n'as pas autorisé, l'assistant reçoit la consigne de connecter à nouveau Peek avec cette autorisation.
 
@@ -143,7 +143,7 @@ D'autres cas sont décrits sous « En cas de problème » sur [la page de Peek c
 - [Peek : Connecter Peek à Claude, ChatGPT ou Gemini](https://peektracker.com/fr/assistants) – qui peut, les étapes de chaque assistant, quoi lui demander, ce que Peek partage, en cas de problème
 - [Peek sur GitHub : la configuration de chaque assistant](https://github.com/plhery/peek-delivery-tracker/blob/main/src/assistants/setups.tsx) – étapes et noms des menus, connexion avant la dernière étape
 - [Peek sur GitHub : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – offres et lieux, autorisations, en cas de problème
-- [Peek sur GitHub : les outils des assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – ce qu'un assistant peut lister, ajouter et modifier, pas de suppression de colis, Amazon
+- [Peek sur GitHub : les outils des assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – ce qu'un assistant peut lister, ajouter, modifier et supprimer, Amazon
 - [ChatGPT : Meet dots (en anglais)](https://learn.chatgpt.com/docs/dots) – le navigateur d'un dot dans le cloud et sa demande de connexion
 - [Peek sur GitHub : l'écran d'autorisation](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/AssistantConsentScreen.tsx) – cases à cocher, Autoriser, connexion récente
 - [Peek sur GitHub : Réglages, Assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Assistants.tsx) – adresse, assistants connectés, Déconnecter

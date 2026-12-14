@@ -145,10 +145,12 @@ self.addEventListener('push', (event) => {
   }
   // Open windows show the new state now instead of at their next poll. The
   // notification never depends on it. The type matches SERVER_UPDATE_MESSAGE
-  // in src/store/apiRepo.ts.
+  // in src/store/apiRepo.ts; a link's alert names its link, which a guest's
+  // page and list read again (src/peek/serverUpdates.ts).
+  const update = typeof payload.link_id === 'string' ? { type: 'sdt:server-update', linkId: payload.link_id } : { type: 'sdt:server-update' };
   tasks.push(Promise.resolve()
     .then(() => self.clients.matchAll({ type: 'window' }))
-    .then((clients) => clients.forEach((client) => client.postMessage({ type: 'sdt:server-update' })))
+    .then((clients) => clients.forEach((client) => client.postMessage(update)))
     .catch(() => undefined));
   event.waitUntil(Promise.all(tasks));
 });

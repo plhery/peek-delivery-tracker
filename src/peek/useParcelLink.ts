@@ -10,6 +10,7 @@ import { isWrappedGift, ParcelLinkError, readParcelLink, type ParcelLinkView } f
 import { forgetRecent, freezeRecent, markRecentSeen, ownerKeyFor, recentFor, rememberParcel, useRecents } from './recents';
 import { hashWithoutOwnerKey, linkWordsFromHash, type LinkWords } from './route';
 import { SAMPLE_LINK_ID } from './sample';
+import { onServerUpdate } from './serverUpdates';
 
 /**
  * Until the first check lands the page asks again after 2 s, then ever more slowly up to 10 s. So it does while
@@ -262,6 +263,8 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
       catchUp();
     };
     const onOnline = () => { if (!gone && !document.hidden) void read(false); };
+    // A push about this parcel, or one from a worker that names none, is read at once, in sight or not.
+    const offPush = onServerUpdate((pushed) => { if (!gone && (!pushed || pushed === linkId)) void read(false); });
     document.addEventListener('visibilitychange', onVisibility);
     window.addEventListener('focus', catchUp);
     window.addEventListener('online', onOnline);
@@ -276,6 +279,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
       document.removeEventListener('visibilitychange', onVisibility);
       window.removeEventListener('focus', catchUp);
       window.removeEventListener('online', onOnline);
+      offPush();
     };
   }, [linkId]);
 

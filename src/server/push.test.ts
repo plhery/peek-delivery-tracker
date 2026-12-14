@@ -512,7 +512,7 @@ describe('service worker fallback copy', () => {
     }
   });
 
-  it('tells open windows to show the new state at once', async () => {
+  it('tells open windows to show the new state at once, naming a link’s', async () => {
     const listeners: Record<string, (event: unknown) => void> = {};
     const postMessage = vi.fn();
     let settled: Promise<unknown> = Promise.resolve();
@@ -527,6 +527,10 @@ describe('service worker fallback copy', () => {
     listeners.push!({ data: { json: () => ({}) }, waitUntil: (promise: Promise<unknown>) => { settled = promise; } });
     await settled;
     expect(postMessage).toHaveBeenCalledWith({ type: 'sdt:server-update' });
+    // A link's alert names its link, for a guest's page and list to read it again.
+    listeners.push!({ data: { json: () => ({ link_id: 'link-1' }) }, waitUntil: (promise: Promise<unknown>) => { settled = promise; } });
+    await settled;
+    expect(postMessage).toHaveBeenLastCalledWith({ type: 'sdt:server-update', linkId: 'link-1' });
   });
 
   // The page counts the tap by the notification's kind (src/lib/notificationOpen.ts); the test notification has none.

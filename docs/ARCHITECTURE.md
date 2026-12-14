@@ -453,7 +453,10 @@ Key server modules:
     deleting the account keeps it too while link alerts use it, once the server has dropped
     the account's row. When the server can't be told, or the account replaces a subscription
     the push service dropped, the browser takes a new subscription and moves its link alerts
-    there. The calendar file is made in the browser. A request the browser leaves unanswered
+    there. On a push, the service worker tells the open windows (`sdt:server-update`), naming the
+    link a link's alert is for: an open page of that parcel reads it at once, and so does the
+    device's list that holds it, fresh or not (`serverUpdates.ts`).
+    The calendar file is made in the browser. A request the browser leaves unanswered
     says so, and desktop Edge, which may hold it behind a crossed-out bell at the left of its
     address bar instead of asking, names that bell; Edge blocks the site after a few such
     requests, and the reader then gets the blocked guidance.

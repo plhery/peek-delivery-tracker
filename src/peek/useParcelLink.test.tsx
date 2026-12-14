@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
+import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../test/parcelLinks';
 import { linkNote, noteLink } from './deviceNotes';
 import { ParcelLinkError, type ParcelLinkRead, type ParcelLinkView } from './links';
 import { forgetAllRecents, hasUnopenedNews, recentFor, rememberParcel, renameParcel } from './recents';
@@ -387,6 +387,37 @@ describe('useParcelLink', () => {
     expect(mocks.read).toHaveBeenCalledTimes(2);
     await pass(1);
     expect(mocks.read).toHaveBeenCalledTimes(3);
+  });
+
+  it('reads at once when a push tells of news for its parcel, or names no parcel, and not for another one', async () => {
+    const worker = new EventTarget();
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: worker });
+    try {
+      const hook = renderHook(() => useParcelLink(LINK_ID));
+      await pass(10_000);
+      expect(mocks.read).toHaveBeenCalledTimes(1);
+      const push = (data: unknown) => act(() => { worker.dispatchEvent(new MessageEvent('message', { data })); });
+      push({ type: 'sdt:server-update', linkId: OTHER_LINK_ID });
+      push({ type: 'something-else', linkId: LINK_ID });
+      await pass(0);
+      expect(mocks.read).toHaveBeenCalledTimes(1);
+      const delivered = testView({ stages: ['registered', 'in_transit', 'delivered'] });
+      answers(delivered);
+      push({ type: 'sdt:server-update', linkId: LINK_ID });
+      await pass(0);
+      expect(mocks.read).toHaveBeenCalledTimes(2);
+      expect(hook.result.current.view).toEqual(delivered);
+      // A worker from before links were named in its word.
+      push({ type: 'sdt:server-update' });
+      await pass(0);
+      expect(mocks.read).toHaveBeenCalledTimes(3);
+      hook.unmount();
+      push({ type: 'sdt:server-update', linkId: LINK_ID });
+      await pass(0);
+      expect(mocks.read).toHaveBeenCalledTimes(3);
+    } finally {
+      delete (navigator as { serviceWorker?: unknown }).serviceWorker;
+    }
   });
 
   it('takes the owner key a link for the iPhone app carried out of the address, and never adopts it', async () => {

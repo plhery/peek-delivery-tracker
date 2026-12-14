@@ -5,6 +5,7 @@ import { turnOffAlert } from '../alerts';
 import { forgetParcelLink, ParcelLinkError, readParcelLink } from '../links';
 import { journeyEndedBefore } from '../parcel/summary';
 import { forgetRecent, freezeRecent, recentFor, rememberParcel, strandedParcels, type RecentParcel } from '../recents';
+import { onServerUpdate } from '../serverUpdates';
 
 /**
  * How long an answer is fresh enough for the list: a parcel on its way moves, one that arrived rests. A held
@@ -21,6 +22,8 @@ const FIRST_CHECK_MAX_MS = 10_000;
 const PASS_MS = 60_000;
 /** When the list last asked about each parcel, so coming back to the door does not ask again. */
 const checkedAt = new Map<string, number>();
+/** Parcels a push told of news for: the next round reads them, fresh or not. */
+const pushed = new Set<string>();
 
 /**
  * The server down for maintenance, as the last round found it, until a round reads a parcel again; and when a round
@@ -97,7 +100,7 @@ export async function refreshDeviceParcels(recents: readonly RecentParcel[], sig
     const seen = Date.parse(recent.lastSeenAt) || 0;
     const settled = recent.stage && isFinal(recent.stage) && !recent.snapshot.parcel.returnHeld;
     const fresh = waiting(recent) ? WAITING_FRESH_MS : settled ? SETTLED_FRESH_MS : FRESH_MS;
-    if (now() - Math.max(seen, checkedAt.get(recent.id) ?? 0) < fresh) {
+    if (!pushed.has(recent.id) && now() - Math.max(seen, checkedAt.get(recent.id) ?? 0) < fresh) {
       unanswered ||= waiting(recent);
       continue;
     }
@@ -105,6 +108,7 @@ export async function refreshDeviceParcels(recents: readonly RecentParcel[], sig
       const read = await readParcelLink(recent.id, { key: recent.key, signal });
       if (signal.aborted) return false;
       checkedAt.set(recent.id, now());
+      pushed.delete(recent.id);
       answeredAt = now();
       setDown(null);
       // The answer is for the parcel as it was read: one forgotten meanwhile stays gone, and one a move gave its
@@ -129,13 +133,15 @@ export async function refreshDeviceParcels(recents: readonly RecentParcel[], sig
  * now, then one every minute while the list is in sight, and sooner while a
  * parcel looked up a moment ago still waits for its carrier. Showing the list
  * again, coming back to its window or back online runs a round at once. A
- * round only reads the parcels that are stale. `parcels` is read at each round.
+ * round only reads the parcels that are stale, and one a push told of news for. `parcels` is read at each round.
  * Returns the way to stop.
  */
 export function watchDeviceParcels(parcels: () => readonly RecentParcel[]): () => void {
   const controller = new AbortController();
   let timer: ReturnType<typeof setTimeout> | undefined;
   let running = false;
+  // Pushes while a round runs: another round follows it for them, as it may have read their parcels before the news.
+  const later = new Set<string>();
   let waits = 0;
   const schedule = (delay: number) => {
     clearTimeout(timer);
@@ -153,10 +159,23 @@ export function watchDeviceParcels(parcels: () => readonly RecentParcel[]): () =
       // A round that ran into trouble leaves the next one to try again.
       running = false;
       if (!unanswered) waits = 0;
-      if (!controller.signal.aborted) schedule(unanswered ? Math.min(FIRST_CHECK_MAX_MS, FIRST_CHECK_MS * 1.5 ** waits++) : PASS_MS);
+      if (later.size) {
+        for (const id of later) pushed.add(id);
+        later.clear();
+        if (!controller.signal.aborted) void round();
+      } else if (!controller.signal.aborted) schedule(unanswered ? Math.min(FIRST_CHECK_MAX_MS, FIRST_CHECK_MS * 1.5 ** waits++) : PASS_MS);
     }
   };
   const catchUp = () => { if (!document.hidden) void round(); };
+  // A push about one of these parcels reads it at once, in sight or not.
+  const offPush = onServerUpdate((linkId) => {
+    if (!linkId || !parcels().some((recent) => recent.id === linkId)) return;
+    if (running) later.add(linkId);
+    else {
+      pushed.add(linkId);
+      void round();
+    }
+  });
   document.addEventListener('visibilitychange', catchUp);
   window.addEventListener('focus', catchUp);
   window.addEventListener('online', catchUp);
@@ -167,6 +186,7 @@ export function watchDeviceParcels(parcels: () => readonly RecentParcel[]): () =
     document.removeEventListener('visibilitychange', catchUp);
     window.removeEventListener('focus', catchUp);
     window.removeEventListener('online', catchUp);
+    offPush();
   };
 }
 
@@ -223,6 +243,7 @@ export async function forgetDeviceParcels(
 /** Drops what the list remembers about its own checks: a device with nothing on it starts over. */
 export function forgetDeviceChecks(): void {
   checkedAt.clear();
+  pushed.clear();
   answeredAt = 0;
   setDown(null);
 }

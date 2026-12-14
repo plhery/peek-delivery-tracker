@@ -98,6 +98,42 @@ describe('watchDeviceParcels', () => {
     stop();
   });
 
+  it('reads a parcel a push told of news for at once, fresh or not, and once more after a round that was running', async () => {
+    const worker = new EventTarget();
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: worker });
+    onTestFinished(() => { delete (navigator as { serviceWorker?: unknown }).serviceWorker; });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID, owner: false }), now: Date.now() });
+    const stop = watchDeviceParcels(() => [recentFor(LINK_ID), recentFor(OTHER_LINK_ID)].filter((recent) => recent !== null));
+    onTestFinished(stop);
+    await pass(0);
+    expect(mocks.read).not.toHaveBeenCalled();
+    const push = (linkId?: string) => worker.dispatchEvent(new MessageEvent('message', { data: { type: 'sdt:server-update', linkId } }));
+    // A push for a parcel this list does not have, or naming none, is not the list's.
+    push('n0tOnThisDevice');
+    push();
+    await pass(0);
+    expect(mocks.read).not.toHaveBeenCalled();
+    push(OTHER_LINK_ID);
+    await pass(0);
+    expect(mocks.read).toHaveBeenCalledOnce();
+    expect(mocks.read).toHaveBeenLastCalledWith(OTHER_LINK_ID, { key: null, signal: expect.any(AbortSignal) });
+    expect(recentFor(OTHER_LINK_ID)?.stage).toBe('out_for_delivery');
+    // News while a read runs: the parcel is read again once it is done.
+    let answer: (view: unknown) => void = () => undefined;
+    mocks.read.mockImplementationOnce(() => new Promise((resolve) => { answer = resolve; }));
+    push(LINK_ID);
+    await pass(0);
+    push(LINK_ID);
+    answer(testView({ stages: ['registered', 'in_transit', 'out_for_delivery'] }));
+    await pass(0);
+    expect(mocks.read.mock.calls.map(([id]) => id)).toEqual([OTHER_LINK_ID, LINK_ID, LINK_ID]);
+    stop();
+    push(LINK_ID);
+    await pass(0);
+    expect(mocks.read).toHaveBeenCalledTimes(3);
+  });
+
   it('keeps its own lookup the server forgot, no longer updated and never read again, and drops a shared link’s copy', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() - 10 * MINUTE });
     rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID, owner: false }), now: Date.now() - 10 * MINUTE });

@@ -1558,10 +1558,10 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   it, or the edge's 503, announces a planned maintenance with an end, the strip says when
   Peek should be back. Before the edge is in front it is the app's 404 page and says nothing.
 - **Asking again**: quietly, after the longer of `Retry-After` and a backoff from 5 s, at
-  most a minute apart. The first answer takes the strip away. The iPhone and Mac app ask a
-  request that got no answer again a second later before the strip shows: the first
-  requests after the app comes back can go out on a connection iOS closed while it was
-  suspended.
+  most a minute apart. The first answer takes the strip away. The iPhone, Mac and Android
+  apps ask a read that got no answer again a second later before the strip shows, and send
+  a check asked for by hand again once, which the service takes as one: the first requests
+  after the app comes back can go out on a connection closed while it was away.
 - **Pages**: a page that comes back down opens from the service worker's copy, else from
   the edge's maintenance page, else from the offline page, which says Peek is down when
   the device is online. The assistants' sign-in (`/oauth/authorize`) says so when its

@@ -284,9 +284,14 @@ data class MaintenanceNotice(val planned: Boolean, val backAround: Instant? = nu
  * The server is down for a few minutes of maintenance: the machine restarting, or its database being upgraded. Screens
  * keep what they show, say so calmly and ask again by themselves; nothing signs out or forgets a parcel for it.
  * `retryAfter` is what the server asked for before asking again, in seconds, 0 when it said nothing; `notice` what the
- * edge's own answer announced, which a database's or a proxy's does not.
+ * edge's own answer announced, which a database's or a proxy's does not; `unanswered` that no answer came at all, the
+ * request failing on its way rather than a proxy or the edge answering for the server.
  */
-data class ServerDown(val retryAfter: Double = 0.0, val notice: MaintenanceNotice? = null) : Exception("Peek is down for maintenance")
+data class ServerDown(
+    val retryAfter: Double = 0.0,
+    val notice: MaintenanceNotice? = null,
+    val unanswered: Boolean = false,
+) : Exception("Peek is down for maintenance")
 
 /** Tells the server down for maintenance from the server refusing or failing, as the web app does (docs/ARCHITECTURE.md). */
 object Maintenance {
@@ -342,7 +347,10 @@ object Maintenance {
      * online. Not one that was cancelled, and not a phone that is offline.
      */
     suspend fun failure(error: Exception): Exception =
-        if (error is IOException && currentCoroutineContext().isActive && deviceOnline()) ServerDown() else error
+        if (error is IOException && currentCoroutineContext().isActive && deviceOnline()) ServerDown(unanswered = true) else error
+
+    /** How long after a request that got no answer it is asked again, in seconds, before the server counts as down. */
+    const val UNANSWERED_RECHECK = 1.0
 
     /** How long to wait before asking again, in seconds: what the server asked for and the backoff from 5 s, whichever is longer, at most a minute. */
     fun retryDelay(attempt: Int, retryAfter: Double = 0.0): Double {

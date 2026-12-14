@@ -1712,11 +1712,11 @@ final class ParcelStore: ObservableObject {
             var trouble: Error?
             var contacted = false
             // A refresh by hand asks the service to check this iPhone's own lookups before they are due.
-            do { contacted = try await device.refresh(all: true, read: .byHand) } catch { trouble = error }
+            do { contacted = try await askingAgainIfUnanswered { try await device.refresh(all: true, read: .byHand) } } catch { trouble = error }
             guard generation == session.generation else { throw CancellationError() }
             parcels = device.list()
             listReadAt = device.lastCheckedAt
-            if let down = trouble as? ServerDown { noteDown(down) } else if trouble == nil, contacted { noteUp() }
+            if let down = trouble as? ServerDown { noteDown(down, askedAgain: true) } else if trouble == nil, contacted { noteUp() }
             if let trouble {
                 refreshing = false
                 // A check given up on says nothing went wrong.
@@ -1735,12 +1735,12 @@ final class ParcelStore: ObservableObject {
         }
         let jobIDs: [UUID]
         do {
-            jobIDs = try await api.queueRefreshAll()
+            jobIDs = try await askingAgainIfUnanswered { try await api.queueRefreshAll() }
             try session.checkGeneration(generation)
         } catch {
             if generation == session.generation {
                 refreshing = false
-                if let down = error as? ServerDown { noteDown(down) }
+                if let down = error as? ServerDown { noteDown(down, askedAgain: true) }
             }
             throw error
         }
@@ -1782,13 +1782,13 @@ final class ParcelStore: ObservableObject {
             try session.checkGeneration(generation)
             upsert(try demo.refresh(id: parcel.id))
         } else if isGuest {
-            try await device.refresh(only: parcel.id, read: .byHand)
+            try await askingAgainIfUnanswered { try await device.refresh(only: parcel.id, read: .byHand) }
             try session.checkGeneration(generation)
             parcels = device.list()
             // The check it queued shows as it lands, while the arrow turns; one that takes longer comes with the list.
             _ = try? await followDeviceChecks(generation: generation)
         } else {
-            try await api.refresh(id: parcel.id)
+            try await askingAgainIfUnanswered { try await api.refresh(id: parcel.id) }
             try session.checkGeneration(generation)
             await load(showSpinner: false)
         }
@@ -3087,10 +3087,11 @@ final class ParcelStore: ObservableObject {
     /// is asked once whether the maintenance was announced, and until when. A request that got no answer is asked
     /// again a second later before the notice shows, and others failing meanwhile wait for that one: the first
     /// requests after the app comes back can go out on a connection iOS closed while the app was suspended.
-    private func noteDown(_ down: ServerDown) {
+    /// `askedAgain`: the request was already sent again (`askingAgainIfUnanswered`), so the notice shows at once.
+    private func noteDown(_ down: ServerDown, askedAgain: Bool = false) {
         if errorMessage != nil { errorMessage = nil }
         if authenticationRequired { authenticationRequired = false }
-        if down.unanswered, serverDown == nil {
+        if down.unanswered, !askedAgain, serverDown == nil {
             guard let since = unansweredSince else {
                 unansweredSince = Date()
                 askAgain(after: Maintenance.unansweredRecheck)
@@ -3119,6 +3120,19 @@ final class ParcelStore: ObservableObject {
             try? await Task.sleep(for: .seconds(delay))
             guard !Task.isCancelled, let self, self.isActive else { return }
             await self.load()
+        }
+    }
+
+    /// Sends a check asked for by hand again a second later, once, when it got no answer, as a read is
+    /// (`noteDown`): the first requests after the app comes back can go out on a connection iOS closed while it was
+    /// suspended. The service takes a check asked for twice as one.
+    @discardableResult
+    private func askingAgainIfUnanswered<T>(_ send: () async throws -> T) async throws -> T {
+        do {
+            return try await send()
+        } catch let down as ServerDown where down.unanswered {
+            try await Task.sleep(for: .seconds(Maintenance.unansweredRecheck))
+            return try await send()
         }
     }
 

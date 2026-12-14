@@ -51,8 +51,8 @@ class MaintenanceTests {
 
     @Test
     fun aRequestWithNoAnswerWhileOnlineIsTheServerDownAndAnOfflinePhoneStaysOffline() = runTest {
-        assertEquals(ServerDown(), Maintenance.failure(SocketTimeoutException("timeout")))
-        assertEquals(ServerDown(), Maintenance.failure(IOException("Connection reset")))
+        assertEquals(ServerDown(unanswered = true), Maintenance.failure(SocketTimeoutException("timeout")))
+        assertEquals(ServerDown(unanswered = true), Maintenance.failure(IOException("Connection reset")))
         val cancelled = CancellationException("Stopped")
         assertSame(cancelled, Maintenance.failure(cancelled))
         val refused = DeliveryApiError.ServiceFailed(500)

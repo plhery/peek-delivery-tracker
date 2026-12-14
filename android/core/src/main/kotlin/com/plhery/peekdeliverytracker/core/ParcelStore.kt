@@ -542,6 +542,10 @@ class ParcelStore(
     private var downRetryTask: Job? = null
     private var askedEdge = false
 
+    /** Where a request that got no answer while the notice was not shown stands (`noteDown`). */
+    private enum class Recheck { Idle, Waiting, Sent }
+    private var recheck = Recheck.Idle
+
     /** Optimistic changes in flight; a list loaded meanwhile could undo them on screen. */
     private val pendingMutations = mutableSetOf<UUID>()
 
@@ -847,6 +851,8 @@ class ParcelStore(
     fun setActive(active: Boolean) {
         val returning = active && !appActive
         appActive = active
+        // A request left without an answer as the app went away is asked again on its return, as a new one.
+        if (returning && serverDown == null) recheck = Recheck.Idle
         if (active) liveActivityRevocations.retry(scope)
         if (active && session.isAuthenticated) {
             scope.launch {
@@ -1590,7 +1596,7 @@ class ParcelStore(
             var trouble: Exception? = null
             var contacted = false
             try {
-                contacted = device.refresh(all = true, check = true)
+                contacted = askingAgainIfUnanswered { device.refresh(all = true, check = true) }
                 // The checks this phone's own lookups asked for are read as they land, after 2 s and then more slowly,
                 // for a minute at most, and the refresh reports what they found, as an account's does.
                 for (wait in listOf(2, 3, 5, 8, 13, 20)) {
@@ -1604,7 +1610,7 @@ class ParcelStore(
             if (generation != session.generation) throw CancellationException("The signed-in account changed.")
             parcels = device.list()
             listReadAt = device.lastCheckedAt
-            if (trouble is ServerDown) noteDown(trouble) else if (trouble == null && contacted) noteUp()
+            if (trouble is ServerDown) noteDown(trouble, askedAgain = true) else if (trouble == null && contacted) noteUp()
             // The caller's own cancellation goes on, once the list is shown as it is.
             val givenUp = trouble is CancellationException && !currentCoroutineContext().isActive
             val result = when {
@@ -1619,11 +1625,11 @@ class ParcelStore(
             return RefreshStart.Completed(result)
         }
         val jobIds = try {
-            api.queueRefreshAll().also { session.checkGeneration(generation) }
+            askingAgainIfUnanswered { api.queueRefreshAll() }.also { session.checkGeneration(generation) }
         } catch (error: Exception) {
             if (generation == session.generation) {
                 refreshing = false
-                if (error is ServerDown) noteDown(error)
+                if (error is ServerDown) noteDown(error, askedAgain = true)
             }
             throw error
         }
@@ -1662,13 +1668,13 @@ class ParcelStore(
             session.checkGeneration(generation)
             upsert(demo.refresh(parcel.id))
         } else if (isGuest) {
-            device.refresh(only = parcel.id, check = true)
+            askingAgainIfUnanswered { device.refresh(only = parcel.id, check = true) }
             session.checkGeneration(generation)
             parcels = device.list()
             // The check it asked for is read as it lands, soon and a few times, as a parcel's first check is.
             if (device.isWaiting) beginDevicePolling()
         } else {
-            api.refresh(parcel.id)
+            askingAgainIfUnanswered { api.refresh(parcel.id) }
             session.checkGeneration(generation)
             load(showSpinner = false)
         }
@@ -2544,11 +2550,25 @@ class ParcelStore(
 
     /**
      * The server is down: no error, and a quiet retry, as soon as it asked for and at least once a minute. The edge is
-     * asked once whether the maintenance was announced, and until when.
+     * asked once whether the maintenance was announced, and until when. A request that got no answer is asked again a
+     * second later before the notice shows, and others failing meanwhile wait for that one: the first requests after
+     * the app comes back can go out on a connection closed while it was away. `askedAgain`: the request was already
+     * sent again (`askingAgainIfUnanswered`), so the notice shows at once.
      */
-    private fun noteDown(down: ServerDown) {
+    private fun noteDown(down: ServerDown, askedAgain: Boolean = false) {
         if (errorMessage != null) errorMessage = null
         if (authenticationRequired) authenticationRequired = false
+        if (down.unanswered && !askedAgain && serverDown == null) {
+            when (recheck) {
+                Recheck.Idle -> {
+                    recheck = Recheck.Waiting
+                    askAgain(Maintenance.UNANSWERED_RECHECK) { recheck = Recheck.Sent }
+                    return
+                }
+                Recheck.Waiting -> return
+                Recheck.Sent -> Unit
+            }
+        }
         val notice = down.notice ?: serverDown ?: MaintenanceNotice.Unannounced
         if (serverDown != notice) serverDown = notice
         if (down.notice == null && !askedEdge) {
@@ -2559,13 +2579,30 @@ class ParcelStore(
                 if (session.generation == generation && serverDown != null) serverDown = announced
             }
         }
-        downRetryTask?.cancel()
-        val wait = Maintenance.retryDelay(downRetries, down.retryAfter)
+        askAgain(Maintenance.retryDelay(downRetries, down.retryAfter))
         downRetries += 1
+    }
+
+    private fun askAgain(wait: Double, sending: () -> Unit = {}) {
+        downRetryTask?.cancel()
         downRetryTask = scope.launch {
             delay(wait.seconds)
+            sending()
             if (appActive) load()
         }
+    }
+
+    /**
+     * Sends a check asked for by hand again a second later, once, when it got no answer, as a read is (`noteDown`): the
+     * first requests after the app comes back can go out on a connection closed while it was away. The service takes
+     * a check asked for twice as one.
+     */
+    private suspend fun <T> askingAgainIfUnanswered(send: suspend () -> T): T = try {
+        send()
+    } catch (down: ServerDown) {
+        if (!down.unanswered) throw down
+        delay(Maintenance.UNANSWERED_RECHECK.seconds)
+        send()
     }
 
     /** The server answered, or the account changed: the notice goes, and with it the retries. */
@@ -2574,6 +2611,7 @@ class ParcelStore(
         downRetryTask = null
         downRetries = 0
         askedEdge = false
+        recheck = Recheck.Idle
         if (serverDown != null) serverDown = null
     }
 

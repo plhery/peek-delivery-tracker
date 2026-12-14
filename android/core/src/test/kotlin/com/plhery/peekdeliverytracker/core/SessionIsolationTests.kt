@@ -31,7 +31,9 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -688,6 +690,103 @@ class SessionIsolationTests {
         runCurrent()
         assertNull(relaunched.serverDown)
         assertEquals(ids, relaunched.parcels.map { it.id })
+    }
+
+    /**
+     * The app back from the background: its first read goes out on a connection closed while it was away and gets no
+     * answer. It is asked again a second later, and the list never says Peek is down.
+     */
+    @Test
+    fun aRequestLostOnAClosedConnectionIsAskedAgainWithoutSayingPeekIsDown() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        val list = packageList(parcel())
+        var reads = 0
+        transport.handler = { request ->
+            when {
+                request.path != "/api/packages" -> jsonResponse(404, """{"error":"Not found"}""")
+                ++reads == 1 -> throw IOException("Connection reset")
+                else -> jsonResponse(200, list)
+            }
+        }
+        val shown = mutableListOf<MaintenanceNotice?>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { store.serverDownFlow.collect { shown += it } }
+
+        store.load()
+        assertNull(store.serverDown)
+        assertNull(store.errorMessage)
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(2, reads)
+        assertEquals(1, store.parcels.size)
+        assertEquals("The list said Peek was down for a lost connection", listOf<MaintenanceNotice?>(null), shown)
+    }
+
+    /** A server that still gives no answer a second later is down: the list says so then. */
+    @Test
+    fun aRequestStillUnansweredASecondLaterSaysPeekIsDown() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        transport.handler = { request ->
+            if (request.path == "/maintenance.json") jsonResponse(404, "<!doctype html>") else throw IOException("Connection refused")
+        }
+
+        store.load()
+        assertNull(store.serverDown)
+        advanceTimeBy(1_001)
+        runCurrent()
+        assertEquals(MaintenanceNotice.Unannounced, store.serverDown)
+        assertNull(store.errorMessage)
+        assertEquals(2, transport.requests.count { it.path == "/api/packages" })
+        assertEquals(1, transport.requests.count { it.path == "/maintenance.json" })
+    }
+
+    /**
+     * A pull to refresh as the app comes back: the check asked for gets no answer and is asked for again a second later,
+     * without saying Peek is down. One asked for again that still gets none says so at once, as the pull does.
+     */
+    @Test
+    fun aRefreshWithNoAnswerIsAskedForAgainBeforeSayingPeekIsDown() = runTest {
+        val transport = RecordingTransport()
+        val session = sessionStore(transport)
+        authorize(session, transport)
+        val store = store(session, transport)
+        val list = packageList(parcel())
+        var syncs = 0
+        var unanswered = 1
+        transport.handler = { request ->
+            when (request.path) {
+                "/api/sync" -> if (++syncs <= unanswered) throw IOException("Connection reset")
+                    else jsonResponse(200, """{"queued":false,"pending":0,"jobIds":[]}""")
+                "/api/packages" -> jsonResponse(200, list)
+                "/maintenance.json" -> jsonResponse(404, "<!doctype html>")
+                else -> jsonResponse(404, """{"error":"Not found"}""")
+            }
+        }
+        val shown = mutableListOf<MaintenanceNotice?>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { store.serverDownFlow.collect { shown += it } }
+
+        assertEquals(ParcelStore.RefreshStart.Queued, store.refreshAll())
+        assertEquals(2, syncs)
+        runCurrent()
+        assertFalse(store.refreshing)
+        assertNull(store.serverDown)
+        assertEquals("The refresh said Peek was down for a lost connection", listOf<MaintenanceNotice?>(null), shown)
+
+        syncs = 0
+        unanswered = 2
+        try {
+            store.refreshAll()
+            fail("Expected the server down")
+        } catch (_: ServerDown) {
+        }
+        assertEquals(2, syncs)
+        assertEquals(MaintenanceNotice.Unannounced, store.serverDown)
+        assertFalse(store.refreshing)
     }
 
     /**

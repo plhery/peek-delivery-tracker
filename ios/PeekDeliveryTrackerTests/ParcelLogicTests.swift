@@ -5166,6 +5166,64 @@ extension SessionIsolationTests {
         XCTAssertTrue(asked.contains("/maintenance.json"))
     }
 
+    /// A pull to refresh as the app comes back: the check asked for goes out on a closed connection and gets no answer.
+    /// It is asked for again a second later, and the refresh goes on without saying Peek is down.
+    @MainActor func testARefreshLostOnAClosedConnectionIsAskedForAgainWithoutSayingPeekIsDown() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        let list = try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [parcel()]))
+        nonisolated(unsafe) var syncs = 0
+        SessionTestURLProtocol.handler = { request, complete in
+            switch request.url?.path {
+            case "/api/sync":
+                syncs += 1
+                if syncs == 1 { complete(.failure(URLError(.networkConnectionLost))) }
+                else { complete(.success((200, Data(#"{"queued":false,"pending":0,"jobIds":[]}"#.utf8)))) }
+            case "/api/packages": complete(.success((200, list)))
+            default: complete(.success((404, Data(#"{"error":"Not found"}"#.utf8))))
+            }
+        }
+        var shown: [MaintenanceNotice?] = []
+        let watching = store.$serverDown.sink { shown.append($0) }
+        defer { watching.cancel() }
+
+        let start = try await store.refreshAll()
+        XCTAssertEqual(start, .queued)
+        XCTAssertEqual(syncs, 2)
+        await waitUntil { !store.refreshing }
+        XCTAssertNil(store.serverDown)
+        XCTAssertEqual(shown.compactMap { $0 }, [], "The refresh said Peek was down for a lost connection")
+    }
+
+    /// A check asked for again that still gets no answer: Peek is down, and the list says so at once, as the pull does.
+    @MainActor func testARefreshStillUnansweredASecondLaterSaysPeekIsDownAtOnce() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        try await authorize(session)
+        let store = store(session, transport)
+        nonisolated(unsafe) var asked: [String] = []
+        SessionTestURLProtocol.handler = { request, complete in
+            asked.append(request.url?.path ?? "")
+            complete(.failure(URLError(.cannotConnectToHost)))
+        }
+
+        do {
+            _ = try await store.refreshAll()
+            XCTFail("Expected the server down")
+        } catch is ServerDown {}
+        XCTAssertEqual(asked.filter { $0 == "/api/sync" }.count, 2)
+        XCTAssertEqual(store.serverDown, .unannounced)
+        XCTAssertFalse(store.refreshing)
+        await waitUntil { asked.contains("/maintenance.json") }
+        XCTAssertTrue(asked.contains("/maintenance.json"))
+    }
+
     @MainActor func testAuthOutageDoesNotForceSignOut() async throws {
         let transport = transport()
         defer { transport.invalidateAndCancel() }

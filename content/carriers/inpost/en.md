@@ -3,7 +3,7 @@ title: InPost tracking: numbers, statuses and locker pickup
 description: Track an InPost parcel in the UK, Poland, Italy or Portugal: JD/JJD/8YDR and 24-digit numbers, Yodel by InPost, 3–5 day locker limits and support phone numbers.
 slug: inpost-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-14
 ---
 
 Track an InPost (or Yodel by InPost) parcel in the UK, Poland, Italy or Portugal by pasting your tracking number (`JD`/`JJD` + 16 digits, `8YDR` + 9 digits, 24 digits or 8 digits) in the box above or on your local InPost site such as [inpost.co.uk/tracking](https://inpost.co.uk/tracking). Get the tracking number from the shop or seller — your locker collection code (9 digits in the UK, 6-digit PIN in Portugal) only opens the locker once the parcel arrives (you have 3 days to collect in the UK and about 3 in Italy).
@@ -72,22 +72,24 @@ Then it goes back to the sender; InPost Italy charges you nothing for that, and 
 
 ## InPost customer service and phone number
 
-As listed on 9 November 2026:
+As read on InPost's regional sites on 14 December 2026:
 
-- **UK:** 0330 335 0950 at your network's local rate, Monday to Friday 7am to 10pm, weekends 8am to 8pm, or "Leave a message" on [InPost's help page](https://inpost.co.uk/yodel-help).
-- **Poland:** a contact form, an AI chat assistant in the InPost Mobile app, +48 722 444 000 or +48 746 600 000, or a letter to InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
-- **Italy:** +39 0238582894, Monday to Saturday 8:00–20:00, or servizioclienti@inpost24.it.
-- **Portugal:** 211 245 624, weekdays 9:00–18:00.
+- **UK:** 0330 335 0950 in the UK (+44 330 335 0950 from abroad) at your network's local rate, Monday to Friday 7am to 10pm, weekends 8am to 8pm, or "Leave a message" on [InPost's help page](https://inpost.co.uk/yodel-help).
+- **Poland:** a contact form or chat on [inpost.pl/kontakt](https://inpost.pl/kontakt), an AI chat assistant in the InPost Mobile app, +48 722 444 000 or +48 746 600 000, or a letter to InPost sp. z o.o., ul. Pana Tadeusza 4, 30-727 Kraków.
+- **Italy:** +39 0238582894, Monday to Saturday 8:00–20:00, or the support options on [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza).
+- **Portugal:** 211 245 624 in Portugal (+351 211 245 624 from abroad), weekdays 9:00–18:00, or the contact form on [inpost.pt/fala-connosco](https://www.inpost.pt/fala-connosco).
 
 ## Tracking an InPost parcel with Peek
 
-[Peek](/) recognises `8YDR` numbers at once. For 24-digit, `JJD`, `JD` and Yodel label numbers it asks InPost whether it knows them (for 24 digits also Austrian Post, with bpost first when they start with 3232 or 3299, and Ciblex only once none of them knows the number). Other shapes, 8 digits included, aren't read as InPost's even if you pick InPost by hand; only universal tracking services are then asked. Links from inpost.pl's tracking page can be pasted, and an inpost.co.uk link only when it holds an `8YDR` number; links from inpost.it and inpost.pt aren't read, and the number alone is enough.
+[Peek](/) recognises `8YDR` numbers at once ("Detected carrier"). For 24-digit, `JJD`, `JD` and Yodel label numbers it asks InPost whether it knows them. On 24-digit numbers, prefixes starting `20`, `52`, `62`–`66`, `80` or `82` put InPost ahead of Austrian Post and Express One; `3232` or `3299` put bpost first; other 24-digit numbers ask Austrian Post, InPost and Express One (and Ciblex only once none of them knows the number). Other shapes, 8 digits included, aren't read as InPost's even if you pick InPost by hand; only universal tracking services are then asked. Links from inpost.pl's tracking page can be pasted, and an inpost.co.uk link only when it holds an `8YDR` number; links from inpost.it and inpost.pt aren't read, and the number alone is enough.
 
 In Spain, Peek follows InPost under its [Mondial Relay](carrier:mondial-relay) entry (search "InPost Spain") and reads `FV` numbers (FV and 8 digits) on inpost.es. For an 8-, 10- or 12-digit Spanish number, press "Change" and pick Mondial Relay; Peek then searches Mondial Relay's French site, not confirmed to find InPost Spain's parcels.
 
-It reads InPost's service at inposteasy.com; when that service knows a UK number only by its creation, or not at all, Peek also asks InPost UK's own tracker on inpost.co.uk. You see the status, the newest 20 scans with each town or hub and country on a map, the delivery time and the destination country; InPost gives no expected date. For a 24-digit parcel waiting in a Paczkomat or pickup point, the point's name and address appear once InPost's Polish tracking confirms them, never your code. Peek asks InPost's service for its English wordings, and a parcel waiting at an Italian point may not show "Ready for pickup". Scans without a time zone are left out. Peek doesn't keep the recipient's phone; the recipient's name and address and the name signed for a delivery, when InPost gives them, are shown to you only, not to people you share the link with.
+It reads InPost's service at inposteasy.com; when that service knows a UK number only by its creation, or not at all, Peek also asks InPost UK's own tracker on inpost.co.uk. You see the status, the newest 20 scans with each town or hub and country on a map, the delivery time and the destination country; InPost gives no expected date. Times are shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. The "Open the InPost website" link opens UK numbers (`8YDR`, `JD`, `JJD` and Yodel labels) on inpost.co.uk and 24-digit numbers on inpost.pl. For a 24-digit parcel waiting in a Paczkomat or pickup point, the point's name and address appear once InPost's Polish tracking confirms them, never your code. Peek asks InPost's service for its English wordings, and a parcel waiting at an Italian point may not show "Ready for pickup". Scans without a time zone are left out. Peek doesn't keep the recipient's phone; the recipient's name and address and the name signed for a delivery, when InPost gives them, are shown to you only, not to people you share the link with.
 
-Peek doesn't follow an InPost parcel on to another carrier. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 (every 5 when it has to open InPost UK's tracker in a browser) from 6 a.m. local time on the day InPost scans the parcel out for delivery, while InPost's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day), and can notify you of each change. When another carrier takes over the delivery, as InPost does for some parcels from abroad, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with the date of the latest scan ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — alongside a "Get help from InPost" link to inpost.pl/kontakt. A parcel still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to InPost yet."
+
+Peek doesn't follow an InPost parcel on to another carrier. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, and up to every 2 minutes — or every 5 minutes after a check that had to open InPost UK's tracker in a browser — from 6 a.m. local time on the day InPost scans the parcel out for delivery, while InPost's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When another carrier takes over the delivery, as InPost does for some parcels from abroad, Peek follows that carrier's pace and limits instead. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about InPost tracking
 
@@ -109,25 +111,26 @@ InPost UK tells senders delivery takes up to 3 working days to a locker or shop 
 
 ### How do I contact InPost customer service?
 
-UK: `0330 335 0950` (Mon–Fri 7am–10pm, weekends 8am–8pm) or "Leave a message" on [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Poland: `+48 722 444 000` / `+48 746 600 000` or InPost Mobile AI chat. Italy: `+39 0238582894` (Mon–Sat 8:00–20:00) or `servizioclienti@inpost24.it`. Portugal: `211 245 624` (weekdays 9:00–18:00). In the UK, InPost says refunds are handled by the retailer or marketplace.
+UK: 0330 335 0950 in the UK (+44 330 335 0950 from abroad; Mon–Fri 7am–10pm, weekends 8am–8pm) or "Leave a message" on [inpost.co.uk/yodel-help](https://inpost.co.uk/yodel-help). Poland: +48 722 444 000, +48 746 600 000, [inpost.pl/kontakt](https://inpost.pl/kontakt) or InPost Mobile AI chat. Italy: +39 0238582894 (Mon–Sat 8:00–20:00) or [inpost.it/contatti-e-assistenza](https://inpost.it/contatti-e-assistenza). Portugal: 211 245 624 (+351 211 245 624 from abroad; weekdays 9:00–18:00) or [inpost.pt/fala-connosco](https://www.inpost.pt/fala-connosco). In the UK, InPost says refunds are handled by the retailer or marketplace.
 
 :::sources
-- [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 hours, international parcels, codes, Tracking → Receiving, Remote Opening, delivery times (read 9 November 2026)
-- [InPost UK: Yodel by InPost help](https://inpost.co.uk/yodel-help) – Yodel, numbers, pickup, full locker, Deliver to Locker, delivery, next working day, refunds, phone (read 9 November 2026)
-- [InPost UK: Track to the Future](https://inpost.co.uk/blog/tracking-explained) – website updates and their spelling (read 9 November 2026)
+- [InPost UK: Tracking a parcel page](https://inpost.co.uk/tracking) – 72 hours, international parcels, codes, Tracking → Receiving, Remote Opening, delivery times
+- [InPost UK: Yodel by InPost help](https://inpost.co.uk/yodel-help) – Yodel, numbers, pickup, full locker, Deliver to Locker, delivery, next working day, refunds, phone
+- [InPost UK: Track to the Future](https://inpost.co.uk/blog/tracking-explained) – website updates and their spelling
 - [InPost: Who we are](https://inpost.eu/who-we-are) – Poland, Luxembourg
 - [InPost: Home](https://inpost.eu/) – countries
-- [InPost: Regulamin Konta InPost](https://terms.inpost-group.com/pl/regulamin) – InPost Mobile, Paczkomat pickup extension, changes and redirects, Polish contact form, AI chat, phones, address, AGCOM (read 9 November 2026)
+- [InPost Polska: Kontakt](https://inpost.pl/kontakt) – Polish contact form, chat, Kraków registered office
+- [InPost: Regulamin Konta InPost](https://terms.inpost-group.com/pl/regulamin) – InPost Mobile, Paczkomat pickup extension, changes and redirects, phones, address, AGCOM
 - [UKE: Rejestr operatorów pocztowych, InPost Sp. z o.o.](https://bip.uke.gov.pl/rop/rejestr-operatorow-pocztowych/?p=2&page=1&rejestr=B-00562) – registered postal operator, Kraków
 - [UKE: Reklamacje usług pocztowych](https://cik.uke.gov.pl/uslugi-pocztowe/dochodzenie-roszczen/reklamacje/) – Polish complaints: who files, 12 months, 30-day answer, accepted if unanswered
 - [UKE: Reklamacje i odszkodowania](https://cik.uke.gov.pl/uslugi-pocztowe/pytania-i-odpowiedzi/reklamacje-i-odszkodowania-faq/2.html) – visible damage on delivery, 7 days for hidden damage
 - [Allegro: Regulamin Allegro, Załącznik 16A](https://policies.allegro.com/doc/f86a1a793dc4f5bc4b695b0ff0d54d974badab4169f5aaaddad89585c2c90690) – kod nadania in Allegro Lokalnie
-- [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – number, PIN, codes, Apri a distanza, redirect link, phone, problems (read 9 November 2026)
-- [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – about 3 days, free return (read 9 November 2026)
-- [InPost Italia: Pacco InPost, tempi di ritiro](https://inpost.it/news-pacco-inpost-quanto-tempo-hai-il-ritiro) – rare extensions
+- [InPost Italia: Contatti e assistenza](https://inpost.it/contatti-e-assistenza) – number, PIN, codes, Apri a distanza, redirect link, phone and hours, problems
+- [InPost Italia: Giacenza](https://inpost.it/news-giacenza-come-funziona-con-inpost) – about 3 days, free return
+- [InPost Italia: Ritiro pacco InPost, quanto tempo hai a disposizione](https://inpost.it/news-ritiro-pacco-inpost-quanto-tempo-hai-disposizione-e-cosa-fare-se-il-termine-scade) – rare extensions
 - [InPost Portugal: Rastrear Encomenda](https://www.inpost.pt/seguimento-do-envio) – 8 characters
 - [InPost Portugal: Como recolher uma encomenda](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – PIN, ID, 5 or 8 days
-- [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – sender, 5 days, point out of service, change of point, claims, phone and hours (read 9 November 2026)
+- [InPost Portugal: Fala connosco](https://www.inpost.pt/fala-connosco) – sender, 5 days, point out of service, change of point, claims, phone and hours
 - [InPost Easy: Parcel form](https://inposteasy.com/en) – the service Peek reads
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek shows, 24-digit Polish numbers, InPost's English wordings, temporary locker, hand-overs
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek shows, 24-digit Polish numbers and prefixes, UK/Poland website links, InPost's English wordings, temporary locker, hand-overs
 :::

@@ -3,7 +3,7 @@ title: CNE Express tracking: 3A5V numbers, statuses and contact
 description: Track a CNE Express (递一物流) parcel from China: 3A5V… number format, "Arrived at destination" and customs statuses, last-mile partners, transit times and contact.
 slug: cne-express-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-14
 ---
 
 Track a CNE Express (递一物流, CNE EXPRESS CO LTD, founded in Shanghai in 2003) parcel from China by pasting its `3A5V` + 9-digit number in the box above or on [CNE's English tracker](https://www.cne.com/en/track). CNE ships cross-border orders for sellers on eBay, Walmart, TikTok, Temu and SHEIN and hands final delivery to local partners such as USPS, Royal Mail, DHL, La Poste, Evri, GLS or DPD — check `Last mile number` under `Shipment Information` on CNE's tracker, or let Peek follow recognised handovers automatically.
@@ -60,7 +60,7 @@ CNE's tracker puts a status above each parcel's lines. In English, as CNE labels
 | `Sorting failed []` | Sorting went wrong. The empty brackets are CNE's. | "Needs attention" |
 | `It was returned to customer's address by CNE` | CNE sent it back to the seller, its customer. | "Returned to sender" |
 
-After the hand-over, the delivering carrier's own lines appear in CNE's history, often as a short label followed by an explanation. Peek reads the label, and for wording it doesn't know, the status CNE gives that line. CNE's tracker prints times with no time zone, and they aren't all on one clock (see the questions below).
+After the hand-over, the delivering carrier's own lines appear in CNE's history, often as a short label followed by an explanation (including relayed lines from DHL in Germany, Poste Italiane at Italian airports and CTT Express in Spain — `Pendiente de recepción en CTT Express`, `Enviado`, `En reparto`, `Entregado`). Peek reads the label, and for wording it doesn't know, the status CNE gives that line. CNE's tracker prints times with no time zone, and they aren't all on one clock (see the questions below).
 
 ## Who delivers CNE Express parcels
 
@@ -80,7 +80,7 @@ CNE's customers are the sellers who book it: for a late, lost, damaged or return
 
 **Nothing yet.** If CNE's tracker finds nothing, CNE has no record of the number yet: Peek shows "Waiting for CNE Express" and keeps checking. If CNE still doesn't know the number after two days and no tracking service finds it either, Peek says: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." `Not delivered` means the parcel hasn't been sent yet (未发送 on CNE's Chinese page); Peek then shows the newest line's status, such as "Label created" for `Parcel Infomation Received`. If nothing changes after a few days, check the number with the seller.
 
-**No update for days.** When a parcel still on its way has had no new line for four days, Peek flags it with the day of its latest line ("No tracking update since Mon 12 Oct") and notes that parcels often go quiet on long flights, at customs or over a weekend; after three weeks with nothing new, it says to ask the seller instead. While Peek follows the parcel on CNE's tracker, the note adds a "Get help from CNE Express" link to CNE's Contact us page. A parcel still on "Label created" gets neither the note nor the link: Peek says "The sender hasn’t handed it to CNE Express yet." See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**No update for days.** After four days without a new line while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with the day of its latest line ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks with nothing new, it says to ask the seller instead) and adds a "Get help from CNE Express" link to CNE's Contact us page while Peek follows the parcel on CNE's tracker (or the delivering partner's help page once Peek follows it there). A parcel still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to CNE Express yet." See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **At customs.** `Customs inspection` (扣关, held by customs) or `The shipment is picked up by customs broker` means customs has the parcel. CNE clears it on the details the seller declares, so ask the seller first if it stays there.
 
@@ -90,24 +90,23 @@ CNE's customers are the sellers who book it: for a late, lost, damaged or return
 
 ## CNE Express customer service and contact
 
-On CNE's [Contact us page](https://www.cne.com/en/about/contact):
+As read on cne.com/en/about/contact on 14 December 2026:
 
-- **Hotline**: 400-021-5600, a Chinese service number, which CNE calls its National Service Hotline.
-- **Shanghai main office**: 021-5109 6677, 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
-- **Hours**: 08:30 to 18:00, Monday to Sunday. CNE gives no time zone; its sorting centres work around the clock.
-- **Online form**: the consulting form on the same page. Choose `Complaint` as the type, and give your phone, email, name, tracking number and a message.
+- **Hotline:** 400-021-5600, a domestic Chinese service number, which CNE calls its National Service Hotline.
+- **Shanghai main office:** +86 21-5109 6677 (021-5109 6677 within China), 15/F, Block G, Lane 1777, Hualong Road, Qingpu District, Shanghai.
+- **Hours:** 08:30 to 18:00, Monday to Sunday (no time zone given); CNE lists its East China and South China sorting facilities as 7 x 24 Hours.
 
-CNE lists no customer service email; its other offices, across China, serve sellers. About your order, ask the seller first: it booked CNE, not you.
+CNE lists no customer service email; its other offices across China serve sellers. About your order, ask the seller first: it booked CNE, not you.
 
 ## Track a CNE Express parcel with Peek
 
 [Peek](/) names CNE Express at once from a 3A5V number ("Detected carrier"). A cne.com tracking link with `?no=` files the parcel under CNE Express whatever number it holds; if the link holds several, Peek takes the first. For any other CNE number, paste it all the same: Peek follows more than 5,500 carriers. When the number's shape fits several carriers, Peek shows "Checking tracking services…" while it asks around; when it fits none, Peek looks the number up once you add it. If Peek doesn't name CNE, tap "Change" and pick CNE Express under "All carriers" (searching CNE or 递一物流 finds it too), or use "Change carrier" on a parcel you've already added.
 
-Peek reads CNE's own tracking: the status, each line with its place, the destination country, and the delivering carrier when CNE names one of the three above with its number. It reads `Arrived at destination`, and CNE's line handing the parcel to the local carrier, on Beijing time, works out the other lines' clock from their place or the leg the parcel was on, and shows every time in your device's time zone. It leaves out the seller's order number, the delivering carrier's website and phone, and CNE's proof of delivery. CNE gives no expected delivery date or weight.
+Peek reads CNE's own tracking: the status, each line with its place, the destination country, and the delivering carrier when CNE names one of the three above with its number. It reads `Arrived at destination` and `Handled by local carrier` on Beijing time, relayed CTT Express rows on Spain or Portugal's clock, and works out other lines' clocks from their place or the leg the parcel was on, showing every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. The "Open the CNE Express website" link opens the number on cne.com/en/track. It leaves out the seller's order number, the delivering carrier's website and phone, and CNE's proof of delivery. CNE gives no expected delivery date or weight.
 
 When CNE names the delivering carrier and gives its number, Peek asks that carrier too: one of the three above, your country's post for a postal number (two letters, nine digits, two letters), or the one carrier that number's shape points to. Once that carrier shows a scan at least as recent as CNE's newest, Peek follows the parcel there and keeps CNE's history.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the newest scan's clock (UTC when that scan gives no time zone) on the day CNE scans the parcel out for delivery, while CNE's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. When another carrier takes over the delivery, Peek follows that carrier's pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact CNE or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. on the newest scan's clock (UTC when that scan gives no time zone) on the day CNE scans the parcel out for delivery, while CNE's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When another carrier takes over the delivery, Peek follows that carrier's pace and limits instead (for example, USPS at most every 30 minutes and Royal Mail hourly, out for delivery too). After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". It can't contact CNE or the seller for you.
 
 ## Questions about CNE Express tracking
 
@@ -129,7 +128,7 @@ CNE's service pages give reference times of 3 to 8 business days for CNE Priorit
 
 ### How do I contact CNE Express about a stuck or missing parcel?
 
-Ask the seller first, since the seller holds the contract with CNE. To reach CNE directly, call its Chinese hotline `400-021-5600` or its Shanghai office `021-5109 6677` (08:30 to 18:00, Monday to Sunday, no time zone given), or submit the consulting form on [cne.com/en/about/contact](https://www.cne.com/en/about/contact) under `Complaint`.
+Ask the seller first, since the seller holds the contract with CNE. To reach CNE directly, call its domestic Chinese hotline 400-021-5600 or its Shanghai office +86 21-5109 6677 (021-5109 6677 within China), open 08:30 to 18:00 Monday to Sunday (no time zone given), or check [cne.com/en/about/contact](https://www.cne.com/en/about/contact).
 
 :::sources
 - [CNE: Track your parcel](https://www.cne.com/en/track) – tracker, status labels, lines, Shipment Information, View POD
@@ -138,13 +137,13 @@ Ask the seller first, since the seller holds the contract with CNE. To reach CNE
 - [CNE: 首页 (home, Chinese)](https://www.cne.com/) – 递一物流, 递一国际物流有限公司
 - [CNE: About us](https://www.cne.com/en/about/intro) – sorting centres, capacity of over 2 million shipments a day since 2020, platforms
 - [CNE: Partner](https://www.cne.com/en/about/partner) – global logistics partners
-- [CNE: Contact us](https://www.cne.com/en/about/contact) – hotline, Shanghai office, hours, consulting form
+- [CNE: Contact us](https://www.cne.com/en/about/contact) – hotline, Shanghai office, hours, 7 x 24 sorting facilities
 - [CNE: Postal Parcel](https://www.cne.com/en/solutions/economyParcel) – China Post's services sold by CNE
 - [CNE: CNE Priority Express](https://www.cne.com/en/solutions/product/36024) – 3 to 8 business days, routes
 - [CNE: CNE Standard Express](https://www.cne.com/en/solutions/product/36025) – 5 to 20 business days
 - [CNE: 新闻公告 (news and notices)](https://www.cne.com/news/notice) – delay notices by destination
 - [CNE: 关于欧盟国家2026年11月税改通知 (EU tax change notice)](https://www.cne.com/news/article/rDe4ANa6KYOW) – €2 collected from sellers in advance from 26 October, on top of the €3, per parcel and tariff code; customs cleared on the seller's declaration
-- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty since 1 July 2026, €2 Union handling fee since 1 November 2026
+- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty from 1 July 2026 until 1 July 2028, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per item whatever the value, what an item is
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shape and links, wordings and codes (last-mile sorting, station and missed-delivery lines), last-mile suppliers, clocks, hand-over, what Peek reads
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shape and links, wordings and codes (including relayed DHL Germany, Poste Italiane and CTT Express lines), last-mile suppliers, clocks, hand-over, what Peek reads
 :::

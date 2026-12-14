@@ -43,6 +43,18 @@ describe('the address that moves the parcels on this device', () => {
     ]));
   });
 
+  it('carries each parcel’s shop after its link, and still reads an address without it', () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), shop: 'Corner Shop. Ltd' });
+    rememberParcel({ id: OTHER_LINK_ID, key: null, view: testView({ id: OTHER_LINK_ID, owner: false }) });
+    const url = new URL(moveURL(onDevice(), [], 'https://peek.example'));
+    expect(parcelsInMove(url.hash)).toEqual(expect.arrayContaining<MovedParcel>([
+      { id: LINK_ID, key: OWNER_KEY, name: null, archived: false, shop: 'Corner Shop. Ltd' },
+      { id: OTHER_LINK_ID, key: null, name: null, archived: false },
+    ]));
+    // A shop with no parcel before it, or after one that is not, goes with none.
+    expect(parcelsInMove(`#ps=Temu&p=nope&ps=Temu&p=${LINK_ID}...&ps=%20`)).toEqual([{ id: LINK_ID, key: null, name: null, archived: false }]);
+  });
+
   it('carries the orders by their names, never their notes, and the other device reads them back', () => {
     keepDeviceOrder('Running shoes', 'Door code 4812');
     keepDeviceOrder('Lamp. Blue & white #2');
@@ -147,6 +159,19 @@ describe('receiving a move', () => {
     expect(recentFor(LINK_ID)?.archivedAt).toBeUndefined();
     expect(recentFor(OTHER_LINK_ID)).toMatchObject({ key: OTHER_KEY, name: 'Kept name' });
     expect(recentFor(OTHER_LINK_ID)?.archivedAt).toBeUndefined();
+  });
+
+  it('gives a parcel its shop, and one already here the shop it lacked', async () => {
+    rememberParcel({ id: OTHER_LINK_ID, key: null, view: testView({ id: OTHER_LINK_ID, owner: false }) });
+    rememberParcel({ id: THIRD_ID, key: null, view: testView({ id: THIRD_ID, owner: false }), shop: 'Amazon' });
+    await receiveMove({ parcels: [
+      { id: LINK_ID, key: OWNER_KEY, name: null, archived: false, shop: 'Temu' },
+      { id: OTHER_LINK_ID, key: null, name: null, archived: false, shop: 'Temu' },
+      { id: THIRD_ID, key: null, name: null, archived: false, shop: 'Temu' },
+    ] }, readAs({ [LINK_ID]: OWNER_KEY }));
+    expect(recentFor(LINK_ID)?.shop).toBe('Temu');
+    expect(recentFor(OTHER_LINK_ID)?.shop).toBe('Temu');
+    expect(recentFor(THIRD_ID)?.shop).toBe('Amazon');
   });
 
   it('keeps a move’s orders, each one already here answering for one of its name', async () => {

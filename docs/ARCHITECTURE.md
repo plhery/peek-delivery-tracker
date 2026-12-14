@@ -337,14 +337,17 @@ Key server modules:
     (`claim_parcel_link`), unless the account had it already. From five parcels on, the list can be searched as
     the account's is, by name, number, carrier, status, scans and the note's words and files' names, archived parcels included.
     Its download button saves the list as a JSON file, as the apps do for a guest: each parcel
-    as last shown, with its name, link, archive date, note and its files' names, and never its owner key. "Open them
+    as last shown, with its name, shop (`fromShop`), link, archive date, note and its files' names, and never its owner
+    key, then the orders with their shop, day and stage under the names an account's file gives them (`from_shop`,
+    `ordered_on`, `stage`, `stage_at`). "Open them
     on another device" shows a QR code (while the address fits in 1,800 characters) and a link,
-    `/move#p=<id>.<key>.<a>.<name>&…&o=<order's name>&od=<ordered on>.<stage>.<stage's time>.<shop>&…`, without notes
-    or files (an order's `od` follows its `o` when it knows any of them; a link without still moves the names); frozen copies stay behind. The page at `/move` is the one
+    `/move#p=<id>.<key>.<a>.<name>&ps=<shop>&…&o=<order's name>&od=<ordered on>.<stage>.<stage's time>.<shop>&…`, without notes
+    or files (a parcel's `ps` follows its `p` when it knows its shop, and an order's `od` its `o` when it knows any of
+    them; a link without still moves the names); frozen copies stay behind. The page at `/move` is the one
     at `/`: `instrumentation-client.ts` takes the `#` out of the address before the router reads
     it, and the page reads each link with its key (a hidden read). A key stays only when the link
     answers as its owner; a parcel already on the device keeps its name and fold, and gains a key
-    it lacked. An order of a name the device already has stays one, so a link opened again adds
+    and a shop it lacked. An order of a name the device already has stays one, so a link opened again adds
     only what it left out. The device takes no more parcels and orders than it has room for, so
     none of its own makes way. When a read doesn't get through or the device is full, the page says so, and opening
     the link again brings the rest. Signed in, the account shows that notice too, and the

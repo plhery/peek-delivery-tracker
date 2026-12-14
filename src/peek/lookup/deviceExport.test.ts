@@ -35,4 +35,19 @@ describe('deviceExport', () => {
     ]);
     expect(Object.keys(file)).toEqual(['exportedAt', 'mode', 'packages', 'orders']);
   });
+
+  it('names the shop of each parcel and order, and an order’s day and stage, as an account’s file does', () => {
+    const file = deviceExport([recent({ shop: 'Amazon' }), recent({ shop: 'Corner Shop' })], new Date('2026-11-19T08:00:00.000Z'),
+      'https://peek.example', [], [
+        { id: 'o1', name: 'Running shoes', createdAt: '2026-11-18T09:00:00.000Z', shop: 'Temu', orderedOn: '2026-11-17', stage: 'shipped', stageAt: '2026-11-18T08:00:00.000Z' },
+        { id: 'o2', name: 'Desk lamp', createdAt: '2026-11-18T10:00:00.000Z', stage: 'preparing' },
+      ]);
+    expect(file.packages[0].fromShop).toEqual({ id: 'amazon', name: 'Amazon' });
+    expect(file.packages[1].fromShop).toEqual({ id: null, name: 'Corner Shop' });
+    expect(file.orders).toEqual([
+      { label: 'Running shoes', note: null, created_at: '2026-11-18T09:00:00.000Z', from_shop: { id: 'temu', name: 'Temu' },
+        ordered_on: '2026-11-17', stage: 'shipped', stage_at: '2026-11-18T08:00:00.000Z' },
+      { label: 'Desk lamp', note: null, created_at: '2026-11-18T10:00:00.000Z', stage: 'preparing' },
+    ]);
+  });
 });

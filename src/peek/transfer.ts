@@ -5,7 +5,8 @@ import { isParcelLinkId } from './linkModel';
 import { readParcelLink, type ParcelLinkRead, type ParcelLinkReadOptions } from './links';
 import { MOVE_PATH, takeHeldMove } from './moveAddress';
 import { announceNotice } from './parcel/Toast';
-import { archiveRecent, cleanParcelName, MAX_RECENTS, recentFor, recentsRoom, rememberParcel, type RecentParcel } from './recents';
+import { shopName } from '../lib/shops';
+import { archiveRecent, cleanParcelName, MAX_RECENTS, recentFor, recentsRoom, rememberParcel, shopParcel, type RecentParcel } from './recents';
 
 export { MOVE_PATH } from './moveAddress';
 
@@ -13,12 +14,16 @@ const OWNER_KEY = /^[A-Za-z0-9_-]{43}$/;
 /** How many parcels the other device reads at once. */
 const READS_AT_ONCE = 4;
 
-/** A parcel as a move carries it: its link, its owner key when this device made the lookup, its name and its fold. */
+/**
+ * A parcel as a move carries it: its link, its owner key when this device made the lookup, its name, its fold, and
+ * the shop it came from when the device knows it.
+ */
 export interface MovedParcel {
   id: string;
   key: string | null;
   name: string | null;
   archived: boolean;
+  shop?: string;
 }
 
 /**
@@ -51,15 +56,17 @@ const movedTime = (at: string) => new Date(at).toISOString().replace(/\.\d{3}Z$/
 
 /**
  * The address that takes the parcels and orders on this device to another one:
- * `/move#p=<id>.<key>.<a>.<name>&p=…&o=<order's name>&od=<ordered on>.<stage>.<stage's time>.<shop>&o=…`. An order's
- * `od` follows its `o`, and only when it knows one of them; an address without, or read by a version that reads none,
- * still moves the names. A frozen copy stays: its link is gone, and only this device holds what it last showed.
+ * `/move#p=<id>.<key>.<a>.<name>&ps=<shop>&p=…&o=<order's name>&od=<ordered on>.<stage>.<stage's time>.<shop>&o=…`. A
+ * parcel's `ps` follows its `p` when it knows its shop, and an order's `od` follows its `o` when it knows one of them;
+ * an address without, or read by a version that reads none, still moves the names. A frozen copy stays: its link is
+ * gone, and only this device holds what it last showed.
  */
 export function moveURL(recents: readonly RecentParcel[], orders: readonly DeviceOrder[] = [], origin = window.location.origin): string {
   const parts = new URLSearchParams();
   for (const recent of recents) {
     if (recent.frozen) continue;
     parts.append('p', [recent.id, recent.key ?? '', recent.archivedAt ? 'a' : '', recent.name ?? ''].join('.'));
+    if (recent.shop) parts.append('ps', recent.shop);
   }
   for (const order of orders) {
     parts.append('o', order.name);
@@ -76,16 +83,29 @@ function movedDetails(value: string): DeviceOrderDetails {
   return orderDetails({ orderedOn, stage, stageAt, shop: shop.join('.') });
 }
 
-/** The parcels a move's `#` carries, as many as a device holds; a part that is not one is passed over. */
+/**
+ * The parcels a move's `#` carries, as many as a device holds, each with the shop its `ps` names; a part that is not
+ * one is passed over, with its `ps`.
+ */
 export function parcelsInMove(hash: string): MovedParcel[] {
   const moved: MovedParcel[] = [];
   const seen = new Set<string>();
-  for (const value of new URLSearchParams(hash.replace(/^#/, '')).getAll('p')) {
+  let last: MovedParcel | null = null;
+  for (const [part, value] of new URLSearchParams(hash.replace(/^#/, ''))) {
+    if (part === 'ps') {
+      const shop = shopName(value);
+      if (last && shop) last.shop = shop;
+      last = null;
+      continue;
+    }
+    if (part !== 'p') continue;
+    last = null;
     if (moved.length === MAX_RECENTS) break;
     const [id, key, fold, ...name] = value.split('.');
     if (!isParcelLinkId(id) || seen.has(id)) continue;
     seen.add(id);
-    moved.push({ id, key: OWNER_KEY.test(key ?? '') ? key : null, name: cleanParcelName(name.join('.')), archived: fold === 'a' });
+    last = { id, key: OWNER_KEY.test(key ?? '') ? key : null, name: cleanParcelName(name.join('.')), archived: fold === 'a' };
+    moved.push(last);
   }
   return moved;
 }
@@ -126,7 +146,7 @@ export function takeMove(): Move {
 /**
  * Puts a move's parcels on this device, each read through its link first, then its orders. A key the link does not
  * take as its owner's is dropped, and a parcel the service no longer keeps or a read could not reach is passed over.
- * A parcel already here keeps what it has, and gains the key it lacked; an order of a name already here stays one, so
+ * A parcel already here keeps what it has, and gains the key and the shop it lacked; an order of a name already here stays one, so
  * a link opened again adds only what it left out. The device takes no more than it has room for, so a move never
  * pushes out a parcel or an order it already holds.
  */
@@ -138,7 +158,10 @@ export async function receiveMove(
   let room = recentsRoom();
   const queue = parcels.filter((parcel) => {
     const here = recentFor(parcel.id);
-    if (here) return !here.key && !!parcel.key && !here.frozen;
+    if (here) {
+      if (!here.shop && parcel.shop) shopParcel(parcel.id, parcel.shop);
+      return !here.key && !!parcel.key && !here.frozen;
+    }
     if (room > 0) {
       room -= 1;
       return true;
@@ -165,7 +188,10 @@ export async function receiveMove(
       outcome.failed += 1;
     } else if (view !== 'unavailable') {
       const here = recentFor(parcel.id);
-      rememberParcel({ id: parcel.id, view, key: view.link.role === 'owner' ? parcel.key : null, ...(here?.name || !parcel.name ? {} : { name: parcel.name }) });
+      rememberParcel({
+        id: parcel.id, view, key: view.link.role === 'owner' ? parcel.key : null, ...(here?.name || !parcel.name ? {} : { name: parcel.name }),
+        ...(here?.shop || !parcel.shop ? {} : { shop: parcel.shop }),
+      });
       if (parcel.archived && !here) archiveRecent(parcel.id, true);
       outcome.added += 1;
     } else {

@@ -47,8 +47,19 @@ describe('the settings', () => {
     expect(at50.length).toBeLessThan(ids.length);
   });
 
+  it('open it to guests on their own setting, and every account with them, so a guest keeps it once signed in', () => {
+    expect(shopImportSettings(env({ SHOP_IMPORT_GUESTS: 'off' }))).toBeNull();
+    expect(shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed }))!.guests).toBe(false);
+    for (const on of ['on', '*', ' ON ']) {
+      const guests = shopImportSettings(env({ SHOP_IMPORT_GUESTS: on }))!;
+      expect(guests.guests).toBe(true);
+      expect(shopImportOpenTo(guests, { id: other })).toBe(true);
+    }
+  });
+
   it('stop the deployment when malformed, and open it to no one while serving', () => {
-    for (const values of [{ SHOP_IMPORT_PERCENT: '101' } as Record<string, string>, { SHOP_IMPORT_PERCENT: 'half' }, { SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon fr' }]) {
+    for (const values of [{ SHOP_IMPORT_PERCENT: '101' } as Record<string, string>, { SHOP_IMPORT_PERCENT: 'half' }, { SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon fr' },
+      { SHOP_IMPORT_GUESTS: '50' }, { SHOP_IMPORT_GUESTS: 'yes' }]) {
       expect(() => shopImportSettings(env(values))).toThrow(SettingError);
       expect(shopImportConfigured(env(values))).toBeNull();
     }

@@ -86,10 +86,10 @@ interface PrometheusRuntime {
   inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
   inboundEmailDeletedNumberTotal: Counter<'ending'>;
   parcelOrderTotal: Counter<'action' | 'source'>;
-  shopImportSettingsTotal: Counter<'platform'>;
-  shopImportAddedTotal: Counter<'shop' | 'site' | 'follow' | 'platform'>;
-  shopImportReadingTotal: Counter<'shop' | 'site' | 'follow' | 'outcome'>;
-  shopImportReadTotal: Counter<'shop' | 'site' | 'outcome' | 'platform'>;
+  shopImportSettingsTotal: Counter<'platform' | 'who'>;
+  shopImportAddedTotal: Counter<'shop' | 'site' | 'follow' | 'platform' | 'who'>;
+  shopImportReadingTotal: Counter<'shop' | 'site' | 'follow' | 'outcome' | 'who'>;
+  shopImportReadTotal: Counter<'shop' | 'site' | 'outcome' | 'platform' | 'who'>;
   shopImportSampleTotal: Counter<'shop' | 'site' | 'why' | 'platform' | 'outcome'>;
   emailDoubtfulParcelTotal: Counter<'event'>;
   providerInputTotal: Counter<'provider' | 'step'>;
@@ -359,26 +359,26 @@ function createRuntime(): PrometheusRuntime {
     }),
     shopImportSettingsTotal: new Counter({
       name: 'shop_import_settings_total',
-      help: 'Import from shops: its settings served to an account it is open to (GET /api/account/shop-import), by platform (apple, android, web).',
-      labelNames: ['platform'] as const,
+      help: 'Import from shops: its settings served to an account or a guest it is open to (GET /api/account/shop-import, GET /api/public/shop-import), by platform (apple, android, web) and who (account, guest).',
+      labelNames: ['platform', 'who'] as const,
       registers: [registry],
     }),
     shopImportAddedTotal: new Counter({
       name: 'shop_import_parcels_added_total',
-      help: 'Import from shops: parcels an app added from a shop, by shop, site, who follows them (server from a link, carrier from its number, phone for one only the phone can read) and platform.',
-      labelNames: ['shop', 'site', 'follow', 'platform'] as const,
+      help: 'Import from shops: parcels an app added from a shop, by shop, site, who follows them (server from a link, carrier from its number, phone for one only the phone can read), platform and who added them (account, guest: a parcel link).',
+      labelNames: ['shop', 'site', 'follow', 'platform', 'who'] as const,
       registers: [registry],
     }),
     shopImportReadingTotal: new Counter({
       name: 'shop_import_readings_total',
-      help: 'Import from shops: what the phone read for one of its parcels (POST /api/packages/:id/shop-reading), by shop, site, who follows the parcel and outcome (stored, paused, carrier: refused for a parcel its carrier follows, not_found).',
-      labelNames: ['shop', 'site', 'follow', 'outcome'] as const,
+      help: 'Import from shops: what the phone read for one of its parcels (POST /api/packages/:id/shop-reading, POST /api/public/parcels/:linkId/shop-reading), by shop, site, who follows the parcel, outcome (stored, paused, carrier: refused for a parcel its carrier follows, not_found) and who (account, guest).',
+      labelNames: ['shop', 'site', 'follow', 'outcome', 'who'] as const,
       registers: [registry],
     }),
     shopImportReadTotal: new Counter({
       name: 'shop_import_reads_total',
-      help: 'Import from shops: how each read of a shop\'s site ended on the phone (POST /api/account/shop-import/reads), by shop, site, outcome and platform.',
-      labelNames: ['shop', 'site', 'outcome', 'platform'] as const,
+      help: 'Import from shops: how each read of a shop\'s site ended on the phone (POST /api/account/shop-import/reads, POST /api/public/shop-import/reads), by shop, site, outcome, platform and who (account, guest).',
+      labelNames: ['shop', 'site', 'outcome', 'platform', 'who'] as const,
       registers: [registry],
     }),
     shopImportSampleTotal: new Counter({
@@ -946,24 +946,25 @@ export function recordParcelOrder(action: 'kept' | 'numbered' | 'moved', source:
   count(runtime.parcelOrderTotal, 'parcel_order_total', { action, source });
 }
 
-/** Import from shops (shopImport): its settings served to an account it is open to. */
-export function recordShopImportSettings(platform: string): void {
-  count(runtime.shopImportSettingsTotal, 'shop_import_settings_total', { platform });
+/** Import from shops (shopImport): its settings served to an account or a guest it is open to. */
+export function recordShopImportSettings(platform: string, who: 'account' | 'guest'): void {
+  count(runtime.shopImportSettingsTotal, 'shop_import_settings_total', { platform, who });
 }
 
 /** Import from shops: a parcel an app added from one of a shop's sites (one the rules list), and who follows it. */
-export function recordShopImportAdded(shop: string, site: string, follow: string, platform: string): void {
-  count(runtime.shopImportAddedTotal, 'shop_import_parcels_added_total', { shop, site, follow, platform });
+export function recordShopImportAdded(shop: string, site: string, follow: string, platform: string, who: 'account' | 'guest'): void {
+  count(runtime.shopImportAddedTotal, 'shop_import_parcels_added_total', { shop, site, follow, platform, who });
 }
 
 /** Import from shops: a reading the phone posted for one of its parcels, and what became of it. */
-export function recordShopImportReading(shop: string, site: string, follow: string, outcome: 'stored' | 'paused' | 'carrier' | 'not_found'): void {
-  count(runtime.shopImportReadingTotal, 'shop_import_readings_total', { shop, site, follow, outcome });
+export function recordShopImportReading(shop: string, site: string, follow: string, outcome: 'stored' | 'paused' | 'carrier' | 'not_found',
+  who: 'account' | 'guest'): void {
+  count(runtime.shopImportReadingTotal, 'shop_import_readings_total', { shop, site, follow, outcome, who });
 }
 
 /** Import from shops: how a read of a shop's site ended on the phone. */
-export function recordShopImportRead(shop: string, site: string, outcome: string, platform: string): void {
-  count(runtime.shopImportReadTotal, 'shop_import_reads_total', { shop, site, outcome, platform });
+export function recordShopImportRead(shop: string, site: string, outcome: string, platform: string, who: 'account' | 'guest'): void {
+  count(runtime.shopImportReadTotal, 'shop_import_reads_total', { shop, site, outcome, platform, who });
 }
 
 /** Import from shops: a masked page a reader sent, kept or refused with the day's samples in. */

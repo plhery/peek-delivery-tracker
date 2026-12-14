@@ -12096,6 +12096,7 @@ data class PublicPackage(
     @SerialName("carrier_outage") val carrierOutage: CarrierOutage? = null,
     @SerialName("destination_place") val destinationPlace: EventPlace? = null,
     @SerialName("news_at") val newsAt: String? = null,
+    val shop: ParcelShop? = null,
 )
 
 @Serializable
@@ -12117,6 +12118,8 @@ data class PublicLookupRequest(
     val lookupCountryHint: String? = null,
     val language: String? = null,
     val carrierFrom: PublicLookupRequestCarrierFrom? = null,
+    val addedBy: PublicLookupRequestAddedBy? = null,
+    val shopSite: String? = null,
 )
 
 @Serializable
@@ -13110,6 +13113,18 @@ enum class PublicLookupRequestCarrierFrom(val rawValue: String) {
 
     companion object {
         fun fromRawValue(rawValue: String): PublicLookupRequestCarrierFrom? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+enum class PublicLookupRequestAddedBy(val rawValue: String) {
+    @SerialName("hand") Hand("hand"),
+    @SerialName("scan") Scan("scan"),
+    @SerialName("shop") Shop("shop"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): PublicLookupRequestAddedBy? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
 

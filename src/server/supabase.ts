@@ -1649,6 +1649,23 @@ export class SupabaseServiceClient extends SupabaseClient {
     }) === true;
   }
 
+  /**
+   * Stores what the phone read for a guest's parcel from `site`, through its link, for the holder of its owner key
+   * (apply_link_shop_reading), as applyShopReading does for an account's. False for an unknown link, a wrong key, or a
+   * parcel not imported from that site or shared with another link.
+   */
+  async applyLinkShopReading(linkId: string, ownerKeyHash: string, site: string, reading: {
+    readAt: string; values: JsonObject; events: JsonObject[]; updates: JsonObject[] | null;
+  }): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/apply_link_shop_reading', {
+      method: 'POST',
+      body: {
+        p_link_id: linkId, p_owner_key_hash: ownerKeyHash, p_site: site, p_read_at: reading.readAt,
+        p_values: reading.values, p_events: reading.events, p_updates: reading.updates,
+      },
+    }) === true;
+  }
+
   /** Says why the phone stopped reading the account's `site` on its parcels still out (null: it reads again); how many changed. */
   async pauseShopSite(userId: string, site: string, paused: 'signed_out' | 'check' | 'disconnected' | null): Promise<number> {
     return Number(await this.request('/rest/v1/rpc/pause_shop_site', {
@@ -3337,12 +3354,15 @@ export class SupabaseServiceClient extends SupabaseClient {
 
   /**
    * Stores a lookup: a new link to a new or already stored one-off parcel.
-   * Answers like publicParcel, plus whether the parcel is new.
+   * Answers like publicParcel, plus whether the parcel is new. A parcel an
+   * app imported from a shop (`shop`) is always a new one, filed under its
+   * site and shop, which no other lookup shares.
    */
   async createOneOffParcel(
     values: { trackingNumber: string; carrier: string; trackingUrl: string | null; dpdPostcode: string | null; phoneDigits?: string | null;
       dpdPostcodeCountry?: string | null },
     ownerKeyHash: string,
+    shop: { site: string; name: string | null } | null = null,
   ): Promise<{ link: JsonObject; package: JsonObject; created: boolean }> {
     const result = await this.request('/rest/v1/rpc/create_one_off_parcel', {
       method: 'POST',
@@ -3355,6 +3375,7 @@ export class SupabaseServiceClient extends SupabaseClient {
         ...(values.phoneDigits ? { p_phone_digits: values.phoneDigits } : {}),
         // A parcel is shared only with lookups whose postcode is from the same country, and stored with it.
         ...(values.dpdPostcode && values.dpdPostcodeCountry ? { p_postcode_country: values.dpdPostcodeCountry } : {}),
+        ...(shop ? { p_shop_site: shop.site, p_shop_name: shop.name } : {}),
       },
     });
     if (!isRecord(result) || !isRecord(result.link) || !isRecord(result.package)) {

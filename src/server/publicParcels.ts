@@ -550,7 +550,9 @@ export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean
  * Nor does anyone but the owner read the recipient's details: a delivery
  * reads "Delivered", and a scan, place or status line that names who signed,
  * the recipient, a code that collects the parcel or the number of its door is
- * left out (`viewerScan`), nor the town it is addressed to (`destination_place`).
+ * left out (`viewerScan`), nor the town it is addressed to (`destination_place`),
+ * nor the shop's site a guest's app imported it from (`shop`). A parcel only
+ * the phone follows shows the phone's readings as its scans, masked alike.
  */
 export function publicParcelResponse(
   found: StoredParcelLink, alerts: ApiParcelAlerts,
@@ -676,6 +678,8 @@ export function publicParcelResponse(
         carrier_outage: (numberShown ? row.carrier_outage : { carrier: row.carrier_outage.carrier, since: row.carrier_outage.since }) as unknown as ApiCarrierOutage,
       } : {}),
       ...(owner && isRecord(row.destination_place) ? { destination_place: row.destination_place as unknown as ApiEventPlace } : {}),
+      // The site a guest's app imported the parcel from, and when it last read it: the owner's alone.
+      ...(owner && isRecord(row.shop) ? { shop: row.shop as unknown as NonNullable<ApiPublicPackage['shop']> } : {}),
     },
   };
 }

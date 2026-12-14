@@ -158181,6 +158181,68 @@
         }
       }
     },
+    "/api/public/parcels/{linkId}/shop-reading": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ParcelLinkId"
+        }
+      ],
+      "post": {
+        "operationId": "postGuestShopReading",
+        "description": "POST /api/packages/{packageId}/shop-reading for a guest's parcel link, for the holder of its owner key alone: stored the same way, on the link's own parcel (a parcel imported from a shop is never shared with another link). A parcel only the phone can follow takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link shows the phone's updates among its scans; one its carrier follows takes none (409). The link's viewers see those scans masked as any link's are, and no shop. Signing in keeps the parcel with its site and readings, so the account's own import reads it on. 404 (parcel_unavailable) for an unknown link, a wrong key, or a parcel not imported from a shop. 409 with code shop_paused while its site is paused. Rate limited by network (429). 404 unless Import from shops is open to guests (`SHOP_IMPORT_GUESTS`).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopReadingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The parcel as its owner sees it",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PublicParcelResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "summary": "What a guest's phone read on the shop's page for a parcel it imported",
+        "security": [],
+        "parameters": [
+          {
+            "name": "X-Parcel-Key",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{43}$"
+            },
+            "description": "The link's owner key, from the lookup that made it."
+          }
+        ]
+      }
+    },
     "/api/packages/{packageId}/share": {
       "parameters": [
         {
@@ -159654,7 +159716,7 @@
     "/api/account/shop-import": {
       "get": {
         "operationId": "getShopImport",
-        "description": "The shops an app can import parcels from, each site with its own sign-in, enabled or paused, and the rules the app reads their pages with. With schema, an app that reads another format of the rules gets no shop. An ETag: sent back as If-None-Match, an unchanged answer is a 304. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "description": "The shops an app can import parcels from, each site with its own sign-in, enabled or paused, and the rules the app reads their pages with. With schema, an app that reads another format of the rules gets no shop. An ETag: sent back as If-None-Match, an unchanged answer is a 304. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`, or `SHOP_IMPORT_GUESTS`, which opens it to every account).",
         "parameters": [
           {
             "name": "schema",
@@ -159699,7 +159761,7 @@
     "/api/account/shop-import/reads": {
       "post": {
         "operationId": "reportShopRead",
-        "description": "How a read of a shop's site ended on the phone, counted. signed_out, check or disconnected marks the account's parcels from the site still out as paused (`shop.paused`) on every device; read or nothing clears it. A read that failed or didn't understand its page may bring the census of its last page (`census`), kept without the account. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "description": "How a read of a shop's site ended on the phone, counted. signed_out, check or disconnected marks the account's parcels from the site still out as paused (`shop.paused`) on every device; read or nothing clears it. A read that failed or didn't understand its page may bring the census of its last page (`census`), kept without the account. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`, or `SHOP_IMPORT_GUESTS`, which opens it to every account).",
         "requestBody": {
           "required": true,
           "content": {
@@ -159739,7 +159801,7 @@
     "/api/account/shop-import/samples": {
       "post": {
         "operationId": "sendShopPage",
-        "description": "A page of a shop's site a reader chose to send, masked on the phone by the reader: its layout, a picture of it and its census, kept 30 days without the account, device or address. At most 6 an hour per account. 409 when the shop's rules don't ask for pages (`samples`). 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "description": "A page of a shop's site a reader chose to send, masked on the phone by the reader: its layout, a picture of it and its census, kept 30 days without the account, device or address. At most 6 an hour per account. 409 when the shop's rules don't ask for pages (`samples`). 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`, or `SHOP_IMPORT_GUESTS`, which opens it to every account).",
         "requestBody": {
           "required": true,
           "content": {
@@ -159790,7 +159852,7 @@
       ],
       "post": {
         "operationId": "postShopReading",
-        "description": "What the phone read on the shop's page for a parcel it added from that shop. A parcel only the phone can follow (Amazon's own delivery without a link) takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link keeps its own status and shows the phone's updates, with their places, among its scans; one its carrier follows takes none (409). The updates of a parcel only the phone follows notify as scans do; those beside the link's notify nothing. 404 for a parcel not added from a shop. 409 with code shop_paused while its site is paused. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`).",
+        "description": "What the phone read on the shop's page for a parcel it added from that shop. A parcel only the phone can follow (Amazon's own delivery without a link) takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link keeps its own status and shows the phone's updates, with their places, among its scans; one its carrier follows takes none (409). The updates of a parcel only the phone follows notify as scans do; those beside the link's notify nothing. 404 for a parcel not added from a shop. 409 with code shop_paused while its site is paused. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`, or `SHOP_IMPORT_GUESTS`, which opens it to every account).",
         "requestBody": {
           "required": true,
           "content": {
@@ -159837,6 +159899,95 @@
             "$ref": "#/components/responses/ApiError"
           }
         }
+      }
+    },
+    "/api/public/shop-import": {
+      "get": {
+        "operationId": "getGuestShopImport",
+        "description": "The same shops and signed rules as GET /api/account/shop-import, for an app without an account: the same schema negotiation and ETag. Rate limited by network (429). 404 unless Import from shops is open to guests (`SHOP_IMPORT_GUESTS`).",
+        "parameters": [
+          {
+            "name": "schema",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "The rules format the app reads."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The shops",
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopImportResponse"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Unchanged since the ETag sent"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "summary": "Import from shops for a guest",
+        "security": []
+      }
+    },
+    "/api/public/shop-import/reads": {
+      "post": {
+        "operationId": "reportGuestShopRead",
+        "description": "How a read of a shop's site ended on a guest's phone, counted and nothing more: the phone keeps its own connection state, no parcel is marked paused (parcels is always 0), and a census sent along is ignored. Rate limited by network (429). 404 unless Import from shops is open to guests (`SHOP_IMPORT_GUESTS`).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ShopReadResultRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Counted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopReadResultResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        },
+        "summary": "How a guest's read of a shop's site ended",
+        "security": []
       }
     }
   },
@@ -166936,7 +167087,7 @@
               "read_at",
               "paused"
             ],
-            "description": "Present on a parcel an app added from a shop (Import from shops).",
+            "description": "Present on a parcel an app added from a shop (Import from shops); on a parcel link, for its owner alone.",
             "properties": {
               "site": {
                 "type": "string",
@@ -169256,6 +169407,41 @@
             "type": "string",
             "format": "date-time",
             "description": "When Peek first stored the parcel's latest scan; absent without a scan and on a wrapped gift. A device keeps the value it last opened the link with: a later one is news."
+          },
+          "shop": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "site",
+              "read_at",
+              "paused"
+            ],
+            "description": "Present on a parcel an app added from a shop (Import from shops); on a parcel link, for its owner alone.",
+            "properties": {
+              "site": {
+                "type": "string",
+                "description": "The shop's site it came from, such as amazon.fr."
+              },
+              "read_at": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "When a phone last read its page; null before the first reading."
+              },
+              "paused": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/ShopPause"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Null while the phone reads the site."
+              }
+            }
           }
         }
       },
@@ -169338,6 +169524,20 @@
               "none"
             ],
             "description": "Who named the carrier sent with the number: its format as Add read it (format), Add's check of the carriers, or the carrier that check said wants a postcode or a phone's digits (recognized), the reader by hand (reader), or nobody (none: the carrier is unknown). Kept with the parcel to count how often Peek names the carrier; never shown, and left out it says nothing."
+          },
+          "addedBy": {
+            "type": "string",
+            "enum": [
+              "hand",
+              "scan",
+              "shop"
+            ],
+            "description": "How the number came in: typed or pasted (hand, the default), read by the app's camera (scan), or imported by the app from a shop's site (shop, with shopSite; only while Import from shops is open to guests, 404 otherwise). Only shop changes anything here."
+          },
+          "shopSite": {
+            "type": "string",
+            "maxLength": 40,
+            "description": "With addedBy shop: the shop's site the parcel was read on, such as amazon.fr, as GET /api/public/shop-import lists it. 400 for a site it doesn't list, 409 with code shop_paused while that site is paused. The parcel is one of the link's own, never shared with another lookup, filed under its site. It may be Amazon's own delivery without a link, which a hand-typed lookup refuses and Peek's server can't follow: the app then reads its updates (POST /api/public/parcels/{linkId}/shop-reading). The same verification and daily allowance as any lookup apply."
           }
         }
       },

@@ -161507,6 +161507,11 @@ export interface ApiPublicPackage {
   "carrier_outage"?: ApiCarrierOutage;
   "destination_place"?: ApiEventPlace;
   "news_at"?: string;
+  "shop"?: {
+  "site": string;
+  "read_at": string | null;
+  "paused": ApiShopPause | null;
+};
 }
 
 export interface ApiPublicParcelResponse {
@@ -161526,6 +161531,8 @@ export interface ApiPublicLookupRequest {
   "lookupCountryHint"?: string;
   "language"?: string;
   "carrierFrom"?: "format" | "recognized" | "reader" | "none";
+  "addedBy"?: "hand" | "scan" | "shop";
+  "shopSite"?: string;
 }
 
 export interface ApiPublicLookupResponse {

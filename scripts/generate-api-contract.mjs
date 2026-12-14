@@ -243,6 +243,8 @@ const swiftInlineNames = {
   'CarrierDetectionResponse.inputSuggested': 'CarrierDetectionInputSuggested',
   'CarrierDetectionResponse.inputSuggested.field': 'CarrierDetectionInputSuggestedField',
   'PackageRow.carrier_data': 'CarrierData',
+  // A link's parcel serves its owner the shop as an account's parcel does: one type for both.
+  'PublicPackage.shop': 'ParcelShop',
   'PackageRow.carrier_data.routing': 'CarrierDataRouting',
   'PackageRow.carrier_data.routing.provider_input_needed': 'ProviderInputNeeded',
   'PackageRow.carrier_data.routing.provider_input_needed.field': 'ProviderInputNeededField',

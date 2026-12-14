@@ -82,7 +82,7 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
     const shop = siteShop(shopSite)?.shop;
     await service.markShopParcel(userId, packageId, shopSite, shopName(shop));
     recordShopImportAdded(shop ?? 'unknown', shopSite,
-      shopFollow({ carrier: values.carrier, tracking_number: values.trackingNumber }), appPlatform(context.request) ?? 'web');
+      shopFollow({ carrier: values.carrier, tracking_number: values.trackingNumber }), appPlatform(context.request) ?? 'web', 'account');
   }
   // An app says when its camera read the number, or that it imported it from a shop; anything else was typed or
   // pasted. Add says who named the carrier. A number no carrier's rule recognises is counted by how it was filed.

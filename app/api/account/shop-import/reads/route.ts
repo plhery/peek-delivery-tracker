@@ -1,15 +1,12 @@
-import { apiRoute, HttpError, json, readJsonObject, requireService, requireUser } from '../../../../../src/server/api';
-import { recordShopImportRead } from '../../../../../src/server/metrics';
-import { appBuild, appPlatform } from '../../../../../src/server/nativeVerification';
+import { apiRoute, json, readJsonObject, requireService, requireUser } from '../../../../../src/server/api';
+import { appBuild } from '../../../../../src/server/nativeVerification';
 import { openShopImport } from '../../../../../src/server/shopImport/access';
 import { keepShopPageCensus, shopPageCensus } from '../../../../../src/server/shopImport/pages';
-import { siteShop } from '../../../../../src/server/shopImport/rules';
+import { countedShopRead } from '../../../../../src/server/shopImport/routes';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-/** How a read of a shop's site can end on the phone. */
-const OUTCOMES = new Set(['read', 'nothing', 'not_understood', 'signed_out', 'check', 'disconnected', 'failed']);
 /** The outcomes that stop the phone reading the site until the reader acts, and mark its parcels still out. */
 const PAUSES = new Set(['signed_out', 'check', 'disconnected']);
 
@@ -23,13 +20,7 @@ export const POST = apiRoute(async (context) => {
   const user = requireUser(context);
   openShopImport(user);
   const body = await readJsonObject(context.request, 65_536);
-  const site = typeof body.site === 'string' ? body.site : '';
-  const shop = siteShop(site);
-  if (!shop) throw new HttpError(400, 'Send the shop\'s site, such as amazon.fr');
-  const outcome = typeof body.outcome === 'string' ? body.outcome : '';
-  if (!OUTCOMES.has(outcome)) throw new HttpError(400, `outcome must be one of ${[...OUTCOMES].join(', ')}`);
-  const platform = appPlatform(context.request) ?? 'web';
-  recordShopImportRead(shop.shop, site, outcome, platform);
+  const { shop, site, outcome, platform } = countedShopRead(context.request, body, 'account');
   const census = outcome === 'failed' || outcome === 'not_understood' ? shopPageCensus(body.census) : null;
   if (census) {
     const app = platform === 'apple' ? 'ios' : platform;

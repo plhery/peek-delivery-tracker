@@ -7631,7 +7631,7 @@
       "type": "timeseries",
       "id": 99,
       "title": "Import from shops: shown and parcels added, per day, by platform and site",
-      "description": "Import from shops, open only to the accounts SHOP_IMPORT_ACCOUNTS lists: the apps read the reader's orders on a shop's site, signed in on the phone, and add the parcels picked. Shown: the times an app or the web asked for the shops it can import from (shop_import_settings_total), which it does as it shows the import. Added: parcels added from a shop (shop_import_parcels_added_total), by who follows them: the server from Amazon's share link, the phone alone (Amazon's own delivery without a link) or the carrier. Bars per day and platform; the lines are the same parcels per site (amazon.fr, amazon.co.jp…), not stacked. From Prometheus; the counters restart with each deploy.",
+      "description": "Import from shops, open to the accounts SHOP_IMPORT_ACCOUNTS and SHOP_IMPORT_PERCENT name, and to guests while SHOP_IMPORT_GUESTS is on: the apps read the reader's orders on a shop's site, signed in on the phone, and add the parcels picked. Shown: the times an app or the web asked for the shops it can import from (shop_import_settings_total), which it does as it shows the import. Added: parcels added from a shop (shop_import_parcels_added_total), by who follows them: the server from Amazon's share link, the phone alone (Amazon's own delivery without a link) or the carrier. Each is split by who: an account, or a guest following parcel links without one. Bars per day and platform; the lines are the same parcels per site (amazon.fr, amazon.co.jp…), not stacked. From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -7649,8 +7649,8 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (platform) (increase(shop_import_settings_total[1d]))",
-          "legendFormat": "shown {{platform}}",
+          "expr": "sum by (platform, who) (increase(shop_import_settings_total[1d]))",
+          "legendFormat": "shown {{platform}} {{who}}",
           "range": true
         },
         {
@@ -7659,8 +7659,8 @@
             "uid": "${prometheus}"
           },
           "refId": "B",
-          "expr": "sum by (platform, follow) (increase(shop_import_parcels_added_total[1d]))",
-          "legendFormat": "added {{platform}} {{follow}}",
+          "expr": "sum by (platform, follow, who) (increase(shop_import_parcels_added_total[1d]))",
+          "legendFormat": "added {{platform}} {{follow}} {{who}}",
           "range": true
         },
         {
@@ -7746,7 +7746,7 @@
       "type": "timeseries",
       "id": 100,
       "title": "Import from shops: the phone's reads and readings, and the pages readers sent, per day",
-      "description": "How the phone's reads of a shop's site ended, per site (shop_import_reads_total): read, nothing to read, a page the rules did not understand, signed out, a check of the site's for the reader, disconnected or failed. Readings sent for one parcel and how the server took them (shop_import_readings_total): stored, refused because its carrier follows it, its site paused, or no such parcel. Pages readers sent from a read that failed or didn't understand its page, or with something missing from the pick list, and whether the server kept them or had the day's in (shop_import_samples_total{why, outcome}). A rise in not_understood says the site changed its pages: pause it (SHOP_IMPORT_PAUSED) and fix the rules. From Prometheus; the counters restart with each deploy.",
+      "description": "How the phone's reads of a shop's site ended, per site (shop_import_reads_total): read, nothing to read, a page the rules did not understand, signed out, a check of the site's for the reader, disconnected or failed. Readings sent for one parcel and how the server took them (shop_import_readings_total): stored, refused because its carrier follows it, its site paused, or no such parcel. Both split by who: account or guest; a guest's read keeps no census and a guest sends no page. Pages readers sent from a read that failed or didn't understand its page, or with something missing from the pick list, and whether the server kept them or had the day's in (shop_import_samples_total{why, outcome}). A rise in not_understood says the site changed its pages: pause it (SHOP_IMPORT_PAUSED) and fix the rules. From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
@@ -7764,8 +7764,8 @@
             "uid": "${prometheus}"
           },
           "refId": "A",
-          "expr": "sum by (site, outcome) (increase(shop_import_reads_total[1d]))",
-          "legendFormat": "read {{site}} {{outcome}}",
+          "expr": "sum by (site, outcome, who) (increase(shop_import_reads_total[1d]))",
+          "legendFormat": "read {{site}} {{outcome}} {{who}}",
           "range": true
         },
         {
@@ -7774,8 +7774,8 @@
             "uid": "${prometheus}"
           },
           "refId": "B",
-          "expr": "sum by (follow, outcome) (increase(shop_import_readings_total[1d]))",
-          "legendFormat": "reading {{follow}} {{outcome}}",
+          "expr": "sum by (follow, outcome, who) (increase(shop_import_readings_total[1d]))",
+          "legendFormat": "reading {{follow}} {{outcome}} {{who}}",
           "range": true
         },
         {

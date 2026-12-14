@@ -12197,6 +12197,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var carrierOutage: CarrierOutage? = nil
     var destinationPlace: EventPlace? = nil
     var newsAt: String? = nil
+    var shop: ParcelShop? = nil
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -12229,6 +12230,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case carrierOutage
         case destinationPlace
         case newsAt
+        case shop
     }
 }
 
@@ -12256,6 +12258,8 @@ struct PublicLookupRequest: Codable, Equatable, Hashable, Sendable {
     var lookupCountryHint: String? = nil
     var language: String? = nil
     var carrierFrom: PublicLookupRequestCarrierFrom? = nil
+    var addedBy: PublicLookupRequestAddedBy? = nil
+    var shopSite: String? = nil
 
     private enum CodingKeys: String, CodingKey {
         case trackingNumber
@@ -12267,6 +12271,8 @@ struct PublicLookupRequest: Codable, Equatable, Hashable, Sendable {
         case lookupCountryHint
         case language
         case carrierFrom
+        case addedBy
+        case shopSite
     }
 }
 
@@ -13159,6 +13165,14 @@ enum PublicLookupRequestCarrierFrom: String, Codable, CaseIterable, Hashable, Se
     var id: String { rawValue }
 }
 
+enum PublicLookupRequestAddedBy: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case hand
+    case scan
+    case shop
+
+    var id: String { rawValue }
+}
+
 enum ClaimParcelResultOutcome: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case kept
     case already
@@ -13478,6 +13492,7 @@ extension PublicPackage {
         carrierOutage = try values.decodeIfPresent(CarrierOutage.self, forKey: .carrierOutage)
         destinationPlace = try values.decodeIfPresent(EventPlace.self, forKey: .destinationPlace)
         newsAt = try values.decodeIfPresent(String.self, forKey: .newsAt)
+        shop = try values.decodeIfPresent(ParcelShop.self, forKey: .shop)
     }
 }
 

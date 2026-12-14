@@ -1,0 +1,109 @@
+import 'server-only';
+
+import type { NextRequest } from 'next/server';
+import { HttpError, json, noContent } from '../api';
+import { recordShopImportRead, recordShopImportReading, recordShopImportSettings } from '../metrics';
+import { appPlatform, type NativePlatform } from '../nativeVerification';
+import type { JsonObject } from '../types';
+import type { ShopImportWho } from './access';
+import { keptShopUpdates, readShopReading, shopEventRows } from './readings';
+import { SHOP_RULES_SCHEMA, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop, type ShopRules } from './rules';
+import { shopFollow, type ShopFollow } from './served';
+import type { ShopImportSettings } from './settings';
+
+/**
+ * What the account's routes of Import from shops and the guests' share (app/api/account/shop-import,
+ * app/api/public/shop-import): the rules served, a read's outcome counted, a reading checked and written for its parcel.
+ */
+
+/**
+ * The shops and their sites, each enabled or paused with a reason, and the rules the apps read their pages with, in the
+ * format `schema` names: an app that reads another schema gets no shop. Tagged, so an app that sends the tag back gets a
+ * 304 while nothing changed.
+ */
+export function shopRulesAnswer(request: NextRequest, settings: ShopImportSettings, who: ShopImportWho): Response {
+  const asked = request.nextUrl.searchParams.get('schema');
+  const shops = asked === null || asked === String(SHOP_RULES_SCHEMA) ? servedShopRules(settings) : [];
+  const tag = shopRulesTag(shops);
+  // The apps keep the last answer themselves and send its tag back.
+  const headers = { ETag: tag };
+  recordShopImportSettings(appPlatform(request) ?? 'web', who);
+  if (request.headers.get('if-none-match') === tag) return noContent(304, headers);
+  return json({ schema: SHOP_RULES_SCHEMA, shops }, 200, headers);
+}
+
+/** How a read of a shop's site can end on the phone. */
+const OUTCOMES = new Set(['read', 'nothing', 'not_understood', 'signed_out', 'check', 'disconnected', 'failed']);
+
+export type ShopReadOutcome = 'read' | 'nothing' | 'not_understood' | 'signed_out' | 'check' | 'disconnected' | 'failed';
+
+/** A read's report (`{ site, outcome }`), counted; anything malformed is a 400. */
+export function countedShopRead(request: NextRequest, body: JsonObject, who: ShopImportWho): {
+  shop: ShopRules; site: string; outcome: ShopReadOutcome; platform: NativePlatform | 'web';
+} {
+  const site = typeof body.site === 'string' ? body.site : '';
+  const shop = siteShop(site);
+  if (!shop) throw new HttpError(400, 'Send the shop\'s site, such as amazon.fr');
+  const outcome = typeof body.outcome === 'string' ? body.outcome : '';
+  if (!OUTCOMES.has(outcome)) throw new HttpError(400, `outcome must be one of ${[...OUTCOMES].join(', ')}`);
+  const platform = appPlatform(request) ?? 'web';
+  recordShopImportRead(shop.shop, site, outcome, platform, who);
+  return { shop, site, outcome: outcome as ShopReadOutcome, platform };
+}
+
+/** What a reading writes on its parcel (apply_shop_reading, apply_link_shop_reading). */
+export interface ShopReadingWrite {
+  readAt: string;
+  values: JsonObject;
+  events: JsonObject[];
+  updates: Array<Record<string, string>> | null;
+}
+
+/** A reading for a parcel added from a shop, checked against the parcel and the settings, ready to be written. */
+export interface CheckedShopReading {
+  rules: ShopRules;
+  site: string;
+  follow: ShopFollow;
+  write: ShopReadingWrite;
+  /** Counts how the write ended: stored, or not found when the parcel went in between. */
+  count(outcome: 'stored' | 'not_found'): void;
+}
+
+/**
+ * Checks what the phone read on the shop's page for `parcel`, the stored row of a parcel it added from that shop, or
+ * null for none (readings.ts): 404 for a parcel not added from a shop, 409 for one its carrier follows or whose site is
+ * paused, 400 for a malformed reading. A parcel only the phone follows takes the updates as its scans and summary; one
+ * the server follows from a link keeps them beside its rows (`shop_updates`). Each refusal is counted.
+ */
+export function checkedShopReading(parcel: JsonObject | null, settings: ShopImportSettings, body: JsonObject, who: ShopImportWho): CheckedShopReading {
+  const site = typeof parcel?.shop_site === 'string' ? parcel.shop_site : null;
+  const rules = site ? siteShop(site) : null;
+  if (!parcel || !site || !rules) {
+    recordShopImportReading(rules?.shop ?? 'unknown', site ?? 'unknown', 'unknown', 'not_found', who);
+    throw new HttpError(404, 'Package not found');
+  }
+  const follow = shopFollow(parcel);
+  if (follow === 'carrier') {
+    recordShopImportReading(rules.shop, site, follow, 'carrier', who);
+    throw new HttpError(409, 'Its carrier tells this parcel\'s updates');
+  }
+  if (!shopSiteEnabled(settings, rules.shop, site)) {
+    recordShopImportReading(rules.shop, site, follow, 'paused', who);
+    throw new HttpError(409, 'Import from that site is paused', undefined, { code: 'shop_paused' });
+  }
+  const reading = readShopReading(body, rules, site);
+  const write: ShopReadingWrite = follow === 'phone' ? {
+    readAt: reading.readAt,
+    values: {
+      ...reading.stage ? { current_stage: reading.stage } : {},
+      ...reading.statusText ? { last_status_text: reading.statusText } : {},
+      ...reading.expectedDelivery !== undefined ? { expected_delivery: reading.expectedDelivery } : {},
+    },
+    events: shopEventRows(reading),
+    updates: null,
+  } : {
+    readAt: reading.readAt, values: {}, events: [],
+    updates: keptShopUpdates(reading, parcel.shop_updates) as unknown as Array<Record<string, string>>,
+  };
+  return { rules, site, follow, write, count: (outcome) => recordShopImportReading(rules.shop, site, follow, outcome, who) };
+}

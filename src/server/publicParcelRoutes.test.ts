@@ -201,7 +201,7 @@ describe('looking up a parcel without an account', () => {
     // The database gets the key's hash, never the key, and never the name.
     const hash = createHash('sha256').update(answer.key).digest('hex');
     expect(create).toHaveBeenCalledExactlyOnceWith(
-      { trackingNumber, label: '', carrier: 'dpd', trackingUrl: null, dpdPostcode: postcode, dpdPostcodeCountry: null, phoneDigits: null }, hash,
+      { trackingNumber, label: '', carrier: 'dpd', trackingUrl: null, dpdPostcode: postcode, dpdPostcodeCountry: null, phoneDigits: null }, hash, null,
     );
     expect(text).not.toContain(hash);
     expect(text).not.toContain('Surprise');
@@ -279,7 +279,7 @@ describe('looking up a parcel without an account', () => {
     });
     const response = await lookup({ trackingNumber: 'JMX000000000001', carrier: 'j-and-t-mx', phoneDigits: '0472' });
     expect(response.status).toBe(201);
-    expect(create).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'j-and-t-mx', phoneDigits: '0472' }), expect.any(String));
+    expect(create).toHaveBeenCalledWith(expect.objectContaining({ carrier: 'j-and-t-mx', phoneDigits: '0472' }), expect.any(String), null);
     expect(await response.text()).not.toContain('0472');
     // A carrier that reads no phone digits is given none.
     create.mockClear();
@@ -296,7 +296,7 @@ describe('looking up a parcel without an account', () => {
     const updateCountry = vi.mocked(SupabaseServiceClient.prototype.updatePackage);
     const response = await lookup({ trackingNumber: '3SABCD826405193', carrier: 'spring-gds', dpdPostcode: '1000', dpdPostcodeCountry: 'BE' });
     expect(response.status).toBe(201);
-    expect(create).toHaveBeenCalledWith(expect.objectContaining({ dpdPostcode: '1000', dpdPostcodeCountry: 'BE' }), expect.any(String));
+    expect(create).toHaveBeenCalledWith(expect.objectContaining({ dpdPostcode: '1000', dpdPostcodeCountry: 'BE' }), expect.any(String), null);
     expect(updateCountry).toHaveBeenCalledWith(packageId, {
       carrier_data: expect.objectContaining({ postcode_country: { postcode: '1000', country: 'BE' } }),
     });

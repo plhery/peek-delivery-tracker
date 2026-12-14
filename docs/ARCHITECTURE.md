@@ -212,6 +212,12 @@ Key server modules:
   - The device that made the lookup also gets an owner key, once; the database keeps its
     SHA-256. With the key (`X-Parcel-Key`) the caller sees the full tracking number, may
     change its carrier on the same link, forget the parcel, and keep it after signing in.
+  - A lookup a guest's app imported from a shop (Import from shops) is a parcel of its own,
+    filed under the shop's site, which no other lookup of the number joins and which moves to
+    no other lookup's parcel when its carrier changes. Only the owner key posts the phone's
+    readings to it and only the owner sees its site (`shop`); a viewer reads the readings as
+    scans, masked as any are. Kept after signing in, the parcel goes into the account as it
+    is, with its site and readings.
   - Anyone else with the link is a viewer: the number is masked to its last characters, and
     the answer is built from an allow-list. The name, postcode, private tracking link, routing state,
     recipient's name and internal ids never leave the server, for either role. A viewer who
@@ -770,6 +776,16 @@ Key server modules:
   signed in on the phone, and add the parcels it picks: Amazon and AliExpress. Every other account
   gets 404 from its routes, so the apps show nothing of it. The server never signs in to a
   shop and keeps nothing of the reader's shop session.
+  - `SHOP_IMPORT_GUESTS` opens it to guests too, and so to every account, so a guest keeps it
+    after signing in. A guest's app reads the same rules (`GET /api/public/shop-import`),
+    reports its reads as counts only (`POST /api/public/shop-import/reads`: no census, no
+    pausing), adds a parcel as a lookup with `addedBy: shop` and `shopSite`
+    (`POST /api/public/parcels`, under the lookup's allowances and its six a minute) and
+    posts a parcel's readings through its link with the owner key
+    (`POST /api/public/parcels/{linkId}/shop-reading`, stored as an account's are,
+    `apply_link_shop_reading`); see Parcel links. A guest sends no page
+    (`/samples` stays the accounts'): its hourly cap needs an account, and pages from
+    anyone could use up the day's 200.
   - The apps read the pages with rules the server serves (`GET /api/account/shop-import`,
     from `shared/shop-import/`): data, never code, with a format number, a version and an
     ETag. Each site (every Amazon marketplace, amazon.fr to amazon.co.jp) has its own sign-in

@@ -72,6 +72,7 @@ import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
 import { RefreshTimeoutError, type CarrierId, type ParcelCarrierInput, type ParcelWithEvents, type SameParcelAnswer } from '../types';
 import { ChangeCarrierSheet } from './ChangeCarrierSheet';
+import { DeleteDialog } from './DeleteDialog';
 import { TrackingJournal } from './TrackingJournal';
 import { CarrierMark } from './CarrierMark';
 import { carrierBrand } from '../lib/carrierBrand';
@@ -1038,8 +1039,9 @@ export function ParcelDetail({
       )}
 
       {confirmingDelete && (
-        <DeleteParcelDialog
-          parcelName={parcel.label || t('common.parcel').toLocaleLowerCase(languageTag)}
+        <DeleteDialog
+          kind="parcel"
+          name={parcel.label || t('common.parcel').toLocaleLowerCase(languageTag)}
           deleting={deleting}
           error={checkError}
           onCancel={() => {
@@ -1069,74 +1071,5 @@ export function ParcelDetail({
     </div>
     </div>,
     document.body,
-  );
-}
-
-function DeleteParcelDialog({
-  parcelName,
-  deleting,
-  error,
-  onCancel,
-  onDelete,
-}: {
-  parcelName: string;
-  deleting: boolean;
-  error: string | null;
-  onCancel: () => void;
-  onDelete: () => void;
-}) {
-  const { t } = useI18n();
-  const dialog = useRef<HTMLDialogElement>(null);
-  const cancel = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    const element = dialog.current;
-    if (!element) return;
-    if (typeof element.showModal === 'function') element.showModal();
-    else element.setAttribute('open', '');
-    // Only an open dialog's buttons take focus, so autoFocus would come too early.
-    cancel.current?.focus();
-    return () => {
-      if (typeof element.close === 'function' && element.open) element.close();
-    };
-  }, []);
-
-  return (
-    <dialog
-      ref={dialog}
-      className="delete-parcel-dialog"
-      aria-labelledby="delete-parcel-title"
-      aria-describedby="delete-parcel-description"
-      onCancel={(event) => {
-        event.preventDefault();
-        if (!deleting) onCancel();
-      }}
-    >
-      <p className="sheet__eyebrow">{t('detail.parcelActions')}</p>
-      <h2 id="delete-parcel-title">
-        {t('detail.deleteQuestionAria', { name: parcelName })}
-      </h2>
-      <p id="delete-parcel-description">{t('detail.deleteDescription')}</p>
-      {error && <p className="sheet__error" role="alert">{error}</p>}
-      <div className="delete-parcel-dialog__actions">
-        <button
-          type="button"
-          className="button button--secondary"
-          onClick={onCancel}
-          disabled={deleting}
-          ref={cancel}
-        >
-          {t('common.cancel')}
-        </button>
-        <button
-          type="button"
-          className="button button--danger"
-          onClick={onDelete}
-          disabled={deleting}
-        >
-          {deleting ? t('detail.deleting') : t('detail.delete')}
-        </button>
-      </div>
-    </dialog>
   );
 }

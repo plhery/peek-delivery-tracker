@@ -208,7 +208,9 @@ function orders(...kept: Array<{ id: string; label: string; note: string | null;
       const params = new URLSearchParams(String(path).split('?')[1]);
       if (params.get('user_id') !== `eq.${userId}`) return [];
       const method = (init as { method?: string } | undefined)?.method;
-      if (method !== 'PATCH' && method !== 'DELETE') return kept;
+      if (method !== 'PATCH' && method !== 'DELETE') {
+        return params.get('archived_at') === 'is.null' ? kept.filter((order) => !order.archived_at) : kept;
+      }
       const order = kept.find(({ id }) => params.get('id') === `eq.${id}`);
       if (!order) return [];
       if (method === 'DELETE') return kept.splice(kept.indexOf(order), 1).map(({ id }) => ({ id }));
@@ -221,6 +223,13 @@ function orders(...kept: Array<{ id: string; label: string; note: string | null;
         shop_name: body.p_shop_name, ordered_on: body.p_ordered_on, stage: body.p_stage, stage_at: body.p_stage ? ADDED : null,
       };
       kept.push(order);
+      return order;
+    }
+    if (path === '/rest/v1/rpc/set_account_order_archived') {
+      const body = (init as { body: { p_user_id: string; p_order_id: string; p_archived: boolean } }).body;
+      const order = body.p_user_id === userId ? kept.find(({ id }) => id === body.p_order_id) : undefined;
+      if (!order) return { id: null, label: null };
+      order.archived_at = body.p_archived ? (order.archived_at ?? ADDED) : null;
       return order;
     }
     if (String(path).startsWith('/rest/v1/shop_waits?')) return [];
@@ -321,7 +330,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.9.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.10.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -1397,8 +1406,9 @@ describe('the MCP endpoint', () => {
     expect(service.clearToVerify).not.toHaveBeenCalled();
   });
 
-  it('removes an order without a number by its id or its title, as Remove from list does, and never a parcel', async () => {
+  it('archives, restores and deletes an order without a number by its id or its title, as the app does, and never a parcel', async () => {
     const parcel = stored(8, 'in_transit', { trackingNumber: UPS });
+    vi.spyOn(service, 'listAccountPackages').mockResolvedValue([parcel]);
     ownParcel(parcel);
     const boots = { id: '7e000000-0000-4000-a000-000000000002', label: 'Boots', note: null, created_at: ADDED };
     const request = orders({ ...SHOES }, { ...boots });
@@ -1406,16 +1416,24 @@ describe('the MCP endpoint', () => {
     const secret = connect(['parcels:read', 'parcels:edit']);
     const removals = () => request.mock.calls.filter(([, init]) => (init as { method?: string } | undefined)?.method === 'DELETE');
 
-    // An assistant that tries to archive an order learns what removes one.
-    expect((await call(secret, 'archive_parcel', { parcel: SHOES.id })).result).toMatchObject({
-      isError: true, content: [{ text: `"${SHOES.label}" is an order without a tracking number, which has no archive: remove_order removes it.` }],
-    });
+    // An order is archived as a parcel is: off the list, among the archived, and back again.
+    expect((await call(secret, 'archive_parcel', { parcel: SHOES.id })).result!.structuredContent)
+      .toEqual({ order: { id: SHOES.id, title: SHOES.label, note: 'Size 42', archived: true } });
     expect(archive).not.toHaveBeenCalled();
+    expect((await call(secret, 'list_parcels', {})).result!.structuredContent).toMatchObject({ orders: [{ id: boots.id }] });
+    expect((await call(secret, 'list_parcels', { status: 'archived' })).result!.structuredContent)
+      .toMatchObject({ orders: [{ id: SHOES.id, archived: true }] });
+    expect((await call(secret, 'restore_parcel', { parcel: 'shoes from example shop' })).result!.structuredContent)
+      .toEqual({ order: { id: SHOES.id, title: SHOES.label, note: 'Size 42' } });
+    expect((await call(secret, 'list_parcels', { status: 'archived' })).result!.structuredContent).not.toHaveProperty('orders');
+    await call(secret, 'archive_parcel', { parcel: SHOES.label });
 
-    // The answer gives back the title and note, which keep_order can keep again.
+    // Deleted for good, the answer gives back the title and note, which keep_order can keep again; an archived order too.
     const removed = await call(secret, 'remove_order', { order: ' shoes from example shop' });
-    expect(removed.result!.structuredContent).toEqual({ order: { id: SHOES.id, title: SHOES.label, note: 'Size 42' }, removed: true });
-    expect(removed.result!.content![0]!.text).toContain(`Removed the order "${SHOES.label}" from Peek. To keep it again, give keep_order what this answer holds.`);
+    expect(removed.result!.structuredContent).toEqual({
+      order: { id: SHOES.id, title: SHOES.label, note: 'Size 42', archived: true }, removed: true, deleted: true,
+    });
+    expect(removed.result!.content![0]!.text).toContain(`Deleted the order "${SHOES.label}" from Peek. To keep it again, give keep_order what this answer holds.`);
     expect(request).toHaveBeenCalledWith(`/rest/v1/parcel_orders?id=eq.${SHOES.id}&user_id=eq.${userId}&select=id`, {
       method: 'DELETE', prefer: 'return=representation',
     });
@@ -1432,8 +1450,13 @@ describe('the MCP endpoint', () => {
     expect((await call(otherAccount(), 'remove_order', { order: boots.id })).result).toMatchObject({
       isError: true, content: [{ text: 'The user keeps no order without a tracking number.' }],
     });
+    expect((await call(otherAccount(), 'archive_parcel', { parcel: boots.id })).result).toMatchObject({
+      isError: true, content: [{ text: 'No such parcel or order in this Peek account.' }],
+    });
     expect(removals()).toHaveLength(1);
-    expect((await call(secret, 'remove_order', { order: boots.id })).result!.structuredContent).toMatchObject({ removed: true });
+    // delete_parcel deletes an order too, with no tracking number to give.
+    expect((await call(secret, 'delete_parcel', { parcel: boots.id })).result!.structuredContent)
+      .toMatchObject({ order: { id: boots.id }, deleted: true });
     expect(removals()).toHaveLength(2);
   });
 
@@ -1523,9 +1546,9 @@ describe('the MCP endpoint', () => {
     expect(recordEmailDoubtfulParcel).not.toHaveBeenCalled();
     expect(vi.mocked(console.log).mock.calls.flat().join('\n')).not.toContain('parcel_deleted_soon');
 
-    // An order goes with remove_order; another account's parcel is none.
-    expect((await call(secret, 'delete_parcel', { parcel: SHOES.label, trackingNumber: UPS })).result).toMatchObject({
-      isError: true, content: [{ text: `"${SHOES.label}" is an order without a tracking number: remove_order removes it.` }],
+    // A parcel deleted without its number is not; another account's parcel is none.
+    expect((await call(secret, 'delete_parcel', { parcel: parcel.id })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining(`Nothing deleted: this parcel's tracking number is ${UPS}`) }],
     });
     expect((await call(otherAccount(), 'delete_parcel', { parcel: parcel.id, trackingNumber: UPS })).result).toMatchObject({ isError: true });
     // Deleting is an edit: a grant that may only see and add parcels is asked to connect again.

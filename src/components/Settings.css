@@ -34,6 +34,9 @@
 .refined-settings .settings-mark { border-top: 1px solid var(--line); padding: 10px 13px; }
 .settings-mark__text { display: grid; gap: 2px; flex: 1; }
 .settings-mark__text small { color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
+/* What a swipe left does: its name and hint, beside the choice. */
+.refined-settings .settings-swipe { padding-block: 10px; }
+.settings-swipe label { cursor: pointer; }
 /* The account's delivery postcode: its name and hint, then the postcode beside its country, then Save. */
 .settings-postcode { display: grid; gap: 10px; padding: 10px 13px 13px; border-top: 1px solid var(--line); font-size: 13px; }
 .settings-postcode .field__input, .settings-postcode .postcode-country { min-height: 44px; border-radius: 12px; }

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
 import {
-  asParcelOrder, changeDeviceOrder, deviceOrderFor, deviceOrders, forgetAllDeviceOrders, forgetDeviceOrder, keepDeviceOrder, ORDERS_STORAGE_KEY,
+  archiveDeviceOrder, asParcelOrder, changeDeviceOrder, deviceOrderFor, deviceOrders, forgetAllDeviceOrders, forgetDeviceOrder, keepDeviceOrder, ORDERS_STORAGE_KEY,
 } from './deviceOrders';
 import { forgetAllRecents, MAX_RECENTS, recentsRoom, rememberParcel } from './recents';
 
@@ -72,6 +72,22 @@ describe('device orders', () => {
     expect(deviceOrderFor(order.id)).not.toHaveProperty('note');
     changeDeviceOrder(order.id, { name: ' ', note: null });
     expect(deviceOrderFor(order.id)?.name).toBe('Trail shoes');
+  });
+
+  it('archives an order and brings it back, kept in this browser and served as an account’s archived order', () => {
+    const shoes = keepDeviceOrder('Shoes', 'Size 42', { shop: 'Temu' }, Date.parse('2026-12-05T10:00:00Z'))!;
+    archiveDeviceOrder(shoes.id, true, Date.parse('2026-12-06T09:00:00Z'));
+    expect(deviceOrderFor(shoes.id)).toMatchObject({ name: 'Shoes', note: 'Size 42', shop: 'Temu', archivedAt: '2026-12-06T09:00:00.000Z' });
+    expect(asParcelOrder(deviceOrderFor(shoes.id)!)).toMatchObject({ archived_at: '2026-12-06T09:00:00.000Z' });
+    // Archiving it again keeps the day it was first archived.
+    archiveDeviceOrder(shoes.id, true, Date.parse('2026-12-07T09:00:00Z'));
+    expect(deviceOrderFor(shoes.id)?.archivedAt).toBe('2026-12-06T09:00:00.000Z');
+    archiveDeviceOrder(shoes.id, false);
+    expect(deviceOrderFor(shoes.id)).not.toHaveProperty('archivedAt');
+    expect(asParcelOrder(deviceOrderFor(shoes.id)!)).not.toHaveProperty('archived_at');
+    // A day that is not one reads as not archived.
+    localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify([{ id: 'a', name: 'Mug', createdAt: '2026-12-05T10:00:00.000Z', archivedAt: 'yesterday' }]));
+    expect(deviceOrders()).toEqual([{ id: 'a', name: 'Mug', createdAt: '2026-12-05T10:00:00.000Z' }]);
   });
 
   it('forgets one order, or all of them', () => {

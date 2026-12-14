@@ -1,6 +1,7 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
+import { SWIPE_ACTION_STORAGE_KEY } from '../lib/swipeAction';
 import { resetShopShown } from '../lib/shopShown';
 import { resetShopStoppedShown } from '../lib/shopStopped';
 import type { ParcelWithEvents } from '../types';
@@ -122,5 +123,58 @@ describe('a card whose updates from the shop stopped', () => {
     render(<ParcelCard parcel={{ ...stopped, ...change }} onOpen={vi.fn()} />);
     expect(screen.getByRole('button', { name: /Lamp/ })).not.toHaveTextContent('Updates stopped');
     expect(shownStopped()).toEqual([]);
+  });
+});
+
+describe('a card swiped left', () => {
+  beforeEach(() => vi.mocked(trackAction).mockClear());
+  afterEach(() => localStorage.removeItem(SWIPE_ACTION_STORAGE_KEY));
+
+  // The tray's button is hidden from assistive technology until the swipe shows it; a click stands for the swipe.
+  it('archives it, unless this browser’s Settings say delete', async () => {
+    const onArchive = vi.fn(async () => {});
+    render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} onArchive={onArchive} onDelete={vi.fn()} />);
+    fireEvent.click(screen.getByLabelText('Archive Winter coat'));
+    await waitFor(() => expect(onArchive).toHaveBeenCalledOnce());
+    expect(trackAction).toHaveBeenCalledExactlyOnceWith('card-swipe-archive');
+  });
+
+  it('asks before deleting, as the page does, and the card comes back on Cancel', async () => {
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    const onDelete = vi.fn(async () => {});
+    render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} onArchive={vi.fn()} onDelete={onDelete} />);
+    const tray = screen.getByLabelText('Delete Winter coat');
+    expect(tray).toHaveTextContent('Delete');
+    fireEvent.click(tray);
+    let question = await screen.findByRole('dialog', { name: 'Permanently delete Winter coat?' });
+    expect(question).toHaveTextContent('Its tracking history will be erased. This can’t be undone.');
+    expect(trackAction).toHaveBeenCalledExactlyOnceWith('card-swipe-delete');
+    fireEvent.click(within(question).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await waitFor(() => expect(document.querySelector('.parcel-card-swipe')).not.toHaveAttribute('data-swipe'));
+    expect(onDelete).not.toHaveBeenCalled();
+
+    fireEvent.click(tray);
+    question = await screen.findByRole('dialog', { name: 'Permanently delete Winter coat?' });
+    fireEvent.click(within(question).getByRole('button', { name: 'Delete permanently' }));
+    await waitFor(() => expect(onDelete).toHaveBeenCalledOnce());
+  });
+
+  it('says a refused delete under the card, and keeps it', async () => {
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} onDelete={vi.fn(async () => { throw new Error('The server answered 500'); })} />);
+    fireEvent.click(screen.getByLabelText('Delete Winter coat'));
+    fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Delete permanently' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t delete this parcel. Try again.');
+    expect(screen.getByRole('button', { name: /^Winter coat/ })).toBeInTheDocument();
+  });
+
+  it('archives where a card can’t be deleted, and doesn’t swipe with neither', () => {
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    const { unmount } = render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} onArchive={vi.fn()} />);
+    expect(screen.getByLabelText('Archive Winter coat')).toBeInTheDocument();
+    unmount();
+    render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} />);
+    expect(document.querySelector('.parcel-card-swipe__tray')).toBeNull();
   });
 });

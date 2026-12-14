@@ -1,7 +1,4 @@
 /* An order without a tracking number yet: a parcel's card and page, in the colours of a parcel no carrier has yet. */
-/* In the list, the shop waits and the orders stand in one grid under the parcels on their way. */
-.parcel-awaited { margin-top: 10px; }
-.parcel-awaited > .parcel-grid { display: contents; }
 
 /* The truck still to come, where a carrier's stands: its outline alone, dashed. */
 .carrier-mark__truck--awaited { width: 27px; height: 18px; flex-shrink: 0; overflow: visible; }
@@ -12,6 +9,8 @@
 .order-card__face { cursor: pointer; }
 .order-card__face > :not(.order-card__open) { pointer-events: none; }
 .order-card__open { position: absolute; inset: 0; z-index: 0; padding: 0; border-radius: inherit; background: none; outline-offset: -3px; }
+/* Its shop's truck sits outside that button, so it takes the size a parcel card's truck has inside one. */
+.order-card .carrier-mark__truck:not(.carrier-mark__truck--awaited) { width: 27px; height: 18px; flex-shrink: 0; stroke: none; stroke-width: 0; overflow: visible; }
 /* Where a parcel shows its date. */
 .order-card__add { pointer-events: auto; position: relative; z-index: 1; flex: none; display: inline-flex; align-items: center; gap: 4px; margin: -8px -8px -8px 0; padding: 8px; border-radius: 10px; background: none; color: var(--carrier-brand); font-size: 12px; font-weight: 550; line-height: 1.4; outline-offset: -2px; transition: background .2s; }
 .order-card__add svg { width: 12px; height: 12px; stroke-width: 2; }
@@ -35,3 +34,7 @@
 .order-number__action--add { padding: 6px 16px; }
 .order-number__error { margin: 10px 2px 0; font-size: 12px; line-height: 1.4; color: var(--orange-text); }
 .order-number__error .text-button { display: block; min-height: 36px; padding: 6px 0; color: var(--ink); }
+
+/* What the page's archive, restore or delete could not do, over its foot. */
+.detail--postcard > .detail__check-error { margin: 16px 24px 0; }
+@media (max-width: 760px) { .detail--postcard > .detail__check-error { margin-inline: 18px; } }

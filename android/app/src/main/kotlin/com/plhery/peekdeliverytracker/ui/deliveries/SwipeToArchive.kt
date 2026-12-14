@@ -139,7 +139,7 @@ internal class ArchiveSwipe(
     var reduceMotion: Boolean = reduceMotion
     var width: Double = 0.0
 
-    /** Archives the parcel once `leaving` is over, and says whether it left the list. */
+    /** Archives the parcel or order once `leaving` is over, or asks to delete it, and says whether it left the list. */
     var action: (leaving: Job) -> Deferred<Boolean> = { CompletableDeferred(false) }
 
     private var swipe = ArchiveSwipeState()
@@ -416,7 +416,8 @@ internal fun rememberArchiveSwipe(state: DeliveriesState, parcelId: UUID, action
  * card, as `cardMenu`'s `.hoverEffect(.highlight)` goes round the swipe, and rings the card while the keyboard has its
  * focus, outside the row's cut, which would hide a ring drawn by the card ([LocalCardInteractions]).
  *
- * While `excluded`, the action's strip is kept from the system's back gesture ([keptFromBack]).
+ * While `excluded`, the action's strip is kept from the system's back gesture ([keptFromBack]). The action shows
+ * `title` and `symbol`: Archive's, or Delete's where Settings has swipes delete ([DeliveriesState.swiped]).
  */
 @Composable
 internal fun SwipeToArchive(
@@ -426,6 +427,7 @@ internal fun SwipeToArchive(
     shadow: Boolean,
     modifier: Modifier = Modifier,
     excluded: Boolean = false,
+    symbol: String = "archivebox.fill",
     card: @Composable (Modifier) -> Unit,
 ) {
     val shape = ContinuousRoundedShape(cornerRadius)
@@ -444,7 +446,7 @@ internal fun SwipeToArchive(
             .onGloballyPositioned { origin = it.positionInWindow() }
             .pointerInput(swipe) { archivePan(swipe) { origin } },
     ) {
-        ActionLayers(swipe, title, Modifier.matchParentSize())
+        ActionLayers(swipe, title, symbol, Modifier.matchParentSize())
         CompositionLocalProvider(LocalCardInteractions provides interactions) {
             card(Modifier.offset { IntOffset(-(swipe.cardOffset() * density.density).toInt(), 0) })
         }
@@ -564,7 +566,7 @@ internal val PRESS_SLOP = 6.dp
  * colour shows through the card's corners.
  */
 @Composable
-private fun ActionLayers(swipe: ArchiveSwipe, title: String, modifier: Modifier) {
+private fun ActionLayers(swipe: ArchiveSwipe, title: String, symbol: String, modifier: Modifier) {
     val colors = PeekTheme.colors
     val warning = colors.warning
     val warningSoft = colors.warningSoft
@@ -593,12 +595,12 @@ private fun ActionLayers(swipe: ArchiveSwipe, title: String, modifier: Modifier)
                 )
             },
     ) {
-        ActionButton(swipe, title)
+        ActionButton(swipe, title, symbol)
     }
 }
 
 @Composable
-private fun ActionButton(swipe: ArchiveSwipe, title: String) {
+private fun ActionButton(swipe: ArchiveSwipe, title: String, symbol: String) {
     val type = PeekTheme.type
     val colors = PeekTheme.colors
     val reduceMotion = PeekTheme.reduceMotion
@@ -649,7 +651,7 @@ private fun ActionButton(swipe: ArchiveSwipe, title: String) {
         // cut off.
         CappedDynamicTypeSize(DynamicTypeSize.Accessibility1) {
             PeekSymbol(
-                "archivebox.fill",
+                symbol,
                 Modifier.graphicsLayer {
                     val s = scale * bounce.toFloat()
                     scaleX = s

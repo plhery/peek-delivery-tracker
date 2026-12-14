@@ -3,9 +3,11 @@ import { renderOnPeek } from '../test/site';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { StrictMode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import * as analytics from '../lib/analytics';
 import { ApiRecentSignInError } from '../lib/apiClient';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from '../lib/newUpdate';
 import { noteSignInAgain, SIGN_IN_AGAIN_STORAGE_KEY } from '../lib/signInAgain';
+import { SWIPE_ACTION_STORAGE_KEY } from '../lib/swipeAction';
 import type { SignInMethods } from '../peek/session';
 import { AccountMenu } from './AccountMenu';
 
@@ -31,7 +33,9 @@ async function askToDelete(user: UserEvent) {
 afterEach(() => {
   window.sessionStorage.clear();
   window.localStorage.removeItem(MARK_NEW_UPDATES_STORAGE_KEY);
+  window.localStorage.removeItem(SWIPE_ACTION_STORAGE_KEY);
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('AccountMenu', () => {
@@ -90,6 +94,28 @@ describe('AccountMenu', () => {
     await vi.waitFor(() => expect(saved()).toHaveLength(2));
     expect(JSON.parse(String(saved()[1][1]!.body))).toMatchObject({ markNewUpdates: false });
     await vi.waitFor(() => expect(mark).not.toBeChecked());
+  });
+
+  it('chooses what a card swiped left does, in this browser only even with an account, and counts it', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>(async () => new Response('{}', { status: 503 }));
+    vi.stubGlobal('fetch', fetch);
+    const counted = vi.spyOn(analytics, 'trackAction');
+    const user = userEvent.setup();
+    renderOnPeek(<AccountMenu email="owner@example.test" apiAuth={apiAuth} />);
+    await user.click(screen.getByLabelText('Account options for owner@example.test'));
+    const swipe = screen.getByRole('combobox', { name: 'Swipe left on a card' });
+    expect(swipe).toHaveValue('archive');
+    expect(swipe).toHaveAccessibleDescription('Peek asks before deleting anything for good.');
+    expect(counted.mock.calls.filter(([action]) => action.startsWith('swipe-action'))).toEqual([['swipe-action-shown']]);
+    await user.selectOptions(swipe, 'delete');
+    expect(swipe).toHaveValue('delete');
+    expect(window.localStorage.getItem(SWIPE_ACTION_STORAGE_KEY)).toBe('delete');
+    await user.selectOptions(swipe, 'archive');
+    expect(window.localStorage.getItem(SWIPE_ACTION_STORAGE_KEY)).toBe('archive');
+    expect(counted.mock.calls.filter(([action]) => action.startsWith('swipe-action')).map(([action]) => action))
+      .toEqual(['swipe-action-shown', 'swipe-action-delete', 'swipe-action-archive']);
+    // The account's preferences don't carry it.
+    expect(fetch.mock.calls.filter(([, init]) => init?.method === 'PATCH')).toEqual([]);
   });
 
   it('leads to the landing from the end of Settings, in place for a plain click', async () => {

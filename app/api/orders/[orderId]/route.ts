@@ -17,7 +17,7 @@ export const PATCH = apiRoute<OrderParameters>(async (context) => {
   return json(order);
 }, { serviceRequired: true });
 
-/** Forgets an order. */
+/** Deletes an order for good. */
 export const DELETE = apiRoute<OrderParameters>(async (context) => {
   const id = parseUuid((await context.route.params).orderId, 'order id');
   if (!await removeOrder(requireService(context), requireUser(context).id, id)) throw new HttpError(404, 'Order not found');

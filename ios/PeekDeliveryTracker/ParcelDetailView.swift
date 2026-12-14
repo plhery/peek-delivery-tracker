@@ -1616,9 +1616,9 @@ extension View {
             .background(surface, in: RoundedRectangle(cornerRadius: 18))
     }
 
-    /// Asks before a parcel is deleted for good.
-    func parcelDeleteConfirmation(isPresented: Binding<Bool>, delete: @escaping () -> Void) -> some View {
-        modifier(ParcelDeleteConfirmation(isPresented: isPresented, delete: delete))
+    /// Asks before a parcel is deleted for good; an order's (`order`) asks in the same words about an order.
+    func parcelDeleteConfirmation(isPresented: Binding<Bool>, order: Bool = false, delete: @escaping () -> Void) -> some View {
+        modifier(ParcelDeleteConfirmation(isPresented: isPresented, order: order, delete: delete))
     }
 }
 
@@ -1643,18 +1643,20 @@ private struct ParcelRenameAlert: ViewModifier {
 
 private struct ParcelDeleteConfirmation: ViewModifier {
     @Binding var isPresented: Bool
+    let order: Bool
     let delete: () -> Void
 
     @EnvironmentObject private var localizer: Localizer
 
     func body(content: Content) -> some View {
         content.confirmationDialog(
-            localizer.text("detail.deleteQuestion"), isPresented: $isPresented, titleVisibility: .visible
+            localizer.text(order ? "order.deleteQuestion" : "detail.deleteQuestion"), isPresented: $isPresented,
+            titleVisibility: .visible
         ) {
             Button(localizer.text("detail.delete"), action: delete)
             Button(localizer.text("common.cancel"), role: .cancel) {}
         } message: {
-            Text(localizer.text("detail.deleteDescription"))
+            Text(localizer.text(order ? "order.deleteDescription" : "detail.deleteDescription"))
         }
     }
 }

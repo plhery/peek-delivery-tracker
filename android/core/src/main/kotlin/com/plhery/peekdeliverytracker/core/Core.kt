@@ -232,6 +232,31 @@ enum class ClockPreference(val code: String, private val chosen24HourTime: Boole
 }
 
 /**
+ * What swiping a parcel's or an order's card left does, chosen in Settings: archive it, or ask, as the page's "Delete
+ * permanently" asks, to delete it. Kept on this device only, as the time format is (the iPhone's `SwipeAction`).
+ */
+enum class SwipeAction(val code: String) {
+    Archive("archive"),
+    Delete("delete"),
+    ;
+
+    /** The card's tray: its word and its symbol. */
+    val titleKey: String get() = if (this == Archive) "parcel.archive" else "parcel.delete"
+    val symbol: String get() = if (this == Archive) "archivebox.fill" else "trash.fill"
+
+    /** What a card swiped this way counts (`card-swipe-archive`, `card-swipe-delete`), and the setting chosen. */
+    val swipeEvent: String get() = "card-swipe-$code"
+    val settingEvent: String get() = "swipe-action-$code"
+
+    companion object {
+        const val storageKey = "sdt.swipeAction.v1"
+
+        /** The choice saved; nothing, or what no choice reads as, is Archive. */
+        fun from(saved: String?): SwipeAction = entries.firstOrNull { it.code == saved } ?: Archive
+    }
+}
+
+/**
  * The app's copy in its languages (Localization.json) and its date, time and money formats. Where Core.swift's
  * Localizer starts from `AppLanguage.current` and saves each language chosen (UserDefaults, and the widget's app
  * group), the app passes `AppLanguage.current` of its saved choice and the device's languages, and saves the

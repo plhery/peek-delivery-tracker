@@ -489,8 +489,8 @@ class DeliveryApiClient(
         "$ORDERS/${order.toString().lowercase()}/number", CreatePackageResponse.serializer(), "POST", encode(CreatePackageRequest.serializer(), input),
     )
 
-    /** The account's orders without a tracking number yet, oldest first ([ParcelOrdersStore]). */
-    suspend fun orders(): List<ParcelOrder> = request(ORDERS, ParcelOrdersResponse.serializer()).orders
+    /** The account's orders without a tracking number yet, oldest first, archived ones with them ([ParcelOrdersStore]). */
+    suspend fun orders(): List<ParcelOrder> = request("$ORDERS?include=archived", ParcelOrdersResponse.serializer()).orders
 
     /**
      * Keeps an order named [label], with no number yet: from the [shop] it names ("Amazon"), with the day it was placed
@@ -500,12 +500,12 @@ class DeliveryApiClient(
         request(ORDERS, ParcelOrder.serializer(), "POST", encode(CreateParcelOrderRequest.serializer(), orderRequest(label, shop = shop)))
 
     /**
-     * Brings an order a guest kept on this phone into the account, with its note and [shop] (`from_device`, which the
-     * server counts as moved and the analytics leave out): its id in the account once kept, none when the account has no
-     * room for it (409). An answer that can't be read still counts as kept, without the id.
+     * Brings an order a guest kept on this phone into the account, with its note and [shop], [archived] where it was
+     * (`from_device`, which the server counts as moved and the analytics leave out): its id in the account once kept,
+     * none when the account has no room for it (409). An answer that can't be read still counts as kept, without the id.
      */
-    suspend fun moveOrder(label: String, note: String?, shop: ShopOrder? = null): MovedOrder? {
-        val body = encode(CreateParcelOrderRequest.serializer(), orderRequest(label, note, shop, fromDevice = true))
+    suspend fun moveOrder(label: String, note: String?, shop: ShopOrder? = null, archived: Boolean = false): MovedOrder? {
+        val body = encode(CreateParcelOrderRequest.serializer(), orderRequest(label, note, shop, fromDevice = true, archived = archived))
         val response = rawRequest(ORDERS, "POST", body, missing = 409)
         if (response.statusCode == 409) return null
         return MovedOrder(
@@ -524,6 +524,14 @@ class DeliveryApiClient(
         "$ORDERS/${id.toString().lowercase()}", ParcelOrder.serializer(), "PATCH",
         encode(UpdateParcelOrderRequest.serializer(), UpdateParcelOrderRequest(label = label, note = note ?: "")),
     )
+
+    /** Archives an order: it leaves the list for the Archived section. */
+    suspend fun archiveOrder(id: UUID): ParcelOrder =
+        request("$ORDERS/${id.toString().lowercase()}/archive", ParcelOrder.serializer(), "POST")
+
+    /** Brings an archived order back to the list: refused (409) when the account has no room for it. */
+    suspend fun restoreOrder(id: UUID): ParcelOrder =
+        request("$ORDERS/${id.toString().lowercase()}/restore", ParcelOrder.serializer(), "POST")
 
     /** Removes an order. One already gone (404) counts as done. */
     suspend fun removeOrder(id: UUID) {

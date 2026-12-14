@@ -1,7 +1,7 @@
 import { leaveList } from './listGlide';
 import { springAt, springSettleTime, type Spring } from './spring';
 
-// The archive action's width, as in .parcel-card-swipe__block and __archive.
+// The action's width, as in .parcel-card-swipe__block and __archive.
 const ACTION = 88;
 // The action fades in over its first points, so a card at rest or settling home leaves no hairline of it.
 const EMERGE = 3;
@@ -21,7 +21,7 @@ const REDUCED: Spring = { duration: 0.24 };
 type Pose = { reveal: number; spread: number; land: number };
 type Motion = { animations: Animation[]; seconds: number; at: (seconds: number) => Pose };
 
-/** The archive commits past the action and at least half the row. */
+/** The action commits past its button and at least half the row. */
 export function commitPoint(width: number) {
   return Math.max(ACTION + 56, width * 0.5);
 }
@@ -76,11 +76,16 @@ export interface SwipeRow {
 // Only one row shows its action at a time.
 let openRow: SwipeRow | null = null;
 
-/** Swipe left to reveal the archive action; a long swipe or a throw archives. No React render per frame. */
+/**
+ * Swipe left to reveal the row's action, archive or delete; a long swipe or a throw takes it. No React render per frame.
+ * With `confirm`, the card waits out of sight for the answer, and comes back when it is no.
+ */
 export function bindSwipeRow({ row, card, tray, block, ears, action }: SwipeRowParts, options: {
   reflow: boolean;
   onOpenChange: (open: boolean) => void;
   onArchiveStart: () => void;
+  /** Asked once the card is out of sight: true to go on, false to bring it back. */
+  confirm?: () => Promise<boolean>;
   /** Resolves true once the parcel is archived and its row is about to leave. */
   onArchive: () => Promise<boolean>;
 }): SwipeRow {
@@ -238,11 +243,20 @@ export function bindSwipeRow({ row, card, tray, block, ears, action }: SwipeRowP
     await animateTo({ reveal: width, spread: 1, land: 1 }, Math.max(0, velocity), EXIT,
       ({ reveal, land }) => reveal >= width - 2 && land >= 0.92, true);
     if (destroyed) return;
+    if (options.confirm && !await options.confirm()) {
+      if (!destroyed) void comeBack();
+      return;
+    }
+    if (destroyed) return;
     const leaving = leaveList(row, options.reflow);
     await leaving.faded;
     if (destroyed || await options.onArchive() || destroyed) return;
     // The parcel stayed: bring its row back.
     leaving.restore();
+    await comeBack();
+  }
+
+  async function comeBack() {
     delete row.dataset.armed;
     phase = 'settling';
     mark('moving');

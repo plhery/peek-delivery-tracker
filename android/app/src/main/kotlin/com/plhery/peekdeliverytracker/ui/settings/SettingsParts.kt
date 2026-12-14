@@ -20,6 +20,7 @@ import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -55,12 +56,14 @@ import com.plhery.peekdeliverytracker.core.DistancePreference
 import com.plhery.peekdeliverytracker.core.DistanceUnit
 import com.plhery.peekdeliverytracker.core.Brand
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.WeightPreference
 import com.plhery.peekdeliverytracker.core.WeightUnit
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.accessibilityFocus
+import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
 import com.plhery.peekdeliverytracker.ui.deliveries.FirstParcelPrimaryButton
 import com.plhery.peekdeliverytracker.ui.deliveries.PlainPress
 import com.plhery.peekdeliverytracker.ui.deliveries.REGULAR_SPINNER
@@ -358,6 +361,47 @@ internal fun SettingsClockRow() {
         pickerTag = SETTINGS_CLOCK_PICKER,
     ) { localizer.clockPreference = ClockPreference.entries[it] }
 }
+
+/**
+ * "settings.swipeAction" in a [SettingsPickerRow]: what swiping a card left does on this phone, Archive or Delete, which
+ * asks first as a page's "Delete permanently" does, with "settings.swipeActionHint" under it in caption, in the
+ * secondary grey, 15 in and 13 over the row's foot, as the iPhone's `SettingsSwipeActionRow`. Kept on this phone, not
+ * with the account. Counted as Settings shows it (`swipe-action-shown`) and as a choice changes it.
+ */
+@Composable
+internal fun SettingsSwipeActionRow(source: DeliveriesSource) {
+    val localizer = LocalLocalizer.current
+    val language = LocalLanguage.current
+    val chosen by source.swipeAction.collectAsState()
+    LaunchedEffect(Unit) { source.action("swipe-action-shown") }
+    val options = remember(localizer, language) {
+        SwipeAction.entries.map { MenuOption(localizer.text(it.settingKey), tag = "$SETTINGS_SWIPE_ACTION.${it.code}") }
+    }
+    Column(Modifier.fillMaxWidth()) {
+        SettingsPickerRow(
+            label = localized("settings.swipeAction"),
+            shown = localized(chosen.settingKey),
+            options = options,
+            selected = SwipeAction.entries.indexOf(chosen),
+            rowTag = SETTINGS_SWIPE_ACTION,
+            pickerTag = SETTINGS_SWIPE_ACTION_PICKER,
+        ) {
+            val action = SwipeAction.entries[it]
+            if (action != chosen) {
+                source.setSwipeAction(action)
+                source.action(action.settingEvent)
+            }
+        }
+        Text(
+            localized("settings.swipeActionHint"),
+            Modifier.padding(start = ROW_PADDING, end = ROW_PADDING, bottom = 13.dp),
+            color = PeekTheme.colors.secondaryText, style = PeekTheme.type.caption.sfLines(),
+        )
+    }
+}
+
+/** The name of a swipe's choice in Settings' menu. */
+private val SwipeAction.settingKey: String get() = if (this == SwipeAction.Archive) "settings.swipeArchive" else "settings.swipeDelete"
 
 /**
  * "settings.distanceUnits" in a [SettingsPickerRow]: Automatic, which names the phone's unit ("Automatic (km)"),
@@ -700,6 +744,8 @@ internal const val SETTINGS_LANGUAGE = "$SETTINGS_SHEET.language"
 internal const val SETTINGS_LANGUAGE_PICKER = "$SETTINGS_LANGUAGE.picker"
 internal const val SETTINGS_CLOCK = "$SETTINGS_SHEET.clock"
 internal const val SETTINGS_CLOCK_PICKER = "$SETTINGS_CLOCK.picker"
+internal const val SETTINGS_SWIPE_ACTION = "$SETTINGS_SHEET.swipeAction"
+internal const val SETTINGS_SWIPE_ACTION_PICKER = "$SETTINGS_SWIPE_ACTION.picker"
 internal const val SETTINGS_DISTANCE = "$SETTINGS_SHEET.distance"
 internal const val SETTINGS_DISTANCE_PICKER = "$SETTINGS_DISTANCE.picker"
 internal const val SETTINGS_WEIGHT = "$SETTINGS_SHEET.weight"

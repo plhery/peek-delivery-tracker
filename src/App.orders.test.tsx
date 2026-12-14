@@ -6,7 +6,7 @@ import './test/accountScreens';
 import type { ApiParcelOrder, ApiShopWait } from './generated/apiContract';
 import * as analytics from './lib/analytics';
 import { lookupCarrier } from './lib/carrierDetection';
-import { changeOrder, listOrders, removeOrder } from './lib/parcelOrdersApi';
+import { archiveOrder, changeOrder, listOrders, OrderRequestError, removeOrder, restoreOrder } from './lib/parcelOrdersApi';
 import { getNotificationPreferences, inspectPushState } from './lib/pushNotifications';
 import { listShopWaits, removeShopWait } from './lib/shopWaitsApi';
 import { createDemoRepo } from './store/demoRepo';
@@ -23,6 +23,8 @@ vi.mock('./lib/parcelOrdersApi', async (original) => ({
   listOrders: vi.fn(),
   changeOrder: vi.fn(),
   removeOrder: vi.fn(),
+  archiveOrder: vi.fn(),
+  restoreOrder: vi.fn(),
 }));
 vi.mock('./lib/shopWaitsApi', async (original) => ({
   ...await original<typeof import('./lib/shopWaitsApi')>(),
@@ -33,6 +35,7 @@ vi.mock('./lib/carrierDetection', () => ({ lookupCarrier: vi.fn() }));
 
 const ORDER: ApiParcelOrder = { id: '57000000-0000-4000-a000-000000000001', label: 'Running shoes', note: 'Order 4471', created_at: '2026-12-04T10:00:00Z' };
 const LAMP: ApiParcelOrder = { id: '57000000-0000-4000-a000-000000000002', label: 'Desk lamp', note: null, created_at: '2026-12-05T10:00:00Z' };
+const MUG: ApiParcelOrder = { id: '57000000-0000-4000-a000-000000000003', label: 'Travel mug', note: null, created_at: '2026-12-01T10:00:00Z', archived_at: '2026-12-06T10:00:00Z' };
 const WAIT: ApiShopWait = {
   id: '58000000-0000-4000-a000-000000000001', platform: 'parcellab', platform_name: 'parcelLab', shop_name: 'H&M', label: 'Wool coat',
   created_at: '2026-12-05T10:00:00Z', expires_at: '2026-12-19T10:00:00Z', expired_at: null,
@@ -67,20 +70,51 @@ beforeEach(() => {
   vi.mocked(getNotificationPreferences).mockReset().mockRejectedValue(new Error('No preferences in this test'));
   vi.mocked(listOrders).mockReset().mockResolvedValue([ORDER, LAMP]);
   vi.mocked(listShopWaits).mockReset().mockResolvedValue([WAIT]);
-  vi.mocked(changeOrder).mockReset().mockImplementation(async (id, changes) => ({ ...(id === ORDER.id ? ORDER : LAMP), ...changes }));
+  // The account answers each change with the order as it now stands.
+  const kept = new Map([ORDER, LAMP, MUG].map((order) => [order.id, order]));
+  const keep = (order: ApiParcelOrder) => { kept.set(order.id, order); return order; };
+  vi.mocked(changeOrder).mockReset().mockImplementation(async (id, changes) => keep({ ...kept.get(id)!, ...changes }));
   vi.mocked(removeOrder).mockReset().mockResolvedValue(undefined);
+  vi.mocked(archiveOrder).mockReset().mockImplementation(async (id) => keep({ ...kept.get(id)!, archived_at: '2026-12-14T10:00:00Z' }));
+  vi.mocked(restoreOrder).mockReset().mockImplementation(async (id) => keep({ ...kept.get(id)!, archived_at: undefined }));
   vi.mocked(removeShopWait).mockReset().mockResolvedValue(undefined);
   vi.mocked(lookupCarrier).mockReset();
 });
 
 describe('an account’s orders and shop waits in the deliveries', () => {
-  it('stand as cards in one grid: the parcels a shop has yet to ship, then the orders without a number', async () => {
-    account();
+  it('stand as cards in the on-the-way parcels’ own grid, after them: the parcels a shop has yet to ship, then the orders without a number', async () => {
+    const { demo } = account();
     const wait = await screen.findByRole('button', { name: 'Wool coat — Waiting for H&M to ship' });
-    const grid = wait.closest('.parcel-awaited')!;
-    expect([...grid.querySelectorAll('[data-shop-wait], [data-order]')].map((element) => element.getAttribute('data-shop-wait') ?? element.getAttribute('data-order')))
-      .toEqual([WAIT.id, ORDER.id, LAMP.id]);
+    await shown(LAMP.id);
+    const grid = wait.closest('.parcel-grid')!;
+    // Each card is a cell of the grid itself, so an odd parcel leaves no empty cell before them.
+    const cells = [...grid.children].map((cell) => cell.getAttribute('data-shop-wait') ?? cell.getAttribute('data-order') ?? cell.getAttribute('data-parcel-id'));
+    const parcels = (await demo.list()).map((parcel) => parcel.id);
+    expect(cells.slice(-3)).toEqual([WAIT.id, ORDER.id, LAMP.id]);
+    expect(cells.slice(0, -3).length).toBeGreaterThan(0);
+    expect(cells.slice(0, -3).every((id) => parcels.includes(id!))).toBe(true);
     expect(screen.queryByRole('heading', { name: 'Everything has arrived.' })).not.toBeInTheDocument();
+  });
+
+  it('keeps archived orders with the archived parcels, whose page brings them back or deletes them', async () => {
+    vi.mocked(listOrders).mockResolvedValue([ORDER, LAMP, MUG]);
+    const { user, apiAuth } = account();
+    await shown(LAMP.id);
+    const section = screen.getByRole('region', { name: 'Archived' });
+    const mug = card(MUG.id)!;
+    expect(section).toContainElement(mug);
+    expect(mug.closest('.parcel-grid')).toBe(section.querySelector('.parcel-grid'));
+    await user.click(within(mug).getByRole('button', { name: /^Travel mug — / }));
+    const page = screen.getByRole('dialog', { name: 'Travel mug' });
+    // A restore past the account's parcel limit is refused, and said as a parcel's is.
+    vi.mocked(restoreOrder).mockRejectedValueOnce(new OrderRequestError('Your delivery box has reached its parcel limit', 409));
+    await user.click(within(page).getByRole('button', { name: 'Restore order' }));
+    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t restore this order. Try again.');
+    await user.click(within(page).getByRole('button', { name: 'Restore order' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Travel mug' })).not.toBeInTheDocument());
+    expect(restoreOrder).toHaveBeenLastCalledWith(MUG.id, apiAuth);
+    expect(section).not.toContainElement(card(MUG.id));
+    expect(card(MUG.id)!.closest('.parcel-grid')).toBe(card(LAMP.id)!.closest('.parcel-grid'));
   });
 
   it('opens an order’s page out of its card, and the browser’s Back closes it', async () => {
@@ -161,7 +195,7 @@ describe('an account’s orders and shop waits in the deliveries', () => {
     expect(card(ORDER.id)).toBeNull();
   });
 
-  it('renames an order and removes it through the account', async () => {
+  it('renames an order, archives it with an undo, and deletes it for good once asked, through the account', async () => {
     const { user, apiAuth } = account();
     await user.click(await screen.findByRole('button', { name: 'Desk lamp — Waiting for a tracking number' }));
     const page = screen.getByRole('dialog', { name: 'Desk lamp' });
@@ -174,10 +208,29 @@ describe('an account’s orders and shop waits in the deliveries', () => {
     expect(within(card(LAMP.id)!).getByText('Reading lamp')).toBeInTheDocument();
 
     await user.click(within(renamed).getByLabelText('Order actions'));
-    await user.click(within(renamed).getByRole('button', { name: 'Remove from my list' }));
+    await user.click(within(renamed).getByRole('button', { name: 'Archive order' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Reading lamp' })).not.toBeInTheDocument());
+    expect(archiveOrder).toHaveBeenCalledExactlyOnceWith(LAMP.id, apiAuth);
+    expect(screen.getByRole('region', { name: 'Archived' })).toContainElement(card(LAMP.id));
+    // The toast says it as a parcel's, and Undo brings it back on the list.
+    const toast = screen.getByText('Reading lamp archived').closest<HTMLElement>('.undo-toast')!;
+    await user.click(within(toast).getByRole('button', { name: 'Undo' }));
+    await waitFor(() => expect(restoreOrder).toHaveBeenCalledExactlyOnceWith(LAMP.id, apiAuth));
+    await waitFor(() => expect(card(LAMP.id)!.closest('.parcel-grid')).toBe(card(ORDER.id)!.closest('.parcel-grid')));
+    expect(screen.getByRole('region', { name: 'Archived' })).not.toContainElement(card(LAMP.id));
+    expect(screen.queryByText('Reading lamp archived')).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: 'Reading lamp — Waiting for a tracking number' }));
+    const back = screen.getByRole('dialog', { name: 'Reading lamp' });
+    await user.click(within(back).getByLabelText('Order actions'));
+    await user.click(within(back).getByRole('button', { name: 'Delete permanently' }));
+    const question = screen.getByRole('dialog', { name: 'Permanently delete Reading lamp?' });
+    expect(question).toHaveTextContent('Its name, note and shop will be erased. This can’t be undone.');
+    await user.click(within(question).getByRole('button', { name: 'Delete permanently' }));
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Reading lamp' })).not.toBeInTheDocument());
     expect(removeOrder).toHaveBeenCalledExactlyOnceWith(LAMP.id, apiAuth);
     expect(card(LAMP.id)).toBeNull();
+    expect(screen.getByText('Reading lamp permanently deleted')).toBeInTheDocument();
   });
 
   it('opens a shop wait’s page out of its card and stops the wait from it', async () => {

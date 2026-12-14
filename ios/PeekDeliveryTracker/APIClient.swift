@@ -838,10 +838,21 @@ final class DeliveryAPIClient {
         _ = try await rawRequest("/api/shop-waits/\(id.uuidString.lowercased())", method: "DELETE", accepting: 404)
     }
 
-    /// The account's orders without a tracking number yet, oldest first (`ParcelOrders.swift`).
+    /// The account's orders without a tracking number yet, oldest first, the archived ones too (`archived_at`)
+    /// (`ParcelOrders.swift`).
     func orders() async throws -> [ParcelOrder] {
-        let response: ParcelOrdersResponse = try await request("/api/orders")
+        let response: ParcelOrdersResponse = try await request("/api/orders?include=archived")
         return response.orders
+    }
+
+    /// Archives an order: it leaves the list for the archive, and no longer counts as an open parcel.
+    func archiveOrder(id: UUID) async throws -> ParcelOrder {
+        try await request("/api/orders/\(id.uuidString.lowercased())/archive", method: "POST")
+    }
+
+    /// Brings an archived order back to the list; refused (409) while the account follows as many open parcels as it may.
+    func restoreOrder(id: UUID) async throws -> ParcelOrder {
+        try await request("/api/orders/\(id.uuidString.lowercased())/restore", method: "POST")
     }
 
     /// Keeps an order named `label`, with no number yet, and what a shop's import knows of it.
@@ -864,7 +875,7 @@ final class DeliveryAPIClient {
         try await request("/api/orders/\(id.uuidString.lowercased())", method: "PATCH", body: ParcelOrderChange(label: label, note: note))
     }
 
-    /// Removes an order. One already gone counts as removed.
+    /// Deletes an order for good. One already gone counts as deleted.
     func removeOrder(id: UUID) async throws {
         _ = try await rawRequest("/api/orders/\(id.uuidString.lowercased())", method: "DELETE", accepting: 404)
     }

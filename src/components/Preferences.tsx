@@ -1,3 +1,4 @@
+import { useEffect, useId } from 'react';
 import { LanguageControl, useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { useAppearance, type Appearance } from '../lib/appearance';
@@ -5,6 +6,7 @@ import type { ApiAuth } from '../lib/apiClient';
 import { laterCode } from '../lib/laterCode';
 import { useMarkNewUpdatesChoice } from '../lib/newUpdate';
 import { useShowPeekAiChoice } from '../lib/peekAi';
+import { swipeActionPreference, useSwipeActionChoice } from '../lib/swipeAction';
 import { clockPreference, distancePreference, weightPreference } from '../lib/units';
 import { useSite } from '../SiteContext';
 import { AdvancedSettings } from './AdvancedSettings';
@@ -14,15 +16,39 @@ import { PeekAiSparkle } from './PeekAiParts';
 const postcodeRowCode = laterCode(() => import('./DeliveryPostcodeSetting'), () => false);
 
 /**
+ * What swiping a card left does, kept in this browser alone as the time format is: counted once as it shows, and as it
+ * changes.
+ */
+function SwipeActionSetting() {
+  const { t } = useI18n();
+  const [action, setAction] = useSwipeActionChoice();
+  const id = useId();
+  useEffect(() => { trackAction('swipe-action-shown'); }, []);
+  return <div className="language-control language-control--account settings-swipe">
+    <span className="settings-mark__text"><label htmlFor={`${id}-select`}>{t('settings.swipeAction')}</label><small id={`${id}-hint`}>{t('settings.swipeActionHint')}</small></span>
+    <select id={`${id}-select`} aria-describedby={`${id}-hint`} value={action} onChange={(event) => {
+      const next = swipeActionPreference(event.target.value);
+      setAction(next);
+      trackAction(next === 'delete' ? 'swipe-action-delete' : 'swipe-action-archive');
+    }}>
+      <option value="archive">{t('settings.swipeArchive')}</option>
+      <option value="delete">{t('settings.swipeDelete')}</option>
+    </select>
+  </div>;
+}
+
+/**
  * The reader’s preferences: appearance, time format, distance and weight units, the new-update mark and Peek AI, kept in
  * this browser, then the advanced switches once there are any. Peek AI's switch only where the server offers it. With `apiAuth`, the mark's, Peek AI's and the advanced
  * switches' choices follow the account to its other devices, and the account's delivery postcode shows; with `devicePostcode`, the
- * one a guest keeps on this device; with `language`, the language too.
+ * one a guest keeps on this device; with `language`, the language too. With `swipe`, where the list's cards can be swiped, what a
+ * swipe left does, in this browser alone.
  */
-export function PreferenceSettings({ apiAuth, language = false, devicePostcode = false }: {
+export function PreferenceSettings({ apiAuth, language = false, devicePostcode = false, swipe = false }: {
   apiAuth?: ApiAuth;
   language?: boolean;
   devicePostcode?: boolean;
+  swipe?: boolean;
 }) {
   const { t, clock, setClock, distance, setDistance, weight, setWeight, automatic } = useI18n();
   const [appearance, setAppearance] = useAppearance();
@@ -64,6 +90,7 @@ export function PreferenceSettings({ apiAuth, language = false, devicePostcode =
         <span className="settings-mark__text"><span id="settings-mark-label">{t('settings.markNewUpdates')}</span><small id="settings-mark-hint">{t('settings.markNewUpdatesHint')}</small></span>
         <span className="settings-switch" aria-hidden="true" />
       </button>
+      {swipe && <SwipeActionSetting />}
       {peekAi && <button className="settings-row settings-mark" type="button" role="switch" aria-checked={showPeekAi} aria-labelledby="settings-peek-ai-label" aria-describedby="settings-peek-ai-hint"
         onClick={() => { setShowPeekAi(!showPeekAi); trackAction(showPeekAi ? 'peek-ai-off' : 'peek-ai-on'); }}>
         <span className="settings-mark__text"><span id="settings-peek-ai-label" className="settings-peek-ai"><PeekAiSparkle />{t('peekAi.name')}</span><small id="settings-peek-ai-hint">{t('settings.peekAiHint')}</small></span>

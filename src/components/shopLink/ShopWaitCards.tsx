@@ -17,9 +17,9 @@ export function shopWaitStatus(wait: ApiShopWait, t: Translate): string {
 }
 
 /**
- * The parcels the reader waits for a shop to ship: a card each, under the parcels on their way, drawn as a parcel's
- * card is, in the colours and with the truck of the shop's platform where a carrier's stand. Pressing a card opens the
- * wait's page (ShopWaitPage.tsx), which says until when Peek asks and offers to stop.
+ * The parcels the reader waits for a shop to ship: a card each, in the grid the caller gives after the parcels on
+ * their way, drawn as a parcel's card is, in the colours and with the truck of the shop's platform where a carrier's
+ * stand. Pressing a card opens the wait's page (ShopWaitPage.tsx), which says until when Peek asks and offers to stop.
  */
 export function ShopWaitCards({ waits, onOpen }: {
   waits: readonly ApiShopWait[];
@@ -27,7 +27,7 @@ export function ShopWaitCards({ waits, onOpen }: {
 }) {
   const { t } = useI18n();
   if (!waits.length) return null;
-  return <div className="parcel-grid shop-waits">
+  return <>
     {waits.map((wait) => {
       const name = shopWaitName(wait, t);
       const status = shopWaitStatus(wait, t);
@@ -42,7 +42,7 @@ export function ShopWaitCards({ waits, onOpen }: {
         </div>
       </div>;
     })}
-  </div>;
+  </>;
 }
 
 /** The card a wait's page goes back into. */

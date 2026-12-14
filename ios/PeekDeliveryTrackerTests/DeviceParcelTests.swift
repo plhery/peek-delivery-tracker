@@ -4767,6 +4767,69 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(DeviceOrders(defaults: defaults).load(), [kept])
     }
 
+    /// A guest archives, restores and deletes an order on this iPhone, as an account does on the service: archived, it is
+    /// kept here with the moment it was, in the archive and off the list, and still takes the device's room; Undo and
+    /// Restore bring it back. Nothing is asked of the service.
+    func testAGuestArchivesRestoresAndDeletesOrdersOnThisIPhone() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        nonisolated(unsafe) var asked: [String] = []
+        PostcodeTestURLProtocol.handler = { request in
+            asked.append("\(request.httpMethod ?? "GET") \(request.url?.path ?? "")")
+            return (404, Data())
+        }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: client(Calls()), storage: Memory()),
+                                deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+        try await store.keepOrder(label: "Rain jacket")
+        try await store.keepOrder(label: "Desk lamp")
+        let jacket = store.orders[0], lamp = store.orders[1]
+
+        try await store.archiveOrder(jacket.id)
+        let archived = try XCTUnwrap(store.orders.first { $0.id == jacket.id })
+        XCTAssertTrue(archived.isArchived)
+        XCTAssertEqual(store.undoOrder, jacket, "Undo brings back the order as it was")
+        XCTAssertEqual(ParcelOrders.sorted(store.orders).map(\.id), [lamp.id])
+        XCTAssertEqual(ParcelOrders.archived(store.orders).map(\.id), [jacket.id])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), store.orders, "Kept on this iPhone, archived")
+        // Archived already, it stays as it was.
+        try await store.archiveOrder(jacket.id)
+        XCTAssertEqual(store.orders.first { $0.id == jacket.id }?.archivedAt, archived.archivedAt)
+        // Read again from this iPhone, it is still in the archive.
+        await store.loadOrders()
+        XCTAssertEqual(store.orders.first { $0.id == jacket.id }?.archivedAt, archived.archivedAt)
+
+        // Undo or Restore brings it back to the list.
+        try await store.restoreOrder(jacket.id)
+        XCTAssertNil(store.undoOrder)
+        XCTAssertEqual(ParcelOrders.sorted(store.orders).map(\.id), [jacket.id, lamp.id])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), store.orders)
+
+        // Deleted for good from the archive, its Undo with it.
+        try await store.archiveOrder(lamp.id)
+        let deleted = await store.removeOrder(lamp.id)
+        XCTAssertTrue(deleted)
+        XCTAssertNil(store.undoOrder)
+        XCTAssertEqual(store.orders.map(\.id), [jacket.id])
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load().map(\.id), [jacket.id])
+
+        // Archived ones still take the device's room.
+        DeviceOrders(defaults: defaults).save((1...100).map {
+            ParcelOrder(id: UUID(), label: "Order \($0)", createdAt: "2026-12-11T09:00:00Z", archivedAt: "2026-12-12T09:00:00Z")
+        })
+        await store.loadOrders()
+        XCTAssertEqual(ParcelOrders.archived(store.orders).count, 100)
+        XCTAssertFalse(store.keepsOrders)
+        XCTAssertFalse(asked.contains { $0.contains("/api/orders") }, "\(asked)")
+    }
+
     /// A guest's order keeps what a shop's import knows of it, as an account's does: its shop by the name the service
     /// would store, its day, and its stage dated as it was kept. Its number gives the guest's parcel that shop, kept on
     /// this iPhone with the parcel's name, its card says "From Amazon" as an account's parcel's does, and the claim that

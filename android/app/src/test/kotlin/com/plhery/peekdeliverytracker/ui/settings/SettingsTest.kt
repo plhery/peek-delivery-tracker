@@ -60,6 +60,7 @@ import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
 import com.plhery.peekdeliverytracker.core.NotificationPreset
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.TrackingLocation
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
@@ -1000,6 +1001,33 @@ class SettingsTest {
         assertEquals("Automatic (km)", state(SETTINGS_DISTANCE))
         choose(SETTINGS_WEIGHT, SETTINGS_WEIGHT_PICKER, "$SETTINGS_WEIGHT.auto")
         assertEquals("Automatic (kg)", state(SETTINGS_WEIGHT))
+    }
+
+    /**
+     * "Swipe left on a card" starts on Archive and is this phone's, under its hint. Counted as Settings shows it and as a
+     * choice changes it; choosing what it already is counts nothing.
+     */
+    @Test
+    fun theSwipeMenuChoosesArchiveOrDeleteOnThisPhoneAndCountsTheChange() {
+        show()
+        open()
+        node(SETTINGS_SWIPE_ACTION).performScrollTo()
+        settle()
+        assertEquals(1, source.actions.count { it == "swipe-action-shown" })
+        assertEquals(text("settings.swipeAction"), node(SETTINGS_SWIPE_ACTION).fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single())
+        assertEquals(text("settings.swipeArchive"), node(SETTINGS_SWIPE_ACTION).fetchSemanticsNode().config[SemanticsProperties.StateDescription])
+        assertTrue(shows(text("settings.swipeActionHint")))
+
+        compose.onNodeWithTag(SETTINGS_SWIPE_ACTION_PICKER, useUnmergedTree = true).performClick()
+        settle()
+        tap("$SETTINGS_SWIPE_ACTION.delete")
+        assertEquals(SwipeAction.Delete, source.swipeAction.value)
+        assertEquals(text("settings.swipeDelete"), node(SETTINGS_SWIPE_ACTION).fetchSemanticsNode().config[SemanticsProperties.StateDescription])
+        compose.onNodeWithTag(SETTINGS_SWIPE_ACTION_PICKER, useUnmergedTree = true).performClick()
+        settle()
+        tap("$SETTINGS_SWIPE_ACTION.delete")
+        assertEquals(listOf("swipe-action-delete"), source.actions.filter { it.startsWith("swipe-action-") && it != "swipe-action-shown" })
+        assertEquals(1, source.actions.count { it == "swipe-action-shown" })
     }
 
     @Test

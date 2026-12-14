@@ -22,7 +22,8 @@ import kotlinx.serialization.json.JsonArray
 // The web's `useParcelOrders` and `parcelOrdersApi.ts`: an order the reader keeps before the shop sends its tracking
 // number, a name and a note, and the shop it comes from, the day it was ordered and its stage where Import from shops
 // read them. It is not a parcel: no carrier, sync, notification or widget sees it. Its number, added through Add, turns
-// it into a parcel with its name, note and shop, and the order goes. An account keeps its orders on the service
+// it into a parcel with its name, note and shop, and the order goes. One archived leaves the list for the Archived
+// section, as a parcel does, until restored or deleted. An account keeps its orders on the service
 // (`POST /api/orders/{id}/number` gives one its number); a guest keeps them on this phone ([DeviceOrders]), as the
 // service would keep them, and its number is the guest's lookup like any other. The demo keeps none. The iPhone's are
 // `ParcelOrders.swift` and `DeviceOrders`, the web's guest orders `src/peek/deviceOrders.ts`.
@@ -31,7 +32,7 @@ internal const val ORDERS = "/api/orders"
 
 /** The orders' requests of `DeliveryApiClient`, for the account signed in: the app's client, or a test's fake. */
 interface ParcelOrdersClient {
-    /** The account's orders, oldest first. */
+    /** The account's orders, oldest first, archived ones with them. */
     suspend fun list(): List<ParcelOrder>
 
     /** Keeps an order named [label], with no number yet, from [shop] ([ShopOrder]) where one is known. */
@@ -40,14 +41,21 @@ interface ParcelOrdersClient {
     /** Renames an order and sets its note; an empty or null note removes it. */
     suspend fun change(id: UUID, label: String, note: String?): ParcelOrder
 
-    /** Removes an order: one already gone counts as done. */
+    /** Removes an order for good: one already gone counts as done. */
     suspend fun remove(id: UUID)
 
+    /** Archives an order, and answers it with its `archived_at`. */
+    suspend fun archive(id: UUID): ParcelOrder
+
+    /** Brings an archived order back: refused (409) when the account follows all the parcels it can. */
+    suspend fun restore(id: UUID): ParcelOrder
+
     /**
-     * Brings an order a guest kept on this phone into the account, with its note and [shop] (`from_device`, counted as
-     * moved, not kept): what it became once kept, none when the account has no room for it (409).
+     * Brings an order a guest kept on this phone into the account, with its note and [shop], [archived] where it was
+     * (`from_device`, counted as moved, not kept): what it became once kept, none when the account has no room for it
+     * (409).
      */
-    suspend fun move(label: String, note: String?, shop: ShopOrder? = null): MovedOrder?
+    suspend fun move(label: String, note: String?, shop: ShopOrder? = null, archived: Boolean = false): MovedOrder?
 }
 
 /** An order a guest kept on this phone, brought into the account: kept there under [id], where the answer gave it. */
@@ -63,15 +71,26 @@ fun DeliveryApiClient.parcelOrdersClient(): ParcelOrdersClient = object : Parcel
 
     override suspend fun remove(id: UUID) = removeOrder(id)
 
-    override suspend fun move(label: String, note: String?, shop: ShopOrder?) = moveOrder(label, note, shop)
+    override suspend fun archive(id: UUID) = archiveOrder(id)
+
+    override suspend fun restore(id: UUID) = restoreOrder(id)
+
+    override suspend fun move(label: String, note: String?, shop: ShopOrder?, archived: Boolean) = moveOrder(label, note, shop, archived)
 }
 
 /**
  * What keeping an order sends (`POST /api/orders`), Add's or Import from shops' for an account and a guest's brought
- * along ([fromDevice]) alike: its name, note and shop, with the day and stage.
+ * along ([fromDevice]) alike: its name, note and shop, with the day and stage, and whether it comes [archived].
  */
-internal fun orderRequest(label: String, note: String? = null, shop: ShopOrder? = null, fromDevice: Boolean? = null) = CreateParcelOrderRequest(
+internal fun orderRequest(
+    label: String,
+    note: String? = null,
+    shop: ShopOrder? = null,
+    fromDevice: Boolean? = null,
+    archived: Boolean = false,
+) = CreateParcelOrderRequest(
     label = label, note = note, shop = shop?.name, orderedOn = shop?.orderedOn?.toString(), stage = shop?.stage, fromDevice = fromDevice,
+    archived = archived.takeIf { it },
 )
 
 /**
@@ -93,6 +112,10 @@ data class ShopOrder(val name: String, val orderedOn: LocalDate? = null, val sta
     }
 }
 
+/** Whether the order waits in the Archived section rather than on the list. */
+val ParcelOrder.isArchived: Boolean
+    get() = archivedAt != null
+
 /** The shop a kept order names, with the day it was ordered and its stage; none where it names no shop. */
 val ParcelOrder.shopOrder: ShopOrder?
     get() = fromShop?.let { ShopOrder(it.name, orderedOn?.let(::calendarDay), stage) }
@@ -106,9 +129,9 @@ sealed interface OrdersOwner {
 
 /**
  * The orders a guest keeps on this phone, oldest first, beside the parcels it follows without an account: a name and a
- * note each, and the shop, the day it was ordered and the stage where it has them, in the app's preferences for this
- * server and nowhere else, never sent to the public routes. They take the device's room with its parcels, a hundred in
- * all, as on the web (`MAX_RECENTS`). Each start of an account brings them into it ([ParcelOrdersStore.bringAlong]).
+ * note each, the shop, the day it was ordered and the stage where it has them, and when it was archived, in the app's
+ * preferences for this server and nowhere else, never sent to the public routes. They take the device's room with its
+ * parcels, a hundred in all, as on the web (`MAX_RECENTS`). Each start of an account brings them into it ([ParcelOrdersStore.bringAlong]).
  * `suffix`: the server's [AppConfiguration.storageSuffix], as for the device's parcels.
  */
 class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
@@ -125,6 +148,7 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
         val orderedOn: String? = null,
         val stage: String? = null,
         val stageAt: String? = null,
+        val archivedAt: String? = null,
     )
 
     /**
@@ -155,7 +179,7 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
                 id = id, label = name, note = note(row.note), createdAt = row.createdAt,
                 fromShop = ShopNames.fromShop(row.shop?.let(ShopNames::stored)),
                 orderedOn = row.orderedOn?.takeIf { calendarDay(it) != null },
-                stage = stage, stageAt = row.stageAt.takeIf { stage != null },
+                stage = stage, stageAt = row.stageAt.takeIf { stage != null }, archivedAt = row.archivedAt,
             )
         }
     }
@@ -167,7 +191,10 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
             return
         }
         val rows = orders.map {
-            Row(it.id.toString().lowercase(), it.label, it.note, it.createdAt, it.fromShop?.name, it.orderedOn, it.stage?.rawValue, it.stageAt)
+            Row(
+                it.id.toString().lowercase(), it.label, it.note, it.createdAt, it.fromShop?.name, it.orderedOn, it.stage?.rawValue,
+                it.stageAt, it.archivedAt,
+            )
         }
         defaults.set(json.encodeToString(ListSerializer(Row.serializer()), rows).encodeToByteArray(), key)
     }
@@ -228,6 +255,16 @@ class ParcelOrdersStore(
     /** The orders [owner] has, as last read or changed; none for anyone else. */
     fun orders(owner: OrdersOwner?): List<ParcelOrder> = shownState.value.orders(owner)
 
+    private val undoState = MutableStateFlow<ParcelOrder?>(null)
+
+    /** The order archived last, as it was before, which its toast's Undo brings back ([restore]). */
+    val undoFlow: StateFlow<ParcelOrder?> = undoState.asStateFlow()
+
+    /** The Undo goes once the toast has had its time: only while it still offers this very order ([undoFlow]). */
+    fun forgetUndo(order: ParcelOrder) {
+        if (undoState.value === order) undoState.value = null
+    }
+
     /**
      * Whether Add keeps an order with only a name, its number to come: an account's, and a guest's on this phone while
      * it has room for one beside its [parcels] and [orders]; never the demo's.
@@ -255,6 +292,7 @@ class ParcelOrdersStore(
         if (owner != null && shownState.value?.owner == owner) return
         generation += 1
         gone.clear()
+        undoState.value = null
         shownState.value = when (owner) {
             is OrdersOwner.Account -> Shown(owner, emptyList())
             OrdersOwner.Device -> device?.let { Shown(owner, deviceState.value) }
@@ -340,13 +378,14 @@ class ParcelOrdersStore(
     }
 
     /**
-     * Removes [id]: it leaves the list at once, then the server forgets it. If that fails, it comes back where it stood
-     * and the orders are read again. A guest's is gone from this phone at once.
+     * Removes [id]: it leaves the list at once, then the server forgets it. If that fails, it comes back where it stood,
+     * the orders are read again and the failure is thrown for the page to say. A guest's is gone from this phone at once.
      */
     suspend fun remove(owner: OrdersOwner?, id: UUID) {
         val shown = shownState.value?.takeIf { owner != null && it.owner == owner } ?: return
         val index = shown.orders.indexOfFirst { it.id == id }
         if (index < 0) return
+        if (undoState.value?.id == id) undoState.value = null
         if (owner == OrdersOwner.Device) {
             setDevice(deviceState.value.filterNot { it.id == id })
             analytics("order-remove", DeliveryAnalytics.Outcome.Success)
@@ -360,7 +399,7 @@ class ParcelOrdersStore(
             client.remove(id)
         } catch (error: CancellationException) {
             throw error
-        } catch (_: Exception) {
+        } catch (error: Exception) {
             if (started != generation) return
             gone -= id
             val current = shownState.value
@@ -368,7 +407,67 @@ class ParcelOrdersStore(
                 shownState.value = current.copy(orders = current.orders.toMutableList().apply { add(index.coerceAtMost(size), order) })
             }
             read(owner)
+            throw error
         }
+    }
+
+    /**
+     * Archives [id]: its card leaves the list for the Archived section at once, and the toast offers its Undo
+     * ([undoFlow]). If the server refuses, it comes back as it was and this throws. A guest's is archived on this phone,
+     * counted as the service counts an account's.
+     */
+    suspend fun archive(owner: OrdersOwner?, id: UUID) {
+        val shown = shownState.value?.takeIf { owner != null && it.owner == owner } ?: return
+        val order = shown.orders.firstOrNull { it.id == id }?.takeIf { !it.isArchived } ?: return
+        val archived = order.copy(archivedAt = DateParser.isoString(now()))
+        if (owner == OrdersOwner.Device) {
+            setDevice(deviceState.value.map { if (it.id == id) archived else it })
+            analytics("order-archive", DeliveryAnalytics.Outcome.Success)
+            undoState.value = order
+            return
+        }
+        replace(owner, archived)
+        val started = generation
+        val answer = try {
+            client.archive(id)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            if (started == generation && orders(owner).firstOrNull { it.id == id } == archived) replace(owner, order)
+            throw error
+        }
+        if (started != generation) return
+        replace(owner, answer)
+        undoState.value = order
+    }
+
+    /**
+     * Brings the archived [id] back to the list once the server has: throws where it can't, a full account's 409 among
+     * them, for the page or the toast to say. A guest's is restored on this phone at once.
+     */
+    suspend fun restore(owner: OrdersOwner?, id: UUID) {
+        val shown = shownState.value?.takeIf { owner != null && it.owner == owner } ?: return
+        val order = shown.orders.firstOrNull { it.id == id } ?: return
+        if (owner == OrdersOwner.Device) {
+            setDevice(deviceState.value.map { if (it.id == id) order.copy(archivedAt = null) else it })
+            analytics("order-restore", DeliveryAnalytics.Outcome.Success)
+        } else {
+            val started = generation
+            val answer = client.restore(id)
+            if (started != generation) return
+            replace(owner, answer)
+        }
+        if (undoState.value?.id == id) undoState.value = null
+    }
+
+    /**
+     * [order] takes the place of the one with its id that [owner]'s list shows, if it shows one. A read begun before may
+     * predate the change, so it is set aside.
+     */
+    private fun replace(owner: OrdersOwner?, order: ParcelOrder) {
+        val shown = shownState.value?.takeIf { it.owner == owner } ?: return
+        reads += 1
+        shownState.value = shown.copy(orders = shown.orders.map { if (it.id == order.id) order else it })
     }
 
     /**
@@ -391,6 +490,7 @@ class ParcelOrdersStore(
     /** Forget all on a guest's phone: its orders go with its parcels, with nothing for the service to hear. */
     fun forgetDevice() {
         setDevice(emptyList())
+        if (shownState.value?.owner == OrdersOwner.Device) undoState.value = null
     }
 
     private val bringing = Mutex()
@@ -410,7 +510,7 @@ class ParcelOrdersStore(
             for (order in deviceState.value.toList()) {
                 if (!current()) break
                 val kept = try {
-                    client.move(order.label, order.note, order.shopOrder?.kept(now()))
+                    client.move(order.label, order.note, order.shopOrder?.kept(now()), archived = order.isArchived)
                 } catch (error: CancellationException) {
                     throw error
                 } catch (_: Exception) {

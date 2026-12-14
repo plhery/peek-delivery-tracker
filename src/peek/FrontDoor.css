@@ -290,7 +290,6 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-device__cards .parcel-section__heading > span { min-width: 20px; height: 20px; padding: 0 6px; font-size: 11px; font-weight: 400; }
 .door-section { display: grid; gap: 8px; }
 .door-device__cards > .door-section--past { margin-top: 10px; }
-.door-device__cards > .door-orders { margin-top: 0; }
 .door-section--past .door-parcel { background: color-mix(in srgb, var(--tone-surface) 35%, var(--paper)); }
 .door-section--past .card-route { --tone-surface: color-mix(in srgb, light-dark(var(--carrier-surface-light), var(--carrier-surface-dark)) 35%, var(--paper)); }
 /* A card swipes away to archive, as on the deliveries: it fills its row, and lets go of its press as a swipe starts. */
@@ -360,9 +359,6 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-move__actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; }
 .door-move__actions .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 .door-move__actions svg { width: 17px; height: 17px; }
-/* The orders waiting for a number follow the parcels, on the account's dashed cards. */
-.door-orders { margin-top: 8px; }
-.door-orders:first-of-type, .door-device__list[hidden] + .door-orders { margin-top: 0; }
 .door-archived { margin-top: 10px; }
 .door-archived > summary { list-style: none; display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 9px 4px; border-radius: 15px; color: var(--ink-soft); font-size: 14px; cursor: pointer; }
 .door-archived > summary::-webkit-details-marker { display: none; }

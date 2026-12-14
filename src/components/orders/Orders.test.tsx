@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AddParcelSheet } from '../AddParcelSheet';
@@ -6,11 +6,12 @@ import { trackAction } from '../../lib/analytics';
 import { lookupCarrier } from '../../lib/carrierDetection';
 import { shopPlatformBrand } from '../../lib/carrierBrand';
 import { resetShopShown } from '../../lib/shopShown';
+import { SWIPE_ACTION_STORAGE_KEY } from '../../lib/swipeAction';
 import { findOrderCard, OrderCard, OrderCards } from './OrderCards';
 
 vi.mock('../../lib/carrierDetection', () => ({ lookupCarrier: vi.fn() }));
 vi.mock('../../lib/analytics', async (original) => ({ ...await original<typeof import('../../lib/analytics')>(), trackAction: vi.fn() }));
-afterEach(() => { vi.resetAllMocks(); });
+afterEach(() => { vi.resetAllMocks(); localStorage.removeItem(SWIPE_ACTION_STORAGE_KEY); });
 
 const apiAuth = { userId: 'test-user', getAccessToken: async () => 'test-token' };
 const order = { id: '57000000-0000-4000-a000-000000000001', label: 'Shoes from the shop', note: 'Size 42', created_at: '2026-12-05T10:00:00Z' };
@@ -109,11 +110,44 @@ describe('an order in the list', () => {
     expect(findOrderCard(order.id)).toBe(open);
   });
 
-  it('draws a visitor\'s order on the front door as its parcels\' cards are', () => {
-    render(<OrderCard order={order} onOpen={vi.fn()} door />);
+  it('draws a visitor\'s order on the front door as its parcels\' cards are, without a swipe', () => {
+    render(<OrderCard order={order} onOpen={vi.fn()} onArchive={vi.fn()} door />);
     const card = document.querySelector<HTMLElement>(`[data-order="${order.id}"]`)!;
     expect(card).toHaveClass('door-parcel');
     expect(within(card).getByRole('button', { name: 'Add tracking number' })).toBeInTheDocument();
+    expect(card.querySelector('.parcel-card-swipe__tray')).toBeNull();
+  });
+
+  // The tray's button is hidden from assistive technology until the swipe shows it; a click stands for the swipe.
+  it('is archived by a swipe left, as a parcel\'s card is, and counted', async () => {
+    const onArchive = vi.fn(async () => {});
+    render(<OrderCards orders={[order]} onOpen={vi.fn()} onArchive={onArchive} onDelete={vi.fn()} />);
+    const tray = screen.getByLabelText('Archive Shoes from the shop');
+    expect(tray).toHaveTextContent('Archive');
+    fireEvent.click(tray);
+    await waitFor(() => expect(onArchive).toHaveBeenCalledExactlyOnceWith(order));
+    expect(trackAction).toHaveBeenCalledWith('card-swipe-archive');
+  });
+
+  it('asks before a swipe deletes it, in the order\'s words, when Settings say delete', async () => {
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    const onDelete = vi.fn(async () => {});
+    render(<OrderCards orders={[order]} onOpen={vi.fn()} onArchive={vi.fn()} onDelete={onDelete} />);
+    fireEvent.click(screen.getByLabelText('Delete Shoes from the shop'));
+    const question = await screen.findByRole('dialog', { name: 'Permanently delete Shoes from the shop?' });
+    expect(question).toHaveTextContent('Order actions');
+    expect(question).toHaveTextContent('Its name, note and shop will be erased. This can’t be undone.');
+    expect(trackAction).toHaveBeenCalledWith('card-swipe-delete');
+    expect(onDelete).not.toHaveBeenCalled();
+    fireEvent.click(within(question).getByRole('button', { name: 'Delete permanently' }));
+    await waitFor(() => expect(onDelete).toHaveBeenCalledExactlyOnceWith(order));
+  });
+
+  it('says a refused archive under its card, which stays', async () => {
+    render(<OrderCards orders={[order]} onOpen={vi.fn()} onArchive={vi.fn(async () => { throw new Error('Orders answered 500'); })} />);
+    fireEvent.click(screen.getByLabelText('Archive Shoes from the shop'));
+    expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t archive this order. Try again.');
+    expect(document.querySelector(`[data-order="${order.id}"]`)).not.toBeNull();
   });
 });
 

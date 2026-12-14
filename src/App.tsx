@@ -80,6 +80,10 @@ import { NewStampLine } from './components/passport/NewStampLine';
 import { accountScreensCode } from './accountCode';
 
 const DETAIL_HISTORY_KEY = 'parcelPostDetail';
+
+/** Something just archived, which the undo toast brings back. */
+type UndoItem = { kind: 'parcel'; parcel: ParcelWithEvents } | { kind: 'order'; order: ApiParcelOrder };
+const undoId = (item: UndoItem) => item.kind === 'parcel' ? item.parcel.id : item.order.id;
 const PARCEL_VIEW_CONTROLS_ID = 'parcel-view-controls';
 
 /** How keeping a parcel from its link ended, as the deliveries say it. */
@@ -158,7 +162,8 @@ export default function App({
   // The order or the wait for a shop whose page is open, out of its card.
   const [cardPage, openCardPage, closeCardPage] = usePageStep<
     { kind: 'order'; id: string; origin: CardOrigin | null; forNumber: boolean } | { kind: 'wait'; id: string; origin: CardOrigin | null }>();
-  const openOrder = cardPage?.kind === 'order' ? parcelOrders.orders.find((order) => order.id === cardPage.id) ?? null : null;
+  const openOrder = cardPage?.kind === 'order'
+    ? parcelOrders.orders.find((order) => order.id === cardPage.id) ?? parcelOrders.archived.find((order) => order.id === cardPage.id) ?? null : null;
   const openWait = cardPage?.kind === 'wait' ? shopWaits.waits.find((wait) => wait.id === cardPage.id) ?? null : null;
   // A page whose order became a parcel, or whose shop shipped, closes: the list shows what took its place.
   const cardPageGone = Boolean(cardPage) && !openOrder && !openWait;
@@ -183,7 +188,8 @@ export default function App({
   const appShortcut = useRef<AppShortcut | null>(null);
   const [parcelBurst, setParcelBurst] = useState<string | null>(null);
   const finishParcelBurst = useCallback(() => setParcelBurst(null), []);
-  const [undoParcel, setUndoParcel] = useState<ParcelWithEvents | null>(null);
+  // What was just archived, a parcel or an order: the toast offers to bring it back.
+  const [undoItem, setUndoItem] = useState<UndoItem | null>(null);
   const [undoing, setUndoing] = useState(false);
   const [undoError, setUndoError] = useState<string | null>(null);
   // Working notices report a refresh in progress and stay until it ends.
@@ -283,10 +289,10 @@ export default function App({
   }, []);
 
   useEffect(() => {
-    if (!undoParcel || undoing || undoError) return;
-    const timeout = window.setTimeout(() => setUndoParcel(null), 7_000);
+    if (!undoItem || undoing || undoError) return;
+    const timeout = window.setTimeout(() => setUndoItem(null), 7_000);
     return () => window.clearTimeout(timeout);
-  }, [undoParcel, undoing, undoError]);
+  }, [undoItem, undoing, undoError]);
 
   useEffect(() => {
     if (!refreshNotice || refreshNotice.working) return;
@@ -492,21 +498,47 @@ export default function App({
     }
   }
 
+  // The toast no longer offers to bring back what was restored or deleted.
+  const forgetUndo = (id: string) => setUndoItem((current) => current && undoId(current) === id ? null : current);
+
   async function handleArchive(parcel: ParcelWithEvents) {
     await changeList(() => removeParcel(parcel.id));
     if (openParcelId === parcel.id) closeParcelDetail();
     setUndoError(null);
     setUndoing(false);
-    setUndoParcel(parcel);
+    setUndoItem({ kind: 'parcel', parcel });
   }
 
   async function handleDelete(parcel: ParcelWithEvents) {
     await changeList(() => deleteParcel(parcel.id));
     if (openParcelId === parcel.id) closeParcelDetail();
-    setUndoParcel((current) => current?.id === parcel.id ? null : current);
+    forgetUndo(parcel.id);
     setRefreshNotice({ mark: 'success', text: t('app.deletedToast', {
       name: parcel.label || t('common.parcel'),
     }) });
+  }
+
+  // An order is archived, restored and deleted as a parcel is, from its card or its page, which closes.
+  const orderPageOpen = (order: ApiParcelOrder) => cardPage?.kind === 'order' && cardPage.id === order.id;
+  async function archiveOrder(order: ApiParcelOrder) {
+    await changeList(() => parcelOrders.archive(order.id));
+    if (orderPageOpen(order)) closeCardPage();
+    setUndoError(null);
+    setUndoing(false);
+    setUndoItem({ kind: 'order', order });
+  }
+
+  async function restoreOrder(order: ApiParcelOrder) {
+    await changeList(() => parcelOrders.restore(order.id));
+    forgetUndo(order.id);
+    if (orderPageOpen(order)) closeCardPage();
+  }
+
+  async function deleteOrder(order: ApiParcelOrder) {
+    await changeList(() => parcelOrders.remove(order.id));
+    if (orderPageOpen(order)) closeCardPage();
+    forgetUndo(order.id);
+    setRefreshNotice({ mark: 'success', text: t('app.deletedToast', { name: order.label }) });
   }
 
   function clearView() {
@@ -518,18 +550,19 @@ export default function App({
 
   async function handleRestore(parcel: ParcelWithEvents) {
     await changeList(() => restoreParcel(parcel.id));
-    setUndoParcel((current) => current?.id === parcel.id ? null : current);
+    forgetUndo(parcel.id);
     if (openParcelId === parcel.id) closeParcelDetail();
   }
 
   async function undoArchive() {
-    if (!undoParcel || undoing) return;
+    if (!undoItem || undoing) return;
     setUndoing(true);
     setUndoError(null);
     try {
-      await handleRestore(undoParcel);
+      if (undoItem.kind === 'parcel') await handleRestore(undoItem.parcel);
+      else await restoreOrder(undoItem.order);
     } catch (reason) {
-      setUndoError(userErrorMessage(reason, t, 'detail.restoreFailed'));
+      setUndoError(userErrorMessage(reason, t, undoItem.kind === 'parcel' ? 'detail.restoreFailed' : 'order.restoreFailed'));
     } finally {
       setUndoing(false);
     }
@@ -548,7 +581,7 @@ export default function App({
 
   async function resetDemo() {
     await resetDemoData();
-    setUndoParcel(null); setUndoError(null); setRefreshNotice(null);
+    setUndoItem(null); setUndoError(null); setRefreshNotice(null);
     setParcelBurst(null); setOpenParcelId(null); setDetailOrigin(null);
     setQuery(''); setStatusFilter('all'); setCarrierFilter('');
     setViewNow(Date.now());
@@ -590,7 +623,11 @@ export default function App({
 
   const allArrived = !hasCustomView && listed.length > 0 && shopWaits.waits.length === 0 && parcelOrders.orders.length === 0
     && listed.every((parcel) => isDelivered(parcel.events));
-  const onTheWayCards = remainingDeliveries.length > 0 ? (
+  const openOrderCard = (order: ApiParcelOrder, card: HTMLElement, forNumber: boolean) =>
+    openCardPage({ kind: 'order', id: order.id, origin: captureCardOrigin(card), forNumber });
+  // The parcels still awaited follow the parcels on their way in the same grid, so that no cell is left empty between
+  // them: those a shop has yet to ship, then the orders without a number.
+  const onTheWayCards = remainingDeliveries.length > 0 || shopWaits.waits.length > 0 || parcelOrders.orders.length > 0 ? (
     <div className="parcel-grid">
       {remainingDeliveries.map((parcel) => (
         <ParcelCard
@@ -599,11 +636,16 @@ export default function App({
           arrived={delivered.arrived(parcel)}
           onOpen={(p, source) => openParcelDetail(p.id, source)}
           onArchive={handleArchive}
+          onDelete={handleDelete}
         />
       ))}
+      <ShopWaitCards waits={shopWaits.waits}
+        onOpen={(wait, card) => openCardPage({ kind: 'wait', id: wait.id, origin: captureCardOrigin(card) })} />
+      <OrderCards orders={parcelOrders.orders} onOpen={openOrderCard} onArchive={archiveOrder} onDelete={deleteOrder} />
     </div>
   ) : null;
-  const nextCard = nextParcel && <div className="delivery-next"><ParcelCard key={nextParcel.id} parcel={delivered.current(nextParcel)} arrived={delivered.arrived(nextParcel)} variant="hero" onOpen={(parcel, source) => openParcelDetail(parcel.id, source)} onArchive={handleArchive} /></div>;
+  const nextCard = nextParcel && <div className="delivery-next"><ParcelCard key={nextParcel.id} parcel={delivered.current(nextParcel)} arrived={delivered.arrived(nextParcel)} variant="hero" onOpen={(parcel, source) => openParcelDetail(parcel.id, source)} onArchive={handleArchive} onDelete={handleDelete} /></div>;
+  const archivedCount = archivedParcels.length + parcelOrders.archived.length;
 
   // The landing opens at its top: the links to it stand at the foot of the list and of Settings.
   const openLanding = onOpenLanding && (() => {
@@ -731,7 +773,7 @@ export default function App({
           </div>
         )}
 
-        {!loading && !error && !down && parcels.length === 0 && !shopWaits.waits.length && !parcelOrders.orders.length && (
+        {!loading && !error && !down && parcels.length === 0 && !shopWaits.waits.length && !parcelOrders.orders.length && !parcelOrders.archived.length && (
           <div className="empty-state">
             <ParcelIllustration className="empty-state__parcel" />
             <p className="empty-state__eyebrow">{t('app.emptyEyebrow')}</p>
@@ -764,19 +806,12 @@ export default function App({
               {prioritized.attention.map(({ parcel, reason }) => (
                 <ParcelCard key={parcel.id} parcel={delivered.current(parcel)} arrived={delivered.arrived(parcel)}
                   notice={noticeFor(delivered.arrived(parcel) ? delivered.was(parcel) : delivered.current(parcel), reason)}
-                  onOpen={(p, source) => openParcelDetail(p.id, source)} onArchive={handleArchive} />
+                  onOpen={(p, source) => openParcelDetail(p.id, source)} onArchive={handleArchive} onDelete={handleDelete} />
               ))}
             </div>
           </section>
         )}
         {!loading && onTheWayCards}
-        {/* The parcels still awaited share one grid: those a shop has yet to ship, then the orders without a number. */}
-        {!loading && (shopWaits.waits.length > 0 || parcelOrders.orders.length > 0) && <div className="parcel-grid parcel-awaited">
-          <ShopWaitCards waits={shopWaits.waits}
-            onOpen={(wait, card) => openCardPage({ kind: 'wait', id: wait.id, origin: captureCardOrigin(card) })} />
-          <OrderCards orders={parcelOrders.orders}
-            onOpen={(order, card, forNumber) => openCardPage({ kind: 'order', id: order.id, origin: captureCardOrigin(card), forNumber })} />
-        </div>}
         {!loading && !error && allArrived && (
           <div className="delivery-arrived">
             <Icon name="check" />
@@ -803,6 +838,7 @@ export default function App({
                   parcel={parcel}
                   onOpen={(p, source) => openParcelDetail(p.id, source)}
                   onArchive={handleArchive}
+                  onDelete={handleDelete}
                   footer={<NewStampLine items={passportNews.byParcel.get(parcel.id)} onOpen={() => switchTab('passport')} />}
                 />
               ))}
@@ -826,13 +862,14 @@ export default function App({
                   parcel={parcel}
                   onOpen={(p, source) => openParcelDetail(p.id, source)}
                   onArchive={handleArchive}
+                  onDelete={handleDelete}
                 />
               ))}
             </div>
           </section>
         )}
 
-        {!loading && archivedParcels.length > 0 && (
+        {!loading && archivedCount > 0 && (
           <section
             className="parcel-section archived-section"
             aria-labelledby="archived-parcels-title"
@@ -840,7 +877,7 @@ export default function App({
             <details onToggle={(event) => { if (event.currentTarget.open) trackAction('archive-open'); }}>
               <summary>
                 <Icon name="archive" /><span id="archived-parcels-title">{t('app.archived')}</span>
-                <span className="archived-section__count">{archivedParcels.length}</span>
+                <span className="archived-section__count">{archivedCount}</span>
                 <Icon name="chevron" className="archived-section__chevron" />
               </summary>
               <div className="parcel-grid">
@@ -852,6 +889,7 @@ export default function App({
                     footer={<NewStampLine items={passportNews.byParcel.get(parcel.id)} onOpen={() => switchTab('passport')} />}
                   />
                 ))}
+                <OrderCards orders={parcelOrders.archived} onOpen={openOrderCard} />
               </div>
             </details>
           </section>
@@ -903,7 +941,7 @@ export default function App({
           apiAuth={apiAuth}
           eligible={tab === 'deliveries' && parcels.length > 0 && !loading && !error
             && !authenticationRequired && !adding && !openParcelId && !cardPage && !parcelBurst
-            && !undoParcel && !refreshNotice}
+            && !undoItem && !refreshNotice}
         />
       )}
 
@@ -955,10 +993,9 @@ export default function App({
           onClose={closeCardPage}
           onRename={(label) => parcelOrders.change(openOrder.id, { label })}
           onSaveNote={(note, keepalive) => parcelOrders.change(openOrder.id, { note }, keepalive)}
-          onRemove={() => {
-            void parcelOrders.remove(openOrder.id);
-            closeCardPage();
-          }}
+          onArchive={() => archiveOrder(openOrder)}
+          onRestore={() => restoreOrder(openOrder)}
+          onDelete={() => deleteOrder(openOrder)}
           onAddNumber={(text) => addOrderNumber(openOrder, text)}
           onOpenParcel={(parcelId) => openParcelDetail(parcelId)}
         />
@@ -977,11 +1014,11 @@ export default function App({
         />
       )}
 
-      {undoParcel && (
+      {undoItem && (
         <div className="undo-toast" role="status">
           <ToastMark kind="archive" />
           <span className="undo-toast__message">
-            <span>{t('app.archivedToast', { name: undoParcel.label || t('common.parcel') })}</span>
+            <span>{t('app.archivedToast', { name: undoItem.kind === 'parcel' ? undoItem.parcel.label || t('common.parcel') : undoItem.order.label })}</span>
             {undoError && <small role="alert">{undoError}</small>}
           </span>
           <button type="button" disabled={undoing} onClick={() => void undoArchive()}>
@@ -990,7 +1027,7 @@ export default function App({
         </div>
       )}
 
-      {refreshNotice && !undoParcel && (
+      {refreshNotice && !undoItem && (
         <div className="action-toast" role="status">
           <ToastMark kind={refreshNotice.mark} />
           <span>{refreshNotice.text}</span>

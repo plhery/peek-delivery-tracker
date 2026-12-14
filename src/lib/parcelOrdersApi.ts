@@ -22,8 +22,9 @@ async function answer<T>(response: Response): Promise<T> {
   return await response.json() as T;
 }
 
+/** The account's orders, the archived ones too: those carry `archived_at`. */
 export async function listOrders(auth: ApiAuth, signal?: AbortSignal): Promise<ApiParcelOrder[]> {
-  return (await answer<ApiParcelOrdersResponse>(await authenticatedFetch('/api/orders', auth, { signal }))).orders;
+  return (await answer<ApiParcelOrdersResponse>(await authenticatedFetch('/api/orders?include=archived', auth, { signal }))).orders;
 }
 
 /** What a new order may say besides its title. */
@@ -31,6 +32,8 @@ export interface OrderToKeep {
   note?: string;
   /** A guest kept it on this device and signing in brings it along: the server counts it as moved, not kept again. */
   fromDevice?: boolean;
+  /** Archived on that device: it stays archived in the account. */
+  archived?: boolean;
   shop?: string;
   /** YYYY-MM-DD. */
   orderedOn?: string;
@@ -38,10 +41,10 @@ export interface OrderToKeep {
 }
 
 /** Keeps an order named `label`, with no number yet. */
-export async function keepOrder(label: string, auth: ApiAuth, { note, fromDevice = false, shop, orderedOn, stage }: OrderToKeep = {}): Promise<ApiParcelOrder> {
+export async function keepOrder(label: string, auth: ApiAuth, { note, fromDevice = false, archived = false, shop, orderedOn, stage }: OrderToKeep = {}): Promise<ApiParcelOrder> {
   const body: ApiCreateParcelOrderRequest = {
     label, ...(note ? { note } : {}), ...(shop ? { shop } : {}), ...(orderedOn ? { ordered_on: orderedOn } : {}), ...(stage ? { stage } : {}),
-    ...(fromDevice ? { from_device: true } : {}),
+    ...(fromDevice ? { from_device: true } : {}), ...(archived ? { archived: true } : {}),
   };
   const response = await authenticatedFetch('/api/orders', auth, { method: 'POST', body: JSON.stringify(body) });
   const order = await answer<ApiParcelOrder>(response);
@@ -54,6 +57,17 @@ export async function changeOrder(id: string, changes: { label?: string; note?: 
   return answer(await authenticatedFetch(`/api/orders/${encodeURIComponent(id)}`, auth, { method: 'PATCH', body: JSON.stringify(changes), ...(keepalive ? { keepalive } : {}) }));
 }
 
+/** Archives an order: off the list, into Archived. */
+export async function archiveOrder(id: string, auth: ApiAuth): Promise<ApiParcelOrder> {
+  return answer(await authenticatedFetch(`/api/orders/${encodeURIComponent(id)}/archive`, auth, { method: 'POST' }));
+}
+
+/** Brings an archived order back to the list; refused with 409 while the account follows as many parcels as it can. */
+export async function restoreOrder(id: string, auth: ApiAuth): Promise<ApiParcelOrder> {
+  return answer(await authenticatedFetch(`/api/orders/${encodeURIComponent(id)}/restore`, auth, { method: 'POST' }));
+}
+
+/** Deletes an order for good; one already gone counts as deleted. */
 export async function removeOrder(id: string, auth: ApiAuth): Promise<void> {
   const response = await authenticatedFetch(`/api/orders/${encodeURIComponent(id)}`, auth, { method: 'DELETE' });
   if (!response.ok && response.status !== 404) throw new OrderRequestError(`Orders answered ${response.status}`, response.status);

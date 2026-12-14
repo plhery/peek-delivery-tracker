@@ -1,5 +1,5 @@
 import { AutoCarrierNotice } from './AutoCarrierNotice';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import { deliveringCarrierId, deliveryLineKey, displayedCarrierId, carrierInfo } from '../lib/carriers';
 import { localizedDatePhrase, localizedDeliveryEstimate, useI18n } from '../i18n';
 import { estimateDays, localizedRelativeTime } from '../lib/messages';
@@ -15,7 +15,6 @@ import { shopStopped, useShopStoppedShown } from '../lib/shopStopped';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { pickupPoint } from '../lib/pickupPoint';
 import { currentEvent, isDelivered } from '../lib/stages';
-import { userErrorMessage } from '../lib/userMessages';
 import type { ParcelWithEvents } from '../types';
 import { CarrierMark } from './CarrierMark';
 import { ShopCardLine } from './ShopStoppedNotice';
@@ -23,7 +22,7 @@ import { carrierBrand } from '../lib/carrierBrand';
 import { Icon } from './Icon';
 import { CardRoute, NextUpEngraving, useParcelRoute } from './ParcelMap';
 import { ParcelStamp } from './ParcelStamp';
-import { bindSwipeRow, type SwipeRow } from '../lib/swipeRow';
+import { useCardSwipe } from './CardSwipe';
 import { Glyph } from '../peek/parcel/glyphs';
 import { NameWithMark } from './note/NoteMark';
 import { hasNote } from '../lib/parcelNote';
@@ -33,10 +32,12 @@ import { peekAiCardLikely, peekAiCardWords } from '../lib/peekAi';
 import { usePeekAiLikelyShown } from '../lib/peekAiLikelyShown';
 import { PeekAiPhrase, useParcelPeekAi } from './PeekAi';
 
-export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regular', arrived = false, footer }: {
+export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, variant = 'regular', arrived = false, footer }: {
   parcel: ParcelWithEvents;
   onOpen: (parcel: ParcelWithEvents, source: HTMLButtonElement) => void;
+  /** Swiping the card left archives it, or deletes it once confirmed when Settings has the swipe delete. */
   onArchive?: (parcel: ParcelWithEvents) => Promise<unknown>;
+  onDelete?: (parcel: ParcelWithEvents) => Promise<unknown>;
   notice?: string;
   variant?: 'regular' | 'hero';
   /**
@@ -117,41 +118,12 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   }, [unflagging]);
   const flagChip = flag && <span ref={chip} className={`parcel-card__notice${flagged?.calm ? ' parcel-card__notice--calm' : ''}`}
     data-leaving={unflagging ? '' : undefined}>{flagIcon}{flag}</span>;
-  const row = useRef<HTMLDivElement>(null);
   const button = useRef<HTMLButtonElement>(null);
-  const tray = useRef<HTMLDivElement>(null);
-  const block = useRef<HTMLDivElement>(null);
-  const ears = useRef<HTMLSpanElement>(null);
-  const action = useRef<HTMLButtonElement>(null);
-  const swipe = useRef<SwipeRow | null>(null);
-  const [open, setOpen] = useState(false);
-  const [archiving, setArchiving] = useState(false);
-  const [archiveError, setArchiveError] = useState<string | null>(null);
-  const latest = useRef({ parcel, onArchive, t });
-  useEffect(() => { latest.current = { parcel, onArchive, t }; });
-  const swipeable = Boolean(onArchive);
-  useEffect(() => {
-    if (!swipeable || !row.current || !button.current || !tray.current || !block.current || !ears.current || !action.current) return;
-    const controller = bindSwipeRow({ row: row.current, card: button.current, tray: tray.current, block: block.current, ears: ears.current, action: action.current }, {
-      // The next parcel takes the hero's place, so the page keeps its height.
-      reflow: !hero,
-      onOpenChange: setOpen,
-      onArchiveStart: () => { setArchiveError(null); setArchiving(true); },
-      onArchive: async () => {
-        const { parcel, onArchive, t } = latest.current;
-        try {
-          await onArchive?.(parcel);
-          return true;
-        } catch (reason) {
-          setArchiving(false);
-          setArchiveError(userErrorMessage(reason, t, 'detail.archiveFailed'));
-          return false;
-        }
-      },
-    });
-    swipe.current = controller;
-    return () => { controller.destroy(); swipe.current = null; };
-  }, [swipeable, hero]);
+  // The next parcel takes the hero's place, so the page keeps its height.
+  const { row, swipe, busy: archiving, error: archiveError, tray, dialog } = useCardSwipe(button, {
+    kind: 'parcel', name: parcelName, question: parcel.label || t('common.parcel').toLocaleLowerCase(languageTag), reflow: !hero,
+    onArchive: onArchive && (() => onArchive(parcel)), onDelete: onDelete && (() => onDelete(parcel)),
+  });
   const statusSummary = completionDate ? `${statusLabel} ${localizedDatePhrase(completionDate, t)}`
     : pickupPlace ? `${statusLabel} · ${pickupPlace}` : statusLabel;
   // A private note shows as a quiet mark after the name, and the row says so.
@@ -180,13 +152,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
 
   return <div ref={row} data-parcel-id={parcel.id} data-carrier={carrier.id} data-arrived={turned ? '' : arrived ? 'turning' : undefined} style={branding.style} className={`parcel-card-swipe${hero ? ' parcel-card-swipe--hero' : ''}`}>
     <div className="parcel-card-swipe__clip">
-      {onArchive && <div ref={tray} className="parcel-card-swipe__tray">
-        <div ref={block} className="parcel-card-swipe__block">
-          <span ref={ears} className="parcel-card-swipe__ears" />
-          <button ref={action} type="button" className="parcel-card-swipe__archive" aria-label={t('parcel.archiveAria', { name: parcelName })}
-            aria-hidden={!open} tabIndex={open ? 0 : -1} disabled={archiving} onClick={() => swipe.current?.archive()}><Icon name="archive" /><span>{t('parcel.archive')}</span></button>
-        </div>
-      </div>}
+      {tray}
       <button ref={button} type="button" className={`parcel-card${hero ? ' parcel-card--hero' : ''}${placed ? (hero ? ' parcel-card--map' : ' parcel-card--route') : ''}${parcel.archivedAt ? ' parcel-card--archived' : ''}`}
         disabled={archiving} aria-busy={archiving} aria-label={label}
         onClick={(event) => {
@@ -221,5 +187,6 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
     </div>
     {footer}
     {archiveError && <p className="parcel-card__error" role="alert">{archiveError}</p>}
+    {dialog}
   </div>;
 }

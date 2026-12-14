@@ -55,6 +55,7 @@ import com.plhery.peekdeliverytracker.core.ParcelStore
 import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.ReviewRequester
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.linkPostcodeAnswer
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -81,6 +82,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -325,6 +327,12 @@ interface DeliveriesSource {
 
     /** Switches "Dot on updated parcels" at once, then saves it with the account's preferences, if there is an account. */
     fun setMarkNewUpdates(enabled: Boolean)
+
+    /** What swiping a parcel's or an order's card left does, "Swipe left on a card" in Settings, kept on this phone. */
+    val swipeAction: StateFlow<SwipeAction>
+
+    /** Cards swiped left do [action] from now on. */
+    fun setSwipeAction(action: SwipeAction)
 
     /** Whether cards, pages and widgets show Peek AI's estimates, "Peek AI" in Settings, on until turned off. */
     val showPeekAi: StateFlow<Boolean>
@@ -801,6 +809,10 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         container.scope.launch { container.parcels.setMarkNewUpdates(enabled) }
     }
 
+    override val swipeAction get() = container.swipeAction
+
+    override fun setSwipeAction(action: SwipeAction) = container.setSwipeAction(action)
+
     override val showPeekAi get() = container.parcels.showPeekAiFlow
     override val offersPeekAi get() = container.configuration.offersPeekAi
 
@@ -999,8 +1011,11 @@ class UndoClock {
     /** Whether TalkBack, another service that explores by touch, or Switch Access is on, as the window last read it. */
     val held = MutableStateFlow(false)
 
-    /** Counts `undo`'s seven seconds, while it is the Undo `shown` and isn't [held], then has it forgotten. */
-    fun count(undo: Parcel, shown: StateFlow<Parcel?>, scope: CoroutineScope, forget: (Parcel) -> Unit) {
+    /**
+     * Counts `undo`'s seven seconds, while it is the Undo `shown` and isn't [held], then has it forgotten: a parcel's, or
+     * an order's.
+     */
+    fun <T : Any> count(undo: T, shown: StateFlow<T?>, scope: CoroutineScope, forget: (T) -> Unit) {
         scope.launch {
             combine(shown, held) { now, held -> if (now === undo) !held else null }
                 .distinctUntilChanged()
@@ -1042,13 +1057,13 @@ class ListMessages {
 
     /**
      * Shows a message in place of the one before, a new one even in the same words, and counts its time in `scope`
-     * while it shows and `undo` shows none, then has it go ([end]).
+     * while it shows and `undo` shows none (a parcel's or an order's), then has it go ([end]).
      */
     internal fun show(
         text: String,
         warning: Boolean,
         news: ParcelStore.LeftOnDevice?,
-        undo: StateFlow<Parcel?>,
+        undo: Flow<Any?>,
         scope: CoroutineScope,
         end: (ListToast) -> Unit,
     ): ListToast {

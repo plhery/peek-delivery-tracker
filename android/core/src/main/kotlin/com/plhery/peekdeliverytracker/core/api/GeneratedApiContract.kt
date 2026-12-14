@@ -12686,6 +12686,7 @@ data class ParcelOrder(
     @SerialName("ordered_on") val orderedOn: String? = null,
     val stage: OrderStage? = null,
     @SerialName("stage_at") val stageAt: String? = null,
+    @SerialName("archived_at") val archivedAt: String? = null,
 )
 
 @Serializable
@@ -12701,6 +12702,7 @@ data class CreateParcelOrderRequest(
     @SerialName("ordered_on") val orderedOn: String? = null,
     val stage: OrderStage? = null,
     @SerialName("from_device") val fromDevice: Boolean? = null,
+    val archived: Boolean? = null,
 )
 
 @Serializable

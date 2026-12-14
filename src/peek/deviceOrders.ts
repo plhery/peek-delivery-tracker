@@ -9,8 +9,9 @@ import { cleanParcelName } from './parcelName';
  * The orders a visitor keeps on this device before the shop sends their tracking numbers, as an account keeps its own
  * (`/api/orders`): a name and a note each, and the shop, the day it was ordered and the stage when they are known, in
  * this browser and nowhere else. They take room on the device as its parcels do ([recents.ts](./recents.ts)), and are
- * drawn as an account's are (`asParcelOrder`). Adding the number is a lookup like any other, which takes the order's
- * name, note and shop; signing in brings them into the account.
+ * drawn as an account's are (`asParcelOrder`). One archived folds away with the archived parcels until it is restored.
+ * Adding the number is a lookup like any other, which takes the order's name, note and shop; signing in brings them
+ * into the account, the archived ones archived.
  */
 export const ORDERS_STORAGE_KEY = 'sdt.peek.orders.v1'; // gitleaks:allow -- public localStorage name
 const eventName = 'peek-orders-change';
@@ -31,6 +32,8 @@ export interface DeviceOrder extends DeviceOrderDetails {
   name: string;
   note?: string;
   createdAt: string;
+  /** When it was archived; none while it is on the list. */
+  archivedAt?: string;
 }
 
 const EMPTY: DeviceOrder[] = [];
@@ -62,11 +65,12 @@ export function orderDetails(value: unknown): DeviceOrderDetails {
 
 function order(value: unknown): DeviceOrder | null {
   if (!value || typeof value !== 'object') return null;
-  const { id, name, note, createdAt } = value as Partial<Record<keyof DeviceOrder, unknown>>;
+  const { id, name, note, createdAt, archivedAt } = value as Partial<Record<keyof DeviceOrder, unknown>>;
   const cleaned = typeof name === 'string' ? cleanParcelName(name) : null;
   if (typeof id !== 'string' || !id || !cleaned || typeof createdAt !== 'string') return null;
   const text = typeof note === 'string' && note.trim() ? clipNote(note.trim()) : undefined;
-  return { id, name: cleaned, ...(text ? { note: text } : {}), createdAt, ...orderDetails(value) };
+  const archived = typeof archivedAt === 'string' && Number.isFinite(Date.parse(archivedAt)) ? archivedAt : undefined;
+  return { id, name: cleaned, ...(text ? { note: text } : {}), createdAt, ...orderDetails(value), ...(archived ? { archivedAt: archived } : {}) };
 }
 
 /** A guest's order as an account's order is served (`/api/orders`), for the same cards and page to draw. */
@@ -77,6 +81,7 @@ export function asParcelOrder(kept: DeviceOrder): ApiParcelOrder {
     ...(shop ? { from_shop: shop } : {}),
     ...(kept.orderedOn ? { ordered_on: kept.orderedOn } : {}),
     ...(kept.stage ? { stage: kept.stage, ...(kept.stageAt ? { stage_at: kept.stageAt } : {}) } : {}),
+    ...(kept.archivedAt ? { archived_at: kept.archivedAt } : {}),
   };
 }
 
@@ -159,6 +164,19 @@ export function changeDeviceOrder(id: string, changes: { name: string; note: str
   const existing = list.find((kept) => kept.id === id);
   const changed = existing && order({ ...existing, name: changes.name, note: changes.note });
   if (changed) write(list.map((kept) => kept.id === id ? changed : kept));
+}
+
+/** Archives an order, or brings it back to the list. */
+export function archiveDeviceOrder(id: string, archived: boolean, now = Date.now()): void {
+  const list = read();
+  if (!list.some((kept) => kept.id === id && Boolean(kept.archivedAt) !== archived)) return;
+  write(list.map((kept) => {
+    if (kept.id !== id) return kept;
+    const next = { ...kept };
+    if (archived) next.archivedAt = new Date(now).toISOString();
+    else delete next.archivedAt;
+    return next;
+  }));
 }
 
 export function forgetDeviceOrder(id: string): void {

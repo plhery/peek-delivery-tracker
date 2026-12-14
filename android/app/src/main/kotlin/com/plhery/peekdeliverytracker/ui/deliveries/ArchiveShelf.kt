@@ -31,6 +31,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -44,12 +45,14 @@ import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.displayDate
 import com.plhery.peekdeliverytracker.core.isFinal
 import com.plhery.peekdeliverytracker.core.metadata
+import com.plhery.peekdeliverytracker.core.orderStatus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
@@ -70,10 +73,11 @@ import java.time.Instant
 import java.util.UUID
 
 /**
- * `ExperimentalArchiveShelf` (A-S39): the archived parcels under the deliveries, behind a header that names them and
- * counts them, its chevron turned up while they show. A tap shows or hides them with a snappy 0.3 s fade and slide from
- * the top, and a selection tick; at once under Reduce Motion. `selected` is the parcel shown beside the list;
- * `onLongClick` and `rowModifier` are the list's for each row, as on [ArchivedParcelGroup].
+ * `ExperimentalArchiveShelf` (A-S39): the archived parcels under the deliveries, and the archived orders after them,
+ * behind a header that names them and counts them, its chevron turned up while they show. A tap shows or hides them
+ * with a snappy 0.3 s fade and slide from the top, and a selection tick; at once under Reduce Motion. `selected` is the
+ * parcel or order shown beside the list; `onLongClick`, `rowModifier` and `orderModifier` are the list's for each row,
+ * as on [ArchivedParcelGroup]. An order's row opens its page as a parcel's does ([onOpen]).
  */
 @Composable
 fun ArchiveShelf(
@@ -85,6 +89,8 @@ fun ArchiveShelf(
     selected: UUID? = null,
     onLongClick: ((Parcel) -> Unit)? = null,
     rowModifier: @Composable (Parcel) -> Modifier = { Modifier },
+    orders: List<ParcelOrder> = emptyList(),
+    orderModifier: @Composable (ParcelOrder) -> Modifier = { Modifier },
 ) {
     val localizer = LocalLocalizer.current
     // The localizer is the same in every language: its words are written again as the language changes.
@@ -99,9 +105,9 @@ fun ArchiveShelf(
     Column(modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
         ArchiveShelfHeader(
             title = title,
-            count = parcels.size,
+            count = parcels.size + orders.size,
             expanded = expanded,
-            label = cardLabel(title, parcels.size.toString()),
+            label = cardLabel(title, (parcels.size + orders.size).toString()),
             state = state,
             hint = hint,
             onToggle = { onExpandedChange(!expanded) },
@@ -117,7 +123,10 @@ fun ArchiveShelf(
             exit = if (reduceMotion) ExitTransition.None else
                 fadeOut(spring) + slideOutVertically(springOffset) { -it } + shrinkVertically(springSize, Alignment.Top, clip = false),
         ) {
-            ArchivedParcelGroup(parcels, onOpen, selected = selected, onLongClick = onLongClick, rowModifier = rowModifier)
+            ArchivedParcelGroup(
+                parcels, onOpen, selected = selected, onLongClick = onLongClick, rowModifier = rowModifier, orders = orders,
+                orderModifier = orderModifier,
+            )
         }
     }
 }
@@ -172,10 +181,11 @@ private fun ArchiveShelfHeader(title: String, count: Int, expanded: Boolean, lab
 }
 
 /**
- * `ExperimentalArchivedParcelGroup`: archived parcels' rows on one surface (corner 18, no shadow), each but the last
- * with a hairline under it from past its symbol. The list uses it for a search's archived results too. For each row,
- * `onLongClick` is the list's card menu (Swift's `menu: (Parcel) -> CardMenu`) and `rowModifier` what else the list
- * puts on it, such as the zoom into the parcel's page.
+ * `ExperimentalArchivedParcelGroup`: archived parcels' rows on one surface (corner 18, no shadow), then archived orders'
+ * ([ArchivedOrderRow]), each but the last with a hairline under it from past its symbol. The list uses it for a
+ * search's archived results too. For each parcel's row, `onLongClick` is the list's card menu (Swift's `menu: (Parcel)
+ * -> CardMenu`) and `rowModifier` what else the list puts on it, such as the zoom into the parcel's page; an order's
+ * row has `orderModifier`, and no menu.
  */
 @Composable
 fun ArchivedParcelGroup(
@@ -185,9 +195,24 @@ fun ArchivedParcelGroup(
     selected: UUID? = null,
     onLongClick: ((Parcel) -> Unit)? = null,
     rowModifier: @Composable (Parcel) -> Modifier = { Modifier },
+    orders: List<ParcelOrder> = emptyList(),
+    orderModifier: @Composable (ParcelOrder) -> Modifier = { Modifier },
 ) {
     val hairline = with(LocalDensity.current) { 1.toDp() }
     val divider = PeekTheme.colors.divider
+    val last = parcels.size + orders.size - 1
+    @Composable
+    fun Hairline(index: Int) {
+        if (index < last) {
+            Box(
+                Modifier
+                    .padding(start = 48.dp)
+                    .fillMaxWidth()
+                    .height(hairline)
+                    .background(divider),
+            )
+        }
+    }
     Column(modifier.experimentalSurface(cornerRadius = 18.dp, shadow = false)) {
         parcels.forEachIndexed { index, parcel ->
             key(parcel.id) {
@@ -197,19 +222,68 @@ fun ArchivedParcelGroup(
                 )
                 // The stamps the parcel earned that the passport hasn't shown yet, on a line under its row.
                 NewStampLine(parcel.id, PeekTheme.colors.paper, tucked = false)
-                if (index < parcels.lastIndex) {
-                    Box(
-                        Modifier
-                            .padding(start = 48.dp)
-                            .fillMaxWidth()
-                            .height(hairline)
-                            .background(divider),
-                    )
-                }
+                Hairline(index)
+            }
+        }
+        orders.forEachIndexed { index, order ->
+            key(order.id) {
+                ArchivedOrderRow(order, onOpen = { onOpen(order.id) }, modifier = orderModifier(order), selected = order.id == selected)
+                Hairline(parcels.size + index)
             }
         }
     }
 }
+
+/**
+ * An archived order's row, drawn as an archived parcel's ([ArchivedParcelRow]): the hourglass of a parcel still to come,
+ * its name, its shop (or "Order") and where it stands, and the day it was archived. One button, its texts read
+ * together, that opens the order's page; selected while that page shows beside the list. No menu: its page's ••• has
+ * Restore and Delete permanently.
+ */
+@Composable
+fun ArchivedOrderRow(order: ParcelOrder, onOpen: () -> Unit, modifier: Modifier = Modifier, selected: Boolean = false) {
+    val localizer = LocalLocalizer.current
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val large = PeekTheme.dynamicTypeSize.isAccessibilitySize
+    val detail = "${order.fromShop?.name ?: localizer.text("order.mark")} · ${localizer.orderStatus(order)}"
+    val date = order.archivedAt?.let(DateParser::date)?.let(localizer::shortDate)
+    val lines = if (large) Int.MAX_VALUE else 1
+    Row(
+        modifier
+            .testTag(ARCHIVED_ORDER_ROW)
+            .cardTouches(
+                cardLabel(order.label, detail, date), hint = null, selected = selected, onOpen = onOpen, onLongClick = null,
+                indication = ArchivedRowPress,
+            )
+            .then(if (selected) Modifier.background(colors.ink.copy(alpha = colors.ink.alpha * 0.08f)) else Modifier)
+            .fillMaxWidth()
+            .heightIn(min = 58.dp)
+            .padding(horizontal = 13.dp, vertical = if (large) 10.dp else 0.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (!large) {
+            Box(Modifier.width(28.dp), contentAlignment = Alignment.Center) {
+                PeekSymbol("hourglass", font = type.subheadline, tint = colors.secondaryText)
+            }
+        }
+        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+            Text(
+                order.label, color = colors.label, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
+                maxLines = lines, overflow = TextOverflow.Ellipsis,
+            )
+            Text(detail, color = colors.secondaryText, style = type.caption.sfLines(), maxLines = lines, overflow = TextOverflow.Ellipsis)
+            if (large && date != null) ArchivedDate(date)
+        }
+        Spacer(Modifier.width(6.dp))
+        if (!large && date != null) ArchivedDate(date)
+        PeekSymbol("chevron.right", font = type.style(IosTextStyle.Caption2, FontWeight.Bold), tint = colors.tertiaryLabel)
+    }
+}
+
+/** An archived order's row on the shelf. */
+const val ARCHIVED_ORDER_ROW = "deliveries.archivedOrder"
 
 /**
  * `ExperimentalArchivedParcelRow` (A-S40): an archived parcel's stage symbol in its tint, its name with its note mark,

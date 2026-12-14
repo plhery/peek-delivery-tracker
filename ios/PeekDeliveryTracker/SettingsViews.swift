@@ -581,6 +581,8 @@ struct AccountView: View {
                         SettingsWeightRow()
                         settingsDivider
                         SettingsMarkNewUpdatesRow()
+                        settingsDivider
+                        SettingsSwipeActionRow()
                         // Not on a server with no model, where it would switch nothing.
                         if store.configuration.offersPeekAi {
                             settingsDivider
@@ -1172,6 +1174,42 @@ private struct SettingsMarkNewUpdatesRow: View {
         .accessibilityIdentifier("settings.markNewUpdates")
     }
 }
+
+#if os(iOS)
+/// What swiping a card left does, on this device: archive it, or delete it once the same question as its page's is
+/// answered. Not on a Mac, where cards don't swipe.
+private struct SettingsSwipeActionRow: View {
+    @EnvironmentObject private var localizer: Localizer
+    @AppStorage(SwipeAction.storageKey) private var action = SwipeAction.defaultValue
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 0) {
+            SettingsPickerRow(title: localizer.text("settings.swipeAction"), shown: label(action), spoken: label(action),
+                              selection: Binding(get: { action }, set: { chosen in
+                                  guard chosen != action else { return }
+                                  action = chosen
+                                  DeliveryAnalytics.shared.action(chosen.settingEvent)
+                              })) {
+                ForEach(SwipeAction.allCases, id: \.self) { choice in Text(label(choice)).tag(choice) }
+            }
+            Text(localizer.text("settings.swipeActionHint"))
+                .font(.caption)
+                .foregroundStyle(Brand.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, 15)
+                .padding(.bottom, 13)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("settings.swipeAction")
+        // Counted each time Settings shows the row.
+        .onAppear { DeliveryAnalytics.shared.action("swipe-action-shown") }
+    }
+
+    private func label(_ action: SwipeAction) -> String {
+        localizer.text(action == .archive ? "settings.swipeArchive" : "settings.swipeDelete")
+    }
+}
+#endif
 
 /// Peek AI's own estimates on cards, pages and the widgets: on or off, for the account where there is one.
 private struct SettingsPeekAiRow: View {

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ApiParcelOrder } from '../../generated/apiContract';
+import { OrderRequestError } from '../../lib/parcelOrdersApi';
 import { ParcelAlreadyExistsError } from '../../types';
 import { OrderPage } from './OrderPage';
 
@@ -16,7 +17,9 @@ function open(values: Partial<ApiParcelOrder> = {}, props: Partial<Parameters<ty
     onClose: vi.fn(),
     onRename: vi.fn<(label: string) => Promise<void>>(async () => {}),
     onSaveNote: vi.fn<(note: string | null, keepalive?: boolean) => Promise<void>>(async () => {}),
-    onRemove: vi.fn(),
+    onArchive: vi.fn<() => Promise<void>>(async () => {}),
+    onRestore: vi.fn<() => Promise<void>>(async () => {}),
+    onDelete: vi.fn<() => Promise<void>>(async () => {}),
     onAddNumber: vi.fn<(text: string) => Promise<void>>(async () => {}),
     onOpenParcel: vi.fn(),
   };
@@ -47,7 +50,10 @@ describe('an order’s page', () => {
     expect(within(page).getByRole('button', { name: 'Paste' })).toBeInTheDocument();
     expect(within(page).queryByRole('button', { name: 'Add' })).not.toBeInTheDocument();
     expect(within(page).getByText(/^Added .*5 Dec/)).toBeInTheDocument();
-    expect(menuItems()).toEqual(['Edit name', 'Add a note', 'Remove from my list']);
+    expect(menuItems()).toEqual(['Edit name', 'Add a note', 'Archive order', 'Delete permanently']);
+    // Deleting is said as a parcel's page says it, in the same quiet colour.
+    expect(within(page).getByRole('button', { name: 'Delete permanently' })).toHaveClass('detail__actions-menu-danger');
+    expect(page.querySelector('.detail__footer')).toBeNull();
     expect(page.textContent).not.toMatch(/unknown|error|fail/i);
   });
 
@@ -156,15 +162,59 @@ describe('an order’s page', () => {
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Your note' })).toBeNull());
     expect(onSaveNote).toHaveBeenCalledWith('Order 4471', undefined);
     expect(within(page).getByRole('region', { name: 'Your note' })).toHaveTextContent('Order 4471');
-    expect(menuItems()).toEqual(['Edit name', 'Edit note', 'Remove from my list']);
+    expect(menuItems()).toEqual(['Edit name', 'Edit note', 'Archive order', 'Delete permanently']);
   });
 
-  it('is removed from the menu, and closed by Back', async () => {
-    const { user, page, onRemove, onClose } = open();
+  it('is archived from the menu, says a refusal on the page, and is closed by Back', async () => {
+    const { user, page, onArchive, onClose } = open();
+    onArchive.mockRejectedValueOnce(new Error('Orders answered 500'));
     await user.click(within(page).getByLabelText('Order actions'));
-    await user.click(within(page).getByRole('button', { name: 'Remove from my list' }));
-    expect(onRemove).toHaveBeenCalledOnce();
+    await user.click(within(page).getByRole('button', { name: 'Archive order' }));
+    expect(onArchive).toHaveBeenCalledOnce();
+    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t archive this order. Try again.');
+    await user.click(within(page).getByLabelText('Order actions'));
+    await user.click(within(page).getByRole('button', { name: 'Archive order' }));
+    expect(onArchive).toHaveBeenCalledTimes(2);
+    await waitFor(() => expect(within(page).queryByRole('alert')).toBeNull());
     await user.click(within(page).getByRole('button', { name: 'Back' }));
     await waitFor(() => expect(onClose).toHaveBeenCalledOnce());
+  });
+
+  it('asks before deleting for good, as a parcel’s page does, and says a refusal in the question', async () => {
+    const { user, page, onDelete } = open();
+    await user.click(within(page).getByLabelText('Order actions'));
+    await user.click(within(page).getByRole('button', { name: 'Delete permanently' }));
+    let question = screen.getByRole('dialog', { name: 'Permanently delete Shoes from the shop?' });
+    expect(question).toHaveTextContent('Order actions');
+    expect(question).toHaveTextContent('Its name, note and shop will be erased. This can’t be undone.');
+    expect(within(question).getByRole('button', { name: 'Cancel' })).toHaveFocus();
+    await user.click(within(question).getByRole('button', { name: 'Cancel' }));
+    expect(screen.queryByRole('dialog', { name: 'Permanently delete Shoes from the shop?' })).toBeNull();
+    expect(onDelete).not.toHaveBeenCalled();
+
+    onDelete.mockRejectedValueOnce(new Error('Orders answered 500'));
+    await user.click(within(page).getByLabelText('Order actions'));
+    await user.click(within(page).getByRole('button', { name: 'Delete permanently' }));
+    question = screen.getByRole('dialog', { name: 'Permanently delete Shoes from the shop?' });
+    await user.click(within(question).getByRole('button', { name: 'Delete permanently' }));
+    expect(await within(question).findByRole('alert')).toHaveTextContent('Couldn’t delete this order. Try again.');
+    await user.click(within(question).getByRole('button', { name: 'Delete permanently' }));
+    expect(onDelete).toHaveBeenCalledTimes(2);
+  });
+
+  it('ends an archived order with Restore and Delete permanently, as an archived parcel’s page does', async () => {
+    const { user, page, onRestore, onDelete } = open({ archived_at: '2026-12-10T09:00:00Z' });
+    expect(menuItems()).toEqual(['Edit name', 'Add a note']);
+    const foot = page.querySelector<HTMLElement>('.detail__footer--archived')!;
+    expect(within(foot).getAllByRole('button').map((button) => button.textContent)).toEqual(['Restore order', 'Delete permanently']);
+    // A restore past the account's parcel limit is said as a parcel's is.
+    onRestore.mockRejectedValueOnce(new OrderRequestError('Your delivery box has reached its parcel limit', 409));
+    await user.click(within(foot).getByRole('button', { name: 'Restore order' }));
+    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t restore this order. Try again.');
+    await user.click(within(foot).getByRole('button', { name: 'Restore order' }));
+    expect(onRestore).toHaveBeenCalledTimes(2);
+    await user.click(within(foot).getByRole('button', { name: 'Delete permanently' }));
+    await user.click(within(screen.getByRole('dialog', { name: 'Permanently delete Shoes from the shop?' })).getByRole('button', { name: 'Delete permanently' }));
+    expect(onDelete).toHaveBeenCalledOnce();
   });
 });

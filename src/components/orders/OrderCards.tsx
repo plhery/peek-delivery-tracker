@@ -5,6 +5,7 @@ import { trackAction } from '../../lib/analytics';
 import { NO_CARRIER_STYLE, shopPlatformBrand } from '../../lib/carrierBrand';
 import { localizedCalendarDate } from '../../lib/format';
 import { shopReason, useShopShown } from '../../lib/shopShown';
+import { useCardSwipe } from '../CardSwipe';
 import { AwaitedMark, PlatformMark } from '../CarrierMark';
 import { Icon } from '../Icon';
 import { NameWithMark } from '../note/NoteMark';
@@ -12,21 +13,28 @@ import { NameWithMark } from '../note/NoteMark';
 /** Opens an order's page out of its card; `forNumber` when "Add number" was pressed, and the field takes the keyboard. */
 export type OpenOrder = (order: ApiParcelOrder, card: HTMLElement, forNumber: boolean) => void;
 
+/** Archives or deletes an order from its card swiped left; a refusal is thrown, and said under the card. */
+export type OrderAction = (order: ApiParcelOrder) => Promise<unknown>;
+
 /** An order its shop delivered or cancelled: nothing more to wait for. */
 const settled = (order: ApiParcelOrder) => order.stage === 'delivered' || order.stage === 'cancelled';
 
 /**
- * The orders the reader keeps before they have a tracking number: a card each, under the parcels on their way, drawn
- * as a parcel's card is. An order that names its shop wears the shop's colours and truck (`src/brand/platforms.json`),
- * neutral for a shop Peek doesn't know, with the day it was ordered where a parcel shows its date; one that names none
- * has a truck still to come where a carrier's mark stands and "Add number" there. Those settled come last. Pressing a
- * card opens the order's page (OrderPage.tsx).
+ * The orders the reader keeps before they have a tracking number: a card each, drawn as a parcel's card is, in the
+ * grid the caller gives, after its parcels. An order that names its shop wears the shop's colours and truck
+ * (`src/brand/platforms.json`), neutral for a shop Peek doesn't know, with the day it was ordered where a parcel shows
+ * its date; one that names none has a truck still to come where a carrier's mark stands and "Add number" there. Those
+ * settled come last. Pressing a card opens the order's page (OrderPage.tsx); swiping it left archives or deletes it, as
+ * a parcel's card does.
  */
-export function OrderCards({ orders, onOpen }: { orders: readonly ApiParcelOrder[]; onOpen: OpenOrder }) {
+export function OrderCards({ orders, onOpen, onArchive, onDelete }: {
+  orders: readonly ApiParcelOrder[];
+  onOpen: OpenOrder;
+  onArchive?: OrderAction;
+  onDelete?: OrderAction;
+}) {
   if (!orders.length) return null;
-  return <div className="parcel-grid parcel-orders">
-    {listedOrders(orders).map((order) => <OrderCard key={order.id} order={order} onOpen={onOpen} />)}
-  </div>;
+  return <>{listedOrders(orders).map((order) => <OrderCard key={order.id} order={order} onOpen={onOpen} onArchive={onArchive} onDelete={onDelete} />)}</>;
 }
 
 /** Orders in the order a list draws them, an account's or a guest's: those still to come first, those settled last. */
@@ -64,23 +72,41 @@ export function OrderMark({ order }: { order: ApiParcelOrder }) {
   return shop ? <PlatformMark platform={shop.id ?? ''} name={shop.name} /> : <AwaitedMark name={t('order.mark')} />;
 }
 
-/** One order's card; on the front door (`door`), a visitor's list draws its own orders with it, as its parcels' cards are. */
-export function OrderCard({ order, onOpen, door = false }: { order: ApiParcelOrder; onOpen: OpenOrder; door?: boolean }) {
+/**
+ * One order's card; on the front door (`door`), a visitor's list draws its own orders with it, as its parcels' cards
+ * are, and a search there says which are `archived`.
+ */
+export function OrderCard({ order, onOpen, onArchive, onDelete, door = false, archived = false }: {
+  order: ApiParcelOrder;
+  onOpen: OpenOrder;
+  onArchive?: OrderAction;
+  onDelete?: OrderAction;
+  door?: boolean;
+  archived?: boolean;
+}) {
   const { t, languageTag } = useI18n();
   const card = useRef<HTMLButtonElement>(null);
+  const faceRef = useRef<HTMLDivElement>(null);
   const noted = Boolean(order.note?.trim());
   const spoken = noted ? `${order.label}, ${t('note.hasNote')}` : order.label;
   const shop = order.from_shop;
-  const status = orderStatus(order, t);
+  const stage = orderStatus(order, t);
+  const status = archived ? `${stage} · ${t('app.archived')}` : stage;
   const ordered = orderedDay(order, languageTag);
   useShopShown('shop-order-shown', order.id, shop);
+  const { row, swipe, busy, error, tray, dialog } = useCardSwipe(faceRef, {
+    kind: 'order', name: order.label, reflow: true,
+    onArchive: !door && onArchive ? () => onArchive(order) : undefined, onDelete: !door && onDelete ? () => onDelete(order) : undefined,
+  });
   const open = (forNumber: boolean) => {
+    // A press that ends a swipe opens nothing.
+    if (swipe.current?.consumeClick()) return;
     if (shop) trackAction('shop-order-open', undefined, undefined, shopReason(shop));
     if (card.current) onOpen(order, card.current, forNumber);
   };
   // The card is one button, and "Add number" a second one over it: a button cannot hold another.
   const face = <>
-    <button ref={card} type="button" className="order-card__open"
+    <button ref={card} type="button" className="order-card__open" disabled={busy} aria-busy={busy || undefined}
       aria-label={t('parcel.aria', { name: shop ? `${spoken}, ${shop.name}` : spoken, status: ordered ? `${status}, ${t('order.ordered', { date: ordered })}` : status })}
       onClick={() => open(false)} />
     <span className={door ? 'door-parcel__top' : 'parcel-card__top'}>
@@ -95,10 +121,13 @@ export function OrderCard({ order, onOpen, door = false }: { order: ApiParcelOrd
   </>;
   const style = orderStyle(order);
   if (door) return <div className="door-parcel order-card order-card__face" data-order={order.id} data-shop={shop?.id ?? undefined} style={style}>{face}</div>;
-  return <div className="parcel-card-swipe order-card" data-order={order.id} data-shop={shop?.id ?? undefined} style={style}>
+  return <div ref={row} className="parcel-card-swipe order-card" data-order={order.id} data-shop={shop?.id ?? undefined} style={style}>
     <div className="parcel-card-swipe__clip">
-      <div className="parcel-card order-card__face">{face}</div>
+      {tray}
+      <div ref={faceRef} className="parcel-card order-card__face">{face}</div>
     </div>
+    {error && <p className="parcel-card__error" role="alert">{error}</p>}
+    {dialog}
   </div>;
 }
 

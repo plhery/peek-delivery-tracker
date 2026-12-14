@@ -344,9 +344,10 @@ internal fun CardMenuHost(state: DeliveriesState) {
         state.returnFocus?.request()
         state.returnFocus = null
     }
-    // The page's question goes with its parcel, or its page, as the iPhone's goes with the ••• it stands off.
-    val pageParcel = state.liveMenuParcel(deleting?.pageId?.takeIf { it == state.navigator.navigation.shown })
-    val unasked = deleting?.fromPage == true && pageParcel == null
+    // The page's question goes with its parcel or order, or its page, as the iPhone's goes with the ••• it stands off.
+    val pageShown = deleting?.pageId?.takeIf { it == state.navigator.navigation.shown }
+    val pageAsked = state.liveMenuParcel(pageShown) != null || state.shownOrder(pageShown) != null
+    val unasked = deleting?.fromPage == true && !pageAsked
     LaunchedEffect(unasked) { if (unasked) state.deleting = null }
     val window = LocalWindowInfo.current.containerSize
     val regular = with(LocalDensity.current) { window.width.toDp() >= REGULAR_WIDTH && window.height.toDp() >= REGULAR_HEIGHT }
@@ -841,7 +842,8 @@ private fun promptIds(saved: String): Pair<UUID, UUID?> {
 @Composable
 private fun PageDeleteQuestion(state: DeliveriesState, request: DeleteRequest, regular: Boolean, memory: SheetMemory) {
     val density = LocalDensity.current
-    val title = LocalLocalizer.current.text("detail.deleteQuestion")
+    val order = remember(request) { state.shownOrder(request.parcelId) != null }
+    val title = LocalLocalizer.current.text(if (order) "order.deleteQuestion" else "detail.deleteQuestion")
     val menu = rememberMenuPresence(request, up = memory.up) { state.deleting = null }
     LaunchedEffect(menu) { memory.up = true }
     val width = if (regular) DELETE_WIDTH_REGULAR else DELETE_WIDTH
@@ -884,7 +886,7 @@ private fun PageDeleteQuestion(state: DeliveriesState, request: DeleteRequest, r
                 .semantics { paneTitle = title }
                 .dropShadow(shape, MENU_SHADOW),
         ) {
-            DeleteQuestion(menu.first, Modifier.verticalScroll(rememberScrollState())) { menu.close { state.confirmDelete(request) } }
+            DeleteQuestion(menu.first, Modifier.verticalScroll(rememberScrollState()), order) { menu.close { state.confirmDelete(request) } }
         }
     }
 }
@@ -895,17 +897,21 @@ private fun PageDeleteQuestion(state: DeliveriesState, request: DeleteRequest, r
  * with more room under it, and under it otherwise, as for a phone's first card ([DeleteQuestion]). `request` is the
  * card's question while it is asked. A tap outside or the back gesture cancels; Delete acts once the popover has gone,
  * on the parcel it asked about. It goes with its card: with the parcel deleted elsewhere, or with a window made again
- * whose list no longer shows the card.
+ * whose list no longer shows the card. An order's card, swiped with Settings' swipes on Delete, is asked about in the
+ * order's words.
  */
 @Composable
 private fun CardDeleteQuestion(state: DeliveriesState, request: DeleteRequest?, regular: Boolean) {
     val localizer = LocalLocalizer.current
     // The card asked about, which the popover keeps pointing at as it goes.
     val last = remember { AskedCard() }
-    if (request != null) last.parcelId = request.parcelId
-    val card = last.parcelId?.let { state.cardMenus[it] }
-    card?.bounds?.let { last.bounds = it }
-    val missing = request != null && card == null
+    if (request != null && last.parcelId != request.parcelId) {
+        last.parcelId = request.parcelId
+        last.order = state.shownOrder(request.parcelId) != null
+    }
+    val bounds = last.parcelId?.let { state.cardMenus[it]?.bounds ?: state.orderCards[it]?.bounds }
+    bounds?.let { last.bounds = it }
+    val missing = request != null && bounds == null
     LaunchedEffect(missing) {
         if (!missing) return@LaunchedEffect
         // A window made again lays its list out first.
@@ -924,7 +930,7 @@ private fun CardDeleteQuestion(state: DeliveriesState, request: DeleteRequest?, 
         visible = asking,
         anchor = last.bounds,
         onDismiss = { state.deleting = null },
-        paneTitle = localizer.text("detail.deleteQuestion"), id = "deleteQuestion",
+        paneTitle = localizer.text(if (last.order) "order.deleteQuestion" else "detail.deleteQuestion"), id = "deleteQuestion",
         size = PopoverSize(width, width, tall, tall),
         onClosed = {
             state.deleteGoing = false
@@ -937,7 +943,7 @@ private fun CardDeleteQuestion(state: DeliveriesState, request: DeleteRequest?, 
         // TalkBack goes to the question once the popover is there to reach.
         LaunchedEffect(Unit) { question.request() }
         Box(Modifier.fillMaxSize().testTag(DELETE_POPOVER).verticalScroll(rememberScrollState())) {
-            DeleteQuestion(question, Modifier.onSizeChanged { height = it.height }) {
+            DeleteQuestion(question, Modifier.onSizeChanged { height = it.height }, last.order) {
                 confirmed = state.deleting
                 state.deleting = null
             }
@@ -945,9 +951,10 @@ private fun CardDeleteQuestion(state: DeliveriesState, request: DeleteRequest?, 
     }
 }
 
-/** The card a delete question was last asked about, and where it last stood in the window. */
+/** The card a delete question was last asked about, whether an order's, and where it last stood in the window. */
 private class AskedCard {
     var parcelId: UUID? = null
+    var order: Boolean = false
     var bounds: Rect = Rect.Zero
 }
 
@@ -955,13 +962,17 @@ private class AskedCard {
  * The delete question as iOS 26 asks it in a popover (`ParcelDeleteConfirmation`): "Delete this parcel?" in the
  * headline's weight and its message under it in the secondary colour, both leading, 30 in from the sides, then Delete
  * in a capsule as an alert's buttons are ([AlertButton]), in the label's colour as it has no role. TalkBack reads the
- * question and its message as one, from [focus].
+ * question and its message as one, from [focus]. An [order]'s asks in its own words, under the same Delete.
  */
 @Composable
-private fun DeleteQuestion(focus: AccessibilityFocus, modifier: Modifier = Modifier, delete: () -> Unit) {
+private fun DeleteQuestion(focus: AccessibilityFocus, modifier: Modifier = Modifier, order: Boolean = false, delete: () -> Unit) {
     val localizer = LocalLocalizer.current
     Column(modifier.fillMaxWidth().padding(start = ALERT_BUTTON_SIDE, top = ALERT_TOP, end = ALERT_BUTTON_SIDE, bottom = ALERT_BUTTON_SIDE)) {
-        AlertWords(localizer.text("detail.deleteQuestion"), localizer.text("detail.deleteDescription"), focus)
+        AlertWords(
+            localizer.text(if (order) "order.deleteQuestion" else "detail.deleteQuestion"),
+            localizer.text(if (order) "order.deleteDescription" else "detail.deleteDescription"),
+            focus,
+        )
         Spacer(Modifier.height(ALERT_WORDS_GAP))
         AlertButton(localizer.text("detail.delete"), DELETE_CONFIRM, Modifier.fillMaxWidth(), delete)
     }

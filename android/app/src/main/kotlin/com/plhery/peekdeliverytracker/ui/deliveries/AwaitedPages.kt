@@ -63,6 +63,7 @@ import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopWait
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isExpired
 import com.plhery.peekdeliverytracker.core.orderStatus
 import com.plhery.peekdeliverytracker.core.orderedDay
@@ -548,8 +549,8 @@ private fun WaitPageParts(state: DeliveriesState, wait: ShopWait, pageId: UUID) 
 
 /**
  * The ••• menu of an order's or a shop wait's page, on the parcel menu's glass ([PageMenuGlass]): for an order, Edit
- * name, Add a note or Edit note, and Remove from my list in red, which removes at once and closes the page; for a wait,
- * Stop waiting, or Remove once it ran out. It goes at once with its page.
+ * name, Add a note or Edit note, Archive, or Restore once archived, and Delete, which asks first as a parcel's does;
+ * for a wait, Stop waiting, or Remove once it ran out. It goes at once with its page.
  */
 @Composable
 internal fun AwaitedMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
@@ -568,7 +569,12 @@ internal fun AwaitedMenuOverlay(state: DeliveriesState, request: PageMenuRequest
                 localizer.text(if (page.order.note.isNullOrBlank()) "note.add" else "note.edit"),
                 if (page.order.note.isNullOrBlank()) "note.text.badge.plus" else "note.text", ORDER_MENU_NOTE,
             ) { state.writeOrderNote(pageId) },
-            AwaitedMenuRow(localizer.text("order.removeFromList"), "trash", ORDER_MENU_REMOVE, destructive = true) { state.removeOrderOnPage(pageId) },
+            if (page.order.isArchived) {
+                AwaitedMenuRow(localizer.text("order.restore"), "arrow.uturn.backward", ORDER_MENU_RESTORE) { state.restoreOrderOnPage(pageId) }
+            } else {
+                AwaitedMenuRow(localizer.text("order.archive"), "archivebox", ORDER_MENU_ARCHIVE) { state.archiveOrderOnPage(pageId) }
+            },
+            AwaitedMenuRow(localizer.text("detail.delete"), "trash", ORDER_MENU_DELETE) { state.deleteOrderOnPage(pageId, focus) },
         )
         is AwaitedPage.Wait -> listOf(
             AwaitedMenuRow(
@@ -581,18 +587,17 @@ internal fun AwaitedMenuOverlay(state: DeliveriesState, request: PageMenuRequest
         is AwaitedPage.Order -> page.order.label.ifEmpty { localizer.text("common.parcel") }
         is AwaitedPage.Wait -> page.wait.words(localizer).title
     }
-    val red = PeekTheme.colors.red
     PageMenuGlass(state, request, menu, title, width = { room -> plainMenuWidth(rows.map { it.title }, room) }) {
         rows.forEachIndexed { index, row ->
             PlainMenuRow(
-                row.title, row.symbol, row.tag, onClick = { menu.close(row.action) }, ink = if (row.destructive) red else null,
+                row.title, row.symbol, row.tag, onClick = { menu.close(row.action) },
                 modifier = if (index == 0) Modifier.accessibilityFocus(menu.first) else Modifier,
             )
         }
     }
 }
 
-private class AwaitedMenuRow(val title: String, val symbol: String, val tag: String, val destructive: Boolean = false, val action: () -> Unit)
+private class AwaitedMenuRow(val title: String, val symbol: String, val tag: String, val action: () -> Unit)
 
 private val HERO_RADIUS = 18.dp
 private val HERO_PADDING = 18.dp
@@ -613,6 +618,8 @@ const val ORDER_NOTE_SAVE = "orderPage.noteSave"
 const val ORDER_NOTE_CANCEL = "orderPage.noteCancel"
 const val ORDER_MENU_RENAME = "orderPage.menu.rename"
 const val ORDER_MENU_NOTE = "orderPage.menu.note"
-const val ORDER_MENU_REMOVE = "orderPage.menu.remove"
+const val ORDER_MENU_ARCHIVE = "orderPage.menu.archive"
+const val ORDER_MENU_RESTORE = "orderPage.menu.restore"
+const val ORDER_MENU_DELETE = "orderPage.menu.delete"
 const val SHOP_WAIT_PAGE_STOP = "shopWaitPage.stop"
 const val SHOP_WAIT_MENU_STOP = "shopWaitPage.menu.stop"

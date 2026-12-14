@@ -56,6 +56,7 @@ import com.plhery.peekdeliverytracker.core.PullToRefreshModel
 import com.plhery.peekdeliverytracker.core.Rect as CoreRect
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
@@ -89,6 +90,7 @@ import kotlin.math.max
 import kotlin.math.min
 import kotlin.random.Random
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Job
@@ -98,6 +100,7 @@ import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 
 /**
@@ -1204,10 +1207,39 @@ internal class DeliveriesState(
         }
     }
 
-    /** The order page's ••• "Remove from my list": the order goes at once, with no question, and its page closes. */
-    fun removeOrderOnPage(pageId: UUID) {
-        source.removeOrder(pageId)
-        leaveAwaited(pageId)
+    /**
+     * The order page's ••• "Archive order": once archived, the page closes and the toast offers its Undo, as a parcel's
+     * page does; a failure is said on the page.
+     */
+    fun archiveOrderOnPage(pageId: UUID) {
+        if (navigator.navigation.shown != pageId) return
+        val order = shownOrder(pageId)?.takeUnless { it.isArchived } ?: return
+        source.pageWork.run(pageId, source.scope, { orderFailure(it, "order.archiveFailed") }, cards = rows) { saveOrderArchive(order) }
+    }
+
+    /**
+     * The archived order page's ••• "Restore order": once restored, the page closes and the order is back on the list; a
+     * failure, a full account's among them, is said on the page.
+     */
+    fun restoreOrderOnPage(pageId: UUID) {
+        if (navigator.navigation.shown != pageId) return
+        val order = shownOrder(pageId)?.takeIf { it.isArchived } ?: return
+        val owner = source.session.value.ordersOwner ?: return
+        source.pageWork.run(pageId, source.scope, { orderFailure(it, "order.restoreFailed") }, cards = rows) {
+            source.parcelOrders.restore(owner, order.id)
+            announce(text("app.restoredAnnouncement", mapOf("name" to order.label)))
+        }
+    }
+
+    /**
+     * The order page's ••• "Delete permanently": asks first, as a parcel's page does, the question standing off the •••;
+     * TalkBack goes back to `focus` once it has closed.
+     */
+    fun deleteOrderOnPage(pageId: UUID, focus: AccessibilityFocus?) {
+        if (modal || pageWorking(pageId)) return
+        val order = shownOrder(pageId) ?: return
+        returnFocus = focus
+        deleting = DeleteRequest(order.id, pageId)
     }
 
     /** The shop wait page's "Stop waiting", or "Remove" once it ran out: the wait goes at once, and its page closes. */
@@ -1250,8 +1282,9 @@ internal class DeliveriesState(
         }
     }
 
-    /** Why an order's change failed: the server's words where it gave some, else "Couldn't save this order". */
-    private fun orderFailure(error: Throwable): String = localizer?.errorMessage(error, "order.failed") ?: source.errorMessage(error)
+    /** Why an order's change failed: the server's words where it gave some, else `fallback`'s, "Couldn't save this order". */
+    private fun orderFailure(error: Throwable, fallback: String = "order.failed"): String =
+        localizer?.errorMessage(error, fallback) ?: source.errorMessage(error)
 
     /**
      * Add's "Add without a number" (the web's `onKeepOrder`): the account keeps an order named by the trimmed `label`,
@@ -1463,10 +1496,14 @@ internal class DeliveriesState(
         val source = source
         // The parcels left here, said once: a message taking that one's place lets its news go.
         toast?.news?.let(source::forgetLeftOnDevice)
-        source.listMessages.show(text, warning, news, source.undoParcel, source.scope) { shown ->
+        val undo = combine(source.undoParcel, source.parcelOrders.undoFlow) { parcel, order -> parcel ?: order }
+        source.listMessages.show(text, warning, news, undo, source.scope) { shown ->
             source.listMessages.dismiss(shown.id)?.news?.let(source::forgetLeftOnDevice)
         }
-        if (source.undoClock.held.value) source.undoParcel.value?.let(source::forgetUndo)
+        if (source.undoClock.held.value) {
+            source.undoParcel.value?.let(source::forgetUndo)
+            source.parcelOrders.undoFlow.value?.let(source.parcelOrders::forgetUndo)
+        }
         if (announce) announce(text)
     }
 
@@ -1541,6 +1578,9 @@ internal class DeliveriesState(
 
     /** The cards and archived rows on the list as drawn, by their parcel: a card's delete question points at its card. */
     internal val cardMenus: SnapshotStateMap<UUID, CardMenuSource> = mutableStateMapOf()
+
+    /** The order cards on the list as drawn, by their order, for a swipe's delete question to point at ([OrderCardPlace]). */
+    internal val orderCards: SnapshotStateMap<UUID, OrderCardPlace> = mutableStateMapOf()
 
     /**
      * The swipes of the cards open on the list as drawn, in the order they opened: the last one's action is kept from
@@ -2147,6 +2187,8 @@ internal class DeliveriesState(
      */
     private suspend fun saveArchive(parcel: Parcel) {
         source.archive(parcel)
+        // One Undo at a time: an order's gives way to the parcel's.
+        source.parcelOrders.undoFlow.value?.let(source.parcelOrders::forgetUndo)
         val undo = source.undoParcel.value ?: return
         announce("app.archivedAnnouncement", undo)
         source.undoClock.count(undo, source.undoParcel, source.scope, source::forgetUndo)
@@ -2167,6 +2209,91 @@ internal class DeliveriesState(
             actionError = source.errorMessage(error)
             false
         }
+    }
+
+    /**
+     * Archives the order [id] once `after` is over (its swiped card's way out), in the app's scope; whether it left the
+     * list. Its toast then offers the Undo, as a parcel's does ([saveOrderArchive]).
+     */
+    fun archiveOrder(id: UUID, after: Job? = null): Deferred<Boolean> = source.scope.async {
+        after?.join()
+        val order = shownOrder(id)?.takeUnless { it.isArchived } ?: return@async false
+        try {
+            saveOrderArchive(order)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            actionError = orderFailure(error, "order.archiveFailed")
+            return@async false
+        }
+        true
+    }
+
+    /**
+     * The order leaves the list for the Archived section: TalkBack is told, with the Undo there to find, and the Undo has
+     * its seven seconds, as a parcel's ([saveArchive]). A parcel's Undo gives way to it.
+     */
+    private suspend fun saveOrderArchive(order: ParcelOrder) {
+        val owner = source.session.value.ordersOwner ?: return
+        source.parcelOrders.archive(owner, order.id)
+        val undo = source.parcelOrders.undoFlow.value ?: return
+        source.undoParcel.value?.let(source::forgetUndo)
+        announce(text("app.archivedAnnouncement", mapOf("name" to undo.label)))
+        source.undoClock.count(undo, source.parcelOrders.undoFlow, source.scope, source.parcelOrders::forgetUndo)
+    }
+
+    /**
+     * Brings an archived order back, in the app's scope: its toast's Undo. Whether it came back, which TalkBack is told;
+     * a failure, a full account's among them, is said as a parcel's is.
+     */
+    fun restoreOrder(order: ParcelOrder): Deferred<Boolean> = source.scope.async {
+        try {
+            source.parcelOrders.restore(source.session.value.ordersOwner, order.id)
+            announce(text("app.restoredAnnouncement", mapOf("name" to order.label)))
+            true
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            actionError = orderFailure(error, "order.restoreFailed")
+            false
+        }
+    }
+
+    /** What the toast of an archived order says (`app.archivedToast`). */
+    fun archivedText(order: ParcelOrder): String = text("app.archivedToast", mapOf("name" to order.label))
+
+    /**
+     * Deletes the order a card's swipe or a page asked about, for good, and tells TalkBack (`app.deletedToast`). Its card
+     * goes at once and comes back if the server can't forget it, which the list's alert says.
+     */
+    private fun deleteOrder(order: ParcelOrder) {
+        val owner = source.session.value.ordersOwner ?: return
+        source.scope.launch {
+            try {
+                source.parcelOrders.remove(owner, order.id)
+                announce(text("app.deletedToast", mapOf("name" to order.label)))
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                actionError = orderFailure(error, "order.deleteFailed")
+            }
+        }
+    }
+
+    /**
+     * A card swiped all the way left (`id`, a parcel's or an order's): with Settings' "Swipe left on a card" on Archive,
+     * archives it once `leaving` is over ([archive]); on Delete, asks first, as the page's "Delete permanently" does,
+     * the question pointing at the card, which springs back. Counted either way. Whether the card left the list.
+     */
+    fun swiped(id: UUID, leaving: Job, archive: (Job) -> Deferred<Boolean>): Deferred<Boolean> {
+        val action = source.swipeAction.value
+        source.action(action.swipeEvent)
+        if (action == SwipeAction.Archive) return archive(leaving)
+        if (!modal) {
+            returnFocus = cardMenus[id]?.focus ?: orderCards[id]?.focus
+            deleting = DeleteRequest(id, null)
+        }
+        return CompletableDeferred(false)
     }
 
     /**
@@ -2195,7 +2322,14 @@ internal class DeliveriesState(
     fun confirmDelete(request: DeleteRequest) {
         val pageId = request.pageId
         if (pageId == null) {
-            source.parcels.value.firstOrNull { it.id == request.parcelId }?.let(::delete)
+            val parcel = source.parcels.value.firstOrNull { it.id == request.parcelId }
+            if (parcel != null) delete(parcel) else shownOrder(request.parcelId)?.let(::deleteOrder)
+            return
+        }
+        // An order's page closes at once, its card going with it.
+        shownOrder(pageId)?.takeIf { it.id == request.parcelId }?.let { order ->
+            deleteOrder(order)
+            leaveAwaited(pageId)
             return
         }
         val parcel = menuParcel(pageId) ?: return

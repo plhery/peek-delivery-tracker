@@ -75,6 +75,7 @@ import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.ReviewRequester
 import com.plhery.peekdeliverytracker.core.ServerSetting
 import com.plhery.peekdeliverytracker.core.SessionStore
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.TextMeasurer
 import com.plhery.peekdeliverytracker.core.TrackingLocation
 import com.plhery.peekdeliverytracker.core.UserDefaults
@@ -556,6 +557,17 @@ class AppContainer(
     /** The alert that says so was closed. */
     fun serverTooOldSeen() {
         serverTooOldState.value = false
+    }
+
+    private val swipeActionState = MutableStateFlow(SwipeAction.from(defaults.string(SwipeAction.storageKey)))
+
+    /** What swiping a card left does, kept on this phone only, as the time format is: never with the account. */
+    val swipeAction: StateFlow<SwipeAction> = swipeActionState.asStateFlow()
+
+    /** Cards swiped left do [action] from now on, saved on this phone. */
+    fun setSwipeAction(action: SwipeAction) {
+        swipeActionState.value = action
+        defaults.set(action.code, forKey = SwipeAction.storageKey)
     }
 
     init {

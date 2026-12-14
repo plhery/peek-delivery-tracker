@@ -5,7 +5,7 @@ import type { ApiAuth } from '../../lib/apiClient';
 import { createDemoRepo } from '../../store/demoRepo';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../../test/parcelLinks';
 import { noteLink } from '../deviceNotes';
-import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from '../deviceOrders';
+import { archiveDeviceOrder, deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from '../deviceOrders';
 import { ParcelLinkError } from '../links';
 import { clearPendingKeep, rememberPendingKeep } from '../pending';
 import * as keptNotes from '../keptNotes';
@@ -233,6 +233,23 @@ describe('BringAlong', () => {
     expect(mocks.claim.mock.calls[0]![0]).toContainEqual({ id: LINK_ID, key: OWNER_KEY, label: 'Coffee beans', shop: 'Temu' });
     expect(mocks.fetch.mock.calls.map(([, , init]) => JSON.parse((init as RequestInit).body as string))).toEqual([
       { label: 'Running shoes', shop: 'Amazon', ordered_on: '2026-12-01', stage: 'shipped', from_device: true },
+    ]);
+    expect(deviceOrders()).toEqual([]);
+  });
+
+  it('keeps an order archived on this device archived in the account', async () => {
+    mocks.claim.mockImplementation(keptAll);
+    mocks.fetch.mockImplementation(keptOrder());
+    forgetAllRecents();
+    archiveDeviceOrder(keepDeviceOrder('Running shoes', 'Size 42')!.id, true);
+    keepDeviceOrder('Desk lamp');
+    const user = userEvent.setup();
+    render(<BringAlongParcels auth={auth} />);
+    await user.click(within(sheet()).getByRole('button', { name: 'Add 2 parcels' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(mocks.fetch.mock.calls.map(([, , init]) => JSON.parse((init as RequestInit).body as string))).toEqual([
+      { label: 'Running shoes', note: 'Size 42', from_device: true, archived: true },
+      { label: 'Desk lamp', from_device: true },
     ]);
     expect(deviceOrders()).toEqual([]);
   });

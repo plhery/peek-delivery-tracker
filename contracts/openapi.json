@@ -159514,7 +159514,7 @@
     "/api/orders": {
       "get": {
         "operationId": "listParcelOrders",
-        "description": "The account's orders without a tracking number yet, the oldest first. An order is not a parcel: the parcel list, its checks and its notifications never hold one. A Peek token that may read parcels (`parcels:read`) lists them too, as `GET /api/parcels` lists the parcels.",
+        "description": "The account's orders without a tracking number yet, the oldest first: those on its list, and with `include=archived` its archived ones too, which carry `archived_at`. An order is not a parcel: the parcel list, its checks and its notifications never hold one. A Peek token that may read parcels (`parcels:read`) lists them too, as `GET /api/parcels` lists the parcels.",
         "responses": {
           "200": {
             "description": "The orders",
@@ -159550,11 +159550,25 @@
           {
             "peekToken": []
           }
+        ],
+        "parameters": [
+          {
+            "name": "include",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "archived"
+              ]
+            },
+            "description": "`archived` lists the archived orders too. An app that predates the archive leaves it out, and never sees one."
+          }
         ]
       },
       "post": {
         "operationId": "createParcelOrder",
-        "description": "Keeps an order that has no tracking number yet, under its title. It counts toward the account's parcel limit as an open parcel does: 409 once the account holds 50 open parcels and orders, or 500 in all. A Peek token that may add parcels (`parcels:write`) keeps one too, as a script or an integration does; its requests count against its grant, 120 a minute, as `/mcp` does.",
+        "description": "Keeps an order that has no tracking number yet, under its title. It counts toward the account's parcel limit as an open parcel does: 409 once the account holds 50 open parcels and orders, or 500 in all with the archived ones; one kept `archived` needs room in the 500 alone. A Peek token that may add parcels (`parcels:write`) keeps one too, as a script or an integration does; its requests count against its grant, 120 a minute, as `/mcp` does.",
         "requestBody": {
           "required": true,
           "content": {
@@ -159661,10 +159675,10 @@
       },
       "delete": {
         "operationId": "deleteParcelOrder",
-        "description": "Forgets an order.",
+        "description": "Deletes an order for good.",
         "responses": {
           "200": {
-            "description": "Order removed",
+            "description": "Order deleted",
             "content": {
               "application/json": {
                 "schema": {
@@ -159680,6 +159694,91 @@
             "$ref": "#/components/responses/ApiError"
           },
           "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/orders/{orderId}/archive": {
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "archiveParcelOrder",
+        "description": "Archives an order, as a parcel is archived: it leaves the list, `GET /api/orders` lists it only with `include=archived`, and it no longer counts as an open parcel. Archiving one already archived changes nothing.",
+        "responses": {
+          "200": {
+            "description": "The archived order",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParcelOrder"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/orders/{orderId}/restore": {
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "post": {
+        "operationId": "restoreParcelOrder",
+        "description": "Brings an archived order back to the list: 409 once the account holds 50 open parcels and orders.",
+        "responses": {
+          "200": {
+            "description": "The order, back on the list",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParcelOrder"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "409": {
             "$ref": "#/components/responses/ApiError"
           },
           "502": {
@@ -171301,6 +171400,11 @@
             "type": "string",
             "format": "date-time",
             "description": "With stage: when it was last set."
+          },
+          "archived_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Only for an archived order: when it was archived."
           }
         }
       },
@@ -171353,6 +171457,10 @@
           "from_device": {
             "type": "boolean",
             "description": "An order a guest kept on its device, brought into the account on signing in, as the web and the apps send it: counted as moved, not kept. A Peek token's is ignored."
+          },
+          "archived": {
+            "type": "boolean",
+            "description": "Keeps the order archived, as a guest's device brings one it archived; it then needs room in the account's 500 parcels alone."
           }
         }
       },

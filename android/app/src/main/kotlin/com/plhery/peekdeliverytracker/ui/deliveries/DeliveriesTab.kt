@@ -468,6 +468,7 @@ private fun Reviewing(state: DeliveriesState, resumed: Boolean, looking: Boolean
     val settled by source.reviewSettled.collectAsState()
     val errorMessage by source.errorMessage.collectAsState()
     val undo by source.undoParcel.collectAsState()
+    val undoOrder by source.parcelOrders.undoFlow.collectAsState()
     val refreshing by source.refreshing.collectAsState()
     val inUse = resumed && settled
     LaunchedEffect(inUse) { if (inUse) prompt.used(now()) }
@@ -480,8 +481,8 @@ private fun Reviewing(state: DeliveriesState, resumed: Boolean, looking: Boolean
         snapshotFlow { failure }.drop(1).collect { shown -> if (shown) prompt.noteBadMoment(now()) }
     }
     val covered = state.showingFilters || state.modal
-    val ready = looking && !covered && state.hold.isEmpty && state.flights.isEmpty() && state.toast == null && undo == null &&
-        !state.invitationShown && !refreshing && !state.showingSearch && settled
+    val ready = looking && !covered && state.hold.isEmpty && state.flights.isEmpty() && state.toast == null &&
+        undo == null && undoOrder == null && !state.invitationShown && !refreshing && !state.showingSearch && settled
     val activity = LocalActivity.current
     val requester = remember(source, activity) { activity?.let(source::reviews) }
     LaunchedEffect(state.reviewDue, ready, requester) {
@@ -712,7 +713,7 @@ private var SemanticsPropertyReceiver.keysFocused by KeysFocused
 private fun DeliveriesState.keys(): Set<DeliveriesKey> = DeliveriesKey.available(
     free = keyboardFree, searching = showingSearch, typing = searchFocused, arrangement = arrangement,
     navigation = navigator.navigation,
-    cards = rows, hasParcels = parcels.isNotEmpty(), canUndo = source.undoParcel.value != null,
+    cards = rows, hasParcels = parcels.isNotEmpty(), canUndo = source.undoParcel.value != null || source.parcelOrders.undoFlow.value != null,
 )
 
 /**
@@ -765,7 +766,7 @@ private fun DeliveriesState.key(event: KeyEvent, scope: CoroutineScope, reduceMo
         DeliveriesKey.Add -> add()
         DeliveriesKey.Find -> openSearch()
         DeliveriesKey.CloseSearch -> closeSearch()
-        DeliveriesKey.Undo -> source.undoParcel.value?.let { restore(it) }
+        DeliveriesKey.Undo -> source.undoParcel.value?.let { restore(it) } ?: source.parcelOrders.undoFlow.value?.let { restoreOrder(it) }
         DeliveriesKey.Previous, DeliveriesKey.Next -> {
             val card = navigator.step(if (key == DeliveriesKey.Next) 1 else -1, rows)
             if (card != null) scope.launch { bringIntoView(card, reduceMotion) }

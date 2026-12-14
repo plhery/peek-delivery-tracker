@@ -26,8 +26,9 @@ describe('GuestSettings', () => {
     await user.click(trigger);
     const sheet = screen.getByRole('dialog', { name: 'Settings' });
     expect(within(sheet).getByText('Kept in this browser only.')).toBeInTheDocument();
-    // No language here: the page's own footer holds it.
+    // No language here: the page's own footer holds it. Nor the swipe's choice: a visitor's swipe always archives.
     expect(within(sheet).queryByRole('combobox', { name: 'Language' })).not.toBeInTheDocument();
+    expect(within(sheet).queryByRole('combobox', { name: 'Swipe left on a card' })).not.toBeInTheDocument();
 
     await user.click(within(sheet).getByRole('button', { name: /Dark/ }));
     expect(window.localStorage.getItem(APPEARANCE_STORAGE_KEY)).toBe('dark');

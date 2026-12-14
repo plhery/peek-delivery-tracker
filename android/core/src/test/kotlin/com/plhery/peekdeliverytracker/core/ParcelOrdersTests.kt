@@ -15,6 +15,7 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -55,7 +56,8 @@ class ParcelOrdersTests {
 
         assertEquals(listOf(shoes, ParcelOrder(UUID.fromString("8d3f5c2b-1e4a-4f6b-9c7d-2a3b4c5d6e7f"), "Lamp", null, "2026-10-28T10:00:00.000Z")), orders)
         val request = transport.requests.single()
-        assertEquals("GET https://peek.example/api/orders", "${request.method} ${request.url}")
+        // Archived ones come too, for the Archived section.
+        assertEquals("GET https://peek.example/api/orders?include=archived", "${request.method} ${request.url}")
         assertEquals("Bearer synthetic-access", request.header("Authorization"))
         assertNull(request.body)
     }
@@ -141,6 +143,31 @@ class ParcelOrdersTests {
     }
 
     @Test
+    fun anOrderIsArchivedAndRestoredByItsIdAndAFullAccountRefusesTheRestore() = runTest {
+        val archivedJson = """{"id":"$shoesId","label":"Running shoes","note":"Size 42","created_at":"2026-10-28T09:00:00.000Z",""" +
+            """"archived_at":"2026-10-30T09:00:00.000Z"}"""
+        val archiving = serving(jsonResponse(200, archivedJson))
+        val archived = client(archiving).parcelOrdersClient().archive(UUID.fromString(shoesId.uppercase()))
+        assertEquals(shoes.copy(archivedAt = "2026-10-30T09:00:00.000Z"), archived)
+        assertTrue(archived.isArchived)
+        val request = archiving.requests.single()
+        assertEquals("POST https://peek.example/api/orders/$shoesId/archive", "${request.method} ${request.url}")
+
+        val restoring = serving(jsonResponse(200, shoesJson))
+        val restored = client(restoring).parcelOrdersClient().restore(UUID.fromString(shoesId))
+        assertEquals(shoes, restored)
+        assertEquals(false, restored.isArchived)
+        assertEquals("POST https://peek.example/api/orders/$shoesId/restore", restoring.requests.single().let { "${it.method} ${it.url}" })
+        assertEquals(false, DeliveryApiClient.signsWithAppAttest("/api/orders/$shoesId/archive", "POST"))
+        assertEquals(false, DeliveryApiClient.signsWithAppAttest("/api/orders/$shoesId/restore", "POST"))
+
+        val full = runCatching {
+            client(serving(jsonResponse(409, """{"error":"Your delivery box has reached its parcel limit"}"""))).restoreOrder(UUID.fromString(shoesId))
+        }.exceptionOrNull()
+        assertTrue("$full", full is DeliveryApiError.Service)
+    }
+
+    @Test
     fun anOrdersNumberGoesAsAddsBodyAndIsSignedAsAddIs() = runTest {
         val parcel = """{"id":"40000000-0000-0000-0000-000000000001","tracking_number":"1Z999AA10123456784","label":"Running shoes",""" +
             """"carrier":"ups","created_at":"2026-10-28T09:00:00.000Z","sync_status":"pending","notifications_muted":false}"""
@@ -170,6 +197,8 @@ class ParcelOrdersTests {
         assertEquals("order-number", catalog.event("/api/orders/$shoesId/number", "POST", null))
         assertEquals("order-edit", catalog.event("/api/orders/$shoesId", "PATCH", """{"label":"Shoes","note":""}""".toByteArray()))
         assertEquals("order-remove", catalog.event("/api/orders/$shoesId", "DELETE", null))
+        assertEquals("order-archive", catalog.event("/api/orders/$shoesId/archive", "POST", null))
+        assertEquals("order-restore", catalog.event("/api/orders/$shoesId/restore", "POST", null))
         assertNull(catalog.event("/api/orders", "GET", null))
     }
 
@@ -179,6 +208,8 @@ class ParcelOrdersTests {
         var orders = listOf<ParcelOrder>()
         var failure: Exception? = null
         var removeFailure: Exception? = null
+        var archiveFailure: Exception? = null
+        var restoreFailure: Exception? = null
         val requests = mutableListOf<String>()
 
         override suspend fun list(): List<ParcelOrder> {
@@ -206,11 +237,27 @@ class ParcelOrdersTests {
             orders = orders.filterNot { it.id == id }
         }
 
+        override suspend fun archive(id: UUID): ParcelOrder {
+            requests += "archive"
+            archiveFailure?.let { throw it }
+            return orders.first { it.id == id }.copy(archivedAt = "2026-10-30T09:00:00.000Z").also { set(it) }
+        }
+
+        override suspend fun restore(id: UUID): ParcelOrder {
+            requests += "restore"
+            restoreFailure?.let { throw it }
+            return orders.first { it.id == id }.copy(archivedAt = null).also { set(it) }
+        }
+
+        private fun set(order: ParcelOrder) {
+            orders = orders.map { if (it.id == order.id) order else it }
+        }
+
         /** Each order brought from the phone: kept (true), refused for room (false), or a failure thrown. */
         var moving: (String) -> Boolean = { true }
 
-        override suspend fun move(label: String, note: String?, shop: ShopOrder?): MovedOrder? {
-            requests += "move $label${note?.let { " ($it)" } ?: ""}${shop?.let { " $it" } ?: ""}"
+        override suspend fun move(label: String, note: String?, shop: ShopOrder?, archived: Boolean): MovedOrder? {
+            requests += "move $label${note?.let { " ($it)" } ?: ""}${shop?.let { " $it" } ?: ""}${if (archived) " archived" else ""}"
             if (!moving(label)) return null
             val order = ParcelOrder(UUID(0, 20L + orders.size), label, note, "2026-10-29T10:00:00.000Z")
             orders = orders + order
@@ -289,7 +336,8 @@ class ParcelOrdersTests {
         store.read(reader)
 
         client.removeFailure = DeliveryApiError.ServiceFailed(500)
-        store.remove(reader, shoes.id)
+        val failed = runCatching { store.remove(reader, shoes.id) }.exceptionOrNull()
+        assertTrue("$failed", failed is DeliveryApiError.ServiceFailed)
         assertEquals(listOf(shoes, lamp), store.orders(reader))
 
         client.removeFailure = null
@@ -307,6 +355,54 @@ class ParcelOrdersTests {
         store.numbered(reader, shoes.id)
         assertEquals(listOf(lamp), store.orders(reader))
         assertEquals(listOf("list", "list"), client.requests)
+    }
+
+    @Test
+    fun anArchivedOrderLeavesAtOnceOffersItsUndoAndComesBackIfTheServerRefuses() = runTest {
+        val client = FakeClient().apply { orders = listOf(shoes, lamp) }
+        val store = ParcelOrdersStore(client, now = { Instant.parse("2026-10-30T09:00:00Z") })
+        store.show(reader)
+        store.read(reader)
+
+        client.archiveFailure = DeliveryApiError.ServiceFailed(500)
+        val failed = runCatching { store.archive(reader, shoes.id) }.exceptionOrNull()
+        assertTrue("$failed", failed is DeliveryApiError.ServiceFailed)
+        assertEquals(listOf(shoes, lamp), store.orders(reader))
+        assertNull(store.undoFlow.value)
+
+        client.archiveFailure = null
+        store.archive(reader, shoes.id)
+        assertEquals("2026-10-30T09:00:00.000Z", store.orders(reader).first().archivedAt)
+        assertEquals(shoes, store.undoFlow.value)
+
+        // The toast's time over, the Undo goes; only this very order's.
+        store.forgetUndo(shoes.copy())
+        assertEquals(shoes, store.undoFlow.value)
+        store.forgetUndo(store.undoFlow.value!!)
+        assertNull(store.undoFlow.value)
+        assertEquals(listOf("list", "archive", "archive"), client.requests)
+    }
+
+    @Test
+    fun aRestoreWaitsForTheServerAndAFullAccountKeepsTheOrderArchived() = runTest {
+        val archived = shoes.copy(archivedAt = "2026-10-30T09:00:00.000Z")
+        val client = FakeClient().apply { orders = listOf(archived, lamp) }
+        val store = ParcelOrdersStore(client)
+        store.show(reader)
+        store.read(reader)
+
+        client.restoreFailure = DeliveryApiError.Service("Your delivery box has reached its parcel limit")
+        val full = runCatching { store.restore(reader, shoes.id) }.exceptionOrNull()
+        assertTrue("$full", full is DeliveryApiError.Service)
+        assertEquals(listOf(archived, lamp), store.orders(reader))
+
+        client.restoreFailure = null
+        store.archive(reader, lamp.id)
+        store.restore(reader, lamp.id)
+        // Restoring the order the toast offers takes its Undo away.
+        assertNull(store.undoFlow.value)
+        store.restore(reader, shoes.id)
+        assertEquals(listOf(shoes, lamp), store.orders(reader))
     }
 
     @Test
@@ -335,8 +431,9 @@ class ParcelOrdersTests {
     fun aGuestsOrdersAreKeptForTheirServerAndARowThatCantBeReadIsLeftOut() {
         val defaults = MemoryDefaults()
         val orders = DeviceOrders(defaults, ".peek.example")
-        orders.save(listOf(shoes.copy(id = UUID.fromString(shoesId.uppercase())), lamp))
-        assertEquals(listOf(shoes, lamp), orders.load())
+        val archivedLamp = lamp.copy(archivedAt = "2026-10-30T09:00:00Z")
+        orders.save(listOf(shoes.copy(id = UUID.fromString(shoesId.uppercase())), archivedLamp))
+        assertEquals(listOf(shoes, archivedLamp), orders.load())
         assertEquals(listOf("sdt.deviceOrders.v1.peek.example"), defaults.values.keys.toList())
         assertTrue((defaults.values.values.single() as ByteArray).decodeToString().contains("\"id\":\"$shoesId\""))
         assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
@@ -408,6 +505,42 @@ class ParcelOrdersTests {
             counted.events,
         )
         // None of it reaches the service.
+        assertEquals(emptyList<String>(), client.requests)
+    }
+
+    @Test
+    fun aGuestArchivesAndRestoresOrdersOnThisPhoneCountedAsAnAccountsAre() = runTest {
+        val defaults = MemoryDefaults()
+        val client = FakeClient()
+        val counted = Counted()
+        val store = ParcelOrdersStore(
+            client, DeviceOrders(defaults), analytics = counted.count, now = { Instant.parse("2026-10-30T09:00:00Z") },
+        )
+        val guest = OrdersOwner.Device
+        store.show(guest)
+        val kept = store.keep(guest, "Running shoes")
+
+        store.archive(guest, kept.id)
+        val archived = kept.copy(archivedAt = "2026-10-30T09:00:00Z")
+        assertEquals(listOf(archived), store.orders(guest))
+        assertEquals(listOf(archived), DeviceOrders(defaults).load())
+        assertEquals(kept, store.undoFlow.value)
+        // One archived already isn't archived again.
+        store.archive(guest, kept.id)
+
+        store.restore(guest, kept.id)
+        assertEquals(listOf(kept), DeviceOrders(defaults).load())
+        assertNull(store.undoFlow.value)
+
+        // Deleting the order the toast offers takes its Undo too.
+        store.archive(guest, kept.id)
+        store.remove(guest, kept.id)
+        assertNull(store.undoFlow.value)
+
+        assertEquals(
+            listOf("order-add success", "order-archive success", "order-restore success", "order-archive success", "order-remove success"),
+            counted.events,
+        )
         assertEquals(emptyList<String>(), client.requests)
     }
 
@@ -502,7 +635,7 @@ class ParcelOrdersTests {
         val defaults = MemoryDefaults()
         // The phone case came from a shop; the day it was ordered is too old for the service now, and goes without it.
         val case = shoes.copy(id = UUID(0, 5), label = "Phone case", note = null, fromShop = FromShop(ShopId.Temu, "Temu"), orderedOn = "2023-01-02", stage = OrderStage.Shipped)
-        DeviceOrders(defaults).save(listOf(shoes, lamp, case))
+        DeviceOrders(defaults).save(listOf(shoes, lamp, case.copy(archivedAt = "2026-10-30T09:00:00Z")))
         val client = FakeClient()
         val counted = Counted()
         val store = ParcelOrdersStore(client, DeviceOrders(defaults), analytics = counted.count)
@@ -511,7 +644,7 @@ class ParcelOrdersTests {
         // The account has no room for the lamp: it stays here; the others join, oldest first, and the list reads them.
         client.moving = { it != "Desk lamp" }
         store.bringAlong(reader)
-        assertEquals(listOf("move Running shoes (Size 42)", "move Desk lamp", "move Phone case ${ShopOrder("Temu", null, OrderStage.Shipped)}", "list"), client.requests)
+        assertEquals(listOf("move Running shoes (Size 42)", "move Desk lamp", "move Phone case ${ShopOrder("Temu", null, OrderStage.Shipped)} archived", "list"), client.requests)
         assertEquals(listOf(lamp), DeviceOrders(defaults).load())
         assertEquals(listOf("Running shoes", "Phone case"), store.orders(reader).map { it.label })
         // The service counts them as moved, not kept.
@@ -594,6 +727,14 @@ class ParcelOrdersTests {
         val request = transport.requests.single()
         assertEquals("POST https://peek.example/api/orders", "${request.method} ${request.url}")
         assertEquals("""{"from_device":true,"label":"Running shoes","note":"Size 42"}""", request.text())
+
+        // One archived on the phone stays archived in the account.
+        val archiving = serving(jsonResponse(201, shoesJson))
+        assertNotNull(client(archiving).moveOrder("Running shoes", null, archived = true))
+        assertEquals(
+            Json.parseToJsonElement("""{"label":"Running shoes","from_device":true,"archived":true}"""),
+            Json.parseToJsonElement(archiving.requests.single().text().orEmpty()),
+        )
 
         assertNull(client(serving(jsonResponse(409, """{"error":"Your delivery box has reached its parcel limit"}"""))).moveOrder("Lamp", null))
         // An answer that can't be read was still kept: it leaves the phone, without its id.

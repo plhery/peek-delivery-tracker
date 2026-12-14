@@ -20,12 +20,15 @@ import { packageLabel, packageNote } from './validation';
  * (a script's, or an integration's, on the same routes) and an assistant's tools; each is counted by where it came
  * from (recordParcelOrder). A guest keeps its orders on its device, as it keeps its parcels, and signing in brings them
  * here with `from_device`, counted as moved rather than kept. Its number gives the parcel its shop.
+ * An order is archived as a parcel is (setOrderArchived): off the list, no longer an open parcel against the limit,
+ * listed again only when asked for (`archived`), and brought back while there is room.
  */
 
-const ORDER_COLUMNS = 'id,label,note,created_at,shop_name,ordered_on,stage,stage_at';
+const ORDER_COLUMNS = 'id,label,note,created_at,shop_name,ordered_on,stage,stage_at,archived_at';
 export { ORDER_STAGES };
-/** As many as the account's open parcels can be. */
+/** As many as the account's open parcels can be, and as many as its parcels in all with the archived ones. */
 const MOST_ORDERS = 50;
+const MOST_ORDERS_ARCHIVED = 500;
 
 function orderRows(value: unknown): ApiParcelOrder[] {
   if (!Array.isArray(value)) return [];
@@ -37,6 +40,7 @@ function orderRows(value: unknown): ApiParcelOrder[] {
       ...shop ? { from_shop: shop } : {},
       ...typeof row.ordered_on === 'string' ? { ordered_on: row.ordered_on } : {},
       ...isOrderStage(row.stage) ? { stage: row.stage, ...typeof row.stage_at === 'string' ? { stage_at: row.stage_at } : {} } : {},
+      ...typeof row.archived_at === 'string' ? { archived_at: row.archived_at } : {},
     }];
   });
 }
@@ -73,10 +77,25 @@ function orderLabel(body: JsonObject): string {
   return label;
 }
 
-/** The account's orders without a number, oldest first. */
-export async function accountOrders(service: SupabaseServiceClient, userId: string): Promise<ApiParcelOrder[]> {
-  const params = new URLSearchParams({ select: ORDER_COLUMNS, user_id: `eq.${userId}`, order: 'created_at.asc', limit: String(MOST_ORDERS) });
+/**
+ * The account's orders without a number, oldest first: those on its list, and its archived ones too with `archived`.
+ * An app that predates the archive asks without it, so it never lists an archived order as one still to come.
+ */
+export async function accountOrders(
+  service: SupabaseServiceClient,
+  userId: string,
+  { archived = false }: { archived?: boolean } = {},
+): Promise<ApiParcelOrder[]> {
+  const params = new URLSearchParams({
+    select: ORDER_COLUMNS, user_id: `eq.${userId}`, ...archived ? {} : { archived_at: 'is.null' }, order: 'created_at.asc',
+    limit: String(archived ? MOST_ORDERS_ARCHIVED : MOST_ORDERS),
+  });
   return orderRows(await service.request(`/rest/v1/parcel_orders?${params}`));
+}
+
+/** Whether a request to list orders asks for the archived ones too (`?include=archived`). */
+export function includesArchived(request: Request): boolean {
+  return new URL(request.url).searchParams.getAll('include').some((value) => value.split(',').includes('archived'));
 }
 
 /** Where a request with the app's session comes from: an app, as its user-agent names it, else the web. */
@@ -85,16 +104,18 @@ export function sessionSource(request: Request): ParcelOrderSource {
 }
 
 /**
- * One of the account's orders, by its id or by its title, ignoring case: null when none, or when several have that
- * title, as a guess would be.
+ * One of the account's orders, archived or not, by its id or by its title, ignoring case: null when none, or when
+ * several have that title, as a guess would be. Of one listed and others archived under a title, the listed one.
  */
 export async function findOrder(service: SupabaseServiceClient, userId: string, named: string): Promise<ApiParcelOrder | null> {
-  const orders = await accountOrders(service, userId);
+  const orders = await accountOrders(service, userId, { archived: true });
   const wanted = named.trim();
   const byId = orders.find(({ id }) => id === wanted.toLowerCase());
   if (byId) return byId;
   const titled = orders.filter(({ label }) => label.toLocaleLowerCase() === wanted.toLocaleLowerCase());
-  return titled.length === 1 ? titled[0]! : null;
+  const listed = titled.filter((order) => !order.archived_at);
+  if (titled.length === 1) return titled[0]!;
+  return listed.length === 1 ? listed[0]! : null;
 }
 
 /**
@@ -109,7 +130,7 @@ function fromDevice(body: JsonObject): boolean {
 
 /**
  * Keeps an order for the account, with its title and an optional note, shop, day it was ordered and stage, within the
- * parcel limit.
+ * parcel limit. One a guest's device brings archived (`archived`) is kept archived, needing room only in the 500.
  */
 export async function createOrder(
   service: SupabaseServiceClient,
@@ -123,11 +144,16 @@ export async function createOrder(
   const ordered = body.ordered_on === undefined ? null : orderedOn(body.ordered_on, false);
   const stage = body.stage === undefined ? null : orderStage(body.stage, false);
   const moved = (source === 'web' || source === 'app') && fromDevice(body);
+  if (body.archived !== undefined && typeof body.archived !== 'boolean') throw new HttpError(400, 'archived must be true or false');
+  const archived = body.archived === true;
   let created: unknown;
   try {
     created = await service.request('/rest/v1/rpc/keep_account_order', {
       method: 'POST',
-      body: { p_user_id: userId, p_label: label, p_note: note, p_shop_name: shop, p_ordered_on: ordered, p_stage: stage },
+      body: {
+        p_user_id: userId, p_label: label, p_note: note, p_shop_name: shop, p_ordered_on: ordered, p_stage: stage,
+        ...archived ? { p_archived: true } : {},
+      },
     });
   } catch (error) {
     if (error instanceof SupabaseError && error.code === 'P0001') {
@@ -176,7 +202,34 @@ export async function updateOrder(
   return order ?? null;
 }
 
-/** Removes one of the account's orders. False when the account has no such order. */
+/**
+ * Archives one of the account's orders, or brings it back to the list (409 when the account already holds as many open
+ * parcels and orders as it may). Null when the account has no such order.
+ */
+export async function setOrderArchived(
+  service: SupabaseServiceClient,
+  userId: string,
+  id: string,
+  archived: boolean,
+): Promise<ApiParcelOrder | null> {
+  let changed: unknown;
+  try {
+    changed = await service.request('/rest/v1/rpc/set_account_order_archived', {
+      method: 'POST',
+      body: { p_user_id: userId, p_order_id: id, p_archived: archived },
+    });
+  } catch (error) {
+    if (error instanceof SupabaseError && error.code === 'P0001') {
+      throw new HttpError(409, 'Your delivery box has reached its parcel limit', undefined, { cause: error });
+    }
+    throw error;
+  }
+  // A function returning a row answers its columns, all null, when it returns null.
+  const [order] = orderRows(Array.isArray(changed) ? changed : [changed]);
+  return order ?? null;
+}
+
+/** Deletes one of the account's orders for good. False when the account has no such order. */
 export async function removeOrder(service: SupabaseServiceClient, userId: string, id: string): Promise<boolean> {
   const params = new URLSearchParams({ id: `eq.${id}`, user_id: `eq.${userId}`, select: 'id' });
   const deleted = await service.request(`/rest/v1/parcel_orders?${params}`, { method: 'DELETE', prefer: 'return=representation' });

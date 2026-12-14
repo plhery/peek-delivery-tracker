@@ -39,9 +39,9 @@ reset role;
 -- Only the server keeps orders.
 do $$
 begin
-  if has_function_privilege('authenticated', 'public.keep_account_order(uuid,text,text,text,date,text)', 'EXECUTE')
-      or has_function_privilege('anon', 'public.keep_account_order(uuid,text,text,text,date,text)', 'EXECUTE')
-      or not has_function_privilege('service_role', 'public.keep_account_order(uuid,text,text,text,date,text)', 'EXECUTE') then
+  if has_function_privilege('authenticated', 'public.keep_account_order(uuid,text,text,text,date,text,boolean)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.keep_account_order(uuid,text,text,text,date,text,boolean)', 'EXECUTE')
+      or not has_function_privilege('service_role', 'public.keep_account_order(uuid,text,text,text,date,text,boolean)', 'EXECUTE') then
     raise exception 'Orders can be kept outside the server';
   end if;
 end;

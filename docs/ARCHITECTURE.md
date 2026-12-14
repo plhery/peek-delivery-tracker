@@ -55,7 +55,9 @@ Key server modules:
   so nothing that reads parcels sees it: it is never checked, counted, announced, shared or
   exported with them, the apps read it from `/api/orders` alone, and an assistant's
   `list_parcels` lists it apart, as `orders`. It counts against the
-  account's parcel limit. Its number, added at `/api/orders/{id}/number`, goes through Add's
+  account's parcel limit: an open one among the 50 open parcels, an archived one only among the 500 in all.
+  It is archived, restored and deleted as a parcel is (`/api/orders/{id}/archive`, `/restore`, `DELETE`); an
+  archived one (`archived_at`) leaves `/api/orders` unless `include=archived` asks for it. Its number, added at `/api/orders/{id}/number`, goes through Add's
   own steps (`accountAdd.ts`): the parcel takes the order's place with its name and note, and
   a refused number keeps the order. A Peek token reaches the same routes (`assistants/tokenRoute.ts`),
   and an assistant keeps and numbers orders with `keep_order` and `add_order_number`; their
@@ -1105,9 +1107,10 @@ Key server modules:
     when the call also gives the parcel's own tracking number: its description asks the
     assistant to name the parcel to the user and wait for a yes, and to archive when the user
     only wants it off the list. The answer gives the number, carrier and note to add it again.
-    An order without a number has no archive, so `remove_order` removes it, as "Remove from my
-    list" does, and answers all it held (title, note, shop, day and stage) for `keep_order` to
-    keep it again; `archive_parcel` and `delete_parcel` given an order say so. `keep_order`
+    `archive_parcel`, `restore_parcel` and `delete_parcel` take an order without a number by its id or
+    title as they take a parcel, and `delete_parcel` needs no number for one; `remove_order` deletes one too.
+    Deleting an order answers all it held (title, note, shop, day and stage) for `keep_order` to keep it
+    again, and `list_parcels` lists archived orders with the archived parcels. `keep_order`
     given a title kept already sets the shop, day and stage it is given that differ, and
     `update_order` changes an order's title and note too and forgets its shop, day or stage
     when told to (`forget`).

@@ -295,6 +295,8 @@ private struct DeliveryListView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.keyboardInFront) private var inFront
     @Environment(\.openURL) private var openURL
+    /// What swiping a card left does, as Settings has it on this device.
+    @AppStorage(SwipeAction.storageKey) private var swipeAction = SwipeAction.defaultValue
 
     @Namespace private var parcelTransition
     @State private var navigation = DeliveriesNavigation()
@@ -645,19 +647,19 @@ private struct DeliveryListView: View {
                 ?? ImportChargesPreview.parcel(in: store.parcels) { show(parcel.id) }
         }
         #endif
-        // An archive is read out with its Undo, from the list or the parcel's page.
-        .onChange(of: store.undoParcel?.id) { _, next in
-            guard next != nil, let parcel = store.undoParcel else { return }
-            AccessibilityNotification.Announcement(localizer.text("app.archivedAnnouncement", ["name": name(of: parcel)])).post()
+        // An archive is read out with its Undo, from the list or the page of the parcel or the order.
+        .onChange(of: undoing?.id) { _, next in
+            guard next != nil, let undoing else { return }
+            AccessibilityNotification.Announcement(localizer.text("app.archivedAnnouncement", ["name": undoing.name])).post()
         }
         // Undo stays seven seconds; with VoiceOver or Switch Control, until it is used or another message takes its place.
-        .task(id: "\(store.undoParcel?.id.uuidString ?? ""):\(holdsUndo)") {
-            guard let shown = store.undoParcel?.id, !holdsUndo else { return }
+        .task(id: "\(undoing?.id.uuidString ?? ""):\(holdsUndo)") {
+            guard let shown = undoing?.id, !holdsUndo else { return }
             do { try await Task.sleep(for: .seconds(7)) } catch { return }
-            if store.undoParcel?.id == shown { store.undoParcel = nil }
+            if undoing?.id == shown { dropUndo() }
         }
         .onChange(of: toast) { _, next in
-            if next != nil, holdsUndo { store.undoParcel = nil }
+            if next != nil, holdsUndo { dropUndo() }
         }
     }
 
@@ -666,6 +668,23 @@ private struct DeliveryListView: View {
 
     /// What a toast calls a parcel: its name, or "Parcel".
     private func name(of parcel: Parcel) -> String { parcel.label.nonEmpty ?? localizer.text("common.parcel") }
+
+    /// The parcel or the order last archived, whose Undo the list offers, and its name.
+    private var undoing: (id: UUID, name: String)? {
+        if let parcel = store.undoParcel { return (parcel.id, name(of: parcel)) }
+        if let order = store.undoOrder { return (order.id, order.label) }
+        return nil
+    }
+
+    /// The toast's Undo and ⌘Z: the parcel or the order comes back from the archive.
+    private func undo() {
+        if let parcel = store.undoParcel { restore(parcel) } else if let order = store.undoOrder { restore(order) }
+    }
+
+    private func dropUndo() {
+        store.undoParcel = nil
+        store.undoOrder = nil
+    }
 
     /// The list, and a parcel opened over it or beside it, as the window has room for.
     private func columns(_ layout: DeliveryListLayout, leaving: Set<UUID>) -> some View {
@@ -776,6 +795,7 @@ private struct DeliveryListView: View {
                     showingAdd = true
                 }
             )
+            .environment(\.keyboardInFront, keyboardFree && !searchFocused)
         case .shopWait:
             ShopWaitPage(waitID: parcelID, transition: parcelTransition, besideList: release != nil,
                          leave: { leavePending(parcelID, release: release) })
@@ -876,7 +896,7 @@ private struct DeliveryListView: View {
         let keys = DeliveriesKey.available(
             free: keyboardFree, searching: showingSearch, typing: searchFocused, arrangement: windowArrangement,
             navigation: navigation, cards: rows(layout), hasParcels: !store.parcels.isEmpty,
-            canUndo: store.undoParcel != nil
+            canUndo: undoing != nil
         )
         if !keys.isEmpty {
             KeyboardShortcuts {
@@ -891,8 +911,8 @@ private struct DeliveryListView: View {
                     Button(localizer.text("view.hideSearch")) { closeSearch() }
                         .keyboardShortcut(.escape, modifiers: [])
                 }
-                if keys.contains(.undo), let parcel = store.undoParcel {
-                    Button(localizer.text("app.undo")) { restore(parcel) }.keyboardShortcut("z", modifiers: .command)
+                if keys.contains(.undo), undoing != nil {
+                    Button(localizer.text("app.undo")) { undo() }.keyboardShortcut("z", modifiers: .command)
                 }
                 if keys.contains(.previous) {
                     Button(localizer.text("app.previousParcel")) { step(-1, through: rows(layout)) }
@@ -914,7 +934,7 @@ private struct DeliveryListView: View {
         let keys = DeliveriesKey.available(
             free: keyboardFree, searching: showingSearch, typing: searchFocused, arrangement: windowArrangement,
             navigation: navigation, cards: rows(layout), hasParcels: !store.parcels.isEmpty,
-            canUndo: store.undoParcel != nil
+            canUndo: undoing != nil
         )
         return DeliveriesMenu(
             add: keys.contains(.add) ? { sharedDraft = nil; showingAdd = true } : nil,
@@ -1016,7 +1036,8 @@ private struct DeliveryListView: View {
                         ShopWaitCards(transition: parcelTransition, selected: selectedPending) { wait in
                             open(wait.id, as: .shopWait)
                         }
-                        OrderCards(transition: parcelTransition, selected: selectedPending) { order in
+                        OrderCards(transition: parcelTransition, selected: selectedPending, swipe: orderSwipe(for:),
+                                   menu: menu(for:)) { order in
                             focusingNumber = nil
                             open(order.id, as: .order)
                         } onAddNumber: { order in
@@ -1029,6 +1050,10 @@ private struct DeliveryListView: View {
                         DeviceAccountRow(invitation: accountInvitation)
                     }
                     ForEach(layout.sections) { section in sectionContent(section, next: layout.next) }
+                    // Archived orders and no archived parcel: the archive holds the orders alone.
+                    if !layout.sections.contains(where: { $0.kind == .archived }), !archivedOrders.isEmpty {
+                        archive(ParcelSection(kind: .archived, parcels: []))
+                    }
                     // The foot ends the list once there is one: the first load shows its own message.
                     if !(store.loading && store.parcels.isEmpty) {
                         DeliveriesFoot(configuration: session.configuration) { sitePage = SitePage(url: $0) }
@@ -1446,13 +1471,13 @@ private struct DeliveryListView: View {
     }
 
     @ViewBuilder private var bottomControls: some View {
-        if let parcel = store.undoParcel {
+        if let undoing {
             InlineToast(
-                text: localizer.text("app.archivedToast", ["name": name(of: parcel)]),
+                text: localizer.text("app.archivedToast", ["name": undoing.name]),
                 button: localizer.text("app.undo"),
                 symbol: "archivebox.fill",
                 tint: ExperimentalPalette.ochre
-            ) { restore(parcel) }
+            ) { undo() }
             .padding(.horizontal, 16)
             .padding(.bottom, 5)
             .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -1562,7 +1587,7 @@ private struct DeliveryListView: View {
         HStack(spacing: 9) {
             Text(sectionTitle(section.kind))
                 .font(.headline.weight(.semibold))
-            Text("\(section.parcels.count)")
+            Text("\(section.parcels.count + (section.kind == .archived ? archivedOrders.count : 0))")
                 .contentTransition(.numericText())
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(Brand.secondaryText)
@@ -1590,7 +1615,7 @@ private struct DeliveryListView: View {
                         selected: parcel.id == selectedCard,
                         menu: menu(for: parcel),
                         onOpen: { open(parcel.id) },
-                        onArchive: { await archive(parcel) }
+                        onArchive: { await swiped(parcel) }
                     )
                     .modifier(arrivalCelebration(for: parcel.id))
                     .modifier(place(of: parcel.id, leaving: []))
@@ -1601,27 +1626,7 @@ private struct DeliveryListView: View {
             }
 
         case .archived:
-            if hasCustomView {
-                VStack(alignment: .leading, spacing: 10) {
-                    sectionHeader(section)
-                    ExperimentalArchivedParcelGroup(
-                        parcels: section.parcels,
-                        transition: parcelTransition,
-                        selected: selectedCard,
-                        menu: menu(for:),
-                        onOpen: { open($0) }
-                    )
-                }
-            } else {
-                ExperimentalArchiveShelf(
-                    parcels: section.parcels,
-                    isExpanded: $archivedExpanded,
-                    transition: parcelTransition,
-                    selected: selectedCard,
-                    menu: menu(for:),
-                    onOpen: { open($0) }
-                )
-            }
+            archive(section)
 
         default:
             VStack(alignment: .leading, spacing: 12) {
@@ -1634,7 +1639,7 @@ private struct DeliveryListView: View {
                             selected: parcel.id == selectedCard,
                             menu: menu(for: parcel),
                             onOpen: { open(parcel.id) },
-                            onArchive: { await archive(parcel) }
+                            onArchive: { await swiped(parcel) }
                         )
                         .modifier(arrivalCelebration(for: parcel.id, stubInset: 49))
                         .id(parcel.id)
@@ -1650,7 +1655,7 @@ private struct DeliveryListView: View {
                             selected: parcel.id == selectedCard,
                             menu: menu(for: parcel),
                             onOpen: { open(parcel.id) },
-                            onArchive: parcel.isArchived ? nil : { await archive(parcel) }
+                            onArchive: parcel.isArchived ? nil : { await swiped(parcel) }
                         )
                         .modifier(arrivalCelebration(for: parcel.id))
                         .id(parcel.id)
@@ -1666,7 +1671,7 @@ private struct DeliveryListView: View {
             parcel: shown(parcel), transition: parcelTransition,
             arrived: delivered.holds(parcel.id), onName: { places.name(parcel.id, at: $0) },
             selected: parcel.id == selectedCard, menu: menu(for: shown(parcel)),
-            onOpen: { open(parcel.id) }, onArchive: { await archive(parcel) }
+            onOpen: { open(parcel.id) }, onArchive: { await swiped(parcel) }
         )
         .modifier(arrivalCelebration(for: parcel.id, stubInset: 43))
         .modifier(place(of: parcel.id, leaving: leaving))
@@ -1685,7 +1690,7 @@ private struct DeliveryListView: View {
             parcel: shown(parcel), notice: notice, transition: parcelTransition,
             arrived: arrived, frozen: store.isFrozen(parcel), onName: { places.name(parcel.id, at: $0) },
             selected: parcel.id == selectedCard, menu: menu(for: shown(parcel)),
-            onOpen: { open(parcel.id) }, onArchive: { await archive(parcel) }
+            onOpen: { open(parcel.id) }, onArchive: { await swiped(parcel) }
         )
         .modifier(arrivalCelebration(for: parcel.id))
         .modifier(place(of: parcel.id, leaving: leaving))
@@ -1717,7 +1722,7 @@ private struct DeliveryListView: View {
     /// over it, nor over the parcel beside it.
     private var reviewReady: Bool {
         looking && !listCovered && !pageCovered && delivered.isEmpty && flights.isEmpty && toast == nil
-            && store.undoParcel == nil && !shouldShowNotificationInvitation && !store.refreshing && !showingSearch && settled
+            && undoing == nil && !shouldShowNotificationInvitation && !store.refreshing && !showingSearch && settled
     }
 
     /// Something the list opened stands over it: Add, the account, the filters, a page of the site, an alert, or what a
@@ -1799,6 +1804,43 @@ private struct DeliveryListView: View {
         }
     }
 
+    /// The archive: its parcels' rows, then its orders'. Under a search or a filter its rows show under its heading;
+    /// otherwise on the shelf that opens.
+    @ViewBuilder private func archive(_ section: ParcelSection) -> some View {
+        let orders = ArchivedOrderRows(orders: archivedOrders, transition: parcelTransition, selected: selectedPending,
+                                       menu: menu(for:), onOpen: { focusingNumber = nil; open($0.id, as: .order) })
+        if hasCustomView {
+            if !section.parcels.isEmpty || !orders.orders.isEmpty {
+                VStack(alignment: .leading, spacing: 10) {
+                    sectionHeader(section)
+                    ExperimentalArchivedParcelGroup(
+                        parcels: section.parcels,
+                        orders: orders,
+                        transition: parcelTransition,
+                        selected: selectedCard,
+                        menu: menu(for:),
+                        onOpen: { open($0) }
+                    )
+                }
+            }
+        } else {
+            ExperimentalArchiveShelf(
+                parcels: section.parcels,
+                orders: orders,
+                isExpanded: $archivedExpanded,
+                transition: parcelTransition,
+                selected: selectedCard,
+                menu: menu(for:),
+                onOpen: { open($0) }
+            )
+        }
+    }
+
+    /// The archived orders the archive shows, under the list's search and filters.
+    private var archivedOrders: [ParcelOrder] {
+        ParcelOrders.archived(store.orders, query: query, status: statusFilter, carrier: carrierFilter)
+    }
+
     private func sectionTitle(_ kind: ParcelSectionKind) -> String {
         switch kind {
         case .attention: localizer.text("app.needsAttention")
@@ -1820,6 +1862,87 @@ private struct DeliveryListView: View {
             actionError = localizer.errorMessage(error)
             return false
         }
+    }
+
+    /// A parcel's card swiped left: archived, or asked about as its page's "Delete permanently" asks, as Settings has
+    /// it. The card stays while the question is asked. Returns whether it left.
+    private func swiped(_ parcel: Parcel) async -> Bool {
+        DeliveryAnalytics.shared.action(swipeAction.swipeEvent)
+        switch swipeAction {
+        case .archive: return await archive(parcel)
+        case .delete:
+            prompts.deleting = parcel.id
+            return false
+        }
+    }
+
+    /// An order's card swiped left, as a parcel's is.
+    private func orderSwipe(for order: ParcelOrder) -> CardSwipe {
+        CardSwipe(title: localizer.text(swipeAction.titleKey), symbol: swipeAction.symbol) {
+            DeliveryAnalytics.shared.action(swipeAction.swipeEvent)
+            switch swipeAction {
+            case .archive: return await archive(order)
+            case .delete:
+                prompts.deleting = order.id
+                return false
+            }
+        }
+    }
+
+    /// Archives an order as a parcel is archived, Undo and all. Returns whether it left the list.
+    @discardableResult
+    private func archive(_ order: ParcelOrder) async -> Bool {
+        do {
+            try await store.archiveOrder(order.id)
+            return true
+        } catch {
+            actionError = localizer.errorMessage(error, fallback: "order.archiveFailed")
+            return false
+        }
+    }
+
+    /// Brings an order back from the archive: its row's Restore, and the Undo of its toast or ⌘Z.
+    private func restore(_ order: ParcelOrder) {
+        Task {
+            do {
+                try await store.restoreOrder(order.id)
+                AccessibilityNotification.Announcement(localizer.text("app.restoredAnnouncement", ["name": order.label])).post()
+            } catch { actionError = localizer.errorMessage(error, fallback: "order.restoreFailed") }
+        }
+    }
+
+    /// Deletes an order its card's menu or swipe asked about. Its page, open beside the list, closes as it goes.
+    private func delete(_ order: ParcelOrder) {
+        Task {
+            if await store.removeOrder(order.id) {
+                AccessibilityNotification.Announcement(localizer.text("app.deletedToast", ["name": order.label])).post()
+            } else {
+                actionError = localizer.text("order.deleteFailed")
+            }
+        }
+    }
+
+    /// An order card's or archive row's menu: open, archive or restore, and delete once asked. Archiving it is the same
+    /// as swiping it away.
+    private func menu(for order: ParcelOrder) -> OrderCardMenu {
+        OrderCardMenu(
+            items: OrderMenuItem.menu(for: order, onCard: true),
+            // The keys act on the order shown beside the list: its card's menu shows them.
+            shortcuts: order.id == selectedPending && keyboardFree && !searchFocused,
+            choose: { item in
+                switch item {
+                case .open:
+                    focusingNumber = nil
+                    open(order.id, as: .order)
+                case .archive: Task { await archive(order) }
+                case .restore: restore(order)
+                case .delete: prompts.deleting = order.id
+                case .rename, .note: break
+                }
+            },
+            deleting: Binding(get: { prompts.deleting == order.id }, set: { prompts.deleting = $0 ? order.id : nil }),
+            delete: { delete(order) }
+        )
     }
 
     /// A card's menu: the actions of the parcel's page, with opening and sharing the parcel.
@@ -2013,6 +2136,8 @@ private struct ExperimentalNextDeliveryPass: View {
     let onArchive: () async -> Bool
 
     @EnvironmentObject private var localizer: Localizer
+    /// What swiping the card left does, as Settings has it on this device.
+    @AppStorage(SwipeAction.storageKey) private var swipeAction = SwipeAction.defaultValue
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.listSearch) private var listSearch
     @Environment(\.marksNewUpdates) private var marksNewUpdates
@@ -2042,7 +2167,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .accessibilityElement(children: .combine)
                 .newUpdateSaidFirst(marked)
                 .experimentalSwipeToArchive(
-                    title: localizer.text("parcel.archive"), cornerRadius: 24,
+                    title: localizer.text(swipeAction.titleKey), symbol: swipeAction.symbol, cornerRadius: 24,
                     onOpen: { opened() }, action: onArchive
                 )
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -2214,6 +2339,8 @@ private struct ExperimentalParcelPassCard: View {
     let onArchive: (() async -> Bool)?
 
     @EnvironmentObject private var localizer: Localizer
+    /// What swiping the card left does, as Settings has it on this device.
+    @AppStorage(SwipeAction.storageKey) private var swipeAction = SwipeAction.defaultValue
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.listSearch) private var listSearch
@@ -2280,7 +2407,7 @@ private struct ExperimentalParcelPassCard: View {
                 .accessibilityElement(children: .combine)
                 #endif
                 .experimentalSwipeToArchive(
-                    title: localizer.text("parcel.archive"), cornerRadius: 16, shadow: false,
+                    title: localizer.text(swipeAction.titleKey), symbol: swipeAction.symbol, cornerRadius: 16, shadow: false,
                     onOpen: { opened() }, action: onArchive
                 )
                 .accessibilityElement(children: .combine)
@@ -2702,21 +2829,55 @@ private struct DroppedText: Transferable {
 }
 
 private extension View {
+    /// `accessible`: the card gives VoiceOver the press and the swipe's action itself, as an order's does on its name.
     func experimentalSwipeToArchive(
         title: String,
+        symbol: String = SwipeAction.archive.symbol,
         cornerRadius: CGFloat,
         shadow: Bool = true,
+        accessible: Bool = true,
         onOpen: @escaping () -> Void,
         action: (() async -> Bool)?
     ) -> some View {
         modifier(ExperimentalSwipeToArchiveModifier(
             title: title,
+            symbol: symbol,
             cornerRadius: cornerRadius,
             shadow: shadow,
+            accessible: accessible,
             onOpen: onOpen,
             action: action
         ))
     }
+}
+
+extension View {
+    /// A pending card's press, and its swipe left when it has one, as a parcel card's (`experimentalSwipeToArchive`).
+    @ViewBuilder func pendingCardPress(_ swipe: CardSwipe?, onOpen: @escaping () -> Void) -> some View {
+        if let swipe {
+            experimentalSwipeToArchive(title: swipe.title, symbol: swipe.symbol, cornerRadius: 16, shadow: false,
+                                       accessible: false, onOpen: onOpen, action: swipe.action)
+        } else {
+            // A press as a parcel's card takes one that cannot be swiped.
+            contentShape(Rectangle()).onTapGesture(perform: onOpen)
+        }
+    }
+
+    /// A control on a swiped card, which takes its own taps: the card doesn't open under it.
+    func cardControl() -> some View {
+        background {
+            GeometryReader { proxy in
+                Color.clear.preference(key: CardControlFrames.self, value: [proxy.frame(in: .named(CardControlFrames.space))])
+            }
+        }
+    }
+}
+
+/// Where a swiped card's own controls stand, in the card's space.
+private struct CardControlFrames: PreferenceKey {
+    static let space = "swipedCard"
+    static let defaultValue: [CGRect] = []
+    static func reduce(value: inout [CGRect], nextValue: () -> [CGRect]) { value += nextValue() }
 }
 
 /// Finger travel to revealed width, and where a released swipe settles. Matches
@@ -3103,8 +3264,10 @@ enum ArchivePanStep: Equatable {
 
 private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
     let title: String
+    let symbol: String
     let cornerRadius: CGFloat
     let shadow: Bool
+    let accessible: Bool
     let onOpen: () -> Void
     let action: (() async -> Bool)?
 
@@ -3119,6 +3282,8 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
     @State private var committing = false
     @State private var width: CGFloat = 0
     @State private var archiveFeedback = 0
+    /// The card's own controls, which take their taps (`cardControl()`).
+    @State private var controls: [CGRect] = []
 
     private let actionWidth = ArchiveSwipeState.actionWidth
     /// While the action touches the card, it also fills under the card's round corners.
@@ -3136,6 +3301,8 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
             TimelineView(.animation(paused: running == nil)) { timeline in
                 let shown = running?.pose(at: timeline.date) ?? resting
                 content
+                    .coordinateSpace(.named(CardControlFrames.space))
+                    .onPreferenceChange(CardControlFrames.self) { controls = $0 }
                     .offset(x: -min(shown.reveal, span))
                     .background(alignment: .leading) { actionLayers(shown, width: span, armed: leapt, action: action) }
             }
@@ -3155,7 +3322,8 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
             } action: { nextWidth in
                 width = nextWidth
             }
-            .simultaneousGesture(tapGesture, including: .gesture)
+            // A card with controls of its own lets them take their taps.
+            .simultaneousGesture(tapGesture, including: controls.isEmpty ? .gesture : .all)
             #if os(iOS)
             .gesture(swipeGesture(action: action))
             #endif
@@ -3166,9 +3334,9 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
                 !wasArmed && isArmed
             }
             .sensoryFeedback(.impact(weight: .medium, intensity: 0.8), trigger: archiveFeedback)
-            .accessibilityAddTraits(.isButton)
-            .accessibilityAction { onOpen() }
-            .accessibilityAction(named: Text(title)) { trigger(action, provideFeedback: true) }
+            .modifier(SwipeAccessibility(applies: accessible, title: title, open: onOpen) {
+                trigger(action, provideFeedback: true)
+            })
         } else {
             content
                 .contentShape(Rectangle())
@@ -3208,7 +3376,7 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
                 trigger(action, provideFeedback: true)
             } label: {
                 VStack(spacing: 5) {
-                    Image(systemName: "archivebox.fill")
+                    Image(systemName: symbol)
                         .font(.system(size: 18, weight: .bold))
                         .scaleEffect(armed && !reduceMotion ? 1.2 : 1)
                         .symbolEffect(.bounce, value: armed && !reduceMotion)
@@ -3345,6 +3513,9 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
     private func handleTap(at location: CGPoint) {
         guard !committing else { return }
         let shown = displayedPose(at: .now)
+        // A tap on one of the card's own controls is the control's, where the card stands under the finger.
+        let onCard = CGPoint(x: location.x + min(shown.reveal, rowWidth), y: location.y)
+        if controls.contains(where: { $0.contains(onCard) }) { return }
         if shown.reveal > 1 {
             guard location.x < rowWidth - shown.reveal else { return }
             settle(.closed)
@@ -3384,8 +3555,75 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
     }
 }
 
+/// A swiped card's press and its swipe's action, for VoiceOver: on the card, unless the card gives them itself.
+private struct SwipeAccessibility: ViewModifier {
+    let applies: Bool
+    let title: String
+    let open: () -> Void
+    let act: () -> Void
+
+    func body(content: Content) -> some View {
+        if applies {
+            content
+                .accessibilityAddTraits(.isButton)
+                .accessibilityAction { open() }
+                .accessibilityAction(named: Text(title)) { act() }
+        } else {
+            content
+        }
+    }
+}
+
+/// The archive's orders, after its parcels: their rows, the one shown beside the list, their menus, and what a press
+/// opens.
+private struct ArchivedOrderRows {
+    let orders: [ParcelOrder]
+    let transition: Namespace.ID
+    var selected: UUID?
+    var menu: ((ParcelOrder) -> OrderCardMenu)?
+    let onOpen: (ParcelOrder) -> Void
+}
+
+/// The archive's rows on their surface: its parcels', then its orders', a line between each.
+private struct ArchiveRows: View {
+    let parcels: [Parcel]
+    let orders: ArchivedOrderRows
+    let transition: Namespace.ID
+    var selected: UUID?
+    var menu: ((Parcel) -> CardMenu)?
+    let onOpen: (UUID) -> Void
+
+    var body: some View {
+        let count = parcels.count + orders.orders.count
+        VStack(spacing: 0) {
+            ForEach(Array(parcels.enumerated()), id: \.element.id) { index, parcel in
+                ExperimentalArchivedParcelRow(
+                    parcel: parcel,
+                    transition: transition,
+                    selected: parcel.id == selected,
+                    menu: menu?(parcel),
+                    onOpen: { onOpen(parcel.id) }
+                )
+                ArchivedPassportNews(parcelID: parcel.id)
+                if index < count - 1 {
+                    Divider().padding(.leading, 48)
+                }
+            }
+            ForEach(Array(orders.orders.enumerated()), id: \.element.id) { index, order in
+                ArchivedOrderRow(order: order, transition: orders.transition, selected: order.id == orders.selected,
+                                 menu: orders.menu?(order), onOpen: { orders.onOpen(order) })
+                if parcels.count + index < count - 1 {
+                    Divider().padding(.leading, 48)
+                }
+            }
+        }
+        .experimentalSurface(cornerRadius: 18, shadow: false)
+    }
+}
+
 private struct ExperimentalArchiveShelf: View {
     let parcels: [Parcel]
+    let orders: ArchivedOrderRows
     @Binding var isExpanded: Bool
     let transition: Namespace.ID
     /// The parcel shown beside the list.
@@ -3417,7 +3655,7 @@ private struct ExperimentalArchiveShelf: View {
 
                     Spacer(minLength: 6)
 
-                    Text("(\(parcels.count))").font(.caption.monospacedDigit()).foregroundStyle(Brand.secondaryText)
+                    Text("(\(count))").font(.caption.monospacedDigit()).foregroundStyle(Brand.secondaryText)
 
                     Image(systemName: "chevron.down")
                         .font(.caption.weight(.regular))
@@ -3430,33 +3668,22 @@ private struct ExperimentalArchiveShelf: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(ExperimentalLiftButtonStyle())
-            .accessibilityLabel("\(localizer.text("app.archived")), \(parcels.count)")
+            .accessibilityLabel("\(localizer.text("app.archived")), \(count)")
             // Open or closed, as a passport's details say.
             .accessibilityValue(localizer.text(isExpanded ? "passport.expansionState.expanded" : "passport.expansionState.collapsed"))
             .accessibilityHint(isExpanded ? copy.hideArchive : copy.showArchive)
 
             if isExpanded {
-                VStack(spacing: 0) {
-                    ForEach(Array(parcels.enumerated()), id: \.element.id) { index, parcel in
-                        ExperimentalArchivedParcelRow(
-                            parcel: parcel,
-                            transition: transition,
-                            selected: parcel.id == selected,
-                            menu: menu?(parcel),
-                            onOpen: { onOpen(parcel.id) }
-                        )
-                        ArchivedPassportNews(parcelID: parcel.id)
-                        if index < parcels.count - 1 {
-                            Divider().padding(.leading, 48)
-                        }
-                    }
-                }
-                .experimentalSurface(cornerRadius: 18, shadow: false)
-                .transition(.opacity.combined(with: .move(edge: .top)))
+                ArchiveRows(parcels: parcels, orders: orders, transition: transition, selected: selected, menu: menu,
+                            onOpen: onOpen)
+                    .transition(.opacity.combined(with: .move(edge: .top)))
             }
         }
         .sensoryFeedback(.selection, trigger: isExpanded)
     }
+
+    /// The parcels and orders archived.
+    private var count: Int { parcels.count + orders.orders.count }
 }
 
 /// An archived parcel's "New stamp" line, under its row, while it has one.
@@ -3475,6 +3702,7 @@ private struct ArchivedPassportNews: View {
 
 private struct ExperimentalArchivedParcelGroup: View {
     let parcels: [Parcel]
+    let orders: ArchivedOrderRows
     let transition: Namespace.ID
     /// The parcel shown beside the list.
     var selected: UUID?
@@ -3482,22 +3710,7 @@ private struct ExperimentalArchivedParcelGroup: View {
     let onOpen: (UUID) -> Void
 
     var body: some View {
-        VStack(spacing: 0) {
-            ForEach(Array(parcels.enumerated()), id: \.element.id) { index, parcel in
-                ExperimentalArchivedParcelRow(
-                    parcel: parcel,
-                    transition: transition,
-                    selected: parcel.id == selected,
-                    menu: menu?(parcel),
-                    onOpen: { onOpen(parcel.id) }
-                )
-                ArchivedPassportNews(parcelID: parcel.id)
-                if index < parcels.count - 1 {
-                    Divider().padding(.leading, 48)
-                }
-            }
-        }
-        .experimentalSurface(cornerRadius: 18, shadow: false)
+        ArchiveRows(parcels: parcels, orders: orders, transition: transition, selected: selected, menu: menu, onOpen: onOpen)
     }
 }
 

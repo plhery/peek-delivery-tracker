@@ -32,6 +32,7 @@ import com.plhery.peekdeliverytracker.core.ShopImportStore
 import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
 import com.plhery.peekdeliverytracker.core.ShopWaitsStore
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.FriendsActivityStore
 import com.plhery.peekdeliverytracker.core.FriendsStore
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
@@ -472,6 +473,12 @@ class FakeDeliveries(
 
     override fun setMarkNewUpdates(enabled: Boolean) {
         markNewUpdates.value = enabled
+    }
+
+    override val swipeAction = MutableStateFlow(SwipeAction.Archive)
+
+    override fun setSwipeAction(action: SwipeAction) {
+        swipeAction.value = action
     }
 
     override val showPeekAi = MutableStateFlow(true)

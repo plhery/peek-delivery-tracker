@@ -3,8 +3,8 @@ import XCTest
 @testable import PeekDeliveryTracker
 
 /// Orders without a tracking number: when Add keeps one, its button, what an order's page adds at once, the cards'
-/// colours, what a change sends, and the store's reads, keeps,
-/// changes, removals and the number that turns an order into a parcel, as the web's tests
+/// colours, what a change sends, the archive, the menus and the swipe, and the store's reads, keeps,
+/// changes, archives, restores, removals and the number that turns an order into a parcel, as the web's tests
 /// (src/components/orders/Orders.test.tsx, src/server/parcelOrdersRoute.test.ts) have them.
 @MainActor
 final class ParcelOrderTests: XCTestCase {
@@ -30,9 +30,10 @@ final class ParcelOrderTests: XCTestCase {
     private static let first = UUID(uuidString: "3B8E1F20-5C4D-4A7B-9E16-0D2C7F9A1B34")!
     private static let second = UUID(uuidString: "C61A9D47-2E0B-4F85-A3D9-7B5E14C8F026")!
 
-    private static func json(_ id: UUID, label: String, note: String? = nil) -> String {
+    private static func json(_ id: UUID, label: String, note: String? = nil, archivedAt: String? = nil) -> String {
         let note = note.map { "\"\($0)\"" } ?? "null"
-        return #"{"id":"\#(id.uuidString.lowercased())","label":"\#(label)","note":\#(note),"created_at":"2026-12-01T09:00:00.000Z"}"#
+        let archived = archivedAt.map { #","archived_at":"\#($0)""# } ?? ""
+        return #"{"id":"\#(id.uuidString.lowercased())","label":"\#(label)","note":\#(note),"created_at":"2026-12-01T09:00:00.000Z"\#(archived)}"#
     }
 
     private static func order(_ id: UUID, label: String, note: String? = nil) -> ParcelOrder {
@@ -209,6 +210,99 @@ final class ParcelOrderTests: XCTestCase {
         ]
         XCTAssertEqual(ParcelOrders.sorted(orders).map(\.id), [ids[1], ids[3], ids[4], ids[0], ids[2]])
         XCTAssertEqual(ParcelOrders.sorted([]), [])
+    }
+
+    /// An archived order is off the list and in the archive, the last archived first; a search keeps those whose name or
+    /// note matches, a status shows them only under All and Archived, and a carrier never, as orders have none.
+    func testArchivedOrdersLeaveTheListForTheArchiveAndAnswerItsSearchAndFilters() {
+        let open = Self.order(Self.first, label: "Desk lamp")
+        var older = Self.order(Self.second, label: "Rain jacket", note: "Size M")
+        older.archivedAt = "2026-12-09T08:00:00.000Z"
+        var newer = Self.order(UUID(), label: "Tent")
+        newer.archivedAt = "2026-12-11T08:00:00.000Z"
+        let orders = [open, older, newer]
+        XCTAssertFalse(open.isArchived)
+        XCTAssertTrue(older.isArchived)
+        XCTAssertEqual(ParcelOrders.sorted(orders), [open])
+        XCTAssertEqual(ParcelOrders.archived(orders), [newer, older])
+        XCTAssertEqual(ParcelOrders.archived(orders, query: "jacket"), [older])
+        XCTAssertEqual(ParcelOrders.archived(orders, query: "size m"), [older], "Its note too")
+        XCTAssertEqual(ParcelOrders.archived(orders, query: "lamp"), [])
+        XCTAssertEqual(ParcelOrders.archived(orders, status: .archived), [newer, older])
+        XCTAssertEqual(ParcelOrders.archived(orders, status: .active), [])
+        XCTAssertEqual(ParcelOrders.archived(orders, carrier: .dhl), [])
+    }
+
+    /// An order's card and page offer what a parcel's do: archive, or restore once archived, and delete for good, with
+    /// a parcel's keys and the words of a parcel's delete.
+    func testAnOrdersMenusArchiveOrRestoreAndDeleteAsAParcelsDo() {
+        var order = Self.order(Self.first, label: "Desk lamp")
+        XCTAssertEqual(OrderMenuItem.menu(for: order, onCard: true), [[.open], [.archive], [.delete]])
+        XCTAssertEqual(OrderMenuItem.menu(for: order, onCard: false), [[.rename, .note(edit: false)], [.archive], [.delete]])
+        order.note = "Nordic store"
+        order.archivedAt = "2026-12-11T08:00:00.000Z"
+        XCTAssertEqual(OrderMenuItem.menu(for: order, onCard: true), [[.open], [.restore], [.delete]])
+        XCTAssertEqual(OrderMenuItem.menu(for: order, onCard: false), [[.rename, .note(edit: true)], [.restore], [.delete]])
+
+        XCTAssertEqual(OrderMenuItem.archive.shortcut, ParcelMenuItem.archive.shortcut)
+        XCTAssertEqual(OrderMenuItem.restore.shortcut, ParcelMenuItem.restore.shortcut)
+        XCTAssertEqual(OrderMenuItem.delete.shortcut, ParcelMenuItem.delete.shortcut)
+        XCTAssertNil(OrderMenuItem.open.shortcut)
+        XCTAssertEqual(english.text(OrderMenuItem.delete.titleKey), english.text("detail.delete"))
+        XCTAssertEqual(english.text(OrderMenuItem.archive.titleKey), "Archive order")
+        XCTAssertEqual(english.text(OrderMenuItem.restore.titleKey), "Restore order")
+        for item in [OrderMenuItem.open, .rename, .note(edit: false), .note(edit: true), .archive, .restore, .delete] {
+            XCTAssertNotEqual(english.text(item.titleKey), item.titleKey, item.titleKey)
+        }
+        // The delete asks as a parcel's page does, in an order's words.
+        for key in ["order.deleteQuestion", "order.deleteDescription", "order.archiveFailed", "order.restoreFailed", "order.deleteFailed"] {
+            XCTAssertNotEqual(english.text(key), key, key)
+        }
+    }
+
+    /// Swiping a card left archives it until this device chooses Delete; whatever else is kept reads as Archive.
+    func testSwipingACardArchivesUnlessThisDeviceChoseDelete() throws {
+        XCTAssertEqual(SwipeAction.kept(defaults), .archive)
+        defaults.set("delete", forKey: SwipeAction.storageKey)
+        XCTAssertEqual(SwipeAction.kept(defaults), .delete)
+        defaults.set("shred", forKey: SwipeAction.storageKey)
+        XCTAssertEqual(SwipeAction.kept(defaults), .archive)
+        XCTAssertEqual(SwipeAction(stored: nil), .archive)
+
+        XCTAssertEqual(english.text(SwipeAction.archive.titleKey), english.text("parcel.archive"))
+        XCTAssertEqual(english.text(SwipeAction.delete.titleKey), english.text("parcel.delete"))
+        XCTAssertEqual(SwipeAction.allCases.map(\.symbol), ["archivebox.fill", "trash.fill"])
+        XCTAssertEqual(SwipeAction.allCases.map(\.swipeEvent), ["card-swipe-archive", "card-swipe-delete"])
+        XCTAssertEqual(SwipeAction.allCases.map(\.settingEvent), ["swipe-action-archive", "swipe-action-delete"])
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        let counted = ["swipe-action-shown"] + SwipeAction.allCases.flatMap { [$0.swipeEvent, $0.settingEvent] }
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: counted))
+        for key in ["settings.swipeAction", "settings.swipeArchive", "settings.swipeDelete", "settings.swipeActionHint"] {
+            XCTAssertNotEqual(english.text(key), key, key)
+        }
+    }
+
+    /// An account's archive and restore are counted by the service's routes; a guest's are counted here.
+    func testArchivingAndRestoringAnOrderIsCounted() throws {
+        let id = Self.first.uuidString.lowercased()
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertEqual(catalog.event(path: "/api/orders/\(id)/archive", method: "POST", body: nil), "order-archive")
+        XCTAssertEqual(catalog.event(path: "/api/orders/\(id)/restore", method: "POST", body: nil), "order-restore")
+        XCTAssertNil(catalog.event(path: "/api/orders/\(id)/archive", method: "GET", body: nil))
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["order-archive", "order-restore"]))
+    }
+
+    /// A guest's archived order moves into the account archived; an open one sends nothing more.
+    func testAnArchivedOrderMovesIntoTheAccountArchived() throws {
+        var order = Self.order(Self.first, label: "Desk lamp")
+        var body = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: order))) as? [String: Any])
+        XCTAssertNil(body["archived"])
+        XCTAssertEqual(body["from_device"] as? Bool, true)
+        order.archivedAt = "2026-12-11T08:00:00.000Z"
+        body = try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: order))) as? [String: Any])
+        XCTAssertEqual(body["archived"] as? Bool, true)
+        XCTAssertEqual(body["from_device"] as? Bool, true)
+        XCTAssertNil(body["archived_at"])
     }
 
     /// "From Amazon" under a parcel's name, unless its name says the shop already, in any case.
@@ -639,6 +733,107 @@ final class ParcelOrderTests: XCTestCase {
         session.forceSignOut()
         XCTAssertEqual(store.orders, [])
         XCTAssertFalse(store.keepsOrders)
+    }
+
+    /// An account's order is archived, restored and deleted as a parcel is: the list reads the archived ones too, an
+    /// archive shows at once and comes back if the service refuses, the toast's Undo restores it, a restore past the
+    /// account's room is refused in the order's words, and a delete is for good.
+    func testTheStoreArchivesRestoresAndDeletesAnAccountsOrder() async throws {
+        let transport = ParcelOrderTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let configuration = ParcelOrderTestURLProtocol.configuration
+        let user = AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        let first = Self.first.uuidString.lowercased(), second = Self.second.uuidString.lowercased()
+        nonisolated(unsafe) var archiving = 200
+        nonisolated(unsafe) var restoring = 200
+        nonisolated(unsafe) var requests: [String] = []
+        ParcelOrderTestURLProtocol.handler = { request in
+            let path = request.url?.path ?? ""
+            if path == "/auth/v1/verify" { return (200, signedIn) }
+            let method = request.httpMethod ?? "GET"
+            if path.hasPrefix("/api/orders") { requests.append("\(method) \(path)" + (request.url?.query.map { "?\($0)" } ?? "")) }
+            switch (method, path) {
+            case ("GET", "/api/orders"):
+                let listed = [Self.json(Self.first, label: "Desk lamp"),
+                              Self.json(Self.second, label: "Rain jacket", archivedAt: "2026-12-09T08:00:00.000Z")]
+                return (200, Data(#"{"orders":[\#(listed.joined(separator: ","))]}"#.utf8))
+            case ("POST", "/api/orders/\(first)/archive"):
+                guard archiving == 200 else { return (archiving, Data(#"{"error":"Unavailable"}"#.utf8)) }
+                return (200, Data(Self.json(Self.first, label: "Desk lamp", archivedAt: "2026-12-12T10:00:00.000Z").utf8))
+            case ("POST", "/api/orders/\(first)/restore"), ("POST", "/api/orders/\(second)/restore"):
+                guard restoring == 200 else { return (409, Data(#"{"error":"Your delivery box has reached its parcel limit"}"#.utf8)) }
+                let id = path.contains(first) ? Self.first : Self.second
+                return (200, Data(Self.json(id, label: id == Self.first ? "Desk lamp" : "Rain jacket").utf8))
+            case ("DELETE", "/api/orders/\(second)"): return (200, Data(#"{"ok":true}"#.utf8))
+            case ("GET", "/api/packages"): return (200, Data(#"{"packages":[]}"#.utf8))
+            case ("GET", "/api/shop-waits"): return (200, Data(#"{"shop_waits":[]}"#.utf8))
+            default: return (404, Data(#"{"error":"Not found"}"#.utf8))
+            }
+        }
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+        store.setDeliveryLiveActivitiesEnabled(false)
+        try await session.verifyCode(email: "test@example.test", code: "123456")
+        await store.loadOrders()
+
+        // The archived ones are read with the others, for the archive.
+        XCTAssertEqual(requests.last, "GET /api/orders?include=archived")
+        XCTAssertEqual(store.orders.map(\.id), [Self.first, Self.second])
+        XCTAssertEqual(ParcelOrders.sorted(store.orders).map(\.id), [Self.first])
+        XCTAssertEqual(ParcelOrders.archived(store.orders).map(\.id), [Self.second])
+
+        // The service can't be told: it is back on the list, and the reason is thrown.
+        archiving = 500
+        do { try await store.archiveOrder(Self.first); XCTFail("Refused") } catch {
+            XCTAssertEqual(english.errorMessage(error, fallback: "order.archiveFailed"), english.text("order.archiveFailed"))
+        }
+        XCTAssertEqual(requests.last, "POST /api/orders/\(first)/archive")
+        XCTAssertFalse(try XCTUnwrap(store.orders.first).isArchived)
+        XCTAssertNil(store.undoOrder)
+
+        // Archived: in the archive as the service dated it, with the toast's Undo.
+        archiving = 200
+        try await store.archiveOrder(Self.first)
+        XCTAssertEqual(store.orders.first?.archivedAt, "2026-12-12T10:00:00.000Z")
+        XCTAssertEqual(store.undoOrder?.id, Self.first)
+        XCTAssertFalse(try XCTUnwrap(store.undoOrder).isArchived, "Undo brings back the order as it was")
+        XCTAssertEqual(ParcelOrders.sorted(store.orders), [])
+
+        // Undo restores it; the toast goes.
+        try await store.restoreOrder(Self.first)
+        XCTAssertEqual(requests.last, "POST /api/orders/\(first)/restore")
+        XCTAssertFalse(try XCTUnwrap(store.orders.first).isArchived)
+        XCTAssertNil(store.undoOrder)
+
+        // An account at its limit of open parcels keeps it in the archive, and is told in the order's words.
+        restoring = 409
+        do { try await store.restoreOrder(Self.second); XCTFail("No room") } catch {
+            XCTAssertEqual(english.errorMessage(error, fallback: "order.restoreFailed"), english.text("order.restoreFailed"))
+        }
+        XCTAssertTrue(try XCTUnwrap(store.orders.last).isArchived)
+
+        // Deleted for good from the archive.
+        let before = requests.count
+        let deleted = await store.removeOrder(Self.second)
+        XCTAssertTrue(deleted)
+        XCTAssertEqual(Array(requests.dropFirst(before)), ["DELETE /api/orders/\(second)"])
+        XCTAssertEqual(store.orders.map(\.id), [Self.first])
+
+        // A parcel's toast takes the order's place, and the other way round.
+        try await store.archiveOrder(Self.first)
+        XCTAssertNotNil(store.undoOrder)
+        store.undoParcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl,
+                                  createdAt: "2026-12-05T10:00:00Z", syncStatus: .ok, dpdPostcode: nil, notificationsMuted: false)
+        XCTAssertNil(store.undoOrder)
+        store.undoOrder = store.orders.first
+        XCTAssertNil(store.undoParcel)
     }
 }
 

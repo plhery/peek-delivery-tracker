@@ -258,7 +258,7 @@ class TalkBackScreensTest {
     }
 
     @Test
-    fun settingsDownToPeekAi() {
+    fun settingsDownToTheSwipeMenu() {
         show(READER)
         compose.onNodeWithTag(ACCOUNT_BUTTON).performClick()
         settle()
@@ -283,7 +283,7 @@ class TalkBackScreensTest {
                 "Distance [dropdownlist, Automatic (km)]",
                 "Weight [dropdownlist, Automatic (kg)]",
                 "Dot on updated parcels, A dot appears on a parcel with a new update since you last opened it. [switch, on]",
-                "Peek AI, When Peek has a strong hint, it says when it thinks a parcel will come. [switch, on]",
+                "Swipe left on a card [dropdownlist, Archive]",
             ),
         )
     }

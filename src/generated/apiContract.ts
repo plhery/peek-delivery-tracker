@@ -161904,6 +161904,7 @@ export interface ApiParcelOrder {
   "ordered_on"?: string;
   "stage"?: ApiOrderStage;
   "stage_at"?: string;
+  "archived_at"?: string;
 }
 
 export interface ApiParcelOrdersResponse {
@@ -161917,6 +161918,7 @@ export interface ApiCreateParcelOrderRequest {
   "ordered_on"?: string;
   "stage"?: ApiOrderStage;
   "from_device"?: boolean;
+  "archived"?: boolean;
 }
 
 export interface ApiUpdateParcelOrderRequest {

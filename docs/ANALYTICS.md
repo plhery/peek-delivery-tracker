@@ -103,8 +103,9 @@ are virtual names, never real URLs.
   most likely Thursday") counts `peek-ai-likely-shown` once per parcel and day, on the web and in both apps. The
   "Peek AI's likeliest day" table counts, per platform, the sessions that went on to open what Peek AI expects
   (`peek-ai-open`).
-- **Orders**: an order kept without a tracking number, renamed or removed, and its number added
-  (`order-add`, `order-edit`, `order-remove`, `order-number`), in an account or on a guest's device. An
+- **Orders**: an order kept without a tracking number, renamed, archived, restored or deleted, and its number added
+  (`order-add`, `order-edit`, `order-archive`, `order-restore`, `order-remove`, `order-number`), in an account or on
+  a guest's device. An
   order a guest's device brings into the account on signing in is no new `order-add`.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.
   An order that names its shop counts its card shown (`shop-order-shown`, once per order and page load or launch)
@@ -115,6 +116,9 @@ are virtual names, never real URLs.
   once per parcel and place per page load or launch) and, in the apps, the notice's button pressed
   (`shop-stopped-open`, `spot` `page`), each by pause (`reason`: `signed_out`, `check` or `disconnected`). The web
   shows the notice without a button.
+- **Swipe left on a card**: the Settings row that chooses what a swipe does, Archive or Delete, counts once as
+  it shows (`swipe-action-shown`) and as it changes (`swipe-action-archive`, `swipe-action-delete`); a swipe on a
+  parcel's or an order's card counts what it did (`card-swipe-archive`, `card-swipe-delete` as it asks to delete).
 - **Shop waits**: the page of a parcel a shop has yet to ship is a screen (`shop-wait`), and stopping
   its wait an action (`shop-wait-stop`). The requests that hold a shop's link are never counted.
 - **Notes**: a parcel's private note saved or deleted, and a photo or PDF added or removed, in

@@ -326,8 +326,9 @@ private val FLAG_GAP = 9.dp
 /**
  * A card drawn as a parcel's is, for what has no carrier yet (an order, a shop's wait): the parcel card's shape, colours
  * from [identity], padding and type, [mark] where the carrier stands, [trailing] in the date's slot, the name with the
- * note's mark ([noteSymbol]), and [status]. It opens as a parcel's card does ([onOpen]); it has no swipe and no menu.
- * TalkBack reads it as one button, [label]. [over] is drawn over the card, outside its one element: a button of its own.
+ * note's mark ([noteSymbol]), and [status]. It opens as a parcel's card does ([onOpen]); it has no menu. In a swipe's
+ * row ([SwipeToArchive]) a finger's tap is [onTap], and TalkBack offers the swipe's [swipeAction]. TalkBack reads it as
+ * one button, [label]. [over] is drawn over the card, outside its one element: a button of its own.
  */
 @Composable
 internal fun PlainPassCard(
@@ -341,6 +342,8 @@ internal fun PlainPassCard(
     selected: Boolean = false,
     mark: @Composable () -> Unit,
     trailing: (@Composable () -> Unit)? = null,
+    swipeAction: CustomAccessibilityAction? = null,
+    onTap: () -> Unit = onOpen,
     over: @Composable BoxScope.() -> Unit = {},
 ) {
     val colors = PeekTheme.colors
@@ -356,7 +359,8 @@ internal fun PlainPassCard(
                 .fillMaxWidth()
                 .cardButton(
                     decorative = false, label = label, hint = null, selected = selected, onOpen = onOpen, onLongClick = null,
-                    cornerRadius = Radii.card, shadow = false,
+                    cornerRadius = Radii.card, shadow = false, actions = listOfNotNull(swipeAction), onTap = onTap,
+                    interactionSource = LocalCardInteractions.current,
                 )
                 .clip(shape)
                 .background(colors.paper, shape)

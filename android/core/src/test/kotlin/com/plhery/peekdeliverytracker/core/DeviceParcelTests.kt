@@ -2540,7 +2540,11 @@ class DeviceParcelTests {
 
         override suspend fun remove(id: UUID) = throw AssertionError("Unexpected remove")
 
-        override suspend fun move(label: String, note: String?, shop: ShopOrder?): MovedOrder? {
+        override suspend fun archive(id: UUID): ParcelOrder = throw AssertionError("Unexpected archive")
+
+        override suspend fun restore(id: UUID): ParcelOrder = throw AssertionError("Unexpected restore")
+
+        override suspend fun move(label: String, note: String?, shop: ShopOrder?, archived: Boolean): MovedOrder? {
             requests += "move $label" + (shop?.let { " from ${it.name}" } ?: "")
             val moved = ParcelOrder(UUID.randomUUID(), label, note, "2026-11-20T10:00:00.000Z", fromShop = ShopNames.fromShop(shop?.name))
             orders = orders + moved

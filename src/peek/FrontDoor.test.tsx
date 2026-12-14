@@ -2036,7 +2036,9 @@ describe('FrontDoor: orders without a tracking number', () => {
     await user.click(opens('Running shoes'));
     const page = screen.getByRole('dialog', { name: 'Running shoes' });
     await user.click(within(page).getByLabelText('Order actions'));
-    await user.click(within(page).getByRole('button', { name: 'Remove from my list' }));
+    await user.click(within(page).getByRole('button', { name: 'Delete permanently' }));
+    const question = screen.getByRole('dialog', { name: 'Permanently delete Running shoes?' });
+    await user.click(within(question).getByRole('button', { name: 'Delete permanently' }));
     expect(deviceOrders()).toEqual([]);
     await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Running shoes' })).not.toBeInTheDocument());
     expect(document.getElementById('door-for-order')).toBeNull();
@@ -2044,6 +2046,43 @@ describe('FrontDoor: orders without a tracking number', () => {
     await user.type(field, `${UPS}{Enter}`);
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
     expect(onTracked.mock.calls[0][0]).not.toHaveProperty('order');
+  });
+
+  it('archives an order from its page into the fold with the archived parcels, and restores it from there', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    keepDeviceOrder('Running shoes');
+    keepDeviceOrder('Desk lamp');
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    const { user } = door();
+    const list = screen.getByRole('region', { name: 'On this device' });
+    // The orders end the list of the parcels on their way, one list, so an odd parcel leaves no empty cell before them.
+    const lists = [...list.querySelectorAll('.door-device__cards .door-device__list')].filter((found) => found.querySelector('[data-order]'));
+    expect(lists).toHaveLength(1);
+    const cells = lists[0]!;
+    expect(cells.parentElement).toHaveClass('door-device__cards');
+    expect([...cells.children].map((cell) => cell.querySelector('[data-order] strong')?.textContent ?? 'parcel')).toEqual(['Running shoes', 'Desk lamp']);
+
+    await user.click(opens('Running shoes'));
+    let page = screen.getByRole('dialog', { name: 'Running shoes' });
+    await user.click(within(page).getByLabelText('Order actions'));
+    await user.click(within(page).getByRole('button', { name: 'Archive order' }));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Running shoes' })).not.toBeInTheDocument());
+    expect(deviceOrders()).toMatchObject([{ name: 'Running shoes', archivedAt: expect.any(String) }, { name: 'Desk lamp' }]);
+    expect(counted).toHaveBeenCalledWith('order-archive', 'success');
+    const archived = within(list).getByRole('group');
+    expect(within(archived).getByText('1')).toBeVisible();
+    expect([...cells.querySelectorAll('[data-order] strong')].map((found) => found.textContent)).toEqual(['Desk lamp']);
+
+    await user.click(within(archived).getByText('Archived'));
+    await user.click(within(archived).getByRole('button', { name: /^Running shoes — / }));
+    page = screen.getByRole('dialog', { name: 'Running shoes' });
+    await user.click(within(page).getByRole('button', { name: 'Restore order' }));
+    await waitFor(() => expect(deviceOrders()[0]).not.toHaveProperty('archivedAt'));
+    expect(counted).toHaveBeenCalledWith('order-restore', 'success');
+    // The page stays open on the order, back on the list.
+    expect(within(page).queryByRole('button', { name: 'Restore order' })).toBeNull();
+    expect(within(list).queryByRole('group')).toBeNull();
+    counted.mockRestore();
   });
 
   it('draws an order that names its shop, day and stage as an account’s order, those settled last', async () => {

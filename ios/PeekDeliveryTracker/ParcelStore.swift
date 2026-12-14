@@ -55,8 +55,10 @@ final class ParcelStore: ObservableObject {
     /// The account's waits for shops to ship, under the parcels on their way (`ShopWaits.swift`).
     @Published private(set) var shopWaits = ShopWaitList()
     /// The orders without a tracking number yet, after the waits for shops (`ParcelOrders.swift`): the account's, or
-    /// for a guest, this iPhone's own (`DeviceOrders`).
+    /// for a guest, this iPhone's own (`DeviceOrders`), the archived ones too.
     @Published private(set) var orders: [ParcelOrder] = []
+    /// Counts the changes made to the account's orders: a read that began before one is set aside.
+    private var orderChanges = 0
     @Published private(set) var loading = false
     @Published private(set) var refreshing = false
     @Published private(set) var refreshOutcome: RefreshOutcome?
@@ -152,7 +154,9 @@ final class ParcelStore: ObservableObject {
     @Published private var nativePushRegistrationFailed = false
     @Published private(set) var deliveryLiveActivitiesEnabled = true
     @Published private(set) var deliveryLiveActivityError: String?
-    @Published var undoParcel: Parcel?
+    /// The parcel or the order last archived, whose Undo the list offers: one at a time.
+    @Published var undoParcel: Parcel? { didSet { if undoParcel != nil { undoOrder = nil } } }
+    @Published var undoOrder: ParcelOrder? { didSet { if undoOrder != nil { undoParcel = nil } } }
     /// News for the list to say once, and then set back to nil: the account had no room for some of this iPhone's parcels.
     @Published var leftOnDevice: LeftOnDevice?
 
@@ -396,6 +400,7 @@ final class ParcelStore: ObservableObject {
         // On screen without a check, its parcels show one the first read brings a moment later.
         if let saved { observeChecks(saved) }
         undoParcel = nil
+        undoOrder = nil
         leftOnDevice = nil
         loading = session.isAuthenticated && parcels.isEmpty
         refreshing = false
@@ -858,7 +863,8 @@ final class ParcelStore: ObservableObject {
         }
         guard keepsAccountOrders else { return }
         let generation = session.generation
-        guard let read = try? await api.orders(), generation == session.generation else { return }
+        let changes = orderChanges
+        guard let read = try? await api.orders(), generation == session.generation, changes == orderChanges else { return }
         if orders != read { orders = read }
     }
 
@@ -884,6 +890,7 @@ final class ParcelStore: ObservableObject {
         let generation = session.generation
         let kept = try await api.keepOrder(label: label.trimmingCharacters(in: .whitespacesAndNewlines), details: details)
         try session.checkGeneration(generation)
+        orderChanges += 1
         orders.removeAll { $0.id == kept.id }
         orders.append(kept)
         return kept
@@ -906,27 +913,84 @@ final class ParcelStore: ObservableObject {
         let generation = session.generation
         let changed = try await api.changeOrder(id: id, label: label, note: note)
         try session.checkGeneration(generation)
+        orderChanges += 1
         if let index = orders.firstIndex(where: { $0.id == id }) { orders[index] = changed }
     }
 
-    /// Takes the order off the list at once, then tells the service. When it can't be told, the orders are read again.
-    /// A guest's is gone from this iPhone at once.
-    func removeOrder(_ id: UUID) async {
-        guard orders.contains(where: { $0.id == id }) else { return }
+    /// Archives an order, as a parcel is archived: it leaves the list for the archive at once, and returns only if the
+    /// service refuses, which is thrown. The list then offers its Undo. A guest's is archived on this iPhone.
+    func archiveOrder(_ id: UUID) async throws {
+        guard let index = orders.firstIndex(where: { $0.id == id }), !orders[index].isArchived else { return }
+        let order = orders[index]
+        var archived = order
+        archived.archivedAt = DateParser.isoString(Date())
+        if ordersOnDevice {
+            orders[index] = archived
+            deviceOrders.save(orders)
+            DeliveryAnalytics.shared.action("order-archive", .success)
+            undoOrder = order
+            return
+        }
+        guard keepsAccountOrders else { throw DeliveryAPIError.authenticationExpired }
+        let generation = session.generation
+        orderChanges += 1
+        orders[index] = archived
+        do {
+            let answered = try await api.archiveOrder(id: id)
+            try session.checkGeneration(generation)
+            if let index = orders.firstIndex(where: { $0.id == id }) { orders[index] = answered }
+        } catch {
+            guard generation == session.generation else { throw error }
+            if let index = orders.firstIndex(where: { $0.id == id }), orders[index] == archived { orders[index] = order }
+            throw error
+        }
+        undoOrder = order
+    }
+
+    /// Brings an archived order back to the list: the archive's Restore, and the Undo of its toast. An account at its
+    /// limit of open parcels is refused, which is thrown with the service's words.
+    func restoreOrder(_ id: UUID) async throws {
+        guard let index = orders.firstIndex(where: { $0.id == id }) else { return }
+        if orders[index].isArchived {
+            if ordersOnDevice {
+                orders[index].archivedAt = nil
+                deviceOrders.save(orders)
+                DeliveryAnalytics.shared.action("order-restore", .success)
+            } else {
+                guard keepsAccountOrders else { throw DeliveryAPIError.authenticationExpired }
+                let generation = session.generation
+                let restored = try await api.restoreOrder(id: id)
+                try session.checkGeneration(generation)
+                orderChanges += 1
+                if let index = orders.firstIndex(where: { $0.id == id }) { orders[index] = restored }
+            }
+        }
+        if undoOrder?.id == id { undoOrder = nil }
+    }
+
+    /// Deletes an order for good: it goes at once, then the service is told. When it can't be told, the orders are read
+    /// again and it answers false. A guest's is gone from this iPhone at once.
+    @discardableResult
+    func removeOrder(_ id: UUID) async -> Bool {
+        guard orders.contains(where: { $0.id == id }) else { return true }
+        if undoOrder?.id == id { undoOrder = nil }
         if ordersOnDevice {
             orders.removeAll { $0.id == id }
             deviceOrders.save(orders)
             DeliveryAnalytics.shared.action("order-remove", .success)
-            return
+            return true
         }
-        guard keepsAccountOrders else { return }
+        guard keepsAccountOrders else { return false }
         let generation = session.generation
+        orderChanges += 1
         orders.removeAll { $0.id == id }
         do {
             try await api.removeOrder(id: id)
+            return true
         } catch {
-            guard generation == session.generation else { return }
+            guard generation == session.generation else { return false }
             await loadOrders()
+            return false
         }
     }
 
@@ -1935,6 +1999,7 @@ final class ParcelStore: ObservableObject {
         demoShares.reset()
         shareNotes.forgetAll()
         undoParcel = nil
+        undoOrder = nil
         await endAllDeliveryLiveActivities()
         parcels = demo.list()
         shopWaits = .opening(demo: true)
@@ -1962,6 +2027,7 @@ final class ParcelStore: ObservableObject {
         deviceOrders.save([])
         let answered = await device.forgetAll()
         undoParcel = nil
+        undoOrder = nil
         if answered, generation == session.generation, isGuest { noteUp() }
     }
 

@@ -1,8 +1,9 @@
-import Foundation
+import SwiftUI
 
 /// An order the reader keeps before the shop sends its tracking number: a name and a note, on the list after the parcels
 /// on their way and the waits for shops, a card each that opens the order's page. Adding its number, on that page or
-/// through Add, turns it into a parcel with its name and note.
+/// through Add, turns it into a parcel with its name and note. It is archived, restored and deleted as a parcel is: an
+/// archived one leaves the list for the archive, under the archived parcels.
 /// An account keeps them on the service (`/api/orders`), a guest on this device (`DeviceOrders`); the demo has none. The
 /// web's are `src/components/orders/OrderCards.tsx`, `src/lib/parcelOrdersApi.ts` and, a guest's, `src/peek/deviceOrders.ts`.
 enum ParcelOrders {
@@ -31,16 +32,104 @@ enum ParcelOrders {
         return canSave
     }
 
-    /// The orders as the list shows them: those still to come, then those their shop delivered or cancelled, each in
-    /// the order kept.
+    /// The orders on the list, as it shows them: those still to come, then those their shop delivered or cancelled,
+    /// each in the order kept. The archived ones are in the archive.
     static func sorted(_ orders: [ParcelOrder]) -> [ParcelOrder] {
-        orders.filter { !$0.settled } + orders.filter(\.settled)
+        let listed = orders.filter { !$0.isArchived }
+        return listed.filter { !$0.settled } + listed.filter(\.settled)
     }
+
+    /// The archived orders the archive shows, the last archived first. A search or a filter keeps those whose name or
+    /// note holds the words searched, under the archive's status or none, and no carrier chosen: an order has none.
+    static func archived(_ orders: [ParcelOrder], query: String = "", status: ParcelStatusFilter = .all,
+                         carrier: CarrierID? = nil) -> [ParcelOrder] {
+        guard status == .all || status == .archived, carrier == nil else { return [] }
+        let words = query.trimmingCharacters(in: .whitespacesAndNewlines)
+        return orders.filter { order in
+            guard order.isArchived else { return false }
+            guard !words.isEmpty else { return true }
+            return [order.label, order.note ?? ""].contains { $0.localizedStandardContains(words) }
+        }
+        .sorted { ($0.archivedAt ?? "") > ($1.archivedAt ?? "") }
+    }
+}
+
+/// What an order's ••• menu and its card's menu offer, as a parcel's do (`ParcelMenuItem`): its card's opens it, its
+/// page's renames it and writes its note; both archive it, or restore it once archived, and delete it for good.
+enum OrderMenuItem: Hashable {
+    case open, rename, archive, restore, delete
+    /// "Add a note", or "Edit note" once it has one (`edit`).
+    case note(edit: Bool)
+
+    static func menu(for order: ParcelOrder, onCard: Bool) -> [[Self]] {
+        let naming: [Self] = onCard ? [.open] : [.rename, .note(edit: order.note?.nonEmpty != nil)]
+        return [naming, [order.isArchived ? .restore : .archive], [.delete]]
+    }
+
+    var titleKey: String {
+        switch self {
+        case .open: "detail.open"
+        case .rename: "order.rename"
+        case .note(let edit): edit ? "note.edit" : "note.add"
+        case .archive: "order.archive"
+        case .restore: "order.restore"
+        case .delete: "detail.delete"
+        }
+    }
+
+    /// A parcel's keys for the same actions.
+    var shortcut: KeyboardShortcut? {
+        switch self {
+        case .archive: ParcelMenuItem.archive.shortcut
+        case .restore: ParcelMenuItem.restore.shortcut
+        case .delete: ParcelMenuItem.delete.shortcut
+        case .open, .rename, .note: nil
+        }
+    }
+
+    var symbol: String {
+        switch self {
+        case .open: ParcelMenuItem.open.symbol
+        case .rename: ParcelMenuItem.rename.symbol
+        case .note: ParcelMenuItem.note(edit: false).symbol
+        case .archive: ParcelMenuItem.archive.symbol
+        case .restore: ParcelMenuItem.restore.symbol
+        case .delete: ParcelMenuItem.delete.symbol
+        }
+    }
+}
+
+/// What swiping a parcel's or an order's card left does, chosen in Settings: archive it, or ask, as the page's "Delete
+/// permanently" asks, to delete it. Kept on this device only, as the time format is, and not where cards can't be
+/// swiped (the Mac).
+enum SwipeAction: String, CaseIterable {
+    case archive, delete
+
+    static let storageKey = "sdt.swipeAction.v1"
+    static let defaultValue = SwipeAction.archive
+
+    init(stored: String?) { self = stored.flatMap(Self.init(rawValue:)) ?? Self.defaultValue }
+
+    /// The choice as this device keeps it.
+    static func kept(_ defaults: UserDefaults = .standard) -> SwipeAction {
+        SwipeAction(stored: defaults.string(forKey: storageKey))
+    }
+
+    /// The card's tray: its word and its symbol.
+    var titleKey: String { self == .archive ? "parcel.archive" : "parcel.delete" }
+    var symbol: String { self == .archive ? "archivebox.fill" : "trash.fill" }
+
+    /// What a card swiped this way counts (`card-swipe-archive`, `card-swipe-delete`), and the setting chosen.
+    var swipeEvent: String { "card-swipe-\(rawValue)" }
+    var settingEvent: String { "swipe-action-\(rawValue)" }
 }
 
 extension ParcelOrder {
     /// Its shop delivered or cancelled it: nothing more to wait for.
     var settled: Bool { stage == .delivered || stage == .cancelled }
+
+    /// In the archive, off the list.
+    var isArchived: Bool { archivedAt != nil }
 
     /// The key of the words saying where it stands: the stage its shop or an assistant gave, else none
     /// (`ParcelOrder.status`).
@@ -244,8 +333,8 @@ struct ShopOrderDetails: Equatable, Sendable {
 
 /// The body of `POST /api/orders`: the order's name, its note, and its shop, day and stage where it has them. One a guest
 /// kept on this iPhone goes with `from_device` as signing in brings it along, moved rather than kept, for the server's
-/// count and the analytics. The generated request would send `ordered_on` and `from_device` as `orderedOn` and
-/// `fromDevice`.
+/// count and the analytics, and `archived` when the guest archived it. The generated request would send `ordered_on`
+/// and `from_device` as `orderedOn` and `fromDevice`.
 struct ParcelOrderKeep: Encodable {
     let label: String
     var note: String? = nil
@@ -253,6 +342,7 @@ struct ParcelOrderKeep: Encodable {
     var orderedOn: String? = nil
     var stage: OrderStage? = nil
     var fromDevice = false
+    var archived = false
 
     /// An order Add or a shop's import keeps, with what the import knows of it.
     init(label: String, details: ShopOrderDetails? = nil) {
@@ -271,6 +361,7 @@ struct ParcelOrderKeep: Encodable {
         orderedOn = order.orderedOn.flatMap { Self.recent($0, now: now) ? $0 : nil }
         stage = order.stage
         fromDevice = true
+        archived = order.isArchived
     }
 
     /// The service's rule for `ordered_on`: a YYYY-MM-DD day at UTC midnight, within the last 2 × 366 days and no
@@ -288,7 +379,7 @@ struct ParcelOrderKeep: Encodable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case label, note, shop, stage
+        case label, note, shop, stage, archived
         case orderedOn = "ordered_on"
         case fromDevice = "from_device"
     }
@@ -301,14 +392,17 @@ struct ParcelOrderKeep: Encodable {
         try container.encodeIfPresent(orderedOn, forKey: .orderedOn)
         try container.encodeIfPresent(stage, forKey: .stage)
         if fromDevice { try container.encode(true, forKey: .fromDevice) }
+        if archived { try container.encode(true, forKey: .archived) }
     }
 }
 
 /// The orders a guest keeps on this iPhone, oldest first, beside the parcels it follows without an account: each as an
-/// account's order is kept, a name, a note, and its shop, day and stage where a shop's import gave them, in the app's settings for this server and nowhere else, never sent to the public routes. They take the
-/// device's room with its parcels, a hundred in all, as on the web (`MAX_RECENTS`). Adding the number is the guest's
-/// lookup like any other, whose parcel takes the order's name, note and shop; each start of an account brings them into it
-/// (`POST /api/orders` with `from_device`), and keeps here the ones it has no room for.
+/// account's order is kept, a name, a note, and its shop, day and stage where a shop's import gave them, and when it was
+/// archived, in the app's settings for this server and nowhere else, never sent to the public routes. They take the
+/// device's room with its parcels, a hundred in all, archived or not, as on the web (`MAX_RECENTS`). Adding the number is
+/// the guest's lookup like any other, whose parcel takes the order's name, note and shop; each start of an account brings
+/// them into it (`POST /api/orders` with `from_device`, and `archived` for an archived one), and keeps here the ones it has
+/// no room for.
 struct DeviceOrders {
     /// The parcels and orders a device keeps in all.
     static let room = 100
@@ -322,8 +416,8 @@ struct DeviceOrders {
         self.defaults = defaults
     }
 
-    /// An order as it is stored. Rows stored before an order had a shop, day or stage still read; a stage this version
-    /// doesn't know is left out, with its date.
+    /// An order as it is stored. Rows stored before an order had a shop, day, stage or archive still read; a stage this
+    /// version doesn't know is left out, with its date.
     private struct Row: Codable {
         let id: UUID
         let name: String
@@ -333,6 +427,7 @@ struct DeviceOrders {
         var orderedOn: String? = nil
         var stage: String? = nil
         var stageAt: String? = nil
+        var archivedAt: String? = nil
     }
 
     private struct Readable: Decodable {
@@ -349,7 +444,7 @@ struct DeviceOrders {
                 let stage = row.stage.flatMap(OrderStage.init(rawValue:))
                 return ParcelOrder(id: row.id, label: $0, note: Self.note(row.note), createdAt: row.createdAt,
                                    fromShop: FromShop(stored: row.shop), orderedOn: row.orderedOn, stage: stage,
-                                   stageAt: stage == nil ? nil : row.stageAt)
+                                   stageAt: stage == nil ? nil : row.stageAt, archivedAt: row.archivedAt)
             }
         }
     }
@@ -358,7 +453,7 @@ struct DeviceOrders {
         guard !orders.isEmpty else { defaults.removeObject(forKey: key); return }
         let rows = orders.map {
             Row(id: $0.id, name: $0.label, note: $0.note, createdAt: $0.createdAt, shop: $0.fromShop?.name,
-                orderedOn: $0.orderedOn, stage: $0.stage?.rawValue, stageAt: $0.stageAt)
+                orderedOn: $0.orderedOn, stage: $0.stage?.rawValue, stageAt: $0.stageAt, archivedAt: $0.archivedAt)
         }
         if let data = try? JSONEncoder().encode(rows) { defaults.set(data, forKey: key) }
     }

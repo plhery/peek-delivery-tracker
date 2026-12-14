@@ -1,10 +1,18 @@
 import SwiftUI
 
+/// Swiping a card left, as a parcel's card is swiped: the tray's word and symbol, and what completing it does, which
+/// answers whether the card left.
+struct CardSwipe {
+    let title: String
+    let symbol: String
+    let action: () async -> Bool
+}
+
 /// A card drawn as a parcel's is, for what has no tracking number yet: an order, or a parcel a shop has yet to ship.
 /// It has the parcel card's room, edge and colours, its mark where the carrier's stands and its name and status line;
-/// `trailing` takes the date's place. A press anywhere opens its page, out of the card as a parcel's opens. It cannot be
-/// swiped or archived. VoiceOver reads the mark (when `spokenMark`), the name and the status as one button, and
-/// `trailing` on its own after it.
+/// `trailing` takes the date's place. A press anywhere opens its page, out of the card as a parcel's opens. One with a
+/// `swipe` (an order's) swipes left as a parcel's does; a wait's doesn't. VoiceOver reads the mark (when `spokenMark`),
+/// the name and the status as one button, with the swipe's action, and `trailing` on its own after it.
 struct PendingParcelCard<Mark: View, Trailing: View>: View {
     let id: UUID
     let identity: CarrierVisualIdentity
@@ -16,6 +24,7 @@ struct PendingParcelCard<Mark: View, Trailing: View>: View {
     let status: String
     /// The mark is part of what VoiceOver reads, as a carrier's name is on a parcel's card.
     var spokenMark = true
+    var swipe: CardSwipe?
     let onOpen: () -> Void
     @ViewBuilder let mark: Mark
     @ViewBuilder let trailing: Trailing
@@ -54,13 +63,14 @@ struct PendingParcelCard<Mark: View, Trailing: View>: View {
             .accessibilityLabel(Text(spoken))
             .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
             .accessibilityAction { onOpen() }
+            .accessibilityActions {
+                if let swipe { Button(swipe.title) { Task { _ = await swipe.action() } } }
+            }
         }
         .parcelCardRoom()
         .parcelCardFace(surface: identity.surface, selected: selected)
         .matchedTransitionSource(id: id, in: transition)
-        // A press as a parcel's card takes one that cannot be archived.
-        .contentShape(Rectangle())
-        .onTapGesture(perform: onOpen)
+        .pendingCardPress(swipe, onOpen: onOpen)
         .accessibilityElement(children: .contain)
     }
 
@@ -71,12 +81,15 @@ struct PendingParcelCard<Mark: View, Trailing: View>: View {
 }
 
 /// The orders the reader keeps before they have a tracking number, after the parcels on their way and the waits for
-/// shops: a card each, drawn as a parcel's, as the web's `OrderCards` draws them, those delivered or cancelled last.
-/// Nothing while the first read of the list is on its way.
+/// shops, in the same column: a card each, drawn as a parcel's, as the web's `OrderCards` draws them, those delivered or
+/// cancelled last, the archived ones in the archive. Each swipes left as a parcel's card does (`swipe`) and has its
+/// menu (`menu`). Nothing while the first read of the list is on its way.
 struct OrderCards: View {
     let transition: Namespace.ID
     /// The page shown beside the list.
     var selected: UUID?
+    var swipe: ((ParcelOrder) -> CardSwipe)?
+    var menu: ((ParcelOrder) -> OrderCardMenu)?
     let onOpen: (ParcelOrder) -> Void
     /// Opens the order's page with its number field ready to type in.
     let onAddNumber: (ParcelOrder) -> Void
@@ -88,11 +101,67 @@ struct OrderCards: View {
         let orders = ParcelOrders.sorted(store.orders)
         if !orders.isEmpty, !(store.loading && store.parcels.isEmpty) {
             ForEach(orders) { order in
-                OrderCard(order: order, transition: transition, selected: selected == order.id,
-                          onOpen: { onOpen(order) }, onAddNumber: { onAddNumber(order) })
+                OrderCard(order: order, transition: transition, selected: selected == order.id, swipe: swipe?(order),
+                          menu: menu?(order), onOpen: { onOpen(order) }, onAddNumber: { onAddNumber(order) })
                     .transition(.opacity.combined(with: .scale(scale: 0.97)))
             }
             .animation(reduceMotion ? nil : .snappy(duration: 0.32), value: orders.map(\.id))
+        }
+    }
+}
+
+/// An order card's menu, as a parcel card's: what it offers (`OrderMenuItem`), whether its items show their keys, and
+/// the question before a delete.
+struct OrderCardMenu {
+    let items: [[OrderMenuItem]]
+    /// The items show their keys: the order is the one the keyboard acts on.
+    let shortcuts: Bool
+    let choose: (OrderMenuItem) -> Void
+    let deleting: Binding<Bool>
+    let delete: () -> Void
+}
+
+/// An order's menu items, drawn as `ParcelMenuButtons` draws a parcel's.
+struct OrderMenuButtons: View {
+    let items: [[OrderMenuItem]]
+    /// Delete waits while another change is saved.
+    var busy = false
+    /// The items show their keys, on the order the keyboard acts on, while a keyboard is connected.
+    var shortcuts = false
+    let choose: (OrderMenuItem) -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+    @ObservedObject private var keyboard = ConnectedKeyboard.shared
+
+    var body: some View {
+        ForEach(Array(items.enumerated()), id: \.offset) { index, group in
+            if index > 0 { Divider() }
+            ForEach(group, id: \.self) { item in
+                Button(localizer.text(item.titleKey), systemImage: item.symbol) { choose(item) }
+                    .keyboardShortcut(shortcuts && keyboard.isConnected ? item.shortcut : nil)
+                    .disabled(busy && item == .delete)
+            }
+        }
+    }
+}
+
+extension View {
+    /// An order's card or archive row that the pointer lights up, with its menu, as a parcel's card has its own. The card
+    /// is lifted as the menu's preview, in its own shape.
+    @ViewBuilder func orderCardMenu(_ menu: OrderCardMenu?, shape: some Shape) -> some View {
+        if let menu {
+            #if os(macOS)
+            contextMenu { OrderMenuButtons(items: menu.items, shortcuts: menu.shortcuts, choose: menu.choose) }
+                .parcelDeleteConfirmation(isPresented: menu.deleting, order: true, delete: menu.delete)
+            #else
+            contentShape(.hoverEffect, shape)
+                .hoverEffect(.highlight)
+                .contentShape(.contextMenuPreview, shape)
+                .contextMenu { OrderMenuButtons(items: menu.items, shortcuts: menu.shortcuts, choose: menu.choose) }
+                .parcelDeleteConfirmation(isPresented: menu.deleting, order: true, delete: menu.delete)
+            #endif
+        } else {
+            self
         }
     }
 }
@@ -135,6 +204,8 @@ struct OrderCard: View {
     let order: ParcelOrder
     let transition: Namespace.ID
     var selected = false
+    var swipe: CardSwipe?
+    var menu: OrderCardMenu?
     let onOpen: () -> Void
     let onAddNumber: () -> Void
 
@@ -146,6 +217,7 @@ struct OrderCard: View {
         PendingParcelCard(
             id: order.id, identity: identity, transition: transition, selected: selected, name: order.label,
             noted: order.note?.nonEmpty != nil, status: order.status(localizer: localizer), spokenMark: shop != nil,
+            swipe: swipe,
             onOpen: {
                 ShopShown.opened("shop-order-open", shop: shop)
                 onOpen()
@@ -162,6 +234,7 @@ struct OrderCard: View {
                 addNumber(identity)
             }
         }
+        .orderCardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
         .accessibilityIdentifier("deliveries.order")
         .onAppear { ShopShown.shown("shop-order-shown", order.id, shop: shop) }
     }
@@ -177,8 +250,82 @@ struct OrderCard: View {
             .contentShape(Rectangle().inset(by: -10))
         }
         .buttonStyle(TactileButtonStyle())
+        // Its own tap: the card doesn't open under it.
+        .cardControl()
         .accessibilityLabel(localizer.text("order.addNumber"))
         .accessibilityIdentifier("deliveries.order.addNumber")
+    }
+}
+
+/// An archived order's row in the archive, under the archived parcels' and drawn as theirs: its shop's or the awaited
+/// truck's symbol, its name, "Order" or its shop and where it stands, and the day it was archived. It opens the order's
+/// page, where it is restored or deleted, and its menu does both.
+struct ArchivedOrderRow: View {
+    let order: ParcelOrder
+    let transition: Namespace.ID
+    var selected = false
+    var menu: OrderCardMenu?
+    let onOpen: () -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// At the largest text sizes the row gives its words the width, and the date goes under them.
+    private var large: Bool { typeSize.isAccessibilitySize }
+
+    var body: some View {
+        let identity = CarrierVisualIdentity.of(order, localizer: localizer)
+        Button(action: onOpen) {
+            HStack(spacing: 10) {
+                if !large {
+                    Image(systemName: "shippingbox")
+                        .font(.subheadline)
+                        .foregroundStyle(identity.ink)
+                        .frame(width: 28)
+                        .accessibilityHidden(true)
+                }
+                VStack(alignment: .leading, spacing: 3) {
+                    ParcelNoteMark.name(order.label, noted: order.note?.nonEmpty != nil, tint: Brand.secondaryText)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(.primary)
+                        .noteMarkLabel(order.label, noted: order.note?.nonEmpty != nil, localizer: localizer)
+                        .lineLimit(large ? nil : 1)
+                    Text("\(identity.fullName) · \(order.status(localizer: localizer))")
+                        .font(.caption)
+                        .foregroundStyle(Brand.secondaryText)
+                        .lineLimit(large ? nil : 1)
+                    if large { archivedDate }
+                }
+                Spacer(minLength: 6)
+                if !large { archivedDate }
+                Image(systemName: "chevron.right")
+                    .font(.caption2.weight(.bold))
+                    .foregroundStyle(.tertiary)
+                    .accessibilityHidden(true)
+            }
+            .padding(.horizontal, 13)
+            .padding(.vertical, large ? 10 : 0)
+            .frame(minHeight: 58)
+            .background { if selected { Brand.ink.opacity(0.08) } }
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(ExperimentalLiftButtonStyle())
+        .matchedTransitionSource(id: order.id, in: transition)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(selected ? .isSelected : [])
+        .accessibilityIdentifier("deliveries.archivedOrder")
+        // Rounded as the archive's surface is, which the first and last rows meet.
+        .orderCardMenu(menu, shape: RoundedRectangle(cornerRadius: 18, style: .continuous))
+    }
+
+    @ViewBuilder private var archivedDate: some View {
+        if let date = order.archivedAt.flatMap(DateParser.date) {
+            Text(localizer.shortDate(date))
+                .font(.caption.weight(.semibold).monospacedDigit())
+                .foregroundStyle(Brand.secondaryText)
+                .lineLimit(1)
+                .fullDateHelp(localizer.fullDate(date, time: true))
+        }
     }
 }
 
@@ -195,9 +342,11 @@ struct OrderCardPicture: View {
 #endif
 
 /// An order's page, built from a parcel's: its card in its card's colours, with its mark, the name to rename, where it
-/// stands and the track, empty until its shop has sent it; under it, where a parcel shows its number, a field to give the order its number; the
-/// note; and when it was kept. The ••• menu renames it, writes its note or removes it. A number Add would save as it
-/// stands is added to the order at once, and the page closes on the new parcel; anything more opens Add with the text.
+/// stands and the track, empty until its shop has sent it; under it, where a parcel shows its number, a field to give the
+/// order its number, unless it is archived; the note; and when it was kept. The ••• menu renames it, writes its note,
+/// archives or restores it and deletes it for good once asked, as a parcel's page does, with the same keys. A number Add
+/// would save as it stands is added to the order at once, and the page closes on the new parcel; anything more opens Add
+/// with the text.
 struct OrderPage: View {
     let orderID: UUID
     let transition: Namespace.ID
@@ -215,6 +364,7 @@ struct OrderPage: View {
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.keyboardInFront) private var keyboardInFront
 
     @State private var number = ""
     @State private var adding = false
@@ -222,7 +372,10 @@ struct OrderPage: View {
     @State private var renaming = false
     @State private var editedName = ""
     @State private var editingNote = false
-    @State private var changeFailed = false
+    @State private var deleting = false
+    /// An archive, a restore or a delete is on its way.
+    @State private var working = false
+    @State private var failure: String?
     @FocusState private var numberFocused: Bool
 
     private var order: ParcelOrder? { store.orders.first { $0.id == orderID } }
@@ -248,23 +401,13 @@ struct OrderPage: View {
                 }
             }
         }
+        .background { if keyboard { keys } }
         .toolbar {
             if let order {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
-                        Section {
-                            Button(localizer.text("order.rename"), systemImage: "pencil") {
-                                editedName = order.label
-                                renaming = true
-                            }
-                            Button(localizer.text(order.note?.nonEmpty == nil ? "note.add" : "note.edit"),
-                                   systemImage: "note.text") { editingNote = true }
-                        }
-                        Section {
-                            Button(localizer.text("order.removeFromList"), systemImage: "trash", role: .destructive) {
-                                remove(order)
-                            }
-                        }
+                        OrderMenuButtons(items: OrderMenuItem.menu(for: order, onCard: false), busy: working,
+                                         shortcuts: keyboard) { chose($0, on: order) }
                     } label: {
                         Image(systemName: "ellipsis")
                     }
@@ -273,6 +416,8 @@ struct OrderPage: View {
                     #if os(macOS)
                     .menuIndicator(.hidden)
                     #endif
+                    // On an iPad the question is a popover: off the menu, as a parcel's page asks it.
+                    .parcelDeleteConfirmation(isPresented: $deleting, order: true) { delete(order) }
                 }
             }
         }
@@ -288,13 +433,17 @@ struct OrderPage: View {
                 .environmentObject(localizer)
             }
         }
-        .alert(localizer.text("native.errorTitle"), isPresented: $changeFailed) {
-            Button(localizer.text("common.close"), role: .cancel) {}
+        .alert(localizer.text("native.errorTitle"), isPresented: Binding(
+            get: { failure != nil },
+            set: { if !$0 { failure = nil } }
+        )) {
+            Button(localizer.text("common.close"), role: .cancel) { failure = nil }
         } message: {
-            Text(localizer.text("order.failed"))
+            Text(failure ?? "")
         }
-        // Gone from the list, its number added or the order removed, the page goes with it.
-        .onChange(of: order == nil) { _, gone in if gone, !adding { leave() } }
+        // Gone from the list, its number added or the order deleted, the page goes with it; a delete the service
+        // refused brings it back, and the page says so.
+        .onChange(of: order == nil) { _, gone in if gone, !adding, !working { leave() } }
         .task {
             guard focusesNumber else { return }
             // Once the page has come in: a field asked for during the zoom doesn't take the keyboard, so it is asked
@@ -455,14 +604,78 @@ struct OrderPage: View {
         Task {
             do { try await store.changeOrder(order.id, label: label, note: note) }
             catch where error.isCancellation {}
-            catch { changeFailed = true }
+            catch { failure = localizer.text("order.failed") }
         }
     }
 
-    /// Removes the order at once, asking nothing, and closes the page.
-    private func remove(_ order: ParcelOrder) {
-        Task { await store.removeOrder(order.id) }
-        leave()
+    /// Whether the keyboard reaches the page: its screen is in front, and nothing stands over the page.
+    private var keyboard: Bool {
+        keyboardInFront && !renaming && !editingNote && !deleting && failure == nil
+    }
+
+    /// The keys of the ••• menu's items that have one, as a parcel's page has them.
+    private var keys: some View {
+        KeyboardShortcuts {
+            if let order {
+                ForEach(OrderMenuItem.menu(for: order, onCard: false).joined().filter { $0.shortcut != nil }, id: \.self) { item in
+                    Button(localizer.text(item.titleKey)) { chose(item, on: order) }
+                        .keyboardShortcut(item.shortcut)
+                        .disabled(working)
+                }
+            }
+        }
+    }
+
+    private func chose(_ item: OrderMenuItem, on order: ParcelOrder) {
+        switch item {
+        case .open: break
+        case .rename:
+            editedName = order.label
+            renaming = true
+        case .note: editingNote = true
+        case .archive:
+            // The list offers its Undo, as for a parcel's.
+            run("order.archiveFailed") {
+                try await store.archiveOrder(order.id)
+                leave()
+            }
+        case .restore:
+            run("order.restoreFailed") {
+                try await store.restoreOrder(order.id)
+                leave()
+                AccessibilityNotification.Announcement(localizer.text("app.restoredAnnouncement", ["name": order.label])).post()
+            }
+        case .delete: deleting = true
+        }
+    }
+
+    /// Deletes the order for good, once asked, and closes the page; one the service could not delete stays, and the
+    /// page says so.
+    private func delete(_ order: ParcelOrder) {
+        guard !working else { return }
+        working = true
+        Task {
+            let deleted = await store.removeOrder(order.id)
+            working = false
+            if deleted {
+                leave()
+                AccessibilityNotification.Announcement(localizer.text("app.deletedToast", ["name": order.label])).post()
+            } else {
+                failure = localizer.text("order.deleteFailed")
+            }
+        }
+    }
+
+    /// Runs an archive or a restore; a failure is said in `fallback`'s words, unless the app words that refusal itself.
+    private func run(_ fallback: String, _ work: @escaping () async throws -> Void) {
+        guard !working else { return }
+        working = true
+        Task {
+            do { try await work() }
+            catch where error.isCancellation {}
+            catch { failure = localizer.errorMessage(error, fallback: fallback) }
+            working = false
+        }
     }
 }
 

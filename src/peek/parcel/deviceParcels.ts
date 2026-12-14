@@ -109,13 +109,14 @@ export async function bringAlong(parcels: readonly RecentParcel[], auth: ApiAuth
 
 /**
  * Keeps the device's orders in the account, one request each, oldest first, as the account's Add keeps one, with the
- * shop, the day it was ordered and the stage the device knows; the server dates the stage. An order the account now has
- * leaves the device; one it has no room for (`quota`) stays, to be offered again.
+ * shop, the day it was ordered and the stage the device knows; the server dates the stage. One archived on the device
+ * is archived in the account. An order the account now has leaves the device; one it has no room for (`quota`) stays,
+ * to be offered again.
  */
 export async function bringOrdersAlong(orders: readonly DeviceOrder[], auth: ApiAuth): Promise<BroughtAlong> {
   const outcome: BroughtAlong = { brought: 0, refused: [] };
   for (const order of orders) {
-    const kept = { note: order.note, fromDevice: true };
+    const kept = { note: order.note, fromDevice: true, archived: Boolean(order.archivedAt) };
     try {
       // A day the server no longer takes, such as one more than two years old, leaves the order its name and note.
       await keepOrder(order.name, auth, { ...kept, shop: order.shop, orderedOn: order.orderedOn, stage: order.stage })

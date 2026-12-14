@@ -94,6 +94,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelArrival
@@ -117,11 +118,13 @@ import com.plhery.peekdeliverytracker.core.shopStopped
 import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.writtenAheadFlag
+import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
 import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
+import com.plhery.peekdeliverytracker.ui.accessibilityFocus
 import com.plhery.peekdeliverytracker.ui.readFirst
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.CapsuleShape
@@ -328,18 +331,20 @@ internal fun DeliveryList(state: DeliveriesState) {
 }
 
 /**
- * `bottomControls`: the toast of the parcel archived last, whose Undo brings it back, or else the latest message, for
- * four seconds from when it came, which the tab counts ([DeliveriesTab]), or else the invitation to turn notifications
- * on ([invitation]), at most 380 wide in the middle and 8 over the bar rather than the toasts' 5. The parcels a full
- * account left on this phone show under the archive's box, on every line their words need.
+ * `bottomControls`: the toast of the parcel or order archived last, whose Undo brings it back, or else the latest
+ * message, for four seconds from when it came, which the tab counts ([DeliveriesTab]), or else the invitation to turn
+ * notifications on ([invitation]), at most 380 wide in the middle and 8 over the bar rather than the toasts' 5. The
+ * parcels a full account left on this phone show under the archive's box, on every line their words need.
  */
 @Composable
 private fun BottomControls(state: DeliveriesState, backdrop: MaterialBackdrop, invitation: Boolean, modifier: Modifier) {
     val undo by state.source.undoParcel.collectAsState()
+    val undoOrder by state.source.parcelOrders.undoFlow.collectAsState()
     val toast = state.toast
     val localizer = LocalLocalizer.current
     val colors = PeekTheme.colors
     val parcel = undo
+    val order = undoOrder
     // What a card's note removed, with its Undo, or a page's once its page has gone.
     val noteToast = state.source.notes.toast?.takeIf {
         (it.pageId == null || it.pageId != state.navigator.navigation.shown) &&
@@ -349,6 +354,10 @@ private fun BottomControls(state: DeliveriesState, backdrop: MaterialBackdrop, i
         parcel != null -> InlineToast(
             text = state.archivedText(parcel), button = localizer.text("app.undo"), symbol = "archivebox.fill",
             tint = colors.resolve(ExperimentalPalette.ochre), action = { state.restore(parcel) }, backdrop = backdrop, modifier = modifier,
+        )
+        order != null -> InlineToast(
+            text = state.archivedText(order), button = localizer.text("app.undo"), symbol = "archivebox.fill",
+            tint = colors.resolve(ExperimentalPalette.ochre), action = { state.restoreOrder(order) }, backdrop = backdrop, modifier = modifier,
         )
         noteToast != null -> NoteUndoToast(state, noteToast, backdrop, modifier)
         toast != null -> InlineToast(
@@ -597,9 +606,13 @@ private sealed interface ListItem {
     @Immutable
     data class OnTheWay(val parcel: Parcel, val attention: Boolean) : ListItem
 
-    /** The archived parcels: on the shelf, or in a custom view as a group under its header. */
+    /** The archived parcels: on the shelf, with the archived orders, or in a custom view as a group under its header. */
     @Immutable
-    data class Archive(val parcels: List<Parcel>, val grouped: Boolean) : ListItem
+    data class Archive(
+        val parcels: List<Parcel>,
+        val grouped: Boolean,
+        val orders: List<com.plhery.peekdeliverytracker.core.api.ParcelOrder> = emptyList(),
+    ) : ListItem
 
     @Immutable
     data class Header(val kind: ParcelSectionKind, val count: Int, val change: ListChange?) : ListItem
@@ -648,7 +661,7 @@ private fun listEntries(
     firstLoad: Boolean,
     invitation: Boolean,
     shopWaits: List<com.plhery.peekdeliverytracker.core.api.ShopWait>,
-    orders: List<com.plhery.peekdeliverytracker.core.api.ParcelOrder>,
+    allOrders: List<com.plhery.peekdeliverytracker.core.api.ParcelOrder>,
     shopFound: ListItem.ShopFound?,
 ): List<ListEntry> {
     val layout = state.layout
@@ -665,6 +678,9 @@ private fun listEntries(
     }
 
     val custom = state.hasCustomView
+    // An archived order waits on the shelf with the archived parcels, last archived first, never among the cards.
+    val archivedOrders = allOrders.filter { it.isArchived }.sortedByDescending { order -> order.archivedAt?.let(DateParser::date) }
+    val orders = allOrders.filterNot { it.isArchived }
     appNotice?.let { first("appNotice-${it.id}", "appNotice", it) }
     if (parcels.isNotEmpty()) first(OVERVIEW_KEY, "overview", ListItem.Overview(layout.active.size, sideBySide, change))
     if (custom) first("chips", "chips", ListItem.Chips)
@@ -700,6 +716,7 @@ private fun listEntries(
     if (guest && parcels.isNotEmpty() && !custom && state.source.accountInvitation.stands) {
         section("deviceAccount", "deviceAccount", SECTION_SPACING, ListItem.DeviceAccount)
     }
+    var shelved = false
     for (section in layout.sections) {
         if (section.kind == ParcelSectionKind.Archived) {
             // A custom view shows the archived parcels it finds under their header, rather than on the shelf.
@@ -707,7 +724,8 @@ private fun listEntries(
                 section("section-${section.kind.name}", "header", SECTION_SPACING, ListItem.Header(section.kind, section.parcels.size, change))
                 section(ARCHIVE_KEY, "archiveGroup", GROUP_SPACING, ListItem.Archive(section.parcels, grouped = true))
             } else {
-                section(ARCHIVE_KEY, "archive", SECTION_SPACING, ListItem.Archive(section.parcels, grouped = false))
+                section(ARCHIVE_KEY, "archive", SECTION_SPACING, ListItem.Archive(section.parcels, grouped = false, orders = archivedOrders))
+                shelved = true
             }
             continue
         }
@@ -717,6 +735,10 @@ private fun listEntries(
         for (parcel in section.parcels) {
             section(cardKey(group, parcel.id), "card", spacing, ListItem.SectionCard(section.kind, parcel, parcel.id == layout.next?.id))
         }
+    }
+    // Archived orders alone have the shelf too.
+    if (!shelved && !custom && !firstLoad && archivedOrders.isNotEmpty()) {
+        section(ARCHIVE_KEY, "archive", SECTION_SPACING, ListItem.Archive(emptyList(), grouped = false, orders = archivedOrders))
     }
     // The foot ends the list once there is one: the first load shows its own message.
     if (!firstLoad) section("foot", "foot", SECTION_SPACING, ListItem.Foot(state.source.homePageUrl, state.source.privacyUrl))
@@ -1118,8 +1140,9 @@ private fun pastGround(parcel: Parcel): Color {
 }
 
 /**
- * A card that swipes to the archive (`experimentalSwipeToArchive`) and whose menu opens on a long press (`.cardMenu`),
- * in its corners. `card` draws it with the modifier that moves it, what TalkBack's double tap does (opens the parcel,
+ * A card that swipes to the archive (`experimentalSwipeToArchive`), or to the delete question where Settings has swipes
+ * delete ([DeliveriesState.swiped]), and whose menu opens on a long press (`.cardMenu`), in its corners. `card` draws
+ * it with the modifier that moves it, what TalkBack's double tap does (opens the parcel,
  * `.accessibilityAction { onOpen() }`), what a finger's tap does (closes the swipe while it is open, opens the parcel
  * otherwise), the long press and the swipe's action for TalkBack. Without `swipes` the card only has its menu. A
  * `pictured` card's picture, its menu's, is what flies when it takes another place ([DeliveryCardPlaces]). The parcel's
@@ -1169,22 +1192,32 @@ private fun SwipeableCard(
         card(menu.modifier.then(menu.target).zoomSource(parcel.id, state.zoom, cornerRadius, menu.focus), open, open, menu::open, null)
         return
     }
-    val title = localizer.text("parcel.archive")
-    val swipe = rememberArchiveSwipe(state, parcel.id) { leaving -> state.archive(menu.parcel, after = leaving) }
+    // Archive, or Delete, as Settings has it.
+    val swiping by state.source.swipeAction.collectAsState()
+    val title = localizer.text(swiping.titleKey)
+    val swipe = rememberArchiveSwipe(state, parcel.id) { leaving ->
+        state.swiped(parcel.id, leaving) { state.archive(menu.parcel, after = it) }
+    }
     val action = remember(swipe, title) { archiveAction(swipe, title) }
     val tap = remember(swipe, open) { { swipe.tap(open) } }
     val excluded by remember(state, swipe) { derivedStateOf { state.openSwipes.lastOrNull() === swipe } }
-    SwipeToArchive(swipe, title, cornerRadius, shadow, menu.modifier, excluded) { moved ->
+    SwipeToArchive(swipe, title, cornerRadius, shadow, menu.modifier, excluded, symbol = swiping.symbol) { moved ->
         card(moved.then(menu.target).zoomSource(parcel.id, state.zoom, cornerRadius, menu.focus), open, tap, menu::open, action)
     }
 }
 
-/** The archive's shelf, or its group in a custom view, its row of the parcel beside the list marked. */
+/**
+ * The archive's shelf, or its group in a custom view, its row of the parcel or order beside the list marked. An order's
+ * row opens its page, which zooms out of the row.
+ */
 @Composable
 private fun ArchiveItem(state: DeliveriesState, item: ListItem.Archive) {
     val parcels = item.parcels
-    val selected by remember(state, parcels) {
-        derivedStateOf(structuralEqualityPolicy()) { state.selectedCard?.takeIf { id -> parcels.any { it.id == id } } }
+    val orders = item.orders
+    val selected by remember(state, parcels, orders) {
+        derivedStateOf(structuralEqualityPolicy()) {
+            state.selectedCard?.takeIf { id -> parcels.any { it.id == id } || orders.any { it.id == id } }
+        }
     }
     // Each row lifts as its menu opens, on the archive's paper, cut to the surface's corners.
     val menus = remember(state) { mutableMapOf<UUID, CardMenuSource>() }
@@ -1197,14 +1230,24 @@ private fun ArchiveItem(state: DeliveriesState, item: ListItem.Archive) {
         }
         menu.modifier.then(menu.target).zoomSource(parcel.id, state.zoom, ARCHIVE_RADIUS, menu.focus)
     }
+    val focuses = remember(state) { mutableMapOf<UUID, AccessibilityFocus>() }
+    val orderModifier: @Composable (com.plhery.peekdeliverytracker.core.api.ParcelOrder) -> Modifier = { order ->
+        val focus = remember(order.id) { AccessibilityFocus() }
+        DisposableEffect(focuses, focus) {
+            focuses[order.id] = focus
+            onDispose { if (focuses[order.id] === focus) focuses.remove(order.id) }
+        }
+        Modifier.zoomSource(order.id, state.zoom, ARCHIVE_RADIUS, focus).accessibilityFocus(focus)
+    }
+    val open = { id: UUID -> if (orders.any { it.id == id }) state.openAwaited(id, focuses[id]) else state.navigator.open(id) }
     if (item.grouped) {
         ArchivedParcelGroup(
             parcels, onOpen = state.navigator::open, selected = selected, onLongClick = { menus[it.id]?.open() }, rowModifier = rowModifier,
         )
     } else {
         ArchiveShelf(
-            parcels, expanded = state.archiveOpen, onExpandedChange = state::openArchive, onOpen = state.navigator::open, selected = selected,
-            onLongClick = { menus[it.id]?.open() }, rowModifier = rowModifier,
+            parcels, expanded = state.archiveOpen, onExpandedChange = state::openArchive, onOpen = open, selected = selected,
+            onLongClick = { menus[it.id]?.open() }, rowModifier = rowModifier, orders = orders, orderModifier = orderModifier,
         )
     }
 }

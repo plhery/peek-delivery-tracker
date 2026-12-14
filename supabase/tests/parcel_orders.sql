@@ -3,6 +3,7 @@ begin;
 insert into auth.users (id, email) values ('19000000-0000-0000-0000-000000000071', 'order-test@example.test');
 insert into auth.users (id, email, is_anonymous) values ('19000000-0000-0000-0000-000000000072', null, true);
 insert into auth.users (id, email) values ('19000000-0000-0000-0000-000000000073', 'order-limit-test@example.test');
+insert into auth.users (id, email) values ('19000000-0000-0000-0000-000000000074', 'order-archive-test@example.test');
 set local role service_role;
 do $$
 declare
@@ -96,6 +97,62 @@ end;
 $$;
 reset role;
 
+-- An archived order leaves the 50 open parcels and stays in the 500 in all: an account with 49 open parcels archives
+-- its order and keeps another; the first can't come back until a place is free, and an archived one is kept at 50.
+insert into public.packages (user_id, tracking_number, carrier)
+select '19000000-0000-0000-0000-000000000074', 'XG' || lpad(n::text, 12, '0'), 'xdp' from generate_series(1, 49) as n;
+set local role service_role;
+do $$
+declare
+  owner constant uuid := '19000000-0000-0000-0000-000000000074';
+  first public.parcel_orders;
+  second public.parcel_orders;
+  kept public.parcel_orders;
+  archived_on timestamptz;
+begin
+  first := public.keep_account_order(p_user_id => owner, p_label => 'First', p_note => null, p_shop_name => null,
+    p_ordered_on => null, p_stage => null);
+  if first.archived_at is not null then raise exception 'A new order was kept archived'; end if;
+  first := public.set_account_order_archived(owner, first.id, true);
+  archived_on := first.archived_at;
+  if archived_on is null then raise exception 'The order was not archived'; end if;
+  if (public.set_account_order_archived(owner, first.id, true)).archived_at <> archived_on then
+    raise exception 'Archiving an archived order moved its date';
+  end if;
+  if (public.set_account_order_archived('19000000-0000-0000-0000-000000000073', first.id, false)).id is not null
+      or (select archived_at from public.parcel_orders where id = first.id) is null then
+    raise exception 'Another account restored the order';
+  end if;
+
+  second := public.keep_account_order(owner, 'Second');
+  begin
+    perform public.set_account_order_archived(owner, first.id, false);
+    raise exception 'An order came back past the parcel limit';
+  exception when sqlstate 'P0001' then null;
+  end;
+  kept := public.keep_account_order(owner, 'Kept archived', p_archived => true);
+  if kept.archived_at is null then raise exception 'The order was not kept archived'; end if;
+
+  perform public.set_account_order_archived(owner, second.id, true);
+  first := public.set_account_order_archived(owner, first.id, false);
+  if first.archived_at is not null then raise exception 'The order was not restored'; end if;
+end;
+$$;
+reset role;
+
+-- With 497 parcels and 3 orders, one of them archived, the account holds its 500: no order, archived or not.
+insert into public.packages (user_id, tracking_number, carrier, archived_at)
+select '19000000-0000-0000-0000-000000000074', 'XH' || lpad(n::text, 12, '0'), 'xdp', now() from generate_series(1, 448) as n;
+set local role service_role;
+do $$
+begin
+  perform public.keep_account_order('19000000-0000-0000-0000-000000000074', 'Past the total', p_archived => true);
+  raise exception 'An archived order went past the 500 in all';
+exception when sqlstate 'P0001' then null;
+end;
+$$;
+reset role;
+
 -- Only the server reads orders and keeps them.
 do $$
 begin
@@ -105,7 +162,12 @@ begin
       or has_function_privilege('anon', 'public.create_account_order(uuid,text,text)', 'EXECUTE')
       or has_function_privilege('authenticated', 'public.add_account_order_number(uuid,uuid,text,text,text,text,text,text)', 'EXECUTE')
       or has_function_privilege('anon', 'public.add_account_order_number(uuid,uuid,text,text,text,text,text,text)', 'EXECUTE')
-      or not has_function_privilege('service_role', 'public.add_account_order_number(uuid,uuid,text,text,text,text,text,text)', 'EXECUTE') then
+      or not has_function_privilege('service_role', 'public.add_account_order_number(uuid,uuid,text,text,text,text,text,text)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.set_account_order_archived(uuid,uuid,boolean)', 'EXECUTE')
+      or has_function_privilege('anon', 'public.set_account_order_archived(uuid,uuid,boolean)', 'EXECUTE')
+      or not has_function_privilege('service_role', 'public.set_account_order_archived(uuid,uuid,boolean)', 'EXECUTE')
+      or has_function_privilege('authenticated', 'public.keep_account_order(uuid,text,text,text,date,text,boolean)', 'EXECUTE')
+      or not has_function_privilege('service_role', 'public.keep_account_order(uuid,text,text,text,date,text,boolean)', 'EXECUTE') then
     raise exception 'Orders can be read or kept outside the server';
   end if;
 end;

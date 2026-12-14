@@ -2,6 +2,8 @@ import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { GET, POST } from '../../app/api/orders/route';
 import { DELETE, PATCH } from '../../app/api/orders/[orderId]/route';
+import { POST as ARCHIVE } from '../../app/api/orders/[orderId]/archive/route';
+import { POST as RESTORE } from '../../app/api/orders/[orderId]/restore/route';
 import { POST as ADD_NUMBER } from '../../app/api/orders/[orderId]/number/route';
 import { SupabaseAuthenticator } from './auth';
 import { recordParcelOrder } from './metrics';
@@ -48,7 +50,7 @@ it('lists the account\'s orders, oldest first, and keeps a new one with its titl
   const listed = await GET(new NextRequest('https://delivery.example/api/orders', { headers: { Authorization: 'Bearer order-test' } }), { params: Promise.resolve({}) });
   expect(listed.status).toBe(200);
   expect(await listed.json()).toEqual({ orders: [order] });
-  expect(String(request.mock.calls[0]?.[0])).toMatch(/^\/rest\/v1\/parcel_orders\?.*user_id=eq\.56000000-0000-4000-a000-000000000001.*order=created_at\.asc/);
+  expect(String(request.mock.calls[0]?.[0])).toMatch(/^\/rest\/v1\/parcel_orders\?.*user_id=eq\.56000000-0000-4000-a000-000000000001.*archived_at=is\.null.*order=created_at\.asc/);
 
   const created = await POST(new NextRequest('https://delivery.example/api/orders', {
     method: 'POST',
@@ -118,7 +120,63 @@ it('renames an order or changes its note, and says when the account has no such 
   expect(request).toHaveBeenCalledTimes(2);
 });
 
-it('forgets an order, and says when the account has no such order', async () => {
+it('lists the archived orders only when asked, so an app that predates the archive never shows one', async () => {
+  const archived = { ...order, archived_at: '2026-12-06T10:00:00+00:00' };
+  const request = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue([order, archived]);
+  const list = (query: string) => GET(new NextRequest(`https://delivery.example/api/orders${query}`, { headers: { Authorization: 'Bearer order-test' } }), { params: Promise.resolve({}) });
+  expect(await (await list('?include=archived')).json()).toEqual({ orders: [order, archived] });
+  const asked = new URLSearchParams(String(request.mock.calls[0]?.[0]).split('?')[1]);
+  expect(asked.has('archived_at')).toBe(false);
+  expect(asked.get('limit')).toBe('500');
+  await list('');
+  expect(new URLSearchParams(String(request.mock.calls[1]?.[0]).split('?')[1]).get('archived_at')).toBe('is.null');
+});
+
+it('archives an order and brings it back while the account has room, and says when it has no such order', async () => {
+  const archived = { ...order, archived_at: '2026-12-06T10:00:00+00:00' };
+  const request = vi.spyOn(SupabaseServiceClient.prototype, 'request')
+    .mockResolvedValueOnce(archived)
+    .mockResolvedValueOnce(order)
+    .mockRejectedValueOnce(new SupabaseError('Supabase POST request failed (400)', 400, 'P0001'))
+    // A function that returns no row answers its columns, all null.
+    .mockResolvedValueOnce({ id: null, label: null, note: null, created_at: null });
+  const put = await call(ARCHIVE, `/api/orders/${orderId}/archive`, 'POST');
+  expect(put.status).toBe(200);
+  expect(await put.json()).toEqual(archived);
+  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/set_account_order_archived', {
+    method: 'POST', body: { p_user_id: userId, p_order_id: orderId, p_archived: true },
+  });
+  const back = await call(RESTORE, `/api/orders/${orderId}/restore`, 'POST');
+  expect(await back.json()).toEqual(order);
+  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/set_account_order_archived', {
+    method: 'POST', body: { p_user_id: userId, p_order_id: orderId, p_archived: false },
+  });
+  const full = await call(RESTORE, `/api/orders/${orderId}/restore`, 'POST');
+  expect(full.status).toBe(409);
+  expect((await full.json()).error).toBe('Your delivery box has reached its parcel limit');
+  expect((await call(ARCHIVE, `/api/orders/${orderId}/archive`, 'POST')).status).toBe(404);
+  expect((await call(ARCHIVE, '/api/orders/nope/archive', 'POST', undefined, 'nope')).status).toBe(400);
+  expect(request).toHaveBeenCalledTimes(4);
+});
+
+it('keeps an order a guest\'s device brings archived, archived', async () => {
+  const request = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValue({ ...order, archived_at: '2026-12-06T10:00:00+00:00' });
+  const keep = (body: unknown) => POST(new NextRequest('https://delivery.example/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer order-test' },
+    body: JSON.stringify(body),
+  }), { params: Promise.resolve({}) });
+  const kept = await keep({ label: 'Shoes', from_device: true, archived: true });
+  expect(kept.status).toBe(201);
+  expect((await kept.json()).archived_at).toBe('2026-12-06T10:00:00+00:00');
+  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/keep_account_order', {
+    method: 'POST', body: { p_user_id: userId, p_label: 'Shoes', p_note: null, p_shop_name: null, p_ordered_on: null, p_stage: null, p_archived: true },
+  });
+  expect((await keep({ label: 'Shoes', archived: 'yes' })).status).toBe(400);
+  expect(request).toHaveBeenCalledTimes(1);
+});
+
+it('deletes an order for good, and says when the account has no such order', async () => {
   const request = vi.spyOn(SupabaseServiceClient.prototype, 'request').mockResolvedValueOnce([{ id: orderId }]).mockResolvedValueOnce([]);
   const removed = await call(DELETE, `/api/orders/${orderId}`, 'DELETE');
   expect(removed.status).toBe(200);

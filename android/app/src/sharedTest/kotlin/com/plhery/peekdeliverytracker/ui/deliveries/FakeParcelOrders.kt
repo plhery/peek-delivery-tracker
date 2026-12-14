@@ -25,6 +25,8 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
     var changeFailure: Exception? = null
     var removeFailure: Exception? = null
     var moveFailure: Exception? = null
+    var archiveFailure: Exception? = null
+    var restoreFailure: Exception? = null
     val requests = mutableListOf<String>()
 
     override suspend fun list(): List<ParcelOrder> {
@@ -60,12 +62,29 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
         orders = orders.filterNot { it.id == id }
     }
 
-    override suspend fun move(label: String, note: String?, shop: ShopOrder?): MovedOrder? {
-        requests += "move $label" + (shop?.let { " from ${it.name}" } ?: "")
+    override suspend fun archive(id: UUID): ParcelOrder {
+        requests += "archive $id"
+        archiveFailure?.let { throw it }
+        val archived = orders.first { it.id == id }.copy(archivedAt = ParcelOrderFixtures.ARCHIVED_AT)
+        orders = orders.map { if (it.id == id) archived else it }
+        return archived
+    }
+
+    override suspend fun restore(id: UUID): ParcelOrder {
+        requests += "restore $id"
+        restoreFailure?.let { throw it }
+        val restored = orders.first { it.id == id }.copy(archivedAt = null)
+        orders = orders.map { if (it.id == id) restored else it }
+        return restored
+    }
+
+    override suspend fun move(label: String, note: String?, shop: ShopOrder?, archived: Boolean): MovedOrder? {
+        requests += "move $label" + (shop?.let { " from ${it.name}" } ?: "") + (if (archived) " archived" else "")
         moveFailure?.let { throw it }
         val order = ParcelOrder(
             id = UUID(0, 100L + orders.size), label = label, note = note, createdAt = ParcelOrderFixtures.CREATED_AT,
             fromShop = ShopNames.fromShop(shop?.name), orderedOn = shop?.orderedOn?.toString(), stage = shop?.stage,
+            archivedAt = ParcelOrderFixtures.ARCHIVED_AT.takeIf { archived },
         )
         orders = orders + order
         return MovedOrder(order.id)
@@ -75,6 +94,9 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
 /** Synthetic orders at the tests' fixed moment. */
 object ParcelOrderFixtures {
     const val CREATED_AT = "2026-10-28T09:00:00Z"
+
+    /** When the fakes archive an order. */
+    const val ARCHIVED_AT = "2026-10-30T09:00:00Z"
 
     /** An order with a note. */
     val shoes = ParcelOrder(id = UUID.fromString("7c2e4b1a-0d3f-4e5a-8b6c-1f2a3b4c5d6e"), label = "Running shoes", note = "Size 42, blue", createdAt = CREATED_AT)

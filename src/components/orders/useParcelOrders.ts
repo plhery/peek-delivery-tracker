@@ -1,15 +1,21 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import type { ApiParcelOrder } from '../../generated/apiContract';
 import type { ApiAuth } from '../../lib/apiClient';
-import { changeOrder, listOrders, ORDERS_CHANGED, removeOrder } from '../../lib/parcelOrdersApi';
+import { archiveOrder, changeOrder, listOrders, ORDERS_CHANGED, removeOrder, restoreOrder } from '../../lib/parcelOrdersApi';
+
+const NONE: ApiParcelOrder[] = [];
 
 /**
  * The account's orders without a tracking number yet, read when the list opens, comes back into view, and when one
- * is kept or becomes a parcel. Only an account keeps them: the demo and a guest's device have none.
+ * is kept or becomes a parcel: those on the list (`orders`) and those archived (`archived`). Only an account keeps
+ * them: the demo and a guest's device have none.
  */
 export function useParcelOrders(mode: string, auth: ApiAuth | undefined) {
-  const [account, setAccount] = useState<ApiParcelOrder[]>([]);
-  const orders = mode === 'api' && auth ? account : [];
+  const [account, setAccount] = useState<ApiParcelOrder[]>(NONE);
+  const all = mode === 'api' && auth ? account : NONE;
+  const orders = useMemo(() => all.filter((order) => !order.archived_at), [all]);
+  const archived = useMemo(() => all.filter((order) => order.archived_at)
+    .sort((first, second) => second.archived_at!.localeCompare(first.archived_at!)), [all]);
 
   const read = useCallback((signal?: AbortSignal) => {
     if (mode !== 'api' || !auth) return;
@@ -32,27 +38,37 @@ export function useParcelOrders(mode: string, auth: ApiAuth | undefined) {
     };
   }, [mode, auth, read]);
 
+  const replace = useCallback((changed: ApiParcelOrder) => {
+    setAccount((current) => current.map((order) => order.id === changed.id ? changed : order));
+  }, []);
+
+  /** Deletes an order for good; a refusal is thrown for the page or the card to say. */
   const remove = useCallback(async (id: string) => {
     if (mode !== 'api' || !auth) return;
+    await removeOrder(id, auth);
     setAccount((current) => current.filter((order) => order.id !== id));
-    try {
-      await removeOrder(id, auth);
-    } catch {
-      read();
-    }
-  }, [mode, auth, read]);
+  }, [mode, auth]);
+
+  /** Archives an order, or brings it back; a refusal is thrown, such as a restore past the account's parcel limit. */
+  const archive = useCallback(async (id: string) => {
+    if (mode !== 'api' || !auth) return;
+    replace(await archiveOrder(id, auth));
+  }, [mode, auth, replace]);
+  const restore = useCallback(async (id: string) => {
+    if (mode !== 'api' || !auth) return;
+    replace(await restoreOrder(id, auth));
+  }, [mode, auth, replace]);
 
   /** Renames an order or changes its note; a refusal is thrown for its page to say. `keepalive` as the page goes away. */
   const change = useCallback(async (id: string, changes: { label?: string; note?: string | null }, keepalive = false) => {
     if (mode !== 'api' || !auth) return;
-    const changed = await changeOrder(id, changes, auth, keepalive);
-    setAccount((current) => current.map((order) => order.id === id ? changed : order));
-  }, [mode, auth]);
+    replace(await changeOrder(id, changes, auth, keepalive));
+  }, [mode, auth, replace]);
 
   /** The order became a parcel: its card goes at once, ahead of the next read. */
   const taken = useCallback((id: string) => {
     setAccount((current) => current.filter((order) => order.id !== id));
   }, []);
 
-  return { orders, remove, change, taken };
+  return { orders, archived, remove, archive, restore, change, taken };
 }

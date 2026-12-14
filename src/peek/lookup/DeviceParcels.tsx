@@ -45,7 +45,8 @@ import { useRefreshAnimation } from '../../lib/useRefreshAnimation';
 import { REFRESH_MESSAGES, refreshOutcome, type RefreshOutcome } from '../../lib/userMessages';
 import type { ParcelWithEvents } from '../../types';
 import { maskedNumber } from '../links';
-import { asParcelOrder, changeDeviceOrder, forgetAllDeviceOrders, forgetDeviceOrder, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
+import { announceNotice } from '../parcel/Toast';
+import { archiveDeviceOrder, asParcelOrder, changeDeviceOrder, forgetAllDeviceOrders, forgetDeviceOrder, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles, type DeviceNoteFile } from '../noteFiles';
 import { Glyph } from '../parcel/glyphs';
 import { useMedia, useNow } from '../parcel/hooks';
@@ -338,18 +339,20 @@ function orderFound(order: DeviceOrder, query: string): boolean {
 /** An order's page, open out of its card. */
 interface OpenDeviceOrder { id: string; origin: CardOrigin | null; forNumber: boolean }
 
-/** The orders kept on this device, on the cards an account's orders have and in their order: each opens its page. */
-function DeviceOrders({ orders, onOpen, className = '' }: {
+/**
+ * The orders kept on this device, on the cards an account's orders have and in their order, as items of the list
+ * they end, after its parcels, so that no cell stays empty between them: each opens its page. A search says which
+ * are archived.
+ */
+function DeviceOrders({ orders, onOpen, marked = false }: {
   orders: readonly DeviceOrder[];
   onOpen: (page: OpenDeviceOrder) => void;
-  className?: string;
+  marked?: boolean;
 }) {
-  if (!orders.length) return null;
-  return <ul className={`door-device__list door-orders ${className}`.trim()}>
-    {listedOrders(orders.map(asParcelOrder)).map((order) => <li key={order.id}>
-      <OrderCard door order={order} onOpen={(_, card, forNumber) => onOpen({ id: order.id, origin: captureCardOrigin(card), forNumber })} />
-    </li>)}
-  </ul>;
+  return <>{listedOrders(orders.map(asParcelOrder)).map((order) => <li key={order.id}>
+    <OrderCard door order={order} archived={marked && Boolean(order.archived_at)}
+      onOpen={(_, card, forNumber) => onOpen({ id: order.id, origin: captureCardOrigin(card), forNumber })} />
+  </li>)}</>;
 }
 
 /** A section of the list under its heading and count, as the deliveries have them. */
@@ -360,18 +363,19 @@ function DeviceSection({ id, title, count, className = '', children }: { id: str
   </section>;
 }
 
-/** The parcels archived on this device, folded away at the end of the list. */
-function ArchivedParcels({ archived }: { archived: RecentParcel[] }) {
+/** The parcels and orders archived on this device, folded away at the end of the list. */
+function ArchivedParcels({ archived, orders, onOpen }: { archived: RecentParcel[]; orders: DeviceOrder[]; onOpen: (page: OpenDeviceOrder) => void }) {
   const { t } = useI18n();
   // Opening it is counted as opening the account's archived parcels is.
   return <details className="door-archived" onToggle={(event) => { if (event.currentTarget.open) trackAction('archive-open'); }}>
     <summary>
       <Icon name="archive" /><span>{t('app.archived')}</span>
-      <span className="door-archived__count">{archived.length}</span>
+      <span className="door-archived__count">{archived.length + orders.length}</span>
       <Icon name="chevron" className="door-archived__chevron" />
     </summary>
     <ul className="door-archived__list">
       {archived.map((recent) => <li key={recent.id}><DeviceParcel recent={recent} /></li>)}
+      <DeviceOrders orders={orders} onOpen={onOpen} />
     </ul>
   </details>;
 }
@@ -382,7 +386,7 @@ function ArchivedParcels({ archived }: { archived: RecentParcel[] }) {
  * one that matters now leads on a card of its own; those that need attention
  * follow, flagged with what they need, then the rest on their way, the orders
  * still waiting for a tracking number, the past deliveries and the returns.
- * The archived ones wait folded at its end. A card swipes away to archive,
+ * The archived parcels and orders wait folded at its end. A card swipes away to archive,
  * with a moment to undo it, and the list refreshes by its button or a pull. A
  * longer list can be searched, archived parcels included, and any downloads
  * as a file. They live in the browser only; forgetting them all also forgets,
@@ -401,7 +405,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   const { account } = usePeekSession();
   const recents = useRecents();
   const orders = useDeviceOrders();
-  // The order whose page is open: it is renamed, noted and removed in this browser.
+  // The order whose page is open: it is renamed, noted, archived and deleted in this browser.
   const [orderPage, openOrderPage, closeOrderPage, leaveOrderPage] = usePageStep<OpenDeviceOrder>();
   const openOrder = orderPage ? orders.find((order) => order.id === orderPage.id) ?? null : null;
   // The page counts as a screen of its own while it lies over the door.
@@ -435,6 +439,8 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   const kept = listed || orders.length > 0;
   const active = useMemo(() => recents.filter((recent) => !recent.archivedAt), [recents]);
   const archived = recents.filter((recent) => recent.archivedAt);
+  const listedOrdersHere = orders.filter((order) => !order.archivedAt);
+  const archivedOrders = orders.filter((order) => order.archivedAt);
   const searchable = recents.length + orders.length >= SEARCH_FROM;
   const searched = searching && searchable && query.trim();
   const matches = searched ? recents.filter((recent) => found(recent, noteFiles, query, t, locale)) : null;
@@ -585,16 +591,16 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
     </div>}
     {failed && <p className="door-message" role="alert">{t('door.recents.forget.failed')}</p>}
     {down && listed && <MaintenanceStrip notice={down} at={deviceListReadAt(recents)} />}
-    {/* A search lists what it found in the list's order, archived parcels said so, and no card leads. */}
+    {/* A search lists what it found in the list's order, archived parcels and orders said so, and no card leads. */}
     {matches && (matches.length || orderMatches?.length
-      ? <ListSearch.Provider value={query}><ul className="door-device__list door-device__found" hidden={!matches.length}>
+      ? <ListSearch.Provider value={query}><ul className="door-device__list door-device__found">
         {matches.map((recent) => <li key={recent.id}><DeviceParcel recent={recent} archived={!!recent.archivedAt} /></li>)}
+        {orderMatches && <DeviceOrders orders={orderMatches} onOpen={openOrderPage} marked />}
       </ul></ListSearch.Provider>
       : <p className="door-message">{t('view.noResultsTitle')}</p>)}
-    {orderMatches && <DeviceOrders orders={orderMatches} onOpen={openOrderPage} className="door-device__found" />}
     {/* Hidden under a search, which lists what it found instead; the parcel's page over the list leaves it be. */}
     <PullToRefresh hidden={!!matches || !kept} enabled={active.length > 0 && !covered && !asking && !forgetting && !refreshing && !openOrder} onRefresh={refreshNow}>
-      <div ref={cards} className="door-device__cards" hidden={!active.length && !orders.length}>
+      <div ref={cards} className="door-device__cards" hidden={!active.length && !listedOrdersHere.length}>
         {!leadMoving && leadCard}
         {onTheWay > 0 && <div className="parcel-section__heading"><h3 id="door-moving-title">{t('app.onTheWaySection')}</h3><span>{onTheWay}</span></div>}
         {leadMoving && leadCard}
@@ -607,10 +613,11 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
             </li>)}
           </ul>
         </section>}
-        {coming.length > 0 && <ul className="door-device__list">
+        {/* The orders end the parcels on their way, in their list: an odd parcel leaves no empty cell before them. */}
+        {(coming.length > 0 || (!matches && listedOrdersHere.length > 0)) && <ul className="door-device__list">
           {coming.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} /></li>)}
+          {!matches && <DeviceOrders orders={listedOrdersHere} onOpen={openOrderPage} />}
         </ul>}
-        {!matches && <DeviceOrders orders={orders} onOpen={openOrderPage} />}
         {deliveredOnes.length > 0 && <DeviceSection id="door-past-title" title={t('app.pastDeliveries')} count={deliveredOnes.length} className="door-section--past">
           {deliveredOnes.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} /></li>)}
         </DeviceSection>}
@@ -619,7 +626,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
         </DeviceSection>}
       </div>
     </PullToRefresh>
-    {archived.length > 0 && !matches && <ArchivedParcels archived={archived} />}
+    {archived.length + archivedOrders.length > 0 && !matches && <ArchivedParcels archived={archived} orders={archivedOrders} onOpen={openOrderPage} />}
     <p className="door-aside">
       {t('door.recents.kept')}
       {account !== 'signed-in' && kept && <>{' '}<button type="button" className="door-link" onClick={onSignIn}>{t('door.recents.signIn')}</button></>}
@@ -641,7 +648,18 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
         changeDeviceOrder(openOrder.id, { name: openOrder.name, note });
         trackAction('order-edit', 'success');
       }}
-      onRemove={() => {
+      onArchive={async () => {
+        archiveDeviceOrder(openOrder.id, true);
+        trackAction('order-archive', 'success');
+        announceNotice('app.archivedToast', { name: openOrder.name }, 'archive');
+        closeOrderPage();
+      }}
+      onRestore={async () => {
+        archiveDeviceOrder(openOrder.id, false);
+        trackAction('order-restore', 'success');
+        announceNotice('app.restoredAnnouncement', { name: openOrder.name });
+      }}
+      onDelete={async () => {
         forgetDeviceOrder(openOrder.id);
         trackAction('order-remove', 'success');
         closeOrderPage();

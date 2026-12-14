@@ -7,6 +7,7 @@ import { localizedCalendarDate } from '../../lib/format';
 import { userErrorMessage } from '../../lib/userMessages';
 import { ParcelAlreadyExistsError } from '../../types';
 import { CardPage } from '../CardPage';
+import { DeleteDialog } from '../DeleteDialog';
 import { Icon } from '../Icon';
 import { ParcelNote, type NoteFile, type NoteStore } from '../note/ParcelNote';
 import { ProgressTrack } from '../ProgressTrack';
@@ -22,11 +23,12 @@ const TRACKED: Partial<Record<NonNullable<ApiParcelOrder['stage']>, ApiStage>> =
 
 /**
  * An order's page, opened out of its card: a parcel's page whose tracking number is still a field. The name is pressed
- * to change it, the ••• menu renames it, writes its note or removes it, and the field takes the number once the shop
- * sends it: Paste while it is empty, Add once it holds something. Who keeps the order is the caller's business: the
- * account, or the visitor's browser.
+ * to change it, the ••• menu renames it, writes its note, archives it or deletes it for good once asked, and the field
+ * takes the number once the shop sends it: Paste while it is empty, Add once it holds something. An archived order's
+ * page ends with Restore and Delete permanently, as an archived parcel's does. Who keeps the order is the caller's
+ * business: the account, or the visitor's browser.
  */
-export function OrderPage({ order, origin, forNumber = false, lock, busy = false, onClose, onRename, onSaveNote, onRemove, onAddNumber, onOpenParcel }: {
+export function OrderPage({ order, origin, forNumber = false, lock, busy = false, onClose, onRename, onSaveNote, onArchive, onRestore, onDelete, onAddNumber, onOpenParcel }: {
   order: ApiParcelOrder;
   origin: CardOrigin | null;
   /** Opened by the card's "Add number": the field has the keyboard. */
@@ -39,8 +41,12 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
   /** A refusal is thrown, and said under the name. */
   onRename: (label: string) => Promise<void>;
   onSaveNote: (note: string | null, keepalive?: boolean) => Promise<void>;
-  /** Removes the order and closes the page. */
-  onRemove: () => void;
+  /** Archives the order and closes the page; a refusal is thrown, and said on the page. */
+  onArchive: () => Promise<void>;
+  /** Brings the archived order back to the list; a refusal is thrown, and said on the page. */
+  onRestore: () => Promise<void>;
+  /** Deletes the order for good and closes the page; a refusal is thrown, and said in the question. */
+  onDelete: () => Promise<void>;
   /** Adds the number the text holds, or asks what it takes first. A refusal is thrown, and said under the field. */
   onAddNumber: (text: string) => Promise<void>;
   /** Opens the parcel that already follows the number. */
@@ -62,6 +68,12 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
   const [adding, setAdding] = useState(false);
   const [numberError, setNumberError] = useState<string | null>(null);
   const [existingParcelId, setExistingParcelId] = useState<string | null>(null);
+  const [archiving, setArchiving] = useState(false);
+  const [restoring, setRestoring] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [actionError, setActionError] = useState<string | null>(null);
+  const archived = Boolean(order.archived_at);
   const mounted = useRef(true);
   useEffect(() => {
     mounted.current = true;
@@ -135,6 +147,20 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
     }
   }
 
+  /** Runs the archive, the restore or the delete, saying a refusal where `failed` says. */
+  async function act(run: () => Promise<void>, setRunning: (running: boolean) => void, failed: MessageKey) {
+    setRunning(true);
+    setActionError(null);
+    try {
+      await run();
+    } catch (error) {
+      if (mounted.current) setActionError(userErrorMessage(error, t, failed));
+    } finally {
+      if (mounted.current) setRunning(false);
+    }
+  }
+
+  const acting = archiving || restoring || deleting;
   return <CardPage
     name={order.label}
     title={t('order.details')}
@@ -144,12 +170,16 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
     menuLabel={t('order.actions')}
     menuButton={menuButton}
     initialFocus={forNumber ? field : undefined}
-    busy={busy || noteBusy || adding}
+    busy={busy || noteBusy || adding || confirmingDelete}
     onClose={onClose}
     menu={<>
       <button type="button" onClick={beginTitleEdit}>{t('order.rename')}</button>
       <button type="button" onClick={() => setEditingNote(true)}>{t(noted ? 'note.edit' : 'note.add')}</button>
-      <button type="button" className="detail__actions-menu-danger" onClick={onRemove}>{t('order.removeFromList')}</button>
+      {!archived && <button type="button" disabled={acting} onClick={() => void act(onArchive, setArchiving, 'order.archiveFailed')}>
+        {archiving ? t('detail.archiving') : t('order.archive')}
+      </button>}
+      {!archived && <button type="button" className="detail__actions-menu-danger" disabled={acting}
+        onClick={() => { setActionError(null); setConfirmingDelete(true); }}>{t('detail.delete')}</button>}
     </>}
   >
     <section className="detail__hero">
@@ -199,5 +229,20 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
       {ordered && <span>{t('order.orderedOn', { date: ordered })}</span>}
       <span>{t('order.added', { date: localizedCalendarDate(new Date(order.created_at), languageTag) })}</span>
     </div></div></div>
+
+    {actionError && !confirmingDelete && <p className="detail__check-error" role="alert">{actionError}</p>}
+
+    {archived && <footer className="detail__footer detail__footer--archived">
+      <button type="button" className="detail__restore" disabled={acting} onClick={() => void act(onRestore, setRestoring, 'order.restoreFailed')}>
+        {restoring ? t('common.restoring') : t('order.restore')}
+      </button>
+      <button type="button" className="detail__delete" disabled={acting} onClick={() => { setActionError(null); setConfirmingDelete(true); }}>
+        {t('detail.delete')}
+      </button>
+    </footer>}
+
+    {confirmingDelete && <DeleteDialog kind="order" name={order.label} deleting={deleting} error={actionError}
+      onCancel={() => { setConfirmingDelete(false); setActionError(null); }}
+      onDelete={() => void act(onDelete, setDeleting, 'order.deleteFailed')} />}
   </CardPage>;
 }

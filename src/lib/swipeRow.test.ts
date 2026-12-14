@@ -39,7 +39,7 @@ describe('bindSwipeRow', () => {
     document.body.innerHTML = '';
   });
 
-  function setup(onArchive = vi.fn(async () => true)) {
+  function setup(onArchive = vi.fn(async () => true), confirm?: () => Promise<boolean>) {
     document.body.innerHTML = `<div class="deliveries-page"><div class="parcel-grid"><div class="parcel-card-swipe" id="row">
       <div id="tray"><div id="block"><span id="ears"></span><button id="action"></button></div></div><button id="card"></button>
     </div></div></div>`;
@@ -47,7 +47,7 @@ describe('bindSwipeRow', () => {
     const onOpenChange = vi.fn();
     const onArchiveStart = vi.fn();
     row = bindSwipeRow({ row: element('row'), card: element('card'), tray: element('tray'), block: element('block'), ears: element('ears'), action: element('action') },
-      { reflow: true, onOpenChange, onArchiveStart, onArchive });
+      { reflow: true, onOpenChange, onArchiveStart, onArchive, confirm });
     return { card: element('card'), element: element('row'), onOpenChange, onArchiveStart, onArchive };
   }
   function pointer(target: HTMLElement, type: string, clientX: number, clientY = 100) {
@@ -128,6 +128,31 @@ describe('bindSwipeRow', () => {
     await vi.waitFor(() => expect(element.dataset.swipe).toBeUndefined());
     expect(element.dataset.leaving).toBeUndefined();
     expect(element.style.position).toBe('');
+    expect(card.style.transform).toBe('translateX(0px)');
+  });
+
+  it('asks once the card is out of sight, and goes on with a yes', async () => {
+    let answer!: (yes: boolean) => void;
+    const confirm = vi.fn(() => new Promise<boolean>((resolve) => { answer = resolve; }));
+    const { card, element, onArchive } = setup(vi.fn(async () => true), confirm);
+    swipe(card, 300, 20);
+    await vi.waitFor(() => expect(confirm).toHaveBeenCalledOnce());
+    // The row holds its place while the question is open.
+    expect(element.dataset.leaving).toBeUndefined();
+    expect(onArchive).not.toHaveBeenCalled();
+    answer(true);
+    await vi.waitFor(() => expect(onArchive).toHaveBeenCalledOnce());
+    expect(element.dataset.leaving).toBe('');
+  });
+
+  it('brings the card back when the answer is no', async () => {
+    const confirm = vi.fn(async () => false);
+    const { card, element, onArchive } = setup(vi.fn(async () => true), confirm);
+    swipe(card, 300, 20);
+    await vi.waitFor(() => expect(confirm).toHaveBeenCalledOnce());
+    await vi.waitFor(() => expect(element.dataset.swipe).toBeUndefined());
+    expect(onArchive).not.toHaveBeenCalled();
+    expect(element.dataset.leaving).toBeUndefined();
     expect(card.style.transform).toBe('translateX(0px)');
   });
 

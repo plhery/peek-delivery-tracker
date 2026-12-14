@@ -7,8 +7,11 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -19,14 +22,17 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.repeatOnLifecycle
@@ -104,31 +110,27 @@ internal suspend fun DeliveriesSource.keepOrder(label: String, shop: ShopOrder? 
     return parcelOrders.keep(owner, label, shop)
 }
 
-/** Removes the order [id]: its card goes at once, and comes back if the server can't forget it. */
-internal fun DeliveriesSource.removeOrder(id: UUID) {
-    scope.launch { parcelOrders.remove(session.value.ordersOwner, id) }
-}
-
 /**
  * An order without a tracking number yet, drawn as a parcel's card ([PlainPassCard]). One that names its shop wears the
  * shop's colours and truck, as a parcel's card wears its carrier's ([orderIdentity]), neutral for a shop Peek doesn't
  * know, with the day it was ordered where a parcel shows its date; one that names none has the awaited mark and "Order"
  * where a carrier's mark stands, and "+ Add number" in the date's slot. Then the name with its note's mark, and where
  * the order stands ([orderStatus]). Pressing the card opens the order's page; "Add number" opens it with the number's
- * field focused. No swipe, no menu. TalkBack reads the shop, the name, the status and the day as one button, and "Add
- * tracking number" as a button of its own. A shop's card is counted shown, once for each order while the app runs, and
- * opened, by shop ([ShopShown]).
+ * field focused. It swipes left as a parcel's card does, to the archive or to the delete question as Settings has it
+ * ([DeliveriesState.swiped]); no menu. TalkBack reads the shop, the name, the status and the day as one button, with
+ * the swipe's action, and "Add tracking number" as a button of its own. A shop's card is counted shown, once for each
+ * order while the app runs, and opened, by shop ([ShopShown]).
  */
 @Composable
 internal fun OrderCard(state: DeliveriesState, order: ParcelOrder, modifier: Modifier = Modifier) {
     val localizer = LocalLocalizer.current
-    val type = PeekTheme.type
     val identity = orderIdentity(order, localizer.text("order.mark"))
     val shop = order.fromShop
     val name = order.label
     val status = localizer.orderStatus(order)
     val ordered = localizer.orderedDay(order, LocalNow.current())?.let { localizer.text("order.ordered", mapOf("date" to it)) }
-    val focus = remember { AccessibilityFocus() }
+    val place = rememberOrderCardPlace(state, order.id)
+    val focus = place.focus
     val reason = shop?.reason
     LaunchedEffect(order.id, reason) {
         if (reason != null && ShopShown.take(ShopShown.ORDER_SHOWN, order.id)) state.source.action(ShopShown.ORDER_SHOWN, reason = reason)
@@ -137,22 +139,58 @@ internal fun OrderCard(state: DeliveriesState, order: ParcelOrder, modifier: Mod
         if (reason != null) state.source.action(ShopShown.ORDER_OPEN, reason = reason)
         state.openAwaited(order.id, focus, number = number)
     }
+    val addWords = localizer.text("order.addNumber")
+    val adds = ordered == null && shop == null
+    // Archive, or Delete, as Settings has it.
+    val swiping by state.source.swipeAction.collectAsState()
+    val title = localizer.text(swiping.titleKey)
+    val swipe = rememberArchiveSwipe(state, order.id) { leaving ->
+        state.swiped(order.id, leaving) { state.archiveOrder(order.id, after = it) }
+    }
+    val action = remember(swipe, title) { archiveAction(swipe, title) }
+    val tap = remember(swipe, open) { { swipe.tap { open(false) } } }
+    val excluded by remember(state, swipe) { derivedStateOf { state.openSwipes.lastOrNull() === swipe } }
+    SwipeToArchive(swipe, title, Radii.card, shadow = false, modifier.then(place.modifier), excluded, symbol = swiping.symbol) { moved ->
+        // "Add number" stands over the card, outside its element: it moves with it.
+        Box(moved) { OrderPass(state, order, identity, cardLabel(shop?.name, name, status, ordered), name, status, ordered, adds, addWords, focus, action, tap, open) }
+    }
+}
+
+/** The order's card itself, in its swipe's row ([OrderCard]). */
+@Composable
+private fun OrderPass(
+    state: DeliveriesState,
+    order: ParcelOrder,
+    identity: CarrierVisualIdentity,
+    label: String,
+    name: String,
+    status: String,
+    ordered: String?,
+    adds: Boolean,
+    addWords: String,
+    focus: AccessibilityFocus,
+    swipeAction: CustomAccessibilityAction,
+    tap: () -> Unit,
+    open: (number: Boolean) -> Unit,
+) {
+    val localizer = LocalLocalizer.current
+    val type = PeekTheme.type
     // Where "Add number" is drawn in the card, for its own button over the card's one element.
     var addFrame by remember { mutableStateOf<Rect?>(null) }
     val card = remember { arrayOfNulls<LayoutCoordinates>(1) }
-    val addWords = localizer.text("order.addNumber")
-    val adds = ordered == null && shop == null
     PlainPassCard(
         identity,
-        label = cardLabel(shop?.name, name, status, ordered),
+        label = label,
         name = name,
         status = status,
         onOpen = { open(false) },
-        modifier = modifier
+        modifier = Modifier
             .testTag(ORDER_CARD)
             .zoomSource(order.id, state.zoom, Radii.card, focus)
             .accessibilityFocus(focus)
             .onPlaced { card[0] = it },
+        swipeAction = swipeAction,
+        onTap = tap,
         noteSymbol = if (order.note.isNullOrBlank()) null else "note.text",
         selected = state.selectedCard == order.id,
         mark = { OrderMark(order, identity) },
@@ -192,6 +230,33 @@ internal fun OrderCard(state: DeliveriesState, order: ParcelOrder, modifier: Mod
             )
         },
     )
+}
+
+/**
+ * Where an order's card stands in the window, which a swipe's delete question points at, and the card's TalkBack focus,
+ * where it goes back as the question closes. The card stands in [DeliveriesState.orderCards] while it is drawn.
+ */
+@Stable
+internal class OrderCardPlace {
+    var bounds: Rect by mutableStateOf(Rect.Zero)
+        private set
+
+    val focus = AccessibilityFocus()
+
+    val modifier: Modifier = Modifier.onGloballyPositioned { bounds = Rect(it.positionInWindow(), it.size.toSize()) }
+}
+
+@Composable
+private fun rememberOrderCardPlace(state: DeliveriesState, id: UUID): OrderCardPlace {
+    val place = remember(state, id) { OrderCardPlace() }
+    DisposableEffect(state, place) {
+        state.orderCards[id] = place
+        onDispose {
+            if (state.orderCards[id] === place) state.orderCards.remove(id)
+            if (state.returnFocus === place.focus) state.returnFocus = null
+        }
+    }
+    return place
 }
 
 /**

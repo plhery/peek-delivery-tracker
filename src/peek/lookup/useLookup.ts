@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { trackAction } from '../../lib/analytics';
+import { useDevicePostcode } from '../../lib/devicePostcode';
 import type { GivenPostcode } from '../../lib/postcodeMemory';
 import { useTypingPause } from '../../lib/typingPause';
 import { changeParcelCarrier, detectCarrierPublic, lookupParcel, ParcelLinkError, parcelLinkErrorKey, type ParcelLookup } from '../links';
@@ -65,7 +66,11 @@ export function useLookup(
   const recents = useRecents();
   const device = useMemo<DeviceParcel[]>(() => works ? recents.flatMap(({ id, snapshot: { parcel } }) =>
     parcel.trackingNumber ? [{ id, number: works.normalizeTrackingNumber(parcel.trackingNumber), carrier: parcel.carrier }] : []) : NO_PARCELS, [recents, works]);
-  const postcodes = useSyncExternalStore(works?.postcodeStore.subscribe ?? noChanges, works?.postcodeStore.read ?? noPostcodes, noPostcodes);
+  const given = useSyncExternalStore(works?.postcodeStore.subscribe ?? noChanges, works?.postcodeStore.read ?? noPostcodes, noPostcodes);
+  // The delivery postcode saved in this device's Settings first, as an account's is, then the ones it gave carriers.
+  const kept = useDevicePostcode();
+  const postcodes = useMemo<readonly GivenPostcode[]>(
+    () => kept ? [{ carrier: null, postcode: kept.postcode, country: kept.country }, ...given] : given, [kept, given]);
   const [state, setState] = useState(() => works ? initialLookup('', works.deviceCountry(), works.deviceRegion()) : initialLookup());
   const [retryIn, setRetryIn] = useState(0);
   // The requests outlive a render: they read and move the latest state, not the one they started from.

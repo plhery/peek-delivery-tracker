@@ -20,6 +20,7 @@ import type {
 import type { Locale } from '../i18n';
 import { authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { isDemoBuild } from '../lib/buildMode';
+import { devicePostcodeHeaders } from '../lib/devicePostcode';
 import { announcedMaintenance, deviceOnline, serverDown, unanswered, type MaintenanceNotice } from '../lib/maintenance';
 import { catalogCode, catalogReaders } from '../lib/catalogCode';
 import { ENTRY_HINT_ATTRIBUTE } from '../lib/entryHintConfig';
@@ -148,8 +149,9 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
       throw noAnswer(error);
     }
   }
+  // The owner's requests say which delivery postcode this device keeps, which the link keeps for its checks (devicePostcode.ts).
   const keyHeader = (key: string | null | undefined): Record<string, string> | undefined =>
-    key && OWNER_KEY.test(key) ? { 'X-Parcel-Key': key } : undefined;
+    key && OWNER_KEY.test(key) ? { 'X-Parcel-Key': key, ...devicePostcodeHeaders() } : undefined;
   const write = (method: string, path: string, body: unknown, signal?: AbortSignal, key?: string | null) => send(path, {
     method, headers: { 'Content-Type': 'application/json', ...keyHeader(key) }, body: JSON.stringify(body),
   }, signal);
@@ -159,7 +161,8 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
    * request goes without one: a server that verifies no one still answers, and a refusal is not
    * verified again. The refusal carries why: the page's check that failed, or the proof refused.
    */
-  async function protectedPost(path: string, body: unknown, signal?: AbortSignal, { method = 'POST', key }: { method?: string; key?: string } = {}) {
+  async function protectedPost(path: string, body: unknown, signal?: AbortSignal,
+    { method = 'POST', key, owned = false }: { method?: string; key?: string; owned?: boolean } = {}) {
     const verifiedFirst = !lookupProof() && canVerifyLookup();
     const first = verifiedFirst
       ? await getLookupProof(signal).then((proof) => ({ proof, failure: null }), (error: unknown) => {
@@ -169,7 +172,10 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
       : { proof: lookupProof(), failure: null };
     const current = first.proof;
     const call = (proof: string | null) => send(path, {
-      method, headers: { 'Content-Type': 'application/json', ...keyHeader(key), ...(proof ? { 'X-Lookup-Proof': proof } : {}) },
+      method, headers: {
+        'Content-Type': 'application/json', ...owned ? devicePostcodeHeaders() : {}, ...keyHeader(key),
+        ...(proof ? { 'X-Lookup-Proof': proof } : {}),
+      },
       body: JSON.stringify(body),
     }, signal);
     const response = await call(current);
@@ -213,7 +219,8 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
       const body: ApiPublicLookupRequest = {
         trackingNumber: carrierTrackingNumber(input.trackingNumber, details.carrier), ...details, ...(carrierFrom ? { carrierFrom } : {}),
       };
-      const response = await protectedPost('/api/public/parcels', body, signal);
+      // This device owns the lookup it makes.
+      const response = await protectedPost('/api/public/parcels', body, signal, { owned: true });
       if (!response.ok) throw await failure(response);
       const result = await answer<ApiPublicLookupResponse>(response);
       const view = parcelLinkView(result);

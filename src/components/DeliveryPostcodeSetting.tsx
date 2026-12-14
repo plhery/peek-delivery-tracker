@@ -3,11 +3,13 @@ import { countryFlag, countryName } from 'universal-parcel-scraper/app';
 import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import type { ApiAuth } from '../lib/apiClient';
+import { saveDevicePostcode, useDevicePostcode } from '../lib/devicePostcode';
 import { anyCountryPostcode, COUNTRIES, printedPostcode } from '../lib/postcodeCountry';
 import { countryPostcodeExample, deviceCountry } from '../lib/postcodeExample';
 import { loadNotificationPreferences, saveDeliveryPostcode, useNotificationPreferences } from '../store/notificationPreferences';
 
 type Status = 'idle' | 'saving' | 'saved' | 'invalid' | 'failed';
+type SavedPostcode = { postcode: string; country: string };
 
 /**
  * Settings > Preferences: the account's delivery postcode and the country it is from. Peek gives it to the carriers
@@ -15,14 +17,27 @@ type Status = 'idle' | 'saving' | 'saved' | 'invalid' | 'failed';
  * (src/lib/postcodeMemory.ts). The country starts on the saved one, otherwise this device's.
  */
 export function DeliveryPostcodeSetting({ apiAuth }: { apiAuth: ApiAuth }) {
-  const { languageTag, t } = useI18n();
   const saved = useNotificationPreferences(apiAuth)?.deliveryPostcode ?? null;
+  useEffect(() => { void loadNotificationPreferences(apiAuth, { once: true }).catch(() => undefined); }, [apiAuth]);
+  return <PostcodeForm saved={saved} save={(value) => saveDeliveryPostcode(value, apiAuth)} />;
+}
+
+/**
+ * A guest's Settings: the delivery postcode this device keeps (src/lib/devicePostcode.ts), which its lookups are given
+ * as an account's are given its own, and the front door offers first. Counted as an account's row, in its own mode.
+ */
+export function DevicePostcodeSetting() {
+  const saved = useDevicePostcode();
+  return <PostcodeForm saved={saved} save={async (value) => { saveDevicePostcode(value); }} />;
+}
+
+function PostcodeForm({ saved, save }: { saved: SavedPostcode | null; save: (value: SavedPostcode | null) => Promise<unknown> }) {
+  const { languageTag, t } = useI18n();
   const [typed, setTyped] = useState<string>();
   const [chosen, setChosen] = useState<string>();
   const [status, setStatus] = useState<Status>('idle');
   const [home] = useState(() => deviceCountry());
   useEffect(() => { trackAction('delivery-postcode-shown'); }, []);
-  useEffect(() => { void loadNotificationPreferences(apiAuth, { once: true }).catch(() => undefined); }, [apiAuth]);
 
   const country = chosen ?? saved?.country ?? home;
   const postcode = printedPostcode(typed ?? saved?.postcode ?? '');
@@ -37,10 +52,10 @@ export function DeliveryPostcodeSetting({ apiAuth }: { apiAuth: ApiAuth }) {
     return { first, others: named.filter(({ code }) => code !== home) };
   }, [home, languageTag]);
 
-  async function change(value: { postcode: string; country: string } | null) {
+  async function change(value: SavedPostcode | null) {
     setStatus('saving');
     try {
-      await saveDeliveryPostcode(value, apiAuth);
+      await save(value);
       setTyped(undefined);
       setChosen(undefined);
       setStatus(value ? 'saved' : 'idle');

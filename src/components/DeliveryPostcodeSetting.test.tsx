@@ -3,7 +3,8 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { getNotificationPreferences, saveNotificationPreferences, type NotificationPreferences } from '../lib/pushNotifications';
 import { loadNotificationPreferences } from '../store/notificationPreferences';
-import { DeliveryPostcodeSetting } from './DeliveryPostcodeSetting';
+import { devicePostcode, devicePostcodeHeaders } from '../lib/devicePostcode';
+import { DeliveryPostcodeSetting, DevicePostcodeSetting } from './DeliveryPostcodeSetting';
 
 vi.mock('../lib/pushNotifications', () => ({ getNotificationPreferences: vi.fn(), saveNotificationPreferences: vi.fn() }));
 vi.mock('../lib/analytics', () => ({ trackAction: vi.fn() }));
@@ -79,5 +80,26 @@ describe('the delivery postcode in Settings', () => {
     await act(async () => { fireEvent.click(save()); });
     await waitFor(() => expect(screen.getByRole('alert').textContent).toBe('Couldn’t save your preferences. Try again.'));
     expect(trackAction).not.toHaveBeenCalledWith('delivery-postcode-save');
+  });
+
+  it('keeps a guest’s postcode on this device, never with the server, and counts its row as an account’s', async () => {
+    window.localStorage.clear();
+    render(<DevicePostcodeSetting />);
+    expect(trackAction).toHaveBeenCalledExactlyOnceWith('delivery-postcode-shown');
+    fireEvent.change(country(), { target: { value: 'NL' } });
+    fireEvent.change(postcode(), { target: { value: ' 2511  cv ' } });
+    await act(async () => { fireEvent.click(save()); });
+    expect(devicePostcode()).toEqual({ postcode: '2511 CV', country: 'NL' });
+    expect(screen.getByRole('status').textContent).toBe('Postcode saved');
+    expect(trackAction).toHaveBeenLastCalledWith('delivery-postcode-save');
+    expect(saveNotificationPreferences).not.toHaveBeenCalled();
+
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Forget this postcode' })); });
+    expect(devicePostcode()).toBeNull();
+    // Forgotten, the next requests tell the link so.
+    expect(devicePostcodeHeaders()).toEqual({ 'X-Peek-Postcode': 'none' });
+    expect(postcode().value).toBe('');
+    expect(trackAction).toHaveBeenLastCalledWith('delivery-postcode-clear');
+    window.localStorage.clear();
   });
 });

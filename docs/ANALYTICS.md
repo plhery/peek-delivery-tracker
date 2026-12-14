@@ -152,7 +152,11 @@ are virtual names, never real URLs.
   link shows, stop sharing, open "Notify me", turn a browser's alerts on or off, get the
   iPhone app or open the parcel in it, add the delivery to a calendar, sign in (and apart from it, sign in for the email), keep in the
   account, open the parcel already followed, forget, and the lookup's owner giving the
-  postcode another carrier asks for or choosing the carrier at the front door. Sharing a parcel from an account counts under the
+  postcode another carrier asks for or choosing the carrier at the front door. The owner's postcode ask counts, on the
+  web and in the apps, as it shows (`parcel-link-postcode-shown`, once per page and ask) and as the postcode is given (`parcel-link-postcode`),
+  both by why (`reason`): another carrier holds the parcel (`other`), its own needs one (`own`), one the number points
+  to may have it (`suggested`), its own refused the postcode given (`refused`) or could not check it (`unverified`), or
+  a tracking service asks (`provider`). Sharing a parcel from an account counts under the
   same names. On the web, a browser's alerts that fail to turn on say why in one word
   (`reason`): the permission refused (`blocked`) or left unanswered (`dismissed`), no push
   in this browser (`unsupported`), a service worker not ready in time (`worker`), a
@@ -309,7 +313,8 @@ sees the IP, user agent, basic device data and language.
 On the web, every event carries the app's language (`locale`) when the page declares one, events in
 the app the Microsoft Store installed their `store`, the
 Android test's events the place they come from and the landing's the part they are about (`spot`), a failed `parcel-link-alerts` or
-`door-verification` or `door-verification-shown` its `reason`, and a `code-reload` what made the page reload.
+`door-verification` or `door-verification-shown` its `reason`, a `parcel-link-postcode` or `parcel-link-postcode-shown`
+why the postcode was asked for, and a `code-reload` what made the page reload.
 A page load's first page view also says where the visitor came from, since Umami counts
 sources from page views only: the `referrer`, as origin and path without query or fragment,
 when it is another site (or an Android app), and the landing address's `utm_source`,

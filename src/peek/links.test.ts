@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import fixtures from '../../contracts/fixtures/delivery-api.json';
 import { ApiAuthenticationError } from '../lib/apiClient';
+import { saveDevicePostcode } from '../lib/devicePostcode';
 import {
   claimParcelLinks,
   cleanLinkText,
@@ -68,6 +69,23 @@ describe('parcel link model', () => {
     const likely = { carrier: 'brt', since: '2026-10-02T08:00:00Z' } as const;
     expect(parcelLinkView({ ...viewer, package: { ...viewer.package, carrier: 'unknown', carrier_data: { likely_carrier: likely } } })
       .parcel.likelyCarrier).toEqual(likely);
+  });
+
+  it('gives its owner alone the postcode the parcel holds, what its carrier made of it, and a tracking service’s ask', () => {
+    const postcode = { postcode: '2511 CV', country: 'NL', refused: true, verified: false };
+    const providerInputNeeded = { provider: 'Example Tracking', field: 'dpdPostcode' as const, refusedPostcode: '2511 CV' };
+    const read = (answer: ApiPublicParcelResponse) =>
+      parcelLinkView({ ...answer, link: { ...answer.link, postcode, providerInputNeeded } } as ApiPublicParcelResponse).parcel;
+    expect(read(owner as ApiPublicParcelResponse)).toMatchObject({
+      dpdPostcode: '2511 CV', dpdPostcodeCountry: 'NL', postcodeRefused: true, dpdPostcodeVerified: false, providerInputNeeded,
+    });
+    const seen = read(viewer);
+    for (const field of ['dpdPostcode', 'dpdPostcodeCountry', 'postcodeRefused', 'dpdPostcodeVerified', 'providerInputNeeded'] as const) {
+      expect(seen[field]).toBeUndefined();
+    }
+    // A postcode the carrier took says nothing more; an ask the app cannot answer is none.
+    expect(parcelLinkView({ ...owner, link: { ...owner.link, postcode: { postcode: '8000' }, providerInputNeeded: { provider: 'X', field: 'phone' } } } as never)
+      .parcel).toMatchObject({ dpdPostcode: '8000', postcodeRefused: undefined, dpdPostcodeVerified: undefined, providerInputNeeded: undefined });
   });
 
   it('carries whether the link is a gift, whether it is still shared, and how a browser subscribes to its alerts', () => {
@@ -236,6 +254,24 @@ describe('the API backend', () => {
     await links.readParcelLink(ID, { key: 'not a key' });
     expect(new Headers(request.mock.calls[2][1]!.headers).has('X-Parcel-Key')).toBe(false);
     expect(request.mock.calls.map(([path]) => path)).toEqual(Array(3).fill(`/api/public/parcels/${ID}`));
+  });
+
+  it('tells the server the delivery postcode this device keeps with the owner key and with a lookup, never without', async () => {
+    onTestFinished(() => window.localStorage.clear());
+    const { links, request } = api(json(owner), json(viewer), json(owner, 201), json(owner));
+    const told = (call: number) => new Headers(request.mock.calls[call][1]!.headers).get('X-Peek-Postcode');
+    // Nothing is said until one is saved: the link keeps what it had.
+    await links.readParcelLink(ID, { key: KEY });
+    expect(told(0)).toBeNull();
+    saveDevicePostcode({ postcode: ' 2511  cv ', country: 'NL' });
+    await links.readParcelLink(ID);
+    expect(told(1)).toBeNull();
+    await links.lookupParcel({ trackingNumber: 'testparcel-983456', carrier: 'dpd' });
+    expect(told(2)).toBe('NL 2511 CV');
+    // Forgotten, the next request says so.
+    saveDevicePostcode(null);
+    await links.readParcelLink(ID, { key: KEY });
+    expect(told(3)).toBe('none');
   });
 
   it('says when the page reading the link is out of sight', async () => {

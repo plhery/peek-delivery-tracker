@@ -13,6 +13,7 @@ import { onIPad } from '../../lib/appStore';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, carrierTrackingHintKey, formatTrackingNumber, requirementHelpKey, tracksAutomatically, typedRequirementValue } from '../../lib/carriers';
 import { useNumberRefusal } from '../../lib/numberRefusal';
+import { devicePostcode, saveDevicePostcode } from '../../lib/devicePostcode';
 import { forgetPostcode } from '../../lib/postcodeMemory';
 import { PHONE_APP_CHECK_SOURCE, phoneAppLink } from '../../lib/phoneApp';
 import { lettersPostcode, postcodeExample } from '../../lib/postcodeExample';
@@ -197,6 +198,8 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
         {holdsRemembered && <button type="button" className="door-input__forget" disabled={Boolean(state.job)}
           onClick={() => {
             forgetPostcode(remembered.postcode);
+            // The one kept in this device's Settings too: forgotten here, it is forgotten there.
+            if (devicePostcode()?.postcode === remembered.postcode) saveDevicePostcode(null);
             send({ type: 'fill', carrier: found.inputCarrier, field: requirement.field, value: '' });
             // The button goes with the postcode: the focus stays with the field it emptied.
             document.getElementById(id)?.focus();

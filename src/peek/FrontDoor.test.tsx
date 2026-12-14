@@ -25,6 +25,7 @@ import { PeekSessionProvider, type PeekSession } from './session';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from '../lib/newUpdate';
 import { WIDGET_SNAPSHOT } from '../lib/widgetBoard';
 import { CARRIER_HANDOFF_STORAGE_KEY, writeCarrierHandoff } from '../lib/carrierHandoff';
+import { DEVICE_POSTCODE_STORAGE_KEY, devicePostcode, saveDevicePostcode } from '../lib/devicePostcode';
 import { POSTCODES_STORAGE_KEY, rememberPostcode } from '../lib/postcodeMemory';
 import { pickCandidate, pressEnter } from '../test/inputMethod';
 import { servingGuides } from '../test/guidePages';
@@ -100,6 +101,7 @@ afterEach(() => {
   forgetAllDeviceOrders();
   forgetDeviceChecks();
   localStorage.removeItem(POSTCODES_STORAGE_KEY);
+  localStorage.removeItem(DEVICE_POSTCODE_STORAGE_KEY);
   history.replaceState(null, '', '/');
 });
 
@@ -465,6 +467,21 @@ describe('FrontDoor', () => {
     expect(mocks.lookup).not.toHaveBeenCalled();
     await user.click(track);
     await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: SHARED, carrier: 'gls-ch', dpdPostcode: '8004', carrierFrom: 'recognized' }, expect.any(AbortSignal)));
+  });
+
+  it('fills a postcode in from the one this device keeps in its Settings first, and forgets it there too', async () => {
+    rememberPostcode('gls-ch', '8004');
+    saveDevicePostcode({ postcode: '3011', country: 'CH' });
+    mocks.detect.mockResolvedValueOnce({ trackingNumber: SHARED, carrier: 'gls-ch', asked: ['gls-ch'] });
+    const { user, field } = door();
+    await user.click(field);
+    await user.paste(SHARED);
+    const postcode = await screen.findByRole('textbox', { name: 'Delivery postcode' });
+    expect(postcode).toHaveValue('3011');
+    await user.click(screen.getByRole('button', { name: 'Forget this postcode' }));
+    expect(postcode).toHaveValue('');
+    expect(devicePostcode()).toBeNull();
+    expect(JSON.parse(localStorage.getItem(POSTCODES_STORAGE_KEY) ?? '[]')).toEqual([{ carrier: 'gls-ch', postcode: '8004', country: 'CH' }]);
   });
 
   it.each([

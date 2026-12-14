@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '../i18n';
 import { APPEARANCE_STORAGE_KEY } from '../lib/appearance';
+import { DEVICE_POSTCODE_STORAGE_KEY } from '../lib/devicePostcode';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from '../lib/newUpdate';
 import { SHOW_PEEK_AI_STORAGE_KEY } from '../lib/peekAi';
 import { PLAIN_SITE } from '../lib/site';
@@ -74,5 +75,21 @@ describe('GuestSettings', () => {
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     await user.selectOptions(within(screen.getByRole('dialog')).getByRole('combobox', { name: 'Language' }), 'fr');
     expect(await screen.findByRole('dialog', { name: 'Réglages' })).toBeVisible();
+  });
+
+  it('keeps the delivery postcode a guest gives in this browser', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    const user = userEvent.setup();
+    render(<I18nProvider initialLocale="en"><GuestSettings /></I18nProvider>);
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    const sheet = screen.getByRole('dialog', { name: 'Settings' });
+    // The row comes with the code that reads postcodes, fetched as Settings open.
+    const field = await within(sheet).findByRole('textbox', { name: 'Delivery postcode' });
+    await user.selectOptions(within(sheet).getByRole('combobox', { name: 'Delivery country' }), 'CH');
+    await user.type(field, '8001');
+    await user.click(within(sheet).getByRole('button', { name: 'Save postcode' }));
+    expect(JSON.parse(window.localStorage.getItem(DEVICE_POSTCODE_STORAGE_KEY)!)).toEqual({ postcode: '8001', country: 'CH' });
+    expect(fetch).not.toHaveBeenCalled();
   });
 });

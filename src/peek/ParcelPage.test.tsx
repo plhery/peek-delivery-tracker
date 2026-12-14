@@ -7,6 +7,8 @@ import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testParcel, testView } 
 import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
 import { I18nProvider } from '../i18n';
 import { takeCarrierHandoff } from '../lib/carrierHandoff';
+import { saveDevicePostcode } from '../lib/devicePostcode';
+import { POSTCODES_STORAGE_KEY } from '../lib/postcodeMemory';
 import { carrierInfo } from '../lib/carriers';
 import { localizedCalendarDate } from '../lib/format';
 import { ACCOUNT_INVITATION_STORAGE_KEY } from './accountInvitation';
@@ -1258,6 +1260,64 @@ describe('ParcelPage actions', () => {
     await userEvent.click(within(prompt.parentElement!).getByRole('button', { name: 'Add the digits' }));
     // The front door takes the number with that carrier chosen, and moves this link to it.
     expect(takeCarrierHandoff()).toEqual({ text: 'JT0805136742918', pick: true, link: LINK_ID, carrier: 'j-and-t-cn' });
+  });
+
+  it('asks the owner for another postcode once the parcel’s own carrier refused its own, starting from the one this device keeps', async () => {
+    onTestFinished(() => window.localStorage.clear());
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    saveDevicePostcode({ postcode: '2511 CV', country: 'NL' });
+    const refused = testView({ parcel: { carrier: 'spring-gds', trackingNumber: '3SABCD826405193', dpdPostcode: '1011 AB', postcodeRefused: true } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: refused });
+    mocks.read.mockResolvedValue(refused);
+    mocks.addPostcode.mockResolvedValueOnce(view(journey));
+    const user = userEvent.setup();
+    open();
+    const words = 'PostNL didn’t find this parcel with postcode 1011 AB.';
+    const prompt = await screen.findByText(words);
+    await user.click(within(prompt.parentElement!).getByRole('button', { name: 'Edit postcode' }));
+    const sheet = screen.getByRole('dialog', { name: 'Edit postcode' });
+    expect(sheet).toHaveTextContent(words);
+    expect(within(sheet).getByRole('textbox')).toHaveValue('2511 CV');
+    await user.click(within(sheet).getByRole('button', { name: 'Edit postcode' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(mocks.addPostcode.mock.lastCall?.slice(0, 4)).toEqual([LINK_ID, OWNER_KEY, 'spring-gds', '2511 CV']);
+    // The postcode taken is kept for the next lookup, as one given at the front door is.
+    expect(JSON.parse(window.localStorage.getItem(POSTCODES_STORAGE_KEY)!)).toEqual([expect.objectContaining({ carrier: 'spring-gds', postcode: '2511 CV' })]);
+    expect(counted).toHaveBeenCalledWith('parcel-link-postcode-shown', undefined, undefined, 'refused');
+    expect(counted).toHaveBeenCalledWith('parcel-link-postcode', 'success', undefined, 'refused');
+  });
+
+  it('never offers again the postcode its carrier could not check', async () => {
+    onTestFinished(() => window.localStorage.clear());
+    saveDevicePostcode({ postcode: '8000', country: 'CH' });
+    const unchecked = testView({ parcel: { carrier: 'dpd', dpdPostcode: '8000', dpdPostcodeVerified: false } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: unchecked });
+    mocks.read.mockResolvedValue(unchecked);
+    const user = userEvent.setup();
+    open();
+    const prompt = await screen.findByText(`${carrierInfo('dpd').name} didn’t accept postcode 8000, so it shows fewer details.`);
+    await user.click(within(prompt.parentElement!).getByRole('button', { name: 'Edit postcode' }));
+    expect(within(screen.getByRole('dialog', { name: 'Edit postcode' })).getByRole('textbox')).toHaveValue('');
+  });
+
+  it('asks the owner for the postcode a tracking service wants, under the parcel’s own carrier', async () => {
+    const asked = testView({ parcel: { carrier: 'dhl', syncStatus: 'waiting', providerInputNeeded: { provider: 'Example Tracking', field: 'dpdPostcode' } } });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: asked });
+    mocks.read.mockResolvedValue(asked);
+    mocks.addPostcode.mockResolvedValueOnce(view(journey));
+    const user = userEvent.setup();
+    open();
+    const words = 'Example Tracking needs the delivery postcode to look up this parcel.';
+    const prompt = await screen.findByText(words);
+    await user.click(within(prompt.parentElement!).getByRole('button', { name: 'Add postcode' }));
+    const sheet = screen.getByRole('dialog', { name: 'Add postcode' });
+    expect(sheet).toHaveTextContent(words);
+    await user.type(within(sheet).getByRole('textbox'), '10115');
+    await user.click(within(sheet).getByRole('button', { name: 'Add postcode' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(mocks.addPostcode.mock.lastCall?.slice(0, 4)).toEqual([LINK_ID, OWNER_KEY, 'dhl', '10115']);
+    window.localStorage.clear();
   });
 
   it('asks nobody but the holder of the owner key for a postcode', async () => {

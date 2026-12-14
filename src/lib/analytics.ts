@@ -32,7 +32,12 @@ export type VerificationReason = 'setup' | 'script' | `widget-${WidgetFamily}${s
 export type FileReason = 'too-big' | 'type' | 'parcel-full' | 'account-full' | 'device-full' | 'unreadable' | 'offline' | 'failed';
 /** The shop of an order's card or a parcel's line (shopShown.ts): one Peek knows, or another. */
 export type ShopReason = ShopId | 'other';
-export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause;
+/**
+ * Why the owner of a lookup is asked for a postcode, sent with `parcel-link-postcode-shown` and `parcel-link-postcode`
+ * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
+ */
+export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unverified' | 'provider';
+export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

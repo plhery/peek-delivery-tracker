@@ -211,7 +211,9 @@ a carrier that shows more with one, such as DPD, the service gives it, once, the
 delivery postcode you saved in Settings when that carrier takes it, otherwise the
 latest postcode you gave another parcel, preferring one for the same carrier.
 It then goes where a postcode you typed would, and you can change or clear it
-on the parcel. Dachser's link shows more than the journey: the service keeps
+on the parcel. Without an account, the delivery postcode you save in Settings
+is given the same way to a parcel you looked up, while no one else's lookup
+shares it. Dachser's link shows more than the journey: the service keeps
 the recipient's name and address it shows and discards its sender, contact and
 document fields.
 
@@ -378,7 +380,8 @@ a hash of that key. Anyone who has the link can see the parcel's status and
 history, with the tracking number masked to its last characters.
 Only the device holding the key sees the full number, can forget the parcel,
 and can keep it after signing in. The postcode, tracking link or phone digits
-you entered are never shown through a link.
+you entered are never shown through a link; the device holding the key alone
+sees the postcode the parcel was given, and whether its carrier refused it.
 
 Your browser, or the iPhone or Android app, keeps a list of the parcels you
 followed or opened this way: each link, its key if this device made the
@@ -386,8 +389,9 @@ lookup, the name you gave it, your note on it and its photos and PDFs, whether
 you archived it and the last tracking history it showed, so the parcel is still
 there offline. A note and its files reach the service only when you keep the
 parcel in your account. For each parcel they looked up, the iPhone and
-Android apps also note whether you gave a postcode with the lookup, so they
-don't ask for one again. The note is a yes or no and never holds the postcode.
+Android apps also note whether you gave a postcode and phone digits with the
+lookup, so they don't ask for them again. The note is a yes or no and never
+holds the postcode or the digits.
 The list stays on the device until the parcel is forgotten or kept in an
 account. In the browser and the iPhone and Android apps, a parcel it looked up
 stays in the list after the service forgets the lookup, marked as no longer updated,
@@ -403,6 +407,14 @@ lookups, each with the carrier it was for, so the next parcel's postcode field
 can start from yours. They stay on the device after the parcels are forgotten,
 until you choose Forget this postcode beside one or clear the site's or the
 app's data.
+
+The delivery postcode you save in Settings, with its country, stays on the
+device too, and the postcode fields start from it. The device sends it with
+each lookup it makes and with each request it makes with a lookup's key. The
+service keeps it with each of those lookups' links until the lookup is
+forgotten, never shows it through a link, and gives it to the lookup's parcel
+as described above. When you forget it in Settings, the next of those requests
+removes it from the link.
 
 To limit abuse, the service counts lookups, and numbers it asked carriers
 about, per day under a keyed hash of the network address and the date. The

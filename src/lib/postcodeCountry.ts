@@ -24,7 +24,7 @@ export const COUNTRIES: readonly string[] = (
 const EXAMPLES: Readonly<Record<string, string>> = postcodes.examples;
 
 /** The shape any country's postcode takes, as the server's check reads it. */
-const ANY_POSTCODE = '^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$';
+export const ANY_POSTCODE = '^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$';
 
 /** The country a postcode given for the carrier is from unless the reader names another. */
 export function homePostcodeCountry(carrierId: CarrierId): string | null {

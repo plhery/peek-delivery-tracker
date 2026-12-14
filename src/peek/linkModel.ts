@@ -242,6 +242,11 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
   }
   const hint = row.number_hint;
   const vapidPublicKey = typeof link.alerts?.vapidPublicKey === 'string' && link.alerts.vapidPublicKey ? link.alerts.vapidPublicKey : null;
+  // The postcode its carrier was given and what it made of it, and a tracking service's ask: its owner's alone.
+  const owner = link.role === 'owner';
+  const postcode = owner && typeof link.postcode?.postcode === 'string' && link.postcode.postcode.trim() ? link.postcode : null;
+  const asked = owner && link.providerInputNeeded?.field === 'dpdPostcode' && typeof link.providerInputNeeded.provider === 'string'
+    ? link.providerInputNeeded : null;
   return {
     link: {
       id: link.id,
@@ -271,8 +276,20 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
     },
     // A link shows two things of its routing state among the carrier details: its likely carrier, and whether the
     // parcel's own carrier gave no answer to the newest lookup.
-    parcel: { ...toParcel({ ...row, tracking_number: row.tracking_number ?? '' }), likelyCarrier: row.carrier_data?.likely_carrier ?? undefined,
-      ...(row.carrier_data?.carrier_unanswered ? { carrierUnanswered: true } : {}) },
+    parcel: {
+      ...toParcel({ ...row, tracking_number: row.tracking_number ?? '' }), likelyCarrier: row.carrier_data?.likely_carrier ?? undefined,
+      ...(row.carrier_data?.carrier_unanswered ? { carrierUnanswered: true } : {}),
+      ...postcode ? {
+        dpdPostcode: postcode.postcode,
+        ...typeof postcode.country === 'string' ? { dpdPostcodeCountry: postcode.country } : {},
+        ...postcode.refused === true ? { postcodeRefused: true } : {},
+        ...postcode.verified === false ? { dpdPostcodeVerified: false } : {},
+      } : {},
+      ...asked ? { providerInputNeeded: {
+        provider: asked.provider, field: 'dpdPostcode' as const,
+        ...typeof asked.refusedPostcode === 'string' && asked.refusedPostcode ? { refusedPostcode: asked.refusedPostcode } : {},
+      } } : {},
+    },
     numberHint: hint && typeof hint.head === 'string' && typeof hint.tail === 'string'
       ? { head: hint.head, tail: hint.tail } : null,
     ...(response.checkQueued === true ? { checkQueued: true as const } : {}),

@@ -52,7 +52,7 @@ import { MaintenanceStrip, maintenanceText } from '../components/MaintenanceStri
 import { useNow, useOffline, useWideLayout } from './parcel/hooks';
 import { AccountRow, AddToDeliveries, AlreadyFollowed, KeepSheet, PassportTeaser, SharedWithYou } from './parcel/Keep';
 import { OtherParcels } from './parcel/OtherParcels';
-import { PhoneDigitsSuggested, PostcodeAsked, PostcodeSheet, type PostcodeAsk } from './parcel/Postcode';
+import { PhoneDigitsSuggested, PostcodeAsked, PostcodeSheet, postcodeRequest } from './parcel/Postcode';
 import { RouteMap } from './parcel/RouteMap';
 import { SampleInvitation, SampleNote } from './parcel/Sample';
 import { copyText, shareParcelLink } from './parcel/share';
@@ -522,7 +522,10 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // Or the carrier the number points to that shows it only with the last 4 digits of a phone: the front door takes the
   // number with that carrier chosen, its field ready, and moves this link to it.
   const digitsSuggested = key && !link.inputNeeded && link.inputSuggested?.field === 'phoneDigits' ? link.inputSuggested.carrier : null;
-  const ask: PostcodeAsk = !link.inputNeeded ? 'suggested' : asked?.carrier === parcel.carrier ? 'own' : 'other';
+  // Else a tracking service's ask, or the postcode its own carrier refused or could not check: the owner gives another.
+  const requested = key ? postcodeRequest(parcel, asked && {
+    carrier: asked.carrier, ask: !link.inputNeeded ? 'suggested' : asked.carrier === parcel.carrier ? 'own' : 'other',
+  }) : null;
   const [addingPostcode, setAddingPostcode] = useState(false);
 
   const final = !!stage && isFinal(stage);
@@ -661,7 +664,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {wrapped && state.words.early && <GiftNote note={state.words.note} from={state.words.from} inside={null} />}
         {wrapped && <GiftSurprise early={!!state.words.early} />}
         {opened && <GiftNote note={state.words.note} from={state.words.from} inside={state.words.name ?? state.name} />}
-        {asked && <PostcodeAsked carrier={asked.carrier} ask={ask} onAdd={() => setAddingPostcode(true)} />}
+        {requested && <PostcodeAsked request={requested} provider={parcel.providerInputNeeded} onAdd={() => setAddingPostcode(true)} />}
         {digitsSuggested && <PhoneDigitsSuggested carrier={digitsSuggested} onAdd={() => chooseCarrier(digitsSuggested)} />}
         {owner && link.shared === false && <p className="peekp-shared"><Glyph name="info" />{t('share.stopped.owner')}</p>}
         {/* Peek keeps asking while no carrier lists the number, its likely one too. After a week, its words ask to check
@@ -740,9 +743,9 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
       calendar={calendarWindow} onCalendar={calendarFile}
       onSignIn={session.account === 'visitor' && !sample ? signInFor : undefined} everyParcel={session.account === 'visitor' && !sample}
       onClose={() => setAlerting(false)} />}
-    {addingPostcode && asked && key && <PostcodeSheet linkId={linkId} ownerKey={key} carrier={asked.carrier}
-      trackingNumber={parcel.trackingNumber} destination={parcel.destinationCountry} ask={ask} onAdded={adopt}
-      onClose={() => setAddingPostcode(false)} />}
+    {addingPostcode && requested && key && <PostcodeSheet linkId={linkId} ownerKey={key} request={requested}
+      provider={parcel.providerInputNeeded} trackingNumber={parcel.trackingNumber} destination={parcel.destinationCountry}
+      onAdded={adopt} onClose={() => setAddingPostcode(false)} />}
     {forgetting && <ForgetDialog arrived={forgetting === 'arrived' ? { forgetLine } : undefined} onForget={forget} onCancel={() => setForgetting(false)} />}
     {mapOpen && route && <ParcelMapSheet route={route} stage={stage ?? undefined} brand={brand} onClose={() => setMapOpen(false)} />}
     <FeedbackOverlays feedback={feedback} />

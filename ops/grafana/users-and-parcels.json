@@ -8247,8 +8247,8 @@
     {
       "type": "table",
       "id": 120,
-      "title": "Delivery postcode in Settings: shown, saved and forgotten, per week",
-      "description": "The delivery postcode row in Settings, which only signed-in accounts see, each week (from Monday, UTC) and platform. Row shown: Settings opened with the row there, and the sessions that did. Saved: a postcode the server kept. Forgotten: Forget this postcode, once the server cleared it. How often Peek gave the saved postcode to a parcel is beside it. From Umami's delivery-postcode-shown, delivery-postcode-save and delivery-postcode-clear events.",
+      "title": "Delivery postcode in Settings: shown, saved and forgotten, per week, accounts and guests",
+      "description": "The delivery postcode row in Settings each week (from Monday, UTC), by platform and by who saw it: an account, which the server keeps it for, or a guest, whose device keeps it. Row shown: Settings opened with the row there, and the sessions that did. Saved: a postcode the server, or the guest's device, kept. Forgotten: Forget this postcode, once it was cleared. How often Peek gave the saved postcode to a parcel is beside it. From Umami's delivery-postcode-shown, delivery-postcode-save and delivery-postcode-clear events and their mode.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"
@@ -8298,7 +8298,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  count(*) filter (where e.event_name = 'delivery-postcode-shown') as \"Row shown\",\n  count(distinct e.session_id) filter (where e.event_name = 'delivery-postcode-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name = 'delivery-postcode-save') as \"Saved\",\n  count(*) filter (where e.event_name = 'delivery-postcode-clear') as \"Forgotten\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('delivery-postcode-shown', 'delivery-postcode-save', 'delivery-postcode-clear')\ngroup by 1, 2\norder by 1 desc, 2"
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), seen as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, case m.string_value when 'account' then 'Account' else 'Guest' end as who, e.event_name, e.session_id\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value in ('account', 'anonymous')\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('delivery-postcode-shown', 'delivery-postcode-save', 'delivery-postcode-clear')\n)\nselect c.week as \"Week\", substr(c.platform, 3) as \"Platform\", c.who as \"Who\",\n  count(*) filter (where c.event_name = 'delivery-postcode-shown') as \"Row shown\",\n  count(distinct c.session_id) filter (where c.event_name = 'delivery-postcode-shown') as \"Sessions shown\",\n  count(*) filter (where c.event_name = 'delivery-postcode-save') as \"Saved\",\n  count(*) filter (where c.event_name = 'delivery-postcode-clear') as \"Forgotten\"\nfrom seen c\ngroup by c.week, c.platform, c.who\norder by c.week desc, c.platform, c.who"
         }
       ]
     },
@@ -8485,6 +8485,64 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 125,
+      "title": "Postcode asks on a lookup's page: shown and answered, per week",
+      "description": "The postcode a lookup's owner is asked for on its page, each week (from Monday, UTC), by platform and why: another carrier holds the parcel (other), its own carrier needs one (own), a carrier the number points to may have it (suggested), its own carrier refused the postcode given (refused) or could not check it (unverified), or a tracking service asks for one (provider). Older pages and apps say nothing (not sent). Shown: the ask shown, once per page load or open, and the sessions it was shown in. Given: a postcode the service took. Refused or failed: one the carrier refused, or that could not be sent. From Umami's parcel-link-postcode-shown and parcel-link-postcode events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 451,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  coalesce(r.string_value, 'not sent') as \"Why\",\n  count(*) filter (where e.event_name = 'parcel-link-postcode-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name = 'parcel-link-postcode-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name = 'parcel-link-postcode' and o.string_value = 'success') as \"Given\",\n  count(*) filter (where e.event_name = 'parcel-link-postcode' and o.string_value = 'error') as \"Refused or failed\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\nleft join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('parcel-link-postcode-shown', 'parcel-link-postcode')\ngroup by 1, 2, 3\norder by 1 desc, 2, 4 desc"
+        }
+      ]
     }
   ]
 }

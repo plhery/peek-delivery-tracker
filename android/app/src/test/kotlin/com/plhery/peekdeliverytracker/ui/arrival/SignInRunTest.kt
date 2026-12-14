@@ -121,7 +121,7 @@ class SignInRunTest {
         compose.onNodeWithTag(AUTH_DEMO).assertIsNotEnabled()
         answer.completeExceptionally(IllegalStateException("synthetic"))
         compose.waitForIdle()
-        assertEquals(text("error.generic"), errorShown())
+        assertEquals(text("auth.providerFailed"), errorShown())
         compose.onNodeWithTag(GOOGLE_TAG).assert(hasText(text("auth.google"))).assertIsEnabled()
 
         answer = CompletableDeferred()

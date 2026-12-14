@@ -215,11 +215,15 @@ function saidAloud(name: string): string {
   }).join(' ');
 }
 
-/** The name without its trademark signs or legal form, in the capitals it is said with. */
+/**
+ * The name without its trademark signs or legal form, in the capitals it is said with. A name spaced out letter by
+ * letter ("E X A M P L E") is its word, whose letters are no connectors.
+ */
 function tidy(name: string): string {
   const words = name.replace(/[®™©℠]/g, ' ').replace(/\s+sp\.?\s*z\s*o\.?\s*o\.?$/i, '').split(/\s+/).filter(Boolean);
   while (words.length > 1 && LEGAL_FORMS.has(words.at(-1)!.replace(/\./g, '').toLowerCase())) words.pop();
-  return saidAloud(words.join(' ')).replace(/[.\s]+$/, '');
+  const spaced = words.length > 2 && words.every((word) => /^\p{L}$/u.test(word));
+  return saidAloud(words.join(spaced ? '' : ' ')).replace(/[.\s]+$/, '');
 }
 
 /**

@@ -834,6 +834,11 @@ final class ShownOnceADay {
 /// a page load and Android while it runs.
 @MainActor let RoundOverShown = ShownOnceADay("parcel-round-over-shown")
 
+/// Counts `parcel-carrier-estimate-shown` as a parcel's page names a day Peek doubts as the carrier's ("Swiss Post
+/// estimate: tomorrow", `Localizer.carrierEstimate`): at most once a day for each parcel while the app runs, as the web
+/// counts it on a page load and Android while it runs.
+@MainActor let CarrierEstimateShown = ShownOnceADay("parcel-carrier-estimate-shown")
+
 /// Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
 /// not real scans (`Parcel.writtenAheadOnly`): at most once a day for each parcel while the app runs, as the web counts
 /// it on a page load and Android while it runs.

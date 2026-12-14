@@ -17,6 +17,7 @@ import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFail
 import { trackAction, trackScreen } from '../lib/analytics';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useRoundOverShown } from '../lib/roundOverShown';
+import { useCarrierEstimateShown } from '../lib/carrierEstimateShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
 import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
@@ -28,7 +29,7 @@ import { localizedCalendarDate } from '../lib/format';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { focusClickedButton } from '../lib/modal';
-import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
+import { labelDayCarrier, likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { awaitingHandover, currentEvent, followedReturn, heldReturn, isFinal, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
@@ -277,6 +278,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const passedDay = present || roundOver ? null : parcelPassedEstimate(parcel, now);
   const detail = wrapped ? giftArrival(parcel, wording) : (opened ? giftDelivered(parcel, wording) : null)
     ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : parcelDetail(parcel, wording, true, true));
+  // A day Peek doubts, named as the carrier's ("Swiss Post estimate: tomorrow"), is counted shown.
+  useCarrierEstimateShown(parcel.id, !wrapped && !opened && !passedDay && Boolean(labelDayCarrier(parcel) && parcelDeliveryEstimate(parcel, now)));
   const offline = useOffline() || trouble?.kind === 'offline';
   // The server down for maintenance is not the parcel's trouble: the page keeps it as it was, and says so.
   const down = !offline ? trouble?.down ?? null : null;

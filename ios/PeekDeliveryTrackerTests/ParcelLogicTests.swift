@@ -3313,11 +3313,14 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(localizer.parcelExpectedDay(labelOnly, now: now))
         XCTAssertNil(try XCTUnwrap(ParcelStore.nextDeliveries(of: [labelOnly], localizer: localizer, now: now).first).listLine.day)
         XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "UPS estimate: today")
+        XCTAssertTrue(localizer.pageNamesCarrierEstimate(labelOnly, frozen: false, now: now))
+        XCTAssertFalse(localizer.pageNamesCarrierEstimate(labelOnly, frozen: true, now: now))
         // A parcel no carrier is known for yet gives its day as expected, and its page the day alone.
         var unknown = labelOnly
         unknown.carrier = .unknown
         XCTAssertEqual(localizer.parcelExpectedDay(unknown, now: now), "expected today")
         XCTAssertEqual(localizer.parcelPageDate(unknown, frozen: false, now: now)?.text, "today")
+        XCTAssertFalse(localizer.pageNamesCarrierEstimate(unknown, frozen: false, now: now))
         localizer.language = .fr
 
         let nextDay = now.addingTimeInterval(86_400)
@@ -3328,6 +3331,23 @@ final class ParcelLogicTests: XCTestCase {
         let carried = try XCTUnwrap(ParcelStore.nextDeliveries(of: [moving], localizer: localizer, now: now).first)
         XCTAssertEqual(carried.listLine.day, "prévu aujourd’hui")
         XCTAssertEqual(carried.dayAlone, true)
+        XCTAssertFalse(localizer.pageNamesCarrierEstimate(moving, frozen: false, now: now))
+    }
+
+    /// As src/lib/carrierEstimateShown.ts: a page naming a label's day as the carrier's counts once a day for each parcel.
+    @MainActor
+    func testALabelsDayNamedAsTheCarriersCountsAsShownOnceADayForEachParcel() throws {
+        CarrierEstimateShown.reset()
+        defer { CarrierEstimateShown.reset() }
+        let calendar = Calendar(identifier: .gregorian)
+        let morning = try XCTUnwrap(DateParser.date("2026-12-14T08:00:00Z"))
+        let first = UUID()
+        XCTAssertEqual(CarrierEstimateShown.action, "parcel-carrier-estimate-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(CarrierEstimateShown.action))
+        XCTAssertTrue(CarrierEstimateShown.take(first, now: morning, calendar: calendar))
+        XCTAssertFalse(CarrierEstimateShown.take(first, now: morning.addingTimeInterval(3_600), calendar: calendar))
+        XCTAssertTrue(CarrierEstimateShown.take(UUID(), now: morning, calendar: calendar))
+        XCTAssertTrue(CarrierEstimateShown.take(first, now: morning.addingTimeInterval(86_400), calendar: calendar))
     }
 
     /// A parcel at customs, under Needs attention: a row too narrow for its stage and its day keeps "At customs", which

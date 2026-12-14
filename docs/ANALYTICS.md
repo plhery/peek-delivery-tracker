@@ -78,6 +78,9 @@ are virtual names, never real URLs.
   transit"), on the web and in both apps, and `parcel-written-ahead-shown` when, with nothing confirmed past the
   order's registration, it says "Yusuda posts a pre-written timeline, not real scans"; the "Written in advance"
   table splits them by line and adds the "is this right?" answers to what the session did next.
+  A parcel's page that names a label's day as the carrier's ("Swiss Post estimate: tomorrow", while Peek doubts
+  it) counts `parcel-carrier-estimate-shown` once per parcel and day, on the web and in both apps; the "A label's
+  day named as the carrier's" table counts what the session did next, as the "Written in advance" one does.
   A parcel checked with its carrier as the app opens (its status words shimmer) counts `parcel-checking-shown`
   once per check as it shows, and once as it ends: `parcel-checking-news`, `parcel-checking-no-news`, or
   `parcel-checking-no-answer` when the carrier didn't answer in time; a link's page counts the same events for the

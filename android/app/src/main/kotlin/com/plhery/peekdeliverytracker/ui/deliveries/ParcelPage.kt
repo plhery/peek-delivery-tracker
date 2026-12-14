@@ -433,6 +433,7 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
             EmailOfferSlot(state, parcel, pageId, Modifier.padding(top = PASS_SPACING))
         }
         RoundOverCounted(state, parcel)
+        CarrierEstimateCounted(state, parcel)
         WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !state.source.isFrozen(parcel) }) { state.source.action(it) }
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
         if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)

@@ -1235,6 +1235,14 @@ final class Localizer: ObservableObject {
         return deliveryWindow(from: parcel.carrierData?.expectedDeliveryFrom, to: value, now: now)
     }
 
+    /// Whether the date under the status on a parcel's page (`parcelPageDate`) names a day Peek doubts as the carrier's:
+    /// a window still to come while the carrier has only the label, on a copy still updated. Counted shown by
+    /// `CarrierEstimateShown`.
+    func pageNamesCarrierEstimate(_ parcel: Parcel, frozen: Bool, now: Date = Date()) -> Bool {
+        !frozen && doubtedEstimateCarrier(parcel) != nil && parcelCompletionDate(parcel, now: now) == nil
+            && parcelDeliveryWindow(parcel, now: now) != nil
+    }
+
     /// The date under the status on a parcel's page: the day it ended, else the window still to come, named as the
     /// carrier's while Peek doubts it (`carrierEstimate`), else, quieter (`passed`), when it was expected. A copy no
     /// longer updated (`frozen`) has no estimate left to give, nor a day it was expected.

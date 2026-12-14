@@ -3594,6 +3594,13 @@ extension View {
             .onChange(of: roundOver) { _, now in RoundOverShown.count(parcel.id, now) }
     }
 
+    /// Counts a parcel's page naming a day Peek doubts as the carrier's ("Swiss Post estimate: tomorrow"), while `shown`:
+    /// once a day for each parcel (`CarrierEstimateShown`), as the web and Android count their pages.
+    func countsCarrierEstimate(_ parcel: Parcel, shown: Bool) -> some View {
+        onAppear { CarrierEstimateShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in CarrierEstimateShown.count(parcel.id, now) }
+    }
+
     /// Counts a card's flag or a parcel's page saying of a carrier that writes its route ahead the line `shown`
     /// (`Parcel.writtenAheadLine`): how far that route goes, as no real scan (`WrittenAheadStepShown`), or that it posts a
     /// pre-written timeline, not real scans (`WrittenAheadShown`); each once a day for each parcel, as the web counts its

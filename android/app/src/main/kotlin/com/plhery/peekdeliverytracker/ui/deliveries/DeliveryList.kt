@@ -99,6 +99,7 @@ import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelArrival
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.PeekAiLikelyShown
+import com.plhery.peekdeliverytracker.core.CarrierEstimateShown
 import com.plhery.peekdeliverytracker.core.RoundOverShown
 import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadLine
@@ -1255,6 +1256,22 @@ internal fun RoundOverCounted(state: DeliveriesState, parcel: Parcel) {
     val roundOver = parcel.roundOver(now())
     LaunchedEffect(parcel.id, roundOver) {
         if (roundOver && RoundOverShown.take(parcel.id, now())) state.source.action(RoundOverShown.action)
+    }
+}
+
+/**
+ * Counts a parcel's page naming a day Peek doubts as the carrier's ("Swiss Post estimate: tomorrow"), as its pass card
+ * words its date: none on a copy no longer updated, nor beside the day it was delivered. Once a day for each parcel
+ * ([CarrierEstimateShown]), as the web counts its page.
+ */
+@Composable
+internal fun CarrierEstimateCounted(state: DeliveriesState, parcel: Parcel) {
+    val now = LocalNow.current
+    val localizer = LocalLocalizer.current
+    val shown = !state.source.isFrozen(parcel) && localizer.doubtedEstimateCarrier(parcel) != null &&
+        localizer.parcelCompletionDate(parcel, now()) == null && localizer.parcelDeliveryWindow(parcel, now()) != null
+    LaunchedEffect(parcel.id, shown) {
+        if (shown && CarrierEstimateShown.take(parcel.id, now())) state.source.action(CarrierEstimateShown.action)
     }
 }
 

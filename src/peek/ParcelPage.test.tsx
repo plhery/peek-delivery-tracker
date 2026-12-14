@@ -18,6 +18,7 @@ import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { servingGuides } from '../test/guidePages';
 import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
+import { resetCarrierEstimateShown } from '../lib/carrierEstimateShown';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
 // catalog gives them.
@@ -53,6 +54,7 @@ const clipboard = (writeText: (text: string) => Promise<void>) => Object.defineP
 
 beforeEach(() => {
   resetWrittenAheadShown();
+  resetCarrierEstimateShown();
   mocks.read.mockReset();
   mocks.forget.mockReset().mockResolvedValue(undefined);
   mocks.addPostcode.mockReset();
@@ -577,6 +579,21 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByText(/^Keep this page/)).toBeNull();
     // No carrier will ever answer: there is nothing to be told about.
     expect(screen.queryByRole('button', { name: /found/i })).toBeNull();
+  });
+
+  it('names a label’s day as the carrier’s and counts it shown, but not a day the carrier gives once the parcel moves', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    await shown(view([scan('registered', 20)], { expectedDelivery: '2099-01-05' }));
+    expect(within(card()).getByText(/^DHL estimate: /)).toBeVisible();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-carrier-estimate-shown')).toHaveLength(1);
+    // A fresh visit, with no copy of the page kept from the first.
+    cleanup();
+    forgetAllRecents();
+    resetCarrierEstimateShown();
+    await shown(view(journey, { expectedDelivery: '2099-01-05' }));
+    expect(within(card()).getByText(/^Expected: /)).toBeVisible();
+    expect(counted.mock.calls.filter(([name]) => name === 'parcel-carrier-estimate-shown')).toHaveLength(1);
   });
 
   it('flags a parcel at customs', async () => {

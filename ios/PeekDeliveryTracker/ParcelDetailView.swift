@@ -633,6 +633,7 @@ struct ParcelDetailView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .countsRoundOver(parcel)
                     .countsWrittenAhead(parcel, shown: frozen ? nil : parcel.writtenAheadLine)
+                    .countsCarrierEstimate(parcel, shown: localizer.pageNamesCarrierEstimate(parcel, frozen: frozen))
                     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
                     // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
                     if !parcel.isArchived, !frozen, parcel.awaitingHandover(), parcel.writtenAheadBy == nil {

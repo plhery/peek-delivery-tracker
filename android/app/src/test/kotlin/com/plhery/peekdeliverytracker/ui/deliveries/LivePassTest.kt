@@ -64,6 +64,7 @@ import com.plhery.peekdeliverytracker.core.DeliveryEmail
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
 import com.plhery.peekdeliverytracker.core.WorldAtlas
+import com.plhery.peekdeliverytracker.core.CarrierEstimateShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.CarrierData
@@ -754,6 +755,22 @@ class LivePassTest {
                 writtenAheadEvents = written,
             )
         }
+    }
+
+    // As src/components/ParcelDetail.carrierEstimate.test.tsx: the film rolls have only their label and An Post's day.
+    @Test
+    fun aLabelsDayIsNamedAsTheCarriersOnItsPageAndCountedShownOnce() {
+        CarrierEstimateShown.reset()
+        show()
+        settle()
+        assertEquals(0, source.actions.count { it == "parcel-carrier-estimate-shown" })
+        // Next up, as a notification opens it.
+        compose.runOnUiThread { deliveries.navigator.open(DemoCards.parcel("35mm film rolls").id) }
+        settle()
+        assertTrue(textExists("An Post estimate: "))
+        settle()
+        assertEquals(1, source.actions.count { it == "parcel-carrier-estimate-shown" })
+        CarrierEstimateShown.reset()
     }
 
     // As src/components/ParcelCard.test.tsx and ParcelDetail.writtenAhead.test.tsx.

@@ -7,6 +7,7 @@ import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { SameParcelNotice } from './SameParcelNotice';
 import { trackAction } from '../lib/analytics';
 import { useRoundOverShown } from '../lib/roundOverShown';
+import { useCarrierEstimateShown } from '../lib/carrierEstimateShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
 import { carrierHasWebsite } from '../lib/carrierWebsite';
@@ -274,6 +275,8 @@ export function ParcelDetail({
   useRoundOverShown(parcel.id, roundOver);
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
   const estimate = parcelDeliveryEstimate(parcel);
+  // A day Peek doubts, named as the carrier's ("Swiss Post estimate: tomorrow"), is counted shown.
+  useCarrierEstimateShown(parcel.id, !completionDate && Boolean(estimate && labelDayCarrier(parcel)));
   // An estimate whose day passed in the last week still says when the parcel was due, muted, on this page alone.
   // Not beside a delivery round that is over, which says the day and that no delivery was recorded.
   const passedDay = completionDate || roundOver ? null : parcelPassedEstimate(parcel);

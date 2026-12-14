@@ -1549,15 +1549,18 @@ struct SettingsWindow: View {
     @ObservedObject private var shopImport = ShopImportStore.shared
     /// The screen under Import from shops while its tab is open, which it goes back to.
     @State private var beneathShops: String?
+    /// The tab shown: Import from shops' as a parcel's page asks for a site's sign-in (`ShopResumes`).
+    @State private var tab = SettingsTab.general
+    @ObservedObject private var resumes = ShopResumes.shared
 
     var body: some View {
-        TabView {
-            Tab(localizer.text("settings.general"), systemImage: "gearshape") {
+        TabView(selection: $tab) {
+            Tab(localizer.text("settings.general"), systemImage: "gearshape", value: .general) {
                 GeneralSettings()
             }
             // Notifications come as pushes to an account, the demo's, or the parcels followed without one.
             if session.isAuthenticated || (store.isGuest && store.tracksWithoutAccount) {
-                Tab(localizer.text("settings.deliveryUpdates"), systemImage: "bell.badge") {
+                Tab(localizer.text("settings.deliveryUpdates"), systemImage: "bell.badge", value: .notifications) {
                     if session.configuration.appNotifications {
                         NotificationSettingsView(embedded: true).frame(height: 540)
                     } else if session.configuration.relayKey != nil {
@@ -1571,18 +1574,18 @@ struct SettingsWindow: View {
                 }
             }
             if addsByEmail {
-                Tab(localizer.text("inbox.row"), systemImage: "envelope") {
+                Tab(localizer.text("inbox.row"), systemImage: "envelope", value: .email) {
                     AddByEmailPage(model: addByEmail, email: session.user?.email, linkBase: session.configuration.apiBaseURL).frame(height: 540)
                 }
             }
             if connectsAssistants {
-                Tab(localizer.text("assistants.row"), systemImage: "globe") {
+                Tab(localizer.text("assistants.row"), systemImage: "globe", value: .assistants) {
                     AssistantsPage(model: assistants).frame(height: 540)
                 }
             }
             // Only where the server lets the account, or guests, import from a shop, which it may still call Beta.
             if shopsOffered {
-                Tab(localizer.text("shopImport.title"), systemImage: "storefront") {
+                Tab(localizer.text("shopImport.title"), systemImage: "storefront", value: .shops) {
                     if let account = ShopImportStore.account(store.shopImportOwner) {
                         NavigationStack { ShopImportPage(store: shopImport, account: account) }
                             .frame(height: 540)
@@ -1597,11 +1600,14 @@ struct SettingsWindow: View {
                     }
                 }
             }
-            Tab(localizer.text("native.account"), systemImage: "person.crop.circle") {
+            Tab(localizer.text("native.account"), systemImage: "person.crop.circle", value: .account) {
                 AccountView().frame(height: 540)
             }
         }
         .frame(width: 560)
+        .onChange(of: resumes.pending != nil && shopsOffered, initial: true) { _, asked in
+            if asked { tab = .shops }
+        }
         // The Account sheet's ground, under the window's toolbar rather than a sheet's edge.
         .environment(\.sheetEdgeLit, false)
         .task(id: "\(session.user?.id.uuidString ?? "-") \(store.isGuest)") {
@@ -1640,6 +1646,11 @@ struct SettingsWindow: View {
         guard let account = store.shopImportOwner, let client = store.shopImportClient() else { return }
         await shopImport.read(account, client: client)
     }
+}
+
+/// The Mac's Settings window's tabs.
+private enum SettingsTab: Hashable {
+    case general, notifications, email, assistants, shops, account
 }
 
 /// How Peek looks and speaks, then its place in the menu bar and at login.

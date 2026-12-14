@@ -934,7 +934,10 @@ Key server modules:
   - A phone signed out of the site, meeting the site's check or disconnected from it marks
     the account's parcels from that site still out as paused (`shop.paused` on the row,
     `POST /api/account/shop-import/reads`), so every device says their updates stopped; the
-    server keeps following what it can. The next read clears it.
+    server keeps following what it can. The next read clears it. A parcel only the phone
+    follows (`shopFollow` is `phone`), not delivered or archived, says so on its card, and its
+    page says why; on the iPhone, iPad and Mac the page's button opens Import from shops'
+    own sign-in, check or connection for the site (`ShopResumes`), which reads it again.
   - A page the reader didn't understand tells how it is built, never what it says: the
     reader's answer then carries a census (the page kind, the path with every segment the
     rules don't name as `*`, the language, the width, the number of elements, a fingerprint

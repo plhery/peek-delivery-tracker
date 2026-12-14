@@ -1326,8 +1326,8 @@ final class ParcelStore: ObservableObject {
 
     /// How Settings asks which shops the account may import from, and what a read of a shop sends Peek
     /// (`ShopImport.swift`). A guest asks through the parcels' links (`DeviceParcels`): the guest routes, and the
-    /// parcels of the site's that a read finds signed out are paused here, as the service pauses an account's. Nil in
-    /// the demo and signed out.
+    /// parcels of the site's that a read finds signed out are paused here, as the service pauses an account's; an
+    /// account's list is read again once the service changed a parcel's pause. Nil in the demo and signed out.
     func shopImportClient() -> ShopImportStore.Client? {
         guard !isDemo else { return nil }
         if session.user == nil {
@@ -1372,6 +1372,12 @@ final class ParcelStore: ObservableObject {
             result: { [self] value in
                 try session.checkGeneration(generation)
                 try await api.sendShopRead(value)
+                // The service paused the site's parcels, or read them again: the list shows it, their notice with it.
+                guard Self.changesShopPause(value.outcome), parcels.contains(where: {
+                    !$0.isArchived && $0.shop?.site == value.site && $0.shop?.paused != Self.shopPause(value.outcome)
+                }) else { return }
+                try session.checkGeneration(generation)
+                await load()
             },
             sample: { [self] value in
                 try session.checkGeneration(generation)

@@ -243,6 +243,99 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["shop-order-shown", "shop-order-open", "shop-line-shown", "shop-line-open"]))
     }
 
+    /// An account's parcel from a shop whose site Peek stopped reading says its updates stopped only while the phone's
+    /// reads alone follow it, as the service's `shopFollow` is `phone`: not delivered, not archived, not an order the
+    /// service follows from a link, nor a number a carrier follows.
+    func testAShopParcelSaysItsUpdatesStoppedOnlyWhileThePhoneAloneFollowsIt() {
+        func parcel(_ number: String = "TBA312345678901", carrier: CarrierID = .amazonLogistics,
+                    paused: ShopPause? = .signedOut) -> Parcel {
+            var parcel = Parcel(id: UUID(), trackingNumber: number, label: "Desk lamp", carrier: carrier,
+                                createdAt: "2026-12-01T09:00:00Z", syncStatus: .unsupported, notificationsMuted: false)
+            parcel.shop = ParcelShop(site: "amazon.fr", readAt: "2026-12-10T09:00:00Z", paused: paused)
+            parcel.fromShop = Self.amazon
+            return parcel
+        }
+        XCTAssertEqual(parcel().shopStopped, .signedOut)
+        XCTAssertEqual(parcel(paused: .check).shopStopped, .check)
+        XCTAssertEqual(parcel(paused: .disconnected).shopStopped, .disconnected)
+        XCTAssertEqual(parcel("TBA312345678901", carrier: .dhl).shopStopped, .signedOut, "Amazon's own number, whoever it is filed under")
+        XCTAssertNil(parcel(paused: nil).shopStopped, "The site is read")
+        var unread = parcel()
+        unread.shop = nil
+        XCTAssertNil(unread.shopStopped, "Not from a shop's site")
+        XCTAssertNil(parcel("TESTPARCEL123789", carrier: .dhl).shopStopped, "A carrier follows it")
+        XCTAssertNil(parcel("402-0000000-0000001", carrier: .amazonOrder).shopStopped, "The service follows it from a link")
+        var archived = parcel()
+        archived.archivedAt = "2026-12-12T09:00:00Z"
+        XCTAssertNil(archived.shopStopped, "Archived")
+        var delivered = parcel()
+        delivered.trackingEvents = [TrackingEvent(id: UUID(), packageID: delivered.id, stage: .delivered, description: "Delivered",
+                                                  occurredAt: "2026-12-12T09:00:00Z")]
+        XCTAssertNil(delivered.shopStopped, "Delivered")
+
+        // The shop's name the notice says: the shop it was bought from, else its site's, else the site.
+        XCTAssertEqual(parcel().shopStoppedName, "Amazon")
+        var unnamed = parcel()
+        unnamed.fromShop = nil
+        XCTAssertEqual(unnamed.shopStoppedName, "Amazon")
+        unnamed.shop?.site = "shop.example"
+        XCTAssertEqual(unnamed.shopStoppedName, "shop.example")
+    }
+
+    /// The card's line, and the page's notice: its title, why and the button, by why.
+    func testAStoppedParcelsLineNoticeAndButtonSayWhy() {
+        XCTAssertEqual(english.text("parcel.fromShop", ["shop": "Amazon"]) + " · " + english.text("parcel.shopStopped"),
+                       "From Amazon · Updates stopped")
+        XCTAssertEqual(english.text("parcel.shopStopped.title", ["shop": "Amazon"]), "Updates from Amazon stopped")
+        let words = ShopPause.allCases.map { pause in
+            (english.text(ShopStoppedWords.line(pause), ["site": "amazon.fr"]), english.text(ShopStoppedWords.button(pause)))
+        }
+        XCTAssertEqual(words.map { $0.0 }, [
+            "amazon.fr signed you out. Sign in again to keep following this parcel.",
+            "amazon.fr wants to confirm it’s you. Confirm it to keep following this parcel.",
+            "You disconnected amazon.fr. Connect it again to keep following this parcel.",
+        ])
+        XCTAssertEqual(words.map { $0.1 }, ["Sign in", "Confirm it’s you", "Connect"])
+    }
+
+    /// A stopped parcel's card and page are each counted shown once while the app runs, by why; the page's button each
+    /// time it is pressed.
+    func testAStoppedParcelIsCountedOnceACardAndPageAndItsButtonEachPress() throws {
+        ShopStopped.reset()
+        defer { ShopStopped.reset() }
+        var sent: [String] = []
+        let send: (String, String, String) -> Void = { sent.append("\($0) \($1) \($2)") }
+        let id = UUID()
+        ShopStopped.shown("card", id, reason: .signedOut, send: send)
+        ShopStopped.shown("card", id, reason: .signedOut, send: send)
+        ShopStopped.shown("page", id, reason: .check, send: send)
+        ShopStopped.shown("page", id, reason: .check, send: send)
+        ShopStopped.shown("card", UUID(), reason: nil, send: send)
+        ShopStopped.shown("card", UUID(), reason: .disconnected, send: send)
+        ShopStopped.opened(.check, send: send)
+        ShopStopped.opened(.check, send: send)
+        XCTAssertEqual(sent, ["shop-stopped-shown card signed_out", "shop-stopped-shown page check",
+                              "shop-stopped-shown card disconnected", "shop-stopped-open page check", "shop-stopped-open page check"])
+
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["shop-stopped-shown", "shop-stopped-open"]))
+    }
+
+    /// The page's button asks Import from shops for the site's sign-in, which the page shown next takes once; one asked
+    /// for over a minute ago is let go.
+    func testTheStoppedNoticesButtonAsksImportFromShopsOnce() {
+        let resumes = ShopResumes()
+        resumes.ask(site: "amazon.fr", pause: .check)
+        let asked = resumes.take()
+        XCTAssertEqual(asked?.site, "amazon.fr")
+        XCTAssertEqual(asked?.pause, .check)
+        XCTAssertNil(resumes.pending)
+        XCTAssertNil(resumes.take(), "Taken once")
+        resumes.ask(site: "amazon.de", pause: .signedOut)
+        XCTAssertNil(resumes.take(now: Date().addingTimeInterval(61)), "Too old")
+        XCTAssertNil(resumes.pending)
+    }
+
     /// The server's order with its shop, day and stage; and what an import sends to keep one.
     func testAnOrdersShopDayAndStageAreReadAndAnImportSendsThem() throws {
         let json = #"{"id":"\#(Self.first.uuidString.lowercased())","label":"Desk lamp","note":null,"created_at":"2026-12-01T09:00:00.000Z","from_shop":{"id":"amazon","name":"Amazon"},"ordered_on":"2026-12-08","stage":"out_for_delivery","stage_at":"2026-12-13T08:00:00.000Z"}"#
@@ -342,6 +435,39 @@ final class ParcelOrderTests: XCTestCase {
         parcel.label = "Amazon desk lamp"
         let named = try render(ParcelListCardPicture(parcel: parcel), name: "list-card-named-shop")
         XCTAssertEqual(named.height, without.height)
+
+        // Its updates stopped: "Updates stopped" after "From Amazon", on the same line, or alone where its name says Amazon.
+        var stopped = parcel
+        stopped.label = "Desk lamp"
+        stopped.trackingNumber = "TBA312345678901"
+        stopped.carrier = .amazonLogistics
+        stopped.syncStatus = .unsupported
+        stopped.shop = ParcelShop(site: "amazon.fr", paused: .signedOut)
+        let read = try render(ParcelListCardPicture(parcel: { var read = stopped; read.shop?.paused = nil; return read }()),
+                              name: "list-card-from-shop-read")
+        let stoppedCard = try render(ParcelListCardPicture(parcel: stopped), name: "list-card-from-shop-stopped")
+        XCTAssertEqual(stoppedCard.height, read.height)
+        XCTAssertNotEqual(pixels(stoppedCard), pixels(read))
+        stopped.label = "Amazon desk lamp"
+        let namedStopped = try render(ParcelListCardPicture(parcel: stopped), name: "list-card-named-shop-stopped")
+        XCTAssertGreaterThan(namedStopped.height, named.height)
+
+        // The page's notice: its title and why; no button without Import from shops on this device.
+        let transport = ParcelOrderTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let configuration = ParcelOrderTestURLProtocol.configuration
+        ParcelOrderTestURLProtocol.handler = { _ in (404, Data()) }
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+        store.setDeliveryLiveActivitiesEnabled(false)
+        for pause in ShopPause.allCases {
+            let notice = try render(ShopStoppedNotice(parcel: stopped, pause: pause, site: "amazon.fr", tint: Brand.ink)
+                .padding(16).background(Color.white).environmentObject(store), name: "page-notice-\(pause.rawValue)")
+            XCTAssertGreaterThan(notice.height, 60)
+        }
     }
 
     func testAnEditSavesATrimmedNameAndSendsABlankNoteAsNull() throws {

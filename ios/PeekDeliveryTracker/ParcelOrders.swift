@@ -167,6 +167,73 @@ enum ShopShown {
     static func reset() { counted.removeAll() }
 }
 
+extension Parcel {
+    /// Why its updates stopped: Peek no longer reads the shop's site it was imported from (`shop.paused`, the service's
+    /// for an account, this iPhone's for a guest), and only the phone's reads follow it, as the service's `shopFollow`
+    /// is `phone`: a number only the shop tracks, not an order the service follows from a link (`amazon-order`) nor one a
+    /// carrier follows. Nil once it is delivered or archived, as on the web and Android.
+    var shopStopped: ShopPause? {
+        guard let paused = shop?.paused, !isDelivered, !isArchived, carrier != .amazonOrder,
+              CarrierCatalog.shared.requiresAmazonAccount(carrier, trackingNumber: trackingNumber) else { return nil }
+        return paused
+    }
+
+    /// The shop's name its notice says updates from it stopped: the shop it was bought from, else the one its site is of
+    /// ("Amazon" for amazon.fr), else the site.
+    var shopStoppedName: String {
+        fromShop?.name.nonEmpty ?? shop.flatMap { FromShop.named($0.site)?.name } ?? shop?.site ?? ""
+    }
+}
+
+/// What a parcel's page says of a parcel whose updates stopped (`Parcel.shopStopped`), by why: the line under its
+/// title, with `{{site}}`, and the button's label, which opens Import from shops' sign-in, check or connection again.
+enum ShopStoppedWords {
+    static func line(_ pause: ShopPause) -> String {
+        switch pause {
+        case .signedOut: "parcel.shopStopped.signedOut"
+        case .check: "parcel.shopStopped.check"
+        case .disconnected: "parcel.shopStopped.disconnected"
+        }
+    }
+
+    static func button(_ pause: ShopPause) -> String {
+        switch pause {
+        case .signedOut: "shopImport.signIn"
+        case .check: "shopImport.confirm"
+        case .disconnected: "shopImport.connect"
+        }
+    }
+}
+
+/// Counts a card's "Updates stopped" or a parcel's page's notice (`shop-stopped-shown`): once for each parcel and spot,
+/// `card` or `page`, while the app runs, by why; and the page's button (`shop-stopped-open`).
+@MainActor
+enum ShopStopped {
+    private static var counted = Set<String>()
+
+    /// Whether `id`'s `spot` counts as shown: the first time while the app runs.
+    static func take(_ spot: String, _ id: UUID) -> Bool {
+        counted.insert("\(spot):\(id)").inserted
+    }
+
+    /// `send` takes the action, spot and reason; the app's analytics where none is given.
+    static func shown(_ spot: String, _ id: UUID, reason: ShopPause?, send: ((String, String, String) -> Void)? = nil) {
+        guard let reason, take(spot, id) else { return }
+        (send ?? count)("shop-stopped-shown", spot, reason.rawValue)
+    }
+
+    static func opened(_ reason: ShopPause, send: ((String, String, String) -> Void)? = nil) {
+        (send ?? count)("shop-stopped-open", "page", reason.rawValue)
+    }
+
+    private static func count(_ action: String, _ spot: String, _ reason: String) {
+        DeliveryAnalytics.shared.action(action, spot: spot, reason: reason)
+    }
+
+    /// Forgets what was counted, for tests.
+    static func reset() { counted.removeAll() }
+}
+
 /// What a shop's import tells Peek of an order kept without a number: the shop's name, the day it was placed and its
 /// stage, which `POST /api/orders` takes as `shop`, `ordered_on` and `stage`.
 struct ShopOrderDetails: Equatable, Sendable {

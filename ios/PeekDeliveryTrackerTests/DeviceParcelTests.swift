@@ -4586,6 +4586,45 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(reads.map(\.outcome), [.signedOut, .failed, .read, .nothing], "Each counted")
     }
 
+    /// A guest's parcel from a shop whose site this iPhone stopped reading says its updates stopped while only the
+    /// phone's reads follow it, by why, as an account's does from the service: not one a carrier follows, nor one
+    /// archived (which the pause passes over), nor once delivered; the next good read clears it.
+    func testAGuestsShopParcelSaysItsUpdatesStoppedWhileThePhoneAloneFollowsIt() {
+        func kept(_ linkID: String, _ package: PublicPackage, archived: String? = nil) -> DeviceParcel {
+            var package = package
+            package.shop = ParcelShop(site: "amazon.fr")
+            return DeviceParcel(linkID: linkID, label: "Desk lamp", archivedAt: archived, parcel: Parcel(shared: package), checkedAt: Date(),
+                                shop: "Amazon")
+        }
+        let phone = UUID(), carried = UUID(), archived = UUID(), delivered = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key, "22222222222B": key, "22222222222C": key, "22222222222D": key]
+        storage.parcels = [
+            kept("22222222222A", package(phone, number: "TBA312345678901", carrier: .amazonLogistics, sync: .unsupported)),
+            kept("22222222222B", package(carried)),
+            kept("22222222222C", package(archived, number: "TBA312345678902", carrier: .amazonLogistics, sync: .unsupported),
+                 archived: "2026-12-12T09:00:00Z"),
+            kept("22222222222D", package(delivered, number: "TBA312345678903", carrier: .amazonLogistics, stage: .delivered, sync: .unsupported)),
+        ]
+        let device = DeviceParcels(client: client(Calls()), storage: storage)
+        func stopped() -> [UUID: ShopPause] {
+            Dictionary(uniqueKeysWithValues: device.list().compactMap { parcel in parcel.shopStopped.map { (parcel.id, $0) } })
+        }
+        XCTAssertEqual(stopped(), [:], "Read")
+
+        for pause in ShopPause.allCases {
+            device.pauseShop(site: "amazon.fr", pause)
+            XCTAssertEqual(stopped(), [phone: pause])
+            XCTAssertEqual(device.list().first { $0.id == phone }?.shopStoppedName, "Amazon")
+        }
+        XCTAssertEqual(device.list().first { $0.id == carried }?.shop?.paused, .disconnected, "Paused, a carrier follows it on")
+        XCTAssertNil(device.list().first { $0.id == archived }?.shop?.paused)
+        XCTAssertEqual(DeviceParcels(client: client(Calls()), storage: storage).list().first { $0.id == phone }?.shopStopped,
+                       .disconnected, "Kept on this iPhone")
+        device.pauseShop(site: "amazon.fr", nil)
+        XCTAssertEqual(stopped(), [:], "Read again")
+    }
+
     /// The guest routes: the rules with the last tag, 404 closed (a proxy's while the server restarts is no answer); a
     /// Track page's reading to the link's route with its owner key; a read's outcome to the reads route.
     func testAGuestsShopImportGoesToTheGuestRoutes() async throws {

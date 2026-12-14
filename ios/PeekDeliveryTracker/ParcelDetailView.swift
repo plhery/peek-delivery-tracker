@@ -588,6 +588,10 @@ struct ParcelDetailView: View {
                                 .font(.caption.weight(.semibold))
                         }
                     }
+                    // Its shop's site no longer read, and only this phone's reads follow it: why, and the way to read it again.
+                    if sample == nil, let stopped = parcel.shopStopped, let site = parcel.shop?.site {
+                        ShopStoppedNotice(parcel: parcel, pause: stopped, site: site, tint: branding.ink)
+                    }
                     if frozen {
                         ParcelFlag(text: parcel.lastSyncedAt.flatMap(DateParser.date).map {
                             localizer.text("link.frozen.banner", ["time": localizer.abbreviatedDateTime($0)])
@@ -2565,6 +2569,100 @@ struct EventLocation: View {
         } else {
             Text(place.name)
         }
+    }
+}
+
+/// A parcel whose updates stopped (`Parcel.shopStopped`), on its page, where the card says "Updates stopped": "Updates
+/// from Amazon stopped" in the warning's orange, why under it ("amazon.fr signed you out. …"), and Sign in, Confirm it's
+/// you or Connect, which opens Import from shops' sign-in to the site again, its check or its connection, as Sign in on
+/// the site's row in Settings does (`ShopResumes`): in a sheet over the page that closes with it, or on the Mac in
+/// Settings' window. Its next good read clears the pause, and the notice goes. The button shows where Import from shops
+/// offers the site on this device, whose rules are asked for here where Settings hasn't yet. Counted shown once a launch
+/// (`shop-stopped-shown`, spot `page`) and pressed (`shop-stopped-open`), by why.
+struct ShopStoppedNotice: View {
+    let parcel: Parcel
+    let pause: ShopPause
+    let site: String
+    let tint: Color
+
+    @EnvironmentObject private var localizer: Localizer
+    @EnvironmentObject private var store: ParcelStore
+    @ObservedObject private var shopImport = ShopImportStore.shared
+    #if os(macOS)
+    @Environment(\.openSettings) private var openSettings
+    #else
+    @State private var resuming = false
+    #endif
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Image(systemName: "pause.circle").font(.caption.weight(.semibold)).accessibilityHidden(true)
+                Text(localizer.text("parcel.shopStopped.title", ["shop": parcel.shopStoppedName]))
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+            .font(.footnote.weight(.semibold))
+            .foregroundStyle(Brand.warning)
+            .accessibilityAddTraits(.isHeader)
+            Text(localizer.text(ShopStoppedWords.line(pause), ["site": site]))
+                .font(.footnote).foregroundStyle(Brand.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            if account != nil, rules != nil {
+                Button {
+                    ShopStopped.opened(pause)
+                    open()
+                } label: {
+                    Text(localizer.text(ShopStoppedWords.button(pause)))
+                        .font(.footnote.weight(.semibold))
+                        .frame(minHeight: 44, alignment: .leading)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(TactileButtonStyle())
+                .foregroundStyle(tint)
+                .accessibilityIdentifier("parcel.shopStopped.open")
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("parcel.shopStopped.notice")
+        .countsShopStopped(parcel, spot: "page")
+        .task(id: account) { await readShops() }
+        #if !os(macOS)
+        .sheet(isPresented: $resuming) {
+            if let account {
+                NavigationStack {
+                    ShopImportPage(store: shopImport, account: account, onResumed: { resuming = false })
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(localizer.text("common.close")) { resuming = false }
+                            }
+                        }
+                }
+            }
+        }
+        #endif
+    }
+
+    /// Whom Import from shops is kept for on this device, as Settings shows it.
+    private var account: UUID? { ShopImportStore.account(store.shopImportOwner) }
+
+    /// The rules of the shop the server opens the site of on this device; nil where it opens it to none.
+    private var rules: ShopImportRules? {
+        shopImport.offer(for: account)?.offeredShops.first { $0.openSites.contains { $0.site == site } }
+    }
+
+    private func open() {
+        ShopResumes.shared.ask(site: site, pause: pause)
+        #if os(macOS)
+        openSettings()
+        #else
+        resuming = true
+        #endif
+    }
+
+    /// Which shops the server lets the account, or a guest, import from, where Settings hasn't asked yet.
+    private func readShops() async {
+        guard shopImport.offer(for: account) == nil, let owner = store.shopImportOwner, let client = store.shopImportClient() else { return }
+        await shopImport.read(owner, client: client)
     }
 }
 

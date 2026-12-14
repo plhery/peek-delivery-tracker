@@ -20,11 +20,15 @@ import WebKit
 /// nothing, or whose lines are all added, hands over to the next; one that stops at a sign-in or a check hands over to
 /// the sign-in, and closing the sheet ends them. The pick list shows once a read (`shop-import-pick-shown`, by site); Add
 /// adds what is ticked (`shop-import-add`, by site) and goes on once all of it is in, or says why a line couldn't be.
+///
+/// A parcel's page whose updates stopped asks for a site's sign-in again, its check or its connection (`ShopResumes`):
+/// the page opens it as Sign in on the site's row would, and `onResumed` hears once its sheets are closed.
 struct ShopImportPage: View {
     @ObservedObject var store: ShopImportStore
     let account: UUID
     var connections = ShopConnections()
     var imports = ShopImports()
+    var onResumed: (() -> Void)? = nil
 
     @EnvironmentObject private var localizer: Localizer
     @EnvironmentObject private var parcels: ParcelStore
@@ -41,6 +45,9 @@ struct ShopImportPage: View {
     @State private var queue: [ShopImportSite] = []
     /// The shop a site was just connected of: its sites left to connect are offered once the read ends.
     @State private var offering: String?
+    @ObservedObject private var resumes = ShopResumes.shared
+    /// A sign-in a parcel's page asked for is under way: `onResumed` hears once its sheets are closed.
+    @State private var resuming = false
 
     var body: some View {
         let shops = store.offer(for: account)?.offeredShops ?? []
@@ -68,6 +75,8 @@ struct ShopImportPage: View {
             shopPage(shop)
         }
         .onAppear { reload() }
+        // A parcel's page asked for a site's sign-in, once the server's rules are here.
+        .task(id: "\(resumes.pending?.id.uuidString ?? "-") \(shops.count)") { await resume() }
         // A read or sign-in open here: the Mac's menu bar reads none meanwhile.
         .onChange(of: cover != nil, initial: true) { _, open in ShopFinds.shared.importing = open }
         .onDisappear { ShopFinds.shared.importing = false }
@@ -223,6 +232,20 @@ struct ShopImportPage: View {
         }
     }
 
+    /// The sign-in a parcel's page asked for (`ShopResumes`): to the site again, its check or its connection, as Sign in on
+    /// its row opens it, after the sheet or window this page came in has settled. One the server no longer opens waits.
+    private func resume() async {
+        guard resumes.pending != nil, (try? await Task.sleep(for: .milliseconds(400))) != nil,
+              cover == nil, let pending = resumes.take() else { return }
+        guard let rules = store.offer(for: account)?.offeredShops.first(where: { $0.openSites.contains { $0.site == pending.site } }),
+              let site = rules.openSites.first(where: { $0.site == pending.site }) else {
+            resumes.pending = pending
+            return
+        }
+        resuming = true
+        signIn(rules, site, checking: pending.pause == .check, adding: false)
+    }
+
     /// Sign in or Open on a site in trouble: its sign-in again, counted (`shop-import-sign-in-again`, by site).
     private func signInAgain(_ rules: ShopImportRules, _ trouble: ShopConnection) {
         guard let site = rules.openSites.first(where: { $0.site == trouble.site }) else { return }
@@ -257,6 +280,10 @@ struct ShopImportPage: View {
     private func coverClosed() {
         guard cover == nil else { return }
         queue = []
+        if resuming {
+            resuming = false
+            onResumed?()
+        }
         guard let shop = offering else { return }
         offering = nil
         guard opened == shop, let rules = rules(shop), !rules.connected(connected).isEmpty else { return }
@@ -338,6 +365,37 @@ struct ShopImportPage: View {
     /// "amazon.de signed you out", or "amazon.de: confirm it’s you".
     private func troubleLine(_ trouble: ShopConnection) -> String {
         localizer.text(trouble.state == .check ? "shopImport.confirmSite" : "shopImport.rowSignedOut", ["site": trouble.site])
+    }
+}
+
+/// A parcel's page asking Import from shops to read a site again whose parcels' updates stopped (`Parcel.shopStopped`):
+/// its sign-in again where the site signed the reader out, its check, or its connection where it was disconnected.
+struct ShopResume: Equatable, Identifiable {
+    let site: String
+    let pause: ShopPause
+    var id = UUID()
+    var at = Date()
+}
+
+/// The sign-in a parcel's page asked for, which the Import from shops page shown next opens (`ShopImportPage`): in the
+/// sheet the page opens over itself, or on the Mac in Settings' window, which shows Import from shops for it. One asked
+/// for over a minute ago is let go.
+@MainActor
+final class ShopResumes: ObservableObject {
+    static let shared = ShopResumes()
+
+    @Published var pending: ShopResume?
+
+    /// Asks for `site`'s sign-in, check or connection, as `pause` says.
+    func ask(site: String, pause: ShopPause) {
+        pending = ShopResume(site: site, pause: pause)
+    }
+
+    /// The sign-in asked for, which no other page opens then; nil where none was, or one over a minute ago.
+    func take(now: Date = Date()) -> ShopResume? {
+        defer { pending = nil }
+        guard let pending, now.timeIntervalSince(pending.at) < 60 else { return nil }
+        return pending
     }
 }
 

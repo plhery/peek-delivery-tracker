@@ -2052,6 +2052,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .countsRoundOver(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi))
                 .countsShopLine(parcel, shop: shop)
+                .countsShopStopped(parcel, spot: "card")
         }
     }
 
@@ -2106,7 +2107,7 @@ private struct ExperimentalNextDeliveryPass: View {
             .padding(.top, placed ? 101 : 19)
             .padding(.bottom, 15)
 
-            if let shop { ShopLine(shop: shop) }
+            if shop != nil || parcel.shopStopped != nil { ShopLine(shop: shop, stopped: parcel.shopStopped != nil) }
             AutomaticCarrierNotice(parcel: parcel)
             if let delivering = parcel.deliveringCarrier {
                 Text(localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: delivering, language: localizer.language).displayName]))
@@ -2293,6 +2294,7 @@ private struct ExperimentalParcelPassCard: View {
                 .countsWrittenAhead(parcel, shown: flag != nil && flag == notice
                     && localizer.writtenAheadFlag(for: parcel) == notice ? parcel.writtenAheadLine : nil)
                 .countsShopLine(parcel, shop: shop)
+                .countsShopStopped(parcel, spot: "card")
         }
     }
 
@@ -2342,7 +2344,7 @@ private struct ExperimentalParcelPassCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(DeliveryListSpace.name)).midY } action: { onName?($0) }
                 if let snippet { NoteMatchLine(snippet: snippet).padding(.top, -3) }
-                if let shop { ShopLine(shop: shop) }
+                if shop != nil || parcel.shopStopped != nil { ShopLine(shop: shop, stopped: parcel.shopStopped != nil) }
                 AutomaticCarrierNotice(parcel: parcel)
                 if let delivering = parcel.deliveringCarrier {
                     Text(localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: delivering, language: localizer.language).displayName]))
@@ -2498,17 +2500,28 @@ struct SelectedCardRing<Ring: InsettableShape>: View {
 }
 
 /// "From Amazon": the shop a parcel was bought from, under its name, where a sender would stand, as the web's
-/// `ParcelCard` writes it. A card read as one says it before the delivery line.
+/// `ParcelCard` writes it. A card read as one says it before the delivery line. A parcel whose updates stopped
+/// (`Parcel.shopStopped`) adds "Updates stopped" in the warning's orange ("From Amazon · Updates stopped"), or says it
+/// alone where no shop is said.
 struct ShopLine: View {
-    let shop: FromShop
+    let shop: FromShop?
+    var stopped = false
 
     @EnvironmentObject private var localizer: Localizer
 
     var body: some View {
-        Text(localizer.text("parcel.fromShop", ["shop": shop.name]))
-            .font(.caption).foregroundStyle(Brand.secondaryText)
+        line
+            .font(.caption)
             .fixedSize(horizontal: false, vertical: true)
-            .accessibilityIdentifier("parcel.fromShop")
+            .accessibilityIdentifier(shop == nil ? "parcel.shopStopped" : "parcel.fromShop")
+    }
+
+    private var line: Text {
+        let from = shop.map { Text(localizer.text("parcel.fromShop", ["shop": $0.name])).foregroundStyle(Brand.secondaryText) }
+        guard stopped else { return from ?? Text(verbatim: "") }
+        let words = Text(localizer.text("parcel.shopStopped")).foregroundStyle(Brand.warning)
+        guard let from else { return words }
+        return from + Text(verbatim: " · ").foregroundStyle(Brand.secondaryText) + words
     }
 }
 
@@ -3615,6 +3628,13 @@ extension View {
     func countsShopLine(_ parcel: Parcel, shop: FromShop?) -> some View {
         onAppear { ShopShown.shown("shop-line-shown", parcel.id, shop: shop) }
             .onChange(of: shop) { _, now in ShopShown.shown("shop-line-shown", parcel.id, shop: now) }
+    }
+
+    /// Counts a card's "Updates stopped" or a parcel's page's notice at `spot` while its parcel's updates stopped
+    /// (`shop-stopped-shown`), once for each parcel and spot while the app runs (`ShopStopped`).
+    func countsShopStopped(_ parcel: Parcel, spot: String) -> some View {
+        onAppear { ShopStopped.shown(spot, parcel.id, reason: parcel.shopStopped) }
+            .onChange(of: parcel.shopStopped) { _, now in ShopStopped.shown(spot, parcel.id, reason: now) }
     }
 
     /// Counts a card or a parcel's page adding Peek AI's likeliest day to its words, while `shown`: once a day for each

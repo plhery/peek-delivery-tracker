@@ -297,9 +297,12 @@ function withoutTeam(sender: string, origin: string): string {
   if (whole && parts.some((part) => part.includes(whole))) return sender;
   for (const pattern of TEAM_NAMES) {
     const rest = pattern.exec(sender.trim())?.[1]?.trim() ?? '';
-    const shop = compact(rest);
+    // A shop that signs with its web address ("example-shop.ch Customer Service") is named by it as written, without
+    // "www.": the domain it writes from holds the address's name, whatever its ending.
+    const site = WEB_ADDRESS.exec(rest)?.[1];
+    const shop = compact(site ? site.split('.')[0]! : rest);
     if (!shop || parts.some((part) => part.includes(`team${shop}`) || part.includes(`${shop}team`))) continue;
-    if (parts.some((part) => part.includes(shop))) return rest;
+    if (parts.some((part) => part.includes(shop))) return site ?? rest;
   }
   return sender;
 }

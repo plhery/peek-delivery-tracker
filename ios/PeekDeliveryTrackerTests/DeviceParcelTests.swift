@@ -1027,6 +1027,65 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k"])
     }
 
+    private final class Counted { var events: [String] = [] }
+
+    /// Waits, a few seconds at most, for what the store does in its own time.
+    private func eventually(_ what: String, file: StaticString = #filePath, line: UInt = #line, _ done: () -> Bool) async {
+        let deadline = Date().addingTimeInterval(5)
+        while !done() {
+            if Date() > deadline { return XCTFail("Never happened: \(what)", file: file, line: line) }
+            try? await Task.sleep(for: .milliseconds(5))
+        }
+    }
+
+    /// Without an account, a parcel shows the check its read says is under way (`checking_since`) as an account's list
+    /// does: its words shimmer, it is read again soon, and the check ends with its news. The copy on file marks none.
+    func testAGuestsParcelShowsTheCheckItsReadSaysIsUnderWay() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let id = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        storage.parcels = [ownLookup("22222222222A", id, label: "Trainers", checkedAt: Date().addingTimeInterval(-60))]
+        let calls = Calls()
+        let since = DateParser.isoString(Date())
+        var underWay = package(id)
+        underWay.checkingSince = since
+        var answered = package(id, stage: .outForDelivery)
+        answered.checkedAt = DateParser.isoString(Date().addingTimeInterval(1))
+        answered.newsAt = answered.checkedAt
+        let first = PublicParcelResponse(link: link("22222222222A"), package: underWay)
+        let then = PublicParcelResponse(link: link("22222222222A"), package: answered)
+        let device = DeviceParcels(
+            client: client(calls, read: { _ in calls.all.filter { $0.hasPrefix("read") }.count < 2 ? first : then }), storage: storage
+        )
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let counted = Counted()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceNotifications: quietNotifications(), checks: ParcelChecks { counted.events.append($0) })
+        store.setDeliveryLiveActivitiesEnabled(false)
+        XCTAssertNil(store.parcelChecks[id])
+
+        await store.readNotifiedLink("22222222222A", opened: true)
+        XCTAssertEqual(store.parcels.first { $0.id == id }?.checkingSince, since)
+        XCTAssertNil(storage.parcels.first?.parcel.checkingSince)
+        XCTAssertTrue(device.isWaiting)
+        // On screen without it before, it shows a moment later.
+        await eventually("the check shows") { store.parcelChecks[id] == .checking }
+        XCTAssertEqual(counted.events, ["parcel-checking-shown"])
+
+        try await store.refresh(try XCTUnwrap(store.parcels.first { $0.id == id }))
+        XCTAssertNil(store.parcels.first { $0.id == id }?.checkingSince)
+        XCTAssertFalse(device.isWaiting)
+        await eventually("the check ends with news") { counted.events == ["parcel-checking-shown", "parcel-checking-news"] }
+        await eventually("the mark goes") { store.parcelChecks[id] == nil }
+        XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k", "read 22222222222A k by hand"])
+    }
+
     func testAForgottenCopyNeedsNoKeyOnFileAndOneBesideItOpensNothing() throws {
         var copy = DeviceParcel(linkID: "22222222222A", label: "", archivedAt: nil, parcel: Parcel(shared: package(UUID())), checkedAt: Date())
         copy.frozen = "2026-11-20T08:00:00Z"

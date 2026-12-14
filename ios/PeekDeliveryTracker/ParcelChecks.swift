@@ -11,11 +11,11 @@ enum ParcelCheck: Equatable, Sendable {
     var sweeping: Bool { self != .failed }
 }
 
-/// The checks the account's list reads name, as the web follows them (`parcelCheck.ts`): each shows at once on the first
-/// read that has it, or `showAfter` later when the parcel was already on screen without it, stays at least `minShown`,
-/// turns `slow` after `slowAfter`, and gives up as unanswered after `giveUp`. When the list's read no longer marks it,
-/// the parcel's `checked_at` says whether a source answered: news when its `news_at` moved. A carrier that didn't answer
-/// stays said until a later read has another `checked_at`.
+/// The checks the account's list reads name, or the reads of the parcels followed without an account, as the web follows
+/// them (`parcelCheck.ts`): each shows at once on the first read that has it, or `showAfter` later when the parcel was
+/// already on screen without it, stays at least `minShown`, turns `slow` after `slowAfter`, and gives up as unanswered
+/// after `giveUp`. When the list's read no longer marks it, the parcel's `checked_at` says whether a source answered:
+/// news when its `news_at` moved. A carrier that didn't answer stays said until a later read has another `checked_at`.
 ///
 /// `count` hears each check once as it shows (`parcel-checking-shown`) and once as it ends: `parcel-checking-news`,
 /// `-no-news` or `-no-answer`. A check that ends before it shows counts nothing. Every moment is given, never read off a
@@ -66,7 +66,8 @@ struct ParcelChecks {
     }
 
     /// Takes in what a read of the account's list says, then `tick`s: the next moment a mark changes, or nil. Only the
-    /// list carries `checking_since`: a parcel read on its own, or a saved list, says nothing of a check.
+    /// list, and the device's copies as their last reads left them, carry `checking_since`: a parcel read on its own, or
+    /// a saved list, says nothing of a check.
     mutating func observe(_ parcels: [Parcel], now: Date) -> Date? {
         for parcel in parcels { observe(parcel, now: now) }
         return tick(now: now)

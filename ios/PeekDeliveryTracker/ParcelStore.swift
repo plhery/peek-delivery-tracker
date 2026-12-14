@@ -389,7 +389,7 @@ final class ParcelStore: ObservableObject {
         let saved = reopening ? session.user.flatMap { cache.load(userID: $0.id) } : nil
         showingSavedParcels = saved != nil
         // Open on content: the saved list, or the demo box, instead of an empty frame.
-        parcels = saved ?? (session.isDemo ? demo.list() : session.isGuest ? device.list() : [])
+        parcels = saved ?? (session.isDemo ? demo.list() : session.isGuest ? deviceList() : [])
         shopWaits = .opening(demo: session.isDemo)
         orders = ordersOnDevice ? deviceOrders.load() : []
         listReadAt = saved != nil ? session.user.flatMap { cache.readAt(userID: $0.id) } : session.isGuest ? device.lastCheckedAt : nil
@@ -1091,7 +1091,7 @@ final class ParcelStore: ObservableObject {
             if let order { added = numbered(added, from: order) }
             parcel = added
             // A lookup can take others' places, such as the start of its number looked up a minute before.
-            parcels = device.list()
+            parcels = deviceList()
             // Its carrier answers in a moment: ask again soon.
             beginDevicePolling()
             let language = localizer.language
@@ -1152,7 +1152,7 @@ final class ParcelStore: ObservableObject {
         // A wrapped gift's name is what is inside.
         let followed = try device.follow(response, key: link.key, label: response.gift == .wrapped ? nil : link.name)
         mutationRevision += 1
-        parcels = device.list()
+        parcels = deviceList()
         beginDevicePolling()
         let language = localizer.language
         Task { await askForDeviceAlerts(language: language) }
@@ -1373,14 +1373,14 @@ final class ParcelStore: ObservableObject {
                     try await device.shopReading(id: parcel, value)
                     try session.checkGeneration(generation)
                     mutationRevision += 1
-                    parcels = device.list()
+                    parcels = deviceList()
                 },
                 result: { [self] value in
                     try session.checkGeneration(generation)
                     if Self.changesShopPause(value.outcome) {
                         device.pauseShop(site: value.site, Self.shopPause(value.outcome))
                         mutationRevision += 1
-                        parcels = device.list()
+                        parcels = deviceList()
                     }
                     try await device.shopRead(value)
                 },
@@ -1619,7 +1619,7 @@ final class ParcelStore: ObservableObject {
                                                phoneDigits: cleanedDigits)
             try session.checkGeneration(generation)
             mutationRevision += 1
-            parcels = device.list()
+            parcels = deviceList()
             beginDevicePolling()
             return
         } else {
@@ -1749,7 +1749,7 @@ final class ParcelStore: ObservableObject {
             // A refresh by hand asks the service to check this iPhone's own lookups before they are due.
             do { contacted = try await askingAgainIfUnanswered { try await device.refresh(all: true, read: .byHand) } } catch { trouble = error }
             guard generation == session.generation else { throw CancellationError() }
-            parcels = device.list()
+            parcels = deviceList()
             listReadAt = device.lastCheckedAt
             if let down = trouble as? ServerDown { noteDown(down, askedAgain: true) } else if trouble == nil, contacted { noteUp() }
             if let trouble {
@@ -1819,7 +1819,7 @@ final class ParcelStore: ObservableObject {
         } else if isGuest {
             try await askingAgainIfUnanswered { try await device.refresh(only: parcel.id, read: .byHand) }
             try session.checkGeneration(generation)
-            parcels = device.list()
+            parcels = deviceList()
             // The check it queued shows as it lands, while the arrow turns; one that takes longer comes with the list.
             _ = try? await followDeviceChecks(generation: generation)
         } else {
@@ -1860,7 +1860,7 @@ final class ParcelStore: ObservableObject {
             wait = min(wait * 1.5, ParcelLinkStore.checkReadMax)
             try await device.refresh()
             try session.checkGeneration(generation)
-            parcels = device.list()
+            parcels = deviceList()
             listReadAt = device.lastCheckedAt
         }
         return !device.isChecking
@@ -1914,7 +1914,7 @@ final class ParcelStore: ObservableObject {
     func forgetDeviceParcels() async {
         guard isGuest else { return }
         let generation = session.generation
-        defer { if generation == session.generation, isGuest { mutationRevision += 1; parcels = device.list() } }
+        defer { if generation == session.generation, isGuest { mutationRevision += 1; parcels = deviceList() } }
         // The orders are this iPhone's alone: nothing waits for the service.
         orders = []
         deviceOrders.save([])
@@ -2369,6 +2369,14 @@ final class ParcelStore: ObservableObject {
     /// Takes in what a read of the account's list says of its checks (`ParcelChecks`), and waits for their next moment.
     private func observeChecks(_ read: [Parcel]) {
         scheduleCheckTick(checks.observe(read, now: checkClock.now()))
+    }
+
+    /// This iPhone's own parcels as the list shows them, with the checks their last reads said were under way taken
+    /// in, as the account's list's are.
+    private func deviceList() -> [Parcel] {
+        let list = device.list()
+        observeChecks(list)
+        return list
     }
 
     private func scheduleCheckTick(_ next: Date?) {
@@ -3113,7 +3121,7 @@ final class ParcelStore: ObservableObject {
         if let down = trouble as? ServerDown { noteDown(down) } else if trouble == nil, contacted { noteUp() }
         listReadAt = device.lastCheckedAt
         if pendingMutations.isEmpty {
-            let next = device.list()
+            let next = deviceList()
             if next != parcels { parcels = next } else { publishDeliverySurfaces() }
         }
         await retryDeviceAlerts()

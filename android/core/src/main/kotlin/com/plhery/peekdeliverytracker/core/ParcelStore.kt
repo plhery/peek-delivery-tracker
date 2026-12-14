@@ -671,7 +671,7 @@ class ParcelStore(
         val saved = if (reopening) session.user?.let { cache.load(it.id) } else null
         showingSavedParcels = saved != null
         // Open on content: the saved list, or the demo box, instead of an empty frame.
-        parcels = saved ?: if (session.isDemo) demo.list() else if (showsDeviceList) device.list() else emptyList()
+        parcels = saved ?: if (session.isDemo) demo.list() else if (showsDeviceList) deviceList() else emptyList()
         listReadAt = if (saved != null) session.user?.let { cache.readAt(it.id) } else if (session.isGuest) device.lastCheckedAt else null
         // On screen without a check, its parcels show one the first read brings a moment later.
         saved?.let(::observeChecks)
@@ -1036,7 +1036,7 @@ class ParcelStore(
             }
             parcel = added
             // The lookups it took the place of, such as the start of its number typed before, leave the list with it.
-            parcels = device.list()
+            parcels = deviceList()
             // Its carrier answers in a moment: ask again soon.
             beginDevicePolling()
             val language = localizer.language
@@ -1066,7 +1066,7 @@ class ParcelStore(
         device.shopReading(id, request) ?: return
         session.checkGeneration(generation)
         mutationRevision += 1
-        parcels = device.list()
+        parcels = deviceList()
     }
 
     /**
@@ -1076,7 +1076,7 @@ class ParcelStore(
     fun pauseShopSite(site: String, paused: ShopPause?) {
         if (!isGuest || device.pauseShop(site, paused) == 0) return
         mutationRevision += 1
-        parcels = device.list()
+        parcels = deviceList()
     }
 
     /**
@@ -1138,7 +1138,7 @@ class ParcelStore(
         // A wrapped gift's name is what is inside.
         val followed = device.follow(response, key = link.key, label = if (response.gift == ParcelLinkGift.Wrapped) null else link.name)
         mutationRevision += 1
-        parcels = device.list()
+        parcels = deviceList()
         beginDevicePolling()
         val language = localizer.language
         scope.launch { askForDeviceAlerts(language) }
@@ -1513,7 +1513,7 @@ class ParcelStore(
             device.changeCarrier(parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits)
             session.checkGeneration(generation)
             mutationRevision += 1
-            parcels = device.list()
+            parcels = deviceList()
             beginDevicePolling()
             // A new lookup's link is signed up for notifications at once, as an added one is; a moved link has them.
             val language = localizer.language
@@ -1670,7 +1670,7 @@ class ParcelStore(
                 trouble = error
             }
             if (generation != session.generation) throw CancellationException("The signed-in account changed.")
-            parcels = device.list()
+            parcels = deviceList()
             listReadAt = device.lastCheckedAt
             if (trouble is ServerDown) noteDown(trouble, askedAgain = true) else if (trouble == null && contacted) noteUp()
             // The caller's own cancellation goes on, once the list is shown as it is.
@@ -1732,7 +1732,7 @@ class ParcelStore(
         } else if (isGuest) {
             askingAgainIfUnanswered { device.refresh(only = parcel.id, check = true) }
             session.checkGeneration(generation)
-            parcels = device.list()
+            parcels = deviceList()
             // The check it asked for is read as it lands, soon and a few times, as a parcel's first check is.
             if (device.isWaiting) beginDevicePolling()
         } else {
@@ -1785,7 +1785,7 @@ class ParcelStore(
         } finally {
             if (generation == session.generation && isGuest) {
                 mutationRevision += 1
-                parcels = device.list()
+                parcels = deviceList()
             }
         }
     }
@@ -2267,7 +2267,7 @@ class ParcelStore(
         if (isGuest) {
             device.markSeen(parcel.id, news)
             mutationRevision += 1
-            parcels = device.list()
+            parcels = deviceList()
             return
         }
         if (isDemo) {
@@ -2378,6 +2378,12 @@ class ParcelStore(
     private fun observeChecks(read: List<Parcel>) {
         scheduleCheckTick(checks.observe(read, now()))
     }
+
+    /**
+     * This phone's own parcels as the list shows them, with the checks their last reads said were under way taken in,
+     * as the account's list's are.
+     */
+    private fun deviceList(): List<Parcel> = device.list().also(::observeChecks)
 
     private fun scheduleCheckTick(next: Instant?) {
         checkTickTask?.cancel()
@@ -2597,7 +2603,7 @@ class ParcelStore(
         if (trouble is ServerDown) noteDown(trouble) else if (trouble == null && contacted) noteUp()
         listReadAt = device.lastCheckedAt
         if (pendingMutations.isEmpty()) {
-            val next = device.list()
+            val next = deviceList()
             if (next != parcels) {
                 parcels = next
             } else {
@@ -2798,18 +2804,18 @@ class ParcelStore(
          */
         const val offersLiveActivities = false
 
-        private const val installationIdKey = "sdt.installationID.v1"
-
-        // As JSONEncoder.deliveryTracker writes the iPhone's models.
-        private val exportEncoder = JsonEncoder(sortedKeys = true, swiftKeys = true)
-
-        /** `midnights` are those the details are also worded for, as the widgets show them while the app stays closed. */
         /**
          * Two notifications about one link this close together, in seconds, have its parcel read once: one that came in
          * and was then opened, say.
          */
         const val NOTIFIED_READ_GAP = 10L
 
+        private const val installationIdKey = "sdt.installationID.v1"
+
+        // As JSONEncoder.deliveryTracker writes the iPhone's models.
+        private val exportEncoder = JsonEncoder(sortedKeys = true, swiftKeys = true)
+
+        /** `midnights` are those the details are also worded for, as the widgets show them while the app stays closed. */
         fun nextDeliveries(
             parcels: List<Parcel>,
             localizer: Localizer,

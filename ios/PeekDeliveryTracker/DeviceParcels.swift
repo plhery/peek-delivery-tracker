@@ -517,6 +517,9 @@ final class DeviceParcels {
     /// Links whose last answer said a check of their parcel is queued or under way. Not kept on file: a launch reads
     /// every parcel again anyway.
     private var checking: Set<String> = []
+    /// When the check under way as each link was last read started (`checking_since`), which its parcel shows while it
+    /// runs (`ParcelChecks`), as an account's list does. Not kept on file either: the copy marks no check.
+    private var checkingSince: [String: String] = [:]
     private var savedForgetting: [String: String]
     private var unqueuedForgetIDs: Set<String>
     /// The tokens and languages rounds of notification requests are under way for.
@@ -588,7 +591,13 @@ final class DeviceParcels {
     var isChecking: Bool { entries.contains { !$0.isFrozen && checking.contains($0.linkID) } }
 
     private func waits(_ entry: DeviceParcel) -> Bool {
-        !entry.isFrozen && (Self.waiting(entry.parcel) || checking.contains(entry.linkID))
+        !entry.isFrozen && (Self.waiting(entry.parcel) || checking.contains(entry.linkID) || checkingSince[entry.linkID] != nil)
+    }
+
+    /// Notes what a read of link `linkID` says of its parcel's check: queued (`checkQueued`), and under way since when.
+    private func noteCheck(_ linkID: String, _ response: PublicParcelResponse?) {
+        if response?.checkQueued == true { checking.insert(linkID) } else { checking.remove(linkID) }
+        checkingSince[linkID] = response?.package.checkingSince
     }
 
     /// `lookupCountry`: a country picked for this number, in place of the device's.
@@ -708,8 +717,8 @@ final class DeviceParcels {
     /// the ones whose last answer was lost. A lookup of this iPhone's own that the service no longer has stays as it was
     /// last shown, no longer updated (`freeze`); someone else's parcel it no longer has leaves the list, as the answer
     /// doesn't say why its link ended. A copy no longer updated is never read again. The first trouble ends the round and is thrown; the list keeps what the device has. A parcel whose
-    /// answer says a check is queued or under way (`checkQueued`) is read again as soon as one waiting for its first
-    /// answer (`isWaiting`). Returns whether the service answered anything, a forget included.
+    /// answer says a check is queued or under way (`checkQueued`, `checking_since`) is read again as soon as one waiting
+    /// for its first answer (`isWaiting`). Returns whether the service answered anything, a forget included.
     @discardableResult
     func refresh(all: Bool = false, only id: UUID? = nil, read mode: DeviceParcelRead = .shown) async throws -> Bool {
         guard let client else { return false }
@@ -729,7 +738,7 @@ final class DeviceParcels {
                 let response = try await client.read(entry.linkID, key, key == nil && mode == .byHand ? .shown : mode)
                 contacted = true
                 if let response { heard(response.notice) }
-                if response?.checkQueued == true { checking.insert(entry.linkID) } else { checking.remove(entry.linkID) }
+                noteCheck(entry.linkID, response)
                 guard let index = entries.firstIndex(where: { $0.linkID == entry.linkID }) else { continue }
                 if let response {
                     entries[index].take(Parcel(shared: response.package, link: response.link))
@@ -785,6 +794,7 @@ final class DeviceParcels {
             let response = try await client.read(linkID, key, mode)
             contacted = true
             if let response { heard(response.notice) }
+            noteCheck(linkID, response)
             // Forgotten, followed or let go meanwhile.
             guard keys[linkID] == key, !entries.contains(where: { $0.linkID == linkID }) else { continue }
             guard let response, response.link.id == linkID, response.link.role == .owner else {
@@ -1280,6 +1290,8 @@ final class DeviceParcels {
             entry.canKeep = response.link.canKeep
         }
         entries.append(entry)
+        // Opening the link may have queued a check of the parcel: the list shows it as it runs.
+        noteCheck(linkID, response)
         save()
         return (entry.parcel.id, true)
     }
@@ -1563,6 +1575,8 @@ final class DeviceParcels {
         if let paused = entry.shopPaused { parcel.shop?.paused = paused }
         parcel.files = noteFiles.packageFiles(of: entry.linkID)
         parcel.archivedAt = entry.archivedAt
+        // The check under way as it was last read, which the saved copy never marks.
+        parcel.checkingSince = entry.isFrozen ? nil : checkingSince[entry.linkID]
         // Without an account, the device keeps what was seen: the news it had when the parcel was last opened here.
         parcel.seenAt = entry.openedNews ?? parcel.newsAt
         // Its bell shows whether it was turned off here.

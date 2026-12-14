@@ -713,7 +713,9 @@ didn't move, the card says how long ago it was checked and the page that the car
 A lookup's link page queues a check of its parcel as it opens when one is due. Until it ends, for up to 10 minutes,
 each read of the link marks the parcel's `checking_since`, reads out of sight included, unless the parcel was never
 checked before; the web page and the apps' link sheets read again from 2 seconds on and show the check as a
-parcel page does ([ParcelLinks.swift](../ios/PeekDeliveryTracker/ParcelLinks.swift), [ParcelLinks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelLinks.kt)).
+parcel page does. So do the apps' lists and pages of the parcels followed without an account, which read such a parcel
+again from 2 seconds on while it is checked ([DeviceParcels.swift](../ios/PeekDeliveryTracker/DeviceParcels.swift),
+[DeviceParcels.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/DeviceParcels.kt), [ParcelLinks.swift](../ios/PeekDeliveryTracker/ParcelLinks.swift), [ParcelLinks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelLinks.kt)).
 A lookup's owner refreshing its page (`refresh=true` with the owner key) checks it before it is
 due, once its last check is 2 minutes old and its carrier's spacing allows.
 

@@ -743,6 +743,12 @@ class DeviceParcels(
     private class QueuedCheck(val since: Instant, val synced: String?)
 
     /**
+     * When the check under way as each link was last read started (`checking_since`), which its parcel shows while it
+     * runs ([ParcelChecks]), as an account's list does. Not kept on file: the copy marks no check.
+     */
+    private var checkingSince: Map<String, String> = emptyMap()
+
+    /**
      * The token and language of the last round, which a parcel's notifications turned on again are asked for on. None
      * once they are turned off for every parcel ([alertsOff]).
      */
@@ -777,13 +783,15 @@ class DeviceParcels(
     private fun shown(entry: DeviceParcel): Parcel = listed(entry).copy(
         note = entry.note?.nonEmpty,
         files = noteFiles?.of(entry.linkId)?.map { it.packageFile }?.ifEmpty { null },
+        // The check under way as it was last read, which the saved copy never marks.
+        checkingSince = if (entry.isFrozen) null else checkingSince.keyOf(entry.linkId),
     )
 
     /** When the service last answered about one of the parcels: how old what the list shows is at most. */
     val lastCheckedAt: Instant? get() = entries.filter { !it.isFrozen }.maxOfOrNull { it.checkedAt }?.let(::referenceDate)
 
     /** Whether a parcel still waits for its carrier's first answer, which is worth asking about again soon. */
-    val isWaiting: Boolean get() = entries.any { !it.isFrozen && (waiting(it.parcel) || awaitsCheck(it.linkId)) }
+    val isWaiting: Boolean get() = entries.any { !it.isFrozen && (waiting(it.parcel) || awaitsCheck(it.linkId) || checkUnderWay(it.linkId)) }
 
     /** Whether a check the service said it queued, such as one asked for by hand, is still to land. */
     val isChecking: Boolean get() = entries.any { !it.isFrozen && awaitsCheck(it.linkId) }
@@ -794,12 +802,16 @@ class DeviceParcels(
         return now().isBefore(check.since.plusSeconds(checkReadFor.toLong()))
     }
 
+    /** The link's last read said a check of its parcel was under way (`checking_since`). */
+    private fun checkUnderWay(linkId: String): Boolean = checkingSince.keyOf(linkId) != null
+
     /**
      * Notes what an answer says of the parcel's check: one on its way is followed until the parcel's last check
      * changes, which is the check landing, or until [checkReadFor] has gone by. A check said to be on its way after the
-     * last one landed or ran out of time is followed from then.
+     * last one landed or ran out of time is followed from then. When the one under way started is kept for the list.
      */
     private fun noteCheck(linkId: String, response: PublicParcelResponse) {
+        checkingSince = checkingSince.setting(linkId, response.parcel.checkingSince)
         val check = queued.keyOf(linkId)
         val synced = response.parcel.lastSyncedAt
         queued = when {
@@ -926,7 +938,7 @@ class DeviceParcels(
             if (key == null && !entry.isViewer) continue
             val age = now().timeIntervalSinceReferenceDate - entry.checkedAt
             val settled = entry.parcel.isOver(now())
-            val fresh = if (waiting(entry.parcel) || awaitsCheck(entry.linkId)) waitingFresh else if (settled) settledFresh else fresh
+            val fresh = if (waiting(entry.parcel) || awaitsCheck(entry.linkId) || checkUnderWay(entry.linkId)) waitingFresh else if (settled) settledFresh else fresh
             if (!(all || only != null || age < 0 || age >= fresh)) continue
             try {
                 val forced = client.check.takeIf { check && !entry.isViewer }
@@ -937,7 +949,12 @@ class DeviceParcels(
                 if (index < 0) continue
                 // A check asked for by hand is waited for a minute of its own.
                 if (forced != null && key != null) queued = queued.setting(entry.linkId, null)
-                if (response != null) noteCheck(entry.linkId, response) else queued = queued.setting(entry.linkId, null)
+                if (response != null) {
+                    noteCheck(entry.linkId, response)
+                } else {
+                    queued = queued.setting(entry.linkId, null)
+                    checkingSince = checkingSince.setting(entry.linkId, null)
+                }
                 if (response != null) {
                     change(index) {
                         it.taking(Parcel(shared = response.parcel, link = response.link)).copy(
@@ -1154,6 +1171,7 @@ class DeviceParcels(
                 return Recovery(recovered, error)
             }
             recovered += linkId
+            if (response != null) noteCheck(linkId, response)
             // Followed or forgotten meanwhile.
             if (entries.any { it.linkId.equalsCanonically(linkId) } || keys.keyOf(linkId) != key) continue
             if (response == null || !response.link.id.equalsCanonically(linkId) || response.link.role != ParcelLinkRole.Owner) {

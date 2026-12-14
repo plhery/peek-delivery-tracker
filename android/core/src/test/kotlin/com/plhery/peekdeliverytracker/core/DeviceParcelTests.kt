@@ -1642,6 +1642,55 @@ class DeviceParcelTests {
         assertEquals(listOf("hidden read 22222222222A k", "read 22222222222A k"), calls.all)
     }
 
+    /**
+     * Without an account, a parcel shows the check its read says is under way (`checking_since`) as an account's list
+     * does: its words shimmer, it is read again soon, and the check ends with its news. The copy on file marks none.
+     */
+    @Test
+    fun aGuestsParcelShowsTheCheckItsReadSaysIsUnderWay() = runTest {
+        val start = Instant.parse("2026-12-12T09:00:00Z")
+        val clock = { start.plusMillis(testScheduler.currentTime) }
+        val transport = RecordingTransport { jsonResponse(404) }
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key)
+        storage.parcels = listOf(parcel("22222222222A", "Trainers", id, date(start.minusSeconds(60))))
+        val calls = Calls()
+        val underWay = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(id).copy(checkingSince = "2026-12-12T09:00:00Z"))
+        val answered = PublicParcelResponse(
+            link = link("22222222222A"),
+            parcel = pkg(id, stage = TrackingStage.OutForDelivery).copy(checkedAt = "2026-12-12T09:00:03Z", newsAt = "2026-12-12T09:00:03Z"),
+        )
+        var checkOver = false
+        val device = device(client(calls, read = { if (checkOver) answered else underWay }), storage, backgroundScope, now = clock)
+        val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+        session.showWelcome()
+        val counted = mutableListOf<String>()
+        val store = testParcelStore(
+            postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications(), now = clock,
+            analytics = { event, _ -> if (event.startsWith("parcel-checking")) counted += event },
+        )
+        store.setDeliveryLiveActivitiesEnabled(false)
+
+        store.readNotifiedLink("22222222222A", opened = true)
+        assertEquals("2026-12-12T09:00:00Z", store.parcels.single().checkingSince)
+        assertNull(storage.parcels.single().parcel.checkingSince)
+        assertTrue(device.isWaiting)
+        // On screen without it before, it shows a moment later.
+        advanceTimeBy(301)
+        assertEquals(mapOf(id to ParcelCheck.Checking), store.parcelChecksFlow.value)
+        assertEquals(listOf("parcel-checking-shown"), counted)
+
+        checkOver = true
+        store.refresh(store.parcels.single())
+        assertNull(store.parcels.single().checkingSince)
+        assertFalse(device.isWaiting)
+        advanceTimeBy(1_000)
+        assertEquals(emptyMap<UUID, ParcelCheck>(), store.parcelChecksFlow.value)
+        assertEquals(listOf("parcel-checking-shown", "parcel-checking-news"), counted)
+        assertEquals(listOf("read 22222222222A k", "read 22222222222A k"), calls.all)
+    }
+
     @Test
     fun aParcelWaitingForItsCarrierIsAskedAboutAtOnce() = runTest {
         val id = UUID.randomUUID()

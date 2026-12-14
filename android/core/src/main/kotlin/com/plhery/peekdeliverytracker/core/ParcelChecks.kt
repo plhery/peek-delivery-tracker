@@ -22,9 +22,10 @@ enum class ParcelCheck {
 }
 
 /**
- * The checks the account's list reads name, as the web follows them (`parcelCheck.ts`): each shows at once on the first
- * read that has it, or [SHOW_AFTER] later when the parcel was already on screen without it, stays at least [MIN_SHOWN],
- * turns [ParcelCheck.Slow] after [SLOW_AFTER], and gives up as unanswered after [GIVE_UP]. When the list's read no
+ * The checks the account's list reads name, or the reads of the parcels followed without an account, as the web follows
+ * them (`parcelCheck.ts`): each shows at once on the first read that has it, or [SHOW_AFTER] later when the parcel was
+ * already on screen without it, stays at least [MIN_SHOWN], turns [ParcelCheck.Slow] after [SLOW_AFTER], and gives up as
+ * unanswered after [GIVE_UP]. When the list's read no
  * longer marks it, the parcel's `checked_at` says whether a source answered: news when its `news_at` moved. A carrier
  * that didn't answer stays said until a later read has another `checked_at`.
  *
@@ -62,7 +63,8 @@ class ParcelChecks(private val count: (event: String) -> Unit = {}) {
 
     /**
      * Takes in what a read of the account's list says, then [tick]s: the next moment a mark changes, or null. Only the
-     * list carries `checking_since`: a parcel read on its own, or a saved list, says nothing of a check.
+     * list, and the device's copies as their last reads left them, carry `checking_since`: a parcel read on its own, or a
+     * saved list, says nothing of a check.
      */
     fun observe(parcels: List<Parcel>, now: Instant): Instant? {
         for (parcel in parcels) observe(parcel, now)

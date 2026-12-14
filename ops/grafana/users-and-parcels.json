@@ -8427,6 +8427,64 @@
         "textMode": "value",
         "wideLayout": true
       }
+    },
+    {
+      "type": "table",
+      "id": 124,
+      "title": "Guests’ lists and pages: refreshed, searched, archived, renamed and carrier help, per week, guest or account",
+      "description": "What a guest does on the list of the device's parcels and on a link's page, beside the same in an account. Per week (from Monday, UTC), platform and who: the list refreshed by its button or a pull (parcels-refresh; failed, outcome error), a parcel's Check now (parcel-refresh), searches once their words settle (search), the archived parcels opened (archive-open), parcels archived by a swipe or from their page (parcel-archive) and brought back by Undo or from their page (parcel-restore), renamed (parcel-rename), the carrier's support opened from the page's ••• menu (parcel-carrier-help), and another carrier chosen for a number the first refused (parcel-link-choose-carrier, guests only). The apps count a guest's from their release after this panel. From Umami's events of those names, by their mode.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 442,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, case m.string_value when 'account' then 'Account' else 'Guest' end as who, e.event_name, o.string_value as outcome\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value in ('account', 'anonymous')\n  left join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcels-refresh', 'parcel-refresh', 'search', 'archive-open', 'parcel-archive', 'parcel-restore', 'parcel-rename', 'parcel-carrier-help', 'parcel-link-choose-carrier')\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", who as \"Who\",\n  count(*) filter (where event_name = 'parcels-refresh') as \"List refreshes\",\n  count(*) filter (where event_name = 'parcels-refresh' and outcome = 'error') as \"Of which failed\",\n  count(*) filter (where event_name = 'parcel-refresh') as \"Parcel checks\",\n  count(*) filter (where event_name = 'search') as \"Searches\",\n  count(*) filter (where event_name = 'archive-open') as \"Archive opened\",\n  count(*) filter (where event_name = 'parcel-archive') as \"Archived\",\n  count(*) filter (where event_name = 'parcel-restore') as \"Restored\",\n  count(*) filter (where event_name = 'parcel-rename') as \"Renamed\",\n  count(*) filter (where event_name = 'parcel-carrier-help') as \"Carrier support opened\",\n  count(*) filter (where event_name = 'parcel-link-choose-carrier') as \"Another carrier chosen\"\nfrom events\ngroup by week, platform, who\norder by week desc, platform, who"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

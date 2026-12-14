@@ -76,6 +76,12 @@ are virtual names, never real URLs.
   next. Add's note that it doesn't recognize an ID of letters alone counts `add-unrecognized-shown`
   once per ID as it shows, and `parcel-add-unrecognized` as such an ID is added, on the web and in
   both apps.
+  A guest's list and a link's page count the same events as an account's: the list refreshed by its button or a
+  pull (`parcels-refresh`, outcome `error` when it fails), a parcel's Check now (`parcel-refresh`), a card swiped
+  away (`parcel-archive`) and brought back by its Undo (`parcel-restore`), a rename, the carrier's support opened
+  from the page's ••• menu (`parcel-carrier-help`), searches and the archived parcels opened. The usage
+  dashboard's "Guests' lists and pages" table splits them by guest or account, beside another carrier chosen for a
+  refused number (`parcel-link-choose-carrier`).
   A parcel out for delivery on a round that is over ("Out for delivery yesterday", "No delivery
   recorded yet") counts `parcel-round-over-shown` once per parcel and day as a card or its page
   shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per

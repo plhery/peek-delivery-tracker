@@ -565,6 +565,47 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByRole('button', { name: /^Notify me/ })).toBeNull();
   });
 
+  it('lets the owner choose another carrier for a number its carrier refuses, stopped knowing or withholds, and only the owner', async () => {
+    for (const syncError of ['carrier:refused_number', 'carrier:number_unknown', 'carrier:tracking_withheld']) {
+      cleanup();
+      await shown(view([scan('pending', 60, 'Tracking added')], { syncStatus: 'error', syncError }));
+      await userEvent.click(screen.getByRole('button', { name: 'Choose another carrier' }));
+      expect(takeCarrierHandoff()).toEqual({ text: '1234567899', pick: true, link: LINK_ID });
+    }
+    cleanup();
+    await shown(view([scan('pending', 60, 'Tracking added')], { syncStatus: 'error', syncError: 'carrier:refused_number' }, false));
+    expect(screen.queryByRole('button', { name: 'Choose another carrier' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Change carrier' })).toBeNull();
+  });
+
+  it('keeps changing the carrier and its support in the owner’s ••• menu, and its support in a viewer’s', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    await shown(view(journey));
+    const more = screen.getByText('•••').closest('summary')!;
+    expect(more).toHaveAccessibleName('Parcel actions');
+    await userEvent.click(more);
+    const support = await screen.findByRole('link', { name: 'Contact DHL support' });
+    expect(support).toHaveAttribute('href', carrierPages('dhl').helpUrl);
+    expect(support).toHaveAttribute('target', '_blank');
+    // Escape closes the menu and gives the keyboard back to its button.
+    await userEvent.keyboard('{Escape}');
+    expect(more.closest('details')).not.toHaveAttribute('open');
+    expect(more).toHaveFocus();
+    await userEvent.click(more);
+    await userEvent.click(await screen.findByRole('link', { name: 'Contact DHL support' }));
+    expect(counted).toHaveBeenCalledWith('parcel-carrier-help');
+    await waitFor(() => expect(more.closest('details')).not.toHaveAttribute('open'));
+    await userEvent.click(more);
+    await userEvent.click(await screen.findByRole('button', { name: 'Change carrier' }));
+    expect(takeCarrierHandoff()).toEqual({ text: '1234567899', pick: true, link: LINK_ID });
+
+    cleanup();
+    await shown(view(journey, {}, false));
+    await userEvent.click(screen.getByText('•••'));
+    expect(await screen.findByRole('link', { name: 'Contact DHL support' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Change carrier' })).toBeNull();
+  });
+
   it('waits for a carrier it could not reach for a parcel with no scans, without a failed update', async () => {
     await shown(view([scan('pending', 60, 'Tracking added')], { syncStatus: 'error', syncError: 'carrier:transport' }));
     expect(screen.getByRole('heading', { level: 1, name: 'Waiting for DHL' })).toBeVisible();

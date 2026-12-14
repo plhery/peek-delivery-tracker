@@ -252,7 +252,7 @@ Key server modules:
     help page as a line of its own ("Questions? Contact … support."), and no note without one. A
     label alone gets no such note: the card says the sender still has the parcel, or nothing when
     its carrier wrote the rest of its timeline ahead. An account's parcel and the iPhone and
-    Android apps show the same, and their parcel page's ••• menu leads to the same help page
+    Android apps show the same, and their parcel page's ••• menu, like a link's page's, leads to the same help page
     ("Contact … support") whenever there is one. From that same moment the web's status names the round's day
     ("Out for delivery yesterday", "Out for delivery on Fri 4 Dec"), in its previews and tab titles too, and the
     parcel's page says "No delivery recorded yet" in place of when the parcel was expected; the apps still say "Out

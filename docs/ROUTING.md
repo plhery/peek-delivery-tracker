@@ -1087,6 +1087,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   does not list the number yet, and Peek keeps asking it. After a week, the owner is asked to
   check the number or choose another carrier; a link's owner chooses at the front door, which
   takes the number back with its picker open and moves that same link to the carrier chosen.
+  The link's page offers that choice at once for a refused number, `carrier:number_unknown` and
+  `carrier:tracking_withheld`, and its ••• menu's "Change carrier" at any time, as an account's parcel page does.
   A number no carrier answered for that has a shop's order number shape (`shops` and
   `storedOrders` in `shared/reading.json`), Shein's package number shape (`sheinPackage`,
   which Paack answers for some parcels in Spain; the carrier's number is on the order in

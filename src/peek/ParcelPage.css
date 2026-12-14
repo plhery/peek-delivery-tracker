@@ -155,6 +155,14 @@
 /* Beside a recipient's two actions, the name's pencil says enough. */
 .peekp-action--compact > span, .peekp-columns[data-beside] .peekp-action--name > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .peekp-actions--led .peekp-actions__lead { width: 100%; }
+/* The row's ••• menu, as on an account's parcel page: its choices open under it, from its end. */
+.peekp-more { position: relative; }
+.peekp-more__toggle { list-style: none; cursor: pointer; letter-spacing: 2px; }
+.peekp-more__toggle::-webkit-details-marker { display: none; }
+.peekp-more[open] .peekp-more__toggle { background: var(--control); }
+.peekp-more__menu { position: absolute; top: calc(100% + 6px); inset-inline-end: 0; z-index: 3; width: max-content; min-width: 200px; max-width: calc(100vw - 48px); padding: 6px; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); box-shadow: 0 10px 30px rgb(0 0 0 / 12%); }
+.peekp-more__menu :is(button, a) { display: block; width: 100%; min-height: 44px; padding: 12px; border-radius: 10px; background: transparent; color: inherit; font-size: 13px; text-align: start; text-decoration: none; box-sizing: border-box; }
+@media (hover: hover) { .peekp-more__menu :is(button, a):hover { background: color-mix(in srgb, var(--ink) 6%, transparent); } }
 .peekp-actions__lead svg { width: 19px; height: 19px; flex: 0 0 auto; }
 .peekp-name { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .peekp-name input { grid-column: 1 / -1; min-width: 0; min-height: 50px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); font-size: 16px; }

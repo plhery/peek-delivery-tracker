@@ -23,7 +23,7 @@ import { carrierBrand } from '../lib/carrierBrand';
 import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
 import { writeCarrierHandoff } from '../lib/carrierHandoff';
 import { LANDING_PATH } from '../lib/experience';
-import { numberToCheck } from '../lib/messages';
+import { numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useShowPeekAi } from '../lib/peekAi';
 import { localizedCalendarDate } from '../lib/format';
 import { captureCardOrigin } from '../lib/cardTransition';
@@ -327,7 +327,11 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // are: its owner, who looked it up, is told where the tracking number is, and may choose the carrier.
   const shape = !carrierKnown && !placeholder && !present && !likely && parcel.trackingNumber
     ? nonTrackingShape(normalizeTrackingNumber(parcel.trackingNumber)) : null;
-  const choosing = (!!likely?.waited || !!shape) && owner && !sample && !frozen && !!parcel.trackingNumber;
+  // The owner may take the number to another carrier: from the ••• menu at any time, and with a button of its own when
+  // the page says to, as for a number its carrier refuses, still doesn't know after two days or doesn't show.
+  const canChooseCarrier = owner && !sample && !frozen && !present && !!parcel.trackingNumber;
+  const chooseAnother = canChooseCarrier && (parcel.syncError === REFUSED_NUMBER || stoppedWaiting(parcel.syncError));
+  const choosing = ((!!likely?.waited || !!shape) && canChooseCarrier) || chooseAnother;
   const unknownNote = likelyName ? t(!likely?.waited ? 'link.likely.body' : choosing ? 'link.likely.week' : 'link.likely.weekNoChoice', { carrier: likelyName.name })
     : shape ? nonTrackingNote(shape, t, locale)
       : number ? t('link.unknown.body', { number }) : t('link.unknown.bodyNoNumber');
@@ -582,6 +586,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const feedbackNotes = useMemo(() => linkFeedbackNotes(linkId), [linkId]);
   const showPeekAi = useShowPeekAi();
   const contactHelp = carrierKnown ? carrierHelp(parcel, displayed, locale) : null;
+  // The carrier's support, in the actions' ••• menu, as an account's parcel page has it; not for a gift's recipient.
+  const supportHelp = present || sample ? null : contactHelp;
   const feedback = useParcelFeedback({
     kind: sample || present || checking || catchingUp || offline || afterwards || placeholder || frozen ? null
       : !carrierKnown ? 'unknown' : automatic || moving ? 'found' : null,
@@ -663,17 +669,23 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         }}>
           {t('link.notTracking.trackSuggested', { number: suggested.number })}</button>}
         {choosing && <button type="button" className="button button--secondary peekp-choose" onClick={() => chooseCarrier()}>
-          {t(likely ? 'link.likely.choose' : 'link.chooseCarrier')}</button>}
+          {t(likely || chooseAnother ? 'link.likely.choose' : 'link.chooseCarrier')}</button>}
         {signedIn && !followed && canKeep && <AddToDeliveries busy={adding || pendingId === linkId} error={addError && t(addError)} onAdd={() => void add()} />}
-        {!afterwards && <Actions name={name} ping={ping}
+        {/* Once the journey is over, the row keeps its ••• menu alone: an account's parcel page keeps it too. */}
+        {!afterwards ? <Actions name={name} ping={ping}
           onHave={key && delivered && link.kind === 'lookup' ? () => setForgetting('arrived') : undefined}
           onCalendar={!owner && slot ? addToCalendar : undefined}
           onShare={owner && !frozen ? () => void share() : undefined}
-          onRename={present ? undefined : sample ? (next) => setRenamed({ name: next }) : state.onDevice ? (next) => renameParcel(linkId, next) : undefined}
+          onRename={present ? undefined : sample ? (next) => setRenamed({ name: next }) : state.onDevice ? (next) => {
+            renameParcel(linkId, next);
+            trackAction('parcel-rename', 'success');
+          } : undefined}
           onNote={notable ? () => setEditingNote(true) : undefined} noted={noted} noteButton={noteButton}
           onArchive={archivable && !state.archived && archiveInRow ? archive : undefined}
           onRestore={archivable && state.archived ? restore : undefined}
-          compactName={!owner} />}
+          onChangeCarrier={canChooseCarrier ? () => chooseCarrier() : undefined} help={supportHelp}
+          compactName={!owner} />
+          : <Actions name={name} onChangeCarrier={canChooseCarrier ? () => chooseCarrier() : undefined} help={supportHelp} />}
         <AndroidTestRow />
         {carrierKnown && <Notes view={view} stage={stage} flag={flag} trouble={failing} carrier={displayed} outage={outage} />}
         {waitingAt && <PickupPointCard point={waitingAt} />}

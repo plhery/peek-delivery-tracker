@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from '../i18n';
+import { trackAction } from '../lib/analytics';
 import { quietRetryDelay } from '../lib/maintenance';
 import { useSeenWhileOpen } from '../lib/newUpdate';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
@@ -141,7 +142,8 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   const language = useRef(locale);
   const [refreshing, setRefreshing] = useState(false);
   const [catchingUp, setCatchingUp] = useState(!initial);
-  const reader = useRef<(advance: boolean) => Promise<boolean>>(async () => false);
+  // Whether the read brought a new scan; null when it failed.
+  const reader = useRef<(advance: boolean) => Promise<boolean | null>>(async () => false);
   const first = useRef(initial);
   // Nothing is left to follow: no later answer brings the link back.
   const ended = useRef(false);
@@ -189,7 +191,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
       else if (!waiting) schedule(cadence());
     };
 
-    async function read(advance: boolean): Promise<boolean> {
+    async function read(advance: boolean): Promise<boolean | null> {
       stop();
       askedAt = Date.now();
       reading = true;
@@ -247,7 +249,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
         setAnswer((previous) => ({ ...previous, trouble }));
         const asked = (trouble.retryAfterSeconds ?? 0) * 1_000;
         schedule(trouble.down ? quietRetryDelay(downs++, asked) : Math.max(cadence(), asked));
-        return false;
+        return null;
       } finally {
         if (controller === current) reading = false;
       }
@@ -284,9 +286,14 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
     if (linkId === SAMPLE_LINK_ID) void reader.current(false);
   }, [locale, linkId]);
 
+  // A check by hand is counted as an account's parcel's refresh is.
   const refresh = useCallback(async () => {
     setRefreshing(true);
-    try { return await reader.current(true); } finally { setRefreshing(false); }
+    try {
+      const news = await reader.current(true);
+      trackAction('parcel-refresh', news === null ? 'error' : 'success');
+      return !!news;
+    } finally { setRefreshing(false); }
   }, []);
   const dismissNews = useCallback(() => setTold((previous) => previous.news ? { ...previous, news: null } : previous), []);
   const adopt = useCallback((next: ParcelLinkView) => {

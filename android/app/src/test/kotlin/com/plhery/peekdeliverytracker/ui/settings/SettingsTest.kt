@@ -56,6 +56,7 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
+import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
 import com.plhery.peekdeliverytracker.core.NotificationPreset
@@ -63,6 +64,7 @@ import com.plhery.peekdeliverytracker.core.TrackingLocation
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.platform.PlayListing
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.PHONE
@@ -369,6 +371,28 @@ class SettingsTest {
             isGuest = true
             parcels.value = emptyList()
             unlistedDeviceParcels.value = 2
+        }
+        open()
+        tap(SETTINGS_ACCOUNT_DATA)
+        tap(SETTINGS_FORGET_ALL)
+        assertTrue(shows(text("door.recents.forget.many", mapOf("count" to 2))))
+        tap(SETTINGS_ALERT_ACTION)
+        assertTrue("forgetDeviceParcels" in source.accountCalls)
+        assertFalse(exists(SETTINGS_FORGET_ALL))
+    }
+
+    @Test
+    fun aGuestWhoKeepsOnlyOrdersCanForgetThemAndHearsHowMany() {
+        // Orders still waiting for a number, and no parcel: this phone's to forget, as the web's list forgets them.
+        show(AuthenticationState.Welcome) {
+            isGuest = true
+            parcels.value = emptyList()
+            DeviceOrders(deviceOrderDefaults).save(
+                listOf(
+                    ParcelOrder(UUID(0, 1), "Rain jacket", createdAt = "2026-12-03T08:00:00Z"),
+                    ParcelOrder(UUID(0, 2), "Tent", createdAt = "2026-12-04T08:00:00Z"),
+                ),
+            )
         }
         open()
         tap(SETTINGS_ACCOUNT_DATA)

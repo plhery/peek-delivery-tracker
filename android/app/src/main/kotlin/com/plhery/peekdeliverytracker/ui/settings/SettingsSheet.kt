@@ -687,6 +687,7 @@ private fun AccountDataPage(
     val session by source.session.collectAsState()
     val parcels by source.parcels.collectAsState()
     val unlisted by source.unlistedDeviceParcels.collectAsState()
+    val ordersHere by source.parcelOrders.deviceFlow.collectAsState()
     val demo = source.isDemo
     val guest = source.isGuest
     val email = (session as? AuthenticationState.SignedIn)?.user?.email
@@ -730,8 +731,9 @@ private fun AccountDataPage(
                 })
             }
         } else if (guest) {
-            // Parcels whose saved copy is lost and still to be read again are this phone's too: Forget all forgets them.
-            if (parcels.isNotEmpty() || unlisted > 0) {
+            // Parcels whose saved copy is lost and still to be read again are this phone's too, as are the orders kept
+            // here: Forget all forgets them, as the web's does.
+            if (parcels.isNotEmpty() || unlisted > 0 || ordersHere.isNotEmpty()) {
                 SettingsGroup {
                     SettingsButtonRow(localized("door.recents.forgetAll"), SETTINGS_FORGET_ALL, { ask(ALERT_FORGET) })
                 }
@@ -934,7 +936,10 @@ private fun SettingsAlerts(state: AccountHost, nav: SettingsNav) {
                     ALERT_FORGET -> SettingsAlert(
                         title = localizer.text(
                             "door.recents.forget.many",
-                            mapOf("count" to source.parcels.value.size + source.unlistedDeviceParcels.value),
+                            mapOf(
+                                "count" to source.parcels.value.size + source.unlistedDeviceParcels.value +
+                                    source.parcelOrders.deviceFlow.value.size,
+                            ),
                         ),
                         message = null,
                         action = localizer.text("door.recents.forget.yes"),

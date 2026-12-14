@@ -3252,6 +3252,36 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(store.unlistedDeviceParcels, 0)
     }
 
+    /// Signed out with orders alone, Settings offers Forget all for them, as the web's list does, and its question counts them.
+    func testSignedOutForgetAllCountsTheOrdersKeptHere() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: client(Calls()), storage: storage), deviceOrders: DeviceOrders(defaults: defaults),
+                                deviceNotifications: quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+        XCTAssertEqual(store.forgottenByForgetAll, 0, "Nobody is a guest yet")
+        session.showWelcome()
+        XCTAssertEqual(store.forgottenByForgetAll, 1)
+        try await store.keepOrder(label: "Rain jacket")
+        try await store.keepOrder(label: "Tent")
+        XCTAssertTrue(store.parcels.isEmpty)
+        XCTAssertEqual(store.forgottenByForgetAll, 3)
+
+        await store.forgetDeviceParcels()
+
+        XCTAssertEqual(store.forgottenByForgetAll, 0)
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), [])
+    }
+
     func testARoundEndingLeavesAnotherUnderWayMarked() async throws {
         let calls = Calls()
         let gate = AlertGate()

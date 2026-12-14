@@ -208,7 +208,10 @@ interface DeliveriesSource {
     /** The notes' files on their way, their problems and the Undo that waits, for as long as this process lasts. */
     val notes: ParcelNoteWork
 
-    /** `store.setMuted(_:muted:)`: switches the parcel's notifications off, or back on. Nothing for a guest's parcel. */
+    /**
+     * `store.setMuted(_:muted:)`: switches the parcel's notifications off, or back on; a guest's parcel's on this phone
+     * alone.
+     */
     suspend fun setMuted(parcel: Parcel, muted: Boolean)
 
     /** `store.setEmailMuted(_:muted:)`: switches the delivery email off, or back on, for this parcel only. */

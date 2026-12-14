@@ -971,6 +971,7 @@ class FakeDeliveries(
         accountCall("forgetDeviceParcels")
         parcels.value = emptyList()
         unlistedDeviceParcels.value = 0
+        parcelOrders.forgetDevice()
     }
 
     override suspend fun deleteAccount(confirmation: String) = accountCall("deleteAccount:$confirmation")

@@ -1923,6 +1923,10 @@ final class ParcelStore: ObservableObject {
     /// Signed out, this iPhone's parcels whose saved copy is lost and still to be read again: Forget all forgets them too.
     var unlistedDeviceParcels: Int { isGuest ? device.unlisted : 0 }
 
+    /// What a guest's Forget all forgets, as the web's counts it: the parcels listed, those still to be read again and the
+    /// orders kept on this iPhone. Settings offers it while there is any.
+    var forgottenByForgetAll: Int { isGuest ? parcels.count + device.unlisted + (ordersOnDevice ? orders.count : 0) : 0 }
+
     /// Forgets every parcel followed on this iPhone without an account, here and on the service.
     func forgetDeviceParcels() async {
         guard isGuest else { return }

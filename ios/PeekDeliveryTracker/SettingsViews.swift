@@ -727,7 +727,7 @@ struct AccountView: View {
 
     /// "Forget this parcel?", or how many.
     private var forgetQuestion: String {
-        localizer.text("door.recents.forget.many", ["count": store.parcels.count + store.unlistedDeviceParcels])
+        localizer.text("door.recents.forget.many", ["count": store.forgottenByForgetAll])
     }
 
     private var notificationSummary: String {
@@ -828,8 +828,9 @@ struct AccountView: View {
                 }
             }
         } else if store.isGuest {
-            // Parcels whose saved copy is lost and still to be read again are this iPhone's too: Forget all forgets them.
-            if !store.parcels.isEmpty || store.unlistedDeviceParcels > 0 {
+            // Parcels whose saved copy is lost and still to be read again are this iPhone's too, as are the orders kept
+            // here: Forget all forgets them, as the web's does.
+            if store.forgottenByForgetAll > 0 {
                 SettingsGroup {
                     Button { confirmingForget = true } label: {
                         SettingsRow(title: localizer.text("door.recents.forgetAll"))

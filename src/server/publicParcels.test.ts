@@ -414,6 +414,28 @@ describe('what a link shows', () => {
     }
   });
 
+  it('says when Peek stopped checking a parcel whose written delivery passed 30 days ago, except to whom a gift is still wrapped', () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    vi.setSystemTime(new Date('2026-11-20T10:00:00Z'));
+    try {
+      const ordered = { id: 'order', package_id: 'parcel', stage: 'registered', description: 'Order received', location: null,
+        occurred_at: '2026-10-01T07:00:00+00:00', provider_event_id: 'gzyl:1', point: null, recipient_action: null };
+      const steps = [{ time: '2026-10-08T15:00:00+08:00', description: 'Delivered', stage: 'delivered' }];
+      const shown = (link: Record<string, unknown>) => publicParcelResponse({
+        link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-01T08:00:00Z', forget_at: null, ...link },
+        package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'gzyl', sync_status: 'ok', current_stage: 'registered',
+          created_at: '2026-10-01T08:00:00Z', expected_delivery: null, tracking_events: [ordered], carrier_data: { routing: {
+            planned: { number: 'TESTPARCEL983456', carriers: { gzyl: steps } },
+            written_ahead: { number: 'TESTPARCEL983456', carriers: { gzyl: ['2026-10-08T15:00:00+08:00'] } } } } },
+      }, alerts).package;
+      expect(shown({}).checks_stopped_at).toBe('2026-11-07T07:00:00.000Z');
+      expect(shown({ gift: true })).not.toHaveProperty('checks_stopped_at');
+      expect(shown({ gift: true, owner: true }).checks_stopped_at).toBe('2026-11-07T07:00:00.000Z');
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('says a check is under way, except to whom a gift is still wrapped', () => {
     const scan = { id: 'scan', package_id: 'parcel', stage: 'in_transit', description: 'Sorted', location: null,
       occurred_at: '2026-10-02T07:00:00+00:00', provider_event_id: 'swiss-post:sorted', point: null, recipient_action: null };

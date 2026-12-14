@@ -98,7 +98,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   // while the carrier's site down takes its place.
   const writtenStep = writtenAheadStep(parcel);
   useWrittenAheadShown(parcel.id, !flag || flag !== notice ? null
-    : writtenStep && notice === writtenAheadStepLine(parcel, writtenStep, t) ? 'step'
+    : writtenStep && notice === writtenAheadStepLine(parcel, writtenStep, t, languageTag) ? 'step'
       : writtenAheadOnly(parcel) && notice === writtenAheadLine(parcel, t) ? 'timeline' : null);
   // Delivered where it stands, the card lets go of the flag it showed: the flag fades as the card shrinks to its new
   // height, so that the cards under it glide up.

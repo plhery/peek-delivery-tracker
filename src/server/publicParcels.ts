@@ -670,6 +670,7 @@ export function publicParcelResponse(
       ...(!wrapped && planned.length ? { planned_events: planned } : {}),
       ...(!wrapped && typeof row.written_ahead_by === 'string' ? { written_ahead_by: row.written_ahead_by as ApiCarrierId } : {}),
       ...(!wrapped && written.length ? { written_ahead_events: written } : {}),
+      ...(!wrapped && typeof row.checks_stopped_at === 'string' ? { checks_stopped_at: row.checks_stopped_at } : {}),
       // The carrier's own page names the number: a viewer not shown it reads only that the carrier's site is down.
       ...(!wrapped && isRecord(row.carrier_outage) ? {
         carrier_outage: (numberShown ? row.carrier_outage : { carrier: row.carrier_outage.carrier, since: row.carrier_outage.since }) as unknown as ApiCarrierOutage,

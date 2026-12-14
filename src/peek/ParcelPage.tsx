@@ -29,7 +29,7 @@ import { localizedCalendarDate } from '../lib/format';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { focusClickedButton } from '../lib/modal';
-import { labelDayCarrier, likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
+import { labelDayCarrier, likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { awaitingHandover, currentEvent, followedReturn, heldReturn, isFinal, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
@@ -339,7 +339,9 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     // A delivery its carrier writes on a schedule, or wrote in advance and its site now shows: those are estimates, and
     // the seller or the carrier is who to ask. A return the carrier still scans on its way back stays returned, and Peek
     // keeps following it.
-    flagSaysWritten ? null : writtenStep ? writtenAheadStepLine(parcel, writtenStep, t) : writtenOnly ? writtenAheadLine(parcel, t) : null,
+    flagSaysWritten ? null : writtenStep ? writtenAheadPlanLine(parcel, writtenStep, t, languageTag) : writtenOnly ? writtenAheadLine(parcel, t) : null,
+    // Once Peek stopped checking it on its own, the card's flag says so too.
+    !flagSaysWritten && writtenStep && parcel.checksStoppedAt ? t('detail.checksStopped') : null,
     writtenOnly || writtenStep ? (writtenDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} askOnly /> : null)
       : checking ? null : !wrapped && writtenDelivery(parcel, stage)
       ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} />

@@ -20,7 +20,7 @@ import { noteShownEstimate, peekAiCall, type PeekAiCall } from './peekAi';
 import { datedAfterCheck } from './futureScans';
 import { checkedAt } from './checkedAt';
 import { destinationPlace } from './destinationPlace';
-import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps } from './plannedSteps';
+import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps, writtenDeliveryChecksStop } from './plannedSteps';
 import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
 import { withShopReading } from './shopImport/served';
 import { isRecord, type JsonObject } from './types';
@@ -611,7 +611,8 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * listed before they happen and that are still ahead are served apart from the scans, each with its place
  * (`planned_events`, plannedSteps.ts and `placedSteps`), and so is the carrier that writes the timeline in advance
  * (`written_ahead_by`, `servedWrittenAhead`), with the steps it wrote whose time has passed (`written_ahead_events`,
- * `servedWrittenSteps`). `news_at` dates the parcel's latest scan as Peek stored it (`newsAt`), and `checked_at` when Peek
+ * `servedWrittenSteps`) and, once the delivery it wrote passed long ago with no real scan since, when Peek stopped
+ * checking the parcel on schedule (`checks_stopped_at`, `writtenDeliveryChecksStop`). `news_at` dates the parcel's latest scan as Peek stored it (`newsAt`), and `checked_at` when Peek
  * last heard from its carrier (checkedAt.ts). A parcel whose carrier's
  * site is down says so (`carrier_outage`, carrierOutages.ts), one whose expected day passed up to a week ago names
  * it (`expected_delivery_passed`, passedEstimate.ts), one out for delivery says when that round and its day are over
@@ -634,6 +635,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const planned = placedSteps(row, servedPlannedSteps(answered, shown));
   const ahead = servedWrittenAhead(answered);
   const written = ahead ? placedSteps(row, servedWrittenSteps(answered, shown)) : [];
+  const stopped = ahead ? writtenDeliveryChecksStop(answered, shown) : null;
   const outage = servedCarrierOutage(row, shown);
   const passed = passedEstimateDay(row, served);
   const round = deliveryRound(row, served);
@@ -644,7 +646,7 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   if (!planned.length && !ahead && !outage && !passed && !round && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
-    ...written.length ? { written_ahead_events: written } : {}, ...outage ? { carrier_outage: outage } : {},
+    ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
 }
 

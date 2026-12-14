@@ -113,7 +113,8 @@ interface PrometheusRuntime {
   syncJobsOldestWait: Gauge<'kind'>;
   scheduledSyncDue: Gauge<'kind'>;
   scheduledSyncOverdue: Gauge<'kind'>;
-  /** When a scheduled run last read each kind's backlog, in milliseconds. */
+  scheduledChecksStopped: Gauge<'kind'>;
+  /** When a scheduled run last read each kind's backlog, and its parcels it stopped checking (`stopped:<kind>`), in milliseconds. */
   backlogReadAt: Map<string, number>;
   /** Where the sync worker runs, how its queue is read at each scrape, and the read under way. */
   syncQueue: { read: (() => Promise<SyncQueue>) | null; reading: Promise<void> | null };
@@ -522,6 +523,13 @@ function createRuntime(): PrometheusRuntime {
     scheduledSyncOverdue: new Gauge({
       name: 'scheduled_sync_overdue_seconds',
       help: 'How long the longest-waiting parcel the latest scheduled run found due had been due, to the minute, by whose: account, lookup, or unfollowed lookup; 0 when none was.',
+      labelNames: ['kind'] as const,
+      registers: [registry],
+      collect: () => dropStaleBacklog(),
+    }),
+    scheduledChecksStopped: new Gauge({
+      name: 'scheduled_checks_stopped',
+      help: 'Parcels the latest scheduled run listed and no longer checks, by whose: account or lookup. Their carrier wrote their delivery in advance for a day over 30 days ago and no real scan came since.',
       labelNames: ['kind'] as const,
       registers: [registry],
       collect: () => dropStaleBacklog(),
@@ -1084,11 +1092,16 @@ function readSyncQueue(): Promise<void> {
 /** A run starts every 2 minutes: a backlog none has read for this long is no longer known. */
 const BACKLOG_STALE_MS = 15 * 60_000;
 
-function forgetBacklog(kind: string): void {
-  runtime.scheduledSyncDue.remove({ kind });
-  runtime.scheduledSyncOverdue.remove({ kind });
-  runtime.backlogReadAt.delete(kind);
+function forgetBacklog(key: string): void {
+  if (key.startsWith(STOPPED)) runtime.scheduledChecksStopped.remove({ kind: key.slice(STOPPED.length) });
+  else {
+    runtime.scheduledSyncDue.remove({ kind: key });
+    runtime.scheduledSyncOverdue.remove({ kind: key });
+  }
+  runtime.backlogReadAt.delete(key);
 }
+
+const STOPPED = 'stopped:';
 
 /** At each scrape, a kind no scheduled run has read for 15 minutes shows no value rather than the last one. */
 function dropStaleBacklog(now = Date.now()): void {
@@ -1107,6 +1120,20 @@ export function recordScheduledBacklog(kind: 'account' | 'lookup' | 'unfollowed'
   runtime.scheduledSyncDue.set({ kind }, due);
   runtime.scheduledSyncOverdue.set({ kind }, Math.round(overdueMs / 1_000));
   runtime.backlogReadAt.set(kind, Date.now());
+}
+
+/**
+ * At its start, how many of the parcels of one kind the scheduled run listed it no longer checks, as their carrier's
+ * delivery written in advance passed long ago with no real scan since (checksStopped in trackingSync.ts). `null` when the
+ * run could not list them: the kind shows no value.
+ */
+export function recordChecksStopped(kind: 'account' | 'lookup', stopped: number | null): void {
+  if (stopped === null) {
+    forgetBacklog(`${STOPPED}${kind}`);
+    return;
+  }
+  runtime.scheduledChecksStopped.set({ kind }, stopped);
+  runtime.backlogReadAt.set(`${STOPPED}${kind}`, Date.now());
 }
 
 interface UsageStats { buckets: number; p50: number; p90: number; max: number }

@@ -330,6 +330,20 @@ describe('prometheus carrier metrics', () => {
     expect(unknown).toContain('scheduled_sync_due{kind="account"} 0');
   });
 
+  it('shows the parcels the scheduled run stopped checking of each kind, and none for a kind it could not list', async () => {
+    metrics.recordChecksStopped('account', 12);
+    metrics.recordChecksStopped('lookup', 3);
+    expect(await metrics.metricsText()).toContain('scheduled_checks_stopped{kind="account"} 12');
+    metrics.recordChecksStopped('lookup', null);
+    const text = await metrics.metricsText();
+    expect(text).not.toContain('scheduled_checks_stopped{kind="lookup"}');
+    expect(text).toContain('scheduled_checks_stopped{kind="account"} 12');
+    // The backlog of the same kind stays.
+    metrics.recordScheduledBacklog('account', 4, 0);
+    metrics.recordChecksStopped('account', null);
+    expect(await metrics.metricsText()).toContain('scheduled_sync_due{kind="account"} 4');
+  });
+
   it('shows no backlog for a kind no scheduled run has read for 15 minutes', async () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     try {

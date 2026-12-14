@@ -4,6 +4,7 @@ import en from '../../shared/locales/en.json';
 import type { ParcelWithEvents } from '../types';
 import { translateMessage } from '../lib/messages';
 import { attentionLabel } from '../lib/parcelStatus';
+import { localizedCalendarDate } from '../lib/format';
 import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
 import { ParcelCard } from './ParcelCard';
 import { ParcelDetail } from './ParcelDetail';
@@ -15,7 +16,11 @@ const DAY = 86_400_000;
 const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
 const t = (key: Parameters<typeof translateMessage>[1], values?: Record<string, string | number>) => translateMessage('en', key, values, en);
 const LINE = 'Yusuda posts a pre-written timeline, not real scans';
-const STEP = 'Pre-written by Yusuda, not a real scan: Delivered';
+/** A written step's day as the lines name it, without its weekday: "5 Dec". */
+const day = (days: number) => localizedCalendarDate(new Date(Date.now() - days * DAY), 'en-GB', Date.now(), { weekday: false });
+const STEP = `Yusuda’s plan: Delivered on ${day(9)}. Written when the order was made, not a scan.`;
+const CARD = `Carrier’s plan: Delivered ${day(9)} (not a scan)`;
+const STOPPED = 'Peek stopped checking: this carrier adds no real scans.';
 /** Yusuda's order entry 20 days ago, its script written ahead behind it, its "Delivered" passed nine days ago. */
 const parcel: ParcelWithEvents = {
   id: 'parcel-script', carrier: 'yusuda', trackingNumber: 'SYNTH0009C3LOCAL', label: 'Garden lights', createdAt: ago(20),
@@ -83,7 +88,7 @@ describe('a timeline its carrier wrote in advance', () => {
     };
     show(collected);
     expect(document.querySelector('.detail__state')).toHaveTextContent(/^Received by carrier$/);
-    expect(screen.getByText('Pre-written by Meiteshun Logistics, not a real scan: At customs')).toHaveClass('detail__arrival--passed');
+    expect(screen.getByText(`Meiteshun Logistics’s plan: At customs on ${day(20)}. Written when the order was made, not a scan.`)).toHaveClass('detail__arrival--passed');
     expect(track()).toBe('###~..');
     expect((document.querySelector('details.tracking-journal__predicted') as HTMLDetailsElement).open).toBe(true);
     expect(shown()).toBe(1);
@@ -91,12 +96,28 @@ describe('a timeline its carrier wrote in advance', () => {
 
   it('says it on the card in place of the flag’s words, unless the carrier’s site is down', () => {
     const { rerender } = render(<ParcelCard parcel={parcel} onOpen={vi.fn()} notice={attentionLabel('stalled', parcel, t, 'en-GB')} />);
-    expect(screen.getByText(STEP)).toBeInTheDocument();
+    expect(screen.getByText(CARD)).toBeInTheDocument();
     expect(screen.queryByText(/No tracking update since/)).toBeNull();
     const down = { ...parcel, carrierOutage: { carrier: 'yusuda' as const, since: ago(1) } };
     rerender(<ParcelCard parcel={down} onOpen={vi.fn()} notice={attentionLabel('stalled', down, t, 'en-GB')} />);
     expect(screen.getByText('Yusuda’s tracking is having problems')).toBeInTheDocument();
-    expect(screen.queryByText(STEP)).toBeNull();
+    expect(screen.queryByText(CARD)).toBeNull();
+  });
+
+  it('says Peek stopped checking once it did, on the page under the plan and on the card’s flag', () => {
+    const stopped = { ...parcel, events: [{ ...parcel.events[0]!, occurredAt: ago(45) }],
+      writtenAheadEvents: [{ stage: 'delivered' as const, description: 'Delivered', occurredAt: ago(31) }], checksStoppedAt: ago(1) };
+    const view = show(stopped);
+    expect(screen.getByText(`Yusuda’s plan: Delivered on ${day(31)}. Written when the order was made, not a scan.`)).toHaveClass('detail__arrival--passed');
+    expect(screen.getByText(STOPPED)).toHaveClass('detail__arrival--passed');
+    expect(shown()).toBe(1);
+    view.unmount();
+    render(<ParcelCard parcel={stopped} onOpen={vi.fn()} notice={attentionLabel('stalled', stopped, t, 'en-GB')} />);
+    expect(screen.getByText(`Carrier’s plan: Delivered ${day(31)} · Peek stopped checking`)).toBeInTheDocument();
+    // Still checked on its own: no such line.
+    resetWrittenAheadShown();
+    show();
+    expect(screen.queryByText(STOPPED)).toBeNull();
   });
 
   it('is counted shown once a day for each parcel, by its card or its page, and not while the outage shows on the card', () => {

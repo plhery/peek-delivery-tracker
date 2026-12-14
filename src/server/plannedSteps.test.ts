@@ -1,6 +1,6 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { NoHistoryError } from 'universal-parcel-scraper';
-import { atWrittenClock, plannedSteps, plannedStepsOf, PLANNED_STEPS_KEPT, servedPlannedSteps, servedWrittenAhead, servedWrittenSteps } from './plannedSteps';
+import { atWrittenClock, plannedSteps, plannedStepsOf, PLANNED_STEPS_KEPT, servedPlannedSteps, servedWrittenAhead, servedWrittenSteps, writtenDeliveryChecksStop } from './plannedSteps';
 import type { JsonObject } from './types';
 
 vi.mock('server-only', () => ({}));
@@ -210,7 +210,59 @@ describe('servedWrittenSteps', () => {
   });
 });
 
+describe('writtenDeliveryChecksStop', () => {
+  // The script's "Delivered" is written for 7 November, 07:00 UTC: Peek stops checking 30 days later.
+  const STOP = '2026-12-07T07:00:00.000Z';
+  const at = (iso: string) => Date.parse(iso);
+
+  it('stops 30 days after the written delivery while the order row is the only real scan', () => {
+    expect(writtenDeliveryChecksStop(scripted(), [ordered], at('2026-12-07T06:59:00Z'))).toBeNull();
+    expect(writtenDeliveryChecksStop(scripted(), [ordered], at(STOP))).toBe(STOP);
+    expect(writtenDeliveryChecksStop(scripted(), [ordered], at('2027-01-20T00:00:00Z'))).toBe(STOP);
+  });
+
+  it('keeps checking once a real scan came after the written delivery, or was stored after checks stopped', () => {
+    const scanned = { ...ordered, id: 'landed', description: 'Arrived at the sorting centre', stage: 'in_transit',
+      occurred_at: '2026-11-09T08:00:00.000Z', provider_event_id: 'gzyl:2' };
+    expect(writtenDeliveryChecksStop(scripted(), [ordered, scanned], at('2026-12-20T00:00:00Z'))).toBeNull();
+    // A scan dated before the written delivery that a refresh brought back once checks had stopped.
+    const late = { ...scanned, occurred_at: '2026-11-01T08:00:00.000Z', stored_at: '2026-12-15T10:00:00.000Z' };
+    expect(writtenDeliveryChecksStop(scripted(), [ordered, late], at('2026-12-20T00:00:00Z'))).toBeNull();
+    expect(writtenDeliveryChecksStop(scripted(), [ordered, { ...late, stored_at: '2026-11-02T00:00:00.000Z' }], at('2026-12-20T00:00:00Z'))).toBe(STOP);
+    // The carrier's newest scan, when the rows were not loaded.
+    const routing = (scripted().carrier_data as JsonObject).routing as JsonObject;
+    expect(writtenDeliveryChecksStop(scripted({ carrier_data: { routing: { ...routing, last_event_at: '2026-11-09T08:00:00.000Z' } } }), [],
+      at('2026-12-20T00:00:00Z'))).toBeNull();
+  });
+
+  it('counts neither Peek\'s own rows nor a status a check saw without a time as a real scan', () => {
+    const added = { id: 'added', description: 'Tracking added', stage: 'pending', occurred_at: '2026-12-01T00:00:00.000Z', provider_event_id: 'app:added' };
+    const seen = { ...ordered, id: 'seen', occurred_at: '2026-12-10T00:00:00.000Z', created_at: '2026-12-10T00:00:00.000Z',
+      provider_event_id: 'gzyl:seen', observed_without_provider_timestamp: true };
+    expect(writtenDeliveryChecksStop(scripted(), [ordered, added, seen], at('2026-12-20T00:00:00Z'))).toBe(STOP);
+    expect(writtenDeliveryChecksStop(scripted(), [ordered, { ...seen, observed_without_provider_timestamp: undefined, observed: true }],
+      at('2026-12-20T00:00:00Z'))).toBe(STOP);
+  });
+
+  it('stops nothing without a written delivery, once the parcel is delivered, or when a scan tells the delivery', () => {
+    expect(writtenDeliveryChecksStop(scripted({}, held, written.filter((step) => step.stage !== 'delivered')), [ordered], at('2027-01-20T00:00:00Z'))).toBeNull();
+    expect(writtenDeliveryChecksStop(scripted({ current_stage: 'delivered' }), [ordered], at('2027-01-20T00:00:00Z'))).toBeNull();
+    expect(writtenDeliveryChecksStop(row(), [pickedUp], at('2027-01-20T00:00:00Z'))).toBeNull();
+  });
+});
+
 describe('withEventPlaces', () => {
+  it('serves when Peek stopped checking a parcel whose written delivery passed 30 days ago with no real scan since', () => {
+    vi.setSystemTime(new Date('2026-12-20T00:00:00Z'));
+    try {
+      expect(withEventPlaces(scripted())).toMatchObject({ written_ahead_by: 'gzyl', checks_stopped_at: '2026-12-07T07:00:00.000Z' });
+      vi.setSystemTime(new Date('2026-12-01T00:00:00Z'));
+      expect(withEventPlaces(scripted())).not.toHaveProperty('checks_stopped_at');
+    } finally {
+      vi.setSystemTime(new Date('2026-10-18T03:00:00Z'));
+    }
+  });
+
   it('serves the written steps whose time has passed apart from the scans and the plan, placed, and the stage untouched', () => {
     vi.setSystemTime(READ);
     try {

@@ -38,7 +38,7 @@ import { carrierLimits } from './carrierLimits';
 import { carrierRests } from './carrierRests';
 import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
-import { recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
+import { recordChecksStopped, recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
 import { firstAnswer } from './firstAnswer';
 import { takePreflightRecognition } from './preflightRecognition';
 import {
@@ -87,6 +87,7 @@ import { noteTypoCandidate } from './typoCandidate';
 import { confirmationLookup } from './trackingHealth';
 import { carrierMapAgrees, deployedVersion, heldPending, registrationEcho, sourceLeftToScanBefore, statusMapClosings, universalMapAgrees } from './reviewQueues';
 import { isReviewDemoParcel } from './reviewDemo';
+import { servedWrittenAhead, writtenDeliveryChecksStop } from './plannedSteps';
 import { carrierLookupKey, recognitionKey, SharedLookups, universalLookupKey, type ParcelLookups } from './sharedLookups';
 import { carrierLookupInput, withPostcodeCountry } from './postcodeCountry';
 import {
@@ -959,9 +960,25 @@ function isScheduledTrackingSyncDue(parcel: JsonObject, now: Date, context: Sche
 /**
  * Whether the schedule checks the parcel now, and `last_mile` when that is the last mile's check
  * of a parcel out for delivery, every 2 or 5 minutes (below), which a scheduled run starts before it
- * gives way to a check queued ahead of it.
+ * gives way to a check queued ahead of it. Never once Peek stopped following a delivery its carrier wrote in advance
+ * (`checksStopped`); opening one of its links, or a refresh, still checks it.
  */
-function scheduledSyncDue(
+function scheduledSyncDue(parcel: JsonObject, now: Date, context: ScheduleContext = {}): boolean | 'last_mile' {
+  const due = cadenceDue(parcel, now, context);
+  return due !== false && !context.opened && checksStopped(parcel, now) ? false : due;
+}
+
+/**
+ * Whether Peek stopped checking the parcel on schedule: its carrier wrote its delivery in advance for a day over 30 days
+ * ago and no real scan came since (`writtenDeliveryChecksStop`, plannedSteps.ts), from the rows a sync loader embedded,
+ * else from its newest scan alone.
+ */
+export function checksStopped(parcel: JsonObject, now: Date): boolean {
+  return servedWrittenAhead(parcel) !== null && writtenDeliveryChecksStop(parcel, storedEventIdentities(parcel), now.getTime()) !== null;
+}
+
+/** Whether the parcel's cadence checks it now (scheduledSyncDue). */
+function cadenceDue(
   parcel: JsonObject,
   now: Date,
   { unwatched = false, oneOff = false, unfollowed = false, sharedAlerts = false, opened = false, waiting }: ScheduleContext = {},
@@ -2206,6 +2223,7 @@ export class TrackingSyncService {
       // keeps its place, and none waits behind parcels that came due after it.
       const late = new Map<string, number>();
       recordScheduledBacklog('account', owned.length, measureOverdue(owned, due(false), now, this.#startedAt, late, ACCOUNT_HEAD_START_MS));
+      recordChecksStopped('account', active.filter((parcel) => checksStopped(parcel, now)).length);
       // An account's parcel whose number nobody has answered for a day is rechecked after every
       // other parcel and lookup, within its account's share, a few a run.
       const rechecks = new Set(owned.filter((parcel) => unseenRecheckDue(parcel, now) !== undefined));
@@ -2634,6 +2652,7 @@ export class TrackingSyncService {
     const followedRead = !failed.has('list_one_off_packages');
     const overdue = measureOverdue(followedNow, followedDue, now, this.#startedAt, late);
     recordScheduledBacklog('lookup', followedRead ? followedNow.length : null, overdue);
+    recordChecksStopped('lookup', followedRead ? followed.filter((parcel) => checksStopped(parcel, now)).length : null);
     recordScheduledBacklog('unfollowed', followedRead && !failed.has('list_unfiled_one_off_packages') ? unfollowed.size : null,
       measureOverdue(unfollowed, unfollowedDue, now, this.#startedAt, late));
     // The backlog counts the parcels a carrier's rate limit leaves (carrierLimits.ts); the run's share does not.

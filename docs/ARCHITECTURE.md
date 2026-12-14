@@ -1321,9 +1321,13 @@ number, which no carrier tracks.
   under the status that the carrier's site shows a delivery written in advance and to ask
   the seller if nothing came (`writtenDelivery`). Readers expect to see the parcel move, so for
   every carrier that writes its route ahead, the newest written step dated after the carrier's
-  scans and no step back from the parcel's stage (`writtenAheadStep`) is named by its stage as
-  pre-written and no real scan ("Pre-written by Meiteshun Logistics, not a real scan: In
-  transit"), while the stage stays the scans'. With no such step and nothing confirmed past the
+  scans and no step back from the parcel's stage (`writtenAheadStep`) is named by its stage and
+  day as the carrier's plan, not a scan (the card: "Carrier’s plan: Delivered 1 Dec (not a
+  scan)"; the page: "Xinghe Freight’s plan: Delivered on 1 Dec. Written when the order was
+  made, not a scan."), while the stage stays the scans'. Thirty days after a written "Delivered"
+  with no real scan since, Peek stops checking the parcel on schedule (`checks_stopped_at`,
+  [ROUTING.md](ROUTING.md)), and the card adds "· Peek stopped checking", the page "Peek stopped
+  checking: this carrier adds no real scans". With no such step and nothing confirmed past the
   order's registration (`writtenAheadOnly`), the line says instead that the carrier posts a
   pre-written timeline, not real scans. Either line shows on the card in place of the flag's
   words (the carrier's outage takes its place while its site is down) and on the page under

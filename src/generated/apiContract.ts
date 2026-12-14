@@ -160664,6 +160664,7 @@ export interface ApiPackageRow {
   "planned_events"?: Array<ApiPlannedTrackingEvent>;
   "written_ahead_by"?: ApiCarrierId;
   "written_ahead_events"?: Array<ApiPlannedTrackingEvent>;
+  "checks_stopped_at"?: string;
   "carrier_outage"?: ApiCarrierOutage;
   "destination_place"?: ApiEventPlace;
   "usual_place"?: ApiEventPlace;
@@ -161187,6 +161188,7 @@ export interface ApiPublicPackage {
   "planned_events"?: Array<ApiPlannedTrackingEvent>;
   "written_ahead_by"?: ApiCarrierId;
   "written_ahead_events"?: Array<ApiPlannedTrackingEvent>;
+  "checks_stopped_at"?: string;
   "carrier_outage"?: ApiCarrierOutage;
   "destination_place"?: ApiEventPlace;
   "news_at"?: string;

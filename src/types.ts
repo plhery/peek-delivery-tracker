@@ -258,6 +258,8 @@ export interface ParcelWithEvents extends Parcel {
   plannedEvents?: PlannedEvent[];
   /** The steps `writtenAheadBy` wrote in advance whose time has passed, oldest first: greyed, never scans. */
   writtenAheadEvents?: PlannedEvent[];
+  /** When Peek stopped checking the parcel on its own, 30 days after the delivery `writtenAheadBy` wrote with no real scan since. */
+  checksStoppedAt?: string;
 }
 
 export interface NewParcelInput {

@@ -160,9 +160,29 @@ export function writtenAheadStep(parcel: ParcelWithEvents): PlannedEvent | null 
   return furthest?.step ?? null;
 }
 
-/** "Pre-written by Meiteshun, not a real scan: In transit", naming the carrier and the written step's stage. */
-export function writtenAheadStepLine(parcel: ParcelWithEvents, step: PlannedEvent, t: Translate): string {
-  return t('attention.writtenAheadStep', { carrier: carrierInfo(parcel.writtenAheadBy!).name, stage: stageLabel(t, step.stage) });
+/**
+ * The card's flag for the written step: "Carrier’s plan: Delivered 1 Dec (not a scan)", or once Peek stopped checking the
+ * parcel (`checksStoppedAt`) "Carrier’s plan: Delivered 1 Dec · Peek stopped checking".
+ */
+export function writtenAheadStepLine(parcel: ParcelWithEvents, step: PlannedEvent, t: Translate, languageTag: string, now = Date.now()): string {
+  return t(parcel.checksStoppedAt ? 'attention.writtenAheadPlanStopped' : 'attention.writtenAheadPlan',
+    { stage: stageLabel(t, step.stage), date: writtenStepDay(step, languageTag, now) });
+}
+
+/**
+ * The page's line for the written step, naming the carrier: "Xinghe Freight’s plan: Delivered on 1 Dec. Written when the
+ * order was made, not a scan." Once Peek stopped checking the parcel (`checksStoppedAt`), a second line says so
+ * (`detail.checksStopped`).
+ */
+export function writtenAheadPlanLine(parcel: ParcelWithEvents, step: PlannedEvent, t: Translate, languageTag: string, now = Date.now()): string {
+  return t('detail.writtenAheadPlan', { carrier: carrierInfo(parcel.writtenAheadBy!).name, stage: stageLabel(t, step.stage),
+    date: writtenStepDay(step, languageTag, now) });
+}
+
+/** The day a written step is planned for, on the reader's calendar, without its weekday: "1 Dec". */
+function writtenStepDay(step: PlannedEvent, languageTag: string, now: number): string {
+  const day = scanDate(step);
+  return day ? localizedCalendarDate(day.date, languageTag, now, { weekday: false }) : '';
 }
 
 /**
@@ -174,7 +194,7 @@ export function attentionLabel(flag: ParcelAttention, parcel: ParcelWithEvents, 
   // past the scans and nothing confirmed past the order's registration, says the timeline is pre-written.
   if (flag === 'stalled' || flag === 'not_announced') {
     const step = writtenAheadStep(parcel);
-    if (step) return writtenAheadStepLine(parcel, step, t);
+    if (step) return writtenAheadStepLine(parcel, step, t, languageTag, now);
     if (writtenAheadOnly(parcel)) return writtenAheadLine(parcel, t);
   }
   const current = flag === 'stalled' ? currentEvent(parcel.events, parcel.returnHeld) : null;

@@ -7123,7 +7123,7 @@
       "type": "table",
       "id": 94,
       "title": "Written in advance: shown and what readers did next, per week",
-      "description": "A parcel whose carrier writes its whole timeline in advance (Meiteshun Logistics, Yusuda, Xinghe Freight, GZYL and others the parcel's answers name). When the route it wrote reaches past the scans with a step whose time has passed, its card's flag or its page says how far, as no real scan (\"Pre-written by Meiteshun Logistics, not a real scan: In transit\", line \"Written step named\"), its progress runs on dashed, and the page shows the pre-written steps open. With no such step and nothing confirmed past the order's registration, it says \"Yusuda posts a pre-written timeline, not real scans\" (line \"Pre-written timeline\"). Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and of those sessions, the share that went on, after it showed, to answer Peek's \"is this right?\" question (wrong or right), to the carrier (its help link or its website), told Peek the parcel never came, or archived a parcel. The apps count the pre-written timeline from their release after this panel, and the written step from their release after its line. From Umami's parcel-written-ahead-step-shown, parcel-written-ahead-shown, parcel-feedback-wrong, parcel-feedback-right, parcel-carrier-help, parcel-carrier-link, parcel-feedback-not-received and parcel-archive events.",
+      "description": "A parcel whose carrier writes its whole timeline in advance (Meiteshun Logistics, Yusuda, Xinghe Freight, GZYL and others the parcel's answers name). When the route it wrote reaches past the scans with a step whose time has passed, its card's flag or its page names that step's stage and day as the carrier's plan, not a scan (\"Carrier’s plan: Delivered 1 Dec (not a scan)\", line \"Written step named\"), and adds that Peek stopped checking once it did (panel \"Written in advance: parcels Peek stopped checking\"), its progress runs on dashed, and the page shows the pre-written steps open. With no such step and nothing confirmed past the order's registration, it says \"Yusuda posts a pre-written timeline, not real scans\" (line \"Pre-written timeline\"). Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and of those sessions, the share that went on, after it showed, to answer Peek's \"is this right?\" question (wrong or right), to the carrier (its help link or its website), told Peek the parcel never came, or archived a parcel. The apps count the pre-written timeline from their release after this panel, and the written step from their release after its line. From Umami's parcel-written-ahead-step-shown, parcel-written-ahead-shown, parcel-feedback-wrong, parcel-feedback-right, parcel-carrier-help, parcel-carrier-link, parcel-feedback-not-received and parcel-archive events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"
@@ -7254,6 +7254,64 @@
           ],
           "countRows": false,
           "fields": ""
+        }
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 117,
+      "title": "Written in advance: parcels Peek stopped checking",
+      "description": "Parcels Peek no longer checks on its own, from Prometheus, as the latest scheduled run listed them: an account's (account) and a lookup someone follows (lookup). Their carrier wrote their delivery in advance (Xinghe Freight, Meiteshun Logistics, GZYL and others), the day it wrote passed over 30 days ago and no real scan came since. A refresh or a link opened still checks them, and a real scan puts them back on Peek's checks. Their card's flag and page say \"Peek stopped checking\".",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 351,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "max by (kind) (scheduled_checks_stopped)",
+          "legendFormat": "{{kind}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 0,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
         }
       }
     },

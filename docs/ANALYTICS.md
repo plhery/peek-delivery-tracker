@@ -74,8 +74,8 @@ are virtual names, never real URLs.
   shows it, on the web and in both apps. The usage dashboard's "Out for delivery on a past day" table counts, per
   platform, what the session did next: the carrier's link or help page, "never came", archive.
   A parcel whose carrier writes its timeline in advance counts `parcel-written-ahead-step-shown` the same way when
-  a card or its page names how far that route goes ("Pre-written by Meiteshun Logistics, not a real scan: In
-  transit"), on the web and in both apps, and `parcel-written-ahead-shown` when, with nothing confirmed past the
+  a card or its page names how far that route goes ("Carrier’s plan: Delivered 1 Dec (not a scan)"), on the web
+  and in both apps, and `parcel-written-ahead-shown` when, with nothing confirmed past the
   order's registration, it says "Yusuda posts a pre-written timeline, not real scans"; the "Written in advance"
   table splits them by line and adds the "is this right?" answers to what the session did next.
   A parcel's page that names a label's day as the carrier's ("Swiss Post estimate: tomorrow", while Peek doubts

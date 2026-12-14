@@ -8,6 +8,7 @@ import type { ParcelWithEvents, Stage, TrackingEvent } from '../types';
 import { I18nProvider } from '../i18n';
 import { takeCarrierHandoff } from '../lib/carrierHandoff';
 import { carrierInfo } from '../lib/carriers';
+import { localizedCalendarDate } from '../lib/format';
 import { ACCOUNT_INVITATION_STORAGE_KEY } from './accountInvitation';
 import { ParcelLinkError, type ParcelLinkView } from './links';
 import { ParcelPage } from './ParcelPage';
@@ -34,6 +35,8 @@ vi.mock('./links', async (original) => ({
 
 const HOUR = 3_600_000;
 const ago = (hours: number) => new Date(Date.now() - hours * HOUR).toISOString();
+/** A written step's day, so many hours ago, as its line names it: "5 Dec". */
+const writtenDay = (hours: number) => localizedCalendarDate(new Date(Date.now() - hours * HOUR), 'en', Date.now(), { weekday: false });
 const scan = (stage: Stage, hoursAgo: number, description = `Scan at ${stage}`, extra: Partial<TrackingEvent> = {}): TrackingEvent =>
   ({ id: `${stage}-${hoursAgo}`, parcelId: 'parcel-1', stage, description, occurredAt: ago(hoursAgo), ...extra });
 /** A view of a parcel with its own scans, checked two minutes ago. */
@@ -388,7 +391,9 @@ describe('ParcelPage stages and troubles', () => {
     ] }));
     expect(screen.getByRole('heading', { level: 1, name: 'Label created' })).toBeVisible();
     // Not flagged yet: the line is a note on the card, and the track runs on dashed to the written delivery.
-    expect(within(card()).getByText(`Pre-written by ${carrierInfo('gzyl', 'en').name}, not a real scan: Delivered`)).toHaveClass('peekp-card__note');
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name}’s plan: Delivered on ${writtenDay(5)}. Written when the order was made, not a scan.`))
+      .toHaveClass('peekp-card__note');
+    expect(within(card()).queryByText(/Peek stopped checking/)).toBeNull();
     expect(card().querySelectorAll('.progress-track__dot--written')).toHaveLength(4);
     // The timeline holds the delivery: the seller is who to ask, GZYL having no help page; the line said the rest.
     expect(screen.queryByText(/shows estimates rather than real scans/)).toBeNull();
@@ -407,12 +412,22 @@ describe('ParcelPage stages and troubles', () => {
     expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name} posts a pre-written timeline, not real scans`)).toHaveClass('peekp-card__note');
   });
 
+  it('says on the card’s flag that Peek stopped checking once it did', async () => {
+    await shown(view([scan('in_transit', 45 * 24)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', checksStoppedAt: ago(10), writtenAheadEvents: [
+      { stage: 'delivered', description: 'Delivered', occurredAt: ago(30 * 24 + 10) },
+    ] }));
+    // Weeks without a scan: the flag names the plan, and that Peek stopped checking, in place of the notes' lines.
+    expect(within(card()).getByText(`Carrier’s plan: Delivered ${writtenDay(30 * 24 + 10)} · Peek stopped checking`)).toBeVisible();
+    expect(within(card()).queryByText('Peek stopped checking: this carrier adds no real scans.')).toBeNull();
+  });
+
   it('names a written delivery after a real scan as no real scan, and stays in transit', async () => {
     await shown(view([scan('in_transit', 30)], { carrier: 'gzyl', writtenAheadBy: 'gzyl', writtenAheadEvents: [
       { stage: 'delivered', description: 'Delivered', occurredAt: ago(5) },
     ] }));
     expect(screen.getByRole('heading', { level: 1, name: 'In transit' })).toBeVisible();
-    expect(within(card()).getByText(`Pre-written by ${carrierInfo('gzyl', 'en').name}, not a real scan: Delivered`)).toHaveClass('peekp-card__note');
+    expect(within(card()).getByText(`${carrierInfo('gzyl', 'en').name}’s plan: Delivered on ${writtenDay(5)}. Written when the order was made, not a scan.`))
+      .toHaveClass('peekp-card__note');
     expect(within(card()).getByText('If you have any questions, contact the seller.')).toHaveClass('peekp-card__note');
     expect(document.querySelector<HTMLDetailsElement>('.tracking-journal__predicted')).toHaveAttribute('open');
     expect(screen.getByText('1 update')).toBeVisible();

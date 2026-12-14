@@ -5057,6 +5057,50 @@ describe('TrackingSyncService', () => {
     await expect(service.sync()).resolves.toMatchObject({ checked });
   });
 
+  // GZYL wrote the parcel's whole route when the order was made, its delivery for 7 November. Thirty days on with no real
+  // scan since, the schedule stops checking it; a refresh or its link opened still checks it, and a real scan puts it back.
+  it('stops checking on schedule a parcel 30 days past the delivery its carrier wrote in advance, until a real scan comes', async () => {
+    const number = 'TEST4827159360';
+    const steps = [
+      { time: '2026-10-12T09:00:00+08:00', description: 'Departed the origin facility', stage: 'in_transit' },
+      { time: '2026-11-07T15:00:00+08:00', description: 'Delivered', stage: 'delivered' },
+    ];
+    const ordered = { provider_event_id: 'gzyl:1', occurred_at: '2026-10-09T02:00:00.000Z', stage: 'registered', description: 'Order received',
+      created_at: '2026-10-09T03:00:00.000Z' };
+    const scripted = (rows: JsonObject[], lastEvent = '2026-10-09T02:00:00.000Z'): JsonObject => ({
+      id: 'scripted', user_id: 'a', carrier: 'gzyl', current_stage: 'registered', tracking_number: number,
+      created_at: '2026-10-09T03:00:00Z', last_synced_at: '2026-12-19T20:00:00Z', sync_status: 'ok',
+      carrier_data: { routing: { version: 1, configured_carrier: 'gzyl', last_event_at: lastEvent,
+        planned: { number, carriers: { gzyl: steps } }, written_ahead: { number, carriers: { gzyl: steps.map((step) => step.time) } } } },
+      [STORED_EVENT_IDENTITIES]: rows });
+    const now = new Date('2026-12-20T10:00:00Z');
+    const stopped = vi.spyOn(metrics, 'recordChecksStopped');
+    const run = async (parcel: JsonObject, at = now) => {
+      const client = fakeClient([parcel]);
+      client.listWaitingPackages.mockResolvedValue(new Map([['scripted', 'on_screen']]));
+      const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+        { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => at);
+      return { service, summary: await service.sync() };
+    };
+    const { service, summary } = await run(scripted([ordered]));
+    expect(summary).toMatchObject({ checked: 0 });
+    expect(stopped.mock.calls).toEqual([['account', 1], ['lookup', 0]]);
+    // A refresh checks it, and so does its link opened, as a lookup's.
+    await expect(service.syncPackage(scripted([ordered]), { trigger: 'refresh' })).resolves.toMatchObject({ checked: 1 });
+    expect(isOpenedParcelSyncDue({ ...scripted([ordered]), user_id: null, one_off: true }, now)).toBe(true);
+    // Twenty-nine days on, it was still checked on schedule.
+    const before = await run({ ...scripted([ordered]), last_synced_at: '2026-12-05T20:00:00Z' }, new Date('2026-12-06T06:00:00Z'));
+    expect(before.summary).toMatchObject({ checked: 1 });
+    // A real scan that refresh brought puts it back on its cadence, whatever its date.
+    stopped.mockClear();
+    const sorted = { ...ordered, provider_event_id: 'gzyl:2', occurred_at: '2026-12-19T08:00:00.000Z', stage: 'in_transit', description: 'Sorted',
+      created_at: '2026-12-19T09:00:00.000Z' };
+    await expect(run(scripted([ordered, sorted], sorted.occurred_at)).then((ran) => ran.summary)).resolves.toMatchObject({ checked: 1 });
+    expect(stopped.mock.calls).toEqual([['account', 0], ['lookup', 0]]);
+    const late = { ...sorted, occurred_at: '2026-11-01T08:00:00.000Z' };
+    await expect(run(scripted([ordered, late])).then((ran) => ran.summary)).resolves.toMatchObject({ checked: 1 });
+  });
+
   it.each([
     { time: '10:46:00', checked: [] },
     { time: '10:48:00', checked: ['at :48', 'its copy'] },

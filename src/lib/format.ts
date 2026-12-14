@@ -154,18 +154,18 @@ export function dateShowsYear(date: Date, now: number = Date.now()): boolean {
  * Compact calendar dates with explicit weekdays and months: "Sat 12 Sep", "Sa 12. Sept", "sam 12 sept", and the year
  * after them when it is needed (`dateShowsYear`): "Sat 12 Sep 2025". Names keep the language's own case, since the date
  * often sits mid-sentence ("Livré le sam 12 sept"), and the day keeps the period German writes after it. Chinese writes
- * its own, the year first: "9月12日周六", "2025年9月12日周六".
+ * its own, the year first: "9月12日周六", "2025年9月12日周六". Without the weekday (`weekday: false`): "12 Sep", "12. Sept", "9月12日".
  */
-export function localizedCalendarDate(date: Date, languageTag: string, now: number = Date.now()): string {
+export function localizedCalendarDate(date: Date, languageTag: string, now: number = Date.now(), { weekday = true } = {}): string {
   const withYear = dateShowsYear(date, now);
   const language = new Intl.Locale(languageTag).language;
-  const options: Intl.DateTimeFormatOptions = { weekday: 'short', day: 'numeric', month: 'short' };
+  const options: Intl.DateTimeFormatOptions = { ...(weekday && { weekday: 'short' }), day: 'numeric', month: 'short' };
   if (language === 'zh') return new Intl.DateTimeFormat(language, { ...options, ...(withYear && { year: 'numeric' }) }).format(date);
   const parts = new Intl.DateTimeFormat(language, options).formatToParts(date);
   const index = (type: Intl.DateTimeFormatPartTypes) => parts.findIndex((entry) => entry.type === type);
   const part = (type: Intl.DateTimeFormatPartTypes) => parts[index(type)]!.value.replaceAll('.', '');
   const dayPeriod = parts[index('day') + 1]?.value.startsWith('.') ? '.' : '';
-  return `${part('weekday')} ${part('day')}${dayPeriod} ${part('month')}${withYear ? ` ${date.getFullYear()}` : ''}`;
+  return `${weekday ? `${part('weekday')} ` : ''}${part('day')}${dayPeriod} ${part('month')}${withYear ? ` ${date.getFullYear()}` : ''}`;
 }
 
 /** A day and a time on it: "tomorrow, 09:00–12:00". Chinese runs them together with a space: "明天 09:00–12:00". */

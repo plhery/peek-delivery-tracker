@@ -166582,6 +166582,11 @@
             },
             "description": "The steps the carrier named in written_ahead_by wrote in advance whose time has passed, in its own words, oldest first; absent when none, with written_ahead_by, and on a wrapped gift. Apps list them greyed in the timeline under Written in advance by that carrier, as its own page shows them. A step goes once a scan stands at its minute or tells it in the same words within a day. Never scans: see PlannedTrackingEvent."
           },
+          "checks_stopped_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When Peek stopped checking the parcel on its own: 30 days after the Delivered step the carrier named in written_ahead_by wrote in advance, with no real scan since. Such a carrier adds no scans of its own. A refresh, or a link opened, still checks it, and a real scan it then brings puts it back on Peek's checks, and this goes. Apps add a line under the written step's: Peek stopped checking. Absent otherwise, with written_ahead_by, and on a wrapped gift."
+          },
           "carrier_outage": {
             "description": "Set while the carrier tracking the parcel has an outage on its own site and the parcel waits for it: not once it is delivered or returned, not when another source answered for it since, and not on a wrapped gift.",
             "$ref": "#/components/schemas/CarrierOutage"
@@ -168918,6 +168923,11 @@
               "$ref": "#/components/schemas/PlannedTrackingEvent"
             },
             "description": "The steps the carrier named in written_ahead_by wrote in advance whose time has passed, in its own words, oldest first; absent when none, with written_ahead_by, and on a wrapped gift. Apps list them greyed in the timeline under Written in advance by that carrier, as its own page shows them. A step goes once a scan stands at its minute or tells it in the same words within a day. Never scans: see PlannedTrackingEvent."
+          },
+          "checks_stopped_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When Peek stopped checking the parcel on its own: 30 days after the Delivered step the carrier named in written_ahead_by wrote in advance, with no real scan since. Such a carrier adds no scans of its own. A refresh, or a link opened, still checks it, and a real scan it then brings puts it back on Peek's checks, and this goes. Apps add a line under the written step's: Peek stopped checking. Absent otherwise, with written_ahead_by, and on a wrapped gift."
           },
           "carrier_outage": {
             "description": "Set while the carrier tracking the parcel has an outage on its own site and the parcel waits for it: not once it is delivered or returned, not when another source answered for it since, and not on a wrapped gift.",

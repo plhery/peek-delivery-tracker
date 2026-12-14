@@ -128,7 +128,8 @@ describe('shipment details', () => {
     expect(screen.getByText('0 updates')).toBeInTheDocument();
     // Under the status: how far the carrier's pre-written route goes, as no real scan, and the seller is who to ask, GZYL
     // having no help page.
-    expect(screen.getByText(`Pre-written by ${name}, not a real scan: Delivered`)).toHaveClass('detail__arrival--passed');
+    expect(screen.getByText(new RegExp(`^${name}’s plan: Delivered on 14 Sep( 2026)?\\. Written when the order was made, not a scan\\.$`)))
+      .toHaveClass('detail__arrival--passed');
     expect(screen.getByText('If you have any questions, contact the seller.')).toHaveClass('detail__handover');
   });
 
@@ -145,13 +146,13 @@ describe('shipment details', () => {
     view.unmount();
 
     const scanned = show({ ...written, events: [{ id: 'scan', parcelId: 'parcel', stage: 'in_transit', description: 'Arrived at the sorting centre', occurredAt: '2026-09-12T07:00:00Z' }] });
-    expect(screen.getByText('Pre-written by JETSPEED, not a real scan: Delivered')).toHaveClass('detail__arrival--passed');
+    expect(screen.getByText(/^JETSPEED’s plan: Delivered on 14 Sep( 2026)?\. Written when the order was made, not a scan\.$/)).toHaveClass('detail__arrival--passed');
     expect(document.querySelector('.detail__handover')).toHaveTextContent(/^If you have any questions, contact the seller or JETSPEED\.$/);
     scanned.unmount();
 
     // A scan after the written delivery: no step is left to name, and the note says the carrier shows estimates.
     show({ ...written, events: [{ id: 'scan', parcelId: 'parcel', stage: 'in_transit', description: 'Arrived at the sorting centre', occurredAt: '2026-09-15T07:00:00Z' }] });
-    expect(screen.queryByText(/^Pre-written by/)).toBeNull();
+    expect(screen.queryByText(/’s plan: /)).toBeNull();
     note = document.querySelector('.detail__handover')!;
     expect(note).toHaveTextContent('JETSPEED shows estimates rather than real scans. If you have any questions, contact the seller or JETSPEED.');
     expect(within(note as HTMLElement).getByRole('link', { name: 'JETSPEED' }))

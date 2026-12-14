@@ -221,3 +221,27 @@ export function servedWrittenSteps(row: JsonObject, events: readonly JsonObject[
     return told ? [] : [servedStep(step, time)];
   }).sort(oldestFirst);
 }
+
+/** How long Peek follows a parcel on schedule past the "Delivered" its carrier wrote in advance, while no real scan comes. */
+export const WRITTEN_DELIVERY_FOLLOWED_MS = 30 * DAY_MS;
+
+/**
+ * When Peek stopped checking the parcel on schedule, as the API serves it (`checks_stopped_at`): WRITTEN_DELIVERY_FOLLOWED_MS
+ * after the "Delivered" its carrier wrote in advance (`servedWrittenSteps`, the newest when it wrote several), while no real
+ * scan came since: the carrier's newest scan (`routing.last_event_at`) and each of `events` (the shown or stored rows, Peek's
+ * own and a status a check saw without a time aside) are older than that step, and none was stored once checks stopped. Such
+ * a carrier adds no scans of its own. A refresh or a link opened still checks the parcel (scheduledSyncDue in
+ * trackingSync.ts), and a scan it brings back puts the parcel back on its cadence. Null otherwise.
+ */
+export function writtenDeliveryChecksStop(row: JsonObject, events: readonly JsonObject[], now = Date.now()): string | null {
+  const delivered = servedWrittenSteps(row, events, now).filter((step) => step.stage === 'delivered').at(-1);
+  const planned = Date.parse(String(delivered?.occurred_at ?? ''));
+  const stop = planned + WRITTEN_DELIVERY_FOLLOWED_MS;
+  if (!Number.isFinite(planned) || now < stop) return null;
+  const routing = (row.carrier_data as JsonObject).routing as JsonObject;
+  if (Date.parse(String(routing.last_event_at ?? '')) >= planned) return null;
+  const scanned = carrierScans(events).filter((event) => !event.observed && !event.observed_without_provider_timestamp)
+    .some((event) => Date.parse(String(event.occurred_at ?? '')) >= planned
+      || Date.parse(String(event.stored_at ?? event.created_at ?? '')) >= stop);
+  return scanned ? null : new Date(stop).toISOString();
+}

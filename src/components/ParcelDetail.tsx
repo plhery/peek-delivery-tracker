@@ -62,8 +62,8 @@ import {
   providerRequestText,
   writtenAheadLine,
   writtenAheadOnly,
+  writtenAheadPlanLine,
   writtenAheadStep,
-  writtenAheadStepLine,
 } from '../lib/parcelStatus';
 import { awaitingHandover, currentEvent, heldReturn } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
@@ -821,8 +821,9 @@ export function ParcelDetail({
         {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',
           { carrier: displayedCarrier.name })}</p>}
         {roundOver && <p className="detail__arrival detail__arrival--passed">{t('attention.noDeliveryYet')}</p>}
-        {writtenStep ? <p className="detail__arrival detail__arrival--passed">{writtenAheadStepLine(parcel, writtenStep, t)}</p>
+        {writtenStep ? <p className="detail__arrival detail__arrival--passed">{writtenAheadPlanLine(parcel, writtenStep, t, languageTag)}</p>
           : writtenOnly && <p className="detail__arrival detail__arrival--passed">{writtenAheadLine(parcel, t)}</p>}
+        {writtenStep && parcel.checksStoppedAt && <p className="detail__arrival detail__arrival--passed">{t('detail.checksStopped')}</p>}
         {stageNote && <p className="detail__handover">{stageNote}</p>}
         {carrierWaits && <p className="parcel-card__notice detail__flag"><Glyph name="warning" />{t(carrierWaits.recipientAction ? `attention.customs_${carrierWaits.recipientAction}`
           : carrierWaits.stage === 'failed_attempt' ? 'attention.failed_attempt' : 'attention.exception')}</p>}

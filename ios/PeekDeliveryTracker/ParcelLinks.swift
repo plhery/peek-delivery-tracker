@@ -60,6 +60,7 @@ extension Parcel {
             destinationPlace: package.destinationPlace,
             newsAt: package.newsAt
         )
+        shop = package.shop
     }
 
     /// The parcel behind a link this iPhone follows, with the delivery postcode the link asks its owner for

@@ -135,6 +135,32 @@ private struct ShopPageView: ShopPageRepresentable {
     }
 }
 
+/// How Peek's web views of a shop's site look to the shop. On the Mac as on an iPhone: the iPhone's user agent, so the
+/// shop serves the phone pages its rules and the shop reader are written and tested against, and an iPhone's size for
+/// a read's page out of sight (`shopReadPageSize`).
+enum ShopWebLook {
+    /// What WKWebView says it is on an iPhone.
+    static let phoneUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+    /// An iPhone's screen, in points.
+    static let phoneSize = CGSize(width: 430, height: 932)
+    #if os(macOS)
+    static let onMac = true
+    #else
+    static let onMac = false
+    #endif
+}
+
+extension View {
+    /// A read's page out of sight, at an iPhone's size on the Mac (`ShopWebLook`); as laid out elsewhere.
+    @ViewBuilder func shopReadPageSize() -> some View {
+        #if os(macOS)
+        frame(width: ShopWebLook.phoneSize.width, height: ShopWebLook.phoneSize.height)
+        #else
+        self
+        #endif
+    }
+}
+
 /// A shop's page in a web view whose cookies and storage are its site's and account's alone
 /// (`WKWebsiteDataStore(forIdentifier:)`), kept on this device and, on iPhone and iPad, left out of its backups. A
 /// browser's defaults where they matter to a shop's sign-in: JavaScript and cookies on, no link previews, and a page
@@ -157,12 +183,14 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
     private var pageIsError = false
     private var watching: [NSKeyValueObservation] = []
 
-    init(owner: any ShopPageOwner) {
+    /// `asPhone`: the page shows the shop an iPhone's (`ShopWebLook`), as on the Mac.
+    init(owner: any ShopPageOwner, asPhone: Bool = ShopWebLook.onMac) {
         frame = owner
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier: owner.store)
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
-        web = WKWebView(frame: .zero, configuration: configuration)
+        web = WKWebView(frame: asPhone ? CGRect(origin: .zero, size: ShopWebLook.phoneSize) : .zero, configuration: configuration)
+        if asPhone { web.customUserAgent = ShopWebLook.phoneUserAgent }
         super.init()
         #if os(macOS)
         web.appearance = NSAppearance(named: .aqua)

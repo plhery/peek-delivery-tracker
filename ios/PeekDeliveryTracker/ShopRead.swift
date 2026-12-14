@@ -51,6 +51,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     @Published private var ticks: [String: Bool] = [:]
     /// The ticked lines are being added.
     @Published private(set) var adding = false
+    /// How far an Add is: the ticked lines tried, of how many. A guest's go at the pace their lookups allow
+    /// (`ShopLookupPace`), so a long list shows its progress.
+    @Published private(set) var addingDone = 0
+    @Published private(set) var addingOf = 0
     /// The lines added from this read, which show as Already in Peek.
     @Published private(set) var done: Set<String> = []
     /// Why a line ticked couldn't be added, under the list, until the next Add.
@@ -75,6 +79,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private let imports: ShopImports?
     private let pageTimeout: Duration
     private let now: () -> Date
+    /// Whether the read may offer to send Peek a page: an account's (`ParcelStore.sendsShopPages`).
+    private let sendsPages: Bool
     /// When the Track pages were read, which the readings sent say.
     private var readAt: Date
     /// The page loaded last was the shop's answer of an HTTP error.
@@ -98,11 +104,13 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private var cancelled = false
 
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, served: String, reader: String,
-         imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), now: @escaping () -> Date = Date.init) {
+         imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), sendsPages: Bool = true,
+         now: @escaping () -> Date = Date.init) {
         self.rules = rules
         self.site = site
         self.account = account
-        store = shopDataStore(account: account, site: site.site)
+        store = shopDataStore(account: account, site: site.site, defaults: imports?.defaults ?? .standard)
+        self.sendsPages = sendsPages
         start = rules.ordersURL(site)
         self.served = served
         self.reader = reader
@@ -373,12 +381,17 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var numbered: @MainActor (_ site: String) -> Void = { DeliveryAnalytics.shared.action("shop-import-numbered", reason: $0) }
     }
 
-    /// `ParcelStore`'s: what is added goes to the account signed in, readings through `client`.
-    static func adder(_ parcels: ParcelStore, client: ShopImportStore.Client?) -> Adder {
-        Adder(
+    /// `ParcelStore`'s: what is added goes to the account signed in, or to this iPhone for a guest, whose lookups go
+    /// at the pace the service allows them (`pace`); readings through `client`.
+    static func adder(_ parcels: ParcelStore, client: ShopImportStore.Client?, pace: ShopLookupPace? = nil) -> Adder {
+        let pace = pace ?? .shared
+        return Adder(
             add: { [parcels] number, label, carrier, site, order in
-                try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: nil,
-                                      dpdPostcode: nil, orderID: order, shopSite: site)
+                let add = {
+                    try await parcels.add(trackingNumber: number, label: label, carrier: carrier, trackingURL: nil,
+                                          dpdPostcode: nil, orderID: order, shopSite: site)
+                }
+                return parcels.isGuest ? try await pace.run(add) : try await add()
             },
             keepOrder: { [parcels] label, details in try await parcels.keepOrder(label: label, details: details) },
             reading: { parcel, value in try await client?.reading(parcel, value) }
@@ -419,19 +432,25 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     /// without a number as an order, which takes its number when it ships. A line that can't be added is left ticked;
     /// the others leave the list as Already in Peek. Answers how many were added, and the first failure.
     func add(_ list: ShopPickList, with adder: Adder) async -> (added: Int, failure: Error?) {
+        let picked = picked(list)
         adding = true
         failure = nil
+        addingDone = 0
+        addingOf = picked.count
         defer { adding = false }
         var added = 0
         var first: Error?
-        for (pick, order) in picked(list) {
+        for (pick, order) in picked {
             do {
                 try await addOne(pick, order, adder)
                 added += 1
                 done.insert(pick.key)
             } catch {
                 if first == nil { first = error }
+                // The day's lookups are spent, or the Add was given up: the rest would fail alike.
+                if error is DeviceLookupsSpent || Task.isCancelled { break }
             }
+            addingDone += 1
         }
         return (added, first)
     }
@@ -466,7 +485,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     // MARK: Sending a page
 
     /// Whether the shop's signed rules ask for pages (`samples`): the read offers none otherwise.
-    var takesSamples: Bool { rules.samples == true }
+    var takesSamples: Bool { sendsPages && rules.samples == true }
 
     /// What the read's failed screen offers to send, once: the page it ended on, as failed or not understood; nil where
     /// the shop takes no page, or the read didn't end so.
@@ -535,6 +554,57 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private static let other = "other"
 }
 
+// MARK: A guest's lookups
+
+/// The pace of a guest's lookups from Import from shops: the service takes 6 a minute from a phone without an account,
+/// so an Add of more waits for room, at most `perMinute` in any minute, and one the service turns away for now (429)
+/// tries again after the wait it asks, up to `retries` times. The day's lookups spent stops at once.
+@MainActor
+final class ShopLookupPace {
+    static let shared = ShopLookupPace()
+    static let perMinute = 6
+    static let window: TimeInterval = 60
+    static let retries = 2
+    /// The longest wait a 429 is given before trying again.
+    static let longestWait: TimeInterval = 60
+
+    private let now: () -> Date
+    private let sleep: (TimeInterval) async throws -> Void
+    /// When the lookups of the last minute went.
+    private var sent: [Date] = []
+
+    init(now: @escaping () -> Date = Date.init,
+         sleep: @escaping (TimeInterval) async throws -> Void = { try await Task.sleep(for: .seconds($0)) }) {
+        self.now = now
+        self.sleep = sleep
+    }
+
+    /// Runs `lookup` once there is room for it in the minute.
+    func run<Value>(_ lookup: () async throws -> Value) async throws -> Value {
+        var tries = 0
+        while true {
+            try await room()
+            sent.append(now())
+            do {
+                return try await lookup()
+            } catch DeliveryAPIError.rateLimited(let wait) where tries < Self.retries {
+                tries += 1
+                try await sleep(min(max(wait, 1), Self.longestWait))
+            }
+        }
+    }
+
+    /// Waits until fewer than `perMinute` lookups went in the last minute.
+    private func room() async throws {
+        while true {
+            let at = now()
+            sent.removeAll { at.timeIntervalSince($0) >= Self.window }
+            guard sent.count >= Self.perMinute, let first = sent.first else { return }
+            try await sleep(max(Self.window - at.timeIntervalSince(first), 0.1))
+        }
+    }
+}
+
 // MARK: Reads on opening
 
 /// A read on opening that found packages the reader wasn't shown, and how many.
@@ -543,12 +613,14 @@ struct ShopFind {
     let fresh: Int
 }
 
-/// Import from shops' reads as Peek comes to the front, for the account signed in, kept for as long as the app runs:
-/// the one under way (`going`), whose page lies under the app's screen; those that found packages the reader wasn't
-/// shown (`found`), each site's latest; and the one whose pick list shows (`reviewing`). A connected site is read once
-/// its last read is 30 minutes old (`ShopConnection.dueOnOpening`), and tried at most that often while Peek runs, so a
-/// site whose read fails waits too. A read updates what Peek holds (`ShopRead.run`); what it found shows as one line on
-/// the parcel list, and nothing opens by itself.
+/// Import from shops' reads as Peek comes to the front, for the account signed in or the guest
+/// (`ParcelStore.shopImportOwner`), kept for as long as the app runs: the one under way (`going`), whose page lies under
+/// the app's screen; those that found packages the reader wasn't shown (`found`), each site's latest; and the one whose
+/// pick list shows (`reviewing`). A connected site is read once its last read is 30 minutes old
+/// (`ShopConnection.dueOnOpening`), and tried at most that often while Peek runs, so a site whose read fails waits too.
+/// A read updates what Peek holds (`ShopRead.run`); what it found shows as one line on the parcel list, and nothing
+/// opens by itself. On the Mac, Peek running in the menu bar reads the sites due the same way every hour
+/// (`readDueFromMenuBar`), in a page of its own out of sight.
 @MainActor
 final class ShopFinds: ObservableObject {
     static let shared = ShopFinds()
@@ -556,6 +628,14 @@ final class ShopFinds: ObservableObject {
     @Published private(set) var going: ShopRead?
     @Published private(set) var found: [ShopFind] = []
     @Published private(set) var reviewing: ShopRead?
+    /// The reader has a read or a shop's sign-in open in Import from shops: the menu bar's reads wait.
+    var importing = false
+
+    /// How often Peek running in the Mac's menu bar reads the sites due.
+    nonisolated static let menuBarGap: Duration = .seconds(60 * 60)
+
+    /// Sites are being read, on opening or from the menu bar: one round at a time.
+    private var running = false
 
     /// Whom `found` is for.
     private var account: UUID?
@@ -582,9 +662,13 @@ final class ShopFinds: ObservableObject {
     /// Reads `account`'s sites due on opening one after another, against what `parcels` holds, with the rules the server
     /// offers now: none where no site is due, nor where it no longer offers the site. A read given up, as Peek leaves the
     /// front, stops them; that site is read again the next time.
+    /// `attach` gives a read its page where no screen does: the menu bar's.
     func readDue(_ account: UUID, parcels: ParcelStore, store: ShopImportStore? = nil,
-                 connections: ShopConnections = ShopConnections(), imports: ShopImports = ShopImports()) async {
-        guard connections.connections(account).contains(where: { due($0) }) else { return }
+                 connections: ShopConnections = ShopConnections(), imports: ShopImports = ShopImports(),
+                 attach: ((ShopRead) -> Void)? = nil) async {
+        guard !running, connections.connections(account).contains(where: { due($0) }) else { return }
+        running = true
+        defer { running = false }
         let store = store ?? .shared
         let client = parcels.shopImportClient()
         if let client, !Self.preview { await store.read(account, client: client) }
@@ -595,9 +679,11 @@ final class ShopFinds: ObservableObject {
                   // Read from Settings meanwhile, or signed out there.
                   due(connections.connections(account).first { $0.site == site.site }),
                   let served = store.served(for: account, shop: rules.shop) else { continue }
-            let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports)
+            let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports,
+                                sendsPages: client?.sample != nil)
             tried[site.site] = millis()
             going = read
+            attach?(read)
             let outcome = await read.run(ShopRead.holding(parcels, account: account, site: site.site, imports: imports),
                                          with: ShopRead.adder(parcels, client: client))
             going = nil
@@ -609,6 +695,31 @@ final class ShopFinds: ObservableObject {
             let fresh = read.fresh(imports.seen(account, site: site.site)).count
             found.removeAll { $0.read.site.site == site.site }
             if fresh > 0 { found.append(ShopFind(read: read, fresh: fresh)) }
+        }
+    }
+
+    /// Whether the menu bar may read now: no read under way, and the reader in no read, sign-in or pick list.
+    var readsFromMenuBar: Bool { going == nil && !running && !importing && reviewing == nil }
+
+    /// Peek runs in the Mac's menu bar: the sites due are read as on opening, each in a page `attach` gives it, unless a
+    /// read is under way or the reader is in one.
+    func readDueFromMenuBar(_ parcels: ParcelStore, store: ShopImportStore? = nil,
+                            connections: ShopConnections = ShopConnections(), imports: ShopImports = ShopImports(),
+                            attach: @escaping (ShopRead) -> Void) async {
+        guard readsFromMenuBar, let account = ShopImportStore.account(parcels.shopImportOwner) else { return }
+        forAccount(account)
+        await readDue(account, parcels: parcels, store: store, connections: connections, imports: imports, attach: attach)
+    }
+
+    /// Reads from the menu bar every `gap` for as long as the task runs, the first a gap after it starts.
+    func readFromMenuBar(_ parcels: ParcelStore, every gap: Duration = ShopFinds.menuBarGap, store: ShopImportStore? = nil,
+                         connections: ShopConnections = ShopConnections(), imports: ShopImports = ShopImports(),
+                         sleep: (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
+                         when shown: () -> Bool = { true }, attach: @escaping (ShopRead) -> Void) async {
+        while !Task.isCancelled {
+            do { try await sleep(gap) } catch { return }
+            guard shown(), !parcels.isDemo else { continue }
+            await readDueFromMenuBar(parcels, store: store, connections: connections, imports: imports, attach: attach)
         }
     }
 

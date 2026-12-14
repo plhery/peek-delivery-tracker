@@ -166,6 +166,9 @@ final class ParcelStore: ObservableObject {
     private let device: DeviceParcels
     /// A guest's orders without a number, kept on this iPhone for this server.
     private let deviceOrders: DeviceOrders
+    /// Where Import from shops keeps its connections, lines and a guest's owner on this device.
+    let shopImportDefaults: UserDefaults
+    private var shopImports: ShopImports { ShopImports(defaults: shopImportDefaults) }
     private let deviceNotifications: DeviceNotificationAccess
     private let demoShares = DemoParcelShares()
     private let shareNotes = ParcelShareNotes()
@@ -256,8 +259,10 @@ final class ParcelStore: ObservableObject {
     /// `checks` and `checkClock`: what counts the checks an opening brought forward and times them, which a test gives.
     init(configuration: AppConfiguration = .current, session: SessionStore, localizer: Localizer, transport: URLSession = .shared,
          device: DeviceParcels? = nil, deviceOrders: DeviceOrders? = nil, deviceNotifications: DeviceNotificationAccess = .system,
-         checks: ParcelChecks? = nil, checkClock: ParcelCheckClock = ParcelCheckClock()) {
+         checks: ParcelChecks? = nil, checkClock: ParcelCheckClock = ParcelCheckClock(),
+         shopImportDefaults: UserDefaults = .standard) {
         self.configuration = configuration
+        self.shopImportDefaults = shopImportDefaults
         self.checks = checks ?? ParcelChecks { DeliveryAnalytics.shared.action($0) }
         self.checkClock = checkClock
         self.deviceNotifications = deviceNotifications
@@ -676,6 +681,10 @@ final class ParcelStore: ObservableObject {
             return
         }
         if !isDemo {
+            // What a guest connected in Import from shops carries on in the account, before its orders and parcels move.
+            if let account = session.user?.id, let left = ShopImportHandover.move(to: account, defaults: shopImportDefaults) {
+                for site in left.sites { Task { await forgetShopData(account: left.guest, site: site) } }
+            }
             await claimDeviceParcels()
             await bringDeviceOrdersAlong()
         }
@@ -1028,6 +1037,8 @@ final class ParcelStore: ObservableObject {
                 added = followed
             }
             try session.checkGeneration(generation)
+            // A package read on a shop's site is that shop's, as the server files an account's.
+            if let shopSite, added.fromShop == nil, let taken = try? device.setShop(id: added.id, shop: shopSite) { added = taken }
             if let order { added = numbered(added, from: order) }
             parcel = added
             // A lookup can take others' places, such as the start of its number looked up a minute before.
@@ -1282,10 +1293,51 @@ final class ParcelStore: ObservableObject {
         )
     }
 
+    /// Whom Import from shops is kept for on this device: the account signed in, or a guest's own owner
+    /// (`ShopImportGuest`), made as this is first asked. Nil in the demo and signed out.
+    var shopImportOwner: UUID? {
+        if isDemo { return nil }
+        if let user = session.user { return user.id }
+        return isGuest && tracksWithoutAccount ? ShopImportGuest.owner(shopImportDefaults) : nil
+    }
+
+    /// Whether a read of a shop may offer to send Peek a page: an account's alone.
+    var sendsShopPages: Bool { shopImportClient()?.sample != nil }
+
     /// How Settings asks which shops the account may import from, and what a read of a shop sends Peek
-    /// (`ShopImport.swift`). Nil without an account: guests and the demo never ask.
+    /// (`ShopImport.swift`). A guest asks through the parcels' links (`DeviceParcels`): the guest routes, and the
+    /// parcels of the site's that a read finds signed out are paused here, as the service pauses an account's. Nil in
+    /// the demo and signed out.
     func shopImportClient() -> ShopImportStore.Client? {
-        guard session.user != nil, !isDemo else { return nil }
+        guard !isDemo else { return nil }
+        if session.user == nil {
+            guard isGuest, tracksWithoutAccount else { return nil }
+            let generation = session.generation
+            return ShopImportStore.Client(
+                read: { [self] tag in
+                    let answer = try await device.shopImport(tag: tag)
+                    try session.checkGeneration(generation)
+                    return answer
+                },
+                reading: { [self] parcel, value in
+                    try session.checkGeneration(generation)
+                    try await device.shopReading(id: parcel, value)
+                    try session.checkGeneration(generation)
+                    mutationRevision += 1
+                    parcels = device.list()
+                },
+                result: { [self] value in
+                    try session.checkGeneration(generation)
+                    if Self.changesShopPause(value.outcome) {
+                        device.pauseShop(site: value.site, Self.shopPause(value.outcome))
+                        mutationRevision += 1
+                        parcels = device.list()
+                    }
+                    try await device.shopRead(value)
+                },
+                sample: nil
+            )
+        }
         let generation = session.generation
         return ShopImportStore.Client(
             read: { [self] tag in
@@ -1306,6 +1358,23 @@ final class ParcelStore: ObservableObject {
                 return try await api.sendShopPage(value)
             }
         )
+    }
+
+    /// Whether a read of a shop's site that ended with `outcome` changes its parcels' pause, as the service changes an
+    /// account's (`pause_shop_site`): a read that failed or wasn't understood leaves it.
+    static func changesShopPause(_ outcome: ShopReadResultRequestOutcome) -> Bool {
+        outcome != .failed && outcome != .notUnderstood
+    }
+
+    /// The pause a read that ended with `outcome` leaves its site's parcels with: signed out, a check or disconnected
+    /// pauses them; read or nothing new clears it.
+    static func shopPause(_ outcome: ShopReadResultRequestOutcome) -> ShopPause? {
+        switch outcome {
+        case .signedOut: .signedOut
+        case .check: .check
+        case .disconnected: .disconnected
+        case .read, .nothing, .failed, .notUnderstood: nil
+        }
     }
 
     /// How Settings reaches the account's forwarding address for adding parcels by email. Nil without an account: the
@@ -3100,9 +3169,11 @@ final class ParcelStore: ObservableObject {
         guard session.user != nil, !isDemo else { return }
         let generation = session.generation
         for order in deviceOrders.load() {
-            guard let kept = try? await api.moveOrder(order) else { return }
+            guard let account = session.user?.id, let moved = try? await api.moveOrder(order) else { return }
             // Kept, it leaves the device even if the account changed meanwhile: it is in the account it went to.
-            if kept { deviceOrders.save(deviceOrders.load().filter { $0.id != order.id }) }
+            if moved.kept { deviceOrders.save(deviceOrders.load().filter { $0.id != order.id }) }
+            // A line of a shop's pick list it was kept from follows it, and its number still turns it into a parcel.
+            if let id = moved.id { shopImports.renumber(account, order: order.id, to: id) }
             guard generation == session.generation else { return }
         }
     }

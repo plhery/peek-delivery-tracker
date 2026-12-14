@@ -436,6 +436,29 @@ struct ShopImports {
         defaults.set(try? JSONEncoder().encode(all), forKey: Self.seenKey(account))
     }
 
+    /// `from`'s lines and the lines it was shown join `to`'s, `to`'s own kept where both have one; `from`'s go.
+    func move(from: UUID, to: UUID) {
+        var lines = all(to)
+        for (site, theirs) in all(from) { lines[site] = (lines[site] ?? [:]).merging(theirs) { mine, _ in mine } }
+        if !lines.isEmpty { defaults.set(try? JSONEncoder().encode(lines), forKey: Self.key(to)) }
+        for (site, keys) in allSeen(from) { saw(to, site: site, keys: keys) }
+        defaults.removeObject(forKey: Self.key(from))
+        defaults.removeObject(forKey: Self.seenKey(from))
+    }
+
+    /// The order `old`, kept from a line, is `new` from now on: a guest's order moved into the account.
+    func renumber(_ account: UUID, order old: UUID, to new: UUID) {
+        var lines = all(account)
+        var changed = false
+        for (site, kept) in lines {
+            for (key, line) in kept where line.order == old {
+                lines[site]?[key] = ShopImport(parcel: line.parcel, order: new)
+                changed = true
+            }
+        }
+        if changed { defaults.set(try? JSONEncoder().encode(lines), forKey: Self.key(account)) }
+    }
+
     private func put(_ account: UUID, _ site: String, _ key: String, _ value: ShopImport) {
         var all = all(account)
         all[site, default: [:]][key] = value

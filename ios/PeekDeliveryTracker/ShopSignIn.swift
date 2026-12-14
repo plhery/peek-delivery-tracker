@@ -73,9 +73,15 @@ extension ShopImportRules {
 
 /// The web data of `account`'s sign-in to `site`: a website data store of its own, named by this identifier, so that
 /// nothing of it is shared with another site, another account signed in to Peek on this device, or the app's other
-/// pages. The same account and site always name the same store.
-func shopDataStore(account: UUID, site: String) -> UUID {
-    var bytes = Array(SHA256.hash(data: Data("shop-\(site.lowercased())-\(account.uuidString.lowercased())".utf8)).prefix(16))
+/// pages. The same account and site always name the same store: the one its owner made, or the one a guest signed in to
+/// before signing in to Peek, which the account took over (`ShopImportHandover`).
+func shopDataStore(account: UUID, site: String, defaults: UserDefaults = .standard) -> UUID {
+    shopDataStore(named: ShopImportHandover.storeOwner(account, site: site, defaults: defaults) ?? account, site: site)
+}
+
+/// The store `owner`'s sign-in to `site` made.
+private func shopDataStore(named owner: UUID, site: String) -> UUID {
+    var bytes = Array(SHA256.hash(data: Data("shop-\(site.lowercased())-\(owner.uuidString.lowercased())".utf8)).prefix(16))
     // A name-based UUID (RFC 9562's version 8, its variant 10).
     bytes[6] = (bytes[6] & 0x0F) | 0x80
     bytes[8] = (bytes[8] & 0x3F) | 0x80
@@ -110,6 +116,82 @@ struct ShopConnection: Codable, Equatable {
     func dueOnOpening(_ now: Int64) -> Bool {
         state == .connected && now - (read ?? since) >= Self.openingReadGap
     }
+}
+
+/// Whom a guest's Import from shops is kept for on this device: an owner of its own, made as Import from shops is first
+/// asked for without an account and kept until the guest signs in to Peek, which keys their connections, lines and web
+/// data as an account's id keys an account's. Never sent anywhere.
+enum ShopImportGuest {
+    static let key = "sdt.shopImportGuest.v1"
+
+    /// The guest's owner, made now where there is none.
+    static func owner(_ defaults: UserDefaults = .standard) -> UUID {
+        if let owner = existing(defaults) { return owner }
+        let owner = UUID()
+        defaults.set(owner.uuidString.lowercased(), forKey: key)
+        return owner
+    }
+
+    /// The guest's owner, if one was made.
+    static func existing(_ defaults: UserDefaults = .standard) -> UUID? {
+        defaults.string(forKey: key).flatMap(UUID.init(uuidString:))
+    }
+
+    /// The next guest starts afresh.
+    static func forget(_ defaults: UserDefaults = .standard) {
+        defaults.removeObject(forKey: key)
+    }
+}
+
+/// What a guest's Import from shops becomes as they sign in to Peek on this device: the account carries on with it. Each
+/// site the guest connected that the account hasn't is the account's, as it stood, and its web data with it, so the
+/// shop's sign-in holds and the reader doesn't sign in to the shop again; the lines its pick lists added and showed join
+/// the account's. A site the account has already stays the account's, and the guest's sign-in to it is forgotten. The
+/// guest's owner goes: a guest on this device later starts with nothing of the account's.
+enum ShopImportHandover {
+    /// Moves the guest's Import from shops to `account`, and answers the sites whose web data, the guest's (`guest`), is
+    /// to be forgotten (`forgetShopData`). Nothing where no guest connected a shop.
+    @discardableResult
+    static func move(to account: UUID, defaults: UserDefaults = .standard) -> (guest: UUID, sites: [String])? {
+        guard let guest = ShopImportGuest.existing(defaults), guest != account else { return nil }
+        let connections = ShopConnections(defaults: defaults)
+        let theirs = connections.connections(guest)
+        let mine = connections.connections(account)
+        var taken = stores(account, defaults)
+        var forgotten: [String] = []
+        for connection in theirs {
+            if mine.contains(where: { $0.site == connection.site }) {
+                forgotten.append(connection.site)
+            } else {
+                taken[connection.site.lowercased()] = guest.uuidString.lowercased()
+            }
+        }
+        let moved = theirs.filter { connection in !mine.contains { $0.site == connection.site } }
+        connections.replace(account, with: mine + moved)
+        connections.replace(guest, with: [])
+        defaults.set(taken, forKey: storesKey(account))
+        ShopImports(defaults: defaults).move(from: guest, to: account)
+        ShopImportGuest.forget(defaults)
+        return (guest, forgotten)
+    }
+
+    /// The guest whose store `account` took over for `site`, if it did.
+    static func storeOwner(_ account: UUID, site: String, defaults: UserDefaults = .standard) -> UUID? {
+        stores(account, defaults)[site.lowercased()].flatMap(UUID.init(uuidString:))
+    }
+
+    /// `account` no longer uses the store it took over for `site`: its next sign-in to the site makes its own.
+    static func release(_ account: UUID, site: String, defaults: UserDefaults = .standard) {
+        var taken = stores(account, defaults)
+        guard taken.removeValue(forKey: site.lowercased()) != nil else { return }
+        if taken.isEmpty { defaults.removeObject(forKey: storesKey(account)) } else { defaults.set(taken, forKey: storesKey(account)) }
+    }
+
+    private static func stores(_ account: UUID, _ defaults: UserDefaults) -> [String: String] {
+        defaults.dictionary(forKey: storesKey(account)) as? [String: String] ?? [:]
+    }
+
+    static func storesKey(_ account: UUID) -> String { "sdt.shopDataFrom.v1.\(account.uuidString.lowercased())" }
 }
 
 /// The sites this device is connected to, for each account signed in to Peek on it: kept on this device alone, never
@@ -153,6 +235,11 @@ struct ShopConnections {
     /// (`ShopImportPage`).
     func disconnect(_ account: UUID, sites: Set<String>) {
         save(connections(account).filter { !sites.contains($0.site) }, account)
+    }
+
+    /// `account`'s connections are `connections` from now: none forgets them all.
+    func replace(_ account: UUID, with connections: [ShopConnection]) {
+        if connections.isEmpty { defaults.removeObject(forKey: Self.key(account)) } else { save(connections, account) }
     }
 
     private func save(_ connections: [ShopConnection], _ account: UUID) {

@@ -49,6 +49,9 @@ struct DeviceParcel: Codable, Equatable, Sendable {
     /// The shop it was bought from, as its order named it when its number was added here, stored as the service stores
     /// an account's (`FromShop.storedName`); it goes into an account with it. Nil where none was named.
     var shop: String? = nil
+    /// Why Peek stopped reading the shop's site it was imported from (`ParcelShop.paused`): kept here, as the service
+    /// keeps an account's, from how this iPhone's last read of the site ended. Nil while the site is read.
+    var shopPaused: ShopPause? = nil
 
     var isViewer: Bool { viewer == true }
     var isMuted: Bool { muted == true }
@@ -183,9 +186,18 @@ struct DeviceParcelClient: Sendable {
     /// carrier that can't be asked throw `DevicePostcodeRefusal`. None for a client that can't, which moves the link to
     /// the carrier instead.
     var addPostcode: (@Sendable (_ linkID: String, _ key: String, ParcelLinkPostcodeRequest) async throws -> PublicParcelResponse?)? = nil
+    /// Import from shops without an account (`GET /api/public/shop-import`): the same shops and rules as an account's,
+    /// `.closed` while the server keeps it from guests.
+    var shopImport: @Sendable (_ tag: String?) async throws -> ShopImportAnswer = { _ in .closed }
+    /// What the phone read on the shop's Track page for a parcel of this iPhone's own imported from that shop, with the
+    /// link's owner key: the parcel as it then stands, nil when the service has no such link for the key (its 404).
+    var shopReading: @Sendable (_ linkID: String, _ key: String, ShopReadingRequest) async throws -> PublicParcelResponse? = { _, _, _ in nil }
+    /// How a read of a shop's site went, counted.
+    var shopRead: @Sendable (ShopReadResultRequest) async throws -> Void = { _ in }
 
     static func api(configuration: AppConfiguration, transport: URLSession = .shared, verification: NativeVerification = .shared) -> DeviceParcelClient {
-        @Sendable func send(_ path: String, method: String, key: String? = nil, query: [URLQueryItem] = [], body: Data? = nil) async throws -> (Data, HTTPURLResponse) {
+        @Sendable func send(_ path: String, method: String, key: String? = nil, query: [URLQueryItem] = [], body: Data? = nil,
+                            headers: [String: String] = [:]) async throws -> (Data, HTTPURLResponse) {
             var url = configuration.apiBaseURL.appending(path: path)
             if !query.isEmpty { url.append(queryItems: query) }
             var request = URLRequest(url: url,
@@ -195,6 +207,7 @@ struct DeviceParcelClient: Sendable {
             request.setValue("application/json", forHTTPHeaderField: "Accept")
             request.namePeekInputs()
             if let key { request.setValue(key, forHTTPHeaderField: "X-Parcel-Key") }
+            for (name, value) in headers { request.setValue(value, forHTTPHeaderField: name) }
             if let body {
                 request.setValue("application/json", forHTTPHeaderField: "Content-Type")
                 request.httpBody = body
@@ -313,6 +326,29 @@ struct DeviceParcelClient: Sendable {
                 default:
                     throw failure(data, response)
                 }
+            },
+            shopImport: { tag in
+                let (data, response) = try await send("api/public/shop-import", method: "GET",
+                                                      query: [URLQueryItem(name: "schema", value: String(ShopImportRules.readSchema))],
+                                                      headers: tag.map { ["If-None-Match": $0] } ?? [:])
+                // The service's own 404, with its JSON error: closed to guests. A proxy's while the server restarts throws.
+                if response.statusCode == 404, (try? JSONSerialization.jsonObject(with: data)) is [String: Any] { return .closed }
+                if response.statusCode == 304 { return .unchanged }
+                guard response.statusCode == 200 else { throw failure(data, response) }
+                let read = try ShopImportResponseReader.read(data)
+                return .rules(read.value, tag: response.value(forHTTPHeaderField: "ETag"), served: read.served)
+            },
+            shopReading: { linkID, key, reading in
+                let (data, response) = try await send("api/public/parcels/\(linkID)/shop-reading", method: "POST", key: key,
+                                                      body: try JSONEncoder.deliveryTracker.encode(reading))
+                if response.isServiceNotFound(data) { return nil }
+                guard response.statusCode == 200 else { throw failure(data, response) }
+                return try decode(PublicParcelResponse.self, data)
+            },
+            shopRead: { result in
+                let (data, response) = try await send("api/public/shop-import/reads", method: "POST",
+                                                      body: try JSONEncoder.deliveryTracker.encode(result))
+                guard response.statusCode == 200 else { throw failure(data, response) }
             }
         )
     }
@@ -570,7 +606,10 @@ final class DeviceParcels {
             lookupCountryHint: request.lookupCountryHint,
             language: AppLanguage.current.rawValue,
             // Who named the carrier, from Add only: a lookup again in place of a lost link sends none.
-            carrierFrom: request.carrierFrom.flatMap { PublicLookupRequestCarrierFrom(rawValue: $0.rawValue) }
+            carrierFrom: request.carrierFrom.flatMap { PublicLookupRequestCarrierFrom(rawValue: $0.rawValue) },
+            // How it came, and from which shop's site, counted as an account's are.
+            addedBy: request.addedBy.flatMap { PublicLookupRequestAddedBy(rawValue: $0.rawValue) },
+            shopSite: request.shopSite
         ))
         guard ParcelLinkRoute.validID(response.link.id) else { throw DeliveryAPIError.invalidResponse }
         var entry = DeviceParcel(linkID: response.link.id, label: request.label ?? "", archivedAt: nil,
@@ -795,6 +834,45 @@ final class DeviceParcels {
     /// The shop it was bought from, by its name; nil forgets it.
     func setShop(id: UUID, shop: String?) throws -> Parcel {
         try update(id) { $0.shop = shop.flatMap(FromShop.storedName) }
+    }
+
+    // MARK: - Import from shops
+
+    /// The shops and rules the service offers this iPhone without an account (`DeviceParcelClient.shopImport`).
+    func shopImport(tag: String?) async throws -> ShopImportAnswer {
+        guard let client else { throw DeliveryAPIError.serviceFailed(503) }
+        return try await client.shopImport(tag)
+    }
+
+    /// What the phone read on the shop's Track page for `id`, a lookup of this iPhone's own imported from the shop: the
+    /// service keeps it as the parcel's status, and the parcel takes its answer.
+    func shopReading(id: UUID, _ value: ShopReadingRequest) async throws {
+        guard let client, let entry = entries.first(where: { $0.parcel.id == id && !$0.isViewer && !$0.isFrozen }),
+              let key = keys[entry.linkID] else { throw DeliveryAPIError.parcelMissing }
+        guard let response = try await client.shopReading(entry.linkID, key, value) else { throw DeliveryAPIError.parcelMissing }
+        heard(response.notice)
+        guard let index = entries.firstIndex(where: { $0.linkID == entry.linkID }) else { return }
+        entries[index].take(Parcel(shared: response.package, link: response.link))
+        entries[index].checkedAt = now()
+        save()
+    }
+
+    /// How a read of a shop's site went (`DeviceParcelClient.shopRead`).
+    func shopRead(_ value: ShopReadResultRequest) async throws {
+        guard let client else { throw DeliveryAPIError.serviceFailed(503) }
+        try await client.shopRead(value)
+    }
+
+    /// Marks why Peek stopped reading `site` on the parcels of this iPhone's own imported from it and not archived, or
+    /// clears it with nil, as the service marks an account's when a read of the site ends.
+    func pauseShop(site: String, _ paused: ShopPause?) {
+        var changed = false
+        for index in entries.indices where !entries[index].isViewer && entries[index].archivedAt == nil
+            && entries[index].parcel.shop?.site == site && entries[index].shopPaused != paused {
+            entries[index].shopPaused = paused
+            changed = true
+        }
+        if changed { save() }
     }
 
     // MARK: - Notes
@@ -1460,6 +1538,8 @@ final class DeviceParcels {
         parcel.note = entry.note
         // As is the shop its order named, which an account's parcel has from the service.
         if let shop = FromShop(stored: entry.shop) { parcel.fromShop = shop }
+        // Its shop's site as this iPhone last read it: paused here, as the service pauses an account's.
+        if let paused = entry.shopPaused { parcel.shop?.paused = paused }
         parcel.files = noteFiles.packageFiles(of: entry.linkID)
         parcel.archivedAt = entry.archivedAt
         // Without an account, the device keeps what was seen: the news it had when the parcel was last opened here.

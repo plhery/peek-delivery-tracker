@@ -68,6 +68,9 @@ struct ShopImportPage: View {
             shopPage(shop)
         }
         .onAppear { reload() }
+        // A read or sign-in open here: the Mac's menu bar reads none meanwhile.
+        .onChange(of: cover != nil, initial: true) { _, open in ShopFinds.shared.importing = open }
+        .onDisappear { ShopFinds.shared.importing = false }
         // The server no longer offers the shop, or a site of it to connect: its page goes.
         .onChange(of: opened.flatMap { page($0) }) { _, page in
             if page == nil { opened = nil }
@@ -150,7 +153,8 @@ struct ShopImportPage: View {
     @discardableResult
     private func startRead(_ rules: ShopImportRules, _ site: ShopImportSite) -> Bool {
         guard let served = store.served(for: account, shop: rules.shop), let reader = ShopReading.reader else { return false }
-        cover = .read(ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports))
+        cover = .read(ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports,
+                               sendsPages: parcels.sendsShopPages))
         return true
     }
 
@@ -369,6 +373,8 @@ private enum ShopCover: Identifiable {
 @MainActor
 func forgetShopData(account: UUID, site: String) async {
     let store = shopDataStore(account: account, site: site)
+    // A store taken over from a guest goes too: the next sign-in makes the account's own.
+    ShopImportHandover.release(account, site: site)
     do {
         try await WKWebsiteDataStore.remove(forIdentifier: store)
     } catch {

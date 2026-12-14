@@ -214,6 +214,88 @@ final class ShopReadTests: XCTestCase {
         XCTAssertFalse(read.adding)
     }
 
+    /// An Add says how far it is, line by line; the day's lookups spent stop it, as the rest would fail alike.
+    func testAnAddShowsHowFarItIsAndStopsWhenTheDaysLookupsAreSpent() async throws {
+        let read = read(AnswerPage(Self.pages()))
+        _ = await read.run(inPeek: [])
+        let list = try list(read)
+        read.tickAll(list)
+        let added = Added()
+        var adder = added.adder
+        let add = adder.add
+        var steps: [String] = []
+        adder.add = { number, label, carrier, site, order in
+            steps.append("\(read.addingDone)/\(read.addingOf)")
+            return try await add(number, label, carrier, site, order)
+        }
+        let (count, failure) = await read.add(list, with: adder)
+        XCTAssertNil(failure)
+        XCTAssertEqual(count, 3)
+        XCTAssertEqual(steps, ["0/3", "1/3"])
+        XCTAssertEqual(read.addingDone, 3)
+
+        let spent = self.read(AnswerPage(Self.pages()))
+        _ = await spent.run(inPeek: [])
+        let again = try self.list(spent)
+        spent.tickAll(again)
+        let refused = Added()
+        refused.addFailure = DeviceLookupsSpent()
+        let (none, why) = await spent.add(again, with: refused.adder)
+        XCTAssertEqual(none, 0)
+        XCTAssertTrue(why is DeviceLookupsSpent)
+        XCTAssertTrue(refused.orders.isEmpty, "Nothing more is tried")
+        XCTAssertEqual(spent.picked(again).count, 3, "Each stays ticked")
+    }
+
+    /// A guest's lookups go 6 a minute: the seventh waits for the first to be a minute old. One the service turns away
+    /// for now tries again after the wait it asks, at most a minute, twice at most.
+    func testAGuestsLookupsGoSixAMinuteAndTryAgainWhenTurnedAway() async throws {
+        var clock = Date(timeIntervalSince1970: 1_800_000_000)
+        var waits: [TimeInterval] = []
+        let pace = ShopLookupPace(now: { clock }, sleep: { waits.append($0); clock += $0 })
+        for _ in 0..<8 {
+            _ = try await pace.run { clock += 1 }
+        }
+        XCTAssertEqual(waits, [54], "The seventh, at 6 s, waits until the first is a minute old")
+
+        let busy = ShopLookupPace(now: { clock }, sleep: { waits.append($0); clock += $0 })
+        waits = []
+        var tries = 0
+        let value = try await busy.run { () async throws -> String in
+            tries += 1
+            if tries < 3 { throw DeliveryAPIError.rateLimited(5) }
+            return "added"
+        }
+        XCTAssertEqual(value, "added")
+        XCTAssertEqual(waits, [5, 5])
+
+        let full = ShopLookupPace(now: { clock }, sleep: { waits.append($0); clock += $0 })
+        waits = []
+        tries = 0
+        do {
+            _ = try await full.run { () async throws -> Int in
+                tries += 1
+                throw DeliveryAPIError.rateLimited(500)
+            }
+            XCTFail("Turned away three times")
+        } catch DeliveryAPIError.rateLimited {}
+        XCTAssertEqual(tries, 3)
+        XCTAssertEqual(waits, [60, 60])
+
+        let spent = ShopLookupPace(now: { clock }, sleep: { waits.append($0); clock += $0 })
+        waits = []
+        tries = 0
+        do {
+            _ = try await spent.run { () async throws -> Int in
+                tries += 1
+                throw DeviceLookupsSpent()
+            }
+            XCTFail("Spent")
+        } catch is DeviceLookupsSpent {}
+        XCTAssertEqual(tries, 1)
+        XCTAssertEqual(waits, [])
+    }
+
     func testANumberInPeekIsGreyedAndNotTicked() async throws {
         let read = read(AnswerPage(Self.pages()))
         _ = await read.run(inPeek: [ShopReading.number("1Z 999 AA1 0123456784")])

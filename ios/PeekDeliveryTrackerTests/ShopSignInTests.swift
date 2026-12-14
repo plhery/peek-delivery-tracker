@@ -325,6 +325,103 @@ final class ShopSignInTests: XCTestCase {
         page.web.stopLoading()
     }
 
+    /// On the Mac, the shop sees an iPhone's web view: its user agent, so it serves the phone pages the rules and the
+    /// shop reader are written for, and an iPhone's size. On an iPhone, WebKit's own, which is that one.
+    func testTheMacShowsShopsAnIPhonesWebView() async throws {
+        func agent(_ page: WebKitShopPage) async throws -> String? {
+            page.web.loadHTMLString("<html><body></body></html>", baseURL: nil)
+            for _ in 0..<100 {
+                if !page.web.isLoading, let agent = await page.evaluate("navigator.userAgent") { return agent }
+                try await Task.sleep(for: .milliseconds(50))
+            }
+            return nil
+        }
+        let phone = WebKitShopPage(owner: frame(), asPhone: true)
+        XCTAssertEqual(phone.web.customUserAgent, ShopWebLook.phoneUserAgent)
+        XCTAssertEqual(phone.web.frame.size, ShopWebLook.phoneSize)
+        let shown = try await agent(phone)
+        XCTAssertEqual(shown, ShopWebLook.phoneUserAgent)
+        XCTAssertTrue(ShopWebLook.phoneUserAgent.hasPrefix("Mozilla/5.0 (iPhone; CPU iPhone OS "))
+        XCTAssertTrue(ShopWebLook.phoneUserAgent.contains(" Mobile/"))
+        #if os(iOS)
+        XCTAssertFalse(ShopWebLook.onMac)
+        let own = WebKitShopPage(owner: frame())
+        XCTAssertEqual(own.web.customUserAgent ?? "", "", "An iPhone's own")
+        if UIDevice.current.userInterfaceIdiom == .phone {
+            // What an iPhone's web view says it is, but for the system version Safari freezes, which moves in a release.
+            func shape(_ agent: String?) -> String? {
+                agent?.replacingOccurrences(of: #"iPhone OS [0-9_]+ "#, with: "iPhone OS * ", options: .regularExpression)
+            }
+            let real = try await agent(own)
+            XCTAssertEqual(shape(real), shape(ShopWebLook.phoneUserAgent))
+        }
+        #else
+        XCTAssertTrue(ShopWebLook.onMac)
+        XCTAssertEqual(WebKitShopPage(owner: frame()).web.customUserAgent, ShopWebLook.phoneUserAgent)
+        #endif
+    }
+
+    /// A guest's Import from shops goes to the account they sign in to on this device: each site the account hasn't
+    /// connected is the account's as it stood, with the guest's sign-in to it, so the shop doesn't ask again; one it has
+    /// stays its own, and the guest's sign-in to it goes. The lines join the account's, the account's own kept. The next
+    /// guest starts afresh.
+    func testAGuestsShopsGoToTheAccountTheySignInTo() throws {
+        let suite = "ShopSignInTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        XCTAssertNil(ShopImportHandover.move(to: one, defaults: defaults), "No guest, nothing to move")
+        let guest = ShopImportGuest.owner(defaults)
+        XCTAssertEqual(ShopImportGuest.owner(defaults), guest, "Made once")
+        var clock = Date(timeIntervalSince1970: 1_800_000_000)
+        let connections = ShopConnections(defaults: defaults, now: { clock })
+        connections.connected(guest, shop: "amazon", site: "amazon.fr")
+        connections.connected(guest, shop: "amazon", site: "amazon.de")
+        clock += 60
+        connections.read(guest, site: "amazon.fr", state: .connected)
+        connections.connected(one, shop: "amazon", site: "amazon.de")
+        let theirs = connections.connections(guest)
+        let mine = connections.connections(one)
+        let imports = ShopImports(defaults: defaults)
+        let parcel = UUID(), order = UUID(), own = UUID()
+        imports.parcel(guest, site: "amazon.fr", key: "kettle", id: parcel)
+        imports.order(guest, site: "amazon.fr", key: "lamp", id: order)
+        imports.saw(guest, site: "amazon.fr", keys: ["kettle", "lamp"])
+        imports.parcel(one, site: "amazon.fr", key: "kettle", id: own)
+
+        let left = try XCTUnwrap(ShopImportHandover.move(to: one, defaults: defaults))
+        XCTAssertEqual(left.guest, guest)
+        XCTAssertEqual(left.sites, ["amazon.de"], "The guest's sign-in to a site the account has goes")
+        XCTAssertEqual(Set(connections.connections(one).map(\.site)), ["amazon.fr", "amazon.de"])
+        XCTAssertEqual(connections.connections(one).first { $0.site == "amazon.fr" }, theirs.first { $0.site == "amazon.fr" },
+                       "As it stood, its last read kept")
+        XCTAssertEqual(connections.connections(one).first { $0.site == "amazon.de" }, mine.first)
+        XCTAssertEqual(connections.connections(guest), [])
+        // The account reads amazon.fr with the guest's sign-in, and amazon.de with its own.
+        XCTAssertEqual(shopDataStore(account: one, site: "amazon.fr", defaults: defaults), shopDataStore(account: guest, site: "amazon.fr"))
+        XCTAssertEqual(shopDataStore(account: one, site: "AMAZON.FR", defaults: defaults), shopDataStore(account: guest, site: "amazon.fr"))
+        XCTAssertEqual(shopDataStore(account: one, site: "amazon.de", defaults: defaults), shopDataStore(account: one, site: "amazon.de"))
+        XCTAssertEqual(shopDataStore(account: two, site: "amazon.fr", defaults: defaults), shopDataStore(account: two, site: "amazon.fr"))
+        // The lines, the account's own kept, and those it was shown.
+        XCTAssertEqual(imports.of(one, site: "amazon.fr"), ["kettle": ShopImport(parcel: own), "lamp": ShopImport(order: order)])
+        XCTAssertEqual(imports.seen(one, site: "amazon.fr"), ["kettle", "lamp"])
+        XCTAssertEqual(imports.of(guest, site: "amazon.fr"), [:])
+        // The order moved into the account takes its new id along.
+        let moved = UUID()
+        imports.renumber(one, order: order, to: moved)
+        XCTAssertEqual(imports.of(one, site: "amazon.fr")["lamp"], ShopImport(order: moved))
+
+        // The next guest starts afresh, and the account keeps what it has.
+        XCTAssertNil(ShopImportGuest.existing(defaults))
+        XCTAssertNotEqual(ShopImportGuest.owner(defaults), guest)
+        XCTAssertEqual(ShopImportHandover.move(to: one, defaults: defaults)?.sites, [], "A guest who connected nothing")
+        XCTAssertEqual(connections.connections(one).count, 2)
+        XCTAssertEqual(shopDataStore(account: one, site: "amazon.fr", defaults: defaults), shopDataStore(account: guest, site: "amazon.fr"))
+
+        // Disconnected, the account's next sign-in to the site makes its own store.
+        ShopImportHandover.release(one, site: "amazon.fr", defaults: defaults)
+        XCTAssertEqual(shopDataStore(account: one, site: "amazon.fr", defaults: defaults), shopDataStore(account: one, site: "amazon.fr"))
+    }
+
     /// The web view's data stays on this device: out of iCloud and computer backups.
     func testTheSignInsStayOutOfBackups() throws {
         let page = WebKitShopPage(owner: frame())

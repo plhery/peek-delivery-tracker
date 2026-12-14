@@ -313,7 +313,8 @@ Key server modules:
     be offered again. The demo keeps none. The iPhone, iPad, Mac and Android apps keep a guest's orders the same way, in
     the app's settings for its server (`DeviceOrders` in each app's `ParcelOrders`): Add keeps one by its name when no
     number is typed, and each start of an account brings them in as it brings the device's parcels. On the iPhone, iPad
-    and Mac a guest's order keeps its shop, day and stage as an account's does, and goes into the account with them; its
+    and Mac a guest's order keeps its shop, day and stage as an account's does, and goes into the account with them (a
+    day the server would refuse, over two years old or after tomorrow, is left out); its
     number gives the parcel its shop, which the claim takes along. Android does the same (`ShopNames` spells a shop as
     `src/lib/shops.ts` does).
   - A lookup whose number starts with the number of one the browser, or the iPhone or Android
@@ -786,6 +787,16 @@ Key server modules:
     `apply_link_shop_reading`); see Parcel links. A guest sends no page
     (`/samples` stays the accounts'): its hourly cap needs an account, and pages from
     anyone could use up the day's 200.
+  - The iPhone, iPad and Mac apps offer it to a guest in Settings once the guest route
+    answers with rules, with the account's screens. A guest's connections, sign-ins and
+    lines are kept under an owner id of the install's own (`ShopImportGuest`), an order not
+    shipped yet stays on the device with its shop, day and stage, and Add goes at most six
+    lookups a minute, waiting out a 429, with its progress shown. A read that signs the
+    guest out, meets a check or is disconnected marks the device's parcels from the site as
+    paused, kept on the device. Signing in moves the guest's connections the account hasn't
+    made into it, with their sign-ins (the account reads the site with the guest's web data,
+    `ShopImportHandover`), so the shop doesn't ask again; a site the account already has
+    keeps its own, and the guest's web data for it is deleted.
   - The apps read the pages with rules the server serves (`GET /api/account/shop-import`,
     from `shared/shop-import/`): data, never code, with a format number, a version and an
     ETag. Each site (every Amazon marketplace, amazon.fr to amazon.co.jp) has its own sign-in
@@ -844,6 +855,8 @@ Key server modules:
   - Each account's sign-in to a site lives in web data of its own: on Android a WebView
     profile, left out of backups and device transfers; on iPhone, iPad and Mac a website
     data store named for the account and site, left out of the iPhone's and iPad's backups.
+    The Mac's pages give the shop an iPhone web view's user agent and an iPhone's width, so
+    the shop serves the phone pages the rules are written for (`ShopWebLook`).
     The sign-in page stays on the site's hosts over https (links off them that the reader
     follows open in the browser), runs none of Peek's scripts, and the rules' orders page
     reached means the reader is signed in, unless the shop answered it with an error (its
@@ -873,7 +886,9 @@ Key server modules:
     minutes old or more is read the same way, one after another, in a page under the app's
     screen. The packages found that the reader hasn't been shown wait in one line at the top
     of the parcel list ("2 new Amazon packages"), whose Review opens their pick list. Nothing
-    opens by itself, and nothing is added without the reader.
+    opens by itself, and nothing is added without the reader. On the Mac the same sites due
+    are read every hour while Peek runs in the menu bar, unless a read is under way or the
+    reader is in an import sheet.
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it is Amazon's share link
     (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own

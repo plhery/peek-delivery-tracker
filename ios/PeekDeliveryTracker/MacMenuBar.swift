@@ -173,7 +173,8 @@ extension ParcelStore {
     /// when a parcel's notification comes in, from the list the window reads. That asks no carrier, so it spends none
     /// of the signed checks, and it isn't a look at the parcels: the service checks them no sooner for it. The
     /// notification brings an open window's list up to date too, behind other apps as well, where the list is read
-    /// only every few minutes.
+    /// only every few minutes. Import from shops' sites due are read every hour as on opening (`ShopFinds`), in a page
+    /// of their own the size of an iPhone's, while Peek runs in the menu bar; what they find waits on the parcel list.
     func keepMenuBarCurrent() {
         Task { [weak self] in
             while !Task.isCancelled {
@@ -186,6 +187,11 @@ extension ParcelStore {
             for await _ in NotificationCenter.default.notifications(named: .didReceiveParcelNotification) {
                 guard let self else { return }
                 if MenuBarExtraSettings.shown || MacFront.windowOpen { await self.load(hidden: true) }
+            }
+        }
+        Task {
+            await ShopFinds.shared.readFromMenuBar(self, when: { MenuBarExtraSettings.shown }) { read in
+                if read.page == nil { read.page = WebKitShopPage(owner: read) }
             }
         }
     }

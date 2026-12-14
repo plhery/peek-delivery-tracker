@@ -196,13 +196,28 @@ struct ParcelOrderKeep: Encodable {
     }
 
     /// An order a guest kept on this iPhone, brought into the account with all it holds; the service dates its stage.
-    init(moving order: ParcelOrder) {
+    /// A day the service would refuse (older than two years, or later than tomorrow) stays behind, so the order moves.
+    init(moving order: ParcelOrder, now: Date = Date()) {
         label = order.label
         note = order.note
         shop = order.fromShop?.name
-        orderedOn = order.orderedOn
+        orderedOn = order.orderedOn.flatMap { Self.recent($0, now: now) ? $0 : nil }
         stage = order.stage
         fromDevice = true
+    }
+
+    /// The service's rule for `ordered_on`: a YYYY-MM-DD day at UTC midnight, within the last 2 × 366 days and no
+    /// more than two days ahead.
+    static func recent(_ day: String, now: Date) -> Bool {
+        let parts = day.split(separator: "-", omittingEmptySubsequences: false)
+        guard day.count == 10, parts.count == 3, parts.allSatisfy({ $0.allSatisfy(\.isASCII) && $0.allSatisfy(\.isNumber) }),
+              let year = Int(parts[0]), let month = Int(parts[1]), let date = Int(parts[2]) else { return false }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        guard let midnight = calendar.date(from: DateComponents(year: year, month: month, day: date)),
+              calendar.component(.day, from: midnight) == date, calendar.component(.month, from: midnight) == month else { return false }
+        let dayLength: TimeInterval = 86_400
+        return midnight <= now.addingTimeInterval(2 * dayLength) && midnight >= now.addingTimeInterval(-2 * 366 * dayLength)
     }
 
     private enum CodingKeys: String, CodingKey {

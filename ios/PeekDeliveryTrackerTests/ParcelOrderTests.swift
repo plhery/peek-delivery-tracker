@@ -269,11 +269,31 @@ final class ParcelOrderTests: XCTestCase {
         let guests = ParcelOrder(id: Self.first, label: "Desk lamp", note: "Blue", createdAt: "2026-12-01T09:00:00.000Z",
                                  fromShop: FromShop(id: nil, name: "Nordic Lamps"), orderedOn: "2026-12-08", stage: .shipped,
                                  stageAt: "2026-12-02T09:00:00.000Z")
-        let moved = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: guests))
+        let today = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-14T10:00:00Z"))
+        let moved = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: guests, now: today))
         XCTAssertEqual(String(decoding: moved, as: UTF8.self),
                        #"{"from_device":true,"label":"Desk lamp","note":"Blue","ordered_on":"2026-12-08","shop":"Nordic Lamps","stage":"shipped"}"#)
         let bare = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: ParcelOrder(id: Self.first, label: "Tent", createdAt: "x")))
         XCTAssertEqual(String(decoding: bare, as: UTF8.self), #"{"from_device":true,"label":"Tent"}"#)
+
+        // A day the service would refuse stays behind, so the order moves: older than two years (2 × 366 days), later
+        // than tomorrow, or no day at all. The rest goes.
+        func day(_ orderedOn: String) -> String? {
+            ParcelOrderKeep(moving: ParcelOrder(id: Self.first, label: "Tent", createdAt: "x", orderedOn: orderedOn), now: today).orderedOn
+        }
+        XCTAssertEqual(day("2026-12-15"), "2026-12-15", "Tomorrow")
+        XCTAssertEqual(day("2026-12-16"), "2026-12-16", "Midnight that day is less than two days ahead")
+        XCTAssertNil(day("2026-12-17"))
+        XCTAssertEqual(day("2024-12-13"), "2024-12-13")
+        XCTAssertNil(day("2024-12-11"))
+        XCTAssertNil(day("2023-05-01"))
+        XCTAssertNil(day("2026-02-30"))
+        XCTAssertNil(day("26-12-08"))
+        XCTAssertNil(day("2026-1-08"))
+        let old = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: ParcelOrder(
+            id: Self.first, label: "Tent", createdAt: "x", fromShop: FromShop(id: .temu, name: "Temu"), orderedOn: "2023-05-01",
+            stage: .shipped), now: today))
+        XCTAssertEqual(String(decoding: old, as: UTF8.self), #"{"from_device":true,"label":"Tent","shop":"Temu","stage":"shipped"}"#)
     }
 
     /// A shop's name as the service keeps it (`src/lib/shops.ts`): a known shop's own spelling from its name, id, site or

@@ -4468,6 +4468,245 @@ final class DeviceParcelTests: XCTestCase {
                        #"{"id":"22222222222A","shop":"Amazon"}"#)
     }
 
+    // MARK: - Import from shops without an account
+
+    /// Import from shops for a guest: the stores are the guest's own, kept on this iPhone; a package of a shop's site is
+    /// looked up as from the shop, with its site, and keeps its shop; an order not shipped yet is kept here with its shop,
+    /// day and stage; what a Track page said goes to the link's own route with its owner key; a read that ends signed out
+    /// pauses the site's parcels here, as the service pauses an account's, and the next read that reaches the orders
+    /// clears it. No page is offered to send.
+    func testAGuestImportsFromAShopThroughTheParcelsLinks() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let parcelID = UUID()
+        var shopped = package(parcelID, sync: .unsupported)
+        shopped.shop = ParcelShop(site: "amazon.fr")
+        let found = shopped
+        nonisolated(unsafe) var lookups: [PublicLookupRequest] = []
+        nonisolated(unsafe) var readings: [(link: String, key: String, value: ShopReadingRequest)] = []
+        nonisolated(unsafe) var reads: [ShopReadResultRequest] = []
+        var links = client(Calls(), lookup: PublicLookupResponse(link: link("22222222222A"), key: key, package: found))
+        let lookup = links.lookup
+        links.lookup = { request in
+            lookups.append(request)
+            return try await lookup(request)
+        }
+        let owned = link("22222222222A")
+        links.shopReading = { linkID, key, value in
+            readings.append((linkID, key, value))
+            var read = found
+            read.lastStatusText = "Delivered"
+            return PublicParcelResponse(link: owned, package: read)
+        }
+        links.shopRead = { reads.append($0) }
+        let storage = Memory()
+        let device = DeviceParcels(client: links, storage: storage)
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications(),
+                                shopImportDefaults: defaults)
+        store.setDeliveryLiveActivitiesEnabled(false)
+        XCTAssertNil(store.shopImportOwner, "Signed out, nobody's")
+        XCTAssertNil(store.shopImportClient())
+        session.showWelcome()
+
+        // The guest's own owner keys the stores, made once and kept.
+        let owner = try XCTUnwrap(store.shopImportOwner)
+        XCTAssertEqual(store.shopImportOwner, owner)
+        XCTAssertEqual(ShopImportGuest.existing(defaults), owner)
+        let client = try XCTUnwrap(store.shopImportClient())
+        XCTAssertNil(client.sample, "A guest's read offers no page to send")
+        XCTAssertFalse(store.sendsShopPages)
+        let rules = ShopImportRules(shop: "amazon", name: "Amazon", schema: 1, version: "test.1", enabled: true, samples: true,
+                                    codes: [:], sites: [ShopImportSite(site: "amazon.fr", hosts: ["www.amazon.fr"], enabled: true)])
+        let imports = ShopImports(defaults: defaults)
+        let read = ShopRead(rules: rules, site: rules.sites[0], account: owner, served: "{}", reader: "", imports: imports,
+                            sendsPages: store.sendsShopPages)
+        XCTAssertEqual(read.store, shopDataStore(account: owner, site: "amazon.fr"))
+        XCTAssertFalse(read.takesSamples)
+
+        // A package of the site: looked up as from the shop, and the shop's.
+        let adder = ShopRead.adder(store, client: client, pace: ShopLookupPace(sleep: { _ in XCTFail("No wait for one") }))
+        let parcel = try await adder.add("TESTPARCEL123789", "Desk lamp", .dhl, "amazon.fr", nil)
+        XCTAssertEqual(lookups.map(\.addedBy), [.shop])
+        XCTAssertEqual(lookups.map(\.shopSite), ["amazon.fr"])
+        XCTAssertEqual(parcel.id, parcelID)
+        XCTAssertEqual(parcel.fromShop, FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(store.parcels.first?.shop?.site, "amazon.fr")
+        XCTAssertEqual(store.parcels.first?.fromShop?.name, "Amazon")
+        XCTAssertEqual(device.claims.first?.shop, "Amazon", "Signing in, the claim takes the shop along")
+        XCTAssertEqual(ShopRead.holding(store, account: owner, site: "amazon.fr", imports: imports).followed.values.first, parcelID,
+                       "The phone follows it from the site")
+
+        // An order not shipped yet: kept here with its shop, day and stage.
+        let order = try await adder.keepOrder("Rug", ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-08", stage: .preparing))
+        XCTAssertEqual(store.orders, [order])
+        XCTAssertEqual(order.fromShop, FromShop(id: .amazon, name: "Amazon"))
+        XCTAssertEqual(order.orderedOn, "2026-12-08")
+        XCTAssertEqual(order.stage, .preparing)
+        XCTAssertEqual(DeviceOrders(defaults: defaults).load(), [order])
+
+        // What its Track page said: to the link's own route, with its key, and the parcel takes the answer.
+        try await adder.reading(parcelID, ShopReadingRequest(site: "amazon.fr", rulesVersion: "test.1"))
+        XCTAssertEqual(readings.map(\.link), ["22222222222A"])
+        XCTAssertEqual(readings.map(\.key), [key])
+        XCTAssertEqual(readings.map(\.value.site), ["amazon.fr"])
+        XCTAssertEqual(store.parcels.first?.lastStatusText, "Delivered")
+
+        // Signed out of the shop: the site's parcels are paused here until a read reaches the orders again.
+        try await client.result(ShopReadResultRequest(site: "amazon.fr", outcome: .signedOut))
+        XCTAssertEqual(store.parcels.first?.shop?.paused, .signedOut)
+        try await client.result(ShopReadResultRequest(site: "amazon.fr", outcome: .failed))
+        try await client.result(ShopReadResultRequest(site: "amazon.de", outcome: .read))
+        XCTAssertEqual(store.parcels.first?.shop?.paused, .signedOut, "A failed read, or another site's, leaves it")
+        XCTAssertEqual(DeviceParcels(client: links, storage: storage).list().first?.shop?.paused, .signedOut, "Kept on this iPhone")
+        try await client.result(ShopReadResultRequest(site: "amazon.fr", outcome: .nothing))
+        XCTAssertNil(store.parcels.first?.shop?.paused)
+        XCTAssertEqual(reads.map(\.outcome), [.signedOut, .failed, .read, .nothing], "Each counted")
+    }
+
+    /// The guest routes: the rules with the last tag, 404 closed (a proxy's while the server restarts is no answer); a
+    /// Track page's reading to the link's route with its owner key; a read's outcome to the reads route.
+    func testAGuestsShopImportGoesToTheGuestRoutes() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        nonisolated(unsafe) var asked: [URLRequest] = []
+        nonisolated(unsafe) var bodies: [String] = []
+        nonisolated(unsafe) var answer: (Int, Data) = (404, Data(#"{"error":"Not found"}"#.utf8))
+        PostcodeTestURLProtocol.handler = { request in
+            asked.append(request)
+            bodies.append(String(decoding: PostcodeTestURLProtocol.body(of: request), as: UTF8.self))
+            return answer
+        }
+        let links = DeviceParcelClient.api(configuration: PostcodeTestURLProtocol.configuration, transport: transport)
+
+        let closed = try await links.shopImport(nil)
+        XCTAssertEqual(closed, .closed)
+        XCTAssertEqual(asked.last?.url?.path, "/api/public/shop-import")
+        XCTAssertEqual(asked.last?.url?.query, "schema=1")
+        XCTAssertNil(asked.last?.value(forHTTPHeaderField: "If-None-Match"))
+        answer = (304, Data())
+        let unchanged = try await links.shopImport(#""tag-1""#)
+        XCTAssertEqual(unchanged, .unchanged)
+        XCTAssertEqual(asked.last?.value(forHTTPHeaderField: "If-None-Match"), #""tag-1""#)
+        answer = (200, Data(#"{"schema":1,"shops":[]}"#.utf8))
+        let rules = try await links.shopImport(nil)
+        XCTAssertEqual(rules, .rules(ShopImportResponse(schema: 1, shops: []), tag: nil, served: [:]))
+        answer = (404, Data("Not found".utf8))
+        do {
+            _ = try await links.shopImport(nil)
+            XCTFail("A proxy's 404")
+        } catch {}
+
+        let id = UUID()
+        answer = (200, try JSONEncoder.deliveryTracker.encode(PublicParcelResponse(link: link("22222222222A"), package: package(id))))
+        let reading = try await links.shopReading("22222222222A", key, ShopReadingRequest(site: "amazon.fr", rulesVersion: "test.1"))
+        XCTAssertEqual(reading?.package.id, id)
+        XCTAssertEqual(asked.last?.httpMethod, "POST")
+        XCTAssertEqual(asked.last?.url?.path, "/api/public/parcels/22222222222A/shop-reading")
+        XCTAssertEqual(asked.last?.value(forHTTPHeaderField: "X-Parcel-Key"), key)
+        XCTAssertTrue(bodies.last?.contains(#""site":"amazon.fr""#) == true)
+        answer = (404, Data(#"{"error":"Parcel unavailable"}"#.utf8))
+        let gone = try await links.shopReading("22222222222A", key, ShopReadingRequest(site: "amazon.fr", rulesVersion: "test.1"))
+        XCTAssertNil(gone)
+
+        answer = (200, Data(#"{"parcels":0}"#.utf8))
+        try await links.shopRead(ShopReadResultRequest(site: "amazon.fr", outcome: .signedOut))
+        XCTAssertEqual(asked.last?.url?.path, "/api/public/shop-import/reads")
+        XCTAssertNil(asked.last?.value(forHTTPHeaderField: "X-Parcel-Key"))
+        XCTAssertTrue(bodies.last?.contains(#""outcome":"signed_out""#) == true)
+    }
+
+    /// A page of a shop's site that is always its sign-in.
+    @MainActor
+    private final class SignInShopPage: ShopWebPage {
+        weak var owner: ShopRead?
+        var loads: [URL] = []
+        func load(_ url: URL) {
+            loads.append(url)
+            Task { @MainActor [weak self] in self?.owner?.finished(url) }
+        }
+        func reload() {}
+        func evaluate(_ script: String) async -> String? { #"{"schema":1,"page":"signIn","understood":true}"# }
+    }
+
+    /// Peek in the Mac's menu bar reads Import from shops' sites due every hour, by the rule it reads them by on
+    /// opening: not before the site's last read is half an hour old, nor while the reader is in a read or sign-in of
+    /// their own; each in a page of its own the menu bar gives it.
+    func testTheMacsMenuBarReadsTheSitesDueEveryHourUnlessTheReaderIsInOne() async throws {
+        XCTAssertEqual(ShopFinds.menuBarGap, .seconds(60 * 60))
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let rules = ShopImportRules(
+            shop: "amazon", name: "Amazon", schema: 1, version: "test.1", enabled: true,
+            paths: ShopImportRulesPaths(signIn: ["/ap/signin"], checks: [], orders: "/your-orders/orders",
+                                        track: "/progress-tracker/package", share: "/progress-tracker/package/share"),
+            codes: [:], sites: [ShopImportSite(site: "amazon.fr", hosts: ["www.amazon.fr"], enabled: true)])
+        nonisolated(unsafe) var reads: [ShopReadResultRequest] = []
+        var links = client(Calls())
+        links.shopImport = { _ in .rules(ShopImportResponse(schema: 1, shops: [rules]), tag: nil, served: ["amazon": "{}"]) }
+        links.shopRead = { reads.append($0) }
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        session.showWelcome()
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: links, storage: Memory()), deviceOrders: DeviceOrders(defaults: defaults),
+                                deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
+        store.setDeliveryLiveActivitiesEnabled(false)
+        let owner = try XCTUnwrap(store.shopImportOwner)
+        var clock = Date(timeIntervalSince1970: 1_800_000_000)
+        let connections = ShopConnections(defaults: defaults, now: { clock })
+        connections.connected(owner, shop: "amazon", site: "amazon.fr")
+        let finds = ShopFinds(now: { clock })
+        let page = SignInShopPage()
+        var sleeps: [Duration] = []
+        var attached: [ShopRead] = []
+
+        await finds.readFromMenuBar(
+            store, store: ShopImportStore(), connections: connections, imports: ShopImports(defaults: defaults),
+            sleep: { gap in
+                sleeps.append(gap)
+                switch sleeps.count {
+                // Signed in 10 minutes before: not due yet.
+                case 1: clock += 10 * 60
+                // Due, with the reader in a read of their own.
+                case 2:
+                    clock += 60 * 60
+                    finds.importing = true
+                    XCTAssertFalse(finds.readsFromMenuBar)
+                case 3:
+                    finds.importing = false
+                    XCTAssertTrue(finds.readsFromMenuBar)
+                default: throw CancellationError()
+                }
+            },
+            attach: { read in
+                attached.append(read)
+                page.owner = read
+                read.page = page
+            }
+        )
+
+        XCTAssertEqual(sleeps, Array(repeating: ShopFinds.menuBarGap, count: 4))
+        XCTAssertEqual(attached.count, 1, "Read once due, with the reader in none")
+        XCTAssertEqual(attached.first?.account, owner)
+        XCTAssertEqual(page.loads.first?.host, "www.amazon.fr")
+        XCTAssertFalse(attached.first?.takesSamples ?? true)
+        XCTAssertEqual(connections.connections(owner).first?.state, .signedOut)
+        for _ in 0..<50 where reads.isEmpty { try await Task.sleep(for: .milliseconds(20)) }
+        XCTAssertEqual(reads.map(\.outcome), [.signedOut])
+        XCTAssertNil(finds.going)
+    }
+
     /// Orders stored before they had a shop, day or stage still read, and a stage this version doesn't know is left out
     /// with its date; the rest of the order stays.
     func testOrdersStoredWithoutAShopOrWithAnUnknownStageStillRead() throws {
@@ -4504,6 +4743,7 @@ final class DeviceParcelTests: XCTestCase {
             expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
         ))
         nonisolated(unsafe) var moved: [String] = []
+        nonisolated(unsafe) var ids: [String: UUID] = [:]
         nonisolated(unsafe) var answers: [String: Int] = ["Rain jacket": 201, "Desk lamp": 409, "Tent": 201]
         PostcodeTestURLProtocol.handler = { request in
             switch (request.httpMethod, request.url?.path) {
@@ -4515,7 +4755,9 @@ final class DeviceParcelTests: XCTestCase {
                 moved.append("\(label) \(body["note"] as? String ?? "-") \(body["from_device"] as? Bool == true ? "from device" : "kept")"
                              + (shop.isEmpty ? "" : " \(shop)") + (body["stage_at"] == nil ? "" : " stage_at"))
                 let status = answers[label] ?? 500
-                let json = #"{"id":"\#(UUID().uuidString.lowercased())","label":"\#(label)","note":null,"created_at":"2026-12-11T09:00:00.000Z"}"#
+                let id = UUID()
+                if status == 201 { ids[label] = id }
+                let json = #"{"id":"\#(id.uuidString.lowercased())","label":"\#(label)","note":null,"created_at":"2026-12-11T09:00:00.000Z"}"#
                 return (status, Data(status == 201 ? json.utf8 : #"{"error":"No room"}"#.utf8))
             default: return (404, Data())
             }
@@ -4523,18 +4765,26 @@ final class DeviceParcelTests: XCTestCase {
         let (defaults, suite) = defaults()
         defer { defaults.removePersistentDomain(forName: suite) }
         let orders = DeviceOrders(defaults: defaults)
+        // A day the service takes: within the last two years.
+        let days = DateFormatter()
+        days.locale = Locale(identifier: "en_US_POSIX")
+        days.timeZone = TimeZone(identifier: "UTC")
+        days.dateFormat = "yyyy-MM-dd"
+        let recent = days.string(from: Date().addingTimeInterval(-6 * 86_400))
         let kept = [ParcelOrder(id: UUID(), label: "Rain jacket", note: "Size M", createdAt: "2026-12-10T09:00:00Z"),
                     ParcelOrder(id: UUID(), label: "Desk lamp", createdAt: "2026-12-10T10:00:00Z"),
                     ParcelOrder(id: UUID(), label: "Tent", createdAt: "2026-12-10T11:00:00Z", fromShop: FromShop(id: .temu, name: "Temu"),
-                                orderedOn: "2026-12-08", stage: .shipped, stageAt: "2026-12-10T11:00:00Z")]
+                                orderedOn: recent, stage: .shipped, stageAt: "2026-12-10T11:00:00Z")]
         orders.save(kept)
+        // The Tent was kept from a line of a shop's pick list, which moved into the account as the guest signed in.
+        ShopImports(defaults: defaults).order(user.id, site: "temu.com", key: "tent", id: kept[2].id)
         let configuration = PostcodeTestURLProtocol.configuration
         let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
         session.showWelcome()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: client(Calls()), storage: Memory()), deviceOrders: orders,
-                                deviceNotifications: quietNotifications())
+                                deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
         store.setDeliveryLiveActivitiesEnabled(false)
         await store.loadOrders()
         XCTAssertEqual(store.orders, kept)
@@ -4543,8 +4793,10 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(store.orders, [], "An account's orders are its own, read from the service")
         await store.bringDeviceOrdersAlong()
         // Each with its shop, day and stage, as an account keeps them; the service dates the stage.
-        XCTAssertEqual(moved, ["Rain jacket Size M from device", "Desk lamp - from device", "Tent - from device Temu 2026-12-08 shipped"])
+        XCTAssertEqual(moved, ["Rain jacket Size M from device", "Desk lamp - from device", "Tent - from device Temu \(recent) shipped"])
         XCTAssertEqual(orders.load(), [kept[1]], "The one the account had no room for stays")
+        // The line follows its order to the id the account gave it: its number still turns it into a parcel.
+        XCTAssertEqual(ShopImports(defaults: defaults).of(user.id, site: "temu.com")["tent"]?.order, try XCTUnwrap(ids["Tent"]))
 
         // Any other failure stops until the next start.
         answers = [:]

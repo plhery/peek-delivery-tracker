@@ -32,6 +32,7 @@ struct ShopReadSheet: View {
         .background(Brand.sheet)
         .background {
             ShopReadPageView(read: read).id(read.id)
+                .shopReadPageSize()
                 .accessibilityHidden(true)
                 .allowsHitTesting(false)
         }
@@ -185,7 +186,7 @@ private struct ShopReadingView: View {
 /// The pick list: "Pick what to follow" with Select all, the orders with something still to come, then those delivered,
 /// newest first, each a card with its day, its first item and how many more, and a line for each package with its
 /// tick, and "Something missing? Send the page to Peek" where the shop takes pages (`onMissing`); under it why a line
-/// couldn't be added, if one couldn't, then Not now and Add n parcels. Where every line is in Peek already
+/// couldn't be added, if one couldn't, then Not now and Add n parcels, which shows how far it is while it adds several. Where every line is in Peek already
 /// (`allInPeek`), "All in Peek already" and why head the list, and Done closes it.
 private struct ShopPickListView: View {
     @ObservedObject var read: ShopRead
@@ -269,7 +270,14 @@ private struct ShopPickListView: View {
                                 FirstParcelPrimaryLabel(title: localizer.text("shopImport.pick.add.many", ["count": count]),
                                                         symbol: nil)
                                     .opacity(read.adding ? 0 : 1)
-                                if read.adding { ProgressView().tint(Brand.onAccent) }
+                                if read.adding && read.addingOf > 1 {
+                                    // Several lines, a guest's at the pace their lookups allow: how far the Add is.
+                                    ProgressView(value: Double(read.addingDone), total: Double(read.addingOf))
+                                        .progressViewStyle(.linear).tint(Brand.onAccent)
+                                        .padding(.horizontal, 28)
+                                } else if read.adding {
+                                    ProgressView().tint(Brand.onAccent)
+                                }
                             }
                             .background(Brand.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         }
@@ -713,12 +721,12 @@ struct ShopOpeningReads: ViewModifier {
     @Environment(\.scenePhase) private var scenePhase
 
     func body(content: Content) -> some View {
-        let account = ShopImportStore.account(session.user?.id)
+        let account = ShopImportStore.account(parcels.shopImportOwner)
         let reading = scenePhase == .active && !parcels.isDemo
         content
             .background {
                 ZStack {
-                    if let read = finds.going { ShopReadPageView(read: read).id(read.id) }
+                    if let read = finds.going { ShopReadPageView(read: read).id(read.id).shopReadPageSize() }
                     Brand.background
                 }
                 .accessibilityHidden(true)

@@ -536,7 +536,8 @@ struct AccountView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("settings.assistants")
                             }
-                            // Only for an account the server lets import from a shop, which it may still call Beta.
+                            // Only where the server lets the account, or guests, import from a shop, which it may
+                            // still call Beta.
                             if shopsOffered {
                                 if hasNotifications || addsByEmail || connectsAssistants { settingsDivider }
                                 let line = shopsLine
@@ -604,7 +605,7 @@ struct AccountView: View {
             .navigationTitle(localizer.text("settings.title"))
             .navigationBarTitleDisplayMode(.large)
             .navigationDestination(isPresented: $showingShops) {
-                if let account = ShopImportStore.account(session.user?.id) { ShopImportPage(store: shopImport, account: account) }
+                if let account = ShopImportStore.account(store.shopImportOwner) { ShopImportPage(store: shopImport, account: account) }
             }
             .sheet(isPresented: $showingHomePage) {
                 SafariPage(url: session.configuration.homePageURL).ignoresSafeArea()
@@ -618,7 +619,7 @@ struct AccountView: View {
                 await store.refreshNotificationState()
                 await store.loadNotificationPreferences()
             }
-            .task(id: session.user?.id) {
+            .task(id: "\(session.user?.id.uuidString ?? "-") \(store.isGuest)") {
                 addByEmail.configure(store.addByEmailClient())
                 assistants.configure(store.assistantsClient())
                 async let inbox: Void = addByEmail.load()
@@ -653,23 +654,23 @@ struct AccountView: View {
     /// Assistants, on the same terms as Add parcels by email.
     private var connectsAssistants: Bool { store.offersAccountPages && !assistants.unavailable }
 
-    /// Import from shops, where the server offers the account a shop to read from. Not in the demo, but for a preview.
+    /// Import from shops, where the server offers the account, or a guest, a shop to read from. Not in the demo, but for
+    /// a preview.
     private var shopsOffered: Bool {
-        let account = ShopImportStore.account(session.user?.id)
-        return (!store.isDemo || account != session.user?.id) && shopImport.offersShops(to: account)
+        shopImport.offersShops(to: ShopImportStore.account(store.shopImportOwner))
     }
 
     /// Import from shops' second line: a site in trouble, or when a shop was last read (`shopImportLine`), read as
     /// Settings shows again, as when its page goes back.
     private var shopsLine: (text: String, warning: Bool)? {
-        guard let account = ShopImportStore.account(session.user?.id) else { return nil }
+        guard let account = ShopImportStore.account(store.shopImportOwner) else { return nil }
         return shopImportLine(shopImport.offer(for: account)?.offeredShops ?? [], ShopConnections().connections(account),
                               localizer: localizer)
     }
 
-    /// Which shops the server lets the account import from, kept for the launch (`ShopImportStore`).
+    /// Which shops the server lets the account, or a guest, import from, kept for the launch (`ShopImportStore`).
     private func readShops() async {
-        guard let account = session.user?.id, let client = store.shopImportClient() else { return }
+        guard let account = store.shopImportOwner, let client = store.shopImportClient() else { return }
         await shopImport.read(account, client: client)
     }
 
@@ -1353,7 +1354,7 @@ private struct SettingsAppearancePicker: View {
 #if os(macOS)
 /// A Mac's Settings window, where iOS has the Account sheet: General, Notifications (for an account, the demo, or the
 /// parcels followed without one), Add parcels by email and Assistants for an account, Import from shops once the server
-/// offers it, then the account.
+/// offers it to the account or to guests, then the account.
 struct SettingsWindow: View {
     @EnvironmentObject private var session: SessionStore
     @EnvironmentObject private var store: ParcelStore
@@ -1394,10 +1395,10 @@ struct SettingsWindow: View {
                     AssistantsPage(model: assistants).frame(height: 540)
                 }
             }
-            // Only for an account the server lets import from a shop, which it may still call Beta.
+            // Only where the server lets the account, or guests, import from a shop, which it may still call Beta.
             if shopsOffered {
                 Tab(localizer.text("shopImport.title"), systemImage: "storefront") {
-                    if let account = ShopImportStore.account(session.user?.id) {
+                    if let account = ShopImportStore.account(store.shopImportOwner) {
                         NavigationStack { ShopImportPage(store: shopImport, account: account) }
                             .frame(height: 540)
                             .onAppear {
@@ -1418,7 +1419,7 @@ struct SettingsWindow: View {
         .frame(width: 560)
         // The Account sheet's ground, under the window's toolbar rather than a sheet's edge.
         .environment(\.sheetEdgeLit, false)
-        .task(id: session.user?.id) {
+        .task(id: "\(session.user?.id.uuidString ?? "-") \(store.isGuest)") {
             addByEmail.configure(store.addByEmailClient())
             assistants.configure(store.assistantsClient())
             async let inbox: Void = addByEmail.load()
@@ -1443,15 +1444,15 @@ struct SettingsWindow: View {
     /// Assistants, on the same terms as Add parcels by email.
     private var connectsAssistants: Bool { store.offersAccountPages && !assistants.unavailable }
 
-    /// Import from shops, where the server offers the account a shop to read from. Not in the demo, but for a preview.
+    /// Import from shops, where the server offers the account, or a guest, a shop to read from. Not in the demo, but for
+    /// a preview.
     private var shopsOffered: Bool {
-        let account = ShopImportStore.account(session.user?.id)
-        return (!store.isDemo || account != session.user?.id) && shopImport.offersShops(to: account)
+        shopImport.offersShops(to: ShopImportStore.account(store.shopImportOwner))
     }
 
-    /// Which shops the server lets the account import from, kept for the launch (`ShopImportStore`).
+    /// Which shops the server lets the account, or a guest, import from, kept for the launch (`ShopImportStore`).
     private func readShops() async {
-        guard let account = session.user?.id, let client = store.shopImportClient() else { return }
+        guard let account = store.shopImportOwner, let client = store.shopImportClient() else { return }
         await shopImport.read(account, client: client)
     }
 }

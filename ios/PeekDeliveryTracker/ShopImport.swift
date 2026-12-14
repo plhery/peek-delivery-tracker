@@ -11,7 +11,7 @@ extension ShopImportRules {
 }
 
 /// What the server answered when asked for the rules.
-enum ShopImportAnswer: Equatable {
+enum ShopImportAnswer: Equatable, Sendable {
     /// 404: Import from shops isn't open to the account.
     case closed
     /// 304: the rules are the ones the tag sent was given with.
@@ -283,8 +283,8 @@ struct ShopImportOffer: Equatable {
     var served: [String: String] = [:]
 }
 
-/// Import from shops for the account signed in: whether the server opens it to the account, and the rules it reads each
-/// shop with, asked as Settings opens.
+/// Import from shops for the account signed in, or the guest (`ShopImportGuest`): whether the server opens it to them,
+/// and the rules it reads each shop with, asked as Settings opens.
 ///
 /// `kept` is nil until a read finds it open: the server answers 404 to every account it isn't open to, and Settings then
 /// shows no row. After a 404 the account isn't asked again until the app starts again. A read sends the tag of the rules
@@ -292,8 +292,8 @@ struct ShopImportOffer: Equatable {
 /// shows for another; a read that answers after a newer one began is set aside. Nothing of it is saved on the device.
 @MainActor
 final class ShopImportStore: ObservableObject {
-    /// How the store asks, and what a read sends Peek: `ParcelStore.shopImportClient()`, for the account signed in, or
-    /// a test's fake.
+    /// How the store asks, and what a read sends Peek: `ParcelStore.shopImportClient()`, for the account signed in or the
+    /// guest, or a test's fake.
     struct Client {
         /// The shops and their rules; `tag`, the last answer's, makes an unchanged one `.unchanged`.
         var read: @MainActor (_ tag: String?) async throws -> ShopImportAnswer
@@ -301,8 +301,9 @@ final class ShopImportStore: ObservableObject {
         var reading: @MainActor (_ parcel: UUID, _ value: ShopReadingRequest) async throws -> Void = { _, _ in }
         /// How a read went (`ShopRead.report`).
         var result: @MainActor (_ value: ShopReadResultRequest) async throws -> Void = { _ in }
-        /// A page the reader chose to send, masked (`ShopRead.sample`): whether Peek kept it.
-        var sample: @MainActor (_ value: ShopPageSampleRequest) async throws -> Bool = { _ in false }
+        /// A page the reader chose to send, masked (`ShopRead.sample`): whether Peek kept it. None for a guest, whose
+        /// reads offer no page to send.
+        var sample: (@MainActor (_ value: ShopPageSampleRequest) async throws -> Bool)? = { _ in false }
     }
 
     /// The app's, kept for as long as it runs.

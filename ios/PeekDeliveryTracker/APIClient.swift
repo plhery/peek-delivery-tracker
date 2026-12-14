@@ -845,11 +845,13 @@ final class DeliveryAPIClient {
     }
 
     /// Brings an order a guest kept on this iPhone into the account (`from_device`), with its note, shop, day and stage:
-    /// true once kept, false when the account has no room for it (409).
-    func moveOrder(_ order: ParcelOrder) async throws -> Bool {
+    /// kept, with the id the account gave it where its answer says, or not kept when the account has no room for it (409).
+    func moveOrder(_ order: ParcelOrder) async throws -> (kept: Bool, id: UUID?) {
         let body = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: order))
-        let (_, response) = try await rawRequest("/api/orders", method: "POST", body: body, accepting: 409)
-        return response.statusCode != 409
+        let (data, response) = try await rawRequest("/api/orders", method: "POST", body: body, accepting: 409)
+        guard response.statusCode != 409 else { return (false, nil) }
+        let id = ((try? JSONSerialization.jsonObject(with: data)) as? [String: Any])?["id"] as? String
+        return (true, id.flatMap(UUID.init(uuidString:)))
     }
 
     /// Renames an order and sets its note; no note deletes the one it had.

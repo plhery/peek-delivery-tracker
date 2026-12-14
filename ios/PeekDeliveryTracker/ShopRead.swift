@@ -14,6 +14,8 @@ enum ShopReadState: Equatable {
     case picking(ShopPickList)
     /// No package to offer: "No orders on their way".
     case nothing
+    /// The packages found, all in Peek already: the list, greyed, under "All in Peek already".
+    case allInPeek(ShopPickList)
     /// The shop asked the reader to sign in again: the sign-in frame takes over.
     case signedOut
     /// The shop asked for a check that only the reader answers: the sign-in frame opens on it.
@@ -187,7 +189,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             await follow(list, holding.followed, adder)
             await number(list, holding, adder)
         }
-        if !list.picks.contains(where: { $0.pickable && !done.contains($0.key) }) { return end(.nothing, .nothing) }
+        if !list.picks.contains(where: { $0.pickable && !done.contains($0.key) }) {
+            let inPeek = !done.isEmpty || list.picks.contains { $0.kind == .inPeek }
+            return end(inPeek ? .allInPeek(list) : .nothing, .nothing)
+        }
         return end(.picking(list), .read)
     }
 
@@ -401,7 +406,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             Task { try? await client.result(report) }
         }
         switch state {
-        case .picking, .nothing: connections.read(account, site: site, state: .connected)
+        case .picking, .nothing, .allInPeek: connections.read(account, site: site, state: .connected)
         case .signedOut: connections.read(account, site: site, state: .signedOut)
         case .check: connections.read(account, site: site, state: .check)
         case .reading, .failed: break
@@ -477,8 +482,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     /// Whether the pick list offers to send the orders page ("Something missing?"), once.
     var missingOffer: Bool {
-        guard takesSamples, page != nil, case .picking = state else { return false }
-        return !sent.contains(.missing)
+        guard takesSamples, page != nil else { return false }
+        switch state {
+        case .picking, .allInPeek: return !sent.contains(.missing)
+        default: return false
+        }
     }
 
     /// The page to send for `why`, masked by the shop reader in the page as it is, with its picture: the page the read

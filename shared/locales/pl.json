@@ -1723,6 +1723,8 @@
   "shopImport.pick.add.many": "Dodaj {{count}} przesyłek",
   "shopImport.nothing.title": "Brak zamówień w drodze",
   "shopImport.nothing.line": "Peek sprawdzi ponownie.",
+  "shopImport.allInPeek.title": "Wszystko już w Peek",
+  "shopImport.allInPeek.line": "Te zamówienia są w twoich przesyłkach. Peek poszuka kolejnych.",
   "shopImport.done": "Gotowe",
   "shopImport.notNow": "Nie teraz",
   "shopImport.read": "Odczytano {{age}}",

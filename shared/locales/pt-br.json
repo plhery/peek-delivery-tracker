@@ -1723,6 +1723,8 @@
   "shopImport.pick.add.many": "Adicionar {{count}} encomendas",
   "shopImport.nothing.title": "Nenhum pedido a caminho",
   "shopImport.nothing.line": "O Peek vai olhar de novo.",
+  "shopImport.allInPeek.title": "Já está tudo no Peek",
+  "shopImport.allInPeek.line": "Esses pedidos estão nas suas encomendas. O Peek vai procurar os próximos.",
   "shopImport.done": "OK",
   "shopImport.notNow": "Agora não",
   "shopImport.read": "Lido {{age}}",

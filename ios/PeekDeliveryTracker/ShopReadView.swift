@@ -2,8 +2,9 @@ import SwiftUI
 import WebKit
 
 // The read of a shop's site in Settings › Import from shops, in a sheet: "Reading your Amazon orders…", the shop named,
-// while the shop's pages load out of sight, then the list to pick from, or that there was nothing to add, or that a
-// page didn't load. ShopRead.swift holds what it does; Android's is ui/settings/ShopReadCover.kt.
+// while the shop's pages load out of sight, then the list to pick from (all of it greyed where it is in Peek already),
+// or that there was nothing to add, or that a page didn't load. ShopRead.swift holds what it does; Android's is
+// ui/settings/ShopReadCover.kt.
 
 /// A read in a sheet: its grabber over Peek's bar (‹ in a glass circle at its leading end, the shop's name in its
 /// middle), then where the read stands, over the read's page, full size and out of sight under the sheet's ground for
@@ -80,7 +81,10 @@ struct ShopReadSheet: View {
         case .reading:
             ShopReadingView(read: read, cancel: close)
         case .picking(let list):
-            ShopPickListView(read: read, list: list, onAdd: { onAdd(list) }, onMissing: { send(.missing) }, close: close)
+            ShopPickListView(read: read, list: list, allInPeek: false, onAdd: { onAdd(list) }, onMissing: { send(.missing) },
+                             close: close)
+        case .allInPeek(let list):
+            ShopPickListView(read: read, list: list, allInPeek: true, onAdd: {}, onMissing: { send(.missing) }, close: close)
         case .nothing:
             ShopReadMessage(title: localizer.text("shopImport.nothing.title"), line: localizer.text("shopImport.nothing.line"),
                             pip: true) {
@@ -181,10 +185,14 @@ private struct ShopReadingView: View {
 /// The pick list: "Pick what to follow" with Select all, the orders with something still to come, then those delivered,
 /// newest first, each a card with its day, its first item and how many more, and a line for each package with its
 /// tick, and "Something missing? Send the page to Peek" where the shop takes pages (`onMissing`); under it why a line
-/// couldn't be added, if one couldn't, then Not now and Add n parcels.
+/// couldn't be added, if one couldn't, then Not now and Add n parcels. Where every line is in Peek already
+/// (`allInPeek`), "All in Peek already" and why head the list, and Done closes it.
 private struct ShopPickListView: View {
     @ObservedObject var read: ShopRead
     let list: ShopPickList
+    /// Every line is in Peek already: "All in Peek already" and why over the list, and Done in place of Tick all, Not
+    /// now and Add.
+    let allInPeek: Bool
     let onAdd: () -> Void
     let onMissing: () -> Void
     let close: () -> Void
@@ -197,23 +205,31 @@ private struct ShopPickListView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text(localizer.text("shopImport.pick.title"))
+                        Text(localizer.text(allInPeek ? "shopImport.allInPeek.title" : "shopImport.pick.title"))
                             .font(.title2.bold()).foregroundStyle(Brand.ink)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .accessibilityAddTraits(.isHeader)
-                        Button { read.tickAll(list) } label: {
-                            Text(localizer.text("shopImport.pick.all"))
-                                .font(.subheadline).foregroundStyle(Brand.ink)
-                                .underline(color: Brand.sheetLine(0.6))
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
+                        if !allInPeek {
+                            Button { read.tickAll(list) } label: {
+                                Text(localizer.text("shopImport.pick.all"))
+                                    .font(.subheadline).foregroundStyle(Brand.ink)
+                                    .underline(color: Brand.sheetLine(0.6))
+                                    .frame(minHeight: 44)
+                                    .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(read.adding)
+                            .accessibilityIdentifier("shopRead.all")
                         }
-                        .buttonStyle(.plain)
-                        .disabled(read.adding)
-                        .accessibilityIdentifier("shopRead.all")
                     }
-                    .padding(.bottom, 4)
+                    .padding(.bottom, allInPeek ? 0 : 4)
+                    if allInPeek {
+                        Text(localizer.text("shopImport.allInPeek.line"))
+                            .font(.subheadline).foregroundStyle(Brand.secondaryText)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .padding(.bottom, 4)
+                    }
                     if !list.onTheWay.isEmpty { section(localizer.text("shopImport.pick.onTheWay"), list.onTheWay) }
                     if !list.delivered.isEmpty { section(localizer.text("shopImport.pick.delivered"), list.delivered) }
                     if read.missingOffer {
@@ -237,22 +253,31 @@ private struct ShopPickListView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("shopRead.error")
                 }
-                HStack(spacing: 16) {
-                    ShopReadWords(text: localizer.text("shopImport.notNow"), action: close)
-                        .disabled(read.adding)
-                        .accessibilityIdentifier("shopRead.notNow")
-                    Button(action: onAdd) {
-                        ZStack {
-                            FirstParcelPrimaryLabel(title: localizer.text("shopImport.pick.add.many", ["count": count]), symbol: nil)
-                                .opacity(read.adding ? 0 : 1)
-                            if read.adding { ProgressView().tint(Brand.onAccent) }
-                        }
-                        .background(Brand.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                if allInPeek {
+                    Button(action: close) {
+                        FirstParcelPrimaryLabel(title: localizer.text("shopImport.done"), symbol: nil)
                     }
                     .buttonStyle(TactileButtonStyle())
-                    .disabled(count == 0 || read.adding)
-                    .opacity(count == 0 ? 0.5 : 1)
-                    .accessibilityIdentifier("shopRead.add")
+                    .accessibilityIdentifier("shopRead.done")
+                } else {
+                    HStack(spacing: 16) {
+                        ShopReadWords(text: localizer.text("shopImport.notNow"), action: close)
+                            .disabled(read.adding)
+                            .accessibilityIdentifier("shopRead.notNow")
+                        Button(action: onAdd) {
+                            ZStack {
+                                FirstParcelPrimaryLabel(title: localizer.text("shopImport.pick.add.many", ["count": count]),
+                                                        symbol: nil)
+                                    .opacity(read.adding ? 0 : 1)
+                                if read.adding { ProgressView().tint(Brand.onAccent) }
+                            }
+                            .background(Brand.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+                        }
+                        .buttonStyle(TactileButtonStyle())
+                        .disabled(count == 0 || read.adding)
+                        .opacity(count == 0 ? 0.5 : 1)
+                        .accessibilityIdentifier("shopRead.add")
+                    }
                 }
             }
             .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 12)
@@ -260,7 +285,7 @@ private struct ShopPickListView: View {
             .background(Brand.sheet)
             .overlay(alignment: .top) { Brand.sheetLine(0.12).frame(height: 0.5) }
         }
-        .accessibilityIdentifier("shopRead.pick")
+        .accessibilityIdentifier(allInPeek ? "shopRead.allInPeek" : "shopRead.pick")
         .onChange(of: read.failure) { _, failure in
             if let failure { AccessibilityNotification.Announcement(failure).post() }
         }

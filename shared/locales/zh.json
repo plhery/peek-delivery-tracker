@@ -1723,6 +1723,8 @@
   "shopImport.pick.add.many": "添加 {{count}} 个包裹",
   "shopImport.nothing.title": "没有运输中的订单",
   "shopImport.nothing.line": "Peek 会再看看。",
+  "shopImport.allInPeek.title": "都已在 Peek 中",
+  "shopImport.allInPeek.line": "这些订单已在你的包裹列表中。Peek 会留意新的订单。",
   "shopImport.done": "完成",
   "shopImport.notNow": "以后再说",
   "shopImport.read": "{{age}}读取",

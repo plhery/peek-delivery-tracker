@@ -1723,6 +1723,8 @@
   "shopImport.pick.add.many": "Додати {{count}} посилок",
   "shopImport.nothing.title": "Немає замовлень у дорозі",
   "shopImport.nothing.line": "Peek перевірить ще раз.",
+  "shopImport.allInPeek.title": "Усе вже в Peek",
+  "shopImport.allInPeek.line": "Ці замовлення вже у ваших посилках. Peek пошукає нові.",
   "shopImport.done": "Готово",
   "shopImport.notNow": "Не зараз",
   "shopImport.read": "Перевірено {{age}}",

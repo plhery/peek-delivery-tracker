@@ -91,10 +91,11 @@ import kotlinx.coroutines.launch
 
 /**
  * A read of a shop's site over the whole window: "Reading your {{shop}} orders…" with its progress while the shop's pages
- * load out of sight, then the pick list, or that there was nothing to add, or that a page didn't load. Where the shop's
- * rules take pages, a page that didn't load or wasn't understood, or a list that misses something, can be sent to Peek
- * masked ([SendOffer]). It holds [read] while there is one and keeps it on its way down. [onAdd] adds what the reader
- * ticked; [onAgain] reads again; [onClose] from ‹, Not now, Done and the system's back.
+ * load out of sight, then the pick list (all of it greyed where it is in Peek already), or that there was nothing to add,
+ * or that a page didn't load. Where the shop's rules take pages, a page that didn't load or wasn't understood, or a list
+ * that misses something, can be sent to Peek masked ([SendOffer]). It holds [read] while there is one and keeps it on
+ * its way down. [onAdd] adds what the reader ticked; [onAgain] reads again; [onClose] from ‹, Not now, Done and the
+ * system's back.
  */
 @Composable
 internal fun ShopReadCover(
@@ -150,7 +151,8 @@ private fun ShopReadScreen(
             Box(Modifier.fillMaxSize().background(colors.background)) {
                 when (val state = read.state) {
                     ShopReadState.Reading -> Reading(read)
-                    is ShopReadState.Picking -> PickList(read, state.list, onAdd, close) { SendOffer(read, source) }
+                    is ShopReadState.Picking -> PickList(read, state.list, allInPeek = false, onAdd, close) { SendOffer(read, source) }
+                    is ShopReadState.AllInPeek -> PickList(read, state.list, allInPeek = true, onAdd, close) { SendOffer(read, source) }
                     ShopReadState.Nothing -> Message(localized("shopImport.nothing.title"), localized("shopImport.nothing.line"), SHOP_READ_NOTHING) {
                         ProminentButton(localized("shopImport.done"), MESSAGE_BUTTON, tag = SHOP_READ_DONE, wide = false, action = close)
                     }
@@ -360,31 +362,47 @@ private fun Reading(read: ShopRead) {
  * The pick list (the design's P1): "Pick what to follow" with Select all, the orders with something still to come,
  * then those delivered, newest first, each a card with its day, its first item and how many more, and a line for each
  * package with its tick, then [under] them; under it Not now and Add n parcels. Counted once as it shows
- * ("shop-import-pick-shown").
+ * ("shop-import-pick-shown"). Where every line is in Peek already ([allInPeek]), "All in Peek already" and why head the
+ * list, and Done closes it.
  */
 @Composable
-private fun PickList(read: ShopRead, list: ShopPickList, onAdd: (ShopRead, ShopPickList) -> Unit, close: () -> Unit, under: @Composable () -> Unit) {
+private fun PickList(
+    read: ShopRead,
+    list: ShopPickList,
+    allInPeek: Boolean,
+    onAdd: (ShopRead, ShopPickList) -> Unit,
+    close: () -> Unit,
+    under: @Composable () -> Unit,
+) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val localizer = LocalLocalizer.current
     val count = read.picked(list).size
-    Column(Modifier.fillMaxSize().testTag(SHOP_READ_PICK)) {
+    Column(Modifier.fillMaxSize().testTag(if (allInPeek) SHOP_READ_ALL_IN_PEEK else SHOP_READ_PICK)) {
         Column(
             Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 24.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            Row(Modifier.fillMaxWidth().padding(bottom = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(bottom = if (allInPeek) 0.dp else 6.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    localized("shopImport.pick.title"), Modifier.weight(1f).semantics { heading() },
+                    localized(if (allInPeek) "shopImport.allInPeek.title" else "shopImport.pick.title"), Modifier.weight(1f).semantics { heading() },
                     color = colors.ink, style = type.style(IosTextStyle.Title2, FontWeight.Bold).sfLines(),
                 )
+                if (!allInPeek) {
+                    Text(
+                        localized("shopImport.pick.all"),
+                        Modifier
+                            .testTag(SHOP_READ_ALL)
+                            .button(interactionSource = null, indication = PlainPress, enabled = !read.adding, role = Role.Button) { read.tickAll(list) }
+                            .padding(vertical = 8.dp, horizontal = 2.dp),
+                        color = colors.ink, style = type.subheadline.sfLines().copy(textDecoration = TextDecoration.Underline),
+                    )
+                }
+            }
+            if (allInPeek) {
                 Text(
-                    localized("shopImport.pick.all"),
-                    Modifier
-                        .testTag(SHOP_READ_ALL)
-                        .button(interactionSource = null, indication = PlainPress, enabled = !read.adding, role = Role.Button) { read.tickAll(list) }
-                        .padding(vertical = 8.dp, horizontal = 2.dp),
-                    color = colors.ink, style = type.subheadline.sfLines().copy(textDecoration = TextDecoration.Underline),
+                    localized("shopImport.allInPeek.line"), Modifier.padding(bottom = 4.dp),
+                    color = colors.secondaryText, style = type.subheadline.sfLines(),
                 )
             }
             if (list.onTheWay.isNotEmpty()) Section(localized("shopImport.pick.onTheWay"), list.onTheWay, read)
@@ -404,11 +422,15 @@ private fun PickList(read: ShopRead, list: ShopPickList, onAdd: (ShopRead, ShopP
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            TextAction(localized("shopImport.notNow"), SHOP_READ_NOT_NOW, close, enabled = !read.adding)
-            ProminentButton(
-                localizer.text("shopImport.pick.add.many", mapOf("count" to count)),
-                Modifier.weight(1f), enabled = count > 0, tag = SHOP_READ_ADD, working = read.adding,
-            ) { onAdd(read, list) }
+            if (allInPeek) {
+                ProminentButton(localized("shopImport.done"), Modifier.weight(1f), tag = SHOP_READ_DONE, action = close)
+            } else {
+                TextAction(localized("shopImport.notNow"), SHOP_READ_NOT_NOW, close, enabled = !read.adding)
+                ProminentButton(
+                    localizer.text("shopImport.pick.add.many", mapOf("count" to count)),
+                    Modifier.weight(1f), enabled = count > 0, tag = SHOP_READ_ADD, working = read.adding,
+                ) { onAdd(read, list) }
+            }
         }
     }
 }
@@ -657,6 +679,7 @@ internal const val SHOP_READ_ALL = "shopRead.all"
 internal const val SHOP_READ_ADD = "shopRead.add"
 internal const val SHOP_READ_NOT_NOW = "shopRead.notNow"
 internal const val SHOP_READ_NOTHING = "shopRead.nothing"
+internal const val SHOP_READ_ALL_IN_PEEK = "shopRead.allInPeek"
 internal const val SHOP_READ_FAILED = "shopRead.failed"
 internal const val SHOP_READ_AGAIN = "shopRead.again"
 internal const val SHOP_READ_DONE = "shopRead.done"

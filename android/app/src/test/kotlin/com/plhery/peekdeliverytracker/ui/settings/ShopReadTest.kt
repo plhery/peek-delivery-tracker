@@ -242,6 +242,31 @@ class ShopReadTest {
     }
 
     /**
+     * Once every package found is in Peek, the next read still lists them, greyed, and says they are all in Peek rather
+     * than that no order is on its way; Done closes it.
+     */
+    @Test
+    fun ordersAllInPeekAreListedAsSuch() {
+        read(FakeShop.pages())
+        tap(SHOP_READ_ALL)
+        press(SHOP_READ_ADD)
+        assertFalse(exists(SHOP_READ))
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        assertTrue(exists(SHOP_READ_ALL_IN_PEEK))
+        assertFalse(exists(SHOP_READ_NOTHING))
+        assertFalse(exists(SHOP_READ_ADD))
+        for (line in listOf(kettle, tea, notebook, lamp)) {
+            assertTrue(exists(line))
+            assertNull(tick(line))
+        }
+        assertEquals(ShopReadResultRequestOutcome.Nothing, source.shopImportFake.results.last().second)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        press(SHOP_READ_DONE)
+        assertFalse(exists(SHOP_READ))
+    }
+
+    /**
      * An orders page the reader doesn't understand is read again, in case the shop is still building it, and fails once
      * its time is up; Try again reads afresh.
      */

@@ -833,7 +833,8 @@ Key server modules:
     the read's sheet), each read by the reader once it has loaded (30 seconds each). A
     sign-in or check page stops it and opens the sign-in frame on it. The packages found make a list to pick from, by order: those on
     their way and orders not shipped yet ticked, delivered ones not, numbers already in Peek
-    greyed. Nothing leaves the phone during a read but what moves on in Peek: an order kept
+    greyed; where all it found is in Peek already, it says so over the list, and with nothing
+    to follow, that no order is on its way. Nothing leaves the phone during a read but what moves on in Peek: an order kept
     without a number takes its number, and a parcel the phone follows gets what its Track page
     said. Add sends the numbers ticked as parcels of
     the site, an order not shipped yet as an order with its shop, the day it was placed and its
@@ -844,8 +845,8 @@ Key server modules:
     never offered again, and an order kept without a number takes the first number its
     packages show at a later read, in place of the order. Once a site connects, the shop's
     other open sites are offered next, so they are signed in to one after another. The shop's
-    screen reads its sites one after another (a read that finds nothing, or whose lines are
-    all added, hands over to the next) and disconnects one or all of them: a site
+    screen reads its sites one after another (a read that finds nothing to add, or whose lines
+    are all added, hands over to the next) and disconnects one or all of them: a site
     disconnected loses its web data at once, and the server hears it.
   - As Peek comes to the front, each site connected on the device whose last read is 30
     minutes old or more is read the same way, one after another, in a page under the app's

@@ -1723,6 +1723,8 @@
   "shopImport.pick.add.many": "Add {{count}} parcels",
   "shopImport.nothing.title": "No orders on their way",
   "shopImport.nothing.line": "Peek will look again.",
+  "shopImport.allInPeek.title": "All in Peek already",
+  "shopImport.allInPeek.line": "These orders are in your parcels. Peek will look for new ones.",
   "shopImport.done": "Done",
   "shopImport.notNow": "Not now",
   "shopImport.read": "Read {{age}}",

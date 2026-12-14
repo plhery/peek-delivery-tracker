@@ -361,10 +361,15 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(kept[lamp.key], ShopImport(order: added.orders[0].id))
         XCTAssertTrue(imports.of(account, site: "amazon.de").isEmpty)
 
-        // The next read offers nothing of it again, even where the parcel has left Peek since.
+        // The next read offers nothing of it again, even where the parcel has left Peek since, and says it is all in Peek.
         let next = read(AnswerPage(Self.pages()))
         let outcome = await next.run(ShopRead.Holding(added: kept, waiting: added.orders), with: Added().adder)
         XCTAssertEqual(outcome, .nothing)
+        guard case .allInPeek(let shown) = next.state else { return XCTFail("\(next.state)") }
+        XCTAssertFalse(shown.picks.contains(where: \.pickable))
+        for line in [kettle, filters, lamp] {
+            XCTAssertEqual(shown.picks.first { $0.key == line.key }?.kind, .inPeek)
+        }
     }
 
     func testAReadNumbersAnOrderKeptAndMovesOnTheParcelsThePhoneFollows() async throws {

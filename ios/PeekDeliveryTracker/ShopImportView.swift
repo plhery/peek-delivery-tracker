@@ -185,7 +185,7 @@ struct ShopImportPage: View {
         case .picking:
             DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: read.site.site)
             ShopFinds.shared.shown(read, imports: imports)
-        case .nothing:
+        case .nothing, .allInPeek:
             if shown(read), !queue.isEmpty { readNext(after: read) }
         case .signedOut:
             if shown(read) { signIn(read.rules, read.site, adding: false) }

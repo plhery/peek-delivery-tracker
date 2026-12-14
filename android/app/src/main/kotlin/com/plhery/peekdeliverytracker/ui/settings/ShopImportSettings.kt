@@ -360,7 +360,7 @@ private fun ShopReading(
                     source.action("shop-import-pick-shown", reason = read.site.site)
                     source.shopFinds.shown(source, account, read)
                 }
-                ShopReadState.Nothing -> if (hasNext()) onNext()
+                ShopReadState.Nothing, is ShopReadState.AllInPeek -> if (hasNext()) onNext()
                 ShopReadState.SignedOut, ShopReadState.Check -> {
                     onClose()
                     signInAgain(read, ended == ShopReadState.Check)

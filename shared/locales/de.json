@@ -1723,6 +1723,8 @@
   "shopImport.pick.add.many": "{{count}} Pakete hinzufügen",
   "shopImport.nothing.title": "Keine Bestellungen unterwegs",
   "shopImport.nothing.line": "Peek schaut wieder nach.",
+  "shopImport.allInPeek.title": "Schon alles in Peek",
+  "shopImport.allInPeek.line": "Diese Bestellungen sind bei deinen Paketen. Peek schaut nach neuen.",
   "shopImport.done": "Fertig",
   "shopImport.notNow": "Nicht jetzt",
   "shopImport.read": "Gelesen {{age}}",

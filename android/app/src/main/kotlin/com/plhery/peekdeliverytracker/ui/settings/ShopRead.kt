@@ -101,6 +101,9 @@ internal sealed interface ShopReadState {
     /** No package to offer: "No orders on their way". */
     data object Nothing : ShopReadState
 
+    /** The packages found, all in Peek already: the list, greyed, under "All in Peek already". */
+    data class AllInPeek(val list: ShopPickList) : ShopReadState
+
     /** The shop asked the reader to sign in again: the sign-in frame takes over. */
     data object SignedOut : ShopReadState
 
@@ -277,7 +280,10 @@ internal class ShopRead(
             }
         }
         refresh(source, list)
-        if (list.picks.none { it.pickable && it.key !in done }) return end(ShopReadState.Nothing, ShopReadResultRequestOutcome.Nothing)
+        if (list.picks.none { it.pickable && it.key !in done }) {
+            val inPeek = done.isNotEmpty() || list.picks.any { it.kind == ShopPick.Kind.InPeek }
+            return end(if (inPeek) ShopReadState.AllInPeek(list) else ShopReadState.Nothing, ShopReadResultRequestOutcome.Nothing)
+        }
         return end(ShopReadState.Picking(list), ShopReadResultRequestOutcome.Read)
     }
 
@@ -367,7 +373,7 @@ internal class ShopRead(
     val sendWhy: ShopPageSampleRequestWhy?
         get() = when {
             !rules.takesSamples -> null
-            state is ShopReadState.Picking -> ShopPageSampleRequestWhy.Missing
+            state is ShopReadState.Picking || state is ShopReadState.AllInPeek -> ShopPageSampleRequestWhy.Missing
             state != ShopReadState.Failed -> null
             outcome == ShopReadResultRequestOutcome.NotUnderstood -> ShopPageSampleRequestWhy.NotUnderstood
             else -> ShopPageSampleRequestWhy.Failed

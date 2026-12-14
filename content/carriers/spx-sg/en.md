@@ -3,7 +3,7 @@ title: SPX Express Singapore tracking: Shopee parcels and statuses
 description: Track an SPX Express (Shopee Xpress) parcel in Singapore: SPXSG vs SG numbers, status meanings, S$400 GST import rules and what to do when tracking stalls.
 slug: spx-express-singapore-tracking
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-14
 ---
 
 SPX Express Singapore (also known as Shopee Xpress or Shopee Express) delivers domestic and overseas Shopee orders across Singapore, including parcels shipped from China through Shopee's Hong Kong sorting centre. Paste the tracking number from your Shopee order's shipping information in the box above, the `SPXSG` one if you have it, or look it up on spx.sg.
@@ -68,7 +68,7 @@ Singapore Customs' rules for goods bought from overseas that come in by air or b
 
 **Stuck on `[China]Sender is preparing to ship your parcel`.** The seller hasn't shipped it yet. Ask the seller when it will.
 
-**No update for days.** Parcels often go quiet on long flights, at customs or over a weekend. When a parcel at "Label created", "Received by carrier" or "In transit" has had no new line for four days, Peek flags it with the day of its latest line ("No tracking update since Mon 12 Oct") and a "Get help from SPX Express Singapore" link, and keeps asking SPX. After three weeks with nothing new, it suggests asking the seller. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**No update for days.** After four days without a new line while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with the day of its latest line ("No tracking update since Mon 12 Oct") and keeps asking SPX. On "Received by carrier" or "In transit", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks with nothing new, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — alongside a "Get help from SPX Express Singapore" link to SPX's FAQ page. A parcel still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to SPX Express Singapore yet." See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **Delivered, but nothing came.** Look around your door and ask your household and neighbours. Then contact the seller, or Shopee. See [delivered but not received](guide:delivered-not-received).
 
@@ -90,13 +90,13 @@ For a Shopee order, ask through Shopee. For an order from another shop, ask that
 
 Added without a carrier, a parcel shows "No tracking history yet" while Peek asks tracking services. If one names SPX Express Singapore alone, with dated steps, Peek files the parcel under SPX.
 
-**What Peek shows.** The status, each line in SPX's words, and the place for scans at warehouses, ports and sorting centres. SPX gives the exact moment of each scan, so Peek shows it in your device's time zone. Peek also keeps a few steps SPX's own page hides, such as import clearance and a return on its way back. It leaves out the seller's location, office addresses and the name of whoever took the parcel. SPX gives no expected delivery date, weight or pickup point, so Peek shows none.
+**What Peek shows.** The status, each line in SPX's words, and the place for scans at warehouses, ports and sorting centres. SPX gives the exact moment of each scan, so Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. The "Open the SPX Express Singapore website" link opens the number on spx.sg. Peek also keeps a few steps SPX's own page hides, such as import clearance and a return on its way back. It leaves out the seller's location, office addresses and the name of whoever took the parcel. SPX gives no expected delivery date, weight or pickup point, so Peek shows none.
 
 **From Janio to SPX.** When a Janio parcel's tracking names SPX with an SPX Singapore number, the parcel card says "Delivery with SPX Express Singapore" and Peek asks SPX too. While SPX has only the announcement of the parcel, with no scan of its own, the card says "Announced to SPX Express Singapore, not received yet" instead. Once SPX has a scan as recent as Janio's latest, Peek follows the parcel there and keeps Janio's history.
 
 If SPX's tracker can't be reached, Peek shows what tracking services report instead, in their words.
 
-**Checks and alerts.** While you have the parcel open in Peek, or on its delivery day with notifications on, Peek asks SPX directly up to every 10 minutes, and up to every 2 minutes from 6 a.m. Singapore time on the day SPX scans the parcel out for delivery, while SPX's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly; after seven days without news at "Label created", every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact SPX, Shopee or the seller for you.
+**Checks and alerts.** While you have the parcel open in Peek, or on its delivery day with notifications on, Peek asks SPX directly up to every 10 minutes, and up to every 2 minutes from 6 a.m. until midnight Singapore time on the day SPX scans the parcel out for delivery, while SPX's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise it checks hourly. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek can't contact SPX, Shopee or the seller for you.
 
 ## Questions about SPX Express Singapore tracking
 

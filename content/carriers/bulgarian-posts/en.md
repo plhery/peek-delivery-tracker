@@ -3,7 +3,7 @@ title: Bulgarian Posts tracking: PS and BG codes, customs, claims
 description: Track Bulgarian Posts (Български пощи) by PS or BG S10 code: status meanings, 20-day/45-day post office holds, €2.70–€20 customs fees, claims and *7678.
 slug: bulgarian-posts-tracking
 published: 2026-11-23
-updated: 2026-11-27
+updated: 2026-12-14
 ---
 
 Bulgarian Posts (*Български пощи ЕАД*) is Bulgaria's national postal operator for domestic parcels (`PS` codes), international UPU S10 mail (`…BG`) and EMS / Bulpost deliveries. Track your item on [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package) or paste the 13-character barcode above — below you'll find English and Bulgarian status meanings (including `Второ посещение`), 20-day/45-day post office holding rules, EU customs fees and contacts (`*7678`).
@@ -73,27 +73,27 @@ When you bought from an online shop, the merchant is responsible for delivery an
 
 ## Bulgarian Posts customer service and contacts
 
-Contacts published on [bgpost.bg/en/contacts](https://www.bgpost.bg/en/contacts), [bgpost.bg/en/complaints](https://www.bgpost.bg/en/complaints) and [bgpost.bg/en/customs](https://www.bgpost.bg/en/customs):
+As read on bgpost.bg on 14 December 2026 ([Contacts](https://www.bgpost.bg/en/contacts), [Claims and Inquiries](https://www.bgpost.bg/en/complaints) and [Customs](https://www.bgpost.bg/en/customs)):
 
-- **General customer service:** `*7678` or `+359 2 962 50 50` (working days 08:00–17:30), email `info@bgpost.bg`.
-- **EMS / Bulpost courier:** `*6666` or `0700 19 666` (working days 07:00–19:00).
-- **Customs service (1900 Sofia BESC):** `customerservice@bgpost.bg` (Mon–Fri 08:00–16:00); EMS items starting with `E`: `emscustomerservice@bgpost.bg` (Mon–Fri 08:30–16:00); Varna customs PO `psm.varna@bgpost.bg` / `052 604 143`.
-- **Claims hotlines (working days 09:00–17:30):** domestic `+359 2 949 3326`, international inbound `+359 2 949 3121`, international outbound `+359 2 949 3343`, RQMS portal help `02 949 31 90`.
+- **General customer service:** \*7678 (within Bulgaria) or +359 2 962 50 50 (working days 08:00–17:30), email info@bgpost.bg.
+- **EMS / Bulpost courier:** \*6666 or 0700 19 666 within Bulgaria (working days 07:00–19:00).
+- **Customs service (1900 Sofia BESC):** customerservice@bgpost.bg (Mon–Fri 08:00–16:00); EMS items starting with `E`: emscustomerservice@bgpost.bg (Mon–Fri 08:30–16:00); Varna customs PO: psm.varna@bgpost.bg, 052 604 143 in Bulgaria (+359 52 604 143 from abroad).
+- **Claims hotlines (working days 09:00–17:30):** domestic +359 2 949 3326, international inbound +359 2 949 3121, international outbound +359 2 949 3343, RQMS portal help 02 949 31 90 in Bulgaria (+359 2 949 31 90 from abroad).
 - **Headquarters:** 1, Akademik Stefan Mladenov Str., Bl. 31, 1700 Sofia, Bulgaria.
 
 > Treat unsolicited SMS or email links asking you to pay a card fee online to "schedule delivery" for a Bulgarian Posts parcel with caution: customs-cleared items are paid for and collected at your designated post office. Verify your barcode directly on [bgpost.bg](https://www.bgpost.bg/en/postal-services/track-package). See [delivery scam texts](guide:delivery-scam-texts).
 
 ## Track a Bulgarian Posts parcel with Peek
 
-[Peek](/) identifies 13-character `PS` codes (`PS48291736405`, digits invented) as Bulgarian Posts directly with high confidence, and recognises pasted `bgpost.bg/postal-services/track-package?itemid=` (including `/en/`) and legacy `IPSWeb_item_events.asp?itemid=` links. For international UPU S10 codes ending in `BG` (such as `RR482917367BG` or `CP482917367BG`), Peek follows Bulgarian Posts automatically as the preferred origin post, and you can also select Bulgarian Posts for inbound S10 codes from abroad by tapping "Change" while adding or "Change carrier" on the parcel screen (searching "Български пощи", "Bulgaria Post" or "BG Post" finds it too). Note that if a code belongs to Bulpost (`EMS/Bulpost`), Bulgarian Posts redirects it to Bulpost's separate page.
+[Peek](/) names Bulgarian Posts at once ("Detected carrier") for 13-character `PS` codes (`PS48291736405`, digits invented) and for valid international UPU S10 codes starting with C, E, L or R and ending in `BG` (such as `RR482917367BG` or `CP482917367BG`). For valid `BG` S10 codes starting with another letter, Peek asks Bulgarian Posts ahead of [Chronopost](carrier:chronopost) ("Bulgarian Posts has this parcel."). Peek also recognises pasted bgpost.bg/postal-services/track-package?itemid= (including `/en/`) and legacy `IPSWeb_item_events.asp?itemid=` links. You can also select Bulgarian Posts for inbound S10 codes from abroad by tapping "Change" while adding or "Change carrier" on the parcel screen (searching "Български пощи", "Bulgaria Post" or "BG Post" finds it too). Note that if a code belongs to Bulpost (`EMS/Bulpost`), Bulgarian Posts redirects it to Bulpost's separate page.
 
-Peek queries Bulgarian Posts' public tracking API directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Delivered"), English IPS lines (plus Bulgarian domestic lines and customs status notes), office/country locations (dropping postcodes) and delivery timestamps for Bulgarian offices. Scans at Bulgarian offices are dated on Sofia time, and a foreign post's scans on their place's time zone (Germany's for Frankfurt, for example); Peek shows them on your device's clock. Bulgarian Posts' tracker does not provide an estimated delivery date, weight, service name, sender/recipient name or proof-of-delivery photo.
+Peek reads Bulgarian Posts' public tracker directly and displays the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Ready for pickup", "Delivered"), English IPS lines (plus Bulgarian domestic lines and customs status notes), office/country locations (dropping postcodes) and delivery timestamps for Bulgarian offices. Scans at Bulgarian offices are dated on Sofia time, and a foreign post's scans on their place's time zone (Germany's for Frankfurt, for example); Peek shows them in your device's time zone, and on peektracker.com and in the iPhone and Android apps the history ends with "Times are in your time zone:" and its name. The "Open the Bulgarian Posts website" link opens the item on bgpost.bg. Bulgarian Posts' tracker does not provide an estimated delivery date, weight, service name, sender/recipient name or proof-of-delivery photo.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Bulgarian Posts shows `Handover item to delivery agent`, every 2 minutes from 6 a.m. Bulgarian time, while Bulgarian Posts' own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Bulgarian Posts' tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Bulgarian Posts shows `Handover item to delivery agent`, up to every 2 minutes from 6 a.m. Bulgarian time (or on the newest scan's clock abroad), while Bulgarian Posts' own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When Bulgarian Posts' tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When another post takes over an outbound parcel abroad, Peek follows that post's pace and limits instead. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Bulgarian Posts" link to Bulgarian Posts' contacts page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Bulgarian Posts" link to Bulgarian Posts' contacts page, and after three weeks with no new scan it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to Bulgarian Posts yet."
 
-You can choose notification presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot submit customs declarations or file claims with Bulgarian Posts for you.
+You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot submit customs declarations or file claims with Bulgarian Posts for you.
 
 ## Questions about Bulgarian Posts tracking
 
@@ -111,23 +111,23 @@ It means Bulgarian customs cleared your parcel and returned it to Bulgarian Post
 
 ### How much are Bulgarian Posts customs fees and the €3 / €2 EU charges?
 
-Effective 2 November 2026, Bulgarian Posts' VAT-included representation fee is €2.70 (IOSS orders up to €150 or C2C gifts up to €45), €3.80 (non-IOSS up to €150 or gifts €45–€1,000), €12.00 (€150–€1,000) and €20.00 (+ €5.00 per extra item type) over €1,000, on top of VAT, the €3 EU flat duty (B2C up to €150) and, on online purchases, the €2 EU Union Handling Fee.
+Effective 2 November 2026, Bulgarian Posts' VAT-included representation fee is €2.70 (IOSS orders up to €150 or C2C gifts up to €45), €3.80 (non-IOSS up to €150 or gifts €45–€1,000), €12.00 (€150–€1,000) and €20.00 (+ €5.00 per extra item type) over €1,000, on top of VAT, the €3 EU flat duty (B2C up to €150, until 1 July 2028) and, on online purchases, the €2 EU Union Handling Fee.
 
 ### How do I contact Bulgarian Posts or file a claim for a lost parcel?
 
-Call `*7678` or `+359 2 962 50 50` (working days 08:00–17:30) or email `info@bgpost.bg` (customs: `customerservice@bgpost.bg`). Before delivery, only the sender (or the recipient with the sender's written consent) can file a claim within 6 months of posting, at a post office or through the RQMS portal.
+Call \*7678 (within Bulgaria) or +359 2 962 50 50 (working days 08:00–17:30) or email info@bgpost.bg (customs: customerservice@bgpost.bg). Before delivery, only the sender (or the recipient with the sender's written consent) can file a claim within 6 months of posting, at a post office or through the RQMS portal.
 
 :::sources
 - [Bulgarian Posts: Home](https://www.bgpost.bg/en) – national postal operator overview
 - [Bulgarian Posts: Item Tracking](https://www.bgpost.bg/en/postal-services/track-package) – 13-character S10 and `PS` number rules, inbound/outbound tracking scope
-- [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – €3 duty, €2 Union Handling Fee, 2 Nov 2026 customs representation fee schedule (€2.70 / €3.80 / €12 / €20), post-office-only delivery and 45-calendar-day customs storage
+- [Bulgarian Posts: Customs](https://www.bgpost.bg/en/customs) – €3 duty until 1 July 2028, €2 Union Handling Fee, 2 Nov 2026 customs representation fee schedule (€2.70 / €3.80 / €12 / €20), post-office-only delivery, 45-calendar-day customs storage and customs service contacts
 - [Bulgarian Posts: General Terms (ОУ 2023 PDF)](https://www.bgpost.bg/cms/static/%D0%9E%D0%A3_2023.pdf) – points 43, 45, 46 (ID/signature, 20-calendar-day hold, 10-day second notice, 9-day storage fee) and points 56–59 (claims)
 - [Bulgarian Posts: General Terms Overview](https://www.bgpost.bg/en/about_us/conditions) – universal postal service and EMS/Bulpost terms
 - [Bulgarian Posts: Claims and Inquiries](https://www.bgpost.bg/en/complaints) – sender claim rule, 6-month deadline, 1-month/3-month resolution, RQMS portal and claims phones
-- [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – `*7678`, `+359 2 962 50 50`, `info@bgpost.bg`, EMS `*6666` / `0700 19 666`, Sofia headquarters
+- [Bulgarian Posts: Contacts](https://www.bgpost.bg/en/contacts) – \*7678, +359 2 962 50 50, info@bgpost.bg, EMS \*6666 / 0700 19 666, Sofia headquarters
 - [Bulgarian Posts: FAQ](https://www.bgpost.bg/en/faq) – general recipient questions
-- [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty and €2 EU handling fee
+- [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty from 1 July 2026 until 1 July 2028 and €2 EU handling fee since 1 November 2026
 - [KZP: Online Shopping](https://kzp.bg/bg/potrebiteli/good-to-know/online-shopping) – 30-day delivery rule and 14-day withdrawal right
 - [CRC (КРС): Complaints](https://crc.bg/bg/rubriki/271/jalbi) – postal regulator complaints and 30-day response timeframe
-- [Universal Parcel Scraper: bulgarian-posts](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/bulgarian-posts) – `PS` and S10 `BG` detection, `bgpost.bg` URL rules, English/Bulgarian IPS status mapping, Bulpost redirect, Sofia clock and help URL
+- [Universal Parcel Scraper: bulgarian-posts](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/bulgarian-posts) – `PS` and S10 `BG` detection, bgpost.bg URL rules, English/Bulgarian IPS status mapping, Bulpost redirect, Sofia clock and help URL
 :::

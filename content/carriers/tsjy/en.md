@@ -3,7 +3,7 @@ title: TSJY tracking (通世集运): order numbers and statuses
 description: Track a TSJY (通世集运) consolidated parcel from China: TSJY…CN and CFJY…CN formats, Chinese warehouse scans, 17FEIA handover, 180-day storage and support.
 slug: tsjy-tracking
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-14
 ---
 
 Track a TSJY (通世集运, 苏州通世供应链有限公司, Suzhou) consolidated parcel from China by pasting your `TSJY` or `CFJY` + nine digits + `CN` order number in the box above or under 订单查询 on [tsjy56.com](https://www.tsjy56.com/). TSJY consolidates Taobao, Tmall, Pinduoduo, JD and Douyin orders; its site says it was founded in 2005, stores parcels free for 180 days and ships to more than 220 countries by air or sea. When an order hands over to [17FEIA](carrier:17feia) (`FEI…YQ`) or another known line, Peek follows the handover automatically.
@@ -90,7 +90,7 @@ With TSJY you are usually the customer: you booked the shipment. So for a late, 
 
 **Stuck in the warehouse.** If TSJY's own steps stop for several days, ask its customer service.
 
-**Quiet after the flight.** After `Flight has departed.`, there may be nothing new until the landing or customs. When the newest line is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend." TSJY and 17FEIA have no help page in Peek, so a "Get help from …" link appears only once Peek follows the delivering company, and only if that company has one. After three weeks with no new line, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**Quiet after the flight.** After `Flight has departed.`, there may be nothing new until the landing or customs. After four days without a new line while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that line's day, such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks with no new line, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." TSJY and 17FEIA have no help page in Peek, so a "Get help from …" link appears only once Peek follows the delivering company, and only if that company has one. A shipment still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to TSJY yet." See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **Lost or damaged.** TSJY's site promises to pay in full for lost or damaged parcels (丢破必赔), but its public pages give no claim rules or deadlines: ask its customer service at once, and keep the box and the goods. See [lost parcels](guide:lost-parcel) and [damaged parcels](guide:damaged-parcel).
 
@@ -98,11 +98,11 @@ With TSJY you are usually the customer: you booked the shipment. So for a late, 
 
 ## TSJY customer service and contact
 
-On [TSJY's home page](https://www.tsjy56.com/), in its 客服中心 (customer service centre) section:
+As read on [tsjy56.com](https://www.tsjy56.com/) on 14 December 2026, in its 客服中心 (customer service centre) section:
 
-- **Phone and email**: a customer service phone number (客户服务电话) and email address (客服邮箱). No opening hours are given.
-- **WeChat**: a QR code to add TSJY's customer service (添加微信客服), plus its WeChat service account and mini program.
-- **Warehouse**: in Huaqiao (花桥镇), Suzhou, with the full address on the page.
+- **Phone and email:** a customer service phone number (客户服务电话) and email address (客服邮箱). No opening hours are given.
+- **WeChat:** a QR code to add TSJY's customer service (添加微信客服), plus its WeChat service account and mini program.
+- **Warehouse:** in Huaqiao (花桥镇), Suzhou, with the full address on the page.
 
 The site is in Chinese only and says nothing about service in English.
 
@@ -112,13 +112,13 @@ The site is in Chinese only and says nothing about service in English.
 
 For any other number, paste it all the same: Peek follows more than 5,500 carriers. When the shape fits several carriers, Peek shows "Checking tracking services…" while it asks around; when it fits none, Peek looks the number up once you add it. If Peek doesn't name the carrier, tap "Change" and pick it under "All carriers", or use "Change carrier" later. If you pick TSJY for another number, Peek says TSJY "doesn’t issue numbers like this one".
 
-Peek reads TSJY's tracker: every line with its place and time. It leaves out the origin, the destination country and the line's name. TSJY gives no delivery date or weight. Peek's status follows the newest line it understands.
+Peek reads TSJY's tracker: every line with its place and time, shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. The "Open the TSJY website" link opens the number on tsjy56.com. It leaves out the origin, the destination country and the line's name. TSJY gives no delivery date or weight. Peek's status follows the newest line it understands.
 
 When TSJY gives a 17FEIA number, or a line's number whose shape points to one carrier Peek knows, Peek asks that carrier. Until that carrier shows a scan at least as recent as TSJY's newest, Peek stays on TSJY's tracking, and the parcel already shows who delivers it ("Delivery with 17FEIA", or "Announced to 17FEIA, not received yet" while 17FEIA has only the announcement of the parcel, with no scan of its own) and that number. Then Peek follows the parcel there and keeps TSJY's history.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while TSJY's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. Once Peek follows 17FEIA or the delivering company, it checks at that carrier's pace, up to every 2 minutes from 6 a.m. local time on the day it scans the parcel out for delivery when Peek reads that carrier's own tracker. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes — and up to every 2 minutes from 6 a.m. local time on the day a relayed out-for-delivery scan appears — while TSJY's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise it checks hourly. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours once the parcel has shown "Label created" for seven days. Once Peek follows 17FEIA or the delivering company, it follows that carrier's pace and limits instead (for example, USPS at most every 30 minutes and Royal Mail hourly, out for delivery too). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact TSJY, 17FEIA or the shops for you.
+You can choose alerts for "Every scan", "Important steps" or "Delivery only". It can't contact TSJY, 17FEIA or the shops for you.
 
 ## Questions about TSJY tracking
 
@@ -128,7 +128,7 @@ TSJY (苏州通世供应链有限公司, in Suzhou, with its warehouse in Huaqia
 
 ### What do `TSJY…CN` and `CFJY…CN` tracking numbers look like?
 
-Both are 15-character TSJY shipping order numbers (`TSJY` or `CFJY`, nine digits and `CN`). Paste yours into Peek (which detects TSJY immediately and also accepts `tsjy56.com` links with `nos=`) or enter it under 订单查询 on [tsjy56.com](https://www.tsjy56.com/).
+Both are 15-character TSJY shipping order numbers (`TSJY` or `CFJY`, nine digits and `CN`). Paste yours into Peek (which detects TSJY immediately and also accepts tsjy56.com links with `nos=`) or enter it under 订单查询 on [tsjy56.com](https://www.tsjy56.com/).
 
 ### What does `订单打包完成，等待出库` mean on TSJY tracking?
 
@@ -146,7 +146,7 @@ Because you usually booked the consolidation yourself, contact TSJY directly via
 - [TSJY: 通世集运 (home page)](https://www.tsjy56.com/) – company, services, compensation promise, tracking span, order search and its results page on a phone, ordering, contacts, warehouse
 - [TSJY: 轨迹查询 (tracking results)](https://www.tsjy56.com/orderResult.html) – results on a phone: cards with both numbers, card statuses, no-result message
 - [TSJY: 轨迹详情 (track details)](https://www.tsjy56.com/orderDetail.html) – channel (渠道) name and number, tracking lines, times on the device's clock
-- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty since 1 July 2026, €2 Union handling fee since 1 November 2026
+- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty from 1 July 2026 until 1 July 2028, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per item whatever the value, what an item is, distance sales and transport the customer arranges
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shape, link, wordings and stages, clocks, hand-over to the line, what Peek reads
 :::

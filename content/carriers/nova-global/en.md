@@ -3,7 +3,7 @@ title: Nova Global tracking: NPG & NGUS codes, customs and help
 description: Track a Nova Global (Nova Poshta Global) parcel: NPG and NGUS waybill formats, scan codes, customs clearance, local partner handoffs and contacts.
 slug: nova-global-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-14
 ---
 
 Nova Global (legally *LLC "Nova Poshta Global"* / *LLC NP GLOBAL*, part of the Nova Poshta group) is an international express logistics and cross-border e-commerce carrier with offices in Kyiv and New Jersey, operating across more than 160 countries and territories and connecting to 506,690 parcel pick-up points worldwide. Through its *Global E-Commerce*, *Global Forwarding* (virtual delivery addresses in 16 countries including the US, UK and Italy), *Global Sellers* and *Global Freight* divisions, it handles international parcels into and out of Ukraine, the United States, Canada, the European Union and Asia. You can track a waybill on [Nova Global's tracking page](https://nova.global/track/), or paste the number into the box above.
@@ -52,25 +52,25 @@ On [nova.global](https://nova.global/), Nova Global outlines four divisions: *Gl
 
 ## Nova Global customer service and contacts
 
-Official details published on [nova.global/contact/](https://www.nova.global/contact/), [nova.global/track/](https://nova.global/track/) and [nova.global/public-contract/](https://nova.global/public-contract/):
+As read on nova.global on 14 December 2026 ([Contacts](https://www.nova.global/contact/), [Parcel Tracking](https://nova.global/track/) and [Public Contract](https://nova.global/public-contract/)):
 
-- **Email:** `info@nova.global`.
+- **Email:** info@nova.global.
 - **Support options on tracking page:** *Call us*, *Send e-mail* and *Chat with us* widgets on [nova.global/track/](https://nova.global/track/), plus parcel tracking and support inside the **Nova Post** mobile app.
-- **Company:** LLC "Nova Poshta Global" (*LLC NP GLOBAL*, identification code `38130410`, TIN `381304126502`), 103 Stolychne Hwy, Kyiv, 03026, Ukraine. Nova Global also has an office in New Jersey.
+- **Company:** LLC "Nova Poshta Global" (*LLC NP GLOBAL*, identification code 38130410, TIN 381304126502), 103 Stolychne Hwy, Kyiv, 03026, Ukraine. Nova Global also has an office in New Jersey.
 
-> Ignore unsolicited SMS or messaging links asking for an urgent card payment to "clear" a Nova Global parcel. Confirm any legitimate customs duty notice inside the official Nova Post app or via [nova.global/track/](https://nova.global/track/) and `info@nova.global`. See [delivery scam texts](guide:delivery-scam-texts).
+> Ignore unsolicited SMS or messaging links asking for an urgent card payment to "clear" a Nova Global parcel. Confirm any legitimate customs duty notice inside the official Nova Post app or via [nova.global/track/](https://nova.global/track/) and info@nova.global. See [delivery scam texts](guide:delivery-scam-texts).
 
 ## Track a Nova Global parcel with Peek
 
-[Peek](/) automatically recognises `NPG` waybills (`NP482917364058NPG` or `ABCDF4829173640NPG`, digits invented) and `NGUS` waybills (`TE4829173640582917NGUS`) as Nova Global with high confidence, and also recognises pasted `nova.global/track/?Tracking_ID=` or `novaposhtaglobal.ua/track/?Tracking_ID=` links. If you ever need to choose Nova Global manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "Nova Poshta Global", "NP Global" or "Нова Пошта Глобал" finds it too).
+[Peek](/) names Nova Global at once ("Detected carrier") for `NPG` waybills (`NP482917364058NPG` or `ABCDF4829173640NPG`, digits invented) and `NGUS` waybills (`TE4829173640582917NGUS`), and also recognises pasted nova.global/track/?Tracking_ID= or novaposhtaglobal.ua/track/?Tracking_ID= links. If you ever need to choose Nova Global manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "Nova Poshta Global", "NP Global" or "Нова Пошта Глобал" finds it too).
 
-Peek reads Nova Global's tracker directly, in English, and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Needs attention", "Delivered"), each scan's wording with its country, the destination country and the delivery time when Nova Global gives one. Nova Global's codes, such as `402` or `553`, set the stage; Peek doesn't show them. Nova Global dates scans in Ukraine on Kyiv time and scans abroad on their place's time zone; Peek shows them on your device's clock. When Nova Global names the local carrier with its number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek leaves out the origin country and the parcel's other numbers. Nova Global's tracker gives no estimated delivery date, weight, service name, pickup-point address or proof-of-delivery photo.
+Peek reads Nova Global's tracker directly, in English, and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Ready for pickup", "Needs attention", "Delivered"), each scan's wording with its country, the destination country and the delivery time when Nova Global gives one. Nova Global's codes, such as `402` or `553`, set the stage; Peek doesn't show them. Nova Global dates scans in Ukraine on Kyiv time and scans abroad on their place's time zone; Peek shows them in your device's time zone, and on peektracker.com and in the iPhone and Android apps the history ends with "Times are in your time zone:" and its name. The "Open the Nova Global website" link opens the waybill on nova.global/track/. When Nova Global names the local carrier with its number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. Peek leaves out the origin country and the parcel's other numbers. Nova Global's tracker gives no estimated delivery date, weight, service name, pickup-point address or proof-of-delivery photo.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Nova Global shows `37` (`On courier delivery`), every 2 minutes from 6 a.m. on the clock of the newest scan's place, while Nova Global's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Nova Global's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Nova Global shows `37` (`On courier delivery`), up to every 2 minutes from 6 a.m. on the clock of the newest scan's place, while Nova Global's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days at "Label created". When Nova Global's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When another carrier takes over the delivery, Peek follows that carrier's pace and limits instead. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Nova Global" link to Nova Global's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Nova Global" link to Nova Global's contact page (or the delivering partner's help page once Peek follows it there), and after three weeks with no new scan it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to Nova Global yet."
 
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot submit customs documents or contact Nova Global on your behalf.
+You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot submit customs documents or contact Nova Global on your behalf.
 
 ## Questions about Nova Global tracking
 
@@ -88,12 +88,12 @@ When tracking shows `303` (`Delivered to the locker`) or `38` (`At the post offi
 
 ### How do I contact Nova Global customer care?
 
-Email `info@nova.global`, visit [nova.global/contact/](https://www.nova.global/contact/) or use the call, email and chat options on [nova.global/track/](https://nova.global/track/).
+Email info@nova.global, visit [nova.global/contact/](https://www.nova.global/contact/) or use the call, email and chat options on [nova.global/track/](https://nova.global/track/).
 
 :::sources
 - [Nova Global: Official Website](https://nova.global/) – 160+ countries, Kyiv and New Jersey offices, Global E-Commerce, Global Forwarding (16 virtual address countries), Global Sellers and Global Freight
 - [Nova Global: Parcel Tracking](https://nova.global/track/) – public tracking portal, 506,690 pickup points and customer care channels
-- [Nova Global: Contacts](https://www.nova.global/contact/) – `info@nova.global`, LLC NP GLOBAL (TIN `381304126502`, 103 Stolychne Hwy, Kyiv) (help URL linked by Peek)
-- [Nova Global: Public Contract & Privacy Policy](https://nova.global/public-contract/) – *LLC "Nova Poshta Global"* (ID `38130410`), Kyiv postal address and customs/data notices
-- [Universal Parcel Scraper: nova-global](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/nova-global) – `NPG`/`NGUS` detection, `nova.global`/`novaposhtaglobal.ua` link rules, status codes (`1-0` to `553`), Kyiv time for scans in Ukraine and each place's zone abroad, local partner handoff extraction and help URL
+- [Nova Global: Contacts](https://www.nova.global/contact/) – info@nova.global, LLC NP GLOBAL (TIN 381304126502, 103 Stolychne Hwy, Kyiv) (help URL linked by Peek)
+- [Nova Global: Public Contract & Privacy Policy](https://nova.global/public-contract/) – *LLC "Nova Poshta Global"* (ID 38130410), Kyiv postal address and customs/data notices
+- [Universal Parcel Scraper: nova-global](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/nova-global) – `NPG`/`NGUS` detection, nova.global and novaposhtaglobal.ua link rules, status codes (`1-0` to `553`), Kyiv time for scans in Ukraine and each place's zone abroad, local partner handoff extraction and help URL
 :::

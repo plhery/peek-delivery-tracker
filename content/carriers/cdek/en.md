@@ -3,18 +3,19 @@ title: CDEK tracking (СДЭК): order numbers and statuses in English
 description: Track a CDEK (СДЭК / my.cdek.ru) parcel in English: 11-digit order numbers, Russian status translations, courier vs pickup point steps and carrier matching.
 slug: cdek-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-14
 ---
 
-CDEK (СДЭК, also spelled SDEK) is a courier and logistics network listed in Peek's catalog across Russia, Kazakhstan, Belarus and Serbia, delivering by courier to your door, to pickup points and to parcel lockers. Paste your CDEK order number (or `my.cdek.ru` link) in the box above to see your parcel's status in English and CDEK's Russian scan lines, explained in the table below.
+CDEK (СДЭК, also spelled SDEK) is a courier and logistics network listed in Peek's catalog across Russia, Kazakhstan, Belarus and Serbia, delivering by courier to your door, to pickup points and to parcel lockers. Paste your CDEK order number (or a my.cdek.ru or cdek.ru tracking link) in the box above to see your parcel's status in English and CDEK's Russian scan lines, explained in the table below.
 
 ## CDEK tracking number: what it looks like
 
-CDEK calls each shipment an order (заказ), so its tracking number is an order number. It is not the shop's order number. CDEK's tracker takes numbers of 5 to 40 letters and digits: its own order numbers, and other numbers it has linked to an order, such as the postal number of a parcel from abroad. Peek links one shape to CDEK. With invented digits:
+CDEK calls each shipment an order (заказ), so its tracking number is an order number. It is not the shop's order number. CDEK's tracker takes numbers of 5 to 40 letters and digits: its own order numbers, and other numbers it has linked to an order, such as the postal number of a parcel from abroad. Peek links two shared shapes to CDEK. With invented digits:
 
 | Number (invented) | What it is |
 | --- | --- |
-| `10482917365` | 11 digits starting with `10`: the only shape Peek links to CDEK, and only as a weak match. [GLS Germany](carrier:gls-de), [GLS Switzerland](carrier:gls-ch), [GLS France](carrier:gls-fr), [GLS Austria](carrier:gls-at), GLS Poland, PostLogistics, Coordinadora and Mainfreight have 11-digit numbers too. |
+| `10482917365` | 11 digits starting with `10`: only suggests CDEK, since [GLS Germany](carrier:gls-de), [GLS Switzerland](carrier:gls-ch), [GLS France](carrier:gls-fr), [GLS Austria](carrier:gls-at), GLS Poland, PostLogistics, Coordinadora and Mainfreight have 11-digit numbers too. |
+| `AK482917365` | `AK` and 9 digits: another shared CDEK shape, which [GLS Italy](carrier:gls-it) numbers can share too. |
 | `48291736548` | 11 digits not starting with `10`. Peek doesn't suggest CDEK for it: check the number, or pick CDEK yourself (below). |
 | `RR482917367CN` | A postal number from abroad, here from [China Post](carrier:china-post). Peek follows it with that post. If CDEK has linked it to an order, pick CDEK to see CDEK's steps. |
 
@@ -63,7 +64,7 @@ CDEK's order page on my.cdek.ru shows the pickup point, its address, contact det
 
 **Only `Создан`, or no steps.** The sender may not have handed the parcel over yet, or the number has a typo. Peek keeps asking. Check the number against the shop's message, digit by digit, and if nothing changes after a few days, ask the shop when it sent the parcel.
 
-**No new step for days.** If the newest step is four or more days old and the parcel hasn't yet gone out for delivery or reached your pickup point, Peek flags it with that step's day: "No tracking update since Mon 12 Oct". More in [why tracking stops updating](guide:tracking-not-updating).
+**No new step for days.** After four days without a new step while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that step's day: "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — alongside a "Get help from CDEK" link to CDEK's delay FAQ. A parcel still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to CDEK yet." More in [why tracking stops updating](guide:tracking-not-updating).
 
 **`Курьер не смог доставить заказ`.** The courier couldn't deliver. Another attempt shows as `Выдан курьеру` again. If none comes, ask the shop: it booked the delivery with CDEK.
 
@@ -84,12 +85,13 @@ For an order from a shop, ask the shop first: it booked the delivery.
 [Peek](/) can't be sure of a CDEK number by its shape alone. Paste it all the same: Peek follows more than 5,500 carriers.
 
 - **11 digits starting with 10.** Peek asks carriers whose numbers have this shape whether they have the parcel, five at a time, and shows "Checking tracking services…" meanwhile. If you look it up from Russia, Kazakhstan, Belarus or Serbia (your phone's region, or on the web where you connect from), CDEK is asked first. From elsewhere, it is among the first five asked or the five after them. If CDEK knows the number, Peek names CDEK and says it "has this parcel". If several carriers know it, Peek asks you to choose. If none knows it yet, you see "not found yet · Peek keeps checking". You can also press "Change" and pick CDEK under "Fits this number".
+- **`AK` and 9 digits.** Shared with GLS Italy: Peek checks HTTP candidates first and then checks CDEK's site tracker in a browser, or you can press "Change" and pick CDEK under "Fits this number".
 - **Another shape.** Press "Change" and search for CDEK: typing СДЭК or SDEK finds it too.
-- **A link.** Paste a my.cdek.ru order link, and Peek tracks the order in it with CDEK.
+- **A link.** Paste a my.cdek.ru order link or a www.cdek.ru tracking link with `order_id=`, and Peek tracks the order in it with CDEK.
 
 On a parcel you've already added, use "Change carrier". A parcel added without a carrier, before anyone has it, shows "No tracking history yet". If you filed it under CDEK, it shows "Waiting for CDEK" until CDEK knows the number. If CDEK still doesn't know it two days later, Peek asks you to check it, choose another carrier or delete the parcel.
 
-**What Peek shows.** Peek reads CDEK's own tracking with the number alone: no account and no phone confirmation. You see the status, each step in CDEK's words and the city it happened in, at its exact time. CDEK's anonymous reply hides the pickup code meant for signed-in recipients, and Peek leaves out the sender's address, the pickup point's details, the storage deadline and payments, and gets no weight or expected delivery date from CDEK. CDEK's reply gives the recipient's initials and address: Peek shows the initials under "Recipient" on your own parcel page, never on a shared link, and uses the address's town for the distance to go on your map. It links CDEK's order page as "Open the CDEK website".
+**What Peek shows.** Peek reads CDEK's app service first, and falls back to CDEK's site tracker in a browser when needed, with the number alone: no account and no phone confirmation. You see the status, each step in CDEK's words and the city it happened in, at its exact time (shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name). CDEK's anonymous reply hides the pickup code meant for signed-in recipients, and Peek leaves out the sender's address, the pickup point's details, the storage deadline and payments, and gets no weight or expected delivery date from CDEK. CDEK's reply gives the recipient's initials and address: Peek shows the initials under "Recipient" on your own parcel page, never on a shared link, and uses the address's town for the distance to go on your map. It links CDEK's order page as "Open the CDEK website".
 
 **Another number for the same order.** If you track a number CDEK has linked to an order, such as a postal number from abroad, CDEK answers with its own order number. Peek lists that one last, as "CDEK tracks this as".
 
@@ -99,33 +101,33 @@ On a parcel you've already added, use "Change carrier". A parcel added without a
 
 **Parcels handed to CDEK.** Qwintry, a parcel forwarder, hands some parcels to CDEK. When Qwintry's tracker names CDEK with CDEK's number, the parcel shows "Delivery with CDEK" (or "Announced to CDEK, not received yet" while CDEK has only the announcement of the parcel, with no scan of its own) and that number. Peek then asks CDEK too, and follows the parcel there once CDEK shows a step at least as recent as Qwintry's newest. DobroPost, which brings orders from China, shows CDEK's steps in its own tracker when CDEK delivers the last part: Peek follows such a parcel there, by its DBRPST number. For a postal number from abroad filed under CDEK, Peek may also ask the post of the country you look it up from, the same way: Belpost from Belarus, Royal Mail from the UK or USPS from the US, for example, but none from Russia or Kazakhstan.
 
-**Checks and alerts.** While you have the parcel open, or on its delivery day with notifications on, Peek checks CDEK up to every 10 minutes, or up to every 2 minutes from 6 a.m. Moscow time on the day CDEK scans the parcel out for delivery, while CDEK's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without a new step (12 hours while it shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". For a pickup point, choose "Important steps": "Delivery only" doesn't tell you when it's ready to collect. Peek can't contact CDEK or the shop for you.
+**Checks and alerts.** While you have the parcel open, or on its delivery day with notifications on, Peek checks CDEK up to every 10 minutes, and up to every 2 minutes from 6 a.m. until midnight Moscow time on the day CDEK scans the parcel out for delivery while CDEK's own tracker answers — or every 5 minutes after a check that had to open CDEK's site tracker in a browser. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise it checks hourly. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without a new step (12 hours while it shows "Label created" or "Received by carrier"), it checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". For a pickup point, choose "Important steps": "Delivery only" doesn't tell you when it's ready to collect. Peek can't contact CDEK or the shop for you.
 
 ## Questions about CDEK tracking
 
 ### What is СДЭК (SDEK) in English and where is its official tracker?
 
-CDEK (also written SDEK or CDEK Express). Its official order tracking site is `my.cdek.ru`.
+CDEK (also written SDEK or CDEK Express). Its official order tracking site is my.cdek.ru.
 
 ### What does a CDEK order tracking number look like?
 
-Peek links 11 digits starting with `10` to CDEK (such as `10482917365`, invented), only as a weak match since other carriers have 11-digit numbers too, and CDEK's tracker also accepts linked external or international postal numbers of 5 to 40 letters and digits.
+Peek links 11 digits starting with `10` (such as `10482917365`, invented) and `AK` plus 9 digits (`AK482917365`) to CDEK as shared shapes, since other carriers use those layouts too. CDEK's tracker also accepts linked external or international postal numbers of 5 to 40 letters and digits.
 
 ### What does "Поступил. Заберите заказ" or "Выдан курьеру" mean on CDEK?
 
-`Поступил. Заберите заказ` ("Ready for pickup" in Peek) means your parcel has arrived at your pickup point or parcel locker — check the address, hours and collection deadline on `my.cdek.ru`. `Выдан курьеру` ("Out for delivery") means the courier has taken the parcel out on a delivery run.
+`Поступил. Заберите заказ` ("Ready for pickup" in Peek) means your parcel has arrived at your pickup point or parcel locker — check the address, hours and collection deadline on my.cdek.ru. `Выдан курьеру` ("Out for delivery") means the courier has taken the parcel out on a delivery run.
 
 ### Can I track a CDEK parcel in English without logging in?
 
-Yes. Paste your order number in Peek above: Peek queries CDEK without an account or phone confirmation, shows the stage in English ("In transit", "Out for delivery", "Ready for pickup") and displays CDEK's Russian scan lines, translated in the table above.
+Yes. Paste your order number in Peek above: Peek checks CDEK without an account or phone confirmation, shows the stage in English ("In transit", "Out for delivery", "Ready for pickup") and displays CDEK's Russian scan lines, translated in the table above.
 
 ### Why does Peek ask me to choose a carrier for an 11-digit CDEK number?
 
 GLS, PostLogistics and other carriers also use 11 digits. If more than one of them knows your number, Peek can't tell which parcel is yours: pick CDEK from the list.
 
 :::sources
-- [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – names, countries, the 11-digit shape and its weak match, the numbers CDEK's tracker takes, my.cdek.ru links, codes, Russian wordings and their stages, what the order page shows and what Peek keeps, exact times, the order's own number, the bot check
+- [Universal Parcel Scraper: CDEK](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/cdek) – names, countries, 11-digit `10…` and `AK…` shapes, my.cdek.ru and cdek.ru tracking links, codes, Russian wordings and their stages, what the order page shows and what Peek keeps, exact times, browser fallback, the order's own number
 - [Universal Parcel Scraper: Qwintry](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/qwintry) – Qwintry's tracker naming CDEK and its number
 - [Universal Parcel Scraper: DobroPost](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dobropost) – CDEK's steps for the last part of the trip on DobroPost's tracker
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the carriers sharing the 11-digit shape and the order they are asked in, the order of tracking services, ParcelsApp's copies of CDEK's scans, hand-offs, Belpost for postal numbers in Belarus
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the carriers sharing the 11-digit and `AK` shapes and the order they are asked in, the order of tracking services, ParcelsApp's copies of CDEK's scans, hand-offs, Belpost for postal numbers in Belarus
 :::

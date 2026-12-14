@@ -690,7 +690,7 @@ describe('when an alert ends', () => {
     expect(handled).toHaveBeenCalledExactlyOnceWith('alert-2', ['event-1']);
   });
 
-  it.each([[0, new Error('socket hang up')], [0, refused(503)], [1, refused(429)], [0, refused(401)], [1, refused(400)], [0, refused(403)]])(
+  it.each([[0, refused(400)], [1, refused(400)], [0, refused(422)]])(
     'does not repeat a failed send, and counts it (after %i earlier failures)', async (before, failure) => {
       pending([row({ failures: before })]);
       send.mockRejectedValue(failure);
@@ -710,9 +710,29 @@ describe('when an alert ends', () => {
     },
   );
 
+  it.each([
+    ['the network', new Error('socket hang up')], ['VAPID settings it cannot sign with', new Error('Vapid private key should be 32 bytes long when decoded.')],
+    ['an outage', refused(503)], ['a limit', refused(429)], ['its VAPID signature', refused(401)], ['its VAPID key', refused(403)],
+    ['a notice too large', refused(413)],
+  ])('does not repeat a send that failed on the server\'s side (%s), nor count it', async (_, failure) => {
+    pending([row({ failures: 2 }), row({ alert_id: 'alert-2', endpoint: `${endpoint}-2` })]);
+    send.mockRejectedValue(failure);
+    const sent = vi.spyOn(metrics, 'recordParcelAlertSent');
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    // One outage of a browser's push service, or a bad VAPID setting, ends nobody's alert.
+    expect(await alerts.dispatch()).toEqual({ attempted: 2, sent: 0, failed: 0, expired: 0 });
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(removed).not.toHaveBeenCalled();
+    expect(failures).not.toHaveBeenCalled();
+    expect(handled).toHaveBeenCalledWith('alert-1', ['event-1']);
+    expect(handled).toHaveBeenCalledWith('alert-2', ['event-1']);
+    expect(sent.mock.calls).toEqual([['failed', 'web'], ['failed', 'web']]);
+    expect(logged).toHaveBeenCalledExactlyOnceWith('parcel_link_alerts_failed', { failed: 2 }, 'error');
+  });
+
   it('is removed after three failed sends in a row, and starts over after one that worked', async () => {
     pending([row({ failures: 2 })]);
-    send.mockRejectedValueOnce(new Error('getaddrinfo ENOTFOUND'));
+    send.mockRejectedValueOnce(refused(400));
     const counted = vi.spyOn(metrics, 'recordParcelAlertRemoved');
     await alerts.dispatch();
     expect(removed).toHaveBeenCalledExactlyOnceWith('alert-1');

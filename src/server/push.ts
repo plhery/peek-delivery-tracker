@@ -1247,7 +1247,10 @@ const FINISHED_STAGES = new Set(['delivered', 'returned']);
  *   subscription is gone, and after a few failed sends in a row. A failed send
  *   is not repeated: anyone with a link can add an endpoint, so one that never
  *   works must cost a bounded number of requests. For the same reason failures
- *   are logged and counted in metrics, not reported as errors.
+ *   are logged and counted in metrics, not reported as errors. A send that
+ *   failed on the server's side, whatever the endpoint (the push service's
+ *   outage or limit, the server's own credentials, the network), is not
+ *   counted, or one outage would end every alert of its channel.
  */
 export class ParcelLinkAlertService {
   readonly client: SupabaseServiceClient;
@@ -1353,8 +1356,9 @@ export class ParcelLinkAlertService {
           await remove('expired');
           recordParcelAlertSent('expired', channel);
           summary.expired += 1;
-        } else if (transport !== 'web' && appSendFailedServerSide(error, transport)) {
-          // No device is at fault: the alert keeps its count, or every alert of the app would go after three scans.
+        } else if (transport !== 'web' ? appSendFailedServerSide(error, transport) : webSendFailedServerSide(error)) {
+          // No device or browser is at fault: the alert keeps its count, or every alert of the channel would go after
+          // three scans.
           failed += 1;
           recordParcelAlertSent('failed', channel);
           await settle(failures);
@@ -1497,6 +1501,19 @@ function appSendFailedServerSide(error: unknown, transport: NativeTransport): bo
   }
   if (error instanceof APNsError) return error.statusCode === 429 || error.statusCode >= 500 || APNS_SERVER_REASONS.has(error.reason);
   return true;
+}
+
+/**
+ * Whether a browser's send failed on the server's side, whatever the browser: the push service's outage or limit
+ * (429, 5xx), a refusal of the server's own VAPID signature (401, 403) or of a notice too large for it (413), or no
+ * answer at all: the network, or VAPID settings the request could not be signed with. Every endpoint is on a known
+ * push service (`pushEndpoint`) and every key a point of the curve (`parcelAlert`), so only the push service's other
+ * answers, a malformed request (400) above all, are the alert's fault. A subscription made for another server's key
+ * keeps failing with 403 until the journey ends: one request for each scan it would have announced.
+ */
+function webSendFailedServerSide(error: unknown): boolean {
+  const status = typeof error === 'object' && error !== null && 'statusCode' in error ? Number(error.statusCode) : 0;
+  return !status || status === 401 || status === 403 || status === 413 || status === 429 || status >= 500;
 }
 
 export class APNsError extends Error {

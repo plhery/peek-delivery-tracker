@@ -434,10 +434,12 @@ Key server modules:
     and leaves the place out when they can't be read. An alert ends with the journey, when
     the push service says the subscription is gone, or after three failed sends in a row; a
     failed send is not repeated, so an endpoint anyone can add costs a bounded number of
-    requests. An app's send that failed on the server's side is not counted: its own
-    credentials or settings (FCM's service account, APNs's signing key and topic), the push
-    service's outage or limit, or the network. A UnifiedPush send counts as a browser's
-    does, but for a distributor's outage or limit, or a message it found too large.
+    requests. A send that failed on the server's side is not counted: its own credentials or
+    settings (the VAPID key a browser's push service refuses, FCM's service account, APNs's
+    signing key and topic), the push service's outage or limit, or the network. A browser's
+    push service that refuses the notice as malformed counts. A UnifiedPush endpoint is on a
+    host the phone chose: only its distributor's outage or limit, or a message it found too
+    large, is not counted.
     The browser is asked for the permission, and subscribes, only on "Turn on". Once a
     visitor's alerts are on, "For every parcel in this browser" keeps that choice in the
     browser (`alertsForAll.ts`), which turns the same alerts on for each parcel it holds

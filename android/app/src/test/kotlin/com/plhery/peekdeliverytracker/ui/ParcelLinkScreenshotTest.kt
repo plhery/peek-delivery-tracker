@@ -11,18 +11,22 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
+import com.plhery.peekdeliverytracker.ui.deliveries.CAPTURED
 import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_QUESTION
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeParcelLinks
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REFRESH
 import com.plhery.peekdeliverytracker.ui.deliveries.LinkFixtures
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import com.plhery.peekdeliverytracker.ui.deliveries.pinnedIdentities
@@ -39,7 +43,7 @@ import org.robolectric.annotation.GraphicsMode
  * A parcel's link in its sheet over the demo's list, with the iPhone's bars: a parcel with a route (on a phone, light
  * and dark, in the iPad's window and at the largest text size), its question held back after an answer, and after a
  * wrong status with the line to the carrier (light and dark), one that arrived and one with neither, as someone
- * signed out sees them; the keeping block for someone signed in; a gift wrapped, wrapped with its words shown before
+ * signed out sees them; one still checking with its carrier as it opened; the keeping block for someone signed in; a gift wrapped, wrapped with its words shown before
  * its delivery, and opened; a link gone, stopped, and
  * one whose read failed, offline and otherwise. On synthetic links.
  */
@@ -63,7 +67,7 @@ class ParcelLinkScreenshotTest {
         fontScale: Float = 1f,
         /** A debug build's `sdt.debug.parcelFeedback`: the question under the history in that state. */
         feedback: String? = null,
-    ) {
+    ): FakeParcelLinks {
         val links = FakeParcelLinks(session = state).apply {
             read = { _, _ -> answer() }
             feedbackPreview = feedback
@@ -83,6 +87,7 @@ class ParcelLinkScreenshotTest {
         compose.runOnUiThread { links.links.open(ParcelLinkRoute(id = LinkFixtures.viewer().link.id)) }
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
+        return links
     }
 
     /** The status bar `status` points tall and the bottom bar `bottom`: the iPhone's 62 and 24, the iPad's 32 and 20. */
@@ -164,6 +169,20 @@ class ParcelLinkScreenshotTest {
     fun withNeitherRouteNorArrival() {
         show({ LinkFixtures.keepable() })
         compose.screenshot("link_plain_signed_out_phone_light")
+    }
+
+    /**
+     * Checked with its carrier as the link opened, and still at it 11 s later: its words shimmer (the band stands in the
+     * middle in a test), the card says so, and the history holds a row for the news.
+     */
+    @Test
+    fun stillCheckingWithItsCarrier() {
+        val links = show({ LinkFixtures.keepable().let { it.copy(parcel = it.parcel.copy(checkingSince = DateParser.isoString(CAPTURED))) } })
+        links.checkNow = CAPTURED.plusSeconds(11)
+        compose.onNodeWithTag(LINK_REFRESH).performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.screenshot("link_checking_phone_light")
     }
 
     @Test

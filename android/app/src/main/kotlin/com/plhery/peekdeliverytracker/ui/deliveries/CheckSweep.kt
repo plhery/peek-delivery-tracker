@@ -79,3 +79,14 @@ internal fun withCheckedAgo(status: String, unanswered: String?, ink: Color): An
 /** What TalkBack hears after a card's status while its check runs: "checking with DHL". */
 internal fun checkHeard(localizer: Localizer, parcel: Parcel, check: ParcelCheck, identities: CarrierIdentities, language: AppLanguage): String? =
     if (!check.sweeping) null else localizer.text("check.aria", mapOf("carrier" to identities.displayName(parcel.displayedCarrier, language)))
+
+/**
+ * What a parcel's check says, as TalkBack hears it on the status and the link's card writes it from 10 s: "Checking
+ * with DHL…", "Still checking with DHL…", "DHL didn’t answer just now."; nothing without one.
+ */
+internal fun checkLine(localizer: Localizer, check: ParcelCheck, carrier: String): String? = when (check) {
+    ParcelCheck.None -> null
+    ParcelCheck.Checking -> "check.with"
+    ParcelCheck.Slow -> "check.still"
+    ParcelCheck.Failed -> "check.noAnswer"
+}?.let { localizer.text(it, mapOf("carrier" to carrier)) }

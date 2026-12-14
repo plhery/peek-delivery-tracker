@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
+import com.plhery.peekdeliverytracker.core.ParcelChecks
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackClient
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackMemory
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
@@ -62,10 +63,20 @@ class FakeParcelLinks(
     /** Each read, its link and its key. */
     val reads = mutableListOf<Pair<String, String?>>()
 
-    override val links = ParcelLinkStore(defaults, now = { CAPTURED }) { id, key ->
-        reads += id to key
-        read(id, key)
-    }
+    /**
+     * The moment the check opening a link queued is timed by, which only a read takes in: nothing moves the mark on
+     * between reads. Each check is counted in [actions].
+     */
+    var checkNow: Instant = CAPTURED
+
+    override val links = ParcelLinkStore(
+        defaults, now = { CAPTURED },
+        read = { id, key ->
+            reads += id to key
+            read(id, key)
+        },
+        checks = ParcelChecks { actions += it }, checkNow = { checkNow },
+    )
     override val session = MutableStateFlow(session)
     override val parcels = MutableStateFlow<List<Parcel>>(emptyList())
 

@@ -67,12 +67,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.ProgressBarRangeInfo
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.progressBarRangeInfo
 import androidx.compose.ui.semantics.role
@@ -95,6 +97,7 @@ import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ImportChargesLine
 import com.plhery.peekdeliverytracker.core.Parcel
 import com.plhery.peekdeliverytracker.core.ParcelAttention
+import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackSubject
 import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
@@ -584,6 +587,12 @@ private fun LinkShared(
     val identity = remember(identities, parcel, language) { identities.of(parcel.displayedCarrier, language) }
     val colors = PeekTheme.colors
     val tint = if (wrapped || opened) colors.resolve(ExperimentalPalette.lilac) else colors.resolve(identity.ink)
+    // Checked with its carrier as the link opened: the card's words shimmer, it says so from 10 s and when the carrier
+    // didn't answer, and the history holds a place for the news, as a parcel of the account's own does. A gift's
+    // recipient sees none, as the service marks none.
+    val linkCheck by links.checkFlow.collectAsState()
+    val check = if (wrapped || opened) ParcelCheck.None else linkCheck
+    val checkedCarrier = CarrierCatalog.shared.info(parcel.displayedCarrier, language).displayName
     // Where the scroll shows what it holds, which the question comes in as it is seen in.
     val viewport = remember { arrayOfNulls<LayoutCoordinates>(1) }
     // `.refreshable`: the content follows the pull on the list's rubber band, and a gap stays open over it while the
@@ -643,7 +652,10 @@ private fun LinkShared(
                 if (wrapped || opened) {
                     GiftParcelCard(parcel, opened, state.refreshing) { state.refresh(source) }
                 } else {
-                    SharedParcelCard(source, parcel, route?.name, response.parcel.numberHint, gift == ParcelLinkGift.Own, state.refreshing) {
+                    SharedParcelCard(
+                        source, parcel, route?.name, response.parcel.numberHint, gift == ParcelLinkGift.Own, state.refreshing,
+                        check = check, checkedCarrier = checkedCarrier,
+                    ) {
                         state.refresh(source)
                     }
                 }
@@ -676,9 +688,13 @@ private fun LinkShared(
                     if (identities.catalog.tracksAutomatically(parcel.activeTrackingCarrier) || parcel.hasCarrierUpdate) {
                         // While the card names how far the carrier's pre-written route goes, or says it posts a pre-written
                         // timeline, its steps show at first.
-                        ParcelJournal(parcel, tint, planOpen = gift != ParcelLinkGift.Own && parcel.writtenAheadLine != null)
+                        ParcelJournal(
+                            parcel, tint, planOpen = gift != ParcelLinkGift.Own && parcel.writtenAheadLine != null,
+                            checkingWith = checkedCarrier.takeIf { check.sweeping },
+                        )
                     }
-                    if (feedback != null) {
+                    // The question waits while the check runs, then simply appears.
+                    if (feedback != null && !check.sweeping) {
                         ParcelFeedbackQuestion(
                             feedback, { viewport[0] },
                             onHelp = { source.action("parcel-carrier-help") },
@@ -972,6 +988,8 @@ private fun SharedParcelCard(
     numberHint: ParcelNumberHint?,
     gift: Boolean,
     refreshing: Boolean,
+    check: ParcelCheck = ParcelCheck.None,
+    checkedCarrier: String = "",
     onRefresh: () -> Unit,
 ) {
     val localizer = LocalLocalizer.current
@@ -1083,15 +1101,36 @@ private fun SharedParcelCard(
                 Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp), horizontalAlignment = center) {
                     if (gift) GiftMarker()
                     if (name != null) Text(name, color = colors.label, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(), textAlign = textAlign)
+                    // TalkBack hears each step of the check from the status, as it changes.
+                    val checkLine = checkLine(localizer, check, checkedCarrier)
                     Text(
                         localizer.parcelStatus(parcel),
-                        Modifier.semantics { heading() },
+                        Modifier
+                            .checkSweep(check.sweeping)
+                            .semantics {
+                                heading()
+                                if (checkLine != null) {
+                                    liveRegion = LiveRegionMode.Polite
+                                    stateDescription = checkLine
+                                }
+                            }
+                            .testTag(LINK_STATUS),
                         color = colors.label,
                         style = type.style(if (arrived) IosTextStyle.LargeTitle else IosTextStyle.Title, FontWeight.SemiBold).sfLines(),
                         textAlign = textAlign,
                     )
                     localizer.sharedParcelDetail(parcel, now())?.let {
-                        Text(it, color = ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(), textAlign = textAlign)
+                        Text(
+                            it, Modifier.checkSweep(check.sweeping),
+                            color = ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(), textAlign = textAlign,
+                        )
+                    }
+                    // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
+                    if (checkLine != null && check != ParcelCheck.Checking) {
+                        Text(
+                            checkLine, Modifier.testTag(LINK_CHECK).clearAndSetSemantics {},
+                            color = if (check == ParcelCheck.Failed) colors.warning else ink, style = type.caption.sfLines(), textAlign = textAlign,
+                        )
                     }
                     val sender = parcel.carrierData?.senderName?.ifEmpty { null }
                     val pickedUpAt = if (parcel.currentStage == TrackingStage.Delivered) PickupPoint(parcel.carrierData?.pickupPoint)?.name else null
@@ -1616,6 +1655,8 @@ const val LINK_OUTAGE = "parcelLink.outage"
 const val LINK_OUTAGE_PAGE = "parcelLink.outagePage"
 const val LINK_WRITTEN_AHEAD = "parcelLink.writtenAhead"
 const val LINK_CHECKS_STOPPED = "parcelLink.checksStopped"
+const val LINK_STATUS = "parcelLink.status"
+const val LINK_CHECK = "parcelLink.check"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
 const val LINK_ADD = "parcelLink.add"

@@ -58,6 +58,7 @@ import com.plhery.peekdeliverytracker.core.LiveActivityRevocations
 import com.plhery.peekdeliverytracker.core.DistancePreference
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NativeVerification
+import com.plhery.peekdeliverytracker.core.ParcelChecks
 import com.plhery.peekdeliverytracker.core.ParcelLinkReader
 import com.plhery.peekdeliverytracker.core.ParcelLinkStore
 import com.plhery.peekdeliverytracker.core.ParcelSharePreview
@@ -460,10 +461,16 @@ class AppContainer(
         if (session.stateFlow.value is AuthenticationState.SignedIn) api.readShopLink(text)
         else DeliveryApiClient.publicShopLink(text, configuration, transport)
 
-    /** `ParcelLinkStore()`, or in a debug build the preview `sdt.debug.parcelLink` asks for; a test's reads before both. */
-    val links: ParcelLinkStore = linkReader?.let { ParcelLinkStore(defaults, read = it) }
+    /**
+     * `ParcelLinkStore()`, or in a debug build the preview `sdt.debug.parcelLink` asks for; a test's reads before both. The
+     * check opening a link queued is counted as the account's are ([linkChecks]), on the link's screen.
+     */
+    val links: ParcelLinkStore = linkReader?.let { ParcelLinkStore(defaults, read = it, checks = linkChecks(), checkScope = scope) }
         ?: (if (debug) debugLinkPreview() else null)
-        ?: ParcelLinkStore(defaults, configuration, api = { id, key -> DeliveryApiClient.publicParcel(id, key, configuration, transport) })
+        ?: ParcelLinkStore(
+            defaults, configuration, api = { id, key -> DeliveryApiClient.publicParcel(id, key, configuration, transport) },
+            checks = linkChecks(), checkScope = scope,
+        )
 
     /** The link sheet's presentation (ParcelLinkSheet's `@State`), which outlives the window made again. */
     val linkSheet = ParcelLinkSheetState()
@@ -788,7 +795,13 @@ class AppContainer(
         signedIn = defaults.bool("sdt.debug.parcelLink.signedIn"),
         importCharges = importCharges(),
         demoParcels = { DemoRepository(defaults, { localizer.language }, importCharges = importCharges).list() },
+        checking = defaults.bool("sdt.debug.parcelLink.checking"),
+        checks = linkChecks(),
+        checkScope = scope,
     )
+
+    /** `parcel-checking-shown` and how the check ended, as [ParcelStore] counts the account's. */
+    private fun linkChecks() = ParcelChecks { analytics.action(it) }
 
     companion object {
         private const val DEBUG_IMPORT_CHARGES = "sdt.debug.importCharges"

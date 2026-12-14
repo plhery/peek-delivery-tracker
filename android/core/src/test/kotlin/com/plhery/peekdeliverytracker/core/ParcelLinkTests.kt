@@ -569,6 +569,92 @@ class ParcelLinkTests {
         assertTrue(store.catchingUp)
     }
 
+    /**
+     * As the iPhone's link store: a link's parcel checked with its carrier as it opens shows the check (`checking_since`,
+     * [ParcelChecks]) and counts it as the account's parcels count theirs. Time moves only as the link is read: no scope
+     * moves the mark on between reads.
+     */
+    @Test
+    fun aLinksParcelCheckedWithItsCarrierAsItOpensShimmersSaysSoAndCountsTheCheck() = runTest {
+        val start = Instant.parse("2026-12-13T09:30:00Z")
+        fun at(seconds: Long) = DateParser.isoString(start.plusSeconds(seconds))
+        // A lookup last checked two hours ago, which opening its link checks with its carrier again.
+        val settled = fixture().publicParcel.let {
+            it.copy(
+                checkQueued = null,
+                parcel = it.parcel.copy(syncStatus = SyncStatus.Ok, lastSyncedAt = at(-7_200), checkedAt = at(-7_200), newsAt = at(-10_800)),
+            )
+        }
+        val checking = settled.copy(checkQueued = true, parcel = settled.parcel.copy(checkingSince = at(0)))
+        val answered = settled.copy(parcel = settled.parcel.copy(lastSyncedAt = at(4), checkedAt = at(4), newsAt = at(4)))
+
+        var clock = start
+        val counted = mutableListOf<String>()
+        var answer: PublicParcelResponse? = checking
+        val store = ParcelLinkStore(
+            defaults = MemoryDefaults(), read = { _, _ -> answer }, checks = ParcelChecks { counted += it }, checkNow = { clock },
+        )
+
+        // Shown on the first read, at once, and still at it from 10 s.
+        store.open(ParcelLinkRoute(linkId))
+        assertEquals(ParcelCheck.None, store.check)
+        store.load()
+        assertEquals(ParcelCheck.Checking, store.check)
+        assertEquals(listOf("parcel-checking-shown"), counted)
+        clock = start.plusSeconds(11)
+        store.load()
+        assertEquals(ParcelCheck.Slow, store.check)
+
+        // The carrier answered with a scan: the card reads as before, and the news is counted once.
+        answer = answered
+        clock = start.plusSeconds(12)
+        store.load()
+        assertEquals(ParcelCheck.None, store.check)
+        store.load()
+        assertEquals(listOf("parcel-checking-shown", "parcel-checking-news"), counted)
+
+        // Opened again, a check its carrier never answers gives up at 45 s and says so until a later check answers.
+        answer = checking
+        counted.clear()
+        clock = start.plusSeconds(20)
+        store.open(ParcelLinkRoute(linkId))
+        store.load()
+        assertEquals(ParcelCheck.Checking, store.check)
+        clock = start.plusSeconds(66)
+        store.load()
+        assertEquals(ParcelCheck.Failed, store.check)
+        assertEquals(listOf("parcel-checking-shown", "parcel-checking-no-answer"), counted)
+        answer = settled
+        store.load()
+        assertEquals(ParcelCheck.Failed, store.check)
+        answer = settled.copy(parcel = settled.parcel.copy(checkedAt = at(70), lastSyncedAt = at(70)))
+        store.load()
+        assertEquals(ParcelCheck.None, store.check)
+
+        // Closing the sheet forgets a check under way, and counts nothing more of it.
+        answer = checking
+        counted.clear()
+        store.open(ParcelLinkRoute(linkId))
+        store.load()
+        assertEquals(ParcelCheck.Checking, store.check)
+        store.close()
+        assertEquals(ParcelCheck.None, store.check)
+        assertEquals(listOf("parcel-checking-shown"), counted)
+
+        // A link gone shows none either.
+        store.open(ParcelLinkRoute(linkId))
+        store.load()
+        assertEquals(ParcelCheck.Checking, store.check)
+        answer = null
+        store.load()
+        assertEquals(ParcelCheck.None, store.check)
+
+        // The card reads the mark; the copy this phone keeps of a followed link never does.
+        assertEquals(at(0), Parcel(shared = checking.parcel).checkingSince)
+        assertEquals(at(-7_200), Parcel(shared = checking.parcel).checkedAt)
+        assertNull(Parcel(shared = checking.parcel, link = checking.link).checkingSince)
+    }
+
     /** The app's API client stands in for `DeliveryAPIClient.publicParcel`, failing as a request to links.test would. */
     @Test
     fun aBuildWithoutAServerNeverReadsALink() = runTest {

@@ -30,7 +30,10 @@ import java.time.Instant
 import java.util.UUID
 import kotlin.coroutines.cancellation.CancellationException
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
@@ -38,6 +41,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.isActive
+import kotlinx.coroutines.launch
 import kotlinx.serialization.Serializable
 
 // ParcelLinks.swift. The store reads a link through a `ParcelLinkReader`, which the app makes of its API client
@@ -60,6 +64,7 @@ fun Parcel(shared: PublicPackage): Parcel {
         lastStatusText = shared.lastStatusText,
         lastSyncedAt = shared.lastSyncedAt,
         checkedAt = shared.checkedAt,
+        checkingSince = shared.checkingSince,
         syncStatus = shared.syncStatus,
         syncError = shared.syncError,
         trackingUrl = shared.trackingUrl,
@@ -112,7 +117,8 @@ fun Parcel(shared: PublicPackage): Parcel {
  * an account's does, and [DeviceParcels.changeCarrier] gives it.
  */
 fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
-    val parcel = Parcel(shared = shared)
+    // The copy this phone keeps marks no check: one under way as it was read is long over when it is next shown.
+    val parcel = Parcel(shared = shared).copy(checkingSince = null)
     if (link.role != ParcelLinkRole.Owner) return parcel
     val data = parcel.carrierData ?: CarrierData()
     val routing = data.routing ?: CarrierDataRouting()
@@ -261,12 +267,17 @@ enum class ParcelLinkFailure {
  * without the owner key a handed-over link carries.
  *
  * Used from the main thread, as the iPhone's store is `@MainActor`: a newer read supersedes one still on its way.
- * `read` is nil in a build without a server, which never reads a link: every link is unavailable there.
+ * `read` is nil in a build without a server, which never reads a link: every link is unavailable there. `checks` counts
+ * the check opening a link queued, timed by `checkNow`, and `checkScope` moves its mark on between reads ([check]); a
+ * test without one moves it only as it reads.
  */
 class ParcelLinkStore(
     private val defaults: UserDefaults,
     private val now: () -> Instant = AppClock::now,
     private val read: ParcelLinkReader?,
+    private val checks: ParcelChecks = ParcelChecks(),
+    private val checkScope: CoroutineScope? = null,
+    private val checkNow: () -> Instant = now,
 ) {
     sealed class Phase {
         data object Loading : Phase()
@@ -290,8 +301,14 @@ class ParcelLinkStore(
     }
 
     /** Swift's `init(defaults:configuration:now:)`: reads through `api`, the app's API client, when the build has a server. */
-    constructor(defaults: UserDefaults, configuration: AppConfiguration, api: ParcelLinkReader, now: () -> Instant = AppClock::now) :
-        this(defaults, now, if (configuration.mode == AppConfiguration.Mode.Api) api else null)
+    constructor(
+        defaults: UserDefaults,
+        configuration: AppConfiguration,
+        api: ParcelLinkReader,
+        now: () -> Instant = AppClock::now,
+        checks: ParcelChecks = ParcelChecks(),
+        checkScope: CoroutineScope? = null,
+    ) : this(defaults, now, if (configuration.mode == AppConfiguration.Mode.Api) api else null, checks, checkScope)
 
     private val routeState = MutableStateFlow<ParcelLinkRoute?>(null)
     private val presentationIdState = MutableStateFlow(UUID.randomUUID())
@@ -300,6 +317,7 @@ class ParcelLinkStore(
     private val claimState = MutableStateFlow<ParcelLinkClaim?>(null)
     private val arrivalState = MutableStateFlow<Arrival?>(null)
     private val catchingUpState = MutableStateFlow(false)
+    private val checkState = MutableStateFlow(ParcelCheck.None)
 
     val routeFlow: StateFlow<ParcelLinkRoute?> = routeState.asStateFlow()
     val presentationIdFlow: StateFlow<UUID> = presentationIdState.asStateFlow()
@@ -308,11 +326,13 @@ class ParcelLinkStore(
     val claimFlow: StateFlow<ParcelLinkClaim?> = claimState.asStateFlow()
     val arrivalFlow: StateFlow<Arrival?> = arrivalState.asStateFlow()
     val catchingUpFlow: StateFlow<Boolean> = catchingUpState.asStateFlow()
+    val checkFlow: StateFlow<ParcelCheck> = checkState.asStateFlow()
 
     var route: ParcelLinkRoute?
         get() = routeState.value
         private set(value) {
             routeState.value = value
+            if (value == null) forgetCheck()
         }
 
     var presentationId: UUID
@@ -358,6 +378,19 @@ class ParcelLinkStore(
             catchingUpState.value = value
         }
 
+    /**
+     * What the parcel shows while the check opening its link queued runs (the read's `checking_since`, [ParcelChecks]):
+     * its words shimmer, the card says it is still at it from 10 s, and that the carrier didn't answer. Counted as the
+     * account's parcels count theirs, on the link's screen.
+     */
+    var check: ParcelCheck
+        get() = checkState.value
+        private set(value) {
+            checkState.value = value
+        }
+
+    private var checkTick: Job? = null
+
     private var queuedArrival: Arrival? = null
     private var generation = 0
 
@@ -383,6 +416,7 @@ class ParcelLinkStore(
         claim = null
         catchingUp = false
         followed = false
+        forgetCheck()
     }
 
     /** Reads the link, again when asked to refresh. */
@@ -410,6 +444,7 @@ class ParcelLinkStore(
                 if (!next.equalsCanonically(route)) this.route = next
                 phase = Phase.Shown(response)
                 catchingUp = response.checkQueued == true && !followed
+                scheduleCheckTick(checks.observe(listOf(Parcel(shared = response.parcel)), checkNow()))
             } else {
                 gone()
             }
@@ -453,6 +488,27 @@ class ParcelLinkStore(
                 catchingUp = false
             }
         }
+    }
+
+    /** Sets the parcel's mark from [checks], and waits for its next moment ([ParcelChecks.tick]). */
+    private fun scheduleCheckTick(next: Instant?) {
+        check = checks.states.value.values.firstOrNull() ?: ParcelCheck.None
+        checkTick?.cancel()
+        checkTick = next?.let { moment ->
+            checkScope?.launch {
+                delay(maxOf(0L, moment.toEpochMilli() - checkNow().toEpochMilli()).milliseconds)
+                checkTick = null
+                scheduleCheckTick(checks.tick(checkNow()))
+            }
+        }
+    }
+
+    /** A link opened again, closed or gone shows no check, and counts nothing more of one. */
+    private fun forgetCheck() {
+        checkTick?.cancel()
+        checkTick = null
+        checks.forget()
+        check = ParcelCheck.None
     }
 
     /**
@@ -539,6 +595,7 @@ class ParcelLinkStore(
 
     private fun gone(reason: Phase = Phase.Unavailable) {
         forget()
+        forgetCheck()
         phase = reason
         refreshFailure = null
         claim = null
@@ -578,7 +635,9 @@ class ParcelLinkStore(
          * handed to Swiss Post, on its way from Shenzhen to Zürich), `handoverPlain` (the same parcel, its scans
          * without a place), `stopped` or `gone`. `signedIn` (`-sdt.debug.parcelLink.signedIn`) shows it as a
          * signed-in person sees it; `importCharges` (`-sdt.debug.importCharges`) gives the parcel import charges (see
-         * `ImportChargesPreview`). `demoParcels` is the demo repository's list.
+         * `ImportChargesPreview`). `demoParcels` is the demo repository's list. `checking`
+         * (`-sdt.debug.parcelLink.checking`) has opening it queue a check its carrier never answers, which `checks` and
+         * `checkScope` follow as the app's store does.
          *
          * Debug-only API: the iPhone compiles it into debug builds alone (`#if DEBUG`), so the app calls it only in a
          * debug build.
@@ -589,6 +648,9 @@ class ParcelLinkStore(
             signedIn: Boolean = false,
             importCharges: String? = null,
             demoParcels: () -> List<Parcel> = { emptyList() },
+            checking: Boolean = false,
+            checks: ParcelChecks = ParcelChecks(),
+            checkScope: CoroutineScope? = null,
         ): ParcelLinkStore? {
             if (variant == null) return null
             val fixtures = runCatching {
@@ -691,11 +753,17 @@ class ParcelLinkStore(
             if (charges != null) {
                 changePackage { it.copy(carrier = ImportChargesPreview.carrier, carrierData = it.carrierData.copy(importCharges = charges)) }
             }
+            // `checking`: opening the link queued a check its carrier never answers. The words shimmer, the card says it
+            // is still at it from 10 s, and that the carrier didn't answer from 45 s.
+            if (checking) {
+                change { it.copy(checkQueued = true) }
+                changePackage { it.copy(checkingSince = DateParser.isoString(AppClock.now())) }
+            }
             val shown = if (variant == "gone") null else response
             val store = ParcelLinkStore(defaults = defaults, read = { _, _ ->
                 if (variant == "stopped") throw ParcelLinkStopped()
                 shown
-            })
+            }, checks = checks, checkScope = checkScope)
             store.previewsSignedIn = signedIn
             store.open(ParcelLinkRoute(id = shown?.link?.id ?: "22222222222A", name = words.name, note = words.note, from = words.from))
             return store

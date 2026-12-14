@@ -427,12 +427,7 @@ internal fun LivePassCard(
             val writtenStep = if (frozen) null else parcel.writtenAheadStep
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val carrier = identities.displayName(parcel.displayedCarrier, language)
-                val heard = when (check) {
-                    ParcelCheck.None -> null
-                    ParcelCheck.Checking -> "check.with"
-                    ParcelCheck.Slow -> "check.still"
-                    ParcelCheck.Failed -> "check.noAnswer"
-                }?.let { localizer.text(it, mapOf("carrier" to carrier)) }
+                val heard = checkLine(localizer, check, carrier)
                 Text(
                     localizer.parcelStatus(parcel, now),
                     Modifier

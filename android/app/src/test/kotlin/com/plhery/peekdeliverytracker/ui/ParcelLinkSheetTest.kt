@@ -95,6 +95,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FEEDBACK_YES
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeParcelLinks
 import com.plhery.peekdeliverytracker.ui.deliveries.GlassOverlayLayer
 import com.plhery.peekdeliverytracker.ui.deliveries.INLINE_TOAST
+import com.plhery.peekdeliverytracker.ui.deliveries.JOURNAL_CHECKING
 import com.plhery.peekdeliverytracker.ui.deliveries.JOURNAL_PREDICTED
 import com.plhery.peekdeliverytracker.ui.deliveries.JOURNAL_PREDICTED_ROW
 import com.plhery.peekdeliverytracker.ui.deliveries.JOURNAL_TOGGLE
@@ -102,6 +103,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ADD
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ALREADY
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ANNOUNCEMENT
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CARD
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CHECK
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CHECKS_STOPPED
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CLOSE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FAILED
@@ -118,6 +120,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_REFRESH
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SCROLL
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SHEET
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SIGN_IN
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_STATUS
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_SURPRISE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_TRY_AGAIN
 import com.plhery.peekdeliverytracker.ui.deliveries.JourneySteps
@@ -1152,6 +1155,53 @@ class ParcelLinkSheetTest {
         assertFalse(exists(LINK_CHECKS_STOPPED))
         assertFalse(shows("Peek stopped checking"))
         WrittenAheadStepShown.reset()
+    }
+
+    // As src/peek/ParcelPage.checking.test.tsx: a link's parcel checked with its carrier as the link opens shimmers, holds
+    // a row in its history for the news, says it is still at it from 10 s and once its carrier didn't answer, and asks
+    // nothing until the check is over; TalkBack hears each step from the status. A gift on its way shows none of it.
+    @Test
+    fun aLinksParcelCheckedWithItsCarrierAsItOpensSaysSoAndAsksOnlyOnceTheCheckIsOver() {
+        fun PublicParcelResponse.checking() = copy(parcel = parcel.copy(checkingSince = DateParser.isoString(CAPTURED)))
+        val carrier = CarrierCatalog.shared.info(CarrierId.Dpd, AppLanguage.En).displayName
+        show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) LinkFixtures.wrappedGift().checking() else LinkFixtures.viewer().checking() } })
+        open()
+        fun heard() = compose.onNodeWithTag(LINK_STATUS, useUnmergedTree = true).fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
+        fun read(at: Long) {
+            links.checkNow = CAPTURED.plusSeconds(at)
+            compose.onNodeWithTag(LINK_REFRESH).performClick()
+            settle()
+        }
+        fun checks() = links.actions.filter { it.startsWith("parcel-checking") }
+        assertTrue(exists(JOURNAL_CHECKING))
+        assertFalse(exists(LINK_CHECK))
+        assertFalse(exists(FEEDBACK_QUESTION))
+        assertEquals(text("check.with", mapOf("carrier" to carrier)), heard())
+        assertEquals(listOf("parcel-checking-shown"), checks())
+
+        // Still at it from 10 s, in the card; TalkBack hears it from the status alone.
+        fun spoken() = compose.onNodeWithTag(LINK_CHECK, useUnmergedTree = true).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)
+        read(11)
+        assertTrue(exists(LINK_CHECK))
+        assertNull(spoken())
+        assertEquals(text("check.still", mapOf("carrier" to carrier)), heard())
+        assertFalse(exists(FEEDBACK_QUESTION))
+
+        // Unanswered at 45 s: the card says so, the history drops its row, and the question comes.
+        read(46)
+        assertTrue(exists(LINK_CHECK))
+        assertNull(spoken())
+        assertEquals("$carrier didn’t answer just now.", heard())
+        assertFalse(exists(JOURNAL_CHECKING))
+        compose.onNodeWithTag(FEEDBACK_QUESTION).performScrollTo()
+        assertEquals(listOf("parcel-checking-shown", "parcel-checking-no-answer"), checks())
+
+        // A gift on its way says nothing of a check.
+        open(giftId)
+        check(exists(LINK_SURPRISE))
+        assertFalse(exists(JOURNAL_CHECKING))
+        assertFalse(exists(LINK_CHECK))
+        assertFalse(shows(text("check.still", mapOf("carrier" to "")).substringBefore(" with")))
     }
 
     @Test

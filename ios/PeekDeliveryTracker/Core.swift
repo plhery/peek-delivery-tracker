@@ -816,7 +816,7 @@ final class Localizer: ObservableObject {
                 return text("native.auth.saveSession")
             case .otherAppleAccount:
                 return text("native.auth.otherAppleAccount")
-            case .server(let message):
+            case .server(let message, _):
                 return serviceErrorMessage(message, fallback: "auth.verifyFailed")
             }
         }

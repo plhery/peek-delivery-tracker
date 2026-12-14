@@ -60,7 +60,12 @@ are virtual names, never real URLs.
   it is followed, on the web and in both apps.
 - **Auth**: sign-in attempts and results, sign-out, demo entry/exit. In both apps a sign-in with
   Apple, Google or OIDC that the reader closes before it comes back ends with outcome `cancelled`,
-  not `error`.
+  not `error`. In the iPhone, iPad and Mac app a failed
+  one says why in one word (`reason`): Apple's sheet's error code (`apple-1000`), the sign-in tab's
+  (`web-2`), the sign-in server's refusal by its status (`server-400`), the server down
+  (`server-down`), no network (`network`), an answer the app could not read (`unreadable`), a
+  sign-in the app let go of because the account on the device changed meanwhile (`dropped`), the
+  keychain not keeping it (`keychain`), else `other`.
 - **Parcels**: add, rename, change carrier, archive, restore, delete, mute, refresh, copy,
   open carrier link, paste, scan, share-in, and the note on a number no carrier answered for that
   it is a shop's order number (`parcel-order-hint-<shop>`, the shop as `shared/reading.json` names

@@ -1,3 +1,4 @@
+import AuthenticationServices
 import Combine
 import SwiftUI
 import XCTest
@@ -4539,7 +4540,7 @@ final class SessionIsolationTests: XCTestCase {
         apple.result = .failure(AuthenticationError.oauthCancelled)
         var events: [String] = []
         let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport, appleSignIn: apple,
-                                   analytics: { name, outcome in events.append([name, outcome?.rawValue].compactMap { $0 }.joined(separator: " ")) })
+                                   analytics: { name, outcome, reason in events.append([name, outcome?.rawValue, reason].compactMap { $0 }.joined(separator: " ")) })
         respond(Data(#"{"error":"invalid_grant","error_description":"Bad token"}"#.utf8), status: 400)
         do { try await session.signInWithApple(); XCTFail("Expected cancellation") }
         catch AuthenticationError.oauthCancelled { }
@@ -4551,7 +4552,29 @@ final class SessionIsolationTests: XCTestCase {
         catch AuthenticationError.oauthCancelled { XCTFail("A refused token counted as cancelled") }
         catch { }
         XCTAssertNil(session.user)
-        XCTAssertEqual(events, ["sign-in-apple started", "sign-in-apple error"])
+        XCTAssertEqual(events, ["sign-in-apple started", "sign-in-apple error server-400"])
+
+        events.removeAll()
+        apple.result = .failure(ASAuthorizationError(.failed))
+        do { try await session.signInWithApple(); XCTFail("Expected Apple's error") } catch { }
+        XCTAssertEqual(events, ["sign-in-apple started", "sign-in-apple error apple-1004"])
+    }
+
+    func testASignInFailureSaysWhyInOneFixedWord() {
+        let reasons: [(Error, String)] = [
+            (ASAuthorizationError(.unknown), "apple-1000"),
+            (ASWebAuthenticationSessionError(.presentationContextInvalid), "web-3"),
+            (AuthenticationError.server("Bad ID token", status: 400), "server-400"),
+            (AuthenticationError.requestFailed(422), "server-422"),
+            (AuthenticationError.server("No status"), "other"),
+            (ServerDown(), "server-down"),
+            (URLError(.notConnectedToInternet), "network"),
+            (AuthenticationError.invalidResponse, "unreadable"),
+            (CancellationError(), "dropped"),
+            (AuthenticationError.sessionSaveFailed, "keychain"),
+            (AuthenticationError.missingSession, "other"),
+        ]
+        for (error, reason) in reasons { XCTAssertEqual(SignInFailure.reason(error), reason, "\(error)") }
     }
 
     @MainActor func testAppleAuthorizationCannotRestoreASessionAfterSignOut() async throws {
@@ -6328,8 +6351,9 @@ extension SessionIsolationTests {
         do {
             try await session.verifyCode(email: "test@example.com", code: "123456")
             XCTFail("Expected the refusal")
-        } catch AuthenticationError.server(let message) {
+        } catch AuthenticationError.server(let message, let status) {
             XCTAssertEqual(message, "Token has expired or is invalid")
+            XCTAssertEqual(status, 403)
         }
     }
 

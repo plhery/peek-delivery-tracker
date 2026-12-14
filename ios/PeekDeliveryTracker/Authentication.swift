@@ -77,7 +77,8 @@ enum AuthenticationError: LocalizedError {
     case secureRequestFailed
     case sessionSaveFailed
     case otherAppleAccount
-    case server(String)
+    /// The sign-in server's own words, and the status it refused with.
+    case server(String, status: Int = 0)
 
     var errorDescription: String? {
         switch self {
@@ -89,7 +90,29 @@ enum AuthenticationError: LocalizedError {
         case .requestFailed(let status): "Sign-in failed (\(status))."
         case .secureRequestFailed: "A secure sign-in request could not be created."
         case .sessionSaveFailed: "The secure session could not be saved."
-        case .server(let message): message
+        case .server(let message, _): message
+        }
+    }
+}
+
+/// Why a sign-in with Apple, Google or OIDC failed, in one fixed word for its count (`reason`), never the
+/// error's own words: Apple's sheet's error code (`apple-1000`), the sign-in tab's (`web-2`), the sign-in
+/// server's refusal by its status (`server-400`), the server down (`server-down`), no network (`network`),
+/// an answer the app could not read (`unreadable`), a sign-in the app let go of because the account on this
+/// device changed meanwhile (`dropped`), the keychain not keeping it (`keychain`), else `other`.
+enum SignInFailure {
+    static func reason(_ error: Error) -> String {
+        switch error {
+        case is CancellationError: return "dropped"
+        case AuthenticationError.sessionSaveFailed: return "keychain"
+        case AuthenticationError.requestFailed(let status), AuthenticationError.server(_, let status):
+            return status > 0 ? "server-\(status)" : "other"
+        case AuthenticationError.invalidResponse, is DecodingError: return "unreadable"
+        case is ServerDown: return "server-down"
+        case is URLError: return "network"
+        case let error as ASAuthorizationError: return "apple-\(error.code.rawValue)"
+        case let error as ASWebAuthenticationSessionError: return "web-\(error.code.rawValue)"
+        default: return "other"
         }
     }
 }
@@ -125,18 +148,24 @@ final class SessionStore: ObservableObject {
     private var session: AuthSession?
     private var refreshTask: (task: Task<Void, Error>, generation: UUID)?
     private var webAuthenticationSession: ASWebAuthenticationSession?
-    private let analytics: @MainActor (String, DeliveryAnalytics.Outcome?) -> Void
+    private let record: @MainActor (String, DeliveryAnalytics.Outcome?, String?) -> Void
 
     init(configuration: AppConfiguration = .current, defaults: UserDefaults = .standard,
          persistence: (any SessionPersistence)? = nil, transport: URLSession = .shared,
          appleSignIn: (any AppleSignInAuthorizing)? = nil,
-         analytics: @escaping @MainActor (String, DeliveryAnalytics.Outcome?) -> Void = { DeliveryAnalytics.shared.action($0, $1) }) {
+         analytics: @escaping @MainActor (String, DeliveryAnalytics.Outcome?, String?) -> Void = {
+             DeliveryAnalytics.shared.action($0, $1, reason: $2)
+         }) {
         self.configuration = configuration
         self.defaults = defaults
         self.keychain = persistence ?? KeychainStore(service: "com.plhery.PeekDeliveryTracker.auth")
         self.transport = transport
         self.appleSignIn = appleSignIn ?? AppleSignInAuthorization()
-        self.analytics = analytics
+        self.record = analytics
+    }
+
+    private func analytics(_ name: String, _ outcome: DeliveryAnalytics.Outcome?, reason: String? = nil) {
+        record(name, outcome, reason)
     }
 
     var user: AuthUser? {
@@ -245,7 +274,7 @@ final class SessionStore: ObservableObject {
     }
 
     /// Counts one sign-in from its start to its end. One the reader closed before it came back
-    /// ends `cancelled`, not `error`.
+    /// ends `cancelled`, not `error`; a failed one says why (`SignInFailure`).
     private func counted(_ name: String, _ signIn: () async throws -> Void) async throws {
         analytics(name, .started)
         do {
@@ -255,7 +284,7 @@ final class SessionStore: ObservableObject {
             analytics(name, .cancelled)
             throw AuthenticationError.oauthCancelled
         } catch {
-            analytics(name, .error)
+            analytics(name, .error, reason: SignInFailure.reason(error))
             throw error
         }
     }
@@ -478,7 +507,7 @@ final class SessionStore: ObservableObject {
                 throw AuthenticationError.missingSession
             }
             if let message = payload?.errorDescription ?? payload?.message ?? payload?.msg {
-                throw AuthenticationError.server(message)
+                throw AuthenticationError.server(message, status: http.statusCode)
             }
             throw AuthenticationError.requestFailed(http.statusCode)
         }

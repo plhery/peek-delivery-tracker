@@ -1,0 +1,11 @@
+<!doctype html>
+<!-- Written by hand for Peek's tests: made-up orders, items and numbers. Shein's orders page as a computer gets it: the
+     page is built from the object one inline script assigns to gbRawData, each item with the package it left in. One
+     order in one package, one delivered in two, one not shipped yet. -->
+<html lang="en"><head><meta charset="utf-8"><title>All Orders | SHEIN</title></head><body>
+<div id="app"></div>
+<script>
+  gbCommonInfo.pageType = 'OrderList'
+  var gbRawData = {"isSsr":true,"lang":"chen","langPath":"","SiteUID":"ch","sum":3,"order_list":[{"billno":"GSYNTH00000003","addTime":"1797100000","orderStatus":"1","orderStatusTitle":"Processing","track_info":{},"orderGoodsList":[{"goods_name":"Wool scarf","goods_img":"https://img.example.com/synthetic-1.jpg","goods_pkg_rel_list":[]}]},{"billno":"GSYNTH00000001","addTime":1797000000,"orderStatus":"4","orderStatusTitle":"Shipped","totalPrice":{"amount":"42.00"},"track_info":{"name":"Colissimo"},"orderGoodsList":[{"goods_name":"Linen shirt, M","goods_pkg_rel_list":[{"package_no":"SynthPkgA","shipping_no":"SY000000005FR"}]},{"product":{"goods_name":"Canvas tote bag","goods_img":"https://img.example.com/synthetic-2.jpg"},"goods_pkg_rel_list":[{"package_no":"SynthPkgA","shipping_no":"SY000000005FR"}]}]},{"billno":"GSYNTH00000002","addTime":1796000000,"orderStatus":"5","orderStatusTitle":"Delivered","track_info":{"name":"DHL"},"orderGoodsList":[{"goods_name":"Rain jacket","goods_pkg_rel_list":[{"package_no":"SynthPkgB1","shipping_no":"SY000000006FR"}]},{"goods_name":"Umbrella, \"compact\"","goods_pkg_rel_list":[{"package_no":"SynthPkgB2","shipping_no":"SY000000007FR"}]}]},{"billno":"not an order"}],"orderStatusList":[{"id":1,"name":"synthetic","orderStatus":"0"}]};
+</script>
+</body></html>

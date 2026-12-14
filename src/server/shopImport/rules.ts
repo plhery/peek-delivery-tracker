@@ -7,7 +7,7 @@ import ebay from '../../../shared/shop-import/ebay.json';
 import shein from '../../../shared/shop-import/shein.json';
 import signatures from '../../../shared/shop-import/signatures.json';
 import temu from '../../../shared/shop-import/temu.json';
-import type { ApiStage } from '../../generated/apiContract';
+import type { ApiOrderStage, ApiStage } from '../../generated/apiContract';
 import type { ShopImportSettings } from './settings';
 
 /**
@@ -43,6 +43,8 @@ export const SHOP_RULES_SCHEMA = 1;
 
 const STAGES: ReadonlySet<string> = new Set<ApiStage>(['pending', 'registered', 'accepted', 'in_transit', 'out_for_delivery',
   'delivered', 'customs', 'failed_attempt', 'ready_for_pickup', 'returned', 'exception']);
+const ORDER_STAGES: ReadonlySet<string> = new Set<ApiOrderStage>(['ordered', 'preparing', 'shipped', 'out_for_delivery', 'delivered',
+  'cancelled']);
 const SITE = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
 const HOST = /^[a-z0-9-]+(?:\.[a-z0-9-]+)+$/;
 /** The longest regular expression the rules may hold: the apps and the reader run them on every page. */
@@ -90,6 +92,15 @@ export function checkShopRules(rules: unknown): ShopRules {
     if (typeof entry!.enabled !== 'boolean') fail(`${name}: enabled must be true or false`);
     if (entry!.enabled === false && typeof entry!.reason !== 'string') fail(`${name}: a disabled site says why`);
   }
+  // The stages an orders page's own JSON gives: an order's (`state.stage`) and a package's (`state.package.stage`).
+  const state = (value.read as { orders?: { state?: Record<string, unknown> } } | undefined)?.orders?.state;
+  const stageCodes = (rule: unknown): unknown[] => Object.values((rule as { codes?: object } | undefined)?.codes ?? {});
+  if (stageCodes(state?.stage).some((stage) => typeof stage !== 'string' || !ORDER_STAGES.has(stage))) {
+    fail('read.orders.state.stage.codes must map each code to an order stage');
+  }
+  if (stageCodes((state?.package as { stage?: unknown } | undefined)?.stage).some((stage) => typeof stage !== 'string' || !STAGES.has(stage))) {
+    fail('read.orders.state.package.stage.codes must map each code to a stage');
+  }
   for (const [where, pattern] of patterns(value)) {
     if (typeof pattern !== 'string' || pattern.length > PATTERN_LENGTH) fail(`${where} must be a regular expression of at most ${PATTERN_LENGTH} characters`);
     try {
@@ -103,9 +114,8 @@ export function checkShopRules(rules: unknown): ShopRules {
 
 /**
  * Every shop's rules, as committed, in the order the apps list them. A site not checked yet on a real account is served
- * off with the reason `unchecked`, which the apps don't offer (Temu and eBay: their orders pages are read, their Track
- * pages wait for a shipped order with a tracking number; Shein: its sites and sign-in are known, its pages with an order
- * wait for one). docs/SHOPS.md says how to finish one.
+ * off with the reason `unchecked`, which the apps don't offer (Temu, Shein and eBay: their pages with a shipped order and
+ * its tracking number wait for one to be checked on). docs/SHOPS.md says how to finish one.
  */
 export const SHOP_RULES: readonly ShopRules[] = [checkShopRules(amazon), checkShopRules(aliexpress), checkShopRules(temu), checkShopRules(ebay),
   checkShopRules(shein)];

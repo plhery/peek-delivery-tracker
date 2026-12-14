@@ -809,17 +809,21 @@ Key server modules:
     without the language segment the rules' `paths.language` finds (`/-/en/` on a site shown
     in English). An orders page without an order is an empty list where the rules'
     `read.orders.list` is on it and no link names an order (none in the period it shows), so
-    the read says there is nothing to add; otherwise the shop changed its page.
+    the read says there is nothing to add; otherwise the shop changed its page. Amazon's cards
+    show a Track link until the order is done, so a card with no link the rules name
+    (`read.orders.linklessDone`) is a done order with nothing to add, not one waiting to ship.
   - A shop that builds its orders page from JSON one of its inline scripts assigns (Temu's
     phone page, `window.rawData`) is read from that JSON, never by running the script: the
     rules' `read.orders.state` names the list and each order's number, day, items, stage and
     packages, and a package it marks as a placeholder (what the warehouse is still preparing)
-    is none, so that order is kept as not shipped yet. Temu's, eBay's and Shein's rules are
-    served with their sites off as `unchecked`, which no app offers, until their pages are
-    read on a shipped order with a tracking number ([SHOPS.md](SHOPS.md) says how to finish
-    one). Shein's sites share one phone host, `m.shein.com/<site>/`: a site's first host is
-    its computer's (`fr.shein.com`), which sends a phone there, and a site named that way is
-    its first label's country.
+    is none, so that order is kept as not shipped yet. Where that JSON gives a package's
+    tracking number, carrier and stage (Temu's, Shein's), the package carries them and the
+    apps open no Track page for it. Temu's, eBay's and Shein's rules are served with their
+    sites off as `unchecked`, which no app offers, until their pages are read on a shipped
+    order with a tracking number ([SHOPS.md](SHOPS.md) says how to finish one). Shein's sites
+    share one phone host, `m.shein.com/<site>/`: a site's first host is its computer's
+    (`fr.shein.com`), which sends a phone there, and a site named that way is its first
+    label's country.
   - A shop whose script builds its pages after they load (AliExpress) is read again every half
     second until the reader understands the page (`understood`), up to the page's 30 seconds:
     an orders page once it shows a card or its empty list, a Track page once it shows one of
@@ -844,7 +848,8 @@ Key server modules:
     follows open in the browser), runs none of Peek's scripts, and the rules' orders page
     reached means the reader is signed in, unless the shop answered it with an error (its
     robot page) or it didn't load.
-  - A read opens the orders page, then the Track pages of the newest packages (at most ten),
+  - A read opens the orders page, then the Track pages of the newest packages whose number the
+    orders page doesn't give (at most ten),
     in a page of the same web data that stays out of sight (on iPhone, iPad and Mac under
     the read's sheet), each read by the reader once it has loaded (30 seconds each). A
     sign-in or check page stops it and opens the sign-in frame on it. The packages found make a list to pick from, by order: those on
@@ -1538,7 +1543,10 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   it, or the edge's 503, announces a planned maintenance with an end, the strip says when
   Peek should be back. Before the edge is in front it is the app's 404 page and says nothing.
 - **Asking again**: quietly, after the longer of `Retry-After` and a backoff from 5 s, at
-  most a minute apart. The first answer takes the strip away.
+  most a minute apart. The first answer takes the strip away. The iPhone and Mac app ask a
+  request that got no answer again a second later before the strip shows: the first
+  requests after the app comes back can go out on a connection iOS closed while it was
+  suspended.
 - **Pages**: a page that comes back down opens from the service worker's copy, else from
   the edge's maintenance page, else from the offline page, which says Peek is down when
   the device is online. The assistants' sign-in (`/oauth/authorize`) says so when its

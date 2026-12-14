@@ -126,6 +126,22 @@ describe('the shop reader on Amazon', () => {
     expect(answer.next).toBe('https://www.amazon.fr/your-orders/orders?timeFilter=months-3&startIndex=10');
   });
 
+  it('reads an order card with no Track link as done, as Amazon\'s cards show one until the order is', () => {
+    const cards = fixture('orders.html').split('<div class="order-card js-order-card">');
+    // The second order's card without its Track link, then without its link to cancel items before it ships too.
+    const noTrack = cards[2].replace(/<span class="track-package-button">.*?<\/span>/s, '');
+    const noLink = noTrack.replace(/<a href="\/progress-tracker\/package\/preship\/[^"]*">[^<]*<\/a>/, '');
+    const second = (card: string, rules: unknown = amazon) => (read([cards[0], cards[1], card, cards[3]].join('<div class="order-card js-order-card">'),
+      orders, now, rules).orders as { order: string; packages: unknown[]; nothing: boolean }[])[1];
+
+    // A link the rules name but skip still says the order isn't done: not shipped yet.
+    expect(second(noTrack)).toMatchObject({ order: '402-0000000-0000002', packages: [], nothing: false });
+    expect(second(noLink)).toMatchObject({ order: '402-0000000-0000002', packages: [], nothing: true });
+    // A shop whose rules don't say so: not shipped yet.
+    expect(second(noLink, { ...amazon, read: { ...amazon.read, orders: { ...amazon.read.orders, linklessDone: false } } }))
+      .toMatchObject({ nothing: false });
+  });
+
   it('groups Track links by the order they name on a page without order cards', () => {
     const link = (order: string, shipment: string) => `<div><a href="/progress-tracker/package?orderId=${order}&amp;shipmentId=${shipment}`
       + `&amp;packageIndex=0"><img alt="Article ${shipment}" src="data:,"></a></div>`;
@@ -504,14 +520,33 @@ describe('the shop reader on Temu', () => {
       {
         order: 'PO-211-00000000000000002', placed: '2026-12-10', nothing: false,
         items: ['Wool socks, 3 pairs', 'Rain cover'],
-        // A package whose Track link leaves the site is none.
+        // The page names the package's carrier and number. A package whose Track link leaves the site, with no number, is none.
         packages: [{
           order: 'PO-211-00000000000000002', shipment: 'SynthPkg02', item: null, index: null,
           track: 'https://www.temu.com/bgst_express.html?parent_order_sn=PO-211-00000000000000002&package_sn=SynthPkg02&transport_method=0',
-          items: ['Wool socks, 3 pairs'], status: 'In transit',
+          items: ['Wool socks, 3 pairs'], status: 'In transit', number: 'SY000000003FR', carrier: 'Colissimo',
+        }],
+      },
+      {
+        order: 'PO-211-00000000000000003', placed: '2026-12-03', nothing: false,
+        items: ['Bike bell', 'Tyre levers'],
+        // A delivered package with its number and no Track link, listed in both of the page's lists: one package, with
+        // the items of both.
+        packages: [{
+          order: 'PO-211-00000000000000003', shipment: 'SynthPkg04', item: null, index: null, track: null,
+          items: ['Bike bell', 'Tyre levers'], status: 'Delivered', number: 'SY000000004FR', carrier: 'La Poste', stage: 'delivered',
         }],
       },
     ]);
+  });
+
+  it('keeps a number only where it fits the Track page\'s numbers, and a package without one only with a Track link', () => {
+    const changed = temuPage('orders-mobile.html').replace('"trackingNumber":"SY000000004FR"', '"trackingNumber":"n/a"')
+      .replace('"wayBillSn":"SY000000003FR"', '"wayBillSn":12345678901');
+    const [, shipped, delivered] = readTemu(changed).orders as { packages: Record<string, unknown>[] }[];
+
+    expect(shipped.packages[0]).toMatchObject({ shipment: 'SynthPkg02', number: '12345678901' });
+    expect(delivered.packages).toEqual([]);
   });
 
   it('reads an empty list as nothing to add, and a page without its JSON as one it doesn\'t understand', () => {
@@ -640,11 +675,16 @@ describe('the shop reader on eBay', () => {
     ]);
   });
 
-  it('reads the order details out of the object a script assigns, without running it, and the number off its shipment card', () => {
+  it('reads the order details out of the object a script assigns, without running it: the number and the delivery\'s last step', () => {
     expect(readEbay(ebayPage('track.html'), ebayTrack)).toMatchObject({
       page: 'track', understood: true,
-      parcel: { order: '12-00000-00001', number: 'SY000000002FR', carrier: null, timeZone: 'Europe/Paris' },
+      parcel: { order: '12-00000-00001', number: 'SY000000002FR', carrier: null, code: 'UPCOMING', stage: null, timeZone: 'Europe/Paris' },
     });
+    // Its last step done: delivered, in any language. Without the number in the object, the shipment card's.
+    const delivered = ebayPage('track.html').replace('"stepStatus":"UPCOMING"', '"stepStatus":"COMPLETED"');
+    expect(readEbay(delivered, ebayTrack).parcel).toMatchObject({ code: 'COMPLETED', stage: 'delivered' });
+    const cardOnly = ebayPage('track.html').replace('"text":"SY000000002FR"', '"text":"see the card"');
+    expect(readEbay(cardOnly, ebayTrack).parcel).toMatchObject({ number: 'SY000000002FR' });
     // Without the object or a shipment card, the page isn't eBay's order details as the rules know it.
     expect(readEbay('<html><body><script>window.__APP_INITIAL_STATE__ = "none";</script></body></html>', ebayTrack))
       .toMatchObject({ page: 'track', understood: false });
@@ -656,6 +696,33 @@ describe('the shop reader on eBay', () => {
 describe('the shop reader on Shein', () => {
   const sheinPage = (name: string) => readFileSync(join(shared, 'fixtures', 'shein', name), 'utf8');
   const readShein = (html: string, url: string) => reader(page(html), url, shein, 'ch.shein.com', now);
+
+  it('reads the orders out of the object the page is built from, each item\'s package with its number', () => {
+    const answer = readShein(sheinPage('orders.html'), 'https://ch.shein.com/user/orders/list');
+    const box = (order: string, shipment: string, items: string[], more: Record<string, string>) => ({
+      order, shipment, item: null, index: null, track: null, items, status: null, ...more,
+    });
+
+    expect(answer).toMatchObject({ page: 'orders', understood: true, next: null });
+    expect(answer.orders).toEqual([
+      // Not shipped yet: no item has left in a package. Its day is written as text.
+      { order: 'GSYNTH00000003', placed: '2026-12-12', nothing: false, items: ['Wool scarf'], packages: [] },
+      // Both items left in one package, whose carrier is the order's.
+      {
+        order: 'GSYNTH00000001', placed: '2026-12-11', nothing: false, items: ['Linen shirt, M', 'Canvas tote bag'],
+        packages: [box('GSYNTH00000001', 'SynthPkgA', ['Linen shirt, M', 'Canvas tote bag'], { number: 'SY000000005FR', carrier: 'Colissimo' })],
+      },
+      // Delivered, in two packages: the order's carrier is none of theirs.
+      {
+        order: 'GSYNTH00000002', placed: '2026-11-30', stage: 'delivered', nothing: false, items: ['Rain jacket', 'Umbrella, "compact"'],
+        packages: [
+          box('GSYNTH00000002', 'SynthPkgB1', ['Rain jacket'], { number: 'SY000000006FR', stage: 'delivered' }),
+          box('GSYNTH00000002', 'SynthPkgB2', ['Umbrella, "compact"'], { number: 'SY000000007FR', stage: 'delivered' }),
+        ],
+      },
+    ]);
+    expect(JSON.stringify(answer)).not.toContain('example.com');
+  });
 
   it('reads an empty orders page out of the object its script assigns, on the computer\'s address and the phone\'s', () => {
     expect(readShein(sheinPage('orders-empty.html'), 'https://ch.shein.com/user/orders/list'))

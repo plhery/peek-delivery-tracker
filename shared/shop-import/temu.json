@@ -2,7 +2,7 @@
   "shop": "temu",
   "name": "Temu",
   "schema": 1,
-  "version": "2026-12-13.1",
+  "version": "2026-12-14.1",
   "enabled": false,
   "reason": "unchecked",
   "paths": {
@@ -33,11 +33,14 @@
         "placedUnit": "s",
         "items": "orderList.*.orderGoods.goodsName",
         "stage": { "path": "parentStatus", "codes": { "2": "preparing" } },
-        "packages": "deliveryShippingModule.shippingModuleList.*.packageList.*",
+        "packages": ["shippingModule.packageList.*", "deliveryShippingModule.shippingModuleList.*.packageList.*"],
         "package": {
           "unshipped": "virtualPackage",
           "shipment": "packageSn",
-          "track": "packageDetailJumpUrl",
+          "track": ["packageDetailJumpUrl", "logisticsTrackInfo.jumpUrl"],
+          "number": ["wayBillSn", "trackingNumber"],
+          "carrier": ["logisticsProvidersName", "logisticsProviderName", "logisticsTrackInfo.logisticsName"],
+          "stage": { "path": "isDelivered", "codes": { "true": "delivered" } },
           "items": "goodsVolist.*.goodsName",
           "status": "orderPackageStatusDesc"
         }

@@ -80,6 +80,12 @@ describe('the rules', () => {
     expect(() => checkShopRules({ ...amazon, codes: { SHIPPED: 'flying' } })).toThrow('codes');
     expect(() => checkShopRules({ ...amazon, sites: [{ site: 'amazon.fr', hosts: ['www.amazon.fr'], enabled: false }] })).toThrow('says why');
     expect(() => checkShopRules({ ...amazon, sites: [...amazon.sites, amazon.sites[0]] })).toThrow('twice');
+    const temu = SHOP_RULES.find((rules) => rules.shop === 'temu')!;
+    const orders = (temu.read as { orders: { state: Record<string, unknown> } }).orders;
+    const withState = (changed: Record<string, unknown>) => ({ ...temu, read: { ...temu.read as object, orders: { ...orders, state: { ...orders.state, ...changed } } } });
+    expect(() => checkShopRules(withState({ stage: { path: 'parentStatus', codes: { 2: 'in_transit' } } }))).toThrow('order stage');
+    expect(() => checkShopRules(withState({ package: { stage: { path: 'isDelivered', codes: { true: 'preparing' } } } })))
+      .toThrow('read.orders.state.package.stage.codes');
   });
 
   it('hold only regular expressions that compile, of 300 characters at most', () => {

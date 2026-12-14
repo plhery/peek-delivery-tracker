@@ -296,8 +296,14 @@
     return -1;
   }
 
-  /** The values at a JSON path, where `*` steps into each item of an array: `orderList.*.goods.name`. */
+  /**
+   * The values at a JSON path, where `*` steps into each item of an array (`orderList.*.goods.name`) and `-1` into its
+   * last; at a list of paths, each one's in turn.
+   */
   function each(value, jsonPath) {
+    if (Array.isArray(jsonPath)) {
+      return jsonPath.reduce(function (found, one) { return found.concat(each(value, one)); }, []);
+    }
     if (typeof jsonPath !== 'string' || !jsonPath) return [];
     var found = [value];
     jsonPath.split('.').forEach(function (key) {
@@ -306,6 +312,8 @@
         if (item === null || typeof item !== 'object') return;
         if (key === '*') {
           if (Array.isArray(item)) next = next.concat(item);
+        } else if (key === '-1') {
+          if (Array.isArray(item) && item.length) next.push(item[item.length - 1]);
         } else if (Object.prototype.hasOwnProperty.call(item, key)) {
           next.push(item[key]);
         }
@@ -321,6 +329,19 @@
     return clean(typeof picked === 'number' ? String(picked) : picked, most);
   }
 
+  /** The first value at a JSON path as a code: text, a number's digits or `true` and `false`. */
+  function codeAt(value, jsonPath) {
+    var picked = each(value, jsonPath)[0];
+    return clean(typeof picked === 'number' || typeof picked === 'boolean' ? String(picked) : picked, 40);
+  }
+
+  /** The stage `rule` (`{ path, codes }`) gives the code at its path, where it is one of `stages`. */
+  function stageAt(value, rule, stages) {
+    var codes = (rule || {}).codes || {};
+    var code = rule ? codeAt(value, rule.path) : null;
+    return code !== null && Object.prototype.hasOwnProperty.call(codes, code) && stages.indexOf(codes[code]) >= 0 ? codes[code] : null;
+  }
+
   /** The texts at a JSON path, once each, at most `most` of them. */
   function textsAt(value, jsonPath, most) {
     var found = [];
@@ -332,6 +353,9 @@
   }
 
   var ORDER_STAGES = ['ordered', 'preparing', 'shipped', 'out_for_delivery', 'delivered', 'cancelled'];
+  /** A package's stages, as a Track page's codes give them. */
+  var PARCEL_STAGES = ['pending', 'registered', 'accepted', 'in_transit', 'out_for_delivery', 'delivered', 'customs',
+    'failed_attempt', 'ready_for_pickup', 'returned', 'exception'];
 
   /**
    * The stage whose words (`table`, words by stage) a text starts with, in any case and without accents, or null: how a
@@ -359,10 +383,14 @@
 
   /**
    * The orders a shop's orders page lists in its own JSON (`read.orders.state`), for a shop that builds the page from
-   * it: each order's number (it must fit `orderPattern`), day, items and stage, and a package per shipped package with
-   * its Track link, items and status line. A package `state.package.unshipped` marks (a shop's placeholder for what
-   * the warehouse is still preparing) is none: an order with only those isn't shipped yet. Null without the JSON, so
-   * the page is read from its elements.
+   * it: each order's number (it must fit `orderPattern`), day, items and stage, and a package per shipped package (from
+   * each of the `packages` paths) with its Track link, items and status line. Where the JSON gives a package's tracking
+   * number (it must fit the Track page's `numberPattern`), carrier and stage, the package carries them, and needs no Track
+   * link: the apps then open no Track page for it. A package listed twice (by its `shipment`, else its number) is one,
+   * with the items of both. The order's `carrier` is its only package's, where that names none, and a delivered order's
+   * packages are delivered. A package `state.package.unshipped` marks (a shop's placeholder for what the warehouse is
+   * still preparing) is none: an order with only those isn't shipped yet. Null without the JSON, so the page is read
+   * from its elements.
    */
   function stateOrders(rule) {
     var state = assigned(rule.script);
@@ -378,13 +406,13 @@
       return typeof value === 'string' && validZone(value);
     })[0] || 'UTC';
     var box = rule.package || {};
-    var stages = (rule.stage || {}).codes || {};
     var count = 0;
     var orders = [];
     listed.forEach(function (entry) {
       var order = textAt(entry, rule.order, 80);
       if (!order || !pattern.test(order) || orders.length >= MOST_PACKAGES) return;
       var placed = each(entry, rule.placed)[0];
+      if (typeof placed === 'string' && /^\d{9,13}$/.test(placed)) placed = Number(placed);
       var day = null;
       if (typeof placed === 'number' && isFinite(placed) && placed > 0) {
         var clock = wall(zone, rule.placedUnit === 's' ? placed * 1000 : placed);
@@ -393,27 +421,45 @@
         var parsed = dayOf(clean(placed, 120) || '', locales(null), zone);
         day = parsed ? parsed.year + '-' + pad(parsed.month + 1) + '-' + pad(parsed.day) : null;
       }
-      var code = textAt(entry, (rule.stage || {}).path, 40);
-      var stage = code !== null && Object.prototype.hasOwnProperty.call(stages, code) && ORDER_STAGES.indexOf(stages[code]) >= 0
-        ? stages[code] : null;
+      var stage = stageAt(entry, rule.stage, ORDER_STAGES);
       var found = { order: order, placed: day, items: textsAt(entry, rule.items, MOST_ORDER_ITEMS), packages: [], nothing: false };
       if (stage) found.stage = stage;
+      var seen = {};
       each(entry, rule.packages).forEach(function (shipped) {
-        if (count >= MOST_PACKAGES || shipped === null || typeof shipped !== 'object') return;
+        if (shipped === null || typeof shipped !== 'object') return;
         if (box.unshipped && each(shipped, box.unshipped)[0] === true) return;
         var named = onSite(textAt(shipped, box.track, 2000));
-        if (!named || !under(pathOf(named), paths.track)) return;
-        count += 1;
-        var items = textsAt(shipped, box.items, MOST_PACKAGE_ITEMS);
-        found.packages.push({
-          order: order,
-          shipment: textAt(shipped, box.shipment, 80),
-          item: null,
-          index: null,
-          track: named.href,
-          items: items.length ? items : found.items.slice(0, MOST_PACKAGE_ITEMS),
-          status: textAt(shipped, box.status, 120),
+        var track = named && under(pathOf(named), paths.track) ? named.href : null;
+        var number = null;
+        each(shipped, box.number).some(function (value) {
+          number = numberOf(typeof value === 'number' ? String(value) : clean(value, 120));
+          return number !== null;
         });
+        var shipment = textAt(shipped, box.shipment, 80);
+        var items = textsAt(shipped, box.items, MOST_PACKAGE_ITEMS);
+        var said = { track: track, number: number, carrier: textAt(shipped, box.carrier, 60), stage: stageAt(shipped, box.stage, PARCEL_STAGES) };
+        var key = shipment || number;
+        var known = key ? seen[key] : null;
+        if (!known && !track && !number) return;
+        if (!known) {
+          if (count >= MOST_PACKAGES) return;
+          count += 1;
+          known = { order: order, shipment: shipment, item: null, index: null, track: null, items: [], status: textAt(shipped, box.status, 120) };
+          if (key) seen[key] = known;
+          found.packages.push(known);
+        }
+        items.forEach(function (name) {
+          if (known.items.indexOf(name) < 0 && known.items.length < MOST_PACKAGE_ITEMS) known.items.push(name);
+        });
+        Object.keys(said).forEach(function (name) {
+          if (said[name] && !known[name]) known[name] = said[name];
+        });
+      });
+      var orderCarrier = found.packages.length === 1 ? textAt(entry, rule.carrier, 60) : null;
+      found.packages.forEach(function (made) {
+        if (!made.items.length) made.items = found.items.slice(0, MOST_PACKAGE_ITEMS);
+        if (!made.carrier && orderCarrier) made.carrier = orderCarrier;
+        if (!made.stage && stage === 'delivered') made.stage = 'delivered';
       });
       orders.push(found);
     });
@@ -491,8 +537,13 @@
         });
       });
     });
-    orders.forEach(function (entry) {
-      entry.nothing = !entry.packages.length && (entry.stage === 'cancelled' || nothingToSend(entry.order));
+    // A shop whose cards show a Track link until the order is done (`linklessDone`, Amazon's): a card with no link the
+    // rules name is done (delivered or returned long ago) and has nothing to send. Not past the packages read, as the
+    // links after them weren't.
+    var done = rule.linklessDone === true && count < MOST_PACKAGES;
+    orders.forEach(function (entry, index) {
+      var ended = done && index < cards.length && all(cards[index], rule.links).length === 0;
+      entry.nothing = !entry.packages.length && (entry.stage === 'cancelled' || nothingToSend(entry.order) || ended);
     });
     var next = null;
     all(doc, rule.next).some(function (link) {
@@ -545,13 +596,14 @@
     }, state);
   }
 
-  function field(state, jsonPaths, most) {
+  /** The first text at the rules' JSON paths that isn't one of their `none` and that `fits`, where given. */
+  function field(state, jsonPaths, most, fits) {
     var none = list((read.track || {}).none);
     var picked = null;
-    list(jsonPaths).some(function (jsonPath) {
-      var value = at(state, jsonPath);
+    each(state, list(jsonPaths)).some(function (value) {
       if (typeof value === 'number') value = String(value);
       picked = typeof value === 'string' && none.indexOf(value) < 0 ? clean(value, most) : null;
+      if (picked !== null && fits) picked = fits(picked);
       return picked !== null;
     });
     return picked;
@@ -561,7 +613,7 @@
   function codeOf(state, jsonPaths) {
     var none = list((read.track || {}).none);
     var codes = rules.codes || {};
-    var found = list(jsonPaths).map(function (jsonPath) { return at(state, jsonPath); }).filter(function (value) {
+    var found = each(state, list(jsonPaths)).filter(function (value) {
       return typeof value === 'string' && /^[A-Z0-9_]{1,64}$/.test(value) && none.indexOf(value) < 0;
     });
     var staged = found.filter(function (value) { return Object.prototype.hasOwnProperty.call(codes, value); })[0];
@@ -974,8 +1026,8 @@
       code: status.code,
       stage: status.stage,
       text: text,
-      number: numberOf(first(doc, track.number, 120)),
-      carrier: carrierOf(first(doc, track.carrier, 120)),
+      number: (state && field(state, fields.number, 120, numberOf)) || numberOf(first(doc, track.number, 120)),
+      carrier: (state && field(state, fields.carrier, 60)) || carrierOf(first(doc, track.carrier, 120)),
       timeZone: zone,
       updates: history.updates,
       dropped: history.dropped,

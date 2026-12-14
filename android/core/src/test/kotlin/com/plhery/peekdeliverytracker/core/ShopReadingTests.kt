@@ -412,6 +412,39 @@ class ShopReadingTests {
         assertEquals(listOf("Tapis de yoga"), pick.items)
     }
 
+    /** Temu's and Shein's orders pages name a package's number, carrier and stage: no Track page is opened for it. */
+    private val numberedJson = """
+        {"schema":1,"page":"orders","understood":true,"orders":[
+          {"order":"PO-211-00000000000000002","placed":"2026-12-10","items":["Wool socks, 3 pairs"],"nothing":false,"packages":[
+            {"order":"PO-211-00000000000000002","shipment":"SynthPkg02","track":"https://www.temu.com/bgst_express.html?package_sn=SynthPkg02",
+             "items":["Wool socks, 3 pairs"],"status":"In transit","number":"SY000000003FR","carrier":"Colissimo"}]},
+          {"order":"PO-211-00000000000000003","placed":"2026-12-03","items":["Bike bell"],"nothing":false,"packages":[
+            {"order":"PO-211-00000000000000003","shipment":"SynthPkg04","track":null,"items":["Bike bell"],"status":"Delivered",
+             "number":"SY000000004FR","carrier":"La Poste","stage":"delivered"}]}]}
+    """.trimIndent()
+
+    @Test
+    fun aPackageWhoseNumberTheOrdersPageNamesIsReadFromIt() {
+        val orders = ShopReaderAnswer.of(numberedJson)!!.orders!!
+        assertEquals(emptyList<ShopReaderPackage>(), trackPages(orders))
+
+        val list = shopPickList(orders, emptyMap(), inPeek = emptySet(), shop = "Temu")
+        val socks = list.onTheWay.single().picks.single()
+        assertEquals(ShopPick.Kind.OnTheWay, socks.kind)
+        assertEquals("SY000000003FR", socks.number)
+        assertEquals("Colissimo", socks.carrier)
+        assertFalse(socks.byShop)
+        assertEquals("In transit", socks.status)
+        assertNull(socks.reading)
+        val bell = list.delivered.single().picks.single()
+        assertEquals(ShopPick.Kind.Delivered, bell.kind)
+        assertEquals(TrackingStage.Delivered, bell.stage)
+        assertEquals("La Poste", bell.carrier)
+
+        val again = shopPickList(orders, emptyMap(), inPeek = setOf("SY000000003FR"), shop = "Temu")
+        assertEquals(ShopPick.Kind.InPeek, again.onTheWay.single().picks.single().kind)
+    }
+
     // What goes to Peek
 
     @Test

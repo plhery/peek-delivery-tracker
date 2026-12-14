@@ -2,7 +2,7 @@
   "shop": "ebay",
   "name": "eBay",
   "schema": 1,
-  "version": "2026-12-13.1",
+  "version": "2026-12-14.1",
   "enabled": false,
   "reason": "unchecked",
   "paths": {
@@ -17,7 +17,9 @@
     "orders": "/mye/myebay/purchase",
     "track": "/ord/show"
   },
-  "codes": {},
+  "codes": {
+    "COMPLETED": "delivered"
+  },
   "sites": [
     {
       "site": "ebay.com",
@@ -235,6 +237,15 @@
     "track": {
       "state": {
         "script": "window.__APP_INITIAL_STATE__"
+      },
+      "fields": {
+        "number": [
+          "modules.shipment.containers.*.cards.*.trackingSection.dataItems.*.values.0.textSpans.0.text"
+        ],
+        "code": [
+          "modules.shipment.containers.*.cards.*.deliveryStepper.steps.-1.stepStatus",
+          "modules.shipment.containers.*.cards.*.deliveryStepper.stepper.steps.-1.stepStatus"
+        ]
       },
       "page": [
         ".shipment-card"

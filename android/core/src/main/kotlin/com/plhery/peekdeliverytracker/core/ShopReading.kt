@@ -88,7 +88,10 @@ data class ShopReaderOrder(
     val orderStage: OrderStage? get() = OrderStage.entries.firstOrNull { it.rawValue == stage }
 }
 
-/** A package of an order, by its Track link, with the items and status line of its box. */
+/**
+ * A package of an order, by its Track link, with the items and status line of its box; where the orders page names them
+ * (Temu's, Shein's), its number, carrier and stage too.
+ */
 @Serializable
 data class ShopReaderPackage(
     val order: String? = null,
@@ -98,9 +101,17 @@ data class ShopReaderPackage(
     val track: String? = null,
     val items: List<String>? = null,
     val status: String? = null,
+    val number: String? = null,
+    val carrier: String? = null,
+    /** A Track page's stage (`delivered`). */
+    val stage: String? = null,
 ) {
     /** What tells it from the order's other packages, from read to read. */
     val key: String get() = listOf(order.orEmpty(), shipment ?: item.orEmpty(), index.orEmpty()).joinToString("/")
+
+    /** What the orders page says of it where it names its number, as its Track page would: a read opens no Track page for it. */
+    val said: ShopReaderParcel?
+        get() = number?.let { ShopReaderParcel(order = order, shipment = shipment, index = index, stage = stage, number = it, carrier = carrier) }
 }
 
 /** A package's Track page: its number, carrier, status and updates. */
@@ -201,9 +212,12 @@ fun shopPageSample(site: String, why: ShopPageSampleRequestWhy, answer: ShopRead
 /** The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon"). */
 const val MOST_TRACK_PAGES = 10
 
-/** The packages of [orders] whose Track page a read opens: on the site, at most [MOST_TRACK_PAGES], newest first. */
+/**
+ * The packages of [orders] whose Track page a read opens: on the site, at most [MOST_TRACK_PAGES], newest first, and none
+ * whose number the orders page names.
+ */
 fun trackPages(orders: List<ShopReaderOrder>): List<ShopReaderPackage> =
-    orders.flatMap { it.packages.orEmpty() }.filter { it.track != null }.distinctBy { it.key }.take(MOST_TRACK_PAGES)
+    orders.flatMap { it.packages.orEmpty() }.filter { it.track != null && it.number == null }.distinctBy { it.key }.take(MOST_TRACK_PAGES)
 
 /** One line of the pick list: a package, or an order that has none yet. */
 data class ShopPick(
@@ -277,8 +291,8 @@ data class ShopPickList(val onTheWay: List<ShopPickOrder>, val delivered: List<S
  * Peek already ([inPeek], numbers as [shopNumber] writes them) is shown as such, and so is a line added from an earlier
  * list ([added], by key: a package added as a parcel, or a line not shipped yet kept as an order, whose order's own line
  * keeps its packages not shipped too); one its shop delivers itself is the shop's, [shop] being its name ("Amazon"). A
- * package whose page wasn't read this time (past [MOST_TRACK_PAGES], or it didn't answer) is left for the next read, and
- * so is an order left with none.
+ * package whose number the orders page names is read from it ([ShopReaderPackage.said]); one whose page wasn't read this
+ * time (past [MOST_TRACK_PAGES], or it didn't answer) is left for the next read, and so is an order left with none.
  */
 fun shopPickList(
     orders: List<ShopReaderOrder>,
@@ -296,7 +310,8 @@ fun shopPickList(
             listOf(ShopPick(orderKey, kind, 1, 1, null, false, null, null, null, order.items.orEmpty(), null))
         } else {
             packages.mapIndexedNotNull { index, box ->
-                val reading = readings[box.key] ?: return@mapIndexedNotNull null
+                val read = readings[box.key]
+                val reading = read ?: box.said ?: return@mapIndexedNotNull null
                 val number = reading.number?.let(::shopNumber)?.takeIf { it.isNotEmpty() }
                 val stage = reading.trackingStage
                 val kind = when {
@@ -316,7 +331,7 @@ fun shopPickList(
                     status = reading.text ?: box.status,
                     stage = stage,
                     items = box.items.orEmpty().ifEmpty { if (packages.size == 1) order.items.orEmpty() else emptyList() },
-                    reading = reading,
+                    reading = read,
                 )
             }
         }

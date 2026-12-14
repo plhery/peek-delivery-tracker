@@ -15,7 +15,11 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
 - `shared/shop-import/<shop>.json`, its **rules**: data, never code. `paths` say which page
   is the sign-in, a check, the orders and a Track page; `sites` list each country's site and
   hosts; `read` says where an order's number, day, items, stage and packages are, and on a
-  Track page the tracking number, carrier and updates. Compare with the other shops' files:
+  Track page the tracking number, carrier and updates. A page built from JSON one of its
+  scripts assigns is read from that JSON (`read.orders.state`, `read.track.state`), by JSON
+  paths where `*` is each item of a list and `-1` its last. Where the orders page's JSON
+  gives a package's number, carrier and stage, take them from there: the apps then open no
+  Track page for it. Compare with the other shops' files:
   [reader.js](../shared/shop-import/reader.js) says what each field does.
 - [reader.js](../shared/shop-import/reader.js), the only **code**, ships inside the apps.
   Change it only when no rule can say what a page needs, and keep every other shop's tests

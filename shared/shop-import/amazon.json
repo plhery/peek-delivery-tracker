@@ -2,7 +2,7 @@
   "shop": "amazon",
   "name": "Amazon",
   "schema": 1,
-  "version": "2026-12-13.7",
+  "version": "2026-12-14.1",
   "enabled": true,
   "samples": true,
   "paths": {
@@ -205,6 +205,7 @@
       "card": [".order-card", ".js-order-card"],
       "orderPattern": "\\b(?:\\d{3}|D\\d{2})-\\d{7}-\\d{7}\\b",
       "nothingToSend": "^D\\d{2}-",
+      "linklessDone": true,
       "placed": [
         "[data-component='orderDate']", ".order-date-invoice-item", "[data-component='briefOrderInfo'] .a-column",
         ".order-header__header-list-item .a-size-base"

@@ -14,7 +14,7 @@ test('reads a saved page with a shop\'s rules, on the site whose hosts hold its 
   const answer = readPage(fixture('temu', 'orders-mobile.html'), { url: temuOrders, rules: rules('temu') });
   assert.equal(answer.page, 'orders');
   assert.equal(answer.understood, true);
-  assert.equal(answer.orders.length, 2);
+  assert.equal(answer.orders.length, 3);
 });
 
 test('masks the page and the state it reads from a script, and keeps their shape', () => {

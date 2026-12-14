@@ -2,7 +2,7 @@
   "shop": "shein",
   "name": "Shein",
   "schema": 1,
-  "version": "2026-12-13.1",
+  "version": "2026-12-14.1",
   "enabled": false,
   "reason": "unchecked",
   "paths": {
@@ -252,7 +252,26 @@
         "order": "billno",
         "placed": "addTime",
         "placedUnit": "s",
-        "items": "orderGoodsList.*.product.goods_name"
+        "items": [
+          "orderGoodsList.*.goods_name",
+          "orderGoodsList.*.product.goods_name"
+        ],
+        "stage": {
+          "path": "orderStatus",
+          "codes": {
+            "5": "delivered"
+          }
+        },
+        "carrier": "track_info.name",
+        "packages": "orderGoodsList.*",
+        "package": {
+          "shipment": "goods_pkg_rel_list.0.package_no",
+          "number": "goods_pkg_rel_list.*.shipping_no",
+          "items": [
+            "goods_name",
+            "product.goods_name"
+          ]
+        }
       },
       "orderPattern": "[A-Z][A-Z0-9]{9,23}"
     },

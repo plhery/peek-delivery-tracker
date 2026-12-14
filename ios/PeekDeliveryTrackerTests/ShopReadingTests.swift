@@ -193,6 +193,38 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(pick.items, ["Tapis de yoga"])
     }
 
+    /// Temu's and Shein's orders pages name a package's number, carrier and stage: no Track page is opened for it.
+    nonisolated static let numberedJSON = """
+        {"schema":1,"page":"orders","understood":true,"orders":[
+          {"order":"PO-211-00000000000000002","placed":"2026-12-10","items":["Wool socks, 3 pairs"],"nothing":false,"packages":[
+            {"order":"PO-211-00000000000000002","shipment":"SynthPkg02","track":"https://www.temu.com/bgst_express.html?package_sn=SynthPkg02",
+             "items":["Wool socks, 3 pairs"],"status":"In transit","number":"SY000000003FR","carrier":"Colissimo"}]},
+          {"order":"PO-211-00000000000000003","placed":"2026-12-03","items":["Bike bell"],"nothing":false,"packages":[
+            {"order":"PO-211-00000000000000003","shipment":"SynthPkg04","track":null,"items":["Bike bell"],"status":"Delivered",
+             "number":"SY000000004FR","carrier":"La Poste","stage":"delivered"}]}]}
+        """
+
+    func testAPackageWhoseNumberTheOrdersPageNamesIsReadFromIt() throws {
+        let orders = try XCTUnwrap(ShopReaderAnswer.of(Self.numberedJSON)?.orders)
+        XCTAssertEqual(ShopReading.trackPages(orders), [])
+
+        let list = ShopReading.pickList(orders, readings: [:], inPeek: [], shop: "Temu")
+        let socks = try XCTUnwrap(list.onTheWay.first?.picks.first)
+        XCTAssertEqual(socks.kind, .onTheWay)
+        XCTAssertEqual(socks.number, "SY000000003FR")
+        XCTAssertEqual(socks.carrier, "Colissimo")
+        XCTAssertFalse(socks.byShop)
+        XCTAssertEqual(socks.status, "In transit")
+        XCTAssertNil(socks.reading)
+        let bell = try XCTUnwrap(list.delivered.first?.picks.first)
+        XCTAssertEqual(bell.kind, .delivered)
+        XCTAssertEqual(bell.stage, .delivered)
+        XCTAssertEqual(bell.carrier, "La Poste")
+
+        let again = ShopReading.pickList(orders, readings: [:], inPeek: ["SY000000003FR"], shop: "Temu")
+        XCTAssertEqual(again.onTheWay.first?.picks.first?.kind, .inPeek)
+    }
+
     func testAnOrderKeptWithoutANumberSaysItsShopDayAndStage() throws {
         let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-12-13", items: ["Tapis de yoga"], packages: [], nothing: false)
         let order = try XCTUnwrap(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first)

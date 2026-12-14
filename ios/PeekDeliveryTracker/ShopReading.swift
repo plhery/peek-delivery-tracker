@@ -64,7 +64,8 @@ struct ShopReaderOrder: Decodable, Equatable {
     var stage: String?
 }
 
-/// A package of an order, by its Track link, with the items and status line of its box.
+/// A package of an order, by its Track link, with the items and status line of its box; where the orders page names
+/// them (Temu's, Shein's), its number, carrier and stage too.
 struct ShopReaderPackage: Decodable, Equatable {
     var order: String?
     var shipment: String?
@@ -73,9 +74,20 @@ struct ShopReaderPackage: Decodable, Equatable {
     var track: String?
     var items: [String]?
     var status: String?
+    var number: String?
+    var carrier: String?
+    /// A Track page's stage (`delivered`).
+    var stage: String?
 
     /// What tells it from the order's other packages, from read to read.
     var key: String { [order ?? "", shipment ?? item ?? "", index ?? ""].joined(separator: "/") }
+
+    /// What the orders page says of it where it names its number, as its Track page would: a read opens no Track page
+    /// for it.
+    var said: ShopReaderParcel? {
+        guard number != nil else { return nil }
+        return ShopReaderParcel(order: order, shipment: shipment, index: index, stage: stage, number: number, carrier: carrier)
+    }
 }
 
 /// A package's Track page: its number, carrier, status and updates.
@@ -217,10 +229,11 @@ enum ShopReading {
     /// page.
     static let masked = "(function(){return window.peekMasked===true?'masked':'changed';})()"
 
-    /// The packages of `orders` whose Track page a read opens: on the site, at most `mostTrackPages`, newest first.
+    /// The packages of `orders` whose Track page a read opens: on the site, at most `mostTrackPages`, newest first, and
+    /// none whose number the orders page names.
     static func trackPages(_ orders: [ShopReaderOrder]) -> [ShopReaderPackage] {
         var seen: Set<String> = []
-        let boxes = orders.flatMap { $0.packages ?? [] }.filter { $0.track != nil && seen.insert($0.key).inserted }
+        let boxes = orders.flatMap { $0.packages ?? [] }.filter { $0.track != nil && $0.number == nil && seen.insert($0.key).inserted }
         return Array(boxes.prefix(mostTrackPages))
     }
 
@@ -228,8 +241,9 @@ enum ShopReading {
     /// in Peek already (`inPeek`, numbers as `number(_:)` writes them) is shown as such, and so is a line added from an
     /// earlier list (`added`, by key: a package added as a parcel, or a line not shipped yet kept as an order, whose
     /// order's own line keeps its packages not shipped too); one its shop delivers itself is the shop's, `shop` being its
-    /// name ("Amazon"). A package whose page wasn't read this time (past `mostTrackPages`, or it didn't answer) is left
-    /// for the next read, and so is an order left with none.
+    /// name ("Amazon"). A package whose number the orders page names is read from it (`ShopReaderPackage.said`); one
+    /// whose page wasn't read this time (past `mostTrackPages`, or it didn't answer) is left for the next read, and so is
+    /// an order left with none.
     static func pickList(_ orders: [ShopReaderOrder], readings: [String: ShopReaderParcel], inPeek: Set<String>,
                          shop: String, added: [String: ShopImport] = [:]) -> ShopPickList {
         let made = orders.map { order -> ShopPickOrder in
@@ -245,7 +259,8 @@ enum ShopReading {
                                   number: nil, status: nil, stage: nil, items: order.items ?? [], reading: nil)]
             } else {
                 picks = packages.enumerated().compactMap { index, box in
-                    guard let reading = readings[box.key] else { return nil }
+                    let read = readings[box.key]
+                    guard let reading = read ?? box.said else { return nil }
                     let number = reading.number.map(Self.number).flatMap { $0.isEmpty ? nil : $0 }
                     let stage = reading.trackingStage
                     let kind: ShopPick.Kind
@@ -261,7 +276,7 @@ enum ShopReading {
                         key: box.key, kind: kind, index: index + 1, of: packages.count, carrier: reading.carrier,
                         byShop: reading.carrier.map { fold($0) == fold(shop) } == true, number: number,
                         status: reading.text ?? box.status, stage: stage,
-                        items: boxItems.isEmpty && packages.count == 1 ? order.items ?? [] : boxItems, reading: reading
+                        items: boxItems.isEmpty && packages.count == 1 ? order.items ?? [] : boxItems, reading: read
                     )
                 }
             }

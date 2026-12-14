@@ -387,6 +387,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^ZB\\d{3}LGG\\d{10}$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^\\d{3}[A-Z]\\d{8}[A-Z]$",
         "confidence": "low"
       },
@@ -57810,7 +57814,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^XM\\d[A-Z]{4}\\d{6}$",
+        "pattern": "^XM\\d(?!\\d{4})[A-Z0-9]{4}\\d{6}$",
         "confidence": "low"
       }
     ],

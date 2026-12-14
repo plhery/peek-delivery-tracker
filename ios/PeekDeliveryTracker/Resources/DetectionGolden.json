@@ -133257,6 +133257,17 @@
     ]
   },
   {
+    "input": "XM5PQ00000038",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "yusuda"
+    ],
+    "asked": [
+      "yusuda"
+    ]
+  },
+  {
     "input": "XM9AAAA999999",
     "carrier": "unknown",
     "confidence": "low",
@@ -135066,6 +135077,17 @@
     "confidence": "high",
     "candidates": [
       "poste-italiane"
+    ]
+  },
+  {
+    "input": "ZB417LGG0000000026",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "aliexpress"
+    ],
+    "asked": [
+      "aliexpress"
     ]
   },
   {

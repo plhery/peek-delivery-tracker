@@ -3,7 +3,7 @@ title: Ekart tracking: tracking IDs, statuses and RTO explained
 description: Track an Ekart Logistics parcel in India: 14-character tracking ID format, what InscannedAtDH, undelivered_attempted and RTO mean, and who to contact.
 slug: ekart-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-14
 ---
 
 Track an Ekart (eKart Logistics) parcel in India by pasting its 14-character tracking ID (three letters, `C`, `P` or `R`, and ten digits — such as `FMPP…`) in the box above or on ekartlogistics.in. Get the tracking ID (not the store's order number) from the seller's shipping message. If tracking shows `InscannedAtDH`, your parcel is at the delivery hub before going out; `ShipmentRtoConfirmed` or `Marked RTO` means it is returning to the seller — contact the shop or marketplace first, as Ekart lists no recipient phone number.
@@ -50,15 +50,15 @@ Ekart's tracker lists each scan with a date, a time and a city. Some lines are p
 
 ## How Ekart delivers in India
 
-Peek's code knows Ekart in India only. The lines above trace the route: a pickup from the seller, Ekart's hubs, the delivery hub near you, then the delivery run. Peek hands Ekart parcels to no other carrier.
+Peek's code knows Ekart in India only. Ekart's FAQ says it operates across 5,000 pincodes in the first mile for pickups and 15,000 pincodes in the last mile for deliveries. The lines above trace the route: a pickup from the seller, Ekart's hubs, the delivery hub near you, then the delivery run. Peek hands Ekart parcels to no other carrier.
 
-This page gives no delivery times, attempt rules or ways to reschedule, and Peek's code doesn't say how many more tries Ekart makes after `undelivered_attempted` or when a parcel goes back to the seller: ask the shop that booked Ekart. See [missed a delivery](guide:missed-delivery).
+Ekart's FAQ says delivery times depend on the pickup pincode, with five reattempts in the first mile and three reattempts in the last mile. A seller can reschedule a shipment on customer request if it has not been marked RTO. Ekart publishes no self-service rescheduling link for recipients, so ask the shop that booked Ekart. See [missed a delivery](guide:missed-delivery).
 
 ## Ekart tracking not updating, RTO or not delivered
 
 **Stuck on `Shipment Created` or `Pickup Requested`.** The seller has booked Ekart but hasn't handed the parcel over yet. `NotPickedEvent` means a pickup failed. Ask the seller when it will ship.
 
-**No new scan for days.** When a parcel that's booked, collected or in transit has had no new scan for four days, Peek flags it with the day of that scan: "No tracking update since Mon 12 Oct". Ask the shop what's holding it up. See [why tracking stops updating](guide:tracking-not-updating).
+**No new scan for days.** After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with the day of that scan: "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — alongside a "Get help from Ekart" link to Ekart's FAQ page. A shipment still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to Ekart yet." Ask the shop what's holding it up. See [why tracking stops updating](guide:tracking-not-updating).
 
 **`undelivered_attempted`, `undelivered_unattempted` or `Unsuccessful`.** Delivery didn't happen; `Rescheduled to:` gives the day Ekart plans to try again. The tracker's next lines show whether the parcel goes out again or heads back. Make sure the shop has your right address and phone number.
 
@@ -68,11 +68,11 @@ This page gives no delivery times, attempt rules or ways to reschedule, and Peek
 
 **Delivered, but nothing came.** Check with your household, neighbours and your building's security or reception, then tell the shop. See [delivered but not received](guide:delivered-not-received).
 
-**Lost or damaged.** Ask the seller or the marketplace you bought from: it booked Ekart. See [lost parcels](guide:lost-parcel) and [damaged parcels](guide:damaged-parcel).
+**Lost or damaged.** Ask the seller or the marketplace you bought from: it booked Ekart (Ekart's FAQ caps seller compensation for lost or damaged shipments at 50% of shipment value or Rs 2,000, whichever is lower). See [lost parcels](guide:lost-parcel) and [damaged parcels](guide:damaged-parcel).
 
 ## Ekart customer care and contact
 
-Ekart's website lists no phone number or email for recipients; its FAQ sends sellers to a ticket on its portal, answered within 24 hours. For an order, ask the shop or marketplace you bought from first: it booked Ekart, and a refund or a new parcel comes from it.
+As read on ekartlogistics.in/faq on 14 December 2026, Ekart's website lists no phone number or email for recipients; its FAQ sends sellers to a ticket on its portal, answered within 24 hours, and its footer prints the Bengaluru address Tower 5(A,B,C), Embassy Tech Village, Bengaluru, Karnataka - 560103. For a parcel that has stopped moving, Peek links ekartlogistics.in/faq as "Get help from Ekart". For an order, ask the shop or marketplace you bought from first: it booked Ekart, and a refund or a new parcel comes from it.
 
 Before you pay anything a parcel text asks for, read [delivery scam texts](guide:delivery-scam-texts).
 
@@ -82,15 +82,15 @@ Paste the tracking ID in [Peek](/). With one of the letter groups above, then `C
 
 Pasting Ekart's tracking link (ekartlogistics.com, then shipmenttrack and the ID) works too: Peek takes the ID from it and names Ekart, whatever its letters. If the seller sent a shiprocket.co tracking link instead, you can paste that: Peek then follows the parcel on [Shiprocket](carrier:shiprocket)'s tracking page, not Ekart's. Ekart picked by hand for anything other than four letters and ten digits shows "doesn’t issue numbers like this one".
 
-Filed under Ekart, a parcel shows "Waiting for Ekart" until Ekart's first scan. Two days after Ekart first says it doesn't know the number, Peek asks you to check it, choose another carrier or delete the parcel. One added without a carrier shows "No tracking history yet". Peek reads Ekart's own tracker, with no account or phone number: each line in Ekart's words, codes included, with its exact time and the city Ekart gives, newest first and without repeats. Times are shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It shows Ekart's expected delivery date while the parcel is on its way to you, and drops it once the parcel is delivered or heads back.
+Filed under Ekart, a parcel shows "Waiting for Ekart" until Ekart's first scan. Two days after Ekart first says it doesn't know the number, Peek asks you to check it, choose another carrier or delete the parcel. One added without a carrier shows "No tracking history yet". Peek reads Ekart's own tracker, with no account or phone number: each line in Ekart's words, codes included, with its exact time and the city Ekart gives, newest first and without repeats. Times are shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It shows Ekart's expected delivery date while the parcel is on its way to you, and drops it once the parcel is delivered or heads back. The "Open the Ekart website" link opens the ID on ekartlogistics.com.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. India time on the day Ekart scans the parcel out for delivery, while Ekart's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day while you have it open or notifications are on); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Alerts: "Every scan", "Important steps" or "Delivery only". Peek can't contact Ekart or the shop for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. until midnight India time on the day Ekart scans the parcel out for delivery, while Ekart's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek can't contact Ekart or the shop for you.
 
 ## Questions about Ekart tracking
 
 ### How do I track my Ekart Logistics parcel?
 
-Paste the 14-character tracking ID from the shop's shipping email or SMS into the box above in Peek, or enter it on ekartlogistics.in (or paste an `ekartlogistics.com/shipmenttrack/…` link directly into Peek). Use the tracking ID, not the store's order number.
+Paste the 14-character tracking ID from the shop's shipping email or SMS into the box above in Peek, or enter it on ekartlogistics.in (or paste an Ekart shipmenttrack link from ekartlogistics.com directly into Peek). Use the tracking ID, not the store's order number.
 
 ### What does an Ekart tracking ID look like?
 
@@ -109,7 +109,7 @@ An Ekart tracking ID is 14 characters: three letters, then `C`, `P` or `R`, then
 Ekart's website publishes no customer care phone number or email for recipients (its FAQ covers seller portal tickets, answered within 24 hours). Contact the shop or marketplace you ordered from for delays, RTO refunds or replacements.
 
 :::sources
-- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – support for sellers by a ticket on the portal, answered within 24 hours
+- [Ekart Logistics: FAQ](https://www.ekartlogistics.in/faq) – 5,000 pickup and 15,000 delivery pincodes, five first-mile and three last-mile reattempts, rescheduling before RTO, lost or damaged compensation limit, seller portal tickets answered within 24 hours, Bengaluru address
 - [Universal Parcel Scraper: Ekart](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ekart) – names, tracking ID shapes and how Peek detects them, tracking links, Ekart's tracker, scan wordings and codes with their stages, RTO, expected delivery date
 - [Universal Parcel Scraper: Shiprocket](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/shiprocket) – Shiprocket's tracking links
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Parcelforce's PB and AliExpress's HRBC shapes, carriers recognition asks, hand-offs

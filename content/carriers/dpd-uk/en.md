@@ -3,7 +3,7 @@ title: DPD UK tracking: statuses, Pickup shops and contact
 description: Track a DPD UK parcel with your parcel number or calling card: what each status means, 1-hour Predict slots, 6,000+ Pickup shops and 0121 275 0500.
 slug: dpd-uk-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-14
 ---
 
 DPD UK (part of Geopost and the La Poste group) delivers parcels across the UK for online shops. Track your parcel on [DPD's tracking page](https://track.dpd.co.uk/) with its parcel number (those seen have 14 digits, many starting `1550` or `1597`) or the "sorry we missed you" calling card number and postcode, or paste the parcel number in the box above. On delivery day, DPD Predict sends a one-hour delivery window by SMS and email, and lets you redirect to a neighbour, a safe place or one of more than 6,000 DPD Pickup shops.
@@ -12,13 +12,14 @@ DPD UK (part of Geopost and the La Poste group) delivers parcels across the UK f
 
 The shop that sent the parcel has the number. You can also tap the link in DPD's email or SMS. If the driver left a "sorry we missed you" card, the number is beside the barcode, and DPD's tracking page accepts the calling card number too. Lost it? See [how to find your tracking number](guide:find-tracking-number).
 
-DPD's own pages don't describe the number's format. The parcel numbers seen on DPD UK's tracking have 14 digits, and many start `1550` or `1597`; DPD's page may print a check character after them.
+DPD's own pages don't describe the number's format. The parcel numbers seen on DPD UK's tracking have 14 digits, and many start `1550` or `1597`; DPD's page may print a check character after them. DPD UK also accepts a 10-digit parcel number — or the last 10 digits of a 14-digit DPD UK number.
 
 | Number (invented) | What it is |
 | --- | --- |
 | `15501234567890` | A DPD UK parcel number: 14 digits starting `1550` (or `1597`). |
 | `15501234567890Q` | The same number with DPD's check character on the end. |
 | `19999999999980` | Any other 14 digits: could be DPD UK, another DPD country or another carrier. |
+| `1234567890` | A 10-digit parcel number (or the last 10 digits of a 14-digit one): shared with other carriers, so Peek checks DPD UK only for UK lookups unless you pick it. |
 
 Other DPD countries also use 14 digits, and so do [DHL eCommerce UK](carrier:dhl-ecommerce-uk), SEUR and BRT, so the digits alone don't prove who has your parcel. DPD's messages do: its SMS now comes from "DPD UK" (or "DPD Local" or "DPDgroup UK"), with the shop's name in the text. DPD Local is DPD's sister brand. In Ireland, parcels go with [DPD Ireland](carrier:dpd-ie), which has its own numbers.
 
@@ -57,7 +58,7 @@ DPD UK's tracking is in English only. These are the lines most parcels show, in 
 
 ## DPD parcel not delivered, delayed or damaged
 
-**Delays.** DPD's delivery times are estimates. When there's a delay in your area, the tracking page can show it with a new estimated date, and DPD's [Service Disruption page](https://www.dpd.co.uk/content/products_services/uk_issues.jsp) checks your postcode. If nothing moves for days, read [why tracking stops updating](guide:tracking-not-updating) and ask the shop.
+**Delays.** DPD's delivery times are estimates. When there's a delay in your area, the tracking page can show it with a new estimated date, and DPD's [Service Disruption page](https://www.dpd.co.uk/content/products_services/uk_issues.jsp) checks your postcode. After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date of the latest scan ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks, it says to ask the seller instead) and adds a "Get help from DPD UK" link to DPD's contact page. A parcel still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to DPD UK yet." If nothing moves for days, read [why tracking stops updating](guide:tracking-not-updating) and ask the shop.
 
 **Lost or damaged.** The shop holds the contract with DPD, so it makes the claim. Under DPD's terms the sender must report loss or damage within 14 days of despatch and claim within a year. Keep the packaging and take photos. For a lost parcel, DPD may ask you to sign a letter confirming it never arrived.
 
@@ -69,22 +70,22 @@ DPD UK's tracking is in English only. These are the lines most parcels show, in 
 
 ## DPD UK contact number and customer service
 
-As listed on dpd.co.uk on 14 November 2026:
+As read on dpd.co.uk on 14 December 2026:
 
-- **Phone:** 0121 275 0500, Monday to Friday 8am to 6.30pm, Saturday 8am to 4pm, Sunday 9am to 3pm, excluding bank holidays. DPD expects a 5 to 10 minute wait. Have your parcel number and postcode ready.
+- **Phone:** 0121 275 0500 in the UK (+44 121 275 0500 from abroad), Monday to Friday 8am to 6.30pm, Saturday 8am to 4pm, Sunday 9am to 3pm, excluding bank holidays. DPD expects a 5 to 10 minute wait. Have your parcel number and postcode ready.
 - **Chat:** on the [contact page](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp), which says it runs 24/7; enter the reference number and delivery postcode to start it.
 - **DPD app:** chat or call from the buttons below the tracking map; DPD says a call from the app goes to the front of the queue.
 - **Post:** Customer Services, DPD UK, Roebuck Lane, Smethwick, B66 1BY.
 
 ## Tracking DPD UK parcels with Peek
 
-[Peek](/) recognises a 14-digit DPD number, but the shape is shared, so Peek asks the carriers that use it whether they know the number: DPD UK first when the number starts `1550` or `1597`, otherwise the carriers serving your country first. When DPD UK knows it, the carrier line says DPD UK "has this parcel" and Peek follows it there. If the line says "not found yet · Peek keeps checking" or names another carrier, press "Change" and pick "DPD UK". A track.dpd.co.uk or tracking.dpd.co.uk link with `reference=` or `parcelNumber=` names DPD UK straight away. Order and collection references that need a postcode aren't tracked.
+[Peek](/) knows DPD UK's 14-digit and 10-digit shapes, though both are shared with other carriers, so Peek asks the matching carriers over HTTP whether they know the number: DPD UK first when a 14-digit number starts `1550` or `1597`, and otherwise only for UK lookups. When DPD UK knows it, the carrier line says DPD UK "has this parcel" and Peek follows it there. If the line says "not found yet · Peek keeps checking" or names another carrier, press "Change" and pick "DPD UK". A track.dpd.co.uk or tracking.dpd.co.uk link with `reference=` or `parcelNumber=`, or a track.dpdlocal.co.uk link with `reference=`, names DPD UK straight away. Order and collection references that need a postcode aren't tracked.
 
-DPD UK's scans carry no time zone: Peek reads them on UK time, shows them in your time zone and lists DPD's own history. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Statuses keep DPD's English wording, and a cancelled delivery shows as "Needs attention". Peek can notify you when the status changes.
+DPD UK's own scans carry no time zone: Peek reads them on UK time (and scans from a DPD network abroad on that country's clock), shows them in your time zone and lists DPD's own history. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Statuses keep DPD's English wording, and a cancelled delivery shows as "Needs attention". The "Open the DPD UK website" link opens the reference on track.dpd.co.uk.
 
-DPD gives no place for its scans, and Peek doesn't read DPD's expected day or Predict window. It drops your details, references and delivery photos. Peek shows the shop that booked the delivery as "From …", as DPD's page names it, except on a parcel its sender handed in at a Pickup Shop: the account that booked that label didn't send it (on a return label, it's the shop the parcel goes back to). DPD reuses numbers after some months, so an old number can show a newer parcel.
+DPD gives no place for its scans. Peek doesn't read DPD's Predict one-hour window, though it picks up a new delivery day you requested (`As requested, your parcel will now be delivered on …`). It drops your details, references and delivery photos. Peek shows the shop that booked the delivery as "From …", as DPD's page names it, except on a parcel its sender handed in at a Pickup Shop: the account that booked that label didn't send it (on a return label, it's the shop the parcel goes back to). DPD reuses numbers after some months, so an old number can show a newer parcel.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or up to every 2 minutes (every 5 when a check opens DPD UK's tracker in a browser) from 6 a.m. UK time on the day DPD says the parcel is out for delivery, while DPD UK's own tracker answers; otherwise hourly. Through tracking services, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it's out for delivery, under the same condition. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Its alerts can cover every scan, important steps only (delivery, pickup, customs, missed attempts and returns) or delivery day only. It can't change the delivery for you: use DPD's tracking page or app.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time (UK time for DPD UK's own scans) on the day DPD says the parcel is out for delivery while DPD UK's own tracker answers, or every 5 minutes after a check that had to open DPD UK's tracker in a browser. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". It can't change the delivery for you: use DPD's tracking page or app.
 
 ## Questions about DPD UK tracking
 
@@ -102,27 +103,27 @@ DPD UK doesn't publish a fixed Pickup shop holding period: the tracking page sho
 
 ### What is the DPD UK customer service phone number?
 
-Call 0121 275 0500 (Monday to Friday 8am to 6.30pm, Saturday 8am to 4pm, Sunday 9am to 3pm, excluding bank holidays), use the 24/7 chat on DPD's contact page with your reference number and postcode, or call from the DPD app to go to the front of the queue.
+Call 0121 275 0500 in the UK (+44 121 275 0500 from abroad), Monday to Friday 8am to 6.30pm, Saturday 8am to 4pm, Sunday 9am to 3pm, excluding bank holidays. You can also use the 24/7 chat on DPD's contact page with your reference number and postcode, or call from the DPD app to go to the front of the queue.
 
 ### Is DPD part of Royal Mail?
 
 No. DPD UK is run by DPDgroup UK Ltd and belongs to Geopost, which is part of the French [La Poste](carrier:la-poste) group.
 
 :::sources
-- [DPD UK: Help](https://www.dpd.co.uk/content/how-can-we-help/index.jsp) – parcel number, calling card, one-hour window, neighbour, safe place, Pickup shops, ID, missed delivery, where the driver left the card, address change, company (read 8 November 2026)
-- [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – phone, hours and expected wait, chat, app chat and calls from the app first in the queue (read 14 November 2026)
-- [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – one-hour window, 15-minute slot, driver name, delivery options, upgrades before 10:30 or 12, afternoon, Saturday or Sunday (read 14 November 2026)
+- [DPD UK: Help](https://www.dpd.co.uk/content/how-can-we-help/index.jsp) – parcel number, calling card, one-hour window, neighbour, safe place, Pickup shops, ID, missed delivery, where the driver left the card, address change, company
+- [DPD UK: Contact Us](https://www.dpd.co.uk/content/how-can-we-help/contact.jsp) – phone, hours and expected wait, chat, app chat and calls from the app first in the queue
+- [DPD UK: Predict & Follow My Parcel](https://www.dpd.co.uk/content/products_services/predict_fmp.jsp) – one-hour window, 15-minute slot, driver name, delivery options, upgrades before 10:30 or 12, afternoon, Saturday or Sunday
 - [DPD UK: Follow My Parcel](https://track.dpd.co.uk/) – tracking fields, collect-by date, delays, import charges, status wordings
-- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS sender names, scam warning, 7726, updates by WhatsApp or SMS, the sites its links use, report@phishing.gov.uk (read 3 December 2026)
+- [DPD UK: Cyber Security, phishing and smishing](https://www.dpd.co.uk/content/about_dpd/phishing.jsp) – SMS sender names, scam warning, 7726, updates by WhatsApp or SMS, the sites its links use, report@phishing.gov.uk
 - [DPD UK: DPD Pickup](https://www.dpd.co.uk/content/products_services/dpd_pickup.jsp) – in-flight diversion to a Pickup point
 - [DPD UK: The DPD app](https://www.dpd.co.uk/dpdapp/) – app delivery options, locker
 - [DPD UK: App FAQs](https://www.dpd.co.uk/lp/app/index.html) – DPD UK and DPD Local parcels, call and chat in the app
-- [DPD UK: Standard Terms & Conditions of Carriage](https://www.dpd.co.uk/pdf/dpd-stcc.pdf) – customer and consignee, neighbour, estimates, claims deadlines (read 8 November 2026)
+- [DPD UK: Standard Terms & Conditions of Carriage](https://www.dpd.co.uk/pdf/dpd-stcc.pdf) – customer and consignee, neighbour, estimates, claims deadlines
 - [DPD UK: Complaints Charter](https://www.dpd.co.uk/pdf/dpd-complaints-charter.pdf) – complaint times, chat hours, postal address
-- [DPD UK: Return, Disposal and Destruction of Goods Policy](https://www.dpd.co.uk/return-disposal-of-goods-policy.jsp) – return after 5 calendar days (read 8 November 2026)
+- [DPD UK: Return, Disposal and Destruction of Goods Policy](https://www.dpd.co.uk/return-disposal-of-goods-policy.jsp) – return after 5 calendar days
 - [DPD UK: UK Delivery Services](https://www.dpd.co.uk/content/products_services/uk_delivery_services.jsp) – Next Day, 10:30 and 12:00, offshore delivery times
 - [DPD UK: Service Disruption](https://www.dpd.co.uk/content/products_services/uk_issues.jsp) – postcode check for affected areas
-- [GOV.UK: Tax and customs for goods sent from abroad](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – bill from the delivery company, held about 3 weeks (read 8 November 2026)
+- [GOV.UK: Tax and customs for goods sent from abroad](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – bill from the delivery company, held about 3 weeks
 - [Geopost: About us](https://www.geopost.com/en/about-us/) – part of La Poste Groupe
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads: numbers starting 1550 or 1597, recognition, status wordings and their steps, notices, the shop's name (read 8 November 2026)
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads: 14-digit (including 1550/1597) and 10-digit shapes, DPD and DPD Local tracking links, status wordings and their steps, notices, requested delivery day, the shop's name
 :::

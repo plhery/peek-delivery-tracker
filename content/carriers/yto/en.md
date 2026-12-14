@@ -3,7 +3,7 @@ title: YTO Express tracking: YT numbers, statuses and contact
 description: Track a YTO Express (圆通) parcel: what a YT number looks like, what YTO's Chinese scans mean, where parcels wait in China and how to reach YTO.
 slug: yto-express-tracking
 published: 2026-10-24
-updated: 2026-11-29
+updated: 2026-12-14
 ---
 
 YTO Express (圆通速递, Yuantong) is a Chinese express company founded in Shanghai in 2000, with more than 5,000 branches across China. A YTO number often belongs to a parcel inside China: an order from Taobao, Pinduoduo or Douyin, platforms YTO serves, on its way to a forwarder's warehouse or a friend's address. Track it on [YTO's tracker](https://www.yto.net.cn/ytoExpress/waybill/search), which is in Chinese only, or in the box above. YTO's service abroad is run by YTO International, which has its own tracker on [ytoglobal.com](https://www.ytoglobal.com/service).
@@ -63,7 +63,7 @@ YTO International (圆通国际) dates back to 2006 and says it has over 50 offi
 
 YTO's pages don't name the carrier that delivers in your country, only partnerships with "top-notch global logistics service providers". For International Standard Express, its service for individuals, YTO lists 7 to 12 working days from its international warehouse to the UK, Canada and most EU countries, among them Ireland, France, Germany, Spain and Poland (12 to 17 to Bulgaria and Romania), 9 to 12 to the United States and 8 to 13 to Australia, "for reference only".
 
-If you're out, its FAQ says to follow the "Redelivery Notification" to arrange a free redelivery; if that fails too, YTO asks the sender what to do. To arrange a delivery time in advance, the FAQ says to call 400 60 95554. Customs may open the parcel, and duties depend on your country: see [parcels held at customs](guide:customs). Since 1 November 2026, goods bought online from outside the EU also owe a €2 Union handling fee per kind of product, at any value, on top of the €3 duty per kind of product in parcels up to €150. The €3 duty applies until 1 July 2028.
+If you're out, its FAQ says to follow the "Redelivery Notification" to arrange a free redelivery; if that fails too, YTO asks the sender what to do. To arrange a delivery time in advance, the FAQ says to call 400 60 95554 (a domestic Chinese hotline). Customs may open the parcel, and duties depend on your country: see [parcels held at customs](guide:customs). Since 1 November 2026, goods bought online from outside the EU also owe a €2 Union handling fee per kind of product, at any value, on top of the €3 duty per kind of product in parcels up to €150. The €3 duty applies until 1 July 2028.
 
 ## YTO parcel not arriving, lost or returned
 
@@ -79,24 +79,26 @@ If you're out, its FAQ says to follow the "Redelivery Notification" to arrange a
 
 ## YTO Express contact number and customer service
 
-As read on 24 October 2026, YTO lists these numbers:
+As read on yto.net.cn and ytoglobal.com on 14 December 2026, YTO lists these numbers:
 
-- **95554**: "Service Hotline" (`服务热线`), for YTO Express in China.
-- **400 60 95554**: YTO International's "Service Hotline", for shipments abroad.
-- **95161**: "Courier Outbound Hotline", the line YTO's couriers call from.
-- **021-69777888**: listed next to them, without a label.
+- **95554**: "Service Hotline" (`服务热线`), a domestic Chinese hotline for YTO Express.
+- **400 60 95554**: YTO International's "Service Hotline", a domestic Chinese hotline for shipments abroad.
+- **95161**: "Courier Outbound Hotline", the domestic Chinese line YTO's couriers call from.
+- **+86 21-69777888** (021-69777888 within China): listed next to them, without a label.
 
-YTO gives no hours or languages for them. Its site also has an online customer service button (`在线客服`), and YTO International a contact form. For the order itself, ask the seller.
+YTO gives no hours or languages for them. Its site also has an online customer service button (`在线客服`), and YTO International has a contact form. For a parcel that has stopped moving, Peek links YTO International's FAQ page as "Get help from YTO Express". For the order itself, ask the seller.
 
 ## Track a YTO Express parcel with Peek
 
-[Peek](/) names YTO Express at once from `YT` and 13 digits, or `YTG` and 12 digits. A `D` or `G` number with 11 digits fits Colis Privé too, so Peek can't tell which it is. Paste it all the same: Peek follows more than 5,500 carriers. If YTO Express doesn't come up, tap "Change" and pick it under "Fits this number", or use "Change carrier" on the parcel. Peek's YTO lookup takes YTO waybills in other shapes too: for those, pick YTO Express under "All carriers". A yto.net.cn link with `mailNo=` or `waybillNo=` and the number names YTO too.
+[Peek](/) names YTO Express at once from `YT` and 13 digits, or `YTG` and 12 digits ("Detected carrier"). A `D` or `G` number with 11 digits fits Colis Privé too, so Peek can't tell which it is. Paste it all the same: Peek follows more than 5,500 carriers. If YTO Express doesn't come up, tap "Change" and pick it under "Fits this number", or use "Change carrier" on the parcel. Peek's YTO lookup takes YTO waybills in other shapes too: for those, pick YTO Express under "All carriers". A yto.net.cn link with `mailNo=` or `waybillNo=` and the number names YTO too.
 
-Peek reads YTO's own tracking in China, not YTO International's. It shows the status, the scans YTO returns with the town of the branch or station that made each (its Chinese name where Peek can't place it), and the delivery time, with times read on China's clock and shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scans in the table above appear in Peek's English, others in YTO's Chinese, and repeated scans once. After `退回件扫描`, Peek shows the trip back as "Out for delivery back to the sender" and "In a parcel locker or station on its way back", and the sender's signature as "Returned to the sender".
+Peek reads YTO's own tracking in China, not YTO International's. It shows the status, the scans YTO returns with the town of the branch or station that made each (its Chinese name where Peek can't place it), and the delivery time, with times read on China's clock and shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scans in the table above appear in Peek's English, others in YTO's Chinese, and repeated scans once. After `退回件扫描`, Peek shows the trip back as "Out for delivery back to the sender" and "In a parcel locker or station on its way back", and the sender's signature as "Returned to the sender". The "Open the YTO Express website" link opens YTO's Chinese search page without pre-filling the number.
 
 YTO gives no expected delivery date. Peek leaves out couriers' names and phone numbers, the recipient's details and collection addresses: YTO's own tracker has those. YTO answers any number in a valid shape, so no scans yet doesn't prove a mistake: Peek keeps checking. If a parcel filed under YTO still has no record at YTO two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and from then on checks it daily, and weekly once a week has passed since you added it.
 
-While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 minutes from 6 a.m. China time on the day YTO scans the parcel out for delivery, while YTO's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without a new scan (12 hours while it shows "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact YTO or the seller for you.
+After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date of the latest scan ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — alongside "Get help from YTO Express". A shipment still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to YTO Express yet."
+
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. until midnight China time on the day YTO scans the parcel out for delivery, while YTO's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without a new scan (12 hours while it shows "Label created" or "Received by carrier"), it checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". It can't contact YTO or the seller for you.
 
 ## Questions about YTO Express tracking
 
@@ -118,7 +120,7 @@ YTO International does, with its own tracker on ytoglobal.com. Its pages don't s
 
 ### What is YTO Express's phone number?
 
-95554 in China and 400 60 95554 for YTO International. YTO publishes no hours for them. Calls from 95161 come from YTO's couriers.
+95554 for domestic YTO Express and 400 60 95554 for YTO International (both domestic Chinese hotlines), plus +86 21-69777888 (021-69777888 within China). YTO publishes no hours for them. Calls from 95161 come from YTO's couriers in China.
 
 :::sources
 - [YTO Express: About YTO (English)](https://www.yto.net.cn/en/aboutYto/about) – founded 28 May 2000 in Shanghai, listed companies, branches, employees
@@ -134,7 +136,7 @@ YTO International does, with its own tracker on ytoglobal.com. Its pages don't s
 - [YTO International: International Standard Express](https://www.ytoglobal.com/product/express-intl) – service for individuals, reference delivery times, EU countries
 - [YTO International: FAQ](https://www.ytoglobal.com/rich/question) – hotline 400 60 95554, redelivery, delivery appointments, parcels opened for inspection
 - [YTO International: Contact Us](https://www.ytoglobal.com/about-us/contact) – contact form
-- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty per kind of product up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
+- [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty per kind of product up to €150 from 1 July 2026 until 1 July 2028, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and the Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product, whatever the value
 - [Ministry of Transport of China: 快递市场管理办法 (Express Market Administration Measures)](https://xxgk.mot.gov.cn/gz/202401/t20240104_3980684.html) – in force 1 March 2024, inspection on delivery, no locker or station without consent, appeals to the postal authorities
 - [State Post Bureau of China: 国家邮政局主要职责 (main duties)](https://www.spb.gov.cn/gjyzj/c100001/c100006/201306/2722edab189242549b320d06e0dbd382.shtml) – postal regulator, express market included

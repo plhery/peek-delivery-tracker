@@ -21,6 +21,8 @@ import com.plhery.peekdeliverytracker.core.ShopReaderParcel
 import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.ShopOrder
+import com.plhery.peekdeliverytracker.core.ShopAddPace
+import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
@@ -142,6 +144,10 @@ internal sealed interface ShopSendState {
  * sense of, or the orders page loaded again when the list misses something ([sendWhy]): the reader masks it in place,
  * the page is pictured once it has drawn the mask, and the reader sees the picture before it goes ([send]). Used from
  * the main thread.
+ *
+ * [account] is whom the read is for: the account signed in, or this phone's guest ([com.plhery.peekdeliverytracker.core.ShopGuest]),
+ * whose parcels are lookups the server takes six a minute of: a guest's lines with a number are added at that pace
+ * ([pace]), and one the server turns away for it waits and is tried once more.
  */
 @Stable
 internal class ShopRead(
@@ -152,6 +158,7 @@ internal class ShopRead(
     private val reader: String,
     private val account: UUID,
     private val imports: ShopImports,
+    private val pace: ShopAddPace,
     private val now: () -> Instant = AppClock::now,
 ) : ShopWebEvents {
     var state by mutableStateOf<ShopReadState>(ShopReadState.Reading)
@@ -532,10 +539,12 @@ internal class ShopRead(
             imports.order(account, site.site, pick.key, source.keepOrder(name, shop).id)
             return
         }
-        val parcel = source.add(
-            number, name, shopCarrier(number, pick.carrier), trackingUrl = null, dpdPostcode = null, dpdPostcodeCountry = null,
-            order = kept, shopSite = site.site,
-        )
+        val parcel = paced(source) {
+            source.add(
+                number, name, shopCarrier(number, pick.carrier), trackingUrl = null, dpdPostcode = null, dpdPostcodeCountry = null,
+                order = kept, shopSite = site.site,
+            )
+        }
         imports.parcel(account, site.site, pick.key, parcel.id)
         // The order became this parcel: its card goes, and the orders are read again.
         if (kept != null) source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, kept) }
@@ -547,6 +556,19 @@ internal class ShopRead(
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
+        }
+    }
+
+    /** [lookUp] at a guest's pace: once more after the server's wait where it turned the lookup away for the minute's. */
+    private suspend fun <T> paced(source: DeliveriesSource, lookUp: suspend () -> T): T {
+        if (!source.isGuest) return lookUp()
+        pace.next()
+        return try {
+            lookUp()
+        } catch (error: DeliveryApiError.RateLimited) {
+            pace.refused(error.retryAfter)
+            pace.next()
+            lookUp()
         }
     }
 

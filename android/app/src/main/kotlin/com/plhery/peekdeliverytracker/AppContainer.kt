@@ -14,6 +14,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import com.plhery.peekdeliverytracker.core.AccountInvitationMemory
 import com.plhery.peekdeliverytracker.core.AddByEmailStore
+import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.addByEmailClient
@@ -25,6 +26,10 @@ import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.SharedResources
 import com.plhery.peekdeliverytracker.core.ShopImportStore
+import com.plhery.peekdeliverytracker.core.ShopGuest
+import com.plhery.peekdeliverytracker.core.ShopImportClient
+import com.plhery.peekdeliverytracker.core.OwnerShopImportClient
+import com.plhery.peekdeliverytracker.core.guestShopImportClient
 import com.plhery.peekdeliverytracker.core.assistantsClient
 import com.plhery.peekdeliverytracker.core.shopImportClient
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
@@ -429,10 +434,25 @@ class AppContainer(
     /** Settings' Assistants: Peek's address for assistants and the ones connected, on a server set up for them. */
     val assistants = AssistantsStore(api.assistantsClient())
 
-    /** Import from shops' requests for the account signed in: the rules, Track pages read, and how each read went. */
-    val shopImportClient = api.shopImportClient()
+    /** Whom Import from shops reads for on this phone while nobody is signed in: an id of the install's own. */
+    val shopGuest = ShopGuest(defaults, suffix)
+    val shopAddPace = ShopAddPace()
 
-    /** Settings' Import from shops: whether the server opens it to the account, and the rules it reads each shop with. */
+    /**
+     * Import from shops' requests for the account signed in, else the guest's public ones: the rules, Track pages read,
+     * and how each read went. A guest's readings go through each parcel's link, and its reads mark its parcels paused here.
+     */
+    val shopImportClient: ShopImportClient = OwnerShopImportClient(
+        account = api.shopImportClient(),
+        guest = guestShopImportClient(
+            configuration, transport,
+            reading = { id, value -> parcels.shopReading(id, value) },
+            pause = { site, paused -> parcels.pauseShopSite(site, paused) },
+        ),
+        guestNow = { session.isGuest },
+    )
+
+    /** Settings' Import from shops: whether the server opens it to the account or guest, and the rules it reads each shop with. */
     val shopImport = ShopImportStore(shopImportClient)
 
     /** The shop reader, as shared/shop-import/reader.js has it, read once a read needs it. */
@@ -584,6 +604,12 @@ class AppContainer(
 
     private fun root() {
         scope.launch { if (session.state == AuthenticationState.Loading) session.bootstrap() }
+        // The shops a guest connected join the account signed in, with their sign-ins and the lines they added.
+        scope.launch {
+            session.stateFlow.collect { state ->
+                if (state is AuthenticationState.SignedIn) shopGuest.handOver(state.user.id, shopConnections, shopImports)
+            }
+        }
         scope.launch { refreshCatalog() }
         val identity = session.stateFlow.map { it.rootIdentity }.distinctUntilChanged()
         // `.task(id: sessionIdentity + (invitation.isPresenting ? "-invitation" : ""))`: an invitation coming or going

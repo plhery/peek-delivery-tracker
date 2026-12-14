@@ -19,6 +19,7 @@ import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AssistantsStore
 import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.ShopImportStore
+import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.ParcelOrdersStore
@@ -556,6 +557,15 @@ interface DeliveriesSource {
     /** What a read of a shop sends Peek: the Track pages of the parcels the phone follows, and how each read went. */
     val shopImportClient: ShopImportClient
 
+    /**
+     * Whom Import from shops reads for while nobody is signed in ([com.plhery.peekdeliverytracker.core.ShopGuest]): an
+     * id of this install's own, which keys a guest's sites and lines as an account's id keys its own.
+     */
+    val shopGuest: UUID
+
+    /** The pace of a guest's lookups, across every read of this process: six a minute, as the server takes them. */
+    val shopAddPace: ShopAddPace
+
     /** The shop reader (ShopReader.js), which a read runs on the shop's pages. */
     val shopReader: String
 
@@ -864,6 +874,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val shopConnections: ShopConnections get() = container.shopConnections
     override val shopImports: ShopImports get() = container.shopImports
     override val shopImportClient: ShopImportClient get() = container.shopImportClient
+    override val shopGuest: UUID get() = container.shopGuest.id
+    override val shopAddPace: ShopAddPace get() = container.shopAddPace
     override val shopReader: String get() = container.shopReader
 
     override val shopWaits: ShopWaitsStore get() = container.shopWaits

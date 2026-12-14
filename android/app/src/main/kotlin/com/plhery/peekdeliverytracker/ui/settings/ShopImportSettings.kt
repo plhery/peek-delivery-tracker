@@ -72,7 +72,6 @@ import com.plhery.peekdeliverytracker.core.likelySite
 import com.plhery.peekdeliverytracker.core.offeredSites
 import com.plhery.peekdeliverytracker.core.openSites
 import com.plhery.peekdeliverytracker.core.paused
-import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.core.shopSiteCountryName
 import com.plhery.peekdeliverytracker.core.shopSitePickOrder
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
@@ -145,7 +144,7 @@ internal fun ShopImportPages(
     val queue = remember(account) { mutableStateListOf<ShopImportSite>() }
     val make = { rules: ShopImportRules, site: ShopImportSite ->
         source.shopImport.served(account, rules.shop)?.let { served ->
-            ShopRead(rules, site, shopProfile(account, site.site), served, source.shopReader, account, source.shopImports)
+            ShopRead(rules, site, source.shopConnections.profile(account, site.site), served, source.shopReader, account, source.shopImports, source.shopAddPace)
         }
     }
     val read = { rules: ShopImportRules, sites: List<ShopImportSite> ->
@@ -224,8 +223,9 @@ internal fun ShopImportPages(
                         onAddSite = { nav.addSite.value = true },
                         onDisconnect = { sites, all ->
                             for (site in sites) {
+                                val profile = source.shopConnections.profile(account, site)
                                 source.shopConnections.disconnect(account, site)
-                                source.shopPages.forget(shopProfile(account, site), shown.rules.sites.firstOrNull { it.site == site }?.hosts.orEmpty())
+                                source.shopPages.forget(profile, shown.rules.sites.firstOrNull { it.site == site }?.hosts.orEmpty())
                                 // The parcels the phone alone reads from it say their updates stopped, on every device.
                                 source.scope.launch {
                                     try {
@@ -415,7 +415,7 @@ private fun shopFrame(
     if (ask == null || rules == null || site == null) return null
     return remember(account, ask) {
         ShopFrame(
-            rules, site, shopProfile(account, site.site), checking = ask.checking,
+            rules, site, source.shopConnections.profile(account, site.site), checking = ask.checking,
             count = { source.action(it, reason = site.site) },
             open = { links.openUri(it) },
             connected = {

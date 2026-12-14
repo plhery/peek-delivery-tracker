@@ -109,6 +109,11 @@ data class ShopConnection(
     val background: Boolean = false,
     /** When a read last reached the site's orders, in milliseconds since 1970; null before the first. */
     val read: Long? = null,
+    /**
+     * The web data profile of its sign-in where it isn't the owner's own ([shopProfile]): a guest's, which the account
+     * signed in to took over with the site ([ShopConnections.handOver]).
+     */
+    val profile: String? = null,
 ) {
     @Serializable
     enum class State {
@@ -161,15 +166,20 @@ class ShopConnections(private val defaults: UserDefaults, private val now: () ->
     /** [account]'s connections. */
     fun connections(account: UUID): List<ShopConnection> = state(account).value
 
+    /** The web data profile of [account]'s sign-in to [site]: the one its connection took over, else the account's own. */
+    fun profile(account: UUID, site: String): String =
+        connections(account).firstOrNull { it.site == site }?.profile ?: shopProfile(account, site)
+
     /**
      * The reader signed in to [site] of [shop] for [account]: it is connected from now, read while the app is closed
      * where they allowed it ([background]). Signed in again, it keeps its place and when it was last read.
      */
     fun connected(account: UUID, shop: String, site: String, background: Boolean) {
         val kept = connections(account)
-        val made = ShopConnection(shop, site, ShopConnection.State.Connected, now().toEpochMilli(), background, kept.firstOrNull { it.site == site }?.read)
-        save(account, if (kept.any { it.site == site }) kept.map { if (it.site == site) made else it } else kept + made)
-        setForgotten(forgotten() - shopProfile(account, site))
+        val before = kept.firstOrNull { it.site == site }
+        val made = ShopConnection(shop, site, ShopConnection.State.Connected, now().toEpochMilli(), background, before?.read, before?.profile)
+        save(account, if (before != null) kept.map { if (it.site == site) made else it } else kept + made)
+        setForgotten(forgotten() - (made.profile ?: shopProfile(account, site)))
     }
 
     /**
@@ -192,8 +202,25 @@ class ShopConnections(private val defaults: UserDefaults, private val now: () ->
     fun disconnect(account: UUID, site: String) {
         val kept = connections(account)
         if (kept.none { it.site == site }) return
+        val profile = profile(account, site)
         save(account, kept.filterNot { it.site == site })
-        setForgotten(forgotten() + shopProfile(account, site))
+        setForgotten(forgotten() + profile)
+    }
+
+    /**
+     * [from]'s connections join [to]'s, each with the web data it signed in with, so that [to] reads the sites without
+     * signing in to them again: a guest's, as someone signs in. A site [to] is connected to already keeps its own, and
+     * [from]'s web data for it is to be deleted ([forgotten]). [from] is left with none.
+     */
+    fun handOver(from: UUID, to: UUID) {
+        val moving = connections(from)
+        if (moving.isEmpty()) return
+        val kept = connections(to)
+        val (twins, joining) = moving.partition { site -> kept.any { it.site == site.site } }
+        save(to, kept + joining.map { it.copy(profile = it.profile ?: shopProfile(from, it.site)) })
+        save(from, emptyList())
+        defaults.removeObject(forKey = key(from))
+        if (twins.isNotEmpty()) setForgotten(forgotten() + twins.map { it.profile ?: shopProfile(from, it.site) })
     }
 
     /** The web data profiles of the sites disconnected, to delete once nothing in the app has loaded them. */

@@ -106,6 +106,8 @@ fun Parcel(shared: PublicPackage): Parcel {
         destinationPlace = shared.destinationPlace,
         // Its `seen_at` is the phone's to keep (DeviceParcel.seenNewsAt).
         newsAt = shared.newsAt,
+        // The shop's site it was imported from, which only its owner is shown.
+        shop = shared.shop,
     )
 }
 

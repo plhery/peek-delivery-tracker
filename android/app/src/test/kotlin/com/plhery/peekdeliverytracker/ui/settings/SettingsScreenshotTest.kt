@@ -320,6 +320,18 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_shop_import_row_light")
     }
 
+    /** A guest the server opens Import from shops to: the same row, in the guest's Settings. */
+    @Test
+    fun aGuestThatMayImportFromShops() {
+        show(AuthenticationState.Welcome) {
+            isGuest = true
+            shopImportFake.offer = ShopImportFixtures.offer()
+        }
+        compose.onNodeWithTag(SETTINGS_SHOP_IMPORT).performScrollTo()
+        settle()
+        compose.screenshot("settings_guest_shop_import_row_light")
+    }
+
     /** The shops page: when Peek reads the orders, Amazon to connect; then Amazon's page before the sign-in. */
     @Test
     fun importFromShops() {

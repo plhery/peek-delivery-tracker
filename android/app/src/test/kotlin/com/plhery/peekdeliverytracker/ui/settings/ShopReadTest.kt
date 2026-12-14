@@ -12,11 +12,14 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.OrdersOwner
 import com.plhery.peekdeliverytracker.core.ShopConnections
+import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -26,6 +29,7 @@ import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
+import com.plhery.peekdeliverytracker.ui.deliveries.GUEST_SHOP_OWNER
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
@@ -41,7 +45,10 @@ import com.plhery.peekdeliverytracker.ui.settings.FakeShop.key
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.track
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
 import java.io.IOException
+import java.time.Duration
+import java.time.Instant
 import java.util.UUID
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -73,10 +80,15 @@ class ShopReadTest {
     private val account = UUID(0, 7)
     private val reader = AuthenticationState.SignedIn(AuthUser(account, email = "reader@example.com"))
 
-    /** Settings with Amazon connected on amazon.fr, its pages answering as [shop] says; then Amazon's Read now. */
-    private fun read(shop: (String) -> String?, prepare: FakeDeliveries.() -> Unit = {}) {
-        ShopConnections(defaults).connected(account, "amazon", "amazon.fr", background = true)
-        source = FakeDeliveries(DemoCards.parcels(), reader, shopImportDefaults = defaults).apply {
+    /**
+     * Settings with Amazon connected on amazon.fr, its pages answering as [shop] says; then Amazon's Read now. A [guest]
+     * reads with this phone's guest owner ([GUEST_SHOP_OWNER]) where an account reads with its id.
+     */
+    private fun read(shop: (String) -> String?, guest: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+        val state = if (guest) AuthenticationState.Welcome else reader
+        ShopConnections(defaults).connected(if (guest) GUEST_SHOP_OWNER else account, "amazon", "amazon.fr", background = true)
+        source = FakeDeliveries(DemoCards.parcels(), state, shopImportDefaults = defaults).apply {
+            isGuest = guest
             shopImportFake.offer = offer()
             shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
             shopPages.shop = shop
@@ -85,7 +97,7 @@ class ShopReadTest {
         compose.waitsForMaps()
         compose.setContent {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
-                RootHost(state = reader, dark = false, source = source)
+                RootHost(state = state, dark = false, source = source)
             }
         }
         settle()
@@ -98,7 +110,7 @@ class ShopReadTest {
         repeat(10) { settle() }
     }
 
-    private fun read(pages: Map<String, String>, prepare: FakeDeliveries.() -> Unit = {}) = read({ pages[it] }, prepare)
+    private fun read(pages: Map<String, String>, guest: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) = read({ pages[it] }, guest, prepare)
 
     private fun settle() {
         compose.mainClock.advanceTimeBy(1_000)
@@ -184,6 +196,47 @@ class ShopReadTest {
         assertTrue("keep Paperback notebook from Amazon 2026-12-09 ordered" in source.parcelOrdersClient.requests)
         assertFalse(exists(SHOP_READ))
         assertEquals(1, page.torn)
+    }
+
+    /**
+     * A guest reads as an account does, under this phone's guest owner: the parcels added are the shop's lookups, at the
+     * pace the server takes a guest's (six a minute), the order not shipped is kept on this phone with its shop, day and
+     * stage, the Track page's reading goes through the guest's client, and nothing offers to send a page.
+     */
+    @Test
+    fun aGuestReadsAddsAtTheGuestsPaceAndKeepsTheOrderOnThePhone() {
+        // A week after the notebook was ordered, so the phone keeps its day.
+        AppClock.source = { Instant.parse("2026-12-14T09:00:00Z") }
+        read(FakeShop.pages(), guest = true) { addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending } }
+        assertEquals(shopProfile(GUEST_SHOP_OWNER, "amazon.fr"), source.shopPages.made.single().profile)
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        assertEquals("Add 3 parcels", words(SHOP_READ_ADD))
+
+        // Five lookups went in the minute before: the first of the two this read adds waits for the oldest to be a minute old.
+        source.shopPaceClock = source.shopPaceClock.minusSeconds(1)
+        runBlocking { repeat(5) { source.shopAddPace.next() } }
+        source.shopPaceClock = source.shopPaceClock.plusSeconds(10)
+        press(SHOP_READ_ADD)
+        repeat(5) { settle() }
+        assertEquals(listOf(Duration.ofSeconds(50)), source.shopPaceWaits)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), source.shopSites)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-add"))
+        val (id, reading) = source.shopImportFake.readings.single()
+        assertEquals(source.parcels.value.single { it.trackingNumber == AMAZON_NUMBER }.id, id)
+        assertEquals("amazon.fr", reading.site)
+        // The notebook, not shipped yet, is an order on this phone: Amazon's, ordered on the 9th, not shipped.
+        val notebook = source.parcelOrders.orders(OrdersOwner.Device).single { it.label == "Paperback notebook" }
+        assertEquals("Amazon", notebook.fromShop?.name)
+        assertEquals("2026-12-09", notebook.orderedOn)
+        assertEquals(OrderStage.Ordered, notebook.stage)
+        assertFalse(source.parcelOrdersClient.requests.any { it.startsWith("keep") })
+        // What the guest added is kept under the guest's owner, and no page was offered to send.
+        assertEquals(3, source.shopImports.of(GUEST_SHOP_OWNER, "amazon.fr").size)
+        assertTrue(source.shopImports.of(account, "amazon.fr").isEmpty())
+        assertTrue(source.shopImportFake.samples.isEmpty())
+        assertFalse(exists(SHOP_READ))
     }
 
     /**

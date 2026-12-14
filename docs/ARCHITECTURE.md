@@ -787,16 +787,19 @@ Key server modules:
     `apply_link_shop_reading`); see Parcel links. A guest sends no page
     (`/samples` stays the accounts'): its hourly cap needs an account, and pages from
     anyone could use up the day's 200.
-  - The iPhone, iPad and Mac apps offer it to a guest in Settings once the guest route
-    answers with rules, with the account's screens. A guest's connections, sign-ins and
-    lines are kept under an owner id of the install's own (`ShopImportGuest`), an order not
-    shipped yet stays on the device with its shop, day and stage, and Add goes at most six
-    lookups a minute, waiting out a 429, with its progress shown. A read that signs the
-    guest out, meets a check or is disconnected marks the device's parcels from the site as
+  - The iPhone, iPad, Mac and Android apps offer it to a guest in Settings once the guest
+    route answers with rules, with the account's screens. A guest's connections, sign-ins and
+    lines are kept under an owner id of the install's own (`ShopImportGuest`; Android's
+    `ShopGuest`, in preferences), its parcels are lookups that keep their site and shop, an
+    order not shipped yet stays on the device with its shop, day and stage, and Add goes at
+    most six lookups a minute, waiting out a 429, with its progress shown. A read that signs
+    the guest out, meets a check or is disconnected marks the device's parcels from the site as
     paused, kept on the device. Signing in moves the guest's connections the account hasn't
     made into it, with their sign-ins (the account reads the site with the guest's web data,
-    `ShopImportHandover`), so the shop doesn't ask again; a site the account already has
-    keeps its own, and the guest's web data for it is deleted.
+    `ShopImportHandover`; on Android the guest's WebView profile), so the shop doesn't ask
+    again; a site the account already has keeps its own, and the guest's web data for it is
+    deleted. On Android the guest's added lines move with them, so nothing claimed is offered
+    again, and the next guest gets a new id.
   - The apps read the pages with rules the server serves (`GET /api/account/shop-import`,
     from `shared/shop-import/`): data, never code, with a format number, a version and an
     ETag. Each site (every Amazon marketplace, amazon.fr to amazon.co.jp) has its own sign-in

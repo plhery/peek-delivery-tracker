@@ -26,6 +26,7 @@ import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
+import com.plhery.peekdeliverytracker.ui.deliveries.GUEST_SHOP_OWNER
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
@@ -153,6 +154,40 @@ class ShopImportSettingsTest {
         assertEquals(listOf<String?>(null), source.shopImportFake.tags)
     }
 
+    /** A guest the server opens it to has the row too, asked for and counted as an account's is. */
+    @Test
+    fun aGuestTheServerOpensItToHasTheRow() {
+        show(AuthenticationState.Welcome) {
+            isGuest = true
+            shopImportFake.offer = offer()
+        }
+        assertTrue(exists(SETTINGS_SHOP_IMPORT))
+        assertEquals(listOf<String?>(null), source.shopImportFake.tags)
+        assertEquals(1, counted("shop-import-row-shown").size)
+        tap(SETTINGS_SHOP_IMPORT)
+        assertEquals("Amazon, ${text("shopImport.connect")}", words(shopImportShopTag("amazon")))
+    }
+
+    /** Closed to guests (its 404), a guest's Settings has no row. */
+    @Test
+    fun aGuestItIsClosedToHasNoRow() {
+        show(AuthenticationState.Welcome) { isGuest = true }
+        assertFalse(exists(SETTINGS_SHOP_IMPORT))
+        assertEquals(listOf<String?>(null), source.shopImportFake.tags)
+    }
+
+    /** A guest signs in to the shop in web data of this phone's guest owner, which keeps the site connected. */
+    @Test
+    fun aGuestsSiteIsConnectedUnderThePhonesGuestOwner() {
+        val defaults = MemoryDefaults()
+        val page = signIn(defaults, guest = true)
+        assertEquals(shopProfile(GUEST_SHOP_OWNER, "amazon.fr"), page.profile)
+        page.at("https://www.amazon.fr/your-orders/orders?ref_=synthetic")
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-connected"))
+        assertEquals(listOf("amazon.fr"), ShopConnections(defaults).connections(GUEST_SHOP_OWNER).map { it.site })
+        assertTrue(ShopConnections(defaults).connections(UUID(0, 7)).isEmpty())
+    }
+
     @Test
     fun aFailedReadShowsNoRow() {
         show { shopImportFake.failure = IOException("Offline") }
@@ -268,9 +303,10 @@ class ShopImportSettingsTest {
         assertTrue(words(shopImportShopTag("amazon")).orEmpty().contains(text("shopImport.paused")))
     }
 
-    /** Continue to Amazon, and the frame that opens. */
-    private fun signIn(defaults: UserDefaults = MemoryDefaults(), rules: ShopImportRules = amazon()): FakeShopWebPage {
-        show(defaults = defaults) {
+    /** Continue to Amazon, and the frame that opens: an account's, or a [guest]'s. */
+    private fun signIn(defaults: UserDefaults = MemoryDefaults(), rules: ShopImportRules = amazon(), guest: Boolean = false): FakeShopWebPage {
+        show(if (guest) AuthenticationState.Welcome else reader, defaults = defaults) {
+            isGuest = guest
             shopImportFake.offer = offer(rules)
             shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
         }

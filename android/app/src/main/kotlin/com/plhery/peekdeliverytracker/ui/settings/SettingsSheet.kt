@@ -66,6 +66,7 @@ import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.NotificationPreset
 import com.plhery.peekdeliverytracker.core.offeredSites
+import com.plhery.peekdeliverytracker.core.shopOwner
 import com.plhery.peekdeliverytracker.platform.CacheExportFiles
 import com.plhery.peekdeliverytracker.platform.PlayListing
 import com.plhery.peekdeliverytracker.platform.SitePage
@@ -268,16 +269,18 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
     val inboxShown = account != null && inboxUnavailable != account
     val assistantsUnavailable by source.assistants.unavailableFlow.collectAsState()
     val assistantsShown = account != null && assistantsUnavailable != account
+    // Import from shops is the account's, or the guest's on this phone where the server opens it to guests.
+    val shopOwner = remember(session) { session.shopOwner { source.shopGuest } }
     val shopImportOffer by source.shopImport.offerFlow.collectAsState()
-    val shopImportOffered = account != null && shopImportOffer?.takeIf { it.account == account }?.value?.shops.orEmpty().any { it.offeredSites.isNotEmpty() }
+    val shopImportOffered = shopOwner != null && shopImportOffer?.takeIf { it.account == shopOwner }?.value?.shops.orEmpty().any { it.offeredSites.isNotEmpty() }
     // A shop's page stands over Import from shops, which takes the back while it is there.
     val shopPushed = nav.shop.value != null
     // Read first, then the return's read again, which the read just begun makes wait. The assistants and the shops are
     // read alongside, as Settings opens only.
+    LaunchedEffect(shopOwner) { shopOwner?.let { source.shopImport.read(it) } }
     LaunchedEffect(account) {
         if (account == null) return@LaunchedEffect
         launch { source.assistants.read(account) }
-        launch { source.shopImport.read(account) }
         source.addByEmail.read(account)
     }
     LifecycleEventEffect(Lifecycle.Event.ON_RESUME) { account?.let { scope.launch { source.addByEmail.readAgain(it) } } }
@@ -373,7 +376,7 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
                         PAGE_DATA -> AccountDataPage(state, nav, scrolls.data, working, nav.serverFocus, onBack = pop)
                         PAGE_INBOX -> if (account != null) AddByEmailPage(state, account, scrolls.inbox, onBack = pop)
                         PAGE_ASSISTANTS -> if (account != null) AssistantsPage(state, account, scrolls.assistants, onBack = pop)
-                        PAGE_SHOP_IMPORT -> if (account != null) ShopImportPages(state, account, nav, scrolls.shops, scrolls.shop, scrolls.addSite, onBack = pop)
+                        PAGE_SHOP_IMPORT -> if (shopOwner != null) ShopImportPages(state, shopOwner, nav, scrolls.shops, scrolls.shop, scrolls.addSite, onBack = pop)
                         else -> DeliveryUpdatesPage(state, scrolls.updates, onBack = pop)
                     }
                 }
@@ -478,7 +481,7 @@ private fun SettingsRootPage(
     val demo = source.isDemo
     val guest = source.isGuest
     val email = (session as? AuthenticationState.SignedIn)?.user?.email
-    val shopImportLine = shopImportLine(state, (session as? AuthenticationState.SignedIn)?.user?.id)
+    val shopImportLine = shopImportLine(state, session.shopOwner { source.shopGuest })
     val backdrop = rememberMaterialBackdrop()
     val barTop = insets.barTop + NAV_BAR_DROP
     val barHeight = barTop + BAR_ROW
@@ -549,7 +552,7 @@ private fun SettingsRootPage(
                                     )
                                 }
                             }
-                            // Only for an account the server lets import from a shop, which it may still call Beta.
+                            // Only for an account, or a guest, the server lets import from a shop, which it may still call Beta.
                             if (shopImportOffered) {
                                 LaunchedEffect(Unit) { source.action("shop-import-row-shown") }
                                 if (updates || inboxShown || assistantsShown) SettingsDivider()

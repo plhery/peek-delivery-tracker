@@ -21,10 +21,13 @@ import com.plhery.peekdeliverytracker.core.api.ParcelLinkPostcodeRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkRole
 import com.plhery.peekdeliverytracker.core.api.ParcelShare
 import com.plhery.peekdeliverytracker.core.api.PublicLookupRequest
+import com.plhery.peekdeliverytracker.core.api.PublicLookupRequestAddedBy
 import com.plhery.peekdeliverytracker.core.api.PublicLookupRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.PublicLookupResponse
 import com.plhery.peekdeliverytracker.core.api.PublicPackage
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
+import com.plhery.peekdeliverytracker.core.api.ShopPause
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.api.UpdateParcelLinkRequest
@@ -113,6 +116,12 @@ data class DeviceParcel(
      * takes it into the account.
      */
     val shop: String? = null,
+    /**
+     * Why the phone stopped reading the shop's site this parcel was imported from ([Parcel.shop]): signed out of it,
+     * stopped by its check, or disconnected from it. The server marks an account's parcels so; a guest's phone marks its
+     * own, and the next read of the site clears it.
+     */
+    val shopPaused: ShopPause? = null,
 ) {
     val isViewer: Boolean get() = viewer == true
 
@@ -284,6 +293,11 @@ class DeviceParcelClient(
      * the carrier instead.
      */
     val addPostcode: (suspend (linkId: String, key: String, ParcelLinkPostcodeRequest) -> PublicParcelResponse?)? = null,
+    /**
+     * What the phone read on the shop's Track page of the owner's parcel imported from that shop: the link as it then
+     * stands, null when the service has no such parcel for the key (404). None for a client that can't.
+     */
+    val shopReading: (suspend (linkId: String, key: String, ShopReadingRequest) -> PublicParcelResponse?)? = null,
 ) {
     companion object {
         /**
@@ -421,6 +435,14 @@ class DeviceParcelClient(
                     } else {
                         if (response.statusCode != 200) throw failure(response)
                         decode(PublicParcelResponse.serializer(), response)
+                    }
+                },
+                shopReading = { linkId, key, reading ->
+                    val response = send("api/public/parcels/$linkId/shop-reading", "POST", key, encoder.encode(ShopReadingRequest.serializer(), reading))
+                    when {
+                        response.statusCode == 200 -> decode(PublicParcelResponse.serializer(), response)
+                        response.isServiceNotFound -> null
+                        else -> throw failure(response)
                     }
                 },
                 addPostcode = { linkId, key, request ->
@@ -785,6 +807,9 @@ class DeviceParcels(
                 lookupCountryHint = request.lookupCountryHint, language = language().rawValue,
                 // Who named the carrier, from Add only: a lookup again or a carrier change sends none.
                 carrierFrom = request.carrierFrom?.let { PublicLookupRequestCarrierFrom.fromRawValue(it.rawValue) },
+                // A package read from the guest's shop account: a parcel of its own, filed under the shop's site.
+                addedBy = request.addedBy?.let { PublicLookupRequestAddedBy.fromRawValue(it.rawValue) },
+                shopSite = request.shopSite,
             ),
         )
         if (!ParcelLinkRoute.validId(response.link.id)) throw DeliveryApiError.InvalidResponse()
@@ -917,6 +942,39 @@ class DeviceParcels(
 
     /** The shop the parcel came from ([DeviceParcel.shop]), kept as [ShopNames] keeps it; none leaves the one it has. */
     fun setShop(id: UUID, shop: String?): Parcel = update(id) { entry -> ShopNames.stored(shop.orEmpty())?.let { entry.copy(shop = it) } ?: entry }
+
+    /**
+     * What the phone read on the shop's Track page of [id], one of its own imported from a shop, sent through its link
+     * with the owner key: the parcel as the service then has it, with the reading's updates. None for a parcel that isn't
+     * this phone's own, or that the service forgot (404, `parcel_unavailable`); a parcel its carrier follows (409), a
+     * paused site (409) or another site (400) throws.
+     */
+    suspend fun shopReading(id: UUID, request: ShopReadingRequest): Parcel? {
+        val client = client ?: throw DeliveryApiError.ServiceFailed(503)
+        val read = client.shopReading ?: throw DeliveryApiError.ServiceFailed(503)
+        val entry = entries.firstOrNull { it.parcel.id == id && !it.isViewer && !it.isFrozen } ?: return null
+        val key = keys.keyOf(entry.linkId) ?: return null
+        val response = read(entry.linkId, key, request) ?: return null
+        val index = entries.indexOfFirst { it.linkId.equalsCanonically(entry.linkId) }
+        if (index < 0) return null
+        change(index) { it.taking(Parcel(shared = response.parcel, link = response.link)).copy(checkedAt = now().timeIntervalSinceReferenceDate) }
+        save()
+        return shown(entries[index])
+    }
+
+    /**
+     * Marks this phone's own parcels from the shop's [site] still out, not archived, as their reading [paused] (signed out,
+     * a check, disconnected), as the server marks an account's; null clears it. Answers how many changed.
+     */
+    fun pauseShop(site: String, paused: ShopPause?): Int {
+        var changed = 0
+        entries = entries.map { entry ->
+            val ours = !entry.isViewer && entry.archivedAt == null && entry.parcel.shop?.site == site
+            if (!ours || entry.shopPaused == paused) entry else entry.copy(shopPaused = paused).also { changed++ }
+        }
+        if (changed > 0) save()
+        return changed
+    }
 
     /** The parcel's note, kept on this phone alone; null deletes it. */
     fun setNote(id: UUID, note: String?): Parcel = update(id) { it.copy(note = note) }
@@ -1798,6 +1856,7 @@ class DeviceParcels(
             val parcel = entry.parcel.copy(
                 label = entry.label, archivedAt = entry.archivedAt, seenAt = seen, notificationsMuted = entry.isMuted,
                 fromShop = ShopNames.fromShop(entry.shop) ?: entry.parcel.fromShop,
+                shop = entry.parcel.shop?.let { shop -> entry.shopPaused?.let { shop.copy(paused = it) } ?: shop },
             )
             val replaced = entry.replaced ?: return parcel
             return parcel.copy(carrierData = (parcel.carrierData ?: CarrierData()).copy(originalPackageId = replaced))

@@ -14,6 +14,7 @@ import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.ParcelCheck
+import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.TurnstilePresenter
@@ -80,6 +81,7 @@ import com.plhery.peekdeliverytracker.ui.settings.FakeShopImportClient
 import com.plhery.peekdeliverytracker.ui.settings.ShopFinds
 import com.plhery.peekdeliverytracker.ui.settings.FakeShopWebPages
 import java.io.File
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneOffset
 import java.util.UUID
@@ -822,6 +824,14 @@ class FakeDeliveries(
     override val shopImports by lazy { ShopImports(shopImportDefaults) }
     override val shopImportClient: ShopImportClient get() = shopImportFake
 
+    /** This install's guest owner of the shops' connections and reads. */
+    override val shopGuest: UUID = GUEST_SHOP_OWNER
+
+    /** A guest's lookups, paced on the test's clock ([shopPaceClock]); each wait is kept in [shopPaceWaits] and moves the clock on. */
+    var shopPaceClock: Instant = Instant.parse("2026-12-14T08:00:00Z")
+    val shopPaceWaits = mutableListOf<Duration>()
+    override val shopAddPace = ShopAddPace(now = { shopPaceClock }, wait = { shopPaceWaits += it; shopPaceClock = shopPaceClock.plus(it) })
+
     /** The shop reader as the app ships it. */
     override val shopReader: String by lazy { SharedResources.text("ShopReader.js") }
     override val shopFinds = ShopFinds()
@@ -1020,3 +1030,6 @@ const val VERIFICATION_PAGE = "https://peek.example/api/public/native/turnstile?
 /** The made-up site a test's invitations are on, and the host it answered on before. */
 const val INVITATION_BASE = "https://peek.example"
 const val INVITATION_HOST = "go.peek.example"
+
+/** The guest owner a fake install's shop connections and reads are kept under. */
+val GUEST_SHOP_OWNER: UUID = UUID(0, 99)

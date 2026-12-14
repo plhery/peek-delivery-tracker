@@ -19,10 +19,9 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.plhery.peekdeliverytracker.core.AppClock
-import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.ShopConnection
 import com.plhery.peekdeliverytracker.core.openSites
-import com.plhery.peekdeliverytracker.core.shopProfile
+import com.plhery.peekdeliverytracker.core.shopOwner
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
 import com.plhery.peekdeliverytracker.ui.theme.rememberHaptics
 import java.util.UUID
@@ -87,7 +86,7 @@ class ShopFinds {
             // Read from Settings meanwhile, or signed out there.
             if (!due(source.shopConnections.connections(account).firstOrNull { it.site == site.site })) continue
             val served = source.shopImport.served(account, rules.shop) ?: continue
-            val read = ShopRead(rules, site, shopProfile(account, site.site), served, source.shopReader, account, source.shopImports)
+            val read = ShopRead(rules, site, source.shopConnections.profile(account, site.site), served, source.shopReader, account, source.shopImports, source.shopAddPace)
             tried[site.site] = now()
             going = read
             val outcome = try {
@@ -129,7 +128,8 @@ class ShopFinds {
 internal fun ShopOpeningReads(source: DeliveriesSource) {
     val finds = source.shopFinds
     val session by source.session.collectAsState()
-    val account = (session as? AuthenticationState.SignedIn)?.user?.id
+    // The account signed in, or this phone's guest: their sites are read alike.
+    val account = remember(session) { session.shopOwner { source.shopGuest } }
     var opened by remember { mutableIntStateOf(0) }
     LifecycleEventEffect(Lifecycle.Event.ON_START) { opened++ }
     // A return to the front while the sites are read lets the reads go on, and looks for sites due once they are over.

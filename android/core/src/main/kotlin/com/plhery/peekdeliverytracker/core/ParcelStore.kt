@@ -19,6 +19,8 @@ import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
+import com.plhery.peekdeliverytracker.core.api.ShopPause
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
@@ -954,6 +956,8 @@ class ParcelStore(
      * `carrierFrom`: who named the carrier, for a new add only, kept to count how often Peek does.
      * `asTyped`: an ID no carrier's rule recognises ([CarrierCatalog.readTrackingInput]) goes as typed, trimmed, its case
      * kept, as the web sends every number: the server reads its case.
+     * `shopSite`: the shop's site Import from shops read the package on, which files the parcel under it, the account's
+     * or a guest's lookup (`addedBy: shop`); a guest's parcel names its shop on this phone too.
      */
     suspend fun add(
         trackingNumber: String,
@@ -998,7 +1002,17 @@ class ParcelStore(
                 device.list().firstOrNull { it.id == error.parcelId } ?: throw error
             }
             session.checkGeneration(generation)
-            if (taken != null) added = numbered(added, taken)
+            if (taken != null) {
+                added = numbered(added, taken)
+            } else if (shopSite != null) {
+                // Imported from the guest's shop account: the parcel names its shop, as an order's number gives it its
+                // order's, and the claim takes it into the account.
+                added = try {
+                    device.setShop(added.id, shopSite)
+                } catch (_: Exception) {
+                    added
+                }
+            }
             parcel = added
             // The lookups it took the place of, such as the start of its number typed before, leave the list with it.
             parcels = device.list()
@@ -1015,6 +1029,33 @@ class ParcelStore(
         session.checkGeneration(generation)
         upsert(parcel)
         return parcel
+    }
+
+    /**
+     * What the phone read on the shop's Track page of [id], a parcel it follows from the reader's shop account: through
+     * the account's route signed in; for a guest, through the parcel's link with its owner key, whose answer the list
+     * shows at once.
+     */
+    suspend fun shopReading(id: UUID, request: ShopReadingRequest) {
+        if (!isGuest) {
+            api.sendShopReading(id, request)
+            return
+        }
+        val generation = session.generation
+        device.shopReading(id, request) ?: return
+        session.checkGeneration(generation)
+        mutationRevision += 1
+        parcels = device.list()
+    }
+
+    /**
+     * A guest's parcels from the shop's [site] still out say their updates stopped ([paused]: signed out, a check, the
+     * site disconnected), or no longer (null), on this phone, as the server marks an account's.
+     */
+    fun pauseShopSite(site: String, paused: ShopPause?) {
+        if (!isGuest || device.pauseShop(site, paused) == 0) return
+        mutationRevision += 1
+        parcels = device.list()
     }
 
     /**

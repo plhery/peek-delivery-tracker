@@ -44,6 +44,25 @@ class ShopImports(private val defaults: UserDefaults) {
         defaults.set(ApiJson.encodeToString(SEEN, all + (site to (kept + added).takeLast(MOST_SEEN))), forKey = seenKey(account))
     }
 
+    /**
+     * [from]'s lines join [to]'s, a line [to] has already keeping what it became there, and [from]'s seen lines join
+     * [to]'s: a guest's, as someone signs in, whose parcels and orders the account takes. [from] is left with none.
+     */
+    fun handOver(from: UUID, to: UUID) {
+        val lines = read(from)
+        if (lines.isNotEmpty()) {
+            val kept = read(to)
+            val merged = (kept.keys + lines.keys).associateWith { site -> lines[site].orEmpty() + kept[site].orEmpty() }
+            defaults.set(ApiJson.encodeToString(ALL, merged), forKey = key(to))
+            defaults.removeObject(forKey = key(from))
+        }
+        val seen = readSeen(from)
+        if (seen.isNotEmpty()) {
+            for ((site, keys) in seen) saw(to, site, keys)
+            defaults.removeObject(forKey = seenKey(from))
+        }
+    }
+
     private fun readSeen(account: UUID): Map<String, List<String>> = try {
         defaults.string(forKey = seenKey(account))?.let { ApiJson.decodeFromString(SEEN, it) }.orEmpty()
     } catch (_: Exception) {

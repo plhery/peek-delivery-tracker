@@ -23,6 +23,7 @@ import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
+import com.plhery.peekdeliverytracker.ui.deliveries.GUEST_SHOP_OWNER
 import com.plhery.peekdeliverytracker.ui.deliveries.LIST_SHOP_FOUND
 import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
@@ -71,9 +72,11 @@ class ShopOpeningReadsTest {
     private val lines = setOf(key(KETTLE, "S1"), key(KETTLE, "S2"), "$NOTEBOOK/", key(LAMP, "S4"))
 
     /** amazon.fr connected [ago] ago and not read since, its pages the fake shop's; then Peek opened on the parcel list. */
-    private fun open(ago: Duration = Duration.ofHours(1), prepare: FakeDeliveries.() -> Unit = {}) {
-        ShopConnections(defaults) { AppClock.now().minus(ago) }.connected(account, "amazon", "amazon.fr", background = false)
-        source = FakeDeliveries(DemoCards.parcels(), reader, shopImportDefaults = defaults).apply {
+    private fun open(ago: Duration = Duration.ofHours(1), guest: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+        val state = if (guest) AuthenticationState.Welcome else reader
+        ShopConnections(defaults) { AppClock.now().minus(ago) }.connected(if (guest) GUEST_SHOP_OWNER else account, "amazon", "amazon.fr", background = false)
+        source = FakeDeliveries(DemoCards.parcels(), state, shopImportDefaults = defaults).apply {
+            isGuest = guest
             shopImportFake.offer = offer()
             shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
             val pages = FakeShop.pages()
@@ -81,7 +84,7 @@ class ShopOpeningReadsTest {
             prepare()
         }
         compose.waitsForMaps()
-        compose.setContent { RootHost(state = reader, dark = false, source = source) }
+        compose.setContent { RootHost(state = state, dark = false, source = source) }
         // Each page loads and is read on the main thread's next turns.
         repeat(10) { settle() }
     }
@@ -134,6 +137,23 @@ class ShopOpeningReadsTest {
         assertFalse(exists(LIST_SHOP_FOUND))
         assertTrue(source.additions.isEmpty())
         assertEquals(lines, ShopImports(defaults).seen(account, "amazon.fr"))
+    }
+
+    /** A guest's site due is read on opening as an account's is, in the guest owner's web data and under its lines. */
+    @Test
+    fun aGuestsSiteDueIsReadOnOpening() {
+        open(guest = true)
+        val page = source.shopPages.made.single()
+        assertEquals(shopProfile(GUEST_SHOP_OWNER, "amazon.fr"), page.profile)
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        assertNotNull(ShopConnections(defaults).connections(GUEST_SHOP_OWNER).single().read)
+        assertEquals("4 new Amazon packages, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-found-shown"))
+
+        tap(LIST_SHOP_FOUND)
+        press(SHOP_READ_NOT_NOW)
+        assertEquals(lines, ShopImports(defaults).seen(GUEST_SHOP_OWNER, "amazon.fr"))
+        assertTrue(ShopImports(defaults).seen(account, "amazon.fr").isEmpty())
     }
 
     /** Add on a find's pick list adds what is ticked, as from Settings, and the list closes. */

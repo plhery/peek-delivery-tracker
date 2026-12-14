@@ -835,6 +835,17 @@ fun Parcel.followedReturn(at: Instant = AppClock.now()): Boolean {
 }
 
 /**
+ * Whether the parcel, shown as delivered, was delivered by a tracking service's word alone, which its carrier has not
+ * shown (`unconfirmedDeliveryUntil`): the server checks it daily for three days, and keeps alerting on it, in case the
+ * carrier disputes the delivery.
+ */
+fun Parcel.unconfirmedDelivery(at: Instant = AppClock.now()): Boolean {
+    if (currentStage != TrackingStage.Delivered) return false
+    val until = carrierData?.unconfirmedDeliveryUntil?.let(DateParser::date) ?: return false
+    return at < until
+}
+
+/**
  * The site of the carrier tracking the parcel is down for every parcel (`carrierOutage`, served while it lasts): its
  * views say so calmly, in place of a failed update, with the carrier's page for the number. None once the parcel is
  * delivered or returned.
@@ -844,9 +855,11 @@ val Parcel.shownCarrierOutage: CarrierOutage?
 
 /**
  * Whether the parcel has nothing more to tell: delivered, or returned with no scans to come. A held return is still on
- * its way back, and a return read lately is still followed: both keep their alerts.
+ * its way back, a return read lately is still followed, and so is a delivery only a tracking service reported: all keep
+ * their link's alerts.
  */
-fun Parcel.isOver(at: Instant = AppClock.now()): Boolean = currentStage?.isFinal == true && !heldReturn && !followedReturn(at)
+fun Parcel.isOver(at: Instant = AppClock.now()): Boolean =
+    currentStage?.isFinal == true && !heldReturn && !followedReturn(at) && !unconfirmedDelivery(at)
 
 private val expectedDayPattern: Pattern =
     Pattern.compile("^(\\d{4}-\\d{2}-\\d{2})(?:$|[ T])", unicodeCharacterClass)

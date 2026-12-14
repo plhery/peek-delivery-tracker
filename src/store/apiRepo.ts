@@ -235,6 +235,7 @@ export function toParcel(row: ApiPackageRow): ParcelWithEvents {
     swissPostReady: row.carrier_data?.swiss_post_ready ?? undefined,
     returnHeld: row.carrier_data?.return_held ?? undefined,
     returnFollowedUntil: row.carrier_data?.return_followed_until ?? undefined,
+    unconfirmedDeliveryUntil: row.carrier_data?.unconfirmed_delivery_until ?? undefined,
     destinationCountry: row.carrier_data?.destination_country ?? undefined,
     destinationPlace: row.destination_place ?? undefined,
     usualPlace: row.usual_place ?? undefined,

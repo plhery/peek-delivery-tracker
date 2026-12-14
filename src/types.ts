@@ -185,6 +185,11 @@ export interface Parcel {
   returnHeld?: boolean;
   /** Until when a returned parcel is still checked hourly, and its link can still take an alert (`return_followed_until`). */
   returnFollowedUntil?: string;
+  /**
+   * Until when a parcel delivered by a tracking service's word alone is still checked daily, in case its carrier
+   * disputes the delivery, and its link can still take an alert (`unconfirmed_delivery_until`).
+   */
+  unconfirmedDeliveryUntil?: string;
   archivedAt?: string;
   /** When the parcel's latest scan arrived, and when its owner last opened it: later news marks the parcel (newUpdate.ts). */
   newsAt?: string;

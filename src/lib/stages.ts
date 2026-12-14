@@ -224,6 +224,26 @@ export function followedReturn(parcel: Pick<Parcel, 'returnFollowedUntil'>, stag
   return stage === 'returned' && Date.parse(parcel.returnFollowedUntil ?? '') > now;
 }
 
+/**
+ * Whether a parcel shown as delivered was delivered by a tracking service's word alone, which its carrier has not shown
+ * (`unconfirmedDeliveryUntil`): the server checks it daily for three days in case the carrier disputes the delivery,
+ * and its link can still take an alert.
+ */
+export function unconfirmedDelivery(parcel: Pick<Parcel, 'unconfirmedDeliveryUntil'>, stage: Stage | null | undefined, now: number): boolean {
+  return stage === 'delivered' && Date.parse(parcel.unconfirmedDeliveryUntil ?? '') > now;
+}
+
+/**
+ * Whether a link's alerts are over for a parcel at this stage: delivered or returned, but for a held return, a return
+ * still followed and a delivery still unconfirmed, which the server keeps alerting on and takes an alert for.
+ */
+export function linkAlertsOver(
+  parcel: Pick<Parcel, 'returnHeld' | 'returnFollowedUntil' | 'unconfirmedDeliveryUntil'>, stage: Stage | null | undefined, now: number,
+): boolean {
+  return !!stage && isFinal(stage) && !heldReturn(parcel, stage) && !followedReturn(parcel, stage, now)
+    && !unconfirmedDelivery(parcel, stage, now);
+}
+
 /** Stages that move a parcel: notices (announced, posted), problem reports and a delivery itself do not. */
 const MOVEMENTS: ReadonlySet<Stage> = new Set<Stage>([...MOVING_STAGES, 'returned']);
 

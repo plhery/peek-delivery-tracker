@@ -1,7 +1,7 @@
 import { useEffect, useSyncExternalStore } from 'react';
 import { useI18n } from '../i18n';
 import type { Locale } from '../lib/locale';
-import { isFinal, parcelStage } from '../lib/stages';
+import { linkAlertsOver, parcelStage } from '../lib/stages';
 import { alertSupport, deviceAlert, turnOnAlert } from './alerts';
 import { linkNote } from './deviceNotes';
 import { PARCEL_ALERT_PRESETS, type ParcelAlertPreset } from './linkModel';
@@ -62,7 +62,9 @@ function wanting(recent: RecentParcel): boolean {
   const note = linkNote(recent.id);
   const stage = parcelStage(recent.snapshot.parcel);
   // A journey that has ended, or a copy no longer updated, has nothing more to announce; an archived one was put away.
-  return !tried.has(recent.id) && !recent.frozen && !recent.archivedAt && !note.muted && !(stage && isFinal(stage))
+  // A held or followed return, and a delivery still unconfirmed, still have.
+  return !tried.has(recent.id) && !recent.frozen && !recent.archivedAt && !note.muted
+    && !linkAlertsOver(recent.snapshot.parcel, stage, Date.now())
     && alertSupport(recent.snapshot.link.alerts) === 'ready' && Notification.permission === 'granted';
 }
 

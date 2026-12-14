@@ -440,7 +440,12 @@ Key server modules:
   - **Alerts**: anyone holding a link can subscribe their browser to that parcel. The
     endpoint must belong to a known push service and the key be a valid one, as for an
     account. Endpoints and keys are service-role only and are never returned or logged. A
-    link takes ten alerts from viewers. Notifications carry no name and no number, and a
+    link takes ten alerts from viewers. It takes one while the parcel is on its way, and
+    through a return held on the schedule, a return still followed and a delivery only a
+    provider reported that is still checked (`private.link_alerts_over`): the link shows
+    their dates (`return_followed_until`, `unconfirmed_delivery_until`), and the page, the
+    apps' bell and their rounds for every parcel treat such a parcel as one on its way until
+    then. Notifications carry no name and no number, and a
     gift's no place. A link that hides its number masks the parcel's numbers in the place,
     and leaves the place out when they can't be read. An alert ends with the journey, when
     the push service says the subscription is gone, or after three failed sends in a row; a
@@ -454,7 +459,7 @@ Key server modules:
     The browser is asked for the permission, and subscribes, only on "Turn on". Once a
     visitor's alerts are on, "For every parcel in this browser" keeps that choice in the
     browser (`alertsForAll.ts`), which turns the same alerts on for each parcel it holds
-    that is still on its way, once a page and only with the permission already given, and
+    that still takes one, once a page and only with the permission already given, and
     passes over a parcel whose alerts were turned off on its page. The browser keeps its
     subscription after the server ended an alert, so a parcel's page asks the server
     whether its alert is still on (by its endpoint, which is also the right to turn it

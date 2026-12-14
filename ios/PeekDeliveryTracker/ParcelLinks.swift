@@ -47,7 +47,8 @@ extension Parcel {
                 destinationCountry: data.destinationCountry,
                 routing: data.likelyCarrier.map { CarrierDataRouting(likelyCarrier: $0) },
                 returnHeld: data.returnHeld,
-                returnFollowedUntil: data.returnFollowedUntil
+                returnFollowedUntil: data.returnFollowedUntil,
+                unconfirmedDeliveryUntil: data.unconfirmedDeliveryUntil
             ),
             archivedAt: package.archivedAt,
             notificationsMuted: package.notificationsMuted,

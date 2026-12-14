@@ -3920,6 +3920,34 @@ class DeviceParcelTests {
         assertTrue(calls.all.single(), calls.all.single().startsWith("alert 22222222222A k "))
     }
 
+    /**
+     * A delivery only a tracking service reported is checked daily a while, in case the carrier disputes it, and the
+     * server keeps its alerts on until then: it is signed up as a parcel on its way, and one whose check ended is not.
+     */
+    @Test
+    fun aDeliveryOnlyATrackingServiceReportedIsSignedUpForNotificationsUntilItsCheckEnds() = runTest {
+        val unconfirmed = UUID.randomUUID()
+        val lapsed = UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key, "22222222222B" to key)
+        val said = pkg(unconfirmed, stage = TrackingStage.Delivered)
+            .copy(carrierData = PublicPackageCarrierData(unconfirmedDeliveryUntil = "2999-01-01T00:00:00Z"))
+        val over = pkg(lapsed, stage = TrackingStage.Delivered)
+            .copy(carrierData = PublicPackageCarrierData(unconfirmedDeliveryUntil = "2000-01-01T00:00:00Z"))
+        storage.parcels = listOf(
+            parcel("22222222222A", "", unconfirmed, pkg = said),
+            parcel("22222222222B", "", lapsed, pkg = over),
+        )
+        val calls = Calls()
+        val device = device(client(calls), storage, this)
+        assertTrue(device.hasParcelsOnTheirWay)
+
+        device.registerAlerts(token = "token1", locale = NativePushLocale.En)
+        assertEquals(listOf("token1", null), storage.parcels.map { it.alertToken })
+        assertEquals(1, calls.all.size)
+        assertTrue(calls.all.single(), calls.all.single().startsWith("alert 22222222222A k "))
+    }
+
     @Test
     fun notificationsAreAskedForOnceForEveryParcelOnItsWayWithTheKeyOnlyForThisIPhonesOwn() = runTest {
         val mine = UUID.randomUUID()

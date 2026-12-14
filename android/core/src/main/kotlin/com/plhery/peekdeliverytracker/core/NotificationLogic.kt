@@ -104,9 +104,11 @@ data class DeliveryEmail private constructor(
 
     /**
      * While the email is on and the parcel is still on its way, a held or lately read return included, the parcel's bell
-     * opens its alerts. Otherwise one tap mutes or unmutes its notifications.
+     * opens its alerts. Otherwise one tap mutes or unmutes its notifications. A delivered parcel's email is sent, as on
+     * iPhone.
      */
-    fun bellOpensAlerts(parcel: Parcel): Boolean = isOn && !parcel.isOver()
+    fun bellOpensAlerts(parcel: Parcel): Boolean =
+        isOn && (parcel.currentStage?.isFinal != true || parcel.heldReturn || parcel.followedReturn())
 
     /** Offered once, on a delivered parcel, while the account has never chosen. */
     fun isOffered(parcel: Parcel): Boolean = choice == null && parcel.isDelivered

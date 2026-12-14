@@ -1370,9 +1370,11 @@ final class DeviceParcels {
     }
 
     /// Whether a parcel's journey is over: it arrived or went back, unless its carrier still scans it on its way back
-    /// (`heldReturn`) or its return was read lately (`followedReturn`), which the server keeps checking and alerting on.
+    /// (`heldReturn`), its return was read lately (`followedReturn`) or only a tracking service reported its delivery
+    /// (`unconfirmedDelivery`), which the server keeps checking and alerting on.
     static func over(_ parcel: Parcel, at now: Date = Date()) -> Bool {
         parcel.currentStage?.isFinal == true && !parcel.heldReturn && !parcel.followedReturn(at: now)
+            && !parcel.unconfirmedDelivery(at: now)
     }
 
     /// Whether a parcel is still on its way, with something left to tell: a copy no longer updated has nothing.

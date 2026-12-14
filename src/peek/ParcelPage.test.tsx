@@ -739,6 +739,15 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByRole('button', { name: /^Notify me/ })).toBeNull();
   });
 
+  it('keeps alerts on offer while a delivery only a tracking service reported is unconfirmed, and not after', async () => {
+    await shown(view([...journey, scan('delivered', 1)], { unconfirmedDeliveryUntil: new Date(Date.now() + 48 * HOUR).toISOString() }));
+    expect(screen.getByRole('button', { name: /^Notify me/ })).toBeVisible();
+    cleanup();
+
+    await shown(view([...journey, scan('delivered', 1)], { unconfirmedDeliveryUntil: ago(1) }));
+    expect(screen.queryByRole('button', { name: /^Notify me/ })).toBeNull();
+  });
+
   it('explains a parcel that went quiet, and links its carrier’s help', async () => {
     await shown(view([scan('accepted', 140), scan('in_transit', 120)]));
     const day = new Intl.DateTimeFormat('en', { weekday: 'short', day: 'numeric', month: 'short' }).formatToParts(new Date(ago(120)));

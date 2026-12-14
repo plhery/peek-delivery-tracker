@@ -662,6 +662,14 @@ extension Parcel {
         return now < until
     }
 
+    /// Whether the parcel, shown as delivered, was delivered by a tracking service's word alone, which its carrier has not
+    /// shown (`unconfirmedDeliveryUntil`): the server checks it daily for three days, and keeps alerting on it, in case the
+    /// carrier disputes the delivery.
+    func unconfirmedDelivery(at now: Date = Date()) -> Bool {
+        guard currentStage == .delivered, let until = carrierData?.unconfirmedDeliveryUntil.flatMap(DateParser.date) else { return false }
+        return now < until
+    }
+
     /// The site of the carrier tracking the parcel is down for every parcel (`carrierOutage`, served while it lasts): its
     /// views say so calmly, in place of a failed update, with the carrier's page for the number. None once the parcel is
     /// delivered or returned.

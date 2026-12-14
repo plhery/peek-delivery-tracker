@@ -375,6 +375,10 @@ class NotificationLogicTests {
         assertTrue(on.bellOpensAlerts(followed))
         assertFalse(off.bellOpensAlerts(followed))
         assertFalse(on.bellOpensAlerts(followed.copy(carrierData = CarrierData(returnFollowedUntil = "2000-01-01T00:00:00Z"))))
+        // A delivery only a tracking service reported keeps a link's alerts, not the account's email, which was sent.
+        val unconfirmed = parcel(TrackingStage.Delivered).copy(carrierData = CarrierData(unconfirmedDeliveryUntil = "2999-01-01T00:00:00Z"))
+        assertFalse(unconfirmed.isOver())
+        assertFalse(on.bellOpensAlerts(unconfirmed))
         assertFalse(on.bellOpensAlerts(parcel(TrackingStage.Returned)))
     }
 

@@ -3524,6 +3524,28 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(storage.parcels.map(\.alertToken), ["token1", nil])
     }
 
+    func testADeliveryOnlyATrackingServiceReportedIsSignedUpForNotificationsUntilItsCheckEnds() async throws {
+        let unconfirmed = UUID(), lapsed = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key, "22222222222B": key]
+        // The server checks it daily a while, in case the carrier disputes the delivery, and tells what it finds.
+        var said = package(unconfirmed, stage: .delivered)
+        said.carrierData.unconfirmedDeliveryUntil = "2999-01-01T00:00:00Z"
+        var over = package(lapsed, stage: .delivered)
+        over.carrierData.unconfirmedDeliveryUntil = "2000-01-01T00:00:00Z"
+        storage.parcels = [
+            DeviceParcel(linkID: "22222222222A", label: "", archivedAt: nil, parcel: Parcel(shared: said), checkedAt: Date()),
+            DeviceParcel(linkID: "22222222222B", label: "", archivedAt: nil, parcel: Parcel(shared: over), checkedAt: Date()),
+        ]
+        let calls = Calls()
+        let device = DeviceParcels(client: client(calls), storage: storage)
+        XCTAssertTrue(device.hasParcelsOnTheirWay)
+
+        await device.registerAlerts(token: "token1", locale: .fr, environment: .development)
+        XCTAssertEqual(calls.all, ["alert 22222222222A k important token1 fr development"])
+        XCTAssertEqual(storage.parcels.map(\.alertToken), ["token1", nil])
+    }
+
     func testSomeoneElsesParcelLeavesTheListAtOnceAndItsNotificationsStopWhenTheServiceCanBeTold() async throws {
         let id = UUID()
         let storage = Memory()

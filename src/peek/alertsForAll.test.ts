@@ -56,6 +56,23 @@ describe('alerts for every parcel', () => {
     expect(deviceAlert).toHaveBeenCalledExactlyOnceWith('BeepParcAB23');
   });
 
+  it('turns alerts on for a held or followed return and a delivery still unconfirmed, as the server takes them', async () => {
+    const later = new Date(Date.now() + 3_600_000).toISOString();
+    const earlier = new Date(Date.now() - 3_600_000).toISOString();
+    const withParcel = (parcel: RecentParcel, extra: Record<string, unknown>) =>
+      ({ ...parcel, snapshot: { ...parcel.snapshot, parcel: { ...parcel.snapshot.parcel, ...extra } } }) as RecentParcel;
+    const parcels = [
+      withParcel(recent('HeldParcAB23', 'returned'), { returnHeld: true }),
+      withParcel(recent('BackParcAB23', 'returned'), { returnFollowedUntil: later }),
+      withParcel(recent('SaidParcAB23', 'delivered'), { unconfirmedDeliveryUntil: later }),
+      withParcel(recent('PastParcAB23', 'delivered'), { unconfirmedDeliveryUntil: earlier }),
+      withParcel(recent('GoneParcAB23', 'returned'), { returnFollowedUntil: earlier }),
+    ];
+    setAlertsForAll('all');
+    await alertParcels(parcels, 'en');
+    expect(vi.mocked(turnOnAlert).mock.calls.map(([request]) => request.linkId)).toEqual(['HeldParcAB23', 'BackParcAB23', 'SaidParcAB23']);
+  });
+
   it('turns an alert the server ended on again, with what it announced', async () => {
     const ended = recent('BeepParcAB23');
     noteLink(ended.id, { alert: { preset: 'delivery', endpoint: 'https://push.example/1' } });

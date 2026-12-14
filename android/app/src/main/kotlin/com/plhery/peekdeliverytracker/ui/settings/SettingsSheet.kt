@@ -627,11 +627,16 @@ private fun SettingsRootPage(
                                 leading = { PeekAiSparkle(colors.ink, type.scaled(12f, IosTextStyle.Subheadline).dp) },
                             )
                         }
-                        // The postcode Peek gives carriers that need one, an account's only, once its preferences are read.
+                        // The postcode Peek gives carriers that need one: an account's once its preferences are read, and
+                        // a guest's, which this phone keeps.
                         val signedIn = session is AuthenticationState.SignedIn && !demo && !guest
                         preferences?.takeIf { signedIn }?.let { loaded ->
                             SettingsDivider()
                             SettingsDeliveryPostcodeRow(source, loaded.deliveryPostcode)
+                        }
+                        if (guest && !demo) {
+                            SettingsDivider()
+                            SettingsDeliveryPostcodeRow(source, source.devicePostcode)
                         }
                     }
                     SettingsGroup {

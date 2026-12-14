@@ -940,8 +940,15 @@ class FakeDeliveries(
     override suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?) {
         accountCall("saveDeliveryPostcode")
         savedDeliveryPostcodes += postcode
-        notificationPreferences.value = notificationPreferences.value?.copy(deliveryPostcode = postcode)
+        if (isGuest) devicePostcode = postcode else notificationPreferences.value = notificationPreferences.value?.copy(deliveryPostcode = postcode)
     }
+
+    override var devicePostcode: DeliveryPostcode? by mutableStateOf(null)
+
+    /** The parcels followed without an account whose lookup this phone noted going without phone digits. */
+    val withoutPhoneDigits = mutableSetOf<UUID>()
+
+    override fun knowsPhoneDigits(parcel: Parcel): Boolean = !isGuest || parcel.id in withoutPhoneDigits
 
     override suspend fun saveNotificationPreferences(value: NotificationPreferences) {
         accountCall("saveNotificationPreferences")

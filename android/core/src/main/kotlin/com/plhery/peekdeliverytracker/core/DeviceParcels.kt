@@ -4,10 +4,10 @@ import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionRequest
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
-import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.DeleteParcelAppAlertRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.NativePushEnvironment
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
@@ -87,6 +87,11 @@ data class DeviceParcel(
      * the postcode. Null where this phone doesn't know, such as a parcel it kept before it noted this.
      */
     val postcodeGiven: Boolean? = null,
+    /**
+     * Whether the last 4 digits of a phone went with it, which its link never shows either, as for [postcodeGiven]: the
+     * page offers them where the carrier shows more with them only once this phone knows none went.
+     */
+    val phoneDigitsGiven: Boolean? = null,
     /**
      * The parcel's news this phone counts as seen (#72), Swift's `openedNews`: the `news_at` it had when it was last
      * opened here, or when it started as seen. Null on a parcel kept before this was noted, which shows no dot and
@@ -213,8 +218,30 @@ class PostcodeMemory(private val defaults: UserDefaults, private val catalog: ()
         defaults.set(JsonEncoder().encode(ListSerializer(GivenPostcode.serializer()), entries.take(limit)), key)
     }
 
+    /**
+     * The delivery postcode kept in Settings without an account, as the website's `devicePostcode`: a carrier's postcode
+     * field starts from it as from an account's, and this phone's own lookups and links carry it to the service
+     * (`X-Peek-Postcode`), which gives it to carriers that need a postcode or show more with one. Null when none is kept.
+     */
+    val delivery: DeliveryPostcode?
+        get() {
+            val kept = deliveryHeader(defaults)?.takeIf { it != "none" } ?: return null
+            val parts = kept.split(' ', limit = 2)
+            if (parts.size != 2) return null
+            return DeliveryPostcode(postcode = parts[1], country = parts[0])
+        }
+
+    /** Keeps it, or forgets it (null): the links are then told it is gone. */
+    fun keepDelivery(value: DeliveryPostcode?) {
+        defaults.set(value?.let { "${it.country} ${it.postcode}" } ?: "none", deliveryKey)
+    }
+
     companion object {
         private const val key = "sdt.postcodeMemory.v1"
+        private const val deliveryKey = "sdt.deliveryPostcode.v1"
+
+        /** What `X-Peek-Postcode` says: "CC postcode", `none` once forgotten, null while none was ever kept. */
+        fun deliveryHeader(defaults: UserDefaults): String? = defaults.string(deliveryKey)
 
         /** Most parcels go to the same few addresses. */
         const val limit = 5
@@ -321,6 +348,7 @@ class DeviceParcelClient(
             verification: NativeVerification,
             region: () -> Locale,
             notices: AppNotices? = null,
+            postcode: () -> String? = { null },
         ): DeviceParcelClient {
             val app = notices?.header
             suspend fun send(
@@ -333,6 +361,8 @@ class DeviceParcelClient(
             ): HttpResponse {
                 val headers = linkedMapOf("Accept" to "application/json", "X-Peek-Inputs" to CLIENT_INPUTS)
                 if (key != null) headers["X-Parcel-Key"] = key
+                // The delivery postcode this phone keeps, which its lookups and the requests with a link's owner key carry.
+                if (key != null || method == "POST" && path == "api/public/parcels") postcode()?.let { headers["X-Peek-Postcode"] = it }
                 if (withNotice && app != null) headers[AppNotices.HEADER_NAME] = app
                 if (body != null) headers["Content-Type"] = "application/json"
                 val url = configuration.apiBaseUrl.appendingPath(path)
@@ -861,7 +891,8 @@ class DeviceParcels(
         var entry = DeviceParcel(
             linkId = response.link.id, label = request.label ?: "", archivedAt = null,
             parcel = Parcel(shared = response.parcel, link = response.link), checkedAt = now().timeIntervalSinceReferenceDate,
-            postcodeGiven = request.dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty != null, linkCreatedAt = response.link.createdAt,
+            postcodeGiven = request.dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty != null,
+            phoneDigitsGiven = request.phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty != null, linkCreatedAt = response.link.createdAt,
         ).startingSeen()
         // A copy the service forgot of the same parcel or number makes way for the new lookup, as on the website, and
         // leaves it its name.
@@ -1231,7 +1262,9 @@ class DeviceParcels(
      * longer has that link for its key, a new lookup takes the old one's place and name. The postcode the link asks
      * for or suggests, given alone for the carrier that asks, goes to the link instead (`POST …/postcode`), as on the
      * website: the service tries it with that carrier first, and one it refuses changes nothing ([DevicePostcodeRefusal]);
-     * once it asks for nothing any more, a link it still shows under another carrier moves with the postcode.
+     * once it asks for nothing any more, a link it still shows under another carrier moves with the postcode. So does
+     * another for the parcel's own carrier, which refused or could not check the one it has, and the one a tracking
+     * service asks for (`providerPostcode` when the carrier has no postcode field of its own): [linkPostcodeAnswer].
      * The phone digits a link suggests go with the move, as any carrier's do.
      */
     suspend fun changeCarrier(
@@ -1241,6 +1274,7 @@ class DeviceParcels(
         dpdPostcode: String?,
         dpdPostcodeCountry: String? = null,
         phoneDigits: String? = null,
+        providerPostcode: String? = null,
     ): Parcel {
         // Someone else's parcel is followed as its link shows it, and its carrier stays theirs to change.
         val entry = entries.firstOrNull { it.parcel.id == id }
@@ -1248,23 +1282,20 @@ class DeviceParcels(
         val key = keys.keyOf(entry.linkId)
         val move = client?.changeCarrier
         val postcode = dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
-        val postcodeSuggested = entry.parcel.inputSuggestedPrompt?.takeIf { it.field == CarrierInputSuggestedField.DpdPostcode }
-        val give = client?.addPostcode?.takeIf {
-            postcode != null && (entry.parcel.inputNeeded?.carrier == carrier || postcodeSuggested?.carrier == carrier) &&
-                trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty == null && phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty == null
-        }
+        val answer = entry.parcel.linkPostcodeAnswer(carrier, trackingUrl, dpdPostcode, phoneDigits, providerPostcode)
+        val give = client?.addPostcode?.takeIf { answer != null }
         if (key != null && (move != null || give != null)) {
             entries.firstOrNull {
                 it.parcel.id != id && !it.isFrozen && it.parcel.trackingNumber.equalsCanonically(entry.parcel.trackingNumber) &&
                     it.parcel.carrier.rawValue.equalsCanonically(carrier.rawValue)
             }?.let { existing -> throw DeliveryApiError.DuplicateTracking(existing.parcel.id) }
         }
-        if (key != null && give != null && postcode != null) {
-            val response = give(entry.linkId, key, ParcelLinkPostcodeRequest(carrier = carrier, postcode = postcode, postcodeCountry = dpdPostcodeCountry))
+        if (key != null && give != null && answer != null) {
+            val response = give(entry.linkId, key, ParcelLinkPostcodeRequest(carrier = carrier, postcode = answer.postcode, postcodeCountry = dpdPostcodeCountry))
             // Once the service asks for nothing any more, a link it shows under another carrier moves as any other change.
             if (response != null && response.parcel.carrier == carrier) {
-                val parcel = refiled(entry.linkId, id, response, postcodeGiven = true)
-                postcodes.remember(postcode, carrier, dpdPostcodeCountry)
+                val parcel = refiled(entry.linkId, id, response, postcodeGiven = true, phoneDigitsGiven = entry.phoneDigitsGiven)
+                postcodes.remember(answer.postcode, carrier, dpdPostcodeCountry)
                 return parcel
             }
         }
@@ -1275,7 +1306,10 @@ class DeviceParcels(
             )
             val response = move(entry.linkId, key, change)
             if (response != null) {
-                val parcel = refiled(entry.linkId, id, response, postcodeGiven = postcode != null)
+                val parcel = refiled(
+                    entry.linkId, id, response, postcodeGiven = postcode != null,
+                    phoneDigitsGiven = phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty != null,
+                )
                 dpdPostcode?.let { postcodes.remember(it, carrier, dpdPostcodeCountry) }
                 return parcel
             }
@@ -1316,14 +1350,16 @@ class DeviceParcels(
      * far is no news, as a new lookup's. That parcel followed here under another link, and a copy the service forgot of
      * it or of the number, make way, the copy leaving its name to a parcel without one.
      */
-    private fun refiled(linkId: String, id: UUID, response: PublicParcelResponse, postcodeGiven: Boolean): Parcel {
+    private fun refiled(linkId: String, id: UUID, response: PublicParcelResponse, postcodeGiven: Boolean, phoneDigitsGiven: Boolean?): Parcel {
         // Forgotten here while the service was asked: it stays forgotten.
         val index = entries.indexOfFirst { it.linkId.equalsCanonically(linkId) }
         if (index < 0) throw DeliveryApiError.ParcelMissing()
         val number = entries[index].parcel.trackingNumber
         change(index) {
             val answer = Parcel(shared = response.parcel, link = response.link)
-            val stamped = { entry: DeviceParcel -> entry.copy(checkedAt = now().timeIntervalSinceReferenceDate, postcodeGiven = postcodeGiven) }
+            val stamped = { entry: DeviceParcel ->
+                entry.copy(checkedAt = now().timeIntervalSinceReferenceDate, postcodeGiven = postcodeGiven, phoneDigitsGiven = phoneDigitsGiven)
+            }
             // The link reaches another parcel of the number: the page open on the old one follows it.
             if (response.parcel.id != id) stamped(it.copy(parcel = answer).startingSeen()).copy(replaced = it.replaced ?: id) else stamped(it.taking(answer))
         }
@@ -1422,6 +1458,9 @@ class DeviceParcels(
 
     /** Whether a postcode went with the lookup that made the parcel; null when this phone doesn't know. */
     fun postcodeGiven(id: UUID): Boolean? = entries.firstOrNull { it.parcel.id == id }?.postcodeGiven
+
+    /** Whether phone digits went with it ([DeviceParcel.phoneDigitsGiven]); null when this phone doesn't know. */
+    fun phoneDigitsGiven(id: UUID): Boolean? = entries.firstOrNull { it.parcel.id == id }?.phoneDigitsGiven
 
     /** The parcel this phone follows through a link, as the list shows it. */
     fun parcelId(linkId: String): UUID? = entries.firstOrNull { it.linkId.equalsCanonically(linkId) }?.parcel?.id

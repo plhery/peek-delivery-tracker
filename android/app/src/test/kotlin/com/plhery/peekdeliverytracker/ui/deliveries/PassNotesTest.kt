@@ -193,7 +193,11 @@ class PassNotesTest {
     private var sample by mutableStateOf(false)
     private var readerLink by mutableStateOf(false)
     private var guest by mutableStateOf(false)
+    private var knowsPhoneDigits by mutableStateOf<Boolean?>(null)
     private var postcodeGiven by mutableStateOf(false)
+
+    /** The reasons the pass counted a postcode it asks a guest for. */
+    private val asks = mutableListOf<String>()
 
     /** The carrier editor's requests the pass made, each with the carrier it starts on. */
     private val edits = mutableListOf<CarrierId?>()
@@ -209,7 +213,8 @@ class PassNotesTest {
             CardHost(reduceMotion = false, identities = identities) {
                 LivePassCard(
                     passParcel!!, WorldAtlases.loadedOrNull(), sample = sample, readerLink = readerLink, bell = null,
-                    working = false, guest = guest, postcodeGiven = postcodeGiven, onMap = {}, onEditCarrier = { carrier, _ -> edits += carrier }, onRename = {}, onShare = {},
+                    working = false, guest = guest, knowsPhoneDigits = knowsPhoneDigits ?: !guest, postcodeGiven = postcodeGiven, onMap = {},
+                    onEditCarrier = { carrier, _ -> edits += carrier }, onRename = {}, onShare = {}, onPostcodeAskShown = { asks += it },
                 )
             }
         }
@@ -345,10 +350,15 @@ class PassNotesTest {
         assertEquals(listOf<CarrierId?>(null), edits)
         assertFalse(exists(PAGE_POSTCODE_MORE))
 
-        // Not on a parcel followed without an account, whose link never says if it has them.
+        // Not on a parcel followed without an account, whose link never says if it has them, unless this phone noted that
+        // its lookup went without any.
         guest = true
         compose.waitForIdle()
         assertFalse(exists(PAGE_PHONE_DIGITS_MORE))
+        knowsPhoneDigits = true
+        compose.waitForIdle()
+        assertTrue(exists(PAGE_PHONE_DIGITS_MORE))
+        knowsPhoneDigits = null
         guest = false
         readerLink = true
         compose.waitForIdle()
@@ -361,6 +371,26 @@ class PassNotesTest {
         passParcel = kit.copy(phoneDigits = "0472")
         compose.waitForIdle()
         assertFalse(exists(PAGE_PHONE_DIGITS_MORE))
+    }
+
+    /**
+     * The postcode a guest's carrier refused shows on its page with the button to give another, and is counted once by
+     * why it is asked, as the website counts it; an account's page counts nothing.
+     */
+    @Test
+    fun aGuestsRefusedPostcodeShowsAndIsCounted() {
+        val refused = DemoCards.parcel("Trail weekend kit").copy(
+            dpdPostcode = "75001",
+            carrierData = CarrierData(routing = CarrierDataRouting(postcodeRefused = CarrierPostcodeRefused(DemoCards.parcel("Trail weekend kit").carrier))),
+        )
+        pass(refused)
+        assertTrue(exists(PAGE_POSTCODE))
+        assertEquals(emptyList<String>(), asks)
+        guest = true
+        compose.waitForIdle()
+        assertTrue(exists(PAGE_POSTCODE))
+        assertEquals(listOf("refused"), asks)
+        guest = false
     }
 
     /**

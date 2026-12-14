@@ -8,6 +8,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeeded
 import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
+import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelResultOutcome
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsResponse
 import com.plhery.peekdeliverytracker.core.api.EventPlace
@@ -17,8 +18,12 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelLink
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkInputNeededField
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkInputSuggestedField
+import com.plhery.peekdeliverytracker.core.api.ParcelLinkProviderInputNeededField
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkRole
 import com.plhery.peekdeliverytracker.core.api.ParcelNumberHint
+import com.plhery.peekdeliverytracker.core.api.PostcodeCountry
+import com.plhery.peekdeliverytracker.core.api.ProviderInputNeeded
+import com.plhery.peekdeliverytracker.core.api.ProviderInputNeededField
 import com.plhery.peekdeliverytracker.core.api.PublicPackage
 import com.plhery.peekdeliverytracker.core.api.PublicPackageCarrierData
 import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
@@ -115,27 +120,110 @@ fun Parcel(shared: PublicPackage): Parcel {
  * The parcel behind a link this phone follows, as [Parcel] shows it, with the delivery postcode the link asks its owner
  * for (`link.inputNeeded`, never a viewer's): another carrier holds the parcel, or its own can't find it without one.
  * Otherwise with the carrier its number points to that may have it and can't be asked without the postcode, or shows
- * it only with the last 4 digits of a phone (`link.inputSuggested`, the owner's too). The parcel's page asks for it as
- * an account's does, and [DeviceParcels.changeCarrier] gives it.
+ * it only with the last 4 digits of a phone (`link.inputSuggested`, the owner's too). The owner's also carries the
+ * postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), and a tracking
+ * service's ask for one (`link.providerInputNeeded`). The parcel's page asks for them as an account's does, and
+ * [DeviceParcels.changeCarrier] gives them.
  */
 fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
     // The copy this phone keeps marks no check: one under way as it was read is long over when it is next shown.
-    val parcel = Parcel(shared = shared).copy(checkingSince = null)
+    var parcel = Parcel(shared = shared).copy(checkingSince = null)
     if (link.role != ParcelLinkRole.Owner) return parcel
-    val data = parcel.carrierData ?: CarrierData()
-    val routing = data.routing ?: CarrierDataRouting()
-    link.inputNeeded?.let { asked ->
+    var data = parcel.carrierData ?: CarrierData()
+    var routing = data.routing ?: CarrierDataRouting()
+    var asks = false
+    val given = link.postcode?.takeIf { it.postcode.isNotBlank() }
+    if (given != null) {
+        val postcode = given.postcode.trim()
+        parcel = parcel.copy(dpdPostcode = postcode)
+        given.country?.takeIf { it.isNotBlank() }?.let { data = data.copy(postcodeCountry = PostcodeCountry(postcode = postcode, country = it)) }
+        if (given.verified == false) data = data.copy(dpdPostcodeVerified = false)
+        if (given.refused == true) {
+            routing = routing.copy(postcodeRefused = CarrierPostcodeRefused(carrier = parcel.carrier))
+            asks = true
+        }
+    }
+    link.providerInputNeeded?.let { asked ->
+        val field = when (asked.field) {
+            ParcelLinkProviderInputNeededField.DpdPostcode -> ProviderInputNeededField.DpdPostcode
+        }
+        routing = routing.copy(providerInputNeeded = ProviderInputNeeded(
+            provider = asked.provider, field = field, refusedPostcode = asked.refusedPostcode?.takeIf { it.isNotBlank() },
+        ))
+        asks = true
+    }
+    val asked = link.inputNeeded
+    val suggested = link.inputSuggested
+    if (asked != null) {
         val field = when (asked.field) {
             ParcelLinkInputNeededField.DpdPostcode -> CarrierInputNeededField.DpdPostcode
         }
-        return parcel.copy(carrierData = data.copy(routing = routing.copy(inputNeeded = CarrierInputNeeded(carrier = asked.carrier, field = field))))
+        routing = routing.copy(inputNeeded = CarrierInputNeeded(carrier = asked.carrier, field = field))
+    } else if (suggested != null) {
+        val field = when (suggested.field) {
+            ParcelLinkInputSuggestedField.DpdPostcode -> CarrierInputSuggestedField.DpdPostcode
+            ParcelLinkInputSuggestedField.PhoneDigits -> CarrierInputSuggestedField.PhoneDigits
+        }
+        routing = routing.copy(inputSuggested = CarrierInputSuggested(carrier = suggested.carrier, field = field))
+    } else if (!asks) {
+        return if (given == null) parcel else parcel.copy(carrierData = data)
     }
-    val suggested = link.inputSuggested ?: return parcel
-    val field = when (suggested.field) {
-        ParcelLinkInputSuggestedField.DpdPostcode -> CarrierInputSuggestedField.DpdPostcode
-        ParcelLinkInputSuggestedField.PhoneDigits -> CarrierInputSuggestedField.PhoneDigits
+    return parcel.copy(carrierData = data.copy(routing = routing))
+}
+
+/**
+ * Why the page of a parcel followed without an account asks its owner for a delivery postcode, as the website counts it
+ * (`parcel-link-postcode-shown`, its `PostcodeAskReason`): the carrier that needs one, its own (`own`) or another
+ * (`other`), the one its number points to (`suggested`), a tracking service's ask (`provider`), or another for the one
+ * its carrier refused (`refused`) or could not check (`unverified`). Null when it asks for none.
+ */
+val Parcel.postcodeAsk: String?
+    get() {
+        inputNeededPrompt?.let { return if (it.carrier == carrier) "own" else "other" }
+        inputSuggestedPrompt?.let { return if (it.field == CarrierInputSuggestedField.DpdPostcode) "suggested" else null }
+        if (isArchived) return null
+        if (carrierData?.routing?.providerInputNeeded?.field == ProviderInputNeededField.DpdPostcode) return "provider"
+        if (refusedPostcode != null) return "refused"
+        if (carrierData?.dpdPostcodeVerified == false && dpdPostcode?.nonEmpty != null) return "unverified"
+        return null
     }
-    return parcel.copy(carrierData = data.copy(routing = routing.copy(inputSuggested = CarrierInputSuggested(carrier = suggested.carrier, field = field))))
+
+/** The postcode a change gives a link rather than moving it, with why the link asked for it ([Parcel.postcodeAsk]'s words). */
+data class LinkPostcodeAnswer(val postcode: String, val ask: String)
+
+/**
+ * The postcode a change of this parcel, followed without an account, gives its link (`POST …/postcode`) rather than
+ * moving it: the one it asks for, or its suggested carrier may have it with, given alone for that carrier; another for
+ * its own carrier, which refused or could not check the one it has; the one a tracking service asks for, in the
+ * carrier's field or its own (`providerPostcode`). Null for any other change, which moves the link.
+ */
+fun Parcel.linkPostcodeAnswer(
+    carrier: CarrierId,
+    trackingUrl: String?,
+    dpdPostcode: String?,
+    phoneDigits: String?,
+    providerPostcode: String?,
+): LinkPostcodeAnswer? {
+    if (trackingUrl?.trimmingWhitespacesAndNewlines()?.nonEmpty != null || phoneDigits?.trimmingWhitespacesAndNewlines()?.nonEmpty != null) return null
+    val provider = carrier == this.carrier && carrierData?.routing?.providerInputNeeded?.field == ProviderInputNeededField.DpdPostcode
+    val postcode = dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
+        ?: providerPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty?.takeIf { provider }
+        ?: return null
+    val needed = inputNeeded
+    if (needed != null && needed.carrier == carrier && needed.field == CarrierInputNeededField.DpdPostcode) {
+        return LinkPostcodeAnswer(postcode, if (needed.carrier == this.carrier) "own" else "other")
+    }
+    val suggested = inputSuggestedPrompt
+    if (suggested != null && suggested.carrier == carrier && suggested.field == CarrierInputSuggestedField.DpdPostcode) {
+        return LinkPostcodeAnswer(postcode, "suggested")
+    }
+    if (carrier != this.carrier) return null
+    return when {
+        provider -> LinkPostcodeAnswer(postcode, "provider")
+        carrierData?.routing?.postcodeRefused?.carrier == carrier -> LinkPostcodeAnswer(postcode, "refused")
+        carrierData?.dpdPostcodeVerified == false -> LinkPostcodeAnswer(postcode, "unverified")
+        else -> null
+    }
 }
 
 /** How a hidden tracking number reads: "••• 0899". */

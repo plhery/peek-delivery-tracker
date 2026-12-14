@@ -67,13 +67,14 @@ import kotlinx.coroutines.launch
 private enum class PostcodeNote { Saved, Invalid, Failed }
 
 /**
- * Settings' "Delivery postcode", an account's only, after Peek AI in Preferences: its title and what Peek does with it,
+ * Settings' "Delivery postcode", an account's or a guest's kept on this phone, after Peek AI in Preferences: its title
+ * and what Peek does with it,
  * then the country beside the postcode's field (the one saved, else this phone's, else none until one is chosen; this
  * phone's first in the menu, then every country by name) and the postcode in capitals, its country's example as the
  * placeholder; Save once what is typed or the country is not what is saved, and Forget this postcode while one is saved.
  * What is typed is checked as the server checks it before it is sent. "Postcode saved" shows for a few seconds after a
  * save; a postcode of the wrong shape or a failed save says so. Each time Settings shows it is counted, and each save and
- * clear that the server takes.
+ * clear that the server, or for a guest the phone, takes.
  */
 @Composable
 internal fun SettingsDeliveryPostcodeRow(source: DeliveriesSource, saved: DeliveryPostcode?) {

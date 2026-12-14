@@ -193,8 +193,8 @@ fun Parcel.showsMoreWithPostcode(catalog: CarrierCatalog, postcodeGiven: Boolean
  * Whether the parcel's carrier shows its own scans only with the last 4 digits of a phone it was saved without (J&T
  * Express Mexico and China), once the parcel has been checked, unless the sync error already asks for them or the
  * postcode is asked for instead. As the web's `phoneDigitsShowsMore`. `knowsInputs` is false for a parcel followed
- * without an account: the service shows no lookup's digits through its link, so whether they were given is unknown
- * there. `postcodeGiven` is as for `showsMoreWithPostcode`.
+ * without an account unless this phone noted that its lookup went without digits ([DeviceParcel.phoneDigitsGiven]): the
+ * service shows no lookup's digits through its link. `postcodeGiven` is as for `showsMoreWithPostcode`.
  */
 fun Parcel.showsMoreWithPhoneDigits(catalog: CarrierCatalog, knowsInputs: Boolean = true, postcodeGiven: Boolean = false): Boolean {
     if (!knowsInputs || inputNeededPrompt != null || inputSuggestedPrompt != null ||

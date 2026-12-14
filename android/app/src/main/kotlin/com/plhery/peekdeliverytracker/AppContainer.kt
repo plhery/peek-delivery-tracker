@@ -365,7 +365,7 @@ class AppContainer(
         val region = Device::region
         val deviceParcels = DeviceParcels(
             client = if (configuration.mode == AppConfiguration.Mode.Api) {
-                DeviceParcelClient.api(configuration, transport, verification, region, appNotices)
+                DeviceParcelClient.api(configuration, transport, verification, region, appNotices) { PostcodeMemory.deliveryHeader(defaults) }
             } else {
                 null
             },

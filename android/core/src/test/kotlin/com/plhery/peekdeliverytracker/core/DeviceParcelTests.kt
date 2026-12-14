@@ -18,6 +18,7 @@ import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeleteParcelAppAlertRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
 import com.plhery.peekdeliverytracker.core.api.NativePushTransport
@@ -35,9 +36,15 @@ import com.plhery.peekdeliverytracker.core.api.ParcelLinkInputNeededField
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkInputSuggested
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkKind
+import com.plhery.peekdeliverytracker.core.api.ParcelLinkPostcode
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkPostcodeRequest
+import com.plhery.peekdeliverytracker.core.api.ParcelLinkProviderInputNeeded
+import com.plhery.peekdeliverytracker.core.api.ParcelLinkProviderInputNeededField
 import com.plhery.peekdeliverytracker.core.api.ParcelLinkRole
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.PostcodeCountry
+import com.plhery.peekdeliverytracker.core.api.ProviderInputNeeded
+import com.plhery.peekdeliverytracker.core.api.ProviderInputNeededField
 import com.plhery.peekdeliverytracker.core.api.PublicLookupRequest
 import com.plhery.peekdeliverytracker.core.api.PublicLookupResponse
 import com.plhery.peekdeliverytracker.core.api.PublicPackage
@@ -776,6 +783,135 @@ class DeviceParcelTests {
         assertEquals(listOf("carrier 22222222222A k gls-de", "carrier 22222222222A k dpd"), calls.all)
         val viewer = reader("22222222222B").copy(inputNeeded = ParcelLinkInputNeeded(CarrierId.Dpd, ParcelLinkInputNeededField.DpdPostcode))
         assertNull(Parcel(shared = pkg(id), link = viewer).inputNeeded)
+    }
+
+    /**
+     * The owner's link carries the postcode its carrier refused, which shows on the parcel as an account's does, and
+     * another for that carrier goes to the link (`POST …/postcode`), not as a move. A viewer's link shows none.
+     */
+    @Test
+    fun aRefusedPostcodeShowsOnTheOwnersParcelAndAnotherGoesToTheLink() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        val calls = Calls()
+        val refusing = { linkId: String -> link(linkId).copy(postcode = ParcelLinkPostcode(postcode = "75001", country = "FR", refused = true)) }
+        val device = device(
+            client(
+                calls, lookup = PublicLookupResponse(link = refusing("22222222222A"), key = key, parcel = pkg(id, carrier = CarrierId.Dpd)),
+                postcode = { linkId, request ->
+                    PublicParcelResponse(link = link(linkId).copy(postcode = ParcelLinkPostcode(request.postcode)), parcel = pkg(id, carrier = CarrierId.Dpd))
+                },
+                move = { linkId, _ -> PublicParcelResponse(link = link(linkId), parcel = pkg(id, carrier = CarrierId.Dpd)) },
+            ),
+            storage, this,
+        )
+        device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dpd))
+        val shown = device.list().single()
+        assertEquals("75001", shown.refusedPostcode)
+        assertEquals(PostcodeCountry("75001", "FR"), shown.carrierData?.postcodeCountry)
+        assertEquals("refused", shown.postcodeAsk)
+
+        val parcel = device.changeCarrier(id = id, carrier = CarrierId.Dpd, trackingUrl = null, dpdPostcode = "75002", dpdPostcodeCountry = "FR")
+
+        assertEquals(listOf("lookup TESTPARCEL123789 dpd", "postcode 22222222222A k dpd 75002 FR"), calls.all)
+        assertEquals("75002", parcel.dpdPostcode)
+        assertNull(parcel.refusedPostcode)
+        assertNull(parcel.postcodeAsk)
+        val viewer = reader("22222222222B").copy(postcode = ParcelLinkPostcode(postcode = "75001", refused = true, verified = false))
+        val read = Parcel(shared = pkg(id, carrier = CarrierId.Dpd), link = viewer)
+        assertNull(read.dpdPostcode)
+        assertNull(read.carrierData?.dpdPostcodeVerified)
+        assertNull(read.postcodeAsk)
+    }
+
+    /**
+     * A tracking service's ask shows on the owner's parcel, and the postcode given for it in its own field goes to the
+     * link under the parcel's carrier. A postcode given with phone digits moves the link as before.
+     */
+    @Test
+    fun aTrackingServicesAskShowsOnTheOwnersParcelAndItsAnswerGoesToTheLink() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        val calls = Calls()
+        val asking = { linkId: String ->
+            link(linkId).copy(providerInputNeeded = ParcelLinkProviderInputNeeded("parcelsapp", ParcelLinkProviderInputNeededField.DpdPostcode))
+        }
+        val device = device(
+            client(
+                calls, lookup = PublicLookupResponse(link = asking("22222222222A"), key = key, parcel = pkg(id)),
+                postcode = { linkId, _ -> PublicParcelResponse(link = link(linkId), parcel = pkg(id)) },
+                move = { linkId, _ -> PublicParcelResponse(link = asking(linkId), parcel = pkg(id)) },
+            ),
+            storage, this,
+        )
+        device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl))
+        assertEquals(
+            ProviderInputNeeded("parcelsapp", ProviderInputNeededField.DpdPostcode), device.list().single().carrierData?.routing?.providerInputNeeded,
+        )
+        assertEquals("provider", device.list().single().postcodeAsk)
+
+        device.changeCarrier(id = id, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, providerPostcode = " 75002 ")
+        device.changeCarrier(id = id, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, phoneDigits = "1234", providerPostcode = "75002")
+
+        assertEquals(listOf("lookup TESTPARCEL123789 dhl", "postcode 22222222222A k dhl 75002 -", "carrier 22222222222A k dhl"), calls.all)
+    }
+
+    /**
+     * Whether phone digits went with the lookup stays beside the parcel, as whether a postcode did, and a change of
+     * carrier notes it again; never the digits themselves.
+     */
+    @Test
+    fun whetherPhoneDigitsWentWithTheLookupIsNoted() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        val calls = Calls()
+        val device = device(
+            client(
+                calls, lookup = PublicLookupResponse(link = link("22222222222A"), key = key, parcel = pkg(id)),
+                move = { linkId, _ -> PublicParcelResponse(link = link(linkId), parcel = pkg(id)) },
+            ),
+            storage, this,
+        )
+        device.add(CreatePackageRequest(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl))
+        assertEquals(false, device.phoneDigitsGiven(id))
+
+        device.changeCarrier(id = id, carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, phoneDigits = "1234")
+
+        assertEquals(true, device.phoneDigitsGiven(id))
+        assertEquals(true, storage.parcels.single().phoneDigitsGiven)
+        assertFalse(storage.parcels.single().toString().contains("1234"))
+    }
+
+    /**
+     * The delivery postcode a guest keeps in Settings stays on the phone, and its lookups and the requests with a link's
+     * owner key carry it (`X-Peek-Postcode`), `none` once forgotten; a reader's requests never do.
+     */
+    @Test
+    fun theDevicePostcodeGoesWithTheOwnersRequestsOnly() = runTest {
+        val defaults = MemoryDefaults()
+        val memory = PostcodeMemory(defaults)
+        assertNull(memory.delivery)
+        assertNull(PostcodeMemory.deliveryHeader(defaults))
+        memory.keepDelivery(DeliveryPostcode(postcode = "SW1A 1AA", country = "GB"))
+        assertEquals(DeliveryPostcode(postcode = "SW1A 1AA", country = "GB"), memory.delivery)
+        assertEquals("GB SW1A 1AA", PostcodeMemory.deliveryHeader(defaults))
+
+        val filed = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(UUID.randomUUID()))
+        val body = JsonEncoder.deliveryTracker.encode(PublicParcelResponse.serializer(), filed).decodeToString()
+        val transport = RecordingTransport { jsonResponse(200, body) }
+        val verification = NativeVerification(
+            NativeAttestProvider(supported = { false }, generateKey = { "" }, attest = { _, _ -> ByteArray(0) }, assert = { _, _ -> ByteArray(0) }),
+            TurnstilePresenter { throw NativeVerificationFailed() }, emptyMap(), {}, language = { AppLanguage.En },
+        )
+        val client = DeviceParcelClient.api(postcodeConfiguration, transport, verification, region = { Locale.UK }) { PostcodeMemory.deliveryHeader(defaults) }
+
+        client.read("22222222222A", key)
+        client.read("22222222222A", null)
+        memory.keepDelivery(null)
+        client.read("22222222222A", key)
+
+        assertEquals(listOf("GB SW1A 1AA", null, "none"), transport.requests.map { it.headers["X-Peek-Postcode"] })
+        assertNull(memory.delivery)
     }
 
     /**

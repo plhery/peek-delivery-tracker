@@ -55,6 +55,7 @@ import com.plhery.peekdeliverytracker.core.ParcelStore
 import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.ReviewRequester
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
+import com.plhery.peekdeliverytracker.core.linkPostcodeAnswer
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
@@ -305,9 +306,13 @@ interface DeliveriesSource {
 
     /**
      * `store.saveDeliveryPostcode(_:)`: saves the account's delivery postcode, or clears it (null); [notificationPreferences]
-     * then holds the server's answer. Throws when the save fails.
+     * then holds the server's answer. A guest's stays on this phone, which [devicePostcode] then holds. Throws when the
+     * save fails.
      */
     suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?)
+
+    /** `store.settingsPostcode` for a guest: the delivery postcode this phone keeps from Settings, null when none is. */
+    val devicePostcode: DeliveryPostcode? get() = null
 
     /**
      * `store.setEmailOnDelivery(_:)`: switches the account's delivery email on or off, then, once [deliveryEmail] has
@@ -354,6 +359,12 @@ interface DeliveriesSource {
      * its link never shows, so its page asks for none.
      */
     fun postcodeGiven(parcel: Parcel): Boolean
+
+    /**
+     * `store.knowsPhoneDigits(for:)`: whether the page knows the parcel's phone digits, which the link of a parcel
+     * followed without an account never shows; this phone knows only that its lookup went without any.
+     */
+    fun knowsPhoneDigits(parcel: Parcel): Boolean = !isGuest
 
     /**
      * `store.shareClient(for:)`: how the share sheet reaches the parcel's link (reads it, makes it, changes what it
@@ -719,7 +730,19 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         dpdPostcodeCountry: String?,
         providerPostcode: String?,
         phoneDigits: String?,
-    ) = container.parcels.changeCarrier(parcel, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits)
+    ) {
+        // The postcode a guest's link asks for goes to it, counted by why it was asked as the website counts it.
+        val answer = if (isGuest) parcel.linkPostcodeAnswer(carrier, trackingUrl, dpdPostcode, phoneDigits, providerPostcode) else null
+        try {
+            container.parcels.changeCarrier(parcel, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            answer?.let { container.analytics.action("parcel-link-postcode", DeliveryAnalytics.Outcome.Error, reason = it.ask) }
+            throw error
+        }
+        answer?.let { container.analytics.action("parcel-link-postcode", DeliveryAnalytics.Outcome.Success, reason = it.ask) }
+    }
 
     override val isDemo: Boolean get() = container.parcels.isDemo
 
@@ -761,7 +784,13 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
 
     override val notificationPreferences get() = container.parcels.notificationPreferencesFlow
 
-    override suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?) = container.parcels.saveDeliveryPostcode(postcode)
+    override suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?) {
+        container.parcels.saveDeliveryPostcode(postcode)
+        devicePostcode = container.parcels.devicePostcode
+    }
+
+    override var devicePostcode: DeliveryPostcode? by mutableStateOf(container.parcels.devicePostcode)
+        private set
 
     override suspend fun setEmailOnDelivery(enabled: Boolean): Boolean =
         saveEmailOnDelivery(container.deliveryEmail, { container.parcels.deliveryEmail }) { container.parcels.setEmailOnDelivery(enabled) }
@@ -797,6 +826,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override fun parcelCheck(parcel: Parcel): ParcelCheck = checks[parcel.id] ?: ParcelCheck.None
 
     override fun postcodeGiven(parcel: Parcel): Boolean = container.parcels.postcodeGiven(parcel)
+
+    override fun knowsPhoneDigits(parcel: Parcel): Boolean = container.parcels.knowsPhoneDigits(parcel)
 
     override fun shareClient(parcel: Parcel): ParcelShareModel.Client = container.parcels.shareClient(parcel)
 

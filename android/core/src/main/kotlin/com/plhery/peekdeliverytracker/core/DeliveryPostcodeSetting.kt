@@ -9,9 +9,9 @@ import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
 
 /**
- * The delivery postcode an account saves in Settings, and the country it is from: Peek gives it to the carriers that
- * need a postcode or show more with one, and Add and Change carrier start from it ([GivenPostcode.settings]). Guests and
- * the demo have none.
+ * The delivery postcode saved in Settings, and the country it is from: Peek gives it to the carriers that need a
+ * postcode or show more with one, and Add and Change carrier start from it ([GivenPostcode.settings]). An account's is
+ * the server's; a guest's stays on the phone ([PostcodeMemory.delivery]), whose lookups carry it. The demo has none.
  */
 object DeliveryPostcodeSetting {
     /** A postcode's shape in any country, as the server checks it: 3 to 12 capitals and digits, a digit among them. */
@@ -27,8 +27,8 @@ object DeliveryPostcodeSetting {
     fun isCountry(country: String?): Boolean = country != null && country in CarrierCatalog.countries
 
     /**
-     * The postcode saved in Settings as Add and Change carrier suggest it, first of all, for an account (`account`);
-     * none for a guest or the demo.
+     * The postcode saved in Settings as Add and Change carrier suggest it, first of all, where one is kept (`account`,
+     * an account's or a guest's on this phone); none for the demo.
      */
     fun given(saved: DeliveryPostcode?, account: Boolean): GivenPostcode? {
         if (!account || saved == null) return null

@@ -718,25 +718,44 @@ class ParcelStore(
         get() = configuration.mode == AppConfiguration.Mode.Api
 
     /**
-     * The postcodes given before, for Add and Change carrier to suggest: the account's delivery postcode saved in
-     * Settings, then the parcels' own, then the ones this phone remembers from lookups without an account.
+     * The postcodes given before, for Add and Change carrier to suggest: the delivery postcode saved in Settings, the
+     * account's or this phone's, then the parcels' own, then the ones this phone remembers from lookups without an account.
      */
     val givenPostcodes: List<GivenPostcode>
-        get() = GivenPostcode.candidates(parcels, device.postcodes.entries, saved = DeliveryPostcodeSetting.given(deliveryPostcode, hasAccount))
+        get() = GivenPostcode.candidates(
+            parcels, device.postcodes.entries, saved = DeliveryPostcodeSetting.given(deliveryPostcode, hasAccount || keepsDevicePostcode),
+        )
 
     /** Signed in to an account, not the demo nor a guest: what Settings' delivery postcode needs. */
     private val hasAccount: Boolean
         get() = session.isAuthenticated && !isGuest && !isDemo
 
-    /** The account's delivery postcode saved in Settings, as last read or saved; none for a guest or the demo. */
+    /** A guest on a server: Settings' delivery postcode is this phone's own ([PostcodeMemory.delivery]). */
+    private val keepsDevicePostcode: Boolean
+        get() = isGuest && tracksWithoutAccount
+
+    /**
+     * The delivery postcode saved in Settings: the account's, as last read or saved, or a guest's that this phone keeps;
+     * none for the demo.
+     */
     val deliveryPostcode: DeliveryPostcode?
-        get() = notificationPreferences?.deliveryPostcode?.takeIf { hasAccount }
+        get() = if (keepsDevicePostcode) device.postcodes.delivery else notificationPreferences?.deliveryPostcode?.takeIf { hasAccount }
+
+    /** The delivery postcode this phone keeps from a guest's Settings, signed in or not. */
+    val devicePostcode: DeliveryPostcode?
+        get() = device.postcodes.delivery
 
     /**
      * Saves the account's delivery postcode, or clears it (null), alone, and the server's answer becomes the
-     * preferences the app reads. Nothing to save for a guest or the demo.
+     * preferences the app reads. A guest's stays on this phone, and its links learn it with their next request. Nothing
+     * to save for the demo.
      */
     suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?) {
+        if (keepsDevicePostcode) {
+            objectWillChange.send()
+            device.postcodes.keepDelivery(postcode)
+            return
+        }
         if (!hasAccount) return
         val generation = session.generation
         val saved = api.saveDeliveryPostcode(postcode, timezone = ZoneId.systemDefault().id)
@@ -1191,6 +1210,12 @@ class ParcelStore(
      */
     fun postcodeGiven(parcel: Parcel): Boolean = isGuest && device.postcodeGiven(parcel.id) == true
 
+    /**
+     * Whether the page knows the parcel's phone digits: an account's parcel holds them, and one followed without an
+     * account only once this phone noted that its lookup went without any ([DeviceParcel.phoneDigitsGiven]).
+     */
+    fun knowsPhoneDigits(parcel: Parcel): Boolean = !isGuest || device.phoneDigitsGiven(parcel.id) == false
+
     // Notifications without an account
 
     /**
@@ -1516,7 +1541,8 @@ class ParcelStore(
             updated = demo.changeCarrier(parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits)
         } else if (isGuest) {
             // The parcel's link moves to the new carrier with its notifications, or a new lookup takes its place.
-            device.changeCarrier(parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits)
+            // The postcode a tracking service asks for goes to the link, as another for the carrier that refused one.
+            device.changeCarrier(parcel.id, carrier, cleanedUrl, cleanedPostcode, dpdPostcodeCountry, cleanedDigits, providerPostcode)
             session.checkGeneration(generation)
             mutationRevision += 1
             parcels = deviceList()

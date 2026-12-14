@@ -87,6 +87,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isEmailMuted
 import com.plhery.peekdeliverytracker.core.likelyCarrierPrompt
 import com.plhery.peekdeliverytracker.core.nonTrackingShape
+import com.plhery.peekdeliverytracker.core.postcodeAsk
 import com.plhery.peekdeliverytracker.core.providerRefusedPostcode
 import com.plhery.peekdeliverytracker.core.providerRequest
 import com.plhery.peekdeliverytracker.core.refusedPostcode
@@ -159,13 +160,15 @@ internal class PassBell(
  * `atlas` is null until it is read, `sample` is the made-up parcel nothing on can change or share, `readerLink`
  * someone else's parcel followed through its link, `frozen` a copy the service forgot, which has no link left to share
  * and no carrier left to change, `guest` a parcel followed without an account, whose link never says whether its lookup
- * had phone digits, `postcodeGiven` such a parcel whose lookup had a postcode, which its link never shows, and
- * `working` a change being saved, which the bell waits for.
+ * had phone digits, `knowsPhoneDigits` false for such a parcel unless this phone noted that its lookup went without
+ * any, `postcodeGiven` such a parcel whose lookup had a postcode, which its link never shows, and `working` a change
+ * being saved, which the bell waits for.
  * `onMap` opens the map, TalkBack going back to the given element once it closes, `onEditCarrier` the carrier
  * editor, on the carrier a prompt names, TalkBack going back to the mark or the button that opened it, `onRename`
  * the rename alert, TalkBack going back to the name, `onShare` the share sheet, or the reader link's own share,
  * TalkBack going back to the share button, `onTrackSuggested` Add with the number a mistyped one's note suggests,
- * `sameParcel` the answers about one parcel under two numbers, and `onPromptShown` counts a note counted as it shows.
+ * `sameParcel` the answers about one parcel under two numbers, `onPromptShown` counts a note counted as it shows, and
+ * `onPostcodeAskShown` the postcode a guest's page asks its owner for, by why ([postcodeAsk]), as the website counts it.
  *
  * `check`, the check its opening brought forward: while it runs the status and its date shimmer ([checkSweep]), and
  * from 10 s "Still checking with DHL…" goes under the status, in the carrier's ink, which TalkBack skips. TalkBack
@@ -181,6 +184,7 @@ internal fun LivePassCard(
     bell: PassBell?,
     working: Boolean,
     guest: Boolean = false,
+    knowsPhoneDigits: Boolean = !guest,
     postcodeGiven: Boolean = false,
     onMap: (AccessibilityFocus?) -> Unit,
     onEditCarrier: (initialCarrier: CarrierId?, focus: AccessibilityFocus?) -> Unit,
@@ -190,6 +194,7 @@ internal fun LivePassCard(
     onTrackSuggested: ((number: String) -> Unit)? = null,
     sameParcel: SameParcelAnswers? = null,
     onPromptShown: ((action: String) -> Unit)? = null,
+    onPostcodeAskShown: ((reason: String) -> Unit)? = null,
     check: ParcelCheck = ParcelCheck.None,
 ) {
     val localizer = LocalLocalizer.current
@@ -332,6 +337,9 @@ internal fun LivePassCard(
             // Room for the route engraved behind this part of the card.
             if (placed) Spacer(Modifier.height(metrics.spacer.dp))
             AutomaticCarrierNotice(parcel)
+            // Counted once for each reason it asks on each parcel, as the website's PostcodeAsked.
+            val ask = if (editable && guest) parcel.postcodeAsk else null
+            if (ask != null && onPostcodeAskShown != null) LaunchedEffect(parcel.id, ask) { onPostcodeAskShown(ask) }
             if (editable && sameParcel != null) SameParcelNotice(parcel, sameParcel.suggested, ink, working, sameParcel.answer)
             val needed = parcel.carrierData?.routing?.providerInputNeeded
             if (editable && needed != null && !parcel.isArchived) {
@@ -412,7 +420,7 @@ internal fun LivePassCard(
                     localizer.text("detail.inputNeededAction"),
                     Modifier.testTag(PAGE_POSTCODE_MORE),
                 ) { onEditCarrier(null, it) }
-            } else if (editable && parcel.showsMoreWithPhoneDigits(identities.catalog, knowsInputs = !guest, postcodeGiven)) {
+            } else if (editable && parcel.showsMoreWithPhoneDigits(identities.catalog, knowsInputs = knowsPhoneDigits, postcodeGiven)) {
                 PostcodeNote(
                     localizer.text("detail.phoneDigitsShowsMore", mapOf("carrier" to identities.displayName(parcel.carrier, language))),
                     localizer.text("detail.phoneDigitsAction"),

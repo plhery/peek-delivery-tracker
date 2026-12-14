@@ -694,7 +694,7 @@ class SettingsTest {
         assertNull(source.notificationPreferences.value?.deliveryPostcode)
     }
 
-    /** A saved postcode starts the row on its country and itself, typed in capitals over it; a guest and the demo have no row. */
+    /** A saved postcode starts the row on its country and itself, typed in capitals over it; the demo has no row. */
     @Test
     fun theRowStartsOnTheSavedPostcode() {
         show { preferences(DeliveryPostcode("75001", "FR")) }
@@ -711,15 +711,32 @@ class SettingsTest {
         node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsEnabled()
     }
 
+    /**
+     * A guest's Delivery postcode is the one this phone keeps, never an account's: the row shows it, counted as an
+     * account's, and a save and a forget keep it on the phone, counted too.
+     */
     @Test
-    fun aGuestHasNoDeliveryPostcode() {
+    fun aGuestKeepsItsDeliveryPostcodeOnThePhone() {
         show(AuthenticationState.Welcome) {
             isGuest = true
             preferences(DeliveryPostcode("75001", "FR"))
+            devicePostcode = DeliveryPostcode("8001", "CH")
         }
         open()
-        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE))
-        assertFalse(source.actions.contains("delivery-postcode-shown"))
+        assertTrue(source.actions.contains("delivery-postcode-shown"))
+        node(SETTINGS_DELIVERY_POSTCODE).performScrollTo()
+        assertEquals("8001", fieldText(SETTINGS_DELIVERY_POSTCODE_FIELD))
+
+        node(SETTINGS_DELIVERY_POSTCODE_FIELD).performTextReplacement("8004")
+        settle()
+        tap(SETTINGS_DELIVERY_POSTCODE_SAVE)
+        assertEquals(DeliveryPostcode("8004", "CH"), source.devicePostcode)
+        assertEquals("delivery-postcode-save", source.actions.last())
+        assertEquals(DeliveryPostcode("75001", "FR"), source.notificationPreferences.value?.deliveryPostcode)
+
+        tap(SETTINGS_DELIVERY_POSTCODE_FORGET)
+        assertNull(source.devicePostcode)
+        assertEquals("delivery-postcode-clear", source.actions.last())
     }
 
     @Test

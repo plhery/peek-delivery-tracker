@@ -486,12 +486,15 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     }
     LivePassCard(
         parcel, atlas, sample = sample, readerLink = state.source.viewerLink(parcel) != null, frozen = frozen, bell = bell,
-        working = state.pageWorking(pageId), guest = state.source.isGuest, postcodeGiven = state.source.postcodeGiven(parcel),
+        working = state.pageWorking(pageId), guest = state.source.isGuest, knowsPhoneDigits = state.source.knowsPhoneDigits(parcel),
+        postcodeGiven = state.source.postcodeGiven(parcel),
         onMap = { state.openMap(pageId, it) },
         onEditCarrier = { carrier, focus -> state.editCarrier(pageId, carrier, focus) }, onRename = { state.renameOnPage(pageId, it) },
         onShare = { state.shareOnPage(pageId, it) },
         onTrackSuggested = { state.trackSuggested(it, parcel.label) }, sameParcel = sameParcel,
-        onPromptShown = { state.source.action(it) }, check = state.source.parcelCheck(parcel),
+        onPromptShown = { state.source.action(it) },
+        onPostcodeAskShown = { state.source.action("parcel-link-postcode-shown", reason = it) },
+        check = state.source.parcelCheck(parcel),
     )
 }
 

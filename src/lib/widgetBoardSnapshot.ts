@@ -47,10 +47,12 @@ export interface WidgetWording {
   peekAi: boolean;
   /** The theme of the app's page, for a board that doesn't say its own. */
   theme: WidgetTheme;
+  /** The parcels are a visitor's links, each opened at its own page, rather than an account's. */
+  links?: boolean;
 }
 
 /**
- * The widget's words for the account's parcels: at `now`, then at each moment they change while the app stays closed,
+ * The widget's words for the account's parcels, or a visitor's: at `now`, then at each moment they change while the app stays closed,
  * the next midnights, the end of each delivery round, and when a delivered parcel leaves the widget.
  */
 export function widgetSnapshot(parcels: ParcelWithEvents[], wording: WidgetWording, now = Date.now()): WidgetSnapshot {
@@ -89,6 +91,8 @@ const SECTION_TITLES: Record<SectionKind, MessageKey> = {
 /** A parcel as the widget words it. */
 interface Shown {
   id: string;
+  /** What a tap on it asks the worker: its parcel in the app, or its link's page. */
+  verb: string;
   carrier: CarrierInfo;
   name: string;
   /** Its stage, and where to pick it up. */
@@ -141,6 +145,7 @@ function shownParcel(parcel: ParcelWithEvents, section: SectionKind, wording: Wi
   const ai = wording.peekAi && !completion ? parcelPeekAi(parcel, at) : null;
   return {
     id: parcel.id,
+    verb: `${wording.links ? 'link' : 'parcel'}:${parcel.id}`,
     carrier: carrierInfo(carrier.id, locale),
     name: parcel.label?.trim() || (carrier.id === 'unknown' ? t('common.parcel') : carrier.name),
     status: [parcelStatusLabel(parcel, t, locale, languageTag, at), pickupPlace].filter(Boolean).join(' · '),
@@ -200,7 +205,7 @@ const pipWidth = (height: number) => height * 300 / 310;
 
 function tile(parcel: Shown, pictures: Pictures, wording: WidgetWording): Pick<WidgetTile, 'verb' | 'name' | 'status' | 'day' | 'ai' | 'tone' | 'mark'> {
   return {
-    verb: `parcel:${parcel.id}`,
+    verb: parcel.verb,
     name: parcel.name,
     status: opening(parcel.status, wording.languageTag),
     day: opening(parcel.day, wording.languageTag),
@@ -341,7 +346,7 @@ function rows(size: WidgetSize, sections: Array<{ kind: SectionKind; parcels: Sh
       if (line.kind === 'more') return { kind: 'more', spacing: above, verb: 'open', compact, text: t('widget.listMore.many', { count: line.count }) };
       const { parcel } = line;
       return {
-        kind: 'row', spacing: above, verb: `parcel:${parcel.id}`, compact, name: parcel.name, tone: parcel.tone,
+        kind: 'row', spacing: above, verb: parcel.verb, compact, name: parcel.name, tone: parcel.tone,
         line: opening([parcel.status, parcel.day].filter(Boolean).join(' · '), languageTag), truck: pictures.truck(parcel.carrier),
       };
     }),

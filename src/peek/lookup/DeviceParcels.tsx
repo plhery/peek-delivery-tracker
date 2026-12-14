@@ -24,6 +24,7 @@ import { useMarkNewUpdates } from '../../lib/newUpdate';
 import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
+import { useWidgetBoard } from '../../lib/widgetBoardPage';
 import { noteSearchText } from '../../lib/parcelNote';
 import { parcelMatchesSearch } from '../../lib/parcelView';
 import { peekAiCardLikely, peekAiCardWords } from '../../lib/peekAi';
@@ -327,6 +328,11 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   // A parcel delivered since the list was last shown says so where its card stands, before the list is led by another.
   const cards = useRef<HTMLUListElement>(null);
   const parcels = useMemo(() => active.map((recent) => ({ ...recent.snapshot.parcel, id: recent.id })), [active]);
+  // The Widgets Board's widget lists a visitor's parcels still updated, under the names this device gave them; an
+  // account's list writes its own.
+  const board = useMemo(() => active.filter((recent) => !recent.frozen)
+    .map((recent) => ({ ...recent.snapshot.parcel, id: recent.id, label: recent.name || recent.snapshot.parcel.label })), [active]);
+  useWidgetBoard(account === 'visitor' ? board : null, true);
   const delivered = useDeliveredHold(parcels, watching && !asking && !matches, cards, DOOR_CARDS, ON_THE_WAY.device);
   function closeSearch() {
     setSearching(false);

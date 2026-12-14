@@ -91,6 +91,9 @@ describe("the Widgets Board's widget in the worker", () => {
     ['add', 'https://peektracker.com/?shortcut=add&via=widget'],
     ['open', 'https://peektracker.com/?opened=widget-home'],
     ['parcel:../settings', 'https://peektracker.com/?opened=widget-home'],
+    // A visitor's parcel opens at its link's page.
+    ['link:k7Qm2xHd9RtW', 'https://peektracker.com/p/k7Qm2xHd9RtW?opened=widget-parcel'],
+    ['link:../settings', 'https://peektracker.com/?opened=widget-home'],
   ])('opens the app for a tap on %s', async (action, address) => {
     const { fire, openWindow } = board();
     await fire('widgetclick', { action });

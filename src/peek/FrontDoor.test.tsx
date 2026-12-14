@@ -20,9 +20,10 @@ import { LookupVerificationError } from './lookup/verification';
 import { takePendingAdd } from './pendingAdd';
 import { addDeviceNoteFile, resetDeviceNoteFilesForTests } from './noteFiles';
 import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from './deviceOrders';
-import { archiveRecent, forgetAllRecents, markRecentSeen, noteParcel, recentFor, RECENTS_STORAGE_KEY, rememberParcel, renameParcel } from './recents';
+import { archiveRecent, forgetAllRecents, freezeRecent, markRecentSeen, noteParcel, recentFor, RECENTS_STORAGE_KEY, rememberParcel, renameParcel } from './recents';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from '../lib/newUpdate';
+import { WIDGET_SNAPSHOT } from '../lib/widgetBoard';
 import { CARRIER_HANDOFF_STORAGE_KEY, writeCarrierHandoff } from '../lib/carrierHandoff';
 import { POSTCODES_STORAGE_KEY, rememberPostcode } from '../lib/postcodeMemory';
 import { pickCandidate, pressEnter } from '../test/inputMethod';
@@ -1122,6 +1123,29 @@ describe('FrontDoor: on this device', () => {
     expect(list.querySelector('.door-device__list')).not.toBeVisible();
     await user.click(within(list).getByRole('button', { name: 'Forget all' }));
     expect(within(list).getByText(/2 parcels/)).toBeVisible();
+  });
+
+  it('lists a visitor’s parcels on the Widgets Board under the names this device gave them, each opening its link', async () => {
+    const written = new Map<string, string>();
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36');
+    vi.stubGlobal('caches', {
+      open: async () => ({
+        match: async () => undefined,
+        put: async (key: string, response: Response) => { written.set(key, await response.text()); },
+        delete: async (key: string) => written.delete(key),
+      }),
+    });
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: { getRegistration: async () => undefined } });
+    onTestFinished(() => { Reflect.deleteProperty(navigator, 'serviceWorker'); });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    renameParcel(LINK_ID, 'New sneakers');
+    rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID, owner: false }), now: Date.now() - 60_000 });
+    freezeRecent(OTHER_LINK_ID);
+    door();
+    await waitFor(() => expect(written.has(WIDGET_SNAPSHOT)).toBe(true));
+    const { frames } = JSON.parse(written.get(WIDGET_SNAPSHOT)!) as { frames: Array<{ data: { medium: { tiles: Array<{ name: string; verb: string }> } } }> };
+    // A parcel no longer updated stays off it.
+    expect(frames[0]!.data.medium.tiles.map(({ name, verb }) => ({ name, verb }))).toEqual([{ name: 'New sneakers', verb: `link:${LINK_ID}` }]);
   });
 
   it('searches a longer list by name, number, carrier and status, archived parcels included', async () => {

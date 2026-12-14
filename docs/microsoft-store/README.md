@@ -72,8 +72,10 @@ widget says what the app's list says and a tap opens the add sheet. The board dr
 ([`widgetBoardWorker.ts`](../../src/lib/widgetBoardWorker.ts)). The worker can't read the account,
 so the open app writes the list to Cache Storage, worded for the next week's days
 ([`widgetBoardSnapshot.ts`](../../src/lib/widgetBoardSnapshot.ts)), and the worker redraws it
-every hour and whenever the app writes it again. Without an account in that browser, the widget
-shows its description and opens the app.
+every hour and whenever the app writes it again. Without an account in that browser, the front
+door's list writes the parcels this browser follows, under the names it gave them, each opening
+its link's page; one no longer updated stays off. Until a list was written, and once an account
+signs out, the widget shows its description and opens the app.
 The trucks, the carriers' marks, Pip and the cards' surfaces are pictures the server draws at
 `/widgets/pictures/` ([`widgetPictures.ts`](../../src/lib/widgetPictures.ts)), light and dark,
 under names that change with what they draw. The template picks them by the theme the board

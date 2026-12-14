@@ -34,11 +34,11 @@ function useSystemDark(): boolean {
 }
 
 /**
- * Keeps the Widgets Board's widget in step with the deliveries: the account's parcels, in the reader's language, with
- * Peek AI's words where Settings shows them. Null leaves its words as they are, as the demo's parcels and a list still
- * loading do.
+ * Keeps the Widgets Board's widget in step with the deliveries: the account's parcels, or with `links` a visitor's
+ * (each a link's, by its id, under the name the device gave it), in the reader's language, with Peek AI's words where
+ * Settings shows them. Null leaves its words as they are, as the demo's parcels and a list still loading do.
  */
-export function useWidgetBoard(parcels: ParcelWithEvents[] | null): void {
+export function useWidgetBoard(parcels: ParcelWithEvents[] | null, links = false): void {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const peekAi = useShowPeekAi();
   const dark = useSystemDark();
@@ -49,7 +49,7 @@ export function useWidgetBoard(parcels: ParcelWithEvents[] | null): void {
   }, []);
   useEffect(() => {
     if (!parcels || !widgetBoardHere()) return;
-    const wording = { t, locale, languageTag, use24HourTime, origin: window.location.origin, peekAi, theme: dark ? 'dark' as const : 'light' as const };
+    const wording = { t, locale, languageTag, use24HourTime, origin: window.location.origin, peekAi, theme: dark ? 'dark' as const : 'light' as const, links };
     void writeWidgetBoard(JSON.stringify(widgetSnapshot(parcels, wording)));
-  }, [parcels, t, locale, languageTag, use24HourTime, peekAi, dark]);
+  }, [parcels, links, t, locale, languageTag, use24HourTime, peekAi, dark]);
 }

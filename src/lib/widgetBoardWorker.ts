@@ -35,6 +35,8 @@ export type WidgetWorkerScope = ServiceWorkerGlobalScope & {
 };
 
 const PARCEL_ACTION = /^parcel:([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})$/i;
+/** A visitor's parcel, by its link's id (src/peek/linkModel.ts). */
+const LINK_ACTION = /^link:([2-9A-HJ-NP-Za-km-z]{12})$/;
 const TEMPLATE = JSON.stringify(template);
 
 /**
@@ -139,7 +141,9 @@ export function listenForWidgets(scope: WidgetWorkerScope): void {
 
   scope.addEventListener('widgetclick' as keyof ServiceWorkerGlobalScopeEventMap, ((event: WidgetEvent) => {
     const parcel = PARCEL_ACTION.exec(event.action ?? '')?.[1];
+    const link = LINK_ACTION.exec(event.action ?? '')?.[1];
     const path = parcel ? `/?parcel=${parcel}&opened=${WIDGET_OPENED.parcel}`
+      : link ? `/p/${link}?opened=${WIDGET_OPENED.parcel}`
       : event.action === 'add' ? `/?shortcut=add&via=${WIDGET_VIA}`
         : `/?opened=${WIDGET_OPENED.home}`;
     event.waitUntil(open(path));

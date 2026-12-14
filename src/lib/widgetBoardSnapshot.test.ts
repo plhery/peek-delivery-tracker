@@ -98,6 +98,15 @@ describe("the Widgets Board widget's words", () => {
     ]);
   });
 
+  it("opens an account's parcel in the app, and a visitor's at its link's page", () => {
+    const verbs = (data: WidgetData) => [...data.medium.tiles.map((tile) => tile.verb), ...data.large.tiles.map((tile) => tile.verb),
+      ...data.small.columns.flatMap((column) => column.lines.flatMap((line) => line.kind === 'row' ? [line.verb] : []))];
+    const two = [parcel('k7Qm2xHd9RtW', 'in_transit'), parcel('m3Np8sVz4KcY', 'out_for_delivery')];
+    expect(new Set(verbs(dataAt(two)))).toEqual(new Set(['parcel:k7Qm2xHd9RtW', 'parcel:m3Np8sVz4KcY']));
+    const links = widgetDataAt(widgetSnapshot(two, { ...wording, links: true }, NOW), NOW)!;
+    expect(new Set(verbs(links))).toEqual(new Set(['link:k7Qm2xHd9RtW', 'link:m3Np8sVz4KcY']));
+  });
+
   it('calls a parcel without a name by its carrier', () => {
     const tiles = dataAt([
       parcel('', 'in_transit', { id: 'unnamed' }),

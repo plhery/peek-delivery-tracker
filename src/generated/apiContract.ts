@@ -155180,6 +155180,7 @@ export interface ApiAccountExportResponse {
 };
   "packages": Array<ApiPackageRow>;
   "friends"?: ApiFriendsExport;
+  "deliveryPostcode"?: ApiDeliveryPostcode | null;
   "deliveryEmails"?: ApiDeliveryEmailsExport;
   "addByEmail"?: ApiAddByEmail | null;
   "assistants"?: Array<ApiAssistantConnection>;
@@ -161169,6 +161170,7 @@ export interface ApiNotificationPreferences {
   "clock"?: "24" | "12";
   "distance"?: "km" | "mi";
   "advanced"?: Record<string, boolean>;
+  "deliveryPostcode"?: ApiDeliveryPostcode | null;
 }
 
 export interface ApiDeliveryEmailSwitchRequest {
@@ -162004,3 +162006,8 @@ export interface ApiShopPageSampleResponse {
 }
 
 export type ApiShopPause = "signed_out" | "check" | "disconnected";
+
+export interface ApiDeliveryPostcode {
+  "postcode": string;
+  "country": string;
+}

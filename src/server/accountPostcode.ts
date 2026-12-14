@@ -1,7 +1,7 @@
 import 'server-only';
 import type { StepRecord } from 'universal-parcel-scraper/node';
 import { CARRIERS, carrierRequirements, normalizeTrackingNumber } from '../lib/carriers';
-import { givenPostcodeCountry, readsPostcodeCountry, storedPostcodeCountry } from '../lib/postcodeCountry';
+import { givenPostcodeCountry, namedPostcodeGoesTo, readsPostcodeCountry, storedPostcodeCountry } from '../lib/postcodeCountry';
 import type { CarrierId } from '../types';
 import { stepOutcome } from './metrics';
 import { withPostcodeCountry } from './postcodeCountry';
@@ -23,6 +23,9 @@ import { packageCarrierValues } from './validation';
  * `input_needed`: GLS Germany's), is filed under that carrier with the postcode its owner last gave that same carrier, as
  * their answer to the ask would file it, when it is filed under no carrier or under that one and holds no postcode, link
  * or phone digits. Only that carrier's: a postcode given another may be another address. Given once and kept as above.
+ *
+ * The delivery postcode the owner saved in Settings comes first in both, for any carrier that takes it: it is the
+ * address they named. The postcodes their parcels were given come after it.
  */
 
 /** carrier_data's mark of a parcel given its owner's postcode. */
@@ -60,8 +63,14 @@ export function postcodeCleared(parcel: JsonObject): boolean {
   return isRecord(parcel.carrier_data) && parcel.carrier_data[ACCOUNT_POSTCODE] === false;
 }
 
-/** A postcode as a carrier takes it for a number, and the country it is from. */
-export interface FittingPostcode { postcode: string; country: string | null }
+/**
+ * A postcode as a carrier takes it for a number, and the country it is from; `settings` when it is the delivery
+ * postcode its owner saved in Settings.
+ */
+export interface FittingPostcode { postcode: string; country: string | null; settings?: true }
+
+/** Whether the row is the delivery postcode saved in Settings (SupabaseServiceClient.accountPostcodes). */
+const savedInSettings = (row: JsonObject) => row.settings === true;
 
 /** The postcode as `carrier` takes it for `number`, checked as from `country`, or null when it does not take it. */
 function fitting(carrier: string, number: string, postcode: string, country: string | null): FittingPostcode | null {
@@ -76,15 +85,22 @@ function fitting(carrier: string, number: string, postcode: string, country: str
 
 /**
  * The postcode its owner gave their parcels that `carrier` takes for `number`, from `given`, newest parcel first
- * (SupabaseServiceClient.accountPostcodes): the one given the same carrier first, otherwise the latest this carrier
- * takes, as the Add sheet offers it (src/lib/postcodeMemory.ts). A postcode a carrier refused is left out. Each is
- * checked as from the country it was given from (`givenPostcodeCountry`); a carrier whose lookup reads the country
- * takes none whose country is not known.
+ * (SupabaseServiceClient.accountPostcodes): the delivery postcode saved in Settings first, then the one given the same
+ * carrier, otherwise the latest this carrier takes, as the Add sheet offers it (src/lib/postcodeMemory.ts). A postcode a
+ * carrier refused is left out. Each is checked as from the country it was given from (`givenPostcodeCountry`; the one
+ * saved in Settings, from its own, which the carrier must serve: `namedPostcodeGoesTo`); a carrier whose lookup reads the
+ * country takes none whose country is not known.
  */
 export function accountPostcodeFor(carrier: string, number: string, given: readonly JsonObject[]): FittingPostcode | null {
+  const saved = given.find(savedInSettings);
+  const postcode = typeof saved?.dpd_postcode === 'string' ? saved.dpd_postcode : '';
+  const country = typeof saved?.postcode_country === 'string' ? saved.postcode_country : null;
+  const fromSettings = postcode && country && Object.hasOwn(CARRIERS, carrier) && namedPostcodeGoesTo(carrier as CarrierId, number, country)
+    ? fitting(carrier, number, postcode, country) : null;
+  if (fromSettings) return { ...fromSettings, settings: true };
   const seen = new Set<string>();
   const readsCountry = Object.hasOwn(CARRIERS, carrier) && readsPostcodeCountry(carrier as CarrierId, number);
-  const fits = given.flatMap((row) => {
+  const fits = given.filter((row) => !savedInSettings(row)).flatMap((row) => {
     const from = String(row.carrier);
     const postcode = typeof row.dpd_postcode === 'string' ? row.dpd_postcode.trim() : '';
     const refused = row.dpd_postcode_verified === false || (isRecord(row.postcode_refused) && row.postcode_refused.carrier === from);
@@ -100,6 +116,11 @@ export function accountPostcodeFor(carrier: string, number: string, given: reado
   });
   const chosen = fits.find(({ from }) => from === carrier) ?? fits[0];
   return chosen ? { postcode: chosen.postcode, country: chosen.country } : null;
+}
+
+/** Whether the postcode `accountPostcodeFor` chooses for `carrier` and `number` from `given` is the one saved in Settings. */
+export function settingsPostcodeChosen(carrier: string, number: string, given: readonly JsonObject[]): boolean {
+  return accountPostcodeFor(carrier, number, given.filter(savedInSettings))?.settings === true;
 }
 
 /**
@@ -126,7 +147,8 @@ const CHANGED_CARRIER_FORGETS = ['active_tracking_carrier', 'active_tracking_num
 export function askedPostcodeWrite(parcel: JsonObject, given: readonly JsonObject[]): JsonObject | null {
   const carrier = askedPostcodeCarrier(parcel);
   if (!carrier) return null;
-  const chosen = accountPostcodeFor(carrier, String(parcel.tracking_number ?? ''), given.filter((row) => row.carrier === carrier));
+  const chosen = accountPostcodeFor(carrier, String(parcel.tracking_number ?? ''),
+    given.filter((row) => savedInSettings(row) || row.carrier === carrier));
   if (!chosen) return null;
   const write = givenPostcodeWrite(parcel, carrier, chosen);
   if (parcel.carrier === carrier) return write;

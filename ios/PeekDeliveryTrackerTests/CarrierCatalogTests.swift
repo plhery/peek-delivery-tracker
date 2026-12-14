@@ -1238,6 +1238,60 @@ final class CarrierCatalogTests: XCTestCase {
                        GivenPostcode(carrier: .springGDS, postcode: "1000"))
     }
 
+    func testTheAccountsSettingsPostcodeComesFirstWhereItFits() throws {
+        let mondialRelay = try XCTUnwrap(catalog.requirements(for: .mondialRelay, trackingNumber: "76434219").first { $0.field == .dpdPostcode })
+        let gls = try XCTUnwrap(catalog.requirements(for: .glsCh, trackingNumber: "999999999916").first { $0.field == .dpdPostcode })
+        let dpd = try XCTUnwrap(catalog.requirements(for: .dpd, trackingNumber: "19999999999980").first { $0.field == .dpdPostcode })
+        let dpdGroup = CarrierID(rawValue: "dpd-group")
+        let anyDPD = try XCTUnwrap(catalog.requirements(for: dpdGroup, trackingNumber: "19999999999980").first { $0.field == .dpdPostcode })
+        let ownFrench = GivenPostcode(carrier: .mondialRelay, postcode: "75002", country: "FR")
+        let ownSwiss = GivenPostcode(carrier: .glsCh, postcode: "8004")
+
+        // Ahead of the postcode given the same carrier, with its country where the lookup reads it, as the field takes it.
+        let paris = DeliveryPostcode(postcode: "75001", country: "FR")
+        XCTAssertEqual(catalog.rememberedPostcode(for: .mondialRelay, requirement: mondialRelay, among: [ownFrench], settings: paris),
+                       GivenPostcode(carrier: .mondialRelay, postcode: "75001", country: "FR"))
+        // Mondial Relay takes any country's postcode with its country: a Swiss one too, in its own shape.
+        XCTAssertEqual(catalog.rememberedPostcode(for: .mondialRelay, requirement: mondialRelay, among: [ownFrench],
+                                                  settings: DeliveryPostcode(postcode: "8001", country: "CH")),
+                       GivenPostcode(carrier: .mondialRelay, postcode: "8001", country: "CH"))
+        // A country the reader picked beside the field takes only a postcode from there.
+        XCTAssertEqual(catalog.rememberedPostcode(for: .mondialRelay, requirement: mondialRelay, among: [ownFrench], chosen: "FR",
+                                                  settings: DeliveryPostcode(postcode: "1000", country: "BE")), ownFrench)
+        XCTAssertNil(catalog.settingsPostcode(paris, for: .mondialRelay, requirement: mondialRelay, chosen: "BE"))
+
+        // A lookup that reads the postcode alone takes one from the carrier's own countries, or any country's where its
+        // field takes any country's postcode (DPD Switzerland's), and names none.
+        let zurich = DeliveryPostcode(postcode: "8001", country: "CH")
+        XCTAssertEqual(catalog.rememberedPostcode(for: .glsCh, requirement: gls, among: [ownSwiss], settings: zurich),
+                       GivenPostcode(carrier: .glsCh, postcode: "8001"))
+        XCTAssertEqual(catalog.rememberedPostcode(for: .glsCh, requirement: gls, among: [ownSwiss], settings: paris), ownSwiss)
+        XCTAssertEqual(catalog.rememberedPostcode(for: .dpd, requirement: dpd, among: [], settings: zurich),
+                       GivenPostcode(carrier: .dpd, postcode: "8001"))
+        XCTAssertEqual(catalog.rememberedPostcode(for: .dpd, requirement: dpd, among: [], settings: paris),
+                       GivenPostcode(carrier: .dpd, postcode: "75001"))
+        // Any country, where the catalog lists none for the carrier.
+        XCTAssertEqual(catalog.rememberedPostcode(for: dpdGroup, requirement: anyDPD, among: [], settings: paris),
+                       GivenPostcode(carrier: dpdGroup, postcode: "75001"))
+
+        // Its shape must fit the field, as the others must: five digits fill no Swiss four-digit field.
+        XCTAssertEqual(catalog.rememberedPostcode(for: .glsCh, requirement: gls, among: [ownSwiss],
+                                                  settings: DeliveryPostcode(postcode: "80011", country: "CH")), ownSwiss)
+        // Written as the field takes it.
+        XCTAssertEqual(catalog.settingsPostcode(DeliveryPostcode(postcode: "sw1a  1aa", country: "gb"), for: .mondialRelay,
+                                                requirement: mondialRelay)?.postcode, "SW1A 1AA")
+
+        // The add sheet fills a required field from it and offers it for an optional one.
+        var fields = CarrierPostcodes()
+        fields.prepare(.glsCh, requirement: gls, among: [ownSwiss], settings: zurich, catalog: catalog)
+        XCTAssertEqual(fields[.glsCh], "8001")
+        XCTAssertEqual(CarrierPostcodes().offering(.dpd, requirement: dpd, among: [], settings: zurich, catalog: catalog)?.postcode, "8001")
+        // Without it (a guest, the demo), the old order stands.
+        var guest = CarrierPostcodes()
+        guest.prepare(.glsCh, requirement: gls, among: [ownSwiss], catalog: catalog)
+        XCTAssertEqual(guest[.glsCh], "8004")
+    }
+
     func testARememberedPostcodeGivenToACarrierThatTakesAnyCountrysBringsNoCountry() throws {
         let mondialRelay = try XCTUnwrap(catalog.requirements(for: .mondialRelay, trackingNumber: "76434219").first { $0.field == .dpdPostcode })
         let postNL = try XCTUnwrap(catalog.requirements(for: .springGDS, trackingNumber: "3SABCD826405193").first { $0.field == .dpdPostcode })

@@ -586,6 +586,10 @@ struct AccountView: View {
                             settingsDivider
                             SettingsPeekAiRow()
                         }
+                        if store.offersSettingsPostcode {
+                            settingsDivider
+                            SettingsDeliveryPostcodeRow()
+                        }
                     }
                     SettingsGroup {
                         NavigationLink { accountPage } label: {
@@ -1197,6 +1201,187 @@ private struct SettingsPeekAiRow: View {
     }
 }
 
+/// The account's delivery postcode and its country, which Peek gives carriers that need a postcode or show more with
+/// one, and which a carrier's postcode field starts from where it fits (`CarrierCatalog.settingsPostcode`).
+private struct SettingsDeliveryPostcodeRow: View {
+    @EnvironmentObject private var store: ParcelStore
+    @EnvironmentObject private var localizer: Localizer
+    /// The country picked and the postcode typed; nil until the reader changes them, so the saved ones show.
+    @State private var picked: String?
+    @State private var typed: String?
+    @State private var working = false
+    @State private var message: Message?
+
+    enum Message: Equatable { case saved, invalid(example: String), failed }
+
+    private var saved: DeliveryPostcode? { store.settingsPostcode }
+
+    /// The saved country, otherwise this device's, otherwise none until one is picked.
+    private var country: String? {
+        picked ?? saved?.country ?? CarrierCatalog.deviceCountry()?.uppercased().nonEmpty.flatMap {
+            CarrierCatalog.countries.contains($0) ? $0 : nil
+        }
+    }
+
+    private var postcode: String { typed ?? saved?.postcode ?? "" }
+
+    private var example: String? { country.flatMap { CarrierCatalog.postcodeExamples[$0] } }
+
+    private var changed: Bool {
+        let value = DeliveryPostcode.printed(postcode)
+        return country != nil && !value.isEmpty && (value != saved?.postcode || country != saved?.country)
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            SettingsRow(title: localizer.text("settings.deliveryPostcode"), detail: localizer.text("settings.deliveryPostcodeHint"),
+                        padded: false)
+            HStack(spacing: 0) {
+                countryMenu
+                Divider().padding(.vertical, 10)
+                TextField(placeholder: example ?? "", text: Binding(get: { postcode }, set: { value in
+                    typed = value.uppercased()
+                    if message != .saved { message = nil }
+                }))
+                .drawnField()
+                .font(.body.monospacedDigit())
+                .keyboardType(example?.contains(where: \.isLetter) == true ? .asciiCapable : .numbersAndPunctuation)
+                .textInputAutocapitalization(.characters)
+                .autocorrectionDisabled()
+                .textContentType(.postalCode)
+                .submitLabel(.done)
+                .onSubmit { if changed { save() } }
+                .accessibilityLabel(localizer.text("settings.deliveryPostcode"))
+                .accessibilityIdentifier("settings.deliveryPostcode.field")
+                .padding(12)
+            }
+            .background(Brand.raised, in: RoundedRectangle(cornerRadius: 12))
+            .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.sheetLine(0.3), lineWidth: 0.7))
+            HStack(spacing: 16) {
+                Button(action: save) {
+                    HStack(spacing: 6) {
+                        if working { ProgressView().controlSize(.small) }
+                        Text(localizer.text("settings.deliveryPostcodeSave"))
+                    }
+                    .font(.subheadline.weight(.medium))
+                    .padding(.horizontal, 14).padding(.vertical, 8)
+                    .foregroundStyle(Brand.onAccent)
+                    .background(Brand.accent, in: Capsule())
+                    .opacity(changed ? 1 : 0.45)
+                }
+                .buttonStyle(.plain)
+                .disabled(!changed || working)
+                .accessibilityIdentifier("settings.deliveryPostcode.save")
+                if saved != nil {
+                    Button(localizer.text("add.forgetPostcode"), action: forget)
+                        .font(.subheadline)
+                        .buttonStyle(.borderless)
+                        .tint(Brand.secondaryText)
+                        .disabled(working)
+                        .accessibilityIdentifier("settings.deliveryPostcode.forget")
+                }
+            }
+            switch message {
+            case .saved:
+                Text(localizer.text("settings.deliveryPostcodeSaved")).font(.caption).foregroundStyle(settingsGreen)
+            case .invalid(let example):
+                Text(localizer.text("settings.deliveryPostcodeInvalid", ["example": example])).font(.caption).foregroundStyle(.red)
+            case .failed:
+                Text(localizer.text("notifications.error.save")).font(.caption).foregroundStyle(.red)
+            case nil:
+                EmptyView()
+            }
+        }
+        .padding(15)
+        .accessibilityIdentifier("settings.deliveryPostcode")
+        // Counted each time Settings shows the row.
+        .onAppear { DeliveryAnalytics.shared.action("delivery-postcode-shown") }
+        // The confirmation is short.
+        .task(id: message) {
+            guard message == .saved else { return }
+            try? await Task.sleep(for: .seconds(3))
+            if !Task.isCancelled, message == .saved { message = nil }
+        }
+    }
+
+    /// The countries by name, a check beside the one chosen; a globe while none is.
+    private var countryMenu: some View {
+        Menu {
+            ForEach(CarrierCatalog.countriesByName(in: localizer.language), id: \.self) { code in
+                let name = TrackingLocation.flag(code) + " " + TrackingLocation.countryName(code, language: localizer.language)
+                Button {
+                    picked = code
+                    if message != .saved { message = nil }
+                } label: {
+                    if code == country { Label(name, systemImage: "checkmark") } else { Text(name) }
+                }
+            }
+        } label: {
+            HStack(spacing: 4) {
+                if let country {
+                    Text(TrackingLocation.flag(country))
+                    Text(country).fontWeight(.medium)
+                } else {
+                    Image(systemName: "globe").foregroundStyle(Brand.secondaryText)
+                }
+                Image(systemName: "chevron.up.chevron.down")
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(Brand.secondaryText)
+            }
+            .foregroundStyle(Brand.ink)
+            .padding(EdgeInsets(top: 12, leading: 12, bottom: 12, trailing: 10))
+            .contentShape(Rectangle())
+        }
+        .tint(Brand.ink)
+        #if os(macOS)
+        .menuStyle(.button)
+        .buttonStyle(.plain)
+        .menuIndicator(.hidden)
+        #endif
+        .disabled(working)
+        .accessibilityLabel(localizer.text("add.requirement.postcodeCountry"))
+        .accessibilityValue(country.map { TrackingLocation.countryName($0, language: localizer.language) } ?? "")
+        .accessibilityIdentifier("settings.deliveryPostcode.country")
+    }
+
+    /// Checks the shape here, as the server does, before sending; the server's answer becomes what the row shows.
+    private func save() {
+        guard changed, !working, let country else { return }
+        let value = DeliveryPostcode.printed(postcode)
+        guard DeliveryPostcode.fits(value) else {
+            message = .invalid(example: DeliveryPostcode.example(for: country))
+            return
+        }
+        run(DeliveryPostcode(postcode: value, country: country)) {
+            message = .saved
+            DeliveryAnalytics.shared.action("delivery-postcode-save")
+        }
+    }
+
+    private func forget() {
+        run(nil) {
+            message = nil
+            DeliveryAnalytics.shared.action("delivery-postcode-clear")
+        }
+    }
+
+    private func run(_ value: DeliveryPostcode?, done: @escaping () -> Void) {
+        working = true
+        message = nil
+        Task {
+            defer { working = false }
+            do {
+                try await store.saveDeliveryPostcode(value)
+                picked = nil
+                typed = nil
+                done()
+            } catch {
+                message = .failed
+            }
+        }
+    }
+}
+
 /// The picker sits under its label at the largest text sizes. Closed, it shows the choice in a word or two (`shown`) in
 /// the rows' small grey, on one line, as other rows show their value; its menu names each choice in full, and VoiceOver
 /// reads the full name (`spoken`). A Mac's pop-up button shows the full name.
@@ -1484,6 +1669,10 @@ private struct GeneralSettings: View {
                 if store.configuration.offersPeekAi {
                     settingsDivider
                     SettingsPeekAiRow()
+                }
+                if store.offersSettingsPostcode {
+                    settingsDivider
+                    SettingsDeliveryPostcodeRow()
                 }
             }
             SettingsGroup {

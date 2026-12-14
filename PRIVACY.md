@@ -48,6 +48,8 @@ using Peek involves.
   is an iPhone, an iPad, a Mac or an Android device, and when; it lets the
   service tell the devices of an app version with a bug, once, and is deleted
   90 days after the device was last seen.
+- The delivery postcode you save in Settings, with its country, until you
+  forget it there or delete your account.
 - Whether you asked for an email when a parcel arrives and when you
   turned it on, the parcels you muted for it, and a record of each of these
   emails: the parcel, whether it told a delivery or a parcel ready for pickup,
@@ -206,6 +208,7 @@ A postcode or private link you supply goes to the carrier it is for; ParcelsApp
 and 17TRACK also receive the postcode, and 17TRACK the parcel's carrier. In an
 account, when a check finds that an open parcel saved without a postcode is with
 a carrier that shows more with one, such as DPD, the service gives it, once, the
+delivery postcode you saved in Settings when that carrier takes it, otherwise the
 latest postcode you gave another parcel, preferring one for the same carrier.
 It then goes where a postcode you typed would, and you can change or clear it
 on the parcel. Dachser's link shows more than the journey: the service keeps

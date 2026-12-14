@@ -13,6 +13,7 @@ import {
   type LookupEvent,
   type LookupState,
 } from './machine';
+import type { CarrierId } from '../../types';
 import { mistypedNumber } from './reading';
 import type { GivenPostcode } from '../../lib/postcodeMemory';
 
@@ -484,7 +485,7 @@ describe('a carrier that shows the number with the phone’s digits', () => {
 
 describe('a postcode this device gave before', () => {
   const GLS = 'gls-ch';
-  const choose = (carrier: GivenPostcode['carrier'], postcodes: readonly GivenPostcode[]) =>
+  const choose = (carrier: CarrierId, postcodes: readonly GivenPostcode[]) =>
     run([typed(SHARED), { type: 'choose', carrier }], [], initialLookup(), postcodes);
 
   it('fills a required postcode in, and the visitor can still change or clear it', () => {

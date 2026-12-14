@@ -77,7 +77,9 @@ country stored with the parcel's postcode, then the parcel's destination, the re
 country and the carrier's own. A postcode given for an earlier parcel brings the country it
 was given from ([`postcodeMemory.ts`](../src/lib/postcodeMemory.ts)): such a field takes
 only one whose country it knows, and starts on that country when it fills it or the reader
-uses it. A browser or phone keeps the carrier's home with a postcode given to a carrier
+uses it. An account's delivery postcode saved in Settings, with its country, comes first, for a
+carrier that serves that country or whose field takes any country's (`namedPostcodeGoesTo`;
+the server gives it the same way). A browser or phone keeps the carrier's home with a postcode given to a carrier
 whose lookup reads the country; one it kept without any, from before, has no known
 country. An account parcel's postcode stored without a country is from its carrier's home
 where that carrier's lookup reads the country. Otherwise one kept without a country is

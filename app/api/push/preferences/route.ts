@@ -27,7 +27,9 @@ export const PATCH = apiRoute(async (context) => {
   if (values.emailOnDelivery === true && !available) {
     throw new HttpError(409, 'This server cannot email this account');
   }
-  const row = await requireUserClient(context).setNotificationPreferences(
+  const client = requireUserClient(context);
+  if (values.deliveryPostcode !== undefined) await client.setDeliveryPostcode(values.deliveryPostcode);
+  const row = await client.setNotificationPreferences(
     values.enabledStages,
     values.quietHoursStart,
     values.quietHoursEnd,

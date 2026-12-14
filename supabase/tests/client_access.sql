@@ -12,7 +12,7 @@ declare
     'friends_activity', 'friends_snapshot', 'keep_parcels_apart', 'mark_owned_package_seen', 'merge_suggested_parcel',
     'missing_migrations', 'owned_delivery_emails', 'owned_package_share',
     'record_account_opened', 'remove_package_email_note', 'rename_owned_package', 'set_owned_notification_preferences', 'patch_owned_notification_preferences',
-    'set_owned_advanced_switch',
+    'set_owned_advanced_switch', 'set_owned_delivery_postcode',
     'set_owned_package_archived', 'set_owned_package_email_muted',
     'set_owned_package_notifications_muted', 'set_owned_package_provider_postcode', 'set_package_note',
     'share_owned_package', 'stop_owned_package_share', 'undo_parcel_merge'

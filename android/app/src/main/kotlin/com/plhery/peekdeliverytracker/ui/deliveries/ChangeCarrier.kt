@@ -53,6 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.CarrierChange
 import com.plhery.peekdeliverytracker.core.CarrierRequirement
@@ -614,6 +615,28 @@ internal fun PostcodeCountryMenu(
     enabled: Boolean = true,
     choose: (String) -> Unit,
 ) {
+    CountryMenu(
+        country,
+        { language -> catalog.postcodeCountryChoices(carrier, requirement, language).let { it.own to it.others } },
+        modifier, tag, ::postcodeCountryTag, enabled, choose,
+    )
+}
+
+/**
+ * [PostcodeCountryMenu] for any list of countries (`choices`: those that come first, then the others after a hairline),
+ * each option tagged by [optionTag]. With no [country] chosen yet, it shows "Delivery country" in the secondary grey
+ * before the chevrons.
+ */
+@Composable
+internal fun CountryMenu(
+    country: String?,
+    choices: (AppLanguage) -> Pair<List<String>, List<String>>,
+    modifier: Modifier = Modifier,
+    tag: String,
+    optionTag: (String) -> String,
+    enabled: Boolean = true,
+    choose: (String) -> Unit,
+) {
     val language = LocalLanguage.current
     val colors = PeekTheme.colors
     val type = PeekTheme.type
@@ -621,15 +644,15 @@ internal fun PostcodeCountryMenu(
     var bounds by remember { mutableStateOf(Rect.Zero) }
     val returnFocus = remember { AccessibilityFocus() }
     val label = localized("add.requirement.postcodeCountry")
-    val name = TrackingLocation.countryName(country, language)
+    val name = country?.let { TrackingLocation.countryName(it, language) }
     val open = {
-        val choices = catalog.postcodeCountryChoices(carrier, requirement, language)
-        val codes = choices.own + choices.others
+        val (own, others) = choices(language)
+        val codes = own + others
         val options = codes.mapIndexed { index, code ->
             MenuOption(
                 "${TrackingLocation.flag(code)} ${TrackingLocation.countryName(code, language)}",
-                tag = postcodeCountryTag(code),
-                startsSection = index == choices.own.size && index > 0,
+                tag = optionTag(code),
+                startsSection = index == own.size && index > 0,
             )
         }
         menus?.content = {
@@ -652,7 +675,7 @@ internal fun PostcodeCountryMenu(
             .button(interactionSource = null, indication = ControlHighlight.Default, enabled = enabled, role = Role.DropdownList, onClick = open)
             .clearAndSetSemantics {
                 contentDescription = label
-                stateDescription = name
+                if (name != null) stateDescription = name
                 role = Role.DropdownList
                 if (enabled) {
                     onClick {
@@ -667,8 +690,12 @@ internal fun PostcodeCountryMenu(
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(TrackingLocation.flag(country), style = type.body)
-        Text(country, color = colors.ink, style = type.style(IosTextStyle.Body, FontWeight.Medium))
+        if (country != null) {
+            Text(TrackingLocation.flag(country), style = type.body)
+            Text(country, color = colors.ink, style = type.style(IosTextStyle.Body, FontWeight.Medium))
+        } else {
+            Text(label, color = colors.secondaryText, style = type.body)
+        }
         PeekSymbol("chevron.up.chevron.down", font = type.style(IosTextStyle.Caption2, FontWeight.SemiBold), tint = colors.secondaryText)
     }
 }

@@ -17,6 +17,7 @@ import com.plhery.peekdeliverytracker.core.api.DeleteAccountRequest
 import com.plhery.peekdeliverytracker.core.api.DeleteLiveActivityDeviceRequest
 import com.plhery.peekdeliverytracker.core.api.DeleteLiveActivityUpdateTokenRequest
 import com.plhery.peekdeliverytracker.core.api.DeleteNativePushDeviceRequest
+import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.ErrorResponse
 import com.plhery.peekdeliverytracker.core.api.ErrorResponseCode
 import com.plhery.peekdeliverytracker.core.api.ErrorResponseScope
@@ -709,6 +710,15 @@ class DeliveryApiClient(
             put("quietHoursEnd", JsonNull)
             put("timezone", JsonPrimitive(timezone))
         }
+        return request("/api/push/preferences", NotificationPreferences.serializer(), "PATCH", patch.toString().encodeToByteArray())
+    }
+
+    /**
+     * Saves the delivery postcode alone ([DeliveryPostcodeSetting.patch]), or clears it (null), so the rest stays as
+     * chosen elsewhere.
+     */
+    suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?, timezone: String): NotificationPreferences {
+        val patch = DeliveryPostcodeSetting.patch(postcode, timezone)
         return request("/api/push/preferences", NotificationPreferences.serializer(), "PATCH", patch.toString().encodeToByteArray())
     }
 

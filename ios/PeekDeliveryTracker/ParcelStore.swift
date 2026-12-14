@@ -412,6 +412,26 @@ final class ParcelStore: ObservableObject {
         GivenPostcode.candidates(parcels: parcels, remembered: device.postcodes.entries)
     }
 
+    /// The delivery postcode the account saved in Settings, which a carrier's postcode field tries before any given
+    /// before (`CarrierCatalog.settingsPostcode`). Accounts only: a guest and the demo have none.
+    var settingsPostcode: DeliveryPostcode? {
+        offersAccountPages && !isGuest ? notificationPreferences?.deliveryPostcode : nil
+    }
+
+    /// Settings shows the account's delivery postcode once the account's preferences are read.
+    var offersSettingsPostcode: Bool { offersAccountPages && !isGuest && notificationPreferences != nil }
+
+    /// Saves the account's delivery postcode, or clears it (nil): the server's answer becomes the preferences the
+    /// rest of the app reads.
+    func saveDeliveryPostcode(_ value: DeliveryPostcode?) async throws {
+        guard offersAccountPages, !isGuest else { return }
+        let generation = session.generation
+        let saved = try await api.saveDeliveryPostcode(value)
+        // An answer for the account before this one says nothing about this one.
+        guard generation == session.generation else { return }
+        settleNotificationPreferences(saved)
+    }
+
     /// This iPhone stops suggesting the postcode, for every carrier.
     func forgetPostcode(_ postcode: String) {
         objectWillChange.send()

@@ -38,7 +38,7 @@ import { carrierLimits } from './carrierLimits';
 import { carrierRests } from './carrierRests';
 import { pacedTurns } from './pacedTurns';
 import { hostStepRecorder, watchingSteps, withHeldLookups } from './stepRecorder';
-import { recordChecksStopped, recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
+import { recordAccountPostcodeGiven, recordChecksStopped, recordEmailDoubtfulParcel, recordHandoverOriginFinal, recordScheduledBacklog, recordScheduledRunGaveWay, recordStatusMapping, withLookupPurpose } from './metrics';
 import { firstAnswer } from './firstAnswer';
 import { takePreflightRecognition } from './preflightRecognition';
 import {
@@ -92,6 +92,7 @@ import { carrierLookupKey, recognitionKey, SharedLookups, universalLookupKey, ty
 import { carrierLookupInput, withPostcodeCountry } from './postcodeCountry';
 import {
   accountPostcodeFor, accountPostcodeWrite, ACCOUNT_POSTCODE, askedPostcodeCarrier, askedPostcodeWrite, HANDOFF_POSTCODE,
+  settingsPostcodeChosen,
   handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark, postcodeCleared, typedHandoffPostcode, wantsAccountPostcode, wantsHandoffPostcode,
   type FittingPostcode, type HandoffPostcodeMark,
 } from './accountPostcode';
@@ -2951,8 +2952,11 @@ export class TrackingSyncService {
       const given = await this.client.accountPostcodes(current.user_id);
       const write = accountPostcodeWrite(current, given) ?? askedPostcodeWrite(current, given);
       if (!write || !await this.client.giveAccountPostcode(String(current.id), String(current.tracking_generation), write)) return;
-      logOperationalEvent('account_postcode_given', { package_id: String(current.id), carrier: String(write.carrier ?? current.carrier),
+      const givenCarrier = String(write.carrier ?? current.carrier);
+      const source = settingsPostcodeChosen(givenCarrier, String(current.tracking_number ?? ''), given) ? 'settings' : 'parcels';
+      logOperationalEvent('account_postcode_given', { package_id: String(current.id), carrier: givenCarrier, source,
         ...asking ? { asked: true } : {} });
+      recordAccountPostcodeGiven(source, asking ? 'asked' : 'shows_more');
       await this.client.enqueueSyncJob({ userId: current.user_id, packageId: String(current.id), reason: 'changed' });
     } catch (error) {
       captureOperationalError(error, { component: 'tracking', operation: 'give_account_postcode', carrier });

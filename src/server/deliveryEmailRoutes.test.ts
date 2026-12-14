@@ -75,7 +75,7 @@ describe('the account\'s choice about the delivery email', () => {
     const never = await read();
     expect(never.status).toBe(200);
     const answer = await never.json();
-    expect(answer).toEqual({ ...shown, emailOnDelivery: null, emailAvailable: true, markNewUpdates: false, showPeekAi: true, advanced: {} });
+    expect(answer).toEqual({ ...shown, emailOnDelivery: null, emailAvailable: true, markNewUpdates: false, showPeekAi: true, advanced: {}, deliveryPostcode: null });
     // Exactly what the contract lists, the clock and units once an app has sent them.
     load.mockResolvedValueOnce({ ...stored, clock: '24', distance: 'km' });
     expect(Object.keys(await (await read()).json()).sort()).toEqual(Object.keys(contract.components.schemas.NotificationPreferences.properties).sort());
@@ -97,7 +97,7 @@ describe('the account\'s choice about the delivery email', () => {
     configure();
     vi.spyOn(SupabaseUserClient.prototype, 'getNotificationPreferences').mockResolvedValue({ ...stored, email_on_delivery: true });
     // What is stored is still shown: the clients hide the switch.
-    expect(await (await read()).json()).toEqual({ ...shown, emailOnDelivery: true, emailAvailable: false, markNewUpdates: false, showPeekAi: true, advanced: {} });
+    expect(await (await read()).json()).toEqual({ ...shown, emailOnDelivery: true, emailAvailable: false, markNewUpdates: false, showPeekAi: true, advanced: {}, deliveryPostcode: null });
 
     const store = vi.spyOn(SupabaseUserClient.prototype, 'setNotificationPreferences').mockResolvedValue({ ...stored, email_on_delivery: false });
     const refused = await save({ ...shown, emailOnDelivery: true });
@@ -108,7 +108,7 @@ describe('the account\'s choice about the delivery email', () => {
     // Switching it off and saving the rest still work.
     const off = await save({ ...shown, emailOnDelivery: false });
     expect(off.status).toBe(200);
-    expect(await off.json()).toEqual({ ...shown, emailOnDelivery: false, emailAvailable: false, markNewUpdates: false, showPeekAi: true, advanced: {} });
+    expect(await off.json()).toEqual({ ...shown, emailOnDelivery: false, emailAvailable: false, markNewUpdates: false, showPeekAi: true, advanced: {}, deliveryPostcode: null });
     expect(store).toHaveBeenCalledExactlyOnceWith(shown.enabledStages, '22:00', '07:00', 'Europe/Zurich', false, null, null, null, null, null);
   });
 
@@ -128,7 +128,7 @@ describe('the account\'s choice about the delivery email', () => {
       .mockResolvedValueOnce({ ...stored, email_on_delivery: false });
     const on = await save({ ...shown, emailOnDelivery: true });
     expect(on.status).toBe(200);
-    expect(await on.json()).toEqual({ ...shown, emailOnDelivery: true, emailAvailable: true, markNewUpdates: false, showPeekAi: true, advanced: {} });
+    expect(await on.json()).toEqual({ ...shown, emailOnDelivery: true, emailAvailable: true, markNewUpdates: false, showPeekAi: true, advanced: {}, deliveryPostcode: null });
     expect(await (await save({ ...shown, emailOnDelivery: false })).json()).toMatchObject({ emailOnDelivery: false });
     expect(store.mock.calls).toEqual([
       [shown.enabledStages, '22:00', '07:00', 'Europe/Zurich', true, null, null, null, null, null],
@@ -144,7 +144,7 @@ describe('the account\'s choice about the delivery email', () => {
       const response = await save(body);
       expect(response.status).toBe(200);
       // The answer says what is stored, and what the server knows, whatever the request claimed.
-      expect(await response.json()).toEqual({ ...shown, emailOnDelivery: true, emailAvailable: true, markNewUpdates: false, showPeekAi: true, advanced: {} });
+      expect(await response.json()).toEqual({ ...shown, emailOnDelivery: true, emailAvailable: true, markNewUpdates: false, showPeekAi: true, advanced: {}, deliveryPostcode: null });
     }
     expect(store.mock.calls).toEqual(Array(3).fill([shown.enabledStages, '22:00', '07:00', 'Europe/Zurich', null, null, null, null, null, null]));
   });
@@ -218,6 +218,46 @@ describe('the account\'s choice about the delivery email', () => {
       expect(refused.status).toBe(400);
       expect(await refused.json()).toEqual({ error });
     }
+    expect(store).not.toHaveBeenCalled();
+  });
+
+  it('saves the delivery postcode with its country, clears it with null, and keeps it when a request leaves it out', async () => {
+    signedIn();
+    const load = vi.spyOn(SupabaseUserClient.prototype, 'getNotificationPreferences')
+      .mockResolvedValue({ ...stored, delivery_postcode: '8001', delivery_postcode_country: 'CH' });
+    expect(await (await read()).json()).toMatchObject({ deliveryPostcode: { postcode: '8001', country: 'CH' } });
+    load.mockResolvedValue(stored);
+    expect(await (await read()).json()).toMatchObject({ deliveryPostcode: null });
+
+    const saved = vi.spyOn(SupabaseUserClient.prototype, 'setDeliveryPostcode').mockResolvedValue({});
+    const store = vi.spyOn(SupabaseUserClient.prototype, 'setNotificationPreferences')
+      .mockResolvedValue({ ...stored, delivery_postcode: 'SW1A 1AA', delivery_postcode_country: 'GB' });
+    // Written as carriers print it.
+    const answer = await save({ deliveryPostcode: { postcode: ' sw1a   1aa ', country: 'gb' } });
+    expect(answer.status).toBe(200);
+    expect(await answer.json()).toMatchObject({ ...shown, deliveryPostcode: { postcode: 'SW1A 1AA', country: 'GB' } });
+    expect(saved).toHaveBeenLastCalledWith({ postcode: 'SW1A 1AA', country: 'GB' });
+    expect((await save({ deliveryPostcode: null })).status).toBe(200);
+    expect(saved).toHaveBeenLastCalledWith(null);
+    expect((await save(shown)).status).toBe(200);
+    expect(saved).toHaveBeenCalledTimes(2);
+    expect(store).toHaveBeenCalledTimes(3);
+
+    saved.mockClear();
+    store.mockClear();
+    for (const [deliveryPostcode, error] of [
+      ['8001', 'Send the delivery postcode with its country, or null to clear it'],
+      [{ postcode: '8001' }, 'Send the delivery postcode with its country, or null to clear it'],
+      [{ postcode: '8001', country: 'ZZ' }, 'Choose the country the postcode is from'],
+      [{ postcode: 'ABC', country: 'GB' }, 'Use a valid postcode'],
+      [{ postcode: '1234567890123', country: 'DE' }, 'Use a valid postcode'],
+      [{ postcode: '80--01', country: 'CH' }, 'Use a valid postcode'],
+    ] as const) {
+      const refused = await save({ deliveryPostcode });
+      expect(refused.status).toBe(400);
+      expect(await refused.json()).toEqual({ error });
+    }
+    expect(saved).not.toHaveBeenCalled();
     expect(store).not.toHaveBeenCalled();
   });
 
@@ -469,11 +509,12 @@ describe('switching the delivery email from an email', () => {
 });
 
 describe('the account export', () => {
-  it('holds the choice about the delivery email and the emails that were sent', async () => {
+  it('holds the choice about the delivery email, the emails that were sent and the delivery postcode', async () => {
     signedIn();
     vi.spyOn(SupabaseUserClient.prototype, 'request').mockResolvedValue({ profile: null, ownCard: null, friends: [] });
     vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockResolvedValue([]);
-    vi.spyOn(SupabaseUserClient.prototype, 'getNotificationPreferences').mockResolvedValue({ ...stored, email_on_delivery: true });
+    vi.spyOn(SupabaseUserClient.prototype, 'getNotificationPreferences')
+      .mockResolvedValue({ ...stored, email_on_delivery: true, delivery_postcode: '8001', delivery_postcode_country: 'CH' });
     const sent = [
       { packageId, stage: 'delivered' as const, sentAt: '2026-10-03T12:13:00+00:00' },
       { packageId, stage: 'ready_for_pickup' as const, sentAt: '2026-10-02T16:20:00+00:00' },
@@ -490,6 +531,7 @@ describe('the account export', () => {
     expect(response.status).toBe(200);
     const exported = await response.json();
     expect(exported.deliveryEmails).toEqual({ enabled: true, sent });
+    expect(exported.deliveryPostcode).toEqual({ postcode: '8001', country: 'CH' });
     // When the account's apps last read its parcels is read for this account, and no other.
     expect(exported.account).toEqual({ id: userId, email: 'alex@example.com', lastOpenedAt: '2026-10-03T21:05:00+00:00' });
     expect(opened).toHaveBeenCalledExactlyOnceWith(userId);
@@ -515,6 +557,7 @@ describe('the account export', () => {
     vi.spyOn(parcelOrders, 'accountOrders').mockResolvedValue([]);
     const exported = await (await exportAccount(authenticated('https://delivery.example/api/account/export'), none)).json();
     expect(exported.deliveryEmails).toEqual({ enabled: null, sent: [] });
+    expect(exported.deliveryPostcode).toBeNull();
     expect(exported.account.lastOpenedAt).toBeNull();
   });
 });

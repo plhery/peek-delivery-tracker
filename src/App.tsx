@@ -464,10 +464,13 @@ export default function App({
     [parcels],
   );
   const devicePostcodes = usePostcodeMemory();
-  // The account's own postcodes first, then the ones this device gave without it. A postcode stored without its country
-  // is from the carrier's home where its lookup reads the country, and where its field takes only its own countries'.
+  const settingsPostcode = mode === 'api' ? preferences?.deliveryPostcode ?? null : null;
+  // The delivery postcode saved in Settings first, then the account's parcels', then the ones this device gave without
+  // it. A postcode stored without its country is from the carrier's home where its lookup reads the country, and where
+  // its field takes only its own countries'.
   const givenPostcodes = useMemo(
     () => [
+      ...settingsPostcode ? [{ carrier: null, postcode: settingsPostcode.postcode, country: settingsPostcode.country }] : [],
       ...[...parcels]
         .filter((parcel) => parcel.dpdPostcode)
         .sort((first, second) => second.createdAt.localeCompare(first.createdAt))
@@ -476,7 +479,7 @@ export default function App({
         })),
       ...devicePostcodes,
     ],
-    [parcels, devicePostcodes],
+    [settingsPostcode, parcels, devicePostcodes],
   );
 
   // The other cards glide into place when a parcel leaves or returns.

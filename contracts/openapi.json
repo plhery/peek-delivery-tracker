@@ -160256,6 +160256,17 @@
           "friends": {
             "$ref": "#/components/schemas/FriendsExport"
           },
+          "deliveryPostcode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeliveryPostcode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The delivery postcode saved in Settings, or null for none."
+          },
           "deliveryEmails": {
             "$ref": "#/components/schemas/DeliveryEmailsExport"
           },
@@ -167921,6 +167932,17 @@
               "type": "boolean"
             },
             "description": "The advanced switches (Settings > Preferences > Advanced, docs/ADVANCED.md), by name, each off until the account switches it on. A response names every switch this server offers (shared/advanced-switches.json); a request names those to switch, and the others stay."
+          },
+          "deliveryPostcode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DeliveryPostcode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The delivery postcode saved in Settings (\"Delivery postcode\"), or null for none. A request that sends null clears it; one that leaves it out keeps it."
           }
         }
       },
@@ -171711,6 +171733,29 @@
           "disconnected"
         ],
         "description": "Why the phone stopped reading a shop's site, until the reader signs in again, answers the site's check or connects it again."
+      },
+      "DeliveryPostcode": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "postcode",
+          "country"
+        ],
+        "description": "The delivery postcode an account saved in Settings, and the country it is from. Peek gives it to the account's parcels whose carrier shows more with a postcode or asks for one, before the postcodes its earlier parcels were given; a parcel's own postcode comes first.",
+        "properties": {
+          "postcode": {
+            "type": "string",
+            "minLength": 3,
+            "maxLength": 12,
+            "pattern": "^[A-Za-z0-9]+(?:[ -][A-Za-z0-9]+)*$",
+            "description": "As carriers print it. The server keeps it in capitals with single spaces, and refuses one without a digit."
+          },
+          "country": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}$",
+            "description": "The ISO 3166-1 country the postcode is from."
+          }
+        }
       }
     }
   }

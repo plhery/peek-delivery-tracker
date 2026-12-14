@@ -49,6 +49,7 @@ data class AccountExportResponse(
     val account: AccountExportAccount,
     val packages: List<Parcel>,
     val friends: FriendsExport? = null,
+    val deliveryPostcode: DeliveryPostcode? = null,
     val deliveryEmails: DeliveryEmailsExport? = null,
     val addByEmail: AddByEmail? = null,
     val assistants: List<AssistantConnection>? = null,
@@ -11664,6 +11665,7 @@ data class NotificationPreferences(
     val clock: NotificationPreferencesClock? = null,
     val distance: NotificationPreferencesDistance? = null,
     val advanced: Map<String, Boolean>? = null,
+    val deliveryPostcode: DeliveryPostcode? = null,
 )
 
 @Serializable
@@ -12799,6 +12801,12 @@ enum class ShopPause(val rawValue: String) {
         fun fromRawValue(rawValue: String): ShopPause? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
+
+@Serializable
+data class DeliveryPostcode(
+    val postcode: String,
+    val country: String,
+)
 
 @Serializable
 enum class CarrierDetectionResponseAmazonShippingStatus(val rawValue: String) {

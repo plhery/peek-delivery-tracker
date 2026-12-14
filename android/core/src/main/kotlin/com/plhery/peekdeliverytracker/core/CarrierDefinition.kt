@@ -4,6 +4,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
 
 @Serializable
 data class CarrierRequirement(
@@ -119,21 +120,32 @@ data class CarrierRequirement(
     }
 }
 
-/** A postcode given to a carrier for an earlier parcel. */
+/**
+ * A postcode given to a carrier for an earlier parcel, or, where [settings], the delivery postcode the account saved in
+ * Settings, given to no carrier ([CarrierId.Unknown]) and always with its country ([DeliveryPostcodeSetting.given]).
+ */
 @Serializable
 data class GivenPostcode(
     val carrier: CarrierId,
     val postcode: String,
     val country: String? = null,
+    /** The account's Settings postcode, which comes first wherever it fits; never kept on the phone. */
+    @Transient val settings: Boolean = false,
 ) {
     companion object {
         /**
-         * What the add sheet suggests from: the postcodes of the account's parcels, newest parcel first, then
-         * the ones this phone remembers, in their order. A parcel's postcode stored without its country is from its
-         * carrier's home where its lookup reads the country, as only another country is stored.
+         * What the add sheet suggests from: the delivery postcode saved in Settings (`saved`, an account's only), then
+         * the postcodes of the account's parcels, newest parcel first, then the ones this phone remembers, in their
+         * order. A parcel's postcode stored without its country is from its carrier's home where its lookup reads the
+         * country, as only another country is stored.
          */
-        fun candidates(parcels: List<Parcel>, remembered: List<GivenPostcode>, catalog: CarrierCatalog = CarrierCatalog.shared): List<GivenPostcode> =
-            parcels.sortedWith { left, right -> right.createdAt.compareTo(left.createdAt) }
+        fun candidates(
+            parcels: List<Parcel>,
+            remembered: List<GivenPostcode>,
+            catalog: CarrierCatalog = CarrierCatalog.shared,
+            saved: GivenPostcode? = null,
+        ): List<GivenPostcode> =
+            listOfNotNull(saved) + parcels.sortedWith { left, right -> right.createdAt.compareTo(left.createdAt) }
                 .mapNotNull { parcel -> parcel.dpdPostcode?.let { postcode ->
                     val home = if (catalog.readsPostcodeCountry(parcel.carrier)) catalog.homeCountry(parcel.carrier) else null
                     val country = parcel.carrierData?.postcodeCountry?.takeIf { it.postcode == postcode }?.country ?: home

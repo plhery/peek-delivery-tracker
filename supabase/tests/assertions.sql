@@ -879,6 +879,31 @@ begin
     raise exception 'Peek AI could not be switched back on, or its owner cannot read it';
   end if;
 
+  -- The delivery postcode is saved and cleared alone, read by its owner, and kept only as the server writes it.
+  perform public.set_owned_delivery_postcode('8001', 'CH');
+  if not has_column_privilege('authenticated', 'public.notification_preferences', 'delivery_postcode', 'SELECT')
+      or not exists (
+        select 1 from public.notification_preferences where user_id = auth.uid()
+          and delivery_postcode = '8001' and delivery_postcode_country = 'CH' and show_peek_ai is true and clock = '12'
+          and enabled_stages = array['customs', 'out_for_delivery', 'delivered']
+      ) then
+    raise exception 'The delivery postcode was not saved, changed other preferences, or its owner cannot read it';
+  end if;
+  begin
+    perform public.set_owned_delivery_postcode('8001', null);
+    raise exception 'A delivery postcode was saved without its country';
+  exception when invalid_parameter_value then null;
+  end;
+  begin
+    perform public.set_owned_delivery_postcode('sw1a 1aa', 'GB');
+    raise exception 'A delivery postcode in small letters was saved';
+  exception when check_violation then null;
+  end;
+  perform public.set_owned_delivery_postcode(null, null);
+  if exists (select 1 from public.notification_preferences where user_id = auth.uid() and delivery_postcode is not null) then
+    raise exception 'The delivery postcode could not be cleared';
+  end if;
+
   -- The delivery email is not chosen until asked for. A server from before it
   -- sends four arguments by name, as PostgREST calls them: they keep the choice.
   if exists (

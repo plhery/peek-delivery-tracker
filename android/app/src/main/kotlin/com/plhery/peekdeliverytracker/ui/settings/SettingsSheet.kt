@@ -441,8 +441,8 @@ internal fun Modifier.edgeSwipeBack(enabled: Boolean, push: Animatable<Float, *>
  * Add parcels by email ([inboxShown]) and Assistants ([assistantsShown]) for an account from the first frame, unless
  * the server answered 404 for it, and Import from shops where the server offers it a shop to read
  * ([shopImportOffered]), counted once as it shows, a group shown only with one of them, the
- * appearance, the language, the time format, the distance and weight units and the new-update dot, and
- * the data's row over the site's, 24 apart and 24 in, 520 wide at most, on the app's ground. It loads the
+ * appearance, the language, the time format, the distance and weight units, the new-update dot, Peek AI and an
+ * account's delivery postcode ([SettingsDeliveryPostcodeRow]), and the data's row over the site's, 24 apart and 24 in, 520 wide at most, on the app's ground. It loads the
  * notifications' state as it opens (`.task`).
  */
 @Composable
@@ -606,6 +606,12 @@ private fun SettingsRootPage(
                                 detail = localized("settings.peekAiHint"),
                                 leading = { PeekAiSparkle(colors.ink, type.scaled(12f, IosTextStyle.Subheadline).dp) },
                             )
+                        }
+                        // The postcode Peek gives carriers that need one, an account's only, once its preferences are read.
+                        val signedIn = session is AuthenticationState.SignedIn && !demo && !guest
+                        preferences?.takeIf { signedIn }?.let { loaded ->
+                            SettingsDivider()
+                            SettingsDeliveryPostcodeRow(source, loaded.deliveryPostcode)
                         }
                     }
                     SettingsGroup {
@@ -1046,6 +1052,12 @@ internal const val SETTINGS_ASSISTANTS = "$SETTINGS_SHEET.assistants"
 internal const val SETTINGS_SHOP_IMPORT = "$SETTINGS_SHEET.shopImport"
 internal const val SETTINGS_MARK_NEW_UPDATES = "$SETTINGS_SHEET.markNewUpdates"
 internal const val SETTINGS_PEEK_AI = "$SETTINGS_SHEET.peekAi"
+internal const val SETTINGS_DELIVERY_POSTCODE = "$SETTINGS_SHEET.deliveryPostcode"
+internal const val SETTINGS_DELIVERY_POSTCODE_COUNTRY = "$SETTINGS_DELIVERY_POSTCODE.country"
+internal const val SETTINGS_DELIVERY_POSTCODE_FIELD = "$SETTINGS_DELIVERY_POSTCODE.field"
+internal const val SETTINGS_DELIVERY_POSTCODE_SAVE = "$SETTINGS_DELIVERY_POSTCODE.save"
+internal const val SETTINGS_DELIVERY_POSTCODE_FORGET = "$SETTINGS_DELIVERY_POSTCODE.forget"
+internal const val SETTINGS_DELIVERY_POSTCODE_NOTE = "$SETTINGS_DELIVERY_POSTCODE.note"
 internal const val SETTINGS_ACCOUNT_DATA = "$SETTINGS_SHEET.accountData"
 internal const val SETTINGS_SERVER = "$SETTINGS_SHEET.server"
 internal const val SETTINGS_HOME_PAGE = "$SETTINGS_SHEET.homePage"

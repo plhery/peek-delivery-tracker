@@ -50,6 +50,7 @@ struct AccountExportResponse: Codable, Equatable, Hashable, Sendable {
     var account: AccountExportAccount
     var packages: [Parcel]
     var friends: FriendsExport? = nil
+    var deliveryPostcode: DeliveryPostcode? = nil
     var deliveryEmails: DeliveryEmailsExport? = nil
     var addByEmail: AddByEmail? = nil
     var assistants: [AssistantConnection]? = nil
@@ -11720,6 +11721,7 @@ struct NotificationPreferences: Codable, Equatable, Hashable, Sendable {
     var clock: NotificationPreferencesClock? = nil
     var distance: NotificationPreferencesDistance? = nil
     var advanced: [String: Bool]? = nil
+    var deliveryPostcode: DeliveryPostcode? = nil
 }
 
 struct DeliveryEmailSwitchRequest: Codable, Equatable, Hashable, Sendable {
@@ -12878,6 +12880,11 @@ enum ShopPause: String, Codable, CaseIterable, Hashable, Sendable, Identifiable 
     case disconnected
 
     var id: String { rawValue }
+}
+
+struct DeliveryPostcode: Codable, Equatable, Hashable, Sendable {
+    var postcode: String
+    var country: String
 }
 
 enum CarrierDetectionResponseAmazonShippingStatus: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

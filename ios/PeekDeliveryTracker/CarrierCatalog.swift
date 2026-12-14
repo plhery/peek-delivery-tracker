@@ -1103,9 +1103,14 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     /// Most parcels go to the same address. A field that reads the postcode's country takes one only from a country it
     /// lists (`givenPostcodeCountry`), the one chosen beside it once one is, in that country's shape, and the postcode
     /// brings its country. `given` holds the countries as recorded (`candidates`): one given to a carrier that reads the
-    /// country and kept without it is from a country not known, and fills no such field.
+    /// country and kept without it is from a country not known, and fills no such field. The account's delivery
+    /// postcode from Settings (`settings`) comes first, ahead of the one given to the same carrier, wherever it fits
+    /// (`settingsPostcode`).
     func rememberedPostcode(for carrier: CarrierID, requirement: CarrierRequirement, among given: [GivenPostcode],
-                            chosen: String? = nil) -> GivenPostcode? {
+                            chosen: String? = nil, settings: DeliveryPostcode? = nil) -> GivenPostcode? {
+        if let settings, let saved = settingsPostcode(settings, for: carrier, requirement: requirement, chosen: chosen) {
+            return saved
+        }
         let readsCountry = requirement.readsCountry == true
         let countries = postcodeCountries(for: carrier, requirement: requirement)
         let fitting = given.compactMap { entry -> GivenPostcode? in
@@ -1118,6 +1123,27 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 .map { GivenPostcode(carrier: entry.carrier, postcode: $0, country: readsCountry ? country : nil) }
         }
         return fitting.first { $0.carrier == carrier } ?? fitting.first
+    }
+
+    /// The account's delivery postcode from Settings, as `carrier`'s field (`requirement`, before a country shapes it)
+    /// takes it, or nil where it does not fit: its shape must fit the field, as a postcode given before must. Where the
+    /// carrier's lookup reads the postcode's country, its country must be one the field offers, and the one chosen
+    /// beside it once one is; where it reads the postcode alone, any when its field takes any country's postcode,
+    /// otherwise one of the carrier's own countries (any when the catalog lists none for it), as the server gives it.
+    func settingsPostcode(_ saved: DeliveryPostcode, for carrier: CarrierID, requirement: CarrierRequirement,
+                          chosen: String? = nil) -> GivenPostcode? {
+        let country = saved.country.uppercased()
+        let readsCountry = requirement.readsCountry == true
+        if readsCountry {
+            guard postcodeCountries(for: carrier, requirement: requirement).contains(country),
+                  chosen == nil || chosen == country else { return nil }
+        } else {
+            let own = info(for: carrier).countries ?? []
+            guard own.isEmpty || own.contains(country) || requirement.takesAnyPostcode else { return nil }
+        }
+        let field = postcodeRequirement(requirement, for: carrier, country: readsCountry ? country : homeCountry(of: carrier))
+        return field.suggestedPostcode(for: carrier, among: [GivenPostcode(carrier: carrier, postcode: saved.postcode)])
+            .map { GivenPostcode(carrier: carrier, postcode: $0, country: readsCountry ? country : nil) }
     }
 
     /// The country sent with a postcode: none without one, nor for the carrier's home country, so a

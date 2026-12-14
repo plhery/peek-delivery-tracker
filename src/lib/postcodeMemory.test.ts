@@ -95,6 +95,26 @@ describe('remembered postcodes', () => {
     expect(rememberedPostcode('gls-ch', GLS, glsSwitzerland, [{ carrier: 'dhl', postcode: '8004' }])).toEqual({ postcode: '8004', country: 'CH' });
   });
 
+  it('gives the delivery postcode saved in Settings first, where the carrier serves its country and takes its shape', () => {
+    const settings = (postcode: string, country: string): GivenPostcode => ({ carrier: null, postcode, country });
+    const own = { carrier: 'gls-ch', postcode: '3011' } as const;
+    // Ahead of the one given the same carrier.
+    expect(rememberedPostcode('gls-ch', GLS, glsSwitzerland, [settings('8001', 'CH'), own])).toEqual({ postcode: '8001', country: 'CH' });
+    // GLS Switzerland reads the postcode alone and serves Switzerland: a Belgian one of its shape is not from there.
+    expect(gls([settings('1000', 'BE'), own])).toBe('3011');
+    // Nor a Swiss one of another shape.
+    expect(gls([settings('80010', 'CH'), own])).toBe('3011');
+    // DPD Switzerland reads the postcode alone and takes any country's.
+    expect(rememberedPostcode('dpd', DPD, dpd, [settings('75001', 'FR')])?.postcode).toBe('75001');
+    // A field that reads the country takes it with its country, the reader's choice once they make one.
+    expect(rememberedPostcode('mondial-relay', MONDIAL, mondialRelay, [settings('1000', 'BE'), { carrier: 'mondial-relay', postcode: '75002', country: 'FR' }]))
+      .toEqual({ postcode: '1000', country: 'BE' });
+    expect(rememberedPostcode('mondial-relay', MONDIAL, mondialRelay,
+      [settings('1000', 'BE'), { carrier: 'mondial-relay', postcode: '75002', country: 'FR' }], 'FR')).toEqual({ postcode: '75002', country: 'FR' });
+    // Without its country it goes nowhere.
+    expect(gls([{ carrier: null, postcode: '8001' }])).toBeUndefined();
+  });
+
   it('fills a required field and offers it to an optional one, until the reader types', () => {
     const given = [{ carrier: 'dpd' as const, postcode: '8004' }];
     const offered = { postcode: '8004', country: 'CH' };

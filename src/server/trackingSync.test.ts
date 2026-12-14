@@ -1701,6 +1701,29 @@ describe('TrackingSyncService', () => {
     expect(client.accountPostcodes).not.toHaveBeenCalled();
   });
 
+  it('gives the postcode saved in Settings first, and counts which kind each parcel was given', async () => {
+    const answer: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: 'In transit',
+      last_update: '2026-10-20T07:00:00Z', events: [{ time: '2026-10-20T07:00:00Z', description: 'In transit', stage: 'in_transit' }] };
+    const given = vi.spyOn(metrics, 'recordAccountPostcodeGiven');
+    const give = async (carrier: string, postcodes: JsonObject[]) => {
+      const parcel = { id: 'given', user_id: 'owner', carrier, tracking_number: '06080000000001', current_stage: 'in_transit',
+        dpd_postcode: null, archived_at: null, carrier_data: {}, tracking_generation: 'generation' };
+      const client = { ...fakeClient([parcel]), accountPostcodes: vi.fn().mockResolvedValue(postcodes),
+        giveAccountPostcode: vi.fn().mockResolvedValue(true), enqueueSyncJob: vi.fn().mockResolvedValue({ row: {}, queued: true }) };
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(answer) },
+        null, () => new Date('2026-10-20T08:00:00Z')).syncPackage(parcel);
+      return client.giveAccountPostcode.mock.calls.map((call) => call[2].dpd_postcode);
+    };
+    const settings = { settings: true, dpd_postcode: '8001', postcode_country: 'CH' };
+    expect(await give('dpd', [settings, { carrier: 'dpd', dpd_postcode: '8000' }])).toEqual(['8001']);
+    expect(given).toHaveBeenCalledExactlyOnceWith('settings', 'shows_more');
+    // A Settings postcode DPD Germany does not take: the parcels' own.
+    given.mockClear();
+    expect(await give('dpd-de', [settings, { carrier: 'dpd', dpd_postcode: '10115', postcode_country: { postcode: '10115', country: 'DE' } }]))
+      .toEqual(['10115']);
+    expect(given).toHaveBeenCalledExactlyOnceWith('parcels', 'shows_more');
+  });
+
   it('files an account parcel GLS asks the postcode for under GLS, with the postcode the account gave GLS', async () => {
     const parcel: JsonObject = { id: 'asked', user_id: 'owner', carrier: 'unknown', tracking_number: '123459999981',
       current_stage: 'pending', dpd_postcode: null, archived_at: null, carrier_data: {}, tracking_generation: 'generation' };

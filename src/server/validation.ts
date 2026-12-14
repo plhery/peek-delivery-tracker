@@ -8,7 +8,7 @@ import {
   type ApiParcelFeedbackReason,
 } from '../generated/apiContract';
 import { addableTrackingNumber, carrierInfo, carrierTrackingNumber, normalizeTrackingNumber, notTrackingNumber } from '../lib/carriers';
-import { readsPostcodeCountry, sentPostcodeCountry, takesAnyPostcode } from '../lib/postcodeCountry';
+import { anyCountryPostcode, COUNTRIES, printedPostcode, readsPostcodeCountry, sentPostcodeCountry, takesAnyPostcode } from '../lib/postcodeCountry';
 import type { CarrierId } from '../types';
 import { amazonAccountMessage } from './amazonGuide';
 import { ALERT_PRESET_STAGES, ALL_NOTIFICATION_STAGES } from '../lib/notificationPresets';
@@ -663,6 +663,27 @@ export interface NotificationPreferencesValues {
   showPeekAi: boolean | null;
   /** Advanced switches to switch on (true) or off (false), by name; the others stay. Null changes none. */
   advanced: Record<string, boolean> | null;
+  /** The delivery postcode saved in Settings, or null to clear it. Undefined keeps the stored one: the request left it out. */
+  deliveryPostcode: DeliveryPostcodeValue | null | undefined;
+}
+
+/** The delivery postcode an account saves in Settings, and the country it is from. */
+export interface DeliveryPostcodeValue { postcode: string; country: string }
+
+/**
+ * The delivery postcode a save sends (`deliveryPostcode`): `{ postcode, country }`, written as carriers print it, in
+ * capitals with single spaces, or null to clear it. Undefined when the save leaves it out.
+ */
+export function deliveryPostcodeValue(value: unknown): DeliveryPostcodeValue | null | undefined {
+  if (value === undefined || value === null) return value;
+  if (!isRecord(value) || typeof value.postcode !== 'string' || typeof value.country !== 'string') {
+    throw new HttpError(400, 'Send the delivery postcode with its country, or null to clear it');
+  }
+  const postcode = printedPostcode(value.postcode);
+  const country = value.country.trim().toUpperCase();
+  if (!COUNTRIES.includes(country)) throw new HttpError(400, 'Choose the country the postcode is from');
+  if (!anyCountryPostcode(postcode)) throw new HttpError(400, 'Use a valid postcode');
+  return { postcode, country };
 }
 
 /** `switches`: the advanced switches this server offers (shared/advanced-switches.json). */
@@ -740,6 +761,7 @@ export function notificationPreferences(payload: JsonObject, switches: readonly 
     distance,
     showPeekAi,
     advanced: advanced as Record<string, boolean> | null,
+    deliveryPostcode: deliveryPostcodeValue(payload.deliveryPostcode),
   };
 }
 
@@ -747,6 +769,13 @@ export function notificationPreferences(payload: JsonObject, switches: readonly 
  * The preferences as stored, and whether this server can email the account at all. `advanced_switches`, the names the
  * account has on, gives each switch this server offers (`switches`) as on or off.
  */
+/** The delivery postcode the account saved in Settings, from its preferences row, or null for none. */
+export function savedDeliveryPostcode(row: JsonObject): DeliveryPostcodeValue | null {
+  return typeof row.delivery_postcode === 'string' && typeof row.delivery_postcode_country === 'string'
+    ? { postcode: row.delivery_postcode, country: row.delivery_postcode_country }
+    : null;
+}
+
 export function notificationPreferencesResponse(row: JsonObject, emailAvailable: boolean, switches: readonly string[] = ADVANCED_SWITCH_NAMES): JsonObject {
   const switchedOn = Array.isArray(row.advanced_switches) ? row.advanced_switches : [];
   const shortTime = (value: unknown) => typeof value === 'string' ? value.slice(0, 5) : null;
@@ -760,6 +789,7 @@ export function notificationPreferencesResponse(row: JsonObject, emailAvailable:
     markNewUpdates: row.mark_new_updates === true,
     showPeekAi: row.show_peek_ai !== false,
     advanced: Object.fromEntries(switches.map((name) => [name, switchedOn.includes(name)])),
+    deliveryPostcode: savedDeliveryPostcode(row),
     // None until an app has sent them.
     ...(row.clock === '24' || row.clock === '12' ? { clock: row.clock } : {}),
     ...(row.distance === 'km' || row.distance === 'mi' ? { distance: row.distance } : {}),

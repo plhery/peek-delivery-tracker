@@ -2,6 +2,7 @@ import { LanguageControl, useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { useAppearance, type Appearance } from '../lib/appearance';
 import type { ApiAuth } from '../lib/apiClient';
+import { laterCode } from '../lib/laterCode';
 import { useMarkNewUpdatesChoice } from '../lib/newUpdate';
 import { useShowPeekAiChoice } from '../lib/peekAi';
 import { clockPreference, distancePreference, weightPreference } from '../lib/units';
@@ -9,10 +10,13 @@ import { useSite } from '../SiteContext';
 import { AdvancedSettings } from './AdvancedSettings';
 import { PeekAiSparkle } from './PeekAiParts';
 
+/** The delivery postcode's row reads the carrier catalog, which the landing's first scripts leave out: fetched once an account's Settings show. */
+const postcodeRowCode = laterCode(() => import('./DeliveryPostcodeSetting'), () => false);
+
 /**
  * The reader’s preferences: appearance, time format, distance and weight units, the new-update mark and Peek AI, kept in
  * this browser, then the advanced switches once there are any. Peek AI's switch only where the server offers it. With `apiAuth`, the mark's, Peek AI's and the advanced
- * switches' choices follow the account to its other devices; with `language`, the language too.
+ * switches' choices follow the account to its other devices, and the account's delivery postcode shows; with `language`, the language too.
  */
 export function PreferenceSettings({ apiAuth, language = false }: { apiAuth?: ApiAuth; language?: boolean }) {
   const { t, clock, setClock, distance, setDistance, weight, setWeight, automatic } = useI18n();
@@ -20,6 +24,7 @@ export function PreferenceSettings({ apiAuth, language = false }: { apiAuth?: Ap
   const [markNewUpdates, setMarkNewUpdates] = useMarkNewUpdatesChoice(apiAuth);
   const [showPeekAi, setShowPeekAi] = useShowPeekAiChoice(apiAuth);
   const { peekAi } = useSite();
+  const PostcodeRow = postcodeRowCode.useCode(Boolean(apiAuth))?.DeliveryPostcodeSetting;
   return <><section className="settings-group" aria-labelledby="settings-preferences"><h3 className="settings-group__title" id="settings-preferences">{t('settings.preferences')}</h3>
     <div className="settings-box"><fieldset className="settings-appearance"><legend>{t('native.appearance.title')}</legend>
       <div>{(['system', 'light', 'dark'] as Appearance[]).map((option) => <button type="button" key={option} aria-pressed={appearance === option} onClick={() => { setAppearance(option); trackAction('appearance-change'); }}><span className={`settings-mini-screen settings-mini-screen--${option}`} aria-hidden="true"><i /><i /></span>{t(`native.appearance.${option}`)}</button>)}</div>
@@ -59,6 +64,7 @@ export function PreferenceSettings({ apiAuth, language = false }: { apiAuth?: Ap
         <span className="settings-mark__text"><span id="settings-peek-ai-label" className="settings-peek-ai"><PeekAiSparkle />{t('peekAi.name')}</span><small id="settings-peek-ai-hint">{t('settings.peekAiHint')}</small></span>
         <span className="settings-switch" aria-hidden="true" />
       </button>}
+      {apiAuth && PostcodeRow && <PostcodeRow apiAuth={apiAuth} />}
     </div>
   </section>
   <AdvancedSettings apiAuth={apiAuth} /></>;

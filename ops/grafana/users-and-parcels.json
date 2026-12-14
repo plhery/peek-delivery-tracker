@@ -8172,6 +8172,203 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 119,
+      "title": "Delivery postcode in Settings",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 425,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 120,
+      "title": "Delivery postcode in Settings: shown, saved and forgotten, per week",
+      "description": "The delivery postcode row in Settings, which only signed-in accounts see, each week (from Monday, UTC) and platform. Row shown: Settings opened with the row there, and the sessions that did. Saved: a postcode the server kept. Forgotten: Forget this postcode, once the server cleared it. How often Peek gave the saved postcode to a parcel is beside it. From Umami's delivery-postcode-shown, delivery-postcode-save and delivery-postcode-clear events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 426,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  count(*) filter (where e.event_name = 'delivery-postcode-shown') as \"Row shown\",\n  count(distinct e.session_id) filter (where e.event_name = 'delivery-postcode-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name = 'delivery-postcode-save') as \"Saved\",\n  count(*) filter (where e.event_name = 'delivery-postcode-clear') as \"Forgotten\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('delivery-postcode-shown', 'delivery-postcode-save', 'delivery-postcode-clear')\ngroup by 1, 2\norder by 1 desc, 2"
+        }
+      ]
+    },
+    {
+      "type": "timeseries",
+      "id": 121,
+      "title": "Account postcodes given to parcels, daily",
+      "description": "Parcels Peek gave their owner's delivery postcode each day, from Prometheus: settings is the one saved in Settings, parcels one the account gave an earlier parcel. shows_more for a carrier that shows more with it, asked for one that asked for it. The counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 426,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (source, reason) (increase(account_postcode_given_total[1d]))",
+          "legendFormat": "{{source}}, {{reason}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "type": "stat",
+      "id": 122,
+      "title": "Accounts with a delivery postcode",
+      "description": "Accounts with a delivery postcode saved in Settings. From metrics.delivery_postcodes.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${datasource}"
+      },
+      "gridPos": {
+        "x": 18,
+        "y": 426,
+        "w": 6,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${datasource}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "select accounts as \"Accounts\" from metrics.delivery_postcodes"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "0",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "text",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "center",
+        "textMode": "value",
+        "wideLayout": true
+      }
     }
   ]
 }

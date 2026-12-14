@@ -12,6 +12,7 @@ import { inboundEmailConfigured, inboxAddress } from '../../../../src/server/inb
 import { withExportedNote } from '../../../../src/server/parcelNotes';
 import { accountOrders } from '../../../../src/server/parcelOrders';
 import { accountShopWaits } from '../../../../src/server/shopWaits';
+import { savedDeliveryPostcode } from '../../../../src/server/validation';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -29,6 +30,8 @@ export const GET = apiRoute(async (context) => {
     // When its apps last read its parcels is the server's to read: the account's own token cannot.
     account: { id: user.id, email: user.email, lastOpenedAt: await requireService(context).accountLastOpened(user.id) },
     friends: { profile: snapshot.profile, connections: snapshot.friends.map(({ id, nickname }) => ({ id, nickname })) },
+    // The delivery postcode saved in Settings, which Peek gives the account's parcels that ask for one.
+    deliveryPostcode: savedDeliveryPostcode(preferences),
     // The choice about the delivery email, and each email that was sent: for which parcel, and when.
     deliveryEmails: {
       enabled: typeof preferences.email_on_delivery === 'boolean' ? preferences.email_on_delivery : null,

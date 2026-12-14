@@ -54,10 +54,14 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NotificationAuthorizationStatus
 import com.plhery.peekdeliverytracker.core.NotificationPreset
+import com.plhery.peekdeliverytracker.core.TrackingLocation
+import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
+import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.platform.PlayListing
 import com.plhery.peekdeliverytracker.platform.Store
@@ -600,6 +604,105 @@ class SettingsTest {
         assertEquals("peek-ai-on", source.actions.last())
         press(SETTINGS_CLOSE)
         assertTrue(says())
+    }
+
+    /** An account's preferences as read, with `postcode` saved in Settings. */
+    private fun FakeDeliveries.preferences(postcode: DeliveryPostcode? = null) {
+        notificationPreferences.value = NotificationPreferences(
+            enabledStages = NotificationPreset.Important.stages, timezone = "Europe/Zurich", deliveryPostcode = postcode,
+        )
+    }
+
+    private fun fieldText(tag: String): String =
+        node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty()
+
+    /**
+     * An account's Delivery postcode, after Peek AI, counted as it shows: Save is off until a postcode is typed beside a
+     * country; one of the wrong shape asks for one like the country's example and is not sent; one with a postcode's
+     * shape is saved in capitals, counted and confirmed; Forget this postcode clears it, counted too. A failed save says
+     * so, and what was saved stays.
+     */
+    @Test
+    fun anAccountSavesAndForgetsItsDeliveryPostcode() {
+        show { preferences() }
+        open()
+        assertTrue(source.actions.contains("delivery-postcode-shown"))
+        node(SETTINGS_DELIVERY_POSTCODE).performScrollTo()
+        assertTrue(shows(text("settings.deliveryPostcode")))
+        assertTrue(shows(text("settings.deliveryPostcodeHint")))
+        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE_FORGET))
+        node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsNotEnabled()
+
+        node(SETTINGS_DELIVERY_POSTCODE_COUNTRY).performScrollTo().performClick()
+        settle()
+        node(deliveryPostcodeCountryTag("CH")).performScrollTo().performClick()
+        settle()
+        node(SETTINGS_DELIVERY_POSTCODE_FIELD).performTextReplacement("80")
+        settle()
+        tap(SETTINGS_DELIVERY_POSTCODE_SAVE)
+        assertTrue(shows(text("settings.deliveryPostcodeInvalid", mapOf("example" to CarrierCatalog.postcodeExamples.getValue("CH")))))
+        assertTrue(source.savedDeliveryPostcodes.isEmpty())
+
+        node(SETTINGS_DELIVERY_POSTCODE_FIELD).performTextReplacement("8001")
+        settle()
+        assertFalse(shows(text("settings.deliveryPostcodeInvalid", mapOf("example" to CarrierCatalog.postcodeExamples.getValue("CH")))))
+        tap(SETTINGS_DELIVERY_POSTCODE_SAVE)
+        assertEquals(listOf(DeliveryPostcode("8001", "CH")), source.savedDeliveryPostcodes)
+        assertEquals("delivery-postcode-save", source.actions.last())
+        assertEquals(DeliveryPostcode("8001", "CH"), source.notificationPreferences.value?.deliveryPostcode)
+        assertTrue(shows(text("settings.deliveryPostcodeSaved")))
+        assertEquals("8001", fieldText(SETTINGS_DELIVERY_POSTCODE_FIELD))
+        // Nothing new to save.
+        node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsNotEnabled()
+
+        tap(SETTINGS_DELIVERY_POSTCODE_FORGET)
+        assertEquals(null, source.savedDeliveryPostcodes.last())
+        assertEquals("delivery-postcode-clear", source.actions.last())
+        assertNull(source.notificationPreferences.value?.deliveryPostcode)
+        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE_FORGET))
+        assertEquals("", fieldText(SETTINGS_DELIVERY_POSTCODE_FIELD))
+
+        source.accountFailure = IOException("offline")
+        node(SETTINGS_DELIVERY_POSTCODE_FIELD).performTextReplacement("8004")
+        settle()
+        tap(SETTINGS_DELIVERY_POSTCODE_SAVE)
+        assertTrue(shows(text("notifications.error.save")))
+        assertNull(source.notificationPreferences.value?.deliveryPostcode)
+    }
+
+    /** A saved postcode starts the row on its country and itself, typed in capitals over it; a guest and the demo have no row. */
+    @Test
+    fun theRowStartsOnTheSavedPostcode() {
+        show { preferences(DeliveryPostcode("75001", "FR")) }
+        open()
+        node(SETTINGS_DELIVERY_POSTCODE).performScrollTo()
+        assertEquals("75001", fieldText(SETTINGS_DELIVERY_POSTCODE_FIELD))
+        val country = node(SETTINGS_DELIVERY_POSTCODE_COUNTRY).fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
+        assertEquals(TrackingLocation.countryName("FR", AppLanguage.En), country)
+        node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsNotEnabled()
+        node(SETTINGS_DELIVERY_POSTCODE_FORGET).assertIsEnabled()
+        node(SETTINGS_DELIVERY_POSTCODE_FIELD).performTextReplacement("sw1a 1aa")
+        settle()
+        assertEquals("SW1A 1AA", fieldText(SETTINGS_DELIVERY_POSTCODE_FIELD))
+        node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsEnabled()
+    }
+
+    @Test
+    fun aGuestHasNoDeliveryPostcode() {
+        show(AuthenticationState.Welcome) {
+            isGuest = true
+            preferences(DeliveryPostcode("75001", "FR"))
+        }
+        open()
+        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE))
+        assertFalse(source.actions.contains("delivery-postcode-shown"))
+    }
+
+    @Test
+    fun theDemoHasNoDeliveryPostcode() {
+        show(AuthenticationState.Demo) { preferences(DeliveryPostcode("75001", "FR")) }
+        open()
+        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE))
     }
 
     /** No Usage statistics row, for an account, a guest or the demo: the new-update dot's and Peek AI's are the page's only switches. */

@@ -1814,7 +1814,8 @@ struct ChangeCarrierView: View {
             phoneDigits = carrier == parcel.carrier ? parcel.phoneDigits ?? "" : ""
             postcodes = CarrierPostcodes(parcel: parcel)
             errorMessage = nil
-            postcodes.prepare(carrier, requirement: carrierPostcodeRequirement, among: store.givenPostcodes, catalog: catalog)
+            postcodes.prepare(carrier, requirement: carrierPostcodeRequirement, among: store.givenPostcodes,
+                              settings: store.settingsPostcode, catalog: catalog)
         }
         .task(id: refusalQuestion) {
             guard let question = refusalQuestion else { return }
@@ -2039,7 +2040,8 @@ struct ChangeCarrierView: View {
             }
             // An optional postcode is offered, never filled in for the reader.
             if let base = carrierPostcodeRequirement,
-               let suggestion = postcodes.offering(selectedCarrier, requirement: base, among: store.givenPostcodes, catalog: catalog) {
+               let suggestion = postcodes.offering(selectedCarrier, requirement: base, among: store.givenPostcodes,
+                                                   settings: store.settingsPostcode, catalog: catalog) {
                 Button(localizer.text("add.usePostcode", ["postcode": suggestion.postcode])) {
                     postcodes.use(suggestion.postcode, for: selectedCarrier, country: suggestion.country)
                 }

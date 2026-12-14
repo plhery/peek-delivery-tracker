@@ -458,6 +458,12 @@ class CarrierCatalog private constructor(
      * and the postcode brings its country. `given` holds the countries as recorded ([GivenPostcode.candidates]): one
      * given to a carrier that reads the country and kept without it is from a country not known, and fills no such
      * field.
+     *
+     * The account's delivery postcode saved in Settings ([GivenPostcode.settings]) comes before them all, ahead of the
+     * one given the same carrier, wherever it fits: the field takes it as from its country, which, where the lookup reads
+     * the country, is one the field lists and the one `chosen`, if any, and, where it reads the postcode alone, any when
+     * the field takes any country's postcode, otherwise one of the carrier's own (any, for a carrier that lists none), as
+     * the server gives it. Otherwise it is passed over.
      */
     fun rememberedPostcode(
         carrier: CarrierId,
@@ -467,7 +473,8 @@ class CarrierCatalog private constructor(
     ): GivenPostcode? {
         val readsCountry = requirement.readsCountry == true
         val countries = postcodeCountries(carrier, requirement)
-        val fitting = given.mapNotNull { entry ->
+        given.firstOrNull { it.settings }?.let { saved -> settingsPostcode(carrier, requirement, saved, chosen)?.let { return it } }
+        val fitting = given.filter { !it.settings }.mapNotNull { entry ->
             val country = if (readsCountry) givenPostcodeCountry(entry, homeUnrecorded = false) else homeCountry(carrier)
             if (readsCountry && (country == null || country !in countries || (chosen != null && chosen != country))) {
                 return@mapNotNull null
@@ -476,6 +483,21 @@ class CarrierCatalog private constructor(
                 ?.let { GivenPostcode(entry.carrier, it, if (readsCountry) country else null) }
         }
         return fitting.firstOrNull { it.carrier == carrier } ?: fitting.firstOrNull()
+    }
+
+    /** The Settings postcode (`saved`) as `carrier`'s field takes it ([rememberedPostcode]), or null where it does not fit. */
+    private fun settingsPostcode(carrier: CarrierId, requirement: CarrierRequirement, saved: GivenPostcode, chosen: String?): GivenPostcode? {
+        val country = saved.country?.uppercase() ?: return null
+        val readsCountry = requirement.readsCountry == true
+        val fits = if (readsCountry) {
+            country in postcodeCountries(carrier, requirement) && (chosen == null || chosen == country)
+        } else {
+            requirement.takesAnyPostcode || info(carrier).countries.let { own -> own.isNullOrEmpty() || country in own }
+        }
+        if (!fits) return null
+        val field = postcodeRequirement(requirement, carrier, if (readsCountry) country else homeCountry(carrier))
+        val postcode = field.suggestedPostcode(carrier, listOf(saved)) ?: return null
+        return GivenPostcode(carrier, postcode, if (readsCountry) country else null, settings = true)
     }
 
     /**

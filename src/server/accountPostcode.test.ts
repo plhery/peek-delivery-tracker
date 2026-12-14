@@ -3,7 +3,7 @@ import { IndeterminateError, TransportError } from 'universal-parcel-scraper';
 import type { StepRecord } from 'universal-parcel-scraper/node';
 import {
   accountPostcodeFor, accountPostcodeWrite, askedPostcodeCarrier, askedPostcodeWrite, handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark,
-  postcodeCleared, typedHandoffPostcode, wantsAccountPostcode,
+  postcodeCleared, settingsPostcodeChosen, typedHandoffPostcode, wantsAccountPostcode,
   wantsHandoffPostcode,
 } from './accountPostcode';
 import type { JsonObject } from './types';
@@ -132,6 +132,42 @@ describe('account postcode', () => {
     expect(accountPostcodeFor('spring-gds', number, [{ carrier: 'dpd-de', dpd_postcode: '10115' }])).toEqual({ postcode: '10115', country: 'DE' });
     // A carrier that reads the postcode alone still takes it by its shape.
     expect(accountPostcodeFor('gls-ch', '999999999916', [{ carrier: 'dpd', dpd_postcode: '8000' }])).toEqual({ postcode: '8000', country: null });
+  });
+
+  it('gives the delivery postcode saved in Settings first, to any carrier that serves its country and takes its shape', () => {
+    const settings = (postcode: string, country: string) => ({ settings: true, dpd_postcode: postcode, postcode_country: country });
+    const given = [{ carrier: 'dpd', dpd_postcode: '8000' }];
+    // Ahead of the one given the same carrier.
+    expect(accountPostcodeFor('dpd', '06080000000001', [settings('8001', 'CH'), ...given])).toEqual({ postcode: '8001', country: null, settings: true });
+    expect(settingsPostcodeChosen('dpd', '06080000000001', [settings('8001', 'CH'), ...given])).toBe(true);
+    expect(accountPostcodeWrite(parcel(), [settings('8001', 'CH'), ...given])).toMatchObject({ dpd_postcode: '8001', carrier_data: { account_postcode: true } });
+    // DPD Switzerland reads the postcode alone and takes any country's.
+    expect(accountPostcodeFor('dpd', '06080000000001', [settings('75001', 'FR'), ...given])).toMatchObject({ postcode: '75001', settings: true });
+    // DPD Germany takes German postcodes only: a Swiss one is not its shape, and a French one, though it has five
+    // digits, is not from its country. The parcels' postcodes come next.
+    const german = [{ carrier: 'dpd', dpd_postcode: '10115', postcode_country: { postcode: '10115', country: 'DE' } }];
+    expect(accountPostcodeFor('dpd-de', '06080000000001', [settings('8001', 'CH'), ...german])).toEqual({ postcode: '10115', country: null });
+    expect(accountPostcodeFor('dpd-de', '06080000000001', [settings('75001', 'FR'), ...german])).toEqual({ postcode: '10115', country: null });
+    expect(settingsPostcodeChosen('dpd-de', '06080000000001', [settings('75001', 'FR'), ...german])).toBe(false);
+    expect(accountPostcodeFor('dpd-de', '06080000000001', [settings('10117', 'DE'), ...german])).toMatchObject({ postcode: '10117', settings: true });
+    // A carrier that reads the country takes it with its country, from one it serves.
+    expect(accountPostcodeFor('spring-gds', '3SABCD000000001', [settings('10115', 'DE')])).toEqual({ postcode: '10115', country: 'DE', settings: true });
+    expect(accountPostcodeFor('spring-gds', '3SABCD000000001', [settings('1011 AB', 'NL')])).toEqual({ postcode: '1011 AB', country: null, settings: true });
+  });
+
+  it('files a parcel a carrier asks the postcode for with the one saved in Settings, before the one given that carrier', () => {
+    const routing = { version: 1, input_needed: { carrier: 'gls-de', field: 'dpdPostcode' } };
+    const asked = parcel({ carrier: 'unknown', tracking_number: '123459999981', current_stage: 'pending', carrier_data: { routing } });
+    expect(askedPostcodeWrite(asked, [
+      { settings: true, dpd_postcode: '10117', postcode_country: 'DE' },
+      { carrier: 'dpd', dpd_postcode: '8000' },
+      { carrier: 'gls-de', dpd_postcode: '10115' },
+    ])).toMatchObject({ carrier: 'gls-de', dpd_postcode: '10117', carrier_data: { account_postcode: true } });
+    // GLS Germany takes any country's postcode: a Swiss one goes too.
+    expect(askedPostcodeWrite(asked, [
+      { settings: true, dpd_postcode: '8001', postcode_country: 'CH' },
+      { carrier: 'gls-de', dpd_postcode: '10115' },
+    ])).toMatchObject({ dpd_postcode: '8001' });
   });
 });
 

@@ -750,3 +750,159 @@ final class PushRelayTests: XCTestCase {
         XCTAssertEqual(try Data(contentsOf: file), Data("locked".utf8))
     }
 }
+
+/// The delivery postcode an account saves in Settings: its shape, how its save is sent, and the copy the app reads.
+@MainActor
+final class DeliveryPostcodeTests: XCTestCase {
+    func testTheShapeIsCheckedAsTheServerChecksIt() {
+        for postcode in ["8001", "75001", "10115", "sw1a 1aa", " SW1A   1AA ", "1234-567", "K1A 0B1", "110 00"] {
+            XCTAssertTrue(DeliveryPostcode.fits(postcode), postcode)
+        }
+        for postcode in ["", "12", "ABCDE", "SW1A--1AA", "1234567890123", "8001!", "-8001"] {
+            XCTAssertFalse(DeliveryPostcode.fits(postcode), postcode)
+        }
+        XCTAssertEqual(DeliveryPostcode.printed("  sw1a \t 1aa "), "SW1A 1AA")
+        XCTAssertEqual(DeliveryPostcode.example(for: "FR", device: nil), "75001")
+        // A country without an example shows the device's.
+        XCTAssertEqual(DeliveryPostcode.example(for: "XK", device: "ch"), CarrierCatalog.postcodeExamples["CH"])
+    }
+
+    func testASaveSendsThePostcodeOrNullAndOtherSavesLeaveItOut() throws {
+        func sent(_ body: some Encodable) throws -> [String: Any] {
+            try XCTUnwrap(JSONSerialization.jsonObject(with: JSONEncoder.deliveryTracker.encode(body)) as? [String: Any])
+        }
+        let saved = try sent(DeliveryPostcodePatch(deliveryPostcode: DeliveryPostcode(postcode: "8001", country: "CH")))
+        XCTAssertEqual(saved["deliveryPostcode"] as? [String: String], ["postcode": "8001", "country": "CH"])
+        // Null clears it.
+        let cleared = try sent(DeliveryPostcodePatch(deliveryPostcode: nil))
+        XCTAssertTrue(cleared.keys.contains("deliveryPostcode"))
+        XCTAssertTrue(cleared["deliveryPostcode"] is NSNull)
+
+        // The preferences read it, or none.
+        let read = try JSONDecoder.deliveryTracker.decode(NotificationPreferences.self, from: Data(
+            #"{"enabledStages":[],"timezone":"Europe/Zurich","deliveryPostcode":{"postcode":"75001","country":"FR"}}"#.utf8))
+        XCTAssertEqual(read.deliveryPostcode, DeliveryPostcode(postcode: "75001", country: "FR"))
+        let none = try JSONDecoder.deliveryTracker.decode(NotificationPreferences.self, from: Data(
+            #"{"enabledStages":[],"timezone":"Europe/Zurich","deliveryPostcode":null}"#.utf8))
+        XCTAssertNil(none.deliveryPostcode)
+    }
+
+    func testTheServersAnswerBecomesThePreferencesAndAGuestHasNone() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let configuration = PostcodeTestURLProtocol.configuration
+        let user = AuthUser(id: UUID(), email: "test@example.com", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        nonisolated(unsafe) var stored: [String: String]? = ["postcode": "8001", "country": "CH"]
+        nonisolated(unsafe) var patches: [[String: Any]] = []
+        PostcodeTestURLProtocol.handler = { request in
+            let path = request.url?.path ?? ""
+            if path == "/auth/v1/verify" { return (200, signedIn) }
+            guard path == "/api/push/preferences" else { return (404, Data(#"{"error":"Not found"}"#.utf8)) }
+            if request.httpMethod == "PATCH" {
+                let body = (try? JSONSerialization.jsonObject(with: PostcodeTestURLProtocol.body(of: request)) as? [String: Any]) ?? [:]
+                patches.append(body)
+                if let value = body["deliveryPostcode"] { stored = value as? [String: String] }
+            }
+            var answer: [String: Any] = ["enabledStages": ["delivered"], "timezone": "Europe/Zurich"]
+            answer["deliveryPostcode"] = stored ?? NSNull()
+            return (200, try! JSONSerialization.data(withJSONObject: answer))
+        }
+
+        // A guest has no Settings postcode, and saves none.
+        let guestSession = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        let guest = ParcelStore(configuration: configuration, session: guestSession, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: PostcodeTestStorage()))
+        guest.setDeliveryLiveActivitiesEnabled(false)
+        guestSession.showWelcome()
+        XCTAssertTrue(guest.isGuest)
+        await guest.loadNotificationPreferences()
+        try await guest.saveDeliveryPostcode(DeliveryPostcode(postcode: "10115", country: "DE"))
+        XCTAssertNil(guest.settingsPostcode)
+        XCTAssertFalse(guest.offersSettingsPostcode)
+        XCTAssertTrue(patches.isEmpty)
+
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: PostcodeTestStorage()))
+        store.setDeliveryLiveActivitiesEnabled(false)
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        await store.loadNotificationPreferences()
+        XCTAssertTrue(store.offersSettingsPostcode)
+        XCTAssertEqual(store.settingsPostcode, DeliveryPostcode(postcode: "8001", country: "CH"))
+
+        // The display units this device sends on their own leave the postcode out.
+        func postcodeSaves() -> [[String: Any]] { patches.filter { $0.keys.contains("deliveryPostcode") } }
+        try await store.saveDeliveryPostcode(DeliveryPostcode(postcode: "10115", country: "DE"))
+        XCTAssertEqual(postcodeSaves().count, 1)
+        XCTAssertEqual(postcodeSaves().last?["deliveryPostcode"] as? [String: String], ["postcode": "10115", "country": "DE"])
+        XCTAssertEqual(store.notificationPreferences?.deliveryPostcode, DeliveryPostcode(postcode: "10115", country: "DE"))
+        XCTAssertEqual(store.settingsPostcode, DeliveryPostcode(postcode: "10115", country: "DE"))
+
+        try await store.saveDeliveryPostcode(nil)
+        XCTAssertEqual(postcodeSaves().count, 2)
+        XCTAssertTrue(postcodeSaves().last?["deliveryPostcode"] is NSNull)
+        XCTAssertNil(store.settingsPostcode)
+        XCTAssertTrue(store.offersSettingsPostcode, "The row stays, to save another")
+    }
+}
+
+private final class PostcodeTestStorage: DeviceParcelStorage {
+    var parcels: [DeviceParcel] = []
+    var keys: [String: String] = [:]
+    func load() -> (parcels: [DeviceParcel], keys: [String: String]) { (parcels, keys) }
+    func save(_ parcels: [DeviceParcel], keys: [String: String]) { self.parcels = parcels; self.keys = keys }
+}
+
+private final class PostcodeTestSessionPersistence: SessionPersistence {
+    var data: Data?
+    func save<T: Encodable>(_ value: T) throws { data = try JSONEncoder.deliveryTracker.encode(value) }
+    func load<T: Decodable>() -> T? { data.flatMap { try? JSONDecoder.deliveryTracker.decode(T.self, from: $0) } }
+    func delete() { data = nil }
+}
+
+private final class PostcodeTestURLProtocol: URLProtocol {
+    nonisolated(unsafe) static var handler: ((URLRequest) -> (Int, Data))?
+
+    @MainActor static var configuration: AppConfiguration {
+        AppConfiguration(mode: .api, apiBaseURL: URL(string: "https://postcode.test")!, supabaseURL: URL(string: "https://postcode.test")!,
+                         supabasePublishableKey: "public", googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: true,
+                         appGroupIdentifier: "postcode.test")
+    }
+
+    static func transport() -> URLSession {
+        let configuration = URLSessionConfiguration.ephemeral
+        configuration.protocolClasses = [PostcodeTestURLProtocol.self]
+        return URLSession(configuration: configuration)
+    }
+
+    /// A request's body reaches a URL protocol as a stream.
+    static func body(of request: URLRequest) -> Data {
+        var data = request.httpBody ?? Data()
+        guard let stream = request.httpBodyStream else { return data }
+        stream.open()
+        defer { stream.close() }
+        var bytes = [UInt8](repeating: 0, count: 1024)
+        while stream.hasBytesAvailable {
+            let count = stream.read(&bytes, maxLength: bytes.count)
+            if count <= 0 { break }
+            data.append(contentsOf: bytes.prefix(count))
+        }
+        return data
+    }
+
+    override class func canInit(with request: URLRequest) -> Bool { request.url?.host == "postcode.test" }
+    override class func canonicalRequest(for request: URLRequest) -> URLRequest { request }
+    override func startLoading() {
+        let (status, data) = Self.handler?(request) ?? (500, Data())
+        client?.urlProtocol(self, didReceive: HTTPURLResponse(url: request.url!, statusCode: status, httpVersion: nil,
+                                                              headerFields: ["Content-Type": "application/json"])!, cacheStoragePolicy: .notAllowed)
+        client?.urlProtocol(self, didLoad: data)
+        client?.urlProtocolDidFinishLoading(self)
+    }
+    override func stopLoading() {}
+}

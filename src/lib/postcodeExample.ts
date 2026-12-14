@@ -79,3 +79,8 @@ export function postcodeExample(
 export function lettersPostcode(requirement: Pick<CarrierInputRequirement, 'field' | 'inputMode'>): boolean {
   return requirement.field === 'dpdPostcode' && requirement.inputMode !== 'numeric';
 }
+
+/** A country's postcode, as its own examples write one; none for a country without postcodes. */
+export function countryPostcodeExample(country: string | null | undefined): string | undefined {
+  return country && Object.hasOwn(EXAMPLES, country) ? EXAMPLES[country] : undefined;
+}

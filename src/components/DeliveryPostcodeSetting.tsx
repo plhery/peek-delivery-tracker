@@ -1,0 +1,95 @@
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { countryFlag, countryName } from 'universal-parcel-scraper/app';
+import { useI18n } from '../i18n';
+import { trackAction } from '../lib/analytics';
+import type { ApiAuth } from '../lib/apiClient';
+import { anyCountryPostcode, COUNTRIES, printedPostcode } from '../lib/postcodeCountry';
+import { countryPostcodeExample, deviceCountry } from '../lib/postcodeExample';
+import { loadNotificationPreferences, saveDeliveryPostcode, useNotificationPreferences } from '../store/notificationPreferences';
+
+type Status = 'idle' | 'saving' | 'saved' | 'invalid' | 'failed';
+
+/**
+ * Settings > Preferences: the account's delivery postcode and the country it is from. Peek gives it to the carriers
+ * that need a postcode or show more with one (src/server/accountPostcode.ts), and the Add sheet offers it first
+ * (src/lib/postcodeMemory.ts). The country starts on the saved one, otherwise this device's.
+ */
+export function DeliveryPostcodeSetting({ apiAuth }: { apiAuth: ApiAuth }) {
+  const { languageTag, t } = useI18n();
+  const saved = useNotificationPreferences(apiAuth)?.deliveryPostcode ?? null;
+  const [typed, setTyped] = useState<string>();
+  const [chosen, setChosen] = useState<string>();
+  const [status, setStatus] = useState<Status>('idle');
+  const [home] = useState(() => deviceCountry());
+  useEffect(() => { trackAction('delivery-postcode-shown'); }, []);
+  useEffect(() => { void loadNotificationPreferences(apiAuth, { once: true }).catch(() => undefined); }, [apiAuth]);
+
+  const country = chosen ?? saved?.country ?? home;
+  const postcode = printedPostcode(typed ?? saved?.postcode ?? '');
+  const changed = Boolean(postcode && country) && (postcode !== saved?.postcode || country !== saved?.country);
+  const example = countryPostcodeExample(country) ?? countryPostcodeExample(home) ?? countryPostcodeExample('DE')!;
+  const busy = status === 'saving';
+  // This device's country leads the list; the others follow by name.
+  const countries = useMemo(() => {
+    const named = COUNTRIES.map((code) => ({ code, name: countryName(code, languageTag) }))
+      .sort((a, b) => a.name.localeCompare(b.name, languageTag));
+    const first = named.filter(({ code }) => code === home);
+    return { first, others: named.filter(({ code }) => code !== home) };
+  }, [home, languageTag]);
+
+  async function change(value: { postcode: string; country: string } | null) {
+    setStatus('saving');
+    try {
+      await saveDeliveryPostcode(value, apiAuth);
+      setTyped(undefined);
+      setChosen(undefined);
+      setStatus(value ? 'saved' : 'idle');
+      trackAction(value ? 'delivery-postcode-save' : 'delivery-postcode-clear');
+    } catch {
+      setStatus('failed');
+    }
+  }
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    if (busy || !changed || !country) return;
+    if (!anyCountryPostcode(postcode)) setStatus('invalid');
+    else void change({ postcode, country });
+  }
+
+  const option = ({ code, name }: { code: string; name: string }) =>
+    <option key={code} value={code}>{`${countryFlag(code)} ${name}`}</option>;
+  return <form className="settings-postcode" noValidate aria-labelledby="settings-postcode-label" onSubmit={submit}>
+    <span className="settings-mark__text">
+      <label id="settings-postcode-label" htmlFor="settings-postcode-input">{t('settings.deliveryPostcode')}</label>
+      <small id="settings-postcode-hint">{t('settings.deliveryPostcodeHint')}</small>
+    </span>
+    <span className="postcode-input">
+      <input id="settings-postcode-input" className="field__input field__input--postcode" value={typed ?? saved?.postcode ?? ''}
+        placeholder={example} autoComplete="postal-code" autoCapitalize="characters" autoCorrect="off" spellCheck={false}
+        maxLength={12} disabled={busy} aria-describedby="settings-postcode-hint" aria-invalid={status === 'invalid' || undefined}
+        onChange={(event) => { setTyped(event.target.value); setStatus('idle'); }} />
+      <span className="postcode-country">
+        <span aria-hidden="true">{country ? `${countryFlag(country)} ${country}` : '🌐'}</span>
+        <select aria-label={t('add.requirement.postcodeCountry')} value={country ?? ''} disabled={busy}
+          onChange={(event) => { setChosen(event.target.value); setStatus('idle'); }}>
+          {!country && <option value="" disabled />}
+          {countries.first.map(option)}
+          {countries.first.length > 0 && <option disabled>──────</option>}
+          {countries.others.map(option)}
+        </select>
+      </span>
+    </span>
+    <span className="settings-postcode__actions">
+      <button className="button button--secondary" type="submit" disabled={busy || !changed} aria-busy={busy || undefined}>
+        {t('settings.deliveryPostcodeSave')}
+      </button>
+      {saved && <button className="settings-postcode__forget" type="button" disabled={busy} onClick={() => void change(null)}>
+        {t('add.forgetPostcode')}
+      </button>}
+    </span>
+    {status === 'saved' && <small className="settings-postcode__note" role="status">{t('settings.deliveryPostcodeSaved')}</small>}
+    {status === 'invalid' && <p className="sheet__error" role="alert">{t('settings.deliveryPostcodeInvalid', { example })}</p>}
+    {status === 'failed' && <p className="sheet__error" role="alert">{t('notifications.error.save')}</p>}
+  </form>;
+}

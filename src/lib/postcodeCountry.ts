@@ -70,6 +70,31 @@ export function postcodeCountries(carrierId: CarrierId, trackingNumber: string):
   return takesAnyPostcode(carrierId, trackingNumber) ? COUNTRIES : carrierInfo(carrierId).countries;
 }
 
+/** A postcode as carriers print it: trimmed, in capitals, with single spaces. */
+export function printedPostcode(postcode: string): string {
+  return postcode.trim().toUpperCase().replace(/\s+/g, ' ');
+}
+
+/**
+ * Whether a printed postcode has the shape of one in any country, as the database keeps the delivery postcode saved in
+ * Settings: 3 to 12 capitals and digits, a digit among them, groups apart by a space or a hyphen.
+ */
+export function anyCountryPostcode(postcode: string): boolean {
+  return /^(?=.{3,12}$)(?=.*\d)[A-Z0-9]+(?:[ -][A-Z0-9]+)*$/.test(postcode);
+}
+
+/**
+ * Whether a postcode named as from `country`, as the delivery postcode saved in Settings is, may go to the carrier for
+ * this number: from a country its field offers where its lookup reads the country; where it reads the postcode alone,
+ * from any country when its field takes any country's, otherwise from one of its own (any, for a carrier the catalog
+ * gives none). Its shape is the field's to check.
+ */
+export function namedPostcodeGoesTo(carrierId: CarrierId, trackingNumber: string, country: string): boolean {
+  if (readsPostcodeCountry(carrierId, trackingNumber)) return postcodeCountries(carrierId, trackingNumber).includes(country);
+  const own = carrierInfo(carrierId).countries;
+  return own.length === 0 || own.includes(country) || takesAnyPostcode(carrierId, trackingNumber);
+}
+
 /**
  * The country a postcode field starts on: the first of `known` the carrier
  * takes a postcode from (the one given before, the parcel's destination, the

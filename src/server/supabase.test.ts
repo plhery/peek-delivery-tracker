@@ -1275,7 +1275,8 @@ describe('delivery emails', () => {
     await expect(client.getNotificationPreferences()).resolves.toMatchObject({ email_on_delivery: false });
     await expect(client.getNotificationPreferences()).resolves.toMatchObject({ email_on_delivery: null, timezone: 'Europe/Zurich' });
     expect(new URL(`https://database.example${request.mock.calls[0]![0]}`).searchParams.get('select'))
-      .toBe('enabled_stages,quiet_hours_start,quiet_hours_end,timezone,email_on_delivery,mark_new_updates,clock,distance,show_peek_ai');
+      .toBe('enabled_stages,quiet_hours_start,quiet_hours_end,timezone,email_on_delivery,mark_new_updates,clock,distance,show_peek_ai,'
+        + 'delivery_postcode,delivery_postcode_country');
   });
 
   it('leaves a parcel out of the email through the owner-scoped RPC', async () => {
@@ -1524,13 +1525,31 @@ describe('account parcel numbers', () => {
 describe('account postcodes', () => {
   it('reads every postcode the account gave, newest parcel first, in a stable order', async () => {
     const client = new SupabaseServiceClient('https://database.example', 'service-key');
-    const request = vi.spyOn(client, 'request').mockResolvedValue([{ carrier: 'dpd', dpd_postcode: '8000' }]);
+    const request = vi.spyOn(client, 'request').mockImplementation(async (path: string) =>
+      path.startsWith('/rest/v1/packages?') ? [{ carrier: 'dpd', dpd_postcode: '8000' }] : []);
     await expect(client.accountPostcodes('5c000000-0000-4000-a000-000000000001')).resolves.toEqual([{ carrier: 'dpd', dpd_postcode: '8000' }]);
-    const params = new URL(`https://database.example${request.mock.calls[0]![0]}`).searchParams;
+    const path = request.mock.calls.map(([called]) => String(called)).find((called) => called.startsWith('/rest/v1/packages?'))!;
+    const params = new URL(`https://database.example${path}`).searchParams;
     expect(params.get('user_id')).toBe('eq.5c000000-0000-4000-a000-000000000001');
     expect(params.get('order')).toBe('created_at.desc,id.desc');
     // An account holds at most 500 parcels: the one given the same carrier is never cut off.
     expect(params.get('limit')).toBe('500');
+  });
+
+  it('puts the delivery postcode saved in Settings first, marked as such', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request').mockImplementation(async (path: string) => path.startsWith('/rest/v1/packages?')
+      ? [{ carrier: 'dpd', dpd_postcode: '8000' }]
+      : [{ delivery_postcode: '8001', delivery_postcode_country: 'CH' }]);
+    await expect(client.accountPostcodes('5c000000-0000-4000-a000-000000000001')).resolves.toEqual([
+      { settings: true, dpd_postcode: '8001', postcode_country: 'CH' },
+      { carrier: 'dpd', dpd_postcode: '8000' },
+    ]);
+    const path = request.mock.calls.map(([called]) => String(called)).find((called) => called.startsWith('/rest/v1/notification_preferences?'))!;
+    expect(Object.fromEntries(new URL(`https://database.example${path}`).searchParams)).toEqual({
+      select: 'delivery_postcode,delivery_postcode_country', user_id: 'eq.5c000000-0000-4000-a000-000000000001',
+      delivery_postcode: 'not.is.null', limit: '1',
+    });
   });
 
   it('writes a parcel only at the tracking generation it was read at', async () => {

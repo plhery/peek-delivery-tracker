@@ -915,7 +915,8 @@ struct AddParcelView: View {
                     }
                     // An optional postcode is offered, never filled in for the user.
                     if let base = carrierPostcodeRequirement,
-                       let given = postcodes.offering(inputCarrier, requirement: base, among: store.givenPostcodes, catalog: catalog) {
+                       let given = postcodes.offering(inputCarrier, requirement: base, among: store.givenPostcodes,
+                                                       settings: store.settingsPostcode, catalog: catalog) {
                         Button(localizer.text("add.usePostcode", ["postcode": given.postcode])) {
                             postcodes.use(given.postcode, for: inputCarrier, country: given.country)
                         }
@@ -1463,7 +1464,8 @@ struct AddParcelView: View {
     /// A required postcode starts from the last one that fits; an optional one is
     /// only offered (see `requiredDetails`).
     private func prepareRequiredDetails(for carrier: CarrierID) {
-        postcodes.prepare(carrier, requirement: carrierPostcodeRequirement, among: store.givenPostcodes, catalog: catalog)
+        postcodes.prepare(carrier, requirement: carrierPostcodeRequirement, among: store.givenPostcodes,
+                          settings: store.settingsPostcode, catalog: catalog)
     }
 
     private func paste() {
@@ -1722,10 +1724,11 @@ struct CarrierPostcodes {
     /// country, unless the field already holds one from earlier in the sheet; an optional one is only offered.
     /// `requirement` is the field before a country shapes it.
     mutating func prepare(_ carrier: CarrierID, requirement: CarrierRequirement?, among given: [GivenPostcode],
-                          catalog: CarrierCatalog = .shared) {
+                          settings: DeliveryPostcode? = nil, catalog: CarrierCatalog = .shared) {
         fills[carrier]?.prepare()
         guard let requirement, !requirement.isOptional, values[carrier] == nil,
-              let suggestion = suggestion(carrier, requirement: requirement, among: given, catalog: catalog) else { return }
+              let suggestion = suggestion(carrier, requirement: requirement, among: given, settings: settings, catalog: catalog)
+        else { return }
         use(suggestion.postcode, for: carrier)
         filledCountries[carrier] = suggestion.country
     }
@@ -1733,16 +1736,18 @@ struct CarrierPostcodes {
     /// The postcode offered for an optional field while it is empty, with the country it was given from when the field
     /// reads it: nothing just after a postcode was forgotten in it.
     func offering(_ carrier: CarrierID, requirement: CarrierRequirement, among given: [GivenPostcode],
-                  catalog: CarrierCatalog = .shared) -> GivenPostcode? {
+                  settings: DeliveryPostcode? = nil, catalog: CarrierCatalog = .shared) -> GivenPostcode? {
         guard requirement.isOptional, self[carrier].isEmpty else { return nil }
-        return (fills[carrier] ?? PostcodeFill()).offering(suggestion(carrier, requirement: requirement, among: given, catalog: catalog))
+        return (fills[carrier] ?? PostcodeFill())
+            .offering(suggestion(carrier, requirement: requirement, among: given, settings: settings, catalog: catalog))
     }
 
-    /// The postcode given before that fits the field, from the country chosen beside it once one is.
+    /// The postcode that fits the field, from the country chosen beside it once one is: the account's from Settings
+    /// (`settings`, signed in only) where it fits, otherwise one given before.
     private func suggestion(_ carrier: CarrierID, requirement: CarrierRequirement, among given: [GivenPostcode],
-                            catalog: CarrierCatalog) -> GivenPostcode? {
+                            settings: DeliveryPostcode?, catalog: CarrierCatalog) -> GivenPostcode? {
         let chosen = countries[carrier].flatMap { catalog.postcodeCountries(for: carrier, requirement: requirement).contains($0) ? $0 : nil }
-        return catalog.rememberedPostcode(for: carrier, requirement: requirement, among: given, chosen: chosen)
+        return catalog.rememberedPostcode(for: carrier, requirement: requirement, among: given, chosen: chosen, settings: settings)
     }
 
     /// Fills the carrier's field with a postcode given before; the country it was given from, when the field reads

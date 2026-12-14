@@ -57,6 +57,7 @@ import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
+import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -297,6 +298,12 @@ interface DeliveriesSource {
 
     /** `store.notificationPreferences`: the account's, once loaded; null before then and without an account. */
     val notificationPreferences: StateFlow<NotificationPreferences?>
+
+    /**
+     * `store.saveDeliveryPostcode(_:)`: saves the account's delivery postcode, or clears it (null); [notificationPreferences]
+     * then holds the server's answer. Throws when the save fails.
+     */
+    suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?)
 
     /**
      * `store.setEmailOnDelivery(_:)`: switches the account's delivery email on or off, then, once [deliveryEmail] has
@@ -737,6 +744,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val deliveryEmail get() = container.deliveryEmail
 
     override val notificationPreferences get() = container.parcels.notificationPreferencesFlow
+
+    override suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?) = container.parcels.saveDeliveryPostcode(postcode)
 
     override suspend fun setEmailOnDelivery(enabled: Boolean): Boolean =
         saveEmailOnDelivery(container.deliveryEmail, { container.parcels.deliveryEmail }) { container.parcels.setEmailOnDelivery(enabled) }

@@ -1,5 +1,6 @@
 import { useCallback, useSyncExternalStore } from 'react';
 import type { ApiAuth } from '../lib/apiClient';
+import type { ApiDeliveryPostcode as DeliveryPostcode } from '../generated/apiContract';
 import {
   getNotificationPreferences,
   saveNotificationPreferences,
@@ -113,6 +114,14 @@ export async function saveShowPeekAi(enabled: boolean, auth: ApiAuth): Promise<N
 export async function saveAdvancedSwitch(name: string, on: boolean, auth: ApiAuth): Promise<NotificationPreferences> {
   await loadNotificationPreferences(auth, { once: true });
   return save({ advanced: { [name]: on } }, auth);
+}
+
+/**
+ * Saves the delivery postcode, with the country it is from, or clears it with null, and nothing else: the events and
+ * the other choices go as they were last saved.
+ */
+export function saveDeliveryPostcode(value: DeliveryPostcode | null, auth: ApiAuth): Promise<NotificationPreferences> {
+  return save({ deliveryPostcode: value }, auth);
 }
 
 /** How the app writes a time and a distance here. */

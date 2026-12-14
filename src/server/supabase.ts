@@ -2544,14 +2544,24 @@ export class SupabaseServiceClient extends SupabaseClient {
   /**
    * The postcodes an account gave its parcels' carriers, newest parcel first, with what the carrier
    * made of each (accountPostcode.ts). All of them, as the Add sheet reads them: an account holds at
-   * most 500 parcels, and the one given the same carrier can be the oldest.
+   * most 500 parcels, and the one given the same carrier can be the oldest. The delivery postcode
+   * saved in Settings comes before them, marked `settings`.
    */
   async accountPostcodes(userId: string): Promise<JsonObject[]> {
-    return rows(await this.request(`/rest/v1/packages?${query({
-      select: 'carrier,dpd_postcode,postcode_country:carrier_data->postcode_country,'
-        + 'dpd_postcode_verified:carrier_data->dpd_postcode_verified,postcode_refused:carrier_data->routing->postcode_refused',
-      user_id: `eq.${userId}`, dpd_postcode: 'not.is.null', order: 'created_at.desc,id.desc', limit: '500',
-    })}`));
+    const [saved, given] = await Promise.all([
+      this.request(`/rest/v1/notification_preferences?${query({
+        select: 'delivery_postcode,delivery_postcode_country', user_id: `eq.${userId}`, delivery_postcode: 'not.is.null', limit: '1',
+      })}`),
+      this.request(`/rest/v1/packages?${query({
+        select: 'carrier,dpd_postcode,postcode_country:carrier_data->postcode_country,'
+          + 'dpd_postcode_verified:carrier_data->dpd_postcode_verified,postcode_refused:carrier_data->routing->postcode_refused',
+        user_id: `eq.${userId}`, dpd_postcode: 'not.is.null', order: 'created_at.desc,id.desc', limit: '500',
+      })}`),
+    ]);
+    const settings = rows(saved).map((row) => ({
+      settings: true, dpd_postcode: row.delivery_postcode, postcode_country: row.delivery_postcode_country,
+    }));
+    return [...settings, ...rows(given)];
   }
 
   /** Writes a parcel's values unless its tracking changed since it was read: a carrier or postcode saved since renews it. */
@@ -4224,7 +4234,8 @@ export class SupabaseUserClient extends SupabaseClient {
 
   async getNotificationPreferences(): Promise<JsonObject> {
     const params = query({
-      select: 'enabled_stages,quiet_hours_start,quiet_hours_end,timezone,email_on_delivery,mark_new_updates,clock,distance,show_peek_ai',
+      select: 'enabled_stages,quiet_hours_start,quiet_hours_end,timezone,email_on_delivery,mark_new_updates,clock,distance,show_peek_ai,'
+        + 'delivery_postcode,delivery_postcode_country',
       limit: '1',
     });
     const result = rows(await this.request(`/rest/v1/notification_preferences?${params}`));
@@ -4236,8 +4247,20 @@ export class SupabaseUserClient extends SupabaseClient {
       email_on_delivery: null,
       mark_new_updates: false,
       show_peek_ai: true,
+      delivery_postcode: null,
+      delivery_postcode_country: null,
     };
     return ADVANCED_SWITCH_NAMES.length ? { ...row, advanced_switches: await this.advancedSwitches() } : row;
+  }
+
+  /** Saves the account's delivery postcode (Settings), or clears it with null; its other preferences stay. */
+  async setDeliveryPostcode(value: { postcode: string; country: string } | null): Promise<JsonObject> {
+    let result = await this.request('/rest/v1/rpc/set_owned_delivery_postcode', {
+      method: 'POST', body: { p_postcode: value?.postcode ?? null, p_country: value?.country ?? null },
+    });
+    if (Array.isArray(result) && result.length === 1) [result] = result;
+    if (!isRecord(result)) throw new SupabaseError('Supabase did not return notification preferences');
+    return result;
   }
 
   /** The names of the advanced switches the account has on (docs/ADVANCED.md). */

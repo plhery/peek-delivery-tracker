@@ -576,6 +576,11 @@ final class DeliveryAPIClient {
         return try await request("/api/push/preferences", method: "PATCH", body: Patch(enabledStages: stages, timezone: timezone))
     }
 
+    /// Saves the account's delivery postcode from Settings, or clears it (nil); the other preferences stay.
+    func saveDeliveryPostcode(_ value: DeliveryPostcode?) async throws -> NotificationPreferences {
+        try await request("/api/push/preferences", method: "PATCH", body: DeliveryPostcodePatch(deliveryPostcode: value))
+    }
+
     /// Switches the delivery email alone, so events chosen elsewhere stay.
     func saveEmailOnDelivery(_ enabled: Bool, timezone: String) async throws -> NotificationPreferences {
         struct Patch: Encodable {
@@ -1138,5 +1143,19 @@ extension NativePushLocale {
     /// The language notifications are written in: the app's own.
     init(_ language: AppLanguage) {
         self = NativePushLocale(rawValue: language.rawValue) ?? .en
+    }
+}
+
+/// The save of the account's delivery postcode alone: the postcode and its country, or null, which clears it. A save
+/// that leaves the key out, as every other one does, keeps it.
+struct DeliveryPostcodePatch: Encodable {
+    let deliveryPostcode: DeliveryPostcode?
+
+    enum CodingKeys: String, CodingKey { case deliveryPostcode }
+
+    func encode(to encoder: Encoder) throws {
+        var container = encoder.container(keyedBy: CodingKeys.self)
+        if let deliveryPostcode { try container.encode(deliveryPostcode, forKey: .deliveryPostcode) }
+        else { try container.encodeNil(forKey: .deliveryPostcode) }
     }
 }

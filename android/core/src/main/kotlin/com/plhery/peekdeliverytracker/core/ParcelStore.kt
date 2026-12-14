@@ -8,6 +8,7 @@ import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestAddedBy
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
+import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesClock
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesDistance
@@ -701,11 +702,31 @@ class ParcelStore(
         get() = configuration.mode == AppConfiguration.Mode.Api
 
     /**
-     * The postcodes given before, for Add and Change carrier to suggest: the parcels' own, then the ones this phone
-     * remembers from lookups without an account.
+     * The postcodes given before, for Add and Change carrier to suggest: the account's delivery postcode saved in
+     * Settings, then the parcels' own, then the ones this phone remembers from lookups without an account.
      */
     val givenPostcodes: List<GivenPostcode>
-        get() = GivenPostcode.candidates(parcels, device.postcodes.entries)
+        get() = GivenPostcode.candidates(parcels, device.postcodes.entries, saved = DeliveryPostcodeSetting.given(deliveryPostcode, hasAccount))
+
+    /** Signed in to an account, not the demo nor a guest: what Settings' delivery postcode needs. */
+    private val hasAccount: Boolean
+        get() = session.isAuthenticated && !isGuest && !isDemo
+
+    /** The account's delivery postcode saved in Settings, as last read or saved; none for a guest or the demo. */
+    val deliveryPostcode: DeliveryPostcode?
+        get() = notificationPreferences?.deliveryPostcode?.takeIf { hasAccount }
+
+    /**
+     * Saves the account's delivery postcode, or clears it (null), alone, and the server's answer becomes the
+     * preferences the app reads. Nothing to save for a guest or the demo.
+     */
+    suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?) {
+        if (!hasAccount) return
+        val generation = session.generation
+        val saved = api.saveDeliveryPostcode(postcode, timezone = ZoneId.systemDefault().id)
+        if (generation != session.generation) return
+        settleNotificationPreferences(saved)
+    }
 
     /** This phone stops suggesting the postcode, for every carrier. */
     fun forgetPostcode(postcode: String) {

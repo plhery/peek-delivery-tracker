@@ -1016,7 +1016,7 @@ describe('input validation', () => {
     const row = { enabled_stages: ['delivered'], quiet_hours_start: '22:00:00', quiet_hours_end: '07:30:00', timezone: 'Europe/Paris' };
     expect(notificationPreferencesResponse({ ...row, email_on_delivery: true, email_enabled_at: '2026-10-03T08:00:00Z' }, true)).toEqual({
       enabledStages: ['delivered'], quietHoursStart: '22:00', quietHoursEnd: '07:30', timezone: 'Europe/Paris',
-      emailOnDelivery: true, emailAvailable: true, markNewUpdates: false, showPeekAi: true, advanced: {},
+      emailOnDelivery: true, emailAvailable: true, markNewUpdates: false, showPeekAi: true, advanced: {}, deliveryPostcode: null,
     });
     expect(notificationPreferencesResponse({ ...row, show_peek_ai: false }, true)).toMatchObject({ showPeekAi: false });
     expect(notificationPreferencesResponse({ ...row, mark_new_updates: false }, true)).toMatchObject({ markNewUpdates: false });

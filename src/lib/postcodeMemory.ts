@@ -1,6 +1,9 @@
 import { useSyncExternalStore } from 'react';
 import { CARRIERS, requirementSatisfied, type CarrierInputRequirement } from './carriers';
-import { givenPostcodeCountry, homePostcodeCountry, mayReadPostcodeCountry, postcodeCountries, postcodeFieldFor, readsPostcodeCountry } from './postcodeCountry';
+import {
+  givenPostcodeCountry, homePostcodeCountry, mayReadPostcodeCountry, namedPostcodeGoesTo, postcodeCountries, postcodeFieldFor,
+  printedPostcode, readsPostcodeCountry,
+} from './postcodeCountry';
 import type { CarrierId } from '../types';
 
 /**
@@ -14,9 +17,10 @@ export const POSTCODES_STORAGE_KEY = 'sdt.postcodes.v1'; // gitleaks:allow -- pu
 export const MAX_POSTCODES = 5;
 const eventName = 'postcodes-change';
 
-/** A postcode given to a carrier for an earlier parcel. */
+/** A postcode given to a carrier for an earlier parcel, or the delivery postcode the account saved in Settings. */
 export interface GivenPostcode {
-  carrier: CarrierId;
+  /** None for the delivery postcode saved in Settings, which is given with its country. */
+  carrier: CarrierId | null;
   postcode?: string | null;
   /**
    * The country it was given from; none where it is not known (`givenPostcodeCountry`), and for one this device kept
@@ -31,16 +35,18 @@ export interface RememberedPostcode {
   country: string | null;
 }
 
-/** A postcode as carriers print it: trimmed, in capitals, with single spaces. */
-const printed = (postcode: string) => postcode.trim().toUpperCase().replace(/\s+/g, ' ');
+const printed = printedPostcode;
 
 /**
- * The postcode to suggest for a carrier's field, from earlier parcels newest
- * first: the last one given to the same carrier, otherwise the last one given
+ * The postcode to suggest for a carrier's field: the delivery postcode saved in
+ * Settings when the carrier takes it, otherwise from earlier parcels newest
+ * first, the last one given to the same carrier, otherwise the last one given
  * to any carrier that this field accepts. Most parcels go to the same address,
  * but a Swiss postcode never fills a field that wants five digits. A field that
  * reads the postcode's country takes one only from a country it knows (the
  * reader's choice once they make one), and the postcode brings its country.
+ * The one saved in Settings goes only to a carrier that serves its country
+ * (`namedPostcodeGoesTo`), as the server gives it.
  */
 export function rememberedPostcode(
   carrier: CarrierId,
@@ -53,13 +59,16 @@ export function rememberedPostcode(
   const countries = postcodeCountries(carrier, trackingNumber);
   const accepted = given.flatMap((entry) => {
     const value = entry.postcode ? printed(entry.postcode) : '';
+    const named = entry.carrier === null;
+    if (named && (!entry.country || !namedPostcodeGoesTo(carrier, trackingNumber, entry.country))) return [];
     // One kept without its country, for a carrier whose lookup reads it, was kept before this browser kept countries.
-    const country = readsCountry ? givenPostcodeCountry(entry.carrier, entry.country, false) : homePostcodeCountry(carrier);
+    const country = !readsCountry ? homePostcodeCountry(carrier)
+      : named ? entry.country! : givenPostcodeCountry(entry.carrier!, entry.country, false);
     if (!value || (readsCountry && (!country || !countries.includes(country) || (chosenCountry && country !== chosenCountry)))) return [];
     const field = postcodeFieldFor(requirement, carrier, trackingNumber, country);
     return requirementSatisfied(field, value) ? [{ to: entry.carrier, postcode: value, country }] : [];
   });
-  const found = accepted.find(({ to }) => to === carrier) ?? accepted[0];
+  const found = accepted.find(({ to }) => to === null) ?? accepted.find(({ to }) => to === carrier) ?? accepted[0];
   return found && { postcode: found.postcode, country: found.country ?? null };
 }
 

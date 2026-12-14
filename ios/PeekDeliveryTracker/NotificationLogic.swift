@@ -239,3 +239,21 @@ enum NotificationInvitationPreference {
         defaults.set(true, forKey: key(for: userID))
     }
 }
+
+extension DeliveryPostcode {
+    /// A postcode as carriers print it and the server keeps it: trimmed, in capitals, with single spaces.
+    static func printed(_ raw: String) -> String {
+        raw.uppercased().split(whereSeparator: \.isWhitespace).joined(separator: " ")
+    }
+
+    /// Whether a typed postcode has a postcode's shape in any country, as the server checks it: 3 to 12 letters and
+    /// digits, a digit among them, groups apart by one space or hyphen.
+    static func fits(_ raw: String) -> Bool {
+        printed(raw).range(of: CarrierRequirement.anyPostcode, options: .regularExpression) != nil
+    }
+
+    /// A postcode from the country, to show what one looks like: its own example, otherwise this device's country's.
+    static func example(for country: String, device: String? = CarrierCatalog.deviceCountry()) -> String {
+        [country, device?.uppercased(), "DE"].lazy.compactMap { $0.flatMap { CarrierCatalog.postcodeExamples[$0] } }.first ?? "10115"
+    }
+}

@@ -83,6 +83,7 @@ interface PrometheusRuntime {
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
   inboundEmailAirmeeShortLinkTotal: Counter<'outcome'>;
   shopLinkTotal: Counter<'platform' | 'via' | 'outcome'>;
+  accountPostcodeGivenTotal: Counter<'source' | 'reason'>;
   inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
   inboundEmailDeletedNumberTotal: Counter<'ending'>;
   parcelOrderTotal: Counter<'action' | 'source'>;
@@ -343,6 +344,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'shop_link_total',
       help: 'Shop tracking-page links read (shopLinks.ts), by the platform that runs the page (parcellab, shopify, narvar, aftership, sendcloud, parcelpanel, manhattan; redirect for a mailing tool\'s click that led to none), what brought it (via: email, assistant, hand, link, scan, lookup or shop for a text added so; web, apple or android for a link pasted in that app\'s Add; wait for a wait\'s check) and outcome: resolved, or why it named no parcel (not_found, no_tracking_yet, refused, rate_limited, unavailable, unsupported).',
       labelNames: ['platform', 'via', 'outcome'] as const,
+      registers: [registry],
+    }),
+    accountPostcodeGivenTotal: new Counter({
+      name: 'account_postcode_given_total',
+      help: 'Postcodes Peek gave an account\'s parcels saved without one (accountPostcode.ts), by where it came from (source: settings, the delivery postcode saved in Settings; parcels, one its earlier parcels were given) and why (reason: shows_more, a carrier that shows more with it; asked, a carrier that asked for it).',
+      labelNames: ['source', 'reason'] as const,
       registers: [registry],
     }),
     inboundEmailShortCodeTotal: new Counter({
@@ -922,6 +929,11 @@ export function recordInboundEmailAirmeeShortLink(outcome: 'read' | 'unread'): v
  */
 export function recordShopLink(platform: string, via: string, outcome: string): void {
   count(runtime.shopLinkTotal, 'shop_link_total', { platform, via, outcome });
+}
+
+/** A postcode given to an account's parcel saved without one: from Settings or its earlier parcels, and why. */
+export function recordAccountPostcodeGiven(source: 'settings' | 'parcels', reason: 'shows_more' | 'asked'): void {
+  count(runtime.accountPostcodeGivenTotal, 'account_postcode_given_total', { source, reason });
 }
 
 /** An email's doubtful code, by the doubt ladder (inboundEmail/shortCodes.ts): one count for each email that holds one. */

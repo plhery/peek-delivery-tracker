@@ -1046,9 +1046,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   the carrier chosen, which moves the link with the digits.
   An account's open parcel filed under a carrier that shows more with the delivery postcode
   (the catalog's `showsMore`: DPD's verified scans, the pages that show a shipment only with
-  it), saved without one, is given the postcode its owner gave their latest parcel once a check
-  has filed it there: the one given the same carrier first, otherwise the latest that carrier
-  takes, leaving out those a carrier refused ([`accountPostcode.ts`](../src/server/accountPostcode.ts)).
+  it), saved without one, is given its owner's postcode once a check has filed it there: the
+  delivery postcode saved in Settings when the carrier serves its country and takes its shape,
+  otherwise the one given their latest parcel at the same carrier, otherwise the latest that
+  carrier takes, leaving out those a carrier refused ([`accountPostcode.ts`](../src/server/accountPostcode.ts)).
   It is given once (`account_postcode`), so a postcode the owner clears or changes stays as they
   left it; one the owner typed and cleared marks the parcel too (`account_postcode` false, set by
   the database when the postcode is emptied under the same carrier and number). The next check
@@ -1056,9 +1057,10 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   give, the parcel page says the carrier shows more with the postcode and offers to add it.
   A parcel a carrier knows but shows only with the postcode, which its check asks the owner for
   (`routing.input_needed`: GLS Germany's), filed under no carrier or under that one and saved
-  without a postcode, link or phone digits, is filed under that carrier with the postcode the
-  account last gave that same carrier, as the owner's answer would file it, once and marked the
-  same way. Never another carrier's, which may be another address, and never another account's.
+  without a postcode, link or phone digits, is filed under that carrier with the delivery postcode
+  saved in Settings when it fits, otherwise the postcode the account last gave that same carrier,
+  as the owner's answer would file it, once and marked the same way. Never another carrier's,
+  which may be another address, and never another account's.
   J&T Express Mexico and China show their scans only with the last four digits of the
   recipient's or sender's phone (`phone_digits`, the catalog's optional `phoneDigits`). The
   owner gives them on Add, on a carrier change or from the parcel page, which offers them once
@@ -1222,8 +1224,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   later check (DPD Belgium and the Netherlands hand Swiss deliveries to DPD Switzerland).
   PostNL is the other: under a number its domestic tracker holds (a 3S barcode, or a postal
   item from abroad), an account's parcel is asked there with the postcode its owner typed for
-  that leg (`universal_input`) or for the parcel, else with the account's, as the Add sheet
-  offers it, unless the owner cleared the parcel's ([`accountPostcode.ts`](../src/server/accountPostcode.ts)). The domestic tracker
+  that leg (`universal_input`) or for the parcel, else with the account's (the Settings one
+  first), as the Add sheet offers it, unless the owner cleared the parcel's ([`accountPostcode.ts`](../src/server/accountPostcode.ts)). The domestic tracker
   shows the delivery slot; it answers a wrong postcode, and a barcode it does not know yet, as
   an unknown barcode, and the international tracker then answers. Its lookup's steps tell which
   happened, and the parcel keeps it (`handoff_postcode`): one that found the parcel is asked

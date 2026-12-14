@@ -57,6 +57,7 @@ import com.plhery.peekdeliverytracker.core.UserDefaults
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
+import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationStage
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
@@ -919,6 +920,15 @@ class FakeDeliveries(
     override suspend fun disableNotifications() {
         accountCall("disableNotifications")
         notificationsEnabledOnDevice.value = false
+    }
+
+    /** The delivery postcodes saved in Settings, in turn; null for one cleared. */
+    val savedDeliveryPostcodes = mutableListOf<DeliveryPostcode?>()
+
+    override suspend fun saveDeliveryPostcode(postcode: DeliveryPostcode?) {
+        accountCall("saveDeliveryPostcode")
+        savedDeliveryPostcodes += postcode
+        notificationPreferences.value = notificationPreferences.value?.copy(deliveryPostcode = postcode)
     }
 
     override suspend fun saveNotificationPreferences(value: NotificationPreferences) {

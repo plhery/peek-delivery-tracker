@@ -160977,6 +160977,7 @@ export interface ApiPackageRow {
 };
   "return_held"?: boolean | null;
   "return_followed_until"?: string | null;
+  "unconfirmed_delivery_until"?: string | null;
 };
   "archived_at": string | null;
   "notifications_muted": boolean;
@@ -161514,6 +161515,7 @@ export interface ApiPublicPackage {
   "likely_carrier"?: ApiLikelyCarrier;
   "return_held"?: boolean;
   "return_followed_until"?: string;
+  "unconfirmed_delivery_until"?: string;
 };
   "archived_at": string | null;
   "notifications_muted": boolean;

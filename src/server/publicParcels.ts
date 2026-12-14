@@ -351,6 +351,8 @@ const SHOWN_CARRIER_DATA: Record<string, (value: unknown) => boolean> = {
   return_held: flag,
   // Any return is followed for a while: its link can still take an alert.
   return_followed_until: text,
+  // So is a delivery only a tracking service reported, in case the carrier disputes it.
+  unconfirmed_delivery_until: text,
 };
 /** The other leg's number, and the one the carrier tracks the parcel by, are tracking numbers too: shown only where the parcel's own is. */
 const SHOWN_WITH_NUMBER: Record<string, (value: unknown) => boolean> = {
@@ -370,7 +372,7 @@ const SHOWN_WITH_NUMBER: Record<string, (value: unknown) => boolean> = {
 const SHOWN_IN_GIFT = new Set([
   'active_tracking_carrier', 'original_carrier', 'delivery_carrier', 'delivery_announced', 'tracking_provider', 'carrier_answered', 'carrier_unanswered', 'auto_changed_from',
   'auto_changed_to', 'auto_changed_at', 'swiss_post_ready', 'expected_delivery_from', 'import_charges', 'destination_country',
-  'likely_carrier', 'return_held', 'return_followed_until',
+  'likely_carrier', 'return_held', 'return_followed_until', 'unconfirmed_delivery_until',
 ]);
 
 const IMPORT_CHARGE_AMOUNTS = ['customs', 'carrier_fee', 'carrier_fee_online'] as const;

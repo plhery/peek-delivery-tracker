@@ -167085,6 +167085,14 @@
                 ],
                 "format": "date-time",
                 "description": "Until when a parcel read as returned is still checked hourly and takes a new alert for its link: three days after the return was first read, by a check or the replay of stored scans."
+              },
+              "unconfirmed_delivery_until": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "date-time",
+                "description": "Until when a parcel read as delivered by a tracking service alone, which its own carrier has not shown, is still checked daily and takes a new alert for its link, in case the carrier disputes the delivery: three days after it was first read."
               }
             }
           },
@@ -169495,6 +169503,11 @@
                 "type": "string",
                 "format": "date-time",
                 "description": "Until when a parcel read as returned is still checked hourly and takes a new alert for its link: three days after the return was first read, by a check or the replay of stored scans."
+              },
+              "unconfirmed_delivery_until": {
+                "type": "string",
+                "format": "date-time",
+                "description": "Until when a parcel read as delivered by a tracking service alone, which its own carrier has not shown, is still checked daily and takes a new alert for its link, in case the carrier disputes the delivery: three days after it was first read."
               }
             }
           },

@@ -12978,6 +12978,7 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
     var routing: CarrierDataRouting? = nil
     var returnHeld: Bool? = nil
     var returnFollowedUntil: String? = nil
+    var unconfirmedDeliveryUntil: String? = nil
 
     private enum CodingKeys: String, CodingKey {
         case activeTrackingCarrier
@@ -13017,6 +13018,7 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
         case routing
         case returnHeld
         case returnFollowedUntil
+        case unconfirmedDeliveryUntil
     }
 }
 
@@ -13192,6 +13194,7 @@ struct PublicPackageCarrierData: Codable, Equatable, Hashable, Sendable {
     var likelyCarrier: LikelyCarrier? = nil
     var returnHeld: Bool? = nil
     var returnFollowedUntil: String? = nil
+    var unconfirmedDeliveryUntil: String? = nil
 }
 
 enum PublicLookupRequestCarrierFrom: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

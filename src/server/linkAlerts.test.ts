@@ -352,9 +352,29 @@ describe('what an alert says', () => {
       badge: '/icons/badge-96.png',
       tag: `parcel-link-${linkId}`,
       lang: 'en',
+      link_id: linkId,
+      after_name: 'lowercase',
       data: { url: `/p/${linkId}`, kind: 'link' },
     });
     expect(JSON.stringify(payload)).not.toMatch(/Sneakers|TESTPARCEL|package-1|alert-1|synthetic/);
+  });
+
+  it('lets a device that keeps the parcel under a name lead the line with it, as an account\'s notification does', () => {
+    // "Birthday gift · one step closer": the sentence is capitalised only to lead the line.
+    expect(alerts.payload(row())).toMatchObject({ body: 'One step closer\nExample Town', after_name: 'lowercase' });
+    expect(alerts.appPayload(row())).toMatchObject({ link_id: linkId, after_name: 'lowercase' });
+    // A line led by a gift's step, and one in a script without capitals, read the same after a name.
+    expect(alerts.payload(row({ gift: true, stage: 'out_for_delivery' }))).not.toHaveProperty('after_name');
+    expect(alerts.payload(row({ locale: 'zh' }))).not.toHaveProperty('after_name');
+    // A sentence whose first word keeps its capital anywhere, as Peek does, keeps it after a name.
+    expect(alerts.payload(row({ stage: 'customs' }))).toMatchObject({ body: 'Peek is keeping an eye on it\nExample Town' });
+    expect(alerts.payload(row({ stage: 'customs' }))).not.toHaveProperty('after_name');
+  });
+
+  it('names the country of a scan whose place is only its code, as the parcel\'s page does', () => {
+    expect(alerts.payload(row({ stage: 'delivered', location: 'FR' })).body).toBe('Delivered at 14:30\nFrance');
+    expect(alerts.payload(row({ stage: 'delivered', location: 'FR', locale: 'de' })).body).toMatch(/\nFrankreich$/);
+    expect(alerts.payload(row({ stage: 'delivered', location: 'Haiger, DE' })).body).toBe('Delivered at 14:30\nHaiger, DE');
   });
 
   it.each(SUPPORTED_LOCALES)('uses the words an account gets for a parcel without a name, in %s', (locale) => {
@@ -387,9 +407,10 @@ describe('what an alert says', () => {
     expect(alerts.appPayload(delivered)).toMatchObject({
       aps: { 'mutable-content': 1 }, body_12_hour: 'Delivered at 2:30 PM\nExample Town', ...clock,
     });
+    // Every alert goes through the iPhone's notification service, which adds the parcel's name.
     const travelling = alerts.appPayload(row());
-    expect(travelling.aps).not.toHaveProperty('mutable-content');
-    expect(Object.keys(travelling)).toEqual(['aps', 'link_id', 'push_kind']);
+    expect(travelling.aps).toMatchObject({ 'mutable-content': 1 });
+    expect(Object.keys(travelling)).toEqual(['aps', 'link_id', 'push_kind', 'after_name']);
   });
 
   it.each(SUPPORTED_LOCALES)('announces a gift on its way as one, without the place of the scan, in %s', (locale) => {
@@ -539,7 +560,9 @@ describe('what an alert says', () => {
       },
     });
     const payload = alerts.payload(row({ gift: true }));
-    listeners.push!({ data: { json: () => payload }, waitUntil: () => undefined });
+    let pushed: Promise<unknown> = Promise.resolve();
+    listeners.push!({ data: { json: () => payload }, waitUntil: (promise: Promise<unknown>) => { pushed = promise; } });
+    await pushed;
     expect(shown).toEqual([['Something’s on its way to you', expect.objectContaining({
       body: payload.body, tag: `parcel-link-${linkId}`, lang: 'en', data: { url: `/p/${linkId}`, kind: 'link' },
     })]]);
@@ -550,6 +573,48 @@ describe('what an alert says', () => {
     await settled;
     // Marked for the page to count the tap as a link's alert opened.
     expect(opened).toEqual([`https://delivery.example/p/${linkId}?opened=push-link`]);
+  });
+
+  it('leads the line with the name this browser gave the parcel, which the service never learns', async () => {
+    const worker = readFileSync(resolve(process.cwd(), 'public/push-sw.js'), 'utf8');
+    const shown = (names: unknown) => async (payload: JsonObject) => {
+      const listeners: Record<string, (event: unknown) => void> = {};
+      const bodies: unknown[] = [];
+      const asked: unknown[] = [];
+      runInNewContext(worker, {
+        URL,
+        caches: {
+          delete: async () => true,
+          match: async (path: string, options: unknown) => {
+            asked.push([path, options]);
+            if (names instanceof Error) throw names;
+            return names ? new Response(JSON.stringify(names)) : undefined;
+          },
+        },
+        self: {
+          addEventListener: (type: string, listener: (event: unknown) => void) => { listeners[type] = listener; },
+          registration: { showNotification: async (_title: string, options: JsonObject) => { bodies.push(options.body); } },
+          location: { origin: 'https://delivery.example' },
+          clients: { matchAll: async () => [] },
+        },
+      });
+      let pushed: Promise<unknown> = Promise.resolve();
+      listeners.push!({ data: { json: () => payload }, waitUntil: (promise: Promise<unknown>) => { pushed = promise; } });
+      await pushed;
+      return { body: bodies[0], asked };
+    };
+    const named = shown({ [linkId]: 'Birthday gift', other: 'Shoes' });
+    expect(await named(alerts.payload(row()))).toEqual({
+      body: 'Birthday gift · one step closer\nExample Town',
+      asked: [['/__peek/parcels/names', { cacheName: 'peek-preferences' }]],
+    });
+    expect((await named(alerts.payload(row({ gift: true, stage: 'out_for_delivery' })))).body).toBe('Birthday gift · Out for delivery · almost there');
+    expect((await named(alerts.payload(row({ link_id: 'unnamed12345' })))).body).toBe('One step closer\nExample Town');
+    // Without the names, or where they can't be read, the line the service sent.
+    expect((await shown(null)(alerts.payload(row()))).body).toBe('One step closer\nExample Town');
+    expect((await shown(new Error('blocked'))(alerts.payload(row()))).body).toBe('One step closer\nExample Town');
+    // A parcel of an account already has its name, and the worker asks for none.
+    expect(await named(web.payload(row({ label: 'Books' })))).toEqual({ body: 'Books · one step closer\nExample Town', asked: [] });
   });
 });
 
@@ -748,8 +813,8 @@ describe('alerts in the iPhone app', () => {
     expect(send).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ alert_id: 'alert-1' }), expect.anything());
     const words = alerts.payload(appRow({ locale: 'fr' }));
     expect(apns).toHaveBeenCalledExactlyOnceWith({ token, environment: 'development' }, {
-      aps: { alert: { title: words.title, body: words.body }, sound: 'default', badge: 1, 'thread-id': `link-${linkId}` },
-      link_id: linkId, push_kind: 'link',
+      aps: { alert: { title: words.title, body: words.body }, sound: 'default', badge: 1, 'thread-id': `link-${linkId}`, 'mutable-content': 1 },
+      link_id: linkId, push_kind: 'link', after_name: 'lowercase',
     }, `link-${linkId}`);
     // Neither the parcel's own id nor its number: the app knows the link only.
     expect(JSON.stringify(apns.mock.calls)).not.toContain('package-1');

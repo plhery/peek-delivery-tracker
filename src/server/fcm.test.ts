@@ -287,7 +287,9 @@ describe('an Android phone\'s notifications', () => {
     const [friendMessage, linkMessage] = sends().map((request) => sentBody(request).message);
     expect(friendMessage!.data).toEqual({ title: expect.any(String), body: expect.any(String), kind: 'friend_accepted', friend_id: 'friend-7', push_kind: 'friend' });
     expect(friendMessage!.android.collapse_key).toBe('friend-friend-7');
-    expect(linkMessage!.data).toEqual({ title: expect.any(String), body: expect.any(String), link_id: 'k7Qm2xHd9RtW', push_kind: 'link' });
+    expect(linkMessage!.data).toEqual({
+      title: expect.any(String), body: expect.any(String), link_id: 'k7Qm2xHd9RtW', push_kind: 'link', after_name: 'lowercase',
+    });
     expect(linkMessage!.android.collapse_key).toBeUndefined();
   });
 });

@@ -624,6 +624,22 @@ class DeviceParcelFiles(
         }
 
         /**
+         * The name this phone gave the parcel behind `linkId`, as the file holds it, or null without one: what its
+         * link's notification leads with, on a phone whose name the service never learns (`AppNotifications.post`). It
+         * reads each row's link and name alone, without the keys, so a push read off the main thread, before any store
+         * is made, finds it, its other parcels and a row this build can't read as a parcel aside.
+         */
+        fun name(file: ByteArray?, linkId: String): String? {
+            if (file == null) return null
+            val rows = decodeSwiftKeysEach(Named.serializer(), file) ?: return null
+            return rows.firstOrNull { it?.linkId.equalsCanonically(linkId) }?.label?.trim()?.nonEmpty
+        }
+
+        /** A row of the file as [name] reads it. */
+        @Serializable
+        private class Named(@SerialName("linkID") val linkId: String, val label: String = "")
+
+        /**
          * A parcel of this phone's own without its key cannot be read or forgotten, and a key beside someone else's
          * parcel opens nothing. A key without its parcel stays: its parcel is read again with it. A parcel followed
          * through someone else's link needs no key, nor does a copy the service has forgotten.

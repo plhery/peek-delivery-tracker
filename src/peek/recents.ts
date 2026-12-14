@@ -8,6 +8,7 @@ import { deviceOrderCount } from './deviceOrders';
 import { deviceNoteFiles, deviceNoteFilesOf, forgetAllDeviceNoteFiles, forgetDeviceNoteFiles, moveDeviceNoteFiles } from './noteFiles';
 import { isParcelLinkId, type ParcelLinkView } from './linkModel';
 import { cleanParcelName } from './parcelName';
+import { savePushNames } from './pushNames';
 
 export { cleanParcelName, MAX_NAME_LENGTH } from './parcelName';
 
@@ -143,6 +144,11 @@ function read(): RecentParcel[] {
   return load().list;
 }
 
+/** The names this device gave its parcels, by link, where the push worker reads them (pushNames.ts). */
+function shareNames(list: readonly RecentParcel[]) {
+  void savePushNames(Object.fromEntries(list.flatMap((recent) => recent.name ? [[recent.id, recent.name]] : [])));
+}
+
 function write(list: RecentParcel[], stranded: readonly Stored[] = load().stranded) {
   const ordered = [...list].sort((a, b) => b.lastSeenAt.localeCompare(a.lastSeenAt));
   // The orders take their room; an order is kept only while there is some, so a lookup's own copy always fits.
@@ -164,10 +170,13 @@ function write(list: RecentParcel[], stranded: readonly Stored[] = load().strand
   } catch {
     storageFailed = true;
   }
+  shareNames([...kept]);
   if (typeof window !== 'undefined') window.dispatchEvent(new Event(eventName));
 }
 
 function subscribe(notify: () => void) {
+  // The names saved before the push worker read them, or by another tab, as the list is first shown.
+  shareNames(read());
   const onStorage = (event: StorageEvent) => {
     if (event.key !== null && event.key !== RECENTS_STORAGE_KEY) return;
     // Another tab's list replaces this page's copy.

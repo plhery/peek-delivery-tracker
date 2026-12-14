@@ -1587,6 +1587,14 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   notification settings, or else on the scan's own clock when the carrier gave its UTC
   offset, or else in Zurich's. A link's alert never has a saved timezone. A save that sends no timezone, as the apps'
   clock and units do, saves none (`timezone_chosen`): the row's Zurich is only the column's default.
+- A link's alert never carries the parcel's name: a name given without an account stays on its
+  device. The device that shows the alert leads its line with the name it gave the parcel, as
+  an account's notification is led ("Birthday gift · one step closer"): the browser's push
+  worker reads the names the page keeps in Cache Storage
+  ([`pushNames.ts`](../src/peek/pushNames.ts)), the iPhone and Mac app's notification service
+  extension those the app keeps in the App Group (`PushNames.swift`), and the Android app those
+  in its parcels' file. The alert says when its line starts with a capital only because the
+  line starts there (`after_name`), so the sentence reads lowercase after the name.
 - An answer without an estimate, the carrier's or a provider's, keeps the stored one while
   the parcel is on its way and its day has not passed on the delivery carrier's clock (the
   zone its answer or the catalog gives, else its newest scan's offset, or after an earlier leg answered the offset or

@@ -218,6 +218,64 @@ class AppNotificationsTest {
         assertEquals(NativeRoute.Link(link), NativeRoute(remoteNotification = AppNotifications.payload(opened(notification))!!))
     }
 
+    /** A link's alert as the service sends it: without the parcel's name, which it never learns (`afterName`). */
+    private fun linkPush(body: String = "One step closer\nExample Town") =
+        mapOf("title" to "On its way", "body" to body, "link_id" to link, "push_kind" to "link", "after_name" to "lowercase")
+
+    @Test
+    fun aLinksLineLeadsWithTheNameThisPhoneGaveItsParcel() {
+        val asked = mutableListOf<String>()
+        val named = AppNotifications(context, parcelName = { linkId -> asked += linkId; "Birthday gift" })
+        named.post(linkPush())
+        assertEquals(listOf(link), asked)
+        val notification = posted("link-$link")
+        assertEquals("On its way", notification.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        assertEquals("Birthday gift · one step closer\nExample Town", notification.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        // The tap opens the link with the push's own words.
+        assertEquals("One step closer\nExample Town", AppNotifications.payload(opened(notification))!!["body"])
+    }
+
+    @Test
+    fun aLinksLineWithoutANameHereReadsAsItCame() {
+        AppNotifications(context, parcelName = { null }).post(linkPush())
+        assertEquals("One step closer\nExample Town", posted("link-$link").extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        // A file that can't be read leaves the line as it came too.
+        AppNotifications(context, parcelName = { error("unreadable") }).post(linkPush("Almost there"))
+        assertEquals("Almost there", posted("link-$link").extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        // A parcel's own notification already names it.
+        var asked = false
+        AppNotifications(context, parcelName = { asked = true; "Birthday gift" }).post(parcelPush("Books · almost there"))
+        assertFalse(asked)
+        assertEquals("Books · almost there", posted("$parcel").extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+    }
+
+    @Test
+    fun aNameLeadsTheLineAsTheServiceLeadsAnAccountsWith() {
+        assertEquals("Shoes · one step closer\nExample Town", AppNotifications.named("One step closer\nExample Town", " Shoes ", lowercase = true))
+        // A line whose first word keeps its capital anywhere, and a gift's step leading the line, keep it.
+        assertEquals("Shoes · Peek is keeping an eye on it", AppNotifications.named("Peek is keeping an eye on it", "Shoes", lowercase = false))
+        assertEquals("Shoes · Out for delivery · almost there", AppNotifications.named("Out for delivery · almost there", "Shoes", lowercase = false))
+        assertEquals("Mum's boots · delivered at 16:51", AppNotifications.named("Delivered at 16:51", "Mum's \n  boots", lowercase = true))
+        assertEquals("A".repeat(79) + "… · almost there", AppNotifications.named("Almost there", "A".repeat(81), lowercase = true))
+        assertEquals("Almost there", AppNotifications.named("Almost there", "  ", lowercase = true))
+        assertEquals("", AppNotifications.named("", "Shoes", lowercase = true))
+    }
+
+    /** A delivery's time goes into the line the name leads, on the phone's clock. */
+    @Test
+    fun aLinksDeliveryIsToldOnThePhonesClockAfterTheName() {
+        val now = AppClock.now()
+        val push = linkPush("Delivered at 14:32") + mapOf(
+            "scan_at" to now.minusSeconds(60).toString(),
+            "body_same_day" to "Delivered at {{time}}",
+            "body_other_day" to "Delivered on {{date}} at {{time}}",
+            "date_locale" to "en-CH",
+        )
+        AppNotifications(context, parcelName = { "Books" }).post(push)
+        val written = AppNotifications.deviceClockBody(push)!!
+        assertEquals("Books · ${written.replaceFirstChar { it.lowercase() }}", posted("link-$link").extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+    }
+
     @Test
     fun aFriendsNotificationGoesInTheFriendsChannelWithASoundWhileTheAppIsAway() {
         notifications.post(friendPush())

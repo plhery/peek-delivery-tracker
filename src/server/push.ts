@@ -7,7 +7,7 @@ import { createHash, createPrivateKey, type KeyObject } from 'node:crypto';
 import { SignJWT } from 'jose';
 import { DateTime, FixedOffsetZone, IANAZone, type Zone } from 'luxon';
 import webpush from 'web-push';
-import { countryName } from 'universal-parcel-scraper/app';
+import { countryName, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
 import { CARRIER_CAPABILITIES, type ApiPackageRow, type ApiParcelAlertPreset } from '../generated/apiContract';
 import { displayedCarrierId } from '../lib/carriers';
@@ -760,12 +760,15 @@ function notificationDetail(row: JsonObject, locale: Locale, now: number, use24H
 }
 
 /**
- * The scan's place as a notification says it: as written, unless it is in a script other than Latin and the
- * reader's own (`romanisesPlace`) and the place reader finds its town ("深圳市" is "Shenzhen, China") or its
- * country. The stored scan keeps its words.
+ * The scan's place as a notification says it: as written, unless it names a country alone ("FR" is "France", as the
+ * parcel's page reads it, `scanPlace`), or it is in a script other than Latin and the reader's own
+ * (`romanisesPlace`) and the place reader finds its town ("深圳市" is "Shenzhen, China") or its country. The stored
+ * scan keeps its words.
  */
 function notificationPlace(row: JsonObject, locale: Locale): unknown {
   const location = typeof row.location === 'string' ? row.location.trim() : '';
+  const read = location ? trackingPlace(location) : null;
+  if (read?.country && !read.place) return countryName(read.country, languageTags[locale]);
   if (!romanisesPlace(location, locale)) return row.location;
   const place = locatePlace(location, typeof row.carrier === 'string' ? { carriers: [row.carrier] } : undefined);
   if (!place) return row.location;
@@ -813,6 +816,18 @@ export function deviceClockFields(row: JsonObject, locale: Locale, now: number, 
     body_other_day: notificationBody(row, locale, now, lead, copy.delivered_date!),
     date_locale: languageTags[locale],
   };
+}
+
+/**
+ * What lets a device that keeps a link's parcel under a name of its own lead the line with it, as an account's
+ * notification does ("Birthday gift · one step closer"), the name never leaving the device: `after_name` is
+ * `lowercase` when the sentence leads the line and starts with a capital only for that. A line led by a gift's step
+ * keeps its words. Read by the apps' and the browser's push code (`named`).
+ */
+function afterName(row: JsonObject, locale: Locale, now: number, lead: unknown): { after_name?: 'lowercase' } {
+  if (notificationText(lead, 80)) return {};
+  const detail = notificationDetail(row, locale, now);
+  return capitalized(detail, languageTags[locale]) === detail ? {} : { after_name: 'lowercase' };
 }
 
 // Database insertion times are identical for events imported in one transaction.
@@ -1214,7 +1229,8 @@ const FINISHED_STAGES = new Set(['delivered', 'returned']);
  * Notifications for parcel links, for people without an account, in a browser,
  * the iPhone app or the Android app (through FCM, UnifiedPush or the inbox). An alert is told about its parcel's scans with the
  * words an account gets, in the alert's language, when its preset covers the
- * scan's stage. It never carries the parcel's name or number.
+ * scan's stage. It never carries the parcel's name or number: a device that keeps the parcel under a name leads
+ * the line with it (`afterName`).
  *
  * - A batch of new scans announces its newest covered one, unless that is not
  *   news (`isOldNews`), as for accounts. A parcel its account archived is
@@ -1404,7 +1420,8 @@ export class ParcelLinkAlertService {
     const gift = row.gift === true && row.owner !== true && stage !== 'returned';
     const title = gift ? appWord(locale, stage === 'delivered' ? 'share.gift.here' : 'share.gift.headline')! : news;
     const lead = gift && stage !== 'delivered' && stage !== 'in_transit' ? news : '';
-    // Neither the parcel's name nor its number: both are its owner's. The scan's place, and the clock it
+    // Neither the parcel's name nor its number: both are its owner's, and a name given without an account never
+    // leaves its device, which leads the line with it (`afterName`). The scan's place, and the clock it
     // was written on, are part of what a gift keeps to itself. Nobody chose a time zone: a delivery is told
     // on the scan's clock, the rest on Zurich's, as for an account without one.
     const told: JsonObject = {
@@ -1419,6 +1436,8 @@ export class ParcelLinkAlertService {
       ...WEB_NOTIFICATION_PICTURES,
       tag: `parcel-link-${linkId}`,
       lang: locale,
+      link_id: linkId,
+      ...afterName(told, locale, now, lead),
       data: { url: `/p/${linkId}`, kind: 'link' satisfies PushKind },
     };
   }
@@ -1443,12 +1462,11 @@ export class ParcelLinkAlertService {
     const clock = Object.fromEntries(DEVICE_CLOCK_KEYS.flatMap((key) => key in web ? [[key, web[key]]] : []));
     const linkId = stringField(row, 'link_id');
     return {
-      aps: {
-        alert: { title, body }, sound: 'default', badge: 1, 'thread-id': `link-${linkId}`,
-        ...Object.keys(clock).length ? { 'mutable-content': 1 } : {},
-      },
+      // The iPhone's notification service runs for each: it adds the parcel's name, and writes a delivery's time.
+      aps: { alert: { title, body }, sound: 'default', badge: 1, 'thread-id': `link-${linkId}`, 'mutable-content': 1 },
       link_id: linkId,
       push_kind: 'link' satisfies PushKind,
+      ...'after_name' in web ? { after_name: web.after_name } : {},
       ...clock,
     };
   }

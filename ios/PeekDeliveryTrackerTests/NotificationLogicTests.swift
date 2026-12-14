@@ -643,6 +643,79 @@ final class SealedPushTests: XCTestCase {
     }
 }
 
+/// A link's notification led by the name this device gave its parcel (`PushNames`), which the service never learns.
+/// Synthetic ids only.
+final class PushNamesTests: XCTestCase {
+    private func push(_ body: String = "One step closer\nExample Town", link: String = "33333333333A") -> UNMutableNotificationContent {
+        let content = UNMutableNotificationContent()
+        content.title = "On its way"
+        content.body = body
+        content.userInfo = ["aps": ["mutable-content": 1], "link_id": link, "push_kind": "link", "after_name": "lowercase"]
+        return content
+    }
+
+    func testALinksLineLeadsWithTheNameThisDeviceGaveItsParcel() {
+        let names = ["": ["33333333333A": "Birthday gift"], "-parcels.example": ["44444444444B": "Shoes"]]
+        let content = push()
+        PushNames.lead(content, names: names)
+        XCTAssertEqual(content.title, "On its way")
+        XCTAssertEqual(content.body, "Birthday gift · one step closer\nExample Town")
+        // Another server's link, the name it was given there.
+        let other = push("Almost there", link: "44444444444B")
+        PushNames.lead(other, names: names)
+        XCTAssertEqual(other.body, "Shoes · almost there")
+        // A link without a name here, and a parcel's own notification, which already names it.
+        let unnamed = push(link: "55555555555C")
+        PushNames.lead(unnamed, names: names)
+        XCTAssertEqual(unnamed.body, "One step closer\nExample Town")
+        let parcel = UNMutableNotificationContent()
+        parcel.body = "Books · almost there"
+        parcel.userInfo = ["parcel_id": "11111111-2222-4333-8444-555555555555"]
+        PushNames.lead(parcel, names: names)
+        XCTAssertEqual(parcel.body, "Books · almost there")
+    }
+
+    func testANameLeadsTheLineAsTheServiceLeadsAnAccountsWith() {
+        XCTAssertEqual(PushNames.named("One step closer\nExample Town", name: " Shoes ", lowercase: true), "Shoes · one step closer\nExample Town")
+        // A line whose first word keeps its capital anywhere, and a gift's step leading the line, keep it.
+        XCTAssertEqual(PushNames.named("Peek is keeping an eye on it", name: "Shoes", lowercase: false), "Shoes · Peek is keeping an eye on it")
+        XCTAssertEqual(PushNames.named("Out for delivery · almost there", name: "Shoes", lowercase: false),
+                       "Shoes · Out for delivery · almost there")
+        XCTAssertEqual(PushNames.named("Delivered at 16:51", name: "Mum's \n  boots", lowercase: true), "Mum's boots · delivered at 16:51")
+        XCTAssertEqual(PushNames.named("Almost there", name: String(repeating: "A", count: 81), lowercase: true),
+                       String(repeating: "A", count: 79) + "… · almost there")
+        XCTAssertEqual(PushNames.named("Almost there", name: "  ", lowercase: true), "Almost there")
+        XCTAssertEqual(PushNames.named("", name: "Shoes", lowercase: true), "")
+    }
+
+    func testEachServersNamesAreKeptApartAndTheFileGoesWithTheLast() throws {
+        let file = FileManager.default.temporaryDirectory.appending(path: "parcel-names-\(UUID().uuidString).json")
+        defer { try? FileManager.default.removeItem(at: file) }
+        PushNames.save(["33333333333A": "Birthday gift"], for: "", in: file)
+        PushNames.save(["44444444444B": "Shoes"], for: "-parcels.example", in: file)
+        XCTAssertEqual(PushNames.stored(in: file), ["": ["33333333333A": "Birthday gift"], "-parcels.example": ["44444444444B": "Shoes"]])
+        PushNames.save([:], for: "", in: file)
+        XCTAssertEqual(PushNames.stored(in: file), ["-parcels.example": ["44444444444B": "Shoes"]])
+        PushNames.save([:], for: "-parcels.example", in: file)
+        XCTAssertFalse(FileManager.default.fileExists(atPath: file.path))
+        XCTAssertEqual(PushNames.stored(in: nil), [:])
+    }
+
+    func testTheNamesOfTheDevicesParcelsByLink() {
+        func parcel(_ link: String, _ label: String) -> DeviceParcel {
+            let id = UUID()
+            return DeviceParcel(linkID: link, label: label, archivedAt: nil, parcel: Parcel(shared: PublicPackage(
+                id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-12-01T08:00:00Z",
+                syncStatus: .ok, carrierData: PublicPackageCarrierData(), notificationsMuted: false, trackingEvents: []
+            )), checkedAt: Date())
+        }
+        XCTAssertEqual(
+            DeviceParcelFiles.names([parcel("33333333333A", " Birthday gift "), parcel("44444444444B", ""), parcel("33333333333A", "Later")]),
+            ["33333333333A": "Birthday gift"]
+        )
+    }
+}
+
 /// Peek's relay (`PushRelay`): what another server is told of this device, and what Peek's server is asked.
 final class PushRelayTests: XCTestCase {
     private final class RelayProtocol: URLProtocol {

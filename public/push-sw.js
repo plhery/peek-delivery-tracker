@@ -58,6 +58,36 @@ async function pushUses24HourTime() {
   return cycle === 'h23' || cycle === 'h24';
 }
 
+/**
+ * The name this browser gave the parcel behind a link, which the page keeps where this worker reads it (savePushNames
+ * in src/peek/pushNames.ts): the service never learns it. Null without one.
+ */
+async function pushParcelName(linkId) {
+  if (typeof linkId !== 'string' || !linkId) return null;
+  try {
+    const stored = await caches.match('/__peek/parcels/names', { cacheName: 'peek-preferences' });
+    const names = stored ? await stored.json() : null;
+    const name = names && typeof names === 'object' && Object.hasOwn(names, linkId) ? names[linkId] : null;
+    return typeof name === 'string' ? name : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * A link's line led by its parcel's name, as the service leads an account's: "Birthday gift · one step closer". The
+ * service sends `after_name` when the line's first letter is a capital only because it leads the line (afterName in
+ * src/server/push.ts). The name is shortened to 80 characters, as notificationText shortens one.
+ */
+function namedBody(body, name, lowercase) {
+  const words = typeof name === 'string' ? name.trim().split(/\s+/).filter(Boolean).join(' ') : '';
+  if (!words || typeof body !== 'string' || !body) return body;
+  const characters = [...words];
+  const shortened = characters.length <= 80 ? words : `${characters.slice(0, 79).join('').trimEnd()}…`;
+  const [first = '', ...rest] = [...body];
+  return `${shortened} · ${lowercase ? first.toLowerCase() + rest.join('') : body}`;
+}
+
 self.addEventListener('push', (event) => {
   let decoded = {};
   try {
@@ -96,8 +126,10 @@ self.addEventListener('push', (event) => {
     const use24HourTime = typeof payload.scan_at !== 'string' && typeof payload.body_12_hour !== 'string'
       ? true : await pushUses24HourTime();
     const fallback = use24HourTime ? payload.body : text(payload.body_12_hour, payload.body, 500);
+    const told = deviceClockBody(payload, use24HourTime) ?? fallback;
+    const name = typeof told === 'string' && told.trim() ? await pushParcelName(payload.link_id) : null;
     return self.registration.showNotification(title, {
-      body: text(deviceClockBody(payload, use24HourTime) ?? fallback, fallbackBody, 500),
+      body: text(namedBody(told, name, payload.after_name === 'lowercase'), fallbackBody, 500),
       lang,
       icon: text(payload.icon, '/icons/icon-192.png', 2_048),
       badge: text(payload.badge, '/icons/badge-96.png', 2_048),

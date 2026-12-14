@@ -20,6 +20,7 @@ import com.plhery.peekdeliverytracker.R
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.ClockPreference
+import com.plhery.peekdeliverytracker.core.DeviceParcelFiles
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NativeRoute
 import java.time.Instant
@@ -63,6 +64,13 @@ class AppNotifications(
     private val onScreen: () -> Boolean = { false },
     /** `.didReceiveFriendActivity`: a friend accepted while the app is on screen. On the main thread. */
     private val friendActivity: () -> Unit = {},
+    /**
+     * The name this phone gave the parcel behind a link, which the service never learns: read from the file of the
+     * server the app works with, on the push's own thread ([DeviceParcelFiles.name]).
+     */
+    private val parcelName: (String) -> String? = { linkId ->
+        DeviceParcelFiles.name(DeviceParcelsFile.of(context, BuildSettings.configuration.storageSuffix).read(), linkId)
+    },
 ) {
     private val manager = NotificationManagerCompat.from(context)
     private val main = Handler(Looper.getMainLooper())
@@ -81,13 +89,16 @@ class AppNotifications(
     /**
      * Posts the push with data `data`, on the thread it comes on: nothing without a title or a body, nor where the phone
      * doesn't allow it. Its times are on the clock chosen in Settings, else the phone's as it is now
-     * ([Device.appUses24HourTime]). The channels are made first if the app never made them, in the language last saved.
+     * ([Device.appUses24HourTime]). A link's line leads with the name this phone gave its parcel ([named]). The channels
+     * are made first if the app never made them, in the language last saved.
      */
     fun post(data: Map<String, String>) {
         val title = data["title"].orEmpty()
-        val body = deviceClockBody(data, use24HourTime = Device.appUses24HourTime(context)) ?: data["body"].orEmpty()
-        if (title.isEmpty() && body.isEmpty()) return
+        val told = deviceClockBody(data, use24HourTime = Device.appUses24HourTime(context)) ?: data["body"].orEmpty()
+        if (title.isEmpty() && told.isEmpty()) return
         if (!manager.areNotificationsEnabled()) return
+        val name = data["link_id"]?.let { linkId -> runCatching { parcelName(linkId) }.getOrNull() }
+        val body = named(told, name, lowercase = data["after_name"] == "lowercase")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
@@ -251,6 +262,24 @@ class AppNotifications(
             val today = local.toLocalDate() == now.atZone(zone).toLocalDate()
             return fill(if (today) sameDay else otherDay, time, day)
         }
+
+        /**
+         * A link's line led by the name this phone gave its parcel, as the service leads an account's: "Birthday gift ·
+         * one step closer". The service sends the line without it, as it never learns the name; `lowercase` (its
+         * `after_name`) says the line's first letter is a capital only because it leads the line. The name is shortened
+         * as `notificationText` shortens one, to 80 characters. Without a name, or a line, the line as it came.
+         */
+        fun named(body: String, name: String?, lowercase: Boolean): String {
+            val words = name?.trim()?.split(Regex("\\s+"))?.filter { it.isNotEmpty() }?.joinToString(" ").orEmpty()
+            if (words.isEmpty() || body.isEmpty()) return body
+            val shortened = if (words.codePointCount(0, words.length) <= MAX_NAME) words
+                else words.substring(0, words.offsetByCodePoints(0, MAX_NAME - 1)).trimEnd() + "…"
+            val line = if (lowercase) body.replaceFirstChar { it.lowercase(Locale.ROOT) } else body
+            return "$shortened · $line"
+        }
+
+        /** The longest name a notification leads with, in characters, as the service's (`notificationBody`). */
+        private const val MAX_NAME = 80
 
         /**
          * Writes the time and the day into the sentence alone: the end of the first line, after the parcel's name and

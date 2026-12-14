@@ -386,7 +386,21 @@ struct DeviceParcelFiles: DeviceParcelStorage {
 
     func load() -> (parcels: [DeviceParcel], keys: [String: String]) {
         let keys: [String: String] = keychain.load() ?? [:]
-        return Self.opened((try? fileURL()).flatMap { try? Data(contentsOf: $0) }, keys: keys)
+        let loaded = Self.opened((try? fileURL()).flatMap { try? Data(contentsOf: $0) }, keys: keys)
+        // Where the notification service reads them, from the first launch that keeps them there.
+        PushNames.save(Self.names(loaded.parcels), for: suffix, in: PushNames.file())
+        return loaded
+    }
+
+    /// The names of `parcels`, by link, as their notifications lead with them (`PushNames`): each one this device named,
+    /// the first of a link's.
+    static func names(_ parcels: [DeviceParcel]) -> [String: String] {
+        var names: [String: String] = [:]
+        for parcel in parcels {
+            let name = parcel.label.trimmingCharacters(in: .whitespacesAndNewlines)
+            if !name.isEmpty, names[parcel.linkID] == nil { names[parcel.linkID] = name }
+        }
+        return names
     }
 
     /// The parcels on file, with their keys. The file only shows what was last known: a row this
@@ -424,6 +438,7 @@ struct DeviceParcelFiles: DeviceParcelStorage {
 
     func save(_ parcels: [DeviceParcel], keys: [String: String]) {
         guard let url = try? fileURL() else { return }
+        PushNames.save(Self.names(parcels), for: suffix, in: PushNames.file())
         if parcels.isEmpty, keys.isEmpty {
             keychain.delete()
             try? FileManager.default.removeItem(at: url)

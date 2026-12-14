@@ -482,6 +482,7 @@
   "link.was": "Vorher: {{date}}",
   "link.noDate": "Noch kein Liefertermin",
   "link.notScanned": "{{carrier}} hat das Paket noch nicht gescannt. Das passiert meist innerhalb von ein bis zwei Tagen.",
+  "link.notAnswered": "Peek konnte die Sendungsverfolgung von {{carrier}} noch nicht lesen.",
   "link.returnedSince": "Auf dem Rückweg seit {{date}}",
   "link.returned": "{{carrier}} bringt es zum Absender zurück. Frag beim Absender nach einer Erstattung oder einer neuen Lieferung.",
   "link.quiet": "Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.",

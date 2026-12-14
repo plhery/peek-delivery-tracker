@@ -29,6 +29,13 @@ const countRules: Partial<Record<Locale, Intl.PluralRules>> = {
   pl: new Intl.PluralRules('pl-PL'), ru: new Intl.PluralRules('ru-RU'), uk: new Intl.PluralRules('uk-UA'),
 };
 
+/**
+ * French drops the e of "de" and "que" before a value that starts with a vowel: "En attente d’Amazon", "qu’UPS". A y
+ * before a vowel is a consonant ("de Yodel"), and an h is left alone, as most names keep it aspirated.
+ */
+export const FRENCH_ELISION = /(?<!\p{L})([dD]|[qQ]u)e \{\{(\w+)\}\}/gu;
+export const FRENCH_VOWEL_START = /^(?:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))/iu;
+
 /** One message of a language, with its count form and its variables filled in. */
 export function translateMessage(
   locale: Locale,
@@ -42,6 +49,10 @@ export function translateMessage(
   const baseKey = key.replace(/\.(one|few|many)$/, '');
   const pluralKey = `${baseKey}.${category}` as MessageKey;
   let message: string = category !== 'other' && pluralKey in messages ? messages[pluralKey] : messages[key];
+  if (locale === 'fr' && variables) {
+    message = message.replace(FRENCH_ELISION, (whole, head: string, name: string) =>
+      name in variables && FRENCH_VOWEL_START.test(String(variables[name])) ? `${head}’{{${name}}}` : whole);
+  }
   for (const [name, value] of Object.entries(variables ?? {})) {
     message = message.replaceAll(`{{${name}}}`, () => String(value));
   }

@@ -269,8 +269,10 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
         ...(link.alerts?.email === true ? { email: true } : {}),
       },
     },
-    // A link shows its routing state's likely carrier alone, among the carrier details.
-    parcel: { ...toParcel({ ...row, tracking_number: row.tracking_number ?? '' }), likelyCarrier: row.carrier_data?.likely_carrier ?? undefined },
+    // A link shows two things of its routing state among the carrier details: its likely carrier, and whether the
+    // parcel's own carrier gave no answer to the newest lookup.
+    parcel: { ...toParcel({ ...row, tracking_number: row.tracking_number ?? '' }), likelyCarrier: row.carrier_data?.likely_carrier ?? undefined,
+      ...(row.carrier_data?.carrier_unanswered ? { carrierUnanswered: true } : {}) },
     numberHint: hint && typeof hint.head === 'string' && typeof hint.tail === 'string'
       ? { head: hint.head, tail: hint.tail } : null,
     ...(response.checkQueued === true ? { checkQueued: true as const } : {}),

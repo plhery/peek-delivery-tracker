@@ -46,6 +46,9 @@ sentence. Cut a sentence that tells the reader nothing new and nothing they can 
 starts when they do" doesn't bring much info). A note doesn't add that Peek keeps asking the
 carrier: the page says when it last checked.
 
+**French elision.** Copy writes *de {{carrier}}* and *que {{name}}*: the web and both apps write
+*d’* and *qu’* when the value starts with a vowel (*En attente d’Amazon*), never before an *h*.
+
 **Counts.** A key's `.one`, `.few` and `.many` forms are picked from `count` by the language's
 CLDR rule in Polish, Russian and Ukrainian, and `.one` for 1 in the other languages. Russian and
 Ukrainian read 21 and 101 with `.one` too, so their `.one` writes `{{count}}` wherever its other

@@ -169443,6 +169443,10 @@
               "carrier_answered": {
                 "type": "boolean"
               },
+              "carrier_unanswered": {
+                "type": "boolean",
+                "description": "The parcel's own carrier gave no answer to the newest lookup: a bot check, a refusal to serve, an unreadable page or a lost connection. It said nothing about the number."
+              },
               "auto_changed_from": {
                 "$ref": "#/components/schemas/CarrierId"
               },

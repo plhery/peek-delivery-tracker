@@ -482,6 +482,7 @@
   "link.was": "原为：{{date}}",
   "link.noDate": "暂无送达日期",
   "link.notScanned": "{{carrier}} 还没有扫描这个包裹。通常一两天内就会扫描。",
+  "link.notAnswered": "Peek 暂时还没能读取 {{carrier}} 的跟踪信息。",
   "link.returnedSince": "自{{date}}起正在退回",
   "link.returned": "{{carrier}} 正在把它退回给寄件人。请联系寄件人，商量退款或重新寄送。",
   "link.quiet": "包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。",

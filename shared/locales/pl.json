@@ -482,6 +482,7 @@
   "link.was": "Wcześniej: {{date}}",
   "link.noDate": "Nie ma jeszcze terminu dostawy",
   "link.notScanned": "Przewoźnik {{carrier}} nie zeskanował jeszcze przesyłki. Zwykle dzieje się to w ciągu dnia lub dwóch.",
+  "link.notAnswered": "Peek nie mógł jeszcze odczytać śledzenia przewoźnika {{carrier}}.",
   "link.returnedSince": "W drodze powrotnej od {{date}}",
   "link.returned": "Przewoźnik {{carrier}} odsyła ją do nadawcy. Skontaktuj się z nadawcą w sprawie zwrotu pieniędzy lub ponownej wysyłki.",
   "link.quiet": "Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.",

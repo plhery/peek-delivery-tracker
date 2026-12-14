@@ -237,7 +237,8 @@ describe('what a link shows', () => {
       'international_tracking_number', 'pickup_code', 'last_update', 'events',
     ].map((key) => [key, ['carrier_answered', 'swiss_post_ready', 'dpd_postcode_verified', 'delivery_announced', 'return_held'].includes(key) ? true
       : key === 'weight_kg' ? 2 : key === 'import_charges' ? { currency: 'EUR', customs: 23.41 }
-        : key === 'routing' ? { confirmed_postcode: '9999', likely_carrier: { carrier: 'brt', since: '2026-10-02T08:00:00Z', at: 1 } }
+        : key === 'routing' ? { confirmed_postcode: '9999', likely_carrier: { carrier: 'brt', since: '2026-10-02T08:00:00Z', at: 1 },
+          configured_carrier: 'brt', failures: { brt: { kind: 'verification', at: '2026-10-02T08:00:00Z', message: 'Challenge 9999' } } }
           : `stored ${key}`]));
     const shown = (link: Record<string, unknown>) => publicParcelResponse({
       link: { id: 'k7Qm2xHd9RtW', created_at: '2026-10-02T08:00:00Z', forget_at: null, ...link },
@@ -651,6 +652,21 @@ describe('what a link shows', () => {
       expect(parcel.last_status_text).toBe(words);
       expect(parcel.tracking_events[0]).toMatchObject({ description: words, location: 'Gate 12345' });
     });
+  });
+
+  it('says the parcel\'s own carrier gave no answer only when its newest lookup met a bot check, a refusal or a lost connection', () => {
+    const unanswered = (routing: unknown) => publicParcelResponse({
+      link: { id: 'k7Qm2xHd9RtW', owner: false, created_at: '2026-10-02T08:00:00Z' },
+      package: { id: 'parcel', tracking_number: 'TESTPARCEL983456', carrier: 'amazon-order', sync_status: 'waiting',
+        created_at: '2026-10-02T08:00:00Z', tracking_events: null, carrier_data: { routing } },
+    }, alerts).package.carrier_data.carrier_unanswered;
+    const failed = (kind: string, carrier = 'amazon-order') => ({ configured_carrier: 'amazon-order', failures: { [carrier]: { kind } } });
+    for (const kind of ['verification', 'rate_limited', 'schema', 'transport']) expect(unanswered(failed(kind)), kind).toBe(true);
+    for (const kind of ['not_found', 'no_history', 'input_required', 'invalid_input']) expect(unanswered(failed(kind)), kind).toBeUndefined();
+    // Another source's failure says nothing of the carrier's own answer.
+    expect(unanswered(failed('verification', 'parcelsapp'))).toBeUndefined();
+    expect(unanswered({ failures: { 'amazon-order': { kind: 'verification' } } })).toBeUndefined();
+    expect(unanswered(undefined)).toBeUndefined();
   });
 
   it('drops a stored value of the wrong type instead of publishing it', () => {

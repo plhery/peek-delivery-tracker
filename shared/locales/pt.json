@@ -482,6 +482,7 @@
   "link.was": "Antes: {{date}}",
   "link.noDate": "Ainda sem data de entrega",
   "link.notScanned": "{{carrier}} ainda não registou a encomenda. Costuma acontecer dentro de um ou dois dias.",
+  "link.notAnswered": "O Peek ainda não conseguiu ler o seguimento de {{carrier}}.",
   "link.returnedSince": "De regresso desde {{date}}",
   "link.returned": "{{carrier}} está a devolvê-la ao remetente. Contacta o remetente para um reembolso ou uma nova entrega.",
   "link.quiet": "É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.",

@@ -166,6 +166,8 @@ export interface Parcel {
   trackingProvider?: string;
   /** The carrier answered the check the provider's result came from; links stay with the carrier. */
   carrierAnswered?: boolean;
+  /** The parcel's own carrier gave no answer to Peek's newest lookup (a bot check, a refusal, a lost connection): nothing is known of the number yet. */
+  carrierUnanswered?: boolean;
   activeTrackingNumber?: string;
   /** Who delivers, before that carrier is followed: the carrier the followed one names, else the one Peek's hand-off check found holding the parcel, and its number. */
   deliveryCarrier?: CarrierId;

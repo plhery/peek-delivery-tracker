@@ -482,6 +482,7 @@
   "link.was": "Initialement : {{date}}",
   "link.noDate": "Pas encore de date de livraison",
   "link.notScanned": "{{carrier}} n’a pas encore scanné le colis. Cela arrive en général sous un jour ou deux.",
+  "link.notAnswered": "Peek n’a pas encore pu lire le suivi de {{carrier}}.",
   "link.returnedSince": "Sur le chemin du retour depuis {{date}}",
   "link.returned": "{{carrier}} le renvoie à l’expéditeur. Contacte l’expéditeur pour un remboursement ou une nouvelle livraison.",
   "link.quiet": "Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end.",

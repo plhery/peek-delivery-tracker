@@ -482,6 +482,7 @@
   "link.was": "Antes: {{date}}",
   "link.noDate": "Aún sin fecha de entrega",
   "link.notScanned": "{{carrier}} aún no ha escaneado el paquete. Suele ocurrir en uno o dos días.",
+  "link.notAnswered": "Peek aún no ha podido leer el seguimiento de {{carrier}}.",
   "link.returnedSince": "Devolución iniciada: {{date}}",
   "link.returned": "{{carrier}} lo está devolviendo al remitente. Contacta con el remitente para un reembolso o un nuevo envío.",
   "link.quiet": "Los paquetes suelen quedarse sin novedades en vuelos largos, en la aduana o el fin de semana.",

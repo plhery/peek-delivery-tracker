@@ -25,6 +25,19 @@ import java.util.UUID
 /** LocalizationTests.swift: the app's copy in its ten languages, its dates, counts and places. */
 class LocalizationTests {
     @Test
+    fun frenchDropsTheEOfDeAndQueBeforeAVowel() {
+        val french = Localizer(AppLanguage.Fr)
+        assertEquals("En attente d’Amazon", french.text("status.waitingFor", mapOf("carrier" to "Amazon")))
+        assertEquals("En attente d’Évri", french.text("status.waitingFor", mapOf("carrier" to "Évri")))
+        for (carrier in listOf("La Poste", "Yodel", "Hermes", "4PX")) {
+            assertEquals("En attente de $carrier", french.text("status.waitingFor", mapOf("carrier" to carrier)))
+        }
+        assertEquals("D’{{a}}, ce qu’{{b}} dit", Localizer.frenchElided("De {{a}}, ce que {{b}} dit", mapOf("a" to "UPS", "b" to "InPost")))
+        assertEquals("Le monde {{a}}", Localizer.frenchElided("Le monde {{a}}", mapOf("a" to "Amazon")))
+        assertEquals("Waiting for Amazon", Localizer(AppLanguage.En).text("status.waitingFor", mapOf("carrier" to "Amazon")))
+    }
+
+    @Test
     fun oidcSignInCopyUsesTheConfiguredProviderInEveryLanguage() {
         val localizer = Localizer(AppLanguage.En)
         for (language in AppLanguage.entries) {

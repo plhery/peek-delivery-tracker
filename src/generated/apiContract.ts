@@ -161499,6 +161499,7 @@ export interface ApiPublicPackage {
   "canonical_tracking_number"?: string;
   "tracking_provider"?: string;
   "carrier_answered"?: boolean;
+  "carrier_unanswered"?: boolean;
   "auto_changed_from"?: ApiCarrierId;
   "auto_changed_to"?: ApiCarrierId;
   "auto_changed_at"?: string;

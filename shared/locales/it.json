@@ -482,6 +482,7 @@
   "link.was": "Prima: {{date}}",
   "link.noDate": "Nessuna data di consegna per ora",
   "link.notScanned": "{{carrier}} non ha ancora scansionato il pacco. Di solito succede entro un giorno o due.",
+  "link.notAnswered": "Peek non è ancora riuscito a leggere il tracciamento di {{carrier}}.",
   "link.returnedSince": "In viaggio di ritorno, partito {{date}}",
   "link.returned": "{{carrier}} lo sta riportando al mittente. Contatta il mittente per un rimborso o una nuova consegna.",
   "link.quiet": "Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.",

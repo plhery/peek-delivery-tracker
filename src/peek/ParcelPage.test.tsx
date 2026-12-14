@@ -364,6 +364,12 @@ describe('ParcelPage stages and troubles', () => {
     expect(freshness()).toHaveTextContent('Last checked: 2 min ago');
   });
 
+  it('says Peek could not read a carrier that gave no answer yet, rather than that the carrier has not scanned the parcel', async () => {
+    await shown(view([scan('pending', 60, 'Tracking added')], { syncStatus: 'waiting', carrierUnanswered: true }));
+    expect(within(card()).getByText('Peek couldn’t read DHL’s tracking yet.')).toBeVisible();
+    expect(screen.queryByText(/hasn’t scanned the parcel yet/)).toBeNull();
+  });
+
   it('says when a parcel past its expected day was expected, muted, in place of the estimate', async () => {
     const day = new Date(Date.now() - 72 * HOUR);
     const passed = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(day.getDate()).padStart(2, '0')}`;

@@ -351,6 +351,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
       : checking ? null : !wrapped && writtenDelivery(parcel, stage)
       ? <EstimatesNote key="estimates" carrier={parcel.writtenAheadBy!} />
       : awaitingHandover(parcel.events, now) ? (parcel.writtenAheadBy ? null : t('parcel.awaitingHandover', { carrier: displayed.name }))
+      // A carrier that gave no answer yet said nothing about the parcel: Peek only says it asks again.
+      : parcelIsUnannounced(parcel) && parcel.carrierUnanswered ? t('link.notAnswered', { carrier: displayed.name })
       : parcelIsUnannounced(parcel) || stage === 'registered' ? t('link.notScanned', { carrier: displayed.name })
         : scheduledDelivery(parcel, stage) ? <EstimatesNote key="estimates" carrier={displayed.id} />
           : heldReturn(parcel, stage) ? t('parcel.returnUnderWay', { carrier: displayed.name }) : null,

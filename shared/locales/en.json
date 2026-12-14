@@ -482,6 +482,7 @@
   "link.was": "Was: {{date}}",
   "link.noDate": "No delivery date yet",
   "link.notScanned": "{{carrier}} hasn’t scanned the parcel yet. That usually happens within a day or two.",
+  "link.notAnswered": "Peek couldn’t read {{carrier}}’s tracking yet.",
   "link.returnedSince": "On its way back since {{date}}",
   "link.returned": "{{carrier}} is taking it back to the sender. Contact the sender about a refund or a new delivery.",
   "link.quiet": "Parcels often go quiet on long flights, at customs or over a weekend.",

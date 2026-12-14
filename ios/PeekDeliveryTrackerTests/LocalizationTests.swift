@@ -3,6 +3,22 @@ import XCTest
 
 @MainActor
 final class LocalizationTests: XCTestCase {
+    func testFrenchDropsTheEOfDeAndQueBeforeAVowel() {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .fr
+        XCTAssertEqual(localizer.text("status.waitingFor", ["carrier": "Amazon"]), "En attente d’Amazon")
+        XCTAssertEqual(localizer.text("status.waitingFor", ["carrier": "Évri"]), "En attente d’Évri")
+        for carrier in ["La Poste", "Yodel", "Hermes", "4PX"] {
+            XCTAssertEqual(localizer.text("status.waitingFor", ["carrier": carrier]), "En attente de \(carrier)")
+        }
+        XCTAssertEqual(Localizer.frenchElided("De {{a}}, ce que {{b}} dit", ["a": "UPS", "b": "InPost"]), "D’{{a}}, ce qu’{{b}} dit")
+        XCTAssertEqual(Localizer.frenchElided("Le monde {{a}}", ["a": "Amazon"]), "Le monde {{a}}")
+        localizer.language = .en
+        XCTAssertEqual(localizer.text("status.waitingFor", ["carrier": "Amazon"]), "Waiting for Amazon")
+    }
+
     func testOIDCSignInCopyUsesTheConfiguredProviderInEveryLanguage() {
         let localizer = Localizer()
         let originalLanguage = localizer.language

@@ -32,7 +32,7 @@ import {
   type MessageKey,
 } from './i18n';
 import { documentLanguage } from './lib/locale';
-import { deliveryWindowOpen, languageTags } from './lib/messages';
+import { deliveryWindowOpen, languageTags, translateMessage } from './lib/messages';
 
 function TranslationProbe() {
   const { t } = useI18n();
@@ -508,5 +508,30 @@ describe('relative delivery dates', () => {
     [new Date(2026, 8, 9, 23, 55), new Date(2026, 8, 11, 0, 5), 'Fri 11 Sep'],
   ])('uses calendar days from %s to %s', (now, date, expected) => {
     expect(localizedDeliveryDate(date, (key) => en[key], 'en-CH', now.getTime())).toBe(expected);
+  });
+});
+
+describe('French elision', () => {
+  const t = (key: Parameters<typeof translateMessage>[1], values: Record<string, string | number>) =>
+    translateMessage('fr', key, values, fr);
+
+  it('drops the e of de and que before a name that starts with a vowel', () => {
+    expect(t('status.waitingFor', { carrier: 'Amazon' })).toBe('En attente d’Amazon');
+    expect(t('status.waitingFor', { carrier: 'UPS' })).toBe('En attente d’UPS');
+    expect(t('link.notAnswered', { carrier: 'Évri' })).toBe('Peek n’a pas encore pu lire le suivi d’Évri.');
+  });
+
+  it('keeps de before a consonant, a y sounded as one, an h and a digit', () => {
+    expect(t('status.waitingFor', { carrier: 'La Poste' })).toBe('En attente de La Poste');
+    expect(t('status.waitingFor', { carrier: 'Yodel' })).toBe('En attente de Yodel');
+    expect(t('status.waitingFor', { carrier: 'Hermes' })).toBe('En attente de Hermes');
+    expect(t('status.waitingFor', { carrier: '4PX' })).toBe('En attente de 4PX');
+  });
+
+  it('leaves other languages and words that only end in de alone', () => {
+    expect(translateMessage('es', 'status.waitingFor', { carrier: 'Amazon' }, { 'status.waitingFor': 'Esperando a {{carrier}}' } as typeof fr))
+      .toBe('Esperando a Amazon');
+    expect(translateMessage('fr', 'status.waitingFor', { carrier: 'Amazon' }, { 'status.waitingFor': 'Le monde {{carrier}}' } as typeof fr))
+      .toBe('Le monde Amazon');
   });
 });

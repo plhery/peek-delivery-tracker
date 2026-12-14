@@ -743,11 +743,27 @@ final class Localizer: ObservableObject {
         var result = messages[selectedKey]
             ?? dictionaries["en"]?[selectedKey]
             ?? key
+        if language.rawValue == "fr" { result = Self.frenchElided(result, variables) }
         for (name, value) in variables {
             result = result.replacingOccurrences(of: "{{\(name)}}", with: value.description)
         }
         return result
     }
+
+    /// French drops the e of "de" and "que" before a value that starts with a vowel, as the web does: "En attente
+    /// d’Amazon", "qu’UPS". A y before a vowel is a consonant ("de Yodel"), and an h is left alone.
+    static func frenchElided(_ message: String, _ variables: [String: CustomStringConvertible]) -> String {
+        variables.reduce(message) { result, variable in
+            guard variable.value.description.range(of: frenchVowelStart, options: .regularExpression) != nil else { return result }
+            let placeholder = "{{\(variable.key)}}"
+            return result.replacingOccurrences(
+                of: "(?<!\\p{L})([dD]|[qQ]u)e " + NSRegularExpression.escapedPattern(for: placeholder),
+                with: "$1’" + NSRegularExpression.escapedTemplate(for: placeholder),
+                options: .regularExpression)
+        }
+    }
+
+    private static let frenchVowelStart = "^(?i:[aeiouàâäéèêëîïôöùûüœæ]|y(?![aeiouàâäéèêëîïôöùûü]))"
 
     /// The form a count takes, which the extensions pick as the app does.
     static func countForm(_ count: Double, in language: AppLanguage) -> String {

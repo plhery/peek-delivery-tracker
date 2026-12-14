@@ -334,6 +334,7 @@ const SHOWN_CARRIER_DATA: Record<string, (value: unknown) => boolean> = {
   delivery_announced: flag,
   tracking_provider: text,
   carrier_answered: flag,
+  carrier_unanswered: flag,
   auto_changed_from: text,
   auto_changed_to: text,
   auto_changed_at: text,
@@ -367,7 +368,7 @@ const SHOWN_WITH_NUMBER: Record<string, (value: unknown) => boolean> = {
  * until it is listed here.
  */
 const SHOWN_IN_GIFT = new Set([
-  'active_tracking_carrier', 'original_carrier', 'delivery_carrier', 'delivery_announced', 'tracking_provider', 'carrier_answered', 'auto_changed_from',
+  'active_tracking_carrier', 'original_carrier', 'delivery_carrier', 'delivery_announced', 'tracking_provider', 'carrier_answered', 'carrier_unanswered', 'auto_changed_from',
   'auto_changed_to', 'auto_changed_at', 'swiss_post_ready', 'expected_delivery_from', 'import_charges', 'destination_country',
   'likely_carrier', 'return_held', 'return_followed_until',
 ]);
@@ -394,13 +395,27 @@ function shownLikelyCarrier(routing: unknown): ApiLikelyCarrier | undefined {
     ? { carrier: likely.carrier as ApiCarrierId, since: likely.since } : undefined;
 }
 
+/** Failures in which the carrier said nothing about the number: a bot check, a refusal to serve, an unreadable page, a lost connection. */
+const UNANSWERED_KINDS = new Set(['verification', 'rate_limited', 'schema', 'transport']);
+
+/**
+ * Whether the parcel's own carrier gave no answer to its newest lookup, out of the routing state that otherwise stays on
+ * the server. A carrier that said it does not know the number, or asked for an input, answered.
+ */
+function shownCarrierUnanswered(routing: unknown): true | undefined {
+  if (!isRecord(routing) || !text(routing.configured_carrier) || !isRecord(routing.failures)) return undefined;
+  const failure = routing.failures[routing.configured_carrier];
+  return isRecord(failure) && UNANSWERED_KINDS.has(String(failure.kind)) ? true : undefined;
+}
+
 /** The carrier details written in words, which can name a number. */
 function publicCarrierData(
   value: unknown, numberShown: boolean, wrapped: boolean, told: (text: string) => string,
 ): ApiPublicPackage['carrier_data'] {
   // A member of the import charges a later scraper release adds stays on the server too.
   const stored: Record<string, unknown> = isRecord(value)
-    ? { ...value, import_charges: shownImportCharges(value.import_charges), likely_carrier: shownLikelyCarrier(value.routing) } : {};
+    ? { ...value, import_charges: shownImportCharges(value.import_charges), likely_carrier: shownLikelyCarrier(value.routing),
+      carrier_unanswered: shownCarrierUnanswered(value.routing) } : {};
   const shown = numberShown ? { ...SHOWN_CARRIER_DATA, ...SHOWN_WITH_NUMBER } : SHOWN_CARRIER_DATA;
   return Object.fromEntries(Object.entries(shown)
     .filter(([key, valid]) => valid(stored[key]) && (!wrapped || SHOWN_IN_GIFT.has(key)))

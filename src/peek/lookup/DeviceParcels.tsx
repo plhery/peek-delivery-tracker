@@ -248,7 +248,8 @@ function DeviceOrders({ orders, onOpen, className = '' }: {
 /** The parcels archived on this device, folded away at the end of the list. */
 function ArchivedParcels({ archived }: { archived: RecentParcel[] }) {
   const { t } = useI18n();
-  return <details className="door-archived">
+  // Opening it is counted as opening the account's archived parcels is.
+  return <details className="door-archived" onToggle={(event) => { if (event.currentTarget.open) trackAction('archive-open'); }}>
     <summary>
       <Icon name="archive" /><span>{t('app.archived')}</span>
       <span className="door-archived__count">{archived.length}</span>
@@ -291,6 +292,13 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   const noteFiles = useAllDeviceNoteFiles();
   const [searching, setSearching] = useState(false);
   const [query, setQuery] = useState('');
+  const searchToggle = useRef<HTMLButtonElement>(null);
+  // A search is counted once its words settle, as the account's list counts it.
+  useEffect(() => {
+    if (!query.trim()) return;
+    const timer = setTimeout(() => trackAction('search'), 800);
+    return () => clearTimeout(timer);
+  }, [query]);
   // Saved parcels this version can't list keep their owner keys: Forget all is offered for them too.
   const stranded = strandedParcels().length;
   const [asking, setAsking] = useState(false);
@@ -346,7 +354,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
     <div className="door-device__heading">
       <h2 id="door-device-title">{t('peek.onThisDevice')}</h2>
       {!asking && <div className="door-device__tools">
-        {searchable && <button type="button" className="door-device__icon" aria-expanded={searching} aria-controls="door-device-search"
+        {searchable && <button ref={searchToggle} type="button" className="door-device__icon" aria-expanded={searching} aria-controls="door-device-search"
           aria-label={t(searching ? 'view.hideSearch' : 'view.search')} onClick={() => searching ? closeSearch() : setSearching(true)}>
           <Icon name="search" />
         </button>}
@@ -361,7 +369,13 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
         <span className="sr-only">{t('view.search')}</span>
         <Icon name="search" />
         <input type="search" autoFocus value={query} placeholder={t('view.searchPlaceholder')} enterKeyHint="search" autoComplete="off"
-          onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => { if (event.key === 'Escape') closeSearch(); }} />
+          onChange={(event) => setQuery(event.target.value)} onKeyDown={(event) => {
+            // Escape while an input method is composing, as for Chinese or Japanese, is the composition's own.
+            if (event.key !== 'Escape' || event.nativeEvent.isComposing || event.keyCode === 229) return;
+            event.preventDefault();
+            closeSearch();
+            searchToggle.current?.focus({ preventScroll: true });
+          }} />
       </label>
       <p className="sr-only" aria-live="polite">{matches && t('view.shown', { count: matches.length + (orderMatches?.length ?? 0) })}</p>
     </div>}

@@ -1153,9 +1153,13 @@ describe('FrontDoor: on this device', () => {
     await user.clear(field);
     await user.type(field, 'In transit');
     expect(within(list).getAllByRole('link')).toHaveLength(4);
-    // Escape closes the search, and the whole list is back.
+    // Escape while an input method composes is the composition's.
+    fireEvent.keyDown(field, { key: 'Escape', isComposing: true });
+    expect(within(list).getByRole('searchbox')).toBeVisible();
+    // Otherwise Escape closes the search, the keyboard is back on its button, and the whole list is back.
     await user.keyboard('{Escape}');
     expect(within(list).queryByRole('searchbox')).toBeNull();
+    expect(within(list).getByRole('button', { name: 'Search parcels' })).toHaveFocus();
     expect(within(list).getAllByRole('link', { hidden: true })).toHaveLength(5);
     expect(within(list).getByRole('button', { name: 'Search parcels' })).toHaveAttribute('aria-expanded', 'false');
   });

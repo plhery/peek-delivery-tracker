@@ -10417,6 +10417,11 @@
           "confidence": "low",
           "checksum": "gs1",
           "preferred": true
+        },
+        {
+          "pattern": "^23\\d{11}$",
+          "confidence": "low",
+          "checksum": "gs1"
         }
       ],
       "trackingSearchUrl": "https://www.orlenpaczka.pl/sledz-paczke/",
@@ -19395,8 +19400,7 @@
       "displayName": "PostEx",
       "aliases": [
         "PostEx Pakistan",
-        "Post Ex",
-        "Call Courier"
+        "Post Ex"
       ],
       "countries": [
         "PK"
@@ -27131,10 +27135,21 @@
         "mode": "automatic",
         "adapter": "universal"
       },
-      "linkRules": [],
+      "linkRules": [
+        {
+          "domains": [
+            "track.designertransport.com.au"
+          ],
+          "pathPattern": "^/?$",
+          "params": [
+            "search"
+          ]
+        }
+      ],
       "detectionRules": [],
       "trackingSearchUrl": "https://track.designertransport.com.au/",
-      "helpUrl": "https://designertransport.com.au/pages/contact"
+      "helpUrl": "https://designertransport.com.au/pages/contact",
+      "trackingUrlTemplate": "https://track.designertransport.com.au/?search={trackingNumber}"
     },
     "direct-couriers": {
       "displayName": "Direct Couriers",
@@ -27149,10 +27164,21 @@
         "mode": "automatic",
         "adapter": "universal"
       },
-      "linkRules": [],
+      "linkRules": [
+        {
+          "domains": [
+            "appsrv.directcouriers.com.au"
+          ],
+          "pathPattern": "^/online/jobtrackgen\\.cl$",
+          "params": [
+            "job_id"
+          ]
+        }
+      ],
       "detectionRules": [],
       "trackingSearchUrl": "https://appsrv.directcouriers.com.au/online/jobtrackgen.cl",
-      "helpUrl": "https://www.directcouriers.com.au/resources/faqs"
+      "helpUrl": "https://www.directcouriers.com.au/resources/faqs",
+      "trackingUrlTemplate": "https://appsrv.directcouriers.com.au/online/jobtrackgen.cl?job_id={trackingNumber}"
     },
     "ewe": {
       "displayName": "EWE Group",
@@ -31630,6 +31656,16 @@
             "www.unitedcouriers.biz",
             "unitedcouriers.biz"
           ],
+          "pathPattern": "^/tracking/?$",
+          "params": [
+            "awb_number"
+          ]
+        },
+        {
+          "domains": [
+            "www.unitedcouriers.biz",
+            "unitedcouriers.biz"
+          ],
           "pathPattern": "^/TrackDetails\\.asp$",
           "params": [
             "afno"
@@ -31638,7 +31674,8 @@
       ],
       "detectionRules": [],
       "trackingSearchUrl": "https://www.unitedcouriers.biz/tracking",
-      "helpUrl": "https://unitedcouriers.biz/contact-us"
+      "helpUrl": "https://unitedcouriers.biz/contact-us",
+      "trackingUrlTemplate": "https://unitedcouriers.biz/tracking?awb_number={trackingNumber}"
     },
     "airpak-express": {
       "displayName": "Airpak Express",
@@ -46567,8 +46604,7 @@
       "displayName": "WePost",
       "aliases": [
         "WePost Sdn Bhd",
-        "全民代运",
-        "全民集运"
+        "全民代运"
       ],
       "countries": [
         "MY",
@@ -140153,14 +140189,18 @@
       "displayName": "1Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "countries": [
+        "CN",
+        "MY"
+      ],
+      "helpUrl": "https://www.com1logistics.com/"
     },
     "1sd": {
       "displayName": "1SD",
@@ -140272,7 +140312,10 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "countries": [
+        "US"
+      ],
+      "helpUrl": "https://5stringsolutions.com/"
     },
     "6zex": {
       "displayName": "6ZEX",
@@ -140374,14 +140417,17 @@
       "displayName": "Aeroflash",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "America/Mexico_City",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "MX"
+      ]
     },
     "aerotrans": {
       "displayName": "Aerotrans",
@@ -140403,14 +140449,17 @@
       "displayName": "Aersure",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Singapore",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "SG"
+      ]
     },
     "aft": {
       "displayName": "AFT",
@@ -140810,14 +140859,17 @@
       "displayName": "Argents Express Group",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "America/New_York",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "US"
+      ]
     },
     "armour-transportation": {
       "displayName": "Armour Transportation Systems",
@@ -140925,14 +140977,17 @@
       "displayName": "ATA",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Istanbul",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "TR"
+      ]
     },
     "atb-ca": {
       "displayName": "ATB",
@@ -140954,14 +141009,18 @@
       "displayName": "Atlantis Air-Link",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "America/Toronto",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "countries": [
+        "CA",
+        "US"
+      ],
+      "helpUrl": "http://www.atlantisairlink.com/"
     },
     "atx": {
       "displayName": "ATX",
@@ -141172,14 +141231,17 @@
       "displayName": "BioCair",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/London",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "GB"
+      ]
     },
     "bj-panda": {
       "displayName": "BJ Panda",
@@ -141217,14 +141279,17 @@
       "displayName": "Black Arrow Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Manila",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "PH"
+      ]
     },
     "blink-last-mile": {
       "displayName": "Blink",
@@ -141273,7 +141338,14 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "IT",
+        "BR",
+        "CO",
+        "EC",
+        "CL"
+      ]
     },
     "bond-us": {
       "displayName": "Bond",
@@ -141302,20 +141374,26 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "US"
+      ]
     },
     "borderless-360": {
       "displayName": "Borderless 360",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Hong_Kong",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "countries": [
+        "HK"
+      ],
+      "helpUrl": "https://www.borderless360.com/contact-form"
     },
     "boyaca-delivery": {
       "displayName": "Boyacá Delivery",
@@ -141418,7 +141496,10 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "US"
+      ]
     },
     "btmx": {
       "displayName": "BTMX",
@@ -141601,7 +141682,11 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN",
+        "RU"
+      ]
     },
     "cdyt": {
       "displayName": "CDYT",
@@ -141918,27 +142003,33 @@
       "displayName": "CLA",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "countries": [
+        "CN"
+      ],
+      "helpUrl": "https://www.claexpress.com/contact.html"
     },
     "clicklink": {
       "displayName": "ClickLink",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/London",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "GB"
+      ]
     },
     "cmk": {
       "displayName": "CMK",
@@ -142104,14 +142195,17 @@
       "displayName": "Consero",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/London",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "countries": [
+        "GB"
+      ],
+      "helpUrl": "https://www.airbusiness.com/contact-us/"
     },
     "correios-guine-bissau": {
       "displayName": "Correios da Guiné-Bissau",
@@ -142226,7 +142320,11 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "countries": [
+        "FR",
+        "US"
+      ],
+      "helpUrl": "https://cryopdp.com/contact-us/"
     },
     "cy-cn": {
       "displayName": "CY",
@@ -142430,14 +142528,17 @@
       "displayName": "Derider Courier",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Manila",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "PH"
+      ]
     },
     "dexiang-international": {
       "displayName": "Dexiang International",
@@ -142478,14 +142579,17 @@
       "displayName": "DH City Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "America/Toronto",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CA"
+      ]
     },
     "dh-cn": {
       "displayName": "DH",
@@ -142558,14 +142662,17 @@
       "displayName": "DLVD",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "dm-fulfillment": {
       "displayName": "DM Fulfillment",
@@ -142590,14 +142697,17 @@
       "displayName": "DML Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "dmm-network": {
       "displayName": "DMM Network",
@@ -142661,7 +142771,7 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "helpUrl": "https://www.doleoceancargo.com/"
     },
     "domino-mx": {
       "displayName": "Domino",
@@ -142731,14 +142841,18 @@
       "displayName": "DTD Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "America/Mexico_City",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "MX",
+        "CN"
+      ]
     },
     "duotu-supply-chain": {
       "displayName": "Duotu Supply Chain",
@@ -142809,14 +142923,17 @@
       "displayName": "e-courier (MDS)",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "America/New_York",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "US"
+      ]
     },
     "eaa": {
       "displayName": "EAA",
@@ -142995,14 +143112,17 @@
       "displayName": "ECSC",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Budapest",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "HU"
+      ]
     },
     "edatong": {
       "displayName": "Edatong",
@@ -143053,14 +143173,17 @@
       "displayName": "Egoint",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "elinex": {
       "displayName": "Elinex",
@@ -143229,14 +143352,19 @@
       "displayName": "Europacket+",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Berlin",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "DE",
+        "NL",
+        "ES"
+      ]
     },
     "exeldirect": {
       "displayName": "ExelDirect",
@@ -144012,14 +144140,17 @@
       "displayName": "GOI",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Madrid",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "ES"
+      ]
     },
     "golden-way": {
       "displayName": "Golden Way",
@@ -144227,14 +144358,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "guangzhou-onegoal": {
       "displayName": "Guangzhou Onegoal International Logistics",
@@ -144611,14 +144745,17 @@
       "displayName": "HN Lidi",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "hongbong": {
       "displayName": "HongBong",
@@ -145265,14 +145402,19 @@
       "displayName": "Jet Ship",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Singapore",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "SG",
+        "MY",
+        "PH"
+      ]
     },
     "jfp-express": {
       "displayName": "JFP Express",
@@ -145643,14 +145785,17 @@
       "displayName": "JRMT",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Manila",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "PH"
+      ]
     },
     "js-international": {
       "displayName": "JS International",
@@ -145950,14 +146095,18 @@
       "displayName": "KEC",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Hong_Kong",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "countries": [
+        "HK",
+        "CN"
+      ],
+      "helpUrl": "https://kec.kln.com/en/contact-us/"
     },
     "kedaex": {
       "displayName": "KedaEX",
@@ -145970,7 +146119,11 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN",
+        "PE"
+      ]
     },
     "kerry-express-vn": {
       "displayName": "Kerry Express Vietnam",
@@ -146027,14 +146180,17 @@
       "displayName": "Keythus",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "countries": [
+        "CN"
+      ],
+      "helpUrl": "https://keythus.com/"
     },
     "king-kerry": {
       "displayName": "King Kerry",
@@ -146242,7 +146398,15 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "SG",
+        "MY",
+        "TH",
+        "VN",
+        "PH",
+        "ID"
+      ]
     },
     "lbex": {
       "displayName": "Lbex",
@@ -147128,14 +147292,17 @@
       "displayName": "Movianto",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Amsterdam",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "NL"
+      ]
     },
     "ms-exp": {
       "displayName": "MS-exp",
@@ -147272,14 +147439,17 @@
       "displayName": "Naeko Logistics",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Madrid",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "ES"
+      ]
     },
     "national-logistics-services-ca": {
       "displayName": "National Logistics Services",
@@ -147365,14 +147535,17 @@
       "displayName": "New Asia",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "newegg-express": {
       "displayName": "Newegg Express",
@@ -147496,14 +147669,17 @@
       "displayName": "Omest",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Rome",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "countries": [
+        "IT"
+      ],
+      "helpUrl": "https://omest.com/contatti/"
     },
     "omni2": {
       "displayName": "Omni2",
@@ -147646,14 +147822,17 @@
       "displayName": "PakTrac",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "paladin-parcel": {
       "displayName": "Paladin Parcel",
@@ -147740,7 +147919,10 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "AU"
+      ]
     },
     "parcel-delivery-network": {
       "displayName": "Parcel Delivery Network",
@@ -148044,7 +148226,14 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "VN",
+        "US",
+        "GB",
+        "AU",
+        "CN"
+      ]
     },
     "psd-express": {
       "displayName": "PSD Express",
@@ -148098,14 +148287,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Madrid",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "ES"
+      ]
     },
     "py-express": {
       "displayName": "PY Express",
@@ -148130,14 +148322,17 @@
       "displayName": "QC56",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "qfkd-express": {
       "displayName": "QFKD Express",
@@ -148268,14 +148463,18 @@
       "displayName": "Quanchenhui",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN",
+        "HK"
+      ]
     },
     "quick-dash": {
       "displayName": "Quick Dash",
@@ -148313,14 +148512,17 @@
       "displayName": "QuiPoste",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Rome",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "IT"
+      ]
     },
     "qysc": {
       "displayName": "QYSC",
@@ -148458,14 +148660,17 @@
       "displayName": "Rocketparcel",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Seoul",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "KR"
+      ]
     },
     "romano-logistics": {
       "displayName": "Romano Logistics",
@@ -148478,7 +148683,12 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "HK",
+        "CN",
+        "IL"
+      ]
     },
     "royal-international-in": {
       "displayName": "Royal International",
@@ -148583,14 +148793,17 @@
       "displayName": "Cross Border Runteck",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "rzy-express": {
       "displayName": "RZY Express",
@@ -148757,14 +148970,17 @@
       "displayName": "SBY Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Istanbul",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "countries": [
+        "TR"
+      ],
+      "helpUrl": "https://sbyexpress.com/iletisim/"
     },
     "sc-logistics": {
       "displayName": "SC Logistics",
@@ -148826,20 +149042,26 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "MX"
+      ]
     },
     "scudex-express": {
       "displayName": "Scudex Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Kolkata",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "countries": [
+        "IN"
+      ],
+      "helpUrl": "https://www.scudexexpress.com/contact-us.html"
     },
     "sdto": {
       "displayName": "SDTO",
@@ -148926,14 +149148,17 @@
       "displayName": "Servidis Online",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Paris",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "countries": [
+        "FR"
+      ],
+      "helpUrl": "https://www.servidis-online.com/"
     },
     "seven-senders": {
       "displayName": "Seven Senders",
@@ -149039,14 +149264,17 @@
       "displayName": "SHE Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "shenzhen-redbox": {
       "displayName": "Shenzhen Redbox",
@@ -149656,14 +149884,17 @@
       "displayName": "Staron",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "startrans": {
       "displayName": "Startrans",
@@ -150214,14 +150445,17 @@
       "displayName": "TJGJ",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "tnt-br": {
       "displayName": "TNT Brazil",
@@ -150448,14 +150682,17 @@
       "displayName": "TTK Delivery",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Qatar",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "QA"
+      ]
     },
     "ttkd-express": {
       "displayName": "TTKD Express",
@@ -150602,14 +150839,17 @@
       "displayName": "United Broker",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Copenhagen",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "DK"
+      ]
     },
     "upd": {
       "displayName": "UPD",
@@ -150759,14 +150999,17 @@
       "displayName": "Viva Xpress",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/London",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "GB"
+      ]
     },
     "viwo": {
       "displayName": "VIWO IoT",
@@ -150871,14 +151114,17 @@
       "displayName": "WBD",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "wcc": {
       "displayName": "WCC",
@@ -150972,7 +151218,10 @@
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "US"
+      ]
     },
     "western-canada-express": {
       "displayName": "Western Canada Express",
@@ -151259,14 +151508,17 @@
       "displayName": "Xiaoya",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "xinda": {
       "displayName": "Xinda",
@@ -151419,14 +151671,17 @@
       "displayName": "Xpresso",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Bangkok",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "TH"
+      ]
     },
     "xru": {
       "displayName": "XRU",
@@ -151649,14 +151904,17 @@
       "displayName": "YDYT",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "yechain": {
       "displayName": "Yechain",
@@ -152410,14 +152668,17 @@
       "displayName": "Zepto Express",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Kuala_Lumpur",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "MY"
+      ]
     },
     "zfgj": {
       "displayName": "ZFGJ",
@@ -152439,14 +152700,17 @@
       "displayName": "ZGL",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "zhanmei": {
       "displayName": "Zhanmei",
@@ -152640,14 +152904,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "zhxt-express": {
       "displayName": "ZHXT Express",
@@ -154820,6 +155087,32 @@
       "linkRules": [],
       "detectionRules": [],
       "trackingSearchUrl": "https://dingcang.zhonggu56.com/views/CargoStrack/WaiMaoCargoStrack.jsp"
+    },
+    "hipobuy": {
+      "displayName": "Hipobuy",
+      "aliases": [
+        "HIPOBUY",
+        "Hipo Buy"
+      ],
+      "countries": [
+        "CN"
+      ],
+      "color": "#1a5486",
+      "selectable": true,
+      "timezone": "Asia/Shanghai",
+      "tracking": {
+        "mode": "link-only",
+        "adapter": null
+      },
+      "trackingUrlTemplate": "https://hipobuy.com/user/shipment",
+      "linkRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^Y\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?:[01]\\d|2[0-3])[0-5]\\d[0-5]\\d\\d{4}W\\d$",
+          "confidence": "high"
+        }
+      ],
+      "helpUrl": "https://hipobuy.com/"
     }
   }
 }

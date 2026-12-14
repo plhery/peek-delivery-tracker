@@ -12685,6 +12685,9 @@ enum ShopPlatform: String, Codable, CaseIterable, Hashable, Sendable, Identifiab
     case parcelpanel
     case manhattan
     case amazon
+    case shipup
+    case karla
+    case track123
 
     var id: String { rawValue }
 }

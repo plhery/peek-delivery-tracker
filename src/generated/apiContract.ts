@@ -161846,7 +161846,7 @@ export interface ApiShopWait {
   "expired_at": string | null;
 }
 
-export type ApiShopPlatform = "parcellab" | "shopify" | "narvar" | "aftership" | "sendcloud" | "parcelpanel" | "manhattan" | "amazon";
+export type ApiShopPlatform = "parcellab" | "shopify" | "narvar" | "aftership" | "sendcloud" | "parcelpanel" | "manhattan" | "amazon" | "shipup" | "karla" | "track123";
 
 export type ApiShopLinkFailure = "not_found" | "no_tracking_yet" | "refused" | "rate_limited" | "unavailable" | "unsupported";
 

@@ -26,6 +26,9 @@ const PLATFORM_NAMES: Readonly<Record<string, string>> = {
   parcelpanel: 'ParcelPanel',
   manhattan: 'Manhattan Active Omni',
   amazon: 'Amazon',
+  shipup: 'Shipup',
+  karla: 'Karla',
+  track123: 'Track123',
 };
 
 /** The shop's name from its address's word (`hm`, `new-yorker`), or null without one. */

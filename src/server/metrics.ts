@@ -342,7 +342,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     shopLinkTotal: new Counter({
       name: 'shop_link_total',
-      help: 'Shop tracking-page links read (shopLinks.ts), by the platform that runs the page (parcellab, shopify, narvar, aftership, sendcloud, parcelpanel, manhattan; redirect for a mailing tool\'s click that led to none), what brought it (via: email, assistant, hand, link, scan, lookup or shop for a text added so; web, apple or android for a link pasted in that app\'s Add; wait for a wait\'s check) and outcome: resolved, or why it named no parcel (not_found, no_tracking_yet, refused, rate_limited, unavailable, unsupported).',
+      help: 'Shop tracking-page links read (shopLinks.ts), by the platform that runs the page (parcellab, shopify, narvar, aftership, sendcloud, parcelpanel, manhattan, shipup, karla, track123; redirect for a mailing tool\'s click that led to none), what brought it (via: email, assistant, hand, link, scan, lookup or shop for a text added so; web, apple or android for a link pasted in that app\'s Add; wait for a wait\'s check) and outcome: resolved, or why it named no parcel (not_found, no_tracking_yet, refused, rate_limited, unavailable, unsupported).',
       labelNames: ['platform', 'via', 'outcome'] as const,
       registers: [registry],
     }),

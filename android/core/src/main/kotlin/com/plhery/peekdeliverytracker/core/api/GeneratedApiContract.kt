@@ -12575,6 +12575,9 @@ enum class ShopPlatform(val rawValue: String) {
     @SerialName("parcelpanel") Parcelpanel("parcelpanel"),
     @SerialName("manhattan") Manhattan("manhattan"),
     @SerialName("amazon") Amazon("amazon"),
+    @SerialName("shipup") Shipup("shipup"),
+    @SerialName("karla") Karla("karla"),
+    @SerialName("track123") Track123("track123"),
     ;
 
     companion object {

@@ -50240,7 +50240,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.dimex.ws/otslezhivanie-nakladnyh/"
+    "trackingSearchUrl": "https://www.dimex.ws/"
   },
   "dnipro-llc": {
     "displayName": "Dnipro LLC",
@@ -81247,7 +81247,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://tracking.wex.com.pk/track",
+    "trackingSearchUrl": "https://www.wex.com.pk/#track",
     "helpUrl": "https://www.wex.com.pk/contact.php"
   },
   "xiangcheng": {
@@ -86467,7 +86467,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "http://www.mcchina-express.com/"
+    "trackingSearchUrl": "http://www.mcchina-express.com/shmuchun/182/d.htm"
   },
   "scic": {
     "displayName": "Sino-Canada International Courier",
@@ -92614,7 +92614,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://nikolasexpress.gr/"
+    "trackingSearchUrl": "https://nikolas.e-anaptixi.gr/pegasus/courier04/search00.php"
   },
   "oujing-yuncang": {
     "displayName": "Oujing Yuncang International Logistics",
@@ -95356,7 +95356,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://ddpddl.com/",
+    "trackingSearchUrl": "https://my.ddpddl.com/cgi-bin/wbprotrk",
     "helpUrl": "https://ddpddl.com/"
   },
   "diversified-transfer-storage": {
@@ -102251,7 +102251,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "http://www.blueairex.com/"
+    "trackingSearchUrl": "http://blueairex.ebaidi.com/lanhang/9/d.htm"
   },
   "bohangda": {
     "displayName": "Bohangda Supply Chain",
@@ -105921,7 +105921,6 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "yongcheng-international"
     },
-    "trackingUrlTemplate": "https://zjycgj.ollogistic.com/tracking?code={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -105933,8 +105932,7 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://zjycgj.ollogistic.com/tracking"
+    "detectionRules": []
   },
   "yongtongcheng": {
     "displayName": "Yongtongcheng",
@@ -112803,7 +112801,6 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://mopt.ndpas.cloud/our-services/mail-tracking/",
     "helpUrl": "https://mopt.ndpas.cloud/our-services/mail-tracking/"
   },
   "pinpoint-parcels": {
@@ -114582,7 +114579,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://bhutanpost.bt/side-slide-4/",
+    "trackingSearchUrl": "https://globaltracktrace.ptc.post/gtt.web/",
     "helpUrl": "https://bhutanpost.bt/side-slide-4/"
   },
   "bluebull": {
@@ -114828,7 +114825,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.i-posita.rw/",
+    "trackingSearchUrl": "https://globaltracktrace.ptc.post/gtt.web/",
     "helpUrl": "https://www.i-posita.rw/"
   },
   "saint-lucia-post": {
@@ -118698,7 +118695,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "http://www.hxlog.net/track"
+    "trackingSearchUrl": "http://m.hxlog.net/track"
   },
   "kawan-hantar": {
     "displayName": "Kawan Hantar",
@@ -119150,7 +119147,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "http://www.yy566.com/#/logistics-query"
+    "trackingSearchUrl": "http://m.yy566.com/#/pages/index/logistics"
   },
   "yishun-supply-chain": {
     "displayName": "Yishun Supply Chain",
@@ -120350,7 +120347,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.aaiex.com/tracking"
+    "trackingSearchUrl": "https://www.aaiex.com/"
   },
   "aknien": {
     "displayName": "Aknien",
@@ -120985,7 +120982,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://track.ywcd56.com/"
+    "trackingSearchUrl": "https://track.ywcd56.com/outtrack"
   },
   "equatorial-supply-chain": {
     "displayName": "Equatorial Supply Chain",
@@ -121921,7 +121918,7 @@ export const CARRIER_CAPABILITIES = {
     "trackingUrlTemplate": "https://www.zywlchina.cn/",
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.zywlchina.cn/"
+    "trackingSearchUrl": "https://zyhy.zygjwlgyl.com/mobile/hy_track.php"
   },
   "zhengbao-international": {
     "displayName": "Zhengbao International",
@@ -123353,7 +123350,7 @@ export const CARRIER_CAPABILITIES = {
     "trackingUrlTemplate": "http://i-eparcel.com/",
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "http://i-eparcel.com/"
+    "trackingSearchUrl": "http://i-eparcel.com/tracking"
   },
   "dingfeng-shiji": {
     "displayName": "DFSJ",

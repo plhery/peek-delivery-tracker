@@ -457,7 +457,10 @@ class SignInTest {
         assertFalse(exists(SIGN_IN))
     }
 
-    /** Google's sign-in under way says so on its button; a cancel says nothing, and a failure what the store says. */
+    /**
+     * Google's sign-in under way says so on its button; a cancel says nothing, a failure to try again or sign in with
+     * email, and a connection lost what to check.
+     */
     @Test
     fun googleSaysWhereItIsAndWhatWentWrong() {
         var answer = CompletableDeferred<String>()
@@ -477,8 +480,30 @@ class SignInTest {
         compose.onNodeWithTag(GOOGLE_TAG).performClick()
         answer.completeExceptionally(IllegalStateException("synthetic"))
         compose.waitForIdle()
-        assertEquals(text("error.generic"), errorShown())
+        assertEquals(text("auth.providerFailed"), errorShown())
         assertEquals(listOf("sign-in-google" to Outcome.Started, "sign-in-google" to Outcome.Error), events.takeLast(2))
+        answer = CompletableDeferred()
+        compose.onNodeWithTag(GOOGLE_TAG).performClick()
+        answer.completeExceptionally(java.io.IOException("synthetic"))
+        compose.waitForIdle()
+        assertEquals(text("error.connection"), errorShown())
+    }
+
+    /** An Apple sign-in this device dropped (`checkGeneration`) points to email as a refused one does; a closed tab says nothing. */
+    @Test
+    fun aDroppedAppleSignInPointsToEmail() {
+        var answer = CompletableDeferred<String>()
+        show(signInConfiguration(apple = true), web = { _, _ -> answer.await() })
+        compose.onNodeWithTag(APPLE_TAG).performClick()
+        answer.completeExceptionally(AuthenticationError.OauthCancelled())
+        compose.waitForIdle()
+        assertNull(errorShown())
+        answer = CompletableDeferred()
+        compose.onNodeWithTag(APPLE_TAG).performClick()
+        answer.completeExceptionally(kotlinx.coroutines.CancellationException("The signed-in account changed."))
+        compose.waitForIdle()
+        assertEquals(text("auth.providerFailed"), errorShown())
+        compose.onNodeWithTag(APPLE_TAG).assert(hasText(text("auth.apple"))).assertIsEnabled()
     }
 
     /**

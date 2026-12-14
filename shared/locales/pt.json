@@ -147,6 +147,7 @@
   "auth.google": "Continuar com o Google",
   "auth.googleFailed": "Não foi possível abrir o início de sessão com Google. Tenta novamente ou usa o e-mail.",
   "auth.googleOpening": "A abrir Google…",
+  "auth.providerFailed": "Não funcionou. Tenta novamente ou inicia sessão com e-mail.",
   "auth.loading": "A abrir as tuas encomendas…",
   "auth.openBox": "Ver as minhas encomendas",
   "auth.or": "ou",

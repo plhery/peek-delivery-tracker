@@ -147,6 +147,7 @@
   "auth.google": "Continuer avec Google",
   "auth.googleFailed": "Impossible d’ouvrir la connexion Google. Réessaie ou utilise l’e-mail.",
   "auth.googleOpening": "Ouverture de Google…",
+  "auth.providerFailed": "Ça n’a pas marché. Réessaie, ou connecte-toi par e-mail.",
   "auth.loading": "Ouverture de tes colis…",
   "auth.openBox": "Voir mes colis",
   "auth.or": "ou",

@@ -429,6 +429,22 @@ class Localizer(
         return text(fallback ?: "error.generic")
     }
 
+    /**
+     * What a failed Apple or Google sign-in says: what to do when the failure says something the reader can act on (no
+     * connection, maintenance, another Apple Account, a server refusal with its own words), otherwise to try again or
+     * sign in with email. That covers a sign-in the server took but the app then dropped, and a keychain refusal.
+     */
+    fun providerSignInErrorMessage(error: Throwable): String = when (error) {
+        is IOException, is ServerDown, is AuthenticationError.OtherAppleAccount, is AuthenticationError.NotConfigured ->
+            errorMessage(error)
+        is AuthenticationError.Server -> {
+            val said = serviceErrorMessage(error.serverMessage, fallback = "auth.providerFailed")
+            // A code is what email sends: Apple and Google have none to request again.
+            if (said == text("error.invalidCode")) text("auth.providerFailed") else said
+        }
+        else -> text("auth.providerFailed")
+    }
+
     private fun serviceErrorMessage(message: String, fallback: String = "error.generic"): String {
         val value = message.lowercased()
         for ((pattern, key) in serviceErrorRules) {

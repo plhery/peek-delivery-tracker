@@ -147,6 +147,7 @@
   "auth.google": "Continue with Google",
   "auth.googleFailed": "Couldn’t open Google sign-in. Try again or use email.",
   "auth.googleOpening": "Opening Google…",
+  "auth.providerFailed": "That didn’t work. Try again, or sign in with email.",
   "auth.loading": "Opening your parcels…",
   "auth.openBox": "View my parcels",
   "auth.or": "or",

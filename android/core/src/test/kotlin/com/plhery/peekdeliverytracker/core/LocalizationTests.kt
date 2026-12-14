@@ -359,6 +359,41 @@ class LocalizationTests {
         )
     }
 
+    /** As the iPhone: a failed Apple or Google sign-in points to email unless the failure says something specific. */
+    @Test
+    fun aFailedAppleOrGoogleSignInPointsToEmailUnlessItSaysSomethingSpecific() {
+        val localizer = Localizer(AppLanguage.En, variant = "android")
+        val email = "That didn’t work. Try again, or sign in with email."
+        assertEquals(email, localizer.text("auth.providerFailed"))
+        for (failure in listOf(
+            kotlinx.coroutines.CancellationException("The signed-in account changed."),
+            AuthenticationError.SessionSaveFailed(),
+            AuthenticationError.RequestFailed(500),
+            AuthenticationError.InvalidResponse(),
+            AuthenticationError.MissingSession(),
+            AuthenticationError.Server("Something unexpected"),
+            AuthenticationError.Server("Bad ID token"),
+            AuthenticationError.Server("Token has expired or is invalid"),
+            IllegalStateException("synthetic"),
+        )) {
+            assertEquals(failure.toString(), email, localizer.providerSignInErrorMessage(failure))
+        }
+        assertEquals(localizer.text("error.connection"), localizer.providerSignInErrorMessage(java.io.IOException("offline")))
+        assertEquals(
+            localizer.text("native.auth.otherAppleAccount"),
+            localizer.providerSignInErrorMessage(AuthenticationError.OtherAppleAccount()),
+        )
+        assertEquals(
+            localizer.text("error.rateLimited"),
+            localizer.providerSignInErrorMessage(AuthenticationError.Server("Request rate limit reached")),
+        )
+        assertEquals(localizer.errorMessage(ServerDown()), localizer.providerSignInErrorMessage(ServerDown()))
+        assertEquals(
+            "Das hat nicht geklappt. Versuche es erneut oder melde dich mit E-Mail an.",
+            Localizer(AppLanguage.De).providerSignInErrorMessage(AuthenticationError.SessionSaveFailed()),
+        )
+    }
+
     /** As userMessages.test.tsx: the day's allowance lasts until tomorrow, not a moment. */
     @Test
     fun aUsedUpAllowanceSaysTomorrowAndOtherLimitsAMoment() {

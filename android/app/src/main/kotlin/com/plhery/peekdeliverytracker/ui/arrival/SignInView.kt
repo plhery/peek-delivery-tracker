@@ -272,8 +272,9 @@ internal class SignInInvitation(val nickname: String?, val errorKey: String?, va
  * [work] once the screen has gone, as the iPhone's `Task` outlives its view: the email still goes and its outcome is
  * counted, and a code checked after the back is dropped by the session, whose account changed (`checkGeneration`).
  * The window made again while one runs shows it under way, and then how it ended ([SignInRun]).
- * A cancelled run says nothing; any other failure says `Localizer.errorMessage`'s words, an OIDC one with only the
- * generic message its own. The system's back does what the back does ([onBack]), so it never closes the app from
+ * A closed sheet says nothing. A failed Apple or Google run says `Localizer.providerSignInErrorMessage`'s words, which
+ * point to email, a dropped one included; any other failure says `Localizer.errorMessage`'s words, an OIDC one with only
+ * the generic message its own. The system's back does what the back does ([onBack]), so it never closes the app from
  * here.
  *
  * With an [invitation] (C-S02's sign-in), the anchor is 180 × 186, and the title and the ways in stand on the page
@@ -412,8 +413,9 @@ internal class SignInFlow(val session: SessionStore, val form: SignInForm, val c
  * ending; the run through the window being made again ([SignInRun]). What went wrong is read out as it appears
  * (`onChange(of: errorMessage)`), and TalkBack goes to the code's field once the code is sent, as the form it replaces
  * goes (`.task(id: step)`). A run goes on in [work] once the screen has gone, as the iPhone's `Task` outlives its view;
- * a cancelled one says nothing, any other failure says `Localizer.errorMessage`'s words, an OIDC one with only the
- * generic message its own.
+ * a closed sheet or a cancelled email run says nothing, a failed Apple or Google one, a dropped one included,
+ * `Localizer.providerSignInErrorMessage`'s words, any other failure `Localizer.errorMessage`'s, an OIDC one with only
+ * the generic message its own.
  */
 @Composable
 internal fun rememberSignInFlow(session: SessionStore, work: CoroutineScope): SignInFlow {
@@ -452,14 +454,20 @@ internal fun rememberSignInFlow(session: SessionStore, work: CoroutineScope): Si
                 ended = succeeded
             } catch (_: AuthenticationError.OauthCancelled) {
             } catch (cancelled: CancellationException) {
-                // A change of account under way (`checkGeneration`) says nothing.
                 currentCoroutineContext().ensureActive()
+                // Only closing the sheet says nothing: an Apple or Google sign-in the server took but this device then
+                // dropped (`checkGeneration`) failed as much as one the server refused.
+                if (provider == APPLE || provider == GOOGLE) {
+                    val shown = localizer.providerSignInErrorMessage(cancelled)
+                    ended = { errorMessage = shown }
+                }
             } catch (error: Exception) {
                 val message = localizer.errorMessage(error)
-                val shown = if (provider == OIDC && message == localizer.text("error.generic")) {
-                    localizer.text("auth.oidcFailed", mapOf("provider" to configuration.oidcName))
-                } else {
-                    message
+                val shown = when {
+                    provider == APPLE || provider == GOOGLE -> localizer.providerSignInErrorMessage(error)
+                    provider == OIDC && message == localizer.text("error.generic") ->
+                        localizer.text("auth.oidcFailed", mapOf("provider" to configuration.oidcName))
+                    else -> message
                 }
                 ended = { errorMessage = shown }
             }

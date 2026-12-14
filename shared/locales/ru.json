@@ -147,6 +147,7 @@
   "auth.google": "Продолжить с Google",
   "auth.googleFailed": "Не удалось открыть вход через Google. Попробуйте ещё раз или войдите по почте.",
   "auth.googleOpening": "Открываем Google…",
+  "auth.providerFailed": "Не получилось. Попробуйте ещё раз или войдите по почте.",
   "auth.loading": "Открываем ваши посылки…",
   "auth.openBox": "Показать мои посылки",
   "auth.or": "или",

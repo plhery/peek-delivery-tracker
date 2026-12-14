@@ -754,6 +754,22 @@ final class Localizer: ObservableObject {
         ExtensionLocalizer.countForm(count, languageCode: language.rawValue)
     }
 
+    /// What a failed Apple or Google sign-in says: what to do when the failure says something the reader can act on (no
+    /// connection, maintenance, another Apple Account, a server refusal with its own words), otherwise to try again or
+    /// sign in with email. That covers a sign-in the server took but the app then dropped, and a keychain refusal.
+    func providerSignInErrorMessage(_ error: Error) -> String {
+        switch error {
+        case is URLError, is ServerDown, AuthenticationError.otherAppleAccount, AuthenticationError.notConfigured:
+            return errorMessage(error)
+        case AuthenticationError.server(let message, _):
+            let said = serviceErrorMessage(message, fallback: "auth.providerFailed")
+            // A code is what email sends: Apple and Google have none to request again.
+            return said == text("error.invalidCode") ? text("auth.providerFailed") : said
+        default:
+            return text("auth.providerFailed")
+        }
+    }
+
     /// `fallback`: what a failure the app has no guidance for says, in place of the generic message, such as what the
     /// action that failed was.
     func errorMessage(_ error: Error, fallback: String? = nil) -> String {

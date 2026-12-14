@@ -290,6 +290,41 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.errorMessage(AuthenticationError.server("Error sending confirmation email")), localizer.text("auth.sendUnavailable"))
     }
 
+    /// A failed Apple or Google sign-in points to email unless the failure says something the reader can act on.
+    func testAFailedAppleOrGoogleSignInPointsToEmailUnlessItSaysSomethingSpecific() {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        let email = "That didn’t work. Try again, or sign in with email."
+        XCTAssertEqual(localizer.text("auth.providerFailed"), email)
+        for failure: Error in [
+            CancellationError(),
+            AuthenticationError.sessionSaveFailed,
+            AuthenticationError.requestFailed(500),
+            AuthenticationError.invalidResponse,
+            AuthenticationError.missingSession,
+            AuthenticationError.server("Something unexpected", status: 500),
+            AuthenticationError.server("Bad ID token", status: 400),
+            AuthenticationError.server("Token has expired or is invalid", status: 403),
+            DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "")),
+        ] {
+            XCTAssertEqual(localizer.providerSignInErrorMessage(failure), email, "\(failure)")
+        }
+        XCTAssertEqual(localizer.providerSignInErrorMessage(URLError(.notConnectedToInternet)), localizer.text("error.connection"))
+        XCTAssertEqual(localizer.providerSignInErrorMessage(AuthenticationError.otherAppleAccount), localizer.text("native.auth.otherAppleAccount"))
+        XCTAssertEqual(
+            localizer.providerSignInErrorMessage(AuthenticationError.server("Request rate limit reached", status: 429)),
+            localizer.text("error.rateLimited")
+        )
+        XCTAssertEqual(localizer.providerSignInErrorMessage(ServerDown()), localizer.errorMessage(ServerDown()))
+        localizer.language = .de
+        XCTAssertEqual(
+            localizer.providerSignInErrorMessage(CancellationError()),
+            "Das hat nicht geklappt. Versuche es erneut oder melde dich mit E-Mail an."
+        )
+    }
+
     /// As userMessages.test.tsx: the day's allowance lasts until tomorrow, not a moment.
     func testUsedUpAllowanceSaysTomorrowAndOtherLimitsAMoment() {
         let localizer = Localizer()

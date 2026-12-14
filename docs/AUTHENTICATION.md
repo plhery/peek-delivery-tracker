@@ -154,6 +154,11 @@ Google or Apple sign-in, or a later try (`auth.sendUnavailable`); a refused addr
 own message. The server reports these failures to Sentry
 ([OBSERVABILITY.md](OBSERVABILITY.md)).
 
+The other way round, a failed Apple or Google sign-in in the apps says to try again or sign in
+with email (`auth.providerFailed`). That includes one Auth took but the app then dropped, and
+one the keychain didn't keep. No connection, maintenance, another Apple Account and a refusal
+in Auth's own words keep their own message. Closing the sheet says nothing.
+
 ## Google
 
 Create a **Web application** OAuth client. Add the app origin as a JavaScript origin and

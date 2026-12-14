@@ -845,6 +845,13 @@ struct SignInView: View {
         Task {
             do { try await operation() }
             catch AuthenticationError.oauthCancelled { }
+            catch where provider == "apple" || provider == "google" {
+                // Only closing the sheet says nothing: a sign-in the server took but this device then dropped
+                // (`checkGeneration`) failed as much as one the server refused.
+                if (error as? URLError)?.code != .cancelled {
+                    errorMessage = localizer.providerSignInErrorMessage(error)
+                }
+            }
             catch where error.isCancellation { }
             catch {
                 let message = localizer.errorMessage(error)

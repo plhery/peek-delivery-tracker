@@ -2288,10 +2288,10 @@ private struct ExperimentalParcelPassCard: View {
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .countsRoundOver(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi && !frozen))
-                // Its flag names how far the carrier's pre-written route goes, or says it posts a pre-written timeline (not
-                // while the outage chip takes its place).
+                // Its flag names the carrier's plan, the step its pre-written route reaches and its day, or says it posts a
+                // pre-written timeline (not while the outage chip takes its place).
                 .countsWrittenAhead(parcel, shown: flag != nil && flag == notice
-                    && localizer.writtenAheadLine(for: parcel) == notice ? parcel.writtenAheadLine : nil)
+                    && localizer.writtenAheadFlag(for: parcel) == notice ? parcel.writtenAheadLine : nil)
                 .countsShopLine(parcel, shop: shop)
         }
     }
@@ -3602,9 +3602,9 @@ extension View {
     }
 
     /// Counts a card's flag or a parcel's page saying of a carrier that writes its route ahead the line `shown`
-    /// (`Parcel.writtenAheadLine`): how far that route goes, as no real scan (`WrittenAheadStepShown`), or that it posts a
-    /// pre-written timeline, not real scans (`WrittenAheadShown`); each once a day for each parcel, as the web counts its
-    /// cards and pages.
+    /// (`Parcel.writtenAheadLine`): its plan, how far that route goes and on which day (`WrittenAheadStepShown`), or that
+    /// it posts a pre-written timeline, not real scans (`WrittenAheadShown`); each once a day for each parcel, as the web
+    /// counts its cards and pages.
     func countsWrittenAhead(_ parcel: Parcel, shown: WrittenAheadLine?) -> some View {
         onAppear { shown?.shown.count(parcel.id, true) }
             .onChange(of: shown) { _, now in now?.shown.count(parcel.id, true) }

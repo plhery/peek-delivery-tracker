@@ -55,6 +55,7 @@ extension Parcel {
             plannedEvents: package.plannedEvents,
             writtenAheadBy: package.writtenAheadBy,
             writtenAheadEvents: package.writtenAheadEvents,
+            checksStoppedAt: package.checksStoppedAt,
             carrierOutage: package.carrierOutage,
             destinationPlace: package.destinationPlace,
             newsAt: package.newsAt
@@ -134,6 +135,7 @@ extension PublicParcelResponse {
         parcel.plannedEvents = nil
         parcel.writtenAheadBy = nil
         parcel.writtenAheadEvents = nil
+        parcel.checksStoppedAt = nil
         parcel.peekAi = nil
         return parcel
     }

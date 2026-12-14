@@ -569,13 +569,20 @@ private struct SharedParcelCard: View {
                             .accessibilityHidden(true)
                             .accessibilityIdentifier("link.check")
                     }
-                    // A carrier that wrote its route ahead past the scans: how far it goes, as no real scan; with no such step
-                    // and nothing confirmed past the order's registration, that the timeline is pre-written.
+                    // A carrier that wrote its route ahead past the scans: its plan, the step that route reaches and its day,
+                    // not a scan; with no such step and nothing confirmed past the order's registration, that the timeline
+                    // is pre-written. The card shows no flag that would say it already.
                     if !gift, let line = localizer.writtenAheadLine(for: parcel) {
                         Text(line)
                             .font(.caption).foregroundStyle(Brand.secondaryText)
                             .accessibilityIdentifier("link.writtenAhead")
                             .countsWrittenAhead(parcel, shown: parcel.writtenAheadLine)
+                    }
+                    // Once Peek stopped checking it on its schedule, a second line says so.
+                    if !gift, let line = localizer.checksStoppedLine(for: parcel) {
+                        Text(line)
+                            .font(.caption).foregroundStyle(Brand.secondaryText)
+                            .accessibilityIdentifier("link.checksStopped")
                     }
                     let sender = parcel.carrierData?.senderName?.nonEmpty
                     let pickedUpAt = parcel.currentStage == .delivered ? PickupPoint(parcel.carrierData?.pickupPoint)?.name : nil

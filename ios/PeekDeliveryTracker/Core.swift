@@ -871,19 +871,49 @@ final class Localizer: ObservableObject {
         text("attention.writtenAhead", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName])
     }
 
-    /// "Pre-written by Meiteshun Logistics, not a real scan: At customs", naming `carrier`, which wrote it, and the
-    /// written step's `stage` (`Parcel.writtenAheadStep`).
-    func writtenAheadStepLine(_ carrier: CarrierID, stage: TrackingStage) -> String {
-        text("attention.writtenAheadStep", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName,
-                                            "stage": text(stage.localizationKey)])
+    /// The card's flag for the written step (`Parcel.writtenAheadStep`), naming its stage and day: "Carrier’s plan:
+    /// Delivered 1 Dec (not a scan)", or once Peek stopped checking the parcel (`stopped`, `Parcel.checksStoppedAt`)
+    /// "Carrier’s plan: Delivered 1 Dec · Peek stopped checking".
+    func writtenAheadStepFlag(_ step: PlannedTrackingEvent, stopped: Bool, now: Date = Date()) -> String {
+        text(stopped ? "attention.writtenAheadPlanStopped" : "attention.writtenAheadPlan",
+             ["stage": text(step.stage.localizationKey), "date": writtenStepDay(step, now: now)])
     }
 
-    /// What the card's flag and the page say of a carrier that writes the parcel's route ahead (`Parcel.writtenAheadLine`):
-    /// how far that route goes, as no real scan, or that its timeline is pre-written. None for another parcel.
-    func writtenAheadLine(for parcel: Parcel) -> String? {
+    /// The page's line for the written step (`Parcel.writtenAheadStep`), naming `carrier`, which wrote it: "Xinghe
+    /// Freight’s plan: Delivered on 1 Dec. Written when the order was made, not a scan."
+    func writtenAheadPlanLine(_ carrier: CarrierID, step: PlannedTrackingEvent, now: Date = Date()) -> String {
+        text("detail.writtenAheadPlan", ["carrier": CarrierCatalog.shared.info(for: carrier, language: language).displayName,
+                                         "stage": text(step.stage.localizationKey), "date": writtenStepDay(step, now: now)])
+    }
+
+    /// The day a written step is planned for, on the reader's calendar, without its weekday (`shortDate`): "1 Dec",
+    /// "1. Dez", "12月1日". A step dated by its day alone is that day.
+    func writtenStepDay(_ step: PlannedTrackingEvent, now: Date = Date()) -> String {
+        step.displayDate.map { shortDate($0, now: now, weekday: false) } ?? ""
+    }
+
+    /// What the card's flag says of a carrier that writes the parcel's route ahead (`Parcel.writtenAheadLine`): its plan
+    /// for the written step and that step's day, adding that Peek stopped checking once it did, or that its timeline is
+    /// pre-written. None for another parcel.
+    func writtenAheadFlag(for parcel: Parcel, now: Date = Date()) -> String? {
         guard let writer = parcel.writtenAheadBy else { return nil }
-        if let step = parcel.writtenAheadStep { return writtenAheadStepLine(writer, stage: step.stage) }
+        if let step = parcel.writtenAheadStep { return writtenAheadStepFlag(step, stopped: parcel.checksStoppedAt != nil, now: now) }
         return parcel.writtenAheadOnly ? writtenAheadLine(writer) : nil
+    }
+
+    /// What the parcel's page says under the status of a carrier that writes the parcel's route ahead
+    /// (`Parcel.writtenAheadLine`): its plan for the written step and that step's day, or that its timeline is
+    /// pre-written. None for another parcel.
+    func writtenAheadLine(for parcel: Parcel, now: Date = Date()) -> String? {
+        guard let writer = parcel.writtenAheadBy else { return nil }
+        if let step = parcel.writtenAheadStep { return writtenAheadPlanLine(writer, step: step, now: now) }
+        return parcel.writtenAheadOnly ? writtenAheadLine(writer) : nil
+    }
+
+    /// The page's second line under the carrier's plan once Peek stopped checking the parcel on its schedule
+    /// (`Parcel.checksStopped`): "Peek stopped checking: this carrier adds no real scans." None otherwise.
+    func checksStoppedLine(for parcel: Parcel) -> String? {
+        parcel.checksStopped ? text("detail.checksStopped") : nil
     }
 
     /// Why a parcel's check failed, from the service's stable code alone: diagnostics never reach the reader. `website` is
@@ -1057,16 +1087,17 @@ final class Localizer: ObservableObject {
 
     /// Compact dates with explicit weekdays and months: "Sat 12 Sep", "Sa 12. Sept", "sam 12 sept", and the year after
     /// them when it is needed (`showsYear`): "Sat 12 Sep 2025". Names keep the language's own case, since the date often
-    /// sits mid-sentence, and the day keeps the period German writes after it.
-    func shortDate(_ date: Date, now: Date = Date()) -> String {
-        let weekday = shortWeekday(date)
+    /// sits mid-sentence, and the day keeps the period German writes after it. Without the weekday (`weekday: false`), as
+    /// a carrier's plan names its day: "12 Sep", "12. Sept", "9月12日".
+    func shortDate(_ date: Date, now: Date = Date(), weekday: Bool = true) -> String {
+        let weekdayName = weekday ? shortWeekday(date) : ""
         let day = formatter("d", gregorian: true).string(from: date)
         let month = formatter("MMM", gregorian: true).string(from: date).replacingOccurrences(of: ".", with: "")
         let year = Self.showsYear(date, now: now) ? formatter("y", gregorian: true).string(from: date) : nil
         // Chinese puts the year and the month first and the weekday last, as the web and Android write it: "9月12日周六",
         // "2025年9月12日周六".
-        if language == .zh { return "\(year.map { "\($0)年" } ?? "")\(month)\(day)日\(weekday)" }
-        return "\(weekday) \(day)\(dayPeriod) \(month)" + (year.map { " \($0)" } ?? "")
+        if language == .zh { return "\(year.map { "\($0)年" } ?? "")\(month)\(day)日\(weekdayName)" }
+        return (weekday ? "\(weekdayName) " : "") + "\(day)\(dayPeriod) \(month)" + (year.map { " \($0)" } ?? "")
     }
 
     /// How many days from today a short date may stand in another year and still go without it.

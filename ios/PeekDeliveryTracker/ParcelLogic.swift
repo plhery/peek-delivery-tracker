@@ -585,9 +585,10 @@ extension Parcel {
     /// How far the route the carrier wrote in advance (`writtenAheadBy`) takes the parcel past its scans: the newest of
     /// the written steps whose time has passed (`writtenAheadEvents`), dated after every scan the carrier made and no step
     /// back from the parcel's stage; of two at one time, the later in the list. Readers expect to see the parcel move, so
-    /// the card's flag and the page name its stage, as pre-written and no real scan (`Localizer.writtenAheadStepLine`),
-    /// the progress rail draws it dashed, and the history shows the written steps open. Every carrier that writes its
-    /// route ahead alike, as on the web (`writtenAheadStep`). Open parcels only.
+    /// the card's flag and the page name its stage and day as the carrier's plan, not a scan
+    /// (`Localizer.writtenAheadStepFlag`, `Localizer.writtenAheadPlanLine`), the progress rail draws it dashed, and the
+    /// history shows the written steps open. Every carrier that writes its route ahead alike, as on the web
+    /// (`writtenAheadStep`). Open parcels only.
     var writtenAheadStep: PlannedTrackingEvent? {
         guard writtenAheadBy != nil, !isArchived, let written = writtenAheadEvents, !written.isEmpty else { return nil }
         let current = currentStage
@@ -606,9 +607,18 @@ extension Parcel {
 
     /// Which line the parcel's card and page say of a carrier that writes its route ahead: how far that route goes
     /// (`writtenAheadStep`), or, with no such step and nothing confirmed past the registration, that its timeline is
-    /// pre-written (`writtenAheadOnly`). Its words are `Localizer.writtenAheadLine(for:)`.
+    /// pre-written (`writtenAheadOnly`). Its words are `Localizer.writtenAheadFlag(for:)` on the card and
+    /// `Localizer.writtenAheadLine(for:)` on the page.
     var writtenAheadLine: WrittenAheadLine? {
         writtenAheadStep != nil ? .step : writtenAheadOnly ? .timeline : nil
+    }
+
+    /// Whether Peek stopped checking the parcel on its schedule (`checksStoppedAt`: 30 days after the delivery its
+    /// carrier wrote in advance, with no real scan since) while a written step is named (`writtenAheadStep`): the card's
+    /// flag adds that Peek stopped checking, and the page says so under the carrier's plan (`Localizer.checksStoppedLine`).
+    /// A refresh or a link opened still checks it, and a real scan clears it.
+    var checksStopped: Bool {
+        checksStoppedAt != nil && writtenAheadStep != nil
     }
 
     /// What the history opens with when the carrier's site shows steps no scan confirms: those it planned whose time is
@@ -844,14 +854,14 @@ final class ShownOnceADay {
 /// it on a page load and Android while it runs.
 @MainActor let WrittenAheadShown = ShownOnceADay("parcel-written-ahead-shown")
 
-/// Counts `parcel-written-ahead-step-shown` as a card's flag or a parcel's page names how far the carrier's pre-written
-/// route goes, as no real scan (`Parcel.writtenAheadStep`), in place of `WrittenAheadShown`: at most once a day for each
-/// parcel while the app runs, as the web counts it on a page load.
+/// Counts `parcel-written-ahead-step-shown` as a card's flag or a parcel's page names the carrier's plan, the step its
+/// pre-written route reaches and that step's day, not a scan (`Parcel.writtenAheadStep`), in place of
+/// `WrittenAheadShown`: at most once a day for each parcel while the app runs, as the web counts it on a page load.
 @MainActor let WrittenAheadStepShown = ShownOnceADay("parcel-written-ahead-step-shown")
 
 /// The line a parcel's card and page say of a carrier that writes its route ahead (`Parcel.writtenAheadLine`).
 enum WrittenAheadLine: Sendable {
-    /// How far its route goes, as no real scan (`Parcel.writtenAheadStep`).
+    /// The carrier's plan: how far its route goes and on which day, not a scan (`Parcel.writtenAheadStep`).
     case step
     /// That its timeline is pre-written, not real scans (`Parcel.writtenAheadOnly`).
     case timeline
@@ -888,13 +898,14 @@ enum ParcelAttention: String, Sendable {
 
     /// What a card's flag says of `parcel`. One that went quiet names the day of its current scan ("No tracking update
     /// since Mon 12 Oct"), so a parcel silent for a month doesn't read as four days; one out for delivery on a round that is
-    /// over, that no delivery was recorded yet; one whose carrier wrote its route ahead, how far that route goes, as no
-    /// real scan (`Parcel.writtenAheadStep`), or, with no such step and nothing confirmed past the registration, that it
-    /// is pre-written (`Parcel.writtenAheadOnly`).
+    /// over, that no delivery was recorded yet; one whose carrier wrote its route ahead, the carrier's plan for the step
+    /// that route reaches and its day, not a scan (`Parcel.writtenAheadStep`), adding that Peek stopped checking once it
+    /// did (`Parcel.checksStoppedAt`), or, with no such step and nothing confirmed past the registration, that it is
+    /// pre-written (`Parcel.writtenAheadOnly`).
     @MainActor func text(for parcel: Parcel, _ localizer: Localizer, now: Date = Date()) -> String {
-        // A carrier that wrote its route ahead: the flag names how far that route goes, as no real scan, or, with no written
+        // A carrier that wrote its route ahead: the flag names its plan's stage and day, not a scan, or, with no written
         // step past the scans and nothing confirmed past the order's registration, says the timeline is pre-written.
-        if self == .stalled || self == .notAnnounced, let line = localizer.writtenAheadLine(for: parcel) { return line }
+        if self == .stalled || self == .notAnnounced, let line = localizer.writtenAheadFlag(for: parcel, now: now) { return line }
         // A round that is over names its day in the status line: the flag says only what is missing.
         if self == .stalled, parcel.currentEvent?.stage == .outForDelivery { return localizer.text("attention.noDeliveryYet") }
         guard self == .stalled, let latest = parcel.currentEvent?.displayDate else { return localizer.text(localizationKey) }

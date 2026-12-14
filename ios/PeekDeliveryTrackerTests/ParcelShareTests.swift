@@ -212,6 +212,19 @@ final class ParcelShareTests: XCTestCase {
         XCTAssertEqual(answer.shownParcel.predictedLine(now: now), .steps([planned, written]))
     }
 
+    // As src/server/publicParcels.ts: a link says when Peek stopped checking the parcel on its schedule, unless it is a gift
+    // on its way, whose carrier's written steps it hides.
+    func testALinkCarriesWhenPeekStoppedCheckingExceptOnAWrappedGift() throws {
+        var answer = try fixture().publicGiftParcel
+        answer.package.writtenAheadBy = .gzyl
+        answer.package.checksStoppedAt = "2026-10-01T12:00:00Z"
+        XCTAssertEqual(Parcel(shared: answer.package).checksStoppedAt, "2026-10-01T12:00:00Z")
+        XCTAssertEqual(answer.gift, .wrapped)
+        XCTAssertNil(answer.shownParcel.checksStoppedAt)
+        answer.link.role = .owner
+        XCTAssertEqual(answer.shownParcel.checksStoppedAt, "2026-10-01T12:00:00Z")
+    }
+
     func testBlurredRowsThatFollowOneAnotherAreToldOnce() throws {
         let fixture = try fixture().publicGiftParcel.package.trackingEvents
         let collapsed = fixture.collapsingGiftRows()

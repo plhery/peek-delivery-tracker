@@ -444,6 +444,25 @@ final class LocalizationTests: XCTestCase {
         XCTAssertEqual(localizer.shortDate(try at(2025, 12, 28), now: try at(2026, 1, 3)), "12月28日周日")
     }
 
+    // As src/lib/format.test.ts: a short date leaves out the weekday when asked, as a carrier's plan names its day, and keeps
+    // the year's rule.
+    func testAShortDateLeavesOutTheWeekdayWhenAsked() throws {
+        let localizer = Localizer()
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        let date = try XCTUnwrap(DateParser.deliveryDate("2026-09-12"))
+        let nextYear = try XCTUnwrap(DateParser.deliveryDate("2027-09-12"))
+        let cases: [(AppLanguage, String, String)] = [
+            (.en, "12 Sep", "12 Sep 2026"), (.de, "12. Sept", "12. Sept 2026"), (.fr, "12 sept", "12 sept 2026"),
+            (.zh, "9月12日", "2026年9月12日"),
+        ]
+        for (language, short, withYear) in cases {
+            localizer.language = language
+            XCTAssertEqual(localizer.shortDate(date, now: date, weekday: false), short, "\(language)")
+            XCTAssertEqual(localizer.shortDate(date, now: nextYear, weekday: false), withYear, "\(language)")
+        }
+    }
+
     // As src/lib/format.test.ts: a Mac's tooltip gives a short date in full, with its time when it has one.
     func testAFullDateNamesItsWeekdayMonthAndYearInTheAppLanguage() throws {
         let localizer = Localizer(systemUses24HourTime: { true })

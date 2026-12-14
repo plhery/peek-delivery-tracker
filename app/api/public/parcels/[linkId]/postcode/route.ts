@@ -7,7 +7,12 @@ import {
   type RouteParameters,
 } from '../../../../../../src/server/api';
 import { wakeSyncWorker } from '../../../../../../src/server/background';
+import { normalizeDeliveryPostcode } from 'universal-parcel-scraper';
+import { carrierRequirements } from '../../../../../../src/lib/carriers';
+import type { CarrierId } from '../../../../../../src/types';
+import { keepDevicePostcode } from '../../../../../../src/server/devicePostcode';
 import { checkLinkPostcode, LINK_POSTCODE_TRIES, type PostcodeCheck } from '../../../../../../src/server/linkPostcodes';
+import { recordProviderInput } from '../../../../../../src/server/metrics';
 import { logOperationalEvent } from '../../../../../../src/server/observability';
 import {
   isParcelLinkId,
@@ -28,7 +33,7 @@ interface LinkParameters extends RouteParameters {
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-type PostcodeOutcome = 'accepted' | 'refused' | 'limited' | 'unavailable' | 'not_asked' | 'unknown';
+type PostcodeOutcome = 'accepted' | 'given' | 'refused' | 'limited' | 'unavailable' | 'not_asked' | 'unknown';
 
 /**
  * Logs how an added postcode ended, with the carrier once the link asked for
@@ -47,12 +52,28 @@ function secondsUntil(time: number): string {
   return String(Math.max(1, Math.ceil((time - Date.now()) / 1_000)));
 }
 
+/** Whether `carrier` takes a delivery postcode for `number`. */
+function takesPostcode(carrier: string, number: string): boolean {
+  try {
+    return carrierRequirements(carrier as CarrierId, number).some(({ field }) => field === 'dpdPostcode');
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Adds the delivery postcode that another carrier holding a lookup's parcel
- * asks for, for the holder of its owner key. The carrier is asked first. A
- * postcode it accepts files the lookup under that carrier, as the parcel with
- * that postcode, and queues its check at once. One it refuses shows nothing
- * and counts against the link: a few a day.
+ * asks for, or its own carrier lacks, refused or could not check, for the
+ * holder of its owner key. The carrier is asked first. A postcode it accepts
+ * files the lookup under that carrier, as the parcel with that postcode, and
+ * queues its check at once. One it refuses shows nothing and counts against
+ * the link: a few a day.
+ *
+ * A tracking service's ask (`providerAsked`) is answered without asking a
+ * carrier: the services are what asked, and each answer counts against the
+ * link. Filed as the lookup's postcode where its carrier takes one, as the
+ * services receive that one too, else given to the services for the number
+ * they look up (`universal_input`), as an account's answer is.
  */
 export const POST = apiRoute<LinkParameters>(async (context) => {
   const { linkId } = await context.route.params;
@@ -83,6 +104,7 @@ export const POST = apiRoute<LinkParameters>(async (context) => {
   // A try the carrier did not refuse is given back; filing the link clears them all.
   let settled = false;
   try {
+    if (claim.providerAsked) return await answerProvider(claim.trackingNumber, claim.provider ?? 'unknown');
     const values = packageCarrierValues({ carrier, dpdPostcode: body.postcode, dpdPostcodeCountry: body.postcodeCountry ?? '' }, claim.trackingNumber);
     if (!values.dpdPostcode) throw new HttpError(400, 'Invalid delivery postcode');
     const check: PostcodeCheck = await checkLinkPostcode(values.carrier, claim.trackingNumber, values.dpdPostcode,
@@ -108,6 +130,7 @@ export const POST = apiRoute<LinkParameters>(async (context) => {
     }
     settled = true;
     recordPostcode('accepted', carrier, context.requestId, { trackingNumber: claim.trackingNumber, postcode: values.dpdPostcode });
+    await keepDevicePostcode(service, linkId, keyHash, context.request);
     try {
       // The filing stored the postcode's country with it, and shares a parcel only with one from the same country.
       await service.enqueueSyncJob({ packageId: String(filed.package.id), reason: filed.created ? 'added' : 'changed' });
@@ -119,6 +142,38 @@ export const POST = apiRoute<LinkParameters>(async (context) => {
     return json(publicParcelResponse(filed, parcelAlerts(service), { inputs: clientInputs(context.request) }) satisfies ApiPublicParcelResponse);
   } finally {
     if (!settled) await service.releaseParcelLinkPostcode(claim.attempt).catch(() => undefined);
+  }
+
+  /** Files or gives the postcode a tracking service asks for; the try stays counted. */
+  async function answerProvider(trackingNumber: string, provider: string): Promise<Response> {
+    const own = takesPostcode(carrier, trackingNumber);
+    const values = own
+      ? packageCarrierValues({ carrier, dpdPostcode: body.postcode, dpdPostcodeCountry: body.postcodeCountry ?? '' }, trackingNumber)
+      : null;
+    let postcode = values?.dpdPostcode ?? '';
+    if (!own) {
+      try { postcode = normalizeDeliveryPostcode(String(body.postcode)); } catch { postcode = ''; }
+    }
+    if (!postcode) throw new HttpError(400, 'Invalid delivery postcode');
+    settled = true;
+    const filed = values
+      ? await service.fileParcelLinkPostcode(linkId, keyHash!, values.carrier, postcode, values.dpdPostcodeCountry, true)
+      : await service.giveParcelLinkProviderPostcode(linkId, keyHash!, postcode);
+    if (filed === null || filed === 'not_asked') {
+      recordPostcode(filed === null ? 'unknown' : 'not_asked', carrier, context.requestId, { trackingNumber, postcode });
+      return filed === null ? json(PARCEL_UNAVAILABLE, 404) : json({ error: 'No postcode is asked for this parcel' }, 409);
+    }
+    recordPostcode('given', carrier, context.requestId, { trackingNumber, postcode });
+    // As for an account's answer; one filed as the lookup's postcode is counted by its check, as an answer in the carrier's field.
+    if (!values) recordProviderInput(provider, 'supplied');
+    await keepDevicePostcode(service, linkId, keyHash, context.request);
+    try {
+      await service.enqueueSyncJob({ packageId: String(filed.package.id), reason: filed.created ? 'added' : 'changed' });
+      wakeSyncWorker();
+    } catch (error) {
+      if (!(error instanceof SupabaseError)) throw error;
+    }
+    return json(publicParcelResponse(filed, parcelAlerts(service), { inputs: clientInputs(context.request) }) satisfies ApiPublicParcelResponse);
   }
 }, {
   authenticated: false,

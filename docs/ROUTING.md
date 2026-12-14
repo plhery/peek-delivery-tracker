@@ -1008,6 +1008,14 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   A check that could not ask the carrier is not counted, and a carrier that blocks after
   wrong postcodes answers with its wait. The Android and iPhone apps ask for it on the parcel's page and send it from
   their carrier editor.
+  The owner gives the parcel's own carrier, the same way, the postcode it lacks, and another for one it refused or
+  could not check (DPD's): the link's answer tells the owner key alone the postcode the parcel holds, and whether its
+  carrier refused it (`postcode.refused`) or could not check it (`postcode.verified` false). A postcode a tracking
+  service asks for (`routing.provider_input_needed`) reaches the owner key as `providerInputNeeded` and goes to the same
+  route, which asks no carrier first and counts it against the link: under a carrier that takes a postcode it is filed
+  as the parcel's, otherwise the services are given it for the number they look up (`universal_input`), as an
+  account's answer is, on a parcel of the link's own (the one it follows, or a new one when another link shares it),
+  which no other lookup joins.
   The owner of a lookup changes its carrier, or the inputs that carrier takes, on the same link
   ([`carrier/route.ts`](../app/api/public/parcels/[linkId]/carrier/route.ts)): the link keeps its
   sharing, gift, alerts and shown number and moves to the one-off parcel of its number with those
@@ -1061,6 +1069,12 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   saved in Settings when it fits, otherwise the postcode the account last gave that same carrier,
   as the owner's answer would file it, once and marked the same way. Never another carrier's,
   which may be another address, and never another account's.
+  A guest keeps a delivery postcode on the device, in the website's or the app's Settings, and the requests it makes
+  with a link's owner key send it (`X-Peek-Postcode`, `none` once cleared,
+  [`devicePostcode.ts`](../src/server/devicePostcode.ts)); the link keeps it (`parcel_links.delivery_postcode`) and no
+  answer shows it. While that link is its parcel's only one, the lookup is given it in both cases above as an account's
+  parcel is given the Settings one (`give_link_delivery_postcode`), never an account's. Its owner sees it on the page as
+  one they typed, with whether the carrier refused it, and may type another.
   J&T Express Mexico and China show their scans only with the last four digits of the
   recipient's or sender's phone (`phone_digits`, the catalog's optional `phoneDigits`). The
   owner gives them on Add, on a carrier change or from the parcel page, which offers them once
@@ -1233,7 +1247,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
   happened, and the parcel keeps it (`handoff_postcode`): one that found the parcel is asked
   with again; the account's one that missed is sent once more 6 h after the miss, and not again
   for that number after a second miss; one the owner typed is sent whatever it missed. Nobody
-  is asked to fix a miss. A guest's parcel is asked without one.
+  is asked to fix a miss. A guest's lookup is asked with the postcode they typed, else with the one their device keeps
+  while theirs is the parcel's only link, never with an account's. A parcel asked with the device's is marked
+  (`handoff_postcode.device`), and no other lookup joins it.
   Failed confirmations wait 55 min, doubling with each miss up to 6 h, unless the origin
   history or the partner changes; the wait stays 55 min while the origin is down, from an
   ask the failed check saves too, and a check a provider answers in the meantime keeps the

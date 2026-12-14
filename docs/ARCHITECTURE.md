@@ -219,8 +219,11 @@ Key server modules:
     scans, masked as any are. Kept after signing in, the parcel goes into the account as it
     is, with its site and readings.
   - Anyone else with the link is a viewer: the number is masked to its last characters, and
-    the answer is built from an allow-list. The name, postcode, private tracking link, routing state,
-    recipient's name and internal ids never leave the server, for either role. A viewer who
+    the answer is built from an allow-list. The name, private tracking link, routing state,
+    recipient's name and internal ids never leave the server, for either role, and a postcode
+    never reaches a viewer. The owner key reads the postcode the parcel holds, which its owner
+    typed or their device keeps, whether the carrier refused it, and a tracking service's ask
+    for one (`postcode`, `providerInputNeeded`). A viewer who
     isn't shown the number reads the parcel's numbers masked the same way in the carrier's
     words too, spaced, dashed or inside a web address: its own, the others its carrier data
     keeps, and those the words name after "tracking no", "waybill" or "AWB" or as a web

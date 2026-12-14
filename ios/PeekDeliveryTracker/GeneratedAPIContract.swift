@@ -12144,6 +12144,8 @@ struct ParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
     var giftWords: GiftWords? = nil
     var inputNeeded: ParcelLinkInputNeeded? = nil
     var inputSuggested: ParcelLinkInputSuggested? = nil
+    var postcode: ParcelLinkPostcode? = nil
+    var providerInputNeeded: ParcelLinkProviderInputNeeded? = nil
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -12160,6 +12162,8 @@ struct ParcelLink: Codable, Equatable, Hashable, Sendable, Identifiable {
         case giftWords
         case inputNeeded
         case inputSuggested
+        case postcode
+        case providerInputNeeded
     }
 }
 
@@ -13146,6 +13150,19 @@ struct ParcelLinkInputSuggested: Codable, Equatable, Hashable, Sendable {
     var field: ParcelLinkInputSuggestedField
 }
 
+struct ParcelLinkPostcode: Codable, Equatable, Hashable, Sendable {
+    var postcode: String
+    var country: String? = nil
+    var refused: Bool? = nil
+    var verified: Bool? = nil
+}
+
+struct ParcelLinkProviderInputNeeded: Codable, Equatable, Hashable, Sendable {
+    var provider: String
+    var field: ParcelLinkProviderInputNeededField
+    var refusedPostcode: String? = nil
+}
+
 struct PublicPackageCarrierData: Codable, Equatable, Hashable, Sendable {
     var activeTrackingCarrier: CarrierID? = nil
     var activeTrackingNumber: String? = nil
@@ -13341,6 +13358,12 @@ enum ParcelLinkInputSuggestedField: String, Codable, CaseIterable, Hashable, Sen
     var id: String { rawValue }
 }
 
+enum ParcelLinkProviderInputNeededField: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case dpdPostcode
+
+    var id: String { rawValue }
+}
+
 struct CarrierInputNeeded: Codable, Equatable, Hashable, Sendable {
     var carrier: CarrierID
     var field: CarrierInputNeededField
@@ -13473,6 +13496,8 @@ extension ParcelLink {
         giftWords = try values.decodeIfPresent(GiftWords.self, forKey: .giftWords)
         inputNeeded = try values.decodeIfPresent(ParcelLinkInputNeeded.self, forKey: .inputNeeded)
         inputSuggested = try? values.decodeIfPresent(ParcelLinkInputSuggested.self, forKey: .inputSuggested)
+        postcode = try values.decodeIfPresent(ParcelLinkPostcode.self, forKey: .postcode)
+        providerInputNeeded = try? values.decodeIfPresent(ParcelLinkProviderInputNeeded.self, forKey: .providerInputNeeded)
     }
 }
 

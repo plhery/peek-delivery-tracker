@@ -1519,6 +1519,16 @@ export const TRACKING_FAMILIES: Readonly<Record<string, string>> = Object.freeze
   }),
 ));
 
+/** A lookup filed under a postcode (file_parcel_link_postcode), as publicParcel answers it, with whether its parcel is new. */
+function filedParcelLink(result: unknown): StoredParcelLink & { created: boolean } | 'not_asked' | null {
+  if (result === null) return null;
+  if (isRecord(result) && result.asked === false) return 'not_asked';
+  if (!isRecord(result) || !isRecord(result.link) || !isRecord(result.package)) {
+    throw new SupabaseError('Supabase did not return the filed parcel link');
+  }
+  return { link: result.link, package: result.package, created: result.created === true };
+}
+
 export class SupabaseServiceClient extends SupabaseClient {
   /**
    * Adds a parcel to an account, with the checks create_owned_package makes
@@ -3479,7 +3489,8 @@ export class SupabaseServiceClient extends SupabaseClient {
   /**
    * Counts a delivery postcode about to be sent to the carrier a lookup waits
    * for, for the holder of its owner key. A link has `limit` tries a day.
-   * Answers the try and the number to send it with, when the next try is
+   * Answers the try, the number to send it with and whether a tracking service
+   * asked for it (`providerAsked`, under the lookup's own carrier) and which, when the next try is
    * allowed, `not_asked` when the lookup waits for no postcode from that
    * carrier, or null for an unknown link and a wrong key alike.
    */
@@ -3488,14 +3499,15 @@ export class SupabaseServiceClient extends SupabaseClient {
     ownerKeyHash: string,
     carrier: string,
     limit: number,
-  ): Promise<{ attempt: string; trackingNumber: string } | { retryAt: string } | 'not_asked' | null> {
+  ): Promise<{ attempt: string; trackingNumber: string; providerAsked: boolean; provider?: string } | { retryAt: string } | 'not_asked' | null> {
     const result = await this.request('/rest/v1/rpc/claim_parcel_link_postcode', {
       method: 'POST', body: { p_link_id: linkId, p_owner_key_hash: ownerKeyHash, p_carrier: carrier, p_limit: limit },
     });
     if (result === null) return null;
     if (isRecord(result) && result.asked === false) return 'not_asked';
     if (isRecord(result) && typeof result.attempt === 'string' && typeof result.tracking_number === 'string') {
-      return { attempt: result.attempt, trackingNumber: result.tracking_number };
+      return { attempt: result.attempt, trackingNumber: result.tracking_number, providerAsked: result.provider_asked === true,
+        ...(typeof result.provider === 'string' ? { provider: result.provider } : {}) };
     }
     if (isRecord(result) && typeof result.retry_at === 'string') return { retryAt: result.retry_at };
     throw new SupabaseError('Supabase did not return the postcode try');
@@ -3511,6 +3523,8 @@ export class SupabaseServiceClient extends SupabaseClient {
    * link moves to the one-off parcel with that carrier and postcode, found or
    * new. Answers like publicParcel, plus whether that parcel is new; null for
    * an unknown link and a wrong key, `not_asked` as claimParcelLinkPostcode.
+   * `counted` keeps the link's tries, the one just claimed included: no carrier
+   * was asked about this postcode first.
    */
   async fileParcelLinkPostcode(
     linkId: string,
@@ -3518,18 +3532,63 @@ export class SupabaseServiceClient extends SupabaseClient {
     carrier: string,
     dpdPostcode: string,
     postcodeCountry?: string | null,
+    counted = false,
   ): Promise<StoredParcelLink & { created: boolean } | 'not_asked' | null> {
     const result = await this.request('/rest/v1/rpc/file_parcel_link_postcode', {
       method: 'POST',
       body: { p_link_id: linkId, p_owner_key_hash: ownerKeyHash, p_carrier: carrier, p_dpd_postcode: dpdPostcode,
-        ...(postcodeCountry ? { p_postcode_country: postcodeCountry } : {}) },
+        ...(postcodeCountry ? { p_postcode_country: postcodeCountry } : {}), ...(counted ? { p_counted: true } : {}) },
     });
-    if (result === null) return null;
-    if (isRecord(result) && result.asked === false) return 'not_asked';
-    if (!isRecord(result) || !isRecord(result.link) || !isRecord(result.package)) {
-      throw new SupabaseError('Supabase did not return the filed parcel link');
-    }
-    return { link: result.link, package: result.package, created: result.created === true };
+    return filedParcelLink(result);
+  }
+
+  /**
+   * Gives the tracking services the postcode one of them asks a lookup's parcel for, for the holder of its owner key, when
+   * its carrier takes none: in place on a parcel only this link follows, else on a parcel of the link's own. Answers as
+   * fileParcelLinkPostcode.
+   */
+  async giveParcelLinkProviderPostcode(linkId: string, ownerKeyHash: string, postcode: string)
+    : Promise<StoredParcelLink & { created: boolean } | 'not_asked' | null> {
+    return filedParcelLink(await this.request('/rest/v1/rpc/give_parcel_link_provider_postcode', {
+      method: 'POST', body: { p_link_id: linkId, p_owner_key_hash: ownerKeyHash, p_postcode: postcode },
+    }));
+  }
+
+  /**
+   * Keeps on a lookup's link the delivery postcode its owner's device keeps in Settings, or clears it with null, for the
+   * holder of its owner key (devicePostcode.ts). True when it changed.
+   */
+  async setParcelLinkDeliveryPostcode(linkId: string, ownerKeyHash: string,
+    value: { postcode: string; country: string } | null): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/set_parcel_link_delivery_postcode', {
+      method: 'POST',
+      body: { p_link_id: linkId, p_owner_key_hash: ownerKeyHash, p_postcode: value?.postcode ?? null, p_country: value?.country ?? null },
+    }) === true;
+  }
+
+  /**
+   * The delivery postcode the device of a one-off parcel's owner keeps, when the parcel has a single link and that link
+   * holds one; null otherwise. Only a sync reads it: no answer shows it.
+   */
+  async linkDeliveryPostcode(packageId: string): Promise<{ postcode: string; country: string } | null> {
+    const links = rows(await this.request(`/rest/v1/parcel_links?${query({
+      select: 'delivery_postcode,delivery_postcode_country', package_id: `eq.${packageId}`, limit: '2',
+    })}`));
+    const [link] = links;
+    return links.length === 1 && typeof link.delivery_postcode === 'string' && typeof link.delivery_postcode_country === 'string'
+      ? { postcode: link.delivery_postcode, country: link.delivery_postcode_country } : null;
+  }
+
+  /**
+   * Gives a one-off parcel the delivery postcode its owner's device keeps, filed under `carrier` with `carrierData`, while
+   * the parcel has that one link, unless its tracking changed or it got a postcode since it was read.
+   */
+  async giveLinkDeliveryPostcode(packageId: string, generation: string, values: JsonObject): Promise<boolean> {
+    return await this.request('/rest/v1/rpc/give_link_delivery_postcode', {
+      method: 'POST',
+      body: { p_package_id: packageId, p_tracking_generation: generation, p_carrier: values.carrier,
+        p_postcode: values.dpd_postcode, p_carrier_data: values.carrier_data },
+    }) === true;
   }
 
   /**

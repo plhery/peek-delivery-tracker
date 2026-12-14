@@ -123,7 +123,10 @@
       "forgetAt": "2026-12-31T08:00:00.000Z",
       "numberShown": true,
       "showNumber": false,
-      "canKeep": true
+      "canKeep": true,
+      "postcode": {
+        "postcode": "9999"
+      }
     },
     "key": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
     "package": {

@@ -83,7 +83,7 @@ declare
 begin
   foreach service_function in array array[
     'public.create_one_off_parcel(text,text,text,text,text,text,text,text,text)',
-    'public.file_parcel_link_postcode(text,text,text,text,text)',
+    'public.file_parcel_link_postcode(text,text,text,text,text,boolean)',
     'private.postcode_country(jsonb,text)', 'private.postcode_country_data(text,text)', 'private.given_postcode_country(text)'
   ] loop
     if has_function_privilege('anon', service_function, 'EXECUTE') or has_function_privilege('authenticated', service_function, 'EXECUTE') then

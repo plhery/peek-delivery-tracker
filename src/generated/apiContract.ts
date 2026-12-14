@@ -161450,6 +161450,17 @@ export interface ApiParcelLink {
   "carrier": ApiCarrierId;
   "field": "dpdPostcode" | "phoneDigits";
 };
+  "postcode"?: {
+  "postcode": string;
+  "country"?: string;
+  "refused"?: boolean;
+  "verified"?: boolean;
+};
+  "providerInputNeeded"?: {
+  "provider": string;
+  "field": "dpdPostcode";
+  "refusedPostcode"?: string;
+};
 }
 
 export interface ApiParcelNumberHint {

@@ -348,7 +348,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     accountPostcodeGivenTotal: new Counter({
       name: 'account_postcode_given_total',
-      help: 'Postcodes Peek gave an account\'s parcels saved without one (accountPostcode.ts), by where it came from (source: settings, the delivery postcode saved in Settings; parcels, one its earlier parcels were given) and why (reason: shows_more, a carrier that shows more with it; asked, a carrier that asked for it).',
+      help: 'Postcodes Peek gave parcels saved without one (accountPostcode.ts), by where it came from (source: settings, the delivery postcode an account saved in Settings; parcels, one its earlier parcels were given; device, the one a guest\'s device keeps, given their lookup) and why (reason: shows_more, a carrier that shows more with it; asked, a carrier that asked for it).',
       labelNames: ['source', 'reason'] as const,
       registers: [registry],
     }),
@@ -931,8 +931,11 @@ export function recordShopLink(platform: string, via: string, outcome: string): 
   count(runtime.shopLinkTotal, 'shop_link_total', { platform, via, outcome });
 }
 
-/** A postcode given to an account's parcel saved without one: from Settings or its earlier parcels, and why. */
-export function recordAccountPostcodeGiven(source: 'settings' | 'parcels', reason: 'shows_more' | 'asked'): void {
+/**
+ * A postcode given to a parcel saved without one: an account's from Settings or its earlier parcels, a guest's lookup the
+ * one their device keeps (`device`), and why.
+ */
+export function recordAccountPostcodeGiven(source: 'settings' | 'parcels' | 'device', reason: 'shows_more' | 'asked'): void {
   count(runtime.accountPostcodeGivenTotal, 'account_postcode_given_total', { source, reason });
 }
 

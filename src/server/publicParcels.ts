@@ -17,6 +17,7 @@ import type {
   ApiSyncStatus,
   ApiTrackingEventRow,
 } from '../generated/apiContract';
+import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { laterAtOneInstant, tieOrder } from '../lib/stages';
 import { clientNetwork, clientSite, json } from './api';
 import { appleAppIds } from './appleAppLinks';
@@ -527,6 +528,35 @@ function inputAsked(row: JsonObject, stored: JsonObject, inputs: ClientInputs): 
   return digits ? { inputSuggested: digits } : {};
 }
 
+/**
+ * What the owner of a lookup reads of its postcodes, as an account reads its own parcel's: the delivery postcode its
+ * carrier was given (`postcode`), with what that carrier made of it while the parcel is on its way, and a tracking
+ * service's ask for one (`providerInputNeeded`), naming the lookup's own postcode when the service was sent it and asked
+ * all the same. Nobody else reads them: a postcode is the recipient's.
+ */
+function ownerPostcodes(row: JsonObject): Pick<ApiParcelLink, 'postcode' | 'providerInputNeeded'> {
+  if (row.one_off !== true) return {};
+  const data = isRecord(row.carrier_data) ? row.carrier_data : {};
+  const routing = isRecord(data.routing) ? data.routing : {};
+  const open = row.current_stage !== 'delivered' && row.current_stage !== 'returned';
+  const postcode = typeof row.dpd_postcode === 'string' ? row.dpd_postcode.trim() : '';
+  const country = storedPostcodeCountry(data, postcode);
+  const refused = open && isRecord(routing.postcode_refused) && routing.postcode_refused.carrier === row.carrier;
+  const unverified = open && data.dpd_postcode_verified === false;
+  const needed = open && isRecord(routing.provider_input_needed) && routing.provider_input_needed.field === 'dpdPostcode'
+    && typeof routing.provider_input_needed.provider === 'string' ? routing.provider_input_needed : null;
+  const refusedPostcode = needed && typeof needed.refused_postcode === 'string' && postcode
+    && needed.refused_postcode.trim() === postcode ? postcode : '';
+  return {
+    ...(postcode ? { postcode: {
+      postcode, ...(country ? { country } : {}), ...(refused ? { refused: true } : {}), ...(unverified ? { verified: false } : {}),
+    } } : {}),
+    ...(needed ? { providerInputNeeded: {
+      provider: String(needed.provider), field: 'dpdPostcode' as const, ...(refusedPostcode ? { refusedPostcode } : {}),
+    } } : {}),
+  };
+}
+
 /** Whether the link is a gift still on its way for this caller: everyone but the owner, until the parcel is delivered. */
 export function isWrappedGift({ link, package: row }: StoredParcelLink): boolean {
   return link.gift === true && link.owner !== true && row.current_stage !== 'delivered';
@@ -630,6 +660,7 @@ export function publicParcelResponse(
     shared: link.stopped !== true,
     alerts,
     ...(owner ? inputAsked(row, found.package, inputs) : {}),
+    ...(owner ? ownerPostcodes(found.package) : {}),
   };
   return {
     link: shownLink,

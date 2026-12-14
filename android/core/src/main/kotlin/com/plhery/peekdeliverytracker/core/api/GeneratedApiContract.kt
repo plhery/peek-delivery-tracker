@@ -12058,6 +12058,8 @@ data class ParcelLink(
     val giftWords: GiftWords? = null,
     val inputNeeded: ParcelLinkInputNeeded? = null,
     @Serializable(with = LenientParcelLinkInputSuggestedSerializer::class) val inputSuggested: ParcelLinkInputSuggested? = null,
+    val postcode: ParcelLinkPostcode? = null,
+    @Serializable(with = LenientParcelLinkProviderInputNeededSerializer::class) val providerInputNeeded: ParcelLinkProviderInputNeeded? = null,
 )
 
 @Serializable
@@ -13096,6 +13098,21 @@ data class ParcelLinkInputSuggested(
 )
 
 @Serializable
+data class ParcelLinkPostcode(
+    val postcode: String,
+    val country: String? = null,
+    val refused: Boolean? = null,
+    val verified: Boolean? = null,
+)
+
+@Serializable
+data class ParcelLinkProviderInputNeeded(
+    val provider: String,
+    val field: ParcelLinkProviderInputNeededField,
+    val refusedPostcode: String? = null,
+)
+
+@Serializable
 data class PublicPackageCarrierData(
     @SerialName("active_tracking_carrier") val activeTrackingCarrier: CarrierId? = null,
     @SerialName("active_tracking_number") val activeTrackingNumber: String? = null,
@@ -13344,6 +13361,16 @@ enum class ParcelLinkInputSuggestedField(val rawValue: String) {
 }
 
 @Serializable
+enum class ParcelLinkProviderInputNeededField(val rawValue: String) {
+    @SerialName("dpdPostcode") DpdPostcode("dpdPostcode"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): ParcelLinkProviderInputNeededField? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
 data class CarrierInputNeeded(
     val carrier: CarrierId,
     val field: CarrierInputNeededField,
@@ -13412,5 +13439,7 @@ object LenientCarrierDetectionInputSuggestedSerializer : KSerializer<CarrierDete
 object LenientCarrierInputSuggestedSerializer : KSerializer<CarrierInputSuggested?> by LenientSerializer(CarrierInputSuggested.serializer())
 
 object LenientParcelLinkInputSuggestedSerializer : KSerializer<ParcelLinkInputSuggested?> by LenientSerializer(ParcelLinkInputSuggested.serializer())
+
+object LenientParcelLinkProviderInputNeededSerializer : KSerializer<ParcelLinkProviderInputNeeded?> by LenientSerializer(ParcelLinkProviderInputNeeded.serializer())
 
 object LenientPeekAiSerializer : KSerializer<PeekAi?> by LenientSerializer(PeekAi.serializer())

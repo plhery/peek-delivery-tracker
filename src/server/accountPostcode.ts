@@ -26,6 +26,11 @@ import { packageCarrierValues } from './validation';
  *
  * The delivery postcode the owner saved in Settings comes first in both, for any carrier that takes it: it is the
  * address they named. The postcodes their parcels were given come after it.
+ *
+ * A guest's lookup is given, in both cases, the delivery postcode their device keeps (devicePostcode.ts), stored on its
+ * link, while that link is the parcel's only one: never an account's, nor another lookup's. Its check asks with it as
+ * with one the guest typed, and the guest's page shows it and whether the carrier refused it; a viewer of the link never
+ * sees it.
  */
 
 /** carrier_data's mark of a parcel given its owner's postcode. */
@@ -36,10 +41,24 @@ function showsMorePostcode(carrier: string, number: string): boolean {
     .some(({ field, optional, showsMore }) => field === 'dpdPostcode' && optional === true && showsMore === true);
 }
 
-/** Whether the parcel is an account's open one saved without a postcode, given none of the account's and none cleared. */
+/**
+ * Where the parcel is given a postcode from: its account's (`account`), or, for a guest's lookup, the delivery postcode
+ * the guest's device keeps (`device`); null for neither.
+ */
+export function postcodeGiver(parcel: JsonObject): 'account' | 'device' | null {
+  if (typeof parcel.user_id === 'string') return parcel.one_off === true ? null : 'account';
+  return parcel.one_off === true ? 'device' : null;
+}
+
+/** The delivery postcode a guest's device keeps, as accountPostcodeFor reads the one saved in Settings. */
+export function devicePostcodes(kept: { postcode: string; country: string } | null): JsonObject[] {
+  return kept ? [{ settings: true, dpd_postcode: kept.postcode, postcode_country: kept.country }] : [];
+}
+
+/** Whether the parcel is an open one given postcodes, saved without one, given none and none cleared. */
 function openWithoutPostcode(parcel: JsonObject): boolean {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
-  return typeof parcel.user_id === 'string' && parcel.one_off !== true && parcel.archived_at == null
+  return postcodeGiver(parcel) !== null && parcel.archived_at == null
     && !['delivered', 'returned'].includes(String(parcel.current_stage ?? '')) && !String(parcel.dpd_postcode ?? '').trim()
     && data[ACCOUNT_POSTCODE] == null;
 }
@@ -65,9 +84,9 @@ export function postcodeCleared(parcel: JsonObject): boolean {
 
 /**
  * A postcode as a carrier takes it for a number, and the country it is from; `settings` when it is the delivery
- * postcode its owner saved in Settings.
+ * postcode its owner saved in Settings (or a guest's device keeps), `device` when it is a guest's device's.
  */
-export interface FittingPostcode { postcode: string; country: string | null; settings?: true }
+export interface FittingPostcode { postcode: string; country: string | null; settings?: true; device?: true }
 
 /** Whether the row is the delivery postcode saved in Settings (SupabaseServiceClient.accountPostcodes). */
 const savedInSettings = (row: JsonObject) => row.settings === true;
@@ -179,7 +198,9 @@ function givenPostcodeWrite(parcel: JsonObject, carrier: string, chosen: Fitting
  * a barcode it does not know yet alike, as one just handed over can be, so the account's postcode that missed is sent
  * once more HANDOFF_POSTCODE_RETRY_MS later, and not again for that number after a second miss. A postcode the owner
  * typed is sent whatever it missed. Nobody is told of a miss, as nobody gave the account's postcode for this leg. A
- * guest's parcel is asked as before.
+ * guest's parcel is asked with the postcode they typed for it, and otherwise with the delivery postcode their device
+ * keeps, while theirs is its only link, never with an account's. That lookup's mark says so (`device`), and no other
+ * lookup joins the parcel afterwards: its scans were found with that postcode.
  */
 
 /** carrier_data's record of the postcode a handoff's carrier was last asked with, and whether it found the parcel. */
@@ -193,15 +214,17 @@ export const HANDOFF_POSTCODE_RETRY_MS = 6 * 60 * 60_000;
 
 /**
  * `at`: when the lookup was made. `misses`: how many lookups in a row the postcode missed; a mark kept before either was
- * recorded reads as one miss made long ago.
+ * recorded reads as one miss made long ago. `device`: a guest's device's postcode was sent, at this lookup or an
+ * earlier one of the same carrier and number.
  */
 export interface HandoffPostcodeMark {
   carrier: string; number: string; postcode: string; country: string | null; found: boolean; at?: string; misses?: number;
+  device?: true;
 }
 
-/** Whether an account's parcel is asked at `carrier`, which it is handed to under `number`, with a postcode. */
+/** Whether an account's parcel, or a guest's lookup, is asked at `carrier`, which it is handed to under `number`, with a postcode. */
 export function wantsHandoffPostcode(parcel: JsonObject, carrier: string, number: string): boolean {
-  return typeof parcel.user_id === 'string' && parcel.one_off !== true && Object.hasOwn(POSTCODE_STEPS, carrier)
+  return postcodeGiver(parcel) !== null && Object.hasOwn(POSTCODE_STEPS, carrier)
     && Object.hasOwn(CARRIERS, carrier)
     && carrierRequirements(carrier as CarrierId, number).some(({ field }) => field === 'dpdPostcode');
 }
@@ -213,15 +236,17 @@ export function handoffPostcodeMark(parcel: JsonObject, carrier: string, number:
     || typeof mark.found !== 'boolean' || normalizeTrackingNumber(mark.number) !== normalizeTrackingNumber(number)) return null;
   return { carrier, number: mark.number, postcode: mark.postcode, country: typeof mark.country === 'string' ? mark.country : null,
     found: mark.found, ...(typeof mark.at === 'string' ? { at: mark.at } : {}),
-    ...(typeof mark.misses === 'number' && Number.isFinite(mark.misses) ? { misses: mark.misses } : {}) };
+    ...(typeof mark.misses === 'number' && Number.isFinite(mark.misses) ? { misses: mark.misses } : {}),
+    ...(mark.device === true ? { device: true } : {}) };
 }
 
 /** The mark a lookup with `asked`'s postcode leaves, after `previous`, the parcel's mark for that carrier and number. */
 export function nextHandoffPostcodeMark(previous: HandoffPostcodeMark | null, asked: Omit<HandoffPostcodeMark, 'at' | 'misses'>,
   at: Date): HandoffPostcodeMark {
-  if (asked.found) return { ...asked, at: at.toISOString() };
+  const device = asked.device || previous?.device ? { device: true as const } : {};
+  if (asked.found) return { ...asked, ...device, at: at.toISOString() };
   const before = previous && !previous.found && previous.postcode === asked.postcode ? previous.misses ?? 1 : 0;
-  return { ...asked, at: at.toISOString(), misses: before + 1 };
+  return { ...asked, ...device, at: at.toISOString(), misses: before + 1 };
 }
 
 /**

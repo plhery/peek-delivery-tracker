@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { IndeterminateError, TransportError } from 'universal-parcel-scraper';
 import type { StepRecord } from 'universal-parcel-scraper/node';
 import {
-  accountPostcodeFor, accountPostcodeWrite, askedPostcodeCarrier, askedPostcodeWrite, handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark,
-  postcodeCleared, settingsPostcodeChosen, typedHandoffPostcode, wantsAccountPostcode,
+  accountPostcodeFor, accountPostcodeWrite, askedPostcodeCarrier, askedPostcodeWrite, devicePostcodes, handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark,
+  postcodeCleared, postcodeGiver, settingsPostcodeChosen, typedHandoffPostcode, wantsAccountPostcode,
   wantsHandoffPostcode,
 } from './accountPostcode';
 import type { JsonObject } from './types';
@@ -32,6 +32,29 @@ describe('account postcode', () => {
     expect(postcodeCleared(parcel({ carrier_data: { account_postcode: false } }))).toBe(true);
     expect(postcodeCleared(parcel({ carrier_data: { account_postcode: true } }))).toBe(false);
     expect(postcodeCleared(parcel())).toBe(false);
+  });
+
+  it('is given to a guest\'s lookup from their device, never to a one-off parcel of an account\'s', () => {
+    const lookup = (values: JsonObject = {}) => parcel({ user_id: null, one_off: true, ...values });
+    expect(postcodeGiver(parcel())).toBe('account');
+    expect(postcodeGiver(lookup())).toBe('device');
+    expect(postcodeGiver(parcel({ one_off: true }))).toBeNull();
+    expect(postcodeGiver(parcel({ user_id: null }))).toBeNull();
+    expect(wantsAccountPostcode(lookup(), 'dpd')).toBe(true);
+    expect(wantsAccountPostcode(lookup({ current_stage: 'delivered' }), 'dpd')).toBe(false);
+    expect(wantsAccountPostcode(lookup({ dpd_postcode: '8000' }), 'dpd')).toBe(false);
+    expect(wantsAccountPostcode(lookup({ carrier_data: { account_postcode: true } }), 'dpd')).toBe(false);
+    // The device's postcode reads as the one saved in Settings: given to a carrier that serves its country.
+    const kept = devicePostcodes({ postcode: '8001', country: 'CH' });
+    expect(devicePostcodes(null)).toEqual([]);
+    expect(accountPostcodeWrite(lookup(), kept)).toEqual({ dpd_postcode: '8001', last_synced_at: null, sync_status: 'pending',
+      sync_error: null, carrier_data: { account_postcode: true } });
+    expect(accountPostcodeWrite(lookup({ carrier: 'dpd-de' }), kept)).toBeNull();
+    const routing = { version: 1, input_needed: { carrier: 'gls-de', field: 'dpdPostcode' } };
+    const asked = lookup({ carrier: 'unknown', tracking_number: '123459999981', current_stage: 'pending', carrier_data: { routing } });
+    expect(askedPostcodeCarrier(asked)).toBe('gls-de');
+    expect(askedPostcodeWrite(asked, devicePostcodes({ postcode: '10117', country: 'DE' })))
+      .toMatchObject({ carrier: 'gls-de', dpd_postcode: '10117', carrier_data: { account_postcode: true } });
   });
 
   it('gives the latest postcode given the same carrier, else the latest the carrier takes', () => {
@@ -176,9 +199,10 @@ describe('handoff postcode', () => {
   const step = (values: Partial<StepRecord>): StepRecord => ({ carrier: 'spring-gds', step: 'domestic', attempt: 1, outcome: 'ok',
     errorType: null, durationMs: 1, fallbackFrom: null, fallbackReason: null, fallbackErrorType: null, ...values });
 
-  it('is wanted for an account\'s parcel at PostNL under a number its domestic tracker holds', () => {
+  it('is wanted for an account\'s parcel, or a guest\'s lookup, at PostNL under a number its domestic tracker holds', () => {
     expect(wantsHandoffPostcode(parcel({ carrier: 'aliexpress' }), 'spring-gds', number)).toBe(true);
-    // A guest's parcel, a one-off lookup, a number PostNL takes no postcode for, a carrier that says nothing of one.
+    expect(wantsHandoffPostcode(parcel({ carrier: 'aliexpress', user_id: null, one_off: true }), 'spring-gds', number)).toBe(true);
+    // A parcel of no account, an account's one-off, a number PostNL takes no postcode for, a carrier that says nothing of one.
     expect(wantsHandoffPostcode(parcel({ carrier: 'aliexpress', user_id: null }), 'spring-gds', number)).toBe(false);
     expect(wantsHandoffPostcode(parcel({ carrier: 'aliexpress', one_off: true }), 'spring-gds', number)).toBe(false);
     expect(wantsHandoffPostcode(parcel({ carrier: 'aliexpress' }), 'spring-gds', '3SABCD0000000001')).toBe(false);
@@ -221,6 +245,17 @@ describe('handoff postcode', () => {
     expect(handoffPostcodeMissed(found, '1011 AB', at)).toBe(false);
     // A miss kept before misses were counted is tried once more at once.
     expect(handoffPostcodeMissed({ ...asked, found: false }, '1011 AB', at)).toBe(false);
+  });
+
+  it('keeps saying a guest\'s device postcode was sent for that carrier and number', () => {
+    const asked = { carrier: 'spring-gds', number, postcode: '1011 AB', country: null };
+    const at = new Date('2026-11-18T09:00:00Z');
+    const device = nextHandoffPostcodeMark(null, { ...asked, found: true, device: true }, at);
+    expect(device).toEqual({ ...asked, found: true, device: true, at: '2026-11-18T09:00:00.000Z' });
+    expect(handoffPostcodeMark(parcel({ carrier_data: { handoff_postcode: device } }), 'spring-gds', number)).toEqual(device);
+    // A later lookup with the postcode the guest typed: its scans stay found with the device's.
+    expect(nextHandoffPostcodeMark(device, { ...asked, postcode: '2511 CV', found: false }, at)).toMatchObject({ device: true, misses: 1 });
+    expect(nextHandoffPostcodeMark(null, { ...asked, found: false }, at)).not.toHaveProperty('device');
   });
 
   it('says the postcode found the parcel, missed it while PostNL still answered, or neither', () => {

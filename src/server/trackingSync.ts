@@ -91,8 +91,8 @@ import { servedWrittenAhead, writtenDeliveryChecksStop } from './plannedSteps';
 import { carrierLookupKey, recognitionKey, SharedLookups, universalLookupKey, type ParcelLookups } from './sharedLookups';
 import { carrierLookupInput, withPostcodeCountry } from './postcodeCountry';
 import {
-  accountPostcodeFor, accountPostcodeWrite, ACCOUNT_POSTCODE, askedPostcodeCarrier, askedPostcodeWrite, HANDOFF_POSTCODE,
-  settingsPostcodeChosen,
+  accountPostcodeFor, accountPostcodeWrite, ACCOUNT_POSTCODE, askedPostcodeCarrier, askedPostcodeWrite, devicePostcodes, HANDOFF_POSTCODE,
+  postcodeGiver, settingsPostcodeChosen,
   handoffPostcodeFound, handoffPostcodeMark, handoffPostcodeMissed, nextHandoffPostcodeMark, postcodeCleared, typedHandoffPostcode, wantsAccountPostcode, wantsHandoffPostcode,
   type FittingPostcode, type HandoffPostcodeMark,
 } from './accountPostcode';
@@ -2937,27 +2937,36 @@ export class TrackingSyncService {
   }
 
   /**
-   * Gives an account's parcel its owner's postcode once its check filed it under a carrier that shows
-   * more with one, or left a carrier asking for it (`asked`, accountPostcode.ts), and queues the check
-   * that asks the carrier with it. A job of the parcel's that still runs leaves that check to the
-   * schedule, which finds it unchecked.
+   * Gives an account's parcel its owner's postcode, or a guest's lookup the one their device keeps, once
+   * its check filed it under a carrier that shows more with one, or left a carrier asking for it (`asked`,
+   * accountPostcode.ts), and queues the check that asks the carrier with it. A job of the parcel's that
+   * still runs leaves that check to the schedule, which finds it unchecked.
    */
   private async giveAccountPostcode(parcel: JsonObject, carrier: string, asked: boolean): Promise<void> {
-    if (!wantsAccountPostcode(parcel, carrier) && !(asked && typeof parcel.user_id === 'string' && parcel.one_off !== true)) return;
+    const giver = postcodeGiver(parcel);
+    if (!giver || !wantsAccountPostcode(parcel, carrier) && !asked) return;
     try {
       const current = await this.client.getPackage(String(parcel.id));
-      if (!current || typeof current.user_id !== 'string') return;
+      if (!current || postcodeGiver(current) !== giver) return;
       const asking = askedPostcodeCarrier(current);
       if (!wantsAccountPostcode(current, String(current.carrier)) && !asking) return;
-      const given = await this.client.accountPostcodes(current.user_id);
+      const id = String(current.id);
+      const given = giver === 'account' ? await this.client.accountPostcodes(String(current.user_id))
+        : devicePostcodes(await this.client.linkDeliveryPostcode(id));
       const write = accountPostcodeWrite(current, given) ?? askedPostcodeWrite(current, given);
-      if (!write || !await this.client.giveAccountPostcode(String(current.id), String(current.tracking_generation), write)) return;
+      if (!write) return;
       const givenCarrier = String(write.carrier ?? current.carrier);
-      const source = settingsPostcodeChosen(givenCarrier, String(current.tracking_number ?? ''), given) ? 'settings' : 'parcels';
-      logOperationalEvent('account_postcode_given', { package_id: String(current.id), carrier: givenCarrier, source,
+      const generation = String(current.tracking_generation);
+      // A guest's is given while the link that keeps it is the parcel's only one (give_link_delivery_postcode).
+      if (!await (giver === 'account' ? this.client.giveAccountPostcode(id, generation, write)
+        : this.client.giveLinkDeliveryPostcode(id, generation, { ...write, carrier: givenCarrier }))) return;
+      const source = giver === 'device' ? 'device'
+        : settingsPostcodeChosen(givenCarrier, String(current.tracking_number ?? ''), given) ? 'settings' : 'parcels';
+      logOperationalEvent('account_postcode_given', { package_id: id, carrier: givenCarrier, source,
         ...asking ? { asked: true } : {} });
       recordAccountPostcodeGiven(source, asking ? 'asked' : 'shows_more');
-      await this.client.enqueueSyncJob({ userId: current.user_id, packageId: String(current.id), reason: 'changed' });
+      await this.client.enqueueSyncJob({ ...giver === 'account' ? { userId: String(current.user_id) } : {}, packageId: id,
+        reason: 'changed' });
     } catch (error) {
       captureOperationalError(error, { component: 'tracking', operation: 'give_account_postcode', carrier });
     }
@@ -4165,7 +4174,7 @@ export class TrackingSyncService {
   /**
    * The lookup of the carrier a parcel is handed to: with the parcel's postcode when that carrier is a unit
    * of the filed carrier's brand (handoffPostcode), else, for an account's parcel at PostNL, with the one its
-   * owner typed for it or the account's (accountPostcode.ts). Whether that postcode found the parcel goes to
+   * owner typed for it or the account's, and for a guest's, the one they typed or their device's (accountPostcode.ts). Whether that postcode found the parcel goes to
    * `keep`, and a refused one is not the owner's to fix: nothing asks them.
    */
   private fetchHandoff(checks: ParcelLookups | undefined, parcel: JsonObject, carrierId: string, partner: string,
@@ -4192,7 +4201,8 @@ export class TrackingSyncService {
       const found = handoffPostcodeFound(partner, steps, answered);
       if (found !== null) {
         keep.handoffPostcode?.(nextHandoffPostcodeMark(handoffPostcodeMark(parcel, partner, number),
-          { carrier: partner, number, postcode: given.postcode, country: given.country, found }, this.now()));
+          { carrier: partner, number, postcode: given.postcode, country: given.country, found,
+            ...given.device ? { device: true } : {} }, this.now()));
       }
     }
   }
@@ -4201,13 +4211,25 @@ export class TrackingSyncService {
    * The postcode an account's parcel is asked with at the carrier it is handed to (accountPostcode.ts): the one
    * its owner typed for it, whatever it missed, else the one that found it there, else the account's. The account's
    * one that missed is sent once more some hours later (handoffPostcodeMissed), and not again for that number after
-   * a second miss.
+   * a second miss. A guest's lookup: the one they typed for it, else their device's, as the account's.
    */
   private async handoffAccountPostcode(parcel: JsonObject, partner: string, number: string): Promise<FittingPostcode | null> {
     // The owner gave it for this parcel: a miss may only mean PostNL did not know the barcode yet.
     const typed = typedHandoffPostcode(parcel, partner, number);
     if (typed) return typed;
     const mark = handoffPostcodeMark(parcel, partner, number);
+    if (postcodeGiver(parcel) === 'device') {
+      let kept: JsonObject[];
+      try {
+        kept = devicePostcodes(await this.client.linkDeliveryPostcode(String(parcel.id)));
+      } catch (error) {
+        captureOperationalError(error, { component: 'tracking', operation: 'handoff_postcode', carrier: partner });
+        return null;
+      }
+      const chosen = accountPostcodeFor(partner, number, kept);
+      return chosen && !handoffPostcodeMissed(mark, chosen.postcode, this.now())
+        ? { postcode: chosen.postcode, country: chosen.country, device: true } : null;
+    }
     // A postcode the owner cleared leaves the parcel with what they typed alone.
     const cleared = postcodeCleared(parcel);
     let chosen = mark?.found && !cleared ? { postcode: mark.postcode, country: mark.country } : null;

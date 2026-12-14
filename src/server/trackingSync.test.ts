@@ -1724,6 +1724,34 @@ describe('TrackingSyncService', () => {
     expect(given).toHaveBeenCalledExactlyOnceWith('parcels', 'shows_more');
   });
 
+  it('gives a guest\'s lookup the postcode their device keeps, while theirs is its only link', async () => {
+    const parcel = { id: 'lookup', user_id: null, one_off: true, carrier: 'dpd', tracking_number: '06080000000001',
+      current_stage: 'in_transit', dpd_postcode: null, archived_at: null, carrier_data: {}, tracking_generation: 'generation' };
+    const client = { ...fakeClient([parcel]), accountPostcodes: vi.fn(),
+      linkDeliveryPostcode: vi.fn().mockResolvedValue({ postcode: '8001', country: 'CH' }),
+      giveLinkDeliveryPostcode: vi.fn().mockResolvedValue(true), giveAccountPostcode: vi.fn(),
+      enqueueSyncJob: vi.fn().mockResolvedValue({ row: {}, queued: true }) };
+    const answer: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: 'In transit',
+      last_update: '2026-10-20T07:00:00Z', events: [{ time: '2026-10-20T07:00:00Z', description: 'In transit', stage: 'in_transit' }] };
+    const given = vi.spyOn(metrics, 'recordAccountPostcodeGiven');
+    given.mockClear();
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch: vi.fn().mockResolvedValue(answer) },
+      null, () => new Date('2026-10-20T08:00:00Z'));
+    await service.syncPackage(parcel);
+    expect(client.accountPostcodes).not.toHaveBeenCalled();
+    expect(client.giveAccountPostcode).not.toHaveBeenCalled();
+    expect(client.linkDeliveryPostcode).toHaveBeenCalledExactlyOnceWith('lookup');
+    expect(client.giveLinkDeliveryPostcode).toHaveBeenCalledExactlyOnceWith('lookup', 'generation',
+      expect.objectContaining({ carrier: 'dpd', dpd_postcode: '8001', last_synced_at: null }));
+    expect(given).toHaveBeenCalledExactlyOnceWith('device', 'shows_more');
+    expect(client.enqueueSyncJob).toHaveBeenCalledExactlyOnceWith({ packageId: 'lookup', reason: 'changed' });
+    // None kept, or the parcel shared with another link: nothing is given.
+    client.linkDeliveryPostcode.mockResolvedValue(null);
+    client.giveLinkDeliveryPostcode.mockClear();
+    await service.syncPackage(parcel);
+    expect(client.giveLinkDeliveryPostcode).not.toHaveBeenCalled();
+  });
+
   it('files an account parcel GLS asks the postcode for under GLS, with the postcode the account gave GLS', async () => {
     const parcel: JsonObject = { id: 'asked', user_id: 'owner', carrier: 'unknown', tracking_number: '123459999981',
       current_stage: 'pending', dpd_postcode: null, archived_at: null, carrier_data: {}, tracking_generation: 'generation' };
@@ -6292,7 +6320,8 @@ describe('TrackingSyncService', () => {
     const asked = (adapter: ReturnType<typeof postnl>) => adapter.fetch.mock.calls.filter((call) => call[0] === 'spring-gds').map((call) => call[3]);
     // PostNL is asked at most every 30 minutes, a refresh by hand included: `later` moves the clock past that.
     const setup = (found: (postcode: string) => boolean, given: JsonObject[] = [{ carrier: 'spring-gds', dpd_postcode: '1011 AB' }]) => {
-      const client = { ...fakeClient(), accountPostcodes: vi.fn().mockResolvedValue(given) };
+      const client = { ...fakeClient(), accountPostcodes: vi.fn().mockResolvedValue(given),
+        linkDeliveryPostcode: vi.fn().mockResolvedValue({ postcode: '2511 CV', country: 'NL' }) };
       const adapter = postnl(found);
       let now = new Date('2026-11-18T09:00:00Z');
       const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
@@ -6393,16 +6422,44 @@ describe('TrackingSyncService', () => {
       expect(asked(own.adapter)).toEqual(['2511 CV']);
     });
 
-    it('asks with the postcode its owner typed for that leg first, and asks a guest\'s parcel as before', async () => {
+    it('asks with the postcode its owner typed for that leg first, and a parcel of no account as before', async () => {
       const typed = setup(() => true);
       await typed.service.syncPackage({ ...parcel, carrier_data: { universal_input: { number, postcode: '2511 CV' } } });
       expect(typed.client.accountPostcodes).not.toHaveBeenCalled();
       expect(asked(typed.adapter)).toEqual(['2511 CV']);
-      const guest = setup(() => true);
-      await guest.service.syncPackage({ ...parcel, user_id: null });
-      expect(guest.client.accountPostcodes).not.toHaveBeenCalled();
-      expect(asked(guest.adapter)).toEqual([null]);
-      expect(guest.client.updatePackage.mock.calls.at(-1)![1].carrier_data.handoff_postcode).toBeUndefined();
+      const none = setup(() => true);
+      await none.service.syncPackage({ ...parcel, user_id: null });
+      expect(none.client.accountPostcodes).not.toHaveBeenCalled();
+      expect(none.client.linkDeliveryPostcode).not.toHaveBeenCalled();
+      expect(asked(none.adapter)).toEqual([null]);
+      expect(none.client.updatePackage.mock.calls.at(-1)![1].carrier_data.handoff_postcode).toBeUndefined();
+    });
+
+    it('asks with a guest\'s typed postcode, else their device\'s while theirs is the only link, never an account\'s', async () => {
+      const lookup = { ...parcel, user_id: null, one_off: true };
+      const device = setup(() => true);
+      await device.service.syncPackage(lookup);
+      expect(device.client.accountPostcodes).not.toHaveBeenCalled();
+      expect(device.client.linkDeliveryPostcode).toHaveBeenCalledExactlyOnceWith('postnl-handoff');
+      expect(asked(device.adapter)).toEqual(['2511 CV']);
+      // Marked, so that no other lookup joins the parcel (private.one_off_kept_apart).
+      expect(device.client.updatePackage.mock.calls.at(-1)![1].carrier_data.handoff_postcode)
+        .toMatchObject({ postcode: '2511 CV', found: true, device: true });
+      const typed = setup(() => true);
+      await typed.service.syncPackage({ ...lookup, carrier_data: { universal_input: { number, postcode: '1011 AB' } } });
+      expect(typed.client.linkDeliveryPostcode).not.toHaveBeenCalled();
+      expect(asked(typed.adapter)).toEqual(['1011 AB']);
+      expect(typed.client.updatePackage.mock.calls.at(-1)![1].carrier_data.handoff_postcode).not.toHaveProperty('device');
+      // No device postcode, or another link follows the parcel too.
+      const shared = setup(() => true);
+      shared.client.linkDeliveryPostcode.mockResolvedValue(null);
+      await shared.service.syncPackage(lookup);
+      expect(asked(shared.adapter)).toEqual([null]);
+      // The device's one that missed waits for its one more try, as the account's does.
+      const missed = setup(() => false);
+      await missed.service.syncPackage({ ...lookup, carrier_data: { handoff_postcode: { carrier: 'spring-gds', number, postcode: '2511 CV',
+        country: null, found: false, at: '2026-11-18T08:30:00Z', misses: 1, device: true } } });
+      expect(asked(missed.adapter)).toEqual([null]);
     });
 
     it('gives none of the account\'s postcodes once the owner cleared the parcel\'s', async () => {

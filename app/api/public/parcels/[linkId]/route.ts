@@ -25,6 +25,7 @@ import { UNDER_WAY_MS } from '../../../../../src/server/openingChecks';
 import type { JsonObject } from '../../../../../src/server/types';
 import { shareSwitches } from '../../../../../src/server/validation';
 import type { ApiPublicParcelResponse } from '../../../../../src/generated/apiContract';
+import { keepDevicePostcode } from '../../../../../src/server/devicePostcode';
 import { clientInputs } from '../../../../../src/server/suggestedInputs';
 
 interface LinkParameters extends RouteParameters {
@@ -70,8 +71,9 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
   const query = new URL(context.request.url).searchParams;
   const hidden = query.get('hidden') === 'true';
   const app = peekApp(context.request);
+  const keyHash = ownerKeyHash(context.request.headers.get('x-parcel-key'));
   const [found] = await Promise.all([isParcelLinkId(linkId)
-    ? service.publicParcel(linkId, ownerKeyHash(context.request.headers.get('x-parcel-key')), !hidden)
+    ? service.publicParcel(linkId, keyHash, !hidden)
     : null, loadCarrierOutages(service), loadAppNotices(service, app)]);
   if (!found) {
     recordPublicParcelRead('not_found');
@@ -81,6 +83,8 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
     recordPublicParcelRead('stopped');
     return json({ error: PARCEL_NOT_SHARED }, 410);
   }
+  // The owner's device says which delivery postcode it keeps, before any check it queues reads it.
+  if (found.link.owner === true) await keepDevicePostcode(service, linkId, keyHash, context.request);
   let checkQueued = false;
   let checkingSince: string | null = null;
   const now = new Date();

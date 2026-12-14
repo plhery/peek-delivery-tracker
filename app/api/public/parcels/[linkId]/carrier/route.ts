@@ -27,6 +27,7 @@ import { SupabaseError, type StoredParcelLink } from '../../../../../../src/serv
 import type { JsonObject } from '../../../../../../src/server/types';
 import { packageCarrierValues, type PackageCarrierValues } from '../../../../../../src/server/validation';
 import type { ApiPublicParcelResponse } from '../../../../../../src/generated/apiContract';
+import { keepDevicePostcode } from '../../../../../../src/server/devicePostcode';
 import { clientInputs } from '../../../../../../src/server/suggestedInputs';
 
 interface LinkParameters extends RouteParameters {
@@ -107,6 +108,7 @@ async function changeCarrier(context: ApiContext<LinkParameters>, progress: { st
     await rememberLookupCountry(service, changed.package, country, values.dpdPostcodeCountry, body.language);
   }
   recordChange(changed.changed ? 'changed' : 'unchanged', context.requestId, progress.change);
+  await keepDevicePostcode(service, linkId, keyHash, context.request);
   if (changed.changed) {
     try {
       await service.enqueueSyncJob({ packageId: String(changed.package.id), reason: changed.created ? 'added' : 'changed' });

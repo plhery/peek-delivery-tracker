@@ -23,6 +23,7 @@ import {
 import { SupabaseError } from '../../../../src/server/supabase';
 import { newPackageValues } from '../../../../src/server/validation';
 import type { ApiPublicLookupResponse } from '../../../../src/generated/apiContract';
+import { keepDevicePostcode } from '../../../../src/server/devicePostcode';
 import { clientInputs } from '../../../../src/server/suggestedInputs';
 
 export const dynamic = 'force-dynamic';
@@ -84,6 +85,8 @@ async function lookUp(context: ApiContext, progress: { stage: LookupStage; parce
     const namedBy = carrierNamedBy(body.carrierFrom, values.carrier);
     if (namedBy) await noteLookupCarrierNamedBy(service, String(created.package.id), namedBy);
   }
+  // Before its first check, which gives the parcel the postcode the device keeps, while no other lookup shares it.
+  await keepDevicePostcode(service, String(created.link.id), ownerKeyHash(key), context.request);
   await settleTypedSupportCases(service, values.trackingNumber);
   recordLookup(created.created ? 'created' : 'reused', context.requestId, progress.parcel);
   try {

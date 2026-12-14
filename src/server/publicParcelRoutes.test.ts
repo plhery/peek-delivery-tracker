@@ -111,7 +111,8 @@ function storedLink(overrides: JsonObject = {}): JsonObject {
 }
 
 let address = 0;
-const nextIp = () => `192.0.2.${++address}`;
+// Every request its own valid address, in the benchmarking block (RFC 2544), so that no two share an allowance.
+const nextIp = () => `198.18.${++address >> 8}.${address & 255}`;
 const route = (id: string) => ({ params: Promise.resolve({ linkId: id }) });
 
 function lookup(body: unknown, ip = nextIp(), headers: Record<string, string> = {}) {
@@ -145,12 +146,19 @@ function remove(id = linkId, key?: string, ip = nextIp()) {
   }), route(id));
 }
 
-/** Nothing private, in any spelling, anywhere in an answer. */
-function expectNothingPrivate(text: string) {
-  for (const secret of ['SECRET', postcode, 'Private', 'PIN-4711', 'TESTPROBE', 'routing', 'candidate_probes',
+/**
+ * Nothing private, in any spelling, anywhere in an answer. The owner of a lookup reads the postcode its carrier was
+ * given in the link's `postcode` alone, as they gave it.
+ */
+function expectNothingPrivate(text: string, { owner = false }: { owner?: boolean } = {}) {
+  for (const secret of ['SECRET', ...owner ? [] : [postcode], 'Private', 'PIN-4711', 'TESTPROBE', 'routing', 'candidate_probes',
     'receiver_name', 'original_package_id', 'tracking_generation', 'provider_event_id', 'private-identity',
     'A name that stays', 'user_id', 'one_off', '"point"', keyHash, ownerKey]) {
     expect(text).not.toContain(secret);
+  }
+  if (owner) {
+    const answer = JSON.parse(text);
+    expect(JSON.stringify({ ...answer, link: { ...answer.link, postcode: undefined } })).not.toContain(postcode);
   }
 }
 
@@ -196,6 +204,8 @@ describe('looking up a parcel without an account', () => {
       gift: false, shared: true, alerts: { available: false, vapidPublicKey: null, email: false },
       // The stored parcel's routing asks for GLS Switzerland's postcode: only its owner is told.
       inputNeeded: { carrier: 'gls-ch', field: 'dpdPostcode' },
+      // The postcode the owner typed, and that GLS hasn't confirmed it yet: only its owner is told.
+      postcode: { postcode: '9999', verified: false },
     });
     expect(answer.package).toMatchObject({ id: packageId, tracking_number: trackingNumber, number_hint: null, label: '' });
 
@@ -563,10 +573,11 @@ describe('reading a parcel link', () => {
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(found).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, true);
     const text = await response.text();
-    expectNothingPrivate(text);
+    expectNothingPrivate(text, { owner: true });
     const answer = JSON.parse(text);
     expect(answer).not.toHaveProperty('key');
-    expect(answer.link).toMatchObject({ role: 'owner', kind: 'lookup', numberShown: true, canKeep: true });
+    expect(answer.link).toMatchObject({ role: 'owner', kind: 'lookup', numberShown: true, canKeep: true,
+      postcode: { postcode, verified: false } });
     expect(answer.package).toEqual({
       id: packageId,
       tracking_number: trackingNumber,
@@ -914,7 +925,7 @@ describe('the postcode another carrier asks for', () => {
   const asking = { input_needed: { carrier: 'dhl', field: 'dpdPostcode' } };
   const find = (link: JsonObject, parcel: JsonObject = {}) => vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel')
     .mockResolvedValue({ link: storedLink(link), package: storedPackage({ carrier: 'unknown', carrier_data: { routing: asking }, ...parcel }) });
-  const claim = (answer: Awaited<ReturnType<SupabaseServiceClient['claimParcelLinkPostcode']>> = { attempt: 'try-1', trackingNumber: heldNumber }) =>
+  const claim = (answer: Awaited<ReturnType<SupabaseServiceClient['claimParcelLinkPostcode']>> = { attempt: 'try-1', trackingNumber: heldNumber, providerAsked: false }) =>
     vi.spyOn(SupabaseServiceClient.prototype, 'claimParcelLinkPostcode').mockResolvedValue(answer);
   const check = (answer: linkPostcodes.PostcodeCheck) => vi.spyOn(linkPostcodes, 'checkLinkPostcode').mockResolvedValue(answer);
   const file = () => vi.spyOn(SupabaseServiceClient.prototype, 'fileParcelLinkPostcode').mockResolvedValue({
@@ -1021,7 +1032,7 @@ describe('the postcode another carrier asks for', () => {
 
   it('asks the carrier with the country of a postcode from abroad, and keeps it with the parcel it files', async () => {
     const postnl = '3SABCD826405193';
-    claim({ attempt: 'try-1', trackingNumber: postnl });
+    claim({ attempt: 'try-1', trackingNumber: postnl, providerAsked: false });
     const checked = check({ outcome: 'accepted' });
     const filed = vi.spyOn(SupabaseServiceClient.prototype, 'fileParcelLinkPostcode').mockResolvedValue({
       link: storedLink({ owner: true }),
@@ -1139,6 +1150,102 @@ describe('the postcode another carrier asks for', () => {
     expect(refused.status).toBe(429);
     expect(refused.headers.get('retry-after')).toBeTruthy();
     expect(claimed).toHaveBeenCalledTimes(10);
+  });
+
+  it('tells the owner of a lookup, and no one else, the postcode its carrier was given and what it made of it', async () => {
+    const given = { carrier: 'dhl', dpd_postcode: heldPostcode, carrier_data: { postcode_country: { postcode: heldPostcode, country: 'DE' },
+      routing: { postcode_refused: { carrier: 'dhl' } } } };
+    find({ owner: true }, given);
+    expect((await (await open(linkId, ownerKey)).json()).link.postcode).toEqual({ postcode: heldPostcode, country: 'DE', refused: true });
+    find({}, given);
+    expect(await (await open()).text()).not.toContain(heldPostcode);
+    // DPD finds a parcel by its number alone: a postcode it could not check reads as not verified.
+    find({ owner: true }, { carrier: 'dpd', dpd_postcode: '75001', carrier_data: { dpd_postcode_verified: false } });
+    expect((await (await open(linkId, ownerKey)).json()).link.postcode).toEqual({ postcode: '75001', verified: false });
+    // Once the parcel is over, only the postcode.
+    find({ owner: true }, { ...given, current_stage: 'delivered' });
+    expect((await (await open(linkId, ownerKey)).json()).link.postcode).toEqual({ postcode: heldPostcode, country: 'DE' });
+    find({ owner: true }, { carrier: 'dhl', dpd_postcode: null, carrier_data: {} });
+    expect((await (await open(linkId, ownerKey)).json()).link).not.toHaveProperty('postcode');
+  });
+
+  it('tells the owner of a lookup, and no one else, that a tracking service asks for the postcode', async () => {
+    const service = { provider_input_needed: { provider: 'Ship24', field: 'dpdPostcode', refused_postcode: heldPostcode } };
+    find({ owner: true }, { carrier: 'unknown', dpd_postcode: null, carrier_data: { routing: service } });
+    expect((await (await open(linkId, ownerKey)).json()).link.providerInputNeeded).toEqual({ provider: 'Ship24', field: 'dpdPostcode' });
+    // The lookup's own postcode, sent and asked for all the same, is named.
+    find({ owner: true }, { carrier: 'dhl', dpd_postcode: heldPostcode, carrier_data: { routing: service } });
+    expect((await (await open(linkId, ownerKey)).json()).link.providerInputNeeded)
+      .toEqual({ provider: 'Ship24', field: 'dpdPostcode', refusedPostcode: heldPostcode });
+    find({}, { carrier: 'dhl', dpd_postcode: heldPostcode, carrier_data: { routing: service } });
+    const viewer = await (await open()).text();
+    expect(viewer).not.toContain('providerInputNeeded');
+    expect(viewer).not.toContain('Ship24');
+  });
+
+  it('gives a tracking service the postcode it asks for without asking a carrier, and keeps the try counted', async () => {
+    claim({ attempt: 'try-1', trackingNumber: heldNumber, providerAsked: true, provider: 'Ship24' });
+    const checked = check({ outcome: 'accepted' });
+    const filed = file();
+    const given = vi.spyOn(SupabaseServiceClient.prototype, 'giveParcelLinkProviderPostcode').mockResolvedValue({
+      link: storedLink({ owner: true }),
+      package: storedPackage({ id: filedId, tracking_number: 'LX123456789CN', carrier: 'unknown', dpd_postcode: null,
+        carrier_data: { universal_input: { number: 'LX123456789CN', postcode: '75 001' } }, tracking_events: [] }),
+      created: false,
+    });
+    const counted = vi.spyOn(metrics, 'recordProviderInput');
+    // A carrier that takes no postcode: the services are given it for the number they look up.
+    const response = await add({ carrier: 'unknown', postcode: ' 75  001 ' });
+    expect(response.status).toBe(200);
+    expect(given).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, '75 001');
+    expect(counted).toHaveBeenCalledExactlyOnceWith('Ship24', 'supplied');
+    expect(await response.text()).not.toContain('75 001');
+    // One that takes it files it as the lookup's postcode, which the services receive too.
+    const response2 = await add({ carrier: 'dhl', postcode: heldPostcode });
+    expect(response2.status).toBe(200);
+    expect(filed).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, 'dhl', heldPostcode, null, true);
+    expect(checked).not.toHaveBeenCalled();
+    expect(release).not.toHaveBeenCalled();
+    expect(enqueue).toHaveBeenCalledTimes(2);
+    expect(outcomes()).toEqual(['given', 'given']);
+    // A postcode that cannot be one gives the try back.
+    expect((await add({ carrier: 'unknown', postcode: '1' })).status).toBe(400);
+    expect(release).toHaveBeenCalledExactlyOnceWith('try-1');
+  });
+});
+
+describe('the delivery postcode a guest\'s device keeps', () => {
+  const kept = () => vi.spyOn(SupabaseServiceClient.prototype, 'setParcelLinkDeliveryPostcode').mockResolvedValue(true);
+  const find = (link: JsonObject) => vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel')
+    .mockResolvedValue({ link: storedLink(link), package: storedPackage({ last_synced_at: new Date().toISOString() }) });
+
+  it('is kept on the link for its owner, cleared with none, and never shown', async () => {
+    const keep = kept();
+    find({ owner: true });
+    const answer = await (await open(linkId, ownerKey, nextIp(), { 'x-peek-postcode': 'nl 1012ab' })).text();
+    expect(keep).toHaveBeenLastCalledWith(linkId, keyHash, { postcode: '1012AB', country: 'NL' });
+    expect(answer).not.toContain('1012');
+    await open(linkId, ownerKey, nextIp(), { 'x-peek-postcode': 'none' });
+    expect(keep).toHaveBeenLastCalledWith(linkId, keyHash, null);
+    expect(keep).toHaveBeenCalledTimes(2);
+  });
+
+  it('is not kept from a viewer, an app that sends none, or a value that is not one', async () => {
+    const keep = kept();
+    find({});
+    await open(linkId, undefined, nextIp(), { 'x-peek-postcode': 'NL 1012 AB' });
+    find({ owner: true });
+    await open(linkId, ownerKey);
+    for (const value of ['1012 AB', 'XX 1012 AB', 'NL', 'NL 1', `NL ${'1'.repeat(30)}`]) {
+      await open(linkId, ownerKey, nextIp(), { 'x-peek-postcode': value });
+    }
+    expect(keep).not.toHaveBeenCalled();
+  });
+
+  it('leaves the read as it was when it cannot be kept', async () => {
+    vi.spyOn(SupabaseServiceClient.prototype, 'setParcelLinkDeliveryPostcode').mockRejectedValue(new SupabaseError('down'));
+    find({ owner: true });
+    expect((await open(linkId, ownerKey, nextIp(), { 'x-peek-postcode': 'NL 1012 AB' })).status).toBe(200);
   });
 });
 
@@ -1332,7 +1439,7 @@ describe('changing what a lookup shows', () => {
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(stored).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, { showNumber: true, gift: true });
     const text = await response.text();
-    expectNothingPrivate(text);
+    expectNothingPrivate(text, { owner: true });
     const answer = JSON.parse(text);
     expect(answer).not.toHaveProperty('transition');
     expect(answer.link).toMatchObject({ role: 'owner', gift: true, shared: true, numberShown: true, canKeep: true });

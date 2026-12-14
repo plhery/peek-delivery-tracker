@@ -258,6 +258,9 @@ const swiftInlineNames = {
   'ParcelLink.inputNeeded.field': 'ParcelLinkInputNeededField',
   'ParcelLink.inputSuggested': 'ParcelLinkInputSuggested',
   'ParcelLink.inputSuggested.field': 'ParcelLinkInputSuggestedField',
+  'ParcelLink.postcode': 'ParcelLinkPostcode',
+  'ParcelLink.providerInputNeeded': 'ParcelLinkProviderInputNeeded',
+  'ParcelLink.providerInputNeeded.field': 'ParcelLinkProviderInputNeededField',
   'NativePushDeviceRequest.environment': 'NativePushEnvironment',
   'NativePushDeviceRequest.locale': 'NativePushLocale',
 };
@@ -520,6 +523,7 @@ const lenientSchemas = new Set(['PeekAi', 'AppNotice']);
 const lenientProperties = new Set([
   'CarrierDetectionResponse.inputSuggested',
   'ParcelLink.inputSuggested',
+  'ParcelLink.providerInputNeeded',
   'PackageRow.carrier_data.routing.input_suggested',
 ]);
 

@@ -28,6 +28,9 @@ struct DeviceParcel: Codable, Equatable, Sendable {
     /// Whether a postcode went with the lookup that made the parcel, which its link never shows: yes or no only,
     /// never the postcode. Nil where this iPhone doesn't know, such as a parcel it kept before it noted this.
     var postcodeGiven: Bool? = nil
+    /// Whether the last 4 digits of a phone went with it, which its link never shows either, as for `postcodeGiven`:
+    /// the page offers them where the carrier shows more with them only once this iPhone knows none went.
+    var phoneDigitsGiven: Bool? = nil
     /// The parcel's news this iPhone counts as seen: the `newsAt` it had when it was last opened here, or when it
     /// started as seen. Nil on a parcel kept before this was noted, which shows no mark and starts as seen with its
     /// next answer: what an older version kept has no `newsAt` to start from.
@@ -128,6 +131,27 @@ struct PostcodeMemory {
 
     /// The postcode with its capitals and spaces aside, as this iPhone tells two apart.
     static func bare(_ postcode: String) -> String { postcode.uppercased().filter { !$0.isWhitespace } }
+
+    private static let deliveryKey = "sdt.deliveryPostcode.v1"
+
+    /// The delivery postcode kept in Settings without an account, as the website's `devicePostcode`: a carrier's
+    /// postcode field starts from it as from an account's, and this iPhone's own lookups and links carry it to the
+    /// service (`X-Peek-Postcode`), which gives it to carriers that need a postcode or show more with one. Nil when
+    /// none is kept.
+    var delivery: DeliveryPostcode? {
+        guard let kept = Self.deliveryHeader(defaults), kept != "none" else { return nil }
+        let parts = kept.split(separator: " ", maxSplits: 1)
+        guard parts.count == 2 else { return nil }
+        return DeliveryPostcode(postcode: String(parts[1]), country: String(parts[0]))
+    }
+
+    /// Keeps it, or forgets it (nil): the links are then told it is gone.
+    func keepDelivery(_ value: DeliveryPostcode?) {
+        defaults.set(value.map { "\($0.country) \($0.postcode)" } ?? "none", forKey: Self.deliveryKey)
+    }
+
+    /// What `X-Peek-Postcode` says: "CC postcode", `none` once forgotten, nil while none was ever kept.
+    static func deliveryHeader(_ defaults: UserDefaults = .standard) -> String? { defaults.string(forKey: deliveryKey) }
 }
 
 /// Lookups are counted for each network; the day's count is spent.
@@ -195,7 +219,10 @@ struct DeviceParcelClient: Sendable {
     /// How a read of a shop's site went, counted.
     var shopRead: @Sendable (ShopReadResultRequest) async throws -> Void = { _ in }
 
-    static func api(configuration: AppConfiguration, transport: URLSession = .shared, verification: NativeVerification = .shared) -> DeviceParcelClient {
+    /// `postcode`: the delivery postcode this iPhone keeps (`PostcodeMemory.deliveryHeader`), which its lookups and the
+    /// requests with a link's owner key carry, as the website's do.
+    static func api(configuration: AppConfiguration, transport: URLSession = .shared, verification: NativeVerification = .shared,
+                    postcode: @escaping @Sendable () -> String? = { PostcodeMemory.deliveryHeader() }) -> DeviceParcelClient {
         @Sendable func send(_ path: String, method: String, key: String? = nil, query: [URLQueryItem] = [], body: Data? = nil,
                             headers: [String: String] = [:]) async throws -> (Data, HTTPURLResponse) {
             var url = configuration.apiBaseURL.appending(path: path)
@@ -207,6 +234,9 @@ struct DeviceParcelClient: Sendable {
             request.setValue("application/json", forHTTPHeaderField: "Accept")
             request.namePeekInputs()
             if let key { request.setValue(key, forHTTPHeaderField: "X-Parcel-Key") }
+            if key != nil || (method == "POST" && path == "api/public/parcels"), let postcode = postcode() {
+                request.setValue(postcode, forHTTPHeaderField: "X-Peek-Postcode")
+            }
             for (name, value) in headers { request.setValue(value, forHTTPHeaderField: name) }
             if let body {
                 request.setValue("application/json", forHTTPHeaderField: "Content-Type")
@@ -640,7 +670,8 @@ final class DeviceParcels {
         guard ParcelLinkRoute.validID(response.link.id) else { throw DeliveryAPIError.invalidResponse }
         var entry = DeviceParcel(linkID: response.link.id, label: request.label ?? "", archivedAt: nil,
                                  parcel: Parcel(shared: response.package, link: response.link), checkedAt: now(),
-                                 postcodeGiven: request.dpdPostcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty != nil)
+                                 postcodeGiven: request.dpdPostcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty != nil,
+                                 phoneDigitsGiven: request.phoneDigits?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty != nil)
         entry.linkCreatedAt = response.link.createdAt
         entry.startSeen()
         // A copy no longer updated of the same parcel or number gives way to the new lookup, and leaves it its name.
@@ -1033,9 +1064,12 @@ final class DeviceParcels {
     /// id, which an open page follows (`replaced`). A link the service no longer has is looked up again: the new lookup
     /// takes the old one's place and name. The postcode the link asks for, given alone for the carrier that asks or that
     /// its number points to, goes to the link instead (`POST …/postcode`), as on the website: the service tries it with
-    /// that carrier first, and one it refuses changes nothing (`DevicePostcodeRefusal`).
+    /// that carrier first, and one it refuses changes nothing (`DevicePostcodeRefusal`). So does another postcode for the
+    /// parcel's own carrier, which refused or could not check the one it has, and the one a tracking service asks for
+    /// (`providerPostcode` when the carrier has no postcode field of its own).
     func changeCarrier(id: UUID, carrier: CarrierID, trackingURL: String?, dpdPostcode: String?,
-                       dpdPostcodeCountry: String? = nil, phoneDigits: String? = nil) async throws -> Parcel {
+                       dpdPostcodeCountry: String? = nil, phoneDigits: String? = nil,
+                       providerPostcode: String? = nil) async throws -> Parcel {
         guard let client else { throw DeliveryAPIError.serviceFailed(503) }
         // Someone else's parcel is followed as its link shows it, and its carrier stays theirs to change. A copy no
         // longer updated has nothing left to change.
@@ -1050,16 +1084,19 @@ final class DeviceParcels {
         let given = { (value: String?) in value?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty }
         // The postcode the link asks for, or its suggested carrier may have the parcel with, given alone for that
         // carrier, goes to the link: the service tries it with the carrier first, and one it refuses changes nothing.
-        // Once the service asks for nothing any more, a link it shows under another carrier moves as any other change.
-        // The phone digits a suggested carrier shows the parcel with move the link to it, as any other change does.
-        let suggestsPostcode = entry.parcel.inputSuggestedPrompt.map { $0.carrier == carrier && $0.field == .dpdPostcode } ?? false
-        if let give = client.addPostcode, let postcode = given(dpdPostcode),
-           entry.parcel.inputNeeded?.carrier == carrier || suggestsPostcode,
-           given(trackingURL) == nil, given(phoneDigits) == nil,
+        // So does another for its own carrier, which refused or could not check the one it has, and the one a tracking
+        // service asks for (`Parcel.linkPostcodeAnswer`). Once the service asks for nothing any more, a link it shows
+        // under another carrier moves as any other change. The phone digits a suggested carrier shows the parcel with
+        // move the link to it, as any other change does.
+        if let give = client.addPostcode, let postcode = entry.parcel.linkPostcodeAnswer(
+            carrier: carrier, trackingURL: trackingURL, dpdPostcode: dpdPostcode, phoneDigits: phoneDigits,
+            providerPostcode: providerPostcode
+        )?.postcode,
            let response = try await give(entry.linkID, key, ParcelLinkPostcodeRequest(
                carrier: carrier, postcode: postcode, postcodeCountry: dpdPostcodeCountry
            )), response.package.carrier == carrier {
-            let parcel = try refiled(entry, id: id, key: key, response, postcodeGiven: true, client)
+            let parcel = try refiled(entry, id: id, key: key, response, postcodeGiven: true,
+                                     phoneDigitsGiven: entry.phoneDigitsGiven, client)
             postcodes.remember(postcode, for: carrier, country: dpdPostcodeCountry)
             return parcel
         }
@@ -1071,7 +1108,8 @@ final class DeviceParcels {
             return try await lookUpAgain(entry, carrier: carrier, trackingURL: trackingURL, dpdPostcode: dpdPostcode,
                                          dpdPostcodeCountry: dpdPostcodeCountry, phoneDigits: phoneDigits)
         }
-        let parcel = try refiled(entry, id: id, key: key, response, postcodeGiven: given(dpdPostcode) != nil, client)
+        let parcel = try refiled(entry, id: id, key: key, response, postcodeGiven: given(dpdPostcode) != nil,
+                                 phoneDigitsGiven: given(phoneDigits) != nil, client)
         if let dpdPostcode { postcodes.remember(dpdPostcode, for: carrier, country: dpdPostcodeCountry) }
         return parcel
     }
@@ -1081,6 +1119,7 @@ final class DeviceParcels {
     /// far is no news, as a new lookup's. A copy no longer updated of the same parcel or number, and the same parcel
     /// followed here through another link, make way, either leaving its name to a parcel without one.
     private func refiled(_ entry: DeviceParcel, id: UUID, key: String, _ response: PublicParcelResponse, postcodeGiven: Bool,
+                         phoneDigitsGiven: Bool?,
                          _ client: DeviceParcelClient) throws -> Parcel {
         guard response.link.id == entry.linkID else { throw DeliveryAPIError.invalidResponse }
         // Forgotten here meanwhile: the link stays forgotten.
@@ -1099,6 +1138,7 @@ final class DeviceParcels {
         }
         entries[index].checkedAt = now()
         entries[index].postcodeGiven = postcodeGiven
+        entries[index].phoneDigitsGiven = phoneDigitsGiven
         let superseded = entries.filter { Self.supersedes(parcel, $0, number: number) }
         entries.removeAll { Self.supersedes(parcel, $0, number: number) }
         let twin = removeTwin(of: parcel.id, besides: entry.linkID, client)
@@ -1204,6 +1244,7 @@ final class DeviceParcels {
 
     /// Whether a postcode went with the lookup that made the parcel; nil when this iPhone doesn't know.
     func postcodeGiven(id: UUID) -> Bool? { entries.first { $0.parcel.id == id }?.postcodeGiven }
+    func phoneDigitsGiven(id: UUID) -> Bool? { entries.first { $0.parcel.id == id }?.phoneDigitsGiven }
 
     /// The parcel this iPhone follows through a link, as the list shows it.
     func parcelID(linkID: String) -> UUID? { entries.first { $0.linkID == linkID }?.parcel.id }

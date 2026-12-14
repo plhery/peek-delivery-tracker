@@ -500,6 +500,125 @@ final class DeviceParcelTests: XCTestCase {
                        localizer.text("link.postcode.unreachable", ["carrier": "Mondial Relay"]))
     }
 
+    /// The postcode the owner's parcel was given shows on its page with its carrier's refusal, and another for that
+    /// carrier goes to the link (`POST …/postcode`), not as a move. A viewer's link shows none.
+    func testARefusedPostcodeShowsOnTheOwnersParcelAndAnotherGoesToTheLink() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let id = UUID()
+        let calls = Calls()
+        var refusing = link("22222222222A")
+        refusing.postcode = ParcelLinkPostcode(postcode: "75001", country: "FR", refused: true)
+        var filedLink = link("22222222222A")
+        filedLink.postcode = ParcelLinkPostcode(postcode: "75002", country: "FR")
+        let found = package(id, carrier: .dpd)
+        let filed = PublicParcelResponse(link: filedLink, package: found)
+        let device = DeviceParcels(client: client(
+            calls, lookup: PublicLookupResponse(link: refusing, key: key, package: found),
+            move: { _ in found },
+            postcode: { _, _ in filed }
+        ), storage: Memory(), postcodes: PostcodeMemory(defaults: defaults))
+        _ = try await device.add(CreatePackageRequest(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dpd))
+        let shown = try XCTUnwrap(device.list().first)
+        XCTAssertEqual(shown.refusedPostcode, "75001")
+        XCTAssertEqual(shown.carrierData?.postcodeCountry, PostcodeCountry(postcode: "75001", country: "FR"))
+        XCTAssertEqual(shown.postcodeAsk, "refused")
+
+        let parcel = try await device.changeCarrier(id: id, carrier: .dpd, trackingURL: nil, dpdPostcode: "75002", dpdPostcodeCountry: "FR")
+
+        XCTAssertEqual(calls.all, ["lookup TESTPARCEL123789 dpd", "postcode 22222222222A k dpd 75002 FR"])
+        XCTAssertEqual(parcel.dpdPostcode, "75002")
+        XCTAssertNil(parcel.refusedPostcode)
+        XCTAssertNil(parcel.postcodeAsk)
+        var viewer = reader("22222222222B")
+        viewer.postcode = ParcelLinkPostcode(postcode: "75001", refused: true, verified: false)
+        let read = Parcel(shared: package(id, carrier: .dpd), link: viewer)
+        XCTAssertNil(read.dpdPostcode)
+        XCTAssertNil(read.carrierData?.dpdPostcodeVerified)
+        XCTAssertNil(read.postcodeAsk)
+    }
+
+    /// A tracking service's ask shows on the owner's parcel, and the postcode given for it in its own field goes to the
+    /// link under the parcel's carrier. A postcode given with phone digits moves the link as before.
+    func testATrackingServicesAskShowsOnTheOwnersParcelAndItsAnswerGoesToTheLink() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let id = UUID()
+        let calls = Calls()
+        var asking = link("22222222222A")
+        asking.providerInputNeeded = ParcelLinkProviderInputNeeded(provider: "parcelsapp", field: .dpdPostcode)
+        let found = package(id)
+        let filed = PublicParcelResponse(link: link("22222222222A"), package: found)
+        let device = DeviceParcels(client: client(
+            calls, lookup: PublicLookupResponse(link: asking, key: key, package: found),
+            move: { _ in found },
+            postcode: { _, _ in filed }
+        ), storage: Memory(), postcodes: PostcodeMemory(defaults: defaults))
+        _ = try await device.add(CreatePackageRequest(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl))
+        XCTAssertEqual(device.list().first?.carrierData?.routing?.providerInputNeeded,
+                       ProviderInputNeeded(provider: "parcelsapp", field: .dpdPostcode))
+        XCTAssertEqual(device.list().first?.postcodeAsk, "provider")
+
+        _ = try await device.changeCarrier(id: id, carrier: .dhl, trackingURL: nil, dpdPostcode: nil, providerPostcode: " 75002 ")
+        _ = try await device.changeCarrier(id: id, carrier: .dhl, trackingURL: nil, dpdPostcode: nil, phoneDigits: "1234",
+                                           providerPostcode: "75002")
+
+        XCTAssertEqual(calls.all, ["lookup TESTPARCEL123789 dhl", "postcode 22222222222A k dhl 75002 -", "carrier 22222222222A k dhl"])
+    }
+
+    /// Whether phone digits went with the lookup stays beside the parcel, as whether a postcode did, and a change of
+    /// carrier notes it again; never the digits themselves.
+    func testWhetherPhoneDigitsWentWithTheLookupIsNoted() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let id = try XCTUnwrap(UUID(uuidString: "00000000-0000-4000-8000-000000000001"))
+        let now = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-10-02T09:00:00Z"))
+        let storage = Memory()
+        let found = package(id)
+        let device = DeviceParcels(client: client(
+            Calls(), lookup: PublicLookupResponse(link: link("22222222222A"), key: key, package: found), move: { _ in found }
+        ), storage: storage, postcodes: PostcodeMemory(defaults: defaults), now: { now })
+        _ = try await device.add(CreatePackageRequest(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl))
+        XCTAssertEqual(device.phoneDigitsGiven(id: id), false)
+
+        _ = try await device.changeCarrier(id: id, carrier: .dhl, trackingURL: nil, dpdPostcode: nil, phoneDigits: "0472")
+
+        XCTAssertEqual(device.phoneDigitsGiven(id: id), true)
+        XCTAssertEqual(storage.parcels.first?.phoneDigitsGiven, true)
+        XCTAssertFalse(String(decoding: try JSONEncoder.deliveryTracker.encode(storage.parcels), as: UTF8.self).contains("0472"))
+    }
+
+    /// The delivery postcode a guest keeps in Settings stays on the iPhone, and its lookups and the requests with a
+    /// link's owner key carry it (`X-Peek-Postcode`), `none` once forgotten; a reader's requests never do.
+    func testTheDevicePostcodeGoesWithTheOwnersRequestsOnly() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let memory = PostcodeMemory(defaults: defaults)
+        XCTAssertNil(memory.delivery)
+        XCTAssertNil(PostcodeMemory.deliveryHeader(defaults))
+        memory.keepDelivery(DeliveryPostcode(postcode: "SW1A 1AA", country: "GB"))
+        XCTAssertEqual(memory.delivery, DeliveryPostcode(postcode: "SW1A 1AA", country: "GB"))
+        XCTAssertEqual(PostcodeMemory.deliveryHeader(defaults), "GB SW1A 1AA")
+
+        let body = try JSONEncoder.deliveryTracker.encode(PublicParcelResponse(link: link("22222222222A"), package: package(UUID())))
+        nonisolated(unsafe) var sent: [String?] = []
+        PostcodeTestURLProtocol.handler = { request in
+            sent.append(request.value(forHTTPHeaderField: "X-Peek-Postcode"))
+            return (200, body)
+        }
+        defer { PostcodeTestURLProtocol.handler = nil }
+        let client = DeviceParcelClient.api(configuration: PostcodeTestURLProtocol.configuration, transport: PostcodeTestURLProtocol.transport(),
+                                            postcode: { PostcodeMemory.deliveryHeader(defaults) })
+
+        _ = try await client.read("22222222222A", key, .shown)
+        _ = try await client.read("22222222222A", nil, .shown)
+        memory.keepDelivery(nil)
+        _ = try await client.read("22222222222A", key, .shown)
+
+        XCTAssertEqual(sent, ["GB SW1A 1AA", nil, "none"])
+        XCTAssertNil(memory.delivery)
+    }
+
     func testTheSameDetailsGivenAgainKeepWhatTheDeviceKnowsOfTheParcel() async throws {
         let (defaults, suite) = defaults()
         defer { defaults.removePersistentDomain(forName: suite) }

@@ -547,6 +547,12 @@ struct ParcelDetailView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         DeliveryPostageStamp(parcel: parcel, identity: branding, width: 50, appeared: true)
                     }
+                    // A lookup's page without an account counts the postcode it asks its owner for, by why, as the
+                    // website's does.
+                    .task(id: editable && store.isGuest ? parcel.postcodeAsk : nil) {
+                        guard editable, store.isGuest, let ask = parcel.postcodeAsk else { return }
+                        DeliveryAnalytics.shared.action("parcel-link-postcode-shown", reason: ask)
+                    }
                     let sender = parcel.carrierData?.senderName?.nonEmpty
                     if sender != nil || deliveryLine != nil {
                         VStack(alignment: .leading, spacing: 2) {
@@ -578,7 +584,8 @@ struct ParcelDetailView: View {
                             Button(localizer.text("detail.inputNeededAction")) { carrierEditor = CarrierEditorRequest() }
                                 .font(.caption.weight(.semibold))
                         }
-                    } else if editable, parcel.showsMoreWithPhoneDigits(catalog, knowsInputs: !store.isGuest, postcodeGiven: postcodeGiven) {
+                    } else if editable, parcel.showsMoreWithPhoneDigits(catalog, knowsInputs: store.knowsPhoneDigits(for: parcel),
+                                                                         postcodeGiven: postcodeGiven) {
                         VStack(alignment: .leading, spacing: 4) {
                             Text(localizer.text("detail.phoneDigitsShowsMore",
                                                 ["carrier": catalog.info(for: parcel.carrier, language: localizer.language).displayName]))

@@ -162,8 +162,8 @@ extension Parcel {
     /// Whether the parcel's carrier shows its own scans only with the last 4 digits of a phone it was saved without
     /// (J&T Express Mexico and China), once the parcel has been checked, unless the sync error already asks for them or
     /// the postcode is asked for instead. As the web's `phoneDigitsShowsMore`. `knowsInputs` is false for a parcel
-    /// followed without an account: the service shows no lookup's digits through its link, so whether they were given
-    /// is unknown there. `postcodeGiven` is as for `showsMoreWithPostcode`.
+    /// followed without an account unless this iPhone noted that its lookup went without digits: the service shows no
+    /// lookup's digits through its link. `postcodeGiven` is as for `showsMoreWithPostcode`.
     func showsMoreWithPhoneDigits(_ catalog: CarrierCatalog, knowsInputs: Bool = true, postcodeGiven: Bool = false) -> Bool {
         guard knowsInputs, inputNeededPrompt == nil, inputSuggestedPrompt == nil,
               !showsMoreWithPostcode(catalog, postcodeGiven: postcodeGiven),

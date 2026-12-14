@@ -425,19 +425,30 @@ final class ParcelStore: ObservableObject {
         GivenPostcode.candidates(parcels: parcels, remembered: device.postcodes.entries)
     }
 
-    /// The delivery postcode the account saved in Settings, which a carrier's postcode field tries before any given
-    /// before (`CarrierCatalog.settingsPostcode`). Accounts only: a guest and the demo have none.
+    /// The delivery postcode saved in Settings, which a carrier's postcode field tries before any given before
+    /// (`CarrierCatalog.settingsPostcode`): the account's, or without one the one this iPhone keeps
+    /// (`PostcodeMemory.delivery`). The demo has none.
     var settingsPostcode: DeliveryPostcode? {
-        offersAccountPages && !isGuest ? notificationPreferences?.deliveryPostcode : nil
+        if isGuest { return tracksWithoutAccount ? device.postcodes.delivery : nil }
+        return offersAccountPages ? notificationPreferences?.deliveryPostcode : nil
     }
 
-    /// Settings shows the account's delivery postcode once the account's preferences are read.
-    var offersSettingsPostcode: Bool { offersAccountPages && !isGuest && notificationPreferences != nil }
+    /// Settings shows the account's delivery postcode once the account's preferences are read, and the one this
+    /// iPhone keeps without an account.
+    var offersSettingsPostcode: Bool {
+        isGuest ? tracksWithoutAccount : offersAccountPages && notificationPreferences != nil
+    }
 
     /// Saves the account's delivery postcode, or clears it (nil): the server's answer becomes the preferences the
-    /// rest of the app reads.
+    /// rest of the app reads. Without an account, this iPhone keeps it, and its links learn it with their next request.
     func saveDeliveryPostcode(_ value: DeliveryPostcode?) async throws {
-        guard offersAccountPages, !isGuest else { return }
+        if isGuest {
+            guard tracksWithoutAccount else { return }
+            objectWillChange.send()
+            device.postcodes.keepDelivery(value)
+            return
+        }
+        guard offersAccountPages else { return }
         let generation = session.generation
         let saved = try await api.saveDeliveryPostcode(value)
         // An answer for the account before this one says nothing about this one.
@@ -1182,6 +1193,12 @@ final class ParcelStore: ObservableObject {
         isGuest && device.postcodeGiven(id: parcel.id) == true
     }
 
+    /// Whether the page knows the parcel's phone digits: an account's parcel holds them, and one followed without an
+    /// account only once this iPhone noted that its lookup went without any (`DeviceParcel.phoneDigitsGiven`).
+    func knowsPhoneDigits(for parcel: Parcel) -> Bool {
+        !isGuest || device.phoneDigitsGiven(id: parcel.id) == false
+    }
+
     /// The link of a parcel followed here through someone else's link: all this iPhone may share
     /// of it, and the sign that its carrier and details are not this iPhone's to change.
     func viewerLink(for parcel: Parcel) -> String? {
@@ -1613,10 +1630,18 @@ final class ParcelStore: ObservableObject {
             )
         } else if isGuest {
             // The link moves to the parcel of its number with these details, which can be another one, under a new id.
-            // No provider asks a guest's parcel for a postcode: its link shows no routing.
-            _ = try await device.changeCarrier(id: parcel.id, carrier: carrier, trackingURL: cleanedURL,
-                                               dpdPostcode: cleanedPostcode, dpdPostcodeCountry: dpdPostcodeCountry,
-                                               phoneDigits: cleanedDigits)
+            // The postcode the link asks for goes to it, counted by why it was asked as the website counts it.
+            let answer = parcel.linkPostcodeAnswer(carrier: carrier, trackingURL: cleanedURL, dpdPostcode: cleanedPostcode,
+                                                   phoneDigits: cleanedDigits, providerPostcode: providerPostcode)
+            do {
+                _ = try await device.changeCarrier(id: parcel.id, carrier: carrier, trackingURL: cleanedURL,
+                                                   dpdPostcode: cleanedPostcode, dpdPostcodeCountry: dpdPostcodeCountry,
+                                                   phoneDigits: cleanedDigits, providerPostcode: providerPostcode)
+            } catch {
+                if let answer { DeliveryAnalytics.shared.action("parcel-link-postcode", .error, reason: answer.ask) }
+                throw error
+            }
+            if let answer { DeliveryAnalytics.shared.action("parcel-link-postcode", .success, reason: answer.ask) }
             try session.checkGeneration(generation)
             mutationRevision += 1
             parcels = deviceList()

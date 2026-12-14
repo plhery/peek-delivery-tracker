@@ -66,14 +66,34 @@ extension Parcel {
     /// The parcel behind a link this iPhone follows, with the delivery postcode the link asks its owner for
     /// (`link.inputNeeded`, never a viewer's): another carrier holds the parcel, or its own can't find it without one.
     /// Otherwise with the carrier its number points to that may have it and can't be asked without the postcode, or
-    /// shows it only with the last 4 digits of a phone (`link.inputSuggested`, the owner's too). The parcel's page asks
-    /// for it as an account's does, and `DeviceParcels.changeCarrier` gives it.
+    /// shows it only with the last 4 digits of a phone (`link.inputSuggested`, the owner's too). The owner's also carries
+    /// the postcode the parcel was given, whether its carrier refused it or could not check it (`link.postcode`), and a
+    /// tracking service's ask for one (`link.providerInputNeeded`). The parcel's page asks for them as an account's does,
+    /// and `DeviceParcels.changeCarrier` gives them.
     init(shared package: PublicPackage, link: ParcelLink) {
         self.init(shared: package)
         // The copy this iPhone keeps marks no check: one under way as it was read is long over when it is next shown.
         checkingSince = nil
         guard link.role == .owner else { return }
+        if let given = link.postcode, let postcode = given.postcode.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
+            dpdPostcode = postcode
+            if let country = given.country?.nonEmpty {
+                carrierData?.postcodeCountry = PostcodeCountry(postcode: postcode, country: country)
+            }
+            if given.verified == false { carrierData?.dpdPostcodeVerified = false }
+        }
         var routing = carrierData?.routing ?? CarrierDataRouting()
+        var asks = false
+        if link.postcode?.refused == true, dpdPostcode != nil {
+            routing.postcodeRefused = CarrierPostcodeRefused(carrier: carrier)
+            asks = true
+        }
+        if let asked = link.providerInputNeeded {
+            let field: ProviderInputNeededField = switch asked.field { case .dpdPostcode: .dpdPostcode }
+            routing.providerInputNeeded = ProviderInputNeeded(provider: asked.provider, field: field,
+                                                              refusedPostcode: asked.refusedPostcode?.nonEmpty)
+            asks = true
+        }
         if let asked = link.inputNeeded {
             let field: CarrierInputNeededField = switch asked.field { case .dpdPostcode: .dpdPostcode }
             routing.inputNeeded = CarrierInputNeeded(carrier: asked.carrier, field: field)
@@ -83,10 +103,48 @@ extension Parcel {
             case .phoneDigits: .phoneDigits
             }
             routing.inputSuggested = CarrierInputSuggested(carrier: suggested.carrier, field: field)
-        } else {
+        } else if !asks {
             return
         }
         carrierData?.routing = routing
+    }
+
+    /// Why the page of a parcel followed without an account asks its owner for a delivery postcode, as the website
+    /// counts it (`parcel-link-postcode-shown`, its `PostcodeAskReason`): the carrier that needs one, its own (`own`) or
+    /// another (`other`), the one its number points to (`suggested`), a tracking service's ask (`provider`), or another
+    /// for the one its carrier refused (`refused`) or could not check (`unverified`). Nil when it asks for none.
+    var postcodeAsk: String? {
+        if let needed = inputNeededPrompt { return needed.carrier == carrier ? "own" : "other" }
+        if let suggested = inputSuggestedPrompt { return suggested.field == .dpdPostcode ? "suggested" : nil }
+        guard !isArchived else { return nil }
+        if carrierData?.routing?.providerInputNeeded?.field == .dpdPostcode { return "provider" }
+        if refusedPostcode != nil { return "refused" }
+        if carrierData?.dpdPostcodeVerified == false, dpdPostcode?.nonEmpty != nil { return "unverified" }
+        return nil
+    }
+
+    /// The postcode a change of this parcel, followed without an account, gives its link (`POST …/postcode`) rather than
+    /// moving it, with why the link asked for it (`postcodeAsk`'s words): the one it asks for, or its suggested carrier
+    /// may have it with, given alone for that carrier; another for its own carrier, which refused or could not check the
+    /// one it has; the one a tracking service asks for, in the carrier's field or its own (`providerPostcode`). Nil for
+    /// any other change, which moves the link.
+    func linkPostcodeAnswer(carrier: CarrierID, trackingURL: String?, dpdPostcode: String?, phoneDigits: String?,
+                            providerPostcode: String?) -> (postcode: String, ask: String)? {
+        let given = { (value: String?) in value?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty }
+        guard given(trackingURL) == nil, given(phoneDigits) == nil else { return nil }
+        let provider = carrier == self.carrier && carrierData?.routing?.providerInputNeeded?.field == .dpdPostcode
+        guard let postcode = given(dpdPostcode) ?? (provider ? given(providerPostcode) : nil) else { return nil }
+        if let needed = inputNeeded, needed.carrier == carrier, needed.field == .dpdPostcode {
+            return (postcode, needed.carrier == self.carrier ? "own" : "other")
+        }
+        if let suggested = inputSuggestedPrompt, suggested.carrier == carrier, suggested.field == .dpdPostcode {
+            return (postcode, "suggested")
+        }
+        guard carrier == self.carrier else { return nil }
+        if provider { return (postcode, "provider") }
+        if carrierData?.routing?.postcodeRefused?.carrier == carrier { return (postcode, "refused") }
+        if carrierData?.dpdPostcodeVerified == false { return (postcode, "unverified") }
+        return nil
     }
 }
 

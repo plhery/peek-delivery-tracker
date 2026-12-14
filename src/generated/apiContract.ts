@@ -8507,15 +8507,11 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^ANS\\d{13}UA$",
+        "pattern": "^[A-Z]{3}\\d{13}UA$",
         "confidence": "low"
       },
       {
         "pattern": "^MGR[A-Z]{2}\\d{10}YQ$",
-        "confidence": "low"
-      },
-      {
-        "pattern": "^LPP\\d{13}UA$",
         "confidence": "low"
       }
     ],
@@ -14901,6 +14897,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^27\\d{13}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^94\\d{13}$",
         "confidence": "low"
       }
     ],
@@ -71957,7 +71957,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "zxsy"
+      "adapter": "zxsy",
+      "recognitionRank": 304
     },
     "linkRules": [
       {
@@ -71971,7 +71972,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^ZXSY\\d{8}CN$",
+        "confidence": "low"
+      }
+    ],
     "trackingUrlTemplate": "http://www.zxsywl.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
     "trackingSearchUrl": "http://www.zxsywl.cn:8082/trackIndex.htm"
   },
@@ -81446,7 +81452,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "huiyangda"
+      "adapter": "huiyangda",
+      "recognitionRank": 302
     },
     "trackingUrlTemplate": "https://api.szhydo.cn/index/tracknumber/track?nos={trackingNumber}",
     "linkRules": [
@@ -81460,7 +81467,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^HYD\\d{10}[A-Z]{2}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://api.szhydo.cn/index/tracknumber/track"
   },
   "reliable-logistics": {
@@ -84441,7 +84453,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "yatatong"
+      "adapter": "yatatong",
+      "recognitionRank": 303
     },
     "trackingUrlTemplate": "http://www.yttgj.com:8082/trackIndex.htm?documentCode={trackingNumber}",
     "linkRules": [
@@ -84455,7 +84468,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^YTTGJ\\d{10}[A-Z]{2}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "http://www.yttgj.com:8082/trackIndex.htm"
   },
   "zhichu": {

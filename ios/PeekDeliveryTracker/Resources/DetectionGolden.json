@@ -87596,12 +87596,29 @@
       "fedex",
       "brt",
       "yunda",
-      "ozon-logistics"
+      "ozon-logistics",
+      "raben"
     ],
     "preferred": [
       "fedex"
     ],
     "asked": [
+      "raben",
+      "brt"
+    ]
+  },
+  {
+    "input": "949999999999984",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "brt",
+      "yunda",
+      "ozon-logistics",
+      "raben"
+    ],
+    "asked": [
+      "raben",
       "brt"
     ]
   },
@@ -108953,6 +108970,17 @@
     "candidates": []
   },
   {
+    "input": "HYD9999999998QN",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "huiyangda"
+    ],
+    "asked": [
+      "huiyangda"
+    ]
+  },
+  {
     "input": "HYSLFTAO10260472",
     "carrier": "unknown",
     "confidence": "none",
@@ -124908,6 +124936,17 @@
     ]
   },
   {
+    "input": "RTZ8000000000060UA",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "meest"
+    ],
+    "asked": [
+      "meest"
+    ]
+  },
+  {
     "input": "RU122966215",
     "carrier": "unknown",
     "confidence": "low",
@@ -134396,6 +134435,17 @@
     ]
   },
   {
+    "input": "YTTGJ9999999998LU",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "yatatong"
+    ],
+    "asked": [
+      "yatatong"
+    ]
+  },
+  {
     "input": "YVMNN4RO",
     "carrier": "unknown",
     "confidence": "low",
@@ -135659,8 +135709,13 @@
   {
     "input": "ZXSY00055475CN",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "zxsy"
+    ],
+    "asked": [
+      "zxsy"
+    ]
   },
   {
     "input": "ZXV2BUWM",

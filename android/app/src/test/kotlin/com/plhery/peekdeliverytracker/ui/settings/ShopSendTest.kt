@@ -208,7 +208,9 @@ class ShopSendTest {
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-send-preview"))
         assertEquals(listOf(ORDERS), page.loads)
         assertEquals(1, page.pictures)
-        assertTrue(page.scripts.last().contains("{\"sample\":true}"))
+        assertEquals(1, page.scripts.count { it.contains("{\"sample\":true}") })
+        // Still all masked just before the picture and just after it.
+        assertEquals(2, page.maskChecks)
         assertTrue(source.shopImportFake.samples.isEmpty())
 
         press(SHOP_READ_SEND_SEND)
@@ -271,6 +273,35 @@ class ShopSendTest {
         press(SHOP_READ_SEND_OFFER)
         repeat(3) { settle() }
         assertEquals(0, source.shopPages.made.single().pictures)
+        assertTrue(source.shopImportFake.samples.isEmpty())
+        assertEquals(string("shopImport.send.failed"), words(SHOP_READ_SEND_RESULT))
+    }
+
+    /** A page whose scripts put back what was masked while it was pictured is masked again, and pictured again. */
+    @Test
+    fun aPageThatPutsBackWhatWasMaskedIsMaskedAgain() {
+        read(mapOf(ORDERS to NOT_UNDERSTOOD)) { shopPages.masked = { it != 1 } }
+        waitOutThePage()
+        preview()
+        val page = source.shopPages.made.single()
+        assertEquals(2, page.scripts.count { it.contains("{\"sample\":true}") })
+        assertEquals(2, page.pictures)
+        assertEquals(4, page.maskChecks)
+        press(SHOP_READ_SEND_SEND)
+        repeat(2) { settle() }
+        assertEquals(1, source.shopImportFake.samples.size)
+    }
+
+    /** A page that keeps putting back what was masked is never pictured, and nothing goes. */
+    @Test
+    fun aPageThatKeepsPuttingBackWhatWasMaskedIsntSent() {
+        read(mapOf(ORDERS to NOT_UNDERSTOOD)) { shopPages.masked = { false } }
+        waitOutThePage()
+        press(SHOP_READ_SEND_OFFER)
+        repeat(3) { settle() }
+        val page = source.shopPages.made.single()
+        assertEquals(3, page.scripts.count { it.contains("{\"sample\":true}") })
+        assertEquals(0, page.pictures)
         assertTrue(source.shopImportFake.samples.isEmpty())
         assertEquals(string("shopImport.send.failed"), words(SHOP_READ_SEND_RESULT))
     }

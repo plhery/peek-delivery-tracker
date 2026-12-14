@@ -132,11 +132,33 @@ data class ShopReaderUpdate(
 /**
  * The script a web view runs on a shop's page: the reader ([source], ShopReader.js) called with the page, the shop's
  * [rules] as the server serves them (a JSON object, which is JavaScript too) and the [site]. It answers the reader's
- * object, or null where it throws. With [sample], the reader masks the page in place and answers its layout too.
+ * object, or null where it throws. With [sample], the reader masks the page in place and answers its layout too, and
+ * the page is watched from then on: a word, node or picture its own scripts put back means it is no longer all masked
+ * ([SHOP_PAGE_MASKED]).
  */
-fun shopReaderScript(source: String, rules: String, site: String, sample: Boolean = false): String =
-    "(function(){try{return ($source)(document,location.href,$rules,${JsonPrimitive(site)},Date.now()" +
-        (if (sample) ",{\"sample\":true}" else "") + ");}catch(e){return null;}})()"
+fun shopReaderScript(source: String, rules: String, site: String, sample: Boolean = false): String {
+    val call = "($source)(document,location.href,$rules,${JsonPrimitive(site)},Date.now()"
+    if (!sample) return "(function(){try{return $call);}catch(e){return null;}})()"
+    return "(function(){try{var a=$call,{\"sample\":true});$SHOP_PAGE_WATCH;return a;}catch(e){return null;}})()"
+}
+
+/** Watches the page the reader has just masked (`a`): `window.peekMasked` turns false once its scripts put anything back. */
+private const val SHOP_PAGE_WATCH =
+    "if(a&&a.sample){var w=window;if(w.peekWatch)w.peekWatch.disconnect();w.peekMasked=true;" +
+        "w.peekWatch=new MutationObserver(function(rs){rs.forEach(function(r){" +
+        "if(r.type==='characterData'||(r.type==='attributes'&&(r.attributeName!=='style'" +
+        "||/url\\(/i.test(r.target.getAttribute('style')||'')))){w.peekMasked=false;}" +
+        "else if(r.type==='childList'){for(var i=0;i<r.addedNodes.length;i++){var n=r.addedNodes[i];" +
+        "if(n.nodeType===1||(n.nodeType===3&&/\\S/.test(n.data))){w.peekMasked=false;}}}});});" +
+        "w.peekWatch.observe(document,{subtree:true,childList:true,characterData:true,attributeFilter:" +
+        "['src','srcset','poster','style','value','alt','title','placeholder','aria-label','content']});}" +
+        "else if(window.peekWatch){window.peekWatch.disconnect();window.peekMasked=false;}"
+
+/** Answers `"masked"` while the page a sample script masked is still all masked: nothing put back since, and the same page. */
+const val SHOP_PAGE_MASKED = "(function(){return window.peekMasked===true?'masked':'changed';})()"
+
+/** Whether [SHOP_PAGE_MASKED]'s answer, as the web view gives it (JSON), says the page is still all masked. */
+fun shopPageStillMasked(json: String?): Boolean = json == "\"masked\""
 
 /**
  * What the server is told of a read of [site] that ended in [outcome]: one that failed or didn't understand its page

@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.MOST_SHOP_SAMPLE_PICTURE
+import com.plhery.peekdeliverytracker.core.SHOP_PAGE_MASKED
 import com.plhery.peekdeliverytracker.core.SHOP_SAMPLE_QUALITY
 import com.plhery.peekdeliverytracker.core.SHOP_SAMPLE_WIDTH
 import com.plhery.peekdeliverytracker.core.ShopPick
@@ -37,6 +38,7 @@ import com.plhery.peekdeliverytracker.core.shopNumbering
 import com.plhery.peekdeliverytracker.core.shopPageSample
 import com.plhery.peekdeliverytracker.core.shopPickList
 import com.plhery.peekdeliverytracker.core.shopReadResult
+import com.plhery.peekdeliverytracker.core.shopPageStillMasked
 import com.plhery.peekdeliverytracker.core.shopReaderScript
 import com.plhery.peekdeliverytracker.core.shopReadingRequest
 import com.plhery.peekdeliverytracker.core.takesSamples
@@ -407,13 +409,24 @@ internal class ShopRead(
             if (!load(page, start)) return null
         }
         val visit = visits
-        val answer = read(page, sampleScript) ?: return null
-        if (answer.sample == null || visits != visit) return null
-        val picture = withTimeoutOrNull(PICTURE_TIMEOUT) { picture(page) } ?: return null
-        if (visits != visit) return null
-        val jpeg = withContext(Dispatchers.Default) { shopSampleJpeg(picture) } ?: return null
-        val request = shopPageSample(site.site, why, answer, jpeg) ?: return null
-        return ShopSendState.Preview(picture, request)
+        repeat(SAMPLE_TRIES) {
+            val answer = read(page, sampleScript) ?: return null
+            if (answer.sample == null || visits != visit) return null
+            // The page's own scripts may put back what was masked, as more orders or pictures come: masked again.
+            if (!stillMasked(page)) return@repeat
+            val picture = withTimeoutOrNull(PICTURE_TIMEOUT) { picture(page) } ?: return null
+            if (visits != visit) return null
+            if (!stillMasked(page)) return@repeat
+            val jpeg = withContext(Dispatchers.Default) { shopSampleJpeg(picture) } ?: return null
+            val request = shopPageSample(site.site, why, answer, jpeg) ?: return null
+            return ShopSendState.Preview(picture, request)
+        }
+        return null
+    }
+
+    /** Whether the page masked last is still all masked: nothing its scripts put back since, and the same page. */
+    private suspend fun stillMasked(page: ShopWebPage): Boolean = suspendCancellableCoroutine { going ->
+        page.evaluate(SHOP_PAGE_MASKED) { json -> if (going.isActive) going.resume(shopPageStillMasked(json)) }
     }
 
     /** Loads [url] in [page]: whether it loaded, and not as an error's page, in time. */
@@ -540,6 +553,10 @@ internal class ShopRead(
 
         /** How long a masked page has to be drawn. */
         const val PICTURE_TIMEOUT = 5_000L
+
+        /** How many times a page is masked again where its scripts keep putting something back. */
+        const val SAMPLE_TRIES = 3
+
         const val ORDERS = "orders"
         const val TRACK = "track"
         const val SIGN_IN = "signIn"

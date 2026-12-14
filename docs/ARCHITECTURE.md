@@ -887,8 +887,9 @@ Key server modules:
     an account, 200 a day, 30 days). The iPhone, iPad, Mac and Android apps offer it on the
     screen of a read that failed or didn't understand its page, for the page the read ended
     on, and under the pick list ("Something missing?", which loads the orders page again).
-    The page is pictured only once the mask is drawn and only if it hasn't moved since, and
-    the reader sees the picture before sending it.
+    The page is pictured only once the mask is drawn, and only while it is the same page and
+    its scripts have put back nothing the reader masked (else it is masked again, three
+    times at most); the reader sees the picture before sending it.
 - **Assistants**: where the site has a canonical origin and `ASSISTANTS` is not `off`, every
   account can connect an assistant (Claude, ChatGPT, Gemini, any MCP client); Settings
   shows the row from the start and leads to the public page at `/assistants`. Elsewhere

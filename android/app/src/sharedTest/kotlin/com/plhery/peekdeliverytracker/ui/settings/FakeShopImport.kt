@@ -6,6 +6,7 @@ import android.graphics.Color
 import android.os.Handler
 import android.os.Looper
 import android.view.View
+import com.plhery.peekdeliverytracker.core.SHOP_PAGE_MASKED
 import com.plhery.peekdeliverytracker.core.ShopImportAnswer
 import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
@@ -109,17 +110,19 @@ object ShopImportFixtures {
  * The shop's pages as a test drives them: each page made lands in [made], a plain view that loads nothing; a test tells
  * the frame where the page is through its [FakeShopWebPage.events]. With [failing], no page can be made. With [shop],
  * a local fake shop: a page loads each address at once, and the shop reader answers there what [shop] gives for it
- * (null for a page that never loads), and what [sampled] gives where it is asked to mask the page.
+ * (null for a page that never loads), what [sampled] gives where it is asked to mask the page, and whether a masked page
+ * is still all masked as [masked] says, asked each time in turn.
  */
 class FakeShopWebPages : ShopWebPages {
     val made = mutableListOf<FakeShopWebPage>()
     var failing = false
     var shop: ((String) -> String?)? = null
     var sampled: ((String) -> String?)? = null
+    var masked: (Int) -> Boolean = { true }
 
     override fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         if (failing) throw IllegalStateException("No WebView.")
-        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled).also { made += it }
+        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked).also { made += it }
     }
 
     /** The profiles forgotten, in order. */
@@ -138,7 +141,8 @@ class FakeShopWebPages : ShopWebPages {
 /**
  * A page the frame or a read holds: what it was asked to load, its reloads, a history a test sets, the scripts run on
  * it, the pictures taken of it and whether it was torn down. On a [shop]'s page an address loads on the main thread's
- * next turn; a script that masks it answers what [sampled] gives, and its picture is a grey page.
+ * next turn; a script that masks it answers what [sampled] gives, the page stays masked as [masked] says for each time
+ * it is asked, and its picture is a grey page.
  */
 class FakeShopWebPage(
     override val view: View,
@@ -147,6 +151,7 @@ class FakeShopWebPage(
     val events: ShopWebEvents,
     private val shop: ((String) -> String?)? = null,
     private val sampled: ((String) -> String?)? = null,
+    private val masked: (Int) -> Boolean = { true },
 ) : ShopWebPage {
     val loads = mutableListOf<String>()
     var reloads = 0
@@ -155,6 +160,9 @@ class FakeShopWebPage(
     var torn = 0
     var pictures = 0
     val scripts = mutableListOf<String>()
+
+    /** How many times the page was asked whether it is still all masked. */
+    var maskChecks = 0
     private val main = Handler(Looper.getMainLooper())
 
     override fun load(url: String) {
@@ -170,6 +178,11 @@ class FakeShopWebPage(
     override fun evaluate(script: String, answer: (String?) -> Unit) {
         scripts += script
         val at = loads.lastOrNull()
+        if (script == SHOP_PAGE_MASKED) {
+            val still = masked(maskChecks++)
+            main.post { answer(if (torn > 0 || at == null) null else if (still) "\"masked\"" else "\"changed\"") }
+            return
+        }
         val reader = if (script.contains(SAMPLE)) sampled else shop
         main.post { answer(if (torn > 0 || at == null) null else reader?.invoke(at)) }
     }

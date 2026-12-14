@@ -120,9 +120,24 @@ class ShopReadingTests {
     }
 
     @Test
-    fun aScriptThatMasksThePageAsksTheReaderForItsSample() {
+    fun aScriptThatMasksThePageAsksTheReaderForItsSampleAndWatchesThePage() {
         val script = shopReaderScript("(function () { return {}; })", "{}", "amazon.fr", sample = true)
-        assertTrue(script.endsWith("\"amazon.fr\",Date.now(),{\"sample\":true});}catch(e){return null;}})()"))
+        assertTrue(script.startsWith("(function(){try{var a=((function () { return {}; }))(document,location.href,{},\"amazon.fr\",Date.now(),{\"sample\":true});"))
+        assertTrue(script.endsWith(";return a;}catch(e){return null;}})()"))
+        // Only a page the reader masked is watched; the regular expressions reach the page as written.
+        assertTrue(script.contains("if(a&&a.sample){var w=window;"))
+        assertTrue(script.contains("new MutationObserver("))
+        assertTrue(script.contains("/url\\(/i.test("))
+        assertTrue(script.contains("/\\S/.test(n.data)"))
+        assertFalse(shopReaderScript("(function () { return {}; })", "{}", "amazon.fr").contains("MutationObserver"))
+    }
+
+    @Test
+    fun aPageIsStillMaskedOnlyWhereItSaysSo() {
+        assertTrue(shopPageStillMasked("\"masked\""))
+        assertFalse(shopPageStillMasked("\"changed\""))
+        assertFalse(shopPageStillMasked("null"))
+        assertFalse(shopPageStillMasked(null))
     }
 
     // What a page the reader didn't understand says of itself

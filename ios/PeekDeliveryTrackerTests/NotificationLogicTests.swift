@@ -862,7 +862,7 @@ final class DeliveryPostcodeTests: XCTestCase {
         XCTAssertNil(none.deliveryPostcode)
     }
 
-    func testTheServersAnswerBecomesThePreferencesAndAGuestHasNone() async throws {
+    func testTheServersAnswerBecomesThePreferencesAndAGuestKeepsItsOwnOnThisIPhone() async throws {
         let transport = PostcodeTestURLProtocol.transport()
         defer { transport.invalidateAndCancel() }
         let configuration = PostcodeTestURLProtocol.configuration
@@ -887,17 +887,22 @@ final class DeliveryPostcodeTests: XCTestCase {
             return (200, try! JSONSerialization.data(withJSONObject: answer))
         }
 
-        // A guest has no Settings postcode, and saves none.
+        // A guest's Settings postcode stays on this iPhone, and the service is sent none.
+        let suite = "PeekDeliveryTrackerTests.guestPostcode.\(UUID().uuidString)"
+        let guestDefaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { guestDefaults.removePersistentDomain(forName: suite) }
         let guestSession = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
         let guest = ParcelStore(configuration: configuration, session: guestSession, localizer: Localizer(), transport: transport,
-                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: PostcodeTestStorage()))
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: PostcodeTestStorage(),
+                                                      postcodes: PostcodeMemory(defaults: guestDefaults)))
         guest.setDeliveryLiveActivitiesEnabled(false)
         guestSession.showWelcome()
         XCTAssertTrue(guest.isGuest)
         await guest.loadNotificationPreferences()
-        try await guest.saveDeliveryPostcode(DeliveryPostcode(postcode: "10115", country: "DE"))
+        XCTAssertTrue(guest.offersSettingsPostcode)
         XCTAssertNil(guest.settingsPostcode)
-        XCTAssertFalse(guest.offersSettingsPostcode)
+        try await guest.saveDeliveryPostcode(DeliveryPostcode(postcode: "10115", country: "DE"))
+        XCTAssertEqual(guest.settingsPostcode, DeliveryPostcode(postcode: "10115", country: "DE"))
         XCTAssertTrue(patches.isEmpty)
 
         let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)

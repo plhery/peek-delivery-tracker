@@ -45,10 +45,13 @@ interface ParcelOrdersClient {
 
     /**
      * Brings an order a guest kept on this phone into the account, with its note and [shop] (`from_device`, counted as
-     * moved, not kept): true once kept, false when the account has no room for it (409).
+     * moved, not kept): what it became once kept, none when the account has no room for it (409).
      */
-    suspend fun move(label: String, note: String?, shop: ShopOrder? = null): Boolean
+    suspend fun move(label: String, note: String?, shop: ShopOrder? = null): MovedOrder?
 }
+
+/** An order a guest kept on this phone, brought into the account: kept there under [id], where the answer gave it. */
+data class MovedOrder(val id: UUID?)
 
 /** The orders' requests through the app's API client. */
 fun DeliveryApiClient.parcelOrdersClient(): ParcelOrdersClient = object : ParcelOrdersClient {
@@ -199,7 +202,8 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
  * ([device]; none in a build without a server), none for anyone else. One the reader removes goes at once; one whose
  * number was added goes as its parcel comes ([numbered]). A guest's are counted here as the service counts an
  * account's ([analytics]), in guest mode. [deviceParcels]: how many parcels this phone follows itself, which share the
- * device's room with its orders.
+ * device's room with its orders. [moved]: a guest's order brought into the account, under its id there, so that what
+ * Import from shops kept of it ([ShopImports.movedOrder]) still finds it.
  */
 class ParcelOrdersStore(
     private val client: ParcelOrdersClient,
@@ -207,6 +211,7 @@ class ParcelOrdersStore(
     private val deviceParcels: () -> Int = { 0 },
     private val analytics: (event: String, outcome: DeliveryAnalytics.Outcome?) -> Unit = { _, _ -> },
     private val now: () -> Instant = AppClock::now,
+    private val moved: (from: UUID, to: UUID) -> Unit = { _, _ -> },
 ) {
     /** Whose orders were last shown, and the orders. */
     data class Shown(val owner: OrdersOwner, val orders: List<ParcelOrder>)
@@ -400,7 +405,7 @@ class ParcelOrdersStore(
      */
     suspend fun bringAlong(owner: OrdersOwner.Account, current: () -> Boolean = { true }) {
         if (device == null) return
-        var moved = false
+        var brought = false
         bringing.withLock {
             for (order in deviceState.value.toList()) {
                 if (!current()) break
@@ -412,13 +417,14 @@ class ParcelOrdersStore(
                     break
                 }
                 // Kept, it leaves the phone even if the account changed meanwhile: it is in the account it went to.
-                if (kept) {
+                if (kept != null) {
                     setDevice(deviceState.value.filterNot { it.id == order.id })
-                    moved = true
+                    kept.id?.let { moved(order.id, it) }
+                    brought = true
                 }
             }
         }
-        if (moved) read(owner)
+        if (brought) read(owner)
     }
 
     /** The guest's orders are now [orders]: kept on this phone, and shown where the list shows a guest's. */

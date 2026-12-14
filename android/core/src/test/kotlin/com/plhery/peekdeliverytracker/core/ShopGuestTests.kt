@@ -193,10 +193,37 @@ class ShopGuestTests {
 
         store.pauseShopSite("amazon.fr", ShopPause.SignedOut)
         assertEquals(ShopPause.SignedOut, store.parcels.single().shop?.paused)
+        // DHL follows it: its updates go on, and nothing says they stopped.
+        assertNull(store.parcels.single().shopStopped)
         store.pauseShopSite("amazon.de", ShopPause.Check)
         assertEquals(ShopPause.SignedOut, store.parcels.single().shop?.paused)
         store.pauseShopSite("amazon.fr", null)
         assertNull(store.parcels.single().shop?.paused)
+    }
+
+    @Test
+    fun aGuestsParcelOnlyThePhoneFollowsSaysItsUpdatesStoppedAsTheServerSaysAnAccounts() = runTest {
+        val id = UUID.randomUUID()
+        val device = device(
+            client(lookup = {
+                PublicLookupResponse(
+                    link = link("22222222222A"), key = key,
+                    parcel = pkg(id, shop = ParcelShop("amazon.fr")).copy(trackingNumber = "TBA312345678901", carrier = CarrierId.AmazonLogistics),
+                )
+            }),
+            backgroundScope,
+        )
+        val store = guestStore(device)
+        store.add(trackingNumber = "TBA312345678901", label = "Kettle", carrier = CarrierId.AmazonLogistics, trackingUrl = null, dpdPostcode = null, shopSite = "amazon.fr")
+        assertNull(store.parcels.single().shopStopped)
+
+        for (paused in ShopPause.entries) {
+            store.pauseShopSite("amazon.fr", paused)
+            assertEquals(paused, store.parcels.single().shopStopped)
+        }
+        // The next good read clears it.
+        store.pauseShopSite("amazon.fr", null)
+        assertNull(store.parcels.single().shopStopped)
     }
 
     // Pacing

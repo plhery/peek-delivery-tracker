@@ -2404,10 +2404,11 @@ class DeviceParcelTests {
 
         override suspend fun remove(id: UUID) = throw AssertionError("Unexpected remove")
 
-        override suspend fun move(label: String, note: String?, shop: ShopOrder?): Boolean {
+        override suspend fun move(label: String, note: String?, shop: ShopOrder?): MovedOrder? {
             requests += "move $label" + (shop?.let { " from ${it.name}" } ?: "")
-            orders = orders + ParcelOrder(UUID.randomUUID(), label, note, "2026-11-20T10:00:00.000Z", fromShop = ShopNames.fromShop(shop?.name))
-            return true
+            val moved = ParcelOrder(UUID.randomUUID(), label, note, "2026-11-20T10:00:00.000Z", fromShop = ShopNames.fromShop(shop?.name))
+            orders = orders + moved
+            return MovedOrder(moved.id)
         }
     }
 

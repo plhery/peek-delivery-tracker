@@ -1,10 +1,12 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopId
+import com.plhery.peekdeliverytracker.core.api.ShopPause
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
 import java.time.LocalDate
@@ -75,6 +77,39 @@ fun Parcel.shownShop(name: String): FromShop? {
     return shop.takeUnless { name.lowercase().contains(shop.name.lowercase()) }
 }
 
+/**
+ * Why the updates of a parcel only the phone follows from its shop stopped: the shop signed the reader out of the site
+ * it was imported from, asked a check, or the reader disconnected the site (`shop.paused`: the server's for an
+ * account, this phone's for a guest, as [DeviceParcels.pauseShop] keeps it). Only the phone's reads move such a parcel
+ * on, as the server's `shopFollow` is `phone` (`requiresAmazonAccount`); a parcel its carrier follows, and an Amazon
+ * order the server follows from its link, keep moving, and say nothing. None once delivered or archived.
+ */
+val Parcel.shopStopped: ShopPause?
+    get() {
+        val paused = shop?.paused ?: return null
+        if (isDelivered || isArchived || carrier == CarrierId.AmazonOrder) return null
+        return paused.takeIf { CarrierCatalog.shared.requiresAmazonAccount(carrier, trackingNumber) }
+    }
+
+/** The shop a stopped parcel's notice names ("Updates from Amazon stopped"): the one its shop line names, else its site. */
+val Parcel.stoppedShopName: String get() = fromShop?.name?.takeIf { it.isNotBlank() } ?: shop?.site.orEmpty()
+
+/** The parcel page's line under "Updates from … stopped" that says why, with the site (`{{site}}`). */
+val ShopPause.stoppedKey: String
+    get() = when (this) {
+        ShopPause.SignedOut -> "parcel.shopStopped.signedOut"
+        ShopPause.Check -> "parcel.shopStopped.check"
+        ShopPause.Disconnected -> "parcel.shopStopped.disconnected"
+    }
+
+/** The notice's button, as Import from shops' Settings names it: Sign in, Confirm it's you, or Connect. */
+val ShopPause.buttonKey: String
+    get() = when (this) {
+        ShopPause.SignedOut -> "shopImport.signIn"
+        ShopPause.Check -> "shopImport.confirm"
+        ShopPause.Disconnected -> "shopImport.connect"
+    }
+
 /** An order its shop delivered or cancelled: nothing more to wait for. */
 val ParcelOrder.isSettled: Boolean get() = stage == OrderStage.Delivered || stage == OrderStage.Cancelled
 
@@ -115,13 +150,19 @@ fun Localizer.orderedDay(order: ParcelOrder, now: Instant = AppClock.now(), zone
 
 /**
  * Counts a shop's order card (`shop-order-shown`) or a parcel card's line naming its shop (`shop-line-shown`) as the list
- * shows it, by shop: once for each order or parcel while the app runs, as the web counts it on a page load.
+ * shows it, by shop: once for each order or parcel while the app runs, as the web counts it on a page load. And a parcel
+ * whose updates stopped ([shopStopped]), as its card or page says so (`shop-stopped-shown`, by [STOPPED_CARD] or
+ * [STOPPED_PAGE] and why), once for each parcel and place, and the page's button pressed (`shop-stopped-open`).
  */
 object ShopShown {
     const val ORDER_SHOWN = "shop-order-shown"
     const val ORDER_OPEN = "shop-order-open"
     const val LINE_SHOWN = "shop-line-shown"
     const val LINE_OPEN = "shop-line-open"
+    const val STOPPED_SHOWN = "shop-stopped-shown"
+    const val STOPPED_OPEN = "shop-stopped-open"
+    const val STOPPED_CARD = "card"
+    const val STOPPED_PAGE = "page"
 
     private val counted = mutableSetOf<String>()
 

@@ -357,6 +357,8 @@ class AppContainer(
         device = if (configuration.mode == AppConfiguration.Mode.Api) DeviceOrders(defaults, suffix) else null,
         deviceParcels = { parcels.followedHere },
         analytics = analytics::action,
+        // A guest's order Import from shops kept goes on matching its shop's order under its id in the account.
+        moved = { from, to -> shopImports.movedOrder(from, to) },
     )
 
     val parcels: ParcelStore = run {

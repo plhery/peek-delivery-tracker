@@ -156,6 +156,8 @@ fun NextDeliveryPass(
     val notice = automaticCarrierNotice(parcel)
     // The shop it was bought from, under its name, unless its name says it already ("Amazon order").
     val shopLine = parcel.shownShop(name)?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) }
+    // "Updates stopped" after it where only the phone's reads of its shop moved the parcel on, and they stopped.
+    val stopped = localizer.cardStopped(parcel)
     val delivering = parcel.deliveringCarrier?.let {
         localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language)))
     }
@@ -184,7 +186,7 @@ fun NextDeliveryPass(
                 label = newUpdateLabel(
                     localizer.text("parcel.newUpdate").takeIf { newUpdate },
                     cardLabel(
-                        identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), shopLine, notice, delivering, status,
+                        identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), cardShopWords(shopLine, stopped), notice, delivering, status,
                         checkHeard(localizer, parcel, check, identities, language), unanswered, peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
                     ),
                 ),
@@ -255,7 +257,7 @@ fun NextDeliveryPass(
                 }
                 DeliveryPostageStamp(parcel, identity, appeared = appeared || decorative)
             }
-            if (shopLine != null) Text(shopLine, Modifier.testTag(CARD_SHOP_LINE), color = colors.secondaryText, style = type.caption.sfLines())
+            CardShopLine(shopLine, stopped)
             if (notice != null) Text(notice, color = colors.secondaryText, style = type.caption.sfLines())
             if (delivering != null) Text(delivering, color = colors.secondaryText, style = type.caption.sfLines())
             StatusLine(

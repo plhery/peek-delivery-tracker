@@ -113,6 +113,7 @@ import com.plhery.peekdeliverytracker.core.notice
 import com.plhery.peekdeliverytracker.core.parcelPeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.settledLast
+import com.plhery.peekdeliverytracker.core.shopStopped
 import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.writtenAheadFlag
@@ -1155,6 +1156,9 @@ private fun SwipeableCard(
     LaunchedEffect(parcel.id, shop) {
         if (shop != null && ShopShown.take(ShopShown.LINE_SHOWN, parcel.id)) state.source.action(ShopShown.LINE_SHOWN, reason = shop)
     }
+    // One whose updates stopped as its shop's site paused says so ("Updates stopped"), counted once for each parcel.
+    val stopped = parcel.shopStopped
+    LaunchedEffect(parcel.id, stopped) { if (stopped != null) countStoppedShown(state.source, parcel.id, stopped, ShopShown.STOPPED_CARD) }
     val open = remember(state, parcel.id) {
         {
             shopReason?.let { state.source.action(ShopShown.LINE_OPEN, reason = it) }

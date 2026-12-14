@@ -136,6 +136,15 @@ internal interface AccountHost {
 
     /** Words for TalkBack to say, where Settings says what it did. */
     fun announce(text: String)
+
+    /**
+     * A site of Import from shops a parcel's page asked to sign in to again, answer the check of, or connect, which
+     * Import from shops opens for and begins ([tookShopAsk]).
+     */
+    val shopAsk: ShopSiteAsk? get() = null
+
+    /** Import from shops began what [shopAsk] asked, or Settings closed first. */
+    fun tookShopAsk() {}
 }
 
 /**
@@ -185,6 +194,7 @@ internal fun AccountSheetHost(state: AccountHost) {
         paneTitle = localized("settings.title"), id = "settings",
         detents = listOf(SheetDetent.Large),
         onClosed = {
+            state.tookShopAsk()
             nav.pushed.value = null
             nav.shop.value = null
             nav.addSite.value = false
@@ -336,6 +346,13 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
             nav.pushed.value = null
             nav.shop.value = null
         }
+    }
+    // A parcel's page asked to sign in to a site again: Import from shops opens, and begins it.
+    val shopAsk = state.shopAsk
+    LaunchedEffect(shopAsk, shopImportOffered) {
+        if (shopAsk == null || !shopImportOffered || nav.pushed.value == PAGE_SHOP_IMPORT) return@LaunchedEffect
+        source.view("shop-import")
+        nav.pushed.value = PAGE_SHOP_IMPORT
     }
     PredictiveBackHandler(enabled = pushed != null && !busy && !shopPushed) { progress ->
         try {

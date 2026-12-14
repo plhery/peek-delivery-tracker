@@ -14,6 +14,7 @@ import java.util.UUID
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -208,11 +209,12 @@ class ParcelOrdersTests {
         /** Each order brought from the phone: kept (true), refused for room (false), or a failure thrown. */
         var moving: (String) -> Boolean = { true }
 
-        override suspend fun move(label: String, note: String?, shop: ShopOrder?): Boolean {
+        override suspend fun move(label: String, note: String?, shop: ShopOrder?): MovedOrder? {
             requests += "move $label${note?.let { " ($it)" } ?: ""}${shop?.let { " $it" } ?: ""}"
-            val kept = moving(label)
-            if (kept) orders = orders + ParcelOrder(UUID(0, 20L + orders.size), label, note, "2026-10-29T10:00:00.000Z")
-            return kept
+            if (!moving(label)) return null
+            val order = ParcelOrder(UUID(0, 20L + orders.size), label, note, "2026-10-29T10:00:00.000Z")
+            orders = orders + order
+            return MovedOrder(order.id)
         }
     }
 
@@ -534,10 +536,46 @@ class ParcelOrdersTests {
     }
 
     @Test
+    fun aGuestsOrderFromAShopStillMatchesItsShopsOrderOnceItJoinsTheAccount() = runTest {
+        val defaults = MemoryDefaults()
+        val guest = ShopGuest(defaults)
+        val connections = ShopConnections(defaults)
+        val imports = ShopImports(defaults)
+        val before = guest.id
+        // Two orders a guest's read of amazon.fr kept without a number, and one the guest kept by hand.
+        val socks = shoes.copy(id = UUID(0, 31), label = "Socks", note = null, fromShop = FromShop(ShopId.Amazon, "Amazon"))
+        val mug = shoes.copy(id = UUID(0, 32), label = "Mug", note = null, fromShop = FromShop(ShopId.Amazon, "Amazon"))
+        DeviceOrders(defaults).save(listOf(socks, lamp, mug))
+        imports.order(before, "amazon.fr", "order-1/", socks.id)
+        imports.order(before, "amazon.fr", "order-2/", mug.id)
+        imports.parcel(before, "amazon.fr", "order-3/S3", UUID(0, 33))
+        val client = FakeClient()
+        val store = ParcelOrdersStore(client, DeviceOrders(defaults), moved = imports::movedOrder)
+
+        // Signing in: the orders join the account under new ids, the mug's only on a later start, after the guest's
+        // lines joined the account's.
+        client.moving = { it != "Mug" }
+        store.show(reader)
+        store.bringAlong(reader)
+        guest.handOver(reader.id, connections, imports)
+        client.moving = { true }
+        store.bringAlong(reader)
+
+        val orders = store.orders(reader).associateBy { it.label }
+        val lines = imports.of(reader.id, "amazon.fr")
+        // Each line names its order as the account keeps it, which a later read gives its number to.
+        assertEquals(orders.getValue("Socks").id, lines.getValue("order-1/").orderId)
+        assertEquals(orders.getValue("Mug").id, lines.getValue("order-2/").orderId)
+        assertEquals(UUID(0, 33), lines.getValue("order-3/S3").parcelId)
+        assertNotEquals(socks.id, orders.getValue("Socks").id)
+        assertTrue(DeviceOrders(defaults).load().isEmpty())
+    }
+
+    @Test
     fun anOrderBroughtAlongSendsItsShopDayAndStageAsKeepingOneDoes() = runTest {
         val shop = ShopOrder("Amazon", LocalDate.of(2026, 10, 26), OrderStage.Preparing)
         val moving = serving(jsonResponse(201, shoesJson))
-        assertTrue(client(moving).moveOrder("Running shoes", "Size 42", shop))
+        assertEquals(MovedOrder(UUID.fromString(shoesId)), client(moving).moveOrder("Running shoes", "Size 42", shop))
         assertEquals(
             Json.parseToJsonElement("""{"label":"Running shoes","note":"Size 42","shop":"Amazon","ordered_on":"2026-10-26","stage":"preparing","from_device":true}"""),
             Json.parseToJsonElement(moving.requests.single().text().orEmpty()),
@@ -551,12 +589,15 @@ class ParcelOrdersTests {
     @Test
     fun anOrderBroughtAlongSaysItCameFromThePhoneAndARefusalIsNoFailure() = runTest {
         val transport = serving(jsonResponse(201, shoesJson))
-        assertTrue(client(transport).moveOrder("Running shoes", "Size 42"))
+        // Kept, under the id the account gave it.
+        assertEquals(MovedOrder(UUID.fromString(shoesId)), client(transport).moveOrder("Running shoes", "Size 42"))
         val request = transport.requests.single()
         assertEquals("POST https://peek.example/api/orders", "${request.method} ${request.url}")
         assertEquals("""{"from_device":true,"label":"Running shoes","note":"Size 42"}""", request.text())
 
-        assertEquals(false, client(serving(jsonResponse(409, """{"error":"Your delivery box has reached its parcel limit"}"""))).moveOrder("Lamp", null))
+        assertNull(client(serving(jsonResponse(409, """{"error":"Your delivery box has reached its parcel limit"}"""))).moveOrder("Lamp", null))
+        // An answer that can't be read was still kept: it leaves the phone, without its id.
+        assertEquals(MovedOrder(null), client(serving(jsonResponse(201, "{}"))).moveOrder("Lamp", null))
         val failed = runCatching { client(serving(jsonResponse(500))).moveOrder("Lamp", null) }.exceptionOrNull()
         assertTrue("$failed", failed is DeliveryApiError.ServiceFailed)
 

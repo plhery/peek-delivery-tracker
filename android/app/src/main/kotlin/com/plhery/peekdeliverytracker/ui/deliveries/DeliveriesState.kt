@@ -77,6 +77,7 @@ import com.plhery.peekdeliverytracker.ui.setTextIfChanged
 import com.plhery.peekdeliverytracker.ui.settings.AccountHost
 import com.plhery.peekdeliverytracker.ui.settings.DELIVERY_UPDATES_PAGE
 import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_PAGE
+import com.plhery.peekdeliverytracker.ui.settings.ShopSiteAsk
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.Motion
 import com.plhery.peekdeliverytracker.ui.zoom.ZoomStack
@@ -1019,6 +1020,23 @@ internal class DeliveriesState(
         settleSheets()
         endArrival()
         source.view("account")
+    }
+
+    override var shopAsk by mutableStateOf<ShopSiteAsk?>(null)
+        private set
+
+    override fun tookShopAsk() {
+        shopAsk = null
+    }
+
+    /**
+     * A parcel's page's way back to the shop's [site] whose reading stopped: Settings opens on Import from shops, which
+     * begins the sign-in again, the check ([checking]) or the connection, as the site's own button there does. Its
+     * good read clears the pause, and with it the page's notice.
+     */
+    fun shopSignIn(site: String, checking: Boolean) {
+        shopAsk = ShopSiteAsk(site, checking)
+        account()
     }
 
     /** `showingAccount = false`: Settings closes, its Close, a drag, the back or what it did; the list is counted again. */

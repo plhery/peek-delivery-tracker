@@ -177,6 +177,7 @@ class FakeDeliveries(
     val actions = mutableListOf<String>()
     val outcomes = mutableListOf<DeliveryAnalytics.Outcome?>()
     val reasons = mutableListOf<String?>()
+    val spots = mutableListOf<String?>()
 
     /** Each screen counted is told here too, as the app tells the tabs' and the list's to one analytics. */
     var onView: (String) -> Unit = {}
@@ -772,10 +773,11 @@ class FakeDeliveries(
         onView(screen)
     }
 
-    override fun action(name: String, outcome: DeliveryAnalytics.Outcome?, reason: String?) {
+    override fun action(name: String, outcome: DeliveryAnalytics.Outcome?, reason: String?, spot: String?) {
         actions += name
         outcomes += outcome
         reasons += reason
+        spots += spot
     }
 
     override val version = "1.0"

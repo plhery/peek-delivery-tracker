@@ -5,8 +5,11 @@ import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.ShopId
+import com.plhery.peekdeliverytracker.core.api.ShopPause
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
 import java.time.ZoneId
@@ -37,6 +40,46 @@ class ShopOrdersTests {
 
     @After
     fun forget() = ShopShown.reset()
+
+    // A parcel whose updates stopped
+
+    /** An account's parcel Amazon delivers itself, imported from amazon.fr, which only the phone's reads move on. */
+    private fun phoneFollowed(paused: ShopPause? = ShopPause.SignedOut) = Parcel(
+        id = UUID(0, 2), trackingNumber = "TBA312345678901", label = "Kettle", carrier = CarrierId.AmazonLogistics,
+        createdAt = "2026-12-01T09:00:00Z", syncStatus = SyncStatus.Unsupported, notificationsMuted = false,
+        shop = ParcelShop("amazon.fr", readAt = "2026-12-10T08:00:00Z", paused = paused), fromShop = amazon,
+    )
+
+    @Test
+    fun aParcelOnlyThePhoneFollowsSaysItsUpdatesStoppedWhileItsSiteIsPaused() {
+        for (paused in ShopPause.entries) assertEquals(paused, phoneFollowed(paused).shopStopped)
+        // An Amazon number filed under another carrier is still Amazon's own delivery.
+        assertEquals(ShopPause.Check, phoneFollowed(ShopPause.Check).copy(carrier = CarrierId.Unknown).shopStopped)
+        assertNull(phoneFollowed(paused = null).shopStopped)
+        assertNull(phoneFollowed().copy(shop = null).shopStopped)
+    }
+
+    @Test
+    fun aParcelThatKeepsMovingOrIsOverSaysNothingOfItsSite() {
+        val delivered = TrackingEvent(UUID(0, 9), UUID(0, 2), TrackingStage.Delivered, "Delivered", null, "2026-12-11T10:00:00Z")
+        assertNull(phoneFollowed().copy(trackingEvents = listOf(delivered)).shopStopped)
+        assertNull(phoneFollowed().copy(archivedAt = "2026-12-12T10:00:00Z").shopStopped)
+        // Its carrier follows it, or the server follows the Amazon order's link: its updates go on.
+        assertNull(phoneFollowed().copy(trackingNumber = "1Z999AA10123456784", carrier = CarrierId.Ups).shopStopped)
+        assertNull(phoneFollowed().copy(trackingNumber = "402-1234567-1234567", carrier = CarrierId.AmazonOrder).shopStopped)
+    }
+
+    @Test
+    fun aStoppedParcelsNoticeNamesItsShopSaysWhyAndOffersTheWayBack() {
+        assertEquals("Amazon", phoneFollowed().stoppedShopName)
+        assertEquals("amazon.fr", phoneFollowed().copy(fromShop = null).stoppedShopName)
+        assertEquals("Updates from Amazon stopped", localizer.text("parcel.shopStopped.title", mapOf("shop" to phoneFollowed().stoppedShopName)))
+        val site = mapOf("site" to "amazon.fr")
+        assertEquals("amazon.fr signed you out. Sign in again to keep following this parcel.", localizer.text(ShopPause.SignedOut.stoppedKey, site))
+        assertEquals("amazon.fr wants to confirm it’s you. Confirm it to keep following this parcel.", localizer.text(ShopPause.Check.stoppedKey, site))
+        assertEquals("You disconnected amazon.fr. Connect it again to keep following this parcel.", localizer.text(ShopPause.Disconnected.stoppedKey, site))
+        assertEquals(listOf("Sign in", "Confirm it’s you", "Connect"), listOf(ShopPause.SignedOut, ShopPause.Check, ShopPause.Disconnected).map { localizer.text(it.buttonKey) })
+    }
 
     // An order's status
 

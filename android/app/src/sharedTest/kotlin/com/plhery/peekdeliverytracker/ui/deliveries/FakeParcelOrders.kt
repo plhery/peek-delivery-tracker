@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.ui.deliveries
 
+import com.plhery.peekdeliverytracker.core.MovedOrder
 import com.plhery.peekdeliverytracker.core.ParcelOrdersClient
 import com.plhery.peekdeliverytracker.core.ShopNames
 import com.plhery.peekdeliverytracker.core.ShopOrder
@@ -59,14 +60,15 @@ class FakeParcelOrdersClient : ParcelOrdersClient {
         orders = orders.filterNot { it.id == id }
     }
 
-    override suspend fun move(label: String, note: String?, shop: ShopOrder?): Boolean {
+    override suspend fun move(label: String, note: String?, shop: ShopOrder?): MovedOrder? {
         requests += "move $label" + (shop?.let { " from ${it.name}" } ?: "")
         moveFailure?.let { throw it }
-        orders = orders + ParcelOrder(
+        val order = ParcelOrder(
             id = UUID(0, 100L + orders.size), label = label, note = note, createdAt = ParcelOrderFixtures.CREATED_AT,
             fromShop = ShopNames.fromShop(shop?.name), orderedOn = shop?.orderedOn?.toString(), stage = shop?.stage,
         )
-        return true
+        orders = orders + order
+        return MovedOrder(order.id)
     }
 }
 

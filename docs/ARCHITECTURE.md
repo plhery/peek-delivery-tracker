@@ -822,8 +822,9 @@ Key server modules:
     made into it, with their sign-ins (the account reads the site with the guest's web data,
     `ShopImportHandover`; on Android the guest's WebView profile), so the shop doesn't ask
     again; a site the account already has keeps its own, and the guest's web data for it is
-    deleted. On Android the guest's added lines move with them, so nothing claimed is offered
-    again, and the next guest gets a new id.
+    deleted. On Android the guest's added lines move with them, an order's line following the
+    order to the id the account gives it, so nothing claimed is offered again, and the next
+    guest gets a new id.
   - The apps read the pages with rules the server serves (`GET /api/account/shop-import`,
     from `shared/shop-import/`): data, never code, with a format number, a version and an
     ETag. Each site (every Amazon marketplace, amazon.fr to amazon.co.jp) has its own sign-in

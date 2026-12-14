@@ -99,6 +99,12 @@ import kotlinx.coroutines.launch
 // Settings › Import from shops, which the server opens to some accounts only: the shops Peek reads orders from on this
 // phone, a shop's page before the reader signs in to it, and once they have, the shop's own screen of its sites.
 
+/**
+ * What a parcel's page asks Import from shops for a site whose reading stopped: to sign in to it again, answer its check
+ * ([checking]), or connect it again, as the site's own button in Settings does.
+ */
+internal data class ShopSiteAsk(val site: String, val checking: Boolean)
+
 /** The page pushed over the shops: [rules]' screen of its sites once one is connected here ([sites]), else its page to connect. */
 private data class ShopPage(val rules: ShopImportRules, val sites: Boolean)
 
@@ -163,6 +169,17 @@ internal fun ShopImportPages(
         val background = connections.any { it.site == site && it.background } ||
             connections.none { it.site == site } && connections.any { it.shop == rules.shop && it.background }
         signIn.open(rules.shop, site, background, checking)
+    }
+    // A parcel's page asked to sign in to its site again, answer its check or connect it: the shop's screen opens where
+    // the site is connected here, and the sign-in begins as the site's own button begins it.
+    val asked = state.shopAsk
+    LaunchedEffect(asked, offer) {
+        val ask = asked ?: return@LaunchedEffect
+        val rules = offer?.shops?.firstOrNull { rules -> rules.sites.any { it.site == ask.site } } ?: return@LaunchedEffect
+        state.tookShopAsk()
+        val here = connections.firstOrNull { it.site == ask.site }
+        if (connections.any { it.shop == rules.shop }) nav.shop.value = rules.shop
+        signInTo(rules, ask.site, here?.let { it.state == ShopConnection.State.Check } ?: ask.checking)
     }
     // The shop whose site a sign-in just connected for the first time: once its read is over, its other open sites are
     // offered while one isn't connected, so several sites' sign-ins follow one another.

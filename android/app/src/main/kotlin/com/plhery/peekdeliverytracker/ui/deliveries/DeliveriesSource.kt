@@ -413,8 +413,11 @@ interface DeliveriesSource {
 
     fun view(screen: String)
 
-    /** Counts the action `name`, with its outcome and why it failed in one fixed word ([DeliveryAnalytics.Event.reason]). */
-    fun action(name: String, outcome: DeliveryAnalytics.Outcome? = null, reason: String? = null)
+    /**
+     * Counts the action `name`, with its outcome, why it failed in one fixed word ([DeliveryAnalytics.Event.reason]), and
+     * where it was, as a card or a page ([DeliveryAnalytics.Event.spot]).
+     */
+    fun action(name: String, outcome: DeliveryAnalytics.Outcome? = null, reason: String? = null, spot: String? = null)
 
     /** When the list asks for a rating (ReviewPrompt): the days used, the bad days and the asks, kept on this phone. */
     val reviewPrompt: ReviewPrompt
@@ -830,7 +833,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
 
     override fun view(screen: String) = container.analytics.view(screen)
 
-    override fun action(name: String, outcome: DeliveryAnalytics.Outcome?, reason: String?) = container.analytics.action(name, outcome, reason = reason)
+    override fun action(name: String, outcome: DeliveryAnalytics.Outcome?, reason: String?, spot: String?) =
+        container.analytics.action(name, outcome, spot = spot, reason = reason)
 
     override val reviewPrompt get() = container.reviewPrompt
 

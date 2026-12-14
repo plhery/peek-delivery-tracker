@@ -501,12 +501,22 @@ class DeliveryApiClient(
 
     /**
      * Brings an order a guest kept on this phone into the account, with its note and [shop] (`from_device`, which the
-     * server counts as moved and the analytics leave out): true once kept, false when the account has no room for it
-     * (409).
+     * server counts as moved and the analytics leave out): its id in the account once kept, none when the account has no
+     * room for it (409). An answer that can't be read still counts as kept, without the id.
      */
-    suspend fun moveOrder(label: String, note: String?, shop: ShopOrder? = null): Boolean {
+    suspend fun moveOrder(label: String, note: String?, shop: ShopOrder? = null): MovedOrder? {
         val body = encode(CreateParcelOrderRequest.serializer(), orderRequest(label, note, shop, fromDevice = true))
-        return rawRequest(ORDERS, "POST", body, missing = 409).statusCode != 409
+        val response = rawRequest(ORDERS, "POST", body, missing = 409)
+        if (response.statusCode == 409) return null
+        return MovedOrder(
+            try {
+                decodeAnswer(ParcelOrder.serializer(), response.body).id
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                null
+            },
+        )
     }
 
     /** Renames an order and sets its note: an empty one, which the server takes as none, where [note] is null. */

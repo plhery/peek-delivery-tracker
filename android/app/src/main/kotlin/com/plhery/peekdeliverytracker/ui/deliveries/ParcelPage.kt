@@ -350,7 +350,8 @@ private fun PageScroll(state: DeliveriesState, parcel: Parcel, pageId: UUID, fee
             verticalArrangement = Arrangement.spacedBy(PAGE_SPACING),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            if (frozen) FrozenNote(parcel)
+            // A copy the service forgot says so; a parcel only the phone's reads of its shop moved on, that they stopped.
+            if (frozen) FrozenNote(parcel) else ShopStoppedNotice(state, parcel)
             val ground = PeekTheme.colors.paper
             fun paper(tag: String) = Modifier
                 .testTag(tag)

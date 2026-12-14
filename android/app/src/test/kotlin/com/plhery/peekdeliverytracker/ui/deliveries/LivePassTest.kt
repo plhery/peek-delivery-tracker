@@ -744,8 +744,11 @@ class LivePassTest {
         assertFalse(exists(PAGE_QUIET))
     }
 
-    /** The demo list with Cat tree at its label, its carrier GZYL, which writes the whole timeline ahead, with `written`. */
-    private fun preWritten(written: List<PlannedTrackingEvent>? = null): List<Parcel> = quietParcels().map { parcel ->
+    /**
+     * The demo list with Cat tree at its label, its carrier GZYL, which writes the whole timeline ahead, with `written`;
+     * Peek stopped checking it at `checksStoppedAt`.
+     */
+    private fun preWritten(written: List<PlannedTrackingEvent>? = null, checksStoppedAt: String? = null): List<Parcel> = quietParcels().map { parcel ->
         if (!parcel.label.startsWith("Cat tree")) {
             parcel
         } else {
@@ -753,6 +756,7 @@ class LivePassTest {
                 trackingEvents = parcel.trackingEvents.map { it.copy(stage = TrackingStage.Registered) },
                 writtenAheadBy = CarrierId.Gzyl,
                 writtenAheadEvents = written,
+                checksStoppedAt = checksStoppedAt,
             )
         }
     }
@@ -797,27 +801,47 @@ class LivePassTest {
         WrittenAheadShown.reset()
     }
 
-    // As ParcelDetail.writtenAhead.test.tsx: the newest step GZYL wrote ahead past the label is named on the card's flag
-    // and under the page's status, as no real scan, the rail dashed on to its stage.
+    // As ParcelDetail.writtenAhead.test.tsx: the newest step GZYL wrote ahead past the label is named with its day on the
+    // card's flag and under the page's status, as the carrier's plan and no scan, the rail dashed on to its stage.
     @Test
     fun aWrittenStepPastTheScansIsNamedOnItsCardAndItsPageDashedOnTheRailCountedOnce() {
         WrittenAheadShown.reset()
         WrittenAheadStepShown.reset()
         val departed = PlannedTrackingEvent(description = "Departed the origin facility", stage = TrackingStage.InTransit, occurredAt = "2026-10-25T07:00:00Z")
         show(parcels = preWritten(listOf(departed)))
-        val line = "Pre-written by GZYL, not a real scan: In transit"
-        assertEquals(1, compose.onAllNodes(hasText(line), useUnmergedTree = true).fetchSemanticsNodes().size)
+        val flag = "Carrier’s plan: In transit 25 Oct (not a scan)"
+        assertEquals(1, compose.onAllNodes(hasText(flag), useUnmergedTree = true).fetchSemanticsNodes().size)
         assertFalse(textExists("posts a pre-written timeline"))
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-written-ahead-step-shown" })
         open("Cat tree")
-        node(PAGE_WRITTEN_AHEAD).assertTextEquals(line)
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL’s plan: In transit on 25 Oct. Written when the order was made, not a scan.")
+        // Still checked on its own: nothing says Peek stopped.
+        assertFalse(exists(PAGE_CHECKS_STOPPED))
         // The status stays the scans'; the rail is filled to the label and dashed on to the written transit.
         assertEquals("##~~..", compose.onNode(SemanticsMatcher.keyIsDefined(JourneySteps)).fetchSemanticsNode().config[JourneySteps])
         assertTrue(textExists("Written in advance for"))
         compose.mainClock.advanceTimeBy(1_000)
         assertEquals(1, source.actions.count { it == "parcel-written-ahead-step-shown" })
         assertEquals(0, source.actions.count { it == "parcel-written-ahead-shown" })
+        WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
+    }
+
+    // As ParcelDetail.writtenAhead.test.tsx: once Peek stopped checking the parcel on its own, the card's flag and the page
+    // say so, the page on a line of its own under the plan; counted as the plan's line.
+    @Test
+    fun aParcelPeekStoppedCheckingSaysSoOnItsCardAndUnderThePlanOnItsPage() {
+        WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
+        val delivered = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-27T07:00:00Z")
+        show(parcels = preWritten(listOf(delivered), checksStoppedAt = "2026-10-28T08:00:00Z"))
+        assertEquals(1, compose.onAllNodes(hasText("Carrier’s plan: Delivered 27 Oct · Peek stopped checking"), useUnmergedTree = true).fetchSemanticsNodes().size)
+        open("Cat tree")
+        node(PAGE_WRITTEN_AHEAD).assertTextEquals("GZYL’s plan: Delivered on 27 Oct. Written when the order was made, not a scan.")
+        node(PAGE_CHECKS_STOPPED).assertTextEquals("Peek stopped checking: this carrier adds no real scans.")
+        compose.mainClock.advanceTimeBy(1_000)
+        assertEquals(1, source.actions.count { it == "parcel-written-ahead-step-shown" })
         WrittenAheadShown.reset()
         WrittenAheadStepShown.reset()
     }

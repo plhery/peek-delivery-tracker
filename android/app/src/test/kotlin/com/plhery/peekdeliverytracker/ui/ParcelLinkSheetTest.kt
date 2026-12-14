@@ -102,6 +102,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ADD
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ALREADY
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_ANNOUNCEMENT
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CARD
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CHECKS_STOPPED
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CLOSE
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FAILED
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FOLLOW
@@ -1110,7 +1111,8 @@ class ParcelLinkSheetTest {
         )
         show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) LinkFixtures.wrappedGift().preWritten() else LinkFixtures.viewer().preWritten() } })
         open()
-        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Pre-written by Yusuda, not a real scan: Delivered")
+        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Yusuda’s plan: Delivered on 29 Oct. Written when the order was made, not a scan.")
+        assertFalse(exists(LINK_CHECKS_STOPPED))
         assertFalse(shows("posts a pre-written timeline"))
         // Only who to ask under it, the rail dashed from the label to the written delivery, and the step it wrote shows at first.
         assertTrue(shows("If you have any questions, contact the seller"))
@@ -1124,8 +1126,31 @@ class ParcelLinkSheetTest {
         check(exists(LINK_SURPRISE))
         assertFalse(exists(LINK_WRITTEN_AHEAD))
         assertFalse(shows("pre-written"))
-        assertFalse(shows("Pre-written"))
+        assertFalse(shows("’s plan"))
         WrittenAheadShown.reset()
+        WrittenAheadStepShown.reset()
+    }
+
+    // As src/peek/ParcelPage.test.tsx: once Peek stopped checking the parcel on its own, the link says so under the plan,
+    // its card having no flag to say it; a gift on its way says nothing of it.
+    @Test
+    fun aLinkPeekStoppedCheckingSaysSoUnderTheCarriersPlan() {
+        WrittenAheadStepShown.reset()
+        val written = PlannedTrackingEvent(description = "Delivered", stage = TrackingStage.Delivered, occurredAt = "2026-10-29T09:30:00Z")
+        fun PublicParcelResponse.stopped() = copy(
+            parcel = parcel.copy(
+                trackingEvents = parcel.trackingEvents.map { it.copy(stage = TrackingStage.Registered) },
+                writtenAheadBy = CarrierId.Yusuda, writtenAheadEvents = listOf(written), checksStoppedAt = "2026-10-29T10:00:00Z",
+            ),
+        )
+        show(FakeParcelLinks().apply { read = { id, _ -> if (id == giftId) LinkFixtures.wrappedGift().stopped() else LinkFixtures.viewer().stopped() } })
+        open()
+        compose.onNodeWithTag(LINK_WRITTEN_AHEAD).assertTextEquals("Yusuda’s plan: Delivered on 29 Oct. Written when the order was made, not a scan.")
+        compose.onNodeWithTag(LINK_CHECKS_STOPPED).assertTextEquals("Peek stopped checking: this carrier adds no real scans.")
+        open(giftId)
+        check(exists(LINK_SURPRISE))
+        assertFalse(exists(LINK_CHECKS_STOPPED))
+        assertFalse(shows("Peek stopped checking"))
         WrittenAheadStepShown.reset()
     }
 

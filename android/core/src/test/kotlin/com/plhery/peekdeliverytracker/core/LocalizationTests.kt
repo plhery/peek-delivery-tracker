@@ -529,6 +529,26 @@ class LocalizationTests {
         }
     }
 
+    // As src/lib/format.test.ts: a carrier's plan names its day without the weekday, and the year only as the short date does.
+    @Test
+    fun aDayWithoutItsWeekdayInEveryLanguage() {
+        val localizer = Localizer(AppLanguage.En)
+        val date = assertNotNull(DateParser.deliveryDate("2026-09-12"))
+        val cases = listOf(
+            AppLanguage.En to "12 Sep", AppLanguage.De to "12. Sept", AppLanguage.Fr to "12 sept", AppLanguage.Ru to "12 сент",
+            AppLanguage.Zh to "9月12日",
+        )
+        for ((language, expected) in cases) {
+            localizer.language = language
+            assertEquals(expected, localizer.shortDate(date, now = date, weekday = false))
+        }
+        val nextYear = assertNotNull(DateParser.deliveryDate("2027-09-12"))
+        localizer.language = AppLanguage.En
+        assertEquals("12 Sep 2026", localizer.shortDate(date, now = nextYear, weekday = false))
+        localizer.language = AppLanguage.Zh
+        assertEquals("2026年9月12日", localizer.shortDate(date, now = nextYear, weekday = false))
+    }
+
     @Test
     fun singularCountsInEveryLanguage() {
         val localizer = Localizer(AppLanguage.En)

@@ -734,12 +734,19 @@ val Parcel.writtenAheadOnly: Boolean
         currentStage.let { it == null || it == TrackingStage.Pending || it == TrackingStage.Registered }
 
 /**
+ * Peek's schedule no longer checks the parcel (`checks_stopped_at`): the server sets it 30 days after a "Delivered" its
+ * carrier wrote in advance while no real scan came since, and a real scan clears it. A refresh or a link opened still
+ * checks it.
+ */
+val Parcel.checksStopped: Boolean get() = !checksStoppedAt.isNullOrEmpty()
+
+/**
  * How far the route the carrier wrote in advance (`writtenAheadBy`) takes the parcel past its scans: the newest of the
  * written steps whose time has passed (`writtenAheadEvents`), dated after every scan the carrier made and no step back
  * from the parcel's stage, as the web's `writtenAheadStep`. Readers expect to see the parcel move, so the card's flag and
- * the page name its stage, as pre-written and no real scan ([Localizer.writtenAheadStepLine]), the journey rail runs on
- * dashed to it, and the history shows the written steps open. The stage stays the scans'. Open parcels only. Two steps at
- * the same time: the later one in the list.
+ * the page name its stage and day as the carrier's plan, no scan ([Localizer.writtenAheadPlanFlag],
+ * [Localizer.writtenAheadPlanLine]), the journey rail runs on dashed to it, and the history shows the written steps open.
+ * The stage stays the scans'. Open parcels only. Two steps at the same time: the later one in the list.
  */
 val Parcel.writtenAheadStep: PlannedTrackingEvent?
     get() {
@@ -1022,12 +1029,13 @@ enum class ParcelAttention(val rawValue: String) {
      * What `parcel`'s flag says (`attentionLabel`). One that went quiet names the day of its current scan as a short
      * date ([Localizer.shortDate]): "No tracking update since Mon 12 Oct", so a parcel silent for a month doesn't read
      * as four days; one out for delivery on a round that is over, that no delivery was recorded yet; one whose carrier
-     * wrote its route ahead, how far that route goes as no real scan ([writtenAheadStep]), or, with no such step and
-     * nothing confirmed past the registration, that it is pre-written ([writtenAheadOnly]).
+     * wrote its route ahead, the carrier's plan past the scans, its stage and day, as no scan ([writtenAheadStep],
+     * [Localizer.writtenAheadPlanFlag]), or, with no such step and nothing confirmed past the registration, that it is
+     * pre-written ([writtenAheadOnly]).
      */
     fun label(parcel: Parcel, localizer: Localizer, now: Instant = AppClock.now()): String {
         // A carrier that wrote its route ahead: the flag names how far it goes, or says the timeline is pre-written.
-        if (this == Stalled || this == NotAnnounced) localizer.writtenAheadText(parcel)?.let { return it }
+        if (this == Stalled || this == NotAnnounced) localizer.writtenAheadFlagText(parcel, now)?.let { return it }
         // A round that is over names its day in the status line: the flag says only what is missing.
         if (this == Stalled && parcel.currentEvent?.stage == TrackingStage.OutForDelivery) return localizer.text("attention.noDeliveryYet")
         val latest = if (this == Stalled) parcel.currentEvent?.displayDate else null

@@ -419,9 +419,11 @@ internal fun LivePassCard(
                     Modifier.testTag(PAGE_PHONE_DIGITS_MORE),
                 ) { onEditCarrier(null, it) }
             }
-            // A carrier that wrote its route ahead: how far it goes past the scans, as no real scan, or, with no such step and
-            // nothing confirmed past the order's registration, that the timeline is pre-written.
-            val writtenAhead = if (frozen) null else localizer.writtenAheadText(parcel)
+            // A carrier that wrote its route ahead: its plan past the scans, its stage and day, as no scan, or, with no such
+            // step and nothing confirmed past the order's registration, that the timeline is pre-written; and once Peek
+            // stopped checking the parcel on its own, that too.
+            val writtenAhead = if (frozen) null else localizer.writtenAheadText(parcel, now)
+            val checksStopped = if (frozen) null else localizer.checksStoppedText(parcel)
             val writtenStep = if (frozen) null else parcel.writtenAheadStep
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 val carrier = identities.displayName(parcel.displayedCarrier, language)
@@ -455,9 +457,12 @@ internal fun LivePassCard(
                 if (roundOver) {
                     Text(localizer.text("attention.noDeliveryYet"), Modifier.testTag(PAGE_ROUND_OVER), color = secondary, style = type.caption.sfLines())
                 }
-                // How far the carrier's pre-written route goes, or that its timeline is pre-written, muted.
+                // The carrier's plan past the scans, or that its timeline is pre-written, then that Peek stopped checking, muted.
                 writtenAhead?.let {
                     Text(it, Modifier.testTag(PAGE_WRITTEN_AHEAD), color = secondary, style = type.caption.sfLines())
+                }
+                checksStopped?.let {
+                    Text(it, Modifier.testTag(PAGE_CHECKS_STOPPED), color = secondary, style = type.caption.sfLines())
                 }
                 // A copy Peek no longer updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A day
                 // Peek doubts is named as the carrier's ("Swiss Post estimate: tomorrow – Mon 14 Dec"), on two lines if need be.

@@ -96,6 +96,7 @@ fun Parcel(shared: PublicPackage): Parcel {
         plannedEvents = shared.plannedEvents,
         writtenAheadBy = shared.writtenAheadBy,
         writtenAheadEvents = shared.writtenAheadEvents,
+        checksStoppedAt = shared.checksStoppedAt,
         carrierOutage = shared.carrierOutage,
         destinationPlace = shared.destinationPlace,
         // Its `seen_at` is the phone's to keep (DeviceParcel.seenNewsAt).

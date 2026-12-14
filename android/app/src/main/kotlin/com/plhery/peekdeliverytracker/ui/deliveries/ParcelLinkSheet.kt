@@ -989,7 +989,8 @@ private fun SharedParcelCard(
     val secondary = colors.secondaryText
     val uriHandler = LocalUriHandler.current
     val placed = parcel.hasMappedPlace
-    val writtenAhead = if (gift) null else localizer.writtenAheadText(parcel)
+    val writtenAhead = if (gift) null else localizer.writtenAheadText(parcel, now())
+    val checksStopped = if (gift) null else localizer.checksStoppedText(parcel)
     val writtenStep = if (gift) null else parcel.writtenAheadStep
     WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !gift }) { source.action(it) }
     val arrived = !placed && parcel.currentStage == TrackingStage.Delivered && !large
@@ -1116,12 +1117,18 @@ private fun SharedParcelCard(
                     if (!gift && parcel.scheduledDelivery) {
                         EstimatesNote(parcel.displayedCarrier, color = secondary, style = type.caption.sfLines(), textAlign = textAlign)
                     }
-                    // A carrier that wrote its route ahead: how far it goes past the scans, as no real scan, or, with no such
-                    // step and nothing confirmed past the order's registration, that the timeline is pre-written; then only
-                    // who to ask.
+                    // A carrier that wrote its route ahead: its plan past the scans, its stage and day, as no scan, or, with no
+                    // such step and nothing confirmed past the order's registration, that the timeline is pre-written; once
+                    // Peek stopped checking the parcel on its own, that too; then only who to ask.
                     writtenAhead?.let {
                         Text(
                             it, Modifier.testTag(LINK_WRITTEN_AHEAD),
+                            color = secondary, style = type.caption.sfLines(), textAlign = textAlign,
+                        )
+                    }
+                    checksStopped?.let {
+                        Text(
+                            it, Modifier.testTag(LINK_CHECKS_STOPPED),
                             color = secondary, style = type.caption.sfLines(), textAlign = textAlign,
                         )
                     }
@@ -1608,6 +1615,7 @@ const val LINK_PIP = "parcelLink.pip"
 const val LINK_OUTAGE = "parcelLink.outage"
 const val LINK_OUTAGE_PAGE = "parcelLink.outagePage"
 const val LINK_WRITTEN_AHEAD = "parcelLink.writtenAhead"
+const val LINK_CHECKS_STOPPED = "parcelLink.checksStopped"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
 const val LINK_ADD = "parcelLink.add"

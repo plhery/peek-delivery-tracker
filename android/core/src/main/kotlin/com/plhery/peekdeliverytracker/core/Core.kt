@@ -1231,10 +1231,14 @@ object DateParser {
  * server's.
  */
 class JsonEncoder(private val sortedKeys: Boolean = false, private val swiftKeys: Boolean = false) {
-    fun <T> encode(serializer: SerializationStrategy<T>, value: T): ByteArray {
-        val element = tree.encodeToJsonElement(serializer, value).asSwiftWrites(serializer.descriptor)
-        return StringBuilder().also { it.write(element) }.toString().toByteArray(Charsets.UTF_8)
-    }
+    fun <T> encode(serializer: SerializationStrategy<T>, value: T): ByteArray = encode(element(serializer, value))
+
+    /** The tree [encode] writes for a value, for a file that adds keys of its own to it. */
+    fun <T> element(serializer: SerializationStrategy<T>, value: T): JsonElement =
+        tree.encodeToJsonElement(serializer, value).asSwiftWrites(serializer.descriptor)
+
+    /** Writes a tree as it stands: its keys sorted if this encoder sorts them, but not renamed. */
+    fun encode(element: JsonElement): ByteArray = StringBuilder().also { it.write(element) }.toString().toByteArray(Charsets.UTF_8)
 
     private fun JsonElement.asSwiftWrites(descriptor: SerialDescriptor): JsonElement = when {
         this is JsonObject && descriptor.kind == StructureKind.CLASS -> {

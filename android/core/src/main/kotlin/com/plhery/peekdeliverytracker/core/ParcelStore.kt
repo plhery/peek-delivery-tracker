@@ -9,6 +9,7 @@ import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestAddedBy
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesClock
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferencesDistance
@@ -48,6 +49,11 @@ import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonNull
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
 
 // From ParcelStore.swift: the parcels on screen, and everything done to them, for an account, the demo or this phone
 // alone. The offline cache is in ParcelCache.kt and the demo's parcels in DemoRepository.kt.
@@ -1743,17 +1749,69 @@ class ParcelStore(
     }
 
     suspend fun exportAccount(): File {
-        val data = if (isDemo || isGuest) {
-            exportEncoder.encode(
+        val data = when {
+            isDemo -> exportEncoder.encode(
                 DemoExport.serializer(),
-                DemoExport(exportedAt = DateParser.isoString(now()), mode = if (isDemo) "demo" else "device", packages = parcels),
+                DemoExport(exportedAt = DateParser.isoString(now()), mode = "demo", packages = parcels),
             )
-        } else {
-            api.exportAccount()
+            isGuest -> exportEncoder.encode(deviceExport())
+            else -> api.exportAccount()
         }
         val day = ParcelOrganizer.dayKey(now())
         return exportFiles.write("peek-export-$day.json", data)
     }
+
+    /**
+     * The parcels followed here as a guest's file writes them, as the web's does: each as last shown, with its name, the
+     * shop it came from, its link, when it was archived, and its private note with its files' names, then the orders
+     * still waiting for a number, each with its shop, the day it was ordered and its stage, under the names an account's
+     * file gives them. The owner keys stay out: a file passed around would let anyone forget the lookups or keep them.
+     */
+    fun deviceExport(): JsonObject {
+        val packages = parcels.map { parcel ->
+            // A file is no live view: the check under way stays out, and the note's files are named, not their bytes.
+            val shown = exportEncoder.element(Parcel.serializer(), parcel.copy(checkingSince = null, files = null)).jsonObject
+            val files = parcel.files.orEmpty().map { file ->
+                JsonObject(
+                    mapOf(
+                        "name" to JsonPrimitive(file.name), "type" to JsonPrimitive(file.contentType.rawValue),
+                        "size" to JsonPrimitive(file.size), "added" to JsonPrimitive(file.createdAt),
+                    ),
+                )
+            }
+            JsonObject(
+                buildMap {
+                    putAll(shown)
+                    device.linkId(parcel.id)?.let { put("link", JsonPrimitive(ParcelLinkRoute.address(id = it, baseUrl = configuration.apiBaseUrl))) }
+                    if (files.isNotEmpty()) put("files", JsonArray(files))
+                },
+            )
+        }
+        val kept = orders?.deviceFlow?.value.orEmpty()
+        return JsonObject(
+            buildMap {
+                put("exportedAt", JsonPrimitive(DateParser.isoString(now())))
+                put("mode", JsonPrimitive("device"))
+                put("packages", JsonArray(packages))
+                if (kept.isNotEmpty()) put("orders", JsonArray(kept.map(::exportedOrder)))
+            },
+        )
+    }
+
+    /** An order as an account's file writes it, without its id: what it does not know is left out. */
+    private fun exportedOrder(order: ParcelOrder): JsonObject = JsonObject(
+        buildMap {
+            put("label", JsonPrimitive(order.label))
+            put("note", order.note?.let(::JsonPrimitive) ?: JsonNull)
+            put("created_at", JsonPrimitive(order.createdAt))
+            order.fromShop?.let { put("from_shop", exportEncoder.element(FromShop.serializer(), it)) }
+            order.orderedOn?.let { put("ordered_on", JsonPrimitive(it)) }
+            order.stage?.let { stage ->
+                put("stage", JsonPrimitive(stage.rawValue))
+                order.stageAt?.let { put("stage_at", JsonPrimitive(it)) }
+            }
+        },
+    )
 
     /** The demo writes its sample parcels in the app's language. */
     fun demoLanguageChanged() {

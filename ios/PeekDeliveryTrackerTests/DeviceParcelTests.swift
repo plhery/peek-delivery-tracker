@@ -1086,6 +1086,82 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k", "read 22222222222A k by hand"])
     }
 
+    /// A guest's file is the web's: each parcel as shown, with its link, its shop, its note and its files' names, then the
+    /// orders kept here under the names an account's file gives them. No owner key and no check under way goes in.
+    func testAGuestsFileListsEachParcelWithItsLinkAndTheOrdersKeptHereWithoutAKey() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let root = FileManager.default.temporaryDirectory.appending(path: "GuestFileTests-\(UUID().uuidString)", directoryHint: .isDirectory)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let id = UUID(), other = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key, "22222222222B": key]
+        var trainers = ownLookup("22222222222A", id, label: "Trainers", checkedAt: Date())
+        trainers.note = "Size 42"
+        trainers.shop = "Amazon"
+        var lamp = ownLookup("22222222222B", other, label: "Lamp", number: "TESTPARCEL999", checkedAt: Date())
+        lamp.archivedAt = "2026-12-02T09:00:00Z"
+        storage.parcels = [trainers, lamp]
+        let files = LocalNoteFiles(space: "guest-file-\(root.lastPathComponent)", root: root)
+        var pdf = Data("%PDF-1.4\n".utf8)
+        pdf.append(Data(repeating: 0x20, count: 600))
+        let added = try files.add(PreparedNoteFile(data: pdf, name: "Receipt.pdf", type: .applicationPdf), to: "22222222222A")
+        var underWay = package(id)
+        underWay.checkingSince = DateParser.isoString(Date())
+        let answer = PublicParcelResponse(link: link("22222222222A"), package: underWay)
+        let device = DeviceParcels(client: client(Calls(), read: { $0 == "22222222222A" ? answer : nil }), storage: storage, noteFiles: files)
+        let orders = DeviceOrders(defaults: defaults)
+        orders.save([
+            ParcelOrder(id: UUID(), label: "Rain jacket", createdAt: "2026-12-03T08:00:00Z",
+                        details: ShopOrderDetails(shop: "amazon.fr", orderedOn: "2026-12-01", stage: .shipped)),
+            ParcelOrder(id: UUID(), label: "Tent", note: "Green", createdAt: "2026-12-04T08:00:00Z"),
+        ])
+        let configuration = PostcodeTestURLProtocol.configuration
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
+                                deviceOrders: orders, deviceNotifications: quietNotifications())
+        store.setDeliveryLiveActivitiesEnabled(false)
+        session.showWelcome()
+        XCTAssertEqual(store.parcels.count, 2)
+        XCTAssertEqual(store.orders.count, 2)
+        await store.readNotifiedLink("22222222222A", opened: true)
+        XCTAssertNotNil(store.parcels.first { $0.id == id }?.checkingSince)
+
+        let data = try JSONEncoder.deliveryTracker.encode(store.deviceExport(now: Date(timeIntervalSince1970: 1_796_000_000)))
+        let file = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        XCTAssertEqual(file["mode"] as? String, "device")
+        XCTAssertEqual(file["exportedAt"] as? String, DateParser.isoString(Date(timeIntervalSince1970: 1_796_000_000)))
+        let packages = try XCTUnwrap(file["packages"] as? [[String: Any]])
+        let first = try XCTUnwrap(packages.first { $0["id"] as? String == id.uuidString })
+        XCTAssertEqual(first["label"] as? String, "Trainers")
+        XCTAssertEqual(first["link"] as? String, "https://postcodes.test/p/22222222222A")
+        XCTAssertEqual(first["note"] as? String, "Size 42")
+        XCTAssertEqual(first["fromShop"] as? [String: String], ["id": "amazon", "name": "Amazon"])
+        XCTAssertNil(first["checkingSince"])
+        let listed = try XCTUnwrap(first["files"] as? [[String: Any]])
+        XCTAssertEqual(listed.count, 1)
+        XCTAssertEqual(listed.first?["name"] as? String, "Receipt.pdf")
+        XCTAssertEqual(listed.first?["type"] as? String, "application/pdf")
+        XCTAssertEqual(listed.first?["size"] as? Int, added.size)
+        XCTAssertEqual(Set(listed.first?.keys.map { $0 } ?? []), ["name", "type", "size", "added"])
+        let second = try XCTUnwrap(packages.first { $0["id"] as? String == other.uuidString })
+        XCTAssertEqual(second["link"] as? String, "https://postcodes.test/p/22222222222B")
+        XCTAssertEqual(second["archivedAt"] as? String, "2026-12-02T09:00:00Z")
+        XCTAssertNil(second["files"])
+        XCTAssertEqual(file["orders"] as? [NSDictionary], [
+            ["label": "Rain jacket", "note": NSNull(), "created_at": "2026-12-03T08:00:00Z", "from_shop": ["id": "amazon", "name": "Amazon"],
+             "ordered_on": "2026-12-01", "stage": "shipped", "stage_at": "2026-12-03T08:00:00Z"],
+            ["label": "Tent", "note": "Green", "created_at": "2026-12-04T08:00:00Z"],
+        ] as [NSDictionary])
+        let text = String(decoding: data, as: UTF8.self)
+        XCTAssertFalse(text.contains(key), "No owner key goes in the file")
+        XCTAssertFalse(text.contains("alertToken"))
+    }
+
     func testAForgottenCopyNeedsNoKeyOnFileAndOneBesideItOpensNothing() throws {
         var copy = DeviceParcel(linkID: "22222222222A", label: "", archivedAt: nil, parcel: Parcel(shared: package(UUID())), checkedAt: Date())
         copy.frozen = "2026-11-20T08:00:00Z"

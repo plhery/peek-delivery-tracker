@@ -1208,6 +1208,9 @@ final class DeviceParcels {
     /// The parcel this iPhone follows through a link, as the list shows it.
     func parcelID(linkID: String) -> UUID? { entries.first { $0.linkID == linkID }?.parcel.id }
 
+    /// The link a parcel followed here is read through.
+    func linkID(parcelID: UUID) -> String? { entries.first { $0.parcel.id == parcelID }?.linkID }
+
     /// Whether the parcel is a copy the service has forgotten, no longer updated.
     func isFrozen(id: UUID) -> Bool { entries.first { $0.parcel.id == id }?.isFrozen == true }
 

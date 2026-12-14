@@ -1691,6 +1691,86 @@ class DeviceParcelTests {
         assertEquals(listOf("read 22222222222A k", "read 22222222222A k"), calls.all)
     }
 
+    /**
+     * A guest's file is the web's: each parcel as shown, with its link, its shop, its note and its files' names, then the
+     * orders kept here under the names an account's file gives them. No owner key and no check under way goes in.
+     */
+    @Test
+    fun aGuestsFileListsEachParcelWithItsLinkAndTheOrdersKeptHereWithoutAKey() = runTest {
+        val folder = java.nio.file.Files.createTempDirectory("guest-file").toFile()
+        try {
+            val now = Instant.parse("2026-12-05T10:00:00Z")
+            val transport = RecordingTransport { jsonResponse(404) }
+            val (shoes, lamp) = UUID.randomUUID() to UUID.randomUUID()
+            val noteFiles = DeviceNoteFiles(java.io.File(folder, "notes"))
+            val receipt = "%PDF-1.4 receipt".encodeToByteArray()
+            noteFiles.add("22222222222A", NoteFileUpload(receipt, "Receipt.pdf", PackageFileType.ApplicationPdf))
+            val storage = Memory()
+            storage.keys = mapOf("22222222222A" to key, "22222222222B" to key)
+            storage.parcels = listOf(
+                parcel("22222222222A", "Trainers", shoes, date(now)).copy(note = "Size 42", shop = "Amazon"),
+                parcel("22222222222B", "Lamp", lamp, date(now), pkg(lamp, number = "TESTPARCEL999")).copy(archivedAt = "2026-12-02T09:00:00Z"),
+            )
+            val defaults = MemoryDefaults()
+            DeviceOrders(defaults).save(
+                listOf(
+                    ParcelOrder(
+                        id = UUID(0, 1), label = "Rain jacket", createdAt = "2026-12-03T08:00:00Z", fromShop = FromShop(ShopId.Amazon, "Amazon"),
+                        orderedOn = "2026-12-01", stage = OrderStage.Shipped, stageAt = "2026-12-03T08:00:00Z",
+                    ),
+                    ParcelOrder(id = UUID(0, 2), label = "Tent", note = "Green", createdAt = "2026-12-04T08:00:00Z"),
+                ),
+            )
+            val underWay = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(shoes).copy(checkingSince = "2026-12-05T10:00:00Z"))
+            val device = device(client(Calls(), read = { linkId -> underWay.takeIf { linkId == "22222222222A" } }), storage, backgroundScope, now = { now }, noteFiles = noteFiles)
+            val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
+            session.showWelcome()
+            var written: ByteArray? = null
+            val store = testParcelStore(
+                postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications(), now = { now },
+                orders = ParcelOrdersStore(AccountOrders(), DeviceOrders(defaults)),
+                exportFiles = ExportFiles { name, data -> written = data; java.io.File(folder, name) },
+            )
+            store.setDeliveryLiveActivitiesEnabled(false)
+            store.readNotifiedLink("22222222222A", opened = true)
+            assertEquals("2026-12-05T10:00:00Z", store.parcels.single { it.id == shoes }.checkingSince)
+
+            assertEquals("peek-export-2026-12-05.json", store.exportAccount().name)
+            val text = written!!.decodeToString()
+            val file = Json.parseToJsonElement(text).jsonObject
+            assertEquals("device", file["mode"]?.jsonPrimitive?.content)
+            assertEquals("2026-12-05T10:00:00Z", file["exportedAt"]?.jsonPrimitive?.content)
+            val packages = file["packages"]!!.jsonArray.map { it.jsonObject }
+            val first = packages.single { it["id"]?.jsonPrimitive?.content == shoes.toString().uppercase() }
+            assertEquals("Trainers", first["label"]?.jsonPrimitive?.content)
+            assertEquals("https://postcodes.test/p/22222222222A", first["link"]?.jsonPrimitive?.content)
+            assertEquals("Size 42", first["note"]?.jsonPrimitive?.content)
+            assertEquals(Json.parseToJsonElement("""{"id":"amazon","name":"Amazon"}"""), first["fromShop"])
+            assertNull(first["checkingSince"])
+            assertNotNull("The parcel goes under the names the iPhone's file gives it", first["trackingNumber"])
+            val listed = first["files"]!!.jsonArray.single().jsonObject
+            assertEquals(setOf("name", "type", "size", "added"), listed.keys)
+            assertEquals("Receipt.pdf", listed["name"]?.jsonPrimitive?.content)
+            assertEquals("application/pdf", listed["type"]?.jsonPrimitive?.content)
+            assertEquals(receipt.size.toString(), listed["size"]?.jsonPrimitive?.content)
+            val second = packages.single { it["id"]?.jsonPrimitive?.content == lamp.toString().uppercase() }
+            assertEquals("https://postcodes.test/p/22222222222B", second["link"]?.jsonPrimitive?.content)
+            assertEquals("2026-12-02T09:00:00Z", second["archivedAt"]?.jsonPrimitive?.content)
+            assertNull(second["files"])
+            assertEquals(
+                Json.parseToJsonElement(
+                    """[{"label":"Rain jacket","note":null,"created_at":"2026-12-03T08:00:00Z","from_shop":{"id":"amazon","name":"Amazon"},""" +
+                        """"ordered_on":"2026-12-01","stage":"shipped","stage_at":"2026-12-03T08:00:00Z"},""" +
+                        """{"label":"Tent","note":"Green","created_at":"2026-12-04T08:00:00Z"}]""",
+                ),
+                file["orders"],
+            )
+            assertFalse("No owner key goes in the file", key in text)
+        } finally {
+            folder.deleteRecursively()
+        }
+    }
+
     @Test
     fun aParcelWaitingForItsCarrierIsAskedAboutAtOnce() = runTest {
         val id = UUID.randomUUID()

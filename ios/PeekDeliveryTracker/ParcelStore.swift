@@ -1868,12 +1868,14 @@ final class ParcelStore: ObservableObject {
 
     func exportAccount() async throws -> URL {
         let data: Data
-        if isDemo || isGuest {
+        if isDemo {
             data = try JSONEncoder.deliveryTracker.encode(DemoExport(
                 exportedAt: DateParser.isoString(Date()),
-                mode: isDemo ? "demo" : "device",
+                mode: "demo",
                 packages: parcels
             ))
+        } else if isGuest {
+            data = try JSONEncoder.deliveryTracker.encode(deviceExport())
         } else {
             data = try await api.exportAccount()
         }
@@ -1882,6 +1884,17 @@ final class ParcelStore: ObservableObject {
             .appending(path: "peek-export-\(day).json")
         try data.write(to: url, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
         return url
+    }
+
+    /// A guest's file, as the web writes one: each parcel as shown, with its link, then the orders kept here.
+    func deviceExport(now: Date = Date()) -> DeviceExport {
+        DeviceExport(
+            exportedAt: DateParser.isoString(now),
+            packages: parcels.map { parcel in
+                DeviceExport.Package(parcel: parcel, link: device.linkID(parcelID: parcel.id).map { ParcelLinkRoute.address(id: $0, baseURL: configuration.apiBaseURL) })
+            },
+            orders: ordersOnDevice && !orders.isEmpty ? orders.map(DeviceExport.Order.init) : nil
+        )
     }
 
     /// The demo writes its sample parcels in the app's language.
@@ -3366,6 +3379,67 @@ private struct DemoExport: Encodable {
     let exportedAt: String
     let mode: String
     let packages: [Parcel]
+}
+
+/// The parcels followed here as a guest's file writes them, as the web's does: each as last shown, with its name, the
+/// shop it came from, its link, when it was archived, and its private note with its files' names, then the orders still
+/// waiting for a number, each with its shop, the day it was ordered and its stage, under the names an account's file
+/// gives them. The owner keys stay out: a file passed around would let anyone forget the lookups or keep them.
+struct DeviceExport: Encodable {
+    let exportedAt: String
+    let mode = "device"
+    let packages: [Package]
+    /// Left out when there are none.
+    let orders: [Order]?
+
+    struct Package: Encodable {
+        let parcel: Parcel
+        let link: URL?
+
+        private enum Keys: String, CodingKey { case link, files }
+
+        func encode(to encoder: any Encoder) throws {
+            var shown = parcel
+            // A file is no live view: the check under way stays out, and the note's files are named, not their bytes.
+            shown.checkingSince = nil
+            shown.files = nil
+            try shown.encode(to: encoder)
+            var container = encoder.container(keyedBy: Keys.self)
+            try container.encodeIfPresent(link?.absoluteString, forKey: .link)
+            let files = (parcel.files ?? []).map { File(name: $0.name, type: $0.contentType.rawValue, size: $0.size, added: $0.createdAt) }
+            if !files.isEmpty { try container.encode(files, forKey: .files) }
+        }
+    }
+
+    struct File: Encodable {
+        let name: String
+        let type: String
+        let size: Int
+        let added: String
+    }
+
+    /// An order as an account's file writes it, without its id: what it does not know is left out.
+    struct Order: Encodable {
+        let order: ParcelOrder
+
+        private enum Keys: String, CodingKey {
+            case label, note, stage
+            case createdAt = "created_at", fromShop = "from_shop", orderedOn = "ordered_on", stageAt = "stage_at"
+        }
+
+        func encode(to encoder: any Encoder) throws {
+            var container = encoder.container(keyedBy: Keys.self)
+            try container.encode(order.label, forKey: .label)
+            if let note = order.note { try container.encode(note, forKey: .note) } else { try container.encodeNil(forKey: .note) }
+            try container.encode(order.createdAt, forKey: .createdAt)
+            try container.encodeIfPresent(order.fromShop, forKey: .fromShop)
+            try container.encodeIfPresent(order.orderedOn, forKey: .orderedOn)
+            if let stage = order.stage {
+                try container.encode(stage, forKey: .stage)
+                try container.encodeIfPresent(order.stageAt, forKey: .stageAt)
+            }
+        }
+    }
 }
 
 private extension Data {

@@ -1426,6 +1426,9 @@ class DeviceParcels(
     /** The parcel this phone follows through a link, as the list shows it. */
     fun parcelId(linkId: String): UUID? = entries.firstOrNull { it.linkId.equalsCanonically(linkId) }?.parcel?.id
 
+    /** The link a parcel followed here is read through. */
+    fun linkId(parcelId: UUID): String? = entries.firstOrNull { it.parcel.id == parcelId }?.linkId
+
     /**
      * The account has these parcels now, or their links lead nowhere: the device lets go of them, and of their
      * notifications here, which the account's own take over.

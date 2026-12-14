@@ -42,6 +42,12 @@ begin
 end;
 $$;
 
+-- A carrier's minutes challenged on a day, or null without a row.
+create function pg_temp.challenged(p_carrier text, p_day date default (now() at time zone 'UTC')::date - 1) returns integer
+language sql as $$
+  select minutes_challenged from metrics.carrier_health_days where carrier = p_carrier and day = p_day;
+$$;
+
 -- The day's row of a carrier: samples/answered/failed/site_down/minutes_down.
 create function pg_temp.day(p_carrier text, p_day date default (now() at time zone 'UTC')::date - 1) returns text
 language sql as $$
@@ -78,6 +84,12 @@ select pg_temp.lookup('poste-italiane', 'TESTHD00013', pg_temp.at(-24 + 11), fal
 -- Still down, still asked: it runs on to now.
 select pg_temp.lookup('gls-fr', 'TESTHD00014', now() - interval '3 hours', false);
 select pg_temp.lookup('gls-fr', 'TESTHD00015', now() - interval '2 hours', false);
+-- Refusing, not down: a challenge on the trawl, then the carrier's own rate limit in the browser for another parcel,
+-- from 02:00 to its answer at 06:00.
+select pg_temp.lookup('skypostal', 'TESTHD00016', pg_temp.at(-4), true);
+select pg_temp.lookup('skypostal', 'TESTHD00016', pg_temp.at(2), false, 'challenge', null, 'trawl');
+select pg_temp.lookup('skypostal', 'TESTHD00017', pg_temp.at(3), false, 'rate_limited', null, 'browser');
+select pg_temp.lookup('skypostal', 'TESTHD00017', pg_temp.at(6), true, 'ok', null, 'trawl');
 -- A universal provider is no carrier.
 insert into public.tracking_health_samples (attempt_id, kind, subject, healthy, details, observed_at)
 values (gen_random_uuid(), 'provider', '17TRACK', false, '{"category": "transport"}', pg_temp.at(12));
@@ -103,6 +115,18 @@ begin
   end if;
   if pg_temp.day('brt') <> '2/0/2/0/0' or pg_temp.day('usps') <> '2/0/2/1/0' or pg_temp.day('dpd-fr') <> '2/0/2/2/0' then
     raise exception 'Failures that are no outage: brt %, usps %, dpd-fr %', pg_temp.day('brt'), pg_temp.day('usps'), pg_temp.day('dpd-fr');
+  end if;
+  if pg_temp.day('skypostal') <> '3/1/2/0/0' or pg_temp.challenged('skypostal') <> 240 then
+    raise exception 'skypostal refused from its first challenge to its answer, up: % and % minutes challenged',
+      pg_temp.day('skypostal'), pg_temp.challenged('skypostal');
+  end if;
+  -- brt's two challenges were never answered: the run lasts while it is asked, or ends at the last one a day on.
+  if pg_temp.challenged('brt') <> (case when pg_temp.at(11) >= now() - interval '1 day' then 840 else 60 end) then
+    raise exception 'brt refused from 10:00 on: % minutes challenged', pg_temp.challenged('brt');
+  end if;
+  if pg_temp.challenged('usps') <> 0 or pg_temp.challenged('colis-prive') <> 0 or pg_temp.challenged('seur') <> 0 then
+    raise exception 'One refusal, or a site down, is no run of refusals: usps %, colis-prive %, seur %',
+      pg_temp.challenged('usps'), pg_temp.challenged('colis-prive'), pg_temp.challenged('seur');
   end if;
   if pg_temp.day('poste-italiane', today - 2) <> '2/0/2/2/60' or pg_temp.day('poste-italiane') <> 'none' then
     raise exception 'An outage nobody asked about since ends at its last failure: % then %',

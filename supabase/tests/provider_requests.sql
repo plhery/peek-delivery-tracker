@@ -20,12 +20,15 @@ create temp table requests_before on commit drop as
 select * from metrics.provider_requests_daily where false;
 create temp table goals_before on commit drop as
 select * from metrics.goals_daily where false;
+create temp table naming_before on commit drop as
+select * from metrics.naming_calls_daily where false;
 do $$
 begin
   perform metrics.record_provider_requests((now() at time zone 'UTC')::date);
   perform metrics.record_goals((now() at time zone 'UTC')::date);
   insert into requests_before select * from metrics.provider_requests_daily where day = (now() at time zone 'UTC')::date;
   insert into goals_before select * from metrics.goals_daily where day = (now() at time zone 'UTC')::date;
+  insert into naming_before select * from metrics.naming_calls_daily where day = (now() at time zone 'UTC')::date;
 end;
 $$;
 
@@ -246,6 +249,40 @@ begin
   if (now() at time zone 'UTC')::time >= time '00:30'
       and counted is distinct from array['ParcelsApp:adapter_no_answer:1'] then
     raise exception 'A lookup our own pacing refused was counted as %', counted;
+  end if;
+end;
+$$;
+
+-- Naming calls: the checks of parcels filed under no carrier, by the parcel's age at the check. Of the parcels above,
+-- the unseen number (three lookups) and the one NewTrack named, added three days before less a few minutes; and a
+-- parcel added an hour ago that ParcelsApp names, Ship24's paced lookup aside. Providers asked beside a carrier name
+-- nothing. Grafana reads the counts and cannot write them.
+do $$
+declare
+  today constant date := (now() at time zone 'UTC')::date;
+  counted text;
+begin
+  if not has_table_privilege('metrics_reader', 'metrics.naming_calls_daily', 'SELECT')
+      or has_table_privilege('metrics_reader', 'metrics.naming_calls_daily', 'INSERT')
+      or has_table_privilege('anon', 'metrics.naming_calls_daily', 'SELECT') then
+    raise exception 'The naming calls are not Grafana''s alone to read';
+  end if;
+  insert into public.packages (id, user_id, one_off, tracking_number, carrier, current_stage, sync_status, created_at, last_synced_at, carrier_data)
+  values ('f5000000-0000-4000-8000-0000000000c1', null, true, 'ASKED0020', 'unknown', 'pending', 'waiting',
+    now() - interval '1 hour', now() - interval '5 minutes', '{}');
+  insert into public.tracking_sync_attempts (id, package_id, trigger, configured_carrier, source_carrier, outcome,
+    previous_stage, selected_stage, anomaly_codes, lookups, started_at, completed_at)
+  values ('f5000000-0000-4000-8000-0000000000c2', 'f5000000-0000-4000-8000-0000000000c1', 'added', 'unknown', 'unknown', 'updated',
+    null, 'in_transit', '{}', '{"ParcelsApp": "success", "Ship24": "paced"}', now() - interval '5 minutes', now() - interval '5 minutes');
+  perform metrics.record_provider_requests(today);
+  select string_agg(format('%s:%s/%s/%s', after.age, after.calls - coalesce(before.calls, 0),
+      after.parcels - coalesce(before.parcels, 0), after.with_history - coalesce(before.with_history, 0)), ' ' order by after.age)
+    into counted
+  from metrics.naming_calls_daily as after
+  left join naming_before as before using (day, age)
+  where after.day = today and after.calls > coalesce(before.calls, 0);
+  if (now() at time zone 'UTC')::time >= time '00:30' and counted is distinct from 'days_1_3:4/2/1 first_day:1/1/1' then
+    raise exception 'The naming calls counted %', counted;
   end if;
 end;
 $$;

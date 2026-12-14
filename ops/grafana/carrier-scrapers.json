@@ -1031,9 +1031,9 @@
       "type": "timeseries",
       "id": 101,
       "title": "Provider calls by purpose, hourly",
-      "description": "Lookups sent to the universal providers per hour, from Prometheus, by why they were sent: to name a number's carrier before one is filed (the preflight of the Add sheet and of a carrier check), or to follow a parcel. The counters restart with each deploy. Whatever the carrier filter.",
+      "description": "Lookups sent to the universal providers per hour, from Prometheus, by why they were sent: to name a number's carrier before one is filed (the preflight of the Add sheet and of a carrier check), or to follow a parcel. A check of a parcel filed under no carrier asks them to name it too, and counts here under following a parcel: the panel beside counts those per day, by the number's age. The counters restart with each deploy. Whatever the carrier filter.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 0, "y": 49, "w": 24, "h": 8},
+      "gridPos": {"x": 0, "y": 49, "w": 12, "h": 8},
       "interval": "1h",
       "targets": [
         {
@@ -1073,6 +1073,43 @@
         ]
       },
       "options": {"legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"}, "tooltip": {"mode": "multi", "sort": "desc"}}
+    },
+    {
+      "type": "timeseries",
+      "id": 110,
+      "title": "Naming calls of parcels with no carrier, per day, by the number's age",
+      "description": "Lookups that checks of parcels filed under no carrier sent to the universal providers each full UTC day, asking them to name the carrier, by the parcel's age at the check: its first day, days 1–3, days 3–7, a week and more. The Add sheet's own naming lookups belong to no check: they are the \"Naming the carrier\" bars beside. From metrics.naming_calls_daily, which supabase/migrations/20261214020000_naming_calls_by_age.sql defines.",
+      "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
+      "gridPos": {"x": 12, "y": 49, "w": 12, "h": 8},
+      "targets": [
+        {
+          "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  coalesce(sum(calls) filter (where age = 'first_day'), 0) as \"First day\",\n  coalesce(sum(calls) filter (where age = 'days_1_3'), 0) as \"Days 1–3\",\n  coalesce(sum(calls) filter (where age = 'days_3_7'), 0) as \"Days 3–7\",\n  coalesce(sum(calls) filter (where age = 'older'), 0) as \"A week and more\"\nfrom metrics.naming_calls_daily\nwhere $__timeFilter(day) and day < (now() at time zone 'UTC')::date\ngroup by day\norder by 1"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {"drawStyle": "bars", "lineWidth": 1, "fillOpacity": 80, "showPoints": "never", "spanNulls": true, "axisSoftMin": 0, "barAlignment": 1, "stacking": {"mode": "normal", "group": "A"}},
+          "color": {"mode": "fixed", "fixedColor": "#3987e5"}
+        },
+        "overrides": [
+          {"matcher": {"id": "byName", "options": "First day"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#3987e5"}}]},
+          {"matcher": {"id": "byName", "options": "Days 1–3"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#199e70"}}]},
+          {"matcher": {"id": "byName", "options": "Days 3–7"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#c98500"}}]},
+          {"matcher": {"id": "byName", "options": "A week and more"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "#d95926"}}]}
+        ]
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "none"}
+      }
     },
     {
       "type": "row",
@@ -1321,8 +1358,8 @@
     {
       "type": "table",
       "id": 104,
-      "title": "Carriers down longest",
-      "description": "Carriers whose own site was down in the range, longest first: the days with any downtime, the hours down in all, their lookups and the share that failed for whatever reason, and the last day they were down. From metrics.carrier_health_days, as the timeline beside it.",
+      "title": "Carriers down or refusing longest",
+      "description": "Carriers whose own site was down, or refused every lookup with a challenge or its own rate limit, in the range, longest first: the days with either, the hours down and the hours refusing in all, their lookups and the share that failed for whatever reason, and the last day of either. A carrier that refuses is up, so its hours count apart from those down. From metrics.carrier_health_days, as the timeline beside it, which shows the hours down only.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
       "gridPos": {"x": 16, "y": 73, "w": 8, "h": 10},
       "timeFrom": "90d",
@@ -1333,7 +1370,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "select carrier,\n  count(*) filter (where minutes_down > 0) as days_down,\n  round(sum(minutes_down) / 60.0, 1) as hours_down,\n  sum(samples) as lookups,\n  round(sum(failed)::numeric / nullif(sum(samples), 0), 4) as failed_share,\n  max(day) filter (where minutes_down > 0) as last_down\nfrom metrics.carrier_health_days\nwhere $__timeFilter(day)\ngroup by carrier\nhaving sum(minutes_down) > 0\norder by hours_down desc, carrier\nlimit 30"
+          "rawSql": "select carrier,\n  count(*) filter (where minutes_down > 0 or minutes_challenged > 0) as days_down,\n  round(sum(minutes_down) / 60.0, 1) as hours_down,\n  round(sum(minutes_challenged) / 60.0, 1) as hours_challenged,\n  sum(samples) as lookups,\n  round(sum(failed)::numeric / nullif(sum(samples), 0), 4) as failed_share,\n  max(day) filter (where minutes_down > 0 or minutes_challenged > 0) as last_down\nfrom metrics.carrier_health_days\nwhere $__timeFilter(day)\ngroup by carrier\nhaving sum(minutes_down) > 0 or sum(minutes_challenged) > 0\norder by sum(minutes_down) + sum(minutes_challenged) desc, carrier\nlimit 30"
         }
       ],
       "transformations": [
@@ -1345,6 +1382,7 @@
               "carrier": "Carrier",
               "days_down": "Days",
               "hours_down": "Hours down",
+              "hours_challenged": "Hours refusing",
               "lookups": "Lookups",
               "failed_share": "Failed",
               "last_down": "Last down"
@@ -1361,6 +1399,10 @@
           },
           {
             "matcher": {"id": "byName", "options": "Hours down"},
+            "properties": [{"id": "decimals", "value": 1}]
+          },
+          {
+            "matcher": {"id": "byName", "options": "Hours refusing"},
             "properties": [{"id": "decimals", "value": 1}]
           },
           {

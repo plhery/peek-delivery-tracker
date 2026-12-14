@@ -762,7 +762,10 @@ check that changed the parcel stored its history, so one at most per check. A pr
 
 A reason with many requests and few that changed a parcel is where asking less costs least.
 The Add preflight's lookups belong to no check: they count in `carrier_lookup_total` alone,
-which the row's hourly panels and the "Busiest provider" tile read.
+which the row's hourly panels and the "Busiest provider" tile read. A check of a parcel filed under
+no carrier asks the providers to name it, and Prometheus counts those lookups as `tracking`:
+`metrics.naming_calls_daily` counts them per UTC day by the parcel's age at the check (its first
+day, days 1–3, 3–7, a week and more), with the parcels they were for and those that found a history.
 `TRACKING_UNIVERSAL_PROVIDERS` limits or stops the providers ([ROUTING.md](ROUTING.md)).
 
 The gap is the unfinished parcels whose latest answer came from a provider, and the followed
@@ -777,9 +780,11 @@ and yesterday's once more as of its end): each carrier's own lookups, those its 
 those that found no site, and the minutes it was down. Down is what the incidents' outage is (below): every failure
 at its site since it last answered found no site, for two parcels or three lookups over an hour. An outage runs from
 its first failure to the next answer; one still unanswered runs on while the carrier is asked, and ends at its last
-failure once nothing has asked it for a day, as its incident closes. A state timeline shows each day's minutes down
-for the 20 carriers down longest in the range, beside the carriers ranked by hours down. Universal providers are not
-carriers there.
+failure once nothing has asked it for a day, as its incident closes. A site that refuses, with a challenge or its
+own rate limit, is up: the minutes it refused every lookup, through any step, for two parcels or three lookups over an
+hour, until it answered again, count apart as minutes challenged. A state timeline shows each day's minutes down for
+the 20 carriers down longest in the range, beside the carriers ranked by hours down and refusing. Universal providers
+are not carriers there.
 
 The week's goals and the ten carriers that hold most of the gap:
 

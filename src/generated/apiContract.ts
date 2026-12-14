@@ -63378,13 +63378,13 @@ export const CARRIER_CAPABILITIES = {
   "amazon-order": {
     "displayName": "Amazon order",
     "displayNames": {
-      "en": "Amazon order",
-      "de": "Amazon-Bestellung",
-      "fr": "Commande Amazon",
-      "it": "Ordine Amazon",
-      "es": "Pedido de Amazon",
-      "pt": "Encomenda Amazon",
-      "pl": "Zamówienie Amazon"
+      "en": "Amazon",
+      "de": "Amazon",
+      "fr": "Amazon",
+      "it": "Amazon",
+      "es": "Amazon",
+      "pt": "Amazon",
+      "pl": "Amazon"
     },
     "color": "#ff9900",
     "selectable": false,

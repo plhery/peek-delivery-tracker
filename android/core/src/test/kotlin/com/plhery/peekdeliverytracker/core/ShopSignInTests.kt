@@ -200,4 +200,49 @@ class ShopSignInTests {
         assertFalse(read.copy(state = ShopConnection.State.SignedOut).dueOnOpening(10_000 + gap))
         assertFalse(read.copy(state = ShopConnection.State.Check).dueOnOpening(10_000 + gap))
     }
+
+    /**
+     * A site allowed to is read while the app is closed every 6 hours while something of it waits on this phone, else
+     * once a day, an hour early for the checks' leeway.
+     */
+    @Test
+    fun aSiteAllowedToIsReadInTheBackgroundEverySixHoursWhileSomethingWaitsElseDaily() {
+        val hour = 60 * 60 * 1000L
+        val read = ShopConnection("amazon", "amazon.fr", ShopConnection.State.Connected, since = 1_000, background = true, read = 10_000)
+        assertFalse(read.dueInBackground(10_000 + 5 * hour - 1, waits = true))
+        assertTrue(read.dueInBackground(10_000 + 5 * hour, waits = true))
+        assertFalse(read.dueInBackground(10_000 + 23 * hour - 1, waits = false))
+        assertTrue(read.dueInBackground(10_000 + 23 * hour, waits = false))
+        // Never read, it counts from its sign-in.
+        assertTrue(read.copy(read = null).dueInBackground(1_000 + 5 * hour, waits = true))
+        // Not allowed to, or waiting for the reader, it isn't read.
+        assertFalse(read.copy(background = false).dueInBackground(10_000 + 30 * hour, waits = true))
+        assertFalse(read.copy(state = ShopConnection.State.SignedOut).dueInBackground(10_000 + 30 * hour, waits = true))
+        assertFalse(read.copy(state = ShopConnection.State.Check).dueInBackground(10_000 + 30 * hour, waits = true))
+    }
+
+    @Test
+    fun readingInTheBackgroundIsAllowedForAShopsSitesAlikeAndAskedOnce() {
+        val defaults = MemoryDefaults()
+        val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val two = UUID.fromString("00000000-0000-4000-8000-000000000002")
+        val connections = ShopConnections(defaults)
+        connections.connected(one, "amazon", "amazon.fr", background = false)
+        connections.connected(one, "amazon", "amazon.de", background = false)
+        connections.connected(one, "temu", "temu.com", background = false)
+        assertFalse(connections.anyBackground(one))
+
+        connections.background(one, "amazon", true)
+        assertEquals(listOf(true, true, false), connections.connections(one).map { it.background })
+        assertTrue(ShopConnections(defaults).anyBackground(one))
+        connections.background(one, "amazon", false)
+        assertFalse(connections.anyBackground(one))
+
+        assertFalse(connections.askedBackground(one, "amazon"))
+        connections.askBackground(one, "amazon")
+        connections.askBackground(one, "amazon")
+        assertTrue(ShopConnections(defaults).askedBackground(one, "amazon"))
+        assertFalse(connections.askedBackground(one, "temu"))
+        assertFalse(connections.askedBackground(two, "amazon"))
+    }
 }

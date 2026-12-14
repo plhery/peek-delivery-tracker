@@ -470,6 +470,31 @@ class ShopReadingTests {
     }
 
     @Test
+    fun theLinesANotificationToldOfAreKeptApartFromThoseShown() {
+        val defaults = MemoryDefaults()
+        val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val imports = ShopImports(defaults)
+        imports.saw(one, "amazon.fr", listOf("a/"))
+        imports.tell(one, "amazon.fr", listOf("b/", "c/"))
+        imports.tell(one, "amazon.fr", listOf("c/", "d/"))
+        assertEquals(setOf("b/", "c/", "d/"), ShopImports(defaults).told(one, "amazon.fr"))
+        assertEquals(setOf("a/"), imports.seen(one, "amazon.fr"))
+        assertEquals(emptySet<String>(), imports.told(one, "amazon.de"))
+    }
+
+    /** A site is read every 6 hours in the background while an order kept for its number is 14 days old at most, or a parcel only the phone follows is on its way. */
+    @Test
+    fun aSiteWaitsWhileAnOrderKeptIsRecentOrThePhoneFollowsAParcel() {
+        val today = LocalDate.parse("2026-12-14")
+        assertFalse(shopSiteWaits(emptyList(), phoneFollows = false, today))
+        assertTrue(shopSiteWaits(emptyList(), phoneFollows = true, today))
+        assertTrue(shopSiteWaits(listOf(LocalDate.parse("2026-11-30")), phoneFollows = false, today))
+        assertFalse(shopSiteWaits(listOf(LocalDate.parse("2026-11-29")), phoneFollows = false, today))
+        // An order of an unknown day waits.
+        assertTrue(shopSiteWaits(listOf(LocalDate.parse("2026-01-01"), null), phoneFollows = false, today))
+    }
+
+    @Test
     fun aPackageNotReadThisTimeWaitsForTheNextRead() {
         val list = shopPickList(orders, readings(amazonDelivered), inPeek = emptySet(), shop = "Amazon")
         // The kettle alone is read: its order is all delivered, and the lamp's order waits.

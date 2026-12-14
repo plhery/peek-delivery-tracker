@@ -169,7 +169,7 @@ internal class ShopRead(
     val profile: String,
     private val served: String,
     private val reader: String,
-    private val account: UUID,
+    val account: UUID,
     private val imports: ShopImports,
     private val pace: ShopAddPace,
     private val now: () -> Instant = AppClock::now,

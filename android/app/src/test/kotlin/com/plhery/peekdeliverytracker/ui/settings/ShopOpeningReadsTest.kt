@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
+import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
@@ -17,6 +18,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.PHONE
@@ -37,7 +39,10 @@ import com.plhery.peekdeliverytracker.ui.settings.FakeShop.key
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.track
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
 import java.time.Duration
+import java.time.Instant
 import java.util.UUID
+import kotlinx.coroutines.launch
+import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -45,6 +50,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -112,6 +118,102 @@ class ShopOpeningReadsTest {
     }
 
     private fun counted(name: String) = source.actions.indices.filter { source.actions[it] == name }.map { source.reasons[it] }
+
+    @After
+    fun restoreClock() {
+        AppClock.source = Instant::now
+    }
+
+    /**
+     * amazon.fr connected [ago] ago and not read since, read in the background where [allowed], its pages the fake
+     * shop's, with the app closed: nothing is composed. The parcels read where [listed].
+     */
+    private fun closed(ago: Duration, allowed: Boolean = true, listed: Boolean = true, prepare: FakeDeliveries.() -> Unit = {}) {
+        ShopConnections(defaults) { AppClock.now().minus(ago) }.connected(account, "amazon", "amazon.fr", background = allowed)
+        source = FakeDeliveries(DemoCards.parcels(), reader, shopImportDefaults = defaults).apply {
+            shopImportFake.offer = offer()
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+            val pages = FakeShop.pages()
+            shopPages.shop = { pages[it] }
+            if (listed) listReadAt.value = AppClock.now()
+            prepare()
+        }
+    }
+
+    /** The reads while the app is closed, run to their end: what each notification would tell, by site and lines. */
+    private fun readInBackground(): List<Pair<String, Set<String>>> {
+        val told = mutableListOf<Pair<String, Set<String>>>()
+        var done = false
+        source.scope.launch {
+            source.shopFinds.readInBackground(source, account, compose.activity) { read, picks -> told += read.site.site to picks.map { it.key }.toSet() }
+            done = true
+        }
+        repeat(60) { if (!done) shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1)) }
+        assertTrue(done)
+        return told
+    }
+
+    /**
+     * A site allowed to is read while the app is closed, in a page of its own torn down after, as on opening; the read
+     * is counted by how it ended, and the packages it found are told once: a later read doesn't tell of them again.
+     */
+    @Test
+    fun aSiteAllowedToIsReadWhileTheAppIsClosedAndWhatItFoundIsToldOnce() {
+        closed(ago = Duration.ofHours(25))
+        assertEquals(listOf("amazon.fr" to lines), readInBackground())
+        val page = source.shopPages.made.single()
+        assertEquals(shopProfile(account, "amazon.fr"), page.profile)
+        assertEquals(listOf(ORDERS, track(KETTLE, "S1"), track(KETTLE, "S2"), track(LAMP, "S4")), page.loads)
+        assertEquals(1, page.torn)
+        assertEquals(1, source.reloads)
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        assertEquals(listOf<String?>("read"), counted("shop-import-bg-read"))
+        assertEquals(lines, ShopImports(defaults).told(account, "amazon.fr"))
+        // What it found waits in the list's line, for the app's next opening.
+        assertEquals(4, source.shopFinds.count)
+
+        // A day on, the site is read again and tells nothing new.
+        val later = AppClock.now().plus(Duration.ofHours(25))
+        AppClock.source = { later }
+        assertTrue(readInBackground().isEmpty())
+        assertEquals(2, source.shopImportFake.results.size)
+        assertEquals(listOf<String?>("read", "read"), counted("shop-import-bg-read"))
+    }
+
+    /** Not allowed to, or read lately with nothing waiting, a site isn't read while the app is closed, nor are the parcels. */
+    @Test
+    fun aSiteNotAllowedToOrReadLatelyIsntReadWhileTheAppIsClosed() {
+        closed(ago = Duration.ofHours(25), allowed = false)
+        assertTrue(readInBackground().isEmpty())
+        assertTrue(source.shopPages.made.isEmpty())
+        assertEquals(0, source.reloads)
+
+        closed(ago = Duration.ofHours(7))
+        assertTrue(readInBackground().isEmpty())
+        assertTrue(source.shopPages.made.isEmpty())
+        assertTrue(counted("shop-import-bg-read").isEmpty())
+    }
+
+    /** An order kept for its number makes its site read 6 hours on, not a day. */
+    @Test
+    fun aSiteWithAnOrderKeptForItsNumberIsReadSixHoursOn() {
+        val notebook = UUID(0, 42)
+        closed(ago = Duration.ofHours(7)) {
+            parcelOrdersClient.orders = listOf(ParcelOrder(notebook, "Notebook", createdAt = AppClock.now().minus(Duration.ofDays(2)).toString()))
+        }
+        ShopImports(defaults).order(account, "amazon.fr", "$NOTEBOOK/", notebook)
+        readInBackground()
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+    }
+
+    /** An account's sites wait for the next check where its parcels can't be read, lest the packages in Peek seem new. */
+    @Test
+    fun anAccountsSitesWaitWhereItsParcelsCantBeRead() {
+        closed(ago = Duration.ofHours(25), listed = false)
+        assertTrue(readInBackground().isEmpty())
+        assertEquals(1, source.reloads)
+        assertTrue(source.shopPages.made.isEmpty())
+    }
 
     @Test
     fun aSiteDueIsReadOnOpeningAndWhatItFoundWaitsInOneLine() {

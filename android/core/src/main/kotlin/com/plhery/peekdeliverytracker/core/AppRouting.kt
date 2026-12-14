@@ -298,6 +298,9 @@ sealed class NativeRoute {
     /** A notification about a parcel followed through its link on this phone, without an account. */
     data class Link(val id: String) : NativeRoute()
 
+    /** The notification of the packages a read of a shop's [site] found while the app was closed: their pick list. */
+    data class ShopFound(val site: String) : NativeRoute()
+
     companion object {
         /** Swift's `init?(url:)`: the app's own scheme. */
         operator fun invoke(url: String): NativeRoute? {
@@ -318,6 +321,7 @@ sealed class NativeRoute {
          */
         operator fun invoke(remoteNotification: Map<String, Any?>): NativeRoute? {
             val payload = remoteNotification
+            if (payload["kind"] as? String == SHOP_FOUND) return (payload["shop_site"] as? String)?.takeIf { it.isNotBlank() }?.let(::ShopFound)
             if (payload["kind"] as? String == "friend_accepted") {
                 val friendId = (payload["friend_id"] as? String)?.let(::uuid)
                 if (friendId != null) return Friend(friendId)
@@ -327,6 +331,9 @@ sealed class NativeRoute {
             val parcelId = (payload["parcel_id"] as? String)?.let(::uuid) ?: return null
             return Parcel(parcelId)
         }
+
+        /** The `kind` of the notification the app posts itself for packages a read found while it was closed ([ShopFound]). */
+        const val SHOP_FOUND = "shop_found"
     }
 }
 

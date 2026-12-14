@@ -275,7 +275,7 @@ fun DeliveriesTab(
         // run and never sees a still one run; that scene could then claim the list's entry from the list a back went
         // to, and neither drew it.
         // Import from shops' read on opening, its page under the list; and the pick list of what it found.
-        ShopOpeningReads(source)
+        ShopOpeningReads(source, inbox)
         key(arrangement) {
             NavDisplay(
                 backStack = backStack,

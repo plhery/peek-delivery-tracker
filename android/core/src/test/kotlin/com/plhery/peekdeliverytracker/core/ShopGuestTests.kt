@@ -282,6 +282,8 @@ class ShopGuestTests {
         imports.order(before, "amazon.fr", "order-2/", UUID(0, 2))
         imports.parcel(account, "amazon.fr", "order-2/", UUID(0, 3))
         imports.saw(before, "amazon.fr", listOf("order-1/S1", "order-4/"))
+        imports.tell(before, "amazon.fr", listOf("order-5/"))
+        connections.askBackground(before, "amazon")
 
         guest.handOver(account, connections, imports)
 
@@ -297,6 +299,11 @@ class ShopGuestTests {
             imports.of(account, "amazon.fr"),
         )
         assertEquals(setOf("order-1/S1", "order-4/"), imports.seen(account, "amazon.fr"))
+        assertEquals(setOf("order-5/"), imports.told(account, "amazon.fr"))
+        assertTrue(imports.told(before, "amazon.fr").isEmpty())
+        // Asked once whether Amazon is read in the background, they aren't asked again.
+        assertTrue(connections.askedBackground(account, "amazon"))
+        assertFalse(connections.askedBackground(before, "amazon"))
         assertTrue(imports.of(before, "amazon.fr").isEmpty())
         // The next guest is someone new, whose web data no account shares.
         assertNotEquals(before, guest.id)

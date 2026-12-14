@@ -7943,6 +7943,64 @@
     },
     {
       "type": "table",
+      "id": 126,
+      "title": "Import from shops: reading while the app is closed, per week, guest or account",
+      "description": "Reading a shop's sites on the reader's device while Peek is closed, on Android, each week (from Monday, UTC) and platform. Asked: the one-time ask, once a site of the shop was read, by shop. Allowed: its Allow. Switched on and Switched off: the shop's screen's switch, by shop. Reads: a site read while the app was closed (every 6 hours while an order waits for its number or a parcel only the phone follows is on its way, else daily), by how it ended: reached the orders (read, nothing new), stopped by the shop (signed out, a check) or failed (not understood, failed). Notifications shown: one that told of packages a read found, by site. Notifications opened: one tapped, its pick list shown, by site. From Umami's shop-import-bg-shown, shop-import-bg-allow, shop-import-bg-on, shop-import-bg-off, shop-import-bg-read, shop-import-bg-found-shown and shop-import-bg-found-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 396,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), seen as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, case m.string_value when 'account' then 'Account' else 'Guest' end as who, e.event_name, r.string_value as reason\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value in ('account', 'anonymous')\n  left join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\n  where $__timeFilter(e.created_at)\n    and e.event_name in ('shop-import-bg-shown', 'shop-import-bg-allow', 'shop-import-bg-on', 'shop-import-bg-off', 'shop-import-bg-read', 'shop-import-bg-found-shown', 'shop-import-bg-found-open')\n)\nselect c.week as \"Week\", substr(c.platform, 3) as \"Platform\", c.who as \"Who\",\n  count(*) filter (where c.event_name = 'shop-import-bg-shown') as \"Asked\",\n  count(*) filter (where c.event_name = 'shop-import-bg-allow') as \"Allowed\",\n  count(*) filter (where c.event_name = 'shop-import-bg-on') as \"Switched on\",\n  count(*) filter (where c.event_name = 'shop-import-bg-off') as \"Switched off\",\n  count(*) filter (where c.event_name = 'shop-import-bg-read') as \"Reads\",\n  count(*) filter (where c.event_name = 'shop-import-bg-read' and c.reason in ('read', 'nothing')) as \"Reached the orders\",\n  count(*) filter (where c.event_name = 'shop-import-bg-read' and c.reason in ('signed_out', 'check')) as \"Stopped by the shop\",\n  count(*) filter (where c.event_name = 'shop-import-bg-read' and c.reason in ('not_understood', 'failed')) as \"Failed\",\n  count(*) filter (where c.event_name = 'shop-import-bg-found-shown') as \"Notifications shown\",\n  count(*) filter (where c.event_name = 'shop-import-bg-found-open') as \"Notifications opened\"\nfrom seen c\ngroup by c.week, c.platform, c.who\norder by c.week desc, c.platform, c.who"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "table",
       "id": 113,
       "title": "Shops on orders and parcels: shown and opened, per week and shop, guest or account",
       "description": "An order's card in its shop's colours, and the line under a parcel's name that says the shop it was bought from (\"From Temu\"), as an app's import, an assistant or an email named the shop. Per week (from Monday, UTC), platform and shop (amazon, temu and the other shops Peek knows, else other): order cards shown (each order at most once a page load or app launch), orders opened from them, parcel cards shown with the line (each parcel at most once a page load or app launch) and those parcels opened. The apps count it from their release after this panel. From Umami's shop-order-shown, shop-order-open, shop-line-shown and shop-line-open events.",
@@ -7952,7 +8010,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 396,
+        "y": 404,
         "w": 24,
         "h": 9
       },
@@ -8010,7 +8068,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 405,
+        "y": 413,
         "w": 24,
         "h": 8
       },
@@ -8064,7 +8122,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 413,
+        "y": 421,
         "w": 24,
         "h": 1
       },
@@ -8081,7 +8139,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 414,
+        "y": 422,
         "w": 24,
         "h": 9
       },
@@ -8151,7 +8209,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 423,
+        "y": 431,
         "w": 24,
         "h": 1
       },
@@ -8168,7 +8226,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 424,
+        "y": 432,
         "w": 24,
         "h": 9
       },
@@ -8238,7 +8296,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 433,
+        "y": 441,
         "w": 24,
         "h": 1
       },
@@ -8255,7 +8313,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 434,
+        "y": 442,
         "w": 12,
         "h": 8
       },
@@ -8313,7 +8371,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 434,
+        "y": 442,
         "w": 6,
         "h": 8
       },
@@ -8376,7 +8434,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 434,
+        "y": 442,
         "w": 6,
         "h": 8
       },
@@ -8439,7 +8497,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 442,
+        "y": 450,
         "w": 24,
         "h": 9
       },
@@ -8497,7 +8555,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 451,
+        "y": 459,
         "w": 24,
         "h": 8
       },

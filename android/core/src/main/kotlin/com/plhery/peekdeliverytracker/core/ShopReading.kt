@@ -265,6 +265,18 @@ fun shopSettled(added: Map<String, ShopImport>, followed: Set<UUID>): Set<String
     added.filter { (_, line) -> line.parcelId?.let { it !in followed } == true }.keys
 
 /**
+ * Whether something of a site waits on this phone, so that it is read every [ShopConnection.BACKGROUND_WAITING_GAP]
+ * while the app is closed rather than once a day: an order kept for its number ordered (or kept) on one of [kept] no
+ * more than [SHOP_WAIT_DAYS] before [today], or one unknown day; or a parcel only the phone follows still on its way
+ * ([phoneFollows]).
+ */
+fun shopSiteWaits(kept: List<LocalDate?>, phoneFollows: Boolean, today: LocalDate): Boolean =
+    phoneFollows || kept.any { it == null || !it.isBefore(today.minusDays(SHOP_WAIT_DAYS)) }
+
+/** How long an order kept for its number makes its site read more often while the app is closed: 14 days. */
+const val SHOP_WAIT_DAYS = 14L
+
+/**
  * Whether a read asks the shop for the share link of a package whose Track page it read ([parcel], by [key]): one on its
  * way, not in Peek yet, that the shop delivers itself ([shop] being its name) or whose page names no carrier's number,
  * so that only the phone could follow it. Peek's server follows it from its share link.

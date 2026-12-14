@@ -89,6 +89,7 @@ internal fun SettingsAlert(
     destructive: Boolean = false,
     actionEnabled: Boolean = true,
     field: AlertField? = null,
+    cancel: String? = null,
     onAction: () -> Unit,
 ) {
     val localizer = LocalLocalizer.current
@@ -124,7 +125,7 @@ internal fun SettingsAlert(
                 AlertTextField(field, focus)
             }
             Spacer(Modifier.height(if (field != null) ALERT_BUTTONS_GAP else ALERT_WORDS_GAP))
-            AlertActions(localizer.text("common.cancel"), action, actionTag, destructive, actionEnabled, onCancel, onAction)
+            AlertActions(cancel ?: localizer.text("common.cancel"), action, actionTag, destructive, actionEnabled, onCancel, onAction)
         }
     }
 }

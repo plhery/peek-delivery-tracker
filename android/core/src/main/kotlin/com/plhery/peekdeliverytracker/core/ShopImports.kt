@@ -56,15 +56,23 @@ class ShopImports(private val defaults: UserDefaults) {
     fun order(account: UUID, site: String, key: String, id: UUID) = put(account, site, key, ShopImport(order = id.toString()))
 
     /** The keys of the lines of [site]'s pick lists [account] was shown on this device. */
-    fun seen(account: UUID, site: String): Set<String> = readSeen(account)[site].orEmpty().toSet()
+    fun seen(account: UUID, site: String): Set<String> = readSeen(seenKey(account))[site].orEmpty().toSet()
 
     /** [account] was shown [keys] in a pick list of [site]: kept, the latest [MOST_SEEN] of each site. */
-    fun saw(account: UUID, site: String, keys: Collection<String>) {
-        val all = readSeen(account)
+    fun saw(account: UUID, site: String, keys: Collection<String>) = add(seenKey(account), site, keys)
+
+    /** The keys of the lines of [site] a notification told [account] of, found while the app was closed. */
+    fun told(account: UUID, site: String): Set<String> = readSeen(toldKey(account))[site].orEmpty().toSet()
+
+    /** A notification told [account] of [keys] of [site]: none of them is told again. */
+    fun tell(account: UUID, site: String, keys: Collection<String>) = add(toldKey(account), site, keys)
+
+    private fun add(storage: String, site: String, keys: Collection<String>) {
+        val all = readSeen(storage)
         val kept = all[site].orEmpty()
         val added = keys.filterNot { it in kept }.distinct()
         if (added.isEmpty()) return
-        defaults.set(ApiJson.encodeToString(SEEN, all + (site to (kept + added).takeLast(MOST_SEEN))), forKey = seenKey(account))
+        defaults.set(ApiJson.encodeToString(SEEN, all + (site to (kept + added).takeLast(MOST_SEEN))), forKey = storage)
     }
 
     /**
@@ -79,15 +87,20 @@ class ShopImports(private val defaults: UserDefaults) {
             defaults.set(ApiJson.encodeToString(ALL, merged), forKey = key(to))
             defaults.removeObject(forKey = key(from))
         }
-        val seen = readSeen(from)
+        val seen = readSeen(seenKey(from))
         if (seen.isNotEmpty()) {
             for ((site, keys) in seen) saw(to, site, keys)
             defaults.removeObject(forKey = seenKey(from))
         }
+        val told = readSeen(toldKey(from))
+        if (told.isNotEmpty()) {
+            for ((site, keys) in told) tell(to, site, keys)
+            defaults.removeObject(forKey = toldKey(from))
+        }
     }
 
-    private fun readSeen(account: UUID): Map<String, List<String>> = try {
-        defaults.string(forKey = seenKey(account))?.let { ApiJson.decodeFromString(SEEN, it) }.orEmpty()
+    private fun readSeen(storage: String): Map<String, List<String>> = try {
+        defaults.string(forKey = storage)?.let { ApiJson.decodeFromString(SEEN, it) }.orEmpty()
     } catch (_: Exception) {
         emptyMap()
     }
@@ -120,5 +133,7 @@ class ShopImports(private val defaults: UserDefaults) {
         fun key(account: UUID) = "sdt.shopImports.v1.$account"
 
         fun seenKey(account: UUID) = "sdt.shopImportsSeen.v1.$account"
+
+        fun toldKey(account: UUID) = "sdt.shopImportsTold.v1.$account"
     }
 }

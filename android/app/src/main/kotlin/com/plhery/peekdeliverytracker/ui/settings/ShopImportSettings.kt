@@ -195,6 +195,40 @@ internal fun ShopImportPages(
         val shown = page?.takeIf { it.sites && it.rules.shop == shop } ?: return@LaunchedEffect
         if (shown.rules.openSites.any { open -> connections.none { it.site == open.site } }) nav.addSite.value = true
     }
+    // Once a site of the shop on its screen has been read, and nothing else is under way, the reader is asked once on
+    // this phone whether its sites may be read while the app is closed, counted as it shows ("shop-import-bg-shown", by
+    // shop) and as they allow it ("shop-import-bg-allow").
+    var askingBackground by remember(account) { mutableStateOf<String?>(null) }
+    LaunchedEffect(page, reading, signIn.asked, nav.addSite.value, connections) {
+        val shop = page?.takeIf { it.sites }?.rules?.shop ?: return@LaunchedEffect
+        val sites = connections.filter { it.shop == shop }
+        if (reading != null || signIn.asked != null || nav.addSite.value || askingBackground != null) return@LaunchedEffect
+        if (sites.none { it.read != null } || sites.any { it.background } || source.shopConnections.askedBackground(account, shop)) return@LaunchedEffect
+        source.shopConnections.askBackground(account, shop)
+        source.action("shop-import-bg-shown", reason = shop)
+        askingBackground = shop
+    }
+    val menus = LocalSheetMenus.current
+    DisposableEffect(menus, askingBackground) {
+        val shop = askingBackground
+        if (shop != null) {
+            menus?.content = {
+                SettingsAlert(
+                    title = localizer.text("shopImport.bg.title"),
+                    message = localizer.text("shopImport.bg.text"),
+                    action = localizer.text("shopImport.bg.allow"),
+                    actionTag = SHOP_IMPORT_BACKGROUND_ALLOW,
+                    cancel = localizer.text("shopImport.notNow"),
+                    onCancel = { askingBackground = null },
+                ) {
+                    askingBackground = null
+                    source.action("shop-import-bg-allow", reason = shop)
+                    source.shopConnections.background(account, shop, true)
+                }
+            }
+        }
+        onDispose { if (shop != null) menus?.content = null }
+    }
     val connectFocus = remember { AccessibilityFocus() }
     val addSiteFocus = remember { AccessibilityFocus() }
     val popShop = {
@@ -238,6 +272,10 @@ internal fun ShopImportPages(
                             signInTo(shown.rules, trouble.site, trouble.state == ShopConnection.State.Check)
                         },
                         onAddSite = { nav.addSite.value = true },
+                        onBackground = { on ->
+                            source.action(if (on) "shop-import-bg-on" else "shop-import-bg-off", reason = shown.rules.shop)
+                            source.shopConnections.background(account, shown.rules.shop, on)
+                        },
                         onDisconnect = { sites, all ->
                             for (site in sites) {
                                 val profile = source.shopConnections.profile(account, site)
@@ -269,7 +307,7 @@ internal fun ShopImportPages(
         } else {
             ShopConnectPage(shown.rules, shopScroll, onBack = popShop) { site ->
                 source.action("shop-import-sign-in", reason = site)
-                // Nothing reads while the app is closed yet: a site connects without background reading.
+                // A shop's first site connects without reading in the background: the reader is asked once it has been read.
                 signIn.open(shown.rules.shop, site, background = false)
             }
         }
@@ -757,6 +795,7 @@ private fun ShopSitesPage(
     onSignIn: (ShopConnection) -> Unit,
     onAddSite: () -> Unit,
     onDisconnect: (sites: List<String>, all: Boolean) -> Unit,
+    onBackground: (Boolean) -> Unit,
 ) {
     val source = state.source
     val localizer = LocalLocalizer.current
@@ -842,6 +881,12 @@ private fun ShopSitesPage(
                     SettingsButtonRow(localizer.text("shopImport.addSite", mapOf("shop" to rules.name)), SHOP_IMPORT_ADD_SITE, onAddSite, symbol = "plus", chevron = true)
                 }
             }
+        }
+        SettingsGroup {
+            SettingsToggleRow(
+                connections.any { it.background }, onBackground, localized("shopImport.bg.toggle"), SHOP_IMPORT_BACKGROUND,
+                detail = localized("shopImport.bg.detail"),
+            )
         }
         SettingsGroup {
             Text(
@@ -1029,6 +1074,8 @@ internal const val SHOP_IMPORT_SITES = "$SETTINGS_SHEET.shopSites"
 internal const val SHOP_IMPORT_READ_NOW = "$SHOP_IMPORT_SITES.readNow"
 internal const val SHOP_IMPORT_ADD_SITE = "$SHOP_IMPORT_SITES.add"
 internal const val SHOP_IMPORT_DISCONNECT_ALL = "$SHOP_IMPORT_SITES.disconnectAll"
+internal const val SHOP_IMPORT_BACKGROUND = "$SHOP_IMPORT_SITES.background"
+internal const val SHOP_IMPORT_BACKGROUND_ALLOW = "$SHOP_IMPORT_SITES.background.allow"
 internal const val SHOP_IMPORT_DISCONNECT_CONFIRM = "$SHOP_IMPORT_SITES.disconnect"
 internal const val SHOP_IMPORT_SITE_READ = "$SHOP_IMPORT_SITES.menu.read"
 internal const val SHOP_IMPORT_SITE_DISCONNECT = "$SHOP_IMPORT_SITES.menu.disconnect"

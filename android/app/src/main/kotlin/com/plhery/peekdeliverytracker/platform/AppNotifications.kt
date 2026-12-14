@@ -91,26 +91,26 @@ class AppNotifications(
 
     /**
      * Posts the push with data `data`, on the thread it comes on: nothing without a title or a body, nor where the phone
-     * doesn't allow it, though a link's has its parcel read all the same ([linkArrived]). Its times are on the clock
-     * chosen in Settings, else the phone's as it is now ([Device.appUses24HourTime]). A link's line leads with the name
-     * this phone gave its parcel ([named]). The channels are made first if the app never made them, in the language last
-     * saved.
+     * doesn't allow it, though a link's has its parcel read all the same ([linkArrived]); answers whether it was posted.
+     * Its times are on the clock chosen in Settings, else the phone's as it is now ([Device.appUses24HourTime]). A link's
+     * line leads with the name this phone gave its parcel ([named]). The channels are made first if the app never made
+     * them, in the language last saved.
      */
-    fun post(data: Map<String, String>) {
+    fun post(data: Map<String, String>): Boolean {
         val route = NativeRoute(remoteNotification = data)
         if (route is NativeRoute.Link) {
             if (Looper.myLooper() == Looper.getMainLooper()) linkArrived(route.id) else main.post { linkArrived(route.id) }
         }
         val title = data["title"].orEmpty()
         val told = deviceClockBody(data, use24HourTime = Device.appUses24HourTime(context)) ?: data["body"].orEmpty()
-        if (title.isEmpty() && told.isEmpty()) return
-        if (!manager.areNotificationsEnabled()) return
+        if (title.isEmpty() && told.isEmpty()) return false
+        if (!manager.areNotificationsEnabled()) return false
         val name = data["link_id"]?.let { linkId -> runCatching { parcelName(linkId) }.getOrNull() }
         val body = named(told, name, lowercase = data["after_name"] == "lowercase")
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
             ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
         ) {
-            return
+            return false
         }
         if (manager.getNotificationChannel(PARCELS) == null || manager.getNotificationChannel(FRIENDS) == null) {
             val defaults = PreferencesDefaults.standard(context)
@@ -135,6 +135,7 @@ class AppNotifications(
         if (quiet) {
             if (Looper.myLooper() == Looper.getMainLooper()) friendActivity() else main.post { friendActivity() }
         }
+        return true
     }
 
     /**
@@ -203,8 +204,11 @@ class AppNotifications(
         /** The tag of the friends' group's summary. */
         const val FRIENDS_SUMMARY = "friends"
 
-        /** The push's keys the service sends, all strings: `push_kind` says what it is about ([com.plhery.peekdeliverytracker.core.PushKind]). */
-        val KEYS = listOf("title", "body", "kind", "push_kind", "friend_id", "link_id", "parcel_id")
+        /**
+         * The push's keys the service sends, all strings: `push_kind` says what it is about ([com.plhery.peekdeliverytracker.core.PushKind]).
+         * `shop_site` is the app's own notification's, of packages a read found while it was closed ([NativeRoute.ShopFound]).
+         */
+        val KEYS = listOf("title", "body", "kind", "push_kind", "friend_id", "link_id", "parcel_id", "shop_site")
 
         /** How the tag of a notification without a collapse id begins, a random UUID after it. */
         private const val OWN_TAG = "push-"
@@ -226,6 +230,7 @@ class AppNotifications(
             is NativeRoute.Friend -> friendTag(route.id)
             is NativeRoute.Link -> "link-${route.id}"
             is NativeRoute.Parcel -> route.id.toString()
+            is NativeRoute.ShopFound -> shopFoundTag(route.site)
             else -> null
         }
 
@@ -234,8 +239,12 @@ class AppNotifications(
             is NativeRoute.Friend -> FRIENDS_GROUP
             is NativeRoute.Link -> "link-${route.id}"
             is NativeRoute.Parcel -> route.id.toString()
+            is NativeRoute.ShopFound -> shopFoundTag(route.site)
             else -> null
         }
+
+        /** A site's notification of packages a read found while the app was closed: the next one replaces it. */
+        private fun shopFoundTag(site: String): String = "shop-$site"
 
         private fun friendTag(friendId: UUID): String = "friend-$friendId"
 

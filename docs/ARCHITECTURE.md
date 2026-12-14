@@ -926,6 +926,16 @@ Key server modules:
     opens by itself, and nothing is added without the reader. On the Mac the same sites due
     are read every hour while Peek runs in the menu bar, unless a read is under way or the
     reader is in an import sheet.
+  - On Android a shop's sites are also read while Peek is closed, once the reader allows it:
+    asked once after a site of the shop was first read, then by a switch on the shop's
+    screen. A WorkManager check every 6 hours, on a network and with the battery not low,
+    first reads the parcels and orders (an account's sites wait for the next check if its
+    parcels can't be read), then reads a site every 6 hours while an order kept for its
+    number is 14 days old at most or a parcel only the phone follows is on its way, and
+    once a day otherwise, for new orders. None runs while the app is in front. The packages
+    a read finds that the reader hasn't been shown nor told of wait in the list's line and
+    make a notification ("2 new Amazon packages") that opens their pick list. The iPhone
+    reads only in front.
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it is Amazon's share link
     (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own

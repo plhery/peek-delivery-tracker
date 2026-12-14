@@ -180,6 +180,13 @@ class AppRoutingTests {
     }
 
     @Test
+    fun theNotificationOfPackagesFoundInTheBackgroundOpensItsSitesPickList() {
+        assertEquals(NativeRoute.ShopFound("amazon.fr"), NativeRoute(remoteNotification = mapOf("kind" to "shop_found", "shop_site" to "amazon.fr")))
+        assertNull(NativeRoute(remoteNotification = mapOf("kind" to "shop_found", "shop_site" to "")))
+        assertNull(NativeRoute(remoteNotification = mapOf("kind" to "shop_found")))
+    }
+
+    @Test
     fun parcelLinksOpenFromTheAppsOwnHostAndScheme() {
         val base = "https://peektracker.com"
         val id = "k7Qm2xHd9RtW"

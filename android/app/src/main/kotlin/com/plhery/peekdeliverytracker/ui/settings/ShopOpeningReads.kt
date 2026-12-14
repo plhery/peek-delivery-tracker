@@ -1,5 +1,7 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
+import android.content.Context
+import android.view.View
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -14,24 +16,50 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import com.plhery.peekdeliverytracker.core.AppClock
+import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.ShopConnection
+import com.plhery.peekdeliverytracker.core.ShopPick
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.isArchived
+import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.openSites
+import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.shopOwner
+import com.plhery.peekdeliverytracker.core.shopSiteWaits
+import com.plhery.peekdeliverytracker.platform.ShopBackgroundReads
+import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesInbox
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
 import com.plhery.peekdeliverytracker.ui.theme.rememberHaptics
+import java.time.LocalDate
+import java.time.ZoneOffset
+import java.time.format.DateTimeParseException
 import java.util.UUID
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 
 // Import from shops reads the sites connected on this device as Peek comes to the front (TECH.md, "Refresh"): out of
 // sight, under the parcel list, at most every 30 minutes a site. A read fills in the orders kept without a number and
 // moves on the parcels the phone follows; the packages it finds that the reader wasn't shown wait in one line on the
 // list, "2 new Amazon packages", whose Review opens their pick list. Nothing opens by itself.
+
+/** The day of an order's [day]: "2026-12-14", or an instant's day; null where it reads as neither. */
+private fun orderDay(day: String): LocalDate? = try {
+    LocalDate.parse(day.take(10))
+} catch (_: DateTimeParseException) {
+    null
+}
 
 /** A read on opening that found packages the reader wasn't shown, and how many. */
 internal data class ShopFind(val read: ShopRead, val fresh: Int)
@@ -60,6 +88,9 @@ class ShopFinds {
     /** How many packages [found] holds, across its sites. */
     internal val count: Int get() = found.sumOf { it.fresh }
 
+    /** Held by a read on opening and one while the app is closed alike: one site is read at a time. */
+    private val reading = Mutex()
+
     /** What was found for another account than [account] goes. */
     internal fun forAccount(account: UUID?) {
         if (this.account == account) return
@@ -73,13 +104,107 @@ class ShopFinds {
      * Reads [account]'s sites due on opening ([ShopConnection.dueOnOpening]) one after another, with the rules the server
      * offers now: none where no site is due, nor where it no longer offers the site.
      */
-    internal suspend fun readDue(source: DeliveriesSource, account: UUID) {
+    internal suspend fun readDue(source: DeliveriesSource, account: UUID, only: String? = null) {
         val now = { AppClock.now().toEpochMilli() }
-        fun due(connection: ShopConnection?) = connection != null && connection.dueOnOpening(now()) &&
-            tried[connection.site]?.let { now() - it < ShopConnection.OPENING_READ_GAP } != true
+        // A site [only] names is read now, as a notification of what a read found while the app was closed is opened.
+        fun due(connection: ShopConnection?) = connection != null && (
+            connection.site == only && connection.state == ShopConnection.State.Connected ||
+                only == null && connection.dueOnOpening(now()) && tried[connection.site]?.let { now() - it < ShopConnection.OPENING_READ_GAP } != true
+            )
         if (source.shopConnections.connections(account).none(::due)) return
+        reading.withLock {
+            readEach(source, account, ::due) { read ->
+                tried[read.site.site] = now()
+                going = read
+                try {
+                    read.run(source)
+                } finally {
+                    going = null
+                }
+            }
+        }
+    }
+
+    /**
+     * Reads [account]'s sites due while the app is closed ([ShopConnection.dueInBackground]) one after another, each in a
+     * page of its own made in [context], out of sight at a phone's size, and counts each read by how it ended
+     * ("shop-import-bg-read"). What one finds that the reader hasn't seen joins [found], and what no notification told
+     * them of yet goes to [tell] (its read and the lines), then counts as told. A process the system started for the
+     * reads has neither the parcels nor the orders: both are read first, and an account's sites wait for the next check
+     * where its parcels can't be read, lest the packages in Peek seem new.
+     */
+    internal suspend fun readInBackground(source: DeliveriesSource, account: UUID, context: Context, tell: (ShopRead, List<ShopPick>) -> Unit) {
+        val now = { AppClock.now().toEpochMilli() }
+        if (source.shopConnections.connections(account).none { it.dueInBackground(now(), waits = true) }) return
+        val session = source.session.value
+        source.reload()
+        if (session is AuthenticationState.SignedIn && source.listReadAt.value == null) return
+        val owner = session.ordersOwner
+        if (owner != null) {
+            source.parcelOrders.show(owner)
+            source.parcelOrders.read(owner)
+        }
+        val parcels = source.parcels.value
+        val orders = source.parcelOrders.orders(owner)
+        val today = AppClock.now().atZone(ZoneOffset.UTC).toLocalDate()
+        fun waits(site: String): Boolean {
+            val kept = source.shopImports.of(account, site).values.mapNotNull { line -> line.orderId?.let { id -> orders.firstOrNull { it.id == id } } }
+            val phoneFollows = parcels.any { it.shop?.site == site && it.syncStatus == SyncStatus.Unsupported && !it.isDelivered && !it.isArchived }
+            return shopSiteWaits(kept.map { order -> orderDay(order.orderedOn ?: order.createdAt) }, phoneFollows, today)
+        }
+        fun due(connection: ShopConnection?) = connection != null && connection.dueInBackground(now(), waits(connection.site))
+        if (source.shopConnections.connections(account).none(::due)) return
+        reading.withLock {
+            readEach(source, account, ::due) { read ->
+                val page = try {
+                    source.shopPages.page(context, read.profile, read::keeps, read)
+                } catch (_: RuntimeException) {
+                    null
+                }
+                if (page == null) {
+                    read.attach(null)
+                    return@readEach read.run(source)
+                }
+                // Out of sight, the page has the phone's size: a shop lays its page out for the width it has.
+                val screen = context.resources.displayMetrics
+                page.view.measure(
+                    View.MeasureSpec.makeMeasureSpec(screen.widthPixels, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(screen.heightPixels, View.MeasureSpec.EXACTLY),
+                )
+                page.view.layout(0, 0, screen.widthPixels, screen.heightPixels)
+                read.attach(page)
+                try {
+                    read.run(source)
+                } finally {
+                    read.detach(page)
+                    page.tearDown()
+                }
+            }.forEach { (read, outcome) ->
+                source.action("shop-import-bg-read", reason = outcome.rawValue)
+                val told = source.shopImports.told(account, read.site.site)
+                val untold = read.fresh(source.shopImports.seen(account, read.site.site)).filter { it.key !in told }
+                if (untold.isNotEmpty()) {
+                    tell(read, untold)
+                    source.shopImports.tell(account, read.site.site, untold.map { it.key })
+                }
+            }
+        }
+    }
+
+    /**
+     * Reads, with [run], each of [account]'s sites [due] the server offers now, one after another: none where no site is
+     * due, nor where it no longer offers the site. Each read's end is kept and sent ([shopReadEnded]); what it found
+     * that the reader wasn't shown takes the place of its site's find. Answers each read with how it ended.
+     */
+    private suspend fun readEach(
+        source: DeliveriesSource,
+        account: UUID,
+        due: (ShopConnection?) -> Boolean,
+        run: suspend (ShopRead) -> ShopReadResultRequestOutcome,
+    ): List<Pair<ShopRead, ShopReadResultRequestOutcome>> {
         source.shopImport.read(account)
-        val offer = source.shopImport.offer(account) ?: return
+        val offer = source.shopImport.offer(account) ?: return emptyList()
+        val ended = mutableListOf<Pair<ShopRead, ShopReadResultRequestOutcome>>()
         for (connection in source.shopConnections.connections(account)) {
             val rules = offer.shops.firstOrNull { it.shop == connection.shop } ?: continue
             val site = rules.openSites.firstOrNull { it.site == connection.site } ?: continue
@@ -87,18 +212,14 @@ class ShopFinds {
             if (!due(source.shopConnections.connections(account).firstOrNull { it.site == site.site })) continue
             val served = source.shopImport.served(account, rules.shop) ?: continue
             val read = ShopRead(rules, site, source.shopConnections.profile(account, site.site), served, source.shopReader, account, source.shopImports, source.shopAddPace)
-            tried[site.site] = now()
-            going = read
-            val outcome = try {
-                read.run(source)
-            } finally {
-                going = null
-            }
+            val outcome = run(read)
             source.shopReadEnded(account, read, outcome)
             val fresh = read.fresh(source.shopImports.seen(account, site.site)).size
             found.removeAll { it.read.site.site == site.site }
             if (fresh > 0) found += ShopFind(read, fresh)
+            ended += read to outcome
         }
+        return ended
     }
 
     /** The reader was shown [read]'s pick list, here or in Settings: its lines are seen, and its site's find goes. */
@@ -108,9 +229,9 @@ class ShopFinds {
         found.removeAll { it.read.site.site == read.site.site }
     }
 
-    /** Review, or the list reviewed added: the next find's pick list, if any. */
-    internal fun review() {
-        reviewing = found.firstOrNull()?.read
+    /** Review, or the list reviewed added: the next find's pick list, if any; [site]'s first where it has one. */
+    internal fun review(site: String? = null) {
+        reviewing = (found.firstOrNull { it.read.site.site == site } ?: found.firstOrNull())?.read
     }
 
     internal fun close() {
@@ -125,9 +246,10 @@ class ShopFinds {
  * in Settings ("shop-import-add"); the list added goes on to the next find's.
  */
 @Composable
-internal fun ShopOpeningReads(source: DeliveriesSource) {
+internal fun ShopOpeningReads(source: DeliveriesSource, inbox: DeliveriesInbox? = null) {
     val finds = source.shopFinds
     val session by source.session.collectAsState()
+    val context = LocalContext.current
     // The account signed in, or this phone's guest: their sites are read alike.
     val account = remember(session) { session.shopOwner { source.shopGuest } }
     var opened by remember { mutableIntStateOf(0) }
@@ -137,6 +259,24 @@ internal fun ShopOpeningReads(source: DeliveriesSource) {
         finds.forAccount(account)
         if (account == null || source.storeScreenshots) return@LaunchedEffect
         snapshotFlow { opened }.filter { it > 0 }.collect { finds.readDue(source, account) }
+    }
+    // The reads while the app is closed are checked for while one of the sites allows them.
+    LaunchedEffect(account) {
+        if (account == null || source.storeScreenshots) return@LaunchedEffect
+        source.shopConnections.flow(account).map { connections -> connections.any { it.background } }.distinctUntilChanged().collect { on ->
+            ShopBackgroundReads.sync(context, on)
+        }
+    }
+    // The notification of what a read found while the app was closed opens that site's pick list: the one kept since,
+    // else the site read again now. Counted as it is opened ("shop-import-bg-found-open", by site).
+    LaunchedEffect(account, inbox) {
+        if (account == null || inbox == null) return@LaunchedEffect
+        inbox.notifiedShopFound.filterNotNull().collect { site ->
+            inbox.consumeNotifiedShopFound(site)
+            source.action("shop-import-bg-found-open", reason = site)
+            if (finds.found.none { it.read.site.site == site }) finds.readDue(source, account, only = site)
+            finds.review(site)
+        }
     }
     finds.going?.let { read ->
         key(read) {

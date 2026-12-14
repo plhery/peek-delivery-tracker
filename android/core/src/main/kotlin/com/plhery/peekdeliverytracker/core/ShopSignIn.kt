@@ -136,9 +136,27 @@ data class ShopConnection(
      */
     fun dueOnOpening(now: Long): Boolean = state == State.Connected && now - (read ?: since) >= OPENING_READ_GAP
 
+    /**
+     * Whether Peek reads the site while the app is closed at [now] (milliseconds since 1970): connected, allowed to
+     * ([background]), and last read [BACKGROUND_WAITING_GAP] ago while something of it [waits] on this phone (an order
+     * kept for its number, a parcel only the phone follows), else [BACKGROUND_GAP] ago, for new orders. The checks come
+     * every [BACKGROUND_WAITING_GAP] give or take the system's leeway, so a site is due [BACKGROUND_EARLY] early.
+     */
+    fun dueInBackground(now: Long, waits: Boolean): Boolean =
+        state == State.Connected && background && now - (read ?: since) >= (if (waits) BACKGROUND_WAITING_GAP else BACKGROUND_GAP) - BACKGROUND_EARLY
+
     companion object {
         /** The shortest time between two reads of a site on opening: 30 minutes, in milliseconds. */
         const val OPENING_READ_GAP = 30 * 60 * 1000L
+
+        /** How often a site with something waiting on this phone is read while the app is closed: 6 hours, in milliseconds. */
+        const val BACKGROUND_WAITING_GAP = 6 * 60 * 60 * 1000L
+
+        /** How often any other site is read while the app is closed, for new orders: a day, in milliseconds. */
+        const val BACKGROUND_GAP = 24 * 60 * 60 * 1000L
+
+        /** How much earlier than its gap a site is read in the background, for the checks' leeway: an hour, in milliseconds. */
+        const val BACKGROUND_EARLY = 60 * 60 * 1000L
     }
 }
 
@@ -182,6 +200,27 @@ class ShopConnections(private val defaults: UserDefaults, private val now: () ->
         setForgotten(forgotten() - (made.profile ?: shopProfile(account, site)))
     }
 
+    /** [account] allowed, or stopped, reading [shop]'s sites while the app is closed ([on]): each of them alike. */
+    fun background(account: UUID, shop: String, on: Boolean) {
+        val kept = connections(account)
+        if (kept.none { it.shop == shop && it.background != on }) return
+        save(account, kept.map { if (it.shop == shop) it.copy(background = on) else it })
+    }
+
+    /** Whether [account] was asked on this phone if [shop] may be read while the app is closed. */
+    fun askedBackground(account: UUID, shop: String): Boolean = shop in asked(account)
+
+    /** [account] was asked whether [shop] may be read while the app is closed: they aren't asked again. */
+    fun askBackground(account: UUID, shop: String) {
+        val kept = asked(account)
+        if (shop !in kept) defaults.set((kept + shop).sorted().joinToString(","), forKey = askedKey(account))
+    }
+
+    private fun asked(account: UUID): Set<String> = defaults.string(forKey = askedKey(account))?.split(',')?.filter { it.isNotEmpty() }?.toSet().orEmpty()
+
+    /** Whether any of [account]'s sites is read while the app is closed. */
+    fun anyBackground(account: UUID): Boolean = connections(account).any { it.background }
+
     /**
      * How a read of [site] ended for [account]: one that reached the orders makes it connected, read now; one stopped by
      * the shop's sign-in or a check says so. A read that failed changes nothing.
@@ -210,9 +249,15 @@ class ShopConnections(private val defaults: UserDefaults, private val now: () ->
     /**
      * [from]'s connections join [to]'s, each with the web data it signed in with, so that [to] reads the sites without
      * signing in to them again: a guest's, as someone signs in. A site [to] is connected to already keeps its own, and
-     * [from]'s web data for it is to be deleted ([forgotten]). [from] is left with none.
+     * [from]'s web data for it is to be deleted ([forgotten]). [from] is left with none, and [to] isn't asked again about
+     * reading a shop in the background [from] was asked about.
      */
     fun handOver(from: UUID, to: UUID) {
+        val askedBefore = asked(from)
+        if (askedBefore.isNotEmpty()) {
+            defaults.set((asked(to) + askedBefore).sorted().joinToString(","), forKey = askedKey(to))
+            defaults.removeObject(forKey = askedKey(from))
+        }
         val moving = connections(from)
         if (moving.isEmpty()) return
         val kept = connections(to)
@@ -254,5 +299,7 @@ class ShopConnections(private val defaults: UserDefaults, private val now: () ->
         const val FORGOTTEN = "sdt.shopProfilesForgotten.v1"
 
         fun key(account: UUID) = "sdt.shopConnections.v1.$account"
+
+        fun askedKey(account: UUID) = "sdt.shopBackgroundAsked.v1.$account"
     }
 }

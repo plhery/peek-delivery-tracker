@@ -2,8 +2,10 @@ package com.plhery.peekdeliverytracker.ui.settings
 
 import androidx.activity.ComponentActivity
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
@@ -11,6 +13,7 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
@@ -114,6 +117,12 @@ class ShopImportSettingsTest {
     /** A tap on the sign-in frame's bar, which doesn't scroll. */
     private fun press(tag: String) {
         node(tag).performClick()
+        settle()
+    }
+
+    /** A switch row turned, as TalkBack turns it. */
+    private fun toggle(tag: String) {
+        node(tag).performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         settle()
     }
 
@@ -395,11 +404,55 @@ class ShopImportSettingsTest {
         assertEquals(listOf<String?>("amazon.fr", "amazon.de"), counted("shop-import-connected"))
         assertTrue(exists(SHOP_READ_NOTHING))
         press(SHOP_READ_DONE)
-        // Both connected: Amazon's screen stays, without Add another Amazon site.
+        // Both connected: Amazon's screen stays, without Add another Amazon site, once Not now answers whether Peek
+        // reads Amazon while the app is closed, asked only now that no sign-in or read is under way.
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-bg-shown"))
+        press(SETTINGS_ALERT_CANCEL)
+        assertTrue(counted("shop-import-bg-allow").isEmpty())
         assertEquals(listOf<String?>("amazon"), counted("shop-import-sites-shown"))
         assertFalse(exists(SHOP_READ))
         assertTrue(exists(shopImportSiteTag("amazon.de")))
         assertFalse(exists(SHOP_IMPORT_ADD_SITE))
+    }
+
+    /**
+     * Once a site of the shop was read, the reader is asked once whether Peek reads the shop while the app is closed,
+     * counted as it shows; Allow allows it for the shop's sites, counted, and the shop's screen's switch turns it off and
+     * on, counted. The shop's screen opened again doesn't ask again.
+     */
+    @Test
+    fun aShopReadAsksOnceAboutReadingWhileTheAppIsClosedThenHasItsSwitch() {
+        val defaults = MemoryDefaults()
+        val page = signIn(defaults)
+        source.shopPages.shop = { url -> FakeShop.nothing()[url] }
+        page.at("https://www.amazon.fr/your-orders/orders")
+        repeat(10) { settle() }
+        assertTrue(exists(SHOP_READ_NOTHING))
+        // Not over the read.
+        assertTrue(counted("shop-import-bg-shown").isEmpty())
+
+        press(SHOP_READ_DONE)
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-bg-shown"))
+        assertTrue(shows(text("shopImport.bg.title")))
+        assertTrue(shows(text("shopImport.bg.text")))
+        press(SHOP_IMPORT_BACKGROUND_ALLOW)
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-bg-allow"))
+        assertFalse(shows(text("shopImport.bg.title")))
+        assertTrue(ShopConnections(defaults).connections(UUID(0, 7)).single().background)
+        assertTrue(node(SHOP_IMPORT_BACKGROUND).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ToggleableState) == ToggleableState.On)
+
+        toggle(SHOP_IMPORT_BACKGROUND)
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-bg-off"))
+        assertFalse(ShopConnections(defaults).connections(UUID(0, 7)).single().background)
+        toggle(SHOP_IMPORT_BACKGROUND)
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-bg-on"))
+        assertTrue(ShopConnections(defaults).connections(UUID(0, 7)).single().background)
+
+        toggle(SHOP_IMPORT_BACKGROUND)
+        back()
+        tap(shopImportShopTag("amazon"))
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-bg-shown"))
+        assertFalse(shows(text("shopImport.bg.title")))
     }
 
     /** The back goes back in the page while it has a page to go back to, then closes the frame, which connects nothing. */

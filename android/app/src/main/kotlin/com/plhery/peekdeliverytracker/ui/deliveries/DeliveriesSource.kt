@@ -1315,6 +1315,7 @@ class DeliveriesInbox(
     private val friendState = MutableStateFlow(friend)
     private val notifiedFriendState = MutableStateFlow(notifiedFriend)
     private val notifiedLinkState = MutableStateFlow(notifiedLink)
+    private val notifiedShopFoundState = MutableStateFlow<String?>(null)
     private val linkAddedState = MutableStateFlow<LinkAdded?>(null)
     private val listState = MutableStateFlow(false)
 
@@ -1367,6 +1368,16 @@ class DeliveriesInbox(
     /** `consumePendingLinkID()`. */
     fun consumeNotifiedLink(linkId: String) {
         notifiedLinkState.compareAndSet(linkId, null)
+    }
+
+    /**
+     * The site whose notification of packages a read found while the app was closed was opened, whose pick list the
+     * reads on opening show ([com.plhery.peekdeliverytracker.ui.settings.ShopOpeningReads]), and then take.
+     */
+    val notifiedShopFound: StateFlow<String?> = notifiedShopFoundState.asStateFlow()
+
+    fun consumeNotifiedShopFound(site: String) {
+        notifiedShopFoundState.compareAndSet(site, null)
     }
 
     /**
@@ -1443,6 +1454,7 @@ class DeliveriesInbox(
             is NativeRoute.Parcel -> open(route.id)
             is NativeRoute.Friend -> notifiedFriendState.value = route.id
             is NativeRoute.Link -> notifiedLinkState.value = route.id
+            is NativeRoute.ShopFound -> notifiedShopFoundState.value = route.site
             is NativeRoute.Add, NativeRoute.Parcels -> Unit
         }
     }

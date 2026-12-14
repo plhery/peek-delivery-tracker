@@ -24865,7 +24865,7 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [
       {
-        "pattern": "^JSE[A-Z]{2}\\d{10}YQ$",
+        "pattern": "^JSE(?:FBA)?[A-Z]{2}\\d{10}YQ$",
         "confidence": "high"
       },
       {

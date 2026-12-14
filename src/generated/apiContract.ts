@@ -6338,6 +6338,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^INTLCM[A-Z]\\d{9}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^SE2\\d(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])(?=\\d{0,3}[A-Z])[0-9A-Z]{4}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://dragonflyshipping.ca/en/track-your-package/",
@@ -7184,7 +7188,8 @@ export const CARRIER_CAPABILITIES = {
       "Allegro One Box",
       "Allegro One Kurier",
       "Allegro One Punkt",
-      "X-press Couriers"
+      "X-press Couriers",
+      "Allegro.pl"
     ],
     "countries": [
       "PL"
@@ -70292,7 +70297,8 @@ export const CARRIER_CAPABILITIES = {
       "琪林国际",
       "琪林国际物流",
       "广州市琪林国际物流有限公司",
-      "Qilin International Logistics"
+      "Qilin International Logistics",
+      "QL post"
     ],
     "countries": [
       "CN"

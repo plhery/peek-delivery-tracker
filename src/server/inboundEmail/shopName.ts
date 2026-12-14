@@ -47,6 +47,12 @@ const CODE_WORDS = String.raw`r[eé]f[eé]rence|r[eé]f\.?|referenz|referencia|r
 const SENDER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?<!(?<![\p{L}])(?:${CODE_WORDS})\s+(?:(?:de|du|des|del|do|da|van\s+de)\s+)?(?:l['’])?)`
   + String.raw`(?:${SENDER_LABELS})\s*:?\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /**
+ * "Versender & Paketnummer: Example Shop 05318264970312", as DPD Germany's notice labels the shipper and the parcel's
+ * number together: the name ends where the number starts, which its text part writes straight after it.
+ */
+const SENDER_AND_NUMBER_LABEL = new RegExp(String.raw`(?<![\p{L}])(?:${SENDER_LABELS})\s*(?:&|\+|/|und|and)\s*`
+  + String.raw`(?:paketnummer|sendungsnummer|parcel\s+number|tracking\s+number)\s*:\s*(?!\s)((?:(?!\d{6})[^\n]){1,${MOST_NAME_LENGTH}})`, 'giu');
+/**
  * "Package Shipped from: X", as a post's notice labels the shipper its label names. Only with "package" and the colon:
  * in a sentence, "shipped from" is followed by a place. The name stands on the label's line.
  */
@@ -332,6 +338,7 @@ export function shopNamedIn(subject: string, text: string, carrierNames: readonl
     () => named(YOUR_PARCEL_DOES, body, true),
     () => named(NUMBER_FROM, body),
     () => named(SENDER_LABEL, body),
+    () => named(SENDER_AND_NUMBER_LABEL, body),
     () => named(SHIPPED_FROM_LABEL, body, false, withoutWarehouse),
   ];
   for (const candidate of candidates) {

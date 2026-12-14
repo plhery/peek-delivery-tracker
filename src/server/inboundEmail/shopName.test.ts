@@ -73,6 +73,16 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'Rufen Sie 0848123456 von Montag bis Freitag an.')).toBe('');
   });
 
+  it('reads the shipper a label shares with the parcel\'s number, up to the number', () => {
+    // A carrier's text part writes the name straight after the label and the number straight after the name.
+    expect(shopNamedIn('Info', 'Ihr Paket\nVersender & Paketnummer:Example Shop05318264970312 Sendung verfolgen')).toBe('Example Shop');
+    expect(shopNamedIn('Info', 'Versender & Paketnummer:\nExample Shop GmbH\n05318264970312')).toBe('Example Shop');
+    expect(shopNamedIn('Info', 'Sender and parcel number: Example Shop 05318264970312')).toBe('Example Shop');
+    expect(shopNamedIn('Info', 'Versender & Paketnummer:\n05318264970312')).toBe('');
+    expect(shopNamedIn('Info', 'Paketnummer: 05318264970312')).toBe('');
+    expect(shopNamedIn('Info', 'Versender & Paketnummer: Example Express 05318264970312', ['Example Express'])).toBe('');
+  });
+
   it('reads no shop from a sender\'s reference or number, which a label names', () => {
     expect(shopNamedIn('Livraison', 'Votre colis\nRéférence expéditeur\nExampleref\nDestinataire')).toBe('');
     expect(shopNamedIn('Livraison', 'Réf. expéditeur : Exampleref')).toBe('');

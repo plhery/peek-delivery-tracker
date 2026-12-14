@@ -36,6 +36,8 @@ const PHRASES: readonly string[] = [
   String.raw`(?:dein(?:e|em|en)?|ihr(?:e|em|en)?)\s+kaufer(?:in)?`,
   String.raw`(?:du\s+hast|sie\s+haben)\s+(?:\S+\s+){0,6}?(?:abgegeben|verschickt|versendet|versandt|eingeliefert|verkauft)`,
   String.raw`danke\s+fur\s+(?:die|deine|ihre)\s+(?:abgabe|einlieferung)`,
+  // A carrier's receipt for a parcel handed in, which only its sender gets: "Einlieferungsbeleg für Ihre Sendung".
+  String.raw`einlieferungs(?:beleg|bestatigung|quittung)|abgabe(?:beleg|bestatigung|quittung)`,
   // es
   String.raw`(?:enviad[oa]|entregad[oa]|camino)\s+(?:al|a\s+tu|a\s+su|hacia\s+(?:el|tu))\s+comprador(?:a)?`,
   String.raw`tu\s+comprador(?:a)?`,

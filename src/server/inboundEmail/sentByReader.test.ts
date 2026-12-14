@@ -22,6 +22,8 @@ const SENT: Record<string, [string, string][]> = {
     ['Dein Paket ist unterwegs', 'Dein Paket ist auf dem Weg zum Käufer. Sendungsnummer 0000000000'],
     ['Abgabe bestätigt', 'Sie haben Ihr Paket in der Filiale abgegeben. Sendungsnummer 0000000000'],
     ['Versand', 'Danke für die Abgabe deines Pakets bei Example Shop.'],
+    ['Einlieferungsbeleg für Ihre Sendung', 'Sendungsnummer 0000000000\nAbgabezeitpunkt 01.01.2027 10:00\nAbgabestelle Filiale'],
+    ['Abgabebestätigung', 'Ihr Paket 0000000000 ist bei uns.'],
     ['Verkauft!', 'Du hast etwas verkauft. Schicke es an deine Käuferin.'],
   ],
   es: [

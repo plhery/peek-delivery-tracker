@@ -472,6 +472,7 @@ class SignInTest {
         compose.waitForIdle()
         assertNull(errorShown())
         compose.onNodeWithTag(GOOGLE_TAG).assert(hasText(text("auth.google"))).assertIsEnabled()
+        assertEquals(listOf("sign-in-google" to Outcome.Started, "sign-in-google" to Outcome.Cancelled), events.takeLast(2))
         answer = CompletableDeferred()
         compose.onNodeWithTag(GOOGLE_TAG).performClick()
         answer.completeExceptionally(IllegalStateException("synthetic"))

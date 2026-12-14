@@ -445,26 +445,14 @@ class SessionStore(
     }
 
     suspend fun signInWithGoogle() {
-        var analyticsSucceeded = false
         analytics("sign-in-google", DeliveryAnalytics.Outcome.Started)
-        try {
-            signInWithOAuth(provider = "google")
-            analyticsSucceeded = true
-        } finally {
-            analytics("sign-in-google", if (analyticsSucceeded) DeliveryAnalytics.Outcome.Success else DeliveryAnalytics.Outcome.Error)
-        }
+        countingTheEnd("sign-in-google") { signInWithOAuth(provider = "google") }
     }
 
     suspend fun signInWithOidc() {
         if (!configuration.authenticationConfigured || !configuration.oidcAuthEnabled) throw AuthenticationError.NotConfigured()
-        var analyticsSucceeded = false
         analytics("sign-in-oidc", DeliveryAnalytics.Outcome.Started)
-        try {
-            signInWithOAuth(provider = configuration.oidcProvider)
-            analyticsSucceeded = true
-        } finally {
-            analytics("sign-in-oidc", if (analyticsSucceeded) DeliveryAnalytics.Outcome.Success else DeliveryAnalytics.Outcome.Error)
-        }
+        countingTheEnd("sign-in-oidc") { signInWithOAuth(provider = configuration.oidcProvider) }
     }
 
     private suspend fun signInWithOAuth(provider: String) {
@@ -505,6 +493,7 @@ class SessionStore(
             analytics("sign-in-apple", DeliveryAnalytics.Outcome.Success)
             analytics("sign-in-complete", DeliveryAnalytics.Outcome.Success)
         } catch (cancelled: AuthenticationError.OauthCancelled) {
+            analytics("sign-in-apple", DeliveryAnalytics.Outcome.Cancelled)
             throw cancelled
         } catch (error: Exception) {
             analytics("sign-in-apple", DeliveryAnalytics.Outcome.Error)
@@ -516,19 +505,28 @@ class SessionStore(
      * Sign in with Apple without Apple's sheet, Android's way: the auth service's web sign-in in a Custom Tab, as the
      * website signs in ([signInWithOAuth]). The auth service asks Apple as the website's Services ID, of the same team
      * as the iPhone app, so an Apple Account opens the same Peek account on Android, the iPhone and the web. A cancel
-     * counts neither a success nor an error, as the sheet's.
+     * counts cancelled, as the sheet's.
      */
     private suspend fun signInWithAppleOnTheWeb() {
         analytics("sign-in-apple", DeliveryAnalytics.Outcome.Started)
+        countingTheEnd("sign-in-apple") { signInWithOAuth(provider = "apple") }
+    }
+
+    /**
+     * Counts how a sign-in in the browser ended: success, cancelled when the reader closed it
+     * ([AuthenticationError.OauthCancelled]), else error.
+     */
+    private suspend fun countingTheEnd(event: String, signIn: suspend () -> Unit) {
         try {
-            signInWithOAuth(provider = "apple")
+            signIn()
         } catch (cancelled: AuthenticationError.OauthCancelled) {
+            analytics(event, DeliveryAnalytics.Outcome.Cancelled)
             throw cancelled
-        } catch (error: Exception) {
-            analytics("sign-in-apple", DeliveryAnalytics.Outcome.Error)
+        } catch (error: Throwable) {
+            analytics(event, DeliveryAnalytics.Outcome.Error)
             throw error
         }
-        analytics("sign-in-apple", DeliveryAnalytics.Outcome.Success)
+        analytics(event, DeliveryAnalytics.Outcome.Success)
     }
 
     /**

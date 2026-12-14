@@ -148,12 +148,13 @@ class DeliveryAnalytics(
         }
     }
 
-    /** How an action went, as the catalog's events say it. */
+    /** How an action went, as the catalog's events say it. [Cancelled]: a sign-in the reader closed, no error. */
     enum class Outcome(val rawValue: String) {
         Success("success"),
         Error("error"),
         Started("started"),
         Accepted("accepted"),
+        Cancelled("cancelled"),
     }
 
     enum class Mode(val rawValue: String) {

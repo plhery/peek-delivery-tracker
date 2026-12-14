@@ -193,14 +193,32 @@ class AuthenticationTests {
     }
 
     @Test
-    fun aBrowserSignInClosedWithoutAnAddressIsCancelledAndSendsNothing() = runTest {
-        val session = store(RecordingTransport { throw AssertionError("Unexpected request") }, web = { _, _ -> throw AuthenticationError.OauthCancelled() })
+    fun aBrowserSignInClosedWithoutAnAddressIsCancelledSendsNothingAndCountsCancelledNotAnError() = runTest {
+        val events = mutableListOf<String>()
+        val analytics = { event: String, outcome: DeliveryAnalytics.Outcome? -> events += listOfNotNull(event, outcome?.name).joinToString(" ") }
+        val session = store(
+            RecordingTransport { throw AssertionError("Unexpected request") },
+            web = { _, _ -> throw AuthenticationError.OauthCancelled() }, analytics = analytics,
+        )
         try {
             session.signInWithGoogle()
             fail("Expected the cancellation")
         } catch (_: AuthenticationError.OauthCancelled) {
         }
         assertNull(session.user)
+        assertEquals(listOf("sign-in-google Started", "sign-in-google Cancelled"), events)
+
+        events.clear()
+        val refused = store(
+            RecordingTransport { jsonResponse(400, """{"error":"invalid_grant","error_description":"Bad code"}""") },
+            web = { _, _ -> "peekdeliverytracker://auth-callback?code=c1" }, analytics = analytics,
+        )
+        try {
+            refused.signInWithGoogle()
+            fail("Expected the refusal")
+        } catch (_: AuthenticationError) {
+        }
+        assertEquals(listOf("sign-in-google Started", "sign-in-google Error"), events)
     }
 
     /** Android's stand-in: no Apple sheet, which a sign-in with Apple never asks. */
@@ -243,7 +261,7 @@ class AuthenticationTests {
     }
 
     @Test
-    fun anAppleSignInClosedInTheBrowserCountsNoEndAndOneRefusedCountsAnError() = runTest {
+    fun anAppleSignInClosedInTheBrowserCountsCancelledAndOneRefusedCountsAnError() = runTest {
         val events = mutableListOf<String>()
         val analytics = { event: String, outcome: DeliveryAnalytics.Outcome? -> events += listOfNotNull(event, outcome?.name).joinToString(" ") }
         val closed = store(
@@ -256,7 +274,7 @@ class AuthenticationTests {
         } catch (_: AuthenticationError.OauthCancelled) {
         }
         assertNull(closed.user)
-        assertEquals(listOf("sign-in-apple Started"), events)
+        assertEquals(listOf("sign-in-apple Started", "sign-in-apple Cancelled"), events)
 
         events.clear()
         val refused = store(

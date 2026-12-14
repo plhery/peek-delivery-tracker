@@ -4,6 +4,7 @@ import { countBrowser, forgetCountingId } from './counting';
 import { PAGE_LANGUAGES, pageLocale, SUPPORTED_LOCALES } from './locale';
 import type { PushKind } from './pushKinds';
 import type { ShopId } from './shops';
+import type { ShopPause } from '../types';
 import { webStore } from './webStore';
 
 export type AnalyticsOutcome = 'success' | 'error' | 'started' | 'accepted';
@@ -15,9 +16,9 @@ type Configuration = { endpoint: string; hostname: string; webWebsite: string; i
 export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 'reviews' | 'auto-email' | 'auto-assistant' | 'more' | 'more-rating' | 'who';
 /**
  * Where on a screen an invitation stands, when one screen holds it in more than one place, the landing's part an event is
- * about, or the kind of notification opened.
+ * about, the kind of notification opened, or whether a parcel's card or its page showed it (`card`, `page`).
  */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'settings' | LandingPart | PushKind;
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'settings' | 'card' | 'page' | LandingPart | PushKind;
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */
@@ -31,7 +32,7 @@ export type VerificationReason = 'setup' | 'script' | `widget-${WidgetFamily}${s
 export type FileReason = 'too-big' | 'type' | 'parcel-full' | 'account-full' | 'device-full' | 'unreadable' | 'offline' | 'failed';
 /** The shop of an order's card or a parcel's line (shopShown.ts): one Peek knows, or another. */
 export type ShopReason = ShopId | 'other';
-export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason;
+export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

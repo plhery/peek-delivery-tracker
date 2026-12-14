@@ -8,6 +8,7 @@ import type {
   ApiPeekAi,
   ApiRecipientAction,
   ApiScanTemplate,
+  ApiShopPause,
   ApiStage,
   ApiSyncStatus,
   ApiWrittenPlace,
@@ -20,6 +21,19 @@ export type CarrierId = ApiCarrierId;
 
 /** The shop a parcel or an order was bought from (lib/shops.ts). */
 export type FromShop = ApiFromShop;
+
+/** Why the phone stopped reading a shop's site (`shop.paused`): signed out, a check to answer, or disconnected. */
+export type ShopPause = ApiShopPause;
+
+/**
+ * The shop's site an app added the parcel from, when the phone last read it, and why reading is paused (`shop`): an
+ * account's parcel, or a parcel link's for its owner.
+ */
+export interface ParcelShop {
+  site: string;
+  readAt: string | null;
+  paused: ShopPause | null;
+}
 
 export type SyncStatus = ApiSyncStatus;
 
@@ -72,6 +86,7 @@ export interface Parcel {
   senderName?: string;
   /** The shop it was bought from, when an order, an import, an assistant or an email named it (`from_shop`). */
   fromShop?: FromShop;
+  shop?: ParcelShop;
   expectedDeliveryFrom?: string;
   /**
    * The day the carrier last expected to deliver the parcel, once it has passed (YYYY-MM-DD): the server serves it from

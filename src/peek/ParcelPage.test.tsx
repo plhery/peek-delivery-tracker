@@ -158,6 +158,21 @@ describe('ParcelPage', () => {
     expect(screen.queryByText('Link copied')).toBeNull();
   });
 
+  it('tells its owner that its updates from the shop stopped and where to start them again, and a viewer nothing', async () => {
+    const stopped = { carrier: 'amazon-logistics' as const, trackingNumber: 'FR0000000001', fromShop: { id: 'amazon' as const, name: 'Amazon' },
+      shop: { site: 'amazon.fr', readAt: '2026-10-01T09:00:00.000Z', paused: 'disconnected' as const } };
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ parcel: stopped }) });
+    mocks.read.mockResolvedValue(testView({ parcel: stopped }));
+    open();
+    const note = await screen.findByText('Updates from Amazon stopped');
+    expect(note.closest('[role=note]')).toHaveTextContent('You disconnected amazon.fr. Connect it again to keep following this parcel.Open Peek on the device you connected amazon.fr on.');
+    cleanup();
+    mocks.read.mockResolvedValue(testView({ owner: false, parcel: stopped }));
+    open();
+    await screen.findByRole('heading', { level: 1, name: 'In transit' });
+    expect(screen.queryByText('Updates from Amazon stopped')).toBeNull();
+  });
+
   it('shows a viewer the masked number, the name the link carries and the carrier’s page without the number, and nothing an owner does', async () => {
     history.replaceState(null, '', `/p/${LINK_ID}#n=${encodeURIComponent('For Mum')}`);
     mocks.read.mockResolvedValue(testView({ owner: false }));

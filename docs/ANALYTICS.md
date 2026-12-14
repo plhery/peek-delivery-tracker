@@ -104,6 +104,11 @@ are virtual names, never real URLs.
   An order that names its shop counts its card shown (`shop-order-shown`, once per order and page load or launch)
   and opened (`shop-order-open`), and a parcel card's line naming its shop counts the same (`shop-line-shown`,
   `shop-line-open`), each by shop (`reason`: a shop Peek knows, else `other`), a guest's cards as an account's.
+  A parcel added from a shop that only the phone's reads of the shop follow, while reading that site is paused,
+  counts its card's "Updates stopped" and its page's notice shown (`shop-stopped-shown`, `spot` `card` or `page`,
+  once per parcel and place per page load or launch) and, in the apps, the notice's button pressed
+  (`shop-stopped-open`, `spot` `page`), each by pause (`reason`: `signed_out`, `check` or `disconnected`). The web
+  shows the notice without a button.
 - **Shop waits**: the page of a parcel a shop has yet to ship is a screen (`shop-wait`), and stopping
   its wait an action (`shop-wait-stop`). The requests that hold a shop's link are never counted.
 - **Notes**: a parcel's private note saved or deleted, and a photo or PDF added or removed, in

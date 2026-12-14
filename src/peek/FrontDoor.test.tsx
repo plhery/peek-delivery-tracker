@@ -1337,6 +1337,23 @@ describe('FrontDoor: on this device', () => {
     tracked.mockRestore();
   });
 
+  it('says after a guest’s shop line that its updates stopped, while only the phone’s reads of the shop follow it', async () => {
+    const tracked = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    const shop = { site: 'amazon.fr', readAt: '2026-10-01T09:00:00.000Z', paused: 'check' as const };
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ parcel: { carrier: 'amazon-logistics', trackingNumber: 'FR0000000001', shop } }),
+      name: 'Desk lamp', shop: 'Amazon', now: Date.now() });
+    rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID, parcel: { shop } }), name: 'Boots', shop: 'Amazon', now: Date.now() - 1 });
+    door();
+    const cards = deviceLinks();
+    const lamp = cards.find((card) => card.getAttribute('data-parcel-link') === LINK_ID)!;
+    const boots = cards.find((card) => card.getAttribute('data-parcel-link') === OTHER_LINK_ID)!;
+    expect(lamp.querySelector('.parcel-card__sender')).toHaveTextContent('From Amazon · Updates stopped');
+    // DHL follows the other: it keeps updating.
+    expect(boots.querySelector('.parcel-card__sender')).toHaveTextContent(/^From Amazon$/);
+    expect(tracked.mock.calls.filter(([name]) => name === 'shop-stopped-shown')).toEqual([['shop-stopped-shown', undefined, 'card', 'check']]);
+    tracked.mockRestore();
+  });
+
   it('opens the link of a number the device already follows instead of spending a lookup', async () => {
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ parcel: { trackingNumber: UPS, carrier: 'ups' } }), now: Date.now() });
     const { user, field } = door();

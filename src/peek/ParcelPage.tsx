@@ -2,6 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useRef, use
 import { createPortal } from 'react-dom';
 import { EstimatesNote } from '../components/EstimatesNote';
 import { AndroidTestRow } from '../components/AndroidTest';
+import { ShopStoppedNotice } from '../components/ShopStoppedNotice';
 import { Icon, ParcelIllustration } from '../components/Icon';
 import { GuestSettings } from '../components/GuestSettings';
 import { ParcelMapSheet, useParcelRoute } from '../components/ParcelMap';
@@ -650,6 +651,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
           gift={wrapped ? 'wrapped' : opened ? 'opened' : link.gift ? 'own' : undefined}
           map={figure === 'map' ? (covered, room) => map('card', covered, room) : undefined}
           bell={bell} />
+        {owner && !sample && <ShopStoppedNotice parcel={parcel} />}
         <PeekAiCard parcel={parcel} />
         <p className="sr-only" role="status">{checked}</p>
         {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',

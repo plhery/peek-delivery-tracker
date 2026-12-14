@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { trackAction } from '../lib/analytics';
 import { resetShopShown } from '../lib/shopShown';
+import { resetShopStoppedShown } from '../lib/shopStopped';
 import type { ParcelWithEvents } from '../types';
 import { ParcelCard } from './ParcelCard';
 
@@ -85,5 +86,41 @@ describe('a card’s shop', () => {
     render(<ParcelCard parcel={{ ...labelOnly, fromShop: { id: null, name: 'Corner Shop' } }} onOpen={vi.fn()} />);
     expect(screen.getByRole('button', { name: /Winter coat/ })).toHaveTextContent('From Corner Shop');
     expect(trackAction).toHaveBeenCalledExactlyOnceWith('shop-line-shown', undefined, undefined, 'other');
+  });
+});
+
+describe('a card whose updates from the shop stopped', () => {
+  // Amazon delivers it itself: only the phone's reads of amazon.fr follow it.
+  const stopped: ParcelWithEvents = { ...labelOnly, id: 'stopped', carrier: 'amazon-logistics', trackingNumber: 'FR0000000001', label: 'Lamp',
+    fromShop: { id: 'amazon', name: 'Amazon' }, shop: { site: 'amazon.fr', readAt: '2026-11-26T08:00:00Z', paused: 'signed_out' } };
+  beforeEach(() => { resetShopShown(); resetShopStoppedShown(); vi.mocked(trackAction).mockClear(); });
+  const shownStopped = () => vi.mocked(trackAction).mock.calls.filter(([name]) => name === 'shop-stopped-shown');
+
+  it('says so after its shop line, and counts it shown once by reason', () => {
+    const { rerender } = render(<ParcelCard parcel={stopped} onOpen={vi.fn()} />);
+    const card = screen.getByRole('button', { name: /Lamp/ });
+    expect(card.querySelector('.parcel-card__sender')).toHaveTextContent('From Amazon · Updates stopped');
+    expect(card.querySelector('.parcel-card__stopped')).toHaveTextContent(/^Updates stopped$/);
+    expect(card).toHaveAccessibleName(/From Amazon\. Updates stopped/);
+    rerender(<ParcelCard parcel={stopped} variant="hero" onOpen={vi.fn()} />);
+    expect(shownStopped()).toEqual([['shop-stopped-shown', undefined, 'card', 'signed_out']]);
+  });
+
+  it('says so alone where its name names the shop already', () => {
+    render(<ParcelCard parcel={{ ...stopped, label: 'Amazon order', shop: { ...stopped.shop!, paused: 'disconnected' } }} onOpen={vi.fn()} />);
+    expect(screen.getByRole('button', { name: /Amazon order/ }).querySelector('.parcel-card__sender')).toHaveTextContent(/^Updates stopped$/);
+    expect(shownStopped()).toEqual([['shop-stopped-shown', undefined, 'card', 'disconnected']]);
+  });
+
+  it.each([
+    ['read', { shop: { site: 'amazon.fr', readAt: null, paused: null } }],
+    ['delivered', { events: [...labelOnly.events, { id: 'done', parcelId: 'stopped', stage: 'delivered' as const, description: 'Delivered', occurredAt: new Date(2026, 10, 27, 9).toISOString() }] }],
+    ['archived', { archivedAt: '2026-11-27T10:00:00Z' }],
+    ['followed by a carrier', { carrier: 'dhl' as const, trackingNumber: '1234567899' }],
+    ['followed by the server from its order', { carrier: 'amazon-order' as const, trackingNumber: '000-0000000-0000000' }],
+  ])('says nothing while %s', (_, change) => {
+    render(<ParcelCard parcel={{ ...stopped, ...change }} onOpen={vi.fn()} />);
+    expect(screen.getByRole('button', { name: /Lamp/ })).not.toHaveTextContent('Updates stopped');
+    expect(shownStopped()).toEqual([]);
   });
 });

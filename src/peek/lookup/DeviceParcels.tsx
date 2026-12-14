@@ -32,6 +32,8 @@ import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import type { Translate } from '../../lib/messages';
 import { pickupPoint } from '../../lib/pickupPoint';
 import { shopReason, useShopLine } from '../../lib/shopShown';
+import { shopStopped, useShopStoppedShown } from '../../lib/shopStopped';
+import { ShopCardLine } from '../../components/ShopStoppedNotice';
 import { fromShop, type FromShop } from '../../lib/shops';
 import { isFinal } from '../../lib/stages';
 import { maskedNumber } from '../links';
@@ -95,11 +97,15 @@ function useNewUpdate(recent: RecentParcel) {
 
 /**
  * The shop a card names under its name, as an account's parcel's card does: the one the device keeps for the parcel,
- * read against the name the card shows.
+ * read against the name the card shows; and, for its owner, "Updates stopped" after it while only the phone's reads of
+ * the shop follow the parcel and they stopped.
  */
-function useCardShop(recent: RecentParcel) {
+function useCardShop(recent: RecentParcel, archived = false) {
   const { t } = useI18n();
-  return useShopLine(recent.id, useParcelTitle(recent), fromShop(recent.shop), t);
+  const line = useShopLine(recent.id, useParcelTitle(recent), fromShop(recent.shop), t);
+  const stopped = archived ? null : shopStopped(recent.snapshot.parcel);
+  useShopStoppedShown(recent.id, 'card', stopped);
+  return { ...line, stopped: stopped && t('parcel.shopStopped') };
 }
 
 /**
@@ -131,7 +137,7 @@ function DeviceParcel({ recent, arrived = false, archived = false }: { recent: R
   const estimate = stale ? null : listedDeliveryEstimate(parcel);
   const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : localizedParcelCompletionDate(parcel, languageTag, t);
   const title = useParcelTitle(recent);
-  const shop = useCardShop(recent);
+  const shop = useCardShop(recent, archived);
   const { placed, route } = useParcelRoute(parcel, languageTag);
   const news = useNewUpdate(recent);
   // Peek AI's own estimate, as on the account's cards: under the carrier's date, or in its place.
@@ -145,7 +151,7 @@ function DeviceParcel({ recent, arrived = false, archived = false }: { recent: R
       : when && <span className="door-parcel__when">{when}</span>}</span>
     <strong><CardName recent={recent} title={title} /></strong>
     <CardNoteMatch recent={recent} />
-    {shop.line && <span className="parcel-card__sender">{shop.line}</span>}
+    <ShopCardLine line={shop.line} stopped={shop.stopped} />
     <span className="door-parcel__state">{news.dot}{parcelStatusLabel(parcel, t, locale, languageTag)}{stale && ` · ${t('link.frozen.label')}`}{archived && ` · ${t('app.archived')}`}</span>
   </a>;
 }
@@ -201,7 +207,7 @@ function LeadParcel({ recent, arrived = false }: { recent: RecentParcel; arrived
     </span>
     <span className="door-nextup__text">
       <span className="door-nextup__name"><CardName recent={recent} title={title} /></span>
-      {shop.line && <span className="parcel-card__sender">{shop.line}</span>}
+      <ShopCardLine line={shop.line} stopped={shop.stopped} />
       <strong>{news.dot}{parcelHeadline(parcel, t, languageTag, now)}</strong>
       {detail && <span className="door-nextup__detail">{detail}</span>}
       {peekAiWords && <PeekAiPhrase words={peekAiWords} className="door-nextup__ai" />}

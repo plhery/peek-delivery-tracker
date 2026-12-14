@@ -8000,13 +8000,71 @@
       }
     },
     {
+      "type": "table",
+      "id": 123,
+      "title": "Shop parcels whose updates stopped: shown and opened, per week, guest or account",
+      "description": "A parcel an app added from a shop that only the phone's reads of the shop follow (Amazon delivering it itself), while reading that site is paused: its card says \"Updates stopped\" after its shop line, and its page says why and how to start them again. Per week (from Monday, UTC), platform and reason (signed_out: the shop signed the reader out; check: it asks to confirm it's them; disconnected: the reader disconnected the site): cards shown with the line and pages shown with the notice (each parcel at most once a page load or app launch), and the page's button pressed, which opens the app's sign-in, check or Connect. The web shows the notice without a button. The apps count it from their release after this panel. From Umami's shop-stopped-shown and shop-stopped-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 405,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, case m.string_value when 'account' then 'Account' else 'Guest' end as who, e.event_name, p.string_value as spot, coalesce(r.string_value, 'other') as reason\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data m on m.website_event_id = e.event_id and m.data_key = 'mode' and m.string_value in ('account', 'anonymous')\n  left join event_data p on p.website_event_id = e.event_id and p.data_key = 'spot'\n  left join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('shop-stopped-shown', 'shop-stopped-open')\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", who as \"Who\", reason as \"Reason\",\n  count(*) filter (where event_name = 'shop-stopped-shown' and spot = 'card') as \"Shown on cards\",\n  count(*) filter (where event_name = 'shop-stopped-shown' and spot = 'page') as \"Shown on pages\",\n  count(*) filter (where event_name = 'shop-stopped-open') as \"Buttons pressed\"\nfrom events\ngroup by week, platform, who, reason\norder by week desc, platform, who, reason"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
       "type": "row",
       "id": 103,
       "title": "Carrier contact after an answer",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 405,
+        "y": 413,
         "w": 24,
         "h": 1
       },
@@ -8023,7 +8081,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 406,
+        "y": 414,
         "w": 24,
         "h": 9
       },
@@ -8093,7 +8151,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 415,
+        "y": 423,
         "w": 24,
         "h": 1
       },
@@ -8110,7 +8168,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 416,
+        "y": 424,
         "w": 24,
         "h": 9
       },
@@ -8180,7 +8238,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 425,
+        "y": 433,
         "w": 24,
         "h": 1
       },
@@ -8197,7 +8255,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 426,
+        "y": 434,
         "w": 12,
         "h": 8
       },
@@ -8255,7 +8313,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 426,
+        "y": 434,
         "w": 6,
         "h": 8
       },
@@ -8318,7 +8376,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 426,
+        "y": 434,
         "w": 6,
         "h": 8
       },

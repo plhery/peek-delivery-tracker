@@ -10,12 +10,14 @@ import { awaitedCarrier, listedDeliveryEstimate, localizedParcelCompletionDate, 
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { trackAction } from '../lib/analytics';
 import { shopReason, useShopLine } from '../lib/shopShown';
+import { shopStopped, useShopStoppedShown } from '../lib/shopStopped';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { pickupPoint } from '../lib/pickupPoint';
 import { currentEvent, isDelivered } from '../lib/stages';
 import { userErrorMessage } from '../lib/userMessages';
 import type { ParcelWithEvents } from '../types';
 import { CarrierMark } from './CarrierMark';
+import { ShopCardLine } from './ShopStoppedNotice';
 import { carrierBrand } from '../lib/carrierBrand';
 import { Icon } from './Icon';
 import { CardRoute, NextUpEngraving, useParcelRoute } from './ParcelMap';
@@ -79,6 +81,10 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   const parcelName = parcel.label || t('common.parcel');
   // The shop it was bought from, under its name, unless its name says it already ("Amazon order").
   const { shop: fromShop, line: shopLine } = useShopLine(parcel.id, parcelName, parcel.fromShop, t);
+  // A parcel only the phone's reads of its shop follow says when they stopped, after the shop line.
+  const stopped = shopStopped(parcel);
+  useShopStoppedShown(parcel.id, 'card', stopped);
+  const stoppedWords = stopped && t('parcel.shopStopped');
   const branding = carrierBrand(carrier);
   const hero = variant === 'hero';
   // Next up draws its route across the card; every other card carries it small, at its end.
@@ -170,7 +176,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
   // New since the parcel was last opened: a dot before the status line, which a screen reader hears first.
   const marked = useMarkNewUpdates() && hasNewUpdate(parcel);
   const described = [statusAria, sweeping && t('check.aria', { carrier: carrier.name }), unanswered,
-    peekAiWords && t('peekAi.says', { words: peekAiWords }), !unflagging && flag, shopLine, deliveryLabel].filter(Boolean).join('. ');
+    peekAiWords && t('peekAi.says', { words: peekAiWords }), !unflagging && flag, shopLine, stoppedWords, deliveryLabel].filter(Boolean).join('. ');
   const placedLabel = hero && !arrived ? `${t('app.nextUp')}: ${described}` : described;
   const label = marked ? `${t('parcel.newUpdate')}. ${placedLabel}` : placedLabel;
   // Always there, so it fades and the words slide back as it clears.
@@ -200,7 +206,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
           <span className="parcel-card__hero-top"><CarrierMark carrier={carrier} /><span className="parcel-card__next-label">{t('app.nextUp')}</span></span>
           <span className="parcel-card__hero-main"><strong className="parcel-card__label">{shownName}</strong><ParcelStamp parcel={parcel} /></span>
           {noteMatch}
-          {shopLine && <span className="parcel-card__sender">{shopLine}</span>}
+          <ShopCardLine line={shopLine} stopped={stoppedWords} />
           {deliveryLabel && <span className="parcel-card__sender">{deliveryLabel}</span>}
           <AutoCarrierNotice parcel={parcel} className="parcel-card__sender" />
           <span className="parcel-card__summary"><span className="parcel-card__state">{mark}{arrived && check}{stageWords}</span>{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{(expectedDelivery || (arrived && completionDate)) && <><span aria-hidden="true">·</span><span className={`parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}</span></>}{peekAiWords && <><span aria-hidden="true">·</span><PeekAiPhrase words={peekAiWords} className="parcel-card__eta" /></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>
@@ -212,7 +218,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, notice, variant = 'regul
             : (expectedDay || completionDate) && <span className={completionDate ? 'parcel-card__completion' : `parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}</span>}</span>
           <strong className="parcel-card__label">{shownName}</strong>
           {noteMatch}
-          {shopLine && <span className="parcel-card__sender">{shopLine}</span>}
+          <ShopCardLine line={shopLine} stopped={stoppedWords} />
           {deliveryLabel && <span className="parcel-card__sender">{deliveryLabel}</span>}
           <AutoCarrierNotice parcel={parcel} className="parcel-card__sender" />
           {(!flag || parcelHasCarrierUpdate(parcel)) && <span className="parcel-card__state">{mark}{check}{stageWords}{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>}

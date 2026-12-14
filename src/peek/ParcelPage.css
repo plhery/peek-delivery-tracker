@@ -188,6 +188,7 @@
 .peekp-note--link .peekp-note__link { margin-top: 0; min-height: 36px; }
 .peekp-note__icon, .peekp-already > span { padding-top: 1px; color: var(--ink-soft); }
 .peekp-note__icon svg, .peekp-already > span svg { width: 18px; height: 18px; }
+.peekp-note--stopped .peekp-note__icon { color: var(--orange-text); }
 .peekp-note > div, .peekp-already > div { display: grid; gap: 3px; flex: 1; min-width: 0; }
 .peekp-note strong, .peekp-already strong { font-size: 13px; font-weight: 600; }
 .peekp-note p, .peekp-note blockquote, .peekp-already p { margin: 0; color: var(--ink-soft); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }

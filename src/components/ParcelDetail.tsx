@@ -5,6 +5,7 @@ import { guideHref } from '../guides/guideLookup';
 import { EstimatesNote } from './EstimatesNote';
 import { AutoCarrierNotice } from './AutoCarrierNotice';
 import { SameParcelNotice } from './SameParcelNotice';
+import { ShopStoppedNotice } from './ShopStoppedNotice';
 import { trackAction } from '../lib/analytics';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useCarrierEstimateShown } from '../lib/carrierEstimateShown';
@@ -838,6 +839,7 @@ export function ParcelDetail({
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}
         <div className="detail__progress"><ProgressTrack stage={current?.stage ?? null} written={writtenStep?.stage} /></div>
       </section>
+      <ShopStoppedNotice parcel={parcel} className="detail__quiet" />
       <PeekAiCard parcel={parcel} auth={apiAuth} className="detail__quiet" />
       {waitingAt && <PickupPointCard point={waitingAt} />}
       {carrierWaits?.description.trim() && <div className="peekp-note peekp-note--paper detail__carrier-says" role="note">

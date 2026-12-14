@@ -132,7 +132,8 @@ final class DeliveryAnalytics {
                 && origin.scheme == "https" && hostname == origin.host && UUID(uuidString: iosWebsite) != nil
         }
     }
-    enum Outcome: String { case success, error, started, accepted }
+    /// `cancelled`: the reader closed a sign-in before it came back, which is no error.
+    enum Outcome: String { case success, error, started, accepted, cancelled }
     enum Mode: String { case anonymous, demo, account }
     /// The device the app runs on: a Mac can also run the iPad app, so iOS asks first.
     enum Platform: String {

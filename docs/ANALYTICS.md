@@ -58,8 +58,9 @@ are virtual names, never real URLs.
   (`assistants/fr`). A tracked parcel's link to its carrier's status section counts
   `parcel-carrier-statuses-shown` once as it shows for a parcel, and `parcel-carrier-statuses` as
   it is followed, on the web and in both apps.
-- **Auth**: sign-in attempts and results, sign-out, demo entry/exit. On Android a sign-in with Apple,
-  Google or OIDC that the reader closes before it comes back ends with outcome `cancelled`, not `error`.
+- **Auth**: sign-in attempts and results, sign-out, demo entry/exit. In both apps a sign-in with
+  Apple, Google or OIDC that the reader closes before it comes back ends with outcome `cancelled`,
+  not `error`.
 - **Parcels**: add, rename, change carrier, archive, restore, delete, mute, refresh, copy,
   open carrier link, paste, scan, share-in, and the note on a number no carrier answered for that
   it is a shop's order number (`parcel-order-hint-<shop>`, the shop as `shared/reading.json` names

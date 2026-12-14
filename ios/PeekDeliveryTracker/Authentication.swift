@@ -125,15 +125,18 @@ final class SessionStore: ObservableObject {
     private var session: AuthSession?
     private var refreshTask: (task: Task<Void, Error>, generation: UUID)?
     private var webAuthenticationSession: ASWebAuthenticationSession?
+    private let analytics: @MainActor (String, DeliveryAnalytics.Outcome?) -> Void
 
     init(configuration: AppConfiguration = .current, defaults: UserDefaults = .standard,
          persistence: (any SessionPersistence)? = nil, transport: URLSession = .shared,
-         appleSignIn: (any AppleSignInAuthorizing)? = nil) {
+         appleSignIn: (any AppleSignInAuthorizing)? = nil,
+         analytics: @escaping @MainActor (String, DeliveryAnalytics.Outcome?) -> Void = { DeliveryAnalytics.shared.action($0, $1) }) {
         self.configuration = configuration
         self.defaults = defaults
         self.keychain = persistence ?? KeychainStore(service: "com.plhery.PeekDeliveryTracker.auth")
         self.transport = transport
         self.appleSignIn = appleSignIn ?? AppleSignInAuthorization()
+        self.analytics = analytics
     }
 
     var user: AuthUser? {
@@ -183,7 +186,7 @@ final class SessionStore: ObservableObject {
     }
 
     func enterDemo() {
-        DeliveryAnalytics.shared.action("demo-start")
+        analytics("demo-start", nil)
         rememberExperience("demo")
         state = .demo
     }
@@ -194,15 +197,15 @@ final class SessionStore: ObservableObject {
     }
 
     func showWelcome() {
-        if isDemo { DeliveryAnalytics.shared.action("demo-exit") }
+        if isDemo { analytics("demo-exit", nil) }
         defaults.removeObject(forKey: experienceKey)
         state = .welcome
     }
 
     func sendCode(to email: String, language: AppLanguage) async throws {
         var analyticsSucceeded = false
-        DeliveryAnalytics.shared.action("sign-in-code-send", .started)
-        defer { DeliveryAnalytics.shared.action("sign-in-code-send", analyticsSucceeded ? .success : .error) }
+        analytics("sign-in-code-send", .started)
+        defer { analytics("sign-in-code-send", analyticsSucceeded ? .success : .error) }
         let body = ["email": email, "create_user": true, "data": ["locale": language.rawValue]] as [String: Any]
         _ = try await authRequest(
             path: "otp",
@@ -215,8 +218,8 @@ final class SessionStore: ObservableObject {
 
     func verifyCode(email: String, code: String) async throws {
         var analyticsSucceeded = false
-        DeliveryAnalytics.shared.action("sign-in-code-verify", .started)
-        defer { DeliveryAnalytics.shared.action("sign-in-code-verify", analyticsSucceeded ? .success : .error) }
+        analytics("sign-in-code-verify", .started)
+        defer { analytics("sign-in-code-verify", analyticsSucceeded ? .success : .error) }
         let generation = generation
         let result = try await authRequest(
             path: "verify",
@@ -226,27 +229,35 @@ final class SessionStore: ObservableObject {
         )
         try checkGeneration(generation)
         try accept(result)
-        DeliveryAnalytics.shared.action("sign-in-complete", .success)
+        analytics("sign-in-complete", .success)
         analyticsSucceeded = true
     }
 
     func signInWithGoogle() async throws {
-        var analyticsSucceeded = false
-        DeliveryAnalytics.shared.action("sign-in-google", .started)
-        defer { DeliveryAnalytics.shared.action("sign-in-google", analyticsSucceeded ? .success : .error) }
-        try await signInWithOAuth(provider: "google")
-        analyticsSucceeded = true
+        try await counted("sign-in-google") { try await signInWithOAuth(provider: "google") }
     }
 
     func signInWithOIDC() async throws {
         guard configuration.authenticationConfigured, configuration.oidcAuthEnabled else {
             throw AuthenticationError.notConfigured
         }
-        var analyticsSucceeded = false
-        DeliveryAnalytics.shared.action("sign-in-oidc", .started)
-        defer { DeliveryAnalytics.shared.action("sign-in-oidc", analyticsSucceeded ? .success : .error) }
-        try await signInWithOAuth(provider: configuration.oidcProvider)
-        analyticsSucceeded = true
+        try await counted("sign-in-oidc") { try await signInWithOAuth(provider: configuration.oidcProvider) }
+    }
+
+    /// Counts one sign-in from its start to its end. One the reader closed before it came back
+    /// ends `cancelled`, not `error`.
+    private func counted(_ name: String, _ signIn: () async throws -> Void) async throws {
+        analytics(name, .started)
+        do {
+            try await signIn()
+            analytics(name, .success)
+        } catch AuthenticationError.oauthCancelled {
+            analytics(name, .cancelled)
+            throw AuthenticationError.oauthCancelled
+        } catch {
+            analytics(name, .error)
+            throw error
+        }
     }
 
     private func signInWithOAuth(provider: String) async throws {
@@ -271,28 +282,21 @@ final class SessionStore: ObservableObject {
         )
         try checkGeneration(generation)
         try accept(result)
-        DeliveryAnalytics.shared.action("sign-in-complete", .success)
+        analytics("sign-in-complete", .success)
     }
 
     func signInWithApple() async throws {
         guard configuration.authenticationConfigured, configuration.appleAuthEnabled else { throw AuthenticationError.notConfigured }
         let generation = generation
         let nonce = try Self.randomVerifier()
-        DeliveryAnalytics.shared.action("sign-in-apple", .started)
-        do {
+        try await counted("sign-in-apple") {
             let credential = try await appleSignIn.credential(nonce: AppleSignInNonce.digest(nonce))
             try checkGeneration(generation)
             let result = try await appleSession(credential, nonce: nonce)
             try checkGeneration(generation)
             try accept(result)
-            DeliveryAnalytics.shared.action("sign-in-apple", .success)
-            DeliveryAnalytics.shared.action("sign-in-complete", .success)
-        } catch AuthenticationError.oauthCancelled {
-            throw AuthenticationError.oauthCancelled
-        } catch {
-            DeliveryAnalytics.shared.action("sign-in-apple", .error)
-            throw error
         }
+        analytics("sign-in-complete", .success)
     }
 
     /// Before an account that signs in with Apple is deleted, Apple asks for its tokens to be revoked.
@@ -357,7 +361,7 @@ final class SessionStore: ObservableObject {
     }
 
     func signOut() async throws {
-        DeliveryAnalytics.shared.action("sign-out")
+        analytics("sign-out", nil)
         let ending = session
         clearLocalSession()
         showWelcome()

@@ -4532,6 +4532,28 @@ final class SessionIsolationTests: XCTestCase {
         XCTAssertNil(persistence.data)
     }
 
+    @MainActor func testAClosedAppleSignInCountsCancelledAndARefusedOneCountsAnError() async throws {
+        let transport = transport()
+        defer { transport.invalidateAndCancel() }
+        let apple = StubAppleSignIn()
+        apple.result = .failure(AuthenticationError.oauthCancelled)
+        var events: [String] = []
+        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport, appleSignIn: apple,
+                                   analytics: { name, outcome in events.append([name, outcome?.rawValue].compactMap { $0 }.joined(separator: " ")) })
+        respond(Data(#"{"error":"invalid_grant","error_description":"Bad token"}"#.utf8), status: 400)
+        do { try await session.signInWithApple(); XCTFail("Expected cancellation") }
+        catch AuthenticationError.oauthCancelled { }
+        XCTAssertEqual(events, ["sign-in-apple started", "sign-in-apple cancelled"])
+
+        events.removeAll()
+        apple.result = .success(AppleSignInCredential(identityToken: "apple-identity-token", authorizationCode: "apple-code", user: "apple-user"))
+        do { try await session.signInWithApple(); XCTFail("Expected the refusal") }
+        catch AuthenticationError.oauthCancelled { XCTFail("A refused token counted as cancelled") }
+        catch { }
+        XCTAssertNil(session.user)
+        XCTAssertEqual(events, ["sign-in-apple started", "sign-in-apple error"])
+    }
+
     @MainActor func testAppleAuthorizationCannotRestoreASessionAfterSignOut() async throws {
         let transport = transport()
         defer { transport.invalidateAndCancel() }

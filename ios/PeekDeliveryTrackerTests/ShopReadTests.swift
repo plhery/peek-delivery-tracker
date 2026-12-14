@@ -724,6 +724,9 @@ final class ShopReadTests: XCTestCase {
 
     /// The shared fixtures in a web view, each under the address it stands for on a made-up site (`shop.invalid`,
     /// which never resolves): no other page loads.
+    /// How long a read of the fixtures in WebKit may take: a CI runner can take half a minute to start WebKit's first page.
+    private static let webKitTimeout: Duration = .seconds(90)
+
     private final class FixturePage: NSObject, ShopWebPage, WKNavigationDelegate {
         weak var owner: ShopRead?
         let web: WKWebView
@@ -791,7 +794,7 @@ final class ShopReadTests: XCTestCase {
         let site = try XCTUnwrap(rules.sites.first { $0.site == "amazon.fr" })
         let page = FixturePage()
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: try XCTUnwrap(ShopReading.reader),
-                            pageTimeout: .seconds(20))
+                            pageTimeout: Self.webKitTimeout)
         page.owner = read
         read.page = page
 
@@ -819,7 +822,7 @@ final class ShopReadTests: XCTestCase {
         window.insertSubview(page.web, at: 0)
         defer { page.web.removeFromSuperview() }
         let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: try XCTUnwrap(ShopReading.reader),
-                            pageTimeout: .seconds(20))
+                            pageTimeout: Self.webKitTimeout)
         page.owner = read
         read.page = page
         let outcome = await read.run(inPeek: [])

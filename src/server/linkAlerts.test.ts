@@ -387,14 +387,29 @@ describe('what an alert says', () => {
     }
   });
 
-  it('tells a delivery on its scan\'s clock, as for an account that chose no timezone, and Zurich\'s otherwise', () => {
-    const delivered = row({ stage: 'delivered', timezone: 'America/New_York', event_time: '2026-10-02T05:30:00-07:00' });
-    expect(alerts.payload(delivered).body).toMatch(/^Delivered at 05:30/);
-    expect(alerts.appPayload(delivered)).toMatchObject({ aps: { alert: { body: expect.stringMatching(/^Delivered at 05:30/) } } });
+  it('tells a delivery in the time zone its device sent, else on its scan\'s clock as for an account that chose none, else Zurich\'s', () => {
+    const scanned = row({ stage: 'delivered', event_time: '2026-10-02T05:30:00-07:00' });
+    const zoned = { ...scanned, timezone: 'America/New_York' };
+    expect(alerts.payload(zoned).body).toMatch(/^Delivered at 08:30/);
+    expect(alerts.appPayload(zoned)).toMatchObject({ aps: { alert: { body: expect.stringMatching(/^Delivered at 08:30/) } } });
+    expect(alerts.payload(scanned).body).toMatch(/^Delivered at 05:30/);
     expect(alerts.payload(row({ stage: 'delivered', event_time: '2026-10-02T12:30:00Z' })).body).toMatch(/^Delivered at 14:30/);
     expect(alerts.payload(row({ stage: 'delivered' })).body).toMatch(/^Delivered at 14:30/);
-    // A gift still on its way keeps its scan's clock to itself, as it keeps its place.
-    expect(alerts.payload({ ...delivered, gift: true }).body).toMatch(/^Delivered at 14:30/);
+    // A zone this server does not know is none.
+    expect(alerts.payload({ ...scanned, timezone: 'Mars/Olympus_Mons' }).body).toMatch(/^Delivered at 05:30/);
+    // A gift still on its way keeps its scan's clock to itself, as it keeps its place; its reader's own is no secret.
+    expect(alerts.payload({ ...scanned, gift: true }).body).toMatch(/^Delivered at 14:30/);
+    expect(alerts.payload({ ...zoned, gift: true }).body).toMatch(/^Delivered at 08:30/);
+  });
+
+  it('names an estimate\'s day on the clock of the time zone its device sent, and Zurich\'s without one', () => {
+    // 12:40 UTC on 2 October: still the 2nd in Zurich, already the 3rd at UTC+14.
+    const expected = row({ stage: 'in_transit', expected_delivery: '2026-10-03' });
+    expect(alerts.payload(expected).body).toMatch(/tomorrow/i);
+    expect(alerts.payload({ ...expected, timezone: 'Pacific/Kiritimati' }).body).toMatch(/today/i);
+    expect(alerts.appPayload({ ...expected, timezone: 'Pacific/Kiritimati' })).toMatchObject({
+      aps: { alert: { body: expect.stringMatching(/today/i) } },
+    });
   });
 
   it('lets the browser or the iPhone write a delivery\'s time on its own clock', () => {
@@ -661,6 +676,21 @@ describe('when an alert ends', () => {
     expect(send.mock.calls[0]![0]).toMatchObject({ event_id: 'event-1', stage: 'returned' });
     expect(removed).not.toHaveBeenCalled();
     pending([row({ event_id: 'event-2', stage: 'returned', package_stage: 'returned', return_followed: false })]);
+    await alerts.dispatch();
+    expect(removed).toHaveBeenCalledExactlyOnceWith('alert-1');
+  });
+
+  it('stays on after telling a delivery only a provider reported, in case the carrier disputes it', async () => {
+    pending([row({ event_id: 'event-1', stage: 'delivered', package_stage: 'delivered', unconfirmed_delivery: true })]);
+    expect(await alerts.dispatch()).toMatchObject({ attempted: 1, sent: 1 });
+    expect(send.mock.calls[0]![0]).toMatchObject({ event_id: 'event-1', stage: 'delivered' });
+    expect(removed).not.toHaveBeenCalled();
+    expect(handled).toHaveBeenCalledExactlyOnceWith('alert-1', ['event-1']);
+    // The carrier calls it off: the alert tells the parcel is out again.
+    pending([row({ event_id: 'event-2', stage: 'out_for_delivery', package_stage: 'out_for_delivery' })]);
+    await alerts.dispatch();
+    expect(send.mock.calls[1]![0]).toMatchObject({ event_id: 'event-2', stage: 'out_for_delivery' });
+    pending([row({ event_id: 'event-3', stage: 'delivered', package_stage: 'delivered', unconfirmed_delivery: false })]);
     await alerts.dispatch();
     expect(removed).toHaveBeenCalledExactlyOnceWith('alert-1');
   });

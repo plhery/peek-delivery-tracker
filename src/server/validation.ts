@@ -285,6 +285,8 @@ export interface ParcelAlertValues {
   auth: string;
   locale: NativePushLocale;
   preset: ApiParcelAlertPreset;
+  /** The browser's time zone, which the alert is worded in; null for none. */
+  timezone: string | null;
 }
 
 /**
@@ -298,7 +300,26 @@ export function parcelAlert(payload: JsonObject): ParcelAlertValues {
     endpoint: payload.subscription.endpoint, keys: payload.subscription.keys,
   });
   onCurve(p256dh);
-  return { endpoint, p256dh, auth, locale: nativePushLocale(payload.locale), preset: alertPreset(payload.preset) };
+  return {
+    endpoint, p256dh, auth, locale: nativePushLocale(payload.locale), preset: alertPreset(payload.preset),
+    timezone: alertTimezone(payload.timezone),
+  };
+}
+
+/**
+ * The IANA time zone a browser or phone sends with its alert for a link, which the alert's notifications are worded
+ * in, as an account's are in the one it saved. One this server's time zone database does not know, older than the
+ * device's, is kept as none: the alert still goes on, worded on Zurich's clock.
+ */
+function alertTimezone(value: unknown): string | null {
+  if (value == null) return null;
+  if (typeof value !== 'string' || value.length < 1 || value.length > 64) throw new HttpError(400, 'Use a valid timezone');
+  try {
+    new Intl.DateTimeFormat('en', { timeZone: value }).format();
+    return value;
+  } catch {
+    return null;
+  }
 }
 
 /** Refuses a key that is no point of the P-256 curve, which no message could be encrypted to. */
@@ -375,6 +396,8 @@ export interface ParcelAppAlertValues {
   transport: NativePushTransport;
   /** A UnifiedPush alert's endpoint and keys. */
   webPush?: WebPushKeys;
+  /** The phone's time zone, which the alert is worded in; null for none. */
+  timezone: string | null;
 }
 
 /** An alert for a parcel link in the iPhone or Android app: its device token, checked as an account's is. */
@@ -389,6 +412,7 @@ export function parcelAppAlert(payload: JsonObject): ParcelAppAlertValues {
     preset: alertPreset(payload.preset),
     transport,
     ...webPush ? { webPush } : {},
+    timezone: alertTimezone(payload.timezone),
   };
 }
 

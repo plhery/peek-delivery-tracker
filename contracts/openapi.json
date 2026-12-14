@@ -169818,6 +169818,12 @@
           },
           "locale": {
             "$ref": "#/components/schemas/NativePushLocale"
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The browser's IANA time zone, which the alert's notifications are worded in: an estimate's day, a delivery window, a delivery's time. One the server does not know is kept as none. Without one, an alert is worded on the scan's clock for a delivery and on Zurich's otherwise. Each request replaces the zone the alert had."
           }
         }
       },
@@ -169874,6 +169880,12 @@
           },
           "keys": {
             "$ref": "#/components/schemas/PushSubscriptionKeys"
+          },
+          "timezone": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64,
+            "description": "The phone's IANA time zone, as for a browser's alert: the alert's notifications are worded in it, one the server does not know is kept as none, and each request replaces the zone the alert had."
           }
         }
       },

@@ -3573,7 +3573,7 @@ export class SupabaseServiceClient extends SupabaseClient {
   async addParcelLinkAlert(
     linkId: string,
     ownerKeyHash: string | null,
-    alert: { endpoint: string; p256dh: string; auth: string; locale: string; preset: string },
+    alert: { endpoint: string; p256dh: string; auth: string; locale: string; preset: string; timezone?: string | null },
   ): Promise<'added' | 'updated' | 'full' | 'finished' | 'stopped' | null> {
     const result = await this.request('/rest/v1/rpc/add_parcel_link_alert', {
       method: 'POST',
@@ -3585,6 +3585,7 @@ export class SupabaseServiceClient extends SupabaseClient {
         p_auth: alert.auth,
         p_locale: alert.locale,
         p_preset: alert.preset,
+        p_timezone: alert.timezone ?? null,
       },
     });
     if (result === null) return null;
@@ -3601,6 +3602,7 @@ export class SupabaseServiceClient extends SupabaseClient {
     ownerKeyHash: string | null,
     alert: {
       token: string; environment: string; locale: string; preset: string; transport?: NativePushTransport; webPush?: WebPushKeys;
+      timezone?: string | null;
     },
   ): Promise<'added' | 'updated' | 'full' | 'finished' | 'stopped' | null> {
     const result = await this.request('/rest/v1/rpc/add_parcel_link_app_alert', {
@@ -3614,6 +3616,7 @@ export class SupabaseServiceClient extends SupabaseClient {
         p_preset: alert.preset,
         p_transport: alert.transport ?? 'apns',
         ...alert.webPush ? { p_endpoint: alert.webPush.endpoint, p_p256dh: alert.webPush.p256dh, p_auth: alert.webPush.auth } : {},
+        p_timezone: alert.timezone ?? null,
       },
     });
     if (result === null) return null;

@@ -1317,9 +1317,10 @@ export class ParcelLinkAlertService {
       const app = transport === 'web' ? null : this.appService(transport);
       const channel = app?.app ?? 'web';
       // A return held on the schedule (`return_held`) is still followed: its alert stays for the scan that ends the hold.
-      // So is one read lately (`return_followed`), for a while, in case the carrier calls it off.
+      // So is one read lately (`return_followed`), for a while, in case the carrier calls it off, and a delivery only a
+      // provider reported (`unconfirmed_delivery`), in case the carrier disputes it.
       const finished = FINISHED_STAGES.has(stringField(events[0]!, 'package_stage')) && events[0]!.return_held !== true
-        && events[0]!.return_followed !== true;
+        && events[0]!.return_followed !== true && events[0]!.unconfirmed_delivery !== true;
       const failures = Number(events[0]!.failures ?? 0);
       const eventIds = events.map((event) => stringField(event, 'event_id')).filter(Boolean);
       const remove = async (reason: 'delivered' | 'expired' | 'failed') => {
@@ -1426,10 +1427,13 @@ export class ParcelLinkAlertService {
     const lead = gift && stage !== 'delivered' && stage !== 'in_transit' ? news : '';
     // Neither the parcel's name nor its number: both are its owner's, and a name given without an account never
     // leaves its device, which leads the line with it (`afterName`). The scan's place, and the clock it
-    // was written on, are part of what a gift keeps to itself. Nobody chose a time zone: a delivery is told
-    // on the scan's clock, the rest on Zurich's, as for an account without one.
+    // was written on, are part of what a gift keeps to itself. The alert is worded in the time zone its browser or
+    // phone sent, as an account's in the one it saved; without one, a delivery is told on the scan's clock and the
+    // rest on Zurich's, as for an account without one.
+    const zone = stringField(row, 'timezone');
+    const chosen = IANAZone.isValidZone(zone);
     const told: JsonObject = {
-      ...row, timezone: 'Europe/Zurich', timezone_chosen: false,
+      ...row, timezone: chosen ? zone : 'Europe/Zurich', timezone_chosen: chosen,
       ...this.wrappedGift(row) ? { location: null, event_time: null } : {},
     };
     const now = this.now();

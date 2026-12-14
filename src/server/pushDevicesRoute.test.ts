@@ -231,7 +231,7 @@ describe('an Android phone without Google\'s services', () => {
       .toEqual({ endpoint: 'https://push.example.com/up/x', ...keys });
     expect(nativePushDevice(inbox()).webPush).toBeNull();
     expect(parcelAppAlert({ token, transport: 'unifiedpush', endpoint, keys, preset: 'important', locale: 'fr' }))
-      .toEqual({ token, transport: 'unifiedpush', environment: 'production', locale: 'fr', preset: 'important', webPush: { endpoint, ...keys } });
+      .toEqual({ token, transport: 'unifiedpush', environment: 'production', locale: 'fr', preset: 'important', timezone: null, webPush: { endpoint, ...keys } });
   });
 
   it.each(['unifiedpush', 'inbox'])('is removed by its token and %s, without endpoint or keys', async (transport) => {

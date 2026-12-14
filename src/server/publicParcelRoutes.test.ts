@@ -1444,10 +1444,20 @@ describe('alerts for a parcel link', () => {
     expect(await response.text()).toBe('');
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(stored).toHaveBeenCalledExactlyOnceWith(linkId, null, {
-      endpoint, p256dh: keys.p256dh, auth: keys.auth, locale: 'de', preset: 'important',
+      endpoint, p256dh: keys.p256dh, auth: keys.auth, locale: 'de', preset: 'important', timezone: null,
     });
     expect(counted).toHaveBeenCalledExactlyOnceWith('added', 'web');
     expect(authenticate).not.toHaveBeenCalled();
+  });
+
+  it('keeps the browser\'s time zone, which the alert is worded in, and none for one this server does not know', async () => {
+    const stored = store();
+    expect((await turnOn(body({ timezone: 'America/Sao_Paulo' }))).status).toBe(204);
+    expect(stored).toHaveBeenLastCalledWith(linkId, null, expect.objectContaining({ timezone: 'America/Sao_Paulo' }));
+    expect((await turnOn(body({ timezone: 'Mars/Olympus_Mons' }))).status).toBe(204);
+    expect(stored).toHaveBeenLastCalledWith(linkId, null, expect.objectContaining({ timezone: null }));
+    for (const timezone of ['', 'x'.repeat(65), 42]) expect((await turnOn(body({ timezone }))).status).toBe(400);
+    expect(stored).toHaveBeenCalledTimes(2);
   });
 
   it('marks the alert of the lookup\'s owner by its key', async () => {
@@ -1604,10 +1614,15 @@ describe('alerts for a parcel link in the iPhone app', () => {
     expect(response.status).toBe(204);
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(stored).toHaveBeenCalledExactlyOnceWith(linkId, null, {
-      token, environment: 'production', locale: 'fr', preset: 'important', transport: 'apns',
+      token, environment: 'production', locale: 'fr', preset: 'important', transport: 'apns', timezone: null,
     });
     expect(counted).toHaveBeenCalledExactlyOnceWith('added', 'ios');
     expect(authenticate).not.toHaveBeenCalled();
+    stored.mockClear();
+    // The phone's time zone, which the alert is worded in.
+    expect((await turnOn(body({ timezone: 'Asia/Kolkata' }))).status).toBe(204);
+    expect(stored).toHaveBeenCalledExactlyOnceWith(linkId, null, expect.objectContaining({ timezone: 'Asia/Kolkata' }));
+    expect((await turnOn(body({ timezone: 'x'.repeat(65) }))).status).toBe(400);
     stored.mockClear();
     expect((await turnOn(body({ environment: 'development' }), linkId, ownerKey)).status).toBe(204);
     expect(stored).toHaveBeenCalledExactlyOnceWith(linkId, keyHash, expect.objectContaining({ environment: 'development' }));
@@ -1694,7 +1709,7 @@ describe('alerts for a parcel link in the Android app', () => {
     const counted = vi.spyOn(metrics, 'recordParcelAlertSet');
     expect((await request(appAlertOn, 'PUT', body({ environment: 'development' }))).status).toBe(204);
     expect(stored).toHaveBeenCalledExactlyOnceWith(linkId, null, {
-      token, environment: 'production', locale: 'de', preset: 'important', transport: 'fcm',
+      token, environment: 'production', locale: 'de', preset: 'important', transport: 'fcm', timezone: null,
     });
     expect(counted).toHaveBeenCalledExactlyOnceWith('added', 'android');
   });
@@ -1766,7 +1781,7 @@ describe('alerts for a parcel link in the Android app without Google\'s services
     expect((await request(appAlertOn, 'PUT', body({ environment: 'development' }))).status).toBe(204);
     expect(stored).toHaveBeenCalledExactlyOnceWith(linkId, null, {
       token, environment: 'production', locale: 'de', preset: 'important', transport: 'unifiedpush',
-      webPush: { endpoint, p256dh: keys.p256dh, auth: keys.auth },
+      webPush: { endpoint, p256dh: keys.p256dh, auth: keys.auth }, timezone: null,
     });
     expect(counted).toHaveBeenCalledExactlyOnceWith('added', 'android');
   });
@@ -1777,7 +1792,7 @@ describe('alerts for a parcel link in the Android app without Google\'s services
     const stored = store();
     expect((await request(appAlertOn, 'PUT', inboxBody())).status).toBe(204);
     expect(stored).toHaveBeenCalledExactlyOnceWith(linkId, null, {
-      token, environment: 'production', locale: 'de', preset: 'important', transport: 'inbox',
+      token, environment: 'production', locale: 'de', preset: 'important', transport: 'inbox', timezone: null,
     });
   });
 

@@ -28,7 +28,7 @@ begin
       'public.parcel_link_view(text,text,boolean)',
       'public.public_parcel(text,text,boolean)',
       'public.update_parcel_link(text,text,boolean,boolean,boolean,jsonb)',
-      'public.add_parcel_link_alert(text,text,text,text,text,text,text)',
+      'public.add_parcel_link_alert(text,text,text,text,text,text,text,text)',
       'public.remove_parcel_link_alert(text,text)',
       'public.forget_expired_parcel_links()',
       'public.followed_one_off_packages(timestamptz)',

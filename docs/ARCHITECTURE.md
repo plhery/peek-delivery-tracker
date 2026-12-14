@@ -1488,8 +1488,10 @@ number, which no carrier tracks.
 - **A link from an account** lasts until its parcel or account is deleted. Once its
   sharing is stopped it is deleted 30 days later, by the same maintenance pass.
 - **An alert for a link** is deleted when the parcel is delivered, or 3 days after it was
-  first read as returned (`return_followed_until`, [ROUTING.md](ROUTING.md)), when its
-  browser unsubscribes, when its link goes and, for viewers, when sharing stops.
+  first read as returned (`return_followed_until`) or as delivered by a provider alone
+  (`unconfirmed_delivery_until`, [ROUTING.md](ROUTING.md)), so a return called off or a
+  delivery the carrier disputes is told; when its browser unsubscribes, when its link goes
+  and, for viewers, when sharing stops.
 - **An answer about a parcel** (whether its page is right, or who carries a parcel no
   carrier was found for) is stored with the tracking number and what the service held
   about the parcel, and with no account, link or device. It outlives its parcel and is
@@ -1593,7 +1595,9 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   beside `body`) and the device shows the one for its clock. A Live Activity's alert, and a device without
   that code, show the server's sentence, in the timezone the account saved with its
   notification settings, or else on the scan's own clock when the carrier gave its UTC
-  offset, or else in Zurich's. A link's alert never has a saved timezone. A save that sends no timezone, as the apps'
+  offset, or else in Zurich's. A link's alert is worded in the time zone its browser or phone sent when it was turned
+  on or asked for again, which each request replaces; one without, or with a zone the server does not know, is worded
+  as for an account without one. A save that sends no timezone, as the apps'
   clock and units do, saves none (`timezone_chosen`): the row's Zurich is only the column's default.
 - A link's alert never carries the parcel's name: a name given without an account stays on its
   device. The device that shows the alert leads its line with the name it gave the parcel, as

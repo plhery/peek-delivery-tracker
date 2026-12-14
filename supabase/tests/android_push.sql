@@ -12,7 +12,7 @@ declare
 begin
   foreach role_name in array array['anon', 'authenticated'] loop
     foreach service_function in array array[
-      'public.add_parcel_link_app_alert(text,text,text,text,text,text,text,text,text,text)',
+      'public.add_parcel_link_app_alert(text,text,text,text,text,text,text,text,text,text,text)',
       'public.remove_parcel_link_app_alert(text,text)',
       'public.claim_friendship_push(boolean,boolean,integer,boolean,boolean,boolean)'
     ] loop

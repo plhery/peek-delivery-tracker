@@ -781,7 +781,7 @@ describe('one-off parcels and their links', () => {
     expect(request.mock.calls[1][1]!.body).toMatchObject({ p_show_number: true, p_gift: false, p_shared: null });
     expect(request.mock.calls[2][1]).toEqual({ method: 'POST', body: {
       p_link_id: 'k7Qm2xHd9RtW', p_owner_key_hash: null, p_endpoint: endpoint, p_p256dh: 'synthetic-key',
-      p_auth: 'synthetic-auth', p_locale: 'fr', p_preset: 'important',
+      p_auth: 'synthetic-auth', p_locale: 'fr', p_preset: 'important', p_timezone: null,
     } });
     expect(request.mock.calls[5][1]).toEqual({ method: 'POST', body: { p_link_id: 'k7Qm2xHd9RtW', p_endpoint: endpoint } });
   });

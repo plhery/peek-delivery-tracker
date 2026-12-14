@@ -12206,6 +12206,7 @@ data class ParcelAlertRequest(
     val subscription: ParcelAlertSubscription,
     val preset: ParcelAlertPreset,
     val locale: NativePushLocale,
+    val timezone: String? = null,
 )
 
 @Serializable
@@ -12222,6 +12223,7 @@ data class ParcelAppAlertRequest(
     val transport: NativePushTransport? = null,
     val endpoint: String? = null,
     val keys: PushSubscriptionKeys? = null,
+    val timezone: String? = null,
 )
 
 @Serializable

@@ -161603,6 +161603,7 @@ export interface ApiParcelAlertRequest {
   "subscription": ApiParcelAlertSubscription;
   "preset": ApiParcelAlertPreset;
   "locale": ApiNativePushLocale;
+  "timezone"?: string;
 }
 
 export interface ApiDeleteParcelAlertRequest {
@@ -161617,6 +161618,7 @@ export interface ApiParcelAppAlertRequest {
   "transport"?: ApiNativePushTransport;
   "endpoint"?: string;
   "keys"?: ApiPushSubscriptionKeys;
+  "timezone"?: string;
 }
 
 export interface ApiDeleteParcelAppAlertRequest {

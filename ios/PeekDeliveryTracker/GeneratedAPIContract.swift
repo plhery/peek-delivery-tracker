@@ -12352,6 +12352,7 @@ struct ParcelAlertRequest: Codable, Equatable, Hashable, Sendable {
     var subscription: ParcelAlertSubscription
     var preset: ParcelAlertPreset
     var locale: NativePushLocale
+    var timezone: String? = nil
 }
 
 struct DeleteParcelAlertRequest: Codable, Equatable, Hashable, Sendable {
@@ -12366,6 +12367,7 @@ struct ParcelAppAlertRequest: Codable, Equatable, Hashable, Sendable {
     var transport: NativePushTransport? = nil
     var endpoint: String? = nil
     var keys: PushSubscriptionKeys? = nil
+    var timezone: String? = nil
 }
 
 struct DeleteParcelAppAlertRequest: Codable, Equatable, Hashable, Sendable {

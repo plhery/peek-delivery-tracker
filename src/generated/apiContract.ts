@@ -161610,6 +161610,14 @@ export interface ApiDeleteParcelAlertRequest {
   "endpoint": string;
 }
 
+export interface ApiParcelAlertStatusRequest {
+  "endpoint": string;
+}
+
+export interface ApiParcelAlertStatusResponse {
+  "active": boolean;
+}
+
 export interface ApiParcelAppAlertRequest {
   "token": string;
   "environment": ApiNativePushEnvironment;

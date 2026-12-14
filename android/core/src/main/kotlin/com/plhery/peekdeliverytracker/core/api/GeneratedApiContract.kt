@@ -12215,6 +12215,16 @@ data class DeleteParcelAlertRequest(
 )
 
 @Serializable
+data class ParcelAlertStatusRequest(
+    val endpoint: String,
+)
+
+@Serializable
+data class ParcelAlertStatusResponse(
+    val active: Boolean,
+)
+
+@Serializable
 data class ParcelAppAlertRequest(
     val token: String,
     val environment: NativePushEnvironment,

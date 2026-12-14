@@ -137,6 +137,8 @@ export interface ParcelLinksClient {
   setParcelAlert(id: string, alert: ParcelAlertInput, key?: string | null): Promise<void>;
   /** Turns a browser's alerts off. Nothing is said about whether there were any. */
   removeParcelAlert(id: string, endpoint: string): Promise<void>;
+  /** Whether the browser's alert is still on: the server ends one with the journey, or once its push service refused it. */
+  parcelAlertActive(id: string, endpoint: string): Promise<boolean>;
   /** Says whether the parcel is shown right, or who carries it. Anyone with the link can; the demo sends nothing. */
   sendFeedback(id: string, feedback: ApiParcelFeedbackRequest, key?: string | null): Promise<void>;
 }

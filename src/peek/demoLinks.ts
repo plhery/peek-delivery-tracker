@@ -370,6 +370,10 @@ export function createDemoLinks(
       save({ ...links, [id]: { ...link, alerts: link.alerts.filter((alert) => alert.endpoint !== endpoint) } });
     },
 
+    async parcelAlertActive(id, endpoint) {
+      return found(load(), id)?.alerts?.some((alert) => alert.endpoint === endpoint) ?? false;
+    },
+
     // The demo's parcels are invented: what is said of them stays in this browser.
     async sendFeedback() {},
 

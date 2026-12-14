@@ -6,11 +6,12 @@ import { forgetAllLinkNotes, linkNote, noteLink } from './deviceNotes';
 import { ParcelLinkError } from './links';
 import { forgetAllRecents, rememberParcel } from './recents';
 
-const mocks = vi.hoisted(() => ({ set: vi.fn(), remove: vi.fn() }));
+const mocks = vi.hoisted(() => ({ set: vi.fn(), remove: vi.fn(), active: vi.fn() }));
 vi.mock('./links', async (original) => ({
   ...await original<typeof import('./links')>(),
   setParcelAlert: mocks.set,
   removeParcelAlert: mocks.remove,
+  parcelAlertActive: mocks.active,
 }));
 
 const SERVER = { available: true, vapidPublicKey: TEST_PUSH_KEY };
@@ -26,6 +27,7 @@ const failed = async (operation: Promise<unknown>) => operation.then(() => null,
 beforeEach(() => {
   mocks.set.mockReset().mockResolvedValue(undefined);
   mocks.remove.mockReset().mockResolvedValue(undefined);
+  mocks.active.mockReset().mockResolvedValue(true);
 });
 afterEach(() => {
   vi.useRealTimers();
@@ -193,6 +195,31 @@ describe('the alert a browser has', () => {
     noteLink(LINK_ID, { alert: { preset: 'all', endpoint: 'demo:1' } });
     browser({ permission: 'granted' });
     expect(await deviceAlert(LINK_ID)).toEqual({ preset: 'all', endpoint: 'demo:1' });
+    expect(mocks.active).not.toHaveBeenCalled();
+  });
+
+  it('is gone once the server ended it, and stays while the server cannot be asked', async () => {
+    browser({ permission: 'granted', existing: true });
+    noteLink(LINK_ID, { alert: { preset: 'all', endpoint: ENDPOINT } });
+    expect(await deviceAlert(LINK_ID)).toEqual({ preset: 'all', endpoint: ENDPOINT });
+    expect(mocks.active).toHaveBeenCalledExactlyOnceWith(LINK_ID, ENDPOINT);
+
+    mocks.active.mockRejectedValueOnce(new ParcelLinkError('offline'));
+    expect(await deviceAlert(LINK_ID)).toEqual({ preset: 'all', endpoint: ENDPOINT });
+    expect(linkNote(LINK_ID).alert).toBeDefined();
+
+    mocks.active.mockResolvedValueOnce(false);
+    expect(await deviceAlert(LINK_ID)).toBeNull();
+    expect(linkNote(LINK_ID).alert).toBeUndefined();
+
+    // An alert turned on again while the server was asked about the old one stays.
+    noteLink(LINK_ID, { alert: { preset: 'all', endpoint: ENDPOINT } });
+    mocks.active.mockImplementationOnce(async () => {
+      noteLink(LINK_ID, { alert: { preset: 'delivery', endpoint: ENDPOINT } });
+      return false;
+    });
+    expect(await deviceAlert(LINK_ID)).toBeNull();
+    expect(linkNote(LINK_ID).alert).toEqual({ preset: 'delivery', endpoint: ENDPOINT });
   });
 
   it('turns off on the server and on the device, leaving the browser’s subscription for its other uses', async () => {

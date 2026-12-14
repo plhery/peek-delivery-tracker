@@ -4,7 +4,7 @@ import { pageLocale } from '../lib/locale';
 import { decodePublicKey } from '../lib/pushKey';
 import { uid } from '../lib/uid';
 import { linkNote, notedAlerts, noteLink, type DeviceAlert } from './deviceNotes';
-import { ParcelLinkError, removeParcelAlert, setParcelAlert, type ParcelAlertPreset, type ParcelAlerts } from './links';
+import { ParcelLinkError, parcelAlertActive, removeParcelAlert, setParcelAlert, type ParcelAlertPreset, type ParcelAlerts } from './links';
 import { ownerKeyFor, recentFor } from './recents';
 
 /**
@@ -93,7 +93,9 @@ function pushKeys(subscription: PushSubscription): { endpoint: string; keys: { p
 /**
  * The alert this browser still has on the link, or null. A browser that
  * withdrew its permission or lost its push subscription has none, whatever it
- * noted earlier.
+ * noted earlier, and neither has one the server ended: it ends an alert with
+ * the journey, or once the push service refused the subscription, which the
+ * browser keeps. A server that can't be asked leaves the noted alert on.
  */
 export async function deviceAlert(linkId: string): Promise<DeviceAlert | null> {
   const noted = linkNote(linkId).alert;
@@ -103,13 +105,19 @@ export async function deviceAlert(linkId: string): Promise<DeviceAlert | null> {
   if (live && !noted.endpoint.startsWith(LOCAL_ENDPOINT)) {
     try {
       const registration = hasPush() ? await navigator.serviceWorker.getRegistration() : undefined;
-      live = (await registration?.pushManager.getSubscription())?.endpoint === noted.endpoint;
+      live = (await registration?.pushManager.getSubscription())?.endpoint === noted.endpoint
+        && await parcelAlertActive(linkId, noted.endpoint).catch(() => true);
     } catch {
       live = false;
     }
   }
-  if (!live) noteLink(linkId, { alert: null });
+  // Only the alert asked about: one turned on or changed meanwhile stays.
+  if (!live && sameAlert(linkNote(linkId).alert, noted)) noteLink(linkId, { alert: null });
   return live ? noted : null;
+}
+
+function sameAlert(one: DeviceAlert | undefined, other: DeviceAlert): boolean {
+  return one?.endpoint === other.endpoint && one.preset === other.preset && one.locale === other.locale && !one.move;
 }
 
 /**

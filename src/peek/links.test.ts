@@ -410,6 +410,20 @@ describe('the API backend', () => {
     expect(request).toHaveBeenCalledTimes(9);
   });
 
+  it('asks whether a browser’s alert on a link is still on', async () => {
+    const endpoint = 'https://push.example.test/send/abc';
+    const { links, request } = api(json({ active: true }), json({ active: false }), json({ error: 'Too many requests. Try again shortly.' }, 429));
+    await expect(links.parcelAlertActive(ID, endpoint)).resolves.toBe(true);
+    expect(request.mock.calls[0][0]).toBe(`/api/public/parcels/${ID}/alerts/status`);
+    expect(request.mock.calls[0][1]).toMatchObject({ method: 'POST', credentials: 'omit' });
+    expect(JSON.parse(String(request.mock.calls[0][1]!.body))).toEqual({ endpoint });
+    await expect(links.parcelAlertActive(ID, endpoint)).resolves.toBe(false);
+    expect((await failure(links.parcelAlertActive(ID, endpoint))).kind).toBe('burst');
+    // A link that cannot exist has no alert.
+    await expect(links.parcelAlertActive('nope', endpoint)).resolves.toBe(false);
+    expect(request).toHaveBeenCalledTimes(3);
+  });
+
   it('tells a burst limit, with its wait, from the daily limit', async () => {
     const { links } = api(
       json({ error: 'Too many requests. Try again shortly.' }, 429, { 'Retry-After': '42' }),
@@ -681,7 +695,9 @@ describe('choosing the backend', () => {
     expect((await demo.addParcelPostcode(id, key, 'dhl', '99999')).link.role).toBe('owner');
     await expect(demo.addParcelPostcode(id, 'B'.repeat(43), 'dhl', '99999')).rejects.toMatchObject({ kind: 'unavailable' });
     await demo.setParcelAlert(id, { subscription: { endpoint: 'demo:1', keys: { p256dh: 'demo', auth: 'demo' } }, preset: 'all', locale: 'en' }, key);
+    expect(await demo.parcelAlertActive(id, 'demo:1')).toBe(true);
     await demo.removeParcelAlert(id, 'demo:1');
+    expect(await demo.parcelAlertActive(id, 'demo:1')).toBe(false);
     await demo.sendLinkFeedback(id, { id: crypto.randomUUID(), answer: 'right', asked: 'page', app: 'web', locale: 'en' }, key);
     await demo.forgetParcelLink(id, key);
     expect(await demo.readParcelLink(id, { key })).toBe('unavailable');

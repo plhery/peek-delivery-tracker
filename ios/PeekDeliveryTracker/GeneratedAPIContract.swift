@@ -12359,6 +12359,14 @@ struct DeleteParcelAlertRequest: Codable, Equatable, Hashable, Sendable {
     var endpoint: String
 }
 
+struct ParcelAlertStatusRequest: Codable, Equatable, Hashable, Sendable {
+    var endpoint: String
+}
+
+struct ParcelAlertStatusResponse: Codable, Equatable, Hashable, Sendable {
+    var active: Bool
+}
+
 struct ParcelAppAlertRequest: Codable, Equatable, Hashable, Sendable {
     var token: String
     var environment: NativePushEnvironment

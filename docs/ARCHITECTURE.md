@@ -447,7 +447,11 @@ Key server modules:
     visitor's alerts are on, "For every parcel in this browser" keeps that choice in the
     browser (`alertsForAll.ts`), which turns the same alerts on for each parcel it holds
     that is still on its way, once a page and only with the permission already given, and
-    passes over a parcel whose alerts were turned off on its page. It reuses
+    passes over a parcel whose alerts were turned off on its page. The browser keeps its
+    subscription after the server ended an alert, so a parcel's page asks the server
+    whether its alert is still on (by its endpoint, which is also the right to turn it
+    off), and reads it as off once it is not; that round asks the same of each parcel
+    noted with one, and turns an ended one on again with what it announced. It reuses
     the subscription an account or another parcel already made, so turning one alert off
     leaves the subscription in place. Turning the account's alerts off, signing out or
     deleting the account keeps it too while link alerts use it, once the server has dropped

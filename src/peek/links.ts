@@ -5,6 +5,8 @@ import type {
   ApiClaimParcelsResponse,
   ApiDeleteParcelAlertRequest,
   ApiParcelAlertRequest,
+  ApiParcelAlertStatusRequest,
+  ApiParcelAlertStatusResponse,
   ApiParcelFeedbackRequest,
   ApiParcelLinkCarrierRequest,
   ApiParcelLinkPostcodeRequest,
@@ -297,6 +299,14 @@ export function createApiLinks(request: typeof fetch = (input, init) => fetch(in
       if (!response.ok) throw await failure(response);
     },
 
+    async parcelAlertActive(id, endpoint) {
+      if (!isParcelLinkId(id)) return false;
+      const body: ApiParcelAlertStatusRequest = { endpoint };
+      const response = await write('POST', `/api/public/parcels/${id}/alerts/status`, body);
+      if (!response.ok) throw await failure(response);
+      return (await answer<ApiParcelAlertStatusResponse>(response)).active === true;
+    },
+
     async sendFeedback(id, feedback, key) {
       if (!isParcelLinkId(id)) throw new ParcelLinkError('unavailable');
       const response = await write('POST', `/api/public/parcels/${id}/feedback`, feedback, undefined, key);
@@ -376,6 +386,7 @@ function laterDemoLinks(): ParcelLinksClient {
     changeParcelCarrier: async (...args) => (await demo()).changeParcelCarrier(...args),
     setParcelAlert: async (...args) => (await demo()).setParcelAlert(...args),
     removeParcelAlert: async (...args) => (await demo()).removeParcelAlert(...args),
+    parcelAlertActive: async (...args) => (await demo()).parcelAlertActive(...args),
     sendFeedback: async (...args) => (await demo()).sendFeedback(...args),
   };
 }
@@ -464,6 +475,11 @@ export function setParcelAlert(id: string, alert: ParcelAlertInput, key?: string
 /** Turns a browser's alerts off for a link. */
 export function removeParcelAlert(id: string, endpoint: string): Promise<void> {
   return id === SAMPLE_LINK_ID ? Promise.resolve() : client.removeParcelAlert(id, endpoint);
+}
+
+/** Whether the server still has a browser's alert on a link. The sample's is the browser's note alone. */
+export function parcelAlertActive(id: string, endpoint: string): Promise<boolean> {
+  return id === SAMPLE_LINK_ID ? Promise.resolve(true) : client.parcelAlertActive(id, endpoint);
 }
 
 /** Says whether a link's parcel is shown right, or who carries it. The sample's answer goes nowhere. */

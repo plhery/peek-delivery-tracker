@@ -1,11 +1,14 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TrackingEvent } from '../types';
-import { turnOnAlert } from './alerts';
+import { deviceAlert, turnOnAlert } from './alerts';
 import { alertParcels, alertsForAll, ALERTS_FOR_ALL_STORAGE_KEY, forgetAlertTries, setAlertsForAll } from './alertsForAll';
-import { forgetAllLinkNotes, noteLink } from './deviceNotes';
+import { forgetAllLinkNotes, linkNote, noteLink } from './deviceNotes';
 import type { RecentParcel } from './recents';
 
-vi.mock('./alerts', () => ({ alertSupport: vi.fn(() => 'ready'), turnOnAlert: vi.fn(async () => undefined) }));
+vi.mock('./alerts', async () => {
+  const { linkNote } = await import('./deviceNotes');
+  return { alertSupport: vi.fn(() => 'ready'), turnOnAlert: vi.fn(async () => undefined), deviceAlert: vi.fn(async (id: string) => linkNote(id).alert ?? null) };
+});
 
 const ALERTS = { available: true, vapidPublicKey: 'BEl6demo' };
 
@@ -21,6 +24,7 @@ describe('alerts for every parcel', () => {
     forgetAllLinkNotes();
     forgetAlertTries();
     vi.mocked(turnOnAlert).mockClear();
+    vi.mocked(deviceAlert).mockClear();
     vi.unstubAllGlobals();
   });
 
@@ -49,6 +53,16 @@ describe('alerts for every parcel', () => {
     // A parcel is tried once a page, whatever the server answered.
     await alertParcels(parcels, 'fr');
     expect(turnOnAlert).toHaveBeenCalledTimes(1);
+    expect(deviceAlert).toHaveBeenCalledExactlyOnceWith('BeepParcAB23');
+  });
+
+  it('turns an alert the server ended on again, with what it announced', async () => {
+    noteLink('BeepParcAB23', { alert: { preset: 'delivery', endpoint: 'https://push.example/1' } });
+    vi.mocked(deviceAlert).mockImplementationOnce(async (id) => { noteLink(id, { alert: null }); return null; });
+    setAlertsForAll('all');
+    await alertParcels([recent('BeepParcAB23')], 'de');
+    expect(linkNote('BeepParcAB23').alert).toBeUndefined();
+    expect(turnOnAlert).toHaveBeenCalledExactlyOnceWith({ linkId: 'BeepParcAB23', key: 'key-BeepParcAB23', alerts: ALERTS, preset: 'delivery', locale: 'de' });
   });
 
   it('asks the browser nothing: without its yes, no parcel is turned on', async () => {

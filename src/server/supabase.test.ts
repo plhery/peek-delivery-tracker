@@ -786,6 +786,18 @@ describe('one-off parcels and their links', () => {
     expect(request.mock.calls[5][1]).toEqual({ method: 'POST', body: { p_link_id: 'k7Qm2xHd9RtW', p_endpoint: endpoint } });
   });
 
+  it('asks whether a browser still has its alert on a link by the link and its endpoint', async () => {
+    const client = service();
+    const endpoint = 'https://fcm.googleapis.com/fcm/send/synthetic-alert';
+    const request = vi.spyOn(client, 'request').mockResolvedValueOnce([{ id: 'alert-1' }]).mockResolvedValueOnce([]);
+    await expect(client.parcelLinkAlertActive('k7Qm2xHd9RtW', endpoint)).resolves.toBe(true);
+    await expect(client.parcelLinkAlertActive('k7Qm2xHd9RtW', endpoint)).resolves.toBe(false);
+    expect(request.mock.calls[0][0]).toMatch(/^\/rest\/v1\/parcel_link_alerts\?/);
+    expect(Object.fromEntries(params(request.mock.calls[0][0]))).toEqual({
+      select: 'id', link_id: 'eq.k7Qm2xHd9RtW', endpoint: `eq.${endpoint}`, limit: '1',
+    });
+  });
+
   it('reads the alert queue, and records what an alert handled by its id', async () => {
     const client = service();
     const request = vi.spyOn(client, 'request').mockResolvedValue([{ alert_id: 'alert-1' }]);

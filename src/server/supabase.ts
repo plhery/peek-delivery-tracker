@@ -3659,6 +3659,12 @@ export class SupabaseServiceClient extends SupabaseClient {
     }) === true;
   }
 
+  /** Whether a browser's alert on the link is still kept: the server ends one with its journey, or once its push service refused it. */
+  async parcelLinkAlertActive(linkId: string, endpoint: string): Promise<boolean> {
+    const params = query({ select: 'id', link_id: `eq.${linkId}`, endpoint: `eq.${endpoint}`, limit: '1' });
+    return rows(await this.request(`/rest/v1/parcel_link_alerts?${params}`)).length > 0;
+  }
+
   /**
    * The scans no link alert has handled yet, one row per alert and scan, with the alert's push credentials:
    * a browser's (`endpoint`), an iPhone's (`apns_token`) or an Android phone's (`fcm_token`, or `app_token` with

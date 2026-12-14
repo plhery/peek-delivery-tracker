@@ -5,6 +5,7 @@ import webpush from 'web-push';
 import { POST as lookUp } from '../../app/api/public/parcels/route';
 import { DELETE as forget, GET as read, PATCH as change } from '../../app/api/public/parcels/[linkId]/route';
 import { DELETE as alertOff, PUT as alertOn } from '../../app/api/public/parcels/[linkId]/alerts/route';
+import { POST as alertStatus } from '../../app/api/public/parcels/[linkId]/alerts/status/route';
 import { DELETE as appAlertOff, PUT as appAlertOn } from '../../app/api/public/parcels/[linkId]/app-alerts/route';
 import { POST as postcodeAdded } from '../../app/api/public/parcels/[linkId]/postcode/route';
 import { PATCH as carrierChanged } from '../../app/api/public/parcels/[linkId]/carrier/route';
@@ -1580,6 +1581,21 @@ describe('alerts for a parcel link', () => {
     expect(refused.headers.get('retry-after')).toBeTruthy();
     expect(stored).toHaveBeenCalledTimes(20);
     expect((await turnOn(body(), linkId, undefined, '198.51.100.41')).status).toBe(404);
+  });
+
+  it('tells a browser whether its alert is still on, by its own endpoint, and nothing else', async () => {
+    const asked = vi.spyOn(SupabaseServiceClient.prototype, 'parcelLinkAlertActive').mockResolvedValueOnce(true).mockResolvedValue(false);
+    const status = (payload: unknown, id = linkId) => alertStatus(new NextRequest(`https://delivery.example/api/public/parcels/${id}/alerts/status`, {
+      method: 'POST', headers: { 'content-type': 'application/json', 'x-real-ip': nextIp() }, body: JSON.stringify(payload),
+    }), route(id));
+    const answers = [await status({ endpoint }), await status({ endpoint }), await status({ endpoint }, 'not-a-link-id!')];
+    expect(await Promise.all(answers.map((response) => response.json()))).toEqual([{ active: true }, { active: false }, { active: false }]);
+    expect(answers[0]!.headers.get('cache-control')).toBe('no-store');
+    expect(asked.mock.calls).toEqual([[linkId, endpoint], [linkId, endpoint]]);
+    for (const invalid of [{}, { endpoint: 'https://push.example.test/send/1' }, { endpoint: 42 }]) {
+      expect((await status(invalid)).status).toBe(400);
+    }
+    expect(asked).toHaveBeenCalledTimes(2);
   });
 });
 

@@ -157551,6 +157551,50 @@
         }
       }
     },
+    "/api/public/parcels/{linkId}/alerts/status": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/ParcelLinkId"
+        }
+      ],
+      "post": {
+        "operationId": "getPublicParcelAlertStatus",
+        "summary": "Whether this browser's alert on the parcel is still on",
+        "description": "The server ends an alert with the parcel's journey, or once the browser's push service refused it, while the browser keeps its subscription: only the server can tell. Knowing the endpoint is the right to ask, as to turn the alert off.",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParcelAlertStatusRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Whether the alert is on; off also for an unknown link",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ParcelAlertStatusResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "429": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
     "/api/public/parcels/{linkId}/app-alerts": {
       "parameters": [
         {
@@ -169839,6 +169883,34 @@
             "format": "uri",
             "pattern": "^https://",
             "maxLength": 4096
+          }
+        }
+      },
+      "ParcelAlertStatusRequest": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "endpoint"
+        ],
+        "properties": {
+          "endpoint": {
+            "type": "string",
+            "format": "uri",
+            "pattern": "^https://",
+            "maxLength": 4096
+          }
+        }
+      },
+      "ParcelAlertStatusResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "active"
+        ],
+        "properties": {
+          "active": {
+            "type": "boolean",
+            "description": "The server keeps this browser's alert on the link."
           }
         }
       },

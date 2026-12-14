@@ -64,7 +64,7 @@ Key server modules:
   `parcel_order_total` counts orders kept and numbered by where they came from.
 - A parcel or an order names the shop it was bought from (`shop_name`, served as `from_shop`; `src/lib/shops.ts`):
   any name, a known shop's (Amazon, Temu, AliExpress, Shein, eBay, Vinted) in its own spelling and with its id.
-  Import from shops names it, an assistant gives it to `add_parcels`, `keep_order` and `update_order`, an email from a
+  Import from shops names it, an assistant gives it to `add_parcels` and `keep_order` and changes it with `update_order`, an email from a
   known shop's site, or a carrier's that names one, marks the parcels it adds, and a numbered order passes it on. A
   shop in `src/brand/platforms.json` draws its orders in its colours and truck (Amazon as Amazon Logistics), another
   neutral, and a parcel's card says "From {shop}" under its name unless the name says it.

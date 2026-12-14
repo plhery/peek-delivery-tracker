@@ -318,7 +318,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.7.1' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.8.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -1282,6 +1282,32 @@ describe('the MCP endpoint', () => {
     });
     expect(update).toHaveBeenCalledTimes(3);
     expect(service.clearToVerify).toHaveBeenCalledTimes(3);
+  });
+
+  it('changes the shop of the caller\'s own parcel, or forgets it, and leaves its stage to its carrier', async () => {
+    const parcel = stored(9, 'in_transit', { trackingNumber: UPS });
+    ownParcel(parcel);
+    orders();
+    const update = vi.spyOn(service, 'updateAccountPackage').mockResolvedValue(true);
+    const secret = connect(['parcels:edit']);
+
+    // A known shop is kept in its own spelling.
+    const named = (await call(secret, 'update_order', { order: UPS, shop: ' amazon.fr ' })).result!;
+    expect(named.structuredContent).toEqual({ parcel: { id: parcel.id, shop: 'Amazon' } });
+    expect(update).toHaveBeenLastCalledWith(userId, parcel.id, { shop_name: 'Amazon' });
+    expect(service.clearToVerify).toHaveBeenLastCalledWith(userId, parcel.id);
+    expect((await call(secret, 'update_order', { order: parcel.id, shop: '' })).result!.structuredContent)
+      .toEqual({ parcel: { id: parcel.id, shop: null } });
+    expect(update).toHaveBeenLastCalledWith(userId, parcel.id, { shop_name: null });
+    // A parcel's stage is its carrier's.
+    expect((await call(secret, 'update_order', { order: UPS, shop: 'Temu', stage: 'delivered' })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('its stage comes from its carrier\'s scans') }],
+    });
+    expect((await call(secret, 'update_order', { order: UPS })).result).toMatchObject({
+      isError: true, content: [{ text: expect.stringContaining('Nothing to change') }],
+    });
+    expect((await call(otherAccount(), 'update_order', { order: parcel.id, shop: 'Mine' })).result).toMatchObject({ isError: true });
+    expect(update).toHaveBeenCalledTimes(2);
   });
 
   it('writes the private note on the caller\'s own parcel, replaces it, or deletes it', async () => {

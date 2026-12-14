@@ -2201,11 +2201,11 @@ export class SupabaseServiceClient extends SupabaseClient {
     })).length > 0;
   }
 
-  /** Renames or mutes the account's parcel: false when it is not the account's. */
+  /** Renames, mutes or names the shop of the account's parcel (null forgets it): false when it is not the account's. */
   async updateAccountPackage(
     userId: string,
     packageId: string,
-    values: { label?: string; notifications_muted?: boolean; email_muted?: boolean },
+    values: { label?: string; notifications_muted?: boolean; email_muted?: boolean; shop_name?: string | null },
   ): Promise<boolean> {
     return rows(await this.request(`/rest/v1/packages?${query({ id: `eq.${packageId}`, user_id: `eq.${userId}`, select: 'id' })}`, {
       method: 'PATCH',

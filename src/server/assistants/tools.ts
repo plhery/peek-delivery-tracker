@@ -734,7 +734,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   const server = new McpServer(
     // The version of what the tools take and answer: a minor step for each field added, a major one for a field removed
     // or changed (docs/ARCHITECTURE.md).
-    { name: serverName(title), title, version: '1.7.1' },
+    { name: serverName(title), title, version: '1.8.0' },
     {
       // Peek's tools never change while it runs, and `/mcp` refuses the stream that would say so (mcp.ts): a client told
       // the list may change opens `subscriptions/listen` and retries it.
@@ -748,7 +748,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         + 'link that shows it to anyone who has it, only when the user asks, and stop_sharing_parcel stops it; '
         + 'archive_parcel puts one away and restore_parcel brings it back. An order with '
         + 'no tracking number yet, as before the shop ships, is kept by its title with keep_order, with its shop, the day it '
-        + 'was ordered and its stage when known, update_order changes those as the shop moves it along, and add_order_number '
+        + 'was ordered and its stage when known, update_order changes those as the shop moves it along, and a parcel\'s '
+        + 'shop too, and add_order_number '
         + 'gives it its number later; list_parcels lists them as orders, rename_parcel and set_parcel_note change their '
         + 'title and note, and remove_order removes one the user no longer wants listed. Give add_parcels and keep_order '
         + 'the shop a parcel or an order was bought from when you know it. An assistant never deletes a parcel: the user '
@@ -815,7 +816,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       name: z.string().max(80).optional().describe('What to call the parcel, usually the shop it comes from, such as "IKEA"'),
       shop: z.string().max(MOST_SHOP_NAME_LENGTH).optional().describe('The shop the parcels were bought from, when you know '
         + 'it, such as "Amazon" or "Temu": Peek shows it on each parcel, in the shop\'s colours when it knows the shop, and '
-        + 'names a parcel the user already follows without a shop'),
+        + 'names a parcel the user already follows without a shop; update_order changes a parcel\'s shop'),
       carrier: z.string().max(60).optional().describe('The id from find_carriers of the carrier that delivers '
         + 'the parcels, such as "dhl", when you know it: Peek asks that carrier rather than looking for one. A number '
         + 'whose shape is another carrier\'s stays that carrier\'s'),
@@ -956,14 +957,17 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   }));
 
   server.registerTool('update_order', {
-    title: 'Update an order',
+    title: 'Update an order, or a parcel\'s shop',
     description: 'Changes the shop, the day it was ordered or the stage of one of the user\'s orders without a tracking '
       + 'number, kept with keep_order or in Peek, as the shop moves it along: preparing once the shop packs it, shipped '
-      + 'once it leaves without a tracking number, then delivered, or cancelled. An empty shop forgets it. order is the '
-      + 'id keep_order gave, or the order\'s title; when Peek finds no such order, the answer lists the user\'s orders. '
-      + 'Once the shop sends a tracking number, give it with add_order_number instead.',
+      + 'once it leaves without a tracking number, then delivered, or cancelled. It also changes the shop of a parcel '
+      + 'that has a tracking number, whose stage comes from its carrier\'s scans. An empty shop forgets it. order is the '
+      + 'id keep_order gave or the order\'s title, or a parcel\'s id from list_parcels or its tracking number; when Peek '
+      + 'finds neither, the answer lists the user\'s orders. Once the shop sends an order\'s tracking number, give it '
+      + 'with add_order_number instead.',
     inputSchema: z.object({
-      order: z.string().min(1).max(100).describe('The order\'s id from keep_order, or its title'),
+      order: z.string().min(1).max(100).describe('The order\'s id from keep_order or its title, or a parcel\'s id from '
+        + 'list_parcels or its tracking number'),
       shop: ORDER_SHOP.optional(),
       ordered: ORDER_DAY.optional(),
       stage: ORDER_STAGE.optional(),
@@ -974,7 +978,22 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     order: string; shop?: string; ordered?: string; stage?: typeof ORDER_STAGES[number];
   }) => {
     const order = await findOrder(service, caller.userId, named);
-    if (!order) return noSuchOrder(named);
+    if (!order) {
+      // A parcel with a number takes its shop alone: its carrier's scans give its stage.
+      const parcel = await ownedRow(service, caller.userId, named);
+      if (!parcel) return noSuchOrder(named);
+      if (ordered || stage) {
+        return refusal('A parcel with a tracking number takes only its shop here: its stage comes from its carrier\'s '
+          + 'scans. Give its shop alone.');
+      }
+      if (shop === undefined) return refusal('Nothing to change: give the parcel\'s shop.');
+      const id = String(parcel.id);
+      const name = shopName(shop);
+      if (!await service.updateAccountPackage(caller.userId, id, { shop_name: name })) return refusal(NO_PARCEL);
+      await keptByOwner(service, caller.userId, id);
+      const value = { parcel: { id, shop: name } };
+      return answer(value, `${name ? `The parcel's shop is now ${name}` : 'The parcel names no shop now'}.\n\n${JSON.stringify(value)}`);
+    }
     const changes = {
       ...shop !== undefined ? { shop: shop.trim() ? shop : null } : {}, ...ordered ? { ordered_on: ordered } : {}, ...stage ? { stage } : {},
     };
@@ -1095,7 +1114,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     title: 'Rename a parcel',
     description: 'Gives one of the user\'s parcels the name Peek lists it by, such as what it holds or the shop it comes '
       + 'from. An empty name clears it. It also gives an order without a tracking number its title, which can\'t be '
-      + 'empty.',
+      + 'empty. update_order changes the shop Peek shows on a parcel or an order, and an order\'s day and stage.',
     inputSchema: z.object({
       parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number; or an '
         + 'order\'s id from list_parcels\' orders'),

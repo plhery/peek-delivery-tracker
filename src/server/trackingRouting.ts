@@ -473,6 +473,13 @@ const LABEL_WAIT = 2 * DAY;
  */
 const PARTIAL_HOLD = 3 * HOUR;
 /**
+ * China Post's guest answer lists its newest scans alone. Once the parcel's stored rows hold the part it leaves out,
+ * a scheduled check stores that answer itself, its new scans included, and asks the providers beside it once a day
+ * rather than on each new scan: their history held the same scans, and the rest is history that no longer changes.
+ * The daily round keeps the legs only a provider relays.
+ */
+const TRUNCATED_ROUND = DAY;
+/**
  * Beside the carrier's own answer, providers follow the cadence of a parcel they alone answer for: once the parcel's
  * newest scan is QUIET_AFTER old, a scheduled check that gets the same answer from the carrier keeps the history a
  * provider served beside it for QUIET_HOLD. The carrier is still asked every check, so its news shows at once.
@@ -1055,6 +1062,11 @@ export class TrackingRouter {
     withoutCopies?: (watermark: number, value: RoutedResult, provider?: CarrierResult) => number;
     /** How many of an answer's scans the parcel's stored rows lack; undefined when they were not loaded. */
     newScans?: (value: RoutedResult) => number | undefined;
+    /**
+     * Whether the parcel's stored rows already hold the part of its history an answer listing the carrier's newest
+     * scans alone leaves out (holdsTruncatedPart in trackingSync.ts); undefined when they were not loaded.
+     */
+    holdsTruncatedPart?: (value: RoutedResult) => boolean | undefined;
     /**
      * For a number nobody has seen, when its hourly checks end (unseenLookup.ts), as epoch
      * milliseconds: the waits it asks again after end by the last of those checks.
@@ -1817,8 +1829,12 @@ export class TrackingRouter {
       const served = rounds?.served !== undefined && sources.includes(rounds.served as UniversalSource)
         && (typeof metadata.tracking_provider !== 'string' || metadata.tracking_provider === rounds.served);
       const waited = rounds?.served !== undefined && !served ? Infinity : sinceChecked;
+      // China Post's newest scans alone, beside stored rows that already hold the rest (TRUNCATED_ROUND).
+      const heldWindow = Boolean(filed && scheduled && !changed && declared === 'china-post' && filed.sourceCarrierId === declared
+        && !metadata.original_carrier && filed.result.history_truncated === true && filed.result.summary_only !== true
+        && this.options.holdsTruncatedPart?.(filed) === true);
       if (filed && isPartialAnswer(filed.result)) {
-        const spacing = partialNews(rounds, filed.result, parcel.current_stage)
+        const spacing = heldWindow ? TRUNCATED_ROUND : partialNews(rounds, filed.result, parcel.current_stage)
           ? UNIVERSAL_SPACING_MS : partialSpacing(rounds, scanCount(filed.result));
         // A manual refresh asks for the rest at once beside a provider's history, as the holds below.
         if (waited >= spacing || (served && !scheduled)) partialDirect = { value: filed, carrier: primary };
@@ -1827,8 +1843,10 @@ export class TrackingRouter {
         partialDirect = { value: filed, carrier: primary, label: true };
       }
       // Until the providers' turn, a scheduled check keeps the history they served beside the carrier's same answer.
+      // A held window's new scans are stored instead.
+      const windowNews = heldWindow && !partialDirect && (this.options.newScans?.(filed!) ?? 0) > 0;
       if (value && !partialDirect && filed && served && scheduled && !changed && universalNumber === number
-        && (isPartialAnswer(filed.result) || label)) {
+        && (isPartialAnswer(filed.result) || label) && !windowNews) {
         state.direct_retry_at = undefined;
         return persistResult({ ...filed, preserveHistory: true }, primary);
       }

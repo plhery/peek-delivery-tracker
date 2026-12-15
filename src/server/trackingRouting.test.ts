@@ -3681,6 +3681,47 @@ describe('persistent tracking routing', () => {
       expect(value).not.toHaveProperty('preserveHistory');
       expect(value.result).not.toHaveProperty('tracking_provider');
     });
+
+    describe('once the stored rows hold the part the preview leaves out', () => {
+      const moved = (): RoutedResult => {
+        const value = preview();
+        value.result.events = [{ time: '2026-09-10T12:00:00Z', description: 'Departed', stage: 'in_transit', location: 'Synthetic port',
+          provider_code: 'LEFT' }, ...value.result.events!];
+        value.result.last_update = '2026-09-10T12:00:00Z';
+        return value;
+      };
+      const check = async (filed: JsonObject, at: string, answer: RoutedResult, scheduled = true, held = true) => {
+        const next = setup(new Date(`2026-09-10T${at}:00Z`), { holdsTruncatedPart: vi.fn().mockReturnValue(held),
+          newScans: vi.fn().mockReturnValue(answer.result.events!.length - 1) });
+        next.direct.mockResolvedValue(answer);
+        next.universal.mockResolvedValue(full());
+        return { next, value: await next.router.fetch(filed, scheduled) };
+      };
+
+      it('stores China Post\'s new scan itself, asking no provider', async () => {
+        const { next, value } = await check(await saved(), '12:15', moved());
+        expect(next.universal).not.toHaveBeenCalled();
+        expect(value).toMatchObject({ sourceCarrierId: 'china-post', result: { history_truncated: true } });
+        expect(value).not.toHaveProperty('preserveHistory');
+      });
+
+      it('keeps the provider\'s history beside the same preview', async () => {
+        const filed = await saved();
+        ((filed.carrier_data as JsonObject).routing as JsonObject).partial_history = undefined;
+        const { next, value } = await check(filed, '16:15', preview());
+        expect(next.universal).not.toHaveBeenCalled();
+        expect(value).toMatchObject({ sourceCarrierId: 'china-post', preserveHistory: true });
+      });
+
+      it('asks the providers once a day, on a refresh, and while the rows lack that part', async () => {
+        const day = await check(await saved(), '12:15', moved());
+        const routing = (day.value.result.routing as JsonObject);
+        const filed = { ...input(), carrier_data: { ...day.value.result, routing: { ...routing, partial_checked_at: '2026-09-09T11:59:00Z' } } };
+        expect((await check(filed, '12:30', moved())).next.universal).toHaveBeenCalledOnce();
+        expect((await check(await saved(), '12:15', moved(), false)).next.universal).toHaveBeenCalledOnce();
+        expect((await check(await saved(), '12:15', moved(), true, false)).next.universal).toHaveBeenCalledOnce();
+      });
+    });
   });
   describe('providers beside the carrier\'s own answer on a quiet parcel', () => {
     // UPS's public example number; the clocks and wording are invented.

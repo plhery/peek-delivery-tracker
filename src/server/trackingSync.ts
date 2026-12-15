@@ -3175,6 +3175,7 @@ export class TrackingSyncService {
             ...(this.adapter.plannedScans ? { plannedScans: (carrier: string) => this.adapter.plannedScans!(carrier) } : {}),
             withoutCopies: (watermark: number, value: RoutedResult, provider?: CarrierResult) => watermarkWithoutCopies(parcel, watermark, value, provider, now.getTime()),
             newScans: (value: RoutedResult) => scansMissing(parcel, value),
+            holdsTruncatedPart: (value: RoutedResult) => holdsTruncatedPart(parcel, value),
             // What the carrier answered the Add sheet a moment ago stands for asking it again.
             ...(this.adapter.recognize ? { recognize: (carrier: string, number: string, context?: TrackingContext) =>
               once(recognitionKey('http', carrier, number), async () => takePreflightRecognition(carrier, number)
@@ -4707,14 +4708,40 @@ function endInOutage(parcel: JsonObject, added: readonly JsonObject[], now: Date
  */
 export function scansMissing(parcel: JsonObject, value: RoutedResult): number | undefined {
   if (!Array.isArray(parcel[STORED_EVENT_IDENTITIES])) return undefined;
-  const events = buildEvents(parcel, value.result, value.sourceCarrierId);
+  return unstoredScans(parcel, buildEvents(parcel, value.result, value.sourceCarrierId)).length;
+}
+
+function unstoredScans(parcel: JsonObject, events: JsonObject[]): JsonObject[] {
   const stored = storedEventIdentities(parcel);
   const known = new Set(stored.map((row) => row.provider_event_id));
   const shared = sharedScans(events, stored, new Map(), earlierCarrier(parcel));
   // A provider's copy dated by its day alone of a scan a row holds adds nothing either, nor a scan taking over such a copy.
   const dated = datedObservations(events, stored, shared);
   return events.filter(({ provider_event_id: id }) => typeof id === 'string' && !known.has(id) && !shared.reused.has(id)
-    && !shared.skipped.has(id) && !dated.reused.has(id) && !dated.skipped.has(id)).length;
+    && !shared.skipped.has(id) && !dated.reused.has(id) && !dated.skipped.has(id));
+}
+
+/** How far a universal provider's copy read in the wrong zone can fall from its scan: the widest gap between two zones. */
+const ZONE_GAP_MS = 26 * 3_600_000;
+
+/**
+ * Whether the parcel's stored rows already hold the part of its history that an answer listing a carrier's newest
+ * scans alone leaves out (China Post's guest window): the answer's oldest scan is stored, and so is a scan of that
+ * carrier or of a universal provider from before it, further back than any copy of a scan in the answer read in the
+ * wrong zone. Undefined for a parcel loaded without its rows.
+ */
+export function holdsTruncatedPart(parcel: JsonObject, value: RoutedResult): boolean | undefined {
+  if (!Array.isArray(parcel[STORED_EVENT_IDENTITIES])) return undefined;
+  const scanned = (row: JsonObject) => row.observed_without_provider_timestamp !== true
+    && !(isRecord(row.raw_data) && row.raw_data.observed_without_provider_timestamp === true);
+  const events = buildEvents(parcel, value.result, value.sourceCarrierId).filter(scanned);
+  const at = (row: JsonObject) => Date.parse(String(row.occurred_at ?? ''));
+  const oldest = Math.min(...events.map(at).filter(Number.isFinite));
+  if (!Number.isFinite(oldest)) return false;
+  const unstored = new Set(unstoredScans(parcel, events).map((event) => event.provider_event_id));
+  if (events.some((event) => at(event) === oldest && unstored.has(event.provider_event_id))) return false;
+  return storedEventIdentities(parcel).some((row) => scanned(row) && at(row) < oldest - ZONE_GAP_MS
+    && (String(row.provider_event_id).startsWith(`${value.sourceCarrierId}:`) || typeof row.universal_provider === 'string'));
 }
 
 /**

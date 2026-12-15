@@ -1609,6 +1609,13 @@ refresh, asks for it immediately. A scraper release ends the wait only when it c
 does not claim a fresh provider lookup or change any scan's clock. Parcel checks keep their
 existing cadence.
 
+China Post's preview lists its newest scans alone. Once the parcel's stored rows hold the
+part it leaves out (the preview's oldest scan, and a scan of China Post or a provider from more
+than 26 hours before it, further back than a copy read in the wrong zone), a scheduled check
+stores the preview itself, its new scans included, and asks the providers beside it once a day
+rather than on each new scan, for the legs only they relay. A manual refresh still asks them
+at once.
+
 Beside any carrier's own answer (its label, part of its history, or local clocks), providers
 follow the cadence of a parcel they alone answer for. Once the parcel's newest scan is a day old,
 for 3 hours after a provider served it, scheduled checks that get the exact same answer from the

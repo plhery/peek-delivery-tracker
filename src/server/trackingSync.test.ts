@@ -33,6 +33,7 @@ import {
   restagedNews,
   resultHasUpdate,
   scansMissing,
+  holdsTruncatedPart,
   scopedCarrier,
   resultStage,
   stageShown,
@@ -10703,17 +10704,83 @@ it.each([false, true])('retains China Post provider history between backfills (l
   const data = parcel.carrier_data as JsonObject;
   expect(data).toMatchObject({ tracking_provider: 'Ship24', last_update: saved.last_update,
     routing: { last_event_at: (saved.routing as JsonObject).last_event_at, last_success_at: now.toISOString(),
-      partial_history: { checked_at: '2026-09-10T12:00:00.000Z' }, next_check_at: '2026-09-10T13:10:00.000Z' } });
+      // Once the rows hold the part the window leaves out, the parcel keeps China Post's own cadence.
+      partial_history: { checked_at: '2026-09-10T12:00:00.000Z' }, next_check_at: local ? '2026-09-10T13:10:00.000Z' : undefined } });
   expect(parcel.last_status_text).toBe('In transit');
   expect(parcel.current_stage).toBe('in_transit');
   expect(store.batch()).toEqual([]);
-  // An older scan uploaded later does not appear in the direct window. The bounded backfill still finds it.
+  // An older scan uploaded later does not appear in the direct window. The bounded backfill still finds it, a day
+  // after the last round once the rows hold the part the window leaves out.
   provider.events!.push({ time: '2026-09-09T10:00:00Z', description: 'Sorted', stage: 'in_transit' });
-  now = new Date('2026-09-10T15:00:00Z');
+  now = new Date('2026-09-11T12:05:00Z');
   await sync();
   expect(adapter.fetchUniversal).toHaveBeenCalledTimes(2);
   expect([...store.rows.values()]).toEqual(expect.arrayContaining(rows));
   expect(store.rows.size).toBe(3);
+});
+
+it('stores China Post\'s new scan itself once the rows hold what its window leaves out', async () => {
+  vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
+  vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+  const store = eventStore();
+  const client = { ...store.client,
+    acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+    finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+  const scan = { time: '2026-09-10T11:00:00Z', description: 'In transit', stage: 'in_transit' };
+  const older = { time: '2026-09-08T08:00:00Z', description: 'Collected', stage: 'accepted' };
+  const provider: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_status_text: 'In transit',
+    last_update: scan.time, events: [scan, older] };
+  const direct: CarrierResult = { ...provider, history_truncated: true, events: [scan] };
+  const adapter = { fetch: vi.fn(async () => structuredClone(direct)), fetchUniversal: vi.fn(async () => structuredClone(provider)) };
+  let now = new Date('2026-09-10T12:00:00Z');
+  const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+  let parcel: JsonObject = { id: 'held-window', carrier: 'china-post', tracking_number: 'ZA00000000001', current_stage: 'in_transit' };
+  const sync = async () => {
+    await service.syncPackage({ ...parcel, [STORED_EVENT_IDENTITIES]: store.identities() }, { trigger: 'scheduled' });
+    parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+  };
+  await sync();
+  expect(adapter.fetchUniversal).toHaveBeenCalledOnce();
+  expect(store.rows.size).toBe(2);
+  // China Post lists a new scan: the provider is not asked for the rest.
+  const departed = { time: '2026-09-10T15:00:00Z', description: 'Departed', stage: 'in_transit' };
+  direct.events = [departed, scan];
+  direct.last_update = departed.time;
+  now = new Date('2026-09-10T15:30:00Z');
+  await sync();
+  expect(adapter.fetchUniversal).toHaveBeenCalledOnce();
+  // China Post's own scan takes over the provider's copy of it; the provider's older scan stays.
+  const at = () => [...store.rows.values()].map((row) => Date.parse(String(row.occurred_at))).sort();
+  expect(at()).toEqual([older, scan, departed].map((event) => Date.parse(event.time)));
+  expect((parcel.carrier_data as JsonObject).routing).toMatchObject({ last_event_at: '2026-09-10T15:00:00.000Z' });
+  // The same window an hour later stores nothing and asks no provider either.
+  now = new Date('2026-09-10T16:30:00Z');
+  await sync();
+  expect(adapter.fetchUniversal).toHaveBeenCalledOnce();
+  expect(store.rows.size).toBe(3);
+});
+
+it('holds the part of a truncated answer the stored rows reach back before', () => {
+  const parcel: JsonObject = { id: 'window', carrier: 'china-post', tracking_number: 'ZA00000000001' };
+  const answer = (times: string[]) => ({ sourceCarrierId: 'china-post', result: { status: 'in_transit', history_truncated: true,
+    events: times.map((time) => ({ time, description: `Scan ${time}`, stage: 'in_transit' })) } }) as unknown as RoutedResult;
+  const row = (id: string, occurred: string, extra: JsonObject = {}) => ({ provider_event_id: id, occurred_at: occurred, stage: 'in_transit', ...extra });
+  const window = answer(['2026-09-10T11:00:00Z']);
+  const own = buildEvents(parcel, window.result, 'china-post')[0]!;
+  const ownRow = row(String(own.provider_event_id), String(own.occurred_at), { description: own.description });
+  expect(holdsTruncatedPart(parcel, window)).toBeUndefined();
+  // The window's oldest scan stored, and a provider's scan two days before it.
+  expect(holdsTruncatedPart({ ...parcel, [STORED_EVENT_IDENTITIES]: [ownRow,
+    row('unknown:collected', '2026-09-08T08:00:00.000Z', { universal_provider: 'Ship24' })] }, window)).toBe(true);
+  // Within the widest gap between two zones, a scan before it may be a copy of one in the window.
+  expect(holdsTruncatedPart({ ...parcel, [STORED_EVENT_IDENTITIES]: [ownRow,
+    row('unknown:collected', '2026-09-10T00:00:00.000Z', { universal_provider: 'Ship24' })] }, window)).toBe(false);
+  // Nothing from before the window, the window's oldest scan not stored, or the earlier row another carrier's or the app's.
+  expect(holdsTruncatedPart({ ...parcel, [STORED_EVENT_IDENTITIES]: [ownRow] }, window)).toBe(false);
+  expect(holdsTruncatedPart({ ...parcel, [STORED_EVENT_IDENTITIES]: [
+    row('unknown:collected', '2026-09-08T08:00:00.000Z', { universal_provider: 'Ship24' })] }, window)).toBe(false);
+  expect(holdsTruncatedPart({ ...parcel, [STORED_EVENT_IDENTITIES]: [ownRow, row('app:pending', '2026-09-01T08:00:00.000Z'),
+    row('yanwen:label', '2026-09-01T08:00:00.000Z')] }, window)).toBe(false);
 });
 
 it('lets a carrier\'s scan, once dated, take over the row of its day', async () => {

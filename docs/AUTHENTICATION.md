@@ -148,6 +148,11 @@ network: it only waits a minute between emails to the same inbox and caps all em
 `GOTRUE_MAILER_OTP_EXP=1800` so a code lasts 30 minutes. The clients send no CAPTCHA
 token, so leave Auth's CAPTCHA off.
 
+The same function refuses Auth's password sign-up (`/auth/v1/signup`), for every caller,
+with Auth's own `signup_disabled` answer. Accounts start from an email code, Google, Apple
+or OIDC, and Auth has no setting that closes password sign-up alone:
+`GOTRUE_DISABLE_SIGNUP` also stops those first sign-ins.
+
 When Auth cannot send the code ("Error sending … email", such as when the SMTP service's
 allowance is used up), the web and the apps say the code can't be sent right now and offer
 Google or Apple sign-in, or a later try (`auth.sendUnavailable`); a refused address keeps its
@@ -291,9 +296,10 @@ where an assistant asks to connect, typing that address asks for its password in
 sending a code. The page knows the address only by its SHA-256 digest. No other page and no
 other address offer a password.
 
-Supabase Auth already takes a password for any account that has one
-(`/token?grant_type=password`, on with the Email provider); an account made with a code,
-Google or Apple has no password anyone knows. Auth's token limit (`GOTRUE_RATE_LIMIT_TOKEN_REFRESH`) counts
+Supabase Auth takes a password for any account that has one
+(`/token?grant_type=password`, on with the Email provider). No other account has one: the
+gateway refuses password sign-up (Email codes, above), and an account made with a
+code, Google or Apple starts without one. Auth's token limit (`GOTRUE_RATE_LIMIT_TOKEN_REFRESH`) counts
 these sign-ins per network, through `X-Client-Network`, as its verify limit counts code
 checks. A password sign-in counts as a recent sign-in.
 
@@ -328,6 +334,8 @@ demo parcels before taking an account off the list.
    Settings ask to sign in again in place, then for the confirmation once more.
 6. For Apple: first and repeat sign-in, Hide My Email, cancel, sign-out, and returning to a
    pending invitation, on both platforms.
+7. A password sign-up (`POST /auth/v1/signup` with the publishable key) answers `422`
+   `signup_disabled`.
 
 References: Supabase [email OTP](https://supabase.com/docs/guides/auth/auth-email-passwordless),
 [templates](https://supabase.com/docs/guides/auth/auth-email-templates),

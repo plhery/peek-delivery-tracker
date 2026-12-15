@@ -9,7 +9,7 @@ updated: 2026-12-13
 
 When [Peek](/) has a strong hint about when your parcel will arrive, Peek AI says so beside the carrier's date, or in its place when the carrier gives none: "likely by 16:00", "likely today or tomorrow", "maybe sooner" or "today is unlikely". It is Peek's own estimate, never a promise from the carrier, and most parcels show none.
 
-It's on by default, with or without an account, on peektracker.com, in the iPhone, iPad and Mac app, and in the [Android app](guide:android-app), from Google Play, Peek's own F-Droid repository or GitHub.
+It's on by default, with or without an account, on peektracker.com, in the iPhone, iPad and Mac app, and in the [Android app](guide:android-app), from Google Play, F-Droid, Peek's own F-Droid repository or GitHub.
 
 :::steps
 - Look at your list | Under the carrier's date on a parcel's card, or beside the status on "Next up": "✦ Peek AI" and a few words, such as "by 16:00".

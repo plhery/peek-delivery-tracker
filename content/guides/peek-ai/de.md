@@ -9,7 +9,7 @@ updated: 2026-12-13
 
 Wenn [Peek](/) einen starken Hinweis hat, wann dein Paket ankommt, sagt Peek AI es neben dem Datum des Paketdienstes, oder an dessen Stelle, wenn der Paketdienst keins nennt: „wahrscheinlich bis 16:00“, „wahrscheinlich heute oder morgen“, „vielleicht früher“ oder „heute eher nicht“. Das ist Peeks eigene Schätzung, nie ein Versprechen des Paketdienstes, und bei den meisten Paketen steht keine.
 
-Peek AI ist standardmäßig eingeschaltet, mit oder ohne Konto: auf peektracker.com, in der App für iPhone, iPad und Mac und in der [Android-App](guide:android-app), ob von Google Play, aus Peeks eigener F-Droid-Paketquelle oder von GitHub.
+Peek AI ist standardmäßig eingeschaltet, mit oder ohne Konto: auf peektracker.com, in der App für iPhone, iPad und Mac und in der [Android-App](guide:android-app), ob von Google Play, von F-Droid, aus Peeks eigener F-Droid-Paketquelle oder von GitHub.
 
 :::steps
 - Schau in deine Liste | Unter dem Datum des Paketdienstes auf der Karte eines Pakets, oder neben dem Status bei „Als Nächstes“: „✦ Peek AI“ und ein paar Worte, etwa „bis 16:00“.

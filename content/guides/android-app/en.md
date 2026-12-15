@@ -1,13 +1,13 @@
 ---
-title: Peek for Android on Google Play, with the Parcels widget
-description: Peek for Android is on Google Play, and also in Peek's own F-Droid repository and on GitHub. No account needed. Add the widget, share links into Peek.
+title: Peek for Android on Google Play and F-Droid
+description: Peek for Android is on Google Play and F-Droid, and also in Peek's own F-Droid repository and on GitHub. No account needed. Add the widget, share links into Peek.
 slug: parcel-tracker-app-android
 picture: An Android phone with the Parcels widget on its home screen, and Pip, the parcel with a face, peeking over the top of the phone.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-15
 ---
 
-Peek for Android is on [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), and also in Peek's own F-Droid repository and on GitHub. It needs Android 12 or later and no account, and it adds a "Parcels" widget to your home screen and "Add to Peek" to your share sheet.
+Peek for Android is on [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) and [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), and also in Peek's own F-Droid repository and on GitHub. It needs Android 12 or later and no account, and it adds a "Parcels" widget to your home screen and "Add to Peek" to your share sheet.
 
 It follows parcels from more than 5,500 carriers: paste a tracking number, a carrier's link or a whole shipping email, and [Peek](/) finds the carrier and shows the journey on a map. It's free, with no in-app purchases and no ads. For an iPhone, iPad or Mac, see [Peek for iPhone, iPad and Mac](guide:iphone-app).
 
@@ -17,7 +17,9 @@ Yes. On your Android phone, open [Peek on Google Play](https://play.google.com/s
 
 ### How do I install Peek without Google Play?
 
-Add Peek's own repository to the F-Droid app by hand, or download the app from GitHub. Peek isn't in F-Droid's main catalog.
+Install it from F-Droid, the app store for free and open-source apps: open [Peek on F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/) on your phone, or search for "Peek" in the F-Droid app. The "Open F-Droid" button on [peektracker.com/android](https://peektracker.com/android), under "Without Google Play", leads there too.
+
+F-Droid builds each version from Peek's source code itself, so a new version reaches it later than Peek's own repository and GitHub. To get each one as soon as it's out, add Peek's repository to the F-Droid app:
 
 :::steps
 - Copy the address | On [peektracker.com/android](https://peektracker.com/android), under "Without Google Play", tap "Copy the address".
@@ -27,7 +29,7 @@ Add Peek's own repository to the F-Droid app by hand, or download the app from G
 
 Or tap "Open GitHub" on the same page: in the newest release on [Peek's GitHub releases](https://github.com/plhery/peek-delivery-tracker/releases), tap the .apk file, then let your browser install it. The newest release there is marked "Latest".
 
-This build is signed by Peek, not Google, so it can't update over a Google Play copy, or the other way round: if you have Peek from Google Play, or an early copy from the repository or GitHub, uninstall it first. Updates come through Peek's F-Droid repository.
+This build is signed by Peek, not Google, so it can't update over a Google Play copy, or the other way round: if you have Peek from Google Play, or an early copy from the repository or GitHub, uninstall it first. F-Droid, Peek's repository and GitHub carry the same signed app, so a copy from one updates from the others.
 
 ### What's the difference between the Google Play and F-Droid builds?
 
@@ -37,7 +39,7 @@ This build is signed by Peek, not Google, so it can't update over a Google Play 
 | Barcode scanner | Yes | No, and no camera permission |
 | "Rate Peek" in Settings | Yes, it opens Peek's Google Play page | No |
 | Notifications | Through Google Play services | Through a UnifiedPush app such as ntfy, or Peek checks about every 15 minutes |
-| Signed and updated by | Google, through Google Play | Peek, through its F-Droid repository |
+| Signed and updated by | Google, through Google Play | Peek, through F-Droid, or first through its own repository |
 
 Notifications in each build are explained in [parcel delivery notifications](guide:parcel-notifications).
 
@@ -96,9 +98,10 @@ Peek's parcel links (peektracker.com/p/…) open in the app once it's installed.
 Only the Google Play build can. Tap the barcode icon at the end of the tracking field (read out as "Scan barcode"), on the first screen or in Add; with an empty list, there's also a "Scan barcode" button. "Scan a tracking barcode" opens with the back camera and follows the barcode nearest the middle. If you refuse the camera, the scanner goes away until you allow it in Android's settings. Not sure which number is the tracking number? See [how to find your tracking number](guide:find-tracking-number).
 
 :::sources
-- [Peek: Peek for Android](https://peektracker.com/android) – Google Play, Android 12, the F-Droid repository, GitHub, signing
+- [Peek: Peek for Android](https://peektracker.com/android) – Google Play, F-Droid, Android 12, the F-Droid repository, GitHub, signing
 - [Google Play: Peek](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) – the app's listing
-- [Peek: Android app](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – the two builds, widget contents and refresh, shortcuts, signing keys, releases marked Latest
+- [F-Droid: Peek](https://f-droid.org/packages/com.plhery.peekdeliverytracker/) – the app's listing in F-Droid's catalog
+- [Peek: Android app](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – the two builds, F-Droid's build from source with Peek's signature, widget contents and refresh, shortcuts, signing keys, releases marked Latest
 - [Peek: F-Droid entry](https://github.com/plhery/peek-delivery-tracker/blob/main/android/fdroid/com.plhery.peekdeliverytracker.yml) – name, which earlier copies to uninstall
 - [F-Droid: How to Add a Repo to F-Droid](https://f-droid.org/en/tutorials/add-repo/) – Settings › Repositories › +, then choosing the apps to install
 - [Peek: GitHub releases](https://github.com/plhery/peek-delivery-tracker/releases) – the .apk files, the newest marked Latest

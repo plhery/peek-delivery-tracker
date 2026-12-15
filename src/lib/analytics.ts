@@ -19,7 +19,7 @@ export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 're
  * Where on a screen an invitation stands, when one screen holds it in more than one place, the landing's part an event is
  * about, the kind of notification opened, or whether a parcel's card or its page showed it (`card`, `page`).
  */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'settings' | 'card' | 'page' | LandingPart | PushKind;
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | LandingPart | PushKind;
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */

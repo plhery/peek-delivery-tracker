@@ -75,11 +75,15 @@ describe('the steps page', () => {
     expect(screen.getByText('We won’t ask again in this browser.')).toHaveFocus();
   });
 
-  it('offers the same app without Google Play: F-Droid’s address to copy, or GitHub', async () => {
+  it('offers the same app without Google Play: F-Droid’s catalog, our repository’s address to copy, or GitHub', async () => {
     const user = userEvent.setup();
     const writeText = vi.spyOn(navigator.clipboard, 'writeText').mockResolvedValue();
     renderOnPeek(<AndroidTestScreen />);
     const other = screen.getByRole('region', { name: 'Without Google Play' });
+    const catalog = within(other).getByRole('link', { name: 'Open F-Droid' });
+    expect([catalog.getAttribute('href'), catalog.getAttribute('target')]).toEqual(['https://f-droid.org/packages/com.plhery.peekdeliverytracker/', '_blank']);
+    catalog.addEventListener('click', (event) => event.preventDefault());
+    await user.click(catalog);
     const address = 'https://raw.githubusercontent.com/plhery/peek-delivery-tracker/fdroid/repo?fingerprint=2BA268AF2C76EFB2C262DA7CA8499284B7CC7D0F76DCBE47A8ABA5703067F1A7';
     expect(within(other).getByText(address)).toHaveAttribute('translate', 'no');
     await user.click(within(other).getByRole('button', { name: 'Copy the address' }));
@@ -89,17 +93,19 @@ describe('the steps page', () => {
     expect([github.getAttribute('href'), github.getAttribute('target')]).toEqual(['https://github.com/plhery/peek-delivery-tracker/releases', '_blank']);
     github.addEventListener('click', (event) => event.preventDefault());
     await user.click(github);
-    expect(mocks.track.mock.calls).toEqual([['android-test-fdroid'], ['android-test-github']]);
+    expect(mocks.track.mock.calls).toEqual([['store-app-open', undefined, 'android', 'fdroid'], ['android-test-fdroid'], ['android-test-github']]);
     // Nothing here counts as a step of the test.
     expect(stored()).toEqual({});
     writeText.mockRestore();
   });
 
   it('leaves out the ways around Google Play that the site names none of', () => {
-    const app = { ...PEEK_SITE.android!, fdroid: null };
+    // An app F-Droid's catalog doesn't list, on a site with no repository of its own.
+    const app = { ...PEEK_SITE.android!, package: 'com.example.parcels', fdroid: null };
     const { unmount } = render(<AndroidTestScreen />, { wrapper: ({ children }) => <SiteProvider site={{ ...PEEK_SITE, android: app }}>{children}</SiteProvider> });
     const other = screen.getByRole('region', { name: 'Without Google Play' });
     expect(within(other).queryByRole('button', { name: 'Copy the address' })).toBeNull();
+    expect(within(other).queryByRole('link', { name: 'Open F-Droid' })).toBeNull();
     expect(within(other).getByRole('link', { name: 'Open GitHub' })).toBeVisible();
     unmount();
     render(<AndroidTestScreen />, { wrapper: ({ children }) => <SiteProvider site={{ ...PEEK_SITE, android: { ...app, releases: null } }}>{children}</SiteProvider> });

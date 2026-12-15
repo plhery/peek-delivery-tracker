@@ -9,7 +9,7 @@ updated: 2026-12-13
 
 Quando [Peek](/) ha un indizio forte su quando arriverà il tuo pacco, Peek IA lo dice accanto alla data del corriere, o al suo posto quando il corriere non ne dà una: «probabilmente entro le 16:00», «probabilmente oggi o domani», «forse prima» o «oggi è improbabile». È una stima di Peek, mai una promessa del corriere, e la maggior parte dei pacchi non ne mostra nessuna.
 
-È attiva di default, con o senza account: su peektracker.com, nell'app per iPhone, iPad e Mac e nell'[app per Android](guide:android-app), da Google Play, dal repository F-Droid di Peek o da GitHub.
+È attiva di default, con o senza account: su peektracker.com, nell'app per iPhone, iPad e Mac e nell'[app per Android](guide:android-app), da Google Play, da F-Droid, dal repository F-Droid di Peek o da GitHub.
 
 :::steps
 - Guarda la tua lista | Sotto la data del corriere sulla scheda di un pacco, o accanto allo stato in «Prossimo»: «✦ Peek IA» e qualche parola, come «entro le 16:00».

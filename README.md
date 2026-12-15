@@ -15,7 +15,7 @@ Peek finds the carrier, draws the journey, notifies you when the parcel moves.
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![App Store: 4.9 out of 5](https://img.shields.io/badge/App%20Store-%E2%98%85%204.9-blue.svg)](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8)
 
-[Try it: peektracker.com](https://peektracker.com) · [App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8) · [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) · [Microsoft Store](https://apps.microsoft.com/detail/9MWQCVHZZBLQ?cid=github-readme) · [Run it locally](#run-it-locally) · [Run your own](#run-your-own)
+[Try it: peektracker.com](https://peektracker.com) · [App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8) · [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) · [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/) · [Microsoft Store](https://apps.microsoft.com/detail/9MWQCVHZZBLQ?cid=github-readme) · [Run it locally](#run-it-locally) · [Run your own](#run-your-own)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.webp">
@@ -140,7 +140,7 @@ team.
 The [iPhone guide](ios/README.md) covers connecting it to a server, signing it for a real
 phone, notifications and widgets.
 
-**Android.** A native Kotlin and Compose app, [on Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker). A build without Google's libraries, signed with Peek's own key, is in [Peek's F-Droid repository](https://raw.githubusercontent.com/plhery/peek-delivery-tracker/fdroid/repo?fingerprint=2BA268AF2C76EFB2C262DA7CA8499284B7CC7D0F76DCBE47A8ABA5703067F1A7) and on [GitHub Releases](https://github.com/plhery/peek-delivery-tracker/releases).
+**Android.** A native Kotlin and Compose app, [on Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) and [on F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/). F-Droid's build has none of Google's libraries and is signed with Peek's own key, as in [Peek's F-Droid repository](https://raw.githubusercontent.com/plhery/peek-delivery-tracker/fdroid/repo?fingerprint=2BA268AF2C76EFB2C262DA7CA8499284B7CC7D0F76DCBE47A8ABA5703067F1A7) and on [GitHub Releases](https://github.com/plhery/peek-delivery-tracker/releases), which get each version first; an installation from one updates from the others.
 To add the repository, open the F-Droid app, go to Settings → Repositories → +, and paste
 the whole address, `?fingerprint=…` included:
 

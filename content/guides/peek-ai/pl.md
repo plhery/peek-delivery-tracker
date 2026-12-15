@@ -9,7 +9,7 @@ updated: 2026-12-13
 
 Gdy [Peek](/) ma mocną wskazówkę, kiedy przyjdzie twoja przesyłka, Peek AI podaje to obok daty przewoźnika albo zamiast niej, jeśli przewoźnik żadnej nie podaje: „pewnie do 16:00”, „pewnie dziś lub jutro”, „może wcześniej” albo „dziś raczej nie”. To własna prognoza Peeka, nigdy obietnica przewoźnika, a większość przesyłek nie pokazuje żadnej.
 
-Peek AI działa domyślnie, z kontem i bez, na peektracker.com, w aplikacji na iPhone’a, iPada i Maca oraz w [aplikacji na Androida](guide:android-app), którą instalujesz z Google Play, z własnego repozytorium F-Droid Peeka albo z GitHuba.
+Peek AI działa domyślnie, z kontem i bez, na peektracker.com, w aplikacji na iPhone’a, iPada i Maca oraz w [aplikacji na Androida](guide:android-app), którą instalujesz z Google Play, z F-Droid, z własnego repozytorium F-Droid Peeka albo z GitHuba.
 
 :::steps
 - Spójrz na listę | Pod datą przewoźnika na karcie przesyłki albo obok statusu na karcie „Najbliższa dostawa”: „✦ Peek AI” i kilka słów, na przykład „do 16:00”.

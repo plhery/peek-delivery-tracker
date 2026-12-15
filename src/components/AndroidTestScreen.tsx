@@ -7,11 +7,13 @@ import { GuideTitleLink } from '../guides/GuideTitleLink';
 import { I18nProvider, LanguageControl, type Locale, type MessageKey, type Messages, useI18n } from '../i18n';
 import { startAnalytics, trackAction, trackScreen } from '../lib/analytics';
 import {
-  androidTestLinks, androidTestOpen, googlePlayLink, neverAndroidTest, noteAndroidTestStep, readAndroidTestNote, subscribeAndroidTest, type AndroidTestStep,
+  androidTestLinks, androidTestOpen, fdroidLink, googlePlayLink, neverAndroidTest, noteAndroidTestStep, readAndroidTestNote, subscribeAndroidTest,
+  type AndroidTestStep,
 } from '../lib/androidTest';
 import { AppearanceProvider } from '../lib/appearance';
 import { backOnSite } from '../lib/backOnSite';
 import { useTabTitle } from '../lib/tabTitle';
+import { storeAppOpened, useStoreAppsSeen } from '../peek/landing/storeApps';
 import { useSite } from '../SiteContext';
 import { Icon } from './Icon';
 import { PeekMark } from './PeekMark';
@@ -34,8 +36,8 @@ const nothing = () => null;
  * only the group's members, so the last two steps stay locked until the group's link was followed. Anyone who
  * reaches the page sees it, on any device: a computer can join and opt in for the phone's Google account too.
  * Once the test is over, Google Play's page stands in their place. Under them, the same app without Google Play where
- * the site gives a way: its F-Droid repository, whose address is copied, or its releases; then the app's guide, in the
- * reader's language or the nearest one it is written in.
+ * the site gives a way: its page in F-Droid's catalog, counted as the landing's apps are, its F-Droid repository, whose
+ * address is copied, or its releases; then the app's guide, in the reader's language or the nearest one it is written in.
  */
 export function AndroidTestScreen({ guide, initialLocale, initialMessages }: { guide?: GuideAddresses; initialLocale?: Locale; initialMessages?: Messages }) {
   return <I18nProvider initialLocale={initialLocale} initialMessages={initialMessages}>
@@ -48,8 +50,11 @@ function AndroidTest({ guide }: { guide?: GuideAddresses }) {
   const { android } = useSite();
   const links = androidTestOpen(android) ? androidTestLinks(android) : null;
   const play = android && !links ? googlePlayLink(android) : null;
+  const catalog = fdroidLink(android);
   const fdroid = android?.fdroid ?? null;
   const releases = android?.releases ?? null;
+  const other = useRef<HTMLElement>(null);
+  useStoreAppsSeen(other, 'android', catalog ? ['fdroid'] : []);
   const note = useSyncExternalStore(subscribeAndroidTest, readAndroidTestNote, nothing);
   const [declined, setDeclined] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -111,10 +116,15 @@ function AndroidTest({ guide }: { guide?: GuideAddresses }) {
         })}
       </ol>
       <p className="android-steps__note">{t('androidTest.page.note')}</p></>}
-      {(fdroid || releases) && <section className="android-steps__other" aria-labelledby="android-steps-other">
+      {(catalog || fdroid || releases) && <section ref={other} className="android-steps__other" aria-labelledby="android-steps-other">
         <h2 id="android-steps-other">{t('androidTest.other.title')}</h2>
+        {catalog && <>
+          <p>{t('androidTest.other.catalog')}</p>
+          <a className="button button--secondary" href={catalog} target="_blank" rel="noopener noreferrer"
+            onClick={() => storeAppOpened('android', 'fdroid')}>{t('androidTest.other.catalogAction')}<Icon name="arrow" /></a>
+        </>}
         {fdroid && <>
-          <p>{t('androidTest.other.fdroid')}</p>
+          <p>{t(catalog ? 'androidTest.other.repository' : 'androidTest.other.fdroid')}</p>
           <p className="android-steps__address" translate="no">{fdroid}</p>
           <button type="button" className="button button--secondary" onClick={() => void copyRepository(fdroid)}>
             <Icon name={copied ? 'check' : 'copy'} />{t(copied ? 'androidTest.other.copied' : 'androidTest.other.copy')}

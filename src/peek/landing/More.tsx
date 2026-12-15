@@ -5,7 +5,7 @@ import { PassportSeal } from '../../components/passport/PassportSeal';
 import { PeekMark } from '../../components/PeekMark';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
-import { androidAppLink } from '../../lib/androidTest';
+import { androidAppLink, fdroidLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
 import { microsoftStoreLink, useComputerApp } from '../../lib/computerApp';
 import { DEMO_PATH } from '../../lib/experience';
@@ -42,8 +42,8 @@ const DELIVERED = 10;
  * "Following more than one?": the deliveries list as the app shows it, what
  * signing in adds, and the passport, where a stamp lands each time the
  * journey above delivers. One button signs in, with the demo deliveries a link beside it to try first; the site's apps,
- * where it has any, stand in one card: the one made for this device, or all of them where the site has none for it or
- * can't tell ([storeApps.ts](../../lib/storeApps.ts)), with the App Store's rating under its apps where the site states
+ * where it has any, stand in one card: the one made for this device (Android's on Google Play and on F-Droid), or all of
+ * them where the site has none for it or can't tell ([storeApps.ts](../../lib/storeApps.ts)), with the App Store's rating under its apps where the site states
  * one and, on a computer, a code to scan for a phone. On Windows the card's app is the Microsoft Store's, or the web app
  * the browser installs; on Linux and ChromeOS the browser's install joins the list ([computerApp.ts](../../lib/computerApp.ts)).
  */
@@ -57,6 +57,7 @@ export function More({ onSignIn, landed }: {
   const site = useSite();
   const appStore = useAppStore();
   const android = androidAppLink(site.android);
+  const fdroid = fdroidLink(site.android);
   const device = useStoreAppDevice();
   // Windows installs the web app from its Store, or from the browser; Linux and ChromeOS from the browser alone.
   const computer = useComputerApp(site.microsoftStore);
@@ -65,14 +66,15 @@ export function More({ onSignIn, landed }: {
   // The button turns into the browser's prompt once the browser offers one, where the site has no Store listing.
   useSeen(computerButton, 'computer-app', computerShown, computer?.kind);
   // Windows' own app is the computer's offer, gone once installed; any other device is sent to the Store's page.
-  const apps = storeAppsFor(device, (app) => app === 'android' ? Boolean(android)
+  const apps = storeAppsFor(device, (app) => app === 'android' ? Boolean(android) : app === 'fdroid' ? Boolean(fdroid)
     : app === 'windows' ? Boolean(device === 'windows' ? computer : site.microsoftStore)
     : Boolean(appStore));
   const desktop = computer?.kind === 'prompt' && computer.system === 'linux' ? computer : null;
   const buttons = useRef<HTMLDivElement>(null);
   useStoreAppsSeen(buttons, 'landing', apps);
   const storeButton = (app: StoreApp) => {
-    const label = <><PlatformLogo name={app === 'android' ? 'android' : app === 'windows' ? 'computer' : 'apple'} />{t(STORE_APP_LABEL[app])}</>;
+    // F-Droid's button names it alone: the site has no logo of F-Droid's to draw.
+    const label = <>{app !== 'fdroid' && <PlatformLogo name={app === 'android' ? 'android' : app === 'windows' ? 'computer' : 'apple'} />}{t(STORE_APP_LABEL[app])}</>;
     if (app === 'android') {
       // While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group.
       return <a key={app} className="button" href={android!} onClick={() => { trackAction('android-test-open', undefined, 'landing'); storeAppOpened('landing', app); }}>{label}</a>;
@@ -85,7 +87,7 @@ export function More({ onSignIn, landed }: {
       return <a key={app} ref={(element) => { computerButton.current = element; }} className="button" href={computer.href('landing')} target="_blank" rel="noopener noreferrer"
         onClick={() => { seen('computer-app', computerShown); trackAction('computer-app-store', undefined, 'landing'); storeAppOpened('landing', app); }}>{label}</a>;
     }
-    const href = app === 'windows' ? microsoftStoreLink(site.microsoftStore!, 'landing') : appStoreLink(appStore!, 'web-more', app === 'mac');
+    const href = app === 'fdroid' ? fdroid! : app === 'windows' ? microsoftStoreLink(site.microsoftStore!, 'landing') : appStoreLink(appStore!, 'web-more', app === 'mac');
     return <a key={app} className="button" href={href} target="_blank" rel="noopener noreferrer" onClick={() => storeAppOpened('landing', app)}>{label}</a>;
   };
   // Someone signed in already has what the section offers: it leads to their deliveries.

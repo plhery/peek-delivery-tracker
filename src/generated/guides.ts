@@ -224,7 +224,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "android-app",
       "slug": "parcel-tracker-app-android",
-      "title": "Peek for Android on Google Play, with the Parcels widget"
+      "title": "Peek for Android on Google Play and F-Droid"
     },
     {
       "id": "share-parcel",
@@ -531,7 +531,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "android-app",
       "slug": "sendungsverfolgung-app-android",
-      "title": "Peek für Android bei Google Play, mit dem Widget „Pakete“"
+      "title": "Peek für Android bei Google Play und F-Droid"
     },
     {
       "id": "share-parcel",
@@ -838,7 +838,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "android-app",
       "slug": "application-suivi-colis-android",
-      "title": "Peek pour Android sur Google Play, avec le widget «\u00a0Colis\u00a0»"
+      "title": "Peek pour Android sur Google Play et F-Droid"
     },
     {
       "id": "share-parcel",
@@ -1145,7 +1145,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "android-app",
       "slug": "app-tracking-pacchi-android",
-      "title": "Peek per Android su Google Play, con il widget «Pacchi»"
+      "title": "Peek per Android su Google Play e F-Droid"
     },
     {
       "id": "share-parcel",
@@ -1452,7 +1452,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "android-app",
       "slug": "app-seguimiento-paquetes-android",
-      "title": "Peek para Android en Google Play, con el widget Paquetes"
+      "title": "Peek para Android en Google Play y F-Droid"
     },
     {
       "id": "share-parcel",
@@ -1759,7 +1759,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "android-app",
       "slug": "app-seguimento-encomendas-android",
-      "title": "Peek para Android no Google Play, com o widget Encomendas"
+      "title": "Peek para Android no Google Play e no F-Droid"
     },
     {
       "id": "share-parcel",
@@ -2066,7 +2066,7 @@ export const GUIDE_LINKS: Record<GuideLanguage, readonly GuideLink[]> = {
     {
       "id": "android-app",
       "slug": "aplikacja-sledzenie-przesylek-android",
-      "title": "Peek na Androida w Google Play, z widżetem Przesyłki"
+      "title": "Peek na Androida w Google Play i F-Droid"
     },
     {
       "id": "share-parcel",

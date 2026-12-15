@@ -517,6 +517,7 @@ comes from. Peek's own site sets each of them.
   states it from 4 up once the first round after a start has ended. The landing's reviews
   are of Peek's own app: a site with another `APP_STORE_ID` shows its rating without them.
 - `ANDROID_APP_PACKAGE` is the Android app on Google Play; without it no page offers one.
+  With Peek's own package, the site links F-Droid's listing of it too.
   `ANDROID_TEST_GROUP` is the Google Group of its closed test's testers: with it, the site
   invites Android phones to the test at `/android`; without it, the Android buttons lead to
   Google Play and `/android` shows Google Play's link. `ANDROID_FDROID_REPO` and

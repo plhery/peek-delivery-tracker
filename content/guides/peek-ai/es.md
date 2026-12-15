@@ -9,7 +9,7 @@ updated: 2026-12-13
 
 Cuando [Peek](/) tiene una pista clara de cuándo llegará tu paquete, Peek IA lo dice junto a la fecha del transportista, o en su lugar si el transportista no da ninguna: «probablemente antes de las 16:00», «probablemente hoy o mañana», «quizá antes» o «hoy es poco probable». Es una estimación del propio Peek, nunca una promesa del transportista, y la mayoría de los paquetes no muestran ninguna.
 
-Está activado de forma predeterminada, con o sin cuenta, en peektracker.com, en la app para iPhone, iPad y Mac y en la [app de Android](guide:android-app), que se instala desde Google Play, desde el repositorio de F-Droid del propio Peek o desde GitHub.
+Está activado de forma predeterminada, con o sin cuenta, en peektracker.com, en la app para iPhone, iPad y Mac y en la [app de Android](guide:android-app), que se instala desde Google Play, desde F-Droid, desde el repositorio de F-Droid del propio Peek o desde GitHub.
 
 :::steps
 - Mira tu lista | Bajo la fecha del transportista, en la tarjeta de un paquete, o junto al estado en «Lo próximo»: «✦ Peek IA» y unas pocas palabras, como «antes de las 16:00».

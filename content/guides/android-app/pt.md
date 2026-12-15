@@ -1,13 +1,13 @@
 ---
-title: Peek para Android no Google Play, com o widget Encomendas
-description: O Peek para Android está no Google Play, e também no repositório F-Droid do próprio Peek e no GitHub. Sem conta. Adiciona o widget e partilha ligações.
+title: Peek para Android no Google Play e no F-Droid
+description: O Peek para Android está no Google Play e no F-Droid, e também no repositório F-Droid do próprio Peek e no GitHub. Sem conta. Adiciona o widget e partilha ligações.
 slug: app-seguimento-encomendas-android
 picture: Um telemóvel Android com o widget Encomendas no ecrã principal, e o Pip, a encomenda com cara, a espreitar por cima do telemóvel.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-15
 ---
 
-O Peek para Android está no [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), e também no repositório F-Droid do próprio Peek e no GitHub. Precisa do Android 12 ou posterior, não pede conta e acrescenta um widget «Encomendas» ao ecrã principal e «Adicionar ao Peek» ao menu de partilha.
+O Peek para Android está no [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) e no [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), e também no repositório F-Droid do próprio Peek e no GitHub. Precisa do Android 12 ou posterior, não pede conta e acrescenta um widget «Encomendas» ao ecrã principal e «Adicionar ao Peek» ao menu de partilha.
 
 Segue encomendas de mais de 5500 transportadoras: cola um número de seguimento, a ligação de uma transportadora ou um e-mail de envio inteiro, e o [Peek](/) descobre a transportadora e mostra o percurso num mapa. É grátis, sem compras integradas nem anúncios. Para um iPhone, iPad ou Mac, vê [o Peek para iPhone, iPad e Mac](guide:iphone-app).
 
@@ -17,7 +17,9 @@ Sim. No teu telemóvel Android, abre [o Peek no Google Play](https://play.google
 
 ### Como instalo o Peek sem o Google Play?
 
-Adiciona à mão o repositório do próprio Peek à app F-Droid, ou descarrega a app do GitHub. O Peek não está no catálogo principal do F-Droid.
+Instala-o a partir do F-Droid, a loja de apps livres e de código aberto: abre [o Peek no F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/) no telemóvel ou procura «Peek» na app F-Droid. O botão «Abrir o F-Droid» de [peektracker.com/android](https://peektracker.com/android), por baixo de «Sem o Google Play», também leva lá.
+
+O F-Droid compila ele próprio cada versão a partir do código-fonte do Peek, por isso uma versão nova chega lá mais tarde do que ao repositório do próprio Peek e ao GitHub. Para receberes cada uma assim que sai, adiciona o repositório do Peek à app F-Droid:
 
 :::steps
 - Copia o endereço | Em [peektracker.com/android](https://peektracker.com/android), por baixo de «Sem o Google Play», toca em «Copiar o endereço».
@@ -27,7 +29,7 @@ Adiciona à mão o repositório do próprio Peek à app F-Droid, ou descarrega a
 
 Ou toca em «Abrir o GitHub» na mesma página: na versão mais recente das [versões do Peek no GitHub](https://github.com/plhery/peek-delivery-tracker/releases), toca no ficheiro .apk e deixa o teu navegador instalá-lo. Lá, a versão mais recente está marcada como «Latest».
 
-Esta versão é assinada pelo Peek, não pela Google, por isso não pode atualizar por cima de uma cópia do Google Play, nem o contrário: se tens o Peek do Google Play, ou uma cópia antiga do repositório ou do GitHub, desinstala-a primeiro. As atualizações chegam pelo repositório F-Droid do Peek.
+Esta versão é assinada pelo Peek, não pela Google, por isso não pode atualizar por cima de uma cópia do Google Play, nem o contrário: se tens o Peek do Google Play, ou uma cópia antiga do repositório ou do GitHub, desinstala-a primeiro. O F-Droid, o repositório do Peek e o GitHub têm a mesma app assinada, por isso uma cópia de um atualiza-se a partir dos outros.
 
 ### Qual é a diferença entre a versão do Google Play e a do F-Droid?
 
@@ -37,7 +39,7 @@ Esta versão é assinada pelo Peek, não pela Google, por isso não pode atualiz
 | Leitor de códigos de barras | Sim | Não, e não pede autorização para a câmara |
 | «Avaliar o Peek» nas Definições | Sim, abre a página do Peek no Google Play | Não |
 | Notificações | Através dos serviços do Google Play | Através de uma app UnifiedPush como o ntfy, ou o Peek procura novidades mais ou menos de 15 em 15 minutos |
-| Assinada e atualizada por | Google, através do Google Play | Peek, através do seu repositório F-Droid |
+| Assinada e atualizada por | Google, através do Google Play | Peek, através do F-Droid, ou mais cedo através do seu próprio repositório |
 
 As notificações de cada versão estão explicadas em [notificações de entrega de encomendas](guide:parcel-notifications).
 
@@ -96,9 +98,10 @@ As ligações de encomendas do Peek (peektracker.com/p/…) abrem na app depois 
 Só a versão do Google Play. Toca no ícone de código de barras no fim do campo de seguimento (lido em voz alta como «Ler código de barras»), no primeiro ecrã ou no ecrã de adicionar; com a lista vazia, há também um botão «Ler código de barras». «Ler um código de barras de seguimento» abre com a câmara traseira e segue o código de barras mais perto do centro. Se recusares a câmara, o leitor desaparece até a permitires nas definições do Android. Não sabes qual é o número de seguimento? Vê [onde encontrar o número de seguimento](guide:find-tracking-number).
 
 :::sources
-- [Peek: Peek para Android](https://peektracker.com/android) – o Google Play, Android 12, o repositório F-Droid, o GitHub, a assinatura
+- [Peek: Peek para Android](https://peektracker.com/android) – o Google Play, o F-Droid, Android 12, o repositório F-Droid, o GitHub, a assinatura
 - [Google Play: Peek](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) – a ficha da app
-- [Peek: app para Android (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – as duas versões, conteúdo e atualização do widget, atalhos, chaves de assinatura, versões marcadas como Latest
+- [F-Droid: Peek](https://f-droid.org/packages/com.plhery.peekdeliverytracker/) – a ficha da app no catálogo do F-Droid
+- [Peek: app para Android (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – as duas versões, a compilação do F-Droid a partir do código-fonte com a assinatura do Peek, conteúdo e atualização do widget, atalhos, chaves de assinatura, versões marcadas como Latest
 - [Peek: entrada no F-Droid (em inglês)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/fdroid/com.plhery.peekdeliverytracker.yml) – nome, que cópias anteriores desinstalar
 - [F-Droid: How to Add a Repo to F-Droid (em inglês)](https://f-droid.org/en/tutorials/add-repo/) – Settings › Repositories › +, e depois escolher as apps a instalar
 - [Peek: versões no GitHub](https://github.com/plhery/peek-delivery-tracker/releases) – os ficheiros .apk, a versão mais recente marcada como Latest

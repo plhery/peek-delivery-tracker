@@ -1,13 +1,13 @@
 ---
-title: Peek für Android bei Google Play, mit dem Widget „Pakete“
-description: Peek für Android gibt es bei Google Play, außerdem in Peeks eigener F-Droid-Paketquelle und auf GitHub. Ohne Konto. Füg das Widget hinzu, teile Links mit Peek.
+title: Peek für Android bei Google Play und F-Droid
+description: Peek für Android gibt es bei Google Play und F-Droid, außerdem in Peeks eigener Paketquelle und auf GitHub. Ohne Konto. Füg das Widget hinzu, teile Links mit Peek.
 slug: sendungsverfolgung-app-android
 picture: Ein Android-Handy mit dem Widget „Pakete“ auf dem Startbildschirm, und Pip, das Paket mit Gesicht, schaut oben über den Rand des Handys.
 published: 2026-11-19
-updated: 2026-11-30
+updated: 2026-12-15
 ---
 
-Peek für Android gibt es bei [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker), außerdem in Peeks eigener F-Droid-Paketquelle und auf GitHub. Es braucht Android 12 oder neuer und kein Konto, und es bringt ein Widget „Pakete“ auf deinen Startbildschirm und „Zu Peek hinzufügen“ in dein Teilen-Menü.
+Peek für Android gibt es bei [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) und [F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/), außerdem in Peeks eigener F-Droid-Paketquelle und auf GitHub. Es braucht Android 12 oder neuer und kein Konto, und es bringt ein Widget „Pakete“ auf deinen Startbildschirm und „Zu Peek hinzufügen“ in dein Teilen-Menü.
 
 Es verfolgt Pakete von mehr als 5500 Paketdiensten: Füge eine Sendungsnummer, einen Link vom Paketdienst oder eine ganze Versandmail ein, und [Peek](/) findet den Paketdienst und zeigt die Reise auf einer Karte. Es ist kostenlos, ohne In-App-Käufe und ohne Werbung. Für iPhone, iPad oder Mac siehe [Peek für iPhone, iPad und Mac](guide:iphone-app).
 
@@ -17,7 +17,9 @@ Ja. Öffne auf deinem Android-Handy [Peek bei Google Play](https://play.google.c
 
 ### Wie installiere ich Peek ohne Google Play?
 
-Füge Peeks eigene Paketquelle von Hand zur F-Droid-App hinzu oder lade die App von GitHub herunter. Peek ist nicht im Hauptkatalog von F-Droid.
+Installier es über F-Droid, den App-Store für freie und quelloffene Apps: Öffne [Peek bei F-Droid](https://f-droid.org/packages/com.plhery.peekdeliverytracker/) auf deinem Handy oder such in der F-Droid-App nach „Peek“. Der Knopf „F-Droid öffnen“ auf [peektracker.com/android](https://peektracker.com/android) unter „Ohne Google Play“ führt auch dorthin.
+
+F-Droid baut jede Version selbst aus Peeks Quellcode, deshalb kommt eine neue Version dort später an als in Peeks eigener Paketquelle und auf GitHub. Willst du jede gleich bekommen, sobald sie erscheint, füge Peeks Paketquelle zur F-Droid-App hinzu:
 
 :::steps
 - Kopiere die Adresse | Tippe auf [peektracker.com/android](https://peektracker.com/android) unter „Ohne Google Play“ auf „Adresse kopieren“.
@@ -27,7 +29,7 @@ Füge Peeks eigene Paketquelle von Hand zur F-Droid-App hinzu oder lade die App 
 
 Oder tippe auf derselben Seite auf „GitHub öffnen“: Tippe in der neuesten Version unter [Peeks GitHub-Releases](https://github.com/plhery/peek-delivery-tracker/releases) auf die .apk-Datei und erlaube dann deinem Browser, sie zu installieren. Die neueste Version ist dort als „Latest“ markiert.
 
-Diese Version ist von Peek signiert, nicht von Google, deshalb kann sie eine Kopie von Google Play nicht aktualisieren, und umgekehrt: Hast du Peek von Google Play oder eine frühe Kopie aus der Paketquelle oder von GitHub, deinstalliere sie vorher. Updates kommen über Peeks F-Droid-Paketquelle.
+Diese Version ist von Peek signiert, nicht von Google, deshalb kann sie eine Kopie von Google Play nicht aktualisieren, und umgekehrt: Hast du Peek von Google Play oder eine frühe Kopie aus der Paketquelle oder von GitHub, deinstalliere sie vorher. F-Droid, Peeks Paketquelle und GitHub bieten dieselbe signierte App, deshalb lässt sich eine Kopie aus der einen Quelle über die anderen aktualisieren.
 
 ### Was unterscheidet die Google-Play- und die F-Droid-Version?
 
@@ -37,7 +39,7 @@ Diese Version ist von Peek signiert, nicht von Google, deshalb kann sie eine Kop
 | Barcode-Scanner | Ja | Nein, und keine Kameraberechtigung |
 | „Peek bewerten“ in „Einstellungen“ | Ja, es öffnet Peeks Seite bei Google Play | Nein |
 | Benachrichtigungen | Über die Google-Play-Dienste | Über eine UnifiedPush-App wie ntfy, oder Peek schaut etwa alle 15 Minuten nach |
-| Signiert und aktualisiert von | Google, über Google Play | Peek, über seine F-Droid-Paketquelle |
+| Signiert und aktualisiert von | Google, über Google Play | Peek, über F-Droid oder zuerst über seine eigene Paketquelle |
 
 Wie die Benachrichtigungen in jeder Version funktionieren, steht unter [Paketbenachrichtigungen](guide:parcel-notifications).
 
@@ -96,9 +98,10 @@ Peeks Paketlinks (peektracker.com/p/…) öffnen sich in der App, sobald sie ins
 Nur die Google-Play-Version kann das. Tippe auf das Barcode-Symbol am Ende des Sendungsfelds (vorgelesen als „Barcode scannen“), auf dem ersten Bildschirm oder in „Paket hinzufügen“; bei leerer Liste gibt es außerdem einen Knopf „Barcode scannen“. „Sendungsbarcode scannen“ öffnet sich mit der Rückkamera und folgt dem Barcode, der der Mitte am nächsten ist. Verweigerst du die Kamera, verschwindet der Scanner, bis du sie in den Android-Einstellungen erlaubst. Unsicher, welche Nummer die Sendungsnummer ist? Siehe [Sendungsnummer finden](guide:find-tracking-number).
 
 :::sources
-- [Peek: Peek für Android](https://peektracker.com/android) – Google Play, Android 12, die F-Droid-Paketquelle, GitHub, die Signatur
+- [Peek: Peek für Android](https://peektracker.com/android) – Google Play, F-Droid, Android 12, die F-Droid-Paketquelle, GitHub, die Signatur
 - [Google Play: Peek](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) – der Eintrag der App
-- [Peek: Android-App (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – die beiden Versionen, Inhalt und Aktualisierung des Widgets, Verknüpfungen, Signaturschlüssel, als Latest markierte Releases
+- [F-Droid: Peek](https://f-droid.org/packages/com.plhery.peekdeliverytracker/) – der Eintrag der App im Katalog von F-Droid
+- [Peek: Android-App (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/README.md) – die beiden Versionen, der Build von F-Droid aus dem Quellcode mit Peeks Signatur, Inhalt und Aktualisierung des Widgets, Verknüpfungen, Signaturschlüssel, als Latest markierte Releases
 - [Peek: F-Droid-Eintrag (auf Englisch)](https://github.com/plhery/peek-delivery-tracker/blob/main/android/fdroid/com.plhery.peekdeliverytracker.yml) – Name, welche früheren Kopien zu deinstallieren sind
 - [F-Droid: Wie ein Repo zu F-Droid hinzugefügt wird](https://f-droid.org/de/tutorials/add-repo/) – Einstellungen › Paketquellen › +, dann die zu installierenden Apps wählen
 - [Peek: GitHub-Releases](https://github.com/plhery/peek-delivery-tracker/releases) – die .apk-Dateien, die neueste als Latest markiert

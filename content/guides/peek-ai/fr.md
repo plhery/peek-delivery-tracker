@@ -9,7 +9,7 @@ updated: 2026-12-13
 
 Quand [Peek](/) a un indice solide sur l'arrivée de ton colis, Peek IA le dit à côté de la date du transporteur, ou à sa place quand le transporteur n'en donne pas : « probablement avant 16:00 », « probablement aujourd’hui ou demain », « peut-être plus tôt » ou « peu probable aujourd’hui ». C'est l'estimation de Peek, jamais une promesse du transporteur, et la plupart des colis n'en affichent aucune.
 
-Peek IA est activé par défaut, avec ou sans compte : sur peektracker.com, dans l'app iPhone, iPad et Mac, et dans l'[app Android](guide:android-app), qu'elle vienne de Google Play, du dépôt F-Droid de Peek ou de GitHub.
+Peek IA est activé par défaut, avec ou sans compte : sur peektracker.com, dans l'app iPhone, iPad et Mac, et dans l'[app Android](guide:android-app), qu'elle vienne de Google Play, de F-Droid, du dépôt F-Droid de Peek ou de GitHub.
 
 :::steps
 - Regarde ta liste | Sous la date du transporteur sur la carte d'un colis, ou à côté du statut dans « À suivre » : « ✦ Peek IA » et quelques mots, comme « avant 16:00 ».

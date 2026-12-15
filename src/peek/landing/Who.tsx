@@ -3,7 +3,7 @@ import { Icon } from '../../components/Icon';
 import { PeekMark } from '../../components/PeekMark';
 import { LanguageControl, useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
-import { androidAppLink } from '../../lib/androidTest';
+import { androidAppLink, fdroidLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
 import { microsoftStoreLink } from '../../lib/computerApp';
 import { LANDING_PATH, landingAtRoot } from '../../lib/experience';
@@ -60,11 +60,13 @@ export function LandingFooter() {
   const site = useSite();
   const appStore = useAppStore();
   const android = androidAppLink(site.android);
+  const fdroid = fdroidLink(site.android);
   const device = useStoreAppDevice();
-  const apps = storeAppsFor(device, (app) => app === 'android' ? Boolean(android) : app === 'windows' ? Boolean(site.microsoftStore) : Boolean(appStore));
+  const apps = storeAppsFor(device, (app) => app === 'android' ? Boolean(android) : app === 'fdroid' ? Boolean(fdroid)
+    : app === 'windows' ? Boolean(site.microsoftStore) : Boolean(appStore));
   const footer = useRef<HTMLElement>(null);
   useStoreAppsSeen(footer, 'footer', apps);
-  const href = (app: StoreApp) => app === 'android' ? android!
+  const href = (app: StoreApp) => app === 'android' ? android! : app === 'fdroid' ? fdroid!
     : app === 'windows' ? microsoftStoreLink(site.microsoftStore!, 'footer') : appStoreLink(appStore!, 'web-footer', app === 'mac');
   const { account } = usePeekSession();
   // English lives at `/`. Where that is the deliveries, the demo or the sign-in step, the landing in English is at its own address.

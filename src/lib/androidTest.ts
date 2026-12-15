@@ -34,6 +34,17 @@ export function googlePlayLink(app: AndroidApp): string {
   return `https://play.google.com/store/apps/details?id=${app.package}`;
 }
 
+/**
+ * The packages F-Droid's own catalog lists: Peek's, which F-Droid builds from its source and publishes signed with
+ * Peek's key, as Peek's repository and its releases are, so each updates the others.
+ */
+const FDROID_PACKAGES: ReadonlySet<string> = new Set(['com.plhery.peekdeliverytracker']);
+
+/** The app's page in F-Droid's catalog, or null where F-Droid doesn't list it. */
+export function fdroidLink(app: AndroidApp | null): string | null {
+  return app && FDROID_PACKAGES.has(app.package) ? `https://f-droid.org/packages/${app.package}/` : null;
+}
+
 /** The three steps, in order: the testers' group, Google Play's page to become a tester, and the app on Google Play. */
 export const ANDROID_TEST_STEPS = ['group', 'optIn', 'install'] as const;
 export type AndroidTestStep = typeof ANDROID_TEST_STEPS[number];

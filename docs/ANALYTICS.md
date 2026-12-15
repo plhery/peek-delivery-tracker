@@ -5,8 +5,8 @@ Optional, self-hosted [Umami](https://umami.is). Web and PWA share one property 
 `ipad`, or `mac` for the iPad app on a Mac). The Android app uses a third property
 (`platform=android`, `android-tablet`, or `chromebook`). `mode` separates anonymous, demo and
 account screens. `store` says where the app came from: `play` or `fdroid`, the Android build's
-`store` flavor (F-Droid's build, which Peek's own F-Droid repository and GitHub's releases carry
-too), `appstore` on the iPhone, iPad and Mac, and `microsoft` from the web app the Microsoft
+`store` flavor (F-Droid's build, which F-Droid's catalog, Peek's own F-Droid repository and GitHub's
+releases carry), `appstore` on the iPhone, iPad and Mac, and `microsoft` from the web app the Microsoft
 Store installed (Edge opens it from the Store with `app-info://platform/microsoft-store` as its
 referrer, and the app keeps that in `localStorage`); the rest of the web sends none. No event carries a
 persistent identifier or account identity, so Umami's visitor counts are its own estimates.
@@ -203,8 +203,8 @@ are virtual names, never real URLs.
 - **Android test** (web): the invitation to test the Android app shown (once per page load
   and place), opened (also from the thanks' "Didn't work?"), hidden for a week with ×, or never again; on its steps page
   (`android-test`), each step's link followed: the testers' group, Google Play's opt-in and the
-  install, and below them the F-Droid repository's address copied (`android-test-fdroid`) or
-  GitHub's releases opened (`android-test-github`). Its events say where they come from: `spot` is `parcel` for the parcel page's row,
+  install, and below them F-Droid's listing opened (`store-app-open`, below), the F-Droid repository's address
+  copied (`android-test-fdroid`) or GitHub's releases opened (`android-test-github`). Its events say where they come from: `spot` is `parcel` for the parcel page's row,
   `alerts` for its "Notify me", `home` for the home page's banner, `landing` and `footer` for
   the landing's "Android app" button and footer link, and `get-app` for the button of
   `/app`'s page (opened only). Google Play counts the testers ([Google Play](google-play/README.md)).
@@ -218,11 +218,11 @@ are virtual names, never real URLs.
   it is a Mac, gets a page with the code and both apps (`get-app`); the iPad goes on to the App
   Store from there, uncounted.
 - **Apps on the web** (web): the landing's apps card and the page's foot list the apps, `spot`
-  `landing` or `footer`. A device sees its own app alone (the iPhone's, the iPad's, Android's, the
-  Mac's or Windows'), any other device, or one the page can't tell, every app the site has. Each
+  `landing` or `footer`, and `/android` links F-Droid's listing, `spot` `android`. A device sees its own app alone
+  (the iPhone's, the iPad's, Android's on Google Play and on F-Droid, the Mac's or Windows'), any other device, or one the page can't tell, every app the site has. Each
   app counts `store-app-view` once per page load, after a second with the list on screen, and
-  `store-app-open` as it is followed, `reason` the app (`iphone`, `ipad`, `android`, `mac` or
-  `windows`). The App Store links carry `ct=web-more` or `web-footer`, the Microsoft Store's
+  `store-app-open` as it is followed, `reason` the app (`iphone`, `ipad`, `android`, `fdroid`,
+  `mac` or `windows`). The App Store links carry `ct=web-more` or `web-footer`, the Microsoft Store's
   `cid=web-landing` or `web-footer`.
 - **Computer app** (web): on Windows, Linux and ChromeOS, which have no app of their own, the
   landing's apps card and Settings offer the web app, `spot` `landing` or `settings`. Each counts

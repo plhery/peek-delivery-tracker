@@ -34,14 +34,19 @@ describe('storeAppsFor', () => {
   const without = (...missing: StoreApp[]) => (app: StoreApp) => !missing.includes(app);
 
   it('lists the device’s own app alone', () => {
-    for (const device of ['iphone', 'ipad', 'android', 'mac', 'windows'] as const) expect(storeAppsFor(device, every)).toEqual([device]);
+    for (const device of ['iphone', 'ipad', 'mac', 'windows'] as const) expect(storeAppsFor(device, every)).toEqual([device]);
+  });
+
+  it('lists Android’s app on Google Play and on F-Droid, where the site has it there', () => {
+    expect(storeAppsFor('android', every)).toEqual(['android', 'fdroid']);
+    expect(storeAppsFor('android', without('fdroid'))).toEqual(['android']);
   });
 
   it('lists every app the site has where the device has none, or none is known', () => {
-    expect(storeAppsFor(null, every)).toEqual(['iphone', 'android', 'mac', 'windows']);
-    expect(storeAppsFor(null, without('mac', 'windows'))).toEqual(['iphone', 'android']);
-    expect(storeAppsFor('windows', without('windows'))).toEqual(['iphone', 'android', 'mac']);
-    expect(storeAppsFor('iphone', without('iphone', 'ipad', 'mac'))).toEqual(['android', 'windows']);
+    expect(storeAppsFor(null, every)).toEqual(['iphone', 'android', 'mac', 'windows', 'fdroid']);
+    expect(storeAppsFor(null, without('mac', 'windows', 'fdroid'))).toEqual(['iphone', 'android']);
+    expect(storeAppsFor('windows', without('windows'))).toEqual(['iphone', 'android', 'mac', 'fdroid']);
+    expect(storeAppsFor('iphone', without('iphone', 'ipad', 'mac'))).toEqual(['android', 'windows', 'fdroid']);
     expect(storeAppsFor('android', () => false)).toEqual([]);
   });
 });

@@ -244,7 +244,7 @@ goes on; the release notes and the repository's entry say so. The app's entry in
 [`fdroid/antiFeatures.yml`](fdroid/antiFeatures.yml) names its anti-features in the index, without which F-Droid shows
 none of them.
 
-F-Droid's own catalog builds the `fdroid` flavor from source. Its recipe, in
+F-Droid's own catalog, which lists the app at https://f-droid.org/packages/com.plhery.peekdeliverytracker/, builds the `fdroid` flavor from source. Its recipe, in
 [fdroiddata](https://gitlab.com/fdroid/fdroiddata), finds each release's commit by the tag
 `android-source-<versionName>-<versionCode>`, which the script pushes over SSH, and builds it with
 `-Ppeek.releaseXcconfig=fdroid/release.xcconfig`: the release's public settings, the ones https://peektracker.com's

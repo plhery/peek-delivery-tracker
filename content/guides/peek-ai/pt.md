@@ -9,7 +9,7 @@ updated: 2026-12-13
 
 Quando o [Peek](/) tem uma pista forte sobre quando a tua encomenda vai chegar, o Peek IA di-lo ao lado da data da transportadora, ou no lugar dela quando a transportadora não indica nenhuma: «provavelmente até às 16:00», «provavelmente hoje ou amanhã», «talvez antes» ou «hoje é pouco provável». É uma estimativa do próprio Peek, nunca uma promessa da transportadora, e a maioria das encomendas não mostra nenhuma.
 
-Está ligado por predefinição, com ou sem conta, em peektracker.com, na app para iPhone, iPad e Mac e na [app para Android](guide:android-app), que se instala a partir do Google Play, do repositório F-Droid do próprio Peek ou do GitHub.
+Está ligado por predefinição, com ou sem conta, em peektracker.com, na app para iPhone, iPad e Mac e na [app para Android](guide:android-app), que se instala a partir do Google Play, do F-Droid, do repositório F-Droid do próprio Peek ou do GitHub.
 
 :::steps
 - Olha para a tua lista | Por baixo da data da transportadora, no cartão de uma encomenda, ou ao lado do estado em «A seguir»: «✦ Peek IA» e poucas palavras, como «até às 16:00».

@@ -488,7 +488,7 @@ brought news beside a label. Another stands in only for one of these the check c
 wait for the number, its service's pause, a postcode it waits for, a setting or the carrier's
 plan that leaves it out), and a provider's progress ends the round at once.
 A round the provider serving the parcel sat out, in a cooldown or failing on the way, is not
-counted: the providers are asked again once it is free. The carrier is still asked on every check. A carrier that writes its timeline ahead (below) leaves the providers only its script to relay, so they are not asked beside its label. A younger label stands alone, and progress the
+counted: the providers are asked again once it is free. A round whose history the parcel does not keep, set aside as older beside another provider's history it shows, counts for the provider the parcel shows ([`trackingSync.ts`](../src/server/trackingSync.ts)), so the next check waits its turn rather than asking at once. The carrier is still asked on every check. A carrier that writes its timeline ahead (below) leaves the providers only its script to relay, so they are not asked beside its label. A younger label stands alone, and progress the
 parcel has shown stays (Older or regressing result, under Scenarios).
 
 When detection lists Cainiao for the number, or names it as an origin that follows the number

@@ -2677,6 +2677,58 @@ describe('TrackingSyncService', () => {
     });
   });
 
+  describe('a label round whose provider the parcel does not keep', () => {
+    // A carrier's label alone, two providers following the parcel. Postal Ninja shows a scan later than any of
+    // ParcelsApp's, so the parcel keeps its history while a round ParcelsApp serves is set aside as older. The number,
+    // wording and clocks are invented.
+    const label: CarrierResult = { status: 'pending', current_stage: 'registered', last_update: '2026-11-15T13:01:10Z',
+      events: [{ time: '2026-11-15T13:01:10Z', description: 'Shipment data received', stage: 'registered' }] };
+    const parcelsApp: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', tracking_provider: 'ParcelsApp',
+      last_update: '2026-11-15T13:08:32Z', carrier_answered: true, carrier_label_alone: true, events: [
+        { time: '2026-11-15T13:08:32Z', description: 'Departed the facility', stage: 'in_transit' },
+        { time: '2026-11-15T13:08:31Z', description: 'Picked up', stage: 'accepted' }, ...label.events!] };
+    const postalNinja: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', tracking_provider: 'Postal Ninja',
+      last_update: '2026-11-15T14:01:10Z', events: [
+      { time: '2026-11-15T14:01:10Z', description: 'On its way', stage: 'in_transit' }, ...label.events!] };
+
+    it('leaves the round to the provider the parcel keeps, so the next check waits its turn', async () => {
+      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp', 'Postal Ninja'], carrier: null, tier: () => 'unknown',
+        rank: (source: string) => source === 'ParcelsApp' ? 0 : 1 });
+      const store = eventStore();
+      const client = Object.assign(store.client, {
+        acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
+      let saved: JsonObject = { id: 'label-round', carrier: 'dhl', tracking_number: 'TEST73190004', current_stage: 'registered',
+        created_at: '2026-11-15T12:00:00Z' };
+      const check = async (at: string, fetchUniversal: (source: string) => Promise<CarrierResult>) => {
+        const adapter = { fetch: vi.fn().mockResolvedValue(label), fetchUniversal: vi.fn(fetchUniversal) };
+        await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+          .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() }, { trigger: 'scheduled' });
+        saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
+        return adapter.fetchUniversal;
+      };
+      // ParcelsApp can't be reached: Postal Ninja serves the round beside the label.
+      await check('2026-12-14T06:00:00Z', async (source) => {
+        if (source === 'ParcelsApp') throw new Error('down');
+        return postalNinja;
+      });
+      expect(saved.carrier_data).toMatchObject({ tracking_provider: 'Postal Ninja', routing: { label_rounds: { served: 'Postal Ninja' } } });
+      // A later round that ParcelsApp served, its history behind Postal Ninja's newest scan, the providers' third round in a row with nothing new.
+      const routing = (saved.carrier_data as JsonObject).routing as JsonObject;
+      const quiet = { ...routing.quiet_history as JsonObject, provider: 'ParcelsApp', checked_at: '2026-12-14T07:00:00.000Z' };
+      const round = vi.spyOn(TrackingRouter.prototype, 'fetch').mockResolvedValue({ sourceCarrierId: 'unknown', swissPostReady: null,
+        handoffFallbackErrorType: null, result: { ...parcelsApp, routing: { ...routing, preferred_provider: 'ParcelsApp', quiet_history: quiet,
+          partial_checked_at: '2026-12-14T07:00:00.000Z', label_rounds: { empty: 2, carrier: 1, providers: 4, served: 'ParcelsApp' } } } });
+      await check('2026-12-14T07:00:00Z', async () => parcelsApp);
+      expect(saved).toMatchObject({ current_stage: 'in_transit', carrier_data: { tracking_provider: 'Postal Ninja', routing: {
+        label_rounds: { empty: 2, served: 'Postal Ninja' }, quiet_history: { provider: 'Postal Ninja' } } } });
+      // An hour on, the carrier's same label: the providers wait their turn, the parcel keeping Postal Ninja's history.
+      round.mockRestore();
+      expect(await check('2026-12-14T08:00:00Z', async (source) => source === 'ParcelsApp' ? parcelsApp : postalNinja)).not.toHaveBeenCalled();
+      expect(saved).toMatchObject({ current_stage: 'in_transit', carrier_data: { tracking_provider: 'Postal Ninja' } });
+    });
+  });
+
   describe('a return read again in another stage', () => {
     // A return to the seller an earlier release read as the return, which the carrier only announced; the number,
     // wording and clocks are invented.

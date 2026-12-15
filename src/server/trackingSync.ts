@@ -3697,6 +3697,18 @@ export class TrackingSyncService {
         const saved = keepWatermark ? previousRouting.last_event_at : routing.last_event_at;
         if (Number.isFinite(watermark) && Date.parse(String(saved ?? '')) !== watermark) routing.last_event_at = new Date(watermark).toISOString();
         else if (saved !== undefined || keepWatermark) routing.last_event_at = saved;
+        // A provider's round the parcel does not keep (set aside beside the history of another provider it shows) leaves
+        // its marks to the provider the parcel shows: routing asks the providers again at every check while the parcel
+        // shows another provider's history than the one its round and holds name.
+        const kept = previousData.tracking_provider;
+        const served = result.tracking_provider;
+        if (preserveSummary && typeof kept === 'string' && typeof served === 'string' && kept !== served) {
+          if (isRecord(routing.label_rounds) && routing.label_rounds.served === served) routing.label_rounds = { ...routing.label_rounds, served: kept };
+          for (const key of ['partial_history', 'quiet_history']) {
+            const hold = routing[key];
+            if (isRecord(hold) && hold.provider === served) routing[key] = { ...hold, provider: kept };
+          }
+        }
         // A parcel whose lookups open a browser is checked less often on its last mile (see the schedule).
         if (audit.browserLookup) routing.browser_check = true;
         else if (audit.browserLookup === false) delete routing.browser_check;

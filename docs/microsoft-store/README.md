@@ -49,12 +49,12 @@ parcel's page, the opened map, Peek AI, the passport and the Add sheet.
 - Age ratings: no violence, gambling or purchases; friends a reader invites see each other's
   delivery counts and stamps, never parcels or messages.
 
-## Once it is listed
+## On the website
 
-Set `MICROSOFT_STORE_ID` to the 12-character Store ID (Product identity) in the app's
-environment ([DEPLOYMENT.md](../DEPLOYMENT.md)). On Windows, where the browser holds no install
-prompt for the page (Firefox, or Edge and Chrome until they give one), the landing's apps and
-Settings then offer the Store's page.
+`MICROSOFT_STORE_ID` holds the Store ID (Product identity) in the app's environment
+([DEPLOYMENT.md](../DEPLOYMENT.md)). On Windows the landing's apps, its foot and Settings offer
+the Store's page; a device that has no app of its own, or that the page can't tell, sees the
+Windows app among the others.
 
 Edge opens the Store's app with `app-info://platform/microsoft-store` as its first page's
 referrer; the app keeps that, and tags its events `store=microsoft`

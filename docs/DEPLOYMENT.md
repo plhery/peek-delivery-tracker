@@ -531,9 +531,10 @@ comes from. Peek's own site sets each of them.
   Google Play and `/android` shows Google Play's link. `ANDROID_FDROID_REPO` and
   `ANDROID_RELEASES_URL` add an F-Droid repository to copy and a releases page to `/android`.
 - `MICROSOFT_STORE_ID` is the web app's 12-character product id in the Microsoft Store
-  ([docs/microsoft-store](microsoft-store/README.md)). With it, a Windows browser that can't
-  install the app itself, such as Firefox, gets the Store's page where the others get their
-  install prompt: the landing's "Windows app" and Settings' "Install Peek on this computer".
+  ([docs/microsoft-store](microsoft-store/README.md)). With it, Windows gets the Store's page in
+  place of the browser's install prompt (the landing's "Windows app" and Settings' "Install Peek
+  on this computer"), and the landing's apps and its foot list the Windows app for devices
+  that have no app of their own or that the page can't tell.
 - `SOURCE_URL` (default the repository the code comes from) is where the pages, the emails
   and the Sentry alerts' runbook link the code.
 - `AUTHOR_LINKS=on` names Peek's author on the landing, on X, and the other sites they make.

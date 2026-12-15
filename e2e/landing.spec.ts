@@ -415,6 +415,10 @@ test('fits a 320 px phone in every language, from the field to the foot of the p
 });
 
 test('a section in one column stands on the page’s middle, and a tablet keeps the phone beside the words', async ({ page }) => {
+  // A device with no app of its own, whatever machine runs the journey: the apps' card lists all four.
+  await page.addInitScript(() => Object.defineProperty(navigator, 'userAgent', {
+    value: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36',
+  }));
   // A small window: one column, as wide as the journey's card, centred like the field above it.
   await page.setViewportSize({ width: 800, height: 900 });
   await openLanding(page);
@@ -452,11 +456,14 @@ test('a section in one column stands on the page’s middle, and a tablet keeps 
   const column = (await page.locator('.landing-more__rest').boundingBox())!;
   const signIn = (await page.getByRole('button', { name: 'Sign in to keep them all' }).boundingBox())!;
   expect(Math.round(signIn.width)).toBe(Math.round(column.width));
-  // The apps' card is as wide again, its two buttons side by side and as wide as each other.
+  // The apps' card is as wide again, its four buttons two by two, each pair side by side and as wide as each other.
   const apps = page.locator('.landing-apps');
   expect(Math.round((await apps.boundingBox())!.width)).toBe(Math.round(column.width));
-  const [iphone, android] = await Promise.all(['iPhone app', 'Android app'].map(async (name) => (await apps.getByRole('link', { name }).boundingBox())!));
+  const [iphone, android, mac, windows] = await Promise.all(['iPhone app', 'Android app', 'Mac app', 'Windows app']
+    .map(async (name) => (await apps.getByRole('link', { name }).boundingBox())!));
   expect([Math.round(android.y), Math.round(android.width)]).toEqual([Math.round(iphone.y), Math.round(iphone.width)]);
+  expect([Math.round(windows.y), Math.round(windows.width)]).toEqual([Math.round(mac.y), Math.round(mac.width)]);
+  expect(mac.y).toBeGreaterThan(iphone.y);
 });
 
 test('nothing on the page moves another part of it: the layout holds while every loop runs', async ({ page }) => {

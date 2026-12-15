@@ -1,6 +1,7 @@
 /**
- * The site's iPhone app on the App Store (`APP_STORE_ID`), and the App Store Connect account a campaign link is
- * counted under (`APP_STORE_PROVIDER_TOKEN`), where the site has one. Without an app, nothing links the App Store.
+ * The site's iPhone app on the App Store (`APP_STORE_ID`), the iPad's and the Mac's too, and the App Store Connect
+ * account a campaign link is counted under (`APP_STORE_PROVIDER_TOKEN`), where the site has one. Without an app,
+ * nothing links the App Store.
  */
 export interface AppStoreApp {
   id: string;
@@ -22,10 +23,13 @@ export interface AppStoreApp {
 export type AppStoreCampaign = 'web-banner' | 'web-more' | 'web-moves' | 'web-footer' | 'web-qr' | 'web-app' | 'web-notify' | 'web-settings' | 'web-settings-qr' | 'web-invite' | 'web-check'
   | 'web-rating' | 'web-more-rating' | 'web-reviews';
 
-/** The app's page on the App Store, counted under a campaign where the account is known. */
-export function appStoreLink(app: AppStoreApp, campaign: AppStoreCampaign): string {
+/**
+ * The app's page on the App Store, counted under a campaign where the account is known; with `mac`, the Mac App
+ * Store's, where the same listing holds the Mac app.
+ */
+export function appStoreLink(app: AppStoreApp, campaign: AppStoreCampaign, mac = false): string {
   return app.providerToken
-    ? `https://apps.apple.com/app/apple-store/id${app.id}?pt=${app.providerToken}&ct=${campaign}&mt=8`
+    ? `https://apps.apple.com/app/apple-store/id${app.id}?pt=${app.providerToken}&ct=${campaign}&mt=${mac ? 12 : 8}`
     : `https://apps.apple.com/app/id${app.id}`;
 }
 

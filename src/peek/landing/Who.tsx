@@ -5,7 +5,9 @@ import { LanguageControl, useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import { androidAppLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
+import { microsoftStoreLink } from '../../lib/computerApp';
 import { LANDING_PATH, landingAtRoot } from '../../lib/experience';
+import { storeAppsFor, useStoreAppDevice, type StoreApp } from '../../lib/storeApps';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
 import { useShown } from './counts';
@@ -13,6 +15,7 @@ import { AndroidRobotCredit, LandingIcon, XLogo } from './glyphs';
 import { GuidesLink } from './Guides';
 import { AUTHOR_URL, OTHER_SITES } from './links';
 import { WhoReviews } from './Reviews';
+import { STORE_APP_LABEL, storeAppOpened, useStoreAppsSeen } from './storeApps';
 
 const FACTS: readonly { icon: ReactNode; title: MessageKey; body: MessageKey }[] = [
   { icon: <LandingIcon name="github" />, title: 'link.source', body: 'landing.who.source' },
@@ -48,24 +51,32 @@ export function Who() {
 }
 
 /**
- * The foot of the page: the name, the guides, the privacy notice, the accessibility page, the iPhone and Android apps, the
- * code, the language, what else its author makes, and the Android robot's credit; each where the site has it.
+ * The foot of the page: the name, the guides, the privacy notice, the accessibility page, the apps as the card above
+ * lists them (this device's, or all of them), the code, the language, what else its author makes, and the Android
+ * robot's credit; each where the site has it.
  */
 export function LandingFooter() {
   const { t, locale } = useI18n();
   const site = useSite();
   const appStore = useAppStore();
   const android = androidAppLink(site.android);
+  const device = useStoreAppDevice();
+  const apps = storeAppsFor(device, (app) => app === 'android' ? Boolean(android) : app === 'windows' ? Boolean(site.microsoftStore) : Boolean(appStore));
+  const footer = useRef<HTMLElement>(null);
+  useStoreAppsSeen(footer, 'footer', apps);
+  const href = (app: StoreApp) => app === 'android' ? android!
+    : app === 'windows' ? microsoftStoreLink(site.microsoftStore!, 'footer') : appStoreLink(appStore!, 'web-footer', app === 'mac');
   const { account } = usePeekSession();
   // English lives at `/`. Where that is the deliveries, the demo or the sign-in step, the landing in English is at its own address.
   const englishAddress = () => account === 'visitor' && landingAtRoot() ? '/' : LANDING_PATH;
-  return <footer className="landing-footer">
+  return <footer ref={footer} className="landing-footer">
     <span className="landing-footer__name"><PeekMark size={18} />{t('app.title')} · {t('app.tagline')}</span>
     <GuidesLink />
     {site.privacy && <a href={site.privacy} onClick={() => trackAction('privacy-open')}>{t('auth.privacyLink')}</a>}
     {site.legalPages && <a href="/accessibility.html">{t('landing.footer.accessibility')}</a>}
-    {appStore && <a href={appStoreLink(appStore, 'web-footer')} target="_blank" rel="noopener noreferrer">{t('landing.footer.app')}</a>}
-    {android && <a href={android} onClick={() => trackAction('android-test-open', undefined, 'footer')}>{t('landing.footer.android')}</a>}
+    {apps.map((app) => app === 'android'
+      ? <a key={app} href={href(app)} onClick={() => { trackAction('android-test-open', undefined, 'footer'); storeAppOpened('footer', app); }}>{t(STORE_APP_LABEL[app])}</a>
+      : <a key={app} href={href(app)} target="_blank" rel="noopener noreferrer" onClick={() => storeAppOpened('footer', app)}>{t(STORE_APP_LABEL[app])}</a>)}
     <a href={site.source} target="_blank" rel="noopener noreferrer"><LandingIcon name="github" />GitHub</a>
     <LanguageControl englishAddress={englishAddress} />
     {/* The sentence is cut around the three names, which are the links. What touches a name, a comma or the "d’" before it, stays on
@@ -81,6 +92,6 @@ export function LandingFooter() {
       })}
     </p>}
     {/* The Android app's button above draws Google's robot, whose license asks for this. */}
-    {android && <AndroidRobotCredit className="landing-footer__credit" />}
+    {apps.includes('android') && <AndroidRobotCredit className="landing-footer__credit" />}
   </footer>;
 }

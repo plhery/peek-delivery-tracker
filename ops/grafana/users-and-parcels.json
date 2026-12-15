@@ -6579,7 +6579,7 @@
       "type": "table",
       "id": 80,
       "title": "Computer app offer: shown and used per week",
-      "description": "The offer to install Peek on a computer that has no app of its own (Windows, Linux, ChromeOS), on the landing's apps card (landing) and in Settings (settings), each week (from Monday, UTC), by system as Umami reads the browser. Sessions shown counts each session once a week: the landing's button after a second on screen, Settings' row as Settings open. Prompt opened: Chrome's or Edge's install prompt shown from the offer; Installed: accepted there. Store page opened: on Windows without the browser's prompt, the Microsoft Store's page followed, once the site has a listing (MICROSOFT_STORE_ID); Partner Center counts what follows. Used of shown is the share of sessions shown that installed or opened the Store. From Umami's computer-app-view, computer-app-install and computer-app-store events.",
+      "description": "The offer to install Peek on a computer that has no app of its own (Windows, Linux, ChromeOS), on the landing's apps card (landing) and in Settings (settings), each week (from Monday, UTC), by system as Umami reads the browser. Sessions shown counts each session once a week: the landing's button after a second on screen, Settings' row as Settings open. Prompt opened: Chrome's or Edge's install prompt shown from the offer; Installed: accepted there. Store page opened: on Windows where the site has a listing (MICROSOFT_STORE_ID), the Microsoft Store's page followed in place of the browser's prompt; Partner Center counts what follows. Used of shown is the share of sessions shown that installed or opened the Store. From Umami's computer-app-view, computer-app-install and computer-app-store events.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${umami}"
@@ -8659,6 +8659,80 @@
           "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect date_trunc('week', e.created_at)::date as \"Week\", substr(s.platform, 3) as \"Platform\",\n  coalesce(r.string_value, 'not sent') as \"Why\",\n  count(*) filter (where e.event_name = 'parcel-link-postcode-shown') as \"Shown\",\n  count(distinct e.session_id) filter (where e.event_name = 'parcel-link-postcode-shown') as \"Sessions shown\",\n  count(*) filter (where e.event_name = 'parcel-link-postcode' and o.string_value = 'success') as \"Given\",\n  count(*) filter (where e.event_name = 'parcel-link-postcode' and o.string_value = 'error') as \"Refused or failed\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\nleft join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\nwhere $__timeFilter(e.created_at) and e.event_type = 2\n  and e.event_name in ('parcel-link-postcode-shown', 'parcel-link-postcode')\ngroup by 1, 2, 3\norder by 1 desc, 2, 4 desc"
         }
       ]
+    },
+    {
+      "type": "table",
+      "id": 128,
+      "title": "Apps on the web: shown and followed per week",
+      "description": "The apps the website lists, on the landing's apps card (landing) and in the page's foot (footer), each week (from Monday, UTC), by app and by system as Umami reads the browser. Each device sees its own app alone (iPhone, iPad, Android, Mac, Windows); any other, or one the page can't tell, sees every app. Sessions shown counts each session once a week, after the apps were a second on screen; Followed: the app's button or link opened. Followed of shown is the share of sessions shown that followed it. The stores count what follows: App Store Connect by ct=web-more and web-footer, Partner Center by cid=web-landing and web-footer. From Umami's store-app-view and store-app-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 475,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sessions as (\n  select date_trunc('week', e.created_at)::date as week, coalesce(sp.string_value, '') as spot, coalesce(r.string_value, '') as app,\n    case when s.os like 'Windows%' then 'Windows' when s.os = 'Chrome OS' then 'ChromeOS' when s.os = 'Android OS' then 'Android' when s.os = 'Mac OS' then 'Mac' else coalesce(nullif(s.os, ''), 'Other') end as system, e.session_id,\n    bool_or(e.event_name = 'store-app-view') as shown,\n    bool_or(e.event_name = 'store-app-open') as followed\n  from website_event e\n  join session s on s.session_id = e.session_id\n  left join event_data sp on sp.website_event_id = e.event_id and sp.data_key = 'spot'\n  left join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2 and $__timeFilter(e.created_at)\n    and e.event_name in ('store-app-view', 'store-app-open')\n  group by 1, 2, 3, 4, 5\n)\nselect week as \"Week\", spot as \"Place\", app as \"App\", system as \"System\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where followed) as \"Followed\",\n  round(100.0 * count(*) filter (where shown and followed) / nullif(count(*) filter (where shown), 0), 1) as \"Followed of shown\"\nfrom sessions\ngroup by 1, 2, 3, 4\norder by 1 desc, 2, 3, 4"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Followed of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

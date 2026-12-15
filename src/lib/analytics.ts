@@ -5,6 +5,7 @@ import { PAGE_LANGUAGES, pageLocale, SUPPORTED_LOCALES } from './locale';
 import type { PushKind } from './pushKinds';
 import type { ShopId } from './shops';
 import type { ShopPause } from '../types';
+import type { StoreApp } from './storeApps';
 import { webStore } from './webStore';
 
 export type AnalyticsOutcome = 'success' | 'error' | 'started' | 'accepted';
@@ -37,7 +38,7 @@ export type ShopReason = ShopId | 'other';
  * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
 export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unverified' | 'provider';
-export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason;
+export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

@@ -7,14 +7,16 @@ import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import { androidAppLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
-import { useComputerApp } from '../../lib/computerApp';
+import { microsoftStoreLink, useComputerApp } from '../../lib/computerApp';
 import { DEMO_PATH } from '../../lib/experience';
+import { storeAppsFor, useStoreAppDevice, type StoreApp } from '../../lib/storeApps';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
 import { seen, useSeen, useShown } from './counts';
 import { PlatformLogo } from './glyphs';
 import { followDemoLink, followInPlace } from './links';
 import { RatingLine } from './Reviews';
+import { onAppStore, STORE_APP_LABEL, storeAppOpened, useStoreAppsSeen } from './storeApps';
 import { lazyPicture, useLive, useNear, useRise } from './useLive';
 
 // The cards and their sample parcels are for whoever scrolls this far.
@@ -40,8 +42,10 @@ const DELIVERED = 10;
  * "Following more than one?": the deliveries list as the app shows it, what
  * signing in adds, and the passport, where a stamp lands each time the
  * journey above delivers. One button signs in, with the demo deliveries a link beside it to try first; the site's apps,
- * where it has any, stand in one card, with the iPhone app's rating under them where the site states one and, on a
- * computer, a code to scan. On Windows, Linux and ChromeOS the card also installs the web app ([computerApp.ts](../../lib/computerApp.ts)).
+ * where it has any, stand in one card: the one made for this device, or all of them where the site has none for it or
+ * can't tell ([storeApps.ts](../../lib/storeApps.ts)), with the App Store's rating under its apps where the site states
+ * one and, on a computer, a code to scan for a phone. On Windows the card's app is the Microsoft Store's, or the web app
+ * the browser installs; on Linux and ChromeOS the browser's install joins the list ([computerApp.ts](../../lib/computerApp.ts)).
  */
 export function More({ onSignIn, landed }: {
   onSignIn: () => void;
@@ -53,12 +57,37 @@ export function More({ onSignIn, landed }: {
   const site = useSite();
   const appStore = useAppStore();
   const android = androidAppLink(site.android);
-  // Windows, Linux and ChromeOS have no app of their own: their browser installs the web app, or Windows' Store does.
+  const device = useStoreAppDevice();
+  // Windows installs the web app from its Store, or from the browser; Linux and ChromeOS from the browser alone.
   const computer = useComputerApp(site.microsoftStore);
   const computerButton = useRef<HTMLElement>(null);
   const computerShown = () => trackAction('computer-app-view', undefined, 'landing');
-  // The button turns from the Store's link into the browser's prompt once the browser offers one.
+  // The button turns into the browser's prompt once the browser offers one, where the site has no Store listing.
   useSeen(computerButton, 'computer-app', computerShown, computer?.kind);
+  // Windows' own app is the computer's offer, gone once installed; any other device is sent to the Store's page.
+  const apps = storeAppsFor(device, (app) => app === 'android' ? Boolean(android)
+    : app === 'windows' ? Boolean(device === 'windows' ? computer : site.microsoftStore)
+    : Boolean(appStore));
+  const desktop = computer?.kind === 'prompt' && computer.system === 'linux' ? computer : null;
+  const buttons = useRef<HTMLDivElement>(null);
+  useStoreAppsSeen(buttons, 'landing', apps);
+  const storeButton = (app: StoreApp) => {
+    const label = <><PlatformLogo name={app === 'android' ? 'android' : app === 'windows' ? 'computer' : 'apple'} />{t(STORE_APP_LABEL[app])}</>;
+    if (app === 'android') {
+      // While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group.
+      return <a key={app} className="button" href={android!} onClick={() => { trackAction('android-test-open', undefined, 'landing'); storeAppOpened('landing', app); }}>{label}</a>;
+    }
+    if (app === 'windows' && device === 'windows' && computer?.kind === 'prompt') {
+      return <button key={app} ref={(element) => { computerButton.current = element; }} type="button" className="button"
+        onClick={() => { seen('computer-app', computerShown); storeAppOpened('landing', app); void computer.install('landing'); }}>{label}</button>;
+    }
+    if (app === 'windows' && device === 'windows' && computer?.kind === 'store') {
+      return <a key={app} ref={(element) => { computerButton.current = element; }} className="button" href={computer.href('landing')} target="_blank" rel="noopener noreferrer"
+        onClick={() => { seen('computer-app', computerShown); trackAction('computer-app-store', undefined, 'landing'); storeAppOpened('landing', app); }}>{label}</a>;
+    }
+    const href = app === 'windows' ? microsoftStoreLink(site.microsoftStore!, 'landing') : appStoreLink(appStore!, 'web-more', app === 'mac');
+    return <a key={app} className="button" href={href} target="_blank" rel="noopener noreferrer" onClick={() => storeAppOpened('landing', app)}>{label}</a>;
+  };
   // Someone signed in already has what the section offers: it leads to their deliveries.
   const mine = account === 'signed-in' && openDeliveries;
   const phone = useRef<HTMLDivElement>(null);
@@ -118,23 +147,20 @@ export function More({ onSignIn, landed }: {
             : <button type="button" className="button button--primary" onClick={onSignIn}>{t('landing.more.signIn')}</button>}
           <a className="landing-more__demo" href={DEMO_PATH} onClick={followDemoLink}>{t('landing.more.demo')}<Icon name="chevron" /></a>
         </div>
-        {(appStore || android || computer) && <div className="landing-apps">
+        {(apps.length > 0 || desktop) && <div className="landing-apps">
           {/* On a computer either phone is a scan away: the code's address, `/app`, sends each on to its own app. A site
               without an iPhone app has no such address. */}
           {/* eslint-disable-next-line @next/next/no-img-element -- a small drawing, fetched only where it shows */}
           {appStore && <img className="landing-apps__code" src="/landing/app-qr.svg" alt="" width={100} height={100} loading="lazy" />}
           <div className="landing-apps__stores">
             <strong className="landing-apps__title">{t('phoneApp.title')}</strong>
-            {/* The two apps side by side, in the same ink: neither leads. */}
-            <div className="landing-apps__buttons">
-              {appStore && <a className="button" href={appStoreLink(appStore, 'web-more')} target="_blank" rel="noopener noreferrer"><PlatformLogo name="apple" />{t('landing.more.app')}</a>}
-              {/* While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group. */}
-              {android && <a className="button" href={android} onClick={() => trackAction('android-test-open', undefined, 'landing')}><PlatformLogo name="android" />{t('landing.more.android')}</a>}
-              {computer && (computer.kind === 'prompt'
-                ? <button ref={(element) => { computerButton.current = element; }} type="button" className="button" onClick={() => { seen('computer-app', computerShown); void computer.install('landing'); }}><PlatformLogo name="computer" />{t(computer.system === 'windows' ? 'landing.more.windows' : 'landing.more.desktop')}</button>
-                : <a ref={(element) => { computerButton.current = element; }} className="button" href={computer.href('landing')} target="_blank" rel="noopener noreferrer" onClick={() => { seen('computer-app', computerShown); trackAction('computer-app-store', undefined, 'landing'); }}><PlatformLogo name="computer" />{t('landing.more.windows')}</a>)}
+            {/* The apps side by side, in the same ink: none leads. */}
+            <div ref={buttons} className="landing-apps__buttons">
+              {apps.map(storeButton)}
+              {desktop && <button ref={(element) => { computerButton.current = element; }} type="button" className="button"
+                onClick={() => { seen('computer-app', computerShown); void desktop.install('landing'); }}><PlatformLogo name="computer" />{t('landing.more.desktop')}</button>}
             </div>
-            <RatingLine campaign="web-more-rating" part="more-rating" />
+            {apps.some(onAppStore) && <RatingLine campaign="web-more-rating" part="more-rating" />}
           </div>
         </div>}
       </div>

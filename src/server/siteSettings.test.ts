@@ -223,6 +223,7 @@ describe("Peek's own settings", () => {
       parcelFeedback: true,
       accountReminders: true,
       assistants: true,
+      microsoftStore: '9MWQCVHZZBLQ',
     });
     expect(siteAlternateNames(peek)).toEqual(['Peek Tracker']);
   });

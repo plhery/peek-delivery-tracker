@@ -213,14 +213,21 @@ are virtual names, never real URLs.
   carries the source. A computer, or an iPad whose Safari says
   it is a Mac, gets a page with the code and both apps (`get-app`); the iPad goes on to the App
   Store from there, uncounted.
+- **Apps on the web** (web): the landing's apps card and the page's foot list the apps, `spot`
+  `landing` or `footer`. A device sees its own app alone (the iPhone's, the iPad's, Android's, the
+  Mac's or Windows'), any other device, or one the page can't tell, every app the site has. Each
+  app counts `store-app-view` once per page load, after a second with the list on screen, and
+  `store-app-open` as it is followed, `reason` the app (`iphone`, `ipad`, `android`, `mac` or
+  `windows`). The App Store links carry `ct=web-more` or `web-footer`, the Microsoft Store's
+  `cid=web-landing` or `web-footer`.
 - **Computer app** (web): on Windows, Linux and ChromeOS, which have no app of their own, the
   landing's apps card and Settings offer the web app, `spot` `landing` or `settings`. Each counts
   `computer-app-view` as it shows (the landing's once per page load, after a second on screen).
-  Where Chrome or Edge holds its install prompt, the offer shows it: `computer-app-install`
-  `started`, then `accepted` once installed. Elsewhere on Windows, where the site has a
-  listing (`MICROSOFT_STORE_ID`), it opens the app's Microsoft Store page instead
-  (`computer-app-store`), with `cid=web-landing` or `web-settings`, which Partner Center reports.
-  The offer is gone in the installed app and once it was installed in that browser.
+  On Windows, where the site has a listing (`MICROSOFT_STORE_ID`), it opens the app's Microsoft
+  Store page (`computer-app-store`), with `cid=web-landing` or `web-settings`, which Partner
+  Center reports. Elsewhere, where Chrome or Edge holds its install prompt, the offer shows it:
+  `computer-app-install` `started`, then `accepted` once installed. The offer is gone in the
+  installed app and once it was installed in that browser.
 - **App icon menu** (web): the installed app's "Add parcel" and "Paste tracking number" (a right
   click on its icon in Windows' taskbar or Start menu, a long press on Android) count
   `shortcut-add` and `shortcut-paste` as they open the app. The menu itself counts nothing, so

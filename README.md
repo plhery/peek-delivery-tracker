@@ -4,7 +4,7 @@
 
 # Peek
 
-**Universal parcel tracker for iPhone, Android and the web. Open source.**
+**Universal parcel tracker for iPhone, Android, Mac, Windows and the web. Open source.**
 
 Paste a tracking number, a carrier link or a whole shipping email.<br>
 Peek finds the carrier, draws the journey, notifies you when the parcel moves.
@@ -15,7 +15,7 @@ Peek finds the carrier, draws the journey, notifies you when the parcel moves.
 [![License: AGPL-3.0](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
 [![App Store: 4.9 out of 5](https://img.shields.io/badge/App%20Store-%E2%98%85%204.9-blue.svg)](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8)
 
-[Try it: peektracker.com](https://peektracker.com) · [App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8) · [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) · [Run it locally](#run-it-locally) · [Run your own](#run-your-own)
+[Try it: peektracker.com](https://peektracker.com) · [App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=8) · [Google Play](https://play.google.com/store/apps/details?id=com.plhery.peekdeliverytracker) · [Microsoft Store](https://apps.microsoft.com/detail/9MWQCVHZZBLQ?cid=github-readme) · [Run it locally](#run-it-locally) · [Run your own](#run-your-own)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-dark.webp">
@@ -152,6 +152,15 @@ Opened in a browser, the address shows a 404 page; that's expected.
 
 The [Android guide](android/README.md) covers the two builds, their tests and notifications.
 
+**Mac.** The iPhone app's Xcode project builds a Mac app too, with its widget and sharing from
+other apps, [on the Mac App Store](https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=github-readme&mt=12)
+under the same listing.
+
+**Windows.** The web app, packaged for the [Microsoft Store](https://apps.microsoft.com/detail/9MWQCVHZZBLQ?cid=github-readme):
+it runs in its own window, with Windows notifications, a badge on the taskbar and a widget, and
+updates as the site does. The [Microsoft Store guide](docs/microsoft-store/README.md) covers
+the package and the listing.
+
 ## Run your own
 
 Peek is one long-running container: the web app, the API and the worker that keeps
@@ -257,6 +266,7 @@ the carrier checks and the notifications.
 - [Analytics](docs/ANALYTICS.md): optional usage analytics with Umami
 - [Localization](docs/LOCALIZATION.md): which language carrier text shows up in
 - [iPhone](ios/README.md) and [Android](android/README.md): the native apps
+- [Microsoft Store](docs/microsoft-store/README.md): the Windows app
 
 ## Contributing
 

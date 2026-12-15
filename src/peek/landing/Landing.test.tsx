@@ -24,6 +24,10 @@ vi.mock('./JourneyMap', () => ({ default: ({ scan }: { scan: number }) => <div d
 vi.mock('./SampleList', () => ({ default: () => <div data-testid="sample-list" /> }));
 
 const onSignIn = vi.fn();
+const IPHONE = 'Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1';
+const MAC = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15';
+const ANDROID = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36';
+const WINDOWS = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36';
 const card = () => document.querySelector<HTMLElement>('.landing-journey')!;
 const journey = () => screen.getByRole('img', { name: 'A parcel’s journey, scan by scan' });
 /** What the card says now: the line that shows among those that take turns. */
@@ -332,7 +336,7 @@ describe('Landing', () => {
     expect(screen.getByRole('link', { name: 'your phone' })).toBeInTheDocument();
     expect(document.querySelector('.landing-apps__code')).not.toBeNull();
     computer.unmount();
-    const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 19_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.0 Mobile/15E148 Safari/604.1');
+    const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(IPHONE);
     try {
       render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: held });
       expect(screen.queryByRole('link', { name: /iPhone/ })).not.toBeInTheDocument();
@@ -357,34 +361,102 @@ describe('Landing', () => {
     expect(screen.queryByText(/early access/)).not.toBeInTheDocument();
   });
 
-  it('offers Windows the web app beside the phones’, through the browser’s prompt or else the Microsoft Store, and a Mac nothing more', async () => {
-    const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
-    const userAgent = vi.spyOn(navigator, 'userAgent', 'get')
-      .mockReturnValue('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36');
-    const view = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ microsoftStore: '9NPEEKSTORE1' }) });
-    const store = screen.getByRole('link', { name: 'Windows app' });
-    expect(store).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9NPEEKSTORE1?mode=direct&cid=web-landing');
-    expect(store.parentElement).toBe(screen.getByRole('link', { name: 'iPhone app' }).parentElement);
-    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    scroll(store, 1);
-    pass(SHOWN_AFTER_MS);
-    expect(counted.mock.calls).toEqual([['computer-app-view', undefined, 'landing']]);
-    store.addEventListener('click', (event) => event.preventDefault());
-    fireEvent.click(store);
-    expect(counted).toHaveBeenLastCalledWith('computer-app-store', undefined, 'landing');
-    const prompt = { prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome: 'dismissed' as const }) };
-    act(() => holdPromptForTest(prompt));
-    fireEvent.click(screen.getByRole('button', { name: 'Windows app' }));
-    expect(prompt.prompt).toHaveBeenCalledOnce();
-    view.unmount();
-    act(() => resetInstallPrompt());
-    userAgent.mockReturnValue('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/26.0 Safari/605.1.15');
-    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ microsoftStore: '9NPEEKSTORE1' }) });
-    expect(screen.queryByRole('link', { name: 'Windows app' })).not.toBeInTheDocument();
-    userAgent.mockRestore();
+  it('lists the app made for the device alone: the iPhone’s, the iPad’s, the Android one, the Mac’s', () => {
+    const agent = vi.spyOn(navigator, 'userAgent', 'get');
+    let touches = 0;
+    Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, get: () => touches });
+    const listed = () => [...document.querySelectorAll('.landing-apps__buttons a, .landing-apps__buttons button')].map((app) => [app.textContent, app.getAttribute('href')]);
+    const footed = () => within(screen.getByRole('contentinfo')).getAllByRole('link').filter((link) => / app$/.test(link.textContent ?? '')).map((link) => link.textContent);
+    try {
+      for (const [userAgent, touchPoints, app, href] of [
+        [IPHONE, 5, 'iPhone app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=8'],
+        // An iPad's Safari says it is a Mac, but takes more than one finger.
+        [MAC, 5, 'iPad app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=8'],
+        [ANDROID, 5, 'Android app', '/android'],
+        [MAC, 0, 'Mac app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=12'],
+      ] as const) {
+        agent.mockReturnValue(userAgent);
+        touches = touchPoints;
+        const view = render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: peekWith({ appStoreRating: 4.8 }) });
+        expect(listed()).toEqual([[app, href]]);
+        expect(footed()).toEqual([app]);
+        // The App Store's rating stands under its apps alone; Google's robot is credited only where its button draws it.
+        expect(document.querySelector('.landing-apps .landing-rating') !== null).toBe(app !== 'Android app');
+        expect(screen.queryByText(/The Android robot/) !== null).toBe(app === 'Android app');
+        view.unmount();
+      }
+    } finally {
+      agent.mockRestore();
+      Reflect.deleteProperty(navigator, 'maxTouchPoints');
+    }
   });
 
-  it('ends with the name, the privacy notice, the iPhone and Android apps, the code and the language', () => {
+  it('lists every app where it can’t tell the device, the Windows one at the Microsoft Store, each counted as shown and followed', async () => {
+    const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
+    renderOnPeek(<><Landing onSignIn={onSignIn} /><LandingFooter /></>);
+    const buttons = document.querySelector<HTMLElement>('.landing-apps__buttons')!;
+    expect(within(buttons).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['iPhone app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=8'],
+      ['Android app', '/android'],
+      ['Mac app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=12'],
+      ['Windows app', 'https://apps.microsoft.com/detail/9MWQCVHZZBLQ?mode=direct&cid=web-landing'],
+    ]);
+    const footer = screen.getByRole('contentinfo');
+    expect(within(footer).getByRole('link', { name: 'Mac app' })).toHaveAttribute('href', expect.stringContaining('&ct=web-footer&mt=12'));
+    expect(within(footer).getByRole('link', { name: 'Windows app' })).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9MWQCVHZZBLQ?mode=direct&cid=web-footer');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    scroll(buttons, 1);
+    scroll(footer, 1);
+    pass(SHOWN_AFTER_MS);
+    expect(counted.mock.calls.filter(([name]) => name === 'store-app-view')).toEqual([
+      ...['iphone', 'android', 'mac', 'windows'].map((app) => ['store-app-view', undefined, 'landing', app]),
+      ...['iphone', 'android', 'mac', 'windows'].map((app) => ['store-app-view', undefined, 'footer', app]),
+    ]);
+    for (const link of [within(buttons).getByRole('link', { name: 'Mac app' }), within(footer).getByRole('link', { name: 'Windows app' })]) {
+      link.addEventListener('click', (event) => event.preventDefault());
+      fireEvent.click(link);
+    }
+    expect(counted.mock.calls.filter(([name]) => name === 'store-app-open')).toEqual([['store-app-open', undefined, 'landing', 'mac'], ['store-app-open', undefined, 'footer', 'windows']]);
+    // Off Windows, the Store's page is no offer to install Peek on this computer.
+    expect(counted.mock.calls.filter(([name]) => name.startsWith('computer-app'))).toEqual([]);
+  });
+
+  it('offers Windows its app from the Microsoft Store, or with the browser’s prompt where the site has no listing', async () => {
+    const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
+    const userAgent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(WINDOWS);
+    try {
+      const view = renderOnPeek(<Landing onSignIn={onSignIn} />);
+      // The Store wins over the browser's prompt.
+      act(() => holdPromptForTest({ prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome: 'dismissed' as const }) }));
+      const store = screen.getByRole('link', { name: 'Windows app' });
+      expect(store).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9MWQCVHZZBLQ?mode=direct&cid=web-landing');
+      expect(document.querySelectorAll('.landing-apps__buttons > *')).toHaveLength(1);
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      scroll(store, 1);
+      scroll(store.parentElement!, 1);
+      pass(SHOWN_AFTER_MS);
+      expect(counted.mock.calls).toEqual([['computer-app-view', undefined, 'landing'], ['store-app-view', undefined, 'landing', 'windows']]);
+      store.addEventListener('click', (event) => event.preventDefault());
+      fireEvent.click(store);
+      expect(counted.mock.calls.slice(-2)).toEqual([['computer-app-store', undefined, 'landing'], ['store-app-open', undefined, 'landing', 'windows']]);
+      view.unmount();
+      act(() => resetInstallPrompt());
+      render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ microsoftStore: undefined }) });
+      // Without a listing, the phones' apps, until the browser holds its prompt.
+      expect(screen.queryByRole('button', { name: 'Windows app' })).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'iPhone app' })).toBeInTheDocument();
+      const prompt = { prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome: 'dismissed' as const }) };
+      act(() => holdPromptForTest(prompt));
+      expect(screen.queryByRole('link', { name: 'iPhone app' })).not.toBeInTheDocument();
+      fireEvent.click(screen.getByRole('button', { name: 'Windows app' }));
+      expect(prompt.prompt).toHaveBeenCalledOnce();
+    } finally {
+      act(() => resetInstallPrompt());
+      userAgent.mockRestore();
+    }
+  });
+
+  it('ends with the name, the privacy notice, the apps, the code and the language', () => {
     renderOnPeek(<LandingFooter />);
     const footer = screen.getByRole('contentinfo');
     expect(footer).toHaveTextContent('Peek · Universal Parcel Tracker');

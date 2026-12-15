@@ -5,13 +5,13 @@ import { runsInstalled } from './webStore';
 
 /**
  * Peek installed on a computer that has no app of its own: Windows, Linux or ChromeOS. A Mac has the Mac app, a phone
- * or a tablet its store's. Chrome and Edge install the web app with their own prompt ([installPrompt.ts](./installPrompt.ts));
- * on Windows the Microsoft Store installs it too, where the site has a listing (`MICROSOFT_STORE_ID`).
+ * or a tablet its store's. On Windows the Microsoft Store installs it, where the site has a listing (`MICROSOFT_STORE_ID`);
+ * elsewhere Chrome and Edge install the web app with their own prompt ([installPrompt.ts](./installPrompt.ts)).
  * [ANALYTICS.md](../../docs/ANALYTICS.md) says what is counted.
  */
 
-/** Where the offer stands: the landing's apps, or Settings. */
-export type ComputerAppSpot = 'landing' | 'settings';
+/** Where the offer stands: the landing's apps, or Settings; the landing's foot links the Store's page too. */
+export type ComputerAppSpot = 'landing' | 'settings' | 'footer';
 
 /**
  * How the offer installs Peek, on which system: the browser's prompt, or the Microsoft Store's page. Windows' offer
@@ -48,13 +48,14 @@ function offer(microsoftStore: string | undefined): Offer {
   const system = computerSystem();
   if (!system || runsInstalled()) return 'none';
   const { held, installed } = installState();
-  if (held) return `prompt-${system}`;
-  return system === 'windows' && microsoftStore && !installed ? 'store' : 'none';
+  // Windows' app is the Microsoft Store's, where the site has a listing.
+  if (system === 'windows' && microsoftStore && !installed) return 'store';
+  return held ? `prompt-${system}` : 'none';
 }
 
 /**
- * How this page may offer Peek on this computer, or null: the browser's prompt where it holds one, else on Windows the
- * Microsoft Store's page where the site has a listing. Nothing where Peek runs as the app or was installed in this
+ * How this page may offer Peek on this computer, or null: on Windows the Microsoft Store's page where the site has a
+ * listing, else the browser's prompt where it holds one. Nothing where Peek runs as the app or was installed in this
  * browser, on a Mac, a phone or a tablet, or before the page runs.
  */
 export function useComputerApp(microsoftStore: string | undefined): ComputerApp | null {

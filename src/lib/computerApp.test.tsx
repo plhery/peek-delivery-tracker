@@ -42,9 +42,9 @@ afterEach(() => {
 });
 
 describe('the offer to install Peek on a computer', () => {
-  it('installs it on Windows with the browser’s prompt, counted, and then offers it no more', async () => {
+  it('installs it on Windows with the browser’s prompt where the site has no listing, counted, and then offers it no more', async () => {
     await load(WINDOWS);
-    const { result } = offer(STORE);
+    const { result } = offer();
     const prompt = browserPrompt('accepted');
     act(() => lib.prompt.holdPromptForTest(prompt));
     expect(result.current).toMatchObject({ system: 'windows', kind: 'prompt' });
@@ -56,6 +56,7 @@ describe('the offer to install Peek on a computer', () => {
     expect(result.current).toBeNull();
     await load(WINDOWS);
     hold();
+    expect(offer().result.current).toBeNull();
     expect(offer(STORE).result.current).toBeNull();
   });
 
@@ -69,13 +70,16 @@ describe('the offer to install Peek on a computer', () => {
     expect(result.current).toBeNull();
   });
 
-  it('sends Windows to the Microsoft Store where the browser can’t install it and the site has a listing', async () => {
+  it('sends Windows to the Microsoft Store where the site has a listing, even where the browser could install it', async () => {
     await load(WINDOWS);
     const { result } = offer(STORE);
     expect(result.current).toMatchObject({ system: 'windows', kind: 'store' });
+    expect(offer().result.current).toBeNull();
+    act(() => lib.prompt.holdPromptForTest(browserPrompt('accepted')));
+    expect(result.current).toMatchObject({ system: 'windows', kind: 'store' });
+    expect(offer().result.current).toMatchObject({ system: 'windows', kind: 'prompt' });
     expect((result.current as { href: (spot: 'settings') => string }).href('settings'))
       .toBe('https://apps.microsoft.com/detail/9NPEEKSTORE1?mode=direct&cid=web-settings');
-    expect(offer().result.current).toBeNull();
     await load(LINUX);
     expect(offer(STORE).result.current).toBeNull();
   });

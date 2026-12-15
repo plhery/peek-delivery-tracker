@@ -2,7 +2,6 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { holdPromptForTest, resetInstallPrompt } from '../lib/installPrompt';
-import type { Site } from '../lib/site';
 import { SiteProvider } from '../SiteContext';
 import { PEEK_SITE, renderOnPeek } from '../test/site';
 import { ComputerAppRow } from './ComputerAppRow';
@@ -21,8 +20,8 @@ beforeEach(() => {
 afterEach(() => { act(() => resetInstallPrompt()); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('Settings’ row to install Peek on this computer', () => {
-  it('shows the browser’s prompt from Settings, counted shown and started', async () => {
-    renderOnPeek(<ComputerAppRow />);
+  it('shows the browser’s prompt from Settings where the site has no Store listing, counted shown and started', async () => {
+    render(<SiteProvider site={{ ...PEEK_SITE, microsoftStore: undefined }}><ComputerAppRow /></SiteProvider>);
     expect(screen.queryByRole('button', { name: 'Install Peek on this computer' })).not.toBeInTheDocument();
     const prompt = { prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome: 'dismissed' as const }) };
     act(() => holdPromptForTest(prompt));
@@ -31,11 +30,10 @@ describe('Settings’ row to install Peek on this computer', () => {
     expect(events()).toEqual([['computer-app-view', undefined, 'settings'], ['computer-app-install', 'started', 'settings']]);
   });
 
-  it('links the Microsoft Store on Windows where the site has a listing and the browser can’t install it', async () => {
-    const site: Site = { ...PEEK_SITE, microsoftStore: '9NPEEKSTORE1' };
-    render(<SiteProvider site={site}><ComputerAppRow /></SiteProvider>);
+  it('links the Microsoft Store on Windows where the site has a listing', async () => {
+    renderOnPeek(<ComputerAppRow />);
     const link = screen.getByRole('link', { name: 'Install Peek on this computer' });
-    expect(link).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9NPEEKSTORE1?mode=direct&cid=web-settings');
+    expect(link).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9MWQCVHZZBLQ?mode=direct&cid=web-settings');
     link.addEventListener('click', (event) => event.preventDefault());
     await userEvent.click(link);
     expect(events()).toEqual([['computer-app-view', undefined, 'settings'], ['computer-app-store', undefined, 'settings']]);

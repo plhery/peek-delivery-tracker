@@ -3,26 +3,26 @@ title: Asendia tracking: statuses, delivery and who to contact
 description: Track an Asendia parcel: where the number comes from, what Asendia's statuses mean, who delivers it in your country and who to ask when it stalls.
 slug: asendia-tracking
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-15
 ---
 
 Asendia, owned by La Poste and Swiss Post, carries online orders across borders for shops. It doesn't bring the parcel to your door: it gets it from the shop's warehouse abroad to your country, where a delivery company you probably know takes over. Track it with the number from the shop's shipping email, on [Asendia's tracking site](https://track.asendia.com/track) or, for Asendia USA, on [A1 tracking](https://a1.asendiausa.com/tracking/).
 
 ## Asendia tracking number: where to find it
 
-The number comes from the shop, in its shipping confirmation email or text. Asendia publishes no format, length or example. Not every parcel has one: Asendia says some shops choose untracked postal services to keep costs low, and if the service is tracked, it asks you to get the number from the shop.
+The number comes from the shop, in its shipping confirmation email or text. Asendia's tracking FAQ gives no format, length or example. Not every parcel has one: Asendia says some shops choose untracked postal services to keep costs low, and if the service is tracked, it asks you to get the number from the shop.
 
 The shapes known as Asendia's, with invented digits:
 
 | Number | Whose it is |
 | --- | --- |
-| `ASE00000000` | ASE, then 8 to 37 letters and digits: Asendia. |
+| `ASE00000000` | ASE, then 8 digits (or 8 to 37 letters and digits): Asendia. |
 | `AS000000000US` | AS, 9 digits, US: Asendia. |
 | `AHOY00000000` | AHOY, then 8 letters and digits: Asendia. |
-| `ESUS000000000` | ESUS and 9 digits: Asendia or [DHL eCommerce](carrier:dhl-ecommerce). |
+| `AW000000000` | AW and 9 digits: Asendia or GLS Italy. |
 | `RR000000005CH` | An international postal number: the post that issued it, here [Swiss Post](carrier:swiss-post). |
 | `LA000000005FR` | The same for France: [La Poste / Colissimo](carrier:la-poste). |
-| `EEUS000000000US0` | An eBay International Shipping reference: Asendia or DHL eCommerce. |
+| `EEUS000000000US0` | An eBay International Shipping reference: Asendia or [DHL eCommerce](carrier:dhl-ecommerce). |
 
 Many Asendia parcels travel under the delivering post's international number: two letters, nine digits and two letters, where the last two name the post (`CH` Swiss Post, `FR` La Poste, `GB` [Royal Mail](carrier:royal-mail)). Careful: `AS…US` is Asendia, but `AS…CH` is a Swiss Post number. If a number doesn't work, Asendia asks you to make sure you are on its own tracking site. More in [tracking number formats](guide:tracking-number-formats).
 
@@ -61,7 +61,7 @@ How long the parcel waits is the partner's rule: Swiss Post, for one, usually ke
 
 **With the local carrier.** You may get more information from the delivery company directly. If it can't help, or the tracking shows the parcel is still with Asendia, Asendia asks you to contact the shop.
 
-**Lost, damaged or very late.** Contact the shop you bought from. Asendia says the shop will contact it to make a claim if needed. Asendia publishes no claim deadline for recipients.
+**Lost, damaged or very late.** Contact the shop you bought from. Asendia says the shop will contact it to make a claim if needed. Asendia's tracking FAQ lists no claim deadline for recipients.
 
 **Marked delivered but not there.** Asendia's FAQ says to contact the shop's customer service if you dispute the delivery.
 
@@ -69,7 +69,7 @@ How long the parcel waits is the partner's rule: Swiss Post, for one, usually ke
 
 ## Asendia customer service and contact number
 
-As read on 12 October 2026, Asendia publishes no phone number, email or hours for shoppers. Its channel is the "Ask Asendia" virtual assistant on its shopper support page: open it, type "contact" and fill in the short form. Asendia's order: track the parcel, then ask the delivery company named in the tracking, then the shop.
+As read on asendia.com, asendia.co.uk and asendiausa.com on 15 December 2026, Asendia's shopper support pages list no phone number, email or hours for shoppers. Its channel is the "Ask Asendia" virtual assistant on its shopper support page: open it, type "contact" and fill in the short form. Asendia's order: track the parcel, then ask the delivery company named in the tracking, then the shop.
 
 - **UK and Ireland:** asendia.co.uk's contact page sends shoppers to the same support page. Written post goes to Asendia UK Head Office, Unit 8-12 The Heathrow Estate, Silver Jubilee Way, Hounslow, TW4 6NF.
 - **US:** asendiausa.com's shopper support page gives the same advice and links A1 tracking.
@@ -78,11 +78,15 @@ Asendia deals with shops, not shoppers, so the shop is usually the one who can a
 
 ## Tracking an Asendia parcel with Peek
 
-[Peek](/) names Asendia straight away for `ASE`, `AS…US` and `AHOY` numbers, and asks both Asendia and DHL eCommerce about an `ESUS` number. You can also paste a link from track.asendia.com or from A1 tracking. A postal number goes to the post that issued it; if the shop calls it Asendia's, or gives a reference that names no carrier, choose Asendia with "Change".
+[Peek](/) names Asendia by shape alone (without waiting on tracking services) for `ASE` plus 8 digits, `AS…US` (9 digits) and `AHOY` plus 8 letters or digits. For longer `ASE` codes (8 to 37 letters and digits), Peek asks Asendia directly; for an `EEUS` eBay International Shipping number (`EEUS`, 9 digits, two letters and a digit), Peek asks Asendia and [DHL eCommerce](carrier:dhl-ecommerce); for `AW` and 9 digits, Asendia and GLS Italy. You can also paste a tracking link from track.asendia.com, a1.asendiausa.com or a1.asendia.com holding the number. A postal number goes to the post that issued it; if the shop calls it Asendia's, or gives a reference that names no carrier, choose Asendia with "Change" (Peek accepts any 6 to 40 letters and digits).
 
 It asks Asendia USA's A1 tracker first and, when A1 doesn't answer, opens track.asendia.com, the site of Asendia's European companies, in a browser. That site shows the scans only with the delivery postcode, an optional field when you add the parcel; without it, Peek reads the current status there and takes the history from universal tracking services when they have it.
 
-When A1 answers, you see the status, the history with town, region and country, the weight, the destination country and the delivery company with its own number. It shows no expected delivery date, and leaves out addresses, postcodes and order references, as well as any scan without a time zone. When the delivery company is one Peek tracks, such as USPS, Swiss Post or La Poste, the parcel can be followed there; its page then says "Delivery with" that carrier. It shows each scan on a map and can notify you of every scan, important steps only or "Delivery only". While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes (once the parcel is out for delivery, up to every 2 minutes, or every 5 while it reads track.asendia.com); otherwise hourly. The faster checks run from 6 a.m. local time on the day the parcel goes out for delivery, while Asendia's own trackers answer; through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on that day. Once it follows the parcel on USPS, it checks up to every 30 minutes, out for delivery too. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't contact Asendia or the shop for you.
+When A1 answers, you see the status, the history with town, region and country on a map, the weight, the destination country and the delivery company with its own number. When Asendia gives the recipient's name, Peek shows it only to you, under "Recipient" (never on shared links). It shows no expected delivery date, and leaves out addresses, postcodes and order references, as well as any scan without a time zone. Under the timeline it shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the Asendia website" link (Asendia's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead). When the delivery company is one Peek tracks, such as USPS, Swiss Post or La Poste, the parcel can be followed there; its page then says "Delivery with" that carrier.
+
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while Asendia's own trackers answer, and hourly otherwise. On the day the parcel goes out for delivery, from 6 a.m. local time, checks step up to every 2 minutes (every 5 minutes while reading track.asendia.com in a browser), slow to every 5 minutes after four hours without news, and return to the regular pace after eight hours without news. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on that day. Once Peek follows the parcel on USPS, it checks up to every 30 minutes, out for delivery too. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". If Asendia still hasn't listed the parcel two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Asendia yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since Mon 12 Oct"), adds "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from Asendia" link to Asendia's shopper support page (or the local carrier's support page once handed over). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact Asendia or the shop for you.
 
 ## Questions about Asendia tracking
 

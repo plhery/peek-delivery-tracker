@@ -3,7 +3,7 @@ title: C Chez Vous tracking: order number, statuses and contact
 description: Track a C Chez Vous bulky furniture or appliance delivery in France: order number lookup, French status meanings, appointment changes, pickup and phone lines.
 slug: c-chez-vous-tracking
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 C Chez Vous delivers bulky online orders over 30 kg — such as furniture and large appliances — to homes and 400 pickup points in France by booked appointment. Track your shipment with the order number from C Chez Vous's email or SMS on [cchezvous.fr/suivi-colis](https://www.cchezvous.fr/suivi-colis) (in French) or paste it in the box above. Below: English meanings of statuses such as `En livraison` and `Prise de rendez-vous`, how to change your delivery slot, and customer service contacts.
@@ -69,7 +69,7 @@ If the driver judges that two people are needed (spiral stairs, no lift), C Chez
 
 ## C Chez Vous delivery late, damaged or missing
 
-Your contract is with the shop. C Chez Vous publishes no claim form or deadline, so for the product itself, start with the shop.
+Your contract is with the shop. C Chez Vous's FAQ lists no claim form or deadline, so for the product itself, start with the shop.
 
 **Not delivered on the day.** Wait until the end of your slot, then call customer service. It waits for the driver's end-of-round report. If the page hasn't changed for days, see [tracking not updating](guide:tracking-not-updating).
 
@@ -81,25 +81,27 @@ Your contract is with the shop. C Chez Vous publishes no claim form or deadline,
 
 ## C Chez Vous contact and customer service
 
-As listed on C Chez Vous's pages:
+As read on cchezvous.fr on 15 December 2026:
 
 - **Phone:** 09 70 17 05 58, Monday to Friday 8:00 to 18:00 and Saturday 9:00 to 13:00, Paris time. It's a 09 number, not an 0800 freephone; the site doesn't state the cost.
 - **Deaf or hard of hearing:** through Acceo, linked from the FAQ.
 - **Tracking page:** "Modifier la livraison" to change the delivery, and a button to call.
 
-No email, chat or postal address is published for recipients. The [contact form](https://www.cchezvous.fr/contact) is for the sales teams, not for deliveries. Questions about the product go to the shop.
+C Chez Vous's FAQ and contact pages list no recipient email, chat or postal address. The [contact form](https://www.cchezvous.fr/contact) is for the sales teams, not for deliveries. Questions about the product go to the shop.
 
 C Chez Vous is not part of GEODIS. Geopost, of the La Poste group, holds 80% of it and Rhenus 15%.
 
 ## Tracking a C Chez Vous order with Peek
 
-Paste an order number shaped like `TRXN54BD83` and [Peek](/) asks C Chez Vous's order page, then shows "C Chez Vous has this parcel." once C Chez Vous knows the order. A link from cchezvous.fr (`/suivi-colis/` followed by the reference) works for any reference. Other references, including the long one with your postcode, get no carrier when typed: press "Change" and pick C Chez Vous, or paste the link.
+Paste a 10-character order number shaped like `TRXN54BD83` (four letters, two digits, four letters or digits containing at least one letter) and [Peek](/) asks C Chez Vous's order page, then shows "C Chez Vous has this parcel." once C Chez Vous knows the order. A link from cchezvous.fr (`/suivi-colis/` followed by the reference) names C Chez Vous for any reference. Other references — including the longer one with your postcode, which matches [Sameday](carrier:sameday) when dashes are stripped — aren't asked of C Chez Vous automatically: press "Change" and pick C Chez Vous, or paste the link.
 
-Peek's status reads Label created while the order is registered and its appointment being booked, In transit while it is prepared and on its way to the regional depot, then Delivered. Its history adds a line each time the status changes, named after the step showing then: Order registered or Scheduling delivery, then Order being prepared or Order on its way to the regional depot, and Delivered. A pickup-point order's history reads Order on its way to the pickup point, then Order ready at the pickup point as its status turns Ready for pickup, and Order collected from the pickup point as it turns Delivered. When an order has several parcels, Peek shows the least advanced one. Your appointment day appears as the expected delivery until the order is delivered, with its time slot when the tracking page gives one. C Chez Vous gives no history, places or times, so each line is dated when Peek first saw it.
+Peek's status reads Label created while the order is registered and its appointment being booked, In transit while it is prepared and on its way to the regional depot, then Delivered. Its history adds a line each time the status changes, named after the step showing then: Order registered or Scheduling delivery, then Order being prepared or Order on its way to the regional depot, and Delivered. A pickup-point order's history reads Order on its way to the pickup point, then Order ready at the pickup point as its status turns Ready for pickup, and Order collected from the pickup point as it turns Delivered. When an order has several parcels, Peek shows the least advanced one. Your appointment day appears as the expected delivery until the order is delivered, with its time slot when the tracking page gives one. C Chez Vous gives no history, places or times, so each line is dated when Peek first saw it, and under the timeline Peek shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the C Chez Vous website" link (C Chez Vous's tracking page for that order reference, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 
 Some limits. `En livraison` stays In transit in Peek, since C Chez Vous's own text says the order is still heading to the regional depot, and the tracking page has no out-for-delivery step. Peek doesn't read `Annulée`: a cancelled order simply stops moving.
 
-It reads your name (under "Recipient") and delivery address, and leaves out the shop, your phone and email, and the items ordered. While you have the order open, or on its delivery day with notifications on, Peek checks up to every 10 minutes while C Chez Vous's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day), otherwise hourly, and can notify you of "Every scan", "Important steps" or "Delivery only". With no out-for-delivery step, it never switches to its 2-minute delivery-day checks, and "Delivery only" brings just the Delivered alert; "Important steps" also tells you when a pickup-point order is ready. After two days without news (12 hours while the order still shows "Label created" or "Received by carrier"), Peek checks hourly, and after seven days on "Label created" without news, every 6 hours except on the delivery day. When the order's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't move your appointment.
+When C Chez Vous gives your name, Peek shows it only to you, under "Recipient" (never on shared links), and leaves out the shop, your phone and email, and the items ordered. While you have the order open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while C Chez Vous's own tracker answers, and hourly otherwise. With no out-for-delivery step, Peek never switches to its 2-minute delivery-day checks; through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. After two days without news (12 hours while the order still shows "Label created" or "Received by carrier"), Peek checks hourly, and after seven days on "Label created" without news, every 6 hours except on the delivery day. If C Chez Vous still hasn't listed the order two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the order's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours.
+
+When an order stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to C Chez Vous yet." instead of a quiet-parcel note. When the newest scan is four days old and the order is still at "Received by carrier" or "In transit", Peek flags it with that day ("No tracking update since Mon 12 Oct"), adds "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from C Chez Vous" link to C Chez Vous's FAQ page. After three weeks with no new update, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only" (with no out-for-delivery step, "Delivery only" brings just the Delivered alert; "Important steps" also tells you when a pickup-point order is ready). It can't move your appointment.
 
 ## Questions about C Chez Vous tracking
 
@@ -113,11 +115,11 @@ Unlike standard parcel couriers, C Chez Vous uses `En livraison` to mean the ord
 
 ### Is there a free phone number for C Chez Vous?
 
-No freephone is published. Customer service is on 09 70 17 05 58 (Monday to Friday 8:00 to 18:00 and Saturday 9:00 to 13:00, Paris time; call cost not stated), with Acceo available via the FAQ for deaf or hard-of-hearing recipients.
+C Chez Vous's FAQ lists no freephone. Customer service is on 09 70 17 05 58 (Monday to Friday 8:00 to 18:00 and Saturday 9:00 to 13:00, Paris time; call cost not stated), with Acceo available via the FAQ for deaf or hard-of-hearing recipients.
 
 ### How do I contact the C Chez Vous driver?
 
-C Chez Vous publishes no direct driver phone numbers. The driver may call about 20 minutes before arriving, sometimes from a hidden number; otherwise call customer service on 09 70 17 05 58.
+C Chez Vous's FAQ lists no direct driver phone numbers. The driver may call about 20 minutes before arriving, sometimes from a hidden number; otherwise call customer service on 09 70 17 05 58.
 
 ### Does C Chez Vous deliver on Saturdays and Sundays?
 

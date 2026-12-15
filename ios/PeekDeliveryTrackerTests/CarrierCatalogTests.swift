@@ -3258,6 +3258,8 @@ extension CarrierCatalogTests {
         XCTAssertEqual(CarrierCatalog.normalize("TYZSBO99999999YQ"), "TYZSBO99999999YQ")
         XCTAssertEqual(CarrierCatalog.normalize("SWENC 999999999970 YQ"), "SWECN999999999970YQ")
         XCTAssertEqual(CarrierCatalog.normalize("SWENC99999999970YQ"), "SWENC99999999970YQ")
+        XCTAssertEqual(CarrierCatalog.normalize("swecn 9999 9999 9960 yo"), "SWECN999999999960YQ")
+        XCTAssertEqual(CarrierCatalog.normalize("SWECN999999999960YK"), "SWECN999999999960YK")
         XCTAssertEqual(CarrierCatalog.normalize("ywe OOOO 9999 9999 75"), "YWE00009999999975")
         XCTAssertEqual(CarrierCatalog.normalize("YWEOOOO999999997"), "YWEOOOO999999997")
         XCTAssertEqual(CarrierCatalog.normalize("ywe oooo j999 9999 62"), "YWE00001999999962")

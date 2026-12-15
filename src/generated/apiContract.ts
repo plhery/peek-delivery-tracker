@@ -2277,10 +2277,25 @@ export const CARRIER_CAPABILITIES = {
       "requirements": [
         {
           "field": "dpdPostcode",
+          "whenTrackingNumber": "^(?!(?:(?=[A-Z0-9]{8}$)(?=.*[A-Z])[A-Z0-9]{8}|[A-Z]{6})$).*$",
           "validator": "internationalPostcode",
           "label": "Delivery postcode",
           "type": "text",
           "help": "GLS requires the delivery postcode to show the detailed event history.",
+          "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$",
+          "maxLength": 12,
+          "inputMode": "text",
+          "autoComplete": "postal-code"
+        },
+        {
+          "field": "dpdPostcode",
+          "whenTrackingNumber": "^(?:(?=[A-Z0-9]{8}$)(?=.*[A-Z])[A-Z0-9]{8}|[A-Z]{6})$",
+          "optional": true,
+          "showsMore": true,
+          "validator": "internationalPostcode",
+          "label": "Delivery postcode",
+          "type": "text",
+          "help": "Optional for a Track ID. GLS shows the scans only with the delivery postcode; without it, other sources are asked.",
           "pattern": "^(?=.{3,12}$)(?=.*[0-9])[A-Za-z0-9]+(?:[ \\-][A-Za-z0-9]+)*$",
           "maxLength": 12,
           "inputMode": "text",
@@ -10935,7 +10950,8 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^(?!MX\\d{10}$)(?:[A-Z]{2}|\\d[A-Z])\\d{10}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^U90\\d{9}$",
@@ -16252,11 +16268,13 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^[A-Z]{2}\\d{10}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountriesOnly": true
       },
       {
         "pattern": "^\\d[A-Z]\\d{10}$",
-        "confidence": "low"
+        "confidence": "low",
+        "servedCountriesOnly": true
       }
     ],
     "trackingSearchUrl": "https://www.aramex.co.nz/tools/track/",
@@ -27638,7 +27656,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "globalpost"
     },
-    "trackingUrlTemplate": "https://www.goglobalpost.com/track-detail/?t={trackingNumber}",
+    "trackingUrlTemplate": "https://www.goglobalpost.com/track-detail/#t={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -27648,7 +27666,8 @@ export const CARRIER_CAPABILITIES = {
         "pathPattern": "^/(?:track-detail|track)/?$",
         "params": [
           "t"
-        ]
+        ],
+        "fragment": "^(?:.*&)?t=([^&,\\s]+)(?:&|$)"
       }
     ],
     "detectionRules": [

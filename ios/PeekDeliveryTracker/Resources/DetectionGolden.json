@@ -107678,6 +107678,62 @@
     ]
   },
   {
+    "input": "GPSISP0007014798US",
+    "carrier": "globalpost",
+    "confidence": "high",
+    "candidates": [
+      "globalpost"
+    ]
+  },
+  {
+    "input": "GPSISP0007100878US",
+    "carrier": "globalpost",
+    "confidence": "high",
+    "candidates": [
+      "globalpost"
+    ]
+  },
+  {
+    "input": "GPSISP0007101082US",
+    "carrier": "globalpost",
+    "confidence": "high",
+    "candidates": [
+      "globalpost"
+    ]
+  },
+  {
+    "input": "GPSISP0007101090US",
+    "carrier": "globalpost",
+    "confidence": "high",
+    "candidates": [
+      "globalpost"
+    ]
+  },
+  {
+    "input": "GPSISP0007145675US",
+    "carrier": "globalpost",
+    "confidence": "high",
+    "candidates": [
+      "globalpost"
+    ]
+  },
+  {
+    "input": "GPSISP0007149867US",
+    "carrier": "globalpost",
+    "confidence": "high",
+    "candidates": [
+      "globalpost"
+    ]
+  },
+  {
+    "input": "GPSISP0007362163US",
+    "carrier": "globalpost",
+    "confidence": "high",
+    "candidates": [
+      "globalpost"
+    ]
+  },
+  {
     "input": "GR6C2BV2X8DVE6N1T1T6",
     "carrier": "ics-courier",
     "confidence": "high",

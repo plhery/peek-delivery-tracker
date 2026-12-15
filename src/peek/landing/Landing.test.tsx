@@ -362,7 +362,7 @@ describe('Landing', () => {
     expect(screen.queryByText(/early access/)).not.toBeInTheDocument();
   });
 
-  it('lists every app on every device, the phones’ then the computers’, F-Droid last, with the App Store’s rating and the robot’s credit', () => {
+  it('lists every app on every device, the phones’ then the computers’, F-Droid a link in the foot alone, with the App Store’s rating and the robot’s credit', () => {
     const agent = vi.spyOn(navigator, 'userAgent', 'get');
     const listed = () => [...document.querySelectorAll('.landing-apps__buttons a, .landing-apps__buttons button')].map((app) => app.textContent);
     const footed = () => within(screen.getByRole('contentinfo')).getAllByRole('link').filter((link) => / app$|^F-Droid$/.test(link.textContent ?? '')).map((link) => link.textContent);
@@ -370,7 +370,7 @@ describe('Landing', () => {
       for (const userAgent of [IPHONE, ANDROID, MAC, WINDOWS]) {
         agent.mockReturnValue(userAgent);
         const view = render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: peekWith({ appStoreRating: 4.8 }) });
-        expect(listed(), userAgent).toEqual(['iPhone app', 'Android app', 'Mac app', 'Windows app', 'F-Droid']);
+        expect(listed(), userAgent).toEqual(['iPhone app', 'Android app', 'Mac app', 'Windows app']);
         expect(footed(), userAgent).toEqual(['iPhone app', 'Android app', 'Mac app', 'Windows app', 'F-Droid']);
         expect(document.querySelector('.landing-apps .landing-rating')).not.toBeNull();
         expect(screen.getByText(/The Android robot/)).toBeInTheDocument();
@@ -390,28 +390,30 @@ describe('Landing', () => {
       ['Android app', '/android'],
       ['Mac app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=12'],
       ['Windows app', 'https://apps.microsoft.com/detail/9MWQCVHZZBLQ?mode=direct&cid=web-landing'],
-      ['F-Droid', FDROID],
     ]);
     const footer = screen.getByRole('contentinfo');
     expect(within(footer).getByRole('link', { name: 'Mac app' })).toHaveAttribute('href', expect.stringContaining('&ct=web-footer&mt=12'));
     expect(within(footer).getByRole('link', { name: 'Windows app' })).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9MWQCVHZZBLQ?mode=direct&cid=web-footer');
+    // F-Droid is a link in the foot, no button in the card.
+    expect(within(footer).getByRole('link', { name: 'F-Droid' })).toHaveAttribute('href', FDROID);
+    expect(within(buttons).queryByRole('link', { name: 'F-Droid' })).not.toBeInTheDocument();
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     scroll(buttons, 1);
     scroll(footer, 1);
     pass(SHOWN_AFTER_MS);
     expect(counted.mock.calls.filter(([name]) => name === 'store-app-view')).toEqual([
-      ...['iphone', 'android', 'mac', 'windows', 'fdroid'].map((app) => ['store-app-view', undefined, 'landing', app]),
+      ...['iphone', 'android', 'mac', 'windows'].map((app) => ['store-app-view', undefined, 'landing', app]),
       ...['iphone', 'android', 'mac', 'windows', 'fdroid'].map((app) => ['store-app-view', undefined, 'footer', app]),
     ]);
     for (const link of [
-      within(buttons).getByRole('link', { name: 'Mac app' }), within(buttons).getByRole('link', { name: 'F-Droid' }),
+      within(buttons).getByRole('link', { name: 'Mac app' }),
       within(footer).getByRole('link', { name: 'Windows app' }), within(footer).getByRole('link', { name: 'F-Droid' }),
     ]) {
       link.addEventListener('click', (event) => event.preventDefault());
       fireEvent.click(link);
     }
     expect(counted.mock.calls.filter(([name]) => name === 'store-app-open')).toEqual([
-      ['store-app-open', undefined, 'landing', 'mac'], ['store-app-open', undefined, 'landing', 'fdroid'],
+      ['store-app-open', undefined, 'landing', 'mac'],
       ['store-app-open', undefined, 'footer', 'windows'], ['store-app-open', undefined, 'footer', 'fdroid'],
     ]);
     // Off Windows, the Store's page is no offer to install Peek on this computer.
@@ -434,7 +436,7 @@ describe('Landing', () => {
       pass(SHOWN_AFTER_MS);
       expect(counted.mock.calls).toEqual([
         ['computer-app-view', undefined, 'landing'],
-        ...['iphone', 'android', 'mac', 'windows', 'fdroid'].map((app) => ['store-app-view', undefined, 'landing', app]),
+        ...['iphone', 'android', 'mac', 'windows'].map((app) => ['store-app-view', undefined, 'landing', app]),
       ]);
       store.addEventListener('click', (event) => event.preventDefault());
       fireEvent.click(store);

@@ -219,7 +219,8 @@ are virtual names, never real URLs.
   Store from there, uncounted.
 - **Apps on the web** (web): the landing's apps card and the page's foot list the apps, `spot`
   `landing` or `footer`, and `/android` links F-Droid's listing, `spot` `android`. Every device
-  sees every app the site has, in the same order: iPhone, Android, Mac, Windows, then F-Droid. Each
+  sees every app the site has, in the same order: iPhone, Android, Mac, Windows, then F-Droid, which is
+  a link in the foot and no button in the card. Each
   app counts `store-app-view` once per page load, after a second with the list on screen, and
   `store-app-open` as it is followed, `reason` the app (`iphone`, `android`, `fdroid`, `mac` or
   `windows`). The App Store links carry `ct=web-more` or `web-footer`, the Microsoft Store's

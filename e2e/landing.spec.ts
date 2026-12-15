@@ -453,8 +453,7 @@ test('a section in one column stands on the page’s middle, and a tablet keeps 
   const column = (await page.locator('.landing-more__rest').boundingBox())!;
   const signIn = (await page.getByRole('button', { name: 'Sign in to keep them all' }).boundingBox())!;
   expect(Math.round(signIn.width)).toBe(Math.round(column.width));
-  // The apps' card is as wide again, its buttons two by two, each pair side by side and as wide as each other, and
-  // F-Droid's on a row of its own under them.
+  // The apps' card is as wide again, its four buttons two by two, each pair side by side and as wide as each other.
   const apps = page.locator('.landing-apps');
   expect(Math.round((await apps.boundingBox())!.width)).toBe(Math.round(column.width));
   const [iphone, android, mac, windows] = await Promise.all(['iPhone app', 'Android app', 'Mac app', 'Windows app']
@@ -462,7 +461,6 @@ test('a section in one column stands on the page’s middle, and a tablet keeps 
   expect([Math.round(android.y), Math.round(android.width)]).toEqual([Math.round(iphone.y), Math.round(iphone.width)]);
   expect([Math.round(windows.y), Math.round(windows.width)]).toEqual([Math.round(mac.y), Math.round(mac.width)]);
   expect(mac.y).toBeGreaterThan(iphone.y);
-  expect((await apps.getByRole('link', { name: 'F-Droid' }).boundingBox())!.y).toBeGreaterThan(mac.y);
 });
 
 test('nothing on the page moves another part of it: the layout holds while every loop runs', async ({ page }) => {

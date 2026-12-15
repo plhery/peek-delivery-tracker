@@ -5,7 +5,7 @@ import { PassportSeal } from '../../components/passport/PassportSeal';
 import { PeekMark } from '../../components/PeekMark';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
-import { androidAppLink, fdroidLink } from '../../lib/androidTest';
+import { androidAppLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
 import { microsoftStoreLink, useComputerApp } from '../../lib/computerApp';
 import { DEMO_PATH } from '../../lib/experience';
@@ -57,7 +57,6 @@ export function More({ onSignIn, landed }: {
   const site = useSite();
   const appStore = useAppStore();
   const android = androidAppLink(site.android);
-  const fdroid = fdroidLink(site.android);
   // Windows installs the web app from its Store, or from the browser; Linux and ChromeOS from the browser alone.
   const computer = useComputerApp(site.microsoftStore);
   const computerButton = useRef<HTMLElement>(null);
@@ -65,16 +64,15 @@ export function More({ onSignIn, landed }: {
   // The button turns into the browser's prompt once the browser offers one, where the site has no Store listing.
   useSeen(computerButton, 'computer-app', computerShown, computer?.kind);
   // On Windows its app is the computer's offer, which counts as its own; any other device, or Windows once Peek is
-  // installed there, is sent to the Store's page.
-  const apps = STORE_APPS.filter((app) => app === 'android' ? Boolean(android) : app === 'fdroid' ? Boolean(fdroid)
+  // installed there, is sent to the Store's page. F-Droid is a link in the page's foot, not a button here.
+  const apps = STORE_APPS.filter((app) => app === 'fdroid' ? false : app === 'android' ? Boolean(android)
     : app === 'windows' ? Boolean(site.microsoftStore || computer?.system === 'windows')
     : Boolean(appStore));
   const desktop = computer?.kind === 'prompt' && computer.system === 'linux' ? computer : null;
   const buttons = useRef<HTMLDivElement>(null);
   useStoreAppsSeen(buttons, 'landing', apps);
   const storeButton = (app: StoreApp) => {
-    // F-Droid's button names it alone: the site has no logo of F-Droid's to draw.
-    const label = <>{app !== 'fdroid' && <PlatformLogo name={app === 'android' ? 'android' : app === 'windows' ? 'computer' : 'apple'} />}{t(STORE_APP_LABEL[app])}</>;
+    const label = <><PlatformLogo name={app === 'android' ? 'android' : app === 'windows' ? 'computer' : 'apple'} />{t(STORE_APP_LABEL[app])}</>;
     if (app === 'android') {
       // While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group.
       return <a key={app} className="button" href={android!} onClick={() => { trackAction('android-test-open', undefined, 'landing'); storeAppOpened('landing', app); }}>{label}</a>;
@@ -87,7 +85,7 @@ export function More({ onSignIn, landed }: {
       return <a key={app} ref={(element) => { computerButton.current = element; }} className="button" href={computer.href('landing')} target="_blank" rel="noopener noreferrer"
         onClick={() => { seen('computer-app', computerShown); trackAction('computer-app-store', undefined, 'landing'); storeAppOpened('landing', app); }}>{label}</a>;
     }
-    const href = app === 'fdroid' ? fdroid! : app === 'windows' ? microsoftStoreLink(site.microsoftStore!, 'landing') : appStoreLink(appStore!, 'web-more', app === 'mac');
+    const href = app === 'windows' ? microsoftStoreLink(site.microsoftStore!, 'landing') : appStoreLink(appStore!, 'web-more', app === 'mac');
     return <a key={app} className="button" href={href} target="_blank" rel="noopener noreferrer" onClick={() => storeAppOpened('landing', app)}>{label}</a>;
   };
   // Someone signed in already has what the section offers: it leads to their deliveries.

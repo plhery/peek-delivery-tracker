@@ -2616,6 +2616,67 @@ describe('TrackingSyncService', () => {
     });
   });
 
+  describe('a delivery another provider has followed past', () => {
+    // A GLS parcel delivered to a locker network's hub, which sorts it on under the same number. Only providers answer:
+    // Postal Ninja follows GLS to its delivery, ParcelsApp already shows the next network's scan. The number, wording,
+    // places and clocks are invented.
+    const sorted = { time: '2026-12-12T08:27:24Z', description: 'At the sorting centre', location: 'Example Hub', stage: 'in_transit' };
+    const following = (scan: JsonObject = sorted): CarrierResult => ({ status: 'in_transit', current_stage: 'in_transit',
+      tracking_provider: 'ParcelsApp', last_status_text: String(scan.description), last_update: String(scan.time), events: [
+        scan, { time: '2026-12-02T14:50:22Z', description: 'Shipment created', stage: 'registered' }] });
+    // Postal Ninja dates GLS's scans on GLS's clock, the last one by its day alone, and gives no time of its own.
+    const gls = { time_zone: 'Europe/Berlin', time_zone_basis: 'carrier' };
+    const handedOver: CarrierResult = { status: 'delivered', current_stage: 'delivered', tracking_provider: 'Postal Ninja',
+      last_status_text: 'Delivered', last_update: null, events: [
+        { time: '2026-12-12T00:00:00Z', local_time: '2026-12-12T00:00:00', time_zone: 'UTC', time_zone_basis: 'carrier',
+          description: 'Delivered', stage: 'delivered' },
+        { ...gls, time: '2026-12-11T11:00:00.000Z', description: 'Delivered or dropped off', stage: 'delivered' },
+        { ...gls, time: '2026-12-08T01:01:35.000Z', description: 'Reached the parcel centre', stage: 'in_transit' },
+        { ...gls, time: '2026-12-04T17:15:34.000Z', description: 'Handed over to GLS', stage: 'accepted' }] };
+    const parcel = () => {
+      const store = eventStore();
+      const client = Object.assign(store.client, {
+        acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
+      let saved: JsonObject = { id: 'handed-on', carrier: 'gls-de', tracking_number: 'TEST20481360', current_stage: 'pending',
+        created_at: '2026-12-14T10:58:00Z' };
+      return async (at: string, answer: CarrierResult) => {
+        vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: [answer.tracking_provider as '17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+        const adapter = { fetch: vi.fn().mockRejectedValue(new Error('down')), fetchUniversal: vi.fn().mockResolvedValue(answer) };
+        await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+          .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+        saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
+        return { ...saved, stages: [...store.rows.values()].map((row) => row.stage) } as JsonObject;
+      };
+    };
+
+    it('keeps the parcel on its way, the delivery stored as the hand-over', async () => {
+      const check = parcel();
+      expect(await check('2026-12-14T10:58:00Z', following())).toMatchObject({ current_stage: 'in_transit' });
+      const after = await check('2026-12-14T16:58:00Z', handedOver);
+      expect(after).toMatchObject({ current_stage: 'in_transit', last_status_text: 'At the sorting centre' });
+      expect((after.stages as string[]).filter((stage) => stage === 'delivered')).toHaveLength(2);
+    });
+
+    it('takes back a saved delivery once the provider that told it answers again', async () => {
+      const check = parcel();
+      expect(await check('2026-12-14T10:58:00Z', handedOver)).toMatchObject({ current_stage: 'delivered' });
+      // The other provider's answer keeps the saved delivery, as an answer on the way does; its scan is stored.
+      expect(await check('2026-12-14T16:58:00Z', following())).toMatchObject({ current_stage: 'delivered' });
+      expect(await check('2026-12-15T09:47:00Z', handedOver))
+        .toMatchObject({ current_stage: 'in_transit', last_status_text: 'At the sorting centre' });
+    });
+
+    it('keeps the delivery after a scan on the provider\'s UTC label, or one dated before the delivery', async () => {
+      const label = parcel();
+      await label('2026-12-14T10:58:00Z', following({ ...sorted, time_zone_basis: 'label' }));
+      expect(await label('2026-12-14T16:58:00Z', handedOver)).toMatchObject({ current_stage: 'delivered' });
+      const before = parcel();
+      await before('2026-12-14T10:58:00Z', following({ ...sorted, time: '2026-12-11T20:00:00Z' }));
+      expect(await before('2026-12-14T16:58:00Z', handedOver)).toMatchObject({ current_stage: 'delivered' });
+    });
+  });
+
   describe('a return read again in another stage', () => {
     // A return to the seller an earlier release read as the return, which the carrier only announced; the number,
     // wording and clocks are invented.

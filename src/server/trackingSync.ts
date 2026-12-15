@@ -416,6 +416,41 @@ export function earlierLead(
   return at(newest) - partnerAt > (end ? 0 : EARLIER_LEAD_MS) ? newest : null;
 }
 
+/** Who wrote a scan: the universal provider it names, else its carrier; null for Peek's own rows and unnamed copies. */
+function scanSource(event: JsonObject): string | null {
+  const named = event[UNIVERSAL_PROVIDER] ?? (isRecord(event.raw_data) ? event.raw_data[UNIVERSAL_PROVIDER] : undefined);
+  if (typeof named === 'string' && named !== '') return named;
+  const prefix = String(event.provider_event_id ?? '').split(':')[0] ?? '';
+  return ['', 'app', 'unknown'].includes(prefix) ? null : prefix;
+}
+
+/**
+ * Another source's scan that tells an answer's delivery was a hand-over. A parcel one network hands to another under
+ * the same number (GLS delivering it to a locker network's hub, which sorts it on) reads delivered at the provider
+ * that follows the first network, while another provider already shows the next network's scans. The newest stored
+ * scan still on the way that a source the answer does not speak for wrote (not the earlier carrier's), dated on a
+ * stated instant (not the provider's UTC label, not a stage seen without a time), not ahead of its check and after
+ * every delivery or return the parcel shows, then gives the stage. The delivery stays, as the hand-over it was.
+ */
+function siblingLead(
+  answer: readonly JsonObject[], stored: readonly JsonObject[], earlierId: string | null, now: Date, storedAhead: ReadonlySet<string>,
+): JsonObject | null {
+  const at = (event: JsonObject) => Date.parse(String(event.occurred_at ?? ''));
+  if (!answer.some((event) => event.stage === 'delivered' && Number.isFinite(at(event)))) return null;
+  const ends = [...answer, ...stored].filter((event) => ['delivered', 'returned'].includes(String(event.stage))).map(at);
+  if (ends.some((end) => !Number.isFinite(end))) return null;
+  const sources = new Set(answer.map(scanSource));
+  const listed = new Set(answer.map((event) => String(event.provider_event_id)));
+  const candidates = stored.filter((row) => {
+    const source = scanSource(row);
+    return source !== null && !sources.has(source) && source !== earlierId && !listed.has(String(row.provider_event_id))
+      && MOVING_STAGES.has(String(row.stage)) && row.observed_without_provider_timestamp !== true && row.time_zone_basis !== 'label'
+      && Number.isFinite(at(row)) && !datedAfterCheck(row.occurred_at, 'UTC', now)
+      && !storedAhead.has(scanKey(row.time, row.description)) && ends.every((end) => at(row) > end);
+  });
+  return candidates.sort((left, right) => at(right) - at(left))[0] ?? null;
+}
+
 /** The time of a result's first dated scan, 0 without one. */
 function earliestResultTime(result: CarrierResult, carrierId: string): number {
   const zone = resultTimezone(carrierId, result);
@@ -3386,11 +3421,15 @@ export class TrackingSyncService {
         const back = RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage))
           ? currentScan(newestEvents.filter((event) => event.stage !== 'pending')) : undefined;
         const returned = back?.stage === 'returned' ? back : undefined;
-        const selected = lead ?? returned;
+        // An answer's delivery that another source's later scan on the way tells was a hand-over (`siblingLead`).
+        const sibling = lead || normalizedSelectedStage !== 'delivered' ? null
+          : siblingLead(normalizedEvents, storedEventIdentities(parcel), earlierId, now, storedAhead);
+        const selected = lead ?? sibling ?? returned;
         return {
           events: [...earlierEvents, ...normalizedEvents],
           relays: relayedScans(earlierEvents, normalizedEvents),
           reportedStage: normalizedReportedStage,
+          handedOn: sibling !== null,
           returnHeld: !lead && returned !== undefined,
           selectedStage: selected ? String(selected.stage) : normalizedSelectedStage,
           scanText: selected ? String(selected.description ?? '').trim() || null : scanText,
@@ -3632,10 +3671,12 @@ export class TrackingSyncService {
         && directCarrier(String(parcel.carrier)) && answeredByCarrier(parcel) && previousStage !== 'pending'
         && Number.isFinite(previousEventTime) && !(returnedEventTime > Math.max(previousEventTime, carriersNewest)) && !earlierEnd;
       // A delivered or returned parcel keeps its summary, unless the answer disputes a provider's
-      // delivery, reads the delivery's or return's own scans again, or brings the return that came after the delivery.
+      // delivery, reads the delivery's or return's own scans again, brings the return that came after the delivery,
+      // or tells its delivery a hand-over that another source has followed past (`siblingLead`).
       const preserveSummary = keepSaved || olderSnapshot || unprovenUpuSummary || unprovenLocalSummary || unprovenProviderSummary
         || (['delivered', 'returned'].includes(previousStage) && selectedStage !== previousStage && !disputedRows.length && !returnHeld(parcel)
-          && !endReread && !returnAfterDelivery(previousStage, selectedStage, [...stored, ...events], returnedEventTime));
+          && !endReread && !(previousStage === 'delivered' && normalized.handedOn)
+          && !returnAfterDelivery(previousStage, selectedStage, [...stored, ...events], returnedEventTime));
       // The steps a carrier plans are routing's to keep (`routing.planned`), never the parcel's data,
       // and the estimate fields an adapter does not read, and their values, are the review's (`unread_delivery_estimate`).
       const carrierData: JsonObject = Object.fromEntries(

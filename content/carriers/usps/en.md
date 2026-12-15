@@ -3,7 +3,7 @@ title: USPS tracking: numbers, statuses and missed deliveries
 description: Track a USPS parcel: where the tracking number is, what USPS's statuses mean, redelivery and Post Office pickup, lost parcels and how to reach USPS.
 slug: usps-tracking
 published: 2026-10-13
-updated: 2026-11-28
+updated: 2026-12-15
 ---
 
 USPS, the U.S. Postal Service, delivers to every address in the United States, and tracking comes free with most of its domestic parcel services. Type the number into USPS Tracking on usps.com, text it to 28777 or paste it in the box above. The number comes from the sender, usually in the shop's shipping email.
@@ -16,9 +16,9 @@ USPS numbers are 13 to 34 characters long. The ones you'll usually meet:
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `9400 1000 0000 0000 0000 06` | 22 digits starting `94`, `95`, `93`, `92` or `91`: the usual parcel label. |
-| `9205 5900 0000 0000 0000 0000 02` | 26 digits starting `92`. |
-| `420 12345 9400 1000 0000 0000 0000 06` | The full barcode as a scanner reads it: `420`, your ZIP Code, then the number. The ZIP part at the start can be left out. |
+| `9400 4829 1057 3648 2910 51` | 22 digits starting `94`, `95`, `93`, `92` or `91`: the usual parcel label. |
+| `9205 5948 2910 5736 4829 1057 38` | 26 digits starting `92`. |
+| `420 10001 9400 4829 1057 3648 2910 51` | The full barcode as a scanner reads it: `420`, your ZIP Code, then the number. The ZIP part at the start can be left out. |
 | `RR482910576US` | An international postal number: 2 letters, 9 digits, `US`. |
 
 The barcode number on a PS Form 3849 missed-delivery notice works in USPS Tracking too.
@@ -71,20 +71,23 @@ Claims cover insured mail only. The sender or the recipient may file one, but wh
 
 ## USPS customer service phone number
 
-Read on usps.com on 13 October 2026:
+As read on usps.com on 15 December 2026 (phone hours in US Eastern Time):
 
-- **1-800-ASK-USPS** (1-800-275-8777), Monday to Friday 8 a.m. to 8:30 p.m. ET, Saturday 8 a.m. to 6 p.m. ET; automated information around the clock.
+- **1-800-ASK-USPS** (1-800-275-8777), Monday to Friday 8 a.m. to 8:30 p.m. ET, Saturday 8 a.m. to 6 p.m. ET; automated information available 24 hours a day, 7 days a week.
 - **1-800-222-1811** for other tracking issues, same hours. USPS notes its agents see the same tracking you do.
-- **Email Customer Service** form and a chat for USPS.com problems, on the [Contact Us](https://www.usps.com/help/contact-us.htm) page.
-- Relay service by dialling 7-1-1.
+- **1-800-344-7779** for USPS.com technical support (accounts, claims or website forms), same hours.
+- **Email Customer Service** form and a chat for USPS.com technical issues, on the [Contact Us](https://www.usps.com/help/contact-us.htm) page.
+- Relay service (FCC Telecommunications Relay Services) by dialling 7-1-1.
 
 > USPS only texts or emails you if you asked for updates with a tracking number, and its messages never contain a link. It doesn't charge for redelivery. Forward fake texts to 7726 and report them to spam@uspis.gov. These are USPS's rules in the US: for a parcel to another country, the post or courier that delivers it asks for any import charges through its own channels.
 
 ## Tracking USPS parcels with Peek
 
-[Peek](/) names USPS at once for most 22-digit labels that pass USPS's check, most 26-digit `92` numbers and scanned `420` barcodes, whose ZIP it removes. For shared shapes (`9261` and `9361` numbers, 20 digits) Peek first asks the other likely carriers and tracking services and opens USPS's page last, so the answer can take a moment. Links from usps.com work too.
+[Peek](/) names USPS at once for checksum-valid 22-digit IMpb labels starting `94` or `95`, `91` with `9` as the fifth digit, `92` (except `9261`) with `9` as the sixth digit, or `93` (except `9361`) with `0` to `8` as the sixth digit; checksum-valid 26-digit `92` labels (except `9261`) with `9` as the sixth digit; and scanned `420` routing barcodes ahead of those shapes (with a 5-digit ZIP, or a 9-digit ZIP whose extra four digits don't start `92` to `94`), whose ZIP Peek strips to track the package ID. For international postal numbers ending `US` with a valid check digit, Peek names USPS at once when they start `E`, `L`, `R`, `U`, or `C` except `CE` and `CV`; `AS` is named [Asendia](carrier:asendia) at once; `PZ`, `XR`, `XT`, `XU`, `XW` and `XY` are named [Chronopost](carrier:chronopost) at once; `PS` goes to [Bulgarian Posts](carrier:bulgarian-posts); and `CE`, `CV` or any other `US` postal number shows as an international postal item while Peek asks USPS in a browser (preferred, after [DHL eCommerce](carrier:dhl-ecommerce) on `GM` or Flash Express on `TH`, and with Chronopost as a last resort). For shared shapes—`9261` and `9361` numbers (including `420` routing versions), other checksum-valid 22-digit `91`–`95` or 26-digit `92`–`94` numbers (and their `420` routing versions), and plain 22-digit numbers—Peek first asks the other likely HTTP carriers (such as DHL eCommerce for `9261`/`9361` or [Austrian Post](carrier:austrian-post) for 22 digits) and tracking services, then opens USPS's page in a browser (USPS is preferred for checksum-valid `91`–`95` 22-digit and `92`–`94` 26-digit shapes, and [Estafeta](carrier:estafeta) is a last resort for 22 digits). A plain 20-digit number is asked of USPS in a browser only in the US or when typed in the box on this page (after any HTTP carriers and tracking services miss); elsewhere in Peek, pick USPS with "Change". Picked by hand, Peek accepts 20 digits, 22 digits, a checksum-valid IMpb (with or without its `420` routing ZIP), or a checksum-valid international postal number. Tracking links from usps.com and tools.usps.com name USPS whatever the number.
 
-Peek opens USPS's tracking page in a browser on its own server. That is slower, and USPS can refuse it; tracking services then fill in, though they don't always hold USPS's history. Peek shows the status, each scan on a map, its time read in the state where it happened and shown in your device's time zone, and the expected delivery day, and can notify you at every scan, at important steps or on delivery day only. It drops the signatory and delivery instructions.
+Peek opens USPS's tracking page in a browser on its own server. That is slower, and USPS can refuse it; tracking services then fill in, though they don't always hold USPS's history. Peek shows the status, each scan on a map, its time read in the US state (or town, where a state splits time zones) where it happened—or on UTC for a mailer label written ahead of local time—and shown in your device's time zone, ending with "Times are in your time zone:" and its name. It shows the expected delivery day and, when USPS gives one, the delivery time window (hiding the banner day while USPS shows `In Transit to Next Facility` with no day in the status, and once delivered), and keeps scans after a return starts marked as "Returned" (a delivery back to the sender reads "Returned to the sender"). It drops the signatory and delivery instructions. "Open the USPS website" opens the parcel's page on tools.usps.com, or the USPS link you added it from (the tracking service's site while only a tracking service has answered).
+
+While USPS's own tracker answers, Peek checks at most every 30 minutes while you have the parcel open in Peek or on its delivery day with notifications on (even when USPS scans the parcel out for delivery), waiting 60 minutes after a failed check, and hourly otherwise. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and at most every 30 minutes on the day it is out for delivery while you have it open or its notifications on. When another carrier takes over the delivery, Peek follows that carrier's pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under USPS, if USPS still answers that it cannot locate the parcel two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to USPS yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from USPS" link to USPS's Missing Mail page (once Peek follows the parcel at the delivering carrier, the label and link switch to that carrier when it has a help page). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you at every scan, at important steps or on delivery day only.
 
 Statuses stay in USPS's English; delivered scans read "Delivered". When [UPS](carrier:ups) or [FedEx](carrier:fedex) hand a parcel to USPS, or a parcel from abroad reaches the US, Peek can follow it on USPS once USPS shows progress. Redelivery and Informed Delivery stay on usps.com.
 
@@ -118,9 +121,10 @@ No. It may give an expected delivery window of 2 hours, which isn't guaranteed, 
 - [USPS: USPS Smart Locker](https://faq.usps.com/articles/Knowledge/USPS-Smart-Locker) – codes, 5 + 10 days
 - [USPS: Receive Mail & Packages](https://www.usps.com/manage/) – Delivery Instructions, Package Intercept
 - [USPS: Delayed mail and packages?](https://faq.usps.com/articles/Knowledge/Delayed-Mail-and-Packages) – delivery standards, 5 p.m., Sundays
+- [USPS: Email Us – Package Inquiry](https://emailus.usps.com/s/package-inquiry) – domestic package inquiry form
 - [USPS: Missing Mail and Lost Packages](https://www.usps.com/help/missing-mail.htm) – search from 7 days
 - [USPS: File a Claim](https://www.usps.com/help/claims.htm) – who may claim, deadlines, 13 to 34 characters
-- [USPS: Contact Us](https://www.usps.com/help/contact-us.htm) – phone numbers, hours, form, relay
+- [USPS: Contact Us](https://www.usps.com/help/contact-us.htm) – phone numbers, technical support, hours, form, chat, relay
 - [USPS: Scams & Scheme Alerts](https://faq.usps.com/articles/Knowledge/Scams-Scheme-Alerts) – common lures, no redelivery fee
 - [U.S. Postal Inspection Service: Smishing](https://www.uspis.gov/news/scam-article/smishing-package-tracking-text-scams) – texts only on request, 7726
 - [USPS: Who we are](https://about.usps.com/who/profile/) – every address

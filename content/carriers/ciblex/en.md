@@ -3,7 +3,7 @@ title: Ciblex tracking: numbers, French statuses and contact
 description: Track a Ciblex Express parcel in France or Belgium: 14- and 24-digit barcodes, French status meanings, C Dispo relays, Relais Colis link, 60-day claims and phone.
 slug: ciblex-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Ciblex Express (founded in 1977) is a French B2B express parcel carrier operating across France, Belgium and internationally, with early-morning H8/H9/H12 services and 300 C Dispo professional relays. Track a parcel using its 14- or 24-digit label barcode on [Ciblex's tracking page](https://ciblex.eu/en/fast-tracking-of-your-parcels/) or paste the number in the box above; Ciblex says its deliveries to private customers go through Relais Colis.
@@ -16,7 +16,7 @@ The two shapes in use:
 
 | Shape | Invented example |
 | --- | --- |
-| 14 digits | `19999999999980` |
+| 14 digits | `48291736548291` |
 | 24 digits, the full label barcode | `482917365482917365482917` |
 
 On Ciblex's result page, the line above the history can add a shorter number and the sender's reference in brackets; neither is the tracking number.
@@ -54,7 +54,7 @@ With SP8 and SP9, Ciblex delivers in metropolitan France before 8 or 9 am while 
 
 ## Ciblex parcel late, lost or damaged
 
-Ciblex's terms are written for its customer, the sender, which holds the contract. No Ciblex page says what to do when tracking stops moving, so contact the sender first; see also [tracking that isn't updating](guide:tracking-not-updating).
+Ciblex's terms are written for its customer, the sender, which holds the contract. Ciblex's tracking and terms pages give no steps for a recipient when tracking stops moving, so contact the sender first; see also [tracking that isn't updating](guide:tracking-not-updating).
 
 The terms in force since 1 January 2026 set these deadlines:
 
@@ -66,22 +66,22 @@ Ciblex's liability within France is limited to €23 per kg and €750 per parce
 
 ## Ciblex contact: phone, email and agencies
 
-As listed on ciblex.eu:
+As read on ciblex.eu on 15 December 2026:
 
-- **Phone:** 08 26 82 69 99, the number on Ciblex's legal notice.
+- **Phone:** 08 26 82 69 99 (listed on Ciblex's legal notice; Ciblex's agencies page notes €0.20/min plus call charges for customer service).
 - **Email:** ciblex@ciblex.fr.
-- **Agencies:** the [agencies map](https://ciblex.eu/agences/) lists 23 agencies in France and one in Zaventem, Belgium, with their hours. Most French agencies open 7:30 to 12:00 and from 13:00 or 14:00 to 18:00, and Saturday 7:30 to 12:00; Zaventem opens Monday to Friday 6:00 to 18:00 and Saturday 6:00 to 12:00.
+- **Agencies:** the [agencies map](https://ciblex.eu/agences/) lists 23 agencies in France and one in Zaventem, Belgium, with their hours. Most French agencies open 7:30 to 12:00 and from 13:00 or 14:00 to 18:00, and Saturday 7:30 to 12:00 (French time); Zaventem opens Monday to Friday 6:00 to 18:00 and Saturday 6:00 to 12:00 (Belgian time).
 - **Personal data:** dpo@ciblex.fr.
 
-The contact form on ciblex.eu is for companies' sales enquiries, not tracking questions. Ciblex lists no service for recipients, so for a delivery problem start with the sender.
+The contact form on ciblex.eu requires a company name, job title, business sector and shipping country. Ciblex's contact page lists no separate recipient support, so for a delivery problem start with the sender.
 
 ## Tracking a Ciblex parcel with Peek
 
-[Peek](/) knows Ciblex's 14- and 24-digit numbers, but other carriers share both shapes, so it asks the likely carriers at once. For 14 digits in France, it asks Chronopost and Ciblex first, after DPD, DHL or another network only when the number's start points to it; elsewhere Ciblex comes eleventh or later, after the ten carriers Peek can ask before you save, so it can only be asked once you save the parcel. A 14-digit number starting 10 is the exception, in France or elsewhere: Peek asks Ciblex, SEUR and BRT, not Chronopost, and only if none of them, nor the tracking services it checks next, knows the number does it ask [DPD France](carrier:dpd-fr), whose tracker it opens in a browser. For 24 digits it asks Ciblex, Austrian Post and InPost, and bpost, first, only for a number starting 3232 or 3299. If two carriers know the number, Peek asks you to choose. Links from secure.extranet.ciblex.fr with `colis=` work too; ciblex.eu pages don't.
+[Peek](/) knows Ciblex's 14- and 24-digit numbers, but other carriers share both shapes. Typed in the box on this page, a 14- or 24-digit number is asked of Ciblex in the first batch alongside the other matching first-batch carriers from any country, unless another carrier's rule claims the shape outright (when several carriers know it, Peek's usual rules still decide). Typed elsewhere in Peek, Ciblex is asked only in France as a last resort, after the first-batch carriers, any browser checks and tracking services miss: for 14 digits, Peek asks [Chronopost](carrier:chronopost), the DPD networks and [BRT](carrier:brt) first (or [DPD France](carrier:dpd-fr) preferred, including in a browser if needed, and BRT when the number starts `10`), then tracking services, then Ciblex together with the other last-resort carriers (such as [SEUR](carrier:seur) and [Jadlog](carrier:jadlog)); for 24 digits, Peek asks [Austrian Post](carrier:austrian-post) and [InPost](carrier:inpost) first—plus [bpost](carrier:bpost) preferred when it starts `3232` or `3299`—then tracking services, then Ciblex together with [Express One](carrier:express-one). Outside France (including in Belgium), Ciblex isn't asked automatically unless typed in the box on this page, pasted as a link from secure.extranet.ciblex.fr, picked with "Change", or named by a tracking service. If two non-preferred carriers know the number, Peek says how many know it and you choose yours. Picked by hand, Peek accepts only 14 or 24 digits. Links from secure.extranet.ciblex.fr carrying a parcel number work too; ciblex.eu pages don't.
 
-While you have the parcel open, or on its delivery day with notifications on, it checks Ciblex up to every 10 minutes, and up to every 2 minutes from 6 a.m. Paris time on the day Ciblex scans the parcel out for delivery, while Ciblex's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It shows the status, the history with each scan's depot town on a map, and the delivery time, with times read on Paris time and shown in your device's time zone. Lines Peek knows show in plain words such as Delivered, Out for delivery, Ready for pickup, Delivery issue, "Shipment exception" (for `PROBLEME DESTINATAIRE` or `COMPLEMENT ADRESSE`) or "Parcel processed at a Ciblex facility"; other lines, `COLIS NON REMIS` and the 48-hour line included, keep Ciblex's French words. It can notify you of every scan, important steps only or delivery day only.
+Peek shows the status, the history with each scan's depot town on a map (leaving out places on exception scans and any recipient address or sender/recipient box), and the delivery time, with times read on Paris time and shown in your device's time zone, ending with "Times are in your time zone:" and its name (a scan dated by its day alone keeps that day). Lines Peek knows show in plain English such as "Delivered", "Out for delivery", "Ready for pickup", "Delivery issue", "Shipment exception" (for `PROBLEME DESTINATAIRE` or `COMPLEMENT ADRESSE`), "Parcel processed at Ciblex facility", "Shipment collected" or "Shipment information received"; other lines, `COLIS NON REMIS` and the 48-hour line included, keep Ciblex's French words. There's no expected delivery date, no relay name or address and no weight. "Open the Ciblex website" opens the parcel's page on secure.extranet.ciblex.fr, or the Ciblex link you added it from (the tracking service's site while only a tracking service has answered).
 
-There's no expected delivery date, no relay name or address and no weight, and your address is dropped when Ciblex puts it in the place column.
+While Ciblex's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Ciblex scans the parcel out for delivery, from 6 a.m. Paris time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Ciblex, if Ciblex still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Ciblex yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of every scan, important steps only or delivery day only.
 
 ## Questions about Ciblex tracking
 
@@ -103,7 +103,7 @@ Under Ciblex's terms (effective 1 January 2026), note visible damage on the deli
 
 ### How do I contact Ciblex customer service?
 
-Start with the sender (Ciblex's online form is for business sales inquiries). Ciblex's legal notice lists 08 26 82 69 99 and ciblex@ciblex.fr.
+Start with the sender (Ciblex's online form requires a company name, job title, business sector and shipping country). Ciblex's legal notice lists 08 26 82 69 99 and ciblex@ciblex.fr.
 
 :::sources
 - [Ciblex: Fast tracking of your parcels](https://ciblex.eu/en/fast-tracking-of-your-parcels/) – barcode, free tracking, customer area, French results
@@ -113,9 +113,9 @@ Start with the sender (Ciblex's online form is for business sales inquiries). Ci
 - [Ciblex: Legal notice](https://ciblex.eu/en/legal-notice/) – the same terms in English
 - [Ciblex: Entreprise](https://ciblex.eu/entreprise/) – B2B express carrier since 1977
 - [Ciblex: C Dispo – Point relais](https://ciblex.eu/offres-de-livraison-express/cdispo-point-relais/) – 300 relays, ID, SMS, 3-day reminder
-- [Ciblex: E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/services/e-commerce-the-express-service-for-private-individuals/) – private deliveries via Relais Colis
-- [Ciblex: Agences](https://ciblex.eu/agences/) – agencies, depots, hours, 166 countries
-- [Ciblex: Contact](https://ciblex.eu/en/contact/) – sales form
+- [Ciblex: E-Commerce – The Express Service for Private Individuals](https://ciblex.eu/en/offres-de-livraison-express/e-commerce-the-express-service-for-private-individuals/) – private deliveries via Relais Colis
+- [Ciblex: Agences](https://ciblex.eu/agences/) – agencies, depots, hours, 166 countries, €0.20/min customer-service call rate
+- [Ciblex: Contact](https://ciblex.eu/en/contact/) – contact form fields
 - [Ciblex: SP9 – Livraison en SAS avant 9h](https://ciblex.eu/offres-de-livraison-express/sp9-livraison-sas-avant-9h/) – safe-place delivery
 - [Ciblex: H12 – L'express avant midi](https://ciblex.eu/offres-de-livraison-express/h12-livraison-24h/) – before noon, signature
 - [Ciblex: Livraison samedi matin](https://ciblex.eu/offres-de-livraison-express/livraison-samedi-matin/) – Saturday mornings

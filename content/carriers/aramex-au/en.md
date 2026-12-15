@@ -3,7 +3,7 @@ title: Aramex Australia tracking: numbers, statuses, contacts
 description: Track an Aramex Australia courier parcel (formerly Fastway): label numbers, status meanings, missed deliveries, depot phone numbers and online enquiries.
 slug: aramex-australia-tracking
 published: 2026-10-15
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Aramex Australia, formerly Fastway Couriers, is a franchise courier network operating in every Australian state and territory except the Northern Territory. Track an Aramex Australia parcel with its 12-character label number on [aramex.com.au](https://www.aramex.com.au/tools/track/) or by pasting it in the box above. The label number comes from the sender: check the shop's shipping email, your order page, or the calling card if you missed a delivery.
@@ -12,13 +12,13 @@ Aramex Australia, formerly Fastway Couriers, is a franchise courier network oper
 
 Aramex calls it the tracking number or label number. The sender creates the label, so the shop gives you the number, usually in its shipping email or on the order page. If you missed a delivery, it's also on the calling card the courier left. Aramex says you can't track a parcel without it: if you don't know it, or don't even know which carrier the shop used, ask the shop. Still stuck? See [how to find a tracking number](guide:find-tracking-number).
 
-Aramex doesn't publish a format. The labels seen in its tracking are 12 characters: two characters, then 10 digits.
+Aramex's tracking help pages list no format. The labels seen in its tracking are 12 characters: two characters, then 10 digits.
 
 | Shape (invented) | What it is |
 | --- | --- |
 | `KP4829103756` | Two letters, then 10 digits. |
 | `2X4829103756` | A digit, a letter, then 10 digits. |
-| `A94829103756` | A letter, a digit, then 10 digits. |
+| `U90482910375` | `U90` and 9 digits, or another letter, digit and 10 digits (such as `A94829103756`). |
 
 Aramex never reuses a number.
 
@@ -77,7 +77,7 @@ The shop holds the invoices a claim needs, so in practice the shop claims. Arame
 
 ## Aramex Australia contact number and enquiries
 
-Aramex's Contact page lists no national phone line or email for recipients, and no 24-hour line. It points to:
+As read on aramex.com.au on 15 December 2026, Aramex's Contact page lists no national phone line or email for recipients, and no 24-hour line. It points to:
 
 - **Online enquiry form**, also reached through Submit online enquiry on a tracking result.
 - **Your local depot**, Monday to Friday except public holidays, in each depot's local time: Sydney, Melbourne, Brisbane and Hobart 1300 327 892; Perth (08) 9356 5309; Adelaide (08) 8345 2300; Canberra (02) 6260 1718. Most open 8am to 5pm; Canberra closes at 4pm and Hobart opens at 9am.
@@ -86,11 +86,11 @@ Aramex's Contact page lists no national phone line or email for recipients, and 
 
 ## Tracking Aramex Australia parcels with Peek
 
-[Peek](/) reads Aramex Australia's own tracking. The 12-character shape is shared with Aramex New Zealand and Colis Privé, so it asks them at once, Aramex Australia first for a reader in Australia, and names the one that has the parcel; if both Aramex networks know it, you choose with "Change". A label starting with a letter then a digit isn't offered as Aramex: paste its aramex.com.au tracking link or pick "Aramex Australia" with "Change". Old fastway.com.au links work too. Peek doesn't offer Aramex for the sender's long SSCC barcode number. If it has 20 digits starting with `00`, you can pick "Aramex Australia" with "Change": Peek then follows the parcel and shows "Aramex Australia tracks this as" with Aramex's own label.
+[Peek](/) reads Aramex Australia's own tracking. Labels starting `MX` followed by 10 digits are named [Aramex New Zealand](carrier:aramex-nz) at once. Two letters (except `MX`) or a digit and a letter followed by 10 digits are shared with Aramex New Zealand and [Colis Privé](carrier:colis-prive): in Australia, Peek asks Aramex Australia first, then tracking services, then Colis Privé and Aramex New Zealand as last resorts (in New Zealand it asks Aramex New Zealand first; in France, Colis Privé first; elsewhere, all three are last resorts). Typed in the box on this page from outside Australia, Aramex Australia joins the first check (together with Colis Privé in France or Aramex New Zealand in New Zealand). A label starting `U90` and 9 digits works the same way with Aramex Australia and Colis Privé (in Australia, Aramex Australia first; in France, Colis Privé first; elsewhere, both as last resorts; typed on this page from outside Australia, Aramex Australia joins the first check). If two carriers know a number, Peek says how many know it and you choose yours. Any other letter-then-digit label (such as `A94829103756`) and a 20-digit SSCC barcode starting `00` with a valid check digit aren't offered as Aramex Australia automatically outside this page's box: typed in the box on this page, Aramex Australia joins the first check unless another carrier's rule claims the shape outright (when several carriers know it, Peek's usual rules still decide); typed elsewhere in Peek, paste its aramex.com.au or fastway.com.au tracking link or pick "Aramex Australia" with "Change" (for a valid 20-digit SSCC starting `00`, Peek then follows the parcel and shows "Aramex Australia tracks this as" with Aramex's 12-character label). Picked by hand, Peek accepts only a 12-character label (two letters, a letter and a digit, or a digit and a letter, followed by 10 digits) or a 20-digit SSCC starting `00` with a valid check digit.
 
-It can show the status and the expected day. `Delivered` and `In transit` appear in Peek's own words; the others as Aramex writes them. It drops the collection point and its address, opening hours, pickup code, signatory, photo or signature proof, delivery instructions and references.
+Peek shows the status, each scan with its depot on a map, and the expected delivery day (while the parcel moves between pickup and the delivering courier, before that day has passed at the pickup depot). `Delivered` and `In transit` appear in Peek's own words; the others keep Aramex's headings. It drops the collection point and its address, opening hours, pickup code, signatory, photo or signature proof, delivery instructions and references. Aramex's scan times carry no time zone: Peek reads each on the clock of the scan's place (a scan with no place takes a neighbouring scan's clock, or Sydney time) and shows them in your device's time zone, ending with "Times are in your time zone:" and its name. "Open the Aramex Australia website" opens the parcel's page on aramex.com.au, or the Aramex link you added it from (the tracking service's site while only a tracking service has answered).
 
-Aramex's scan times carry no time zone: Peek reads each on the clock of the scan's place (a scan with no place takes a neighbouring scan's clock, or Sydney time) and lists Aramex's own history, shown on a map. It can notify you when the status changes.
+While Aramex Australia's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Aramex Australia scans the parcel out for delivery, from 6 a.m. on the depot's local clock (Sydney time if no place is shown), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Aramex Australia, if Aramex Australia still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Aramex Australia yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Aramex Australia" link to Aramex Australia's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you at every scan, at important steps or on delivery day only.
 
 ## Questions about Aramex tracking in Australia
 
@@ -131,7 +131,13 @@ Aramex Australia operates in every state and territory except the Northern Terri
 - [Aramex Australia: Domestic conditions of carriage](https://www.aramex.com.au/terms-and-conditions/conditions-of-carriage/domestic-conditions-of-carriage/) – 7 days, ID, $1,500, Australian Consumer Law
 - [Aramex Australia: Limited liability](https://www.aramex.com.au/terms-and-conditions/limited-liability/) – claim deadlines, Authority to Leave
 - [Aramex Australia: Contact Aramex Australia](https://www.aramex.com.au/contact-us/) – enquiry form, no national phone
-- [Aramex Australia: Sydney](https://www.aramex.com.au/sydney/) – depot phone and hours (with the Melbourne, Brisbane, Perth, Adelaide, Canberra and Hobart pages)
+- [Aramex Australia: Sydney](https://www.aramex.com.au/sydney/) – Sydney depot phone and hours
+- [Aramex Australia: Melbourne](https://www.aramex.com.au/melbourne/) – Melbourne depot phone and hours
+- [Aramex Australia: Brisbane](https://www.aramex.com.au/brisbane/) – Brisbane depot phone and hours
+- [Aramex Australia: Perth](https://www.aramex.com.au/perth/) – Perth depot phone and hours
+- [Aramex Australia: Adelaide](https://www.aramex.com.au/adelaide/) – Adelaide depot phone and hours
+- [Aramex Australia: Canberra](https://www.aramex.com.au/canberra/) – Canberra depot phone and hours
+- [Aramex Australia: Hobart](https://www.aramex.com.au/hobart/) – Hobart depot phone and hours
 - [Aramex Australia: Online security](https://www.aramex.com.au/tools/online-security/) – scam warnings, link domains, scams address
 - [Aramex Australia: Service updates](https://www.aramex.com.au/our-services/service-updates/) – numbers not reused, suburb delays
 - [Aramex Australia: Delivery times](https://www.aramex.com.au/tools/delivery-times/) – business days, estimates

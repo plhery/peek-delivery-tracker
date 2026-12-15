@@ -3,7 +3,7 @@ title: Foxpost tracking: statuses, lockers and contacts
 description: Track a Foxpost (Packeta Group) parcel in Hungary: CLFOX and 66639 numbers, Hungarian statuses, 5-day A-BOX/Z-BOX pickup, COD rules and 06-1-999-0-369.
 slug: foxpost-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Foxpost ("FOXPOST – Packeta Group", after absorbing Packeta Hungary on 1 January 2026) delivers to A-BOX and Z-BOX parcel lockers, Z-Pont pickup shops and homes across Hungary. Track your `CLFOX` locker barcode or `66639` home-delivery number on [foxpost.hu](https://foxpost.hu/csomagkovetes/) or paste it in the box above; below are English meanings for Foxpost's Hungarian statuses, 5-day locker hold rules, cash-on-delivery options and customer service (06-1-999-0-369).
@@ -65,19 +65,21 @@ Read the sentence, not the title: "Automatában" (in parcel locker) covers both 
 
 ## Foxpost customer service and contact
 
-On Foxpost's contact pages:
+As read on foxpost.hu on 15 December 2026 (hours in Hungarian time):
 
-- **Phone:** 06-1-999-0-369, Monday, Tuesday, Wednesday and Friday 8:00 to 18:00, Thursday 8:00 to 20:00 Hungarian time, at the standard national rate.
-- **In person:** 1097 Budapest, Könyves Kálmán krt. 12-14, green staircase, 2nd floor, Thursdays only, 8:00 to 20:00 Hungarian time.
-- **Written:** the [contact forms](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c), including an enquiry about a parcel ("Csomag utáni érdeklődés"), and the [claim form](https://foxpost.hu/reklamacio?pageType=c2c). Foxpost publishes no customer email address. For a Packeta parcel, use Packeta's help instead.
+- **Phone:** 06-1-999-0-369, Monday, Tuesday, Wednesday and Friday 8:00 to 18:00, Thursday 8:00 to 20:00, at the standard domestic rate.
+- **In person:** 1097 Budapest, Könyves Kálmán krt. 12-14, green staircase, 2nd floor, Thursdays only, 07:00 to 19:00.
+- **Written:** the [contact forms](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c), including an enquiry about a parcel ("Csomag utáni érdeklődés"), and the [claim form](https://foxpost.hu/reklamacio?pageType=c2c). Foxpost's contact pages list no customer email address. For a Packeta parcel, use Packeta's help instead.
 
 > Foxpost writes only from foxpost.hu addresses. A link that doesn't end in foxpost.hu is a scam, Foxpost never asks for bank login details, and it doesn't phone to ask you to "confirm delivery": hang up.
 
 ## Tracking Foxpost parcels with Peek
 
-[Peek](/) names Foxpost straight away for a `CLFOX` number. For a home-delivery number starting `66639` (10 to 20 digits), Peek asks Foxpost first, alongside other carriers whose numbers have the same length, and names Foxpost as soon as it knows the number. While Foxpost doesn't know it yet, Peek shows "Probably Foxpost" and keeps checking. You can also pick "Foxpost" with "Change", or paste a foxpost.hu tracking link with `code=` (from /csomagkovetes/ or /en/parcel-tracking), which names Foxpost whatever the number. A `Z` number goes to Packeta.
+[Peek](/) names Foxpost straight away for a 20-character `CLFOX` number (`CLFOX` and 15 digits). For a home-delivery number starting `66639` (10 to 20 digits), Peek asks Foxpost (preferred) together with the other carriers whose numbers fit that length (such as [Packeta](carrier:packeta) for 10 digits, or DPD networks and [BRT](carrier:brt) for 14 digits), and names Foxpost as soon as it knows the number (Foxpost wins if another non-preferred carrier knows it too). While Foxpost doesn't know a `66639` number yet, Peek shows "Probably Foxpost" and keeps checking. Typed in the box on this page, a 10-digit number starting `66` (not `66639`) is also asked of Foxpost in the first batch (together with Packeta), unless another carrier's rule claims the shape outright (when several carriers know it, Peek's usual rules still decide); typed elsewhere in Peek, pick "Foxpost" with "Change". Picked by hand, Peek accepts only a 20-character `CLFOX` parcel ID, a 10- to 20-digit number starting `66639`, a 10-digit number starting `66`, or `Z` followed by 10 digits. A `Z` number typed on its own goes straight to Packeta. Pasting a foxpost.hu tracking link carrying a parcel code names Foxpost whatever the number.
 
-Peek lists Foxpost's own history, reading its times as Budapest time. The history's lines stay in Foxpost's Hungarian, whatever language you read Peek in; the parcel's status shows in yours, such as "Ready for pickup". Peek can show the sender (usually the shop) and the locker the parcel is heading to or waits at, and can notify you when the status changes. There's no expected delivery date or weight, and the order number and payment details are left out.
+Peek lists Foxpost's own history, reading its times as Budapest time (correcting for the hour shift Foxpost's page applies when a winter scan is viewed in summer, and leaving summer scans viewed in winter or scans near a clock change without an offset) and showing them in your device's time zone, ending with "Times are in your time zone:" and its name. The history's lines stay in Foxpost's Hungarian, whatever language you read Peek in; the parcel's status shows in yours, such as "Ready for pickup". Peek can show the sender (usually the shop), the delivery time, and the locker or pickup point the parcel is heading to or waits at (and once collected there). There's no expected delivery date, map route or weight, and the order number and payment details are left out. "Open the Foxpost website" opens the parcel's page on foxpost.hu, or the Foxpost link you added it from (the tracking service's site while only a tracking service has answered).
+
+While Foxpost's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Foxpost scans the parcel out for delivery, from 6 a.m. Budapest time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Foxpost, if Foxpost still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Foxpost yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Foxpost" link to Foxpost's customer-service FAQ page, in Hungarian. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you at every scan, at important steps or on delivery day only.
 
 ## Questions about Foxpost tracking
 
@@ -109,7 +111,7 @@ If tracking hasn't moved for 3 days, submit a "Csomag utáni érdeklődés" enqu
 - [Foxpost: Csomagátvétel](https://foxpost.hu/csomagatvetel) – codes, 5-day hold, Z-Pont, cash on delivery, home delivery attempts
 - [Foxpost: ÁSZF](https://www.foxpost.hu/uploads/documents/hu/foxpost_aszf.pdf) – hold times, substitute lockers, claims, deadlines, complaints, NMHH
 - [Foxpost: Kapcsolat](https://foxpost.hu/kapcsolat) – phone, hours, office
-- [Foxpost: Contact](https://foxpost.hu/en/contact) – phone, hours and office in English
+- [Foxpost: Contact](https://foxpost.hu/en/contact) – phone, hours and office
 - [Foxpost: Kárigény](https://foxpost.hu/reklamacio?pageType=c2c) – claim form, Foxpost or Packeta
 - [Foxpost: Kapcsolatfelvételi űrlapok](https://foxpost.hu/kapcsolatfelveteli-urlapok?pageType=c2c) – contact forms, parcel enquiry after 3 days without a change
 - [Foxpost: WebAPI integráció](https://foxpost.hu/uzleti-partnereknek/integracios-segedlet/webapi-integracio) – status titles and sentences

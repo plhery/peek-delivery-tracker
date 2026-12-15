@@ -3,7 +3,7 @@ title: Australia Post tracking: numbers, statuses and lockers
 description: Track an Australia Post parcel: where the tracking number is, what each status means, Post Office and Parcel Locker pickup, late parcels and contacts.
 slug: australia-post-tracking
 published: 2026-10-15
-updated: 2026-11-17
+updated: 2026-12-15
 ---
 
 Australia Post is Australia's national postal service. Track a parcel on [auspost.com.au/mypost/track](https://auspost.com.au/mypost/track), in the AusPost app or by pasting the number in the box above, no account needed. The number comes from the sender: the shop's order confirmation, an email from Australia Post or your Post Office receipt.
@@ -18,17 +18,20 @@ Australia Post calls it the "tracking number, or article ID". It's in one of the
 
 Australia Post can't find a parcel by name or address, so if you have no number, ask the sender. Parcels matched to your MyPost email or mobile appear in your account and the app on their own.
 
-Australia Post publishes no number format. These are the shapes Peek knows, with invented examples:
+Australia Post's tracking help pages list no single number format. These are the shapes Peek knows, with invented examples:
 
 | Shape (example) | What it is |
 | --- | --- |
-| `ABC123456789000123452` | Article ID, 21 characters: 3 letters or digits, 9 digits, `000`, 6 digits. |
-| `12ABC123456789000123455` | The same with 2 digits in front (23 characters). |
-| `94001234567890000123451` | 23 digits starting `9400`: still Australia Post. |
-| `12ABC1234567` | Consignment number, 12 characters. |
+| `ABC482910573000123458` | Article ID, 21 characters: 3 letters or digits, 9 digits, `000` (or `001` to `009` when the first 3 include a letter), 6 digits. |
+| `12ABC482910573000123451` | The same with 2 digits in front (23 characters). |
+| `94004829105736000482916` | 23 digits starting `9400`: still Australia Post. |
+| `99ABC482910573001234560` | 23-character `99` article ID: `99`, 3 letters or digits, 9 digits, `00`, 7 digits. |
+| `12ABC4829105` | Consignment number, 12 characters. |
 | `ABC4829105` | Consignment number, 10 characters. |
-| `ABCZ48291057` | StarTrack consignment number: 3 letters or digits, `Z`, 8 digits. |
-| `0012345678901234567890` | Prepaid barcode: 22 digits starting `00` to `03`. |
+| `ABCZ48291057` | StarTrack consignment number: 3 letters or digits (at least one letter), `Z`, 8 digits. |
+| `ABCZ48291057ABC48291` | StarTrack article ID, 20 characters: StarTrack consignment followed by 3 letters and 5 digits. |
+| `0148291057364829105735` | Prepaid barcode: 22 digits starting `00` to `03` with a valid check digit. |
+| `R482910573648291057364829` | 25-character `R` number: `R` and 24 digits. |
 | `EE482910576AU` | EMS, parcel or tracked-letter number: `C`, `E` or `L`, a letter, 9 digits, `AU`. |
 | `RR482910576AU` | Other international postal number ending `AU`, such as registered mail. |
 
@@ -63,7 +66,7 @@ Posties usually deliver between 7 a.m. and 5 p.m., Monday to Friday; a parcel th
 
 If no one is home and there's no safe place, the parcel goes to a nearby Post Office, or may go to a Parcel Locker if your mobile number is on it (you get an access code). MyPost users get an email, app or SMS notice; others may still get a "Sorry We Missed You" card.
 
-A Post Office holds the parcel for 10 business days, then returns it. There's no redelivery from a Post Office; moving it to another one costs $7.55, paid when you collect (the transfer form itself still says $7.20), and if you don't know why it went to that Post Office, you can report a delivery issue and ask for the fee to be waived. Bring one photo ID, or two non-photo IDs with one showing your address. Someone else can collect with an authorisation from the app, a form or the card, plus their own ID.
+A Post Office holds the parcel for 10 business days, then returns it. There's no redelivery from a Post Office; moving it to another one costs $7.55, paid when you collect, and if you don't know why it went to that Post Office, you can report a delivery issue and ask for the fee to be waived. Bring one photo ID, or two non-photo IDs with one showing your address. Someone else can collect with an authorisation from the app, a form or the card, plus their own ID.
 
 Parcel Lockers are free and, at most locations, open 24/7. Collect within 2 business days (48 hours, not counting weekends and public holidays) with the access code or the app's QR code; after that the parcel moves to a nearby Post Office for 10 business days, with a reminder email 24 hours before.
 
@@ -79,25 +82,25 @@ Marked delivered but not there? Check safe places, your household and the mailro
 
 ## Australia Post contact number and help
 
-As listed on auspost.com.au:
+As read on auspost.com.au on 15 December 2026:
 
-- Phone: 13 76 78 (13POST) in Australia, +61 3 8340 7239 from overseas, 8am to 6pm Monday to Friday except national public holidays.
-- Online: the late or missing item and delivery issue forms, and a chat with a bot or live agent, on [auspost.com.au/help](https://auspost.com.au/help).
-- In person: any Post Office can help lodge a complaint.
+- Phone: 13 76 78 (13POST) in Australia, +61 3 8340 7239 from overseas (13 11 18 for business), Monday to Friday 8am to 6pm except national public holidays.
+- Online: online enquiry forms (including late or missing item and delivery issue) and Help and Support Chat (chatbot or live agent) on [auspost.com.au/help](https://auspost.com.au/help/).
+- In person or by letter: any Post Office can help lodge a complaint, or write to Australia Post, Customer Sales and Service, GPO Box 9911, Melbourne VIC 3001.
 
-StarTrack, Australia Post's courier and freight arm, has its own phone line (13 23 45) and enquiry forms; its parcels are tracked through the same network and show in the AusPost app too.
+StarTrack, Australia Post's courier and freight arm, has its own phone line (13 23 45; StarTrack Courier 13 13 20) and enquiry forms; its parcels are tracked through the same network and show in the AusPost app too.
 
 > Australia Post never calls, texts or emails asking for unauthorised personal or financial details, or for a payment you aren't expecting. Fake texts mention a "redelivery fee", verifying your postcode or a driver who found no safe place, and some arrive under the "AusPost" sender name. Forward them to scams@auspost.com.au.
 
 ## Tracking Australia Post parcels with Peek
 
-[Peek](/) names Australia Post at once for 21- and 23-character article IDs. Consignment numbers, StarTrack's included, and 22-digit prepaid barcodes don't settle the carrier on their own, so Peek asks the likely ones at once and names the one that knows the number (a 10-character consignment number goes only to tracking services, not to Australia Post); if it can't settle, pick Australia Post with "Change". It also names Australia Post at once for an EMS, parcel or tracked-letter number ending `AU` with a valid check digit; any other postal number ending `AU` shows as a postal item while Peek asks Australia Post. Links from auspost.com.au with `id=` (`#/search?id=` included) or `/mypost/track/details/` work and name Australia Post whatever the number; other older `#/` links work only for article IDs and numbers ending `AU`, so paste any other number.
+[Peek](/) names Australia Post at once for 21- and 23-character article IDs that pass Australia Post's check digit (excluding `MA` followed by 19 digits and `JJD` followed by 18 digits), 20-character StarTrack article IDs, 25-character `R` numbers, and full Australia Post label barcodes starting `0199312650` and `91` (whose article ID Peek reads out when both check digits hold). Consignment numbers (12 characters starting with 2 digits and at least one letter in the next 3, 10 characters with at least one letter in the first 3 and not starting with 2 letters and a digit, and 12-character StarTrack `Z` numbers) don't settle the carrier on their own, so Peek asks Australia Post in a browser (the 12-character shapes are preferred, so Peek shows "Probably Australia Post" while waiting). For a 22-digit prepaid barcode starting `00` to `03` with a valid check digit, Peek asks [Austrian Post](carrier:austrian-post) first, then tracking services, then Australia Post and [USPS](carrier:usps) in a browser (Australia Post first in Australia or typed in the box on this page, USPS first in the US), with [Estafeta](carrier:estafeta) as a last resort; without a valid check digit, Australia Post isn't asked. For postal numbers ending `AU` with a valid check digit, Peek names Australia Post at once when they start with `C`, `E` or `L`; `PZ`, `XR`, `XT`, `XU`, `XW` and `XY` are named [Chronopost](carrier:chronopost) at once; `PS` goes to [Bulgarian Posts](carrier:bulgarian-posts); any other `AU` postal number shows as an international postal item while Peek asks Australia Post in a browser (preferred, after [DHL eCommerce](carrier:dhl-ecommerce) on `GM` or Flash Express on `TH`, and with Chronopost as a last resort). Picked by hand with "Change", Peek accepts 10 to 34 letters or digits containing at least one digit (or a full Australia Post label barcode). Links to a parcel's tracking page on auspost.com.au name Australia Post whatever the number.
 
 If Australia Post refuses Peek's plain request, a browser on Peek's server opens auspost.com.au instead. Tracking services hold little of Australia Post's history, so if the browser is refused too, the history can be thin.
 
-Peek shows the status, each scan with its place on a map, the time of delivery, the destination country and the name of the Post Office or Parcel Locker holding the parcel. Statuses stay in Australia Post's English; delivered ones read "Delivered". Peek drops the recipient, the address and delivery photos. While the parcel is on its way, it shows Australia Post's expected delivery date, or its range of days, until that date has passed, and on the day the delivery time slot when Australia Post gives one; it hides the date after a failed delivery or a problem, and once the parcel is delivered, returned or waiting for collection. When Australia Post gives no date, as for a parcel posted in a street posting box or with a hand-written address, Peek shows none either; Australia Post's own tracking tool can still estimate one from your postcode. It can't redirect a parcel or change a locker.
+Peek shows the status, each scan with its place on a map, the time of delivery, the destination country and the name of the Post Office or Parcel Locker holding the parcel (and once collected there, unless left in a safe place). Statuses stay in Australia Post's English; delivered ones read "Delivered". Australia Post's own scans carry their time offset, and scans relayed from abroad are read on the clock of the country, US state or Canadian province named in the scan when one fits; times show in your device's time zone, ending with "Times are in your time zone:" and its name. Peek drops the recipient, the address and delivery photos. While the parcel is on its way, it shows Australia Post's expected delivery date, or its range of days, until that date has passed, and on the day the delivery time slot when Australia Post gives one; it hides the date after a failed delivery or a problem, and once the parcel is delivered, returned or waiting for collection. When Australia Post gives no date, as for a parcel posted in a street posting box or with a hand-written address, Peek shows none either; Australia Post's own tracking tool can still estimate one from your postcode. "Open the Australia Post website" opens the parcel's page on auspost.com.au, or the Australia Post link you added it from (the tracking service's site while only a tracking service has answered). It can't redirect a parcel or change a locker.
 
-While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, and up to every 2 minutes (every 5 while it needs the browser) once Australia Post scans the parcel out for delivery: on that day, from 6 a.m. local time or, when Australia Post gives a delivery window, from half an hour before it opens, while Australia Post's own tracker answers; otherwise hourly. Through tracking services alone it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the delivery day while you have it open or notifications are on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you at every scan, at important steps or on delivery day only. A parcel posted abroad with a postal number bound for Australia can be followed on Australia Post once Australia Post shows progress.
+While Australia Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Australia Post scans the parcel out for delivery, from 6 a.m. on the scan's clock (or from half an hour before Australia Post's delivery window opens when one is given), those 10-minute checks step up to every 2 minutes (every 5 minutes while Peek needs the browser); when no delivery window is given, the 2-minute checks slow to every 5 minutes once Peek has stored no new scan for 4 hours, and both return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Australia Post, if Australia Post still answers that it doesn't know the number two days after its first not-found answer (not when it already lists the article without scans), Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Australia Post yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Australia Post" link to Australia Post's late-parcel help page (once Peek follows the parcel at the delivering carrier, the label and link switch to that carrier when it has a help page). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you at every scan, at important steps or on delivery day only. A parcel posted abroad with a postal number bound for Australia can be followed on Australia Post once Australia Post shows progress.
 
 ## Questions about Australia Post tracking
 
@@ -114,6 +117,7 @@ The parcel hasn't been scanned into Australia Post's system yet: it may not be p
 No. International Post Registered and International Economy (Air and Sea) have no tracking as standard. For a parcel coming to Australia, tracking depends on the sending country's post or courier.
 
 :::sources
+- [Australia Post: Track your item](https://auspost.com.au/mypost/track) – online tracking tool
 - [Australia Post: Lost tracking number](https://auspost.com.au/help/parcel-tracking/tracking-support/lost-tracking-number) – where the number is, no name lookup, not-found messages
 - [Australia Post: Help with tracking](https://auspost.com.au/help/parcel-tracking/tracking-support/help-with-tracking) – article ID, processing centres, recent events only
 - [Australia Post: What your status means](https://auspost.com.au/help/parcel-tracking/tracking-support/what-your-status-means) – Pending, attempted delivery, Sorry We Missed You card, It's on its way for items from abroad, 2-hour window SMS
@@ -122,8 +126,7 @@ No. International Post Registered and International Economy (Air and Sea) have n
 - [Australia Post: Delays and disruptions](https://auspost.com.au/help/parcel-tracking/delays-and-disruptions) – Possible delay
 - [Australia Post: Return to sender](https://auspost.com.au/help/delivered-parcel/return-to-sender) – Returned, Returning to sender, Contact sender
 - [Australia Post: Missed parcel deliveries](https://auspost.com.au/personal/receiving/parcel-deliveries/missed-parcel-deliveries) – Post Office or locker after a miss, ID, authority to collect, $7.55 transfer
-- [Australia Post: Requested delivery but parcel at Post Office](https://auspost.com.au/help/delivered-parcel/parcel-at-post-office) – 10-business-day hold, no redelivery, $7.55 transfer, fee waiver through a delivery issue report
-- [Australia Post: Transfer to another post office](https://helpandsupport.auspost.com.au/s/products-and-services?transfertoPO) – transfer form, still showing $7.20
+- [Australia Post: Requested delivery but parcel at Post Office](https://auspost.com.au/help/delivered-parcel/parcel-at-post-office) – 10-business-day hold, no redelivery, transfer to another Post Office, delivery issue feedback
 - [Australia Post: 24/7 Parcel Lockers](https://auspost.com.au/help/collection-delivery/parcel-lockers) – 24/7 at most locations, 48 hours without weekends and public holidays, access code, reminder
 - [Australia Post: Redirect parcel or change address](https://auspost.com.au/help/parcel-tracking/redirect-parcel-change-address) – redirect rules, extra business day
 - [Australia Post: Leave in a safe place (Safe Drop)](https://auspost.com.au/help/collection-delivery/safe-drop) – Safe Drop, Day of Delivery SMS, delivery hours 7 a.m. to 5 p.m.
@@ -135,11 +138,10 @@ No. International Post Registered and International Economy (Air and Sea) have n
 - [Australia Post: Delivered status but parcel not received](https://auspost.com.au/help/delivered-parcel/parcel-not-received) – checks, delivery photo, police
 - [Australia Post: Damaged parcel](https://auspost.com.au/help/delivered-parcel/damaged-parcel) – damage assessment
 - [Australia Post: Compensation](https://auspost.com.au/personal/receiving/parcel-deliveries/compensation) – $100, who is paid, 6 months, contact the seller first
-- [Australia Post: Complaints and feedback](https://auspost.com.au/about-us/corporate-information/complaints-and-feedback) – phone numbers, StarTrack, Post Office help
-- [Australia Post: Help & support](https://auspost.com.au/help) – forms, chat
+- [Australia Post: Complaints and feedback](https://auspost.com.au/about-us/corporate-information/complaints-and-feedback) – phone numbers, postal address, StarTrack, Post Office help, online forms and chat
+- [Australia Post: Help & support](https://auspost.com.au/help/) – forms, StarTrack support
 - [Australia Post: Expected delivery date](https://auspost.com.au/help/parcel-tracking/tracking-support/expected-delivery-date) – date or range, when there is none, estimate from your postcode
 - [Australia Post: StarTrack tracking](https://auspost.com.au/help/startrack/tracking) – StarTrack in the same tracking and the AusPost app
 - [Australia Post: Scam alerts](https://auspost.com.au/about-us/about-our-site/online-security-scams-fraud/scam-alerts) – fake texts, scams@auspost.com.au
-- [Australia Post: About us](https://auspost.com.au/about-us) – 4,100 Post Offices
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, expected date and time slot, links
 :::

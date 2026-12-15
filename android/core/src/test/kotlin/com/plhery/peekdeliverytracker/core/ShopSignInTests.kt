@@ -221,6 +221,17 @@ class ShopSignInTests {
         assertFalse(read.copy(state = ShopConnection.State.Check).dueInBackground(10_000 + 30 * hour, waits = true))
     }
 
+    /** A parcel's news has its site read while the app is closed once the last read is 30 minutes old. */
+    @Test
+    fun aParcelsNewsHasItsSiteReadInTheBackgroundHalfAnHourAfterTheLastRead() {
+        val read = ShopConnection("amazon", "amazon.fr", ShopConnection.State.Connected, since = 1_000, background = true, read = 10_000)
+        assertFalse(read.dueOnNews(10_000 + ShopConnection.OPENING_READ_GAP - 1))
+        assertTrue(read.dueOnNews(10_000 + ShopConnection.OPENING_READ_GAP))
+        assertTrue(read.copy(read = null).dueOnNews(1_000 + ShopConnection.OPENING_READ_GAP))
+        assertFalse(read.copy(background = false).dueOnNews(10_000 + ShopConnection.OPENING_READ_GAP))
+        assertFalse(read.copy(state = ShopConnection.State.SignedOut).dueOnNews(10_000 + ShopConnection.OPENING_READ_GAP))
+    }
+
     @Test
     fun readingInTheBackgroundIsAllowedForAShopsSitesAlikeAndAskedOnce() {
         val defaults = MemoryDefaults()

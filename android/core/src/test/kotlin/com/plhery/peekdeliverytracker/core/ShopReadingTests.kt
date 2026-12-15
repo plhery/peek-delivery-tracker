@@ -1,6 +1,10 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.event
+import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
+import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcelConfidence
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
@@ -9,6 +13,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequestWhy
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
 import java.time.Instant
@@ -374,8 +379,8 @@ class ShopReadingTests {
     }
 
     /**
-     * A package on its way that only the phone could follow, the shop's own delivery or one without a number, and not
-     * added yet, is asked for its share link; with one, it is on its way, and gives an order kept its parcel.
+     * A package still to come, shipped or not, that only the phone could follow, the shop's own delivery or one without a
+     * number, and not added yet, is asked for its share link; with one, it is on its way, and gives an order kept its parcel.
      */
     @Test
     fun aShareLinkIsAskedForAPackageOnlyThePhoneCouldFollow() {
@@ -388,7 +393,8 @@ class ShopReadingTests {
         assertTrue(shopShares(onItsWay, key, "Amazon", emptySet(), mapOf(key to ShopImport(order = UUID.randomUUID().toString()))))
         assertFalse(shopShares(parcel(amazonDelivered), key, "Amazon", emptySet(), emptyMap()))
         assertFalse(shopShares(parcel(upsOutForDelivery), key, "Amazon", emptySet(), emptyMap()))
-        assertFalse(shopShares(parcel(notShipped), key, "Amazon", emptySet(), emptyMap()))
+        assertTrue(shopShares(parcel(notShipped), key, "Amazon", emptySet(), emptyMap()))
+        assertFalse(shopShares(parcel(amazonDelivered.replace("\"stage\":\"delivered\"", "\"stage\":\"returned\"")), key, "Amazon", emptySet(), emptyMap()))
         val shippedJson = notShipped.replace("\"stage\":\"registered\"", "\"stage\":\"in_transit\"")
         assertTrue(shopShares(parcel(shippedJson), key, "Amazon", emptySet(), emptyMap()))
 
@@ -492,6 +498,50 @@ class ShopReadingTests {
         assertFalse(shopSiteWaits(listOf(LocalDate.parse("2026-11-29")), phoneFollows = false, today))
         // An order of an unknown day waits.
         assertTrue(shopSiteWaits(listOf(LocalDate.parse("2026-01-01"), null), phoneFollows = false, today))
+        // So does a parcel waiting for its carrier's number.
+        assertTrue(shopSiteWaits(emptyList(), phoneFollows = false, today, numberWaits = true))
+    }
+
+    /**
+     * A parcel added by Amazon's share link that the share page says an outside carrier has, with no number yet, waits
+     * for it: a read opens its Track page again, and gives the server the number it shows, the shop's own never.
+     */
+    @Test
+    fun aParcelAddedByItsShareLinkWaitsForTheOutsideCarriersNumber() {
+        val id = UUID.fromString("00000000-0000-4000-8000-0000000000a1")
+        fun parcel(data: CarrierData, carrier: CarrierId = CarrierId.AmazonOrder, shop: ParcelShop? = ParcelShop(site = "amazon.fr")) =
+            makeParcel(id, events = listOf(event(id, TrackingStage.InTransit, "2026-12-14T10:00:00Z")))
+                .copy(carrier = carrier, shop = shop, carrierData = data)
+        val colisPrive = CarrierData(deliveryCarrier = CarrierId.ColisPrive)
+        val waits = parcel(colisPrive)
+        assertTrue(waits.waitsForShopNumber)
+        assertFalse(parcel(colisPrive.copy(deliveryTrackingNumber = "12345678901234567")).waitsForShopNumber)
+        assertFalse(parcel(colisPrive.copy(originalCarrier = CarrierId.AmazonOrder)).waitsForShopNumber)
+        assertFalse(parcel(CarrierData(deliveryCarrier = CarrierId.AmazonLogistics)).waitsForShopNumber)
+        assertFalse(parcel(CarrierData()).waitsForShopNumber)
+        assertFalse(parcel(colisPrive, shop = null).waitsForShopNumber)
+        assertFalse(parcel(colisPrive, carrier = CarrierId.ColisPrive).waitsForShopNumber)
+
+        val lamp = trackPages(orders)[2].key
+        val other = UUID.fromString("00000000-0000-4000-8000-0000000000a2")
+        val added = mapOf(lamp to ShopImport(parcel = id.toString()), "x/" to ShopImport(order = other.toString()))
+        assertEquals(mapOf(lamp to id), shopNumberWaits(added, listOf(waits, parcel(CarrierData()).copy(id = other))))
+        // Its Track page is read again though Peek follows it without the phone.
+        assertTrue(lamp in shopSettled(added, emptySet()))
+
+        val readAt = Instant.parse("2026-12-15T09:00:00Z")
+        val shipped = notShipped.replace("\"stage\":\"registered\"", "\"stage\":\"in_transit\"")
+            .replace("\"number\":null,\"carrier\":null", "\"number\":\"1234 5678 9012 34567\",\"carrier\":\"Colis Privé\"")
+        val pick = shopPickList(orders, readings(amazonDelivered, upsOutForDelivery, shipped), emptySet(), "Amazon", added).picks.single { it.key == lamp }
+        assertEquals(ShopPick.Kind.InPeek, pick.kind)
+        val request = shopNumberRequest(pick.number, pick, "amazon.fr", "2026-12-13.2", readAt)!!
+        assertEquals("12345678901234567", request.number)
+        assertEquals(TrackingStage.InTransit, request.status?.stage)
+        assertEquals(ShopReadingRequest(site = "amazon.fr", rulesVersion = "2026-12-13.2", readAt = readAt.toString(), number = "CP12345678FR"),
+            shopNumberRequest("cp 1234-5678 fr", null, "amazon.fr", "2026-12-13.2", readAt))
+        assertNull(shopNumberRequest(null, null, "amazon.fr", "2026-12-13.2", readAt))
+        assertNull(shopNumberRequest("AB1", null, "amazon.fr", "2026-12-13.2", readAt))
+        assertNull(shopNumberRequest(pick.number, pick.copy(byShop = true), "amazon.fr", "2026-12-13.2", readAt))
     }
 
     @Test

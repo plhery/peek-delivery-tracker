@@ -10,7 +10,7 @@ import {
   type RouteParameters,
 } from '../../../../../src/server/api';
 import { openShopImport } from '../../../../../src/server/shopImport/access';
-import { checkedShopReading } from '../../../../../src/server/shopImport/routes';
+import { checkedShopReading, checkShopNumber } from '../../../../../src/server/shopImport/routes';
 import { SupabaseError } from '../../../../../src/server/supabase';
 import { clientInputs } from '../../../../../src/server/suggestedInputs';
 import { servedOwnParcel } from '../../../../../src/server/usualPlace';
@@ -25,8 +25,9 @@ export const runtime = 'nodejs';
 /**
  * What the phone read on the shop's page for a parcel it added from that shop (shopImport/readings.ts): the status,
  * the expected day and the updates list, with times and places. A parcel only the phone follows takes them as its
- * scans and summary; one the server follows from a link keeps its own summary and shows the updates among its rows; one
- * its carrier follows takes none (409). Answers the parcel as served.
+ * scans and summary; one the server follows from a link keeps its own summary and shows the updates among its rows, and
+ * is checked at once with the carrier's number the page shows; one its carrier follows takes none (409). Answers the
+ * parcel as served.
  */
 export const POST = apiRoute<PackageParameters>(async (context) => {
   const user = requireUser(context);
@@ -41,6 +42,7 @@ export const POST = apiRoute<PackageParameters>(async (context) => {
     throw new HttpError(404, 'Package not found');
   }
   reading.count('stored');
+  if (reading.number) await checkShopNumber(requireService(context), packageId, user.id);
   const saved = await client.getPackage(packageId);
   if (!saved) throw new SupabaseError('The package could not be reloaded');
   return json({ package: await servedOwnParcel(client, saved, clientInputs(context.request)) });

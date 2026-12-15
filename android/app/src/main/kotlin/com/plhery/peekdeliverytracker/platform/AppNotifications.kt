@@ -48,7 +48,8 @@ import java.util.UUID
  * link's group only ever holds one. A friend who accepted while the app is on screen comes into the shade without a
  * sound or a banner (`willPresent`'s `[.list]`) and [friendActivity] refreshes the friends' notices on the main thread
  * (`.didReceiveFriendActivity`). A link's, whatever the app is doing, has [linkArrived] read its parcel on the main
- * thread (`.didReceiveLinkNotification`), posted or not.
+ * thread (`.didReceiveLinkNotification`), posted or not. A parcel's or a link's, posted or not, is handed to
+ * [parcelNews] on the push's own thread, which may have the parcel's shop read ([ShopBackgroundReads.nudge]).
  *
  * Opening one opens the app's window with the push's data, whose route the window follows
  * ([com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesInbox]), through [OPENING], an alias of MainActivity that
@@ -74,6 +75,8 @@ class AppNotifications(
     },
     /** `.didReceiveLinkNotification`: news of the parcel behind a link, with the link's id. On the main thread. */
     private val linkArrived: (String) -> Unit = {},
+    /** News of a parcel: its route, [NativeRoute.Parcel] or [NativeRoute.Link]. On the push's own thread. */
+    private val parcelNews: (NativeRoute) -> Unit = {},
 ) {
     private val manager = NotificationManagerCompat.from(context)
     private val main = Handler(Looper.getMainLooper())
@@ -101,6 +104,7 @@ class AppNotifications(
         if (route is NativeRoute.Link) {
             if (Looper.myLooper() == Looper.getMainLooper()) linkArrived(route.id) else main.post { linkArrived(route.id) }
         }
+        if (route is NativeRoute.Parcel || route is NativeRoute.Link) parcelNews(route)
         val title = data["title"].orEmpty()
         val told = deviceClockBody(data, use24HourTime = Device.appUses24HourTime(context)) ?: data["body"].orEmpty()
         if (title.isEmpty() && told.isEmpty()) return false

@@ -169,6 +169,15 @@ describe('Import from shops for guests', () => {
       expect(counted).toHaveBeenCalledExactlyOnceWith('amazon', 'amazon.fr', 'phone', 'stored', 'guest');
     });
 
+    it('gives a parcel Peek follows from Amazon\'s link the carrier\'s number its page shows, and checks it at once', async () => {
+      find({}, { carrier: 'amazon-order', tracking_number: 'AMZORDERTEST1' });
+      const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyLinkShopReading').mockResolvedValue(true);
+      const queue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
+      expect((await post({ ...reading, number: 'CP12345678FR' })).status).toBe(200);
+      expect(apply.mock.calls[0]![3].values).toEqual({ shop_number: 'CP12345678FR' });
+      expect(queue).toHaveBeenCalledExactlyOnceWith({ packageId: storedPackage().id, reason: 'changed' });
+    });
+
     it('answers a wrong or missing key, a viewer, an account\'s parcel and one not from a shop alike, and writes nothing', async () => {
       const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyLinkShopReading').mockResolvedValue(true);
       const found = vi.spyOn(SupabaseServiceClient.prototype, 'publicParcel').mockResolvedValue(null);

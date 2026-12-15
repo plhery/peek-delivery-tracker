@@ -25,6 +25,7 @@ import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.ShopConnection
 import com.plhery.peekdeliverytracker.core.ShopPick
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.isArchived
@@ -33,6 +34,7 @@ import com.plhery.peekdeliverytracker.core.openSites
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.shopOwner
 import com.plhery.peekdeliverytracker.core.shopSiteWaits
+import com.plhery.peekdeliverytracker.core.waitsForShopNumber
 import com.plhery.peekdeliverytracker.platform.ShopBackgroundReads
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesInbox
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
@@ -132,10 +134,25 @@ class ShopFinds {
      * them of yet goes to [tell] (its read and the lines), then counts as told. A process the system started for the
      * reads has neither the parcels nor the orders: both are read first, and an account's sites wait for the next check
      * where its parcels can't be read, lest the packages in Peek seem new.
+     *
+     * With [news], the id of a parcel a push brought news of, the parcel's site is read too where the parcel waits for
+     * its carrier's number ([waitsForShopNumber]: it has just shipped with an outside carrier) and the site wasn't read
+     * in the last 30 minutes ([ShopConnection.dueOnNews]), counted as it starts ("shop-import-bg-news-read", by site).
+     * News of a parcel the phone knows came from no shop's share link reads nothing.
      */
-    internal suspend fun readInBackground(source: DeliveriesSource, account: UUID, context: Context, tell: (ShopRead, List<ShopPick>) -> Unit) {
+    internal suspend fun readInBackground(
+        source: DeliveriesSource,
+        account: UUID,
+        context: Context,
+        news: UUID? = null,
+        tell: (ShopRead, List<ShopPick>) -> Unit,
+    ) {
         val now = { AppClock.now().toEpochMilli() }
-        if (source.shopConnections.connections(account).none { it.dueInBackground(now(), waits = true) }) return
+        val connections = source.shopConnections.connections(account)
+        val known = news?.let { id -> source.parcels.value.firstOrNull { it.id == id } }
+        val newsDue = news != null && (known == null || known.carrier == CarrierId.AmazonOrder && known.shop != null) &&
+            connections.any { it.dueOnNews(now()) }
+        if (!newsDue && connections.none { it.dueInBackground(now(), waits = true) }) return
         val session = source.session.value
         source.reload()
         if (session is AuthenticationState.SignedIn && source.listReadAt.value == null) return
@@ -150,12 +167,17 @@ class ShopFinds {
         fun waits(site: String): Boolean {
             val kept = source.shopImports.of(account, site).values.mapNotNull { line -> line.orderId?.let { id -> orders.firstOrNull { it.id == id } } }
             val phoneFollows = parcels.any { it.shop?.site == site && it.syncStatus == SyncStatus.Unsupported && !it.isDelivered && !it.isArchived }
-            return shopSiteWaits(kept.map { order -> orderDay(order.orderedOn ?: order.createdAt) }, phoneFollows, today)
+            val numberWaits = parcels.any { it.shop?.site == site && it.waitsForShopNumber }
+            return shopSiteWaits(kept.map { order -> orderDay(order.orderedOn ?: order.createdAt) }, phoneFollows, today, numberWaits)
         }
-        fun due(connection: ShopConnection?) = connection != null && connection.dueInBackground(now(), waits(connection.site))
+        // The site of the parcel the push was about, where it waits for its number.
+        val newsSite = if (newsDue) parcels.firstOrNull { it.id == news }?.takeIf { it.waitsForShopNumber }?.shop?.site else null
+        fun onNews(connection: ShopConnection) = connection.site == newsSite && connection.dueOnNews(now())
+        fun due(connection: ShopConnection?) = connection != null && (connection.dueInBackground(now(), waits(connection.site)) || onNews(connection))
         if (source.shopConnections.connections(account).none(::due)) return
         reading.withLock {
             readEach(source, account, ::due) { read ->
+                if (newsSite == read.site.site) source.action("shop-import-bg-news-read", reason = read.site.site)
                 val page = try {
                     source.shopPages.page(context, read.profile, read::keeps, read)
                 } catch (_: RuntimeException) {

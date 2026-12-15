@@ -4409,15 +4409,16 @@ export class TrackingSyncService {
         // An international operator outage must not hide a confirmed local delivery, nor
         // the post of the country a postal item is looked up from when nothing names one; nor the partner an answer
         // without history names, a carrier that set its scans aside once it handed the parcel over (JRT to DHL).
-        savedPartner = deliveryHandoff(carrierId, trackingNumber, metadata, lookupCountry)
+        savedPartner = partnerHandoff(carrierId, trackingNumber, withShopNumber(metadata, parcel, carrierId), lookupCountry)
           ?? noHistoryHandoff(carrierId, trackingNumber, error, lookupCountry);
         if (!savedPartner) throw error;
         originError = error;
         origin = { delivery_carrier: savedPartner.carrier, delivery_tracking_number: savedPartner.number };
       }
+      origin = withShopNumber(origin, parcel, carrierId);
       let fallbackError: string | null = null;
       // The country the parcel was looked up from proposes a postal item's destination post only when nothing names one.
-      const proposed = savedPartner ?? deliveryHandoff(carrierId, trackingNumber, origin, lookupCountry);
+      const proposed = savedPartner ?? partnerHandoff(carrierId, trackingNumber, origin, lookupCountry);
       const candidate = proposed && await royalBrowserAllowed(proposed.carrier, 'handoff') ? proposed : null;
       const previousProbe = candidate ? previousDeliveryProbe(parcel, candidate.carrier, candidate.number) : null;
       const originUpdate = typeof origin.last_update === 'string' ? origin.last_update : previousProbe?.origin_update ?? null;
@@ -4647,6 +4648,26 @@ function providerIdentification(
   const watermark = Date.parse(String(routing.last_event_at ?? ''));
   return events.some((event) => progress(event) && Date.parse(String(event.occurred_at)) <= now.getTime() + 3_600_000)
     || stored.some((event) => progress(event) && Date.parse(String(event.occurred_at)) === watermark);
+}
+
+/**
+ * `result` with the carrier's number the phone read on the shop's page for a parcel followed from Amazon's share link
+ * (`shop_number`, shopImport/readings.ts): the shared page names the carrier that delivers it but never its number, so
+ * the number makes that carrier the parcel's delivery partner, asked as any other and following it once it scans.
+ */
+function withShopNumber<T extends CarrierResult | JsonObject>(result: T, parcel: JsonObject, carrierId: string): T {
+  const number = parcel.shop_number;
+  if (carrierId !== 'amazon-order' || typeof number !== 'string' || !number || result.delivery_tracking_number) return result;
+  return { ...result, delivery_tracking_number: number };
+}
+
+/**
+ * The delivery partner a check asks (`deliveryHandoff`), but none for a parcel followed from Amazon's share link without
+ * the number the phone read (`withShopNumber`): the parcel's own number is the link's token, which no carrier knows.
+ */
+function partnerHandoff(carrierId: string, trackingNumber: string, result: CarrierResult | JsonObject, country: string | null): DeliveryHandoff | null {
+  if (carrierId === 'amazon-order' && !result.delivery_tracking_number) return null;
+  return deliveryHandoff(carrierId, trackingNumber, result as CarrierResult, country);
 }
 
 /**

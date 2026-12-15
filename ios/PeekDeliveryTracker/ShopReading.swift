@@ -260,18 +260,38 @@ enum ShopReading {
     }
 
     /// Whether a read asks the shop for the share link of a package whose Track page it read (`parcel`, by `key`): one
-    /// on its way, not in Peek yet, that the shop delivers itself (`shop` being its name) or whose page names no
-    /// carrier's number, so that only the phone could follow it. Peek's server follows it from its share link.
+    /// still to come, shipped or not, not in Peek yet, that the shop delivers itself (`shop` being its name) or whose
+    /// page names no carrier's number yet, so that only the phone could follow it. Peek's server follows it from its
+    /// share link: it sees the package ship, and the outside carrier that takes it, whose number a later read gives it
+    /// (`Parcel.waitsForShopNumber`).
     static func shares(_ parcel: ShopReaderParcel, key: String, shop: String, inPeek: Set<String>,
                        added: [String: ShopImport]) -> Bool {
-        guard added[key]?.parcel == nil, let stage = parcel.trackingStage, shipped.contains(stage) else { return false }
+        guard added[key]?.parcel == nil, !ended.contains(parcel.trackingStage) else { return false }
         guard let number = parcel.number.map(Self.number), !number.isEmpty else { return true }
         return !inPeek.contains(number) && parcel.carrier.map { fold($0) == fold(shop) } == true
     }
 
-    /// A package's stages between leaving the shop and being delivered.
-    private static let shipped: Set<TrackingStage> = [.accepted, .inTransit, .outForDelivery, .customs, .failedAttempt,
-                                                      .readyForPickup]
+    /// The stages a package has come to its end in.
+    private static let ended: Set<TrackingStage?> = [.delivered, .returned]
+
+    /// The site's lines added as parcels that wait for their carrier's number (`Parcel.waitsForShopNumber`, among
+    /// `parcels`), by key: a read opens their Track pages again, though Peek follows them without the phone (`settled`).
+    static func numberWaits(_ added: [String: ShopImport], parcels: [Parcel]) -> [String: UUID] {
+        let waiting = Set(parcels.filter(\.waitsForShopNumber).map(\.id))
+        return added.compactMapValues { line in line.parcel.flatMap { waiting.contains($0) ? $0 : nil } }
+    }
+
+    /// What a read tells the server of a parcel that waits for its carrier's number (`Parcel.waitsForShopNumber`): the
+    /// `number` its Track page or its orders page shows, with what its Track page said where it was read (`pick`). Nil
+    /// where the page shows no number the server takes, or the shop's own (the page naming the shop as its carrier).
+    static func numberRequest(_ number: String?, pick: ShopPick?, site: String, rulesVersion: String,
+                              readAt: Date) -> ShopReadingRequest? {
+        guard pick?.byShop != true, let written = number.map(Self.number), (4...40).contains(written.count) else { return nil }
+        var request = pick.flatMap { readingRequest($0, site: site, rulesVersion: rulesVersion, readAt: readAt) }
+            ?? ShopReadingRequest(site: site, rulesVersion: rulesVersion, readAt: ISO8601DateFormatter().string(from: readAt))
+        request.number = written
+        return request
+    }
 
     /// The site's lines added as parcels that Peek follows without the phone (`added`, by key; `followed`, the parcels
     /// the phone follows): their Track pages would tell Peek nothing, so a read opens none for them.
@@ -539,4 +559,17 @@ struct ShopImports {
     static func key(_ account: UUID) -> String { "sdt.shopImports.v1.\(account.uuidString.lowercased())" }
 
     static func seenKey(_ account: UUID) -> String { "sdt.shopImportsSeen.v1.\(account.uuidString.lowercased())" }
+}
+
+extension Parcel {
+    /// Whether this parcel, added from a shop by its share link, waits for its carrier's number: Peek's server follows it
+    /// from the link, whose page names the outside carrier that has it but never its number, and the server holds none
+    /// yet (`delivery_tracking_number`), nor followed the parcel to that carrier. A read then opens its Track page again,
+    /// and gives the server the number the page shows (`ShopReading.numberRequest`).
+    var waitsForShopNumber: Bool {
+        guard carrier == .amazonOrder, shop != nil, !isArchived, currentStage != .delivered, currentStage != .returned,
+              let data = carrierData, let partner = data.deliveryCarrier, !partner.rawValue.hasPrefix("amazon")
+        else { return false }
+        return (data.deliveryTrackingNumber ?? "").isEmpty && data.originalCarrier == nil
+    }
 }

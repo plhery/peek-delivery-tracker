@@ -12765,6 +12765,7 @@ data class ShopReadingRequest(
     val status: ShopReadingRequestStatus? = null,
     val expectedDelivery: String? = null,
     val updates: List<ShopReadingUpdate>? = null,
+    val number: String? = null,
 )
 
 @Serializable

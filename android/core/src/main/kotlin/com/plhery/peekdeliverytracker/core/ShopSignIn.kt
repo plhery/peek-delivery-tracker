@@ -145,6 +145,13 @@ data class ShopConnection(
     fun dueInBackground(now: Long, waits: Boolean): Boolean =
         state == State.Connected && background && now - (read ?: since) >= (if (waits) BACKGROUND_WAITING_GAP else BACKGROUND_GAP) - BACKGROUND_EARLY
 
+    /**
+     * Whether news of a parcel of the site that waits for its carrier's number ([waitsForShopNumber]), as a push brings
+     * it, has Peek read the site while the app is closed at [now]: connected, allowed to ([background]), and last read
+     * [OPENING_READ_GAP] or longer ago.
+     */
+    fun dueOnNews(now: Long): Boolean = state == State.Connected && background && now - (read ?: since) >= OPENING_READ_GAP
+
     companion object {
         /** The shortest time between two reads of a site on opening: 30 minutes, in milliseconds. */
         const val OPENING_READ_GAP = 30 * 60 * 1000L

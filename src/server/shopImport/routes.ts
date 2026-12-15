@@ -2,6 +2,7 @@ import 'server-only';
 
 import type { NextRequest } from 'next/server';
 import { HttpError, json, noContent } from '../api';
+import { wakeSyncWorker } from '../background';
 import { recordShopImportRead, recordShopImportReading, recordShopImportSettings } from '../metrics';
 import { appPlatform, type NativePlatform } from '../nativeVerification';
 import type { JsonObject } from '../types';
@@ -10,6 +11,7 @@ import { keptShopUpdates, readShopReading, shopEventRows } from './readings';
 import { SHOP_RULES_SCHEMA, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop, type ShopRules } from './rules';
 import { shopFollow, type ShopFollow } from './served';
 import type { ShopImportSettings } from './settings';
+import { SupabaseError, type SupabaseServiceClient } from '../supabase';
 
 /**
  * What the account's routes of Import from shops and the guests' share (app/api/account/shop-import,
@@ -65,6 +67,11 @@ export interface CheckedShopReading {
   site: string;
   follow: ShopFollow;
   write: ShopReadingWrite;
+  /**
+   * The carrier's number the reading gives a parcel the server follows from a share link: once written, the parcel is
+   * checked at once, which asks that carrier with it. The apps send it while the parcel shows no delivery number.
+   */
+  number: string | null;
   /** Counts how the write ended: stored, or not found when the parcel went in between. */
   count(outcome: 'stored' | 'not_found'): void;
 }
@@ -73,7 +80,8 @@ export interface CheckedShopReading {
  * Checks what the phone read on the shop's page for `parcel`, the stored row of a parcel it added from that shop, or
  * null for none (readings.ts): 404 for a parcel not added from a shop, 409 for one its carrier follows or whose site is
  * paused, 400 for a malformed reading. A parcel only the phone follows takes the updates as its scans and summary; one
- * the server follows from a link keeps them beside its rows (`shop_updates`). Each refusal is counted.
+ * the server follows from a link keeps them beside its rows (`shop_updates`), and the carrier's number the page shows
+ * (`shop_number`). Each refusal is counted.
  */
 export function checkedShopReading(parcel: JsonObject | null, settings: ShopImportSettings, body: JsonObject, who: ShopImportWho): CheckedShopReading {
   const site = typeof parcel?.shop_site === 'string' ? parcel.shop_site : null;
@@ -92,6 +100,8 @@ export function checkedShopReading(parcel: JsonObject | null, settings: ShopImpo
     throw new HttpError(409, 'Import from that site is paused', undefined, { code: 'shop_paused' });
   }
   const reading = readShopReading(body, rules, site);
+  // Only a parcel the server follows from a share link takes a number.
+  const number = follow === 'server' ? reading.number : null;
   const write: ShopReadingWrite = follow === 'phone' ? {
     readAt: reading.readAt,
     values: {
@@ -102,8 +112,21 @@ export function checkedShopReading(parcel: JsonObject | null, settings: ShopImpo
     events: shopEventRows(reading),
     updates: null,
   } : {
-    readAt: reading.readAt, values: {}, events: [],
+    readAt: reading.readAt, values: number ? { shop_number: number } : {}, events: [],
     updates: keptShopUpdates(reading, parcel.shop_updates) as unknown as Array<Record<string, string>>,
   };
-  return { rules, site, follow, write, count: (outcome) => recordShopImportReading(rules.shop, site, follow, outcome, who) };
+  return { rules, site, follow, write, number, count: (outcome) => recordShopImportReading(rules.shop, site, follow, outcome, who) };
+}
+
+/**
+ * Checks the parcel a reading gave a carrier's number at once (`CheckedShopReading.number`), which asks that carrier
+ * with it: an account's parcel for `userId`, a guest's without. One that can't be queued waits for its scheduled check.
+ */
+export async function checkShopNumber(service: SupabaseServiceClient, packageId: string, userId: string | null): Promise<void> {
+  try {
+    await service.enqueueSyncJob({ ...userId ? { userId } : {}, packageId, reason: 'changed' });
+    wakeSyncWorker();
+  } catch (error) {
+    if (!(error instanceof SupabaseError)) throw error;
+  }
 }

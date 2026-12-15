@@ -14,7 +14,10 @@ import type { ShopRules } from './rules';
  *   the reading sets its stage, status line and expected day;
  * - a parcel the server follows from a link with no places (Amazon's share link): its check keeps the stage, status
  *   line and expected day, and the phone's updates are kept beside its rows (`packages.shop_updates`) and shown in
- *   their place when the parcel is served (`withShopReading`), so they notify nothing and the check never meets them;
+ *   their place when the parcel is served (`withShopReading`), so they notify nothing and the check never meets them.
+ *   The carrier's number the page shows once an outside carrier has the parcel (`number`), which the shared page never
+ *   names, is kept too (`packages.shop_number`): the check asks that carrier with it, as the parcel's delivery partner,
+ *   and follows the parcel there once it has scanned it;
  * - a parcel the server follows from a carrier's number: the carrier gives the scans, and a reading is refused.
  */
 
@@ -28,6 +31,8 @@ const STAGES: ReadonlySet<string> = new Set<ApiStage>(['pending', 'registered', 
 const DATE_TIME = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?(?:Z|[+-]\d{2}:\d{2})$/;
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const CODE = /^[A-Z0-9_]{1,64}$/;
+/** A carrier's number, as the handover to a delivery partner takes it. */
+const NUMBER = /^[A-Z0-9]{4,40}$/;
 
 export interface ShopUpdate {
   /** `shop:<shop>:<hash>`: the same update read again keeps its id. */
@@ -49,6 +54,8 @@ export interface ShopReading {
   statusText: string | null;
   expectedDelivery: string | null | undefined;
   updates: ShopUpdate[];
+  /** The carrier's number the page shows, capitals and digits alone; null where it shows none. */
+  number: string | null;
 }
 
 function text(value: unknown, name: string, most: number): string | null {
@@ -125,8 +132,10 @@ export function readShopReading(body: JsonObject, rules: ShopRules, site: string
   }
   const updates = [...byId.values()].sort((a, b) => Date.parse(a.occurred_at) - Date.parse(b.occurred_at));
   const newest = updates.at(-1);
+  const written = text(body.number, 'number', 60)?.toUpperCase().replace(/[\s-]/g, '') ?? null;
+  if (written !== null && !NUMBER.test(written)) throw new HttpError(400, 'number must be the carrier\'s number, 4 to 40 letters and digits');
   return {
-    site, rulesVersion, readAt, updates, expectedDelivery,
+    site, rulesVersion, readAt, updates, expectedDelivery, number: written,
     stage: stageOf(rules, status.stage, status.code) ?? newest?.stage ?? null,
     statusText: text(status.text, 'status.text', 200) ?? newest?.text ?? null,
   };

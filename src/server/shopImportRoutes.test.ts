@@ -219,6 +219,22 @@ describe('Import from shops', () => {
       expect(written.updates).toEqual([expect.objectContaining({ text: 'Out for delivery', place: 'Example Town', seen_at: '2026-12-12T10:00:00.000Z' })]);
     });
 
+    it('gives a parcel Peek follows from Amazon\'s link the carrier\'s number its page shows, and checks it at once', async () => {
+      stored({ tracking_number: 'AMZORDERTEST1', carrier: 'amazon-order', shop_site: 'amazon.fr' });
+      const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyShopReading').mockResolvedValue(true);
+      const queue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
+      expect((await post({ ...reading, number: 'cp 1234-5678 fr' })).status).toBe(200);
+      expect(apply.mock.calls[0]![3].values).toEqual({ shop_number: 'CP12345678FR' });
+      expect(queue).toHaveBeenCalledWith({ userId, packageId, reason: 'changed' });
+      // A reading without one, or for a parcel only the phone follows, checks nothing.
+      expect((await post(reading)).status).toBe(200);
+      stored({ tracking_number: LOGISTICS, carrier: 'amazon-logistics', shop_site: 'amazon.fr' });
+      expect((await post({ ...reading, number: 'CP12345678FR' })).status).toBe(200);
+      expect(apply.mock.calls[2]![3].values).not.toHaveProperty('shop_number');
+      expect(queue).toHaveBeenCalledTimes(1);
+      expect((await post({ ...reading, number: 'n°?' })).status).toBe(400);
+    });
+
     it('is refused for a parcel its carrier follows, one not added from a shop, and while its site is paused', async () => {
       const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyShopReading').mockResolvedValue(true);
       stored({ tracking_number: '6A12345678901', carrier: 'colissimo', shop_site: 'amazon.fr' });

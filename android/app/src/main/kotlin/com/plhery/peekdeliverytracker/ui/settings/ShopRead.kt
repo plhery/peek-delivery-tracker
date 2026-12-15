@@ -22,6 +22,7 @@ import com.plhery.peekdeliverytracker.core.ShopPick
 import com.plhery.peekdeliverytracker.core.ShopPickList
 import com.plhery.peekdeliverytracker.core.ShopPickOrder
 import com.plhery.peekdeliverytracker.core.ShopReaderAnswer
+import com.plhery.peekdeliverytracker.core.ShopReaderOrder
 import com.plhery.peekdeliverytracker.core.ShopReaderParcel
 import com.plhery.peekdeliverytracker.core.ShopShared
 import com.plhery.peekdeliverytracker.core.TrackingInputMatch
@@ -44,6 +45,8 @@ import com.plhery.peekdeliverytracker.core.ordersUrl
 import com.plhery.peekdeliverytracker.core.shopCarrier
 import com.plhery.peekdeliverytracker.core.shopLabel
 import com.plhery.peekdeliverytracker.core.shopNumber
+import com.plhery.peekdeliverytracker.core.shopNumberRequest
+import com.plhery.peekdeliverytracker.core.shopNumberWaits
 import com.plhery.peekdeliverytracker.core.shopNumbering
 import com.plhery.peekdeliverytracker.core.shopPageSample
 import com.plhery.peekdeliverytracker.core.shopPickList
@@ -147,8 +150,10 @@ internal sealed interface ShopSendState {
  * ([attach]): the orders page the rules name and the next ones (at most three), then the Track pages of the newest
  * packages (at most ten) but those added as parcels Peek follows without the phone, each read by the shop reader
  * ([reader], with the shop's rules as served, [served]) once it has loaded, and given up after [PAGE_TIMEOUT]. Where the
- * rules say how, the shop is asked for the share link of a package on its way that only the phone could follow (at most
- * five), which Peek's server follows once it is added. A sign-in or check page stops it. It ends with the pick list, or why there is none ([state]), and what
+ * rules say how, the shop is asked for the share link of a package still to come, shipped or not, that only the phone
+ * could follow (at most five), which Peek's server follows once it is added. A parcel added by its share link that an
+ * outside carrier has now has its Track page read again, and the server is given the carrier's number it shows. A
+ * sign-in or check page stops it. It ends with the pick list, or why there is none ([state]), and what
  * the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone during a read but an
  * order's number: what each line added became is kept on this device ([imports], for [account]), and an order kept
  * without a number takes the first one its packages show.
@@ -289,7 +294,9 @@ internal class ShopRead(
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
         val added = imports.of(account, site.site)
         val followed = source.parcels.value.filter { it.syncStatus == SyncStatus.Unsupported && it.shop?.site == site.site }.map { it.id }.toSet()
-        val tracks = trackPages(orders, shopSettled(added, followed))
+        // A parcel added by its share link that an outside carrier has now has its Track page read again, for the number.
+        val numberWaits = shopNumberWaits(added, source.parcels.value)
+        val tracks = trackPages(orders, shopSettled(added, followed) - numberWaits.keys)
         val readings = mutableMapOf<String, ShopReaderParcel>()
         val shares = mutableMapOf<String, String>()
         var asked = 0
@@ -326,6 +333,7 @@ internal class ShopRead(
             }
         }
         refresh(source, list)
+        giveNumbers(source, list, orders, numberWaits)
         if (list.picks.none { it.pickable && it.key !in done }) {
             val inPeek = done.isNotEmpty() || list.picks.any { it.kind == ShopPick.Kind.InPeek }
             return end(if (inPeek) ShopReadState.AllInPeek(list) else ShopReadState.Nothing, ShopReadResultRequestOutcome.Nothing)
@@ -348,6 +356,28 @@ internal class ShopRead(
             val reading = shopReadingRequest(pick, site.site, rules.version, readAt) ?: continue
             try {
                 source.shopImportClient.reading(parcel.id, reading)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    /**
+     * Gives each parcel of [numberWaits] (by line) that waits for its carrier's number the one its Track page shows, else its
+     * line of the orders page ([orders]): Peek's server asks that carrier with it at once, and follows the parcel there
+     * once it has scanned it. Counted as the server takes it ("shop-import-share-numbered", by site); one that doesn't
+     * reach the server waits for the next read.
+     */
+    private suspend fun giveNumbers(source: DeliveriesSource, list: ShopPickList, orders: List<ShopReaderOrder>, numberWaits: Map<String, UUID>) {
+        if (numberWaits.isEmpty()) return
+        val said = orders.flatMap { it.packages.orEmpty() }.associateBy { it.key }
+        for ((key, id) in numberWaits) {
+            val pick = list.picks.firstOrNull { it.key == key }
+            val request = shopNumberRequest(pick?.number ?: said[key]?.number, pick, site.site, rules.version, readAt) ?: continue
+            try {
+                source.shopImportClient.reading(id, request)
+                source.action("shop-import-share-numbered", reason = site.site)
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {

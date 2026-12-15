@@ -7617,6 +7617,39 @@ describe('TrackingSyncService', () => {
     expect(saved.carrier).toBe('z-leading');
   });
 
+  it('asks the carrier Amazon\'s shared page names with the number the phone read on the shop\'s page, then follows the parcel there', async () => {
+    const store = eventStore();
+    // Amazon's shared page names Colis Privé and never its number, which the phone read on the shop's own page. Numbers,
+    // links, wording and clocks are invented.
+    const shared: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', current_stage_source: 'carrier_map',
+      last_status_text: 'Arriving Friday', provider_code: 'SHIPPED', summary_only: true, last_update: null,
+      delivery_carrier: 'colis-prive', events: [] };
+    const scanned: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-12-15T07:00:00Z',
+      events: [{ time: '2026-12-15T07:00:00Z', description: 'Parcel taken in charge', stage: 'in_transit' }] };
+    const adapter = { fetch: vi.fn(async (carrier: string) => carrier === 'amazon-order' ? shared : scanned) };
+    let saved: JsonObject = { id: 'shop-number', carrier: 'amazon-order', tracking_number: 'SYNTHSHARETOKEN1',
+      tracking_url: 'https://www.amazon.fr/progress-tracker/package/share/?unique=synthshare1', current_stage: 'registered',
+      created_at: '2026-12-12T15:00:00Z', one_off: true, shop_number: null };
+    const check = async (at: string) => {
+      await new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+        .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+      saved = { ...saved, ...store.client.applyTrackingSync.mock.calls.at(-1)![1] };
+      return saved.carrier_data as JsonObject;
+    };
+    // Without the number, the shared page alone is asked: its token is no number of Colis Privé's.
+    let data = await check('2026-12-15T06:00:00Z');
+    expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['amazon-order']);
+    expect(data).toMatchObject({ delivery_carrier: 'colis-prive' });
+    expect(data.delivery_probe).toBeUndefined();
+    // With it, Colis Privé is asked with it, and takes the parcel over once it has scanned it.
+    saved = { ...saved, shop_number: '12345678901234567' };
+    data = await check('2026-12-15T09:00:00Z');
+    expect(adapter.fetch.mock.calls.slice(1).map((call) => call.slice(0, 2))).toEqual([['amazon-order', 'SYNTHSHARETOKEN1'], ['colis-prive', '12345678901234567']]);
+    expect(data).toMatchObject({ active_tracking_carrier: 'colis-prive', active_tracking_number: '12345678901234567',
+      original_carrier: 'amazon-order', original_tracking_number: 'SYNTHSHARETOKEN1' });
+    expect(saved.carrier).toBe('amazon-order');
+  });
+
   it('asks the delivery carrier a provider names while the carrier the parcel is filed under does not know the number', async () => {
     vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const store = eventStore();

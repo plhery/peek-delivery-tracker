@@ -334,8 +334,9 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertNil(line?.number)
     }
 
-    /// A package on its way that only the phone could follow, the shop's own delivery or one without a number, and not
-    /// added yet, is asked for its share link; with one, it is on its way, and gives an order kept its parcel.
+    /// A package still to come, shipped or not, that only the phone could follow, the shop's own delivery or one without a
+    /// number, and not added yet, is asked for its share link; with one, it is on its way, and gives an order kept its
+    /// parcel.
     func testAShareLinkIsAskedForAPackageOnlyThePhoneCouldFollow() throws {
         let parcel = { (json: String) in ShopReaderAnswer.of(json)!.parcel! }
         let onItsWay = parcel(Self.amazonDelivered.replacingOccurrences(of: #""stage":"delivered","text""#, with: #""stage":"in_transit","text""#))
@@ -346,7 +347,9 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertTrue(ShopReading.shares(onItsWay, key: key, shop: "Amazon", inPeek: [], added: [key: ShopImport(order: UUID())]))
         XCTAssertFalse(ShopReading.shares(parcel(Self.amazonDelivered), key: key, shop: "Amazon", inPeek: [], added: [:]))
         XCTAssertFalse(ShopReading.shares(parcel(Self.upsOutForDelivery), key: key, shop: "Amazon", inPeek: [], added: [:]))
-        XCTAssertFalse(ShopReading.shares(parcel(Self.notShipped), key: key, shop: "Amazon", inPeek: [], added: [:]))
+        XCTAssertTrue(ShopReading.shares(parcel(Self.notShipped), key: key, shop: "Amazon", inPeek: [], added: [:]))
+        let returned = parcel(Self.amazonDelivered.replacingOccurrences(of: #""stage":"delivered""#, with: #""stage":"returned""#))
+        XCTAssertFalse(ShopReading.shares(returned, key: key, shop: "Amazon", inPeek: [], added: [:]))
         let shipped = parcel(Self.notShipped.replacingOccurrences(of: #""stage":"registered""#, with: #""stage":"in_transit""#))
         XCTAssertTrue(ShopReading.shares(shipped, key: key, shop: "Amazon", inPeek: [], added: [:]))
 
@@ -369,6 +372,56 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(line.share, "https://amzn.eu/d/synthLink")
         let kept = UUID()
         XCTAssertEqual(ShopReading.numbering(with, kept: [ShopReading.orderKey("402-0000000-0000002"): kept]).map(\.pick.key), [lamp])
+    }
+
+    /// A parcel added by Amazon's share link that the share page says an outside carrier has, with no number yet, waits
+    /// for it: a read opens its Track page again, and gives the server the number it shows, the shop's own never.
+    func testAParcelAddedByItsShareLinkWaitsForTheOutsideCarriersNumber() throws {
+        let id = UUID(uuidString: "00000000-0000-4000-8000-0000000000a1")!
+        func parcel(_ data: CarrierData, carrier: CarrierID = .amazonOrder, shop: ParcelShop? = ParcelShop(site: "amazon.fr")) -> Parcel {
+            var parcel = Parcel(id: id, trackingNumber: "SYNTHSHARETOKEN0000000000000001", label: "Lampe", carrier: carrier,
+                                createdAt: "2026-12-12T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+            parcel.shop = shop
+            parcel.carrierData = data
+            return parcel
+        }
+        let laPoste = CarrierData(deliveryCarrier: .laPoste)
+        let waits = parcel(laPoste)
+        XCTAssertTrue(waits.waitsForShopNumber)
+        var numbered = laPoste
+        numbered.deliveryTrackingNumber = "6A00000000014"
+        XCTAssertFalse(parcel(numbered).waitsForShopNumber)
+        var handedOver = laPoste
+        handedOver.originalCarrier = .amazonOrder
+        XCTAssertFalse(parcel(handedOver).waitsForShopNumber)
+        XCTAssertFalse(parcel(CarrierData(deliveryCarrier: .amazonLogistics)).waitsForShopNumber)
+        XCTAssertFalse(parcel(CarrierData()).waitsForShopNumber)
+        XCTAssertFalse(parcel(laPoste, shop: nil).waitsForShopNumber)
+        XCTAssertFalse(parcel(laPoste, carrier: .laPoste).waitsForShopNumber)
+
+        let lamp = ShopReading.trackPages(orders)[2].key
+        let other = UUID(uuidString: "00000000-0000-4000-8000-0000000000a2")!
+        var otherParcel = parcel(CarrierData())
+        otherParcel.id = other
+        let added = [lamp: ShopImport(parcel: id), "x/": ShopImport(order: other)]
+        XCTAssertEqual(ShopReading.numberWaits(added, parcels: [waits, otherParcel]), [lamp: id])
+        // Its Track page is read again though Peek follows it without the phone.
+        XCTAssertTrue(ShopReading.settled(added, followed: []).contains(lamp))
+
+        let readAt = Date(timeIntervalSince1970: 1_797_325_200)
+        let shipped = Self.notShipped.replacingOccurrences(of: #""stage":"registered""#, with: #""stage":"in_transit""#)
+            .replacingOccurrences(of: #""number":null,"carrier":null"#, with: #""number":"6A 0000 0000 014","carrier":"Colissimo""#)
+        let pick = try XCTUnwrap(ShopReading.pickList(orders, readings: readings(Self.amazonDelivered, Self.upsOutForDelivery, shipped),
+                                                      inPeek: [], shop: "Amazon", added: added).picks.first { $0.key == lamp })
+        XCTAssertEqual(pick.kind, .inPeek)
+        let request = try XCTUnwrap(ShopReading.numberRequest(pick.number, pick: pick, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: readAt))
+        XCTAssertEqual(request.number, "6A00000000014")
+        XCTAssertEqual(request.status?.stage, .inTransit)
+        XCTAssertEqual(ShopReading.numberRequest("cp 1234-5678 fr", pick: nil, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: readAt),
+                       ShopReadingRequest(site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: ISO8601DateFormatter().string(from: readAt),
+                                          number: "CP12345678FR"))
+        XCTAssertNil(ShopReading.numberRequest(nil, pick: nil, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: readAt))
+        XCTAssertNil(ShopReading.numberRequest("AB1", pick: nil, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: readAt))
     }
 
     func testWhatALineBecameAndTheLinesShownAreKeptByAccountAndSite() throws {

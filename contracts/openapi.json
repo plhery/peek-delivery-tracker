@@ -171846,6 +171846,11 @@
               "$ref": "#/components/schemas/ShopReadingUpdate"
             },
             "description": "The page's updates list, the same update read again keeping its place."
+          },
+          "number": {
+            "type": "string",
+            "maxLength": 60,
+            "description": "The carrier's number the page shows, for a parcel Peek's server follows from the shop's share link, which names the carrier delivering it but never its number: the server asks that carrier with it at once, and follows the parcel there once the carrier has scanned it. Ignored for other parcels."
           }
         }
       },

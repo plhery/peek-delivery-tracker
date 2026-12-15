@@ -162057,6 +162057,7 @@ export interface ApiShopReadingRequest {
 };
   "expectedDelivery"?: string | null;
   "updates"?: Array<ApiShopReadingUpdate>;
+  "number"?: string;
 }
 
 export interface ApiShopReadResultRequest {

@@ -28,6 +28,7 @@ import com.plhery.peekdeliverytracker.platform.BuildSettings
 import com.plhery.peekdeliverytracker.platform.CustomTabSignIn
 import com.plhery.peekdeliverytracker.platform.NotificationPermission
 import com.plhery.peekdeliverytracker.platform.PreferencesDefaults
+import com.plhery.peekdeliverytracker.platform.ShopBackgroundReads
 import com.plhery.peekdeliverytracker.platform.Store
 import com.plhery.peekdeliverytracker.ui.draw.phoneLocales
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
@@ -101,7 +102,8 @@ open class PeekApplication : Application(), Configuration.Provider {
     /**
      * The notifications posted from a push ([AppNotifications]), on whatever thread it comes: whether the app is on
      * screen is its windows', read from the state they publish to any thread, and a friend's that comes then refreshes
-     * the stores' notices on the main thread, once there are stores. A link's has its parcel read then.
+     * the stores' notices on the main thread, once there are stores. A link's has its parcel read then. A parcel's or a
+     * link's may have the parcel's shop read ([ShopBackgroundReads.nudge]).
      */
     internal val posted by lazy {
         AppNotifications(
@@ -109,6 +111,7 @@ open class PeekApplication : Application(), Configuration.Provider {
             onScreen = { foreground.lifecycle.currentStateFlow.value.isAtLeast(Lifecycle.State.STARTED) },
             friendActivity = { container.value?.friendActivity() },
             linkArrived = { container.value?.linkNotified(it) },
+            parcelNews = { ShopBackgroundReads.nudge(this, it) },
         )
     }
 

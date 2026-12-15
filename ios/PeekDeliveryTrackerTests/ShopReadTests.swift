@@ -142,6 +142,7 @@ final class ShopReadTests: XCTestCase {
         var linksRead: [String] = []
         var shared: [String] = []
         var shareFailed: [String] = []
+        var shareNumbered: [String] = []
 
         var adder: ShopRead.Adder {
             ShopRead.Adder(
@@ -168,6 +169,7 @@ final class ShopReadTests: XCTestCase {
                     return links[link]
                 },
                 shared: { [self] site in shared.append(site) },
+                shareNumbered: { [self] site in shareNumbered.append(site) },
                 shareFailed: { [self] why in shareFailed.append(why) }
             )
         }
@@ -521,6 +523,31 @@ final class ShopReadTests: XCTestCase {
         // Once shown, its lines are seen.
         ShopFinds(now: { Date() }).shown(read, imports: imports)
         XCTAssertEqual(imports.seen(account, site: "amazon.fr"), Set(list.picks.filter(\.pickable).map(\.key)))
+    }
+
+    /// The lamp, added by its share link, which Amazon's shared page says La Poste has now with no number yet, has its
+    /// Track page read again though Peek follows it without the phone; the server is given the number it shows, counted.
+    func testAParcelAddedByItsShareLinkIsGivenTheNumberItsTrackPageShows() async throws {
+        let shipped = ShopReadingTests.notShipped.replacingOccurrences(of: #""stage":"registered""#, with: #""stage":"in_transit""#)
+            .replacingOccurrences(of: #""number":null,"carrier":null"#, with: #""number":"6A00000000014","carrier":"Colissimo""#)
+        let pages = Self.pages()
+        let page = AnswerPage { url in (url.query ?? "").contains("SynthShip03") ? shipped : pages(url) }
+        let read = read(page)
+        let lamp = ShopReading.trackPages(try XCTUnwrap(ShopReaderAnswer.of(ShopReadingTests.ordersJSON)?.orders))[2].key
+        let shared = UUID()
+        let added = Added()
+        let outcome = await read.run(ShopRead.Holding(added: [lamp: ShopImport(parcel: shared)], numberWaits: [lamp: shared]),
+                                     with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertTrue(page.loads.contains { $0.query?.contains("SynthShip03") == true })
+        XCTAssertEqual(added.readings.map(\.0), [shared])
+        XCTAssertEqual(added.readings.first?.1.number, "6A00000000014")
+        XCTAssertEqual(added.shareNumbered, ["amazon.fr"])
+
+        // Not waiting, its page isn't read again.
+        let settled = AnswerPage(Self.pages())
+        _ = await self.read(settled).run(ShopRead.Holding(added: [lamp: ShopImport(parcel: shared)]), with: Added().adder)
+        XCTAssertFalse(settled.loads.contains { $0.query?.contains("SynthShip03") == true })
     }
 
     func testAnOrderThatCantBeNumberedWaitsForTheNextRead() async throws {

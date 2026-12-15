@@ -199,6 +199,15 @@ describe('a reading', () => {
     expect(readShopReading({ ...base, expectedDelivery: null }, amazon, 'amazon.fr', now).expectedDelivery).toBeNull();
   });
 
+  it('takes the carrier\'s number the page shows, in capitals without spaces or dashes, and refuses anything else', () => {
+    const base = { site: 'amazon.fr', rulesVersion: amazon.version };
+    expect(readShopReading({ ...base, number: ' 6a 1234-5678 ' }, amazon, 'amazon.fr', now).number).toBe('6A12345678');
+    expect(readShopReading(base, amazon, 'amazon.fr', now).number).toBeNull();
+    expect(status(() => readShopReading({ ...base, number: 'AB1' }, amazon, 'amazon.fr', now))).toBe(400);
+    expect(status(() => readShopReading({ ...base, number: 'N° 12345' }, amazon, 'amazon.fr', now))).toBe(400);
+    expect(status(() => readShopReading({ ...base, number: 12345678 }, amazon, 'amazon.fr', now))).toBe(400);
+  });
+
   it('keeps when Peek first had each update, from one reading to the next', () => {
     const first = readShopReading({ site: 'amazon.fr', rulesVersion: amazon.version, readAt: '2026-12-11T09:00:00Z',
       updates: [update('2026-12-10T08:00:00Z', 'Shipped')] }, amazon, 'amazon.fr', new Date('2026-12-11T10:00:00Z'));

@@ -12854,6 +12854,7 @@ struct ShopReadingRequest: Codable, Equatable, Hashable, Sendable {
     var status: ShopReadingRequestStatus? = nil
     var expectedDelivery: String? = nil
     var updates: [ShopReadingUpdate]? = nil
+    var number: String? = nil
 }
 
 struct ShopReadResultRequest: Codable, Equatable, Hashable, Sendable {

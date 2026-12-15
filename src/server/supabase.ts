@@ -89,9 +89,10 @@ const SYNC_EVENT_IDENTITIES = `${STORED_EVENT_IDENTITIES}:tracking_events(provid
  * What the sync loaders read besides the parcel's columns: the owner's app language (a computed
  * field, migration 20261025180000), in which a carrier that words its scans in several languages
  * answers, the mark of a parcel to verify, which its first answer is checked against (firstAnswer.ts),
- * and the stored event identities.
+ * the carrier's number the phone read on a shop's page for a parcel followed from its share link, which
+ * its delivery carrier is asked with (shopImport/readings.ts), and the stored event identities.
  */
-const SYNC_EXTRAS = `owner_locale,verify_until,verify_context,${SYNC_EVENT_IDENTITIES}`;
+const SYNC_EXTRAS = `owner_locale,verify_until,verify_context,shop_number,${SYNC_EVENT_IDENTITIES}`;
 
 /** Where each channel records that a scan was announced, or handled without an alert. */
 const SCAN_RECEIPT_TABLES = ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries', 'live_activity_event_deliveries'];

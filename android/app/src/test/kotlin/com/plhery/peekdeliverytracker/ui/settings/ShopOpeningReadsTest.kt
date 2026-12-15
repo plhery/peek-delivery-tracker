@@ -18,8 +18,13 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
+import com.plhery.peekdeliverytracker.core.api.CarrierData
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -141,11 +146,11 @@ class ShopOpeningReadsTest {
     }
 
     /** The reads while the app is closed, run to their end: what each notification would tell, by site and lines. */
-    private fun readInBackground(): List<Pair<String, Set<String>>> {
+    private fun readInBackground(news: UUID? = null): List<Pair<String, Set<String>>> {
         val told = mutableListOf<Pair<String, Set<String>>>()
         var done = false
         source.scope.launch {
-            source.shopFinds.readInBackground(source, account, compose.activity) { read, picks -> told += read.site.site to picks.map { it.key }.toSet() }
+            source.shopFinds.readInBackground(source, account, compose.activity, news) { read, picks -> told += read.site.site to picks.map { it.key }.toSet() }
             done = true
         }
         repeat(60) { if (!done) shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1)) }
@@ -204,6 +209,37 @@ class ShopOpeningReadsTest {
         ShopImports(defaults).order(account, "amazon.fr", "$NOTEBOOK/", notebook)
         readInBackground()
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+    }
+
+    /**
+     * The kettle's first package added by its share link, which Amazon's shared page says La Poste has now, with no
+     * number yet: news of it, as a push brings it, has its site read though it was read 40 minutes ago, its Track page
+     * opened again, and the server given the number the page shows, counted. News of another parcel reads nothing, nor
+     * does news of this one within 30 minutes of a read.
+     */
+    @Test
+    fun newsOfAParcelAddedByItsShareLinkHasItsSiteReadForTheCarriersNumber() {
+        val shared = UUID(0, 51)
+        val demo = DemoCards.parcels().first { !it.isDelivered && it.archivedAt == null && it.syncStatus != SyncStatus.Unsupported }
+        val parcel = demo.copy(
+            id = shared, carrier = CarrierId.AmazonOrder, trackingNumber = "SYNTHSHARETOKEN0000000000000001",
+            shop = ParcelShop(site = "amazon.fr"), carrierData = CarrierData(deliveryCarrier = CarrierId.LaPoste),
+        )
+        closed(ago = Duration.ofMinutes(40)) { parcels.value = parcels.value + parcel }
+        ShopImports(defaults).parcel(account, "amazon.fr", key(KETTLE, "S1"), shared)
+        // News of a parcel of no shop reads nothing, and the site isn't due.
+        readInBackground(news = demo.id)
+        assertTrue(source.shopPages.made.isEmpty())
+
+        readInBackground(news = shared)
+        assertTrue(track(KETTLE, "S1") in source.shopPages.made.single().loads)
+        assertEquals(listOf(shared to CARRIER_NUMBER), source.shopImportFake.readings.map { (id, request) -> id to request.number })
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-news-read"))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-share-numbered"))
+
+        // Read just now, the site waits.
+        readInBackground(news = shared)
+        assertEquals(1, source.shopPages.made.size)
     }
 
     /** An account's sites wait for the next check where its parcels can't be read, lest the packages in Peek seem new. */

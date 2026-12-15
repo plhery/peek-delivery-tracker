@@ -899,13 +899,14 @@ Key server modules:
   - A read opens the orders page and the next ones (at most three: the page's next link, or
     on Amazon's phone page the next chunk its page state names, `read.orders.more`), then the
     Track pages of the newest packages whose number the orders page doesn't give (at most ten),
-    but none of a package added as a parcel that Peek follows without the phone,
+    but none of a package added as a parcel that Peek follows without the phone (except one
+    waiting for its carrier's number, below),
     in a page of the same web data that stays out of sight (on iPhone, iPad and Mac under
     the read's sheet), each read by the reader once it has loaded (30 seconds each). A
     sign-in or check page stops it and opens the sign-in frame on it.
   - Where the rules' `read.track.share` says how, a read asks the shop for the share link of a
-    package on its way that only the phone could follow (the shop's own delivery, or one whose
-    Track page names no number), as the page's Share button does: one request from the Track
+    package still to come, shipped or not, that only the phone could follow (the shop's own
+    delivery, or one whose Track page names no number yet), as the page's Share button does: one request from the Track
     page to the shop, at most five a read, each waited for 10 seconds at most, and a link
     asked once per device. Add adds such a package by its link, as an `amazon-order` parcel
     the server follows; where none came or the server can't read it, by its number, else as
@@ -938,16 +939,24 @@ Key server modules:
     screen. A WorkManager check every 6 hours, on a network and with the battery not low,
     first reads the parcels and orders (an account's sites wait for the next check if its
     parcels can't be read), then reads a site every 6 hours while an order kept for its
-    number is 14 days old at most or a parcel only the phone follows is on its way, and
-    once a day otherwise, for new orders. None runs while the app is in front. The packages
+    number is 14 days old at most, a parcel only the phone follows is on its way or a parcel
+    added by its share link waits for its carrier's number, and once a day otherwise, for new orders. None runs while the app is in front. The packages
     a read finds that the reader hasn't been shown nor told of wait in the list's line and
     make a notification ("2 new Amazon packages") that opens their pick list. The iPhone
     reads only in front.
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it is Amazon's share link
     (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own
-    deliveries: its readings (`POST /api/packages/{id}/shop-reading`) are its scans, status
-    and expected day, and notify as scans do. A share link carries no places, so the
+    deliveries. Amazon's shared page names the outside carrier that takes a package once it
+    ships (`delivery_carrier`) but never that carrier's number. Until the server has it, a
+    read opens that parcel's Track page again and sends the number it shows with the
+    reading (`number`, kept in `packages.shop_number`). The server checks the parcel at once,
+    asks that carrier with the number as the parcel's delivery partner, and follows the
+    parcel there once the carrier has scanned it. On Android, the parcel's push (it shipped)
+    also starts a read of its site while Peek is closed, where the reader allows background
+    reads and the site wasn't read in the last 30 minutes. A parcel the phone follows has its
+    readings (`POST /api/packages/{id}/shop-reading`) as its scans, status and expected day,
+    and they notify as scans do. A share link carries no places, so the
     phone's updates of a parcel the server follows are kept beside its rows
     (`packages.shop_updates`, never in `tracking_events`, so they notify nothing) and served
     among them, each in place of a row a check saw in the same step without a time of its

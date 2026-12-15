@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.OrderStage
+import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopPageCensus
@@ -267,31 +268,64 @@ fun shopSettled(added: Map<String, ShopImport>, followed: Set<UUID>): Set<String
 /**
  * Whether something of a site waits on this phone, so that it is read every [ShopConnection.BACKGROUND_WAITING_GAP]
  * while the app is closed rather than once a day: an order kept for its number ordered (or kept) on one of [kept] no
- * more than [SHOP_WAIT_DAYS] before [today], or one unknown day; or a parcel only the phone follows still on its way
- * ([phoneFollows]).
+ * more than [SHOP_WAIT_DAYS] before [today], or one unknown day; a parcel only the phone follows still on its way
+ * ([phoneFollows]); or a parcel that waits for its carrier's number ([numberWaits], [waitsForShopNumber]).
  */
-fun shopSiteWaits(kept: List<LocalDate?>, phoneFollows: Boolean, today: LocalDate): Boolean =
-    phoneFollows || kept.any { it == null || !it.isBefore(today.minusDays(SHOP_WAIT_DAYS)) }
+fun shopSiteWaits(kept: List<LocalDate?>, phoneFollows: Boolean, today: LocalDate, numberWaits: Boolean = false): Boolean =
+    phoneFollows || numberWaits || kept.any { it == null || !it.isBefore(today.minusDays(SHOP_WAIT_DAYS)) }
 
 /** How long an order kept for its number makes its site read more often while the app is closed: 14 days. */
 const val SHOP_WAIT_DAYS = 14L
 
 /**
- * Whether a read asks the shop for the share link of a package whose Track page it read ([parcel], by [key]): one on its
- * way, not in Peek yet, that the shop delivers itself ([shop] being its name) or whose page names no carrier's number,
- * so that only the phone could follow it. Peek's server follows it from its share link.
+ * Whether a read asks the shop for the share link of a package whose Track page it read ([parcel], by [key]): one still
+ * to come, shipped or not, not in Peek yet, that the shop delivers itself ([shop] being its name) or whose page names no
+ * carrier's number yet, so that only the phone could follow it. Peek's server follows it from its share link: it sees
+ * the package ship, and the outside carrier that takes it, whose number a later read gives it ([waitsForShopNumber]).
  */
 fun shopShares(parcel: ShopReaderParcel, key: String, shop: String, inPeek: Set<String>, added: Map<String, ShopImport>): Boolean {
-    if (added[key]?.parcel != null || parcel.trackingStage !in SHIPPED) return false
+    if (added[key]?.parcel != null || parcel.trackingStage in ENDED) return false
     val number = parcel.number?.let(::shopNumber)?.takeIf { it.isNotEmpty() } ?: return true
     return number !in inPeek && parcel.carrier?.let { fold(it) == fold(shop) } == true
 }
 
-/** A package's stages between leaving the shop and being delivered. */
-private val SHIPPED = setOf(
-    TrackingStage.Accepted, TrackingStage.InTransit, TrackingStage.OutForDelivery, TrackingStage.Customs,
-    TrackingStage.FailedAttempt, TrackingStage.ReadyForPickup,
-)
+/** The stages a package has come to its end in. */
+private val ENDED = setOf(TrackingStage.Delivered, TrackingStage.Returned)
+
+/**
+ * Whether [this], a parcel added from a shop by its share link, waits for its carrier's number: Peek's server follows it
+ * from the link, whose page names the outside carrier that has it but never its number, and the server holds none yet
+ * (`delivery_tracking_number`), nor followed the parcel to that carrier. A read then opens its Track page again, and
+ * gives the server the number the page shows ([shopNumberRequest]).
+ */
+val Parcel.waitsForShopNumber: Boolean
+    get() {
+        val data = carrierData ?: return false
+        val partner = data.deliveryCarrier ?: return false
+        return carrier == CarrierId.AmazonOrder && shop != null && !isArchived && currentStage !in ENDED &&
+            !partner.rawValue.startsWith("amazon") && data.deliveryTrackingNumber.isNullOrEmpty() && data.originalCarrier == null
+    }
+
+/**
+ * The site's lines added as parcels that wait for their carrier's number ([waitsForShopNumber], among [parcels]), by
+ * key: a read opens their Track pages again, though Peek follows them without the phone ([shopSettled]).
+ */
+fun shopNumberWaits(added: Map<String, ShopImport>, parcels: List<Parcel>): Map<String, UUID> {
+    val waiting = parcels.filter { it.waitsForShopNumber }.map { it.id }.toSet()
+    return added.mapNotNull { (key, line) -> line.parcelId?.takeIf { it in waiting }?.let { key to it } }.toMap()
+}
+
+/**
+ * What a read tells the server of a parcel that waits for its carrier's number ([waitsForShopNumber]): the [number] its
+ * Track page or its orders page shows, with what its Track page said where it was read ([pick]). Null where the page
+ * shows no number the server takes, or the shop's own (the page naming the shop as its carrier).
+ */
+fun shopNumberRequest(number: String?, pick: ShopPick?, site: String, rulesVersion: String, readAt: Instant): ShopReadingRequest? {
+    if (pick?.byShop == true) return null
+    val written = number?.let(::shopNumber)?.takeIf { it.length in 4..40 } ?: return null
+    val read = pick?.let { shopReadingRequest(it, site, rulesVersion, readAt) }
+    return (read ?: ShopReadingRequest(site = site, rulesVersion = rulesVersion, readAt = readAt.toString())).copy(number = written)
+}
 
 /** One line of the pick list: a package, or an order that has none yet. */
 data class ShopPick(

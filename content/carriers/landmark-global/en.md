@@ -3,7 +3,7 @@ title: Landmark Global tracking: statuses, partners and contacts
 description: Track a Landmark Global (LTN) parcel: LTN tracking number formats, English statuses, local delivery partners (Evri, bpost, UPS, Apple Express) and support.
 slug: landmark-global-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Track a Landmark Global parcel using your **LTN** (Landmark Tracking Number — `LTN` plus 8 or 9 digits, sometimes ending `N1`) from the shop's shipping email on [track.landmarkglobal.com](https://track.landmarkglobal.com/) or in the box above. Part of Bnode (bpost's Brussels group), Landmark Global carries online orders across borders to over 220 destinations and in most countries hands the last leg to a local delivery partner such as bpost, Apple Express, UPS, DHL eCommerce or Evri.
@@ -17,6 +17,7 @@ Landmark calls it the LTN, its "unique identifier created for every parcel to mo
 | `LTN12345678` | LTN and 8 digits: a Landmark Tracking Number. |
 | `LTN123456789` | LTN and 9 digits: the same. |
 | `LTN123456789N1` | LTN, 9 digits and N1: the same, with Landmark's ending. |
+| `UA482917367BE` | `U` and a second letter, 9 digits and `BE` (with a valid check digit): a Belgian postal-format code that suggests Landmark Global. |
 | `AB12345678` | The shop's order or package reference, which Landmark's tracking also accepts. |
 | Another carrier's number | The delivery partner's own number for the same parcel (Evri, UPS, bpost…). |
 
@@ -44,7 +45,7 @@ Landmark's tracking site has a language menu, but Peek reads its English page, s
 | `Item arrival at collection point for pick-up` | It's waiting for you at the local post's counter. |
 | `Delivered` | Delivered. |
 
-Once the delivery partner has the parcel, its scans appear in its own words. Evri's `Out For Delivery To Courier` means the depot has handed it to a courier, who confirms receipt before the delivery round. `Item deposited to local postal operator` means Landmark has handed the parcel to your country's post for the last stretch, not that it has been delivered.
+Once the delivery partner has the parcel, its scans appear in its own words. Hub and depot scans such as `Grouped at Landmark facility`, `Grouped at partner facility`, `Arrived last mile HUB` and `Arrived at Final Depot` show as "In transit", while `Item presented at the Customs` and `Awaiting presentation to Customs` show as "At customs". Evri's `Out For Delivery To Courier` means the depot has handed it to a courier, who confirms receipt before the delivery round. `Item deposited to local postal operator` means Landmark has handed the parcel to your country's post for the last stretch, not that it has been delivered.
 
 ## Landmark Global delivery: who brings it and missed parcels
 
@@ -70,22 +71,26 @@ For the partner's own rules, see the [Evri](carrier:evri), [Hermes](carrier:herm
 
 ## Landmark Global customer service and contact number
 
-Landmark's pages, read on 12 October 2026, say to contact the shop first or check its FAQ.
+Landmark's pages, read on 15 December 2026, say to contact the shop first or check its FAQ.
 
-- **UK, Ireland and Europe:** the [customer support page](https://landmarkglobal.com/eu/en/customer-support/) has the FAQ and a "Send Email" button to ClientservicesEU@landmarkglobal-group.com. Include your tracking number and shipment details. No phone number, chat or hours are listed. The UK address is Unit 3, Heathrow Logistics Park, Bedfont Rd, Feltham TW14 8EE.
+- **UK, Ireland and Europe:** the [customer support page](https://landmarkglobal.com/eu/en/customer-support/) has the FAQ and a "Send Email" button to ClientservicesEU@landmarkglobal-group.com. Include your tracking number and shipment details. No phone number, chat or hours are listed. Landmark lists its European office at Brucargo Building 829 C, 1830 Machelen, Belgium, and its UK address at Unit 3, Heathrow Logistics Park, Bedfont Rd, Feltham TW14 8EE, United Kingdom.
 - **US and Canada:** the [support form page](https://landmarkglobal.com/us/en/customer-support-form/) lists phone 1-888-205-2251, Monday to Friday 8am to 8pm EST, and clientservices@landmarkglobal.com.
 
 Landmark's general contact page is for business enquiries: tracking questions sent there aren't processed. Once a delivery partner is named, missed deliveries and pickup questions go to that partner.
 
 ## Tracking a Landmark Global parcel with Peek
 
-[Peek](/) names Landmark Global at once for an LTN. A link from track.landmarkglobal.com or landmarkglobal.com (with `search=` or `trck=`) works too, even with a shop reference inside. For a shop's order or package reference typed alone, choose Landmark Global with "Change".
+[Peek](/) names Landmark Global at once for an LTN (`LTN` plus 8 or 9 digits, with or without `N1`). A code starting `U` plus a second letter, 9 digits and `BE` with a valid check digit only suggests Landmark Global: Peek asks Landmark Global first (with [Chronopost](carrier:chronopost) as a last resort) before filing the parcel there. A link from track.landmarkglobal.com or landmarkglobal.com (with `search=` or `trck=`) names Landmark Global too, even with a shop reference inside. For a shop's order or package reference typed alone, choose Landmark Global with "Change" (searching aliases such as "IMX France", "IMX Postal" or "FDM" finds it too).
 
-It reads Landmark's English page, so wordings appear in English, partners' scans in their own words, and Landmark's delivered scans as "Delivered". It shows the status, the place of each step, the destination country and the delivery partner with its number, but no expected delivery date, and it leaves out order and package references and payment prompts.
+It reads Landmark's English page, so wordings appear in English, partners' scans in their own words, and Landmark's delivered scans as "Delivered". It shows the status, the place of each step, the destination country and the delivery partner with its number (storing Landmark's `LTN` without `N1` as the parcel's canonical number when looked up from `N1`, a shop reference or a partner number), but no expected delivery date, and it leaves out order and package references and payment prompts. When the result comes from Landmark Global's own tracker, "Open the Landmark Global website" opens the parcel on track.landmarkglobal.com (or on the Landmark Global link you added it from); while only a tracking service has answered, the link opens that service's site instead.
 
-Landmark writes every scan time in US Central time. Peek reads them that way, lists Landmark's own history and shows each time in your own time zone.
+Landmark's tracking page writes scan times in US Central time with their offset, except for `Departure from office of exchange`, which Peek reads without a time zone because Landmark's Central-time label does not match its clock. Peek lists Landmark's own history and shows each timed scan in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name.
 
-When the partner is one Peek tracks directly, such as Evri, UPS, bpost or Apple Express, the parcel can be followed there; its page then says "Delivery with" that carrier and lists the partner's number with a link. That doesn't happen for every parcel. Each scan goes on a map, and Peek can notify you of "Every scan", "Important steps" or "Delivery only".
+As long as Landmark Global's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day Landmark Global says the parcel is out for delivery, those checks come up to every 2 minutes from 6 a.m. on the clock of the place the newest scan names (or US Central time if that place isn't recognised). That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have the parcel open or notifications are on. After 12 hours at "Label created" or "Received by carrier", or after two days without news, Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When the partner is one Peek tracks directly, such as Evri, UPS, bpost or Apple Express, the parcel can be followed there; its page then says "Delivery with" that carrier and lists the partner's number with a link. Once another carrier takes over delivery, Peek follows that carrier's pace instead (and "Get help from …" switches to that carrier's help page if it has one). That doesn't happen for every parcel.
+
+After 24 hours at "Label created", Peek notes: "The sender hasn’t handed it to Landmark Global yet." When the newest scan is four days old at "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." (or after three weeks without a scan, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.") with a "Get help from Landmark Global" link to Landmark Global's customer support page. Each scan goes on a map, and Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Landmark Global tracking
 

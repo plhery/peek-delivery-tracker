@@ -2365,7 +2365,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "e24metro-ca",
       "catalog": "e24metro-ca",
       "slug": "e24metro-ca-tracking",
-      "title": "E24 (Metro Supply Chain) tracking: Canada last-mile & help",
+      "title": "E24 (Metro Supply Chain) tracking: numbers, statuses & help",
       "name": "E24",
       "color": "#545859"
     },

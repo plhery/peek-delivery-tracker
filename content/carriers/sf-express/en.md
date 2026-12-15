@@ -3,18 +3,18 @@ title: SF Express tracking: waybill numbers, statuses and delivery
 description: Track an SF Express (顺丰) or SF International parcel: 12-digit or SF + 13-digit waybills, "Accepted" status meaning, delivery times and hotline 95338.
 slug: sf-express-tracking
 published: 2026-10-23
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
-SF Express (顺丰, founded in 1993 in Shenzhen) and SF International ship parcels across mainland China, Hong Kong, Taiwan and worldwide. Track your 12-digit or `SF` + 13-digit waybill on [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) or in the box above; below are status meanings (including why `Accepted` means delivered), transit estimates and regional hotlines.
+SF Express (顺丰, founded in 1993 in Shunde, Guangdong, and headquartered in Shenzhen) and SF International ship parcels across mainland China, Hong Kong, Taiwan and worldwide. Track your 12-digit or `SF` + 13-digit waybill on [sf-express.com](https://www.sf-express.com/chn/en), [hk.sf-express.com](https://hk.sf-express.com/hk/en/waybill/list), [htm.sf-express.com](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) or in the box above; below are status meanings (including why `Accepted` means delivered), transit estimates and regional hotlines.
 
 ## SF Express tracking number: what it looks like
 
 SF calls it the waybill number. Its tracker asks for a "12-digit waybill No. or 15-digit waybill No. started with SF". With invented digits:
 
-| Number | What it is |
+| Number (invented) | What it is |
 | --- | --- |
-| `SF4829105736499` | SF and 13 digits: an SF Express waybill. |
+| `SF4829105736499` | SF and 13 digits: an SF Express waybill (most carry a check digit; `SF631` + 10 digits is also an SF Express waybill). |
 | `482910573647` | 12 digits: an SF waybill too, but many carriers use 12-digit numbers. |
 
 Lower case and spaces don't matter in Peek.
@@ -80,32 +80,34 @@ If you refuse the parcel or won't pay the duties, SF's terms let it send the par
 
 ## SF Express contact number and customer service
 
-As read on 10 November 2026, SF International lists these lines, with hours in local time:
+As read on 15 December 2026, SF International lists these lines, with hours in local time:
 
 - **United States**: 1 855 901 1133, Monday to Friday 06:00 to 15:00 Pacific time.
 - **Canada**: 1 289 203 2630, Monday to Friday 09:00 to 17:30 Eastern time.
-- **Australia**: 1300 148 168, Monday to Friday 09:00 to 17:00.
+- **Australia**: 1300 148 168 (or +61 37 025 9996 from abroad), Monday to Friday 09:00 to 17:00.
 - **UK**: SF lists no phone line; its UK site gives the email uk_csd@sf-express.com. There's no Irish line either.
-- **Europe**: SF International's Europe site, as read on 10 November 2026, gives a WhatsApp line, +31 6 43249528, Monday to Friday 9:00 to 17:00 (it names no time zone), closed at weekends and on public holidays.
-- **Mainland China**: 95338, or +86 755 95338 from abroad, every day 08:00 to 21:00.
+- **Europe**: SF International's Europe site, as read on 15 December 2026, gives a WhatsApp line, +31 6 43249528, Monday to Friday 9:00 to 17:00 (it names no time zone), closed at weekends and on public holidays.
+- **Mainland China**: 95338, or +86 755 95338 from abroad, every day 08:00 to 21:00 (and 09:00 to 20:00 daily for E-Parcel and E-Commerce Express).
 - **Hong Kong**: 273 00 273, or +852 2730 0273, Monday to Friday 08:00 to 20:30, weekends and public holidays 08:00 to 20:00.
-- **Taiwan**: 412 8830 (dial 02 first from a mobile), Monday to Friday 08:00 to 20:00, Saturday 08:00 to 17:30.
+- **Taiwan**: 412 8830 (dial 02 first from a mobile), Monday to Friday 08:00 to 20:00, Saturday 08:00 to 17:30, closed Sunday.
 
 Have the waybill number ready. For the order itself, ask the seller.
 
 ## Track an SF Express parcel with Peek
 
-[Peek](/) names SF Express at once from an `SF` number whose check digit fits. A 12-digit number fits many carriers. Paste it all the same: Peek follows more than 5,500 carriers. Peek can't ask SF whether it knows a number, so if SF Express doesn't come up, tap "Change" and pick it under "Fits this number", or use "Change carrier" on the parcel. An sf-express.com `waybill-detail/` link, the Taiwan site's `#search/bill-number/` link or an SF International tracking link with the number after `No=` names SF Express too.
+[Peek](/) names SF Express at once from an `SF` + 13-digit number whose check digit fits, or from `SF631` followed by 10 digits. An `SF` + 13-digit number whose check digit doesn't fit, or a 12-digit number, isn't named SF Express on its own and fits other carriers too. Paste it all the same: Peek follows more than 5,500 carriers. Peek doesn't ask SF Express automatically while looking up an unknown number, so if SF Express doesn't come up, tap "Change" and pick it under "Fits this number", or use "Change carrier" on the parcel. An sf-express.com `waybill-detail/` link, the Taiwan site's `#search/bill-number/` link or an SF International tracking link with an SF Express number after `No=` names SF Express too.
 
-Peek reads the English tracking of SF's Taiwan site: the status and the history in SF's words, delivered lines included, with SF's labels as "Cancelled", "Forwarded", "Returned to sender", "Held" or "Lost". It reads SF's times on China's clock and shows each scan in your device's time zone, not China's; on peektracker.com and in the iPhone and Android apps, a line under the history names that zone. There's no expected delivery date or proof of delivery, and Peek follows the SF number to the end, not a local partner's.
+Peek reads the English tracking of SF's Taiwan site: the status and the history in SF's words, delivered lines included, with SF's labels as "Cancelled", "Forwarded", "Returned to sender", "Held" or "Lost". When the result comes from SF Express's own tracker, "Open the SF Express website" opens the parcel on htm.sf-express.com (or on the SF Express link you added it from); while only a tracking service has answered, the link opens that service's site instead. Peek reads SF's times on China's clock (UTC+8, no summer time) and shows each scan in your device's time zone, not China's; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. There's no expected delivery date or proof of delivery, and Peek follows the SF number to the end, not a local partner's.
 
-It checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise; under the same conditions, up to every 5 once the parcel is out for delivery. It can notify you with "Every scan", "Important steps" or "Delivery only". The faster checks run from 6 a.m. to midnight China time on the day SF scans the parcel out for delivery (in the UK and Ireland, until 4 p.m., or 5 p.m. in summer), while SF's own tracker answers; through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on that day while you have the parcel open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't contact SF or the seller for you.
+As long as SF Express's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. Because SF Express's tracker opens a browser for each check, on the day SF Express says the parcel is out for delivery, those checks come up to every 5 minutes from 6 a.m. to midnight China time (in the UK and Ireland, until 4 p.m., or 5 p.m. in summer). That 5-minute pace drops to the regular pace once Peek has stored no new scan for 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have the parcel open or notifications are on. After 12 hours at "Label created" or "Received by carrier", or after two days without news, Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created", Peek notes: "The sender hasn’t handed it to SF Express yet." When the newest scan is four days old at "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." (or after three weeks without a scan, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.") with a "Get help from SF Express" link to SF International's contact page. It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact SF or the seller for you.
 
 ## Questions about SF Express tracking
 
 ### Is SF Express legit?
 
-Yes. SF was founded in 1993 in Shenzhen and is listed on the Shenzhen and Hong Kong stock exchanges, calling itself the largest comprehensive logistics service provider in China and Asia.
+Yes. SF was founded in 1993 in Shunde, Guangdong, is headquartered in Shenzhen and is listed on the Shenzhen and Hong Kong stock exchanges, calling itself the largest integrated logistics service provider in China and Asia.
 
 ### What does "Accepted" mean on SF Express tracking?
 
@@ -125,12 +127,12 @@ Mainland China: 95338 (+86 755 95338 from abroad, daily 08:00–21:00); Hong Kon
 
 :::sources
 - [SF Express: Home, Chinese mainland (English)](https://www.sf-express.com/chn/en) – mainland China tracker
-- [SF Express: About SF](https://www.sf-express.com/chn/en/about) – founded 1993, Shenzhen head office, Shenzhen and Hong Kong listings, Frost & Sullivan ranking
+- [SF Express: About SF](https://www.sf-express.com/chn/en/about) – founded 1993 in Shunde, Guangdong, Shenzhen head office (2002), Shenzhen and Hong Kong listings
 - [SF Express: Track & Trace](https://www.sf-express.com/chn/en/waybill/list) – mainland China tracking
 - [SF Express Hong Kong: Track Shipment](https://hk.sf-express.com/hk/en/waybill/list) – Hong Kong tracking
 - [SF Express Taiwan: Track & Trace](https://htm.sf-express.com/tw/en/dynamic_function/waybill/) – number shapes, picture check, phone number for details, privacy protection, summary labels
 - [SF Express Taiwan: FAQs](https://htm.sf-express.com/tw/en/Customer_Zone/download_center/FAQ/) – Taiwan hotline, 02 from a mobile
-- [SF International: Company Profile](https://www.sf-international.com/cn/en/about/intro/detail/about) – cross-border arm, its customers
+- [SF International: Company Profile](https://www.sf-international.com/cn/en/about/intro/detail/about) – founded 1993 in Shunde, Guangdong, Shenzhen headquarters, Frost & Sullivan ranking, cross-border network, 95338 hours by product
 - [SF International: Tracking](https://www.sf-international.com/us/en/support/querySupport/waybill) – mainland China waybills tracked on the SF Express site, after logging in
 - [SF International: Contact Us](https://www.sf-international.com/us/en/about/contact) – hotlines and hours by country, in local time
 - [SF International UK: Global Shipping Services](https://www.sf-international.com/gb/en) – UK email, no phone line

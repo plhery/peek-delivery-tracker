@@ -3,21 +3,22 @@ title: Canada Post tracking: numbers, statuses and notice cards
 description: Track a Canada Post parcel: 16-digit and CA number formats, status meanings, 15-day notice card pickups, 5-day lockers, CBSA customs fees and missing parcels.
 slug: canada-post-tracking
 published: 2026-10-15
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Canada Post is Canada's federal Crown corporation running the national postal service. Track a parcel on Canada Post's [Track page](https://www.canadapost-postescanada.ca/track-reperage/en) or in its free app using your 16-digit tracking number, international postal number ending `CA` or 15-digit Delivery Notice Card number, or paste it in the box above. Canada Post can't look up a parcel by name or address, so check the sender's shipping email if you don't have the number. If it ends in `CA` and you track it from outside Canada, Peek can also ask your country's post with the same number.
 
 ## Canada Post tracking number: what it looks like
 
-Peek matches these two shapes to Canada Post, here with made-up digits:
+Peek matches these three shapes to Canada Post, here with made-up digits:
 
 | Number (made up) | What it is |
 | --- | --- |
-| `4018 2930 5746 1826` | 16 digits; the last one is a check digit. [DHL eCommerce](carrier:dhl-ecommerce), [Correos Express](carrier:correos-express), [TNT](carrier:tnt) and [Evri](carrier:evri) also have 16-digit numbers. |
+| `4018 2930 5746 1826` | 16 digits; the last one is a check digit. [DHL eCommerce](carrier:dhl-ecommerce), [Correos Express](carrier:correos-express), [TNT](carrier:tnt) and [Evri](carrier:evri) also have 16-digit numbers, so this shape only suggests Canada Post. |
 | `RR482910576CA` | An international postal number: 2 letters, 9 digits, `CA`. The last digit before `CA` is a check digit. |
+| `104829105736492` | 15 digits starting `10` (the shape of a Delivery Notice Card number): only suggests Canada Post, alongside [BRT](carrier:brt). |
 
-Canada Post can also find a parcel by the 15-digit number of a delivery notice card, or by a reference made only of digits (at least 11). For those, pick Canada Post yourself, as shown further down.
+Canada Post can also find a parcel by another 15-digit Delivery Notice Card number, or by a reference made only of digits (at least 11). For those, pick Canada Post yourself, as shown further down.
 
 [Purolator](carrier:purolator), another Canadian carrier, has numbers of its own: 12 digits, or 3 letters and 9 digits. Peek doesn't ask Canada Post about those by itself. If Canada Post doesn't know your number, check which carrier the shop's email names. More in [how to find a tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
@@ -81,18 +82,20 @@ Canada Post gives Peek no destination country, so your country decides: in the i
 
 ## Canada Post parcel late, lost, returned or not there
 
-**No new scans.** After four days without a new scan at "Label created", "Received by carrier" or "In transit", Peek shows the day of the latest scan in your list ("No tracking update since Mon 12 Oct") and, on the parcel's page, says: "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks without a scan, it says instead: "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It adds a link to help from the carrier that has the parcel, such as "Get help from Canada Post". Mail at customs in Canada can't be tracked precisely, the CBSA says. More in [tracking that isn't updating](guide:tracking-not-updating).
+**No new scans.** After 24 hours at "Label created", Peek notes: "The sender hasn’t handed it to Canada Post yet." After four days without a new scan at "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek shows the day of the latest scan in your list ("No tracking update since Mon 12 Oct"). At "Received by carrier" or "In transit", the parcel's page also says: "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks without a scan, it says instead: "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." At those two steps, Peek adds a "Get help from Canada Post" link to Canada Post's support page — or switches to the delivering post's help page once another post takes over delivery. Mail at customs in Canada can't be tracked precisely, the CBSA says. More in [tracking that isn't updating](guide:tracking-not-updating).
 
 **Late or lost.** Canada Post says most late parcels arrive within 5 business days of the expected date. After that, check the address and around your home, then ask for an investigation with a support ticket on Canada Post's [missing packages page](https://www.canadapost-postescanada.ca/cpc/en/support/kb/claims/missing-packages.page) (sign in first to follow it), within 90 days of shipping, or 6 months for a parcel sent to the US or abroad. The sender can ask too, and only the sender can be paid: if the parcel doesn't turn up within a few days, Canada Post closes your inquiry and you then ask the sender to claim. If you bought online, start with the shop. More in [lost parcel](guide:lost-parcel).
 
-**Delivered but not there.** Under the Canada Post Corporation Act, mail left in the usual way at your home or business, in your mailbox or with someone who may reasonably receive it for you counts as delivered. Peek shows "Delivered", but Canada Post's own tracking names the place, such as `Delivered to mailroom`: look there first. Then try the parcel locker, security desk or concierge and the people you live with, and check Track for a signature, before asking for an investigation. If your country's post delivered it, check its tracking. More in [delivered but not received](guide:delivered-not-received).
+**Delivered but not there.** Peek shows "Delivered", while Canada Post's own tracking often names where the parcel was left, such as `Delivered to mailroom`: look there first. Then check around your property, your individual or community mailbox, any parcel locker (look for a locker key in your mailbox), the security desk or concierge and the people you live with, and check Track for a signature before asking for an investigation. If your country's post delivered it, check its tracking. More in [delivered but not received](guide:delivered-not-received).
 
 **Returned.** Once a returned parcel reaches the sender, Peek shows "Returned to sender". See [returned to sender](guide:returned-to-sender).
 
 ## Canada Post customer service and contact
 
-- **Phone**: 1-866-607-6301 in Canada, 1-416-979-3033 from outside Canada, TTY 1-800-267-2797. Monday to Friday 7 am to 11 pm ET, weekends 9 am to 9 pm ET.
-- **Online**: chat, or report a problem with a support ticket, on Canada Post's [support page](https://www.canadapost-postescanada.ca/cpc/en/support.page).
+As read on canadapost-postescanada.ca on 15 December 2026:
+
+- **Phone**: 1-866-607-6301 in Canada, +1 416-979-3033 from outside Canada, TTY 1-800-267-2797. Monday to Friday 7 am to 11 pm ET, weekends 9 am to 9 pm ET.
+- **Online**: live-agent chat, or report a problem with a support ticket, on Canada Post's [support page](https://www.canadapost-postescanada.ca/cpc/en/support.page).
 
 Once a parcel from Canada is with your country's post, ask that post about delivery and pickup; the pages on [USPS](carrier:usps), [Royal Mail](carrier:royal-mail), [An Post](carrier:an-post) and [Australia Post](carrier:australia-post) say how. Peek can't contact Canada Post or the shop for you.
 
@@ -100,11 +103,11 @@ Once a parcel from Canada is with your country's post, ask that post about deliv
 
 ## Tracking Canada Post parcels with Peek
 
-[Peek](/) names Canada Post at once for international postal numbers ending `CA` with a valid check digit. A 16-digit number with a valid check digit fits several carriers: Peek shows "Checking tracking services…", asks Canada Post, DHL eCommerce, TNT, Correos Express and Evri at the same time, and takes the one that knows the number. For a notice card number or a reference, tap "Change" and pick Canada Post under "All carriers" or through the search. A Canada Post tracking link with `searchFor=` works too; links with `#/search` work only with postal numbers ending `CA`, so paste a 16-digit number yourself.
+[Peek](/) names Canada Post at once for international postal numbers ending `CA` with a valid check digit, except those starting `PS`, `PZ`, `XR`, `XT`, `XU`, `XW` or `XY`: those only suggest Canada Post, so Peek asks Canada Post alongside [Bulgarian Posts](carrier:bulgarian-posts) (for `PS`) or alongside [Chronopost](carrier:chronopost) (for `PZ` and `XR`–`XY`). A 16-digit number with a valid check digit only suggests Canada Post too: Peek shows "Checking tracking services…", asks Canada Post, DHL eCommerce, TNT, Correos Express and Evri before filing it, and takes the one that knows the number. A 15-digit number starting `10` only suggests Canada Post as well: in Canada, Peek asks Canada Post first alongside BRT (and Yunda as a last resort), while outside Canada it tries Canada Post only as a last resort. For other notice card numbers or numeric references, tap "Change" and pick Canada Post under "All carriers" or through the search. A Canada Post tracking link on canadapost-postescanada.ca or canadapost.ca with `searchFor=` names Canada Post too; links with `#/search` work only with postal numbers ending `CA`, so paste a 16-digit number yourself.
 
-Peek asks Canada Post directly, without a browser. You see the status, the history with the place of each scan (town and province in Canada), the expected delivery day, a time window once the parcel is out for delivery in Canada and Canada Post gives one, the delivery time and, when Canada Post shows it in full, the sender's name. Peek leaves out delivery options, addresses, signatures and delivery photos. Times are shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name.
+Peek asks Canada Post directly, without a browser. You see the status, the history with the place of each scan (town and province in Canada), the expected delivery day, a time window when Canada Post gives one while the parcel is accepted, in transit or out for delivery in Canada, the delivery time and, when Canada Post shows it in full, the sender's name. Peek leaves out delivery options, addresses, signatures and delivery photos. When the result comes from Canada Post's own tracker, "Open the Canada Post website" opens the parcel on canadapost-postescanada.ca (or on the Canada Post link you added it from); while only a tracking service has answered, the link opens that service's site instead. Times are shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes once Canada Post itself reports the parcel out for delivery that day, from 6 a.m. local time or, when Canada Post gives a time window, from half an hour before it opens; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day; otherwise hourly. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After 12 hours without a new scan at "Label created" or "Received by carrier", or 48 hours at any other step, it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. For notifications, choose "Every scan", "Important steps" or "Delivery only".
+As long as Canada Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day Canada Post says the parcel is out for delivery, those checks come up to every 2 minutes from 6 a.m. on the delivering office's clock (or, when Canada Post gives a delivery window, from 30 minutes before that window opens). When no delivery window is given, that 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have the parcel open or notifications are on. When another carrier takes over delivery, Peek follows that carrier's pace instead (and "Get help from …" switches to that carrier's help page if it has one). After 12 hours at "Label created" or "Received by carrier", or after two days without news, Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. For notifications, choose "Every scan", "Important steps" or "Delivery only".
 
 **Into Canada.** For a parcel posted abroad with an international postal number, Peek also asks Canada Post with the same number once the sending post names Canada as the destination or, when it names none, if you follow the parcel from Canada. Once Canada Post shows a scan at least as new as the sending post's newest, Peek follows the parcel there and keeps the earlier history. A number starting with `L` and ending `CH` that Peek follows with Swiss Post is never handed to Canada Post.
 
@@ -124,7 +127,7 @@ Canada Post holds a parcel at the post office for 15 calendar days in total—se
 
 ### Can I track a Canada Post parcel with the Delivery Notice Card number?
 
-Yes. Paste the 15-digit number from the Delivery Notice Card into Peek, tap "Change" and pick Canada Post under "All carriers", or enter it on Canada Post's Track page.
+Yes. Paste the 15-digit number from the Delivery Notice Card into Peek (if it starts `10` and you are in Canada, Peek checks Canada Post automatically; otherwise tap "Change" and pick Canada Post under "All carriers"), or enter it on Canada Post's Track page.
 
 ### How do Canada Post customs duties and the $9.95 handling fee work?
 
@@ -136,14 +139,14 @@ Goods mailed from abroad worth CAN$20 or less owe no duty or tax, and gifts from
 - [Canada Post: Tracking - Tracking statuses](https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/tracking-statuses.page) – "Notice left", pickup ID, proxies, next-day retry, customs
 - [Canada Post: Parcel Services shipping in Canada - Delivery options](https://www.canadapost-postescanada.ca/cpc/en/support/articles/parcel-services-shipping-in-canada/delivery-options.page) – door attempts, intercom counts as an attempt, safe drops, final notice after 5 days, 15-day hold
 - [Canada Post Support: Why wasn't my parcel delivered to my parcel locker?](https://www.canadapost-postescanada.ca/cpc/en/support/kb/receiving/parcel-lockers/why-wasnt-my-parcel-delivered.page) – 5 days in the locker
-- [Canada Post Support: How to pay duty and taxes](https://www.canadapost-postescanada.ca/cpc/en/support/kb/receiving/delivery-faq/how-to-pay-duty-and-taxes-online-canada-post.page) – $9.95 fee, how and when to pay, Apple Pay and Google Pay in the app, notifications of duty owing
+- [Canada Post Support: How to pay duty and taxes](https://www.canadapost-postescanada.ca/cpc/en/support/kb/receiving/delivery-faq/how-to-pay-duty-and-taxes-online-canada-post.page) – $9.95 fee, how and when to pay, Apple Pay and Google Pay in the app, notifications of duty owing, call centre hours
 - [Canada Post: Claims - Missing packages](https://www.canadapost-postescanada.ca/cpc/en/support/kb/claims/missing-packages.page) – 5 business days, where to look, locker key, investigations, deadlines
-- [Canada Post Support: Find answers, contact us or report a problem](https://www.canadapost-postescanada.ca/cpc/en/support.page) – phone, hours, chat, tickets
-- [Canada Post Support: Recognizing spam, fraudulent emails and text messages](https://www.canadapost-postescanada.ca/cpc/en/support/kb/company-policies/privacy-security/what-do-to-if-you-get-suspicious-email.page) – fake fee texts, real senders, 7726
+- [Canada Post Support: Find answers, contact us or report a problem](https://www.canadapost-postescanada.ca/cpc/en/support.page) – support topics, chat, phone contact menu, tickets
+- [Canada Post: Accessibility feedback process](https://www.canadapost-postescanada.ca/cpc/en/our-company/accessibility/accessibility-feedback-process.page) – customer service phone numbers (1-866-607-6301, +1 416-979-3033, TTY 1-800-267-2797) and live-agent chat
+- [Canada Post Support: Recognizing spam, fraudulent emails and text messages](https://www.canadapost-postescanada.ca/cpc/en/support/kb/company-policies/privacy-security/what-do-to-if-you-get-suspicious-email.page) – fake fee texts, real senders, 7726, call centre hours
 - [Canada Post: Responsible business practices](https://www.canadapost-postescanada.ca/cpc/en/our-company/corporate-sustainability/responsible-business-practices.page) – federal Crown corporation
 - [CBSA: Importing by mail](https://www.cbsa-asfc.gc.ca/import/personal-personnel/postal-postale-eng.html) – customs on mail, $20 exemption, Form E14, handling fee, no precise tracking
 - [CBSA: Importing by mail or courier - Paying duty and/or taxes on imported goods](https://www.cbsa-asfc.gc.ca/import/postal-postale/dtytx-drttx-eng.html) – GST, HST and PST, CAN$20 and CAN$60 limits, duty
 - [CBSA: Importing by mail or courier - Disputing duty and taxes](https://www.cbsa-asfc.gc.ca/import/postal-postale/dispute-contestation-eng.html) – reassessment, Form B2G
-- [Justice Laws Website: Canada Post Corporation Act](https://laws-lois.justice.gc.ca/eng/acts/C-10/page-1.html) – the corporation, when mail counts as delivered
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shapes, wordings and their steps, what Peek shows, hand-offs
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shapes (16-digit, `10` + 13 digits, `CA` postal codes), wordings and their steps, what Peek shows, delivery windows, hand-offs
 :::

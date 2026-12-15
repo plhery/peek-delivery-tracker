@@ -297,7 +297,8 @@ test('everything that can be used is reached by keyboard, and Pip opens with Ent
   // setting is on; Option-Tab stops at everything, as Tab does in other browsers.
   const tab = browserName === 'webkit' ? 'Alt+Tab' : 'Tab';
   const reached: string[] = [];
-  for (let step = 0; step < 34; step += 1) {
+  // Enough for the whole page where it lists every app, as Linux's browsers get it, where the foot's Language is the 35th stop.
+  for (let step = 0; step < 40; step += 1) {
     await page.keyboard.press(tab);
     const name = await page.evaluate(() => {
       const element = document.activeElement as HTMLElement | null;

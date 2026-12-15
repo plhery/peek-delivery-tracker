@@ -5282,6 +5282,118 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(store.orders, kept)
         XCTAssertTrue(store.keepsOrders)
     }
+
+    // MARK: - Marked delivered here
+
+    /// The link's answer with one scan at `at` in `stage`.
+    private func scanned(_ id: UUID, _ stage: TrackingStage, at: String) -> PublicPackage {
+        var answer = package(id)
+        answer.trackingEvents = [TrackingEvent(id: UUID(), packageID: id, stage: stage, description: "", occurredAt: at)]
+        return answer
+    }
+
+    /// A guest's mark stays on this iPhone beside the link: the board shows the parcel delivered, the link is read without
+    /// a look while it stands (by hand, it is checked), and the service learns nothing of it.
+    func testAGuestsMarkIsKeptHereAndItsLinkIsReadWithoutALook() async throws {
+        let id = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key, "22222222222B": key]
+        let other = UUID()
+        storage.parcels = [ownLookup("22222222222A", id, checkedAt: .now), ownLookup("22222222222B", other, checkedAt: .now)]
+        let calls = Calls()
+        let answers = ["22222222222A": PublicParcelResponse(link: link("22222222222A"), package: package(id)),
+                       "22222222222B": PublicParcelResponse(link: link("22222222222B"), package: package(other))]
+        var clock = DateParser.date("2026-10-05T08:00:00Z")!
+        let device = DeviceParcels(client: client(calls, read: { answers[$0] }), storage: storage, now: { clock })
+
+        XCTAssertTrue(device.ownsDelivery(id: id))
+        let marked = try device.setMarkedDelivered(id: id, true)
+        XCTAssertEqual(marked.markedDeliveredAt, "2026-10-05T08:00:00Z")
+        XCTAssertTrue(marked.isDelivered)
+        XCTAssertEqual(marked.trackingEvents.count, 1, "The mark is no scan")
+        XCTAssertEqual(device.list().first { $0.id == id }?.currentStage, .delivered)
+        XCTAssertEqual(storage.parcels.first { $0.linkID == "22222222222A" }?.markedDeliveredAt, marked.markedDeliveredAt)
+        XCTAssertEqual(device.markedDeliveredAt(linkID: "22222222222A"), marked.markedDeliveredAt)
+        // Marked again, it keeps its first moment.
+        clock += 3_600
+        XCTAssertEqual(try device.setMarkedDelivered(id: id, true).markedDeliveredAt, marked.markedDeliveredAt)
+        XCTAssertEqual(calls.all, [], "The mark is this iPhone's alone")
+
+        try await device.refresh(all: true)
+        try await device.refresh(all: true, read: .byHand)
+        XCTAssertEqual(calls.all, ["read 22222222222A k hidden", "read 22222222222B k",
+                                   "read 22222222222A k by hand", "read 22222222222B k by hand"])
+        // A read that doesn't overtake it keeps it.
+        XCTAssertEqual(device.markedDeliveredAt(linkID: "22222222222A"), marked.markedDeliveredAt)
+
+        // Taken back, the parcel is on its way again and its link is read as before.
+        XCTAssertNil(try device.setMarkedDelivered(id: id, false).markedDeliveredAt)
+        XCTAssertEqual(device.list().first { $0.id == id }?.currentStage, .inTransit)
+        try await device.refresh(all: true, only: id)
+        XCTAssertEqual(calls.all.last, "read 22222222222A k")
+    }
+
+    func testOnlyTheIPhonesOwnUpdatedLookupIsMarkedHere() throws {
+        let own = UUID()
+        let followed = UUID()
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        storage.parcels = [ownLookup("22222222222A", own, checkedAt: .now),
+                           DeviceParcel(linkID: "22222222222B", label: "", archivedAt: nil, parcel: Parcel(shared: package(followed)),
+                                        checkedAt: .now, viewer: true)]
+        let device = DeviceParcels(client: client(Calls()), storage: storage)
+        XCTAssertTrue(device.ownsDelivery(id: own))
+        XCTAssertFalse(device.ownsDelivery(id: followed), "Someone else's parcel is theirs to mark")
+        XCTAssertThrowsError(try device.setMarkedDelivered(id: followed, true))
+        XCTAssertFalse(device.ownsDelivery(id: UUID()))
+    }
+
+    /// The mark goes once the link's scans say delivered or returned, or show one newer than it.
+    func testAGuestsMarkGoesOnceTheLinksScansOvertakeIt() async throws {
+        for (stage, at) in [(TrackingStage.delivered, "2026-10-03T08:00:00Z"), (.returned, "2026-10-03T08:00:00Z"),
+                            (.inTransit, "2026-10-06T08:00:00Z")] {
+            let id = UUID()
+            let storage = Memory()
+            storage.keys = ["22222222222A": key]
+            storage.parcels = [ownLookup("22222222222A", id, checkedAt: .now)]
+            let answer = PublicParcelResponse(link: link("22222222222A"), package: scanned(id, stage, at: at))
+            let device = DeviceParcels(client: client(Calls(), read: { _ in answer }), storage: storage,
+                                       now: { DateParser.date("2026-10-05T08:00:00Z")! })
+            _ = try device.setMarkedDelivered(id: id, true)
+
+            try await device.refresh(all: true)
+
+            XCTAssertNil(device.markedDeliveredAt(linkID: "22222222222A"), "\(stage)")
+            XCTAssertNil(storage.parcels.first?.markedDeliveredAt, "\(stage)")
+            XCTAssertNil(device.list().first?.markedStep, "\(stage)")
+            XCTAssertEqual(device.list().first?.currentStage, stage)
+        }
+    }
+
+    /// Signing in, a link marked here is marked on the account's parcel the claim made of it.
+    func testAMarkMadeHereIsMarkedOnTheAccountThatTakesTheParcel() async throws {
+        let (store, session, device, _) = try signingIn(["22222222222A", "22222222222B"], into: AccountRoom(2))
+        defer { session.forceSignOut() }
+        let marked = try XCTUnwrap(device.list().first { $0.trackingNumber == "TESTPARCEL123000" }, "Link A's parcel")
+        _ = try device.setMarkedDelivered(id: marked.id, true)
+        let asked = Calls()
+        let answer = PostcodeTestURLProtocol.handler
+        PostcodeTestURLProtocol.handler = { request in
+            if request.httpMethod == "PUT" || request.httpMethod == "DELETE" {
+                asked.add("\(request.httpMethod ?? "") \(request.url?.path ?? "")")
+            }
+            return answer?(request) ?? (404, Data())
+        }
+
+        try await session.verifyCode(email: "test@example.com", code: "123456")
+        await store.claimDeviceParcels()
+
+        XCTAssertEqual(asked.all.count, 1)
+        let call = try XCTUnwrap(asked.all.first)
+        XCTAssertTrue(call.hasPrefix("PUT /api/packages/") && call.hasSuffix("/delivered"), call)
+        XCTAssertFalse(call.contains(marked.id.uuidString), "The account's parcel, not the link's")
+        XCTAssertEqual(device.claims, [])
+    }
 }
 
 private final class PostcodeTestSessionPersistence: SessionPersistence {

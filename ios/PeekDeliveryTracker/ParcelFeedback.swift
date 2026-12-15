@@ -24,16 +24,17 @@ enum ParcelFeedbackQuestion: Equatable, Sendable {
 }
 
 extension Parcel {
-    /// What the page ends on: its newest scan, and how many it has. Empty before the first one.
+    /// What the page ends on: its newest scan, and how many it has. Empty before the first one. A delivery its owner
+    /// marked is no scan: answering "It has arrived" marks the parcel, and the question stays answered.
     var feedbackScan: String {
-        currentEvent.map { "\(trackingEvents.count):\($0.occurredAt)" } ?? ""
+        currentScan.map { "\(trackingEvents.count):\($0.occurredAt)" } ?? ""
     }
 
     /// What the parcel's page tells its reader (`updateIdentity` on the web), for the question to know when something is
     /// new: the scan it ends on (`feedbackScan`), that scan's stage, and the day its carrier expects it (`scan|stage|day`).
     /// Peek AI's estimate is left out, as it moves with the clock rather than with the carrier.
     var feedbackUpdate: String {
-        [feedbackScan, currentEvent?.stage.rawValue ?? "", expectedDayKey ?? ""].joined(separator: "|")
+        [feedbackScan, currentScan?.stage.rawValue ?? "", expectedDayKey ?? ""].joined(separator: "|")
     }
 }
 
@@ -71,7 +72,8 @@ struct ParcelFeedbackMissingStep: Equatable {
     /// carrier that writes the steps, else the one whose help page it links, else the one the page names.
     static func of(_ parcel: Parcel, carrier: String, language: AppLanguage, catalog: CarrierCatalog = .shared) -> ParcelFeedbackMissingStep {
         let help = catalog.helpLink(for: parcel, language: language).map { Help(name: $0.name, url: $0.url) }
-        let stage = parcel.currentStage
+        // A delivery its owner marked is not the carrier's word: the page said what the carrier's scans say.
+        let stage = parcel.currentScan?.stage
         let written = parcel.scheduledDelivery || parcel.writtenDelivery || (stage != .delivered && parcel.writtenAheadBy != nil)
         let writer = written ? parcel.writtenAheadBy.map { catalog.info(for: $0, language: language).displayName } : nil
         let said: ParcelFeedbackPageSaid = written ? .writtenAhead : stage == .delivered ? .delivered : .inTransit
@@ -255,21 +257,27 @@ extension ParcelFeedbackRequest {
 
 extension ParcelFeedbackModel.Page {
     /// What a parcel's page asks about, or nil while it asks nothing. A made-up parcel, as the
-    /// demo tells its stories with, is not something to judge.
-    init?(parcel: Parcel, subject: ParcelFeedbackSubject, showsHistory: Bool, madeUp: Bool, carrier: String, language: AppLanguage) {
+    /// demo tells its stories with, is not something to judge. `marks`: the page's menu would mark the parcel delivered
+    /// (`Parcel.markDeliveredItem`), and "It has arrived" marks it too.
+    init?(parcel: Parcel, subject: ParcelFeedbackSubject, showsHistory: Bool, madeUp: Bool, carrier: String, language: AppLanguage,
+          marks: Bool = false) {
         guard !madeUp, let question = ParcelFeedbackQuestion(parcel: parcel, showsHistory: showsHistory) else { return nil }
         // The step's help page is the one the menu's "Contact … support" opens: the same lookup.
         let step: ParcelFeedbackMissingStep? = question == .found ? .of(parcel, carrier: carrier, language: language) : nil
         self.init(subject: subject, question: question, update: parcel.feedbackUpdate, carrier: carrier, language: language,
-                  untroubled: parcel.untroubled(), scanned: parcel.hasCarrierUpdate, missing: step, contact: step?.help,
-                  helpShown: parcel.displayedCarrier != .unknown && parcel.attention() == .stalled && !parcel.awaitingHandover())
+                  untroubled: parcel.untroubled(), scanned: parcel.currentScan.map { $0.stage != .pending } ?? false,
+                  missing: step, contact: step?.help,
+                  helpShown: parcel.displayedCarrier != .unknown && parcel.attention() == .stalled && !parcel.awaitingHandover(),
+                  marks: marks)
     }
 }
 
 /// How a page sends an answer: to the service as the account, through the parcel's link, or
-/// nowhere in the demo.
+/// nowhere in the demo. `mark` marks the parcel delivered, or takes the mark back with false, where the page's menu
+/// would (`Page.marks`).
 struct ParcelFeedbackClient {
     var send: @MainActor (ParcelFeedbackRequest) async throws -> Void
+    var mark: (@MainActor (Bool) async throws -> Void)? = nil
 }
 
 /// The question on one page: what stands where it is asked, the sheets that take the words, and
@@ -322,6 +330,8 @@ final class ParcelFeedbackModel: ObservableObject {
         var contact: ParcelFeedbackMissingStep.Help? = nil
         /// The page already links the carrier's help, in the note on a parcel gone quiet: the line in Pip's place stays away.
         var helpShown = false
+        /// The page's menu would mark the parcel delivered: "It has arrived" marks it too, with an Undo.
+        var marks = false
 
         /// What a reader may say is off.
         var reasons: [ParcelFeedbackReason] {
@@ -346,6 +356,8 @@ final class ParcelFeedbackModel: ObservableObject {
         case backRight
         case backSent
         case failed
+        /// The mark could not be taken back (`parcel.markFailed`).
+        case markFailed
 
         /// The question waits this long for an answer; a word of thanks stays this long.
         var stay: Duration {
@@ -387,6 +399,10 @@ final class ParcelFeedbackModel: ObservableObject {
     @Published private(set) var repliesContact = false
     /// Held back by an answer a delivery issue may lie behind (`ParcelFeedbackMemory.contactAfter`).
     @Published private(set) var heldContact = false
+    /// "It has arrived", just given in place, marked the parcel delivered: the thanks says so, with an Undo.
+    @Published private(set) var markedArrival = false
+    /// The mark is being taken back.
+    @Published private(set) var undoing = false
 
     init(memory: ParcelFeedbackMemory = ParcelFeedbackMemory(), now: @escaping () -> Date = Date.init,
          report: @escaping @MainActor (String, DeliveryAnalytics.Outcome?) -> Void = { DeliveryAnalytics.shared.action($0, $1) },
@@ -431,11 +447,13 @@ final class ParcelFeedbackModel: ObservableObject {
             claimCounted = nil
             heldCounted = nil
             lineCounted = nil
+            markedArrival = false
         }
         if before?.subject != page?.subject || before?.question != page?.question {
             moment = start(page)
             given = nil
             repliesContact = false
+            markedArrival = false
         } else if moment == .held, let page, !memory.heldBack(page.subject, update: page.update) {
             moment = .ask
         }
@@ -518,6 +536,13 @@ final class ParcelFeedbackModel: ObservableObject {
         // Something is off: no rating is asked for today.
         review.noteBadMoment(at: now())
         moment = .reasons
+        countArrivedShown()
+    }
+
+    /// The reasons show "It has arrived" on a parcel it would mark: counted each time they come up.
+    private func countArrivedShown() {
+        guard let page, page.marks, client?.mark != nil, page.reasons.contains(.arrived) else { return }
+        report("parcel-mark-delivered-answer-shown", nil)
     }
 
     /// "Report a problem", from the page's menu or the link left in the question's place: its reader opens the
@@ -527,6 +552,7 @@ final class ParcelFeedbackModel: ObservableObject {
         report("parcel-feedback-reopen", nil)
         review.noteBadMoment(at: now())
         moment = .reasons
+        countArrivedShown()
     }
 
     /// One reason, given in place.
@@ -538,7 +564,20 @@ final class ParcelFeedbackModel: ObservableObject {
         repliesContact = ParcelFeedbackReason.issues.contains(reason) && page.contact != nil
         if repliesContact { report("parcel-feedback-contact-reply-shown", nil) }
         moment = .sent
-        if await deliver(.wrong(id: answer.id, reasons: answer.reasons, asked: .page, language: page.language), for: page) { return }
+        markedArrival = false
+        if await deliver(.wrong(id: answer.id, reasons: answer.reasons, asked: .page, language: page.language), for: page) {
+            // Sent as ever; on a parcel the menu would mark, it is marked delivered too. A mark that fails leaves the thanks.
+            if reason == .arrived, page.marks, let mark = client?.mark {
+                do {
+                    try await mark(true)
+                    report("parcel-mark-delivered-answer", .success)
+                    if self.page?.subject == page.subject, moment == .sent { markedArrival = true }
+                } catch {
+                    report("parcel-mark-delivered-answer", .error)
+                }
+            }
+            return
+        }
         guard self.page?.subject == page.subject else { return }
         given = nil
         repliesContact = false
@@ -557,6 +596,22 @@ final class ParcelFeedbackModel: ObservableObject {
         given = nil
         moment = .reasons
         word = .failed
+    }
+
+    /// The Undo beside the thanks: the mark "It has arrived" made is taken back. On failure the Undo stays, and the
+    /// page says the change wasn't saved.
+    func undoMark() async {
+        guard markedArrival, !undoing, let mark = client?.mark else { return }
+        undoing = true
+        defer { undoing = false }
+        do {
+            try await mark(false)
+            report("parcel-mark-delivered-undo", .success)
+            markedArrival = false
+        } catch {
+            report("parcel-mark-delivered-undo", .error)
+            word = .markFailed
+        }
     }
 
     /// More to say about the answer just given in place.

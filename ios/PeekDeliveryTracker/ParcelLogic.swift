@@ -200,9 +200,23 @@ extension Parcel {
         return CarrierCatalog.nonTrackingShape(CarrierCatalog.normalize(trackingNumber))
     }
 
+    /// The parcel's steps, newest first: its scans, and the delivery its owner marked (`markedStep`) above them.
     var sortedEvents: [TrackingEvent] {
-        trackingEvents.sorted(by: Self.eventPrecedes)
+        (markedStep.map { [$0] } ?? []) + trackingEvents.sorted(by: Self.eventPrecedes)
     }
+
+    /// The delivery its owner marked (`markedDeliveredAt`), as a delivered step of its own: the newest, as the server
+    /// serves the mark only while no scan is newer and none says delivered or returned. It is made from the row each
+    /// time and never kept among the scans (`trackingEvents`), so a row without the mark has none, and what reads the
+    /// carrier's scans (the map, the time since the last scan, the quiet note, the feedback) never sees it.
+    var markedStep: TrackingEvent? {
+        guard let markedDeliveredAt, DateParser.date(markedDeliveredAt) != nil else { return nil }
+        return TrackingEvent(id: TrackingEvent.markedID(for: id), packageID: id, stage: .delivered, description: "",
+                             occurredAt: markedDeliveredAt)
+    }
+
+    /// Whether its owner marked it delivered, a mark no scan has overtaken.
+    var isMarkedDelivered: Bool { markedStep != nil }
 
     /// The journal's rows, newest first. A scan of a relay pair (`relayOf`) is
     /// a line under the scan it names, and keeps a row of its own when that
@@ -268,7 +282,13 @@ extension Parcel {
         return left > right
     }
 
+    /// The step the parcel is at: the delivery its owner marked, else its carrier's latest scan (`currentScan`).
     var currentEvent: TrackingEvent? {
+        markedStep ?? currentScan
+    }
+
+    /// The carrier's latest scan, whatever its owner marked.
+    var currentScan: TrackingEvent? {
         LatestEventCache.shared.latest(of: self)
     }
 
@@ -641,7 +661,7 @@ extension Parcel {
     /// The words of the note for a parcel that went quiet: why parcels go quiet, or, three weeks on, to ask the seller
     /// if it hasn't arrived.
     func quietNoteKey(now: Date = Date()) -> String {
-        let latest = currentEvent.flatMap { DateParser.date($0.occurredAt) }
+        let latest = currentScan.flatMap { DateParser.date($0.occurredAt) }
         return latest.map { now.timeIntervalSince($0) >= Self.longQuiet } == true ? "link.quietLong" : "link.quiet"
     }
 
@@ -1460,6 +1480,8 @@ enum DeliveriesKey: Hashable {
 /// What a parcel's menu offers: its page's •••, and its card's under a long press or a secondary click.
 enum ParcelMenuItem: Hashable {
     case open, rename, share, copyTrackingNumber, changeCarrier, archive, restore, delete
+    /// "Mark as delivered", and "Mark as not delivered" once marked (`Parcel.markDeliveredItem`).
+    case markDelivered, unmarkDelivered
     /// The parcel's private note: "Add a note", or "Edit note" once it has one (`edit`).
     case note(edit: Bool)
     /// The help page of the carrier named, as the quiet note links it.
@@ -1474,15 +1496,17 @@ enum ParcelMenuItem: Hashable {
     /// number the link hides cannot be copied. A copy no longer updated (`frozen`) has no link left to share and no
     /// carrier to change. The page's menu also leads to the support of a carrier with a help page (`help`, its name),
     /// and opens again the question its reader answered while it waits for the parcel's next update (`report`).
-    /// A parcel that takes a private note (`notes`) offers it right under its name.
+    /// A parcel that takes a private note (`notes`) offers it right under its name. The page's menu of the reader's own
+    /// parcel (`own`) marks it delivered, or takes the mark back, beside its archive (`Parcel.markDeliveredItem`).
     static func menu(for parcel: Parcel, onCard: Bool, reader: Bool = false, frozen: Bool = false,
-                     help: String? = nil, report: Bool = false, notes: Bool = false) -> [[Self]] {
+                     help: String? = nil, report: Bool = false, notes: Bool = false, own: Bool = false) -> [[Self]] {
         let naming: [Self] = [.rename] + (notes ? [.note(edit: parcel.hasNote)] : [])
         let changes: [Self] = reader || frozen
             ? naming + (parcel.trackingNumber.isEmpty ? [] : [.copyTrackingNumber])
             : naming + (onCard ? [.share] : []) + [.copyTrackingNumber, .changeCarrier]
         return (onCard ? [[.open]] : []) + [changes + (help.map { [.contactCarrier($0)] } ?? []) + (report ? [.reportProblem] : []),
-                                            [parcel.isArchived ? .restore : .archive], [.delete]]
+                                            (parcel.markDeliveredItem(own: own && !onCard && !reader && !frozen).map { [$0] } ?? [])
+                                                + [parcel.isArchived ? .restore : .archive], [.delete]]
     }
 
     var titleKey: String {
@@ -1498,6 +1522,8 @@ enum ParcelMenuItem: Hashable {
         case .delete: "detail.delete"
         case .contactCarrier: "detail.contactCarrier"
         case .reportProblem: "feedback.report"
+        case .markDelivered: "parcel.markDelivered"
+        case .unmarkDelivered: "parcel.unmarkDelivered"
         }
     }
 
@@ -1512,7 +1538,7 @@ enum ParcelMenuItem: Hashable {
         case .copyTrackingNumber: KeyboardShortcut("c", modifiers: [.command, .shift])
         case .archive, .restore: KeyboardShortcut("a", modifiers: [.command, .control])
         case .delete: KeyboardShortcut(.delete, modifiers: .command)
-        case .open, .rename, .note, .share, .changeCarrier, .contactCarrier, .reportProblem: nil
+        case .open, .rename, .note, .share, .changeCarrier, .contactCarrier, .reportProblem, .markDelivered, .unmarkDelivered: nil
         }
     }
 
@@ -1529,8 +1555,42 @@ enum ParcelMenuItem: Hashable {
         case .delete: "trash"
         case .contactCarrier: "envelope"
         case .reportProblem: "exclamationmark.circle"
+        case .markDelivered: "checkmark.circle"
+        case .unmarkDelivered: "xmark.circle"
         }
     }
+}
+
+extension Parcel {
+    /// What the page's menu offers about a delivery its owner saw, on the reader's own parcel (`own`: an account's, or
+    /// one this device keeps as its own, never someone else's link nor a copy no longer updated) with a number, not
+    /// archived: to take the mark back once marked, else to mark it while no scan says delivered or returned.
+    func markDeliveredItem(own: Bool) -> ParcelMenuItem? {
+        guard own, !isArchived, !trackingNumber.isEmpty else { return nil }
+        if isMarkedDelivered { return .unmarkDelivered }
+        return currentScan?.stage.isFinal == true ? nil : .markDelivered
+    }
+
+    /// Whether a mark made at `markedAt` still stands over the link's rows, as the server clears an account's mark: the
+    /// newest row doesn't say delivered or returned, and none is newer than the mark.
+    static func markStands(_ markedAt: String, scans: [TrackingEvent]) -> Bool {
+        guard let mark = DateParser.date(markedAt) else { return false }
+        if scans.min(by: eventPrecedes)?.stage.isFinal == true { return false }
+        return !scans.contains { scan in DateParser.date(scan.occurredAt).map { $0 > mark } ?? false }
+    }
+}
+
+extension TrackingEvent {
+    /// The id of a parcel's marked step (`Parcel.markedStep`): the parcel's own, every byte turned, so it is stable from
+    /// one row to the next and never a scan's.
+    static func markedID(for packageID: UUID) -> UUID {
+        let bytes = packageID.uuid
+        return UUID(uuid: (~bytes.0, ~bytes.1, ~bytes.2, ~bytes.3, ~bytes.4, ~bytes.5, ~bytes.6, ~bytes.7,
+                           ~bytes.8, ~bytes.9, ~bytes.10, ~bytes.11, ~bytes.12, ~bytes.13, ~bytes.14, ~bytes.15))
+    }
+
+    /// The delivery its owner marked, not a scan of the carrier's.
+    var isMarked: Bool { id == Self.markedID(for: packageID) }
 }
 
 /// The card a parcel is shown on in the deliveries.

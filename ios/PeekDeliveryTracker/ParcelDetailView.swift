@@ -76,6 +76,8 @@ struct ParcelDetailView: View {
     @State private var toVerifyCounted: UUID?
     /// The menu opened the question held back again (`ParcelFeedbackModel.reopen`): the page brings it into view.
     @State private var reportAsked = 0
+    /// The parcel whose "Already have it?" line under the quiet note was last counted as shown, once per opening.
+    @State private var quietLineCounted: UUID?
 
     var body: some View {
         ZStack {
@@ -175,8 +177,10 @@ struct ParcelDetailView: View {
                                                        frozen: store.isFrozen(parcel),
                                                        help: catalog.helpLink(for: parcel, language: localizer.language)?.name,
                                                        report: feedback.standing == .found && feedback.moment == .held,
-                                                       notes: takesNote(parcel)),
-                            busy: working, shortcuts: keyboard
+                                                       notes: takesNote(parcel), own: store.ownsDelivery(parcel)),
+                            busy: working, shortcuts: keyboard,
+                            // The menu opened with "Mark as delivered" in it.
+                            shown: { if $0 == .markDelivered { DeliveryAnalytics.shared.action("parcel-mark-delivered-menu-shown") } }
                         ) { chose($0, on: parcel) }
                     } label: {
                         Image(systemName: "ellipsis")
@@ -324,7 +328,7 @@ struct ParcelDetailView: View {
         return ParcelFeedbackModel.Page(
             parcel: parcel, subject: .parcel(parcel.id), showsHistory: showsHistory(parcel), madeUp: madeUp,
             carrier: catalog.info(for: parcel.displayedCarrier, language: localizer.language).displayName,
-            language: localizer.language
+            language: localizer.language, marks: sample == nil && store.markDeliveredItem(parcel) == .markDelivered
         )
     }
 
@@ -739,7 +743,15 @@ struct ParcelDetailView: View {
                 // A carrier known: without one, Peek is still finding who has the parcel, as its status says. A label waiting
                 // for its handover has not gone quiet on the way: the card says the sender still has it.
                 if !parcel.isArchived, !frozen, parcel.displayedCarrier != .unknown, parcel.attention() == .stalled, !parcel.awaitingHandover() {
-                    ParcelQuietNote(parcel: parcel, tint: branding.ink)
+                    // Under it, on a parcel the menu would mark, "Already have it?" marks it.
+                    let marks = sample == nil && store.markDeliveredItem(parcel) == .markDelivered
+                    ParcelQuietNote(parcel: parcel, tint: branding.ink,
+                                    markDelivered: marks ? { markDelivered(parcel, from: "parcel-mark-delivered-quiet") } : nil)
+                        .task(id: marks ? parcel.id : nil) {
+                            guard marks, quietLineCounted != parcel.id else { return }
+                            quietLineCounted = parcel.id
+                            DeliveryAnalytics.shared.action("parcel-mark-delivered-quiet-shown")
+                        }
                 }
                 // The reader's own note, after what Peek AI, the pickup point and the carrier say.
                 // What a shop's email listed shows at its top, even with no note of the reader's: an account's parcels only.
@@ -1191,7 +1203,8 @@ struct ParcelDetailView: View {
                 if let lastSyncedAt = parcel.lastSyncedAt {
                     Text(localizer.text("detail.lastChecked", ["date": localizer.relativeTime(from: lastSyncedAt)]))
                 }
-                if let current = parcel.currentEvent, current.stage != .pending {
+                // The carrier's latest scan: a delivery its owner marked is none.
+                if let current = parcel.currentScan, current.stage != .pending {
                     Text(localizer.text("detail.lastUpdate", ["date": localizer.relativeTime(of: current)]))
                 }
             }
@@ -1295,6 +1308,28 @@ struct ParcelDetailView: View {
         case .reportProblem:
             feedback.reopen()
             reportAsked += 1
+        case .markDelivered: markDelivered(parcel, from: "parcel-mark-delivered-menu")
+        case .unmarkDelivered: markDelivered(parcel, false, from: "parcel-mark-delivered-undo")
+        }
+    }
+
+    /// Marks the parcel delivered, or takes the mark back, counted under `action` with how it went. The page shows the
+    /// answered parcel at once; a failure says it wasn't saved.
+    private func markDelivered(_ parcel: Parcel, _ marked: Bool = true, from action: String) {
+        guard !working else { return }
+        working = true
+        errorMessage = nil
+        Task {
+            do {
+                try await store.setMarkedDelivered(parcel, marked)
+                DeliveryAnalytics.shared.action(action, .success)
+                if marked { Haptics.success() }
+            } catch {
+                DeliveryAnalytics.shared.action(action, .error)
+                errorMessage = localizer.text("parcel.markFailed")
+                ReviewPrompt().noteBadMoment(at: Date())
+            }
+            working = false
         }
     }
 
@@ -1571,6 +1606,8 @@ struct ParcelMenuButtons: View {
     var busy = false
     /// The items show their keys, on the parcel the keyboard acts on, while a keyboard is connected.
     var shortcuts = false
+    /// Told of each item as the menu opens with it, for those counted as shown.
+    var shown: (ParcelMenuItem) -> Void = { _ in }
     let choose: (ParcelMenuItem) -> Void
 
     @EnvironmentObject private var localizer: Localizer
@@ -1582,7 +1619,8 @@ struct ParcelMenuButtons: View {
             ForEach(group, id: \.self) { item in
                 Button(localizer.text(item.titleKey, item.titleValues), systemImage: item.symbol) { choose(item) }
                     .keyboardShortcut(shortcuts && keyboard.isConnected ? item.shortcut : nil)
-                    .disabled(busy && item == .delete)
+                    .disabled(busy && (item == .delete || item == .markDelivered || item == .unmarkDelivered))
+                    .onAppear { shown(item) }
             }
         }
     }
@@ -2400,7 +2438,9 @@ private struct JournalEventRow: View {
     }
 
     private func wording(_ event: TrackingEvent) -> String {
-        localizer.eventDescription(event.description.nonEmpty ?? localizer.text(event.stage.localizationKey), template: event.template)
+        // The delivery its owner marked reads as theirs, not as a carrier's words.
+        if event.isMarked { return localizer.text("parcel.markedByYou") }
+        return localizer.eventDescription(event.description.nonEmpty ?? localizer.text(event.stage.localizationKey), template: event.template)
     }
 
     /// Under a carrier's run of the very same update, since when the parcel sat: the run's first scan's time when that
@@ -2748,22 +2788,28 @@ struct SameParcelNotice: View {
 struct ParcelQuietNote: View {
     let parcel: Parcel
     let tint: Color
+    /// Marks the parcel delivered, from the line "Already have it? Mark as delivered" under the note. Without it, no line.
+    var markDelivered: (() -> Void)? = nil
 
     @EnvironmentObject private var localizer: Localizer
     @ObservedObject private var catalog = CarrierCatalog.shared
 
     var body: some View {
         let help = catalog.helpLink(for: parcel, language: localizer.language)
-        // On the van past its round: only the way to the carrier's support, and nothing without it.
+        // On the van past its round: only the way to the carrier's support, and the line that marks it delivered, and
+        // nothing without either.
         if parcel.quietOnRound {
-            if let help {
+            if help != nil || markDelivered != nil {
                 HStack(alignment: .center, spacing: 12) {
                     Image(systemName: "info.circle")
                         .font(.system(size: 17))
                         .foregroundStyle(Brand.secondaryText)
                         .accessibilityHidden(true)
-                    helpLink(help, label: localizer.text("link.quietRound", ["carrier": help.name]))
-                        .frame(maxWidth: .infinity, alignment: .leading)
+                    VStack(alignment: .leading, spacing: 0) {
+                        if let help { helpLink(help, label: localizer.text("link.quietRound", ["carrier": help.name])) }
+                        haveIt
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
                 }
                 .padding(.vertical, 2)
                 .padding(.horizontal, 16)
@@ -2784,15 +2830,32 @@ struct ParcelQuietNote: View {
                     if let help {
                         helpLink(help, label: localizer.text("link.help", ["carrier": help.name]))
                     }
+                    haveIt
                 }
                 .fixedSize(horizontal: false, vertical: true)
                 .frame(maxWidth: .infinity, alignment: .leading)
             }
             .padding(.top, 14)
-            // The link's own height leaves room below it.
-            .padding(.bottom, help == nil ? 14 : 4)
+            // A link's own height leaves room below it.
+            .padding(.bottom, help == nil && markDelivered == nil ? 14 : 4)
             .padding(.horizontal, 16)
             .background(Color.secondary.opacity(0.08), in: RoundedRectangle(cornerRadius: 16))
+        }
+    }
+
+    /// "Already have it? Mark as delivered", in the help link's style, where the page offers it.
+    @ViewBuilder private var haveIt: some View {
+        if let markDelivered {
+            // Counted, with how it went, by the page that marks it.
+            Button(action: markDelivered) {
+                Text(localizer.text("link.quietHaveIt"))
+                    .font(.footnote.weight(.semibold))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .foregroundStyle(tint)
         }
     }
 

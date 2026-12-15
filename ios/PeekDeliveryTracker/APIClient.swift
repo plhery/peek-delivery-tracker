@@ -473,6 +473,16 @@ final class DeliveryAPIClient {
         try await request("/api/packages/\(id.uuidString)/restore", method: "POST")
     }
 
+    /// Its owner says the parcel came (`markPackageDelivered`): marked again, it keeps its first moment.
+    func markDelivered(id: UUID) async throws -> Parcel {
+        try await request("/api/packages/\(id.uuidString)/delivered", method: "PUT")
+    }
+
+    /// Takes the owner's mark back (`unmarkPackageDelivered`).
+    func unmarkDelivered(id: UUID) async throws -> Parcel {
+        try await request("/api/packages/\(id.uuidString)/delivered", method: "DELETE")
+    }
+
     func permanentlyDelete(id: UUID) async throws {
         let _: OKResponse = try await request(
             "/api/packages/\(id.uuidString)/permanent",

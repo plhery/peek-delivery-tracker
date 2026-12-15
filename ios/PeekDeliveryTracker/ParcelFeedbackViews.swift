@@ -104,6 +104,13 @@ struct ParcelFeedbackQuestionView: View {
             case .sent:
                 if let contact = model.contactReply {
                     contactReply(contact)
+                } else if model.markedArrival {
+                    // "It has arrived" marked the parcel: the thanks says so, and Undo takes the mark back.
+                    beside {
+                        said("feedback.arrivedMarked")
+                    } then: {
+                        undoMark
+                    }
                 } else {
                     beside {
                         said("feedback.pip.sent")
@@ -151,6 +158,23 @@ struct ParcelFeedbackQuestionView: View {
         .clipShape(shape)
         .overlay(shape.strokeBorder(inSheet ? Brand.sheetLine(0.6) : Brand.separator.opacity(0.6)))
         .shadow(color: .black.opacity(0.04), radius: 1, y: 1)
+    }
+
+    /// "Undo", as "Add a note" stands: the mark "It has arrived" made is taken back.
+    private var undoMark: some View {
+        Button { Task { await model.undoMark() } } label: {
+            Text(localizer.text("app.undo"))
+                .font(.caption)
+                .underline(color: Brand.inkSoft.opacity(0.45))
+                .frame(minHeight: 36)
+                .padding(.trailing, 6)
+                .padding(.vertical, 4)
+                .contentShape(Rectangle())
+                .padding(.vertical, -4)
+        }
+        .buttonStyle(.plain)
+        .foregroundStyle(Brand.inkSoft)
+        .disabled(model.undoing)
     }
 
     /// "Add a note", in caption in the soft ink, underlined in it at 45 %: 36 tall in a touch 44 tall.
@@ -566,6 +590,10 @@ private struct ParcelFeedbackOverlays: ViewModifier {
             .onChange(of: model.word) { _, word in
                 if let word { AccessibilityNotification.Announcement(text(word)).post() }
             }
+            // The mark comes once the answer is sent: its thanks is said then.
+            .onChange(of: model.markedArrival) { _, marked in
+                if marked { AccessibilityNotification.Announcement(localizer.text("feedback.arrivedMarked")).post() }
+            }
             .onChange(of: model.moment) { _, moment in
                 // An answer given on the way back is said by its own word.
                 guard model.word == nil else { return }
@@ -599,7 +627,7 @@ private struct ParcelFeedbackOverlays: ViewModifier {
                     }
                 case .backRight, .backSent:
                     InlineToast(text: text(word), button: nil, tint: ExperimentalPalette.delivered, action: nil)
-                case .failed:
+                case .failed, .markFailed:
                     InlineToast(text: text(word), button: nil, symbol: "exclamationmark.triangle.fill", tint: Brand.warning, action: nil)
                 }
             }
@@ -616,6 +644,7 @@ private struct ParcelFeedbackOverlays: ViewModifier {
         case .backRight: localizer.text("feedback.back.right")
         case .backSent: localizer.text("feedback.back.sent")
         case .failed: localizer.text("feedback.failed")
+        case .markFailed: localizer.text("parcel.markFailed")
         }
     }
 

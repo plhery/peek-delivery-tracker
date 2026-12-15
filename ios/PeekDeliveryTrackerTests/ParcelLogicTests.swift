@@ -8552,3 +8552,138 @@ private struct ChosenTab: View {
     @ObservedObject var choice: TabChoice
     var body: some View { ParcelListView(selection: $choice.tab) }
 }
+
+// A delivery its owner marked (`marked_delivered_at`): a delivered step made from the row, never a scan.
+extension ParcelLogicTests {
+    func testAMarkedRowIsADeliveredParcelWithAMarkedStepThatIsNoScan() throws {
+        let id = UUID()
+        var parcel = makeParcel(id: id, events: [event(id, .inTransit, "2026-08-02T10:00:00Z")])
+        XCTAssertNil(parcel.markedStep)
+        XCTAssertEqual(parcel.currentStage, .inTransit)
+        let unmarkedUpdate = parcel.feedbackUpdate
+
+        parcel.markedDeliveredAt = "2026-08-09T18:30:00Z"
+        let step = try XCTUnwrap(parcel.markedStep)
+        XCTAssertEqual(step.stage, .delivered)
+        XCTAssertEqual(step.occurredAt, "2026-08-09T18:30:00Z")
+        XCTAssertEqual(step.description, "")
+        XCTAssertNil(step.location)
+        XCTAssertNil(step.place)
+        XCTAssertTrue(step.isMarked)
+        XCTAssertEqual(parcel.markedStep?.id, step.id, "The same row makes the same step")
+        XCTAssertFalse(parcel.trackingEvents.contains(where: \.isMarked))
+
+        // What reads the parcel's state reads it delivered.
+        XCTAssertTrue(parcel.isMarkedDelivered)
+        XCTAssertEqual(parcel.currentStage, .delivered)
+        XCTAssertTrue(parcel.isDelivered)
+        XCTAssertFalse(parcel.isActive)
+        XCTAssertEqual(parcel.sortedEvents.first, step)
+        XCTAssertEqual(parcel.journalEntries.first?.event, step)
+        XCTAssertNil(parcel.attention(now: DateParser.date("2026-08-20T10:00:00Z")!), "A marked parcel never reads as quiet")
+
+        // What reads the carrier's scans doesn't see it.
+        XCTAssertEqual(parcel.trackingEvents.count, 1)
+        XCTAssertEqual(parcel.currentScan?.stage, .inTransit)
+        XCTAssertEqual(parcel.feedbackUpdate, unmarkedUpdate, "Marking is no news for the page's question")
+        XCTAssertEqual(parcel.quietNoteKey(now: DateParser.date("2026-08-30T10:00:00Z")!), "link.quietLong")
+
+        // Kept as the row: the mark and the carrier's one scan, never the step.
+        let stored = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: JSONEncoder.deliveryTracker.encode(parcel))
+        XCTAssertEqual(stored.trackingEvents, parcel.trackingEvents)
+        XCTAssertEqual(stored.markedDeliveredAt, "2026-08-09T18:30:00Z")
+
+        // A row without the mark has no step.
+        parcel.markedDeliveredAt = nil
+        XCTAssertNil(parcel.markedStep)
+        XCTAssertEqual(parcel.sortedEvents.count, 1)
+        XCTAssertEqual(parcel.currentStage, .inTransit)
+        // Nor does one whose mark reads as no moment.
+        parcel.markedDeliveredAt = "not a date"
+        XCTAssertNil(parcel.markedStep)
+    }
+
+    func testTheMarkedStepOfAnotherParcelIsAnotherStep() {
+        var one = makeParcel()
+        var other = makeParcel()
+        one.markedDeliveredAt = "2026-08-09T18:30:00Z"
+        other.markedDeliveredAt = "2026-08-09T18:30:00Z"
+        XCTAssertNotEqual(one.markedStep?.id, other.markedStep?.id)
+        XCTAssertNotEqual(one.markedStep?.id, one.id)
+        XCTAssertFalse(other.markedStep.map { TrackingEvent.markedID(for: one.id) == $0.id } ?? true)
+    }
+
+    func testThePagesMenuMarksTheReadersOwnParcelWithANumberAndTakesTheMarkBack() {
+        let id = UUID()
+        let parcel = makeParcel(id: id, events: [event(id, .inTransit, "2026-08-02T10:00:00Z")])
+        XCTAssertEqual(ParcelMenuItem.menu(for: parcel, onCard: false, own: true), [
+            [.rename, .copyTrackingNumber, .changeCarrier], [.markDelivered, .archive], [.delete],
+        ])
+        var marked = parcel
+        marked.markedDeliveredAt = "2026-08-09T18:30:00Z"
+        XCTAssertEqual(ParcelMenuItem.menu(for: marked, onCard: false, own: true)[1], [.unmarkDelivered, .archive])
+
+        // Not someone else's, nor on a card, nor through a viewer's link, nor a copy no longer updated.
+        for items in [ParcelMenuItem.menu(for: parcel, onCard: false), ParcelMenuItem.menu(for: parcel, onCard: true, own: true),
+                      ParcelMenuItem.menu(for: parcel, onCard: false, reader: true, own: true),
+                      ParcelMenuItem.menu(for: parcel, onCard: false, frozen: true, own: true)] {
+            XCTAssertFalse(items.joined().contains(.markDelivered))
+        }
+        // Not an archived one, nor one without a number.
+        var archived = parcel
+        archived.archivedAt = "2026-08-10T10:00:00Z"
+        XCTAssertNil(archived.markDeliveredItem(own: true))
+        var numberless = parcel
+        numberless.trackingNumber = ""
+        XCTAssertNil(numberless.markDeliveredItem(own: true))
+        // Nor one whose scans say delivered or returned.
+        for stage in [TrackingStage.delivered, .returned] {
+            XCTAssertNil(makeParcel(id: id, events: [event(id, stage, "2026-08-02T10:00:00Z")]).markDeliveredItem(own: true), "\(stage)")
+        }
+        // Any other stage, or no scan yet, may be marked.
+        for stage in [TrackingStage.pending, .registered, .outForDelivery, .readyForPickup, .failedAttempt, .exception] {
+            XCTAssertEqual(makeParcel(id: id, events: [event(id, stage, "2026-08-02T10:00:00Z")]).markDeliveredItem(own: true), .markDelivered)
+        }
+        XCTAssertEqual(makeParcel().markDeliveredItem(own: true), .markDelivered)
+    }
+
+    @MainActor func testTheMenuItemsReadAsTheirCopy() {
+        let localizer = Localizer(systemUses24HourTime: { true })
+        let originalLanguage = localizer.language
+        defer { localizer.language = originalLanguage }
+        localizer.language = .en
+        XCTAssertEqual(localizer.text(ParcelMenuItem.markDelivered.titleKey), "Mark as delivered")
+        XCTAssertEqual(localizer.text(ParcelMenuItem.unmarkDelivered.titleKey), "Mark as not delivered")
+        XCTAssertEqual(localizer.text("parcel.markedByYou"), "Marked as delivered by you")
+    }
+
+    func testAMarkStandsUntilTheLinksRowsOvertakeIt() {
+        let id = UUID()
+        let mark = "2026-08-09T18:30:00Z"
+        XCTAssertTrue(Parcel.markStands(mark, scans: []))
+        XCTAssertTrue(Parcel.markStands(mark, scans: [event(id, .inTransit, "2026-08-02T10:00:00Z")]))
+        XCTAssertTrue(Parcel.markStands(mark, scans: [event(id, .outForDelivery, "2026-08-09T18:30:00Z")]), "Not newer than the mark")
+        // The newest row says delivered or returned.
+        XCTAssertFalse(Parcel.markStands(mark, scans: [event(id, .inTransit, "2026-08-01T10:00:00Z"), event(id, .delivered, "2026-08-02T10:00:00Z")]))
+        XCTAssertFalse(Parcel.markStands(mark, scans: [event(id, .returned, "2026-08-02T10:00:00Z")]))
+        // An older delivery the carrier moved on from doesn't end it.
+        XCTAssertTrue(Parcel.markStands(mark, scans: [event(id, .delivered, "2026-08-01T10:00:00Z"), event(id, .inTransit, "2026-08-02T10:00:00Z")]))
+        // Any row newer than the mark does.
+        XCTAssertFalse(Parcel.markStands(mark, scans: [event(id, .inTransit, "2026-08-10T07:00:00Z")]))
+        XCTAssertFalse(Parcel.markStands(mark, scans: [event(id, .pending, "2026-08-10T07:00:00Z")]))
+        XCTAssertFalse(Parcel.markStands("not a date", scans: []))
+    }
+
+    func testTheMarksCountersAreInTheCatalog() throws {
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        for action in ["parcel-mark-delivered-menu-shown", "parcel-mark-delivered-menu", "parcel-mark-delivered-quiet-shown",
+                       "parcel-mark-delivered-quiet", "parcel-mark-delivered-answer-shown", "parcel-mark-delivered-answer",
+                       "parcel-mark-delivered-undo"] {
+            XCTAssertTrue(catalog.actions.contains(action), action)
+        }
+        // Counted where they happen, with their outcome: the routes themselves count nothing.
+        for method in ["PUT", "DELETE"] {
+            XCTAssertNil(catalog.event(path: "/api/packages/43000000-0000-0000-0000-000000000006/delivered", method: method, body: nil))
+        }
+    }
+}

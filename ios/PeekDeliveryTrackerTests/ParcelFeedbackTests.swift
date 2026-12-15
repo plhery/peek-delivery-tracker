@@ -15,14 +15,20 @@ final class ParcelFeedbackTests: XCTestCase {
         var moments: [ParcelFeedbackModel.Moment] = []
         var counted: [String] = []
         var fails = false
+        /// The marks the page made, true marking the parcel delivered and false taking the mark back.
+        var marks: [Bool] = []
+        var markFails = false
         weak var model: ParcelFeedbackModel?
 
         var client: ParcelFeedbackClient {
-            ParcelFeedbackClient { [self] request in
+            ParcelFeedbackClient(send: { [self] request in
                 requests.append(request)
                 if let model { moments.append(model.moment) }
                 if fails { throw DeliveryAPIError.serviceFailed(500) }
-            }
+            }, mark: { [self] marked in
+                marks.append(marked)
+                if markFails { throw DeliveryAPIError.serviceFailed(502) }
+            })
         }
     }
 
@@ -1331,6 +1337,120 @@ final class ParcelFeedbackTests: XCTestCase {
         let beside = Sent()
         XCTAssertNil(visit(contactPage(subject, helpShown: true), beside, store, clock).contactLine, "The page never offers it twice")
         XCTAssertEqual(none.counted + beside.counted, ["parcel-feedback-held", "parcel-feedback-held"])
+    }
+
+    // MARK: - "It has arrived" marks the parcel
+
+    private func marking(_ subject: ParcelFeedbackSubject) -> ParcelFeedbackModel.Page {
+        var page = page(subject)
+        page.marks = true
+        return page
+    }
+
+    func testItHasArrivedMarksAParcelTheMenuWouldMarkAndUndoTakesTheMarkBack() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let sent = Sent()
+        let model = visit(marking(.parcel(UUID())), sent, store, Clock())
+
+        model.notQuite()
+        XCTAssertEqual(sent.counted, ["parcel-mark-delivered-answer-shown"])
+        await model.pick(.arrived)
+
+        XCTAssertEqual(sent.requests.map(\.answer), [.wrong], "The answer is sent as ever")
+        XCTAssertEqual(sent.requests.first?.reasons, [.arrived])
+        XCTAssertEqual(sent.marks, [true])
+        XCTAssertEqual(model.moment, .sent)
+        XCTAssertTrue(model.markedArrival)
+        XCTAssertEqual(sent.counted, ["parcel-mark-delivered-answer-shown", "parcel-feedback-wrong success",
+                                      "parcel-mark-delivered-answer success"])
+
+        await model.undoMark()
+        XCTAssertEqual(sent.marks, [true, false])
+        XCTAssertFalse(model.markedArrival)
+        XCTAssertEqual(model.moment, .sent, "The thanks stay")
+        XCTAssertEqual(sent.counted.last, "parcel-mark-delivered-undo success")
+        // Once taken back, there is nothing left to undo.
+        await model.undoMark()
+        XCTAssertEqual(sent.marks, [true, false])
+    }
+
+    func testAMarkThatFailsLeavesTheUsualThanks() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let sent = Sent()
+        sent.markFails = true
+        let model = visit(marking(.parcel(UUID())), sent, store, Clock())
+        model.notQuite()
+        await model.pick(.arrived)
+
+        XCTAssertEqual(sent.requests.count, 1)
+        XCTAssertEqual(sent.marks, [true])
+        XCTAssertEqual(model.moment, .sent)
+        XCTAssertFalse(model.markedArrival)
+        XCTAssertNil(model.word)
+        XCTAssertEqual(sent.counted.last, "parcel-mark-delivered-answer error")
+    }
+
+    func testAnUndoThatFailsSaysSoAndKeepsTheUndo() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        let sent = Sent()
+        let model = visit(marking(.parcel(UUID())), sent, store, Clock())
+        model.notQuite()
+        await model.pick(.arrived)
+        sent.markFails = true
+
+        await model.undoMark()
+
+        XCTAssertEqual(sent.marks, [true, false])
+        XCTAssertTrue(model.markedArrival)
+        XCTAssertEqual(model.word, .markFailed)
+        XCTAssertEqual(sent.counted.last, "parcel-mark-delivered-undo error")
+    }
+
+    func testOnlyItHasArrivedOnAParcelTheMenuWouldMarkMarksIt() async {
+        let (store, suite) = defaults()
+        defer { store.removePersistentDomain(forName: suite) }
+        // Another reason marks nothing.
+        let other = Sent()
+        let steps = visit(marking(.parcel(UUID())), other, store, Clock())
+        steps.notQuite()
+        await steps.pick(.steps)
+        XCTAssertEqual(other.marks, [])
+        XCTAssertFalse(steps.markedArrival)
+
+        // A parcel the menu wouldn't mark (someone else's, or one marked already) neither shows it nor counts it.
+        let sent = Sent()
+        let model = visit(page(.parcel(UUID())), sent, store, Clock())
+        model.notQuite()
+        await model.pick(.arrived)
+        XCTAssertEqual(sent.marks, [])
+        XCTAssertFalse(model.markedArrival)
+        XCTAssertEqual(sent.counted, ["parcel-feedback-wrong success"])
+
+        // Nor does an answer that could not be sent.
+        let failing = Sent()
+        failing.fails = true
+        let unsent = visit(marking(.parcel(UUID())), failing, store, Clock())
+        unsent.notQuite()
+        await unsent.pick(.arrived)
+        XCTAssertEqual(failing.marks, [])
+        XCTAssertEqual(unsent.word, .failed)
+    }
+
+    func testAPageFromAMarkedParcelKeepsItsQuestionAndItsScan() throws {
+        var parcel = parcel()
+        let before = try XCTUnwrap(ParcelFeedbackModel.Page(parcel: parcel, subject: .parcel(parcel.id), showsHistory: true, madeUp: false,
+                                                            carrier: "DHL", language: .en, marks: true))
+        parcel.markedDeliveredAt = "2026-10-04T08:00:00Z"
+        let after = try XCTUnwrap(ParcelFeedbackModel.Page(parcel: parcel, subject: .parcel(parcel.id), showsHistory: true, madeUp: false,
+                                                           carrier: "DHL", language: .en))
+        XCTAssertEqual(after.question, before.question)
+        XCTAssertEqual(after.update, before.update, "The mark is no update of the carrier's")
+        XCTAssertEqual(after.scanned, before.scanned)
+        XCTAssertTrue(before.marks)
+        XCTAssertFalse(after.marks)
     }
 }
 

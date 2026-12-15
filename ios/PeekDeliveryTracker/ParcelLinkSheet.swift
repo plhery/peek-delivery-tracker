@@ -99,8 +99,19 @@ struct ParcelLinkSheet: View {
     /// The parcel the link shows now, while it is the one `id` names.
     private func shownParcel(_ id: UUID) -> Parcel? {
         guard case .shown(let response) = links.phase else { return nil }
-        let parcel = response.shownParcel
+        let parcel = marked(response.shownParcel)
         return parcel.id == id ? parcel : nil
+    }
+
+    /// The parcel with the delivery its guest owner marked on this iPhone, while the link's scans don't overtake it:
+    /// the link's page shows the same delivered step as the board.
+    private func marked(_ parcel: Parcel) -> Parcel {
+        guard parcel.markedDeliveredAt == nil, let link = links.route,
+              let mark = parcels.deviceMarkedDeliveredAt(linkID: link.id),
+              Parcel.markStands(mark, scans: parcel.trackingEvents) else { return parcel }
+        var parcel = parcel
+        parcel.markedDeliveredAt = mark
+        return parcel
     }
 
     /// A gift keeps the sheet to itself; so does a link that shows nothing.
@@ -119,7 +130,7 @@ struct ParcelLinkSheet: View {
     private func shared(_ response: PublicParcelResponse) -> some View {
         let gift = response.gift
         let wrapped = gift == .wrapped
-        let parcel = response.shownParcel
+        let parcel = marked(response.shownParcel)
         let identity = CarrierVisualIdentity.of(parcel.displayedCarrier, language: localizer.language)
         let tint = wrapped || gift == .opened ? ExperimentalPalette.lilac : identity.ink
         // Checked with its carrier as the link opened: the card's words shimmer, it says so from 10 s and when the carrier

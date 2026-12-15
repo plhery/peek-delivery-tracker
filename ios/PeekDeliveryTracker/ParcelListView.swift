@@ -1981,8 +1981,8 @@ private struct DeliveryListView: View {
         case .archive: Task { await archive(parcel) }
         case .restore: restore(parcel)
         case .delete: prompts.deleting = parcel.id
-        // Only the parcel's page offers its carrier's support, and its question opened again.
-        case .contactCarrier, .reportProblem: break
+        // Only the parcel's page offers its carrier's support, its question opened again, and marking it delivered.
+        case .contactCarrier, .reportProblem, .markDelivered, .unmarkDelivered: break
         }
     }
 

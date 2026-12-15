@@ -1550,13 +1550,17 @@ final class ParcelStore: ObservableObject {
     /// answer for one of its parcels would go nowhere. Nor does one to a server that keeps none.
     func feedbackClient(for parcel: Parcel) -> ParcelFeedbackClient {
         let id = parcel.id
-        return ParcelFeedbackClient { [self] feedback in
+        return ParcelFeedbackClient(send: { [self] feedback in
             if isDemo || !configuration.asksParcelFeedback { return }
             if isGuest { try await device.sendFeedback(feedback, id: id); return }
             let generation = session.generation
             try await api.sendFeedback(id: id, feedback)
             try session.checkGeneration(generation)
-        }
+        }, mark: { [self] marked in
+            // The parcel as the list has it now, which the answer may have changed.
+            guard let current = parcels.first(where: { $0.id == id }) else { throw DeliveryAPIError.parcelMissing }
+            try await setMarkedDelivered(current, marked)
+        })
     }
 
     /// The same for a parcel opened through a link, which is read with or without an account.
@@ -1783,6 +1787,35 @@ final class ParcelStore: ObservableObject {
         // Lists requested while the change was in flight may predate it.
         mutationRevision += 1
         undoParcel = parcel
+    }
+
+    /// What the page's menu offers about a delivery its reader saw: on the reader's own parcel, an account's, the
+    /// demo's or one this iPhone keeps as its own (`Parcel.markDeliveredItem`).
+    func markDeliveredItem(_ parcel: Parcel) -> ParcelMenuItem? {
+        parcel.markDeliveredItem(own: ownsDelivery(parcel))
+    }
+
+    /// Whether the parcel is the reader's own to mark delivered: one of the account's or the demo's, or one this iPhone
+    /// keeps as its own; not someone else's followed through their link, nor a copy no longer updated.
+    func ownsDelivery(_ parcel: Parcel) -> Bool {
+        if isGuest { return device.ownsDelivery(id: parcel.id) }
+        return (isDemo || session.user != nil) && parcels.contains { $0.id == parcel.id }
+    }
+
+    /// The moment a guest marked the parcel this iPhone keeps through the link delivered, for the link's page.
+    func deviceMarkedDeliveredAt(linkID: String) -> String? {
+        isGuest ? device.markedDeliveredAt(linkID: linkID) : nil
+    }
+
+    /// Marks the parcel delivered as its owner saw it come, or takes the mark back: the page shows the answered parcel
+    /// at once. A guest's mark stays on this iPhone, beside the link.
+    func setMarkedDelivered(_ parcel: Parcel, _ marked: Bool) async throws {
+        let generation = session.generation
+        let updated = isDemo ? try demo.setMarkedDelivered(id: parcel.id, marked)
+            : isGuest ? try device.setMarkedDelivered(id: parcel.id, marked)
+            : marked ? try await api.markDelivered(id: parcel.id) : try await api.unmarkDelivered(id: parcel.id)
+        try session.checkGeneration(generation)
+        upsert(updated)
     }
 
     func restore(_ parcel: Parcel) async throws {
@@ -2662,8 +2695,11 @@ final class ParcelStore: ObservableObject {
     }
 
     /// The parcel's last steps, latest first, as its history words them: when, the carrier's words, the place, else its
-    /// name on the map, and the time.
+    /// name on the map, and the time. A delivery its owner marked comes first, in its own words.
     private static func widgetSteps(_ parcel: Parcel, localizer: Localizer) -> [DeliveryWidgetStep]? {
+        let marked = parcel.markedStep.flatMap { step in DateParser.date(step.occurredAt).map { at in
+            DeliveryWidgetStep(at: at, text: localizer.text("parcel.markedByYou"), place: nil, clock: localizer.clockTime(at))
+        } }
         let dated = parcel.trackingEvents.enumerated().compactMap { offset, event in
             DateParser.date(event.occurredAt).map { (offset: offset, event: event, at: $0) }
         }
@@ -2683,7 +2719,8 @@ final class ParcelStore: ObservableObject {
                     clock: event.calendarDay == nil ? localizer.clockTime(step.at) : ""
                 )
             }
-        return steps.isEmpty ? nil : Array(steps)
+        let shown = (marked.map { [$0] } ?? []) + steps
+        return shown.isEmpty ? nil : Array(shown.prefix(DeliveryWidgetSelection.steps))
     }
 
     /// `detail` words when the parcel is expected or arrived, as of a moment.
@@ -3335,6 +3372,11 @@ final class ParcelStore: ObservableObject {
             for result in response.results where result.outcome == .kept || result.outcome == .already {
                 // The note went with the claim; its files follow, to the account's parcel.
                 if let id = result.packageID { device.handOverNoteFiles(linkID: result.id, to: id, account: user.id) }
+                // A delivery marked here is marked on the account's parcel. One that can't be stays unmarked: the claim goes on.
+                if let id = result.packageID, device.markedDeliveredAt(linkID: result.id) != nil {
+                    _ = try? await api.markDelivered(id: id)
+                    guard generation == session.generation else { return }
+                }
             }
             // A parcel the account has no room for stays on the device, and so does someone else's that it could not keep.
             device.release(Set(response.results.filter { $0.outcome == .kept || $0.outcome == .already }.map(\.id)))
@@ -3761,6 +3803,11 @@ final class DemoRepository {
 
     func restore(id: UUID) throws -> Parcel {
         try update(id: id) { $0.archivedAt = nil }
+    }
+
+    /// Marks a made-up parcel delivered now, keeping a first mark, or takes the mark back.
+    func setMarkedDelivered(id: UUID, _ marked: Bool) throws -> Parcel {
+        try update(id: id) { $0.markedDeliveredAt = marked ? $0.markedDeliveredAt ?? DateParser.isoString(Date()) : nil }
     }
 
     func permanentlyDelete(id: UUID) throws {

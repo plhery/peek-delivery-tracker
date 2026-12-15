@@ -55,6 +55,10 @@ struct DeviceParcel: Codable, Equatable, Sendable {
     /// Why Peek stopped reading the shop's site it was imported from (`ParcelShop.paused`): kept here, as the service
     /// keeps an account's, from how this iPhone's last read of the site ended. Nil while the site is read.
     var shopPaused: ShopPause? = nil
+    /// When its owner marked the parcel delivered here, which the service never learns without an account: the link is
+    /// then read without a look (`DeviceParcelRead.hidden`), and the mark goes as soon as its scans say delivered or
+    /// returned, or show one newer (`Parcel.markStands`). An account that takes the parcel over marks it there.
+    var markedDeliveredAt: String? = nil
 
     var isViewer: Bool { viewer == true }
     var isMuted: Bool { muted == true }
@@ -72,6 +76,7 @@ struct DeviceParcel: Codable, Equatable, Sendable {
         let first = parcel.lastSyncedAt == nil && answer.lastSyncedAt != nil
         parcel = answer
         if first || openedNews == nil { startSeen() }
+        if let mark = markedDeliveredAt, !Parcel.markStands(mark, scans: answer.trackingEvents) { markedDeliveredAt = nil }
     }
 }
 
@@ -765,8 +770,11 @@ final class DeviceParcels {
             let fresh = waits(entry) ? Self.waitingFresh : settled ? Self.settledFresh : Self.fresh
             guard all || id != nil || age < 0 || age >= fresh else { continue }
             do {
-                // Someone else's parcel is theirs to check: it is read as on screen.
-                let response = try await client.read(entry.linkID, key, key == nil && mode == .byHand ? .shown : mode)
+                // Someone else's parcel is theirs to check: it is read as on screen. One marked delivered here is read
+                // without a look, which queues no check, unless its owner asks for one by hand.
+                let read: DeviceParcelRead = key == nil && mode == .byHand ? .shown
+                    : entry.markedDeliveredAt != nil && mode == .shown ? .hidden : mode
+                let response = try await client.read(entry.linkID, key, read)
                 contacted = true
                 if let response { heard(response.notice) }
                 noteCheck(entry.linkID, response)
@@ -985,6 +993,20 @@ final class DeviceParcels {
     func setArchived(id: UUID, _ archived: Bool) throws -> Parcel {
         try update(id) { $0.archivedAt = archived ? DateParser.isoString(self.now()) : nil }
     }
+
+    /// Whether the parcel is this iPhone's own to mark delivered: its own lookup, still updated.
+    func ownsDelivery(id: UUID) -> Bool {
+        entries.first { $0.parcel.id == id }.map { !$0.isViewer && !$0.isFrozen && keys[$0.linkID] != nil } ?? false
+    }
+
+    /// Marks the parcel delivered now, keeping a first mark, or takes the mark back. Only this iPhone keeps it.
+    func setMarkedDelivered(id: UUID, _ marked: Bool) throws -> Parcel {
+        guard ownsDelivery(id: id) else { throw DeliveryAPIError.parcelMissing }
+        return try update(id) { $0.markedDeliveredAt = marked ? $0.markedDeliveredAt ?? DateParser.isoString(self.now()) : nil }
+    }
+
+    /// When the parcel behind this link was marked delivered here, for the account that takes it over.
+    func markedDeliveredAt(linkID: String) -> String? { entries.first { $0.linkID == linkID }?.markedDeliveredAt }
 
     /// The device forgets the parcel at once, and the service forgets the link of this iPhone's own
     /// behind it: when it can't be told yet, the key stays aside and each refresh tells it again.
@@ -1621,6 +1643,8 @@ final class DeviceParcels {
         if let paused = entry.shopPaused { parcel.shop?.paused = paused }
         parcel.files = noteFiles.packageFiles(of: entry.linkID)
         parcel.archivedAt = entry.archivedAt
+        // The delivery its owner marked here, which no link's answer carries.
+        parcel.markedDeliveredAt = entry.markedDeliveredAt
         // The check under way as it was last read, which the saved copy never marks.
         parcel.checkingSince = entry.isFrozen ? nil : checkingSince[entry.linkID]
         // Without an account, the device keeps what was seen: the news it had when the parcel was last opened here.

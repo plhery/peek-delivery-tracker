@@ -141188,7 +141188,12 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^ARX\\d{10}$",
+        "confidence": "high"
+      }
+    ],
     "noOfficialPage": "down"
   },
   "axfba": {

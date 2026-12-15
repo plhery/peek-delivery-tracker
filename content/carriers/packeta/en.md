@@ -3,7 +3,7 @@ title: Packeta tracking: Z numbers, statuses and pickup points
 description: Track a Packeta (Zásilkovna) parcel: what the Z number looks like, what each status means, how long pickup points keep parcels and how to reach Packeta.
 slug: packeta-tracking
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-15
 ---
 
 Packeta is the group brand behind Zásilkovna, its Czech name, and ships to 33 countries. Track a parcel on [Packeta's tracking page](https://tracking.packeta.com/en/), in the Packeta app or in the box above. The number is a `Z` and ten digits, found in Packeta's email, its SMS or the app.
@@ -15,7 +15,7 @@ Packeta's tracking page accepts one shape: `Z` followed by 10 digits.
 | Shape (invented) | What it is |
 | --- | --- |
 | `Z4829173640` | A Packeta tracking number. |
-| `4829173640` | The ten digits without the `Z`: the shape also fits [DHL](carrier:dhl-express), Relais Colis and others, so add the `Z`. |
+| `4829173640` | The ten digits without the `Z`: the shape also fits [DHL Express](carrier:dhl-express), Relais Colis and others, so add the `Z`. |
 | `Z482917364` | Nine digits: not Packeta ([Australia Post](carrier:australia-post)'s shape). |
 | `Z48291736401` | Eleven digits: not Packeta (Colis Privé's shape). |
 
@@ -68,11 +68,11 @@ Packeta says you have 7 days to pick a parcel up, with the code from the SMS or 
 
 ## Packeta customer service and contact numbers
 
-As Packeta's sites list them:
+As read on Packeta's sites on 15 December 2026 (phone hours in each country's local time):
 
 - **Czechia (Zásilkovna):** +420 216 216 516, Monday to Friday 8:00 to 18:00. Out of hours its assistant ZET answers, 24/7. Contact form too.
 - **Poland:** +48 334 457 020, Monday to Friday 8:00 to 17:00, and forms on [packeta.pl](https://www.packeta.pl/kontakt).
-- **Hungary:** +36 1 999 0369, Monday, Tuesday, Wednesday and Friday 8:00 to 18:00, Thursday 8:00 to 20:00.
+- **Hungary:** +36 1 999 0369, Monday, Tuesday, Wednesday and Friday 8:00 to 18:00, Thursday 8:00 to 20:00, and a contact form.
 - **Romania:** +40 316 300 402, Monday to Friday 9:00 to 17:00, and a contact form.
 - **Slovakia:** +421 221 201 135, working days 8:00 to 18:00 (a voicebot answers evenings and weekends), and a contact form.
 
@@ -80,11 +80,13 @@ As Packeta's sites list them:
 
 ## Tracking Packeta parcels with Peek
 
-[Peek](/) recognises a `Z` and ten digits as Packeta at once. Ten digits without the `Z` fit several carriers, so Peek asks them, Packeta among them if the first digit isn't 0 and the digits are typed in one run or spaced 3-4-3, and names the one that knows the number; you can also pick Packeta with "Change". Links from tracking.packeta.com work, and packeta.com links with `id=`; zasilkovna.cz links only with the `Z` number inside. No postcode needed.
+[Peek](/) names Packeta at once for a `Z` and ten digits. For ten digits without the `Z` (not starting with `0`, typed in one run or spaced 3-4-3), Peek asks Packeta—together with DHL Express when the number passes DHL Express's check digit, where DHL Express is preferred if both know it (and Cargus, plus DHL Freight in Poland, as last resorts after tracking services). Typed in the box on this page, any ten digits with or without a `Z` go to Packeta first; otherwise, if nothing finds a bare ten-digit number yet—or if it starts with `0`—you can pick Packeta with "Change". Picked by hand, Peek accepts at Packeta any ten digits with or without the `Z`. Tracking links from tracking.packeta.com and packeta.com are read as Packeta, and a zasilkovna.cz link works when it contains the `Z` number. No postcode needed.
 
-Peek reads Packeta in English and shows its wording as written: the overall status, the newest 20 scans, the shop that sent it, the delivery time and the pickup point or Z-BOX address when the parcel heads there (none for home delivery or returns). It drops your name, address, phone and signature.
+Peek reads Packeta in English and shows its wording as written: the overall status, the newest 20 scans, the shop that sent it, the delivery time and the pickup point or Z-BOX address when the parcel heads there (none for home delivery or returns). It drops your name, address, phone and signature. "Open the Packeta website" opens the parcel's page on tracking.packeta.com (or the tracking service's site while only a tracking service has answered).
 
-Scans that name a depot or pickup point show it as the place, and those naming a town go on the map. Packeta gives no expected delivery. Times are read on Prague time and shown in your device's time zone (Romanian depot scans may be an hour off). When a scan links a partner carrier's tracker Peek knows, Peek names that partner as the one delivering and, when Peek can track the partner itself, follows the parcel there once it shows fresh progress. While you have the parcel open, or on its delivery day with notifications on, Peek checks Packeta up to every 10 minutes, and up to every 2 minutes from 6 a.m. Prague time on the day it's out for delivery while Packeta's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. It can notify you of changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Scans that name a depot or pickup point show it as the place, and those naming a town go on the map. Packeta gives no expected delivery. Times are read on Prague time and shown in your device's time zone (Romanian depot scans may be an hour off). When a scan links a partner carrier's tracker Peek knows, Peek names that partner as the one delivering and, when Peek can track the partner itself, follows the parcel there once it shows fresh progress. While Packeta's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Packeta scans the parcel out for delivery, from 6 a.m. Prague time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. It can notify you of changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Packeta, if Packeta still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Packeta yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Packeta" link to Zásilkovna's customer-service page (after handover, both the label and link switch to the delivering carrier when it has a help page). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 ## Questions about Packeta tracking
 

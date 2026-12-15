@@ -3,7 +3,7 @@ title: Evri tracking: statuses, ParcelShops and missed deliveries
 description: Track an Evri parcel or ParcelShop delivery (formerly Hermes UK): 16-character number, Evri Group / DHL merger, noreply.priority@evri.com and 0330 808 5456.
 slug: evri-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Evri is the UK parcel carrier formerly known as Hermes UK (renamed March 2022) and now part of the Evri Group following its October 2025 merger with DHL eCommerce UK (kept as a separate network being renamed Evri Premium). Track a home, Locker or ParcelShop parcel on [evri.com](https://www.evri.com/track-a-parcel) with its 16-character tracking number or an 8-digit calling card number, or paste the barcode or link above. For issues unresolved by Customer Services (0330 808 5456 or 24/7 chat), Evri's "Tell us straight" button emails its senior team at noreply.priority@evri.com.
@@ -14,7 +14,7 @@ Evri calls it a 16-character code or a 16-digit number, though its own example h
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `H00ABC1234567890` | Evri's barcode: `H` (sometimes `T`), five letters or digits, ten digits. |
+| `H00ABA4829105732` | Evri's barcode: `H` (sometimes `T`), five letters or digits, ten digits. |
 | `4829173640582917` | Sixteen digits: may be Evri's; TNT and [DHL eCommerce](carrier:dhl-ecommerce) use them too. |
 | `12340000` | A calling card number, which works on evri.com. |
 
@@ -60,21 +60,23 @@ If your tracking mentions an `Evri gateway`, the parcel came from abroad: Evri h
 
 ## Evri contact number and customer service
 
-Evri lists these UK channels (read 10 November 2026), and none for Ireland or elsewhere:
+As read on evri.com on 15 December 2026, Evri's UK contact pages list these channels (and none for Ireland or elsewhere):
 
 - **Chat** 24/7 on [evri.com/contact-us](https://www.evri.com/contact-us), with a reply in 24 hours or less.
-- **Phone** 0330 808 5456, open 24/7, with advisors Monday to Friday 8am to 4pm and Saturday 8am to 2pm (other Evri pages differ). Call from the number linked to the parcel, or key in the tracking number's last 8 digits, the 7 digits after the P on a ParcelShop receipt, or the calling card number. GOV.UK says 03 numbers cost about the same as 01 and 02 numbers.
+- **Phone** 0330 808 5456, open 24/7, with advisors Monday to Friday 8am to 4pm and Saturday 8am to 2pm (UK time; other Evri pages differ). Call from the number linked to the parcel, or key in the tracking number's last 8 digits, the 7 digits after the P on a ParcelShop receipt, or the calling card number. GOV.UK says 03 numbers cost about the same as 01 and 02 numbers.
 - **Tell us straight:** if Customer Services couldn't help, email noreply.priority@evri.com with that subject to reach Evri's senior team.
 
 > Evri's emails typically come from @evri.com, @hermes-europe.co.uk or @myhermes.co.uk; its full list adds @custhelp.com, @globalco.uk, @globaleco.app and sub-domains of all six. Its texts come only from "Evri", never a mobile number, never ask you to reschedule a delivery, pay to do so or install an app, and link only to `evri.link` tracking, which Evri says can still be faked. Forward a suspect text to 7726 for free. More in [parcel scam texts](guide:delivery-scam-texts).
 
 ## Tracking an Evri parcel with Peek
 
-[Peek](/) asks both Evri UK and Evri International about a typed barcode whose check digit adds up, as they use the same shape, and names the one that holds the parcel; for `H` and 15 digits it asks Hermes Germany too. If neither knows it yet, press "Change" and pick "Evri UK" under "Fits this number" (the plain "Evri" is Evri International), or paste the `evri.com/track/parcel/…/details` link from Evri's page or email, which Peek reads as Evri UK at once. For 16 digits it asks Evri UK along with other carriers when the last digit checks out, and only the others when it doesn't. A `C00HHA` number with ten digits goes to Evri UK alone. No postcode needed, but Peek can't track calling card numbers.
+[Peek](/) asks both Evri UK and Evri International together about a typed 16-character barcode starting with `H` or `T` whose check digit passes: when the sixth character is `A` or `D`, Peek prefers Evri UK if both know it; when it is `C`, Peek prefers Evri International; otherwise, if both know it, you choose yours. For `H` followed by 15 digits that pass the check digit, Peek asks Hermes Germany together with them too. A `C00HHA` number with ten digits goes to Evri UK alone. For 16 digits whose check digit passes, Peek asks Evri UK together with Correos Express, Canada Post, TNT and DHL eCommerce (and when the check digit doesn't pass, only TNT and DHL eCommerce). Typed in the box on this page, a 16-character number goes to Evri UK first from any country. If nobody knows it yet, Peek checks tracking services and shows "Not found by tracking services yet. Peek will keep checking after you add it.", or you can press "Change" and pick "Evri UK" (Evri International is listed separately as "Evri International"), or paste a parcel-details link from evri.com, which Peek reads as Evri UK at once. Picked by hand, Peek accepts at Evri UK only a 16-character letter-and-digit barcode, without a postcode; Peek can't track 8-digit calling card numbers.
 
-You see the status, the history, the sender's name when it's a business and, while out for delivery, Evri's window in UK time; no earlier date. Evri gives no scan places, so the map stays empty. A courier delivery shows as "Delivered", without where it was left. Any other scan naming the recipient reads "Delivery update", and the rest keep Evri's own sentence, not the headlines above. A parcel waiting at a ParcelShop or Locker shows as "Ready for pickup", and one collected from a ParcelShop as "Delivered". Your name, address, the delivery photo and collection codes are dropped. Scan times show in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name.
+You see the status, the history, the service type when Evri provides it, the sender's name when it's a business and, while out for delivery, Evri's window in UK time; no earlier date. Evri gives no scan places, so the map stays empty. A courier delivery shows as "Delivered", without where it was left. Any other scan naming the recipient reads "Delivery update", and the rest keep Evri's own sentence, not the headlines above. A parcel waiting at a ParcelShop or Locker shows as "Ready for pickup", and one collected from a ParcelShop as "Delivered". Your name, address, the delivery photo and collection codes are dropped. Scan times show in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and your time zone's name. "Open the Evri UK website" opens the parcel's details page on evri.com (or the tracking service's site while only a tracking service has answered).
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 once out for delivery; otherwise hourly. It can notify you of "Every scan", "Important steps" or "Delivery only". The faster checks run on the day Evri scans the parcel out for delivery, from 6 a.m. UK time (once Evri sends its window, from half an hour before it opens), and only while Evri's own tracker answers; through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on that day. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It doesn't follow parcels to other carriers.
+While Evri UK's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Evri scans the parcel out for delivery, from 6 a.m. UK time—or from half an hour before Evri's delivery window opens once Evri gives one—those 10-minute checks step up to every 2 minutes when Evri's direct feed answers, or every 5 minutes while Peek opens Evri's page in a browser; without a delivery window, those faster checks slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours, while parcels with a window keep the faster pace through it. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. It can notify you of "Every scan", "Important steps" or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Evri UK, if Evri UK still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Evri UK yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Evri UK" link to Evri's tracking-status help page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek doesn't follow parcels to other carriers.
 
 ## Questions about Evri tracking
 
@@ -84,7 +86,7 @@ Evri gives it as an address to write to. On its contact page, the "Email us" but
 
 ### How do Evri Group and DHL eCommerce UK tracking differ?
 
-Evri is not part of Royal Mail, and its merger with DHL eCommerce UK kept the networks separate. After completing the merger on 1 October 2025 to form the Evri Group (with Apollo funds and a minority DHL Group stake), Evri said DHL eCommerce UK would be renamed Evri Premium, a network of DHL, in 2026 and stay separate; Evri's site offers Evri Premium for high-value and larger parcels. Evri's tracker takes a 16-digit tracking number or an 8-digit calling card number — for DHL eCommerce UK parcels, see [DHL eCommerce UK tracking](carrier:dhl-ecommerce-uk).
+Evri is not part of Royal Mail, and its merger with DHL eCommerce UK kept the networks separate. After completing the merger on 1 October 2025 to form the Evri Group (with Apollo funds and a minority DHL Group stake), Evri runs that separate network as Evri Premium, a network of DHL, for high-value and larger parcels. Evri's tracker takes a 16-digit tracking number or an 8-digit calling card number — for DHL eCommerce UK parcels, see [DHL eCommerce UK tracking](carrier:dhl-ecommerce-uk).
 
 ### How does Evri ParcelShop tracking work, and what does "on its way" mean?
 
@@ -100,6 +102,7 @@ No. Evri asks for the tracking or calling card number; the postcode comes on top
 
 :::sources
 - [Evri: Track a parcel](https://www.evri.com/track-a-parcel) – numbers, 16 or 8 digits, international tool
+- [Evri International: GlobalEco tracking](https://globaleco.app/track/) – international tracking page
 - [Evri: How do I track my parcel?](https://www.evri.com/faqs/receiving-a-parcel/how-do-i-track-my-parcel) – timing, calling card, ParcelShops and "on its way", Locker emails
 - [Evri: What is an Evri gateway?](https://www.evri.com/faqs/receiving-a-parcel/what-is-an-evri-gateway) – customs, then a hub
 - [Evri: Tracking status hasn't changed](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/tracking-status) – "We're expecting it", 24 hours
@@ -133,7 +136,7 @@ No. Evri asks for the tracking or calling card number; the postcode comes on top
 - [Evri: Terms and conditions](https://www.evri.com/terms-and-conditions) – return, claims
 - [Evri: About us](https://www.evri.com/about-us) – former Hermes UK
 - [Evri: Introducing the Evri Group](https://www.evri.com/press/introducing-the-evri-group-the-uks-premier-parcel-delivery-company) – merger completed 1 October 2025, Evri Premium kept separate
-- [Evri: Evri Premium, a network of DHL](https://www.evri.com/our-services/evri-premium-dhl) – separate premium network for high-value and larger parcels (read 10 November 2026)
+- [Evri: Evri Premium, a network of DHL](https://www.evri.com/our-services/evri-premium-dhl) – separate premium network for high-value and larger parcels
 - [GOV.UK: EVRi / DHL merger inquiry](https://www.gov.uk/cma-cases/evri-slash-dhl-merger-inquiry) – Apollo, DHL Group's minority stake, clearance
 - [GOV.UK: Call charges](https://www.gov.uk/call-charges) – 03 numbers
 - [Citizens Advice: Something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – seller's responsibility, seller chases the courier, delivery to a place you didn't agree

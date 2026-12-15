@@ -3,7 +3,7 @@ title: DPD Poland tracking: statuses, pickup points and contact
 description: Track a DPD Poland (DPD Polska) parcel in English: 14-character numbers, status meanings, Pickup points and lockers, 2-day hold and phone numbers.
 slug: dpd-poland-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 DPD Poland (DPD Polska) is the Warsaw-based Polish carrier in Geopost, owned by France's [La Poste](carrier:la-poste). Track a parcel in English on DPD's [Track & Trace page](https://tracktrace.dpd.com.pl/EN/findParcel) using your 14-character parcel number (13 digits plus a letter, or 14 digits) from the shop's shipping email, or paste it in the box above. Below you'll find English status meanings, Predict notices, rules for DPD's Pickup points and lockers (over 35,000, DPD counts; parcels wait two full working days), claims and Contact Center numbers.
@@ -15,7 +15,7 @@ DPD says its parcel numbers have 14 characters: in practice 13 digits and a lett
 | Number (invented) | What it is |
 | --- | --- |
 | `4829105736491A` | 13 digits and a letter: a DPD Poland parcel number. |
-| `13000000000000` | 14 digits starting 13: also DPD Poland's. |
+| `13482910573649` | 14 digits starting 13: also DPD Poland's. |
 | `482910573` | A 9-character sending code, used by senders: DPD's tracking accepts it; Peek doesn't. |
 
 Fourteen digits also fit [DPD Germany](carrier:dpd-de), [DPD Switzerland](carrier:dpd-ch), [DPD UK](carrier:dpd-uk), SEUR, BRT and others, so check which carrier the shop's email names. If DPD replies `There is no trace for this parcel`, the number is wrong or not in DPD's system yet: DPD asks you to try again the morning after posting.
@@ -65,21 +65,25 @@ DPD decides within 30 calendar days of a complete claim. For postal services, a 
 
 ## DPD Poland customer service and contact number
 
-As listed on DPD Poland's Polish pages:
+As read on dpd.com/pl on 15 December 2026:
 
-- **Contact Center:** 801 400 373 or 22 577 55 55 (+48 22 577 55 55 from abroad), at your operator's rates. Monday to Friday 9:00 to 17:00, Saturday 8:00 to 14:00.
-- **DPD Pickup lockers:** +48 22 571 52 52, Monday to Friday 8:00 to 20:00, Saturday 8:00 to 14:00.
-- **Email and chat:** none on DPD Poland's contact pages.
+- **Contact Center:** 801 400 373 or 22 577 55 55 (+48 22 577 55 55 from abroad), at your operator's rates. Monday to Friday 9:00 to 17:00, Saturday 8:00 to 14:00 (Polish time).
+- **DPD Pickup lockers:** +48 22 571 52 52, Monday to Friday 8:00 to 20:00, Saturday 8:00 to 14:00 (Polish time).
+- **Email and chat:** none listed on DPD Poland's Contact Center page, which links to online support pages instead.
 
-DPD's English contact page lists no phone numbers, and no page says the Contact Center speaks English.
+DPD Poland's Contact Center page does not say whether its phone lines speak English; the English FAQ lists the DPD Pickup locker helpline.
 
 > DPD Poland warns about fake SMS and emails in its name, such as requests for an extra payment for overweight or an address error. DPD Poland never sends links for extra payments by SMS or email. If you clicked, change your passwords, call your bank and tell DPD's Contact Center.
 
 ## Tracking a DPD Poland parcel with Peek
 
-[Peek](/) names DPD Poland at once for 13 digits and a letter. For 14 digits starting 13, Peek asks the likely carriers, DPD Poland first, and shows "DPD Poland has this parcel." when DPD knows the number. For other 14-digit numbers, pick DPD Poland with "Change". A tracktrace.dpd.com.pl or tt.dpd.com.pl link with `p1=` works too; sending codes, reference and order numbers don't.
+[Peek](/) names DPD Poland at once for 13 digits and a letter. For 14 digits starting 13 (with or without its 15th check character), Peek asks DPD Poland together with other matching DPD networks, preferring DPD Poland when it knows the parcel. For other 14-digit numbers, Peek asks DPD Poland alongside other DPD networks from Poland or from the box on this page; outside Poland, DPD Poland is asked only as a last resort after tracking services, or you can pick DPD Poland with "Change". Picked by hand, Peek accepts at DPD Poland only 13 digits and a letter, 14 digits, or 14 digits with a valid DPD check character; 9-character sending codes, reference numbers and order numbers aren't accepted. Links from tracktrace.dpd.com.pl or tt.dpd.com.pl parcel-details pages, and dpd.com/pl or dpdgroup.com/pl tracking links that carry the parcel number, are read as DPD Poland.
 
-Peek reads DPD's English tracking and shows the status, the history and the delivery time, in DPD's wording. DPD gives no place for its scans, no expected delivery, sender or weight, and Peek drops your name and the pickup point's address. Peek reads all scans on Warsaw time, the registration and scans abroad included. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes (up to every 2 from 6 a.m. local time on the day DPD scans the parcel out for delivery, while DPD's own tracker answers; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you of every scan, important steps or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After `Sent outside Poland`, Peek keeps reading DPD Poland's tracking, which shows the destination DPD network's scans up to delivery, without asking that country's DPD tracker; it doesn't keep a return's new number.
+Peek reads DPD's English tracking and shows the status, the history and the delivery time, in DPD's wording. DPD gives no place for its scans, no expected delivery, sender or weight, and Peek drops your name and the pickup point's address. Peek reads scans at a Polish depot or Pickup point on Polish time and shows them in your device's time zone; the parcel's registration and scans abroad carry no time zone and keep their local clock. "Open the DPD Poland website" opens the parcel's page on tracktrace.dpd.com.pl (or the tracking service's site while only a tracking service has answered).
+
+While DPD Poland's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DPD scans the parcel out for delivery, from 6 a.m. Polish time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. It can notify you of every scan, important steps or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under DPD Poland, if DPD Poland still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to DPD Poland yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from DPD Poland" link to DPD Poland's customer-service page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." After `Sent outside Poland`, Peek keeps reading DPD Poland's tracking, which shows the destination DPD network's scans up to delivery, without asking that country's DPD tracker; it doesn't keep a return's new number.
 
 ## Questions about DPD tracking in Poland
 
@@ -97,7 +101,7 @@ Yes. The DPD Mobile app lists parcels linked to your phone number or email addre
 
 ### What is the DPD Poland customer service phone number?
 
-Call the Contact Center on 801 400 373 or +48 22 577 55 55 (Mon–Fri 9:00–17:00, Sat 8:00–14:00), or the DPD Pickup locker helpline on +48 22 571 52 52 (Mon–Fri 8:00–20:00, Sat 8:00–14:00). DPD's Polish contact pages do not say whether English support is available.
+Call the Contact Center on 801 400 373 or +48 22 577 55 55 (Mon–Fri 9:00–17:00, Sat 8:00–14:00, Polish time), or the DPD Pickup locker helpline on +48 22 571 52 52 (Mon–Fri 8:00–20:00, Sat 8:00–14:00, Polish time). DPD Poland's Contact Center page does not say whether English support is available.
 
 ### When is a DPD Poland parcel considered lost, and how do I report damage?
 
@@ -112,6 +116,7 @@ DPD treats a parcel as lost if it hasn't arrived within 30 days of the service d
 - [DPD Poland: DPD Pickup](https://www.dpd.com/pl/pl/dpd-pickup/) – network, partner shops
 - [DPD Poland: DPD Pickup parcel lockers](https://www.dpd.com/pl/en/dpd-polska-parcel-lockers/) – keypad code
 - [DPD Poland: Submit a claim](https://www.dpd.com/pl/en/moje-dpd/submit-a-claim-at-dpd/) – lost parcels, damage, 30-day decision
+- [DPD Poland: Electronic damage report](https://protokol.dpd.com.pl/) – online damage report form
 - [DPD Poland: Fałszywe SMS-y i e-maile](https://www.dpd.com/pl/pl/o-dpd/falszywe-maile/) – fake message warning
 - [DPD Poland: O DPD Polska](https://www.dpd.com/pl/pl/o-dpd/o-dpd-polska/) – Geopost, La Poste
 - [DPD Poland: Szczegółowe Warunki Świadczenia Usług](https://www.dpd.com/wp-content/uploads/sites/260/2026/08/SWSU_01032026_PL.pdf) – full pickup point

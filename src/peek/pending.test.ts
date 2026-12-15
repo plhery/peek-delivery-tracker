@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ApiAuthenticationError } from '../lib/apiClient';
 import { createDemoRepo } from '../store/demoRepo';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testView } from '../test/parcelLinks';
@@ -18,7 +18,7 @@ import {
 } from './pending';
 import * as keptNotes from './keptNotes';
 import { noteLink } from './deviceNotes';
-import { archiveRecent, forgetAllRecents, noteParcel, recentFor, rememberParcel, renameParcel } from './recents';
+import { archiveRecent, forgetAllRecents, markRecentDelivered, noteParcel, recentFor, rememberParcel, renameParcel } from './recents';
 
 const mocks = vi.hoisted(() => ({
   claim: vi.fn(),
@@ -217,6 +217,24 @@ describe('keeping after sign-in', () => {
     expect(await keepParcelLink(LINK_ID, auth)).toEqual({ id: LINK_ID, outcome: 'unavailable', name: null });
     // Keeping from the page itself says nothing to the deliveries app.
     expect(heard).toEqual([]);
+  });
+
+  it('marks the parcel as delivered in the account when the device had it marked', async () => {
+    const fetch = vi.fn<typeof globalThis.fetch>(async () => new Response('{}', { status: 200 }));
+    vi.stubGlobal('fetch', fetch);
+    onTestFinished(() => { vi.unstubAllGlobals(); });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView() });
+    markRecentDelivered(LINK_ID, true);
+    mocks.claim.mockResolvedValueOnce([{ id: LINK_ID, outcome: 'kept', packageId: 'p1' }]);
+    expect(await keepParcelLink(LINK_ID, auth)).toMatchObject({ outcome: 'kept', packageId: 'p1' });
+    const marks = fetch.mock.calls.filter(([path]) => String(path).endsWith('/api/packages/p1/delivered'));
+    expect(marks).toHaveLength(1);
+    expect(marks[0][1]).toMatchObject({ method: 'PUT' });
+    // One the device had not marked is kept as it is.
+    rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID }) });
+    mocks.claim.mockResolvedValueOnce([{ id: OTHER_LINK_ID, outcome: 'kept', packageId: 'p2' }]);
+    await keepParcelLink(OTHER_LINK_ID, auth);
+    expect(fetch.mock.calls.filter(([path]) => String(path).includes('/delivered'))).toHaveLength(1);
   });
 
   it('leaves the note for the next visit when no answer comes, and says nothing when the sign-in ended', async () => {

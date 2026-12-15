@@ -58,6 +58,17 @@ export interface FeedbackSubject {
   /** This browser's memory of the question; the same object for as long as the parcel is the same. */
   notes: FeedbackNotes;
   send: SendParcelFeedback;
+  /**
+   * A parcel its reader may mark as delivered (markedDelivery.ts): whether it is marked, and the way to mark it or take
+   * the mark back. "It has arrived" marks one not marked yet, and Pip's thanks offers to undo it.
+   */
+  delivery?: DeliveryMark;
+}
+
+export interface DeliveryMark {
+  marked: boolean;
+  /** Resolves false when the mark could not be saved. */
+  set(delivered: boolean): Promise<boolean>;
 }
 
 /**
@@ -119,6 +130,9 @@ export interface ParcelFeedbackState {
   contactLine: CarrierContact | null;
   /** Pip's reply to a wrong status or estimate, just given: the carrier to contact beside the details. */
   contactReply: CarrierContact | null;
+  /** "It has arrived" just marked the parcel as delivered: Pip says so, and `undoMark` takes the mark back. */
+  arrivedMarked: boolean;
+  undoMark(): void;
   open: Open | null;
   word: Word | null;
   /** Where the standing question stands on the page: what a sheet hands the focus back to. */
@@ -142,7 +156,7 @@ export interface ParcelFeedbackState {
 }
 
 export function useParcelFeedback({
-  kind: subject, update, carrier, scanned = true, estimated = false, missing, busy = false, contact = null, helpShown = false, notes, send,
+  kind: subject, update, carrier, scanned = true, estimated = false, missing, busy = false, contact = null, helpShown = false, notes, send, delivery,
 }: FeedbackSubject): ParcelFeedbackState {
   const { locale } = useI18n();
   // A site that doesn't keep answers (`PARCEL_FEEDBACK`) asks nothing: no question, no question on the way back.
@@ -166,6 +180,11 @@ export function useParcelFeedback({
   useEffect(() => { if (lineShown) trackAction('parcel-feedback-contact-line-shown'); }, [lineShown, notes, update]);
   // The reason picked in place was a wrong status or estimate: Pip's reply names the carrier.
   const [reply, setReply] = useState(false);
+  // "It has arrived" marked this parcel, whose memory it is, while the parcel stays marked.
+  const [markedFor, setMarkedFor] = useState<FeedbackNotes | null>(null);
+  const offersMark = !!delivery && !delivery.marked;
+  const markShown = moment === 'reasons' && offersMark && feedbackReasons(scanned, estimated).includes('arrived');
+  useEffect(() => { if (markShown) trackAction('parcel-mark-delivered-answer-shown'); }, [markShown, notes]);
   const [open, setOpen] = useState<Open | null>(null);
   const [word, setWord] = useState<Word | null>(null);
   // The answer given in place, for the note that may follow it.
@@ -229,6 +248,14 @@ export function useParcelFeedback({
     held: moment === 'held',
     contactLine: moment === 'held' ? line : null,
     contactReply: reply && contact && (moment === 'sent' || moment === 'noted') ? contact : null,
+    arrivedMarked: markedFor === notes && !!delivery?.marked && (moment === 'sent' || moment === 'noted'),
+    undoMark() {
+      if (!delivery) return;
+      void delivery.set(false).then((undone) => {
+        trackAction('parcel-mark-delivered-undo', undone ? 'success' : 'error');
+        if (undone) setMarkedFor(null);
+      });
+    },
     open,
     word,
     place,
@@ -256,10 +283,18 @@ export function useParcelFeedback({
       setReply(named);
       if (named) trackAction('parcel-feedback-contact-reply-shown');
       go('sent');
-      void deliver({ id, answer: 'wrong', reasons: [reason], asked: 'page' }).then((sent) => {
-        if (sent) return;
-        go('reasons');
-        setWord({ say: 'failed' });
+      // The reader has the parcel: the answer marks it as delivered once it is taken.
+      const marks = reason === 'arrived' && offersMark ? delivery : null;
+      void deliver({ id, answer: 'wrong', reasons: [reason], asked: 'page' }).then(async (sent) => {
+        if (!sent) {
+          go('reasons');
+          setWord({ say: 'failed' });
+          return;
+        }
+        if (!marks) return;
+        const marked = await marks.set(true);
+        trackAction('parcel-mark-delivered-answer', marked ? 'success' : 'error');
+        if (marked) setMarkedFor(notes);
       });
     },
     notReceived() {
@@ -496,7 +531,10 @@ export function FeedbackQuestion({ feedback, menu = false }: { feedback: ParcelF
           {moment === 'right' ? <Said>{t('feedback.pip.right')}</Said>
             : moment === 'missing' || moment === 'missing-noted' ? <NextStep feedback={feedback} />
             : feedback.contactReply ? <ContactReply feedback={feedback} contact={feedback.contactReply} />
-            : moment === 'sent' || moment === 'noted' ? <>
+            : feedback.arrivedMarked ? <>
+              <Said>{t('feedback.arrivedMarked')}</Said>
+              <button type="button" className="peekfb-beside" onClick={feedback.undoMark}>{t('app.undo')}</button>
+            </> : moment === 'sent' || moment === 'noted' ? <>
               <Said>{t('feedback.pip.sent')}</Said>
               {moment === 'sent' && <button type="button" className="peekfb-beside" onClick={feedback.addNote}>{t('feedback.addNote')}</button>}
             </> : moment === 'reasons' ? <>

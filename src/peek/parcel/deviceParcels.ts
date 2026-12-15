@@ -1,9 +1,10 @@
 import type { ApiAuth } from '../../lib/apiClient';
+import { withDeliveryMark } from '../../lib/markedDelivery';
 import { keepOrder, OrderRequestError } from '../../lib/parcelOrdersApi';
 import { ParcelAlreadyExistsError, type ParcelRepo } from '../../types';
 import { linkNote } from '../deviceNotes';
 import { deviceOrderFor, forgetDeviceOrder, type DeviceOrder } from '../deviceOrders';
-import { claimParcelLinks, forgetParcelLink, readParcelLink } from '../links';
+import { claimParcelLinks, forgetParcelLink, markKeptDelivered, readParcelLink } from '../links';
 import { handOverNoteFiles, moveNoteIntoDemo } from '../keptNotes';
 import { forgetRecent, freezeRecent, recentFor, type RecentParcel } from '../recents';
 
@@ -100,6 +101,7 @@ export async function bringAlong(parcels: readonly RecentParcel[], auth: ApiAuth
         continue;
       }
       await handOverNoteFiles(result.id, result.packageId, auth);
+      if (batch.find((recent) => recent.id === result.id)?.markedDeliveredAt) await markKeptDelivered(result.packageId, auth);
       forgetRecent(result.id);
       outcome.brought += 1;
     }
@@ -146,9 +148,11 @@ export async function bringAlongInDemo(parcels: readonly RecentParcel[], repo: P
       continue;
     }
     try {
-      const added = repo.adopt ? await repo.adopt(read.parcel, recent.name ?? '')
+      // The device's mark of delivery goes along as the demo's own, not as a step of its history.
+      const added = repo.adopt ? await repo.adopt(withDeliveryMark(read.parcel, null), recent.name ?? '')
         : await repo.add({ trackingNumber: read.parcel.trackingNumber, label: recent.name ?? '', carrier: read.parcel.carrier });
       await moveNoteIntoDemo(repo, recent.id, added.id, recent.note);
+      if (recent.markedDeliveredAt) await repo.markDelivered?.(added.id, true).catch(() => undefined);
       if (linkNote(recent.id).muted) await repo.setNotificationsMuted?.(added.id, true);
       if (recent.archivedAt) await repo.remove(added.id);
     } catch (error) {

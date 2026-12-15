@@ -135,6 +135,8 @@ export interface Note {
   paper?: boolean;
   /** A page of the carrier's to go on to, opened in a new tab, and what a click counts as. */
   link?: { label: string; href: string; action?: string };
+  /** Something the reader can do about it here, under the link. */
+  action?: { label: string; run: () => void; busy?: boolean };
 }
 
 /** A parcel this long without a scan may be lost: its note says to ask the seller. */
@@ -182,6 +184,8 @@ export function NoteCard({ note }: { note: Note }) {
       {note.body && (note.quoted ? <blockquote>{note.body}</blockquote> : <p>{note.body}</p>)}
       {note.link && <a className="peekp-note__link" href={note.link.href} target="_blank" rel="noopener noreferrer"
         onClick={() => trackAction(note.link?.action ?? 'parcel-carrier-help')}><span>{note.link.label}</span><Icon name="arrow" /></a>}
+      {note.action && <button type="button" className="peekp-note__link peekp-note__action" disabled={note.action.busy}
+        onClick={note.action.run}><span>{note.action.label}</span><Icon name="check" /></button>}
     </div>
   </div>;
 }
@@ -192,7 +196,7 @@ export function NoteCard({ note }: { note: Note }) {
  * says when Peek last asked the carrier. The carrier's own page is linked
  * below the number, and again in the note of a carrier whose site is down.
  */
-export function Notes({ view, stage, flag, trouble, carrier, outage }: {
+export function Notes({ view, stage, flag, trouble, carrier, outage, onMarkDelivered }: {
   view: ParcelLinkView;
   stage: Stage | null;
   flag: ParcelAttention | null;
@@ -201,9 +205,15 @@ export function Notes({ view, stage, flag, trouble, carrier, outage }: {
   carrier: CarrierInfo;
   /** The site of the carrier tracking the parcel is down, as the page shows it. */
   outage?: ParcelWithEvents['carrierOutage'];
+  /** The reader's own parcel, not marked yet: the quiet note offers to mark it as delivered. */
+  onMarkDelivered?: () => void;
 }) {
   const { t, locale } = useI18n();
   const { parcel } = view;
+  // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
+  const quietShown = flag === 'stalled' && !awaitingHandover(parcel.events);
+  const markShown = quietShown && !!onMarkDelivered;
+  useEffect(() => { if (markShown) trackAction('parcel-mark-delivered-quiet-shown'); }, [markShown, parcel.id]);
   const active = carrierInfo(activeTrackingCarrierId(parcel));
   const expired = active.id === 'amazon-shipping' && parcel.syncError === AMAZON_HISTORY_EXPIRED;
   const automatic = tracksAutomatically(active.id) && !expired;
@@ -230,9 +240,8 @@ export function Notes({ view, stage, flag, trouble, carrier, outage }: {
       body: awaited ? t('detail.waitingForCarrier', { carrier: carrierInfo(awaited, locale).name })
         : trackingFailureMessage(parcel.syncError, t, carrierHasWebsite(activeTrackingCarrierId(parcel))) });
   }
-  // A label waiting for its handover has not gone quiet on the way: the card says the sender still has it.
-  const quiet = flag === 'stalled' && !awaitingHandover(parcel.events) ? quietNote(parcel, carrier, t, locale) : null;
-  if (quiet) notes.push(quiet);
+  const quiet = quietShown ? quietNote(parcel, carrier, t, locale) : null;
+  if (quiet) notes.push(onMarkDelivered ? { ...quiet, action: { label: t('link.quietHaveIt'), run: onMarkDelivered } } : quiet);
   if (flag === 'generated') notes.push({ id: 'generated', icon: <Glyph name="warning" />, body: t('link.generated', { carrier: carrier.name }), paper: true });
   if ((stage === 'exception' || stage === 'failed_attempt' || scan?.recipientAction) && scan?.description.trim()) {
     notes.push({ id: 'says', icon: <Glyph name="info" />, title: t('link.carrierSays', { carrier: carrier.name }), body: scan.description.trim(), quoted: true, paper: true });

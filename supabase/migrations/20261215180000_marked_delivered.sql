@@ -2,8 +2,9 @@
 --
 -- packages.marked_delivered_at is when the owner marked it. The apps then show the parcel as delivered, the
 -- schedule no longer checks it (src/server/supabase.ts reads open parcels without one), and it is put away with
--- the delivered ones. The mark is not a scan: tracking_events keep only what carriers said, and a parcel whose
--- scans say delivered or returned is served without it. A guest's mark stays on the device that made it.
+-- the delivered ones. The mark is not a scan: tracking_events keep only what carriers said. The carrier's word wins:
+-- a stored row that says delivered or returned, or a scan newer than the mark, takes the mark away, and a parcel
+-- whose newest scan says delivered or returned is served without it. A guest's mark stays on the device that made it.
 --
 -- Apply this before deploying the server that reads marked_delivered_at. The server before it keeps working on
 -- this schema: it names the columns it reads.
@@ -46,6 +47,38 @@ grant execute on function public.set_owned_package_delivered(uuid, boolean) to a
 
 comment on function public.set_owned_package_delivered(uuid, boolean) is
   'Marks one of the current account''s parcels as delivered, or takes the mark back.';
+
+-- What a carrier says after the mark wins over it, however the row arrives: a check, a merge, a claim.
+create function public.drop_overtaken_delivered_marks()
+returns trigger
+language plpgsql
+security definer
+set search_path = pg_catalog
+as $$
+begin
+  update public.packages parcel
+  set marked_delivered_at = null
+  from (
+    select arrived.package_id,
+      bool_or(arrived.stage in ('delivered', 'returned')) as settled,
+      max(arrived.occurred_at) filter (where public.is_scan_row(coalesce(arrived.provider_event_id, ''), arrived.raw_data)) as newest
+    from new_events arrived
+    where coalesce(arrived.provider_event_id, '') not like 'app:%'
+    group by arrived.package_id
+  ) said
+  where parcel.id = said.package_id
+    and parcel.marked_delivered_at is not null
+    and (said.settled or said.newest > parcel.marked_delivered_at);
+  return null;
+end;
+$$;
+
+revoke all on function public.drop_overtaken_delivered_marks() from public, anon, authenticated;
+
+create trigger tracking_events_drop_overtaken_delivered_marks
+after insert on public.tracking_events
+referencing new table as new_events
+for each statement execute function public.drop_overtaken_delivered_marks();
 
 notify pgrst, 'reload schema';
 

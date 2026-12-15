@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import { ApiAuthenticationError, type ApiAuth } from '../lib/apiClient';
+import { withDeliveryMark } from '../lib/markedDelivery';
 import { ParcelAlreadyExistsError, type ParcelRepo } from '../types';
-import { claimParcelLinks, forgetParcelLink, readParcelLink } from './links';
+import { claimParcelLinks, forgetParcelLink, markKeptDelivered, readParcelLink } from './links';
 import { isParcelLinkId, type ParcelClaimResult } from './linkModel';
 import { handOverNoteFiles, moveNoteIntoDemo } from './keptNotes';
 import { linkNote } from './deviceNotes';
@@ -128,6 +129,7 @@ export async function keepParcelLink(id: string, auth: ApiAuth, signal?: AbortSi
   };
   if (settled(outcome.outcome)) {
     await handOverNoteFiles(id, outcome.packageId, auth);
+    if (recent?.markedDeliveredAt) await markKeptDelivered(outcome.packageId, auth);
     forgetRecent(id);
   }
   return outcome;
@@ -181,8 +183,9 @@ export async function keepPendingInDemo(repo: ParcelRepo): Promise<KeepOutcome |
     let outcome: KeepOutcome = { id, outcome: 'unavailable', name };
     if (read !== 'unavailable' && read.link.canKeep && read.parcel.trackingNumber) {
       try {
+        // The device's mark of delivery goes along as the demo's own, not as a step of its history.
         const kept = repo.adopt
-          ? await repo.adopt(read.parcel, name ?? '')
+          ? await repo.adopt(withDeliveryMark(read.parcel, null), name ?? '')
           : await repo.add({ trackingNumber: read.parcel.trackingNumber, label: name ?? '', carrier: read.parcel.carrier });
         outcome = { id, outcome: 'kept', packageId: kept.id, name };
       } catch (error) {
@@ -190,6 +193,7 @@ export async function keepPendingInDemo(repo: ParcelRepo): Promise<KeepOutcome |
         outcome = { id, outcome: 'already', packageId: error.parcelId, name };
       }
       if (outcome.packageId) await moveNoteIntoDemo(repo, id, outcome.packageId, recent?.note);
+      if (outcome.packageId && recent?.markedDeliveredAt) await repo.markDelivered?.(outcome.packageId, true).catch(() => undefined);
     }
     if (settled(outcome.outcome)) {
       if (recent?.key) await forgetParcelLink(id, recent.key).catch(() => undefined);

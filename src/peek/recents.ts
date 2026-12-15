@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from 'react';
+import { markOvertaken, withDeliveryMark } from '../lib/markedDelivery';
 import { clipNote } from '../lib/parcelNote';
 import { shopName } from '../lib/shops';
 import { currentEvent, isFinal } from '../lib/stages';
@@ -69,6 +70,11 @@ export interface RecentParcel {
    * it is. It stays on the device, as the name does, and goes into an account with the parcel.
    */
   shop?: string;
+  /**
+   * When this device's reader marked the parcel as delivered, which its carrier never said (markedDelivery.ts). The
+   * snapshot shows the mark as its last step; an answer whose scans overtake it takes it away.
+   */
+  markedDeliveredAt?: string;
 }
 
 /**
@@ -99,6 +105,7 @@ function isRecent(value: unknown): value is RecentParcel {
     && (recent.archivedAt === undefined || typeof recent.archivedAt === 'string')
     && (recent.note === undefined || typeof recent.note === 'string')
     && (recent.shop === undefined || typeof recent.shop === 'string')
+    && (recent.markedDeliveredAt === undefined || typeof recent.markedDeliveredAt === 'string')
     && !!recent.snapshot && typeof recent.snapshot === 'object'
     && !!recent.snapshot.link && !!recent.snapshot.parcel && Array.isArray(recent.snapshot.parcel.events);
 }
@@ -246,7 +253,8 @@ export function rememberParcel({ id, view, key, name, shop, suggestedName, now =
   const replaced = list.filter((candidate) => candidate.id !== id && superseded(candidate));
   const note = existing?.note ?? replaced.find((candidate) => candidate.note)?.note;
   const fromShop = (shop !== undefined ? shopName(shop) : null) ?? existing?.shop ?? replaced.find((candidate) => candidate.shop)?.shop;
-  const recent: RecentParcel = {
+  const marked = existing?.markedDeliveredAt && !markOvertaken(view.parcel.events, existing.markedDeliveredAt) ? existing.markedDeliveredAt : undefined;
+  const recent: RecentParcel = withMark({
     id,
     // A parcel saved in a way this version could not read gets its key back.
     key: key ?? existing?.key ?? stranded.find((entry) => entry.id === id)?.key ?? null,
@@ -263,9 +271,35 @@ export function rememberParcel({ id, view, key, name, shop, suggestedName, now =
     ...(existing?.archivedAt ? { archivedAt: existing.archivedAt } : {}),
     ...(note ? { note } : {}),
     ...(fromShop ? { shop: fromShop } : {}),
-  };
+  }, marked);
   write([recent, ...list.filter((candidate) => candidate.id !== id && !superseded(candidate))], stranded.filter((entry) => entry.id !== id));
   for (const old of replaced) void moveDeviceNoteFiles(old.id, id);
+}
+
+/** The parcel as its snapshot shows it with the device's mark of delivery, or without one: its headline follows. */
+function withMark(recent: RecentParcel, markedAt: string | undefined): RecentParcel {
+  const parcel = withDeliveryMark(recent.snapshot.parcel, markedAt);
+  const current = currentEvent(parcel.events, parcel.returnHeld);
+  const next: RecentParcel = {
+    ...recent,
+    stage: current?.stage ?? null,
+    updatedAt: current?.occurredAt ?? null,
+    snapshot: parcel === recent.snapshot.parcel ? recent.snapshot : { ...recent.snapshot, parcel },
+    markedDeliveredAt: markedAt,
+  };
+  if (!markedAt) delete next.markedDeliveredAt;
+  return next;
+}
+
+/**
+ * Marks a parcel on this device as delivered by its reader's word, from now, or takes the mark back. Its link is then
+ * read out of sight (deviceList.ts, useParcelLink.ts): the reader has it, so opening it no longer asks for checks.
+ */
+export function markRecentDelivered(id: string, delivered: boolean, now = Date.now()): void {
+  const list = read();
+  if (!list.some((recent) => recent.id === id && !!recent.markedDeliveredAt !== delivered)) return;
+  const at = delivered ? new Date(now).toISOString() : undefined;
+  write(list.map((recent) => recent.id === id ? withMark(recent, at) : recent));
 }
 
 /**

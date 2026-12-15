@@ -983,8 +983,12 @@ begin
   if not public.set_owned_package_delivered(
     (select id from public.packages where tracking_number = 'CROSSTENANT9'),
     false
-  ) or exists (select 1 from public.packages where marked_delivered_at is not null) then
+  ) then
     raise exception 'owner could not take the delivered mark back';
+  end if;
+  -- A separate statement: one that also changed the row would read it as it was.
+  if exists (select 1 from public.packages where marked_delivered_at is not null) then
+    raise exception 'the delivered mark stayed after it was taken back';
   end if;
 
   if not public.set_owned_package_email_muted(

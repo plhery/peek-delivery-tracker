@@ -783,6 +783,12 @@ read it (`return_followed_until`): a return read in error, or one its carrier ca
 otherwise end the checks of a parcel someone waits for. A guest can turn a link's alert on
 until then.
 
+**A parcel its owner marked as delivered** ([ARCHITECTURE.md](ARCHITECTURE.md)) leaves the
+schedule and opening it queues no check: its owner has it. A scan stored after the mark, or
+one that says delivered or returned, drops the mark, and the parcel is back on the schedule.
+A guest's device reads a link it marked as a page out of sight does (`hidden=true`), so the
+link counts as not opened.
+
 **Parcels followed without an account** are checked only while one of their links was
 opened in the last 24 hours or has an alert on. Otherwise a parcel waits until a link is
 opened again; that read queues a check at once when the schedule would run one, and never

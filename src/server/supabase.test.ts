@@ -217,7 +217,7 @@ describe('guarded tracking writes', () => {
     // re-dated it from, tells a delivery stored ahead of its time. The carrier's status code and the time its system wrote
     // a scan are read only for Peek AI, which eventPlaces.ts serves without them.
     const apiShape = 'id,tracking_number,label,carrier,created_at,expected_delivery,last_status_text,'
-      + 'last_synced_at,sync_status,sync_error,tracking_url,dpd_postcode,phone_digits,carrier_data,archived_at,'
+      + 'last_synced_at,sync_status,sync_error,tracking_url,dpd_postcode,phone_digits,carrier_data,archived_at,marked_delivered_at,'
       + 'notifications_muted,email_muted,seen_at,shop_name,shop_site,shop_read_at,shop_paused,shop_updates,tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,'
       + 'time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,'
       + 'recipient_action:raw_data->>recipient_action,tie_order:raw_data->tie_order,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,'
@@ -254,9 +254,13 @@ describe('one-off parcels and their links', () => {
     const request = vi.spyOn(client, 'request').mockResolvedValue([]);
     await client.listActivePackages();
     expect(params(request.mock.calls[0][0]).get('one_off')).toBe('is.false');
+    // Nor does the schedule check a parcel its owner marked as delivered.
+    expect(params(request.mock.calls[0][0]).get('marked_delivered_at')).toBe('is.null');
     await client.archiveDeliveredBefore(new Date('2026-08-03T00:00:00Z'));
     expect(params(request.mock.calls[1][0]).get('one_off')).toBe('is.false');
-    expect(params(request.mock.calls[1][0]).get('current_stage')).toBe('eq.delivered');
+    // Delivered by its carrier's word or its owner's, counted from the last check or the mark.
+    expect(params(request.mock.calls[1][0]).get('or')).toBe(
+      '(and(current_stage.eq.delivered,last_synced_at.lt.2026-08-03T00:00:00.000Z),marked_delivered_at.lt.2026-08-03T00:00:00.000Z)');
   });
 
   it('lists archived parcels for the schedule, and leaves them out of refreshing every parcel', async () => {

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
+import { markOvertaken, withDeliveryMark } from '../lib/markedDelivery';
 import { quietRetryDelay } from '../lib/maintenance';
 import { useSeenWhileOpen } from '../lib/newUpdate';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
@@ -199,8 +200,10 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
       controller?.abort();
       const current = controller = new AbortController();
       try {
+        // A parcel its reader marked as delivered is in their hands: opening it asks for no check, as a page out of sight.
+        const marked = !advance && !!recentFor(linkId)?.markedDeliveredAt;
         const result = await readParcelLink(linkId, {
-          key: ownerKeyFor(linkId), signal: current.signal, advance, tellStopped: true, hidden: document.hidden, locale: language.current,
+          key: ownerKeyFor(linkId), signal: current.signal, advance, tellStopped: true, hidden: document.hidden || marked, locale: language.current,
         });
         if (disposed || current.signal.aborted) return false;
         if (result === 'unavailable') {
@@ -307,7 +310,11 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   }, [linkId]);
 
   const frozen = !!recent?.frozen;
-  const view = frozen ? recent.snapshot : answer.view ?? (answer.gone ? null : recent?.snapshot ?? null);
+  const latest = frozen ? recent.snapshot : answer.view ?? (answer.gone ? null : recent?.snapshot ?? null);
+  // The device's mark of delivery, which its copy holds already, on the newest answer too while its scans leave it standing.
+  const mark = recent?.markedDeliveredAt;
+  const view = useMemo(() => latest && mark && !markOvertaken(latest.parcel.events, mark)
+    ? { ...latest, parcel: withDeliveryMark(latest.parcel, mark) } : latest, [latest, mark]);
   const newsAt = view?.parcel.newsAt;
   const opened = useMemo(() => view && recent ? { ...view.parcel, id: linkId, seenAt: recent.openedNews } : null, [view, recent, linkId]);
   const markSeen = useCallback(async (id: string) => { if (newsAt) markRecentSeen(id, newsAt); }, [newsAt]);

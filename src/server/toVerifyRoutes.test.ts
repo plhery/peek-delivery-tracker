@@ -4,6 +4,7 @@ import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { DELETE as archive, PATCH as rename } from '../../app/api/packages/[id]/route';
 import { PATCH as changeCarrier } from '../../app/api/packages/[id]/carrier/route';
+import { PUT as markDelivered } from '../../app/api/packages/[id]/delivered/route';
 import { POST as addFile } from '../../app/api/packages/[id]/files/route';
 import { PATCH as changeAlerts } from '../../app/api/packages/[id]/notifications/route';
 import { DELETE as deleteForever } from '../../app/api/packages/[id]/permanent/route';
@@ -48,13 +49,14 @@ beforeEach(() => {
   vi.spyOn(SupabaseUserClient.prototype, 'updatePackage').mockResolvedValue(undefined);
   vi.spyOn(SupabaseUserClient.prototype, 'archivePackage').mockResolvedValue(undefined);
   vi.spyOn(SupabaseUserClient.prototype, 'restorePackage').mockResolvedValue(undefined);
+  vi.spyOn(SupabaseUserClient.prototype, 'setPackageDelivered').mockResolvedValue(undefined);
   vi.spyOn(SupabaseUserClient.prototype, 'changePackageCarrier').mockResolvedValue(true);
   vi.spyOn(SupabaseUserClient.prototype, 'deletePackage').mockResolvedValue(true);
   vi.spyOn(SupabaseUserClient.prototype, 'packageStage').mockResolvedValue('pending');
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
-it('clears the mark when its reader renames, mutes, picks a carrier for, archives or restores the parcel', async () => {
+it('clears the mark when its reader renames, mutes, picks a carrier for, archives or restores the parcel, or marks it delivered', async () => {
   read(true);
   const cleared = vi.spyOn(SupabaseServiceClient.prototype, 'clearToVerify').mockResolvedValue(true);
   expect((await call(rename, 'PATCH', { label: 'Boots' })).status).toBe(200);
@@ -62,7 +64,8 @@ it('clears the mark when its reader renames, mutes, picks a carrier for, archive
   expect((await call(changeCarrier, 'PATCH', { carrier: 'unknown' }, '/carrier')).status).toBe(200);
   expect((await call(archive, 'DELETE')).status).toBe(200);
   expect((await call(restore, 'POST', undefined, '/restore')).status).toBe(200);
-  expect(cleared.mock.calls).toEqual(Array.from({ length: 5 }, () => [userId, packageId]));
+  expect((await call(markDelivered, 'PUT', undefined, '/delivered')).status).toBe(200);
+  expect(cleared.mock.calls).toEqual(Array.from({ length: 6 }, () => [userId, packageId]));
 });
 
 it('clears the mark when its reader adds a file to the parcel or shares it, which keeps it from the upkeep too', async () => {

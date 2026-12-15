@@ -359,6 +359,9 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/account_tracking_budgets.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
+  -f "$repo_root/supabase/tests/marked_delivered.sql"
+
+psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/inbound_mailboxes.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \

@@ -11,6 +11,7 @@ import {
   HALF_TYPED_MS,
   halfTypedLookups,
   hasUnopenedNews,
+  markRecentDelivered,
   markRecentSeen,
   MAX_RECENTS,
   ownerKeyFor,
@@ -346,5 +347,41 @@ describe('a number half typed', () => {
     forgetAllRecents();
     rememberParcel({ id: OTHER_LINK_ID, view: halfTyped(), now: NOW });
     expect(halfTypedLookups('1234567899', normalizeTrackingNumber, NOW)).toEqual([]);
+  });
+});
+
+describe('a parcel this device marked as delivered', () => {
+  const MARK = '2026-10-02T09:00:00.000Z';
+
+  it('shows the mark as its last step, in its headline too, and takes it back', () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: NOW });
+    markRecentDelivered(LINK_ID, true, Date.parse(MARK));
+    const marked = recentFor(LINK_ID)!;
+    expect(marked).toMatchObject({ markedDeliveredAt: MARK, stage: 'delivered', updatedAt: MARK });
+    expect(marked.snapshot.parcel.events.at(-1)).toMatchObject({ stage: 'delivered', occurredAt: MARK, marked: true });
+    // Marking again keeps the first moment.
+    markRecentDelivered(LINK_ID, true, Date.parse(MARK) + 60_000);
+    expect(recentFor(LINK_ID)!.markedDeliveredAt).toBe(MARK);
+    markRecentDelivered(LINK_ID, false);
+    expect(recentFor(LINK_ID)).not.toHaveProperty('markedDeliveredAt');
+    expect(recentFor(LINK_ID)).toMatchObject({ stage: 'in_transit', snapshot: testView() });
+  });
+
+  it('keeps the mark through answers that say nothing newer, and drops it once the carrier says more', () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: NOW });
+    markRecentDelivered(LINK_ID, true, Date.parse(MARK));
+    rememberParcel({ id: LINK_ID, view: testView(), now: NOW + 1 });
+    expect(recentFor(LINK_ID)).toMatchObject({ markedDeliveredAt: MARK, stage: 'delivered' });
+    // A scan after the mark.
+    const later = testView();
+    later.parcel.events.push({ ...later.parcel.events[1], id: 'later', stage: 'out_for_delivery', occurredAt: '2026-10-02T10:00:00.000Z' });
+    rememberParcel({ id: LINK_ID, view: later, now: NOW + 2 });
+    expect(recentFor(LINK_ID)).not.toHaveProperty('markedDeliveredAt');
+    expect(recentFor(LINK_ID)!.stage).toBe('out_for_delivery');
+    // The carrier's delivery, even one dated before the mark.
+    markRecentDelivered(LINK_ID, true, Date.parse('2026-10-02T11:00:00.000Z'));
+    rememberParcel({ id: LINK_ID, view: testView({ stages: ['registered', 'in_transit', 'delivered'] }), now: NOW + 3 });
+    expect(recentFor(LINK_ID)).not.toHaveProperty('markedDeliveredAt');
+    expect(recentFor(LINK_ID)!.snapshot.parcel.events.some((event) => event.marked)).toBe(false);
   });
 });

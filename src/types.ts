@@ -191,6 +191,11 @@ export interface Parcel {
    */
   unconfirmedDeliveryUntil?: string;
   archivedAt?: string;
+  /**
+   * When its owner marked the parcel as delivered, which its carrier never said: the parcel then holds a delivered
+   * step of that moment, flagged `marked` (markedDelivery.ts). The carrier's later word takes the mark away.
+   */
+  markedDeliveredAt?: string;
   /** When the parcel's latest scan arrived, and when its owner last opened it: later news marks the parcel (newUpdate.ts). */
   newsAt?: string;
   seenAt?: string;
@@ -254,6 +259,8 @@ export interface TrackingEvent {
   tieOrder?: number;
   /** The common scan this one is, which the reader of another language than its words' reads in theirs. */
   template?: ApiScanTemplate;
+  /** No scan: the delivered step its owner's mark makes (`markedDeliveredAt`), worded "Marked as delivered by you". */
+  marked?: boolean;
 }
 
 /**
@@ -368,6 +375,8 @@ export interface ParcelRepo {
   /** Soft-delete an active parcel so it can still be restored. */
   remove(id: string): Promise<void>;
   restore?(id: string): Promise<ParcelWithEvents>;
+  /** Marks the parcel as delivered by its owner's word, or takes the mark back. */
+  markDelivered?(id: string, delivered: boolean): Promise<ParcelWithEvents>;
   /** Permanently delete an owned parcel and all of its tracking history. */
   deletePermanently?(id: string): Promise<void>;
   /** Re-sync tracking; in demo mode this advances the simulation. */

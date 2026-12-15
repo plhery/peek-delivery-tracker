@@ -27,6 +27,7 @@ import { LANDING_PATH } from '../lib/experience';
 import { numberToCheck, REFUSED_NUMBER, stoppedWaiting } from '../lib/messages';
 import { useShowPeekAi } from '../lib/peekAi';
 import { localizedCalendarDate } from '../lib/format';
+import { markableStage } from '../lib/markedDelivery';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { focusClickedButton } from '../lib/modal';
@@ -74,7 +75,7 @@ import {
 } from './parcel/summary';
 import { announceNotice, Toast } from './parcel/Toast';
 import { announceKeepOutcome, onKeepOutcome, usePendingKeep, type KeepOutcome } from './pending';
-import { archiveRecent, recentFor, renameParcel } from './recents';
+import { archiveRecent, markRecentDelivered, recentFor, renameParcel } from './recents';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles } from './noteFiles';
 import { GuestNote } from './parcel/GuestNote';
 import { nonTrackingNote, nonTrackingShape } from './lookup/reading';
@@ -515,6 +516,18 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     announceNotice('app.restoredAnnouncement', { name: shownName() });
   }
 
+  // The reader of their own parcel may say it arrived when its carrier never did (markedDelivery.ts): the mark stays on
+  // this device, from the ••• menu, the quiet note and Pip's "It has arrived".
+  const marked = !!parcel.markedDeliveredAt;
+  const canMark = owner && state.onDevice && !sample && !present && !frozen && !state.archived && markableStage(parcel);
+  function markFrom(action: 'parcel-mark-delivered-menu' | 'parcel-mark-delivered-quiet' | 'parcel-mark-delivered-undo', delivered: boolean) {
+    markRecentDelivered(linkId, delivered);
+    trackAction(action, 'success');
+  }
+  const mark = canMark ? {
+    marked, run: () => marked ? markFrom('parcel-mark-delivered-undo', false) : markFrom('parcel-mark-delivered-menu', true),
+  } : undefined;
+
   // The postcode another carrier holding the parcel asks for, or its own, or the one a carrier the number points to may
   // have it with: the owner's to add, with the key.
   const asked = key ? link.inputNeeded ?? (link.inputSuggested?.field === 'dpdPostcode' ? link.inputSuggested : null) : null;
@@ -600,7 +613,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     update: updateIdentity(parcel),
     scanned: moving,
     estimated: !!parcel.expectedDelivery || (showPeekAi && !!parcel.peekAi),
-    missing: missingStep(parcel, stage, displayed, locale),
+    // A parcel its reader marked as delivered is in their hands.
+    missing: marked ? undefined : missingStep(parcel, stage, displayed, locale),
     carrier: displayed.name,
     busy: !!word || sharing || alerting || !!keepSheet || !!forgetting || mapOpen || addingPostcode,
     // Where to ask the carrier, as the quiet note on a stalled parcel links it (`Notes`), and not twice.
@@ -608,6 +622,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     helpShown: carrierKnown && flag === 'stalled' && !awaitingHandover(parcel.events),
     notes: feedbackNotes,
     send: (answer) => sendLinkFeedback(linkId, answer, key),
+    delivery: canMark ? { marked, set: async (delivered) => { markRecentDelivered(linkId, delivered); return true; } } : undefined,
   });
 
   const teaser = abroad && !afterwards && !present && visitor && <PassportTeaser parcel={parcel} origin={abroad} onStart={signInToKeep} />;
@@ -690,11 +705,12 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
           onNote={notable ? () => setEditingNote(true) : undefined} noted={noted} noteButton={noteButton}
           onArchive={archivable && !state.archived && archiveInRow ? archive : undefined}
           onRestore={archivable && state.archived ? restore : undefined}
-          onChangeCarrier={canChooseCarrier ? () => chooseCarrier() : undefined} help={supportHelp}
+          onChangeCarrier={canChooseCarrier ? () => chooseCarrier() : undefined} help={supportHelp} mark={mark}
           compactName={!owner} />
-          : <Actions name={name} onChangeCarrier={canChooseCarrier ? () => chooseCarrier() : undefined} help={supportHelp} />}
+          : <Actions name={name} onChangeCarrier={canChooseCarrier ? () => chooseCarrier() : undefined} help={supportHelp} mark={mark} />}
         <AndroidTestRow />
-        {carrierKnown && <Notes view={view} stage={stage} flag={flag} trouble={failing} carrier={displayed} outage={outage} />}
+        {carrierKnown && <Notes view={view} stage={stage} flag={flag} trouble={failing} carrier={displayed} outage={outage}
+          onMarkDelivered={canMark && !marked ? () => markFrom('parcel-mark-delivered-quiet', true) : undefined} />}
         {waitingAt && <PickupPointCard point={waitingAt} />}
         {notable && <GuestNote linkId={linkId} name={name ?? t('common.parcel')} text={state.note ?? ''}
           editing={editingNote} onEditing={setEditingNote} fallbackFocus={noteButton} />}

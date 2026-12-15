@@ -106,7 +106,8 @@ export async function refreshDeviceParcels(recents: readonly RecentParcel[], sig
       continue;
     }
     try {
-      const read = await readParcelLink(recent.id, { key: recent.key, signal });
+      // A parcel its reader marked as delivered is read without asking for a check.
+      const read = await readParcelLink(recent.id, { key: recent.key, signal, ...recent.markedDeliveredAt ? { hidden: true } : {} });
       if (signal.aborted) return false;
       checkedAt.set(recent.id, now());
       pushed.delete(recent.id);

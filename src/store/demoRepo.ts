@@ -7,6 +7,7 @@ import {
 import { isLocale, type Locale } from '../lib/locale';
 import { clipNote, FILE_MAX_BYTES, FILES_PER_PARCEL, FILES_TOTAL_BYTES, NoteFileError, withoutFile } from '../lib/parcelNote';
 import { currentStage, isFinal, latestEvent } from '../lib/stages';
+import { withDeliveryMark } from '../lib/markedDelivery';
 import { uid } from '../lib/uid';
 import { DEMO_NOTE, DEMO_NOTE_PARCEL, demoFiles, demoNoteIn, freshDemoFile, isDemoFile } from './demoNote';
 import {
@@ -660,6 +661,15 @@ export function createDemoRepo(
         parcels.map((candidate) => candidate.id === id ? restored : candidate),
       );
       return restored;
+    },
+
+    async markDelivered(id: string, delivered: boolean) {
+      const parcels = await getAll();
+      const parcel = parcels.find((candidate) => candidate.id === id);
+      if (!parcel) throw new Error('Parcel not found');
+      const marked = withDeliveryMark(parcel, delivered ? parcel.markedDeliveredAt ?? new Date(now()).toISOString() : undefined);
+      save(storage, parcels.map((candidate) => candidate.id === id ? marked : candidate));
+      return marked;
     },
 
     async deletePermanently(id: string) {

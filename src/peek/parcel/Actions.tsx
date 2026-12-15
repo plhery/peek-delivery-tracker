@@ -19,11 +19,14 @@ export interface PingAction {
 /** The carrier's help page, where the parcel's reader can ask about it. */
 export interface CarrierHelp { name: string; href: string }
 
+/** The reader's word that the parcel arrived (markedDelivery.ts): whether it is given, and the way to give or take it back. */
+export interface DeliveryMarkAction { marked: boolean; run: () => void }
+
 /**
  * The row's ••• menu, as an account's parcel page has it: the owner changes the carrier there, and anyone asks the
  * carrier's support. A choice, a press outside or Escape closes it.
  */
-function MoreMenu({ onChangeCarrier, help }: { onChangeCarrier?: () => void; help?: CarrierHelp | null }) {
+function MoreMenu({ onChangeCarrier, help, mark }: { onChangeCarrier?: () => void; help?: CarrierHelp | null; mark?: DeliveryMarkAction }) {
   const { t } = useI18n();
   const menu = useRef<HTMLDetailsElement>(null);
   const [open, setOpen] = useState(false);
@@ -37,7 +40,11 @@ function MoreMenu({ onChangeCarrier, help }: { onChangeCarrier?: () => void; hel
   }, [open]);
   const close = () => { if (menu.current) menu.current.open = false; };
   // While open, Escape is the menu's: the page lying over the front door stays.
-  return <details ref={menu} className="peekp-more" data-escape={open ? 'own' : undefined} onToggle={(event) => setOpen(event.currentTarget.open)}
+  return <details ref={menu} className="peekp-more" data-escape={open ? 'own' : undefined} onToggle={(event) => {
+    setOpen(event.currentTarget.open);
+    // Counted each time the menu opens offering the mark.
+    if (event.currentTarget.open && mark && !mark.marked) trackAction('parcel-mark-delivered-menu-shown');
+  }}
     onKeyDown={(event) => {
       if (event.key !== 'Escape' || !open) return;
       event.preventDefault();
@@ -50,6 +57,7 @@ function MoreMenu({ onChangeCarrier, help }: { onChangeCarrier?: () => void; hel
       {onChangeCarrier && <button type="button" onClick={() => { close(); onChangeCarrier(); }}>{t('detail.changeCarrier')}</button>}
       {help && <a href={help.href} target="_blank" rel="noopener noreferrer" onClick={() => { close(); trackAction('parcel-carrier-help'); }}>
         {t('detail.contactCarrier', { carrier: help.name })}</a>}
+      {mark && <button type="button" onClick={() => { close(); mark.run(); }}>{t(mark.marked ? 'parcel.unmarkDelivered' : 'parcel.markDelivered')}</button>}
     </div>}
   </details>;
 }
@@ -59,9 +67,9 @@ function MoreMenu({ onChangeCarrier, help }: { onChangeCarrier?: () => void; hel
  * to a calendar, share its link, and give it a name that stays on this
  * device. Once it has arrived, "I have it" takes the place of the alerts, and
  * the parcel can be archived on this device, or restored once it is. Its •••
- * menu changes the carrier and leads to the carrier's support.
+ * menu changes the carrier, leads to the carrier's support and marks the parcel as delivered.
  */
-export function Actions({ name, ping, onHave, onCalendar, onShare, onRename, onNote, noted = false, noteButton, onArchive, onRestore, onChangeCarrier, help, compactName = false }: {
+export function Actions({ name, ping, onHave, onCalendar, onShare, onRename, onNote, noted = false, noteButton, onArchive, onRestore, onChangeCarrier, help, mark, compactName = false }: {
   name: string | null;
   /** Absent once the journey is over. */
   ping?: PingAction;
@@ -82,6 +90,8 @@ export function Actions({ name, ping, onHave, onCalendar, onShare, onRename, onN
   onChangeCarrier?: () => void;
   /** The carrier's support, in the ••• menu. */
   help?: CarrierHelp | null;
+  /** The reader's own parcel: its mark of delivery, in the ••• menu. */
+  mark?: DeliveryMarkAction;
   /** The name action is its pencil alone, where the row has more to say. */
   compactName?: boolean;
 }) {
@@ -117,7 +127,7 @@ export function Actions({ name, ping, onHave, onCalendar, onShare, onRename, onN
     </form>;
   }
   // A gift that has arrived leaves its recipient nothing to do here.
-  if (!ping && !onHave && !onCalendar && !onShare && !onRename && !onNote && !onArchive && !onRestore && !onChangeCarrier && !help) return null;
+  if (!ping && !onHave && !onCalendar && !onShare && !onRename && !onNote && !onArchive && !onRestore && !onChangeCarrier && !help && !mark) return null;
   const row = <>
     {ping && !ping.prominent && <button type="button" className="peekp-action" onClick={ping.onOpen}>
       <Icon name="bell" />{ping.long ? <><span className="peekp-action__short">{ping.label}</span><span className="peekp-action__long">{ping.long}</span></> : <span>{ping.label}</span>}
@@ -131,7 +141,7 @@ export function Actions({ name, ping, onHave, onCalendar, onShare, onRename, onN
     {onNote && <button ref={noteButton} type="button" className="peekp-action" onClick={onNote}><Glyph name="note" /><span>{t(noted ? 'note.edit' : 'note.add')}</span></button>}
     {onArchive && <button type="button" className="peekp-action" onClick={onArchive}><Icon name="archive" /><span>{t('parcel.archive')}</span></button>}
     {onRestore && <button type="button" className="peekp-action" onClick={onRestore}><Icon name="archive" /><span>{t('detail.restore')}</span></button>}
-    {(onChangeCarrier || help) && <MoreMenu onChangeCarrier={onChangeCarrier} help={help} />}
+    {(onChangeCarrier || help || mark) && <MoreMenu onChangeCarrier={onChangeCarrier} help={help} mark={mark} />}
   </>;
   if (!ping?.prominent) return <div className="peekp-actions">{row}</div>;
   return <div className="peekp-actions peekp-actions--led">

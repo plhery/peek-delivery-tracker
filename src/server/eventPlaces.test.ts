@@ -6,7 +6,7 @@ import * as metrics from './metrics';
 vi.mock('./metrics', { spy: true });
 import { currentEvent, withRelays } from '../lib/stages';
 import type { Stage, TrackingEvent } from '../types';
-import { withEventPlaces, withoutEventSources } from './eventPlaces';
+import { servedMark, withEventPlaces, withoutEventSources } from './eventPlaces';
 
 it('keeps addition-only query context out of client package data', () => {
   const row = { carrier_data: { add_recognition_pending: true, lookup_country_hint: 'CH' } };
@@ -1750,5 +1750,37 @@ describe('withoutEventSources', () => {
     ] });
     expect(row.tracking_events[0]).toHaveProperty('provider_event_id');
     expect(withoutEventSources({ id: 'parcel' })).toEqual({ id: 'parcel' });
+  });
+});
+
+describe('a parcel its owner marked as delivered', () => {
+  const MARK = '2026-12-10T12:00:00+00:00';
+  const scan = (id: string, stage: string, occurredAt: string, source = `ups:${id}`) =>
+    ({ ...event(id, null, occurredAt), stage, provider_event_id: source });
+  const served = (events: object[]) => withEventPlaces({ id: 'parcel', carrier: 'ups', tracking_number: 'TESTPARCEL0001',
+    marked_delivered_at: MARK, expected_delivery: '2026-12-08', tracking_events: events }) as Record<string, unknown>;
+
+  it('keeps the mark while its carrier says nothing newer, and serves no passed estimate for it', () => {
+    const row = served([scan('1', 'in_transit', '2026-12-05T08:00:00+00:00')]);
+    expect(row.marked_delivered_at).toBe(MARK);
+    expect(row).not.toHaveProperty('expected_delivery_passed');
+    expect(row).not.toHaveProperty('peek_ai');
+    // Peek's own rows say nothing about the parcel.
+    expect(servedMark({ marked_delivered_at: MARK }, [scan('1', 'in_transit', '2026-12-05T08:00:00+00:00'),
+      scan('added', 'pending', '2026-12-11T08:00:00+00:00', 'app:added')])).toBe(MARK);
+  });
+
+  it('leaves the mark out once its carrier delivers or returns the parcel, or scans it after the mark', () => {
+    expect(served([scan('1', 'in_transit', '2026-12-05T08:00:00+00:00'), scan('2', 'out_for_delivery', '2026-12-11T08:00:00+00:00')]))
+      .not.toHaveProperty('marked_delivered_at');
+    for (const stage of ['delivered', 'returned']) {
+      expect(served([scan('1', 'in_transit', '2026-12-05T08:00:00+00:00'), scan('2', stage, '2026-12-09T08:00:00+00:00')]))
+        .not.toHaveProperty('marked_delivered_at');
+    }
+    // A delivery the carrier took back with a later scan leaves the mark.
+    expect(servedMark({ marked_delivered_at: MARK }, [scan('1', 'delivered', '2026-12-05T08:00:00+00:00'),
+      scan('2', 'exception', '2026-12-06T08:00:00+00:00')])).toBe(MARK);
+    expect(servedMark({ marked_delivered_at: 'not a time' }, [])).toBeNull();
+    expect(servedMark({}, [])).toBeNull();
   });
 });

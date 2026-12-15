@@ -783,6 +783,31 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByRole('note')).toBeNull();
   });
 
+  it('marks the reader’s own parcel as delivered on this device, from the quiet note and the ••• menu, and takes it back', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    await shown(view([scan('accepted', 40 * 24)]));
+    expect(counted).toHaveBeenCalledWith('parcel-mark-delivered-quiet-shown');
+    await userEvent.click(within(screen.getByRole('note')).getByRole('button', { name: 'Already have it? Mark as delivered' }));
+    expect(counted).toHaveBeenCalledWith('parcel-mark-delivered-quiet', 'success');
+    expect(recentFor(LINK_ID)).toMatchObject({ stage: 'delivered', markedDeliveredAt: expect.any(String) });
+    expect(await screen.findByText('Marked as delivered by you')).toBeVisible();
+    // The carrier is asked nothing on the reader's behalf any more.
+    mocks.read.mockClear();
+    await act(async () => { window.dispatchEvent(new Event('online')); });
+    await waitFor(() => expect(mocks.read).toHaveBeenCalledWith(LINK_ID, expect.objectContaining({ hidden: true })));
+    await userEvent.click(screen.getByText('•••'));
+    await userEvent.click(await screen.findByRole('button', { name: 'Mark as not delivered' }));
+    expect(counted).toHaveBeenCalledWith('parcel-mark-delivered-undo', 'success');
+    expect(recentFor(LINK_ID)).not.toHaveProperty('markedDeliveredAt');
+    await waitFor(() => expect(screen.queryByText('Marked as delivered by you')).toBeNull());
+
+    // Someone the parcel was shared with has nothing to mark.
+    cleanup();
+    await shown(view(journey, {}, false));
+    await userEvent.click(screen.getByText('•••'));
+    expect(screen.queryByRole('button', { name: 'Mark as delivered' })).toBeNull();
+  });
+
   it('says to ask the seller once a parcel has had no news for three weeks', async () => {
     await shown(view([scan('accepted', 40 * 24)]));
     expect(within(card()).getByText(/^No tracking update since /)).toBeVisible();

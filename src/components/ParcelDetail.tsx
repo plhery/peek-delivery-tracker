@@ -94,6 +94,7 @@ import { createAccountFeedback, createAccountShare, demoAccountShare } from '../
 import { nonTrackingNote, nonTrackingShape } from '../peek/lookup/reading';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from '../peek/parcel/Feedback';
 import { carrierHelp, NoteCard, quietNote } from '../peek/parcel/Details';
+import { markable } from '../lib/markedDelivery';
 import { missingStep, updateIdentity } from '../peek/parcel/feedbackModel';
 import { parcelFeedbackNotes } from '../peek/parcel/feedbackNotes';
 import { Glyph } from '../peek/parcel/glyphs';
@@ -115,6 +116,7 @@ export function ParcelDetail({
   onRefresh,
   onRestore,
   onArchive,
+  onMarkDelivered,
   onDelete,
   onSaveNote,
   onAddNoteFile,
@@ -161,6 +163,8 @@ export function ParcelDetail({
   onRefresh: (parcel: ParcelWithEvents) => Promise<boolean>;
   onRestore: (parcel: ParcelWithEvents) => Promise<unknown>;
   onArchive: (parcel: ParcelWithEvents) => Promise<unknown>;
+  /** Marks the parcel as delivered by the reader's word, or takes the mark back. Without it, the page offers neither. */
+  onMarkDelivered?: (parcel: ParcelWithEvents, delivered: boolean) => Promise<unknown>;
   onDelete: (parcel: ParcelWithEvents) => Promise<unknown>;
   /** The parcel's private note: its text (null deletes it) and its files. Without these, the page offers no note. */
   onSaveNote?: (parcel: ParcelWithEvents, note: string | null, keepalive?: boolean) => Promise<unknown>;
@@ -207,7 +211,16 @@ export function ParcelDetail({
   // handover has not gone quiet on the way: its stage note says the sender still has it.
   const stalled = !parcel.archivedAt && displayedCarrier.id !== 'unknown' && parcelAttention(parcel) === 'stalled'
     && !awaitingHandover(parcel.events);
-  const quiet = stalled ? quietNote(parcel, displayedCarrier, t, locale) : null;
+  // The reader may say the parcel arrived when its carrier never did (markedDelivery.ts), from the ••• menu, the quiet note
+  // and Pip's "It has arrived".
+  const canMark = !!onMarkDelivered && markable(parcel);
+  const [marking, setMarking] = useState(false);
+  const quietNoted = stalled ? quietNote(parcel, displayedCarrier, t, locale) : null;
+  const quietMark = !!quietNoted && canMark && !parcel.markedDeliveredAt;
+  useEffect(() => { if (quietMark) trackAction('parcel-mark-delivered-quiet-shown'); }, [quietMark, parcel.id]);
+  const quiet = quietNoted && quietMark
+    ? { ...quietNoted, action: { label: t('link.quietHaveIt'), busy: marking, run: () => void markDelivered(true, 'parcel-mark-delivered-quiet') } }
+    : quietNoted;
   // The ••• menu's way to the carrier's support: its help page, as the quiet note links it, and none without one.
   const help = displayedCarrier.id === 'unknown' ? null : carrierHelp(parcel, displayedCarrier, locale);
   const pickupFact = waitingAt ? undefined : parcel.pickupPoint?.trim();
@@ -369,7 +382,8 @@ export function ParcelDetail({
     update: updateIdentity(parcel),
     scanned: moving,
     estimated: !!parcel.expectedDelivery || (showPeekAi && !!parcel.peekAi),
-    missing: missingStep(parcel, current?.stage, displayedCarrier, locale),
+    // A parcel its reader marked as delivered is in their hands.
+    missing: parcel.markedDeliveredAt ? undefined : missingStep(parcel, current?.stage, displayedCarrier, locale),
     carrier: displayedCarrier.name,
     busy: sharing || alertsOpen || editingCarrier || confirmingDelete || mapOpen || noteBusy,
     // The ••• menu's way to the carrier's support, which the quiet note on a stalled parcel links already.
@@ -377,6 +391,7 @@ export function ParcelDetail({
     helpShown: !!quiet?.link,
     notes: feedbackNotes,
     send: async (answer) => { await sendFeedback?.(parcel.id, answer); },
+    delivery: canMark ? { marked: !!parcel.markedDeliveredAt, set: (delivered) => saveMark(delivered) } : undefined,
   });
   const actionsMenu = useRef<HTMLDetailsElement>(null);
   const header = useRef<HTMLElement>(null);
@@ -490,6 +505,27 @@ export function ParcelDetail({
       setCheckError(userErrorMessage(error, t, 'detail.archiveFailed'));
       setArchiving(false);
     }
+  }
+
+  /** Saves the reader's mark of delivery, or takes it back; resolves false when that failed, which the page then says. */
+  async function saveMark(delivered: boolean): Promise<boolean> {
+    if (!onMarkDelivered) return false;
+    setMarking(true);
+    setCheckError(null);
+    try {
+      await onMarkDelivered(parcel, delivered);
+      return true;
+    } catch (error) {
+      setCheckError(userErrorMessage(error, t, 'parcel.markFailed'));
+      return false;
+    } finally {
+      setMarking(false);
+    }
+  }
+
+  async function markDelivered(delivered: boolean, action: 'parcel-mark-delivered-menu' | 'parcel-mark-delivered-quiet' | 'parcel-mark-delivered-undo') {
+    if (marking) return;
+    trackAction(action, await saveMark(delivered) ? 'success' : 'error');
   }
 
   async function deleteNow() {
@@ -615,7 +651,10 @@ export function ParcelDetail({
           {t('detail.back')}
         </button>
         <span>{t('detail.label')}</span>
-        <details className="detail__actions-menu" ref={actionsMenu}>
+        <details className="detail__actions-menu" ref={actionsMenu} onToggle={(event) => {
+          // Counted each time the menu opens offering the mark.
+          if (event.currentTarget.open && canMark && !parcel.markedDeliveredAt) trackAction('parcel-mark-delivered-menu-shown');
+        }}>
           <summary ref={actionsSummary} aria-label={t('detail.parcelActions')}>
             <span aria-hidden="true">•••</span>
           </summary>
@@ -651,6 +690,10 @@ export function ParcelDetail({
               if (actionsMenu.current) actionsMenu.current.open = false;
               feedback.reopen();
             }}>{t('feedback.report')}</button>}
+            {canMark && <button type="button" disabled={marking || deleting} onClick={() => {
+              if (actionsMenu.current) actionsMenu.current.open = false;
+              void (parcel.markedDeliveredAt ? markDelivered(false, 'parcel-mark-delivered-undo') : markDelivered(true, 'parcel-mark-delivered-menu'));
+            }}>{t(parcel.markedDeliveredAt ? 'parcel.unmarkDelivered' : 'parcel.markDelivered')}</button>}
             {!parcel.archivedAt && (
               <button
                 type="button"

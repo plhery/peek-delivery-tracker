@@ -8823,6 +8823,80 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 130,
+      "title": "Mark as delivered: offered, used and taken back, per week",
+      "description": "A reader's own parcel marked as delivered when its carrier never said so, from three places: the parcel page's ••• menu, the line under the note on a parcel gone quiet, and Pip's \"It has arrived\" answer, on the web, in the iPhone, iPad and Mac app and in the Android app, guests and accounts together, each week (from Monday, UTC). Sessions shown counts each session once a week that was offered the mark there; sessions that marked, those that saved one (outcome success); marked of shown is the share of those offered that marked. Failed counts saves that did not go through. The Taken back row counts marks undone, from the menu or Pip's Undo, which nothing offers on its own. From Umami's parcel-mark-delivered-* events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 492,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), places(place, shown_event, used_event) as (values\n  ('1 ••• menu', 'parcel-mark-delivered-menu-shown', 'parcel-mark-delivered-menu'),\n  ('2 Quiet note', 'parcel-mark-delivered-quiet-shown', 'parcel-mark-delivered-quiet'),\n  ('3 \"It has arrived\"', 'parcel-mark-delivered-answer-shown', 'parcel-mark-delivered-answer'),\n  ('4 Taken back', null, 'parcel-mark-delivered-undo')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, p.place, e.session_id,\n    bool_or(e.event_name = p.shown_event) as shown,\n    count(*) filter (where e.event_name = p.used_event and o.string_value = 'success') as marks,\n    count(*) filter (where e.event_name = p.used_event and o.string_value = 'error') as failed\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join places p on e.event_name = p.shown_event or e.event_name = p.used_event\n  left join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name like 'parcel-mark-delivered-%'\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\", substr(place, 3) as \"Where\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where marks > 0) as \"Sessions that marked\",\n  round(100.0 * count(*) filter (where shown and marks > 0) / nullif(count(*) filter (where shown), 0), 1) as \"Marked of shown\",\n  sum(marks) as \"Marks\",\n  sum(failed) as \"Failed\"\nfrom sessions\ngroup by week, platform, place\norder by week desc, platform, place"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Marked of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

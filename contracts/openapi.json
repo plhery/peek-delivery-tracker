@@ -167338,7 +167338,7 @@
           "marked_delivered_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When the owner marked the parcel as delivered, which its carrier never said. While it is set the apps show the parcel as delivered, by the owner's word and on this moment, its stalled flag and estimates gone, and Peek no longer checks it on schedule; a refresh still does. It is not a scan: tracking_events keep only what carriers said. Absent otherwise, and once the scans say the parcel was delivered or returned. Served only on the account's own routes. PUT /api/packages/{packageId}/delivered sets it, DELETE takes it back."
+            "description": "When the owner marked the parcel as delivered, which its carrier never said. While it is set the apps show the parcel as delivered, by the owner's word and on this moment, its stalled flag and estimates gone, and Peek no longer checks it on schedule; a refresh still does. It is not a scan: tracking_events keep only what carriers said. Absent otherwise, and once its carrier says the parcel was delivered or returned, or scans it after the mark: the carrier's word wins. Served only on the account's own routes. PUT /api/packages/{packageId}/delivered sets it, DELETE takes it back."
           },
           "notifications_muted": {
             "type": "boolean"

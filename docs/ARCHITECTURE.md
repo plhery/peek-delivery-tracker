@@ -1537,6 +1537,21 @@ number, which no carrier tracks.
   parcel or the account. A half-typed parcel with a note or file is never replaced.
 - **Archiving** keeps the parcel and its history, still checked daily for a while
   ([ROUTING.md](ROUTING.md)).
+- **Marked as delivered**: the reader of their own parcel can say it arrived when its
+  carrier never did, from the page's ••• menu, the note on a parcel gone quiet, or Pip's
+  "It has arrived", which offers to undo it. The mark is the reader's word, never a scan:
+  the apps show it as a last delivered step at the mark's time ("Marked as delivered by
+  you", `src/lib/markedDelivery.ts`), never stored, sent or announced. The carrier's word
+  wins: a row that says delivered or returned, or any scan after the mark, takes it away.
+  - An account's mark is `packages.marked_delivered_at`, set and taken back by its owner
+    alone (`PUT`/`DELETE /api/packages/{id}/delivered`, `set_owned_package_delivered`),
+    served on the owner's routes only. The database drops it as such a row is stored, and
+    serving leaves out one made after it (`servedMark`). A marked parcel has no passed
+    estimate, delivery round or Peek AI estimate, and is archived as a delivered one is,
+    counted from the mark.
+  - A guest's mark stays on the device beside the link (`markedDeliveredAt`,
+    `src/peek/recents.ts`), dropped when an answer's scans overtake it. Keeping the link in
+    an account marks the parcel there.
 - **A lookup without an account** stores the number once per carrier and inputs, with one
   link per lookup. A link is forgotten 30 days after the parcel is delivered or returned,
   after 90 days without news (a scan, or the link being opened), or when its owner asks.

@@ -3,6 +3,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { POST as watchLiveActivity } from '../../app/api/live-activities/activities/route';
 import { DELETE as archive, PATCH as rename } from '../../app/api/packages/[id]/route';
 import { PATCH as changeCarrier } from '../../app/api/packages/[id]/carrier/route';
+import { DELETE as unmarkDelivered, PUT as markDelivered } from '../../app/api/packages/[id]/delivered/route';
 import { PATCH as changeAlerts } from '../../app/api/packages/[id]/notifications/route';
 import { DELETE as deleteForever } from '../../app/api/packages/[id]/permanent/route';
 import { POST as restore } from '../../app/api/packages/[id]/restore/route';
@@ -73,6 +74,15 @@ it('renames, archives, restores and deletes the parcel a stale id was merged int
   expect(restored).toHaveBeenCalledExactlyOnceWith(keptId);
   expect((await call(deleteForever, 'DELETE', undefined, staleId, '/permanent')).status).toBe(200);
   expect(deleted).toHaveBeenCalledExactlyOnceWith(keptId);
+});
+
+it('marks as delivered, and unmarks, the parcel a stale id was merged into', async () => {
+  const marked = vi.spyOn(SupabaseUserClient.prototype, 'setPackageDelivered').mockResolvedValue(undefined);
+  const response = await call(markDelivered, 'PUT', undefined, staleId, '/delivered');
+  expect(response.status).toBe(200);
+  expect((await response.json()).id).toBe(keptId);
+  expect((await call(unmarkDelivered, 'DELETE', undefined, staleId, '/delivered')).status).toBe(200);
+  expect(marked.mock.calls).toEqual([[keptId, true], [keptId, false]]);
 });
 
 it('changes the alerts of, and refreshes, the parcel a stale id was merged into', async () => {

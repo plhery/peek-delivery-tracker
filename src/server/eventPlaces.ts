@@ -621,7 +621,8 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * ahead, or the caller shows no estimate (`peekAi: false`: emails, friends' passports, a link's preview). The owner's own routes also name the town
  * the parcel is addressed to (`destination: true`, `destination_place`, destinationPlace.ts), which no one else reads.
  * A parcel an app added from a shop says so (`shop`) and shows the updates the phone read beside the server's
- * (shopImport/served.ts).
+ * (shopImport/served.ts). One its owner marked as delivered is served with the mark while nothing its carrier said
+ * overtook it (`marked_delivered_at`, `servedMark`), and with no passed day, delivery round or Peek AI estimate.
  */
 export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false }:
   { peekAi?: boolean; destination?: boolean } = {}): JsonObject {
@@ -630,24 +631,48 @@ export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, de
   const placed = placedEvents(row);
   const news = newsAt(shown, storedAsCopies(row), shownUnder(placed));
   const checked = checkedAt(row);
-  const served = news || checked ? { ...placed, ...news ? { news_at: news } : {}, ...checked ? { checked_at: checked } : {} } : placed;
+  const marked = servedMark(row, shown);
+  const told: JsonObject = marked || !('marked_delivered_at' in placed) ? placed : { ...placed };
+  if (!marked) delete told.marked_delivered_at;
+  const served = news || checked ? { ...told, ...news ? { news_at: news } : {}, ...checked ? { checked_at: checked } : {} } : told;
   const answered = withoutPlaceholderAnswers(row);
   const planned = placedSteps(row, servedPlannedSteps(answered, shown));
   const ahead = servedWrittenAhead(answered);
   const written = ahead ? placedSteps(row, servedWrittenSteps(answered, shown)) : [];
   const stopped = ahead ? writtenDeliveryChecksStop(answered, shown) : null;
   const outage = servedCarrierOutage(row, shown);
-  const passed = passedEstimateDay(row, served);
-  const round = deliveryRound(row, served);
+  // A parcel its owner has in hand is expected no more.
+  const passed = marked ? null : passedEstimateDay(row, served);
+  const round = marked ? null : deliveryRound(row, served);
   // A carrier that has planned the delivery has given its word: Peek AI's calls are made against the carrier's date. One
   // that writes the timeline ahead gives no scans to read: the apps tell the reader its steps are estimates.
-  const ai = !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served);
+  const ai = marked || !withPeekAi || ahead || planned.some((step) => DELIVERY_STEPS.has(String(step.stage))) ? null : peekAi(row, served);
   const town = withDestination ? destinationPlace(row, served) : null;
   if (!planned.length && !ahead && !outage && !passed && !round && !ai && !town) return served;
   return { ...served, ...planned.length ? { planned_events: planned } : {}, ...ahead ? { written_ahead_by: ahead } : {},
     ...town ? { destination_place: town } : {},
     ...written.length ? { written_ahead_events: written } : {}, ...stopped ? { checks_stopped_at: stopped } : {}, ...outage ? { carrier_outage: outage } : {},
     ...passed ? { expected_delivery_passed: passed } : {}, ...round ? { delivery_round_ends_at: round.ends, delivery_round_over_at: round.over } : {}, ...ai ? { peek_ai: ai as unknown as JsonObject } : {} };
+}
+
+const SETTLED_STAGES: ReadonlySet<string> = new Set(['delivered', 'returned']);
+
+/**
+ * When its owner marked the parcel as delivered, or null: a mark is served while what its carrier said last neither
+ * delivers nor returns the parcel and is no newer than the mark. The database takes a mark away as such a row is
+ * stored (20261215180000_marked_delivered.sql); a mark made after it is left out here. Peek's own rows say nothing.
+ */
+export function servedMark(row: JsonObject, shown: readonly JsonObject[]): string | null {
+  const mark = typeof row.marked_delivered_at === 'string' ? row.marked_delivered_at : null;
+  const at = mark === null ? NaN : Date.parse(mark);
+  if (!Number.isFinite(at)) return null;
+  let last: JsonObject | null = null;
+  for (const event of shown) {
+    if (isOwnRow(event)) continue;
+    if (Date.parse(String(event.occurred_at)) > at) return null;
+    if (!last || Date.parse(String(event.occurred_at)) >= Date.parse(String(last.occurred_at))) last = event;
+  }
+  return last && SETTLED_STAGES.has(String(last.stage)) ? null : mark;
 }
 
 let peekAiReported = false;

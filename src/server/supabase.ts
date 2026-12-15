@@ -42,6 +42,8 @@ const PACKAGE_COLUMNS = [
   'phone_digits',
   'carrier_data',
   'archived_at',
+  // When its owner marked it as delivered, which no scan says (eventPlaces.ts serves it while no scan overtook it).
+  'marked_delivered_at',
   'notifications_muted',
   'email_muted',
   'seen_at',
@@ -655,6 +657,11 @@ export class SupabaseClient {
     await this.updatePackage(packageId, { archived_at: null });
   }
 
+  /** Marks the parcel as delivered by its owner's word, or takes the mark back; the owner's own function keeps the first moment. */
+  async setPackageDelivered(packageId: string, delivered: boolean): Promise<void> {
+    await this.updatePackage(packageId, { marked_delivered_at: delivered ? new Date().toISOString() : null });
+  }
+
   async deleteArchivedPackage(packageId: string): Promise<boolean> {
     const params = query({ id: `eq.${packageId}`, archived_at: 'not.is.null' });
     const deleted = rows(await this.request(`/rest/v1/packages?${params}`, {
@@ -674,10 +681,11 @@ export class SupabaseClient {
 
   async archiveDeliveredBefore(cutoff: Date): Promise<number> {
     if (!Number.isFinite(cutoff.getTime())) throw new TypeError('Archive cutoff must be valid');
+    const before = cutoff.toISOString();
     const params = query([
       ['archived_at', 'is.null'],
-      ['current_stage', 'eq.delivered'],
-      ['last_synced_at', `lt.${cutoff.toISOString()}`],
+      // A parcel its owner marked as delivered goes as long after the mark.
+      ['or', `(and(current_stage.eq.delivered,last_synced_at.lt.${before}),marked_delivered_at.lt.${before})`],
       // A one-off parcel has no list to leave: it is forgotten with its links.
       ['one_off', 'is.false'],
     ]);
@@ -698,6 +706,7 @@ export class SupabaseClient {
    * The parcels a check can still change: not delivered or returned, unless the delivery is
    * only announced, or only a provider reported it and the carrier may yet dispute it, or the return
    * is held while the carrier's later scans carry the parcel back, or was read lately (trackingSync.ts).
+   * A parcel its owner marked as delivered is left out: only a check of that parcel alone reads it again.
    */
   protected async activePackages(
     select: string,
@@ -708,6 +717,7 @@ export class SupabaseClient {
       ['select', select],
       ['or', `(current_stage.not.in.(delivered,returned),last_status_text.eq.TO_BE_DELIVERED,carrier_data->>unconfirmed_delivery_until.gt."${now}",carrier_data->>return_held.eq.true,`
         + `and(current_stage.eq.returned,carrier_data->>return_followed_until.gt."${now}"))`],
+      ['marked_delivered_at', 'is.null'],
       ...filters,
     ]);
   }
@@ -4255,6 +4265,11 @@ export class SupabaseUserClient extends SupabaseClient {
       changed = await this.request('/rest/v1/rpc/set_owned_package_email_muted', {
         method: 'POST',
         body: { p_package_id: packageId, p_muted: values.email_muted },
+      });
+    } else if (keys.length === 1 && keys[0] === 'marked_delivered_at') {
+      changed = await this.request('/rest/v1/rpc/set_owned_package_delivered', {
+        method: 'POST',
+        body: { p_package_id: packageId, p_delivered: values.marked_delivered_at != null },
       });
     } else {
       throw new TypeError('User-scoped package updates must use an approved mutation');

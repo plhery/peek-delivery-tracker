@@ -1,4 +1,5 @@
 import { storedPostcodeCountry } from '../lib/postcodeStored';
+import { withDeliveryMark } from '../lib/markedDelivery';
 import { CHECK_GIVE_UP_MS } from '../lib/parcelCheckTimes';
 import { ApiAuthenticationError, authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
@@ -171,8 +172,15 @@ function mergedParcel(data: ApiPackageRow['carrier_data']): Parcel['mergedParcel
   };
 }
 
-/** A package row as the client model; a parcel link's package maps through it too. */
+/**
+ * A package row as the client model; a parcel link's package maps through it too. Its owner's mark of delivery
+ * (`marked_delivered_at`) becomes a delivered step (markedDelivery.ts).
+ */
 export function toParcel(row: ApiPackageRow): ParcelWithEvents {
+  return withDeliveryMark(packageParcel(row), row.marked_delivered_at);
+}
+
+function packageParcel(row: ApiPackageRow): ParcelWithEvents {
   // A carrier picked by hand that refuses the number stays the parcel's, shown as it, while another carrier's news fills it.
   const served = row.carrier_data?.routing?.served_elsewhere;
   const servedElsewhere = served?.picked === row.carrier ? served.carrier : undefined;
@@ -766,6 +774,15 @@ export function createApiRepo(
         `/api/packages/${encodeURIComponent(id)}/restore`,
         auth,
         { method: 'POST' },
+      );
+      return rememberParcel(toParcel(row));
+    },
+
+    async markDelivered(id: string, delivered: boolean): Promise<ParcelWithEvents> {
+      const row = await request<ApiPackageRow>(
+        `/api/packages/${encodeURIComponent(id)}/delivered`,
+        auth,
+        { method: delivered ? 'PUT' : 'DELETE' },
       );
       return rememberParcel(toParcel(row));
     },

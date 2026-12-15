@@ -515,6 +515,15 @@ export function createAccountFeedback(auth: ApiAuth): (packageId: string, feedba
 }
 
 /**
+ * Marks a parcel the account has just taken from this device as delivered, as the device had it marked. A failure
+ * leaves it unmarked: the mark is the reader's word, which they can give again.
+ */
+export async function markKeptDelivered(packageId: string | undefined, auth: ApiAuth): Promise<void> {
+  if (!packageId) return;
+  await authenticatedFetch(`/api/packages/${encodeURIComponent(packageId)}/delivered`, auth, { method: 'PUT' }).catch(() => undefined);
+}
+
+/**
  * Keeps looked-up parcels in the signed-in account. Always the API: the demo
  * has no accounts. An expired sign-in fails as it does everywhere else in the
  * app, with `ApiAuthenticationError`.

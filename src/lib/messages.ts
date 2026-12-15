@@ -164,9 +164,10 @@ const baseLanguage = (language: string) => language.split('-')[0];
 /**
  * A scan's words for the reader. A common scan the carrier worded in another language than the reader's names its
  * template (the scraper's data/scan-templates.json), whose words in the reader's language it reads in; the rest read
- * as `localizedEventDescription` reads them.
+ * as `localizedEventDescription` reads them. The reader's own mark of delivery says it is theirs.
  */
-export function localizedScanWording(event: Pick<TrackingEvent, 'description' | 'template'>, t: Translate, locale: Locale): string {
+export function localizedScanWording(event: Pick<TrackingEvent, 'description' | 'template' | 'marked'>, t: Translate, locale: Locale): string {
+  if (event.marked) return t('parcel.markedByYou');
   const { template } = event;
   const texts = template && baseLanguage(template.language) !== baseLanguage(locale) && Object.hasOwn(templateTexts, template.id)
     ? templateTexts[template.id] : undefined;

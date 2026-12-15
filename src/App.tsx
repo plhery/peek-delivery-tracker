@@ -151,6 +151,7 @@ export default function App({
     markParcelSeen,
     removeParcel,
     restoreParcel,
+    markParcelDelivered,
     deleteParcel,
     refresh,
     refreshParcel,
@@ -979,6 +980,7 @@ export default function App({
           onRefresh={(p) => refreshParcel(p.id)}
           onRestore={(p) => handleRestore(p)}
           onArchive={(p) => handleArchive(p)}
+          onMarkDelivered={(p, delivered) => markParcelDelivered(p.id, delivered)}
           onDelete={(p) => handleDelete(p)}
         />
       )}

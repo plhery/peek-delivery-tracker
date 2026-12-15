@@ -4,7 +4,7 @@ import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, pendingView, testView } from '../../
 import { RefreshTimeoutError, type EventPlace, type ParcelWithEvents, type Stage } from '../../types';
 import { linkNote, noteLink } from '../deviceNotes';
 import { ParcelLinkError } from '../links';
-import { archiveRecent, forgetAllRecents, forgetRecent, freezeRecent, MAX_RECENTS, recentFor, RECENTS_STORAGE_KEY, rememberParcel, strandedParcels, useRecents, type RecentParcel } from '../recents';
+import { archiveRecent, forgetAllRecents, forgetRecent, freezeRecent, markRecentDelivered, MAX_RECENTS, recentFor, RECENTS_STORAGE_KEY, rememberParcel, strandedParcels, useRecents, type RecentParcel } from '../recents';
 import { deviceListDown, deviceListReadAt, forgetDeviceChecks, forgetDeviceParcels, leadParcel, onDeviceListDown, refreshDeviceParcelsNow, watchDeviceParcels } from './deviceList';
 
 const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), removeAlert: vi.fn() }));
@@ -101,6 +101,21 @@ describe('watchDeviceParcels', () => {
     expect(mocks.read).toHaveBeenCalledWith(LINK_ID, { key: OWNER_KEY, signal: expect.any(AbortSignal) });
     expect(recentFor(LINK_ID)?.stage).toBe('out_for_delivery');
     stop();
+  });
+
+  it('reads a parcel its reader marked as delivered without asking for a check, and keeps the mark older scans leave', async () => {
+    const worker = new EventTarget();
+    Object.defineProperty(navigator, 'serviceWorker', { configurable: true, value: worker });
+    onTestFinished(() => { delete (navigator as { serviceWorker?: unknown }).serviceWorker; });
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    markRecentDelivered(LINK_ID, true, Date.now());
+    const stop = watch();
+    onTestFinished(stop);
+    await pass(0);
+    worker.dispatchEvent(new MessageEvent('message', { data: { type: 'sdt:server-update', linkId: LINK_ID } }));
+    await pass(0);
+    expect(mocks.read).toHaveBeenCalledWith(LINK_ID, { key: OWNER_KEY, signal: expect.any(AbortSignal), hidden: true });
+    expect(recentFor(LINK_ID)).toMatchObject({ stage: 'delivered', markedDeliveredAt: expect.any(String) });
   });
 
   it('reads a parcel a push told of news for at once, fresh or not, and once more after a round that was running', async () => {

@@ -37,6 +37,8 @@ export function parcelAttention(
   now: number = Date.now(),
 ): ParcelAttention | null {
   const current = currentEvent(parcel.events, parcel.returnHeld);
+  // Its reader has the parcel, by their own word (markedDelivery.ts).
+  if (current?.marked) return null;
   // The carrier waits on the recipient until a later scan says it moved on.
   if (current?.recipientAction) return `customs_${current.recipientAction}`;
   switch (current?.stage) {

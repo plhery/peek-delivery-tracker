@@ -11,7 +11,7 @@ import {
 import type { Locale } from '../../lib/locale';
 import { expectedDeliveryDay } from '../../lib/parcelPriority';
 import { currentEvent } from '../../lib/stages';
-import type { ParcelWithEvents, Stage } from '../../types';
+import type { ParcelWithEvents, Stage, TrackingEvent } from '../../types';
 import type { FeedbackMemory } from './feedbackMemory';
 
 /**
@@ -80,21 +80,24 @@ const QUIET_MS = 24 * 60 * 60 * 1_000;
 /** No scan to ask about: a parcel no carrier was found for, or one not scanned yet. */
 const NO_SCAN = 'none';
 
-/** What the page ends on: its newest scan, and how many it has. */
+/** What the page ends on: its newest scan, and how many it has. The reader's own mark of delivery is no scan. */
 export function scanIdentity(parcel: Pick<ParcelWithEvents, 'events' | 'returnHeld'>): string {
-  const newest = currentEvent(parcel.events, parcel.returnHeld);
-  return newest ? `${parcel.events.length}:${newest.occurredAt}` : NO_SCAN;
+  const scans = carrierSteps(parcel.events);
+  const newest = currentEvent(scans, parcel.returnHeld);
+  return newest ? `${scans.length}:${newest.occurredAt}` : NO_SCAN;
 }
 
 /**
  * What the parcel's page tells its reader, for the question to know when something is new: the scan it ends on, that
  * scan's stage, and the day its carrier expects it (`scan|stage|day`). Peek AI's estimate is left out, as it moves
- * with the clock rather than with the carrier.
+ * with the clock rather than with the carrier, and so is the reader's own mark of delivery, which is no update.
  */
 export function updateIdentity(parcel: Pick<ParcelWithEvents, 'events' | 'returnHeld' | 'expectedDelivery'>): string {
-  const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage ?? '';
+  const stage = currentEvent(carrierSteps(parcel.events), parcel.returnHeld)?.stage ?? '';
   return [scanIdentity(parcel), stage, expectedDeliveryDay(parcel.expectedDelivery) ?? ''].join('|');
 }
+
+const carrierSteps = (events: TrackingEvent[]) => events.some((event) => event.marked) ? events.filter((event) => !event.marked) : events;
 
 /**
  * Whether the page still shows the update remembered: the same scan and stage, and no other day named. A day the

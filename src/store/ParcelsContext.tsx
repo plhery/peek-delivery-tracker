@@ -71,6 +71,8 @@ interface ParcelsState {
   markParcelSeen: (id: string) => Promise<void>;
   removeParcel: (id: string) => Promise<void>;
   restoreParcel: (id: string) => Promise<void>;
+  /** Marks the parcel as delivered by its owner's word, or takes the mark back. */
+  markParcelDelivered: (id: string, delivered: boolean) => Promise<ParcelWithEvents>;
   deleteParcel: (id: string) => Promise<void>;
   /** Resolves true when the check brought new tracking. */
   refresh: () => Promise<boolean>;
@@ -418,6 +420,23 @@ export function ParcelsProvider({
     }
   }, [repo, rememberError]);
 
+  const markParcelDelivered = useCallback(async (id: string, delivered: boolean) => {
+    try {
+      if (!repo.markDelivered) throw new Error('Marking parcels as delivered is unavailable');
+      const marked = await repo.markDelivered(id, delivered);
+      revision.current += 1;
+      if (mounted.current) {
+        setParcels((current) => current.map((parcel) => parcel.id === marked.id ? marked : parcel));
+        setError(null);
+        setAuthenticationRequired(false);
+      }
+      return marked;
+    } catch (error) {
+      rememberError(error);
+      throw error;
+    }
+  }, [repo, rememberError]);
+
   const deleteParcel = useCallback(async (id: string) => {
     try {
       if (!repo.deletePermanently) {
@@ -570,6 +589,7 @@ export function ParcelsProvider({
       markParcelSeen,
       removeParcel,
       restoreParcel,
+      markParcelDelivered,
       deleteParcel,
       refresh,
       refreshParcel,
@@ -599,6 +619,7 @@ export function ParcelsProvider({
       markParcelSeen,
       removeParcel,
       restoreParcel,
+      markParcelDelivered,
       deleteParcel,
       refresh,
       refreshParcel,

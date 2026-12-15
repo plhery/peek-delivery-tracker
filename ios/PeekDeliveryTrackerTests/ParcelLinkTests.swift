@@ -95,6 +95,8 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertEqual(String(decoding: named, as: UTF8.self), #"{"links":[{"id":"k7Qm2xHd9RtW","label":"Moon lamp"}]}"#)
         let plain = try JSONEncoder.deliveryTracker.encode(ClaimParcelsRequest(links: [ClaimParcelLink(id: linkID)]))
         XCTAssertEqual(String(decoding: plain, as: UTF8.self), #"{"links":[{"id":"k7Qm2xHd9RtW"}]}"#)
+        let bought = try JSONEncoder.deliveryTracker.encode(ClaimParcelsRequest(links: [ClaimParcelLink(id: linkID, shop: "Amazon")]))
+        XCTAssertEqual(String(decoding: bought, as: UTF8.self), #"{"links":[{"id":"k7Qm2xHd9RtW","shop":"Amazon"}]}"#, "The shop its link names")
     }
 
     // MARK: - The app's parcel
@@ -265,11 +267,12 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertNil(store.route?.note)
         XCTAssertNil(store.route?.from)
         answer.package.trackingEvents[0].stage = .delivered
-        answer.link.giftWords = GiftWords(name: "Trail shoes", note: "Happy birthday!", from: "Sam")
+        answer.link.giftWords = GiftWords(name: "Trail shoes", note: "Happy birthday!", from: "Sam", shop: "amazon")
         await store.load()
         XCTAssertEqual(store.route?.name, "Trail shoes")
         XCTAssertEqual(store.route?.note, "Happy birthday!")
         XCTAssertEqual(store.route?.from, "Sam")
+        XCTAssertEqual(store.route?.shop, "Amazon", "The shop its sender chose to show, as a shop's name is stored")
     }
 
     @MainActor func testOtherOutcomesStayOnTheSheet() async throws {

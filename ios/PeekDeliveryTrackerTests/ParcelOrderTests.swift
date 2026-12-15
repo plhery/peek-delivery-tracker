@@ -131,6 +131,12 @@ final class ParcelOrderTests: XCTestCase {
 
     private static let amazon = FromShop(id: .amazon, name: "Amazon")
 
+    /// One of the app's Swift files, read as written.
+    private static func appSource(_ name: String) -> URL {
+        URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .appending(path: "PeekDeliveryTracker").appending(path: name + ".swift")
+    }
+
     /// An order from a shop wears the shop's colours and truck, as the web's `shopPlatformBrand` draws it: Amazon's
     /// exactly as an Amazon Logistics parcel (its palette sets the navy truck over the derived one), Temu in its own
     /// orange, and a shop Peek doesn't know neutral, under its own name.
@@ -330,23 +336,25 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertNil(body["archived_at"])
     }
 
-    /// "From Amazon" under a parcel's name, unless its name says the shop already, in any case.
-    func testAParcelSaysItsShopUnlessItsNameDoes() {
+    /// Every parcel with a shop wears its pill, also when its name says the shop already; VoiceOver says "From Amazon".
+    func testEveryParcelWithAShopWearsItsPill() {
         var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl,
                             createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
-        XCTAssertNil(parcel.shownShop(name: "Desk lamp"), "No shop")
+        XCTAssertNil(parcel.badgeShop, "No shop")
         parcel.fromShop = Self.amazon
-        XCTAssertEqual(parcel.shownShop(name: "Desk lamp"), Self.amazon)
-        XCTAssertNil(parcel.shownShop(name: "Amazon order"))
-        XCTAssertNil(parcel.shownShop(name: "my AMAZON parcel"))
+        XCTAssertEqual(parcel.badgeShop, Self.amazon)
+        parcel.label = "Amazon order"
+        XCTAssertEqual(parcel.badgeShop, Self.amazon, "Its name says the shop: the pill shows all the same")
         parcel.fromShop = FromShop(id: nil, name: "Nordic Lamps")
-        XCTAssertEqual(parcel.shownShop(name: "Desk lamp")?.name, "Nordic Lamps")
-        XCTAssertNil(parcel.shownShop(name: "From nordic lamps"))
+        XCTAssertEqual(parcel.badgeShop?.name, "Nordic Lamps")
+        parcel.fromShop = FromShop(id: nil, name: "  ")
+        XCTAssertNil(parcel.badgeShop, "A blank shop has no pill")
         XCTAssertEqual(english.text("parcel.fromShop", ["shop": "Amazon"]), "From Amazon")
     }
 
-    /// Each shop's cards and lines are counted shown once an order or a parcel while the app runs, and opened, by shop.
-    func testShopCardsAndLinesAreCountedOnceAndByShop() throws {
+    /// Each shop's cards and pills are counted shown once an order or a parcel while the app runs, and opened, by shop; a
+    /// parcel's page on its own count. The old line's counts stay in the catalog for older versions, unsent.
+    func testShopCardsAndPillsAreCountedOnceAndByShop() throws {
         ShopShown.reset()
         defer { ShopShown.reset() }
         XCTAssertEqual(ShopShown.reason(Self.amazon), "amazon")
@@ -355,11 +363,22 @@ final class ParcelOrderTests: XCTestCase {
         let id = UUID()
         XCTAssertTrue(ShopShown.take("shop-order-shown", id))
         XCTAssertFalse(ShopShown.take("shop-order-shown", id))
-        XCTAssertTrue(ShopShown.take("shop-line-shown", id), "Its own count")
+        XCTAssertTrue(ShopShown.take("shop-badge-shown", id), "Its own count")
+        XCTAssertFalse(ShopShown.take("shop-badge-shown", id), "Once while the app runs")
+        XCTAssertTrue(ShopShown.take("shop-badge-page-shown", id), "The page has its own")
+        XCTAssertFalse(ShopShown.take("shop-badge-page-shown", id))
         XCTAssertTrue(ShopShown.take("shop-order-shown", UUID()))
 
         let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
-        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["shop-order-shown", "shop-order-open", "shop-line-shown", "shop-line-open"]))
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: [
+            "shop-order-shown", "shop-order-open", "shop-badge-shown", "shop-badge-open", "shop-badge-page-shown",
+            "parcel-link-shop-shown", "parcel-link-shop-on", "shop-line-shown", "shop-line-open",
+        ]))
+        // The app counts the pill now, never the old line.
+        let sources = try ["ParcelListView", "ParcelDetailView", "ParcelLinkSheet", "ParcelShareSheet", "ParcelOrders"].map { name in
+            try String(contentsOf: Self.appSource(name), encoding: .utf8)
+        }
+        XCTAssertFalse(sources.contains { $0.contains("\"shop-line-shown\"") || $0.contains("\"shop-line-open\"") })
     }
 
     /// An account's parcel from a shop whose site Peek stopped reading says its updates stopped only while the phone's
@@ -403,8 +422,7 @@ final class ParcelOrderTests: XCTestCase {
 
     /// The card's line, and the page's notice: its title, why and the button, by why.
     func testAStoppedParcelsLineNoticeAndButtonSayWhy() {
-        XCTAssertEqual(english.text("parcel.fromShop", ["shop": "Amazon"]) + " · " + english.text("parcel.shopStopped"),
-                       "From Amazon · Updates stopped")
+        XCTAssertEqual(english.text("parcel.shopStopped"), "Updates stopped")
         XCTAssertEqual(english.text("parcel.shopStopped.title", ["shop": "Amazon"]), "Updates from Amazon stopped")
         let words = ShopPause.allCases.map { pause in
             (english.text(ShopStoppedWords.line(pause), ["site": "amazon.fr"]), english.text(ShopStoppedWords.button(pause)))
@@ -542,11 +560,12 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertNil(FromShop(stored: nil))
     }
 
-    /// The cards as drawn: an Amazon order in Amazon's livery, not the neutral card; a parcel from a shop one line
-    /// taller for "From Amazon", and not when its name says Amazon.
-    func testAShopsOrderCardAndAParcelsShopLineAreDrawn() throws {
-        func render(_ view: some View, name: String) throws -> CGImage {
-            let renderer = ImageRenderer(content: view.frame(width: 390).environmentObject(english))
+    /// The cards as drawn: an Amazon order in Amazon's livery, not the neutral card; a parcel from a shop with its pill
+    /// beside the carrier, no taller, also when its name says Amazon, on the list's cards, Next up and the archive; a long
+    /// shop's name cut short rather than pushing the date under the carrier; "Updates stopped" on a line of its own.
+    func testAShopsOrderCardAndAParcelsPillAreDrawn() throws {
+        func render(_ view: some View, name: String, width: CGFloat = 390) throws -> CGImage {
+            let renderer = ImageRenderer(content: view.frame(width: width).environmentObject(english))
             renderer.scale = 2
             let image = try XCTUnwrap(renderer.cgImage)
             let attachment = XCTAttachment(image: UIImage(cgImage: image))
@@ -565,17 +584,37 @@ final class ParcelOrderTests: XCTestCase {
 
         var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl,
                             createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
-        let without = try render(ParcelListCardPicture(parcel: parcel), name: "list-card")
-        parcel.fromShop = Self.amazon
-        let with = try render(ParcelListCardPicture(parcel: parcel), name: "list-card-from-shop")
-        XCTAssertGreaterThan(with.height, without.height)
-        parcel.label = "Amazon desk lamp"
-        let named = try render(ParcelListCardPicture(parcel: parcel), name: "list-card-named-shop")
-        XCTAssertEqual(named.height, without.height)
+        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: parcel.id, stage: .inTransit, description: "In transit",
+                                               occurredAt: "2026-12-02T09:00:00Z")]
+        for kind in [ParcelListCardPicture.Kind.card, .nextUp, .archived] {
+            var plain = parcel
+            plain.fromShop = nil
+            let without = try render(ParcelListCardPicture(parcel: plain, kind: kind), name: "\(kind)-card")
+            let with = try render(ParcelListCardPicture(parcel: parcel.with(shop: Self.amazon), kind: kind), name: "\(kind)-card-shop")
+            XCTAssertEqual(with.height, without.height, "\(kind): the pill takes no line of its own")
+            XCTAssertNotEqual(pixels(with), pixels(without), "\(kind): the pill is drawn")
+            var named = parcel.with(shop: Self.amazon)
+            named.label = "Amazon desk lamp"
+            plain.label = named.label
+            let namedCard = try render(ParcelListCardPicture(parcel: named, kind: kind), name: "\(kind)-card-named-shop")
+            let namedPlain = try render(ParcelListCardPicture(parcel: plain, kind: kind), name: "\(kind)-card-named")
+            XCTAssertNotEqual(pixels(namedCard), pixels(namedPlain), "\(kind): the pill also where the name says the shop")
+        }
 
-        // Its updates stopped: "Updates stopped" after "From Amazon", on the same line, or alone where its name says Amazon.
-        var stopped = parcel
-        stopped.label = "Desk lamp"
+        // On a narrow card a long shop's name ends in "…": the top row keeps the date beside the carrier.
+        let long = FromShop(id: nil, name: "Mechanical Keyboard Workshop Berlin")
+        let short = try render(ParcelListCardPicture(parcel: parcel.with(shop: Self.amazon)), name: "narrow-card-shop", width: 320)
+        let longCard = try render(ParcelListCardPicture(parcel: parcel.with(shop: long)), name: "narrow-card-long-shop", width: 320)
+        XCTAssertEqual(longCard.height, short.height)
+        XCTAssertNotEqual(pixels(longCard), pixels(short))
+        let longNext = try render(ParcelListCardPicture(parcel: parcel.with(shop: long), kind: .nextUp), name: "narrow-next-long-shop",
+                                  width: 320)
+        let shortNext = try render(ParcelListCardPicture(parcel: parcel.with(shop: Self.amazon), kind: .nextUp), name: "narrow-next-shop",
+                                   width: 320)
+        XCTAssertEqual(longNext.height, shortNext.height)
+
+        // Its updates stopped: "Updates stopped" on a line of its own, whatever its name says.
+        var stopped = parcel.with(shop: Self.amazon)
         stopped.trackingNumber = "TBA312345678901"
         stopped.carrier = .amazonLogistics
         stopped.syncStatus = .unsupported
@@ -583,11 +622,10 @@ final class ParcelOrderTests: XCTestCase {
         let read = try render(ParcelListCardPicture(parcel: { var read = stopped; read.shop?.paused = nil; return read }()),
                               name: "list-card-from-shop-read")
         let stoppedCard = try render(ParcelListCardPicture(parcel: stopped), name: "list-card-from-shop-stopped")
-        XCTAssertEqual(stoppedCard.height, read.height)
-        XCTAssertNotEqual(pixels(stoppedCard), pixels(read))
+        XCTAssertGreaterThan(stoppedCard.height, read.height)
         stopped.label = "Amazon desk lamp"
         let namedStopped = try render(ParcelListCardPicture(parcel: stopped), name: "list-card-named-shop-stopped")
-        XCTAssertGreaterThan(namedStopped.height, named.height)
+        XCTAssertEqual(namedStopped.height, stoppedCard.height)
 
         // The page's notice: its title and why; no button without Import from shops on this device.
         let transport = ParcelOrderTestURLProtocol.transport()
@@ -921,4 +959,12 @@ final class ParcelOrderTestURLProtocol: URLProtocol {
         client?.urlProtocolDidFinishLoading(self)
     }
     override func stopLoading() {}
+}
+
+private extension Parcel {
+    func with(shop: FromShop?) -> Parcel {
+        var parcel = self
+        parcel.fromShop = shop
+        return parcel
+    }
 }

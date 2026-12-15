@@ -2943,6 +2943,21 @@ final class DeviceParcelTests: XCTestCase {
 
     // MARK: - Following a link
 
+    func testAParcelFollowedHereKeepsTheShopItsLinkNames() throws {
+        let device = DeviceParcels(client: client(Calls()), storage: Memory(), now: { Date(timeIntervalSince1970: 1_800_000_000) })
+        let id = UUID()
+        _ = try device.follow(PublicParcelResponse(link: reader("33333333333A"), package: package(id)), key: nil, label: "Lamp", shop: "amazon")
+        XCTAssertEqual(device.list().first?.badgeShop, FromShop(id: .amazon, name: "Amazon"), "Its card wears the shop's pill")
+        XCTAssertEqual(device.claims, [ClaimParcelLink(id: "33333333333A", label: "Lamp", shop: "Amazon")], "An account keeps it with its shop")
+
+        // Followed again, it keeps what it had; a link that names no shop gives none.
+        XCTAssertFalse(try device.follow(PublicParcelResponse(link: reader("33333333333A"), package: package(id)), key: nil, label: nil,
+                                         shop: "Corner Bookshop").added)
+        XCTAssertEqual(device.list().first?.badgeShop?.name, "Amazon")
+        _ = try device.follow(PublicParcelResponse(link: reader("33333333333B"), package: package(UUID())), key: nil, label: "Books")
+        XCTAssertNil(device.list().first { $0.label == "Books" }?.badgeShop)
+    }
+
     func testAParcelFollowedThroughSomeoneElsesLinkNeedsNoKeyAndIsForgottenHereAlone() async throws {
         let id = UUID()
         var now = Date(timeIntervalSince1970: 1_800_000_000)
@@ -4875,7 +4890,7 @@ final class DeviceParcelTests: XCTestCase {
                                          dpdPostcode: nil, orderID: lamp.id)
         XCTAssertEqual(parcel.fromShop, FromShop(id: .amazon, name: "Amazon"))
         XCTAssertEqual(store.parcels.first?.fromShop, FromShop(id: .amazon, name: "Amazon"))
-        XCTAssertEqual(parcel.shownShop(name: parcel.label), FromShop(id: .amazon, name: "Amazon"), "Its card says From Amazon")
+        XCTAssertEqual(parcel.badgeShop, FromShop(id: .amazon, name: "Amazon"), "Its card wears Amazon's pill")
         XCTAssertEqual(storage.parcels.first?.shop, "Amazon", "Kept on this iPhone with the parcel's name")
         XCTAssertEqual(DeviceParcels(client: client(calls), storage: storage).list().first?.fromShop?.name, "Amazon", "And read again")
         XCTAssertEqual(store.orders.map(\.label), ["Rug", "Tent"])

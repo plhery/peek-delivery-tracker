@@ -22,6 +22,8 @@ struct ParcelShareSheet: View {
     /// The sheet is as tall as what it shows, and opens fully to write a gift's note.
     @State private var contentHeight: CGFloat = 470
     @State private var detent = PresentationDetent.height(470)
+    /// "Show the shop" was counted as shown since the sheet opened.
+    @State private var shopCounted = false
     @FocusState private var writing: WordsField?
 
     private enum WordsField { case note, from }
@@ -34,7 +36,8 @@ struct ParcelShareSheet: View {
     init(parcel: Parcel, client: ParcelShareModel.Client, demo: Bool) {
         self.parcel = parcel
         self.demo = demo
-        _model = StateObject(wrappedValue: ParcelShareModel(parcelID: parcel.id, name: parcel.label, client: client))
+        _model = StateObject(wrappedValue: ParcelShareModel(parcelID: parcel.id, name: parcel.label, shop: parcel.badgeShop?.name,
+                                                            client: client))
     }
 
     private var fitted: PresentationDetent { .height(contentHeight) }
@@ -137,8 +140,8 @@ struct ParcelShareSheet: View {
 
     @ViewBuilder private var sharing: some View {
         VStack(spacing: 12) {
-            SharePreviewCard(parcel: parcel, name: model.carried.name, showNumber: model.shown.showNumber, gift: model.shown.gift,
-                             early: model.shown.gift && model.words.early ? model.words.cleaned : nil)
+            SharePreviewCard(parcel: parcel, name: model.carried.name, shop: model.carried.shop, showNumber: model.shown.showNumber,
+                             gift: model.shown.gift, early: model.shown.gift && model.words.early ? model.words.cleaned : nil)
             options
             if model.shown.gift { giftWords }
             linkRow
@@ -173,7 +176,7 @@ struct ParcelShareSheet: View {
     }
 
     /// What the link shows beyond the journey: one line each, in one card. The card above them
-    /// shows what they change. A parcel without a name has no name to show.
+    /// shows what they change. A parcel without a name has no name to show, nor one without a shop a shop.
     private var options: some View {
         VStack(spacing: 0) {
             switchRow(symbol: "receipt", title: localizer.text("share.number.title"), isOn: binding(.showNumber))
@@ -181,6 +184,22 @@ struct ParcelShareSheet: View {
                 hairline
                 switchRow(symbol: "pencil", title: localizer.text("share.name.title"), value: name,
                           isOn: Binding { model.words.name } set: { model.words.name = $0 })
+            }
+            if let shop = model.shop {
+                hairline
+                switchRow(symbol: "storefront", title: localizer.text("share.shop.title"), value: shop,
+                          isOn: Binding { model.words.shop } set: { on in
+                              if on, !model.words.shop, let reason = model.shopReason {
+                                  DeliveryAnalytics.shared.action("parcel-link-shop-on", reason: reason)
+                              }
+                              model.words.shop = on
+                          })
+                    .onAppear {
+                        // Once each time the sheet opens.
+                        guard !shopCounted, let reason = model.shopReason else { return }
+                        shopCounted = true
+                        DeliveryAnalytics.shared.action("parcel-link-shop-shown", reason: reason)
+                    }
             }
             hairline
             switchRow(symbol: "gift", title: localizer.text("share.gift.title"), isOn: binding(.gift))
@@ -418,6 +437,9 @@ private struct SharePreviewCard: View {
     let parcel: Parcel
     /// The name the link carries, when it carries one.
     let name: String?
+    /// The shop the link carries, when it carries one: in a pill under the carrier, hidden like the name in a gift on its
+    /// way.
+    var shop: String? = nil
     let showNumber: Bool
     let gift: Bool
     /// A gift's note and who it is from, shown before it is delivered.
@@ -445,6 +467,10 @@ private struct SharePreviewCard: View {
                     VStack(alignment: .leading, spacing: 7) {
                         CarrierFleetMark(identity: identity)
                         if let delivery { CarrierFleetMark(identity: delivery) }
+                        if let shop, !wrapped {
+                            ShopBadge(name: shop, ink: gift ? Brand.ink : identity.ink,
+                                      spoken: localizer.text("parcel.fromShop", ["shop": shop]))
+                        }
                     }
                     .padding(.bottom, 4)
                     if let name, !wrapped {

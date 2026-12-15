@@ -141,16 +141,22 @@ struct ParcelLinkSheet: View {
         let checkedCarrier = CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: localizer.language).displayName
         return ScrollView {
             VStack(alignment: .leading, spacing: 14) {
-                if wrapped || gift == .opened {
-                    GiftParcelCard(parcel: parcel, opened: gift == .opened, refreshing: refreshing) {
-                        Task { await refresh() }
-                    }
-                } else {
-                    SharedParcelCard(parcel: parcel, name: links.route?.name, numberHint: response.package.numberHint,
-                                     gift: gift == .own, check: check, checkedCarrier: checkedCarrier, refreshing: refreshing) {
-                        Task { await refresh() }
+                // The shop it was bought from, when its sharer shows it: from the link's address, or a gift's words once
+                // it is delivered.
+                let shop = wrapped ? nil : FromShop(stored: links.route?.shop)
+                Group {
+                    if wrapped || gift == .opened {
+                        GiftParcelCard(parcel: parcel, opened: gift == .opened, shop: shop, refreshing: refreshing) {
+                            Task { await refresh() }
+                        }
+                    } else {
+                        SharedParcelCard(parcel: parcel, name: links.route?.name, shop: shop, numberHint: response.package.numberHint,
+                                         gift: gift == .own, check: check, checkedCarrier: checkedCarrier, refreshing: refreshing) {
+                            Task { await refresh() }
+                        }
                     }
                 }
+                .countsShopBadge(response.package.id, shop: shop, action: "shop-badge-page-shown")
                 // Peek AI's own estimate while it holds; a wrapped gift's link has none.
                 if !wrapped, parcels.showPeekAi, parcel.shownPeekAi() != nil {
                     PeekAiPageCard(parcel: parcel) { peekAiSheet = $0 }
@@ -461,6 +467,8 @@ struct ParcelLinkSheet: View {
 private struct SharedParcelCard: View {
     let parcel: Parcel
     let name: String?
+    /// The shop it was bought from, when the link shows it: in a pill under the carrier.
+    var shop: FromShop? = nil
     /// What stands for the number when the link hides it.
     var numberHint: ParcelNumberHint? = nil
     /// The parcel is a gift, seen by its sender: the usual card, marked.
@@ -479,8 +487,9 @@ private struct SharedParcelCard: View {
     @State private var showingMap = false
     /// How far the box of a parcel that arrived has opened: it is seen closed first, so the opening is seen.
     @State private var open = 0.0
-    /// Where the delivering carrier's mark stands on the card, which the map keeps clear of.
-    @State private var deliveryMark: CGRect?
+    /// Where the delivering carrier's mark and the shop's pill stand on the card, under the first mark, which the map keeps
+    /// clear of.
+    @State private var lowerMarks: CGRect?
     /// Where the refresh and globe buttons stand on the card, which the map's names keep clear of. Each is measured on its
     /// own, so the row shares out its width as it always has.
     @State private var refreshButton: CGRect?
@@ -509,14 +518,18 @@ private struct SharedParcelCard: View {
         // parcel's own card does.
         let delivering = parcel.deliveringCarrier
         let delivery = delivering.map { CarrierVisualIdentity.of($0, catalog: catalog, language: localizer.language) }
-        // With a second mark over its map, the card is two lines taller, all of them map.
-        let room = delivery == nil ? 0 : RouteEngraving.handoverRoom
+        // With a second mark or the shop's pill over its map, the card is taller by theirs, all of it map.
+        let room = ParcelPageMarks.room(delivery: delivery != nil, shop: shop != nil)
         let deliveryLine = delivering.map {
             localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: $0, language: localizer.language).displayName])
         }
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstMark, spacing: 4) {
-                marks(identity, delivery: delivery).layoutPriority(1)
+                // Over the route, the marks under the first take no room of their own, and the map keeps clear of them;
+                // on a card without one they take their own. The pill grows up to the buttons.
+                ParcelPageMarks(identity: identity, delivery: delivery, shop: shop, ink: placed ? identity.mapInk(backing: 0.07) : identity.ink,
+                                over: placed, widest: (refreshButton?.minX ?? 190) - 18 - 12, space: Self.cardSpace) { lowerMarks = $0 }
+                    .layoutPriority(1)
                 Spacer(minLength: 8)
                 // Over the map, the ink that reads on its countries.
                 LinkRefreshButton(parcel: parcel, refreshing: refreshing, tint: placed ? identity.mapInk : identity.ink, action: onRefresh)
@@ -658,10 +671,11 @@ private struct SharedParcelCard: View {
         .background(alignment: .top) {
             // A map that keeps clear of the second mark and the buttons waits to know where they stand, rather than moving
             // once it does.
-            if let atlas, let route, delivery == nil || deliveryMark != nil, let refreshButton, let globeButton {
+            let marked = delivery != nil || shop != nil
+            if let atlas, let route, !marked || lowerMarks != nil, let refreshButton, let globeButton {
                 // The status is written over the bottom of the map, so Pip stays above it.
                 RouteEngraving(atlas: atlas, route: route, stage: parcel.currentStage, identity: identity, floor: 160 + room,
-                               covered: delivery == nil ? nil : deliveryMark, buttons: refreshButton.union(globeButton), room: room)
+                               covered: marked ? lowerMarks : nil, buttons: refreshButton.union(globeButton), room: room)
                     .frame(height: 176 + room)
                     .clipShape(UnevenRoundedRectangle(topLeadingRadius: 24, topTrailingRadius: 24, style: .continuous))
                     .contentShape(Rectangle())
@@ -696,41 +710,6 @@ private struct SharedParcelCard: View {
     }
 
     private var detail: String? { localizer.sharedParcelDetail(parcel) }
-
-    /// The carrier's mark, and the delivering carrier's under it when the parcel was handed from one to the other. Over the
-    /// route the second mark takes no room, and the map keeps clear of it; on a card without one it takes its own.
-    @ViewBuilder
-    private func marks(_ identity: CarrierVisualIdentity, delivery: CarrierVisualIdentity?) -> some View {
-        if let delivery, !placed {
-            VStack(alignment: .leading, spacing: 7) {
-                CarrierFleetMark(identity: identity).alignmentGuide(.firstMark) { $0[VerticalAlignment.center] }
-                CarrierFleetMark(identity: delivery)
-            }
-        } else {
-            CarrierFleetMark(identity: identity)
-                .overlay(alignment: .topLeading) {
-                    if let delivery {
-                        // Under the first mark, which stays where every card has it: an unseen copy of it, as wide and on
-                        // as many lines, holds its room.
-                        VStack(alignment: .leading, spacing: 7) {
-                            CarrierFleetMark(identity: identity).hidden()
-                            CarrierFleetMark(identity: delivery)
-                                .fixedSize()
-                                .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.cardSpace)) } action: { deliveryMark = $0 }
-                        }
-                        .fixedSize(horizontal: false, vertical: true)
-                    }
-                }
-        }
-    }
-}
-
-private extension VerticalAlignment {
-    /// The middle of the card's first carrier mark, which the buttons beside it line up with.
-    enum FirstMark: AlignmentID {
-        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[VerticalAlignment.center] }
-    }
-    static let firstMark = VerticalAlignment(FirstMark.self)
 }
 
 extension Localizer {
@@ -818,6 +797,8 @@ private struct LinkRefreshButton: View {
 private struct GiftParcelCard: View {
     let parcel: Parcel
     let opened: Bool
+    /// The shop it was bought from, when its sender shows it: once it is delivered, in a pill under the carrier.
+    var shop: FromShop? = nil
     let refreshing: Bool
     let onRefresh: () -> Void
 
@@ -841,11 +822,9 @@ private struct GiftParcelCard: View {
         let width: CGFloat = typeSize.isAccessibilitySize ? 150 : opened ? 250 : 220
         VStack(spacing: 0) {
             HStack(alignment: .firstMark, spacing: 4) {
-                VStack(alignment: .leading, spacing: 7) {
-                    CarrierFleetMark(identity: identity).alignmentGuide(.firstMark) { $0[VerticalAlignment.center] }
-                    if let delivery { CarrierFleetMark(identity: delivery) }
-                }
-                .layoutPriority(1)
+                ParcelPageMarks(identity: identity, delivery: delivery, shop: opened ? shop : nil, ink: Brand.ink, over: false,
+                                space: "gift-parcel-card")
+                    .layoutPriority(1)
                 Spacer(minLength: 8)
                 LinkRefreshButton(parcel: parcel, refreshing: refreshing, tint: tone, action: onRefresh)
             }

@@ -285,6 +285,37 @@ final class AppRoutingTests: XCTestCase {
         XCTAssertNil(ParcelLinkRoute.name(inFragment: nil))
     }
 
+    func testAParcelLinkCarriesItsShopAfterItsName() {
+        let base = URL(string: "https://peektracker.com")!
+        let id = "k7Qm2xHd9RtW"
+        func route(_ fragment: String) -> ParcelLinkRoute? {
+            ParcelLinkRoute(url: URL(string: "https://peektracker.com/p/" + id + fragment)!, baseURL: base)
+        }
+        XCTAssertEqual(route("#n=New%20sneakers&s=Amazon"), ParcelLinkRoute(id: id, name: "New sneakers", shop: "Amazon"))
+        XCTAssertEqual(route("#s=Corner%20Bookshop"), ParcelLinkRoute(id: id, shop: "Corner Bookshop"))
+        // A known shop reads in its own spelling, whatever the link says.
+        XCTAssertEqual(route("#s=amazon")?.shop, "Amazon")
+        XCTAssertEqual(route("#s=www.temu.com")?.shop, "Temu")
+        XCTAssertEqual(route("#s=ALIEXPRESS")?.shop, "AliExpress")
+        // Any other is cleaned as a shop's name is stored: one line, at most 40 characters.
+        XCTAssertEqual(route("#s=%20Corner%0A%20Bookshop%09")?.shop, "Corner Bookshop")
+        XCTAssertEqual(route("#s=" + String(repeating: "a", count: 60))?.shop, String(repeating: "a", count: 40))
+        for fragment in ["#s=", "#s=%20%0A", "#shop=Amazon", "?s=Amazon"] {
+            XCTAssertNil(route(fragment)?.shop, fragment)
+        }
+        XCTAssertNil(ParcelLinkWords(fragment: "s=%ZZ").shop)
+
+        // Written after the name, as the site writes it, and read back the same.
+        let address = ParcelLinkRoute.address(id: id, words: ParcelLinkWords(name: "Moon lamp", shop: "Corner Bookshop & Co"), baseURL: base)
+        XCTAssertEqual(address.absoluteString, "https://peektracker.com/p/k7Qm2xHd9RtW#n=Moon%20lamp&s=Corner%20Bookshop%20%26%20Co")
+        XCTAssertEqual(ParcelLinkRoute(url: address, baseURL: base), ParcelLinkRoute(id: id, name: "Moon lamp", shop: "Corner Bookshop & Co"))
+        XCTAssertEqual(ParcelLinkRoute.address(id: id, words: ParcelLinkWords(shop: "amazon"), baseURL: base).absoluteString,
+                       "https://peektracker.com/p/k7Qm2xHd9RtW#s=Amazon")
+        // A gift's words never go in an address.
+        XCTAssertEqual(ParcelLinkRoute.address(id: id, words: ParcelLinkWords(shop: "Amazon", note: "Enjoy", from: "Sam"), baseURL: base).absoluteString,
+                       "https://peektracker.com/p/k7Qm2xHd9RtW#s=Amazon")
+    }
+
     func testAHandedOverLinkCarriesItsOwnerKeyBesideItsWords() throws {
         let base = URL(string: "https://peektracker.com")!
         let id = "k7Qm2xHd9RtW"

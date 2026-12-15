@@ -346,8 +346,10 @@ final class ParcelShareTests: XCTestCase {
         }
     }
 
-    @MainActor private func model(_ service: Service, parcelID: UUID = UUID(), name: String? = "New sneakers", defaults: UserDefaults) -> ParcelShareModel {
-        ParcelShareModel(parcelID: parcelID, name: name, client: service.client, notes: ParcelShareNotes(defaults: defaults), baseURL: base)
+    @MainActor private func model(_ service: Service, parcelID: UUID = UUID(), name: String? = "New sneakers", shop: String? = nil,
+                                  defaults: UserDefaults) -> ParcelShareModel {
+        ParcelShareModel(parcelID: parcelID, name: name, shop: shop, client: service.client, notes: ParcelShareNotes(defaults: defaults),
+                         baseURL: base)
     }
 
     @MainActor func testTheLinkIsMadeOnTheFirstShareOrCopy() async {
@@ -580,6 +582,77 @@ final class ParcelShareTests: XCTestCase {
         unnamed.words.name = true
         XCTAssertNil(unnamed.name)
         XCTAssertNil(unnamed.carried.name)
+    }
+
+    @MainActor func testTheShopSwitchIsThereOnlyWithAShopAndStartsOff() async {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let service = Service()
+        service.link = ParcelShare(id: linkID, showNumber: true, gift: false, createdAt: "2026-10-01T08:00:00.000Z")
+
+        // Without a shop the sheet has no switch: nothing to carry and nothing to count.
+        let plain = model(service, defaults: defaults)
+        await plain.load()
+        XCTAssertNil(plain.shop)
+        XCTAssertNil(plain.shopReason)
+        plain.words.shop = true
+        XCTAssertNil(plain.carried.shop)
+        XCTAssertEqual(plain.address?.absoluteString, "https://peektracker.com/p/g8Rn3yJe2SuX")
+        XCTAssertNil(model(service, shop: " \n ", defaults: defaults).shop)
+
+        // With one it starts off, and the link carries the shop once its sharer says so, after the name.
+        let bought = model(service, shop: "amazon", defaults: defaults)
+        await bought.load()
+        XCTAssertEqual(bought.shop, "Amazon", "A known shop in its own spelling")
+        XCTAssertFalse(bought.words.shop)
+        XCTAssertEqual(bought.address?.absoluteString, "https://peektracker.com/p/g8Rn3yJe2SuX")
+        bought.words.shop = true
+        XCTAssertEqual(bought.address?.absoluteString, "https://peektracker.com/p/g8Rn3yJe2SuX#s=Amazon")
+        bought.words.name = true
+        XCTAssertEqual(bought.address?.absoluteString, "https://peektracker.com/p/g8Rn3yJe2SuX#n=New%20sneakers&s=Amazon")
+
+        // The choice is kept with the link's other words and shown again.
+        XCTAssertEqual(ParcelShareNotes(defaults: defaults).words(for: bought.parcelID), ParcelShareWords(name: true, shop: true))
+        let again = model(service, parcelID: bought.parcelID, shop: "Amazon", defaults: defaults)
+        await again.load()
+        XCTAssertTrue(again.words.shop)
+
+        // It is counted under the shop Peek knows, else `other`.
+        XCTAssertEqual(bought.shopReason, "amazon")
+        XCTAssertEqual(model(service, shop: "Corner Bookshop", defaults: defaults).shopReason, "other")
+    }
+
+    @MainActor func testAGiftKeepsItsShopWithItsWordsOnlyWhenShown() async throws {
+        let (defaults, suite) = defaults()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let service = Service()
+        let model = model(service, shop: "Corner  Bookshop", defaults: defaults)
+        await model.load()
+        await model.set(.gift, to: true)
+        model.words.note = "Enjoy"
+
+        let address = await model.addressToHandOut()
+        XCTAssertEqual(address?.absoluteString, "https://peektracker.com/p/2222222222BA", "A gift's address carries none of its words")
+        XCTAssertEqual(service.link?.giftWords, GiftWords(name: nil, note: "Enjoy", from: nil))
+        var body = try JSONSerialization.jsonObject(with: JSONEncoder().encode(try XCTUnwrap(service.link?.giftWords))) as! [String: Any]
+        XCTAssertNil(body["shop"], "A shop not shown is left out")
+
+        model.words.shop = true
+        _ = await model.addressToHandOut()
+        XCTAssertEqual(model.address?.absoluteString, "https://peektracker.com/p/2222222222BA")
+        XCTAssertEqual(service.link?.giftWords, GiftWords(name: nil, note: "Enjoy", from: nil, shop: "Corner Bookshop"))
+        body = try JSONSerialization.jsonObject(with: JSONEncoder().encode(try XCTUnwrap(service.link?.giftWords))) as! [String: Any]
+        XCTAssertEqual(body["shop"] as? String, "Corner Bookshop")
+
+        // Words found with a link again say whether it shows the shop.
+        let other = UserDefaults(suiteName: suite + ".other")!
+        defer { other.removePersistentDomain(forName: suite + ".other") }
+        let found = self.model(service, parcelID: model.parcelID, shop: "Corner Bookshop", defaults: other)
+        await found.load()
+        XCTAssertTrue(found.words.shop)
+        XCTAssertEqual(found.words.note, "Enjoy")
+        let kept = try JSONDecoder().decode(ParcelShareWords.self, from: Data(#"{"name":true,"note":"","from":""}"#.utf8))
+        XCTAssertFalse(kept.shop, "Words kept before a link could show the shop show none")
     }
 
     @MainActor func testTheWordsOfALinkAreKeptOnTheDeviceAndShownAgain() async {

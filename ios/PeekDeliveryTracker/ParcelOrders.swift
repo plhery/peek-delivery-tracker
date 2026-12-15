@@ -223,18 +223,17 @@ extension FromShop {
 }
 
 extension Parcel {
-    /// The shop it was bought from, said under its name ("From Amazon"), unless the name says it already
-    /// ("Amazon order"), as the web's `ParcelCard` has it.
-    func shownShop(name: String) -> FromShop? {
-        guard let shop = fromShop, !shop.name.isEmpty,
-              !name.lowercased().contains(shop.name.lowercased()) else { return nil }
+    /// The shop it was bought from, in the pill beside its carrier on its card and under it on its page (`ShopBadge`):
+    /// on every parcel that has one, also when its name says it already ("Amazon order").
+    var badgeShop: FromShop? {
+        guard let shop = fromShop, !shop.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }
         return shop
     }
 }
 
-/// Counts an order's card in its shop's colours (`shop-order-shown`) or a parcel card's line naming its shop
-/// (`shop-line-shown`) as the list shows it: once for each order or parcel while the app runs, by shop. Pressing the
-/// card counts `shop-order-open` or `shop-line-open`. The web's is `src/lib/shopShown.ts`.
+/// Counts an order's card in its shop's colours (`shop-order-shown`), a parcel card's pill naming its shop
+/// (`shop-badge-shown`) or a parcel's page showing it (`shop-badge-page-shown`): once for each order or parcel while the
+/// app runs, by shop. Pressing the card counts `shop-order-open` or `shop-badge-open`. The web's is `src/lib/shopShown.ts`.
 @MainActor
 enum ShopShown {
     private static var counted = Set<String>()

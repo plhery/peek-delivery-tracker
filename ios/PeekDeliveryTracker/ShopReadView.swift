@@ -457,6 +457,8 @@ private struct ShopPickCard<Mark: View>: View {
     var delivered = false
     @ViewBuilder let mark: Mark
 
+    @EnvironmentObject private var localizer: Localizer
+
     var body: some View {
         VStack(alignment: .leading, spacing: 5) {
             ViewThatFits(in: .horizontal) {
@@ -483,7 +485,12 @@ private struct ShopPickCard<Mark: View>: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, -2)
                 }
-                if let shop { ShopLine(shop: shop) }
+                if let shop {
+                    Text(localizer.text("parcel.fromShop", ["shop": shop.name]))
+                        .font(.caption).foregroundStyle(Brand.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .accessibilityIdentifier("parcel.fromShop")
+                }
                 ForEach(lines, id: \.self) { line in
                     Text(verbatim: line)
                         .font(.caption).foregroundStyle(Brand.secondaryText)

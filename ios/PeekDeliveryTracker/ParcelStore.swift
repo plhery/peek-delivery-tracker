@@ -1202,13 +1202,13 @@ final class ParcelStore: ObservableObject {
         return taken
     }
 
-    /// Keeps a parcel shared through a link in this account, under the name the link suggests.
+    /// Keeps a parcel shared through a link in this account, under the name and with the shop the link suggests.
     /// The list is then reloaded, so the parcel is on it before the sheet closes. A link the site
     /// handed over with its owner key goes with the key, as a lookup made on this iPhone would.
     func keep(_ link: ParcelLinkRoute) async throws -> ParcelLinkClaim {
         guard session.user != nil else { throw DeliveryAPIError.authenticationExpired }
         let generation = session.generation
-        let response = try await api.claimParcels(ClaimParcelsRequest(links: [ClaimParcelLink(id: link.id, key: link.key, label: link.name)]))
+        let response = try await api.claimParcels(ClaimParcelsRequest(links: [ClaimParcelLink(id: link.id, key: link.key, label: link.name, shop: link.shop)]))
         try session.checkGeneration(generation)
         guard let claim = ParcelLinkClaim(response: response, linkID: link.id) else { throw DeliveryAPIError.invalidResponse }
         switch claim {
@@ -1224,8 +1224,9 @@ final class ParcelStore: ObservableObject {
     func follow(_ link: ParcelLinkRoute, _ response: PublicParcelResponse) async throws -> ParcelLinkClaim {
         guard tracksWithoutAccount, session.user == nil else { throw DeliveryAPIError.serviceFailed(503) }
         if !isGuest { session.showWelcome() }
-        // A wrapped gift's name is what is inside.
-        let followed = try device.follow(response, key: link.key, label: response.gift == .wrapped ? nil : link.name)
+        // A wrapped gift's name is what is inside, and its shop says where it comes from.
+        let wrapped = response.gift == .wrapped
+        let followed = try device.follow(response, key: link.key, label: wrapped ? nil : link.name, shop: wrapped ? nil : link.shop)
         mutationRevision += 1
         parcels = deviceList()
         beginDevicePolling()

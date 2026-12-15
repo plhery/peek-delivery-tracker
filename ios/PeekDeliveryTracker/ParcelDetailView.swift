@@ -53,8 +53,9 @@ struct ParcelDetailView: View {
     @State private var peekAiSheet: PeekAiSheetRequest?
     @State private var emailOffer = DeliveryEmailOffer.Phase.open
     @State private var atlas: WorldAtlas?
-    /// Where the delivering carrier's mark stands on the card, which the map keeps clear of.
-    @State private var deliveryMark: CGRect?
+    /// Where the delivering carrier's mark and the shop's pill stand on the card, under the first mark, which the map keeps
+    /// clear of.
+    @State private var lowerMarks: CGRect?
     /// Where the globe, share and bell buttons stand on the card, which the map's names keep clear of.
     @State private var buttonRow: CGRect?
     /// How tall the card's top row stands, which at the largest text sizes holds the buttons on a line of their own.
@@ -362,8 +363,13 @@ struct ParcelDetailView: View {
         // Handed from one carrier to another, or about to be, the card carries both marks and says who delivers, as its card in the list does.
         let delivering = parcel.deliveringCarrier
         let delivery = delivering.map { CarrierVisualIdentity.of($0, catalog: catalog, language: localizer.language) }
-        // With a second mark over its map, the card is two lines taller, all of them map.
-        let room = delivery == nil ? 0 : RouteEngraving.handoverRoom
+        // The shop it was bought from, in a pill under the carrier.
+        let shop = parcel.badgeShop
+        let placed = parcel.hasMappedPlace
+        // Over its map, a second mark or the shop's pill takes no room of its own: the card is taller by theirs, all of it
+        // map. At the largest text sizes they stand above the buttons' line, which `lower` makes room for.
+        let over = placed && !typeSize.isAccessibilitySize
+        let room = over ? ParcelPageMarks.room(delivery: delivery != nil, shop: shop != nil) : 0
         // At the largest text sizes the buttons' line under the marks pushes the map down by as much as it adds.
         let lower = typeSize.isAccessibilitySize ? max(0, headerHeight - 44) : 0
         let deliveryLine = delivering.map {
@@ -371,7 +377,6 @@ struct ParcelDetailView: View {
         }
         // A made-up number has no page at its carrier, and neither has one a link hides.
         let trackingLinks = sample == nil && !parcel.trackingNumber.isEmpty ? catalog.trackingLinks(for: parcel, language: localizer.language) : []
-        let placed = parcel.hasMappedPlace
         let route = placed ? atlas.map { ParcelRoute(parcel: parcel, atlas: $0, language: localizer.language) } : nil
         let email = store.deliveryEmail
         // While the account's email is on, the bell opens the parcel's alerts instead of muting.
@@ -397,34 +402,29 @@ struct ParcelDetailView: View {
                 // The buttons sit a tap apart, as on the web, which leaves a long carrier name its line. At the
                 // largest text sizes the name takes the whole line, and the buttons go under it.
                 let header = typeSize.isAccessibilitySize
-                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 0))
+                    ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstMark, spacing: 0))
                 AnyView(header {
-                    let marks = CarrierFleetMark(identity: branding)
-                        .overlay(alignment: .topLeading) {
-                            if let delivery {
-                                // Under the first mark, which stays where every card has it: an unseen copy of it, as wide
-                                // and on as many lines, holds its room.
-                                VStack(alignment: .leading, spacing: 7) {
-                                    CarrierFleetMark(identity: branding).hidden()
-                                    CarrierFleetMark(identity: delivery)
-                                        .fixedSize()
-                                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.cardSpace)) } action: { deliveryMark = $0 }
-                                }
-                                .fixedSize(horizontal: false, vertical: true)
-                            }
-                        }
+                    // The delivering carrier's mark and the shop's pill under the first mark, which stays where every card
+                    // has it. The pill grows up to the buttons beside the marks.
+                    let marks = ParcelPageMarks(
+                        identity: branding, delivery: delivery, shop: shop,
+                        ink: placed ? branding.mapInk(backing: 0.07) : branding.ink, over: over,
+                        widest: (buttonRow?.minX ?? 190) - 18 - 12, space: Self.cardSpace
+                    ) { lowerMarks = $0 }
                     if editable {
                         let label = [
                             localizer.text("detail.changeCarrierFrom", ["carrier": branding.fullName]),
                             deliveryLine,
+                            shop.map { localizer.text("parcel.fromShop", ["shop": $0.name]) },
                         ].compactMap { $0 }.joined(separator: ". ")
                         Button { carrierEditor = CarrierEditorRequest() } label: { marks }
                             .buttonStyle(.plain)
                             .accessibilityLabel(label)
                             // Voice Control answers to the carrier names the marks show, as well as to the label.
                             .accessibilityInputLabels([branding.name, delivery?.name, label].compactMap { $0 })
+                            .layoutPriority(1)
                     } else {
-                        marks
+                        marks.layoutPriority(1)
                     }
                     if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
                     HStack(spacing: 0) {
@@ -491,7 +491,8 @@ struct ParcelDetailView: View {
                     }
                     .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(Self.cardSpace)) } action: { buttonRow = $0 }
                 }
-                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 })
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { headerHeight = $0 }
+                .countsShopBadge(parcel, shop: sample == nil ? shop : nil, action: "shop-badge-page-shown"))
                 AnyView(Group {
                     if placed {
                         // Room for the route engraved behind this part of the card.
@@ -706,11 +707,12 @@ struct ParcelDetailView: View {
             .background(alignment: .top) {
                 // A map that keeps clear of the second mark and the buttons waits to know where they stand, rather than moving
                 // once it does.
-                if let atlas, let route, delivery == nil || deliveryMark != nil, buttonRow != nil,
+                let marked = delivery != nil || shop != nil
+                if let atlas, let route, !marked || lowerMarks != nil, buttonRow != nil,
                    !typeSize.isAccessibilitySize || headerHeight > 0 {
                     // The title is written over the bottom of the map, so Pip stays above it.
                     RouteEngraving(atlas: atlas, route: route, stage: parcel.currentStage, identity: branding, floor: 160 + room + lower,
-                                   covered: delivery == nil ? nil : deliveryMark, buttons: buttonRow, room: room + lower)
+                                   covered: marked ? lowerMarks : nil, buttons: buttonRow, room: room + lower)
                         .frame(height: 176 + room + lower)
                         .clipShape(UnevenRoundedRectangle(topLeadingRadius: 18, topTrailingRadius: 18))
                         .contentShape(Rectangle())

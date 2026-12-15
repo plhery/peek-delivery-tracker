@@ -4,6 +4,8 @@ import Foundation
 struct ParcelShareWords: Codable, Equatable, Sendable {
     /// The link carries the parcel's name.
     var name = false
+    /// The link carries the shop the parcel was bought from ("Show the shop").
+    var shop = false
     /// A gift's note, and who it is from, as typed.
     var note = ""
     var from = ""
@@ -12,17 +14,17 @@ struct ParcelShareWords: Codable, Equatable, Sendable {
 
     /// The words as a link may carry them: one line each, within their limits.
     var cleaned: ParcelShareWords {
-        ParcelShareWords(name: name, note: ParcelLinkWords.clean(note, limit: ParcelLinkWords.noteLimit) ?? "",
+        ParcelShareWords(name: name, shop: shop, note: ParcelLinkWords.clean(note, limit: ParcelLinkWords.noteLimit) ?? "",
                          from: ParcelLinkWords.clean(from, limit: ParcelLinkWords.fromLimit) ?? "", early: early)
     }
 
     /// What is being typed, kept within what a link may carry. Spaces stay until the words are cleaned.
     var limited: ParcelShareWords {
-        ParcelShareWords(name: name, note: Self.limit(note, to: ParcelLinkWords.noteLimit), from: Self.limit(from, to: ParcelLinkWords.fromLimit),
-                         early: early)
+        ParcelShareWords(name: name, shop: shop, note: Self.limit(note, to: ParcelLinkWords.noteLimit),
+                         from: Self.limit(from, to: ParcelLinkWords.fromLimit), early: early)
     }
 
-    private enum CodingKeys: String, CodingKey { case name, note, from, early }
+    private enum CodingKeys: String, CodingKey { case name, shop, note, from, early }
 
     private static func limit(_ text: String, to limit: Int) -> String {
         guard text.unicodeScalars.count > limit else { return text }
@@ -38,10 +40,11 @@ struct ParcelShareWords: Codable, Equatable, Sendable {
 }
 
 extension ParcelShareWords {
-    /// Words kept before a gift could show early read as not early.
+    /// Words kept before a gift could show early read as not early, and before a link could show the shop, without it.
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        self.init(name: try container.decode(Bool.self, forKey: .name), note: try container.decode(String.self, forKey: .note),
+        self.init(name: try container.decode(Bool.self, forKey: .name), shop: try container.decodeIfPresent(Bool.self, forKey: .shop) ?? false,
+                  note: try container.decode(String.self, forKey: .note),
                   from: try container.decode(String.self, forKey: .from), early: try container.decodeIfPresent(Bool.self, forKey: .early) ?? false)
     }
 }
@@ -170,6 +173,9 @@ final class ParcelShareModel: ObservableObject {
     let parcelID: UUID
     /// The parcel's name, which the link carries when its sharer says so.
     let name: String?
+    /// The shop the parcel was bought from, as a shop's name is stored, which the link carries when its sharer says so.
+    /// Without one the sheet has no switch for it.
+    let shop: String?
 
     @Published private(set) var link: ParcelShare?
     /// The link's state is being read.
@@ -198,10 +204,11 @@ final class ParcelShareModel: ObservableObject {
     /// What the device holds for this parcel's link, as far as this sheet knows.
     private var remembered: ParcelShareWords?
 
-    init(parcelID: UUID, name: String?, client: Client, notes: ParcelShareNotes = ParcelShareNotes(),
+    init(parcelID: UUID, name: String?, shop: String? = nil, client: Client, notes: ParcelShareNotes = ParcelShareNotes(),
          baseURL: URL = AppConfiguration.current.apiBaseURL) {
         self.parcelID = parcelID
         self.name = name.flatMap(ParcelLinkWords.cleanName)
+        self.shop = shop.flatMap(ParcelLinkWords.cleanShop)
         self.client = client
         self.notes = notes
         self.baseURL = baseURL
@@ -214,13 +221,18 @@ final class ParcelShareModel: ObservableObject {
 
     func isSaving(_ field: Field) -> Bool { saving[field] != nil }
 
-    /// What the link carries: the name when it is shared, and a gift's note and signature.
+    /// What the link carries: the name and the shop when they are shared, and a gift's note and signature.
     var carried: ParcelLinkWords {
         let gift = shown.gift
-        return ParcelLinkWords(name: words.name ? name : nil, note: gift ? words.note : nil, from: gift ? words.from : nil)
+        return ParcelLinkWords(name: words.name ? name : nil, shop: words.shop ? shop : nil,
+                               note: gift ? words.note : nil, from: gift ? words.from : nil)
     }
 
     var savingChanges: Bool { !saving.isEmpty }
+
+    /// What "Show the shop" is counted under (`parcel-link-shop-shown`, `parcel-link-shop-on`): the shop Peek knows, else
+    /// `other`; nil without a shop, when the sheet has no such switch.
+    var shopReason: String? { FromShop(stored: shop).map(ShopShown.reason) }
 
     /// The address to hand out, once there is a link.
     var address: URL? {
@@ -307,7 +319,7 @@ final class ParcelShareModel: ObservableObject {
                 request.giftWords = GiftWords(name: clean.name,
                     note: ParcelLinkWords.clean(clean.note ?? "", limit: ParcelLinkWords.noteLimit),
                     from: ParcelLinkWords.clean(clean.from ?? "", limit: ParcelLinkWords.fromLimit),
-                    early: words.early ? true : nil)
+                    shop: clean.shop, early: words.early ? true : nil)
             }
             adopt(try await client.share(request))
             return true
@@ -325,7 +337,8 @@ final class ParcelShareModel: ObservableObject {
         guard !known else { return }
         // A link found again carries what this device kept for it; a new one, what was typed for it.
         if words == ParcelShareWords(), let saved = answer.giftWords {
-            words = ParcelShareWords(name: saved.name != nil, note: saved.note ?? "", from: saved.from ?? "", early: saved.early == true)
+            words = ParcelShareWords(name: saved.name != nil, shop: saved.shop != nil, note: saved.note ?? "", from: saved.from ?? "",
+                                     early: saved.early == true)
         } else if words == ParcelShareWords(), let kept = notes.words(for: parcelID) {
             remembered = kept
             words = kept
@@ -355,14 +368,16 @@ final class ParcelShareModel: ObservableObject {
 }
 
 extension GiftWords {
-    private enum WordKeys: String, CodingKey { case name, note, from, early }
+    private enum WordKeys: String, CodingKey { case name, note, from, shop, early }
 
-    /// Each word goes, null when there is none, so a word taken back clears it; `early` goes only when set, as the web sends it.
+    /// Each word goes, null when there is none, so a word taken back clears it; the shop and `early` go only when set, as
+    /// the web sends them: the service keeps the words whole, so a shop left out is none.
     func encode(to encoder: Encoder) throws {
         var container = encoder.container(keyedBy: WordKeys.self)
         try container.encode(name, forKey: .name)
         try container.encode(note, forKey: .note)
         try container.encode(from, forKey: .from)
+        if let shop { try container.encode(shop, forKey: .shop) }
         if early == true { try container.encode(true, forKey: .early) }
     }
 }

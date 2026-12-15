@@ -86,10 +86,12 @@ enum FriendInvitationLink {
     }
 }
 
-/// A link's public name and gift message. Older links carry them in the fragment;
-/// new gift links read the message from the service after delivery.
+/// A link's public name, the shop its parcel came from, and gift message. A plain link carries the name and the shop
+/// in its fragment, as older gift links carry their message; new gift links read them from the service after delivery.
 struct ParcelLinkWords: Equatable, Sendable {
     var name: String? = nil
+    /// The shop it was bought from, as a shop's name is stored (`FromShop.storedName`).
+    var shop: String? = nil
     var note: String? = nil
     var from: String? = nil
 
@@ -99,19 +101,22 @@ struct ParcelLinkWords: Equatable, Sendable {
     /// A parcel's name holds 80 UTF-16 units, the length its account accepts.
     static let nameLimit = 80
 
-    init(name: String? = nil, note: String? = nil, from: String? = nil) {
+    init(name: String? = nil, shop: String? = nil, note: String? = nil, from: String? = nil) {
         self.name = name
+        self.shop = shop
         self.note = note
         self.from = from
     }
 
-    /// Reads `n=<name>&g=<note>&f=<from>`, each percent-encoded and cleaned to what it may hold.
+    /// Reads `n=<name>&s=<shop>&g=<note>&f=<from>`, each percent-encoded and cleaned to what it may hold: the shop as a
+    /// shop's name is stored, a known shop's own spelling ("amazon" is "Amazon"), else one line of at most 40 characters.
     init(fragment: String?) {
         let parts = fragment?.split(separator: "&") ?? []
         func value(_ key: String) -> String? {
             parts.first { $0.hasPrefix(key + "=") }.flatMap { String($0.dropFirst(key.count + 1)).removingPercentEncoding }
         }
         name = value("n").flatMap(Self.cleanName)
+        shop = value("s").flatMap(Self.cleanShop)
         note = value("g").flatMap { Self.clean($0, limit: Self.noteLimit) }
         from = value("f").flatMap { Self.clean($0, limit: Self.fromLimit) }
     }
@@ -119,6 +124,7 @@ struct ParcelLinkWords: Equatable, Sendable {
     /// The same words as the `#` part of an address, encoded as the site encodes them. Nil when there are none.
     var fragment: String? {
         let parts = [("n", name.flatMap(Self.cleanName)),
+                     ("s", shop.flatMap(Self.cleanShop)),
                      ("g", note.flatMap { Self.clean($0, limit: Self.noteLimit) }),
                      ("f", from.flatMap { Self.clean($0, limit: Self.fromLimit) })]
             .compactMap { key, value in
@@ -129,6 +135,11 @@ struct ParcelLinkWords: Equatable, Sendable {
 
     static func cleanName(_ value: String) -> String? {
         clean(value, limit: nameLimit) { $0.utf16.count }
+    }
+
+    /// A shop's name as a link may carry it: one line without control characters, as the service stores it.
+    static func cleanShop(_ value: String) -> String? {
+        clean(value, limit: .max).flatMap(FromShop.storedName)
     }
 
     /// One line without control characters, at most `limit` long. Whole characters only, so a
@@ -160,11 +171,13 @@ struct ParcelLinkWords: Equatable, Sendable {
     private static let unescaped = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.!~*'()")
 }
 
-/// A parcel link, `/p/<id>`. The id is the capability. A name someone gave the parcel, and a
-/// gift's note and signature, can be read from older fragments or from the service after delivery.
+/// A parcel link, `/p/<id>`. The id is the capability. A name someone gave the parcel, the shop it came from, and a
+/// gift's note and signature, can be read from fragments or from the service after delivery.
 struct ParcelLinkRoute: Equatable, Sendable, CustomStringConvertible, CustomDebugStringConvertible {
     let id: String
     var name: String? = nil
+    /// The shop it was bought from, when its owner chose to show it ("Show the shop").
+    var shop: String? = nil
     /// A gift's note and who it is from. Shown only once the parcel is delivered.
     var note: String? = nil
     var from: String? = nil
@@ -187,9 +200,10 @@ struct ParcelLinkRoute: Equatable, Sendable, CustomStringConvertible, CustomDebu
         String((0..<12).map { _ in alphabet.randomElement(using: &generator)! })
     }
 
-    init(id: String, name: String? = nil, note: String? = nil, from: String? = nil, key: String? = nil) {
+    init(id: String, name: String? = nil, shop: String? = nil, note: String? = nil, from: String? = nil, key: String? = nil) {
         self.id = id
         self.name = name
+        self.shop = shop
         self.note = note
         self.from = from
         self.key = key.flatMap { Self.validKey($0) ? $0 : nil }
@@ -209,7 +223,7 @@ struct ParcelLinkRoute: Equatable, Sendable, CustomStringConvertible, CustomDebu
         return validKey(value) ? value : nil
     }
 
-    /// The link's address on the site, with an optional public name. Gift messages never go in URLs.
+    /// The link's address on the site, with an optional public name and shop. Gift messages never go in URLs.
     static func address(
         id: String,
         words: ParcelLinkWords = ParcelLinkWords(),
@@ -217,7 +231,7 @@ struct ParcelLinkRoute: Equatable, Sendable, CustomStringConvertible, CustomDebu
     ) -> URL {
         var components = URLComponents(url: baseURL.appending(path: "p").appending(path: id), resolvingAgainstBaseURL: false)!
         components.query = nil
-        components.percentEncodedFragment = ParcelLinkWords(name: words.name).fragment
+        components.percentEncodedFragment = ParcelLinkWords(name: words.name, shop: words.shop).fragment
         return components.url!
     }
 
@@ -240,6 +254,7 @@ struct ParcelLinkRoute: Equatable, Sendable, CustomStringConvertible, CustomDebu
         let fragment = URLComponents(url: url, resolvingAgainstBaseURL: false)?.percentEncodedFragment
         let words = ParcelLinkWords(fragment: fragment)
         name = words.name
+        shop = words.shop
         note = words.note
         from = words.from
         key = Self.key(inFragment: fragment)

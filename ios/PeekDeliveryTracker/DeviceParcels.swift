@@ -1317,8 +1317,9 @@ final class DeviceParcels {
     /// Keeps the parcel behind a link on this iPhone. With the link's owner key, handed over by
     /// the site, the parcel is this iPhone's own, as a lookup made here would be; without it, it is
     /// followed as its reader. A parcel here already stays as it is, unless the key makes
-    /// someone else's parcel this iPhone's own. `added` is false when it was here already.
-    func follow(_ response: PublicParcelResponse, key: String?, label: String?) throws -> (id: UUID, added: Bool) {
+    /// someone else's parcel this iPhone's own. `added` is false when it was here already. A parcel new here keeps the
+    /// name and the shop the link suggests.
+    func follow(_ response: PublicParcelResponse, key: String?, label: String?, shop: String? = nil) throws -> (id: UUID, added: Bool) {
         let linkID = response.link.id
         guard ParcelLinkRoute.validID(linkID) else { throw DeliveryAPIError.invalidResponse }
         let key = key.flatMap { response.link.role == .owner && ParcelLinkRoute.validKey($0) ? $0 : nil }
@@ -1342,6 +1343,7 @@ final class DeviceParcels {
         entry.linkCreatedAt = response.link.createdAt
         entry.startSeen()
         for old in superseded { inherit(old, into: &entry) }
+        if entry.shop == nil { entry.shop = shop.flatMap(FromShop.storedName) }
         // Followed again before its notifications were turned off: they go on, and are its own again.
         if let left = forgotten.first(where: { $0.linkID == linkID }) {
             entry.alertToken = left.alertToken

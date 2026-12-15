@@ -2203,16 +2203,16 @@ private struct ExperimentalNextDeliveryPass: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .countsRoundOver(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi))
-                .countsShopLine(parcel, shop: shop)
+                .countsShopBadge(parcel, shop: shop)
                 .countsShopStopped(parcel, spot: "card")
         }
     }
 
-    /// The shop it was bought from, said under its name.
-    private var shop: FromShop? { parcel.shownShop(name: parcel.label.nonEmpty ?? localizer.text("common.parcel")) }
+    /// The shop it was bought from, in the pill beside its carrier.
+    private var shop: FromShop? { parcel.badgeShop }
 
     private func opened() {
-        ShopShown.opened("shop-line-open", shop: shop)
+        ShopShown.opened("shop-badge-open", shop: shop)
         onOpen()
     }
 
@@ -2224,7 +2224,9 @@ private struct ExperimentalNextDeliveryPass: View {
     private func card(at now: Date) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             HStack(alignment: .top, spacing: 12) {
-                CarrierFleetMark(identity: identity)
+                // The shop's pill gives way before NEXT UP does.
+                CarrierShopMarks(identity: identity, shop: shop, ink: placed ? identity.mapInk(backing: 0.07) : identity.ink)
+                    .layoutPriority(shop == nil ? 0 : 1)
                 Spacer(minLength: 0)
                 // A parcel that has arrived is nobody's next: the words keep their room and go.
                 // It keeps to the top of the card, clear of the route drawn below it, in the card's ink: anything fainter
@@ -2240,6 +2242,7 @@ private struct ExperimentalNextDeliveryPass: View {
                     .opacity(arrived ? 0 : 1)
                     .animation(arrived ? .easeIn(duration: 0.1) : nil, value: arrived)
                     .accessibilityHidden(arrived)
+                    .layoutPriority(shop == nil ? 0 : 2)
             }
             HStack(alignment: .center, spacing: 16) {
                 let name = parcel.label.nonEmpty ?? localizer.text("common.parcel")
@@ -2248,6 +2251,7 @@ private struct ExperimentalNextDeliveryPass: View {
                     ParcelNoteMark.name(of: parcel, name, search: listSearch, tint: identity.ink)
                         .font(.title2.weight(.semibold))
                         .noteMarkLabel(name, noted: parcel.hasNote, snippet: snippet, localizer: localizer)
+                        .shopSaid(shop, localizer: localizer)
                         .fixedSize(horizontal: false, vertical: true)
                         .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(DeliveryListSpace.name)).midY } action: { onName?($0) }
                     if let snippet { NoteMatchLine(snippet: snippet) }
@@ -2259,7 +2263,7 @@ private struct ExperimentalNextDeliveryPass: View {
             .padding(.top, placed ? 101 : 19)
             .padding(.bottom, 15)
 
-            if shop != nil || parcel.shopStopped != nil { ShopLine(shop: shop, stopped: parcel.shopStopped != nil) }
+            if parcel.shopStopped != nil { ShopStoppedLine() }
             AutomaticCarrierNotice(parcel: parcel)
             if let delivering = parcel.deliveringCarrier {
                 Text(localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: delivering, language: localizer.language).displayName]))
@@ -2453,16 +2457,16 @@ private struct ExperimentalParcelPassCard: View {
                 // pre-written timeline (not while the outage chip takes its place).
                 .countsWrittenAhead(parcel, shown: flag != nil && flag == notice
                     && localizer.writtenAheadFlag(for: parcel) == notice ? parcel.writtenAheadLine : nil)
-                .countsShopLine(parcel, shop: shop)
+                .countsShopBadge(parcel, shop: shop)
                 .countsShopStopped(parcel, spot: "card")
         }
     }
 
-    /// The shop it was bought from, said under its name.
-    private var shop: FromShop? { parcel.shownShop(name: parcel.label.nonEmpty ?? localizer.text("common.parcel")) }
+    /// The shop it was bought from, in the pill beside its carrier.
+    private var shop: FromShop? { parcel.badgeShop }
 
     private func opened() {
-        ShopShown.opened("shop-line-open", shop: shop)
+        ShopShown.opened("shop-badge-open", shop: shop)
         onOpen()
     }
 
@@ -2481,7 +2485,9 @@ private struct ExperimentalParcelPassCard: View {
         return VStack(alignment: .leading, spacing: 5) {
             ViewThatFits(in: .horizontal) {
                 HStack(alignment: .top, spacing: 12) {
-                    CarrierFleetMark(identity: identity).fixedSize()
+                    // The shop's pill takes the room the date leaves, and ends in "…" where that is too little.
+                    CarrierShopMarks(identity: identity, shop: shop, ink: badgeInk, fixed: true)
+                        .layoutPriority(1)
                     Spacer(minLength: 0)
                     VStack(alignment: .trailing, spacing: 3) {
                         if let date { dateLabel(date, full: fullDate).checkSweep(sweeping).fixedSize() }
@@ -2490,6 +2496,7 @@ private struct ExperimentalParcelPassCard: View {
                 }
                 VStack(alignment: .leading, spacing: 6) {
                     CarrierFleetMark(identity: identity)
+                    if let shop { ShopBadge(name: shop.name, ink: identity.ink) }
                     if let date { dateLabel(date, full: fullDate).checkSweep(sweeping) }
                     if let peekAi { peekAiLabel(peekAi, wraps: true) }
                 }
@@ -2501,6 +2508,7 @@ private struct ExperimentalParcelPassCard: View {
                 ParcelNoteMark.name(of: parcel, name, search: listSearch, tint: identity.ink)
                     .font(.headline.weight(.semibold))
                     .noteMarkLabel(name, noted: parcel.hasNote, snippet: snippet, localizer: localizer)
+                    .shopSaid(shop, localizer: localizer)
                     .fixedSize(horizontal: false, vertical: true)
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(DeliveryListSpace.name)).midY } action: { onName?($0) }
                 if let snippet { NoteMatchLine(snippet: snippet).padding(.top, -3) }
@@ -2511,7 +2519,7 @@ private struct ExperimentalParcelPassCard: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .padding(.top, -2)
                 }
-                if shop != nil || parcel.shopStopped != nil { ShopLine(shop: shop, stopped: parcel.shopStopped != nil) }
+                if parcel.shopStopped != nil { ShopStoppedLine() }
                 AutomaticCarrierNotice(parcel: parcel)
                 if let delivering = parcel.deliveringCarrier {
                     Text(localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: delivering, language: localizer.language).displayName]))
@@ -2564,6 +2572,9 @@ private struct ExperimentalParcelPassCard: View {
         }
     }
 
+    /// The pill's ink: the card's, or over the start of the route's map, the ink that reads on it.
+    private var badgeInk: Color { drawsRoute ? identity.mapInk(backing: 0.07) : identity.ink }
+
     private func dateLabel(_ date: String, full: String?) -> some View {
         Text(date).font(.caption).foregroundStyle(identity.ink)
             .fixedSize(horizontal: false, vertical: true)
@@ -2599,14 +2610,23 @@ struct StillParcelCard: View {
 #if DEBUG
 /// One card of the list drawn alone, for the tests' pictures.
 struct ParcelListCardPicture: View {
+    enum Kind { case card, nextUp, archived }
+
     let parcel: Parcel
     /// What the list is searching for.
     var search = ""
+    var kind = Kind.card
     @Namespace private var transition
 
     var body: some View {
-        ExperimentalParcelPassCard(parcel: parcel, notice: nil, transition: transition, onOpen: {}, onArchive: nil)
-            .environment(\.listSearch, search)
+        Group {
+            switch kind {
+            case .card: ExperimentalParcelPassCard(parcel: parcel, notice: nil, transition: transition, onOpen: {}, onArchive: nil)
+            case .nextUp: ExperimentalNextDeliveryPass(parcel: parcel, transition: transition, onOpen: {}, onArchive: { false })
+            case .archived: ExperimentalArchivedParcelRow(parcel: parcel, transition: transition, onOpen: {})
+            }
+        }
+        .environment(\.listSearch, search)
     }
 }
 #endif
@@ -2680,29 +2700,181 @@ struct SelectedCardRing<Ring: InsettableShape>: View {
     }
 }
 
-/// "From Amazon": the shop a parcel was bought from, under its name, where a sender would stand, as the web's
-/// `ParcelCard` writes it. A card read as one says it before the delivery line. A parcel whose updates stopped
-/// (`Parcel.shopStopped`) adds "Updates stopped" in the warning's orange ("From Amazon · Updates stopped"), or says it
-/// alone where no shop is said.
-struct ShopLine: View {
+/// "Updates stopped" under a parcel's name while its updates stopped (`Parcel.shopStopped`), in the warning's orange,
+/// on a line of its own: the shop it was bought from is in the pill beside its carrier (`ShopBadge`).
+struct ShopStoppedLine: View {
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        Text(localizer.text("parcel.shopStopped"))
+            .font(.caption)
+            .foregroundStyle(Brand.warning)
+            .fixedSize(horizontal: false, vertical: true)
+            .accessibilityIdentifier("parcel.shopStopped")
+    }
+}
+
+/// The shop a parcel was bought from, in a small neutral pill: beside its carrier on a card, under it on its page.
+/// Never in the shop's or the carrier's colours: the ink of what it lies on, at 7 % behind its name. Only the pill
+/// gives way: a long name ends in "…" where the row is tight (`ShopBadgeRoom`). On a card VoiceOver says "From Amazon"
+/// where it reads the parcel's name (`shopSaid`), not the pill itself; elsewhere the pill says it, when `spoken`.
+struct ShopBadge: View {
+    let name: String
+    /// The ink of the card or page it lies on.
+    var ink: Color = Brand.ink
+    /// What VoiceOver says of it, "From Amazon"; nil where the card says it with the parcel's name.
+    var spoken: String? = nil
+    /// The widest it grows where its row asks what it needs, as where it hangs under a page's carrier, clear of the buttons.
+    var widest = ShopBadgeLayout.least
+
+    @ScaledMetric(relativeTo: .caption2) private var size: CGFloat = 10.5
+    @ScaledMetric(relativeTo: .caption2) private var height: CGFloat = 18
+
+    var body: some View {
+        Text(verbatim: name)
+            .font(.system(size: size, weight: .semibold))
+            .lineLimit(1)
+            .truncationMode(.tail)
+            .foregroundStyle(ink.opacity(0.74))
+            .padding(.horizontal, 7)
+            .frame(minHeight: height)
+            .background(ink.opacity(0.07), in: Capsule())
+            .modifier(ShopBadgeRoom(widest: widest))
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(spoken ?? "")
+            .accessibilityHidden(spoken == nil)
+            .accessibilityIdentifier("parcel.shopBadge")
+    }
+
+    /// The room a pill takes under a carrier's mark on a parcel's page: its height and the gap above it.
+    static let pageRoom: CGFloat = 25
+}
+
+/// The pill asks for no more than a few letters' room when a row measures what it ideally needs, so a long shop's
+/// name doesn't push a card's top row into its stacked form, and takes what it is offered, up to its whole name.
+private struct ShopBadgeRoom: ViewModifier {
+    let widest: CGFloat
+    func body(content: Content) -> some View { ShopBadgeLayout(widest: widest) { content } }
+}
+
+struct ShopBadgeLayout: Layout {
+    /// What the pill asks for when nothing is proposed: room for "Amazo…" and no more.
+    static let least: CGFloat = 58
+    var widest = least
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        guard let pill = subviews.first else { return .zero }
+        let whole = pill.sizeThatFits(.unspecified)
+        let width = min(whole.width, proposal.width ?? widest)
+        return pill.sizeThatFits(ProposedViewSize(width: width, height: proposal.height))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        guard let pill = subviews.first else { return }
+        pill.place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading,
+                   proposal: ProposedViewSize(width: bounds.width, height: bounds.height))
+    }
+}
+
+/// A card's carrier mark with the shop's pill after it, 8 pt apart. The mark never shrinks or wraps while there is room
+/// for it: only the pill gives way. Without a shop, the mark alone.
+struct CarrierShopMarks: View {
+    let identity: CarrierVisualIdentity
     let shop: FromShop?
-    var stopped = false
+    /// The ink the pill takes: the card's.
+    var ink: Color
+    /// The mark keeps its whole width, as on a card's top row beside its date.
+    var fixed = false
+
+    var body: some View {
+        if let shop {
+            HStack(alignment: .center, spacing: 8) {
+                mark.layoutPriority(1)
+                ShopBadge(name: shop.name, ink: ink)
+            }
+        } else {
+            mark
+        }
+    }
+
+    @ViewBuilder private var mark: some View {
+        if fixed { CarrierFleetMark(identity: identity).fixedSize() } else { CarrierFleetMark(identity: identity) }
+    }
+}
+
+/// A parcel's carrier mark at the top of its page or its link's card, the delivering carrier's under it when the parcel
+/// was handed from one to the other, and under them the pill of the shop it was bought from. `over` a route, the marks
+/// under the first take no room, and the first stays where every card has it; elsewhere they take their own. Either way
+/// they say where they stand (`covered`), for the map to keep clear of. The buttons beside them line up with the first
+/// mark (`.firstMark`).
+struct ParcelPageMarks: View {
+    let identity: CarrierVisualIdentity
+    var delivery: CarrierVisualIdentity?
+    var shop: FromShop?
+    /// The card's ink, which the pill takes.
+    var ink: Color
+    let over: Bool
+    /// The widest the pill grows where it hangs over the route: up to the buttons.
+    var widest: CGFloat = 160
+    /// The card's coordinate space, where `covered` is measured.
+    let space: String
+    var covered: (CGRect) -> Void = { _ in }
 
     @EnvironmentObject private var localizer: Localizer
 
     var body: some View {
-        line
-            .font(.caption)
-            .fixedSize(horizontal: false, vertical: true)
-            .accessibilityIdentifier(shop == nil ? "parcel.shopStopped" : "parcel.fromShop")
+        if delivery == nil, shop == nil {
+            CarrierFleetMark(identity: identity)
+        } else if over {
+            CarrierFleetMark(identity: identity)
+                .overlay(alignment: .topLeading) {
+                    // An unseen copy of the first mark, as wide and on as many lines, holds its room.
+                    VStack(alignment: .leading, spacing: 7) {
+                        CarrierFleetMark(identity: identity).hidden()
+                        under.fixedSize()
+                    }
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+        } else {
+            VStack(alignment: .leading, spacing: 7) {
+                CarrierFleetMark(identity: identity).alignmentGuide(.firstMark) { $0[VerticalAlignment.center] }
+                under
+            }
+        }
     }
 
-    private var line: Text {
-        let from = shop.map { Text(localizer.text("parcel.fromShop", ["shop": $0.name])).foregroundStyle(Brand.secondaryText) }
-        guard stopped else { return from ?? Text(verbatim: "") }
-        let words = Text(localizer.text("parcel.shopStopped")).foregroundStyle(Brand.warning)
-        guard let from else { return words }
-        return from + Text(verbatim: " · ").foregroundStyle(Brand.secondaryText) + words
+    private var under: some View {
+        VStack(alignment: .leading, spacing: 7) {
+            if let delivery { CarrierFleetMark(identity: delivery) }
+            if let shop {
+                ShopBadge(name: shop.name, ink: ink, spoken: localizer.text("parcel.fromShop", ["shop": shop.name]),
+                          widest: max(ShopBadgeLayout.least, widest))
+            }
+        }
+        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(space)) } action: { covered($0) }
+    }
+
+    /// How much taller the marks under the first make a card whose route they lie over.
+    static func room(delivery: Bool, shop: Bool) -> CGFloat {
+        (delivery ? RouteEngraving.handoverRoom : 0) + (shop ? ShopBadge.pageRoom : 0)
+    }
+}
+
+extension VerticalAlignment {
+    /// The middle of a card's first carrier mark, which the buttons beside it line up with.
+    private enum FirstMark: AlignmentID {
+        static func defaultValue(in context: ViewDimensions) -> CGFloat { context[VerticalAlignment.center] }
+    }
+    static let firstMark = VerticalAlignment(FirstMark.self)
+}
+
+extension View {
+    /// What VoiceOver says of a card or a parcel's page after its name: "From Amazon", where the shop's line used to be.
+    func shopSaid(_ shop: FromShop?, localizer: Localizer) -> some View {
+        accessibilityLabel { label in
+            label
+            if let shop { Text(localizer.text("parcel.fromShop", ["shop": shop.name])) }
+        }
     }
 }
 
@@ -3787,7 +3959,10 @@ private struct ExperimentalArchivedParcelRow: View {
     var body: some View {
         let tint = ExperimentalPalette.tint(for: parcel)
 
-        Button(action: onOpen) {
+        Button {
+            ShopShown.opened("shop-badge-open", shop: shop)
+            onOpen()
+        } label: {
             HStack(spacing: 10) {
                 if !large {
                     Image(systemName: parcel.currentStage?.metadata.symbol ?? "shippingbox.fill")
@@ -3804,12 +3979,25 @@ private struct ExperimentalArchivedParcelRow: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(.primary)
                         .noteMarkLabel(name, noted: parcel.hasNote, snippet: snippet, localizer: localizer)
+                        .shopSaid(shop, localizer: localizer)
                         .lineLimit(large ? nil : 1)
                     if let snippet { NoteMatchLine(snippet: snippet) }
-                    Text("\(catalog.info(for: parcel.activeTrackingCarrier, language: localizer.language).displayName) · \(localizer.parcelStatus(parcel))")
+                    let line = Text("\(catalog.info(for: parcel.activeTrackingCarrier, language: localizer.language).displayName) · \(localizer.parcelStatus(parcel))")
                         .font(.caption)
                         .foregroundStyle(Brand.secondaryText)
                         .lineLimit(large ? nil : 1)
+                    // The shop's pill after the carrier, which gives way before the carrier and the status do.
+                    if let shop, large {
+                        line
+                        ShopBadge(name: shop.name)
+                    } else if let shop {
+                        HStack(spacing: 8) {
+                            line.layoutPriority(1)
+                            ShopBadge(name: shop.name)
+                        }
+                    } else {
+                        line
+                    }
                     if large { archivedDate }
                 }
 
@@ -3834,7 +4022,11 @@ private struct ExperimentalArchivedParcelRow: View {
         .accessibilityAddTraits(selected ? .isSelected : [])
         // Rounded as the archive's surface is, which the first and last rows meet.
         .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 18, style: .continuous))
+        .countsShopBadge(parcel, shop: shop)
     }
+
+    /// The shop it was bought from, in the pill after its carrier.
+    private var shop: FromShop? { parcel.badgeShop }
 
     @ViewBuilder private var archivedDate: some View {
         if let date = parcel.experimentalArchivedDisplayDate {
@@ -3891,11 +4083,15 @@ extension View {
             .onChange(of: shown) { _, now in now?.shown.count(parcel.id, true) }
     }
 
-    /// Counts a card saying the shop its parcel was bought from (`shop-line-shown`), once for each parcel while the
-    /// app runs (`ShopShown`).
-    func countsShopLine(_ parcel: Parcel, shop: FromShop?) -> some View {
-        onAppear { ShopShown.shown("shop-line-shown", parcel.id, shop: shop) }
-            .onChange(of: shop) { _, now in ShopShown.shown("shop-line-shown", parcel.id, shop: now) }
+    /// Counts a card showing the pill of the shop its parcel was bought from (`shop-badge-shown`), or a parcel's page
+    /// showing it (`shop-badge-page-shown`), once for each parcel while the app runs (`ShopShown`).
+    func countsShopBadge(_ parcel: Parcel, shop: FromShop?, action: String = "shop-badge-shown") -> some View {
+        countsShopBadge(parcel.id, shop: shop, action: action)
+    }
+
+    func countsShopBadge(_ id: UUID, shop: FromShop?, action: String = "shop-badge-shown") -> some View {
+        onAppear { ShopShown.shown(action, id, shop: shop) }
+            .onChange(of: shop) { _, now in ShopShown.shown(action, id, shop: now) }
     }
 
     /// Counts a card's "Updates stopped" or a parcel's page's notice at `spot` while its parcel's updates stopped

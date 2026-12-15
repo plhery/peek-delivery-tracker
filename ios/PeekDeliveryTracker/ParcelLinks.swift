@@ -383,7 +383,8 @@ final class ParcelLinkStore: ObservableObject {
                 // A key the link does not answer to as its owner's is no key.
                 if response.link.role != .owner { next.key = nil }
                 if response.gift != .wrapped, let words = response.link.giftWords {
-                    next = ParcelLinkRoute(id: route.id, name: words.name, note: words.note, from: words.from, key: next.key)
+                    next = ParcelLinkRoute(id: route.id, name: words.name, shop: words.shop.flatMap(ParcelLinkWords.cleanShop),
+                                           note: words.note, from: words.from, key: next.key)
                 }
                 if next != route { self.route = next }
                 phase = .shown(response)

@@ -438,7 +438,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "sunyou"
+      "adapter": "sunyou",
+      "recognitionRank": 305
     },
     "trackingUrlTemplate": "https://sypost.net/search?orderNo={trackingNumber}",
     "linkRules": [
@@ -468,6 +469,15 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^SY[A-Z]{3}\\d{8}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^UG\\d{9}MV$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^SX\\d{9}CL$",
+        "confidence": "low",
+        "checksum": "s10"
       }
     ],
     "aliases": [
@@ -874,6 +884,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^0031\\d{27}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^[A-Z]{5}\\d{26}$",
         "confidence": "low"
       },
       {
@@ -11983,7 +11997,13 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(?:pre-)?seguimiento/([^/?#]+)/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{12}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://centrodeayuda.chilexpress.cl/",
     "helpUrl": "https://centrodeayuda.chilexpress.cl/home"
   },
@@ -16018,7 +16038,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Istanbul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "trendyol-express"
+      "adapter": "trendyol-express",
+      "browserRecognitionRank": 601
     },
     "trackingUrlTemplate": "https://kargotakip.trendyol.com/?orderNumber={trackingNumber}",
     "linkRules": [
@@ -16032,7 +16053,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^(?:101|733)\\d{13}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://trendyolexpress.com/",
     "helpUrl": "https://trendyolexpress.com/sss"
   },
@@ -82562,6 +82589,7 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Rongding Supply Chain",
     "aliases": [
       "Rongding",
+      "RUNDING",
       "容鼎供应链",
       "容鼎",
       "杭州容鼎供应链管理有限公司",

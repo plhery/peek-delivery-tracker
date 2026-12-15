@@ -15,7 +15,21 @@ values
     'ready_for_pickup', 'ok', now() - interval '7 days'),
   -- On its way and not checked for two days, with no hand fix: listed.
   ('19000000-0000-0000-0000-000000006203', '19000000-0000-0000-0000-000000000062', 'EXAMPLEREOPEN03', 'speedx',
+    'in_transit', 'ok', now() - interval '2 days'),
+  -- Its carrier wrote its delivery 40 days ago and no real scan came since: Peek stopped checking it on schedule.
+  ('19000000-0000-0000-0000-000000006204', '19000000-0000-0000-0000-000000000062', 'EXAMPLEREOPEN04', 'speedx',
+    'in_transit', 'ok', now() - interval '2 days'),
+  -- Its written delivery passed 40 days ago too, but a real scan came five days ago: still on the schedule, listed.
+  ('19000000-0000-0000-0000-000000006205', '19000000-0000-0000-0000-000000000062', 'EXAMPLEREOPEN05', 'speedx',
     'in_transit', 'ok', now() - interval '2 days');
+
+update public.packages set carrier_data = jsonb_build_object('routing', jsonb_build_object(
+    'planned', jsonb_build_object('number', tracking_number, 'carriers', jsonb_build_object('speedx', jsonb_build_array(
+      jsonb_build_object('time', to_char(now() - interval '40 days', 'YYYY-MM-DD"T"10:00:00"+08:00"'), 'description', 'Delivered', 'stage', 'delivered')))),
+    'written_ahead', jsonb_build_object('number', tracking_number, 'carriers', jsonb_build_object('speedx',
+      jsonb_build_array(to_char(now() - interval '40 days', 'YYYY-MM-DD"T"10:00:00"+08:00"')))),
+    'last_event_at', case when tracking_number = 'EXAMPLEREOPEN05' then now() - interval '5 days' else now() - interval '50 days' end))
+where id in ('19000000-0000-0000-0000-000000006204', '19000000-0000-0000-0000-000000006205');
 
 insert into private.hand_stage_changes (package_id, changed_at, from_stage, to_stage, fix)
 values

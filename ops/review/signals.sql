@@ -528,6 +528,8 @@ order by parcels desc, could_take, provider;
 \echo '   hour, as opening a link queues one, is left out until that check has come, and so is one a hand fix reopened in'
 \echo '   the last hour (the stored-scan replay taking a delivery back), which the schedule takes up again. A held return'
 \echo '   (return_held) is open: the schedule keeps it, here and in the list below.'
+\echo '   One whose scheduled checks Peek stopped, 30 days past a delivery its carrier wrote in advance with no real scan'
+\echo '   since (card 718), is left out here and below: a refresh or an opened link still checks it.'
 select case when package.user_id is not null then 'account' else 'lookup' end as kind, package.carrier,
        package.carrier_data->>'tracking_provider' as provider, package.sync_status,
        count(*) filter (where package.created_at >= :since and package.created_at < :upto) as new, count(*) as parcels,
@@ -544,6 +546,20 @@ where package.archived_at is null
     select 1 from public.parcel_links as link
     where link.package_id = package.id and (link.last_opened_at > now() - interval '24 hours' or exists (
       select 1 from public.parcel_link_alerts as alert where alert.link_id = link.id and (link.shared or alert.owner))))))
+  -- Peek stops checking a parcel on schedule 30 days past the delivery its carrier wrote in advance while no real scan
+  -- has come since (checksStopped, trackingSync.ts): its check is not due. Read here by the day of that delivery.
+  and not coalesce((
+    select max(left(coalesce(step->>'time', step->>'local_time'), 10)::date) <= current_date - 30
+      and coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'last_event_at', 'timestamptz')
+        then (package.carrier_data->'routing'->>'last_event_at')::timestamptz::date
+          < max(left(coalesce(step->>'time', step->>'local_time'), 10)::date) end, true)
+    from jsonb_each(coalesce(package.carrier_data->'routing'->'written_ahead'->'carriers', '{}'::jsonb)) as written(carrier, clocks),
+      jsonb_array_elements(case when jsonb_typeof(package.carrier_data #> array['routing', 'planned', 'carriers', written.carrier]) = 'array'
+        then package.carrier_data #> array['routing', 'planned', 'carriers', written.carrier] else '[]'::jsonb end) as step
+    where package.carrier_data->'routing'->'written_ahead'->>'number' = package.tracking_number
+      and jsonb_typeof(written.clocks) = 'array' and jsonb_array_length(written.clocks) > 0
+      and step->>'stage' = 'delivered' and coalesce(step->>'time', step->>'local_time') ~ '^\d{4}-\d\d-\d\d'
+  ), false)
   -- A dormant lookup's reopened link queues its check, which a scheduled run makes way for after its current check:
   -- the check is coming.
   -- One queued for over an hour stays listed, since the queue is stuck.
@@ -589,6 +605,20 @@ where package.one_off and package.archived_at is null
   and not coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'quiet_until', 'timestamptz')
     then (package.carrier_data->'routing'->>'quiet_until')::timestamptz > now() - interval '1 hour' end, false)
   and package.carrier_data->'routing'->'input_needed'->>'field' is distinct from 'dpdPostcode'
+  -- Peek stops checking a parcel on schedule 30 days past the delivery its carrier wrote in advance while no real scan
+  -- has come since (checksStopped, trackingSync.ts): its check is not due. Read here by the day of that delivery.
+  and not coalesce((
+    select max(left(coalesce(step->>'time', step->>'local_time'), 10)::date) <= current_date - 30
+      and coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'last_event_at', 'timestamptz')
+        then (package.carrier_data->'routing'->>'last_event_at')::timestamptz::date
+          < max(left(coalesce(step->>'time', step->>'local_time'), 10)::date) end, true)
+    from jsonb_each(coalesce(package.carrier_data->'routing'->'written_ahead'->'carriers', '{}'::jsonb)) as written(carrier, clocks),
+      jsonb_array_elements(case when jsonb_typeof(package.carrier_data #> array['routing', 'planned', 'carriers', written.carrier]) = 'array'
+        then package.carrier_data #> array['routing', 'planned', 'carriers', written.carrier] else '[]'::jsonb end) as step
+    where package.carrier_data->'routing'->'written_ahead'->>'number' = package.tracking_number
+      and jsonb_typeof(written.clocks) = 'array' and jsonb_array_length(written.clocks) > 0
+      and step->>'stage' = 'delivered' and coalesce(step->>'time', step->>'local_time') ~ '^\d{4}-\d\d-\d\d'
+  ), false)
   and coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'last_event_at', 'timestamptz')
     then (package.carrier_data->'routing'->>'last_event_at')::timestamptz > now() - interval '14 days' end, true)
   and exists (

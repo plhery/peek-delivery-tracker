@@ -134,7 +134,7 @@ it('fails an Android run on main when one of its jobs failed or was canceled', (
   const result = job(workflow, 'result');
   assert.match(result, new RegExp(`\\n {4}needs: \\[${ids.join(', ')}\\]\\n`), 'the result waits for every job');
   assert.match(result, /\n {4}if: \$\{\{ always\(\) && github\.event_name == 'push' \}\}\n/);
-  assert.match(result, /select\(\.value\.result != "success" and \.value\.result != "skipped"\)/);
+  assert.match(result, /select\(\.value\.result \| IN\("success", "skipped", "abandoned"\) \| not\)/);
 });
 
 // An outage of the audit endpoint skips the audit; a vulnerability still fails the job.

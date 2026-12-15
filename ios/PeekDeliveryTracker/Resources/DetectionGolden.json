@@ -127061,9 +127061,11 @@
   },
   {
     "input": "SFYD26099215028",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "sfyd-express",
+    "confidence": "high",
+    "candidates": [
+      "sfyd-express"
+    ]
   },
   {
     "input": "SG267869138712R",

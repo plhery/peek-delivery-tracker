@@ -1821,7 +1821,8 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://espace-client.geodis.com/services/destinataires/",
     "aliases": [
       "France Express",
-      "GEODIS Distribution & Express"
+      "GEODIS Distribution & Express",
+      "GEODIS E-space"
     ]
   },
   "colisweb": {
@@ -44449,7 +44450,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^SFYD\\d{11}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://sfydexpress.com/tracking.html",
     "helpUrl": "https://sfydexpress.com/support/faq.html"
   },
@@ -56159,7 +56165,8 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "BH Pošta",
     "aliases": [
       "JP BH Pošta",
-      "JP BH POŠTA d.o.o. Sarajevo"
+      "JP BH POŠTA d.o.o. Sarajevo",
+      "Bosnia and Herzegovina Post"
     ],
     "countries": [
       "BA"

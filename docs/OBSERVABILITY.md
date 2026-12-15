@@ -1683,14 +1683,14 @@ evaluates every minute, in its "Peek alerts" folder. Since 2026-10-26 Grafana's 
 notification policy sends alerts to `grafana-only`, a contact point that sends nothing, so
 most fire in Grafana only. A rule with `"notify": "user"` in the file gets the label
 `notify=user`, and only those reach the `telegram-paul` contact point, grouped by alert name.
-Here that is **Peek down for 15 minutes** alone. Sentry already reports each error, each
+Here those are **Peek down for 15 minutes** and **Peek static plan data**. Sentry already reports each error, each
 carrier or provider outage, and a scheduled sync that is missed, fails or passes its
 30-minute limit (its cron monitors). The rules cover what none of those show:
 
 - **Peek unreachable**: Prometheus has not scraped `/api/metrics` for 5 minutes. A deploy
   takes less.
 - **Peek down for 15 minutes**: the same scrape has failed for 15 minutes, a real outage for
-  users; the one rule that reaches the user. Unlike **Peek unreachable**, it stays quiet when
+  users; it reaches the user. Unlike **Peek unreachable**, it stays quiet when
   Prometheus has no `up` series for Peek at all, as while Prometheus itself is down.
 - **Peek checks failing across carriers**: in the last 3 hours, 10 checks or more failed,
   5% of them or more, across 3 carriers or more; or 5 carriers or more have an open health
@@ -1727,6 +1727,13 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
   proxy is billed by the byte and refuses every tunnel with a 402 once its plan is spent, so
   this leaves time to find the host on the dashboard's "Proxy traffic" row. Australia Post's
   browser reads through its residential proxy are in neither series; its daily share caps them.
+- **Peek static plan data**: the static residential plan the host's browsers read carriers
+  through has under 5 days of data left at the last day's pace, and that pace would spend it
+  before the plan's cycle ends; it reaches the user. Relays on the host count each tunnel's
+  bytes by host (`peek_static_relay_bytes_total`), and a job there adds them up, with an
+  allowance for the provider's own overhead, into `peek_static_plan_cycle_used_bytes` beside
+  the plan's cap and the cycle's end. Raise the plan, or cut the hosts the relays show. It
+  also fires when the job has stopped for 30 minutes or its series are missing.
 
 Each threshold sits above what ordinary days reach; a future scan alerts every time, as each
 is a fault to fix. The database rules read

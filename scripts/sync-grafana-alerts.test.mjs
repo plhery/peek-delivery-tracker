@@ -56,7 +56,7 @@ describe('the alert rules', () => {
         ? { service: 'delivery-tracker', severity: source.severity, notify: 'user' }
         : { service: 'delivery-tracker', severity: source.severity }, rule.uid);
     }
-    assert.deepEqual(group.rules.filter(rule => rule.labels.notify).map(rule => rule.uid), ['peek-down-15m']);
+    assert.deepEqual(group.rules.filter(rule => rule.labels.notify).map(rule => rule.uid), ['peek-down-15m', 'peek-static-plan-data']);
     const [first] = alerts.rules;
     assert.throws(() => provisionedGroup({ ...alerts, rules: [{ ...first, notify: 'everyone' }] }, datasources),
       /notify can only be "user"/);

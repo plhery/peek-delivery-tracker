@@ -168,6 +168,15 @@ internal fun ShopImportPages(
         reading = sites.firstOrNull()?.let { make(rules, it) }
         if (reading == null) queue.clear()
     }
+    // A site's row: the list its last read found on this device, shown again against what Peek holds now; a site with
+    // none kept, or nothing in it, is read.
+    val openSite = { rules: ShopImportRules, site: ShopImportSite ->
+        source.action("shop-import-site-open", reason = site.site)
+        queue.clear()
+        val kept = source.shopImports.kept(account, site.site)
+        val shown = kept?.let { make(rules, site) }?.also { it.show(kept, source) }
+        if (shown == null || shown.state == ShopReadState.Nothing) read(rules, listOf(site)) else reading = shown
+    }
     val next = {
         val going = reading
         reading = if (going != null && queue.isNotEmpty()) make(going.rules, queue.removeAt(0)) else null
@@ -281,6 +290,7 @@ internal fun ShopImportPages(
                 under = {
                     ShopSitesPage(
                         state, shown.rules, connections.filter { it.shop == shown.rules.shop }, shopScroll, addSiteFocus, onBack = popShop,
+                        onOpen = { site -> openSite(shown.rules, site) },
                         onRead = { sites, all ->
                             source.action("shop-import-read-now", reason = if (all) shown.rules.shop else sites.firstOrNull()?.site)
                             read(shown.rules, sites)
@@ -298,6 +308,7 @@ internal fun ShopImportPages(
                             for (site in sites) {
                                 val profile = source.shopConnections.profile(account, site)
                                 source.shopConnections.disconnect(account, site)
+                                source.shopImports.forget(account, site)
                                 source.shopPages.forget(profile, shown.rules.sites.firstOrNull { it.site == site }?.hosts.orEmpty())
                                 // The parcels the phone alone reads from it say their updates stopped, on every device.
                                 source.scope.launch {
@@ -406,8 +417,8 @@ private fun <T : Any> PagePush(pushed: T?, onPop: () -> Unit, under: @Composable
 /**
  * The read [read] under way, over the whole window: run as it starts, against what [account] holds, its outcome sent
  * to the server once it ends and kept for the site on this device; a sign-in or check page hands over to the sign-in
- * frame, which reads again once the reader is back in. The pick list shows once a read ("shop-import-pick-shown", by
- * site); Add adds what is ticked ("shop-import-add", by site), and the screen goes on to the next site Read now reads
+ * frame, which reads again once the reader is back in. A list shown again from the site's last read
+ * ([ShopRead.fromKept]) runs nothing. The pick list counts each time it shows, a list shown again included ("shop-import-pick-shown", by site); Add adds what is ticked ("shop-import-add", by site), and the screen goes on to the next site Read now reads
  * ([onNext]) once all of it is in, or says why a line couldn't be. A read that finds nothing goes on to the next site
  * where there is one ([hasNext]), and says so on the last.
  */
@@ -425,7 +436,7 @@ private fun ShopReading(
     val source = state.source
     val haptics = rememberHaptics()
     if (read != null) {
-        LaunchedEffect(read) { source.shopReadEnded(account, read, read.run(source)) }
+        LaunchedEffect(read) { if (!read.fromKept) source.shopReadEnded(account, read, read.run(source)) }
         val ended = read.state
         LaunchedEffect(read, ended) {
             when (ended) {
@@ -797,8 +808,9 @@ private fun Promise(symbol: String, text: String) {
  * A shop's screen once a site of it is connected on this device, counted as it shows ("shop-import-shop-shown", by
  * shop): its tile, its name, how many parcels from its sites are in Peek, and Read now, which reads the sites open to
  * reading, those in trouble last ([onRead], all of them); then its sites, each with when it was last read or its
- * trouble in orange with Sign in or Open ([onSignIn]), and a ··· menu of Read now and Disconnect; Add another {{shop}}
- * site, while an open one isn't connected ([onAddSite]); and Disconnect {{shop}}. A disconnection asks first
+ * trouble in orange with Sign in or Open ([onSignIn]), and a ··· menu of Read now and Disconnect; a tap on a site not
+ * paused opens what it found ([onOpen]); Add another {{shop}} site, while an open one isn't connected ([onAddSite]); and
+ * Disconnect {{shop}}. A disconnection asks first
  * ("Disconnect amazon.fr? Parcels you added stay."), then goes to [onDisconnect], with whether it was every site.
  */
 @Composable
@@ -809,6 +821,7 @@ private fun ShopSitesPage(
     scroll: ScrollState,
     addSiteFocus: AccessibilityFocus,
     onBack: () -> Unit,
+    onOpen: (ShopImportSite) -> Unit,
     onRead: (sites: List<ShopImportSite>, all: Boolean) -> Unit,
     onSignIn: (ShopConnection) -> Unit,
     onAddSite: () -> Unit,
@@ -889,6 +902,7 @@ private fun ShopSitesPage(
                 SiteRow(
                     connection, paused = site == null, now = now,
                     onSignIn = { onSignIn(connection) },
+                    onOpen = site?.let { { onOpen(it) } },
                     onRead = site?.let { { onRead(listOf(it), false) } },
                     onDisconnect = { asking = connection.site },
                 )
@@ -925,7 +939,8 @@ private fun ShopSitesPage(
  * A site of the shop's screen: its domain in subheadline, and under it in caption when it was last read ("Read 12 min
  * ago"), that it is paused while Peek fixes it ([paused]), or its trouble in the warning's orange ("Signed out",
  * "Confirm it's you") with Sign in or Open ([onSignIn]) beside it; then its ···, which opens the menu of Read now (none
- * while paused) and Disconnect {{site}}, in red. TalkBack reads the row as one, then the buttons.
+ * while paused) and Disconnect {{site}}, in red. Its domain and line are one button, but while paused, which opens what
+ * the site's last read found ([onOpen]). TalkBack reads the row as one, then the buttons.
  */
 @Composable
 private fun SiteRow(
@@ -933,6 +948,7 @@ private fun SiteRow(
     paused: Boolean,
     now: Instant,
     onSignIn: () -> Unit,
+    onOpen: (() -> Unit)?,
     onRead: (() -> Unit)?,
     onDisconnect: () -> Unit,
 ) {
@@ -977,7 +993,22 @@ private fun SiteRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Column(Modifier.weight(1f).semantics(mergeDescendants = true) {}, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(
+            Modifier
+                .weight(1f)
+                .heightIn(min = 38.dp)
+                .then(
+                    if (onOpen != null) {
+                        Modifier
+                            .testTag(shopImportSiteOpenTag(connection.site))
+                            .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = onOpen)
+                    } else {
+                        Modifier
+                    },
+                )
+                .semantics(mergeDescendants = true) {},
+            verticalArrangement = Arrangement.spacedBy(2.dp, Alignment.CenterVertically),
+        ) {
             Text(connection.site, color = colors.ink, style = type.subheadline.sfLines())
             Text(line, color = if (trouble) colors.resolve(ExperimentalPalette.pickup) else colors.secondaryText, style = type.caption.sfLines())
         }
@@ -1072,6 +1103,7 @@ internal fun shopImportShopSignInTag(shop: String) = "${shopImportShopTag(shop)}
 internal fun shopImportSiteTag(site: String) = "$SHOP_IMPORT_SITES.$site"
 internal fun shopImportSiteSignInTag(site: String) = "${shopImportSiteTag(site)}.signIn"
 internal fun shopImportSiteMenuTag(site: String) = "${shopImportSiteTag(site)}.menu"
+internal fun shopImportSiteOpenTag(site: String) = "${shopImportSiteTag(site)}.open"
 
 /** A site's row on the page of sites to add. */
 internal fun shopImportAddSiteTag(site: String) = "$SHOP_IMPORT_ADD_SITE.$site"

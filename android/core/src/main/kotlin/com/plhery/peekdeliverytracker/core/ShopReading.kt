@@ -4,6 +4,7 @@ import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopPageCensus
@@ -508,6 +509,51 @@ fun shopCarrier(number: String, named: String?, catalog: CarrierCatalog = Carrie
     val word = named?.let(::fold)?.takeIf { it.isNotEmpty() }
     val byName = word?.let { candidates.firstOrNull { fold(catalog.info(it).displayName) == word } }
     return byName ?: candidates.firstOrNull() ?: CarrierId.Unknown
+}
+
+/** The parcel in Peek a line of the list is ([pick]), among [parcels]: the one it became ([added], by key), else the one of its number. */
+fun shopParcel(pick: ShopPick, added: Map<String, ShopImport>, parcels: List<Parcel>): Parcel? {
+    added[pick.key]?.parcelId?.let { id -> parcels.firstOrNull { it.id == id }?.let { return it } }
+    val number = pick.number ?: return null
+    return parcels.firstOrNull { shopNumber(it.trackingNumber) == number }
+}
+
+/** The order kept without a number in Peek that a line of [order] waits as ([pick]), among [orders]: its own line's, or its order's ([added], by key). */
+fun shopOrder(pick: ShopPick, order: ShopPickOrder, added: Map<String, ShopImport>, orders: List<ParcelOrder>): ParcelOrder? {
+    val id = added[pick.key]?.orderId ?: added[shopOrderKey(order.order)]?.orderId ?: return null
+    return orders.firstOrNull { it.id == id }
+}
+
+/** The items of a line the parcel's name doesn't say as they are: their full names, under the name, joined by " · "; null where the name is the one item. */
+fun shopDetail(items: List<String>, name: String): String? {
+    val named = items.mapNotNull { it.trimmingWhitespacesAndNewlines().nonEmpty }
+    if (named.isEmpty() || (named.size == 1 && fold(named[0]) == fold(name))) return null
+    return named.joinToString(" · ")
+}
+
+/** What a read writes on a parcel in Peek ([shopDescription]): the shop it was bought from, and its whole note. */
+data class ShopDescription(val shop: String?, val note: String?)
+
+/**
+ * What a read writes on a parcel in Peek of a line whose items are [items], from [shop]'s site: the shop's name where the
+ * parcel names none ("From Amazon"), and the items its note doesn't hold yet, each on a line, under the note's own words.
+ * None where the parcel holds both already; an item that is the parcel's whole name isn't written. The reader's name and
+ * note are never changed otherwise.
+ */
+fun shopDescription(parcel: Parcel, items: List<String>, shop: String): ShopDescription? {
+    val note = parcel.note?.trimmingWhitespacesAndNewlines().orEmpty()
+    val folded = note.lowercase(Locale.ROOT)
+    val missing = mutableListOf<String>()
+    for (item in items) {
+        val name = item.trimmingWhitespacesAndNewlines()
+        if (name.isEmpty() || name in missing || fold(name) == fold(parcel.label) || folded.contains(name.lowercase(Locale.ROOT))) continue
+        missing += name
+    }
+    val named = if (parcel.fromShop == null) shop.trimmingWhitespacesAndNewlines().nonEmpty else null
+    val lines = missing.joinToString("\n")
+    val written = if (missing.isEmpty()) null else ParcelNotes.clip(if (note.isEmpty()) lines else "$note\n\n$lines")
+    if (named == null && written == null) return null
+    return ShopDescription(named, written)
 }
 
 /** What the phone read on [pick]'s Track page, as the server takes it for a parcel it follows from the phone. */

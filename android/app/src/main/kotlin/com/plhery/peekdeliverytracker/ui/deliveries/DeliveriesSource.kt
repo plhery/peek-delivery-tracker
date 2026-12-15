@@ -199,6 +199,12 @@ interface DeliveriesSource {
      */
     suspend fun removeEmailNote(parcel: Parcel, note: String?)
 
+    /**
+     * `store.describe(_:shop:note:)`: names the shop the parcel was bought from and writes its whole note, as Import from
+     * shops describes a parcel it found in Peek; null leaves either as it is. The demo's aren't.
+     */
+    suspend fun describe(parcel: Parcel, shop: String?, note: String?)
+
     /** `store.addFile(_:upload:)`: adds a photo or PDF to the parcel's note; one that can't join says why ([NoteFileError]). */
     suspend fun addNoteFile(parcel: Parcel, upload: NoteFileUpload)
 
@@ -724,6 +730,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override suspend fun setNote(parcel: Parcel, text: String?) = container.parcels.setNote(parcel, text)
 
     override suspend fun removeEmailNote(parcel: Parcel, note: String?) = container.parcels.removeEmailNote(parcel, note)
+
+    override suspend fun describe(parcel: Parcel, shop: String?, note: String?) = container.parcels.describe(parcel, shop, note)
 
     override suspend fun addNoteFile(parcel: Parcel, upload: NoteFileUpload) {
         container.parcels.addFile(parcel, upload)

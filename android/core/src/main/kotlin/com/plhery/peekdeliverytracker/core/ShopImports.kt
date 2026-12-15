@@ -1,15 +1,23 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
+import java.time.Instant
 import java.util.UUID
+import kotlinx.serialization.KSerializer
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.descriptors.PrimitiveKind
+import kotlinx.serialization.descriptors.PrimitiveSerialDescriptor
+import kotlinx.serialization.descriptors.SerialDescriptor
+import kotlinx.serialization.encoding.Decoder
+import kotlinx.serialization.encoding.Encoder
 
 // What became of a shop's packages and orders the reader added from a pick list, on this device alone: a later read
 // then knows an order kept without a number, and gives it its number once it ships. And the lines the reader was
-// offered, so that a read on opening tells only of packages they haven't seen.
+// offered, so that a read on opening tells only of packages they haven't seen, those whose parcel a read described, and
+// what each site's last read found, so that opening the site shows its list at once.
 
 /** What a line of the pick list became in Peek: the parcel added, or the order kept until a number comes. */
 @Serializable
@@ -19,8 +27,32 @@ data class ShopImport(val parcel: String? = null, val order: String? = null) {
 }
 
 /**
- * What the lines of [account]'s pick lists became in Peek, by site and by the line's key ([ShopPick.key]), kept on this
- * device alone, never synced, and kept when a site is disconnected, for a later sign-in to it.
+ * What a read of a site found, as the shop reader answered it, kept on this device to show its list again without
+ * reading ([ShopImports.kept]): its orders, the Track pages read and the share links
+ * the shop gave, by package, and when.
+ */
+@Serializable
+data class ShopReadKept(
+    @Serializable(with = IsoInstantSerializer::class) val readAt: Instant,
+    val orders: List<ShopReaderOrder>,
+    val readings: Map<String, ShopReaderParcel>,
+    val shares: Map<String, String> = emptyMap(),
+)
+
+/** An instant as ISO 8601 text, to the nanosecond. */
+private object IsoInstantSerializer : KSerializer<Instant> {
+    override val descriptor: SerialDescriptor = PrimitiveSerialDescriptor("IsoInstant", PrimitiveKind.STRING)
+
+    override fun deserialize(decoder: Decoder): Instant = Instant.parse(decoder.decodeString())
+
+    override fun serialize(encoder: Encoder, value: Instant) = encoder.encodeString(value.toString())
+}
+
+/**
+ * What the lines of [account]'s pick lists became in Peek, by site and by the line's key ([ShopPick.key]), the lines it
+ * was shown and those whose parcel a read described ([shopDescription]), once each: kept on this device alone, never
+ * synced, and kept when a site is disconnected, for a later sign-in to it. What each site's last read found
+ * ([ShopReadKept]) is kept too, until the site is disconnected.
  */
 class ShopImports(private val defaults: UserDefaults) {
     /**
@@ -67,6 +99,27 @@ class ShopImports(private val defaults: UserDefaults) {
     /** A notification told [account] of [keys] of [site]: none of them is told again. */
     fun tell(account: UUID, site: String, keys: Collection<String>) = add(toldKey(account), site, keys)
 
+    /** The keys of the lines of [site] whose parcel a read described for [account] on this device. */
+    fun described(account: UUID, site: String): Set<String> = readSeen(describedKey(account))[site].orEmpty().toSet()
+
+    /** A read described the parcel of the line [key] of [site]: kept, the latest [MOST_SEEN] of each site. */
+    fun describe(account: UUID, site: String, key: String) = add(describedKey(account), site, listOf(key))
+
+    /** What the last read of [site] found for [account], if one kept it here. */
+    fun kept(account: UUID, site: String): ShopReadKept? = readKept(account)[site]
+
+    /** The read of [site] found [kept]: it stands for the site's last read. */
+    fun keep(account: UUID, site: String, kept: ShopReadKept) {
+        defaults.set(ApiJson.encodeToString(KEPT, readKept(account) + (site to kept)), forKey = keptKey(account))
+    }
+
+    /** [site] was disconnected: its last read is no longer shown. */
+    fun forget(account: UUID, site: String) {
+        val all = readKept(account)
+        if (site !in all) return
+        defaults.set(ApiJson.encodeToString(KEPT, all - site), forKey = keptKey(account))
+    }
+
     private fun add(storage: String, site: String, keys: Collection<String>) {
         val all = readSeen(storage)
         val kept = all[site].orEmpty()
@@ -76,8 +129,9 @@ class ShopImports(private val defaults: UserDefaults) {
     }
 
     /**
-     * [from]'s lines join [to]'s, a line [to] has already keeping what it became there, and [from]'s seen lines join
-     * [to]'s: a guest's, as someone signs in, whose parcels and orders the account takes. [from] is left with none.
+     * [from]'s lines join [to]'s, a line [to] has already keeping what it became there, and [from]'s lines seen, told and
+     * described, and its sites' last reads, join [to]'s, [to]'s own read kept where both have one: a guest's, as someone
+     * signs in, whose parcels and orders the account takes. [from] is left with none.
      */
     fun handOver(from: UUID, to: UUID) {
         val lines = read(from)
@@ -97,6 +151,22 @@ class ShopImports(private val defaults: UserDefaults) {
             for ((site, keys) in told) tell(to, site, keys)
             defaults.removeObject(forKey = toldKey(from))
         }
+        val described = readSeen(describedKey(from))
+        if (described.isNotEmpty()) {
+            for ((site, keys) in described) add(describedKey(to), site, keys)
+            defaults.removeObject(forKey = describedKey(from))
+        }
+        val reads = readKept(from)
+        if (reads.isNotEmpty()) {
+            defaults.set(ApiJson.encodeToString(KEPT, reads + readKept(to)), forKey = keptKey(to))
+            defaults.removeObject(forKey = keptKey(from))
+        }
+    }
+
+    private fun readKept(account: UUID): Map<String, ShopReadKept> = try {
+        defaults.string(forKey = keptKey(account))?.let { ApiJson.decodeFromString(KEPT, it) }.orEmpty()
+    } catch (_: Exception) {
+        emptyMap()
     }
 
     private fun readSeen(storage: String): Map<String, List<String>> = try {
@@ -120,6 +190,7 @@ class ShopImports(private val defaults: UserDefaults) {
         val ALL = MapSerializer(String.serializer(), MapSerializer(String.serializer(), ShopImport.serializer()))
         val SEEN = MapSerializer(String.serializer(), ListSerializer(String.serializer()))
         val MOVED = MapSerializer(String.serializer(), String.serializer())
+        val KEPT = MapSerializer(String.serializer(), ShopReadKept.serializer())
 
         /** The guest's orders whose ids in the account are kept: a guest keeps a hundred things at most. */
         const val MOST_MOVED = 200
@@ -135,5 +206,9 @@ class ShopImports(private val defaults: UserDefaults) {
         fun seenKey(account: UUID) = "sdt.shopImportsSeen.v1.$account"
 
         fun toldKey(account: UUID) = "sdt.shopImportsTold.v1.$account"
+
+        fun describedKey(account: UUID) = "sdt.shopImportsDescribed.v1.$account"
+
+        fun keptKey(account: UUID) = "sdt.shopReadKept.v1.$account"
     }
 }

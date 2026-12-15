@@ -26,13 +26,16 @@ import com.plhery.peekdeliverytracker.core.ShopReaderOrder
 import com.plhery.peekdeliverytracker.core.ShopReaderParcel
 import com.plhery.peekdeliverytracker.core.ShopShared
 import com.plhery.peekdeliverytracker.core.TrackingInputMatch
+import com.plhery.peekdeliverytracker.core.ShopImport
 import com.plhery.peekdeliverytracker.core.ShopImportClient
 import com.plhery.peekdeliverytracker.core.ShopImports
+import com.plhery.peekdeliverytracker.core.ShopReadKept
 import com.plhery.peekdeliverytracker.core.ShopOrder
 import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.OrderStage
+import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
@@ -43,12 +46,14 @@ import com.plhery.peekdeliverytracker.core.keeps
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.ordersUrl
 import com.plhery.peekdeliverytracker.core.shopCarrier
+import com.plhery.peekdeliverytracker.core.shopDescription
 import com.plhery.peekdeliverytracker.core.shopLabel
 import com.plhery.peekdeliverytracker.core.shopNumber
 import com.plhery.peekdeliverytracker.core.shopNumberRequest
 import com.plhery.peekdeliverytracker.core.shopNumberWaits
 import com.plhery.peekdeliverytracker.core.shopNumbering
 import com.plhery.peekdeliverytracker.core.shopPageSample
+import com.plhery.peekdeliverytracker.core.shopParcel
 import com.plhery.peekdeliverytracker.core.shopPickList
 import com.plhery.peekdeliverytracker.core.shopReadResult
 import com.plhery.peekdeliverytracker.core.shopPageStillMasked
@@ -154,9 +159,10 @@ internal sealed interface ShopSendState {
  * could follow (at most five), which Peek's server follows once it is added. A parcel added by its share link that an
  * outside carrier has now has its Track page read again, and the server is given the carrier's number it shows. A
  * sign-in or check page stops it. It ends with the pick list, or why there is none ([state]), and what
- * the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone during a read but an
- * order's number: what each line added became is kept on this device ([imports], for [account]), and an order kept
- * without a number takes the first one its packages show.
+ * the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone during a read but what
+ * it moves on in Peek: an order kept without a number takes the first one its packages show, and the parcels it finds in
+ * Peek are given their shop and items ([describe]). What each line added became is kept on this device ([imports], for
+ * [account]), and so is what the read found, which shows the list again without reading ([show]).
  *
  * Where the shop's signed rules take pages ([takesSamples]), the reader may send Peek the page a read couldn't make
  * sense of, or the orders page loaded again when the list misses something ([sendWhy]): the reader masks it in place,
@@ -190,8 +196,16 @@ internal class ShopRead(
     var outcome: ShopReadResultRequestOutcome? = null
         private set
 
-    /** When the Track pages were read, which the readings sent say. */
-    private var readAt: Instant = now()
+    /** When the Track pages were read, which the readings sent say, and a list shown again says ("Read 2 hours ago"). */
+    var readAt: Instant = now()
+        private set
+
+    /** What the site's lines became in Peek, by key: those added from earlier lists, then from this one. */
+    val became = mutableStateMapOf<String, ShopImport>()
+
+    /** The list shows what the site's last read found, kept on this device, without a page ([show]). */
+    var fromKept = false
+        private set
 
     /** The ticks of the pick list, by line: what the reader changed, over what the list opens with. */
     private val ticks = mutableStateMapOf<String, Boolean>()
@@ -293,6 +307,7 @@ internal class ShopRead(
         val pages = opened.size
         val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
         val added = imports.of(account, site.site)
+        became.putAll(added)
         val followed = source.parcels.value.filter { it.syncStatus == SyncStatus.Unsupported && it.shop?.site == site.site }.map { it.id }.toSet()
         // A parcel added by its share link that an outside carrier has now has its Track page read again, for the number.
         val numberWaits = shopNumberWaits(added, source.parcels.value)
@@ -318,6 +333,7 @@ internal class ShopRead(
             }
         }
         progress = 1f
+        imports.keep(account, site.site, ShopReadKept(readAt, orders, readings, shares))
         val list = shopPickList(orders, readings, inPeek, rules.name, added, shares)
         val waiting = source.session.value.ordersOwner?.let { owner -> source.parcelOrders.orders(owner) }.orEmpty()
         val kept = added.mapNotNull { (key, line) -> line.orderId?.let { id -> waiting.firstOrNull { it.id == id } }?.let { key to it.id } }.toMap()
@@ -334,11 +350,62 @@ internal class ShopRead(
         }
         refresh(source, list)
         giveNumbers(source, list, orders, numberWaits)
-        if (list.picks.none { it.pickable && it.key !in done }) {
-            val inPeek = done.isNotEmpty() || list.picks.any { it.kind == ShopPick.Kind.InPeek }
-            return end(if (inPeek) ShopReadState.AllInPeek(list) else ShopReadState.Nothing, ShopReadResultRequestOutcome.Nothing)
+        describe(source, list, added)
+        val state = listed(list)
+        return end(state, if (state is ShopReadState.Picking) ShopReadResultRequestOutcome.Read else ShopReadResultRequestOutcome.Nothing)
+    }
+
+    /** Where a read whose list is [list] stands: to pick from, else all in Peek already, else nothing to add. */
+    private fun listed(list: ShopPickList): ShopReadState {
+        if (list.picks.any { it.pickable && it.key !in done }) return ShopReadState.Picking(list)
+        val inPeek = done.isNotEmpty() || list.picks.any { it.kind == ShopPick.Kind.InPeek }
+        return if (inPeek) ShopReadState.AllInPeek(list) else ShopReadState.Nothing
+    }
+
+    /**
+     * Shows what the site's last read found ([kept]) against what [source] holds now, without a page or a read: its list,
+     * all in Peek already, or nothing to add. What its lines add is as a read's. It is never [run].
+     */
+    fun show(kept: ShopReadKept, source: DeliveriesSource) {
+        fromKept = true
+        readAt = kept.readAt
+        val added = imports.of(account, site.site)
+        became.putAll(added)
+        progress = 1f
+        val inPeek = source.parcels.value.map { shopNumber(it.trackingNumber) }.toSet()
+        state = listed(shopPickList(kept.orders, kept.readings, inPeek, rules.name, added, kept.shares))
+    }
+
+    /**
+     * Writes on the parcels in Peek of [list] what their lines say they hold ([shopDescription]): the shop's name where one
+     * names none, and the items its note doesn't hold yet. Each line once on this device; one that doesn't reach the
+     * server is tried with the next read.
+     */
+    private suspend fun describe(source: DeliveriesSource, list: ShopPickList, added: Map<String, ShopImport>) {
+        val described = imports.described(account, site.site)
+        for (pick in list.picks) {
+            if (pick.kind != ShopPick.Kind.InPeek || pick.key in described) continue
+            val parcel = shopParcel(pick, added, source.parcels.value) ?: continue
+            describe(source, parcel, pick)
         }
-        return end(ShopReadState.Picking(list), ShopReadResultRequestOutcome.Read)
+    }
+
+    /** Writes on [parcel], [pick]'s, what its items and the shop say, counted ("shop-import-described", by site) where it changed it. */
+    private suspend fun describe(source: DeliveriesSource, parcel: Parcel, pick: ShopPick) {
+        val change = shopDescription(parcel, pick.items, rules.name)
+        if (change == null) {
+            imports.describe(account, site.site, pick.key)
+            return
+        }
+        try {
+            source.describe(parcel, change.shop, change.note)
+            imports.describe(account, site.site, pick.key)
+            source.action("shop-import-described", reason = site.site)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            // Tried again with the next read.
+        }
     }
 
     /**
@@ -484,11 +551,12 @@ internal class ShopRead(
 
     /**
      * Why the read's screen offers to send the page, where the shop's signed rules take pages: the read failed, or
-     * didn't understand its page, or its list may miss something; null where it offers nothing.
+     * didn't understand its page, or its list may miss something; null where it offers nothing, as for a list shown
+     * again without reading ([fromKept]), which has no page.
      */
     val sendWhy: ShopPageSampleRequestWhy?
         get() = when {
-            !rules.takesSamples -> null
+            !rules.takesSamples || fromKept -> null
             state is ShopReadState.Picking || state is ShopReadState.AllInPeek -> ShopPageSampleRequestWhy.Missing
             state != ShopReadState.Failed -> null
             outcome == ShopReadResultRequestOutcome.NotUnderstood -> ShopPageSampleRequestWhy.NotUnderstood
@@ -638,8 +706,8 @@ internal class ShopRead(
 
     /**
      * Adds [pick] of [order]: by its share link where the shop gave one Peek reads, else its number, as a parcel, which
-     * takes the place of the order [kept] waiting for it, named [label] (its items where none); without either, an
-     * order. This device keeps what it became.
+     * takes the place of the order [kept] waiting for it, named [label] (its items where none), and described as a parcel
+     * found in Peek is ([describe]); without either, an order. This device keeps what it became.
      */
     private suspend fun addOne(source: DeliveriesSource, pick: ShopPick, order: ShopPickOrder, label: String? = null, kept: UUID? = null) {
         val name = label ?: shopLabel(pick, order, rules.name)
@@ -654,8 +722,10 @@ internal class ShopRead(
                     )
                 }
                 imports.parcel(account, site.site, pick.key, parcel.id)
+                became[pick.key] = ShopImport(parcel = parcel.id.toString())
                 if (kept != null) source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, kept) }
                 source.action("shop-import-shared", reason = site.site)
+                describe(source, parcel, pick)
                 return
             }
             source.action("shop-import-share-failed", reason = "unresolved")
@@ -666,7 +736,9 @@ internal class ShopRead(
             if (kept != null) throw IllegalStateException("No number yet")
             // The order says which shop it is from, when it was placed and how far the shop has it, when its page says.
             val shop = ShopOrder(rules.name, order.placed, order.stage ?: OrderStage.Ordered)
-            imports.order(account, site.site, pick.key, source.keepOrder(name, shop).id)
+            val id = source.keepOrder(name, shop).id
+            imports.order(account, site.site, pick.key, id)
+            became[pick.key] = ShopImport(order = id.toString())
             return
         }
         val parcel = paced(source) {
@@ -676,8 +748,10 @@ internal class ShopRead(
             )
         }
         imports.parcel(account, site.site, pick.key, parcel.id)
+        became[pick.key] = ShopImport(parcel = parcel.id.toString())
         // The order became this parcel: its card goes, and the orders are read again.
         if (kept != null) source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, kept) }
+        describe(source, parcel, pick)
         if (parcel.syncStatus != SyncStatus.Unsupported) return
         val reading = shopReadingRequest(pick, site.site, rules.version, readAt) ?: return
         // The parcel is added: a reading that doesn't reach the server waits for the next read.

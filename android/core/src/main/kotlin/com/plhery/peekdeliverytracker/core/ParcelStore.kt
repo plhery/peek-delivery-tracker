@@ -1397,6 +1397,28 @@ class ParcelStore(
     }
 
     /**
+     * Names the shop a parcel was bought from and writes its whole note, as Import from shops describes a parcel it found
+     * in Peek ([shopDescription]): null leaves either as it is. An account's go to the service in one change, a guest's
+     * own lookup's stay on this phone; the demo's and a parcel followed through someone else's link aren't.
+     */
+    suspend fun describe(parcel: Parcel, shop: String?, note: String?) {
+        if (isDemo || (shop == null && note == null)) return
+        val generation = session.generation
+        val updated = if (isGuest) {
+            if (!device.takesNote(parcel.id)) return
+            var changed = parcel
+            if (shop != null) changed = device.setShop(parcel.id, shop)
+            if (note != null) changed = device.setNote(parcel.id, note)
+            changed
+        } else {
+            if (session.user == null) return
+            api.describe(parcel.id, shop, note?.let(ParcelNotes::clip))
+        }
+        session.checkGeneration(generation)
+        upsert(updated)
+    }
+
+    /**
      * Removes what the shop's emails said on one of the account's parcels, for good; with `note`, keeps that as its
      * note in the same change (Keep in my note), trimmed and cut to 1,000 characters. The demo and a guest have none.
      */

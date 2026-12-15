@@ -39,6 +39,9 @@ class AnalyticsTests {
         assertNull(catalog.event("/api/packages/private-id", "PATCH", "{\"note\":\"private words\"}".toByteArray()))
         assertNull(catalog.event("/api/packages/private-id", "PATCH", "{\"remove_email_note\":true}".toByteArray()))
         assertNull(catalog.event("/api/packages/private-id", "PATCH", "{\"note\":\"kept\",\"remove_email_note\":true}".toByteArray()))
+        // A read of a shop that gives a parcel its shop and items counts as shop-import-described.
+        assertNull(catalog.event("/api/packages/private-id", "PATCH", "{\"shop\":\"Amazon\",\"note\":\"Kettle\"}".toByteArray()))
+        assertEquals("parcel-rename", catalog.event("/api/packages/private-id", "PATCH", "{\"label\":\"Kettle\",\"shop\":null}".toByteArray()))
         assertNull(catalog.event("/api/sync/jobs?ids=private", "GET", null))
         assertNull(catalog.event("/api/push/devices", "POST", "{\"token\":\"secret\"}".toByteArray()))
         assertEquals("friend-invite-accept", catalog.event("/api/friends", "POST", "{\"action\":\"accept_invite\",\"code\":\"secret\"}".toByteArray()))

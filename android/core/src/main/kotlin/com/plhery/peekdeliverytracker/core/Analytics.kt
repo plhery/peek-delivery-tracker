@@ -33,7 +33,7 @@ data class AnalyticsCatalog(
             val action = body?.let(JsonSerialization::stringsOfObject)?.get("action") ?: return null
             return friendActions[action]
         }
-        // A note saved or deleted counts as such where it happens, never as a rename.
+        // A note saved or deleted, or a shop and items a read of a shop wrote, counts as such where it happens, never as a rename.
         if (method == "PATCH" && packagePath.matches(path) && noteAlone(body)) return null
         // An order a guest kept on this phone, brought into the account on signing in, was counted as it was kept.
         if (method == "POST" && path == "/api/orders" && fromDevice(body)) return null
@@ -44,10 +44,10 @@ data class AnalyticsCatalog(
     companion object {
         private val packagePath = Regex("^/api/packages/[^/]+$")
 
-        /** A parcel's change that holds its note, or removes what its emails said, and not its name. */
+        /** A parcel's change that holds its note or its shop, or removes what its emails said, and not its name. */
         private fun noteAlone(body: ByteArray?): Boolean = try {
             val value = body?.let { Json.parseToJsonElement(it.decodeToString()) } as? kotlinx.serialization.json.JsonObject
-            value != null && ("note" in value || "remove_email_note" in value) && "label" !in value
+            value != null && ("note" in value || "remove_email_note" in value || "shop" in value) && "label" !in value
         } catch (_: Exception) {
             false
         }

@@ -61,6 +61,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
 import com.plhery.peekdeliverytracker.core.api.NotificationStage
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
@@ -384,6 +385,21 @@ class FakeDeliveries(
         emailNotesRemoved += parcel.id to kept
         parcels.value = parcels.value.map {
             if (it.id != parcel.id) it else it.copy(emailNote = null, note = if (note != null) kept else it.note)
+        }
+    }
+
+    /** Each parcel a read of a shop described: its id, the shop named and the note written. */
+    val descriptions = mutableListOf<Triple<UUID, String?, String?>>()
+
+    /** What a description throws, as the service's refusal would. */
+    var describeFailure: Exception? = null
+
+    override suspend fun describe(parcel: Parcel, shop: String?, note: String?) {
+        describeFailure?.let { throw it }
+        if (parcels.value.none { it.id == parcel.id }) throw DeliveryApiError.ParcelMissing()
+        descriptions += Triple(parcel.id, shop, note)
+        parcels.value = parcels.value.map {
+            if (it.id != parcel.id) it else it.copy(fromShop = shop?.let { name -> FromShop(name = name) } ?: it.fromShop, note = note ?: it.note)
         }
     }
 

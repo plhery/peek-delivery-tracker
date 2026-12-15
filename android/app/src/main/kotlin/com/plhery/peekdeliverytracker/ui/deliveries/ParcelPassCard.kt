@@ -24,7 +24,10 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import com.plhery.peekdeliverytracker.core.Brand
@@ -87,7 +90,9 @@ import kotlin.math.roundToInt
  * carrier's date, or in its place, and TalkBack reads them after the status; the card is drawn again where they can
  * change ([peekAiNow]). While `check`, the check its opening brought forward, runs, the status and the date shimmer
  * ([checkSweep]) and TalkBack hears it after the status; once its carrier didn't answer, the status says how old the
- * parcel's last answer is, in the status's ink at 70 %. Nothing is drawn until the carriers' liveries are read.
+ * parcel's last answer is, in the status's ink at 70 %. A card held [still], shown outside the list, is read as one and
+ * takes no touch: no swipe, menu or opening. [detail] goes under its name in the secondary ink: the full names of what a
+ * shop's order says it holds. Nothing is drawn until the carriers' liveries are read.
  */
 @Composable
 fun ParcelPassCard(
@@ -106,6 +111,8 @@ fun ParcelPassCard(
     frozen: Boolean = false,
     peekAi: Boolean = false,
     check: ParcelCheck = ParcelCheck.None,
+    still: Boolean = false,
+    detail: String? = null,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -182,27 +189,34 @@ fun ParcelPassCard(
     val atlas = rememberWorldAtlas(wanted = drawsRoute)
     val shape = ContinuousRoundedShape(Radii.card)
 
+    val label = newUpdateLabel(
+        localizer.text("parcel.newUpdate").takeIf { newUpdate && showsStatus },
+        cardLabel(
+            identity.fullName, date, name, noteHeard(parcel, noteHit, localizer), detail, cardShopWords(shopLine, stopped), carrierNotice, delivering,
+            status.takeIf { showsStatus }, checkHeard(localizer, parcel, check, identities, language), unanswered?.takeIf { showsStatus },
+            peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
+        ),
+    )
     Box(
         modifier
-            .cardButton(
-                decorative = decorative,
-                label = newUpdateLabel(
-                    localizer.text("parcel.newUpdate").takeIf { newUpdate && showsStatus },
-                    cardLabel(
-                        identity.fullName, date, name, noteHeard(parcel, noteHit, localizer), cardShopWords(shopLine, stopped), carrierNotice, delivering, status.takeIf { showsStatus },
-                        checkHeard(localizer, parcel, check, identities, language), unanswered?.takeIf { showsStatus },
-                        peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
-                    ),
-                ),
-                hint = null,
-                selected = selected,
-                onOpen = onOpen,
-                onLongClick = onLongClick,
-                cornerRadius = Radii.card,
-                shadow = false,
-                actions = listOfNotNull(swipeAction),
-                onTap = onTap,
-                interactionSource = LocalCardInteractions.current,
+            .then(
+                if (still) {
+                    Modifier.clearAndSetSemantics { contentDescription = label }
+                } else {
+                    Modifier.cardButton(
+                        decorative = decorative,
+                        label = label,
+                        hint = null,
+                        selected = selected,
+                        onOpen = onOpen,
+                        onLongClick = onLongClick,
+                        cornerRadius = Radii.card,
+                        shadow = false,
+                        actions = listOfNotNull(swipeAction),
+                        onTap = onTap,
+                        interactionSource = LocalCardInteractions.current,
+                    )
+                },
             )
             .graphicsLayer {
                 val scale = if (reduceMotion) 1f else press.toFloat()
@@ -254,6 +268,9 @@ fun ParcelPassCard(
                         inlineContent = markContent,
                     )
                     if (noteHit != null) NoteMatchLine(noteHit)
+                    if (detail != null) {
+                        Text(detail, Modifier.padding(top = 2.dp), color = colors.secondaryText, style = type.footnote.sfLines(), maxLines = 3, overflow = TextOverflow.Ellipsis)
+                    }
                 }
                 CardShopLine(shopLine, stopped)
                 if (carrierNotice != null) Text(carrierNotice, color = colors.secondaryText, style = type.caption.sfLines())
@@ -288,6 +305,15 @@ fun ParcelPassCard(
         }
         SelectedCardRing(selected, Radii.card, Modifier.matchParentSize())
     }
+}
+
+/**
+ * A parcel's card as the list draws it, held still: no swipe, menu or opening, nor the dot of a new update, and [detail]
+ * under its name. Import from shops' list shows the parcels it found in Peek so (ShopReadCover.kt).
+ */
+@Composable
+internal fun StillParcelCard(parcel: Parcel, detail: String?, modifier: Modifier = Modifier) {
+    ParcelPassCard(parcel, notice = null, onOpen = {}, modifier = modifier, still = true, detail = detail)
 }
 
 /** The line under a parcel card's name that says which shop it was bought from ("From Amazon"). */

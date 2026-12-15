@@ -550,6 +550,15 @@ class DeliveryApiClient(
     )
 
     /**
+     * Names the shop the parcel was bought from, writes its whole note, or both, in one change: null leaves either as it
+     * is. Import from shops describes the parcels it finds so ([ParcelStore.describe]).
+     */
+    suspend fun describe(id: UUID, shop: String?, note: String?): Parcel = request(
+        "/api/packages/${id.uuidString}", Parcel.serializer(), "PATCH",
+        encode(RenamePackageRequest.serializer(), RenamePackageRequest(note = note, shop = shop)),
+    )
+
+    /**
      * Removes what the shop's emails said on the parcel, for good: later emails don't bring it back. With `note`, that
      * becomes the parcel's note in the same change (Keep in my note).
      */

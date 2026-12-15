@@ -4,7 +4,10 @@ import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.event
 import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ParcelShop
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcelConfidence
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
@@ -488,6 +491,51 @@ class ShopReadingTests {
         assertEquals(emptySet<String>(), imports.told(one, "amazon.de"))
     }
 
+    @Test
+    fun whatAReadDescribedAndFoundIsKeptBySiteUntilItIsForgottenAndMovesWithTheAccount() {
+        val defaults = MemoryDefaults()
+        val one = UUID.fromString("00000000-0000-4000-8000-000000000001")
+        val two = UUID.fromString("00000000-0000-4000-8000-000000000002")
+        val imports = ShopImports(defaults)
+        imports.describe(one, "amazon.fr", "a/b/0")
+        imports.describe(one, "amazon.fr", "a/b/0")
+        imports.describe(one, "amazon.de", "c/")
+        assertEquals(setOf("a/b/0"), ShopImports(defaults).described(one, "amazon.fr"))
+        assertEquals(emptySet<String>(), imports.described(two, "amazon.fr"))
+
+        val found = ShopReadKept(
+            readAt = Instant.ofEpochSecond(1_797_000_000, 123_456_789),
+            orders = orders,
+            readings = mapOf("402-0000000-0000001/SynthShip01/0" to read.values.first()),
+            shares = mapOf("402-0000000-0000002/SynthShip03/0" to "https://www.amazon.fr/progress-tracker/package/share/synth"),
+        )
+        imports.keep(one, "amazon.fr", found)
+        assertEquals(found, ShopImports(defaults).kept(one, "amazon.fr"))
+        assertNull(imports.kept(one, "amazon.de"))
+        assertNull(imports.kept(two, "amazon.fr"))
+
+        // A guest's join the account's, the account's own kept where both have one.
+        val mine = ShopReadKept(Instant.ofEpochSecond(1_797_100_000), emptyList(), emptyMap())
+        imports.keep(two, "amazon.fr", mine)
+        imports.keep(one, "amazon.it", found)
+        imports.handOver(one, two)
+        assertEquals(mine, imports.kept(two, "amazon.fr"))
+        assertEquals(found, imports.kept(two, "amazon.it"))
+        assertEquals(setOf("a/b/0"), imports.described(two, "amazon.fr"))
+        assertEquals(setOf("c/"), imports.described(two, "amazon.de"))
+        assertNull(imports.kept(one, "amazon.it"))
+        assertEquals(emptySet<String>(), imports.described(one, "amazon.fr"))
+
+        // Disconnecting a site forgets what its last read found, not what was described.
+        imports.forget(two, "amazon.fr")
+        assertNull(imports.kept(two, "amazon.fr"))
+        assertEquals(found, imports.kept(two, "amazon.it"))
+        assertEquals(setOf("a/b/0"), imports.described(two, "amazon.fr"))
+        // What can't be read is nothing.
+        defaults.set("{\"amazon.fr\":", forKey = "sdt.shopReadKept.v1.$two")
+        assertNull(imports.kept(two, "amazon.it"))
+    }
+
     /** A site is read every 6 hours in the background while an order kept for its number is 14 days old at most, or a parcel only the phone follows is on its way. */
     @Test
     fun aSiteWaitsWhileAnOrderKeptIsRecentOrThePhoneFollowsAParcel() {
@@ -597,6 +645,64 @@ class ShopReadingTests {
     }
 
     // What goes to Peek
+
+    private fun parcel(label: String, number: String = "TBA312345678901", note: String? = null, shop: FromShop? = null) =
+        makeParcel(trackingNumber = number).copy(label = label, carrier = CarrierId.AmazonOrder, note = note, fromShop = shop)
+
+    /** A parcel found in Peek keeps the name its reader gave it: the shop is named where none is, and the items go in its note, under the reader's own words, each once. */
+    @Test
+    fun aParcelInPeekIsGivenItsShopWhereItHasNoneAndTheItemsItsNoteLacks() {
+        val items = listOf("Filtres à eau, lot de 3", "Détartrant 500 ml")
+        assertEquals(
+            ShopDescription(shop = "Amazon", note = "Filtres à eau, lot de 3\nDétartrant 500 ml"),
+            shopDescription(parcel("Kettle stuff"), items, "Amazon"),
+        )
+        val amazon = FromShop(id = ShopId.Amazon, name = "Amazon")
+        assertEquals(
+            ShopDescription(shop = null, note = "For Mum\n\nFiltres à eau, lot de 3\nDétartrant 500 ml"),
+            shopDescription(parcel("Kettle stuff", note = "For Mum", shop = amazon), items, "Amazon"),
+        )
+        // An item the note holds already, whatever its case, or that is the parcel's whole name, isn't written again.
+        assertNull(shopDescription(parcel("Filtres à eau, lot de 3", note = "détartrant 500 ML", shop = amazon), items + listOf("Détartrant 500 ml", " "), "Amazon"))
+        // A parcel named by another shop keeps it.
+        assertNull(shopDescription(parcel("Lampe de bureau LED", shop = FromShop(name = "Fnac")), listOf("Lampe de bureau LED"), "Amazon"))
+        // The note stays within its limit.
+        val long = "a".repeat(ParcelNotes.MAX_LENGTH - 5)
+        val note = shopDescription(parcel("Kettle", note = long, shop = amazon), items, "Amazon")?.note!!
+        assertEquals(ParcelNotes.MAX_LENGTH, ParcelNotes.length(note))
+        assertTrue(note.startsWith("$long\n\nFil"))
+    }
+
+    /** Under a parcel's name, the card says the items it holds where the name isn't the one item. */
+    @Test
+    fun aCardSaysTheItemsUnderTheParcelsNameWhereTheNameIsntTheOneItem() {
+        assertNull(shopDetail(listOf("Lampe de bureau LED"), "lampe de bureau led"))
+        assertNull(shopDetail(listOf(" ", ""), "Lamp"))
+        assertEquals("Lampe de bureau LED", shopDetail(listOf("Lampe de bureau LED"), "Desk lamp"))
+        assertEquals(
+            "Filtres à eau, lot de 3 · Détartrant 500 ml",
+            shopDetail(listOf("Filtres à eau, lot de 3", " Détartrant 500 ml "), "Filtres à eau, lot de 3"),
+        )
+    }
+
+    /** A line finds its parcel in Peek by what it became, else by its number, and its order by its own line or its order's. */
+    @Test
+    fun aLineFindsTheParcelAndTheOrderItIsInPeek() {
+        val list = shopPickList(orders, read, inPeek = setOf("TBA312345678901"), shop = "Amazon")
+        val order = list.onTheWay[0]
+        val (kettle, filters) = order.picks
+        val byNumber = parcel("Kettle", number = "tba 3123 4567 8901")
+        val added = parcel("Filters", number = "SOMETHINGELSE1")
+        val parcels = listOf(byNumber, added)
+        assertEquals(byNumber.id, shopParcel(kettle, emptyMap(), parcels)?.id)
+        assertEquals(added.id, shopParcel(filters, mapOf(filters.key to ShopImport(parcel = added.id.toString())), parcels)?.id)
+        assertNull(shopParcel(filters, mapOf(filters.key to ShopImport(parcel = UUID.randomUUID().toString())), parcels))
+        val lamp = list.onTheWay[1]
+        val waiting = ParcelOrder(id = UUID.randomUUID(), label = "Lamp", createdAt = "2026-12-12T10:00:00Z")
+        assertEquals(waiting.id, shopOrder(lamp.picks[0], lamp, mapOf(lamp.picks[0].key to ShopImport(order = waiting.id.toString())), listOf(waiting))?.id)
+        assertEquals(waiting.id, shopOrder(filters, order, mapOf(shopOrderKey(order.order) to ShopImport(order = waiting.id.toString())), listOf(waiting))?.id)
+        assertNull(shopOrder(filters, order, emptyMap(), listOf(waiting)))
+    }
 
     @Test
     fun aParcelIsNamedAfterItsFirstItemsFirstWords() {

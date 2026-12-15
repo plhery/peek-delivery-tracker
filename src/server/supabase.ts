@@ -322,6 +322,7 @@ function parcelShare(value: unknown): ParcelShare {
       name: typeof words.name === 'string' ? words.name : null,
       note: typeof words.note === 'string' ? words.note : null,
       from: typeof words.from === 'string' ? words.from : null,
+      ...(typeof words.shop === 'string' ? { shop: words.shop } : {}),
       ...(words.early === true ? { early: true } : {}),
     } } : {}),
   };

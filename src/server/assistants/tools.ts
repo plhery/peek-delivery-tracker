@@ -768,7 +768,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   const server = new McpServer(
     // The version of what the tools take and answer: a minor step for each field added, a major one for a field removed
     // or changed (docs/ARCHITECTURE.md).
-    { name: serverName(title), title, version: '1.10.1' },
+    { name: serverName(title), title, version: '1.11.0' },
     {
       // Peek's tools never change while it runs, and `/mcp` refuses the stream that would say so (mcp.ts): a client told
       // the list may change opens `subscriptions/listen` and retries it.
@@ -1683,7 +1683,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     description: 'Makes the link that shows one of the user\'s parcels to anyone who has it, without an account, as '
       + '"Share…" does in Peek, or changes what the link already shared shows; the answer gives the link. Share only '
       + 'when the user asks. The link shows where the parcel is and when it is expected, never the user\'s note or who '
-      + 'it is for; the full tracking number and the parcel\'s name only when asked. A gift link keeps what is inside a '
+      + 'it is for; the full tracking number, the parcel\'s name and the shop it came from only when asked. A gift link keeps what is inside a '
       + 'surprise until delivery: its note and who it is from show once it is delivered, or at once with giftNoteNow. '
       + 'Sharing again keeps the same link; stop_sharing_parcel stops it.',
     inputSchema: z.object({
@@ -1691,6 +1691,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       showNumber: z.boolean().optional().describe('true to show the full tracking number, false to hide most of it; a '
         + 'new link hides it unless given, a shared one keeps its choice'),
       showName: z.boolean().optional().describe('true to show the parcel\'s name in Peek on the link; hidden unless true'),
+      showShop: z.boolean().optional().describe('true to show the shop the parcel came from on the link, when Peek knows '
+        + 'it; hidden unless true. A gift shows it once delivered, with its name'),
       gift: z.boolean().optional().describe('true to wrap the link as a gift, false to unwrap it; a shared link keeps '
         + 'its choice unless given. A gift note or sender wraps it'),
       giftNote: z.string().max(1000).optional().describe('The gift\'s note, at most 280 characters, such as "Happy birthday!"; "" removes it'),
@@ -1700,8 +1702,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
     _meta: security('share_parcel'),
-  }, allowed('share_parcel', async ({ parcel: named, showNumber, showName, gift, giftNote, giftFrom, giftNoteNow }: {
-    parcel: string; showNumber?: boolean; showName?: boolean; gift?: boolean; giftNote?: string; giftFrom?: string; giftNoteNow?: boolean;
+  }, allowed('share_parcel', async ({ parcel: named, showNumber, showName, showShop, gift, giftNote, giftFrom, giftNoteNow }: {
+    parcel: string; showNumber?: boolean; showName?: boolean; showShop?: boolean; gift?: boolean; giftNote?: string; giftFrom?: string;
+    giftNoteNow?: boolean;
   }) => {
     const words = giftNote !== undefined || giftFrom !== undefined || giftNoteNow !== undefined;
     if (words && gift === false) return refusal('A gift\'s note and sender are for a gift link: leave gift out or make it true.');
@@ -1717,17 +1720,20 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     if (!row) return refusal(NO_PARCEL);
     const id = String(row.id);
     const label = cleanParcelName(nullableText(row.label));
+    const shop = shopName(row.shop_name);
     let share;
     try {
       share = await service.shareAccountPackage(caller.userId, id, { showNumber, gift: gift ?? (words ? true : undefined) });
       // A gift's words are kept with its link, as the share sheet keeps them: what the call leaves out stays as it was.
-      if (share.gift && (words || showName !== undefined)) {
+      if (share.gift && (words || showName !== undefined || showShop !== undefined)) {
         const kept = share.giftWords ?? { name: null, note: null, from: null };
         const early = giftNoteNow ?? kept.early === true;
+        const keptShop = showShop === undefined ? kept.shop ?? null : showShop ? shop : null;
         const giftWords = {
           name: showName === undefined ? kept.name : showName ? label : null,
           note: note === undefined ? kept.note : note,
           from: from === undefined ? kept.from : from,
+          ...keptShop ? { shop: keptShop } : {},
           ...early ? { early: true } : {},
         };
         share = { ...await service.shareAccountPackage(caller.userId, id, { giftWords }), created: share.created };
@@ -1737,14 +1743,17 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     }
     recordParcelShare('account', share.created ? 'started' : 'changed');
     await keptByOwner(service, caller.userId, id);
-    // A link's name rides in its address, as the share sheet puts it there; a gift's is kept with its words.
+    // A link's name and shop ride in its address, as the share sheet puts them there; a gift's are kept with its words.
     const name = !share.gift && showName ? label : null;
-    const link = new URL(`/p/${encodeURIComponent(share.id)}`, linkOrigin).href + (name ? `#n=${encodeURIComponent(name)}` : '');
+    const linkShop = !share.gift && showShop ? shop : null;
+    const fragment = [name && `n=${encodeURIComponent(name)}`, linkShop && `s=${encodeURIComponent(linkShop)}`].filter(Boolean).join('&');
+    const link = new URL(`/p/${encodeURIComponent(share.id)}`, linkOrigin).href + (fragment ? `#${fragment}` : '');
     const value = {
       id,
       link,
       showNumber: share.showNumber,
       showName: share.gift ? Boolean(share.giftWords?.name) : Boolean(name),
+      showShop: share.gift ? Boolean(share.giftWords?.shop) : Boolean(linkShop),
       gift: share.gift,
       ...share.gift ? {
         giftNote: share.giftWords?.note ?? null,

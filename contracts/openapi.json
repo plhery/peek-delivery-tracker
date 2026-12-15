@@ -170489,7 +170489,7 @@
       "GiftWords": {
         "type": "object",
         "additionalProperties": false,
-        "description": "Gift contents and message stored with the link. Released to its owner, after delivery, or, when `early` is set, the note and who it is from from the start (never the name before delivery).",
+        "description": "Gift contents and message stored with the link. Released to its owner, after delivery, or, when `early` is set, the note and who it is from from the start (never the name or the shop before delivery).",
         "required": [
           "name",
           "note",
@@ -170516,6 +170516,14 @@
               "null"
             ],
             "maxLength": 60
+          },
+          "shop": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "description": "The shop the parcel came from, shown with its name after delivery. Left out or null, the link names no shop."
           },
           "early": {
             "type": "boolean",

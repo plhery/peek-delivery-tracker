@@ -155,11 +155,25 @@ it('keeps a gift\'s note shown before delivery when its sender says so', async (
   expect(store).toHaveBeenCalledExactlyOnceWith(packageId, { giftWords: { name: 'Trail shoes', note: 'Happy birthday!', from: 'Sam' } });
 });
 
+it('keeps the shop a gift link names, spelled as Peek stores shops, and leaves out none', async () => {
+  const giftWords = { name: 'Trail shoes', note: null, from: null };
+  const store = vi.spyOn(SupabaseUserClient.prototype, 'sharePackage').mockResolvedValue({ ...share, giftWords: { ...giftWords, shop: 'Amazon' }, created: false });
+  expect((await request(PUT, 'PUT', { giftWords: { ...giftWords, shop: ' amazon ' } })).status).toBe(200);
+  expect(store).toHaveBeenLastCalledWith(packageId, { giftWords: { ...giftWords, shop: 'Amazon' } });
+  expect((await request(PUT, 'PUT', { giftWords: { ...giftWords, shop: '  Small\nshop ' } })).status).toBe(200);
+  expect(store).toHaveBeenLastCalledWith(packageId, { giftWords: { ...giftWords, shop: 'Small shop' } });
+  for (const shop of [null, '', '  ']) {
+    expect((await request(PUT, 'PUT', { giftWords: { ...giftWords, shop } })).status).toBe(200);
+    expect(store).toHaveBeenLastCalledWith(packageId, { giftWords });
+  }
+});
+
 it('rejects malformed or oversized gift words before any write', async () => {
   const store = vi.spyOn(SupabaseUserClient.prototype, 'sharePackage');
   for (const giftWords of [null, [], 'message', {}, { name: null, note: 1, from: null },
     { name: 'a'.repeat(81), note: null, from: null }, { name: null, note: 'a'.repeat(281), from: null },
-    { name: null, note: null, from: 'a'.repeat(61) }]) {
+    { name: null, note: null, from: 'a'.repeat(61) }, { name: null, note: null, from: null, shop: 'a'.repeat(41) },
+    { name: null, note: null, from: null, shop: 3 }]) {
     expect((await request(PUT, 'PUT', { giftWords })).status).toBe(400);
   }
   expect(store).not.toHaveBeenCalled();

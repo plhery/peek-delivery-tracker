@@ -23,6 +23,7 @@ import { vapidPublicKey, type RelayTarget } from './pushRelay';
 import type { SameParcelAnswer, WebPushKeys } from './supabase';
 import { isRecord, type JsonObject } from './types';
 import { MAX_NOTE_LENGTH } from './parcelNotes';
+import { MOST_SHOP_NAME_LENGTH, shopName } from '../lib/shops';
 
 const VALID_CARRIERS = new Set<string>(CARRIER_IDS);
 /** Why a placeholder or a phone number is refused; clients show their own wording for it (userErrorKey). */
@@ -449,6 +450,13 @@ export function shareSwitches<Field extends 'showNumber' | 'gift' | 'shared'>(
       words[field] = typeof value === 'string'
         ? value.replace(/[\p{Cc}\p{Cf}]/gu, ' ').replace(/\s+/g, ' ').trim() || null : null;
     }
+    // The shop the parcel came from, released with its name. Older apps leave it out.
+    const { shop } = payload.giftWords;
+    if (shop !== undefined && shop !== null && (typeof shop !== 'string' || codePointLength(shop) > MOST_SHOP_NAME_LENGTH)) {
+      throw new HttpError(400, `giftWords.shop must be text of at most ${MOST_SHOP_NAME_LENGTH} characters or null`);
+    }
+    const named = shopName(shop);
+    if (named) words.shop = named;
     // The note and its sender shown before delivery, the parcel's name still kept for it.
     // An app that encodes every field sends null for a gift that waits.
     const { early } = payload.giftWords;

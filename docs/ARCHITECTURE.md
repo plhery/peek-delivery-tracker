@@ -417,10 +417,11 @@ Key server modules:
   `/api/packages/{id}/share` run under the user's token and refuse another account's parcel
   like a missing one. A lookup's owner changes its link with the owner key.
   - A viewer's answer uses the same allow-list for both kinds of link. A public name can
-    travel after `#n=…`. Gift names, messages and signatures are stored with the link,
+    travel after `#n=…`, and the shop the parcel came from after `#s=…`. Gift names, shops,
+    messages and signatures are stored with the link,
     saved before sharing or copying, and sent only to its owner or after delivery; a sender
     who shows the note early (`gift_words.early`) has its message and signature sent from the
-    start, the name still after delivery. Gift
+    start, the name and the shop still after delivery. Gift
     links carry no words in their address. Old links retain the words already in their URL.
   - An account's link is made when its owner shares or copies it, not when the share sheet
     opens.

@@ -977,6 +977,11 @@ it('gives a gift\'s viewer its note and who it is from before delivery when its 
   };
   const early = publicParcelResponse(found, alerts);
   expect(early.link.giftWords).toEqual({ name: null, note: 'Happy birthday!', from: 'Sam', early: true });
+  // The shop waits with the name, and comes with it.
+  const shopped = { ...words, shop: 'Example Outdoors' };
+  expect(JSON.stringify(publicParcelResponse({ ...found, link: { ...found.link, gift_words: shopped } }, alerts))).not.toContain('Example Outdoors');
+  expect(publicParcelResponse({ ...found, link: { ...found.link, gift_words: shopped }, package: { ...found.package, current_stage: 'delivered' } }, alerts)
+    .link.giftWords).toEqual(shopped);
   // Should the name come along anyway, it waits for delivery.
   const named = publicParcelResponse({ ...found, link: { ...found.link, gift_words: words } }, alerts);
   expect(named.link.giftWords).toEqual({ name: null, note: 'Happy birthday!', from: 'Sam', early: true });

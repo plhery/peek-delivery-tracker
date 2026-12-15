@@ -174,7 +174,7 @@ async function call(secret: string, name: string, args: Record<string, unknown> 
 
 /** A stored parcel row, as the database gives it to the server, with a receiver and a postcode that must not reach an assistant. */
 function stored(index: number, stage: string, options: {
-  archived?: boolean; trackingNumber?: string; label?: string; sender?: string; expected?: string; latest?: string;
+  archived?: boolean; trackingNumber?: string; label?: string; sender?: string; expected?: string; latest?: string; shop?: string;
 } = {}) {
   const id = `7d000000-0000-4000-a000-${String(index).padStart(12, '0')}`;
   return {
@@ -187,6 +187,7 @@ function stored(index: number, stage: string, options: {
     archived_at: options.archived ? ago(2) : null,
     expected_delivery: options.expected ?? null,
     dpd_postcode: POSTCODE,
+    ...(options.shop ? { shop_name: options.shop } : {}),
     carrier_data: { receiver_name: RECEIVER, sender_name: options.sender ?? 'Example Shop' },
     tracking_events: [
       { id: `${id}-0`, package_id: id, stage: 'accepted', description: 'Parcel received', location: 'Example Depot', occurred_at: ACCEPTED, provider_event_id: `carrier:${index}:0` },
@@ -330,7 +331,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.10.1' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.11.0' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -1687,7 +1688,7 @@ describe('the MCP endpoint', () => {
   });
 
   it('shares the caller\'s own parcel through one link, changes what it shows, wraps it as a gift, and stops it', async () => {
-    const parcel = stored(8, 'in_transit', { trackingNumber: UPS, label: 'Birthday lamp' });
+    const parcel = stored(8, 'in_transit', { trackingNumber: UPS, label: 'Birthday lamp', shop: 'Amazon' });
     ownParcel(parcel);
     const LINK = 'AbCdEfGhJkMn';
     let live: Record<string, unknown> | null = null;
@@ -1714,7 +1715,7 @@ describe('the MCP endpoint', () => {
 
     const made = await share({});
     expect(made.structuredContent).toEqual({
-      id: parcel.id, link: `https://peek.example/p/${LINK}`, showNumber: false, showName: false, gift: false, created: true,
+      id: parcel.id, link: `https://peek.example/p/${LINK}`, showNumber: false, showName: false, showShop: false, gift: false, created: true,
     });
     expect(made.content![0]!.text).toContain(`Shared: https://peek.example/p/${LINK}`);
     expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/share_account_package', { method: 'POST', body: {
@@ -1722,12 +1723,17 @@ describe('the MCP endpoint', () => {
     } });
     // The name rides in the link's address, as the share sheet puts it there; the database never keeps it.
     expect((await share({ showNumber: true, showName: true })).structuredContent).toEqual({
-      id: parcel.id, link: `https://peek.example/p/${LINK}#n=Birthday%20lamp`, showNumber: true, showName: true, gift: false, created: false,
+      id: parcel.id, link: `https://peek.example/p/${LINK}#n=Birthday%20lamp`, showNumber: true, showName: true, showShop: false, gift: false, created: false,
     });
+    // So does the shop it came from, after the name.
+    expect((await share({ showName: true, showShop: true })).structuredContent).toMatchObject({
+      link: `https://peek.example/p/${LINK}#n=Birthday%20lamp&s=Amazon`, showName: true, showShop: true,
+    });
+    expect((await share({ showShop: true })).structuredContent).toMatchObject({ link: `https://peek.example/p/${LINK}#s=Amazon`, showShop: true });
 
     // A gift's note wraps the link, and its words are kept with it; what a later call leaves out stays.
     expect((await share({ giftNote: ' Happy\nbirthday! ', giftFrom: 'Sam', showName: true })).structuredContent).toEqual({
-      id: parcel.id, link: `https://peek.example/p/${LINK}`, showNumber: true, showName: true, gift: true,
+      id: parcel.id, link: `https://peek.example/p/${LINK}`, showNumber: true, showName: true, showShop: false, gift: true,
       giftNote: 'Happy birthday!', giftFrom: 'Sam', giftNoteNow: false, created: false,
     });
     expect(request.mock.calls.slice(-2).map(([, init]) => (init as { body: Record<string, unknown> }).body)).toEqual([
@@ -1735,6 +1741,11 @@ describe('the MCP endpoint', () => {
       { p_user_id: userId, p_package_id: parcel.id, p_show_number: null, p_gift: null, p_gift_words: { name: 'Birthday lamp', note: 'Happy birthday!', from: 'Sam' } },
     ]);
     expect((await share({ giftNoteNow: true })).structuredContent).toMatchObject({ giftNote: 'Happy birthday!', giftFrom: 'Sam', giftNoteNow: true });
+    expect(live!.gift_words).toEqual({ name: 'Birthday lamp', note: 'Happy birthday!', from: 'Sam', early: true });
+    // A gift keeps its shop with its words, released with its name.
+    expect((await share({ showShop: true })).structuredContent).toMatchObject({ link: `https://peek.example/p/${LINK}`, showShop: true, giftNoteNow: true });
+    expect(live!.gift_words).toEqual({ name: 'Birthday lamp', note: 'Happy birthday!', from: 'Sam', shop: 'Amazon', early: true });
+    expect((await share({ showShop: false })).structuredContent).toMatchObject({ showShop: false });
     expect(live!.gift_words).toEqual({ name: 'Birthday lamp', note: 'Happy birthday!', from: 'Sam', early: true });
     expect(await share({ gift: false, giftNote: 'Hi' })).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('gift link') }] });
     expect(await share({ giftNote: 'x'.repeat(281) })).toMatchObject({ isError: true, content: [{ text: 'A gift\'s note can be at most 280 characters' }] });
@@ -1746,10 +1757,10 @@ describe('the MCP endpoint', () => {
     const again = await call(secret, 'stop_sharing_parcel', { parcel: parcel.id });
     expect(again.result).toMatchObject({ structuredContent: { id: parcel.id, stopped: false }, content: [{ text: expect.stringContaining('was not shared') }] });
     expect(vi.mocked(recordParcelShare).mock.calls).toEqual([
-      ['account', 'started'], ['account', 'changed'], ['account', 'changed'], ['account', 'changed'], ['account', 'stopped'],
+      ['account', 'started'], ...Array.from({ length: 7 }, () => ['account', 'changed']), ['account', 'stopped'],
     ]);
     // Sharing keeps a parcel an email added to verify, as the app's share does (toVerify.ts).
-    expect(service.clearToVerify).toHaveBeenCalledTimes(4);
+    expect(service.clearToVerify).toHaveBeenCalledTimes(8);
   });
 
   it('removes what an email listed for the caller\'s own parcel, and only a list there is', async () => {

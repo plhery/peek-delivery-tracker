@@ -97,6 +97,16 @@ describe('the parcel page’s address', () => {
     expect(parcelShareURL(LINK_ID, { from: 'Sam' }, origin)).toBe(`${origin}/p/${LINK_ID}`);
   });
 
+  it('carries the shop a parcel came from after its name, spelled as Peek stores shops', () => {
+    const origin = 'https://peek.example';
+    const address = parcelShareURL(LINK_ID, { name: 'Boots', shop: ' amazon ' }, origin);
+    expect(address).toBe(`${origin}/p/${LINK_ID}#n=Boots&s=Amazon`);
+    expect(linkWordsFromHash(new URL(address).hash)).toEqual({ name: 'Boots', shop: 'Amazon', note: null, from: null });
+    expect(parcelShareURL(LINK_ID, { shop: 'Small & Co' }, origin)).toBe(`${origin}/p/${LINK_ID}#s=Small%20%26%20Co`);
+    expect(linkWordsFromHash(`#s=${'x'.repeat(60)}`).shop).toHaveLength(40);
+    expect(parcelShareURL(LINK_ID, { shop: '  ' }, origin)).toBe(`${origin}/p/${LINK_ID}`);
+  });
+
   it('follows the address: opening pushes, back and forward work, leaving returns to the door', async () => {
     const { result } = renderHook(() => useParcelLinkRoute());
     expect(result.current).toBeNull();

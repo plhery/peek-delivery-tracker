@@ -161785,6 +161785,7 @@ export interface ApiGiftWords {
   "name": string | null;
   "note": string | null;
   "from": string | null;
+  "shop"?: string | null;
   "early"?: boolean;
 }
 

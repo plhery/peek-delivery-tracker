@@ -666,6 +666,7 @@ export function publicParcelResponse(
     ...((owner || (link.gift === true && !wrapped)) && isRecord(link.gift_words)
       ? { giftWords: {
         name: optionalText(link.gift_words.name), note: optionalText(link.gift_words.note), from: optionalText(link.gift_words.from),
+        ...(typeof link.gift_words.shop === 'string' ? { shop: link.gift_words.shop } : {}),
         ...(link.gift_words.early === true ? { early: true } : {}),
       } }
       // A gift whose sender shows its note early: the note and who it is from, what is inside still kept for delivery.

@@ -12453,6 +12453,7 @@ struct GiftWords: Codable, Equatable, Hashable, Sendable {
     var name: String? = nil
     var note: String? = nil
     var from: String? = nil
+    var shop: String? = nil
     var early: Bool? = nil
 }
 

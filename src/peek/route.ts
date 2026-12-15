@@ -2,6 +2,7 @@ import { useSyncExternalStore } from 'react';
 import { isLandingPath, LANDING_PATH } from '../lib/experience';
 import { cleanLinkText, MAX_GIFT_FROM_LENGTH, MAX_GIFT_NOTE_LENGTH } from './linkModel';
 import { cleanParcelName } from './recents';
+import { shopName } from '../lib/shops';
 import { SAMPLE_LINK_ID, SAMPLE_PATH } from './sample';
 
 const eventName = 'peek-route-change';
@@ -34,22 +35,24 @@ export function parcelLinkURL(id: string, origin = window.location.origin): stri
 }
 
 /**
- * A link's words: its public name and protected gift message. Older links
- * carried all three in the fragment; new gift links fetch them from the server.
+ * A link's words: its public name, the shop it came from and its protected gift message. Older links
+ * carried the name and the message in the fragment; new gift links fetch them from the server.
  */
 export interface LinkWords {
   name: string | null;
   note: string | null;
   from: string | null;
+  /** Left out by links made before a link could name its shop. */
+  shop?: string | null;
 }
 
 const NO_WORDS: LinkWords = { name: null, note: null, from: null };
-const WORD_KEYS = { n: 'name', g: 'note', f: 'from' } as const;
+const WORD_KEYS = { n: 'name', s: 'shop', g: 'note', f: 'from' } as const;
 /** The owner key a page hands the iPhone app in `#k=<key>`. The web has its own copy and never reads it. */
 const OWNER_KEY_WORD = 'k';
 
 /**
- * Reads `#n=<name>&g=<note>&f=<from>`, passing over the `k` of a link meant
+ * Reads `#n=<name>&s=<shop>&g=<note>&f=<from>`, passing over the `k` of a link meant
  * for the iPhone app. A part that is not one of these makes the whole `#`
  * someone else's.
  */
@@ -64,7 +67,7 @@ export function linkWordsFromHash(hash: string): LinkWords {
     let value: string;
     try { value = decodeURIComponent(part.slice(at + 1)); } catch { continue; }
     const word = WORD_KEYS[key as keyof typeof WORD_KEYS];
-    words[word] = word === 'name' ? cleanParcelName(value)
+    words[word] = word === 'name' ? cleanParcelName(value) : word === 'shop' ? shopName(value)
       : cleanLinkText(value, word === 'note' ? MAX_GIFT_NOTE_LENGTH : MAX_GIFT_FROM_LENGTH);
   }
   return words;
@@ -88,10 +91,12 @@ export function linkNameFromHash(hash: string): string | null {
   return linkWordsFromHash(hash).name;
 }
 
-/** A parcel's address with an optional public name. Gift messages are never written into URLs. */
+/** A parcel's address with an optional public name and shop. Gift messages are never written into URLs. */
 export function parcelShareURL(id: string, words: Partial<LinkWords> = {}, origin = window.location.origin): string {
   const name = cleanParcelName(words.name);
-  return parcelLinkURL(id, origin) + (name ? `#n=${encodeURIComponent(name)}` : '');
+  const shop = shopName(words.shop);
+  const fragment = [name && `n=${encodeURIComponent(name)}`, shop && `s=${encodeURIComponent(shop)}`].filter(Boolean).join('&');
+  return parcelLinkURL(id, origin) + (fragment ? `#${fragment}` : '');
 }
 
 /** The name in the open link's address. The address keeps it: a reload or a share still has it. */

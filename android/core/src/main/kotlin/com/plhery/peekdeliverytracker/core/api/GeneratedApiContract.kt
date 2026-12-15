@@ -12326,6 +12326,7 @@ data class GiftWords(
     val name: String? = null,
     val note: String? = null,
     val from: String? = null,
+    val shop: String? = null,
     val early: Boolean? = null,
 )
 

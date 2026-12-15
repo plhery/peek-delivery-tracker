@@ -3,7 +3,7 @@ title: Canpar tracking: numbers, statuses and missed deliveries
 description: Track a Canpar Express parcel in Canada: 22-character barcode and W notice numbers, delivery hours, 5-day SMARTSpot pickup, claims and 1-800-387-9335 phone.
 slug: canpar-tracking
 published: 2026-10-15
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Canpar Express (owned by TFI International) is a private Canadian parcel courier, which says it has more than 800 SMARTSpot pickup points across Canada. Track a parcel on [canpar.com](https://www.canpar.com/en/tracking/track.htm) with its 22-character barcode or `W` delivery notice number, or paste it in the box above. You'll find the barcode in the shop's shipping email, on your order page or on the shipping label.
@@ -12,7 +12,7 @@ Canpar Express (owned by TFI International) is a private Canadian parcel courier
 
 Each Canpar parcel gets its own barcode number, in the shop's shipping confirmation, on the order page and on the label. Still nothing? See [where else to find a tracking number](guide:find-tracking-number).
 
-Parcels today carry one letter (C, D, K, L, S, U, X or Z) followed by 21 digits, 22 characters in all. Canpar's FAQ also describes shorter ones, 8 to 20 digits, which its tracker still finds with the destination postal code.
+Parcels today carry one letter (C, D, K, L, S, U, X or Z) followed by 21 digits, 22 characters in all. Canpar's FAQ also describes shorter ones — one of those letters followed by 8 to 20 digits — which its tracker still finds with the destination postal code.
 
 | Shape (invented) | What it is |
 | --- | --- |
@@ -74,7 +74,7 @@ If tracking says delivered and you have nothing, check the proof of delivery lin
 
 ## Canpar phone number and customer service
 
-Canpar's channels, from its Contact Us page:
+Canpar's channels, as read on canpar.com on 15 December 2026:
 
 - **Phone** 1-800-387-9335, Monday to Friday, 8am to 8pm EST (Quebec: 8am to 5pm EST).
 - **Live chat** from the chat icon at the bottom of canpar.com pages, Monday to Friday, 10am to 7pm EST.
@@ -84,15 +84,15 @@ Have the barcode or W number ready.
 
 ## Tracking Canpar parcels with Peek
 
-[Peek](/) names Canpar as soon as you paste a full 22-character number, or a canpar.com link containing it. For a shorter barcode, a delivery notice (W) number or a pickup or return tag, pick Canpar with "Change": Peek tracks those too, and asks for the destination postal code when Canpar needs it to find a shorter barcode. It doesn't track a sender's reference: look that up on Canpar's own tracker.
+[Peek](/) names Canpar by shape alone as soon as you paste a full 22-character barcode (without waiting on tracking services), or a canpar.com tracking link holding one. For a shorter barcode (one of those eight letters followed by 8 to 20 digits), a delivery notice (`W` + 8 or 9 digits), a pickup tag (`P` + 9 digits) or a return tag (`R` + 8 digits), pick Canpar with "Change": Peek tracks those too, and asks for the destination postal code when Canpar needs it to find a shorter barcode. It doesn't track a sender's reference or other shapes: look those up on Canpar's own tracker.
 
 It shows Canpar's status in Canpar's English words and the expected delivery day. A SMARTSpot parcel shows as ready for pickup, without the shop's name or address. It drops the proof of delivery, recipient, addresses and references. A handoff to a local partner shows as in transit; the partner isn't followed.
 
-Canpar's scan times carry no time zone: Peek reads each on the clock of the scan's place and lists Canpar's own history, shown on a map.
+Canpar's scan times carry no time zone: Peek reads each on the clock of the scan's place (or your own time zone if a scan names no place), lists Canpar's own history on a map, and shows "Times are in your time zone:" and the zone's name under the timeline. The parcel's page has an "Open the Canpar website" link (Canpar's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day Canpar scans the parcel `Out for Delivery-Almost There!`, while Canpar's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while Canpar's own tracker answers, and hourly otherwise. On the day Canpar scans the parcel `Out for Delivery-Almost There!`, from 6 a.m. local time, checks step up to every 2 minutes, slow to every 5 minutes after four hours without news, and return to the regular pace after eight hours without news. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on that day. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. If Canpar still hasn't listed the parcel two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Canpar" link to Canpar's Contact Us page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Canpar yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Canpar" link to Canpar's Contact Us page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
@@ -100,7 +100,7 @@ Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ### What does a Canpar tracking number or W delivery notice number look like?
 
-Current Canpar barcodes are one letter (C, D, K, L, S, U, X or Z) followed by 21 digits (22 characters total), while older barcodes run 8 to 20 digits (tracked with your postal code). A missed-delivery card carries a `W` number (`W` plus 8 or 9 digits) that shows which SMARTSpot holds your parcel.
+Current Canpar barcodes are one letter (C, D, K, L, S, U, X or Z) followed by 21 digits (22 characters total), while older barcodes run one of those letters plus 8 to 20 digits (tracked with your postal code). A missed-delivery card carries a `W` number (`W` plus 8 or 9 digits) that shows which SMARTSpot holds your parcel.
 
 ### How long does Canpar hold a parcel at a SMARTSpot?
 

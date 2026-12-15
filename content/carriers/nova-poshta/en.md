@@ -3,7 +3,7 @@ title: Nova Poshta tracking: numbers, statuses and branches
 description: Nova Poshta (Nova Post) tracking in English: 14-digit EW and international SH/TN numbers, European branches, statuses, 5-day free storage and phone contacts.
 slug: nova-poshta-tracking
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Nova Poshta ("Nova Post" on its English site) is a Ukrainian express carrier delivering to branches, parcel lockers and doors across Ukraine, with Nova Post branches in Poland and other European countries. Track a parcel with its 14-digit express waybill number (EW) or international `SH`/`TN` number on [novaposhta.ua's tracking page](https://novaposhta.ua/en/tracking/), in its app or by pasting it in the box above. The number is at the top of the waybill, in the app and in the arrival notice.
@@ -73,7 +73,7 @@ In Poland, the sender makes the claim; you can claim only if the parcel was deli
 
 ## Nova Poshta customer service and phone number
 
-As listed on Nova Poshta's and Nova Post Poland's sites:
+As read on novaposhta.ua and novapost.com on 15 December 2026:
 
 - **Ukraine, around the clock:** +38 098 450 0609, +38 050 450 0609, +38 093 450 0609 or +38 044 450 0609.
 - **Contact centre** 0 800 500 609, named on the FAQ and locker pages.
@@ -84,9 +84,15 @@ As listed on Nova Poshta's and Nova Post Poland's sites:
 
 ## Tracking Nova Poshta parcels with Peek
 
-Other carriers share the 14-digit shapes, and [Peek](/) never names Nova Poshta from the number alone. Instead it asks the carriers that use them: Nova Poshta first if you search from Ukraine or Moldova or the number starts with 595000, otherwise other carriers but not Nova Poshta. For an SH or TN number, Nova Poshta is the only carrier it asks. If Nova Poshta knows it, Peek shows "Nova Poshta (Ukraine) has this parcel." If not, press "Change" and pick "Nova Poshta (Ukraine)". A tracking link from novaposhta.ua or novapost.com works too. It covers Ukrainian waybills, including those booked at Nova Post branches abroad, and Nova Post's international SH and TN numbers, not Nova Poshta Global references.
+Other carriers share the 14-digit shapes, and [Peek](/) never names Nova Poshta from the number alone. Instead it asks the carriers that use them: Nova Poshta first if the number starts with 595000 or if you search from Ukraine or Moldova, right after DPD Poland if you search from Poland, and after local carriers elsewhere. For an SH or TN international number (except SHOC, SHOP or SHOR), Peek asks Nova Poshta directly — alongside Saudi Post as a last resort when the number starts with RS. If Nova Poshta knows it, Peek shows "Nova Poshta (Ukraine) has this parcel." If not, press "Change" and pick "Nova Poshta (Ukraine)" (which also tracks 14-digit numbers starting with 1). A tracking link from novaposhta.ua (for a 14-digit number) or novapost.com works too. It covers Ukrainian waybills, including those booked at Nova Post branches abroad, and Nova Post's international SH and TN numbers, not Nova Poshta Global references.
 
-It shows Nova Poshta's English wordings, each scan's town on a map, the expected arrival, weight, the branch or locker holding it and the delivery time, and drops names, addresses and payment. When an export names its partner abroad, [UPS](carrier:ups) or [GOFO Express](carrier:gofo), Peek can follow the parcel there. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 from 6 a.m. Kyiv time on the day Nova Poshta scans the parcel out for delivery, while Nova Poshta's own tracker answers; otherwise hourly. Through tracking services, it's hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day under the same condition. It can notify you when the status changes. When another carrier takes over the delivery, Peek follows that carrier's own pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+It shows Nova Poshta's English wordings, each scan's town on a map, the expected arrival, weight, dimensions, the branch or locker holding it and the delivery time, and drops names, addresses and payment. Nova Poshta dates every scan on Kyiv's clock, so for scans outside Ukraine Peek reads the time in that place's own time zone instead; under the timeline it shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the Nova Poshta (Ukraine) website" link (Nova Poshta's English tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead). When an export names its partner abroad, [UPS](carrier:ups) or [GOFO Express](carrier:gofo), Peek can follow the parcel there.
+
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while Nova Poshta's own tracker answers, and hourly otherwise. On the day Nova Poshta scans the parcel out for delivery, from 6 a.m. Kyiv time, checks step up to every 2 minutes, slow to every 5 minutes after four hours without news, and return to the regular pace after eight hours without news. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on that day. When another carrier takes over the delivery, Peek follows that carrier's own pace. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". If Nova Poshta still hasn't listed the parcel two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Nova Poshta (Ukraine) yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Nova Poshta (Ukraine)" link to Nova Poshta's FAQ page (or the partner's support page once handed over). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+
+Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Nova Poshta tracking
 

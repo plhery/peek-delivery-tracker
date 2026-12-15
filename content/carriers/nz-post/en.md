@@ -3,7 +3,7 @@ title: NZ Post tracking: numbers, statuses and missed parcels
 description: Track an NZ Post or CourierPost parcel: where the tracking number is, what each status means, card left, Collect my parcel, delays and how to contact NZ Post.
 slug: nz-post-tracking
 published: 2026-10-15
-updated: 2026-11-17
+updated: 2026-12-15
 ---
 
 NZ Post is New Zealand's state-owned postal service, and its CourierPost courier services are tracked the same way. You can follow a parcel with NZ Post's [Track a parcel](https://www.nzpost.co.nz/tools/tracking) tool on nzpost.co.nz, in the [NZ Post app](https://www.nzpost.co.nz/personal/app) or by pasting the number in the box above.
@@ -80,7 +80,7 @@ If a parcel from abroad shows nothing in NZ Post's tracking yet, check the sende
 
 ## NZ Post tracking contact number
 
-From nzpost.co.nz, Monday to Friday, 8am to 5.30pm New Zealand time, except public holidays:
+As read on nzpost.co.nz on 15 December 2026, Monday to Friday, 8am to 5.30pm New Zealand time, except public holidays:
 
 - Auckland 09 977 0102, Waikato 07 960 0468, Palmerston North 06 952 8600, Wellington 04 897 5675, South Island 03 983 1425.
 - From anywhere: +64 9 977 0102.
@@ -91,13 +91,13 @@ From nzpost.co.nz, Monday to Friday, 8am to 5.30pm New Zealand time, except publ
 
 ## Tracking NZ Post parcels with Peek
 
-[Peek](/) names NZ Post at once for postal numbers ending `NZ` and for 24-character courier labels. A 20-digit number is shared with USPS and others, so Peek asks NZ Post first and names it when it has the parcel; if it can't settle, pick NZ Post with "Change". Links from nzpost.co.nz with `trackid=` work too.
+[Peek](/) names NZ Post by shape alone (without waiting on tracking services) for 24-character courier labels (16 digits, 3 letters, 3 digits and 2 letters) and for almost all 13-character postal numbers ending `NZ` with a valid check digit — except seven two-letter prefixes: `PS` (which Peek checks with NZ Post and then [Bulgarian Posts](carrier:bulgarian-posts)), and `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` (which Peek checks with NZ Post and [Chronopost](carrier:chronopost), asking NZ Post first from New Zealand and Chronopost first elsewhere). For a 20-digit courier parcel number, Peek asks NZ Post automatically only when you track from New Zealand (alongside Swiss Post Cargo and DSV if it starts with `00`); outside New Zealand, or if it can't settle, pick NZ Post with "Change". Links from www.nzpost.co.nz holding the tracking number work too. If you pick NZ Post by hand, Peek accepts only a 20-digit number, a 24-character courier label or a valid 13-character postal number.
 
-Peek reads NZ Post's own tracking and shows the status, each scan with its depot on a map and the time of delivery. `Delivered` appears in Peek's own words; the rest as NZ Post writes them. It drops the recipient, signatures and the delivery photo, shows no expected delivery date or collection location, and can't redirect a parcel or set Leave my parcel.
+Peek reads NZ Post's own tracking and shows the status, each scan with its depot on a map and the time of delivery. `Delivered` appears in Peek's own words; the rest as NZ Post writes them. NZ Post reports overseas scans on Auckland's clock, so Peek re-dates scans abroad to that country's clock where the depot or origin names one; under the timeline it shows "Times are in your time zone:" and the zone's name. It drops the recipient, signatures, delivery descriptions and the delivery photo, shows no expected delivery date or collection location, and can't redirect a parcel or set Leave my parcel. The parcel's page has an "Open the NZ Post website" link (NZ Post's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. New Zealand time on the day NZ Post shows `With courier for delivery`, while NZ Post's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while NZ Post's own tracker answers, and hourly otherwise. On the day NZ Post shows `With courier for delivery`, from 6 a.m. New Zealand time, checks step up to every 2 minutes, slow to every 5 minutes after four hours without news, and return to the regular pace after eight hours without news. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on that day. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. If NZ Post still hasn't listed the parcel two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from NZ Post" link to NZ Post's contact and support page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to NZ Post yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from NZ Post" link to NZ Post's contact and support page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 

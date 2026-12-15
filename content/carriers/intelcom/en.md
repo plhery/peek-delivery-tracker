@@ -3,7 +3,7 @@ title: Intelcom / Dragonfly tracking: numbers, statuses, contact
 description: Track an Intelcom or Dragonfly parcel in Canada: where the tracking number is, what the cheerful statuses mean, missed deliveries, scams and phone numbers.
 slug: intelcom-dragonfly-tracking
 published: 2026-10-15
-updated: 2026-11-17
+updated: 2026-12-15
 ---
 
 Intelcom is a Montreal last-mile courier that delivers online orders across Canada for shops such as Amazon, Walmart and Canadian Tire. Outside Quebec it now trades as Dragonfly (Dragonfly Shipping), so the same parcel may say either name. Track it on dragonflyshipping.ca or intelcom.ca with the number from the shop's shipping email or order page, or paste that number in the box above.
@@ -16,12 +16,13 @@ Dragonfly's own rule is simple: a number starts with letters and ends with digit
 
 | Example (invented) | What it is |
 | --- | --- |
-| `INTLCM4829173640` | `INTLCM` and 10 digits, Intelcom's own prefix. |
+| `INTLCM4829173640` | `INTLCM` and 8 to 20 digits, Intelcom's own prefix. |
 | `INTLCMA482917364` | `INTLCM`, a letter and 9 digits. |
 | `CRIN48291736405829` | `CRIN` and 14 digits, seen on some parcels. |
+| `SE261215A123` | `SE`, six date digits and four letters or digits (at least one letter), used on some partner parcels. |
 | `BKMZ482917364058` | Letters then digits: a shop's own reference, also accepted. |
 
-Number not working on the tracking page? Dragonfly gives three reasons: the shop hasn't told it about the parcel yet, the number isn't letters followed by digits, or it's more than three months old. If it still fails, ask the shop. Peek takes a `CRIN` number with 13 digits instead of 14 for Colis Privé, not Intelcom. For other formats, see [which carrier a number belongs to](guide:tracking-number-formats).
+Number not working on the tracking page? Dragonfly gives three reasons: the shop hasn't told it about the parcel yet, the number isn't letters followed by digits, or it's more than three months old. If it still fails, ask the shop. For other formats, see [which carrier a number belongs to](guide:tracking-number-formats).
 
 Returns get a separate Dragonfly return tracking number. Keep it handy: the driver may ask for it.
 
@@ -68,26 +69,25 @@ Damaged or missing items, and parcels shown as lost, go to the shop: Dragonfly d
 
 ## Intelcom contact number and customer service
 
-The channels on Intelcom's and Dragonfly's sites:
+As read on dragonflyshipping.ca on 15 December 2026:
 
-- **Dragonfly (outside Quebec):** toll free 1-833-622-1570.
-- **Intelcom (Quebec):** (514) 807-6086, toll free 1-833-640-2301.
-- **Hours** for both: Monday to Friday 8 a.m. to 11 p.m., weekends 9 a.m. to 8 p.m. (Eastern time).
-- **Form** on the [Dragonfly support page](https://dragonflyshipping.ca/en/support/), answered within 72 hours, and a chat button.
+- **Phone (Dragonfly):** toll free 1-833-622-1570.
+- **Hours:** Monday to Friday 8 a.m. to 11 p.m., Saturday and Sunday 9 a.m. to 8 p.m. (Eastern time).
+- **Online:** the form on the [Dragonfly support page](https://dragonflyshipping.ca/en/support/), answered within 72 hours, and a live chat button. Within Quebec, Intelcom keeps its own brand and site at intelcom.ca.
 
 Agents see the same tracking information you do, so have the number ready and expect no more detail than the page shows.
 
-> Dragonfly never asks for payment or personal information to deliver a parcel. Its texts come only from 87225, with links only to dragonflyshipping.ca (intelcom.ca for Intelcom). Forward suspicious messages to report-fraud@intelcom.ca.
+> Dragonfly never asks for payment or personal information to deliver a parcel. Its texts come only from 87225, with links only to dragonflyshipping.ca. Forward suspicious messages to report-fraud@intelcom.ca.
 
 ## Tracking Intelcom parcels with Peek
 
-[Peek](/) names Intelcom at once for `INTLCM` numbers like those above, and for any intelcom.ca or dragonflyshipping.ca link with `tracking-id=` in it, whatever the number inside. A `CRIN` number is named only if a tracking service names Intelcom; otherwise pick "Intelcom / Dragonfly" with "Change" as you add it, or "Change carrier" on a parcel already added. Shop references aren't recognised from the number, but once you pick Intelcom / Dragonfly, Peek sends them as they are.
+[Peek](/) names Intelcom / Dragonfly by shape alone (without waiting on tracking services) for `INTLCM` numbers (`INTLCM` and 8 to 20 digits, or `INTLCM`, a letter and 9 digits), and for a tracking link from intelcom.ca or dragonflyshipping.ca holding a tracking number. For a `CRIN` number (`CRIN` and 14 digits), Peek asks Intelcom / Dragonfly directly and names it once it answers. For an `SE` partner number with a six-digit date and at least one letter in its last four characters (such as invented `SE261215A123`), Peek asks Stallion Express first and then Intelcom / Dragonfly (an `SE` number followed by 10 digits alone is taken for Amazon Logistics). Shop references aren't recognised from the number: pick "Intelcom / Dragonfly" with "Change" as you add it (or "Change carrier" on a parcel already added), and Peek sends any 6 to 40 letters and digits as they are.
 
-Peek reads Dragonfly's tracking directly and shows the status in its English words, as written, even for Quebec parcels. Each step has its exact time; Dragonfly gives no place for it. Peek shows the expected delivery, a time window once the parcel is with the driver and a day before that, and for big shops such as Amazon, Walmart or Canadian Tire the sender's name. When Dragonfly gives the recipient's name, Peek shows it only to you, under "Recipient"; someone you share the parcel with doesn't see it. Peek drops the driver's name, your address and phone number and the proof of delivery, and shows no pickup point or weight. It can't change the delivery or show the photo.
+Peek reads Dragonfly's tracking directly and shows the status in its English words, as written, even for Quebec parcels. Each step has its exact time; Dragonfly gives no place for it. Under the timeline Peek shows "Times are in your time zone:" and the zone's name. Peek shows the expected delivery, a time window once the parcel is with the driver and a day before that, and for big shops such as Amazon, Walmart or Canadian Tire the sender's name. When Dragonfly gives the recipient's name, Peek shows it only to you, under "Recipient"; someone you share the parcel with doesn't see it. Peek drops the driver's name, your address and phone number and the proof of delivery, and shows no pickup point or weight. It can't change the delivery or show the photo. The parcel's page has an "Open the Intelcom / Dragonfly website" link (Dragonfly's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Dragonfly scans the parcel out for delivery, every 2 minutes (from half an hour before the time window, when Dragonfly gives one) while Dragonfly's own tracker answers. Peek counts that day in UTC, as Dragonfly dates its scans, so it ends at 7 p.m. Eastern time (4 p.m. Pacific), an hour later in summer: an evening delivery after that gets no 2-minute checks, though Dragonfly delivers until 10 p.m. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Dragonfly's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes while Dragonfly's own tracker answers, and hourly otherwise. On the day Dragonfly scans the parcel out for delivery, from 6 a.m. on its clock (and from half an hour before the time window when Dragonfly gives one), checks step up to every 2 minutes; when Dragonfly gives no time window, checks slow to every 5 minutes after four hours without news and return to the regular pace after eight hours. When Dragonfly dates scans in UTC rather than a local offset, Peek counts that day in UTC, so it ends at 7 p.m. Eastern time (4 p.m. Pacific), an hour later in summer: an evening delivery after that gets no 2-minute checks, though Dragonfly delivers until 10 p.m. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". If Dragonfly still hasn't listed the parcel two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Intelcom / Dragonfly" link to Dragonfly's support page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Intelcom / Dragonfly yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Intelcom / Dragonfly" link to Dragonfly's support page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
@@ -116,8 +116,6 @@ Yes, one company. Since May 2024 Intelcom has traded as Dragonfly outside Quebec
 - [Dragonfly: A counter delivery, at your convenience](https://dragonflyshipping.ca/en/convenient-counter-delivery/) – barcode, 5 days
 - [Dragonfly: Home](https://dragonflyshipping.ca/en/) – network, seven-day delivery
 - [Dragonfly: International expansion](https://dragonflyshipping.ca/en/press/news/dragonfly-international-expansion/) – Intelcom and Dragonfly names, founded 1986
-- [Intelcom: FAQ](https://intelcom.ca/en/faq/) – Intelcom's numbers and text messages
-- [Intelcom: Support](https://intelcom.ca/en/support/) – Quebec phone numbers, hours
 - [Dragonfly: Tracking page script](https://dragonflyshipping.ca/assets/js/itc.min.2.41.0.493.js) – status wording by page language
 - [Intelcom: Consignee email notifications](https://developers.intelcomexpress.com/docs/consignee-email-notifications) – notification types
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads

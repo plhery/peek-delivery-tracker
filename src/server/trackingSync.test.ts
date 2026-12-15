@@ -4116,7 +4116,8 @@ describe('TrackingSyncService', () => {
     const report = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) };
     const parcels = [
-      { id: 'origin', user_id: 'owner', carrier: 'gls-de', tracking_number: 'TEST0001', carrier_data: {} },
+      // A GLS parcel number, which GLS requires the postcode for (a Track ID does not).
+      { id: 'origin', user_id: 'owner', carrier: 'gls-de', tracking_number: '12345678901', carrier_data: {} },
       { id: 'local', user_id: 'owner', carrier: 'swiss-post', tracking_number: 'TEST0002', carrier_data: {} },
       { id: 'gone', user_id: 'owner', carrier: 'dpd-de', tracking_number: 'TEST0003' },
       { id: 'unrelated', user_id: 'owner', carrier: 'ctt', tracking_number: 'TEST0004' },
@@ -4133,7 +4134,7 @@ describe('TrackingSyncService', () => {
     });
     await expect(new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null).sync())
       .resolves.toMatchObject({ checked: 4 });
-    expect(adapter.fetch.mock.calls.map(([, number]) => number)).toEqual(['TEST0001', 'TEST0006', 'TEST0004', 'TEST0005']);
+    expect(adapter.fetch.mock.calls.map(([, number]) => number)).toEqual(['12345678901', 'TEST0006', 'TEST0004', 'TEST0005']);
     expect(client.getPackage.mock.calls.map(([id]) => id)).toEqual(['local', 'gone', 'unrelated', 'unread']);
     expect(report).toHaveBeenCalledExactlyOnceWith(failure, { component: 'tracking', operation: 'reread_merged_parcel' });
   });

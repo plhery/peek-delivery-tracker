@@ -3,7 +3,7 @@ title: DPD Switzerland tracking: statuses, delivery and contact
 description: Track a DPD Switzerland parcel: 14-digit 060 numbers, myDPD statuses, Predict 1-hour slots, 7-day Pickup Locations, missed deliveries and contact phone.
 slug: dpd-switzerland-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 DPD Switzerland (DPD (Schweiz) AG in Buchs ZH, part of Geopost) delivers parcels across Switzerland with over 1,000 DPD Pickup Locations. Track your shipment on [myDPD](https://www.dpdgroup.com/ch/mydpd/) with its 14-digit parcel number (Swiss shipments start with 060), or paste it in the box above. The number usually arrives in the shop's shipping email or on DPD's missed-delivery notification card.
@@ -14,8 +14,8 @@ You usually get the parcel number by email, often from the shop. After a missed 
 
 | Number (invented) | What it is |
 | --- | --- |
-| `06090000000000` | The 14-digit parcel number. DPD's claim forms say Swiss ones start with 060. |
-| `06090000000000U` | The same with a check character after it, which DPD's Swiss pages don't mention. |
+| `06094829105736` | The 14-digit parcel number. DPD's claim forms say Swiss ones start with 060. |
+| `06094829105736E` | The same with a check character after it, which DPD's Swiss pages don't mention. |
 
 The card's notification number, starting P00, isn't the parcel number: it books a new delivery. If myDPD finds nothing, the parcel may not have reached DPD yet, the number may be over 31 days old and archived or it may be wrong (DPD's have 14 digits). Fourteen digits also fit [DPD Germany](carrier:dpd-de), [DPD France](carrier:dpd-fr), [DPD UK](carrier:dpd-uk), SEUR, BRT and others, so check which carrier the shop's email names.
 
@@ -62,22 +62,26 @@ The sender holds the contract with DPD, so DPD sends you to the sender for damag
 
 ## DPD Switzerland contact number and customer service
 
-As listed on DPD's Swiss pages on 10 October 2026, for the whole country:
+As read on dpd.com/ch on 15 December 2026:
 
-- **Phone:** 058 311 13 13, Monday to Friday 8 am to 6 pm, at most CHF 0.08 a minute; from abroad, +41 58 311 13 13. On 24 and 31 December 2026, 8 am to noon.
+- **Phone:** 058 311 13 13, Monday to Friday 8 am to 6 pm (Swiss time), at most CHF 0.08 a minute; from abroad, +41 58 311 13 13. On 24 and 31 December 2026, 8 am to noon (Swiss time).
 - **Contact form:** the "Contact DPD" button on DPD's [support page](https://www.dpd.com/ch/en/support-centre/your-request/).
-- **Email:** none for recipients.
+- **Email:** none listed for recipients on DPD Switzerland's contact pages.
 - **Self-service:** myDPD and the myDPD app.
 
 > DPD warns of fraud attempts by SMS, WhatsApp and email, such as messages from numbers starting +63 or +212 or emails asking you to pay transport costs. Don't open or follow them. DPD lists no-replyinvoicing@dpd.ch, import@dpd.ch, export@dpd.ch and faktura@dpd.ch as genuine. Report fake sites at antiphishing.ch.
 
 ## Tracking a DPD Switzerland parcel with Peek
 
-[Peek](/) takes the 14 digits, with or without the check character, and asks the likely carriers, usually DPD Switzerland first. DPD Switzerland answers only for parcels DPD places in Switzerland: you'll see "DPD Switzerland has this parcel." or can pick it with "Change", as you must for 14-digit numbers starting 10, which Peek doesn't ask DPD Switzerland about. For numbers starting 1550, Peek asks DPD UK first and DPD Switzerland in the same first round. A dpd.com or dpdgroup.com link with `parcelNumber=` works too: one whose path starts with `/ch/` is read as DPD Switzerland, and one starting with another country, such as `/de/`, as that country's DPD when Peek follows it.
+[Peek](/) takes 14 digits, with or without the DPD check character, and asks the matching carriers together. For 14-digit numbers starting `060` or `061`, Peek prefers DPD Switzerland when it knows the parcel (asking DPD Switzerland together with other matching networks such as DPD Belgium, DPD Netherlands, DPD Germany and, for `060`, Hermes Germany). For numbers starting `1550`, Peek asks DPD UK (preferred) together with DPD Switzerland and other DPD networks. DPD Switzerland answers only for parcels DPD places in Switzerland: you'll see "DPD Switzerland has this parcel." or can pick it with "Change", as you must for 14-digit numbers starting `10` unless typed in the box on this page (which asks DPD Switzerland first from any country). Picked by hand, Peek accepts at DPD Switzerland 14 digits, with or without a valid DPD check character. A tracking link from dpd.com or dpdgroup.com carrying the parcel number works too: a Swiss link is read as DPD Switzerland, and a link for another DPD country is read as that country's DPD when Peek follows it.
 
 The optional "Delivery postcode" field takes any country's format and is sent to DPD and, when needed, to tracking services. Without it you get one line per step and the expected day, when DPD has one. With it, DPD's scans appear on the map with town and country, plus its notices, the delivery window (in Swiss time), the sender's name and the weight. If DPD refuses the postcode, the parcel page says so and offers "Edit postcode".
 
-At a Pickup Location the shop is named when DPD names it, its address usually only with the postcode. Statuses stay in DPD's English, except plain `Delivered`, shown as "Delivered" in your language. Your name, address and the proof-of-delivery link are dropped. Peek checks up to every 10 minutes (up to every 2 once out for delivery, every 5 when it has to open DPD's tracker in a browser) and can notify you of every scan, important steps or delivery day only. The faster checks run on the day DPD scans the parcel out for delivery, from 6 a.m. local time (when DPD gives a delivery window, from half an hour before it opens), and only while DPD's own tracker answers; through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on that day. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It doesn't follow the parcel to another carrier.
+At a Pickup Location the shop is named when DPD names it, its address usually only with the postcode. Statuses stay in DPD's English, except plain `Delivered`, shown as "Delivered" in your language. Your name, address and the proof-of-delivery link are dropped. "Open the DPD Switzerland website" opens the parcel's page on dpdgroup.com/ch/mydpd (or the tracking service's site while only a tracking service has answered).
+
+While DPD Switzerland's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DPD scans the parcel out for delivery, from 6 a.m. Swiss time—or from half an hour before DPD's delivery window opens once DPD gives one—those 10-minute checks step up to every 2 minutes when DPD's direct feed answers, or every 5 minutes while Peek opens DPD's page in a browser; without a delivery window, those faster checks slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours, while parcels with a window keep the faster pace through it. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Peek can notify you of every scan, important steps or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under DPD Switzerland, if DPD still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to DPD Switzerland yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from DPD Switzerland" link to DPD Switzerland's support form. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek doesn't follow the parcel to another carrier.
 
 ## Questions about DPD Switzerland tracking
 
@@ -87,7 +91,7 @@ As a rule one day for a domestic parcel, from the start of the order, says DPD. 
 
 ### What time does DPD deliver in Switzerland, and does it deliver on Saturdays?
 
-DPD publishes no fixed delivery hours; if the sender booked Predict, you receive a one-hour time slot by SMS or email on delivery day. DPD doesn't say whether it delivers to homes on Saturdays; Pickup Locations can be used on Saturdays, and DPD's holiday table lists Saturday 28 November 2026 as a delivery day.
+DPD Switzerland's pages list no fixed delivery hours; if the sender booked Predict, you receive a one-hour time slot by SMS or email on delivery day. DPD doesn't say whether it delivers to homes on Saturdays; Pickup Locations can be used on Saturdays, and DPD's 2026 holiday table listed Saturday 28 November 2026 as a delivery day.
 
 ### How long does a DPD Pickup Location in Switzerland hold my parcel?
 
@@ -99,7 +103,7 @@ The P00 number on a missed-delivery card isn't the parcel tracking number: enter
 
 ### How do I contact DPD Switzerland customer service?
 
-Call 058 311 13 13 (+41 58 311 13 13 from abroad, Monday to Friday 8 am to 6 pm, up to CHF 0.08/min) or use the "Contact DPD" form on DPD's support page. DPD Switzerland lists no customer service email address.
+Call 058 311 13 13 (+41 58 311 13 13 from abroad, Monday to Friday 8 am to 6 pm Swiss time, up to CHF 0.08/min) or use the "Contact DPD" form on DPD's support page. DPD Switzerland's contact pages list no customer service email address.
 
 :::sources
 - [DPD Switzerland: Parcel tracking](https://www.dpd.com/ch/en/mydpd/) – Predict, changes, Pickup Locations
@@ -112,7 +116,9 @@ Call 058 311 13 13 (+41 58 311 13 13 from abroad, Monday to Friday 8 am to 6 pm,
 - [DPD Switzerland: Parcel not delivered, what to do?](https://www.dpd.com/ch/en/news/parcel-not-delivered-what-to-do/) – attempts, return
 - [myDPD: Help](https://www.dpdgroup.com/ch/mydpd/api/help?lang=en) – number, card, 7 days, timing
 - [myDPD: English translations](https://www.dpdgroup.com/ch/mydpd/api/translations/DPD-CH/en) – labels, verification, not found
-- [myDPD: Tracking](https://www.dpdgroup.com/ch/mydpd/?lang=de) – verified phone number
+- [myDPD: Tracking](https://www.dpdgroup.com/ch/mydpd/) – online parcel tracking
+- [myDPD: Redelivery login](https://www.dpdgroup.com/ch/mydpd/fmp/login) – booking a new delivery with SMS code or P00 number
+- [myDPD: Tracking (German)](https://www.dpdgroup.com/ch/mydpd/?lang=de) – verified phone number
 - [DPD Switzerland: Paket kaputt angekommen](https://www.dpd.com/ch/de/news/paket-kaputt-angekommen-was-tun/) – damage
 - [DPD Switzerland: AGB Business](https://www.dpd.com/wp-content/uploads/sites/223/2022/04/202204-AGB-Business-2022-DE.pdf) – neighbours, transit times
 - [DPD Switzerland: Impressum](https://www.dpd.com/ch/de/impressum/) – no email

@@ -3,7 +3,7 @@ title: Pošta Slovenije tracking: statuses, pickup and contacts
 description: Track a Pošta Slovenije (Post of Slovenia) parcel on MojaPošta: 13-character SI and foreign barcodes, English statuses, PS Paketomat (60h) and 080 14 00.
 slug: posta-slovenije-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Track a Pošta Slovenije (Post of Slovenia) parcel or registered item on [moja.posta.si/tracking](https://moja.posta.si/tracking) (English switch available), in the MojaPošta app or by pasting your 13-character `SI` or foreign postal acceptance number (*sprejemna številka*) in the box above. A PS Paketomat locker holds an item for 60 hours, then a post office for 5 days, and customer care answers on 080 14 00 (+386 2 449 20 00 from abroad) or info@posta.si.
@@ -67,7 +67,7 @@ Pošta Slovenije delivers most domestic items the day after posting (D+1), at th
 
 ## Pošta Slovenije contact and customer service
 
-Pošta Slovenije's channels, as posta.si lists them:
+As read on posta.si on 15 December 2026:
 
 - **Contact centre:** 080 14 00, free from Slovenia, Monday to Friday 7.00 to 17.00 Slovenian time.
 - **Phone:** +386 2 449 20 00 (on the English contact page).
@@ -78,11 +78,15 @@ Pošta Slovenije's channels, as posta.si lists them:
 
 ## Tracking Pošta Slovenije with Peek
 
-A postal number ending `SI` that starts with C, E, L or R and has a valid check digit is Pošta Slovenije's by its shape, so [Peek](/) names Pošta Slovenije straight away. For one with other letters, Peek asks Pošta Slovenije (and [Chronopost](carrier:chronopost)) at once and shows "Pošta Slovenije has this parcel." when it knows the number. If not yet, you see "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit Pošta Slovenije isn't asked, and its lookup refuses the number even when picked by hand: check it for a typo. A moja.posta.si tracking link can be pasted too, and always names Pošta Slovenije.
+A valid 13-character international postal number ending `SI` that starts with `C`, `E`, `L` or `R` names Pošta Slovenije at once in [Peek](/). One starting with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` and ending `SI` names [Chronopost](carrier:chronopost) at once, and `PS` ending `SI` asks Bulgarian Posts (unless typed in the box on this page, which asks Pošta Slovenije first). For any other valid two-letter prefix ending `SI`, Peek asks Pošta Slovenije first (preferring it when it knows the parcel, with Chronopost only as a last resort after tracking services when a country is known) and shows "Pošta Slovenije has this parcel." when it knows the number. If neither Pošta Slovenije nor tracking services find it yet, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." With a wrong check digit Pošta Slovenije isn't asked, and picked by hand Peek accepts at Pošta Slovenije only a valid 13-character international postal number: check it for a typo. A moja.posta.si tracking link can be pasted too, and always names Pošta Slovenije.
 
-An item from abroad keeps its foreign post's number. When the foreign post says it's coming to Slovenia, or names no destination and you track it from Slovenia, Peek asks Pošta Slovenije too and follows the parcel there once Pošta Slovenije shows a scan no older than the foreign post's newest; the foreign post's steps stay. Pošta Slovenije's lookup takes any postal number, so you can also pick "Pošta Slovenije" with "Change", or paste a moja.posta.si tracking link for it.
+An item from abroad keeps its foreign post's number. When the foreign post says it's coming to Slovenia, or names no destination and you track it from Slovenia, Peek asks Pošta Slovenije too and follows the parcel there once Pošta Slovenije shows a scan no older than the foreign post's newest; the foreign post's steps stay. Picked by hand, Peek accepts any valid 13-character international postal number for Pošta Slovenije, so you can also pick "Pošta Slovenije" with "Change", or paste a moja.posta.si tracking link for it.
 
-Peek reads the service behind the MojaPošta app. While you have the parcel open in Peek, or on its delivery day with notifications on, Peek asks Pošta Slovenije directly up to every 10 minutes, or every 2 minutes from 6 a.m. Slovenian time on the day Pošta Slovenije scans the parcel out for delivery, while its tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly; after seven days without news at "Label created", every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …", the note "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from Pošta Slovenije" link. It can notify you of "Every scan", "Important steps" or "Delivery only". Each step goes on a map with its post office. Peek also shows the delivery time and the post office where the parcel waits (never a locker). There's no expected delivery day or weight. A step abroad is read on that country's clock, or on Slovenian time in a country with several time zones such as the US, which can put it hours off. Statuses keep Pošta Slovenije's English wording, detail line included.
+Peek reads the service behind the MojaPošta app. Each step goes on a map with its post office. Peek also shows the delivery time and the post office where the parcel waits (never a locker). There's no expected delivery day or weight. A step abroad is read on that country's clock when it has a single time zone; in a country with several time zones such as the US, it keeps its local clock (and any foreign office-of-exchange code) without an offset. Statuses keep Pošta Slovenije's English wording, detail line included. "Open the Pošta Slovenije website" opens the parcel's page on moja.posta.si (or the tracking service's site while only a tracking service has answered).
+
+While Pošta Slovenije's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Pošta Slovenije scans the parcel out for delivery, from 6 a.m. Slovenian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. It can notify you of "Every scan", "Important steps" or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Pošta Slovenije, if Pošta Slovenije still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Pošta Slovenije yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Pošta Slovenije" link to Pošta Slovenije's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 ## Questions about Pošta Slovenije tracking
 
@@ -104,7 +108,7 @@ Yes: enter the foreign post's 13-character S10 barcode on MojaPošta or Peek. Po
 
 ### How do I contact Pošta Slovenije about tracking?
 
-Call 080 14 00 (free within Slovenia, Mon–Fri 7.00–17.00) or +386 2 449 20 00 from abroad, or email sledenje.posiljk@posta.si (tracking) or info@posta.si.
+Call 080 14 00 (free within Slovenia, Mon–Fri 7.00–17.00 Slovenian time) or +386 2 449 20 00 from abroad, or email sledenje.posiljk@posta.si (tracking) or info@posta.si.
 
 :::sources
 - [Pošta Slovenije: MojaPošta Parcel tracking](https://moja.posta.si/tracking) – English tracker, number shape, two-month window, statuses, help contact

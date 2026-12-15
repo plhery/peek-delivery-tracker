@@ -3,22 +3,22 @@ title: Ecoscooting tracking: statuses, pickup points and contact
 description: Track an Ecoscooting parcel in Spain or Portugal: which number to use, what its statuses mean, missed deliveries, parcelshops and how to reach Ecoscooting.
 slug: ecoscooting-tracking
 published: 2026-10-12
-updated: 2026-11-20
+updated: 2026-12-15
 ---
 
 Ecoscooting is a delivery company for online orders from cross-border platforms in Spain and Portugal. It only does the last leg: the local delivery to your door or to a pickup point. Track the parcel on ecoscooting.com with the number from Ecoscooting's emails, or paste it in the box above.
 
 ## Ecoscooting tracking number
 
-The number is in Ecoscooting's emails, which start once the parcel begins its journey; the delivery email has it in the subject. Ecoscooting publishes no SMS sender name.
+The number is in Ecoscooting's emails, which start once the parcel begins its journey; the delivery email has it in the subject. Ecoscooting's pages list no SMS sender name.
 
-Ecoscooting publishes no number format. Its numbers come in these shapes (digits invented):
+Ecoscooting's pages list no number format. Its numbers come in these shapes (digits invented):
 
 | Shape | What it is |
 | --- | --- |
-| `CNESP12345678901234567890` | `CNESP` and 20 digits, a parcel for Spain. |
-| `CNPRT00000000000000000000` | `CNPRT` and 20 digits, a parcel for Portugal. |
-| `280010000123456789` | 18 digits, Ecoscooting's label in Spain: the postcode, `0000`, then 9 digits. |
+| `CNESP48291057364918273649` | `CNESP` and 20 digits, a parcel for Spain. |
+| `CNPRT48291057364918273649` | `CNPRT` and 20 digits, a parcel for Portugal. |
+| `280010000482910573` | 18 digits, Ecoscooting's label in Spain: the postcode, `0000`, then 9 digits. |
 
 Numbers that look close belong elsewhere. On an AliExpress order you usually see an `LP` number with 14 digits: that's AliExpress's logistics reference, tracked with [Cainiao](carrier:cainiao). A parcel from China clears customs before the local delivery, for example with [CACESA](carrier:cacesa), a customs agent. If ecoscooting.com doesn't know your number, track the one on the order page. More in [tracking a parcel from China](guide:tracking-from-china).
 
@@ -72,24 +72,26 @@ Ecoscooting's pages say nothing about damaged parcels, claim deadlines or compen
 
 ## Ecoscooting contact: phone, email and chat
 
-As listed on ecoscooting.com on 14 November 2026:
+As read on ecoscooting.com on 15 December 2026:
 
 - **Spain:** +34 912 15 93 69, or the free line +34 800 00 03 69; customersupport@ecoscooting.com.
 - **Portugal:** +351 300 609 006; suportecliente@ecoscooting.com.
-- **Hours:** Monday to Friday 9:00 to 18:00, Saturday and Sunday 9:00 to 13:00.
+- **Support hours:** Monday to Friday 9:00 to 18:00, Saturday and Sunday 9:00 to 13:00 (no time zone stated).
 - **Chat and a contact form** on the customer service page, which also says where to download Spain's official complaint sheet ("Hoja de reclamaciones").
 
 Ecoscooting's legal notice gives another number, 931 222 879, for queries and complaints, and says it provides official complaint sheets where the law requires them. The company is Ecoscooting Delivery, S.L., with its registered office in San Fernando de Henares, near Madrid.
 
 ## Tracking Ecoscooting parcels with Peek
 
-[Peek](/) recognises a `CNESP` or `CNPRT` number with 20 digits as Ecoscooting's straight away, and most 18-digit Spanish labels that start with the postcode and then `0000`. For a SHEIN parcel number (`C` or `E`, a six-digit date, then 8 digits), which [Paack](carrier:paack) also delivers in Spain, Peek asks Ecoscooting whether it knows it. Another 18-digit number could also be [bpost](carrier:bpost)'s or GLS Spain's. If Ecoscooting isn't offered, press "Change" and pick it, or paste the ecoscooting.com tracking link, which names Ecoscooting.
+[Peek](/) names Ecoscooting at once for `CNESP` or `CNPRT` with 20 digits, for `ESP` + 5 digits + `1234` + 11 digits or `PRT` + 7 digits + `1234` + 9 digits (putting `CN` back in front), and for 18-digit Spanish labels starting with a Spanish postcode (`01` to `52` and three digits) followed by `0000` and nine digits—except those starting `3232`, `35` or `44`. For `3232` followed by one digit, `0000` and nine digits, Peek asks Ecoscooting and [bpost](carrier:bpost) together (both preferred; if both know it, you choose yours); for `35` followed by three digits, `0000` and nine digits, Peek asks Ecoscooting (preferred) and AliExpress / Cainiao together; and for `44` followed by three digits, `0000` and nine digits, Peek names Quickpac at once. For a SHEIN parcel number (`C` or `E`, a six-digit date, then 8 digits), which [Paack](carrier:paack) also delivers in Spain, Peek asks Ecoscooting (together with CACESA for `C` numbers) in Spain and Portugal or from the box on this page; elsewhere Ecoscooting is asked only as a last resort after tracking services. Another 18-digit number isn't asked of Ecoscooting automatically unless typed in the box on this page or picked with "Change". Picked by hand, Peek accepts at Ecoscooting an 18-digit number, a `CNESP` or `CNPRT` reference (with or without `CN` in the `1234` format above) or a SHEIN package number. Pasting an ecoscooting.com tracking link names Ecoscooting at once.
 
 When Cainiao or CACESA gives a `CNESP` or `CNPRT` number, or a label Peek recognises as Ecoscooting's, Peek follows the parcel on to Ecoscooting; another 18-digit number is followed only when Cainiao or CACESA names Ecoscooting as the carrier.
 
-Peek shows the status, the history with Ecoscooting's exact times but no places, the weight, the delivery time and, once the parcel reaches a parcelshop, its name and address, kept after you pick it up. There's no expected delivery date. Times show in your time zone; on peektracker.com and in the iPhone and Android apps, a line at the end of the history says so: "Times are in your time zone: …". When the courier leaves the parcel at the pickup point (`Delivered to PUDO`), Peek still shows "Out for delivery"; it switches to "Ready for pickup" only once the point has received it. Wait for the email or SMS with the PIN all the same. Peek leaves out the PIN, the shop's phone and hours, your postcode and order references. While the parcel is on its way, your own map's route can end at your town; shared links don't show it. Lines appear in Ecoscooting's English, except a plain `Out for delivery`, which shows in Peek's own words. Ecoscooting never says a number doesn't exist, so a wrong number simply stays without updates.
+Peek shows the status, the history with Ecoscooting's exact times but no places, the weight, the delivery time and, once the parcel reaches a parcelshop, its name and address, kept after you pick it up. There's no expected delivery date. Times show in your time zone; on peektracker.com and in the iPhone and Android apps, a line at the end of the history says so: "Times are in your time zone: …". When the courier leaves the parcel at the pickup point (`Delivered to PUDO`), Peek still shows "Out for delivery"; it switches to "Ready for pickup" only once the point has received it. Wait for the email or SMS with the PIN all the same. Peek leaves out the PIN, the shop's phone and hours, your postcode and order references. While the parcel is on its way, your map's route in your Peek account can end at your town; shared links don't show it. Lines appear in Ecoscooting's English, except a plain `Out for delivery`, which shows in Peek's own words. "Open the Ecoscooting website" opens the parcel's page on ecoscooting.com (or the tracking service's site while only a tracking service has answered).
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 from 6 a.m. UTC on the day Ecoscooting scans the parcel out for delivery, while Ecoscooting's own tracker answers (through tracking services: hourly, every 3 hours after a quiet day, and up to every 15 minutes on that day); otherwise hourly. It can notify you of every scan, important steps only or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While Ecoscooting's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Ecoscooting scans the parcel out for delivery, from 6 a.m. UTC, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. It can notify you of every scan, important steps only or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Ecoscooting, if Ecoscooting still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to Ecoscooting yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Ecoscooting" link to Ecoscooting's customer service page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 ## Questions about Ecoscooting tracking
 

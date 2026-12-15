@@ -7,11 +7,9 @@ import { SettingError } from '../settingError';
 import { keptShopUpdates, MOST_SHOP_UPDATES, readShopReading, shopEventRows } from './readings';
 import { checkShopRules, SHOP_RULES, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop } from './rules';
 import { shopFollow, withShopReading } from './served';
-import { shopImportConfigured, shopImportOpenTo, shopImportSettings } from './settings';
+import { shopImportConfigured, shopImportSettings } from './settings';
 
-// Synthetic account ids, made-up numbers and words only.
-const listed = '5c000000-0000-4000-a000-000000000001';
-const other = '5c000000-0000-4000-a000-000000000002';
+// Made-up numbers and words only.
 const amazon = SHOP_RULES.find((rules) => rules.shop === 'amazon')!;
 const now = new Date('2026-12-12T10:00:00.000Z');
 
@@ -29,41 +27,16 @@ function status(run: () => unknown): number | null {
 }
 
 describe('the settings', () => {
-  it('open it to no one by default, to listed accounts, or to a share of the others by their id', () => {
-    expect(shopImportSettings(env({}))).toBeNull();
-    const settings = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed }))!;
-    expect(shopImportOpenTo(settings, { id: listed })).toBe(true);
-    expect(shopImportOpenTo(settings, { id: other })).toBe(false);
-    const everyone = shopImportSettings(env({ SHOP_IMPORT_PERCENT: '100' }))!;
-    expect(shopImportOpenTo(everyone, { id: other })).toBe(true);
-    const none = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PERCENT: '0' }))!;
-    expect(shopImportOpenTo(none, { id: other })).toBe(false);
-    // A share keeps the accounts it had as it grows.
-    const ids = Array.from({ length: 200 }, (_, index) => `5c000000-0000-4000-a000-${String(index).padStart(12, '0')}`);
-    const at10 = ids.filter((id) => shopImportOpenTo(shopImportSettings(env({ SHOP_IMPORT_PERCENT: '10' }))!, { id }));
-    const at50 = ids.filter((id) => shopImportOpenTo(shopImportSettings(env({ SHOP_IMPORT_PERCENT: '50' }))!, { id }));
-    expect(at10.length).toBeGreaterThan(0);
-    expect(at10.every((id) => at50.includes(id))).toBe(true);
-    expect(at50.length).toBeLessThan(ids.length);
+  it('open it to everyone, with the shops and sites the setting pauses', () => {
+    expect([...shopImportSettings(env({})).paused]).toEqual([]);
+    expect([...shopImportSettings(env({ SHOP_IMPORT_PAUSED: ' Amazon.DE ,amazon' })).paused]).toEqual(['amazon.de', 'amazon']);
   });
 
-  it('open it to guests on their own setting, and every account with them, so a guest keeps it once signed in', () => {
-    expect(shopImportSettings(env({ SHOP_IMPORT_GUESTS: 'off' }))).toBeNull();
-    expect(shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed }))!.guests).toBe(false);
-    for (const on of ['on', '*', ' ON ']) {
-      const guests = shopImportSettings(env({ SHOP_IMPORT_GUESTS: on }))!;
-      expect(guests.guests).toBe(true);
-      expect(shopImportOpenTo(guests, { id: other })).toBe(true);
+  it('stop the deployment when malformed, and close it while serving', () => {
+    for (const paused of ['amazon fr', 'amazon/fr', '.amazon']) {
+      expect(() => shopImportSettings(env({ SHOP_IMPORT_PAUSED: paused }))).toThrow(SettingError);
+      expect(shopImportConfigured(env({ SHOP_IMPORT_PAUSED: paused }))).toBeNull();
     }
-  });
-
-  it('stop the deployment when malformed, and open it to no one while serving', () => {
-    for (const values of [{ SHOP_IMPORT_PERCENT: '101' } as Record<string, string>, { SHOP_IMPORT_PERCENT: 'half' }, { SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon fr' },
-      { SHOP_IMPORT_GUESTS: '50' }, { SHOP_IMPORT_GUESTS: 'yes' }]) {
-      expect(() => shopImportSettings(env(values))).toThrow(SettingError);
-      expect(shopImportConfigured(env(values))).toBeNull();
-    }
-    expect([...shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: ' Amazon.DE ,amazon' }))!.paused]).toEqual(['amazon.de', 'amazon']);
   });
 });
 
@@ -123,7 +96,7 @@ describe('the rules', () => {
         .filter((host) => !domains.some((domain) => host === domain || host.endsWith(`.${domain}`)));
       expect(outside, `${name}: hosts outside trust.json's domains for ${rules.shop}`).toEqual([]);
     }
-    const open = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon' }))!;
+    const open = shopImportSettings(env({ SHOP_IMPORT_PAUSED: 'amazon' }));
     const served = servedShopRules(open)[0]!;
     expect(served.enabled).toBe(false);
     expect(served.signed).toEqual({ rules: JSON.stringify(json('amazon.json')), signature: signatures.amazon });
@@ -159,7 +132,7 @@ describe('the rules', () => {
     expect(siteShop('shein.co.uk')?.shop).toBe('shein');
   });
 
-  it('give each Amazon marketplace its own entry, every one of them on, still for the listed accounts only', () => {
+  it('give each Amazon marketplace its own entry, every one of them on', () => {
     expect(amazon.sites.map((site) => site.site).sort()).toEqual([
       'amazon.ae', 'amazon.ca', 'amazon.co.jp', 'amazon.co.uk', 'amazon.co.za', 'amazon.com', 'amazon.com.au', 'amazon.com.be',
       'amazon.com.br', 'amazon.com.mx', 'amazon.com.tr', 'amazon.de', 'amazon.eg', 'amazon.es', 'amazon.fr', 'amazon.ie',
@@ -172,9 +145,9 @@ describe('the rules', () => {
   });
 
   it('pause a shop or one site from the setting, which changes their tag', () => {
-    const open = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed }))!;
-    const site = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon.fr' }))!;
-    const shop = shopImportSettings(env({ SHOP_IMPORT_ACCOUNTS: listed, SHOP_IMPORT_PAUSED: 'amazon' }))!;
+    const open = shopImportSettings(env({}));
+    const site = shopImportSettings(env({ SHOP_IMPORT_PAUSED: 'amazon.fr' }));
+    const shop = shopImportSettings(env({ SHOP_IMPORT_PAUSED: 'amazon' }));
     expect(shopSiteEnabled(open, 'amazon', 'amazon.fr')).toBe(true);
     expect(shopSiteEnabled(open, 'amazon', 'amazon.co.jp')).toBe(true);
     expect(shopSiteEnabled(open, 'amazon', 'amazon.example')).toBe(false);

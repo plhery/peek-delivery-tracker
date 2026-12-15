@@ -6,7 +6,7 @@ import { carrierNamedBy, noteLookupCarrierNamedBy } from '../../../../src/server
 import { lookupCountry, rememberLookupCountry } from '../../../../src/server/lookupCountry';
 import { recordPublicLookup, recordShopImportAdded, type PublicLookupOutcome } from '../../../../src/server/metrics';
 import { appPlatform } from '../../../../src/server/nativeVerification';
-import { guestAddedFromShop } from '../../../../src/server/shopImport/access';
+import { addedFromShop } from '../../../../src/server/shopImport/access';
 import { siteShop } from '../../../../src/server/shopImport/rules';
 import { shopFollow } from '../../../../src/server/shopImport/served';
 import { shopName } from '../../../../src/lib/shops';
@@ -49,8 +49,8 @@ async function lookUp(context: ApiContext, progress: { stage: LookupStage; parce
   // The name stays on the device: only the number, the carrier and its inputs are read.
   const { raw, value: body } = await readJsonBody(context.request);
   const country = lookupCountry(context.request, body.lookupCountryHint);
-  // A parcel an app imported from a shop: its site, while the import is open to guests (shopImport).
-  const shopSite = body.addedBy === 'shop' ? guestAddedFromShop(body.shopSite) : null;
+  // A parcel an app imported from a shop: its site (shopImport).
+  const shopSite = body.addedBy === 'shop' ? addedFromShop(body.shopSite) : null;
   if (shopSite === null && body.shopSite !== undefined) throw new HttpError(400, 'shopSite goes with addedBy shop');
   const values = newPackageValues({ ...body, label: '' }, country, true, { amazonAccount: shopSite !== null });
   progress.parcel = { tracking_number: values.trackingNumber, carrier: values.carrier };
@@ -102,9 +102,9 @@ async function lookUp(context: ApiContext, progress: { stage: LookupStage; parce
 /**
  * Follows one parcel without an account. The answer carries the link and,
  * this once, the owner key: the server keeps only its hash. With `addedBy:
- * 'shop'` and `shopSite`, while Import from shops is open to guests, the
- * parcel is one an app imported from that site: a parcel of its own, never
- * shared with another lookup, which may be one only the phone can follow.
+ * 'shop'` and `shopSite`, the parcel is one an app imported from that site:
+ * a parcel of its own, never shared with another lookup, which may be one
+ * only the phone can follow.
  */
 export const POST = apiRoute(async (context) => {
   const progress: { stage: LookupStage; parcel?: Parcel } = { stage: 'input' };

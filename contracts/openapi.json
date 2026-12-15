@@ -158318,7 +158318,7 @@
       ],
       "post": {
         "operationId": "postGuestShopReading",
-        "description": "POST /api/packages/{packageId}/shop-reading for a guest's parcel link, for the holder of its owner key alone: stored the same way, on the link's own parcel (a parcel imported from a shop is never shared with another link). A parcel only the phone can follow takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link shows the phone's updates among its scans; one its carrier follows takes none (409). The link's viewers see those scans masked as any link's are, and no shop. Signing in keeps the parcel with its site and readings, so the account's own import reads it on. 404 (parcel_unavailable) for an unknown link, a wrong key, or a parcel not imported from a shop. 409 with code shop_paused while its site is paused. Rate limited by network (429). 404 unless Import from shops is open to guests (`SHOP_IMPORT_GUESTS`).",
+        "description": "POST /api/packages/{packageId}/shop-reading for a guest's parcel link, for the holder of its owner key alone: stored the same way, on the link's own parcel (a parcel imported from a shop is never shared with another link). A parcel only the phone can follow takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link shows the phone's updates among its scans; one its carrier follows takes none (409). The link's viewers see those scans masked as any link's are, and no shop. Signing in keeps the parcel with its site and readings, so the account's own import reads it on. 404 (parcel_unavailable) for an unknown link, a wrong key, or a parcel not imported from a shop. 409 with code shop_paused while its site is paused. Rate limited by network (429).",
         "requestBody": {
           "required": true,
           "content": {
@@ -159944,7 +159944,7 @@
     "/api/account/shop-import": {
       "get": {
         "operationId": "getShopImport",
-        "description": "The shops an app can import parcels from, each site with its own sign-in, enabled or paused, and the rules the app reads their pages with. With schema, an app that reads another format of the rules gets no shop. An ETag: sent back as If-None-Match, an unchanged answer is a 304. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`, or `SHOP_IMPORT_GUESTS`, which opens it to every account).",
+        "description": "The shops an app can import parcels from, each site with its own sign-in, enabled or paused, and the rules the app reads their pages with. With schema, an app that reads another format of the rules gets no shop. An ETag: sent back as If-None-Match, an unchanged answer is a 304.",
         "parameters": [
           {
             "name": "schema",
@@ -159989,7 +159989,7 @@
     "/api/account/shop-import/reads": {
       "post": {
         "operationId": "reportShopRead",
-        "description": "How a read of a shop's site ended on the phone, counted. signed_out, check or disconnected marks the account's parcels from the site still out as paused (`shop.paused`) on every device; read or nothing clears it. A read that failed or didn't understand its page may bring the census of its last page (`census`), kept without the account. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`, or `SHOP_IMPORT_GUESTS`, which opens it to every account).",
+        "description": "How a read of a shop's site ended on the phone, counted. signed_out, check or disconnected marks the account's parcels from the site still out as paused (`shop.paused`) on every device; read or nothing clears it. A read that failed or didn't understand its page may bring the census of its last page (`census`), kept without the account.",
         "requestBody": {
           "required": true,
           "content": {
@@ -160029,7 +160029,7 @@
     "/api/account/shop-import/samples": {
       "post": {
         "operationId": "sendShopPage",
-        "description": "A page of a shop's site a reader chose to send, masked on the phone by the reader: its layout, a picture of it and its census, kept 30 days without the account, device or address. At most 6 an hour per account. 409 when the shop's rules don't ask for pages (`samples`). 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`, or `SHOP_IMPORT_GUESTS`, which opens it to every account).",
+        "description": "A page of a shop's site a reader chose to send, masked on the phone by the reader: its layout, a picture of it and its census, kept 30 days without the account, device or address. At most 6 an hour per account. 409 when the shop's rules don't ask for pages (`samples`).",
         "requestBody": {
           "required": true,
           "content": {
@@ -160080,7 +160080,7 @@
       ],
       "post": {
         "operationId": "postShopReading",
-        "description": "What the phone read on the shop's page for a parcel it added from that shop. A parcel only the phone can follow (Amazon's own delivery without a link) takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link keeps its own status and shows the phone's updates, with their places, among its scans; one its carrier follows takes none (409). The updates of a parcel only the phone follows notify as scans do; those beside the link's notify nothing. 404 for a parcel not added from a shop. 409 with code shop_paused while its site is paused. 404 unless Import from shops is open to the account (`SHOP_IMPORT_ACCOUNTS`, `SHOP_IMPORT_PERCENT`, or `SHOP_IMPORT_GUESTS`, which opens it to every account).",
+        "description": "What the phone read on the shop's page for a parcel it added from that shop. A parcel only the phone can follow (Amazon's own delivery without a link) takes the updates as its scans, and the status and expected day; one Peek follows from Amazon's share link keeps its own status and shows the phone's updates, with their places, among its scans; one its carrier follows takes none (409). The updates of a parcel only the phone follows notify as scans do; those beside the link's notify nothing. 404 for a parcel not added from a shop. 409 with code shop_paused while its site is paused.",
         "requestBody": {
           "required": true,
           "content": {
@@ -160132,7 +160132,7 @@
     "/api/public/shop-import": {
       "get": {
         "operationId": "getGuestShopImport",
-        "description": "The same shops and signed rules as GET /api/account/shop-import, for an app without an account: the same schema negotiation and ETag. Rate limited by network (429). 404 unless Import from shops is open to guests (`SHOP_IMPORT_GUESTS`).",
+        "description": "The same shops and signed rules as GET /api/account/shop-import, for an app without an account: the same schema negotiation and ETag. Rate limited by network (429).",
         "parameters": [
           {
             "name": "schema",
@@ -160179,7 +160179,7 @@
     "/api/public/shop-import/reads": {
       "post": {
         "operationId": "reportGuestShopRead",
-        "description": "How a read of a shop's site ended on a guest's phone, counted and nothing more: the phone keeps its own connection state, no parcel is marked paused (parcels is always 0), and a census sent along is ignored. Rate limited by network (429). 404 unless Import from shops is open to guests (`SHOP_IMPORT_GUESTS`).",
+        "description": "How a read of a shop's site ended on a guest's phone, counted and nothing more: the phone keeps its own connection state, no parcel is marked paused (parcels is always 0), and a census sent along is ignored. Rate limited by network (429).",
         "requestBody": {
           "required": true,
           "content": {
@@ -167699,7 +167699,7 @@
               "scan",
               "shop"
             ],
-            "description": "How the number came in: typed or pasted (hand, the default), read by the app's camera (scan), or imported by the app from a shop's site (shop, with shopSite; only for an account Import from shops is open to, 404 otherwise). Kept with the parcel to count how parcels are added; never shown."
+            "description": "How the number came in: typed or pasted (hand, the default), read by the app's camera (scan), or imported by the app from a shop's site (shop, with shopSite). Kept with the parcel to count how parcels are added; never shown."
           },
           "carrierFrom": {
             "type": "string",
@@ -169857,7 +169857,7 @@
               "scan",
               "shop"
             ],
-            "description": "How the number came in: typed or pasted (hand, the default), read by the app's camera (scan), or imported by the app from a shop's site (shop, with shopSite; only while Import from shops is open to guests, 404 otherwise). Only shop changes anything here."
+            "description": "How the number came in: typed or pasted (hand, the default), read by the app's camera (scan), or imported by the app from a shop's site (shop, with shopSite). Only shop changes anything here."
           },
           "shopSite": {
             "type": "string",

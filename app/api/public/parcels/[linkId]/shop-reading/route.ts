@@ -1,6 +1,6 @@
 import { apiRoute, HttpError, json, readJsonObject, requireService, type RouteParameters } from '../../../../../../src/server/api';
 import { isParcelLinkId, ownerKeyHash, PARCEL_UNAVAILABLE, parcelAlerts, publicParcelResponse } from '../../../../../../src/server/publicParcels';
-import { openGuestShopImport } from '../../../../../../src/server/shopImport/access';
+import { openShopImport } from '../../../../../../src/server/shopImport/access';
 import { checkedShopReading } from '../../../../../../src/server/shopImport/routes';
 import { clientInputs } from '../../../../../../src/server/suggestedInputs';
 import type { ApiPublicParcelResponse } from '../../../../../../src/generated/apiContract';
@@ -20,7 +20,7 @@ export const runtime = 'nodejs';
  * follows takes none (409). Any other link, or a wrong key, is unavailable (404). Answers the parcel as its owner sees it.
  */
 export const POST = apiRoute<LinkParameters>(async (context) => {
-  const settings = openGuestShopImport();
+  const settings = openShopImport();
   const { linkId } = await context.route.params;
   const keyHash = ownerKeyHash(context.request.headers.get('x-parcel-key'));
   const body = await readJsonObject(context.request);

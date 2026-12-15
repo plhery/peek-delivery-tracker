@@ -12,7 +12,7 @@ extension ShopImportRules {
 
 /// What the server answered when asked for the rules.
 enum ShopImportAnswer: Equatable, Sendable {
-    /// 404: Import from shops isn't open to the account.
+    /// 404: the server has no Import from shops.
     case closed
     /// 304: the rules are the ones the tag sent was given with.
     case unchanged

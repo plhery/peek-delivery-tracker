@@ -13,8 +13,8 @@ export const runtime = 'nodejs';
  * (shopImport/pages.ts). Only for a shop whose rules ask for samples (`samples`). Answers whether it was kept.
  */
 export const POST = apiRoute(async (context) => {
-  const user = requireUser(context);
-  openShopImport(user);
+  requireUser(context);
+  openShopImport();
   const body = await readJsonObject(context.request, MOST_SAMPLE_BODY);
   const site = typeof body.site === 'string' ? body.site : '';
   const shop = siteShop(site);

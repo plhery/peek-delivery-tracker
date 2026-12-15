@@ -805,13 +805,11 @@ Key server modules:
     tracking link is not counted. Each address takes `INBOUND_EMAILS_RECEIVED_PER_ACCOUNT_PER_DAY` emails a UTC
     day, read or not, counted before the email is parsed. `inbound_mailboxes` and the kept
     emails are service-role only.
-- **Import from shops**: an account the server opens it to (`SHOP_IMPORT_ACCOUNTS`,
-  `SHOP_IMPORT_PERCENT`) can let the iPhone and Android apps read its orders on a shop's site,
-  signed in on the phone, and add the parcels it picks: Amazon and AliExpress. Every other account
-  gets 404 from its routes, so the apps show nothing of it. The server never signs in to a
-  shop and keeps nothing of the reader's shop session.
-  - `SHOP_IMPORT_GUESTS` opens it to guests too, and so to every account, so a guest keeps it
-    after signing in. A guest's app reads the same rules (`GET /api/public/shop-import`),
+- **Import from shops**: every account, and every guest, can let the iPhone and Android apps
+  read its orders on a shop's site, signed in on the phone, and add the parcels it picks, from
+  the shops in `shared/shop-import/`. It reaches readers with the app releases that bring it.
+  The server never signs in to a shop and keeps nothing of the reader's shop session.
+  - A guest's app reads the same rules (`GET /api/public/shop-import`),
     reports its reads as counts only (`POST /api/public/shop-import/reads`: no census, no
     pausing), adds a parcel as a lookup with `addedBy: shop` and `shopSite`
     (`POST /api/public/parcels`, under the lookup's allowances and its six a minute) and

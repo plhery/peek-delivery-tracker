@@ -18,7 +18,7 @@ const PAUSES = new Set(['signed_out', 'check', 'disconnected']);
  */
 export const POST = apiRoute(async (context) => {
   const user = requireUser(context);
-  openShopImport(user);
+  openShopImport();
   const body = await readJsonObject(context.request, 65_536);
   const { shop, site, outcome, platform } = countedShopRead(context.request, body, 'account');
   const census = outcome === 'failed' || outcome === 'not_understood' ? shopPageCensus(body.census) : null;

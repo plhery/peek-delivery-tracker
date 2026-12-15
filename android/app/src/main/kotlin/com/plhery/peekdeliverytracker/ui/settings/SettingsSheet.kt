@@ -279,7 +279,7 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
     val inboxShown = account != null && inboxUnavailable != account
     val assistantsUnavailable by source.assistants.unavailableFlow.collectAsState()
     val assistantsShown = account != null && assistantsUnavailable != account
-    // Import from shops is the account's, or the guest's on this phone where the server opens it to guests.
+    // Import from shops is the account's, or the guest's on this phone.
     val shopOwner = remember(session) { session.shopOwner { source.shopGuest } }
     val shopImportOffer by source.shopImport.offerFlow.collectAsState()
     val shopImportOffered = shopOwner != null && shopImportOffer?.takeIf { it.account == shopOwner }?.value?.shops.orEmpty().any { it.offeredSites.isNotEmpty() }

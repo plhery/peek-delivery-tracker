@@ -565,8 +565,8 @@ interface DeliveriesSource {
     val assistants: AssistantsStore
 
     /**
-     * Settings' Import from shops: whether the server opens it to the account signed in, and the rules it reads each
-     * shop with, kept for the process.
+     * Settings' Import from shops: whether the server has it, and the rules it reads each shop with, kept for the
+     * process.
      */
     val shopImport: ShopImportStore
 

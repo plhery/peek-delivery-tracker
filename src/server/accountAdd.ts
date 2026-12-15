@@ -31,8 +31,8 @@ import { newPackageValues } from './validation';
 export async function addAccountParcel(context: ApiContext, orderId?: string): Promise<Response> {
   const { raw, value: body } = await readJsonBody(context.request);
   const country = lookupCountry(context.request, body.lookupCountryHint);
-  // A parcel an app imported from a shop: its site, for an account the import is open to (shopImport).
-  const shopSite = body.addedBy === 'shop' ? addedFromShop(requireUser(context), body.shopSite) : null;
+  // A parcel an app imported from a shop: its site (shopImport).
+  const shopSite = body.addedBy === 'shop' ? addedFromShop(body.shopSite) : null;
   if (shopSite === null && body.shopSite !== undefined) throw new HttpError(400, 'shopSite goes with addedBy shop');
   const values = newPackageValues(body, country, true, { amazonAccount: shopSite !== null });
   await checkAccountRequest(context.request, requireService(context), raw, 'account_lookup');

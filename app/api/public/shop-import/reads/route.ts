@@ -1,5 +1,5 @@
 import { apiRoute, json, readJsonObject } from '../../../../../src/server/api';
-import { openGuestShopImport } from '../../../../../src/server/shopImport/access';
+import { openShopImport } from '../../../../../src/server/shopImport/access';
 import { countedShopRead } from '../../../../../src/server/shopImport/routes';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +11,7 @@ export const runtime = 'nodejs';
  * account's read. Answers as the account's route, with no parcel changed.
  */
 export const POST = apiRoute(async (context) => {
-  openGuestShopImport();
+  openShopImport();
   countedShopRead(context.request, await readJsonObject(context.request, 65_536), 'guest');
   return json({ parcels: 0 });
 }, {

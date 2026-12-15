@@ -13,8 +13,8 @@ import kotlinx.coroutines.delay
 
 // Import from shops for a guest, as close to an account's as the server lets it be: the same rules, screens and reads,
 // kept on this phone under an owner of the install's own ([ShopGuest]) where an account's are under its id, through the
-// public routes (`/api/public/shop-import`, a lookup with `addedBy: shop`, a parcel's readings through its link). The
-// server opens them while SHOP_IMPORT_GUESTS is on, and answers 404 otherwise, which hides the row.
+// public routes (`/api/public/shop-import`, a lookup with `addedBy: shop`, a parcel's readings through its link). A
+// server without them answers 404, which hides the row.
 
 /**
  * Whom Import from shops reads for on this phone while nobody is signed in: an id of the install's own, kept in the

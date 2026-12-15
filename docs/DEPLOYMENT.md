@@ -474,19 +474,10 @@ mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
 
 ## Import from shops
 
-Optional, and off for every account and guest by default. An account it is open to can let the
-iPhone and Android apps read its orders on a shop's site, signed in on the phone, and add
-the parcels it picks; Amazon first. [ARCHITECTURE.md](ARCHITECTURE.md) has how.
+Open to every account and guest: the iPhone and Android apps read the reader's orders on a
+shop's site, signed in on the phone, and add the parcels picked. It reaches readers with the
+app releases that bring it. [ARCHITECTURE.md](ARCHITECTURE.md) has how.
 
-- `SHOP_IMPORT_ACCOUNTS` lists the accounts it is open to, by id (an email works too), or
-  `*`; `SHOP_IMPORT_PERCENT` (0 to 100) opens it to that share of the other accounts, by a
-  hash of their id, so an account stays in as the share grows. Widen it in that order: the
-  list, then the share, then `*`.
-- `SHOP_IMPORT_GUESTS` (`on` or `off`, the default) opens it to guests, following parcels
-  without an account, and with them to every account, so a guest keeps it on signing in. It
-  has no share: requests carry no id that stays with a guest's install. Released apps don't
-  ask for it, so at first it reaches only the builds that do (TestFlight first), then each
-  app with the release that brings them.
 - `SHOP_IMPORT_PAUSED` pauses shops or sites (`amazon`, `amazon.de`) at the next restart,
   without a commit: the apps stop reading them and adding from them. The rules files
   (`shared/shop-import/`) hold each site's own switch, and the shop's `samples`, whether the

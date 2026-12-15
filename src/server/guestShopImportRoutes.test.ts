@@ -50,7 +50,6 @@ beforeEach(() => {
   vi.stubEnv('SUPABASE_URL', 'https://database.example');
   vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service');
   vi.stubEnv('TRUST_PROXY_HEADERS', 'true');
-  vi.stubEnv('SHOP_IMPORT_GUESTS', 'on');
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
@@ -63,9 +62,8 @@ beforeEach(() => {
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 describe('Import from shops for guests', () => {
-  it('is not there while SHOP_IMPORT_GUESTS is off, even when accounts have it', async () => {
-    vi.stubEnv('SHOP_IMPORT_GUESTS', 'off');
-    vi.stubEnv('SHOP_IMPORT_ACCOUNTS', '*');
+  it('is not there while its setting is malformed', async () => {
+    vi.stubEnv('SHOP_IMPORT_PAUSED', 'amazon fr');
     expect((await readRules(request('/api/public/shop-import'), none)).status).toBe(404);
     expect((await reportRead(request('/api/public/shop-import/reads', 'POST', { site: 'amazon.fr', outcome: 'read' }), none)).status).toBe(404);
     expect((await postReading(request(`/api/public/parcels/${linkId}/shop-reading`, 'POST', {}, { 'x-parcel-key': ownerKey }), ofLink)).status).toBe(404);

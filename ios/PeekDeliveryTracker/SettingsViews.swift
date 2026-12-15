@@ -536,8 +536,7 @@ struct AccountView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("settings.assistants")
                             }
-                            // Only where the server lets the account, or guests, import from a shop, which it may
-                            // still call Beta.
+                            // Only where the server offers the account, or the guest, a shop to import from.
                             if shopsOffered {
                                 if hasNotifications || addsByEmail || connectsAssistants { settingsDivider }
                                 let line = shopsLine

@@ -29,7 +29,6 @@ beforeEach(() => {
   vi.stubEnv('SUPABASE_URL', 'https://database.example');
   vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'test-public');
   vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service');
-  vi.stubEnv('SHOP_IMPORT_ACCOUNTS', userId);
   vi.spyOn(console, 'log').mockImplementation(() => undefined);
   vi.spyOn(console, 'error').mockImplementation(() => undefined);
   vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
@@ -38,13 +37,12 @@ beforeEach(() => {
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 describe('Import from shops', () => {
-  it('is not there for an account it is not open to, nor when it is open to no one', async () => {
-    vi.stubEnv('SHOP_IMPORT_ACCOUNTS', '5d000000-0000-4000-a000-000000000009');
+  it('is open to every account, and not there while its setting is malformed', async () => {
+    expect((await readRules(request('/api/account/shop-import'), none)).status).toBe(200);
+    vi.stubEnv('SHOP_IMPORT_PAUSED', 'amazon fr');
     expect((await readRules(request('/api/account/shop-import'), none)).status).toBe(404);
     expect((await reportRead(request('/api/account/shop-import/reads', 'POST', { site: 'amazon.fr', outcome: 'read' }), none)).status).toBe(404);
     expect((await postReading(request(`/api/packages/${packageId}/shop-reading`, 'POST', {}), ofParcel)).status).toBe(404);
-    vi.stubEnv('SHOP_IMPORT_ACCOUNTS', '');
-    expect((await readRules(request('/api/account/shop-import'), none)).status).toBe(404);
   });
 
   it('serves the rules with a tag, unchanged as a 304, and no shop to an app reading another format', async () => {
@@ -111,7 +109,6 @@ describe('Import from shops', () => {
       const jpeg = Buffer.from([0xff, 0xd8, 0xff, 0xe0, 0, 0x10]).toString('base64');
       // Six pages an hour from an account: each case here comes from an account of its own.
       const accounts = Array.from({ length: 20 }, (_, index) => `5d000000-0000-4000-a000-0000000001${String(index).padStart(2, '0')}`);
-      vi.stubEnv('SHOP_IMPORT_ACCOUNTS', accounts.join(','));
       let next = 0;
       const send = (body: Record<string, unknown>, account = accounts[next++]!) => {
         vi.mocked(SupabaseAuthenticator.prototype.validate).mockResolvedValue({ id: account, email: null, authenticatedAt: null, sessionId: null });
@@ -143,8 +140,6 @@ describe('Import from shops', () => {
       } finally {
         rules.samples = true;
       }
-      vi.stubEnv('SHOP_IMPORT_ACCOUNTS', '5d000000-0000-4000-a000-000000000009');
-      expect((await send({})).status).toBe(404);
     });
   });
 
@@ -183,8 +178,6 @@ describe('Import from shops', () => {
       const paused = await add({ trackingNumber: LOGISTICS, addedBy: 'shop', shopSite: 'amazon.fr' });
       expect(paused.status).toBe(409);
       expect((await paused.json()).code).toBe('shop_paused');
-      vi.stubEnv('SHOP_IMPORT_ACCOUNTS', '5d000000-0000-4000-a000-000000000009');
-      expect((await add({ trackingNumber: LOGISTICS, addedBy: 'shop', shopSite: 'amazon.fr' })).status).toBe(404);
     });
   });
 
@@ -241,7 +234,6 @@ describe('Import from shops', () => {
       vi.stubEnv('SUPABASE_URL', 'https://database.example');
       vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'test-public');
       vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'test-service');
-      vi.stubEnv('SHOP_IMPORT_ACCOUNTS', userId);
       expect((await post({ ...reading, site: 'amazon.de' })).status).toBe(400);
       expect(apply).not.toHaveBeenCalled();
     });

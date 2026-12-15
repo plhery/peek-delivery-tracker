@@ -30,7 +30,7 @@ export const runtime = 'nodejs';
  */
 export const POST = apiRoute<PackageParameters>(async (context) => {
   const user = requireUser(context);
-  const settings = openShopImport(user);
+  const settings = openShopImport();
   const { id } = await context.route.params;
   const packageId = parseUuid(id, 'package id');
   const body = await readJsonObject(context.request);

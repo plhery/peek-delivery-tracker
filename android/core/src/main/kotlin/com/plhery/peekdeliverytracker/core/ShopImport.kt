@@ -39,7 +39,7 @@ const val SHOP_RULES_SCHEMA = 1
 
 /** What the server answered when asked for the rules. */
 sealed interface ShopImportAnswer {
-    /** 404: Import from shops isn't open to the account. */
+    /** 404: the server has no Import from shops. */
     data object Closed : ShopImportAnswer
 
     /** 304: the rules are the ones the tag sent was given with. */
@@ -327,12 +327,12 @@ data class ShopImportOffer(
 )
 
 /**
- * Import from shops for the account signed in: whether the server opens it to the account, and the rules it reads
- * each shop with, asked as Settings opens.
+ * Import from shops for the account signed in: whether the server has it, and the rules it reads each shop with,
+ * asked as Settings opens.
  *
- * [offerFlow] is null until a read finds it open: the server answers 404 to every account it isn't open to, and Settings
- * then shows no row. After a 404 the account isn't asked again until the app starts again. A read sends the tag of the
- * rules kept, and a 304 keeps them. A read that fails leaves what was read before, and what was read for one account
+ * [offerFlow] is null until a read finds it open: a server without it answers 404, and Settings then shows no row.
+ * After a 404 the account isn't asked again until the app starts again. A read sends the tag of the rules kept, and a
+ * 304 keeps them. A read that fails leaves what was read before, and what was read for one account
  * never shows for another; a read that answers after a newer one began is set aside. Used from the main thread.
  */
 class ShopImportStore(private val client: ShopImportClient) {

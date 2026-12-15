@@ -23,7 +23,7 @@ siteHosts();
 emailSettings();
 inboundEmailSettings();
 assistantSettings();
-// And a malformed Import from shops setting would open it to no one, or to the wrong accounts.
+// And a malformed Import from shops pause would close it to everyone.
 shopImportSettings();
 turnstileSettings();
 nativeAttestSettings();

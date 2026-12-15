@@ -455,7 +455,7 @@ class AppContainer(
         guestNow = { session.isGuest },
     )
 
-    /** Settings' Import from shops: whether the server opens it to the account or guest, and the rules it reads each shop with. */
+    /** Settings' Import from shops: whether the server has it, and the rules it reads each shop with. */
     val shopImport = ShopImportStore(shopImportClient)
 
     /** The shop reader, as shared/shop-import/reader.js has it, read once a read needs it. */

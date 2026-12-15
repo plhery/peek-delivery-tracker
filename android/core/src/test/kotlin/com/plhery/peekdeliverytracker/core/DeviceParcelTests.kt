@@ -1733,6 +1733,73 @@ class DeviceParcelTests {
     }
 
     /**
+     * A parcel its reader marked delivered here shows the delivered step the mark makes, and is read out of sight while the
+     * mark holds; the mark goes once the link's rows overtake it (a newer row, or a delivered or returned one), and the
+     * link is read on screen again.
+     */
+    @Test
+    fun aParcelMarkedDeliveredHereIsReadOutOfSightUntilItsScansOvertakeTheMark() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        storage.keys = mapOf("22222222222A" to key, "22222222222B" to key)
+        val other = UUID.randomUUID()
+        storage.parcels = listOf(parcel("22222222222A", "Shoes", id), parcel("22222222222B", "Books", other))
+        val calls = Calls()
+        var answer = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(id))
+        val read = { linkId: String -> if (linkId == "22222222222A") answer else PublicParcelResponse(link = link("22222222222B"), parcel = pkg(other)) }
+        val device = device(client(calls, read = read, hidden = read), storage, this, now = { Instant.parse("2026-10-03T08:00:00Z") })
+
+        val marked = device.setMarkedDelivered(id, true)
+        assertEquals(TrackingStage.Delivered, marked.currentStage)
+        assertTrue(marked.isMarkedDelivered)
+        // The mark is kept beside the link, never among its scans.
+        assertEquals("2026-10-03T08:00:00Z", storage.parcels.first().markedDelivered)
+        assertFalse(storage.parcels.first().parcel.trackingEvents.any { it.isMarked })
+        // Marking again keeps the first moment.
+        assertEquals("2026-10-03T08:00:00Z", device.setMarkedDelivered(id, true).markedDeliveredAt)
+
+        // Read out of sight while marked; the other link as ever. Older rows keep the mark.
+        device.refresh(all = true)
+        assertEquals(listOf("hidden read 22222222222A k", "read 22222222222B k"), calls.all)
+        assertEquals(TrackingStage.Delivered, device.list().first().currentStage)
+
+        // A newer row takes it back, and the link is read on screen again.
+        answer = answer.copy(
+            parcel = pkg(id).copy(
+                trackingEvents = pkg(id).trackingEvents + TrackingEvent(
+                    id = UUID.randomUUID(), packageId = id, stage = TrackingStage.OutForDelivery, description = "", occurredAt = "2026-10-04T08:00:00Z",
+                ),
+            ),
+        )
+        device.refresh(all = true)
+        assertNull(storage.parcels.first().markedDelivered)
+        assertEquals(TrackingStage.OutForDelivery, device.list().first().currentStage)
+        val before = calls.all.size
+        device.refresh(all = true)
+        assertEquals(listOf("read 22222222222A k", "read 22222222222B k"), calls.all.drop(before))
+
+        // The carrier's own delivered or returned word takes it back too, whenever it is dated.
+        for (stage in listOf(TrackingStage.Delivered, TrackingStage.Returned)) {
+            answer = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(id))
+            device.refresh(all = true)
+            device.setMarkedDelivered(id, true)
+            answer = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(id, stage = stage))
+            device.refresh(all = true)
+            assertNull(stage.rawValue, storage.parcels.first().markedDelivered)
+            assertEquals(stage, device.list().first().currentStage)
+            assertFalse(device.list().first().sortedEvents.any { it.isMarked })
+        }
+
+        // Taken back by hand: the scans show again.
+        answer = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(id))
+        device.refresh(all = true)
+        device.setMarkedDelivered(id, true)
+        val unmarked = device.setMarkedDelivered(id, false)
+        assertEquals(TrackingStage.InTransit, unmarked.currentStage)
+        assertNull(storage.parcels.first().markedDelivered)
+    }
+
+    /**
      * `readNotifiedLink`: a notification about a parcel followed through its link has that parcel alone read at once,
      * however fresh its answer: out of sight while the app is away, on screen once opened, and once for two within
      * [ParcelStore.NOTIFIED_READ_GAP]. A link this phone doesn't follow reads nothing.
@@ -2480,6 +2547,7 @@ class DeviceParcelTests {
         archived: Set<String> = emptySet(),
         muted: Set<String> = emptySet(),
         notes: Map<String, String> = emptyMap(),
+        marked: Set<String> = emptySet(),
         noteFiles: DeviceNoteFiles? = null,
         uploads: (HttpRequest) -> HttpResponse = { jsonResponse(404) },
     ): SigningIn {
@@ -2511,6 +2579,7 @@ class DeviceParcelTests {
                 archivedAt = if (link in archived) "2026-11-01T08:00:00Z" else null,
                 muted = if (link in muted) true else null,
                 note = notes[link],
+                markedDelivered = if (link in marked) "2026-11-02T08:00:00Z" else null,
             )
         }
         storage.pendingForgets = pendingForgets
@@ -2943,6 +3012,24 @@ class DeviceParcelTests {
         )
         val sent = phone.transport.requests.filter { it.path?.startsWith("/api/packages/") == true && it.path != "/api/packages/claim" }
         assertEquals(emptyList<String?>(), sent.map { it.path })
+        session.forceSignOut()
+    }
+
+    /** A parcel marked delivered on this phone is marked on the account once signing in brings it there. */
+    @Test
+    fun signingInMarksOnTheAccountAParcelMarkedDeliveredHere() = runTest {
+        val account = AccountRoom(2)
+        val phone = signingIn(listOf("22222222222A", "22222222222B"), account, backgroundScope, marked = setOf("22222222222B"))
+        val session = phone.session(backgroundScope)
+        session.showWelcome()
+        val store = phone.store(session, backgroundScope)
+
+        session.verifyCode(email = "test@example.com", code = "123456")
+        store.start()
+
+        assertEquals(emptyList<ClaimParcelLink>(), phone.device.claims)
+        val marks = phone.transport.requests.filter { it.path?.endsWith("/delivered") == true }
+        assertEquals(listOf("PUT"), marks.map { it.method })
         session.forceSignOut()
     }
 

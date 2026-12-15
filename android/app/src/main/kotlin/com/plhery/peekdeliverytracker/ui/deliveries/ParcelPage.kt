@@ -27,6 +27,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.compositionLocalOf
@@ -93,6 +94,7 @@ import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasNewUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
+import com.plhery.peekdeliverytracker.core.marksDelivered
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.shipmentFacts
 import com.plhery.peekdeliverytracker.core.waitingAt
@@ -266,6 +268,9 @@ private fun rememberFeedback(state: DeliveriesState, pageId: UUID, parcel: Parce
     val work = source.feedbacks.work(pageId, source.scope) { source.feedbackModel().apply { show(page, client) } } ?: held[0]
     held[0] = work
     LaunchedEffect(work, page) { work?.show(page, client, source.launchPreviews.feedback) }
+    // "It has arrived" also marks the reader's own parcel delivered, where the page's menu would.
+    val marks = page != null && parcel != null && parcel.marksDelivered(source.ownsParcel(parcel))
+    SideEffect { work?.arrivedMark = if (marks && parcel != null) state.arrivedMark(pageId, parcel) else null }
     return work
 }
 
@@ -439,7 +444,7 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
         if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)
         PickupPoint(state, parcel)
-        CarrierNotes(state, parcel)
+        CarrierNotes(state, parcel, pageId)
         ParcelNoteCard(state, parcel, pageId)
         ShipmentIdentity(state, parcel, pageId)
         ShipmentDetails(state, parcel, pageId)
@@ -522,10 +527,11 @@ private fun PickupPoint(state: DeliveriesState, parcel: Parcel) {
 /**
  * What the carrier says the parcel waits on ([CarrierSaysNote]), where its last scan does ([carrierWaits]) and says
  * something; then `ParcelQuietNote` while the parcel goes quiet, with a carrier known: without one, Peek is still
- * finding who has the parcel, as its status says.
+ * finding who has the parcel, as its status says. On the reader's own parcel the note offers to mark it delivered
+ * (`link.quietHaveIt`), counted once for each opening of the page it shows on, and as it is tapped.
  */
 @Composable
-private fun CarrierNotes(state: DeliveriesState, parcel: Parcel) {
+private fun CarrierNotes(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val now = LocalNow.current()
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -542,9 +548,16 @@ private fun CarrierNotes(state: DeliveriesState, parcel: Parcel) {
         return
     }
     val identity = shownCarrierIdentity(parcel, localizer, language) ?: return
+    val marks = parcel.marksDelivered(state.source.ownsParcel(parcel))
+    if (marks) LaunchedEffect(pageId) { state.source.action("parcel-mark-delivered-quiet-shown") }
     ParcelQuietNote(
         parcel, PeekTheme.colors.resolve(identity.ink), onHelp = { state.source.action("parcel-carrier-help") },
         Modifier.testTag(PAGE_QUIET),
+        onHaveIt = if (marks) {
+            { state.markOnPage(pageId, parcel, marked = true, counter = "parcel-mark-delivered-quiet") }
+        } else {
+            null
+        },
     )
 }
 
@@ -902,12 +915,16 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
     // The question its reader answered waits for the parcel's next update: here it can be opened again.
     val feedback = state.source.feedbacks.of(request.pageId)
     val report = feedback?.held == true
-    val items = remember(parcel, help != null, report) {
+    val own = state.source.ownsParcel(parcel)
+    val items = remember(parcel, help != null, report, own) {
         ParcelMenuItem.menu(
             parcel, onCard = false, reader = state.source.viewerLink(parcel) != null, frozen = state.source.isFrozen(parcel),
-            help = help != null, report = report,
+            help = help != null, report = report, own = own,
         )
     }
+    // Counted once each time the menu opens offering the mark.
+    val offersMark = items.any { ParcelMenuItem.MarkDelivered in it }
+    LaunchedEffect(request) { if (offersMark) state.source.action("parcel-mark-delivered-menu-shown") }
     val shortcuts = keyboardConnected()
     val title = parcel.label.ifEmpty { localized("common.parcel") }
     val menu = rememberMenuPresence(request) { state.pageMenu = null }

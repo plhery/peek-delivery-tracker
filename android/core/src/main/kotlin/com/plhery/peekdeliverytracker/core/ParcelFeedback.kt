@@ -59,8 +59,11 @@ enum class ParcelFeedbackQuestion {
     }
 }
 
-/** What the page ends on: its newest scan, and how many it has. Empty before the first one. */
-val Parcel.feedbackScan: String get() = currentEvent?.let { "${trackingEvents.size}:${it.occurredAt}" } ?: ""
+/**
+ * What the page ends on: its newest scan, and how many it has. Empty before the first one. Its owner's delivered mark
+ * is no scan ([carrierEvent]).
+ */
+val Parcel.feedbackScan: String get() = carrierEvent?.let { "${trackingEvents.size}:${it.occurredAt}" } ?: ""
 
 /**
  * What the parcel's page tells its reader (`updateIdentity` on the web), for the question to know when something is
@@ -68,7 +71,7 @@ val Parcel.feedbackScan: String get() = currentEvent?.let { "${trackingEvents.si
  * Peek AI's estimate is left out, as it moves with the clock rather than with the carrier.
  */
 val Parcel.feedbackUpdate: String
-    get() = listOf(feedbackScan, currentEvent?.stage?.rawValue.orEmpty(), expectedDayPattern.find(expectedDelivery?.trim().orEmpty())?.groupValues?.get(1).orEmpty())
+    get() = listOf(feedbackScan, carrierEvent?.stage?.rawValue.orEmpty(), expectedDayPattern.find(expectedDelivery?.trim().orEmpty())?.groupValues?.get(1).orEmpty())
         .joinToString("|")
 
 /** The `YYYY-MM-DD` a carrier's expected delivery starts with (`expectedDeliveryDay`). */
@@ -467,7 +470,7 @@ class ParcelFeedbackModel(
                 val question = ParcelFeedbackQuestion(parcel, showsHistory) ?: return null
                 return Page(
                     subject, question, parcel.feedbackUpdate, carrier, language,
-                    untroubled = parcel.untroubled(), scanned = parcel.hasCarrierUpdate,
+                    untroubled = parcel.untroubled(), scanned = parcel.carrierEvent?.let { it.stage != TrackingStage.Pending } ?: false,
                     missing = if (question == ParcelFeedbackQuestion.Found) ParcelFeedbackMissingStep.of(parcel, carrier, language) else null,
                     helpShown = parcel.displayedCarrier != CarrierId.Unknown && parcel.attention(now) == ParcelAttention.Stalled &&
                         !parcel.awaitingHandover(now),

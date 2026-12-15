@@ -124,6 +124,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.currentStateAsState
+import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackCarrierSheet
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackClient
@@ -173,6 +174,7 @@ import com.plhery.peekdeliverytracker.ui.theme.swiftUiShadow
 import java.util.UUID
 import kotlin.math.max
 import kotlin.math.min
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Job
@@ -237,6 +239,17 @@ class ParcelFeedbacks {
 }
 
 /**
+ * How a page's "It has arrived" answer marks its parcel delivered, while the page would offer that mark
+ * ([com.plhery.peekdeliverytracker.core.marksDelivered]): [mark] marks it and throws when it can't, [undo] takes the mark
+ * back as the page's menu does, its alert and all, then calls its `done`, and [count] counts what was shown and done.
+ */
+internal class ArrivedMark(
+    val mark: suspend () -> Unit,
+    val undo: (done: () -> Unit) -> Unit,
+    val count: (String, DeliveryAnalytics.Outcome?) -> Unit,
+)
+
+/**
  * One page's [ParcelFeedbackModel], working in the app's `scope`, and what its views keep beside it: the model's state
  * as the page draws it, taken all at once whenever any of it changes, and the open sheet's own (its `@State`): the
  * reasons chosen, the words typed, whether the last send failed and the large detent, fresh for each sheet that opens.
@@ -292,6 +305,19 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
 
     /** Its reader has just opened the question held back ([reopen]): the page brings it into view and TalkBack to it. */
     var reopening: Boolean by mutableStateOf(false)
+
+    /** How "It has arrived" marks the page's parcel delivered, while the page would mark it; set as the page is drawn. */
+    var arrivedMark: ArrivedMark? = null
+
+    /**
+     * The "It has arrived" just sent marked the parcel delivered: the thanks say so, with the Undo that takes the mark back
+     * ([undoMark]) in place of the way to add a note.
+     */
+    var marked: ArrivedMark? by mutableStateOf(null)
+        private set
+
+    /** The moment last pulled, to count the reasons offering the mark once each time they show. */
+    private var pulledMoment: Moment? = null
 
     /** A sheet is open, as the page has heard last. */
     private var covered = false
@@ -360,6 +386,11 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
         word = model.word
         sending = model.sending
         reviewDue = model.reviewDue
+        if (moment != Moment.Sent) marked = null
+        if (moment == Moment.Reasons && pulledMoment != Moment.Reasons && ParcelFeedbackReason.Arrived in (page?.reasons ?: offeredFeedbackReasons)) {
+            arrivedMark?.count?.invoke("parcel-mark-delivered-answer-shown", null)
+        }
+        pulledMoment = moment
         covers()
     }
 
@@ -406,7 +437,31 @@ internal class ParcelFeedbackWork(val model: ParcelFeedbackModel, private val sc
 
     fun right(asked: ParcelFeedbackRequestAsked = ParcelFeedbackRequestAsked.Page) = answer { model.right(asked) }
 
-    fun pick(reason: ParcelFeedbackReason) = answer { model.pick(reason) }
+    /**
+     * One reason, given in place. "It has arrived" on a parcel the page would mark delivered also marks it, once the answer
+     * is sent; a mark that fails leaves the usual thanks.
+     */
+    fun pick(reason: ParcelFeedbackReason) = answer {
+        val arrived = arrivedMark.takeIf { reason == ParcelFeedbackReason.Arrived }
+        model.pick(reason)
+        if (arrived == null || model.moment != Moment.Sent) return@answer
+        try {
+            arrived.mark()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            arrived.count("parcel-mark-delivered-answer", DeliveryAnalytics.Outcome.Error)
+            return@answer
+        }
+        arrived.count("parcel-mark-delivered-answer", DeliveryAnalytics.Outcome.Success)
+        if (model.moment == Moment.Sent) marked = arrived
+    }
+
+    /** The Undo beside the thanks of an answer that marked the parcel: the mark is taken back, and the thanks stay. */
+    fun undoMark() {
+        val arrived = marked ?: return
+        arrived.undo { if (marked === arrived) marked = null }
+    }
 
     fun notReceived() = answer { model.notReceived() }
 
@@ -628,6 +683,13 @@ private fun Bubble(work: ParcelFeedbackWork, large: Boolean, onHelp: () -> Unit,
                     val reply = work.contactReply
                     when {
                         reply != null -> ContactReply(work, moment, reply)
+                        // The answer that marked the parcel says so, with its Undo before the way to add a note.
+                        moment == Moment.Sent && work.marked != null -> Beside({ Said(localizer.text("feedback.arrivedMarked")) }) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                                FeedbackLink(localizer.text("app.undo"), FEEDBACK_UNDO_MARK, work::undoMark)
+                                AddNote(work::addNote)
+                            }
+                        }
                         moment == Moment.Sent -> Beside({ Said(localizer.text("feedback.pip.sent")) }) { AddNote(work::addNote) }
                         else -> Said(localizer.text("feedback.pip.sent"))
                     }
@@ -1001,14 +1063,18 @@ private fun UnderlinedText(text: String, color: Color, style: TextStyle) {
 
 /** "feedback.addNote" in caption, in the soft ink and underlined in it at 45 %, 36 tall in a touch 44 tall, a plain button. */
 @Composable
-private fun AddNote(action: () -> Unit) {
+private fun AddNote(action: () -> Unit) = FeedbackLink(LocalLocalizer.current.text("feedback.addNote"), FEEDBACK_ADD_NOTE, action)
+
+/** A quiet action beside the thanks, "Add a note" or "Undo": `label` in caption, in the soft ink underlined at 45 %. */
+@Composable
+private fun FeedbackLink(label: String, tag: String, action: () -> Unit) {
     val colors = PeekTheme.colors
     val underline = colors.inkSoft.copy(alpha = colors.inkSoft.alpha * 0.45f)
     var layout by remember { mutableStateOf<TextLayoutResult?>(null) }
     Box(
         Modifier
             .overhang(vertical = 4.dp)
-            .testTag(FEEDBACK_ADD_NOTE)
+            .testTag(tag)
             .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = action)
             .padding(vertical = 4.dp)
             .heightIn(min = 36.dp)
@@ -1016,7 +1082,7 @@ private fun AddNote(action: () -> Unit) {
         contentAlignment = Alignment.CenterStart,
     ) {
         Text(
-            LocalLocalizer.current.text("feedback.addNote"),
+            label,
             Modifier.drawBehind {
                 val lines = layout ?: return@drawBehind
                 val thickness = 1.dp.toPx()
@@ -1770,6 +1836,7 @@ const val FEEDBACK_CONTACT = "parcelFeedback.contact"
 const val FEEDBACK_CONTACT_LINE = "parcelFeedback.contactLine"
 private const val CONTACT_ARROW = "parcelFeedback.contactArrow"
 const val FEEDBACK_ADD_NOTE = "parcelFeedback.addNote"
+const val FEEDBACK_UNDO_MARK = "parcelFeedback.undoMark"
 const val FEEDBACK_WORD = "parcelFeedback.word"
 const val FEEDBACK_BACK_YES = "parcelFeedback.back.yes"
 const val FEEDBACK_BACK_NO = "parcelFeedback.back.no"

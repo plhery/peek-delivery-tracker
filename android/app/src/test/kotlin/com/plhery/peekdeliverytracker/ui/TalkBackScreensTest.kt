@@ -227,6 +227,7 @@ class TalkBackScreensTest {
                 "Copy tracking number [button]",
                 "Change carrier [button]",
                 "Contact Chronopost support [button]",
+                "Mark as delivered [button]",
                 "Archive parcel [button]",
                 "Delete permanently [button]",
             ),

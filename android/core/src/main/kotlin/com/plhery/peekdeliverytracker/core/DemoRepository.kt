@@ -180,6 +180,10 @@ class DemoRepository(
 
     fun setMuted(id: UUID, muted: Boolean): Parcel = update(id) { it.copy(notificationsMuted = muted) }
 
+    /** Marks a sample delivered by its reader's word, or takes the mark back; marking again keeps the first moment. */
+    fun setMarkedDelivered(id: UUID, marked: Boolean): Parcel =
+        update(id) { it.copy(markedDeliveredAt = if (marked) it.markedDeliveredAt ?: DateParser.isoString(now()) else null) }
+
     fun setEmailMuted(id: UUID, muted: Boolean): Parcel = update(id) { it.copy(emailMuted = muted) }
 
     fun archive(id: UUID) {

@@ -128,6 +128,12 @@ data class DeviceParcel(
      * own, and the next read of the site clears it.
      */
     val shopPaused: ShopPause? = null,
+    /**
+     * When its reader marked it delivered on this phone, which its carrier never said: the parcel shows a delivered step
+     * for it ([markedStep]), and its link is read out of sight while it holds. Dropped once the link's scans say it was
+     * delivered or returned, or show a scan newer than the mark ([Parcel.clearsMark]); a claim marks the account's parcel.
+     */
+    val markedDelivered: String? = null,
 ) {
     val isViewer: Boolean get() = viewer == true
 
@@ -144,7 +150,9 @@ data class DeviceParcel(
      */
     fun taking(answer: Parcel): DeviceParcel {
         val first = parcel.lastSyncedAt == null && answer.lastSyncedAt != null
-        val taken = copy(parcel = answer)
+        // The carrier's own word takes the reader's back.
+        val mark = markedDelivered?.takeUnless { answer.clearsMark(it) }
+        val taken = copy(parcel = answer, markedDelivered = mark)
         return if (first || seenNewsAt == null) taken.startingSeen() else taken
     }
 
@@ -973,7 +981,8 @@ class DeviceParcels(
             if (!(all || only != null || age < 0 || age >= fresh)) continue
             try {
                 val forced = client.check.takeIf { check && !entry.isViewer }
-                val read = client.hiddenRead.takeIf { hidden } ?: client.read
+                // A parcel its reader marked delivered is read out of sight: its link is left as it was, and no check queued.
+                val read = client.hiddenRead.takeIf { hidden || entry.markedDelivered != null } ?: client.read
                 val response = if (forced != null && key != null) forced(entry.linkId, key) else read(entry.linkId, key)
                 contacted = true
                 val index = entries.indexOfFirst { it.linkId.equalsCanonically(entry.linkId) }
@@ -1087,6 +1096,17 @@ class DeviceParcels(
     fun handOverNote(linkId: String, packageId: UUID, account: UUID? = null): Int = noteFiles?.handOver(linkId, packageId, account) ?: 0
 
     fun setArchived(id: UUID, archived: Boolean): Parcel = update(id) { it.copy(archivedAt = if (archived) DateParser.isoString(now()) else null) }
+
+    /**
+     * Marks this phone's own parcel delivered by its reader's word, or takes the mark back ([DeviceParcel.markedDelivered]).
+     * Marking one already marked keeps the first moment, as the service does an account's.
+     */
+    fun setMarkedDelivered(id: UUID, marked: Boolean): Parcel = update(id) {
+        it.copy(markedDelivered = if (marked) it.markedDelivered ?: DateParser.isoString(now()) else null)
+    }
+
+    /** Whether the reader marked the parcel of link `linkId` delivered on this phone, which a claim then tells the account. */
+    fun isMarkedDelivered(linkId: String): Boolean = entries.firstOrNull { it.linkId.equalsCanonically(linkId) }?.markedDelivered != null
 
     /**
      * The parcel leaves the list, then the service is told. Someone else's parcel is forgotten here alone: its
@@ -1379,7 +1399,9 @@ class DeviceParcels(
         val client = client ?: throw DeliveryApiError.ParcelMissing()
         val entry = entries.firstOrNull { it.parcel.id == id } ?: throw DeliveryApiError.ParcelMissing()
         val key = keys.keyOf(entry.linkId) ?: throw DeliveryApiError.ParcelMissing()
-        val response = client.read(entry.linkId, key) ?: throw DeliveryApiError.ParcelMissing()
+        // A parcel its reader marked delivered is read out of sight, as its refresh reads it.
+        val read = client.hiddenRead.takeIf { entry.markedDelivered != null } ?: client.read
+        val response = read(entry.linkId, key) ?: throw DeliveryApiError.ParcelMissing()
         return share(response.link)
     }
 
@@ -1961,6 +1983,7 @@ class DeviceParcels(
             val seen = entry.seenNewsAt ?: entry.parcel.newsAt
             val parcel = entry.parcel.copy(
                 label = entry.label, archivedAt = entry.archivedAt, seenAt = seen, notificationsMuted = entry.isMuted,
+                markedDeliveredAt = entry.markedDelivered,
                 fromShop = ShopNames.fromShop(entry.shop) ?: entry.parcel.fromShop,
                 shop = entry.parcel.shop?.let { shop -> entry.shopPaused?.let { shop.copy(paused = it) } ?: shop },
             )

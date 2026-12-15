@@ -192,10 +192,14 @@ fun Localizer.journalTime(event: TrackingEvent): String {
 
 /**
  * A scan's words in the journal (`wording`): the carrier's, or its template's in the app language when the carrier's are
- * in another, else its stage's.
+ * in another, else its stage's. Its owner's delivered mark reads "Marked as delivered by you".
  */
 fun Localizer.journalWording(event: TrackingEvent): String =
-    eventDescription(event.description.nonEmpty ?: text(event.stage.localizationKey), event.template)
+    if (event.isMarked) {
+        text("parcel.markedByYou")
+    } else {
+        eventDescription(event.description.nonEmpty ?: text(event.stage.localizationKey), event.template)
+    }
 
 /** The words of a row's copies (`relayed`), once each, and only those that differ from the scan's. */
 fun Localizer.relayedWordings(entry: JournalEntry): List<String> {

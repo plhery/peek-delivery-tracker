@@ -18,6 +18,7 @@ import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.TurnstilePresenter
+import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
@@ -416,6 +417,20 @@ class FakeDeliveries(
         failure?.let { throw it }
         mutes += parcel.id to muted
         parcels.value = parcels.value.map { if (it.id == parcel.id) it.copy(notificationsMuted = muted) else it }
+    }
+
+    /** The delivered marks set (true) or taken back (false), in order. */
+    val marks = mutableListOf<Pair<UUID, Boolean>>()
+
+    /** Fails the next marks with this, while set; [failure] fails them too. */
+    var markFailure: Exception? = null
+
+    override suspend fun setMarkedDelivered(parcel: Parcel, marked: Boolean) {
+        muting?.await()
+        (markFailure ?: failure)?.let { throw it }
+        marks += parcel.id to marked
+        val at = DateParser.isoString(AppClock.now())
+        parcels.value = parcels.value.map { if (it.id == parcel.id) it.copy(markedDeliveredAt = if (marked) it.markedDeliveredAt ?: at else null) else it }
     }
 
     /** The answers about one parcel under two numbers, in order, and the parcels the server answers each with. */

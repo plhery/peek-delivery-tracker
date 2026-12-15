@@ -562,6 +562,49 @@ class ParcelFeedbackTest {
         assertTrue(shows(FEEDBACK_NOTE_LEFT, "0 characters left"))
     }
 
+    /**
+     * "It has arrived" on the reader's own parcel on its way is sent, and marks the parcel delivered: the thanks say so,
+     * with an Undo that takes the mark back. The reasons offering it are counted as they show, and the mark as it goes.
+     */
+    @Test
+    fun itHasArrivedMarksTheReadersParcelDeliveredWithAnUndo() {
+        show()
+        openQuestion()
+        tap(FEEDBACK_NOT_QUITE)
+        settle()
+        assertEquals(1, source.actions.count { it == "parcel-mark-delivered-answer-shown" })
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Arrived.name)
+        settle()
+        assertEquals(listOf(ParcelFeedbackReason.Arrived), source.feedbackRequests.single().second.reasons)
+        assertEquals(listOf(gift.id to true), source.marks)
+        assertTrue(shows(FEEDBACK_BUBBLE, "Thanks! I’ve marked it as delivered."))
+        assertTrue(shows(FEEDBACK_UNDO_MARK, "Undo"))
+        assertTrue(exists(FEEDBACK_ADD_NOTE))
+        assertEquals(listOf(DeliveryAnalytics.Outcome.Success), counted("parcel-mark-delivered-answer"))
+
+        tap(FEEDBACK_UNDO_MARK)
+        settle()
+        assertEquals(listOf(gift.id to true, gift.id to false), source.marks)
+        assertEquals(listOf(DeliveryAnalytics.Outcome.Success), counted("parcel-mark-delivered-undo"))
+        assertFalse(exists(FEEDBACK_UNDO_MARK))
+        assertTrue(shows(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
+    }
+
+    /** A mark the answer can't make leaves the usual thanks: the answer itself was sent. */
+    @Test
+    fun itHasArrivedThatCannotMarkKeepsTheUsualThanks() {
+        show { markFailure = IOException("offline") }
+        openQuestion()
+        tap(FEEDBACK_NOT_QUITE)
+        settle()
+        tap(FEEDBACK_REASON + ParcelFeedbackReason.Arrived.name)
+        settle()
+        assertEquals(1, source.feedbackRequests.size)
+        assertTrue(shows(FEEDBACK_BUBBLE, "Thanks! I’ll look into it."))
+        assertFalse(exists(FEEDBACK_UNDO_MARK))
+        assertEquals(listOf(DeliveryAnalytics.Outcome.Error), counted("parcel-mark-delivered-answer"))
+    }
+
     @Test
     fun aSendThatFailsKeepsTheSheetWithWhatWasTypedAndSaysSo() {
         show()

@@ -1728,6 +1728,45 @@ internal class DeliveriesState(
     }
 
     /**
+     * Marks the parcel of the page with `pageId` delivered by its reader's word, or takes the mark back (`marked`), in the
+     * page's `run`, one change at a time with the bell and the refresh: the page shows the answer at once, and `saved`
+     * follows. Counted as `counter` with how it went (the menu's item, the quiet note's line, the answer's Undo); an alert
+     * says it couldn't be saved (`parcel.markFailed`).
+     */
+    fun markOnPage(pageId: UUID, parcel: Parcel, marked: Boolean, counter: String, saved: () -> Unit = {}) {
+        if (navigator.navigation.shown != pageId) return
+        source.pageWork.run(pageId, source.scope, ::markFailure) {
+            try {
+                source.setMarkedDelivered(parcel, marked)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                source.action(counter, DeliveryAnalytics.Outcome.Error)
+                throw error
+            }
+            source.action(counter, DeliveryAnalytics.Outcome.Success)
+            saved()
+            if (marked) announce(text("parcel.markedByYou"))
+        }
+    }
+
+    /** What a page's failed delivered mark says: that it couldn't be saved, whatever failed. No rating is asked for today. */
+    private fun markFailure(@Suppress("UNUSED_PARAMETER") error: Throwable): String {
+        source.reviewPrompt.noteBadMoment(now())
+        return text("parcel.markFailed")
+    }
+
+    /**
+     * The "It has arrived" answer on the page with `pageId` marks its parcel delivered ([ArrivedMark]): at once, with no
+     * alert, as the answer was sent whatever comes of the mark; its Undo takes the mark back as the menu does.
+     */
+    fun arrivedMark(pageId: UUID, parcel: Parcel): ArrivedMark = ArrivedMark(
+        mark = { source.setMarkedDelivered(parcel, true) },
+        undo = { done -> markOnPage(pageId, parcel, marked = false, counter = "parcel-mark-delivered-undo", saved = done) },
+        count = { name, outcome -> source.action(name, outcome) },
+    )
+
+    /**
      * The `run` of the page with `pageId`, for a change that leaves the page open: `work` in the app's scope while the
      * page waits ([pageWorking]), nothing while it waits for another, and an alert over it saying why it failed
      * ([pageError]). Only the page shown asks.
@@ -2503,6 +2542,8 @@ internal class DeliveriesState(
                 announce("app.restoredAnnouncement", parcel)
             }
             ParcelMenuItem.Delete -> deleting = DeleteRequest(parcel.id, pageId)
+            ParcelMenuItem.MarkDelivered -> markOnPage(pageId, parcel, marked = true, counter = "parcel-mark-delivered-menu")
+            ParcelMenuItem.UnmarkDelivered -> markOnPage(pageId, parcel, marked = false, counter = "parcel-mark-delivered-undo")
             // The menu opens the carrier's help page itself, with the browser at hand, and the page's question.
             ParcelMenuItem.ContactCarrier, ParcelMenuItem.ReportProblem -> Unit
         }
@@ -2630,8 +2671,8 @@ internal class DeliveriesState(
             ParcelMenuItem.Archive -> archive(parcel)
             ParcelMenuItem.Restore -> restore(parcel)
             ParcelMenuItem.Delete -> deleting = DeleteRequest(parcel.id, pageId = null)
-            // Only the parcel's page offers its carrier's support, and its question.
-            ParcelMenuItem.ContactCarrier, ParcelMenuItem.ReportProblem -> Unit
+            // Only the parcel's page offers its carrier's support, its question and its delivered mark.
+            ParcelMenuItem.ContactCarrier, ParcelMenuItem.ReportProblem, ParcelMenuItem.MarkDelivered, ParcelMenuItem.UnmarkDelivered -> Unit
         }
     }
 

@@ -637,6 +637,15 @@ class DeliveryApiClient(
     suspend fun restore(id: UUID): Parcel = request("/api/packages/${id.uuidString}/restore", Parcel.serializer(), "POST")
 
     /**
+     * Marks the parcel delivered by its owner's word, when its carrier never said so (`markPackageDelivered`); marking
+     * it again keeps the first moment. Answers the parcel as it now stands.
+     */
+    suspend fun markDelivered(id: UUID): Parcel = request("/api/packages/${id.uuidString}/delivered", Parcel.serializer(), "PUT")
+
+    /** Takes back the owner's delivered mark (`unmarkPackageDelivered`): the parcel shows what its scans say again. */
+    suspend fun unmarkDelivered(id: UUID): Parcel = request("/api/packages/${id.uuidString}/delivered", Parcel.serializer(), "DELETE")
+
+    /**
      * The parcel opened by its owner (#72), seen as of the `news_at` its page showed, so that a scan stored meanwhile
      * stays new: the moment the server keeps as its `seen_at`.
      */

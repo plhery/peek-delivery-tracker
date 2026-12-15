@@ -1598,6 +1598,23 @@ class ParcelStore(
         if (answer == SameParcelRequestAnswer.Merge || answer == SameParcelRequestAnswer.Undo) load()
     }
 
+    /**
+     * Marks the reader's own parcel delivered by their word, when its carrier never said so, or takes the mark back
+     * (`marked`): on the account, in the demo, or on this phone alone for a guest ([DeviceParcels.setMarkedDelivered]).
+     * The list shows the parcel as the answer has it at once.
+     */
+    suspend fun setMarkedDelivered(parcel: Parcel, marked: Boolean) {
+        val generation = session.generation
+        val updated = when {
+            isGuest -> device.setMarkedDelivered(parcel.id, marked)
+            isDemo -> demo.setMarkedDelivered(parcel.id, marked)
+            marked -> api.markDelivered(parcel.id)
+            else -> api.unmarkDelivered(parcel.id)
+        }
+        session.checkGeneration(generation)
+        upsert(updated)
+    }
+
     /** Switches the delivery email off, or back on, for this parcel only. */
     suspend fun setEmailMuted(parcel: Parcel, muted: Boolean) {
         val generation = session.generation
@@ -2813,6 +2830,17 @@ class ParcelStore(
                 // follow, to the parcel this account has now.
                 val kept = result.outcome == ClaimParcelResultOutcome.Kept || result.outcome == ClaimParcelResultOutcome.Already
                 result.packageId?.let { if (kept) device.handOverNote(result.id, it, user.id) }
+                // A parcel its reader marked delivered here is marked on the account too; one that can't be yet shows its
+                // scans until it is marked again.
+                val packageId = result.packageId
+                if (kept && packageId != null && device.isMarkedDelivered(result.id)) {
+                    try {
+                        api.markDelivered(packageId)
+                    } catch (error: Exception) {
+                        if (error is CancellationException) currentCoroutineContext().ensureActive()
+                    }
+                    if (generation != session.generation) return
+                }
             }
             // A parcel the account has no room for stays on the device, and so does someone else's that it could not keep.
             device.release(
@@ -2988,7 +3016,7 @@ class ParcelStore(
          * The parcel's last steps, latest first, as its page words them: when, the carrier's words (else its stage's), the
          * place, else its name on the map, and the time.
          */
-        private fun widgetSteps(parcel: Parcel, localizer: Localizer): List<DeliveryWidgetStep> = parcel.trackingEvents
+        private fun widgetSteps(parcel: Parcel, localizer: Localizer): List<DeliveryWidgetStep> = parcel.steps
             .mapNotNull { event -> DateParser.date(event.occurredAt)?.let { event to it } }
             .sortedByDescending { it.second }
             .take(DeliveryWidgetSelection.steps)

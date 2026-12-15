@@ -39,9 +39,12 @@ import androidx.compose.ui.unit.DpRect
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
+import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.FirstOpenJourney
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
+import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -463,7 +466,7 @@ class ParcelPageTest {
         assertEquals(
             // In the order of the items' kinds; the menu shows the carrier's support after Change carrier.
             listOf(
-                ParcelMenuItem.Rename, ParcelMenuItem.AddNote, ParcelMenuItem.CopyTrackingNumber, ParcelMenuItem.ChangeCarrier, ParcelMenuItem.Archive,
+                ParcelMenuItem.Rename, ParcelMenuItem.AddNote, ParcelMenuItem.CopyTrackingNumber, ParcelMenuItem.ChangeCarrier, ParcelMenuItem.MarkDelivered, ParcelMenuItem.Archive,
                 ParcelMenuItem.Delete, ParcelMenuItem.ContactCarrier,
             ),
             shownItems(),
@@ -525,6 +528,61 @@ class ParcelPageTest {
         settle()
         assertEquals(listOf(DemoCards.parcel("Birthday gift").id), source.archived)
         closed()
+    }
+
+    /**
+     * The reader's own parcel on its way is marked delivered from its menu, which then takes the mark back; each opening
+     * offering the mark is counted, and so are the mark and its Undo, with how they went.
+     */
+    @Test
+    fun theMenuMarksTheParcelDeliveredAndTakesTheMarkBack() {
+        show()
+        val gift = DemoCards.parcel("Birthday gift")
+        open("Birthday gift")
+        openMenu()
+        assertEquals(listOf("parcel-mark-delivered-menu-shown"), source.actions.filter { it.startsWith("parcel-mark-delivered") })
+        choose(ParcelMenuItem.MarkDelivered)
+        assertEquals(listOf(gift.id to true), source.marks)
+        assertEquals(TrackingStage.Delivered, source.parcels.value.single { it.id == gift.id }.currentStage)
+        assertTrue(compose.onAllNodes(hasText("Marked as delivered by you")).fetchSemanticsNodes().isNotEmpty())
+
+        openMenu()
+        assertTrue(ParcelMenuItem.UnmarkDelivered in shownItems())
+        assertTrue(ParcelMenuItem.MarkDelivered !in shownItems())
+        choose(ParcelMenuItem.UnmarkDelivered)
+        assertEquals(listOf(gift.id to true, gift.id to false), source.marks)
+        assertEquals(
+            listOf("parcel-mark-delivered-menu-shown", "parcel-mark-delivered-menu", "parcel-mark-delivered-undo"),
+            source.actions.filter { it.startsWith("parcel-mark-delivered") },
+        )
+        val counted = source.actions.indices.filter { source.actions[it] == "parcel-mark-delivered-menu" || source.actions[it] == "parcel-mark-delivered-undo" }
+        assertEquals(listOf(DeliveryAnalytics.Outcome.Success, DeliveryAnalytics.Outcome.Success), counted.map { source.outcomes[it] })
+        assertTrue(compose.onAllNodes(hasText("Marked as delivered by you")).fetchSemanticsNodes().isEmpty())
+    }
+
+    /** A parcel read through someone else's link is no one's here to mark: its menu neither offers it nor counts it. */
+    @Test
+    fun aParcelReadThroughSomeoneElsesLinkOffersNoMark() {
+        show()
+        source.viewerLinks = mapOf(DemoCards.parcel("Birthday gift").id to "22222222222A")
+        open("Birthday gift")
+        openMenu()
+        assertTrue(ParcelMenuItem.MarkDelivered !in shownItems())
+        assertTrue(source.actions.none { it.startsWith("parcel-mark-delivered") })
+    }
+
+    /** A mark that can't be saved leaves the parcel as it was and says so, counted as an error. */
+    @Test
+    fun aMarkThatFailsSaysSo() {
+        show()
+        source.markFailure = IllegalStateException("No connection")
+        open("Birthday gift")
+        openMenu()
+        choose(ParcelMenuItem.MarkDelivered)
+        assertTrue(compose.onAllNodes(hasText("Couldn’t save that. Try again.", substring = true)).fetchSemanticsNodes().isNotEmpty())
+        assertEquals(emptyList<Pair<UUID, Boolean>>(), source.marks)
+        val at = source.actions.indexOf("parcel-mark-delivered-menu")
+        assertEquals(DeliveryAnalytics.Outcome.Error, source.outcomes[at])
     }
 
     @Test
@@ -809,7 +867,7 @@ class ParcelPageTest {
         assertEquals(
             // In the order of the items' kinds; the menu shows the carrier's support after Change carrier.
             listOf(
-                ParcelMenuItem.Rename, ParcelMenuItem.AddNote, ParcelMenuItem.CopyTrackingNumber, ParcelMenuItem.ChangeCarrier, ParcelMenuItem.Archive,
+                ParcelMenuItem.Rename, ParcelMenuItem.AddNote, ParcelMenuItem.CopyTrackingNumber, ParcelMenuItem.ChangeCarrier, ParcelMenuItem.MarkDelivered, ParcelMenuItem.Archive,
                 ParcelMenuItem.Delete, ParcelMenuItem.ContactCarrier,
             ),
             shownItems(),

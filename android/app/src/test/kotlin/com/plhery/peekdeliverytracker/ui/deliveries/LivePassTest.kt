@@ -60,6 +60,7 @@ import androidx.window.testing.layout.WindowLayoutInfoPublisherRule
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryEmail
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelRoute
@@ -730,6 +731,40 @@ class LivePassTest {
         val started = shadowOf(ApplicationProvider.getApplicationContext<Application>()).nextStartedActivity
         assertEquals(Intent.ACTION_VIEW, started.action)
         assertTrue(started.dataString!!.startsWith("https://"))
+    }
+
+    /**
+     * On the reader's own quiet parcel, the note offers to mark it delivered, counted once as the page opens on it and as
+     * it is tapped; the parcel then reads delivered, with no quiet note. Someone else's parcel is offered nothing.
+     */
+    @Test
+    fun aQuietParcelOfTheReadersOwnOffersToMarkItDelivered() {
+        show(parcels = quietParcels())
+        open("Cat tree")
+        node(PAGE_QUIET).performScrollTo()
+        assertTrue(textExists("Already have it? Mark as delivered"))
+        assertEquals(1, source.actions.count { it == "parcel-mark-delivered-quiet-shown" })
+        compose.onNodeWithTag(QUIET_HAVE_IT, useUnmergedTree = true).performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        val cat = source.parcels.value.first { it.label.startsWith("Cat tree") }
+        assertEquals(listOf(cat.id to true), source.marks)
+        val at = source.actions.indexOf("parcel-mark-delivered-quiet")
+        assertEquals(DeliveryAnalytics.Outcome.Success, source.outcomes[at])
+        assertEquals(TrackingStage.Delivered, cat.currentStage)
+        assertFalse(exists(PAGE_QUIET))
+        assertEquals(1, source.actions.count { it == "parcel-mark-delivered-quiet-shown" })
+    }
+
+    @Test
+    fun someoneElsesQuietParcelOffersNoMark() {
+        val parcels = quietParcels()
+        show(parcels = parcels)
+        source.viewerLinks = mapOf(parcels.first { it.label.startsWith("Cat tree") }.id to "22222222222A")
+        open("Cat tree")
+        node(PAGE_QUIET).performScrollTo()
+        assertFalse(textExists("Already have it? Mark as delivered"))
+        assertTrue(source.actions.none { it.startsWith("parcel-mark-delivered") })
     }
 
     @Test

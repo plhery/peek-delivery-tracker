@@ -64,6 +64,7 @@ import androidx.compose.ui.platform.InspectorInfo
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsPropertyKey
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -480,7 +481,7 @@ fun EstimatesNote(carrier: CarrierId, color: Color, style: TextStyle, textAlign:
  * out for delivery past its round ([quietOnRound]) is told only where to ask, and nothing without a help page.
  */
 @Composable
-fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: Modifier = Modifier) {
+fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: Modifier = Modifier, onHaveIt: (() -> Unit)? = null) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     val identities = LocalCarrierIdentities.current ?: return
@@ -491,7 +492,7 @@ fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: M
     val secondary = colors.secondaryText
     val background = colors.secondaryLabel.copy(alpha = colors.secondaryLabel.alpha * 0.08f)
     if (parcel.quietOnRound) {
-        if (help == null) return
+        if (help == null && onHaveIt == null) return
         Row(
             modifier
                 .fillMaxWidth()
@@ -501,7 +502,10 @@ fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: M
             verticalAlignment = Alignment.CenterVertically,
         ) {
             PeekSymbol("info.circle", font = type.fixed(17f), tint = secondary)
-            QuietHelpLink(localizer.text("link.quietRound", mapOf("carrier" to help.name)), help.url, tint, onHelp, Modifier.weight(1f))
+            Column(Modifier.weight(1f)) {
+                if (help != null) QuietHelpLink(localizer.text("link.quietRound", mapOf("carrier" to help.name)), help.url, tint, onHelp)
+                if (onHaveIt != null) QuietHaveIt(tint, onHaveIt)
+            }
         }
         return
     }
@@ -517,7 +521,7 @@ fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: M
             .fillMaxWidth()
             .background(background, ContinuousRoundedShape(16.dp))
             // The link's own height leaves room below it.
-            .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = if (help == null) 14.dp else 4.dp),
+            .padding(start = 16.dp, top = 14.dp, end = 16.dp, bottom = if (help == null && onHaveIt == null) 14.dp else 4.dp),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top,
     ) {
@@ -525,9 +529,31 @@ fun ParcelQuietNote(parcel: Parcel, tint: Color, onHelp: () -> Unit, modifier: M
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(localizer.text(parcel.quietNoteKey(now()), mapOf("carrier" to carrier)) + abroad, color = secondary, style = type.footnote.sfLines())
             if (help != null) QuietHelpLink(localizer.text("link.help", mapOf("carrier" to help.name)), help.url, tint, onHelp)
+            if (onHaveIt != null) QuietHaveIt(tint, onHaveIt)
         }
     }
 }
+
+/**
+ * Under the quiet note on its reader's own parcel, "Already have it? Mark as delivered" in `tint`, as the help link
+ * stands, 44 tall to the touch: a button that marks the parcel delivered ([onHaveIt]).
+ */
+@Composable
+private fun QuietHaveIt(tint: Color, onHaveIt: () -> Unit) {
+    val type = PeekTheme.type
+    Box(
+        Modifier
+            .heightIn(min = 44.dp)
+            .testTag(QUIET_HAVE_IT)
+            .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = onHaveIt),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Text(LocalLocalizer.current.text("link.quietHaveIt"), color = tint, style = type.style(IosTextStyle.Footnote, FontWeight.SemiBold).sfLines())
+    }
+}
+
+/** The quiet note's line that marks the reader's own parcel delivered. */
+const val QUIET_HAVE_IT = "parcelQuiet.haveIt"
 
 /** The quiet note's way to the carrier's help page, in `tint` with its arrow, opened in the browser after `onHelp`. */
 @Composable

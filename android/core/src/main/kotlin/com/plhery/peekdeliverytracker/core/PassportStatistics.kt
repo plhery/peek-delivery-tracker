@@ -127,7 +127,7 @@ class PassportStatistics(parcels: List<Parcel>, timeZone: ZoneId = ZoneId.system
         var december = 0
 
         for (parcel in parcels) {
-            val meaningful = parcel.trackingEvents.filter { it.stage != TrackingStage.Pending }
+            val meaningful = parcel.steps.filter { it.stage != TrackingStage.Pending }
             val dated = meaningful.mapNotNull { event -> DateParser.date(event.occurredAt)?.let { DatedEvent(event, it) } }
                 .sortedWith(earlier)
             val datesAreComplete = dated.size == meaningful.size

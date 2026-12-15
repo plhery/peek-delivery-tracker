@@ -221,6 +221,18 @@ interface DeliveriesSource {
     suspend fun setEmailMuted(parcel: Parcel, muted: Boolean)
 
     /**
+     * `store.setMarkedDelivered(_:marked:)`: marks the reader's own parcel delivered by their word, or takes the mark
+     * back; on this phone alone for a guest.
+     */
+    suspend fun setMarkedDelivered(parcel: Parcel, marked: Boolean)
+
+    /**
+     * The parcel is its reader's own: an account's, or one this phone follows through its own link that the service
+     * still keeps; not one followed through someone else's link. Its page may mark it delivered ([deliveredMarkItem]).
+     */
+    fun ownsParcel(parcel: Parcel): Boolean = viewerLink(parcel) == null && !isFrozen(parcel)
+
+    /**
      * `store.answerSameParcel(_:_:)`: one parcel under two numbers, an account's only. Merge leaves the kept parcel and
      * Undo brings the other back, and both load the list again; Keep both and Hide change this parcel alone.
      */
@@ -725,6 +737,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val notes: ParcelNoteWork get() = NOTES
 
     override suspend fun setMuted(parcel: Parcel, muted: Boolean) = container.parcels.setMuted(parcel, muted)
+
+    override suspend fun setMarkedDelivered(parcel: Parcel, marked: Boolean) = container.parcels.setMarkedDelivered(parcel, marked)
 
     override suspend fun answerSameParcel(parcel: Parcel, answer: SameParcelRequestAnswer) = container.parcels.answerSameParcel(parcel, answer)
 

@@ -22,7 +22,7 @@ import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.answeredAt
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
-import com.plhery.peekdeliverytracker.core.currentEvent
+import com.plhery.peekdeliverytracker.core.carrierEvent
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.LocalNow
@@ -54,7 +54,8 @@ internal fun SyncLine(
     val now = LocalNow.current()
     val next = parcel.carrierData?.routing?.nextCheckAt?.let(DateParser::date)?.takeUnless { parcel.isArchived }
     val checked = parcel.answeredAt
-    val update = parcel.currentEvent?.takeIf { it.stage != TrackingStage.Pending }
+    // How long since the carrier's latest scan: its owner's delivered mark is none ([carrierEvent]).
+    val update = parcel.carrierEvent?.takeIf { it.stage != TrackingStage.Pending }
     if (noAnswer == null && next == null && checked == null && update == null && onRefresh == null) return
     val type = PeekTheme.type
     val secondary = PeekTheme.colors.secondaryText

@@ -255,7 +255,8 @@ internal val eventOrderComparator: Comparator<TrackingEvent> = Comparator { lhs,
     }
 }
 
-val Parcel.sortedEvents: List<TrackingEvent> get() = trackingEvents.sortedWith(eventOrderComparator)
+/** The parcel's steps newest first: its scans and its owner's delivered mark ([steps]). */
+val Parcel.sortedEvents: List<TrackingEvent> get() = steps.sortedWith(eventOrderComparator)
 
 /**
  * The journal's rows, newest first. A scan of a relay pair (`relayOf`) is a line under the scan it names, and keeps
@@ -329,7 +330,11 @@ fun Parcel.Companion.eventPrecedes(lhs: TrackingEvent, rhs: TrackingEvent): Bool
     return left > right
 }
 
-val Parcel.currentEvent: TrackingEvent? get() = LatestEventCache.latest(this)
+/** The step the parcel stands at: its owner's delivered mark while it holds ([markedStep]), else its carrier's ([carrierEvent]). */
+val Parcel.currentEvent: TrackingEvent? get() = markedStep ?: carrierEvent
+
+/** The carrier's own step the parcel stands at, its owner's delivered mark aside: what is about the carrier's scans reads it. */
+val Parcel.carrierEvent: TrackingEvent? get() = LatestEventCache.latest(this)
 
 val Parcel.currentStage: TrackingStage? get() = currentEvent?.stage
 
@@ -806,7 +811,7 @@ private const val LONG_QUIET_SECONDS = 21 * 86_400
  * its current scan, to ask the seller if it still hasn't arrived.
  */
 fun Parcel.quietNoteKey(now: Instant = AppClock.now()): String {
-    val latest = currentEvent?.let { DateParser.date(it.occurredAt) }
+    val latest = carrierEvent?.let { DateParser.date(it.occurredAt) }
     return if (latest != null && now.timeIntervalSince(latest) >= LONG_QUIET_SECONDS) "link.quietLong" else "link.quiet"
 }
 
@@ -1349,8 +1354,8 @@ class DeliveredHold private constructor(
     override fun toString(): String = "DeliveredHold(ids=$ids, late=$late, stamped=$stamped)"
 }
 
-/** The parcel as it stood on its way, before its delivery: its journal without the final scans. */
-val Parcel.onItsWay: Parcel get() = copy(trackingEvents = trackingEvents.filter { !it.stage.isFinal })
+/** The parcel as it stood on its way, before its delivery: its journal without the final scans, nor its owner's mark. */
+val Parcel.onItsWay: Parcel get() = copy(trackingEvents = trackingEvents.filter { !it.stage.isFinal }, markedDeliveredAt = null)
 
 /**
  * The parcels the deliveries list last showed on their way, kept on this device across launches and never sent. One
@@ -1627,7 +1632,12 @@ enum class ParcelMenuItem {
     /** The parcel's private note, right under its name: "Add a note", and "Edit note" once it has one. */
     AddNote, EditNote,
 
-    Share, CopyTrackingNumber, ChangeCarrier, Archive, Restore, Delete,
+    Share, CopyTrackingNumber, ChangeCarrier,
+
+    /** The owner's word that their parcel arrived, which its carrier never said, and taking that word back ([deliveredMarkItem]). */
+    MarkDelivered, UnmarkDelivered,
+
+    Archive, Restore, Delete,
 
     /** The help page of the parcel's carrier, as its quiet note links it; its title names the carrier. */
     ContactCarrier,
@@ -1644,6 +1654,8 @@ enum class ParcelMenuItem {
             Share -> "share.action"
             CopyTrackingNumber -> "detail.copyTracking"
             ChangeCarrier -> "detail.changeCarrier"
+            MarkDelivered -> "parcel.markDelivered"
+            UnmarkDelivered -> "parcel.unmarkDelivered"
             Archive -> "detail.archive"
             Restore -> "detail.restore"
             Delete -> "detail.delete"
@@ -1664,6 +1676,8 @@ enum class ParcelMenuItem {
             Share -> "square.and.arrow.up"
             CopyTrackingNumber -> "doc.on.doc"
             ChangeCarrier -> "truck.box"
+            MarkDelivered -> "checkmark.circle"
+            UnmarkDelivered -> "arrow.uturn.backward.circle"
             Archive -> "archivebox"
             Restore -> "arrow.uturn.backward"
             Delete -> "trash"
@@ -1681,7 +1695,8 @@ enum class ParcelMenuItem {
          * share and no carrier to change: only what this phone keeps of it changes. The page's menu also leads to
          * the support of a carrier with a help page (`help`), and opens again the question its reader answered while
          * it waits for the parcel's next update (`report`). The parcel's own note follows its name, on every parcel
-         * but one read through someone else's link that the service still keeps.
+         * but one read through someone else's link that the service still keeps. The page marks its reader's `own`
+         * parcel as delivered, or takes the mark back ([deliveredMarkItem]), beside its archive.
          */
         fun menu(
             parcel: Parcel,
@@ -1690,6 +1705,7 @@ enum class ParcelMenuItem {
             frozen: Boolean = false,
             help: Boolean = false,
             report: Boolean = false,
+            own: Boolean = false,
         ): List<List<ParcelMenuItem>> {
             val named = listOf(Rename) + (if (reader && !frozen) emptyList() else listOf(if (parcel.hasNote) EditNote else AddNote))
             val changes = if (reader || frozen) {
@@ -1700,7 +1716,7 @@ enum class ParcelMenuItem {
             return (if (onCard) listOf(listOf(Open)) else emptyList()) +
                 listOf(
                     changes + (if (help) listOf(ContactCarrier) else emptyList()) + (if (report) listOf(ReportProblem) else emptyList()),
-                    listOf(if (parcel.isArchived) Restore else Archive),
+                    listOfNotNull(parcel.deliveredMarkItem(own && !onCard && !reader && !frozen), if (parcel.isArchived) Restore else Archive),
                     listOf(Delete),
                 )
         }

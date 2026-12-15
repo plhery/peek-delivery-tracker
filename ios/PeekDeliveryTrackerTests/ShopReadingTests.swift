@@ -462,7 +462,112 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(imports.of(one, site: "amazon.fr"), [:])
     }
 
+    func testWhatAReadDescribedAndFoundIsKeptBySiteUntilItIsForgottenAndMovesWithTheAccount() throws {
+        let suite = "ShopReadingTests.\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let one = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
+        let two = UUID(uuidString: "00000000-0000-4000-8000-000000000002")!
+        let imports = ShopImports(defaults: defaults)
+        imports.describe(one, site: "amazon.fr", key: "a/b/0")
+        imports.describe(one, site: "amazon.fr", key: "a/b/0")
+        imports.describe(one, site: "amazon.de", key: "c/")
+        XCTAssertEqual(ShopImports(defaults: defaults).described(one, site: "amazon.fr"), ["a/b/0"])
+        XCTAssertEqual(imports.described(two, site: "amazon.fr"), [])
+
+        let answer = try XCTUnwrap(ShopReaderAnswer.of(Self.ordersJSON))
+        let found = ShopReadKept(readAt: Date(timeIntervalSince1970: 1_797_000_000), orders: try XCTUnwrap(answer.orders),
+                                 readings: ["402-0000000-0000001/SynthShip01/0": try XCTUnwrap(read.values.first)],
+                                 shares: ["402-0000000-0000002/SynthShip03/0": "https://www.amazon.fr/progress-tracker/package/share/synth"])
+        imports.keep(one, site: "amazon.fr", found)
+        XCTAssertEqual(ShopImports(defaults: defaults).kept(one, site: "amazon.fr"), found)
+        XCTAssertNil(imports.kept(one, site: "amazon.de"))
+        XCTAssertNil(imports.kept(two, site: "amazon.fr"))
+
+        // A guest's join the account's, the account's own kept where both have one.
+        let mine = ShopReadKept(readAt: Date(timeIntervalSince1970: 1_797_100_000), orders: [], readings: [:])
+        imports.keep(two, site: "amazon.fr", mine)
+        imports.keep(one, site: "amazon.it", found)
+        imports.move(from: one, to: two)
+        XCTAssertEqual(imports.kept(two, site: "amazon.fr"), mine)
+        XCTAssertEqual(imports.kept(two, site: "amazon.it"), found)
+        XCTAssertEqual(imports.described(two, site: "amazon.fr"), ["a/b/0"])
+        XCTAssertEqual(imports.described(two, site: "amazon.de"), ["c/"])
+        XCTAssertNil(imports.kept(one, site: "amazon.it"))
+        XCTAssertEqual(imports.described(one, site: "amazon.fr"), [])
+
+        // Disconnecting a site forgets what its last read found, not what was described.
+        imports.forget(two, site: "amazon.fr")
+        XCTAssertNil(imports.kept(two, site: "amazon.fr"))
+        XCTAssertEqual(imports.kept(two, site: "amazon.it"), found)
+        XCTAssertEqual(imports.described(two, site: "amazon.fr"), ["a/b/0"])
+        // What can't be read is nothing.
+        defaults.set(Data(#"{"amazon.fr":"#.utf8), forKey: ShopImports.keptKey(two))
+        XCTAssertNil(imports.kept(two, site: "amazon.it"))
+    }
+
     // MARK: - What goes to Peek
+
+    private func parcel(_ label: String, number: String = "TBA312345678901", note: String? = nil,
+                        shop: FromShop? = nil) -> Parcel {
+        var parcel = Parcel(id: UUID(), trackingNumber: number, label: label, carrier: .amazonOrder,
+                            createdAt: "2026-12-08T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.note = note
+        parcel.fromShop = shop
+        return parcel
+    }
+
+    /// A parcel found in Peek keeps the name its reader gave it: the shop is named where none is, and the items go in
+    /// its note, under the reader's own words, each once.
+    func testAParcelInPeekIsGivenItsShopWhereItHasNoneAndTheItemsItsNoteLacks() {
+        let items = ["Filtres à eau, lot de 3", "Détartrant 500 ml"]
+        XCTAssertEqual(ShopReading.description(parcel("Kettle stuff"), items: items, shop: "Amazon"),
+                       ShopDescription(shop: "Amazon", note: "Filtres à eau, lot de 3\nDétartrant 500 ml"))
+        let amazon = FromShop(id: .amazon, name: "Amazon")
+        XCTAssertEqual(ShopReading.description(parcel("Kettle stuff", note: "For Mum", shop: amazon), items: items, shop: "Amazon"),
+                       ShopDescription(shop: nil, note: "For Mum\n\nFiltres à eau, lot de 3\nDétartrant 500 ml"))
+        // An item the note holds already, whatever its case, or that is the parcel's whole name, isn't written again.
+        XCTAssertEqual(ShopReading.description(parcel("Filtres à eau, lot de 3", note: "détartrant 500 ML", shop: amazon),
+                                               items: items + ["Détartrant 500 ml", " "], shop: "Amazon"),
+                       nil)
+        // A parcel named by another shop keeps it.
+        XCTAssertNil(ShopReading.description(parcel("Lampe de bureau LED", shop: FromShop(name: "Fnac")),
+                                             items: ["Lampe de bureau LED"], shop: "Amazon"))
+        // The note stays within its limit.
+        let long = String(repeating: "a", count: ParcelNoteLimits.maxLength - 5)
+        let note = ShopReading.description(parcel("Kettle", note: long, shop: amazon), items: items, shop: "Amazon")?.note
+        XCTAssertEqual(note.map(ParcelNoteText.length), ParcelNoteLimits.maxLength)
+        XCTAssertEqual(note.map { $0.hasPrefix(long + "\n\nFil") }, true)
+    }
+
+    /// Under a parcel's name, the card says the items it holds where the name isn't the one item.
+    func testACardSaysTheItemsUnderTheParcelsNameWhereTheNameIsntTheOneItem() {
+        XCTAssertNil(ShopReading.detail(["Lampe de bureau LED"], name: "lampe de bureau led"))
+        XCTAssertNil(ShopReading.detail([" ", ""], name: "Lamp"))
+        XCTAssertEqual(ShopReading.detail(["Lampe de bureau LED"], name: "Desk lamp"), "Lampe de bureau LED")
+        XCTAssertEqual(ShopReading.detail(["Filtres à eau, lot de 3", " Détartrant 500 ml "], name: "Filtres à eau, lot de 3"),
+                       "Filtres à eau, lot de 3 · Détartrant 500 ml")
+    }
+
+    /// A line finds its parcel in Peek by what it became, else by its number, and its order by its own line or its order's.
+    func testALineFindsTheParcelAndTheOrderItIsInPeek() throws {
+        let list = list(inPeek: ["TBA312345678901"])
+        let order = list.onTheWay[0]
+        let (kettle, filters) = (order.picks[0], order.picks[1])
+        let byNumber = parcel("Kettle", number: "tba 3123 4567 8901")
+        let added = parcel("Filters", number: "SOMETHINGELSE1")
+        let parcels = [byNumber, added]
+        XCTAssertEqual(ShopReading.parcel(kettle, added: [:], parcels: parcels)?.id, byNumber.id)
+        XCTAssertEqual(ShopReading.parcel(filters, added: [filters.key: ShopImport(parcel: added.id)], parcels: parcels)?.id, added.id)
+        XCTAssertNil(ShopReading.parcel(filters, added: [filters.key: ShopImport(parcel: UUID())], parcels: parcels))
+        let lamp = list.onTheWay[1]
+        let waiting = ParcelOrder(id: UUID(), label: "Lamp", createdAt: "2026-12-12T10:00:00Z")
+        XCTAssertEqual(ShopReading.order(lamp.picks[0], in: lamp, added: [lamp.picks[0].key: ShopImport(order: waiting.id)],
+                                         orders: [waiting])?.id, waiting.id)
+        XCTAssertEqual(ShopReading.order(filters, in: order, added: [ShopReading.orderKey(order.order): ShopImport(order: waiting.id)],
+                                         orders: [waiting])?.id, waiting.id)
+        XCTAssertNil(ShopReading.order(filters, in: order, added: [:], orders: [waiting]))
+    }
 
     func testAParcelIsNamedAfterItsFirstItemsFirstWords() throws {
         let order = list().onTheWay[0]

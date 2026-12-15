@@ -148,6 +148,10 @@ final class ShopReadTests: XCTestCase {
         var shared: [String] = []
         var shareFailed: [String] = []
         var shareNumbered: [String] = []
+        /// The parcels described, what was written on them, the sites counted; a failure each describing throws.
+        var descriptions: [(parcel: Parcel, change: ShopDescription)] = []
+        var describedSites: [String] = []
+        var describeFailure: Error?
 
         var adder: ShopRead.Adder {
             ShopRead.Adder(
@@ -175,7 +179,12 @@ final class ShopReadTests: XCTestCase {
                 },
                 shared: { [self] site in shared.append(site) },
                 shareNumbered: { [self] site in shareNumbered.append(site) },
-                shareFailed: { [self] why in shareFailed.append(why) }
+                shareFailed: { [self] why in shareFailed.append(why) },
+                describe: { [self] parcel, change in
+                    if let describeFailure { throw describeFailure }
+                    descriptions.append((parcel, change))
+                },
+                described: { [self] site in describedSites.append(site) }
             )
         }
     }
@@ -491,6 +500,92 @@ final class ShopReadTests: XCTestCase {
         for line in [kettle, filters, lamp] {
             XCTAssertEqual(shown.picks.first { $0.key == line.key }?.kind, .inPeek)
         }
+    }
+
+    /// A read keeps what it found, and opening the site later shows that list again, as Peek holds it now, without a
+    /// page or a read.
+    func testWhatAReadFoundIsShownAgainWithoutReading() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let first = read(AnswerPage(Self.pages()), imports: imports)
+        _ = await first.run(inPeek: [])
+        let list = try list(first)
+        let kept = try XCTUnwrap(imports.kept(account, site: "amazon.fr"))
+        XCTAssertEqual(kept.readAt, first.readAt)
+        XCTAssertEqual(kept.orders.count, 3)
+        XCTAssertEqual(kept.readings.count, 3)
+
+        let page = AnswerPage(Self.pages())
+        let again = read(page, imports: imports)
+        again.show(kept, ShopRead.Holding())
+        XCTAssertTrue(again.fromKept)
+        XCTAssertEqual(again.state, .picking(list))
+        XCTAssertEqual(again.readAt, first.readAt)
+        XCTAssertEqual(again.progress, 1)
+        XCTAssertTrue(page.loads.isEmpty)
+        XCTAssertTrue(again.ticked(list.onTheWay[0].picks[1]))
+
+        // What was added since shows as in Peek: here, all of it.
+        let lamp = list.onTheWay[1].picks[0]
+        let order = UUID()
+        let added = [lamp.key: ShopImport(order: order)]
+        let later = read(AnswerPage(Self.pages()), imports: imports)
+        later.show(kept, ShopRead.Holding(inPeek: ["TBA312345678901", "1Z999AA10123456784"], added: added))
+        guard case .allInPeek(let shown) = later.state else { return XCTFail("\(later.state)") }
+        XCTAssertFalse(shown.picks.contains(where: \.pickable))
+        XCTAssertEqual(later.became, added)
+    }
+
+    /// The parcels of the list already in Peek keep their reader's name; the shop is named where they name none and the
+    /// items go in their note, once on this device, counted. A newly added parcel is described as it is added.
+    func testAReadDescribesTheParcelsInPeekOnce() async throws {
+        let imports = ShopImports(defaults: defaults())
+        var kettle = Parcel(id: UUID(), trackingNumber: "TBA312345678901", label: "Kettle", carrier: .amazonOrder,
+                            createdAt: "2026-12-08T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        kettle.note = "Christmas"
+        var filters = Parcel(id: UUID(), trackingNumber: "1Z999AA10123456784", label: "Filtres à eau, lot de 3", carrier: .ups,
+                             createdAt: "2026-12-08T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        filters.fromShop = FromShop(id: .amazon, name: "Amazon")
+        let holding = ShopRead.Holding(inPeek: ["TBA312345678901", "1Z999AA10123456784"], parcels: [kettle, filters])
+        let added = Added()
+        added.describeFailure = URLError(.notConnectedToInternet)
+        _ = await read(AnswerPage(Self.pages()), imports: imports).run(holding, with: added.adder)
+        // One that doesn't reach the server is described with the next read.
+        XCTAssertTrue(added.descriptions.isEmpty)
+        XCTAssertTrue(added.describedSites.isEmpty)
+
+        added.describeFailure = nil
+        _ = await read(AnswerPage(Self.pages()), imports: imports).run(holding, with: added.adder)
+        XCTAssertEqual(added.descriptions.map(\.parcel.id), [kettle.id, filters.id])
+        XCTAssertEqual(added.descriptions.map(\.change), [
+            ShopDescription(shop: "Amazon", note: "Christmas\n\nBouilloire électrique 1,7 L"),
+            ShopDescription(shop: nil, note: "Détartrant 500 ml"),
+        ])
+        XCTAssertEqual(added.describedSites, ["amazon.fr", "amazon.fr"])
+
+        // Each line once: what the reader changes since stays.
+        _ = await read(AnswerPage(Self.pages()), imports: imports).run(holding, with: added.adder)
+        XCTAssertEqual(added.descriptions.count, 2)
+
+        // The lamp, added from the list, is described as it goes in.
+        let read = read(AnswerPage(Self.pages()), imports: imports)
+        _ = await read.run(holding, with: added.adder)
+        let list = try list(read)
+        _ = await read.add(list, with: added.adder)
+        XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
+        XCTAssertEqual(added.descriptions.count, 2, "An order kept without a number isn't a parcel to describe")
+        XCTAssertEqual(read.became[list.onTheWay[1].picks[0].key], ShopImport(order: added.orders[0].id))
+    }
+
+    func testAParcelAddedFromTheListIsDescribedAsItGoesIn() async throws {
+        let read = read(AnswerPage(Self.pages()))
+        _ = await read.run(inPeek: [])
+        let list = try list(read)
+        let added = Added()
+        _ = await read.add(list, with: added.adder)
+        // The filters' parcel is named after its first item: the other goes in its note, with the shop.
+        XCTAssertEqual(added.descriptions.map(\.parcel.id), [added.parcels[0].parcel.id])
+        XCTAssertEqual(added.descriptions.map(\.change), [ShopDescription(shop: "Amazon", note: "Détartrant 500 ml")])
+        XCTAssertEqual(read.became[list.onTheWay[0].picks[1].key], ShopImport(parcel: added.parcels[0].parcel.id))
     }
 
     func testAReadNumbersAnOrderKeptAndMovesOnTheParcelsThePhoneFollows() async throws {

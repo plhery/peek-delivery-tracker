@@ -1772,6 +1772,7 @@
   "shopImport.inPeek.few": "Peek 中有 {{count}} 个包裹",
   "shopImport.inPeek.many": "Peek 中有 {{count}} 个包裹",
   "shopImport.readNow": "立即读取",
+  "shopImport.readAgain": "重新读取",
   "shopImport.sites": "站点",
   "shopImport.signedOut": "已退出登录",
   "shopImport.confirm": "请确认是你本人",

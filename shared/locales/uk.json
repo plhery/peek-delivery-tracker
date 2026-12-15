@@ -1772,6 +1772,7 @@
   "shopImport.inPeek.few": "{{count}} посилки в Peek",
   "shopImport.inPeek.many": "{{count}} посилок в Peek",
   "shopImport.readNow": "Перевірити зараз",
+  "shopImport.readAgain": "Перевірити знову",
   "shopImport.sites": "Сайти",
   "shopImport.signedOut": "Сеанс завершено",
   "shopImport.confirm": "Підтвердьте, що це ви",

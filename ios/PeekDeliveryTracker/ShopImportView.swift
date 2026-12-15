@@ -20,6 +20,8 @@ import WebKit
 /// nothing, or whose lines are all added, hands over to the next; one that stops at a sign-in or a check hands over to
 /// the sign-in, and closing the sheet ends them. The pick list shows once a read (`shop-import-pick-shown`, by site); Add
 /// adds what is ticked (`shop-import-add`, by site) and goes on once all of it is in, or says why a line couldn't be.
+/// A site's row opens at once the list its last read found on this device, against what Peek holds now, counted
+/// (`shop-import-site-open`, by site): a site with none kept, or nothing in it, is read instead.
 ///
 /// A parcel's page whose updates stopped asks for a site's sign-in again, its check or its connection (`ShopResumes`):
 /// the page opens it as Sign in on the site's row would, and `onResumed` hears once its sheets are closed.
@@ -97,6 +99,7 @@ struct ShopImportPage: View {
             case .sites(let rules):
                 ShopSitesPage(
                     rules: rules, connections: rules.connected(connected), inPeek: inPeek(rules),
+                    onOpen: { site in openSite(rules, site) },
                     onRead: { sites, all in readNow(rules, sites: sites, all: all) },
                     onSignIn: { trouble in signInAgain(rules, trouble) },
                     onAddSite: { addingSite = true },
@@ -167,6 +170,29 @@ struct ShopImportPage: View {
         return true
     }
 
+    /// A site's row tapped (`shop-import-site-open`, by site): the list its last read found on this device, shown again
+    /// against what Peek holds now; where some of it can be added, it counts as a pick list shown and its lines are seen.
+    /// A site with none kept, or nothing in it, is read.
+    private func openSite(_ rules: ShopImportRules, _ site: ShopImportSite) {
+        DeliveryAnalytics.shared.action("shop-import-site-open", reason: site.site)
+        queue = []
+        guard let kept = imports.kept(account, site: site.site),
+              let served = store.served(for: account, shop: rules.shop), let reader = ShopReading.reader else {
+            startRead(rules, site)
+            return
+        }
+        let read = ShopRead(rules: rules, site: site, account: account, served: served, reader: reader, imports: imports,
+                            sendsPages: false)
+        read.show(kept, ShopRead.holding(parcels, account: account, site: site.site, imports: imports))
+        guard read.state != .nothing else {
+            startRead(rules, site)
+            return
+        }
+        cover = .read(read)
+        if case .picking = read.state { DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: site.site) }
+        ShopFinds.shared.shown(read, imports: imports)
+    }
+
     /// Read now: `sites` one after another, counted by shop where it is `all` of them, else by site.
     private func readNow(_ rules: ShopImportRules, sites: [ShopImportSite], all: Bool) {
         DeliveryAnalytics.shared.action("shop-import-read-now", reason: all ? rules.shop : sites.first?.site)
@@ -190,6 +216,8 @@ struct ShopImportPage: View {
     /// Runs `read` against what Peek holds, then tells the server how it went, and the site's connection; a sign-in or
     /// check page hands over to the sign-in frame. The pick list shown is seen: a read on opening no longer tells of it.
     private func run(_ read: ShopRead) async {
+        // A list shown again from the site's last read reads nothing.
+        guard !read.fromKept else { return }
         let client = parcels.shopImportClient()
         let holding = ShopRead.holding(parcels, account: account, site: read.site.site, imports: imports)
         guard let outcome = await read.run(holding, with: ShopRead.adder(parcels, client: client)) else { return }
@@ -296,6 +324,7 @@ struct ShopImportPage: View {
     private func disconnect(_ rules: ShopImportRules, sites: [String], all: Bool) {
         let sites = all ? connected.filter { $0.shop == rules.shop }.map(\.site) : sites
         connections.disconnect(account, sites: Set(sites))
+        for site in sites { imports.forget(account, site: site) }
         reload()
         let client = parcels.shopImportClient()
         for site in sites {
@@ -531,13 +560,14 @@ struct ShopConnectPage: View {
 /// (`shop-import-shop-shown`, by shop): its tile, its name, how many parcels from its sites are in Peek, and Read now,
 /// which reads the sites open to reading, those in trouble last (`onRead`, all of them); then its sites, each with when
 /// it was last read, that it is paused, or its trouble in the warning's orange with Sign in or Open (`onSignIn`), and a
-/// ··· menu of Read now and Disconnect; "Add another Amazon site" while an open one isn't connected (`onAddSite`); and
+/// ··· menu of Read now and Disconnect; a tap on a site not paused opens what it found (`onOpen`); "Add another Amazon site" while an open one isn't connected (`onAddSite`); and
 /// Disconnect Amazon, each naming the shop. A disconnection asks first ("Disconnect amazon.fr? Parcels you added
 /// stay."), then goes to `onDisconnect`, with whether it was every site.
 private struct ShopSitesPage: View {
     let rules: ShopImportRules
     let connections: [ShopConnection]
     let inPeek: Int
+    let onOpen: (ShopImportSite) -> Void
     let onRead: (_ sites: [ShopImportSite], _ all: Bool) -> Void
     let onSignIn: (ShopConnection) -> Void
     let onAddSite: () -> Void
@@ -665,8 +695,9 @@ private struct ShopSitesPage: View {
 
     /// A site: its domain in subheadline, and under it in caption when it was last read ("Read 12 min ago"), that it is
     /// paused while Peek fixes it (`site` nil), or its trouble in the warning's orange ("Signed out", "Confirm it’s you")
-    /// with Sign in or Open beside it; then its ···, a menu of Read now (none while paused) and Disconnect amazon.fr.
-    /// VoiceOver reads the row as one, then the buttons.
+    /// with Sign in or Open beside it; then its ···, a menu of Read now (none while paused) and Disconnect amazon.fr. Its
+    /// domain and line are one button, but while paused, which opens what the site's last read found. VoiceOver reads
+    /// the row as one, then the buttons.
     private func siteRow(_ connection: ShopConnection, site: ShopImportSite?, now: Date) -> some View {
         let trouble = site != nil && connection.state != .connected
         let line: String = if site == nil {
@@ -681,13 +712,22 @@ private struct ShopSitesPage: View {
         } else {
             localizer.text("shopImport.connected")
         }
+        let words = VStack(alignment: .leading, spacing: 2) {
+            Text(verbatim: connection.site).font(.subheadline).foregroundStyle(Brand.ink)
+            Text(line).font(.caption).foregroundStyle(trouble ? ExperimentalPalette.pickup : Brand.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+        .frame(maxWidth: .infinity, minHeight: 38, alignment: .leading)
+        .contentShape(Rectangle())
         return HStack(spacing: 8) {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(verbatim: connection.site).font(.subheadline).foregroundStyle(Brand.ink)
-                Text(line).font(.caption).foregroundStyle(trouble ? ExperimentalPalette.pickup : Brand.secondaryText)
-                    .fixedSize(horizontal: false, vertical: true)
+            Group {
+                if let site {
+                    Button { onOpen(site) } label: { words }
+                        .buttonStyle(.plain)
+                } else {
+                    words
+                }
             }
-            .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityElement(children: .combine)
             .accessibilityIdentifier("shopImport.sites.\(connection.site)")
             if trouble {

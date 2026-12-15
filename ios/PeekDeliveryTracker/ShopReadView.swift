@@ -2,13 +2,14 @@ import SwiftUI
 import WebKit
 
 // The read of a shop's site in Settings › Import from shops, in a sheet: "Reading your Amazon orders…", the shop named,
-// while the shop's pages load out of sight, then the list to pick from (all of it greyed where it is in Peek already),
-// or that there was nothing to add, or that a page didn't load. ShopRead.swift holds what it does; Android's is
+// while the shop's pages load out of sight, then the list to pick from, as the parcel list's cards (those in Peek
+// already as they stand there), or that there was nothing to add, or that a page didn't load. ShopRead.swift holds what it does; Android's is
 // ui/settings/ShopReadCover.kt.
 
 /// A read in a sheet: its grabber over Peek's bar (‹ in a glass circle at its leading end, the shop's name in its
 /// middle), then where the read stands, over the read's page, full size and out of sight under the sheet's ground for
-/// as long as the sheet shows. `onAdd` adds what the reader ticked; `onAgain` reads again; `close` from ‹, Not now,
+/// as long as the sheet shows (a list shown again from the site's last read has none). `onAdd` adds what the reader
+/// ticked; `onAgain` reads again, from Try again or a kept list's Read again; `close` from ‹, Not now,
 /// Done, Cancel and the sheet pulled down, which waits while lines are being added. Where the shop's signed rules ask
 /// for pages, the failed screen offers to send the page the read ended on, and the pick list the orders page
 /// ("Something missing?"), each counted as it shows (`shop-import-send-shown`, by site); either opens the page masked
@@ -31,10 +32,13 @@ struct ShopReadSheet: View {
         }
         .background(Brand.sheet)
         .background {
-            ShopReadPageView(read: read).id(read.id)
-                .shopReadPageSize()
-                .accessibilityHidden(true)
-                .allowsHitTesting(false)
+            // A list shown again from the site's last read has no page.
+            if !read.fromKept {
+                ShopReadPageView(read: read).id(read.id)
+                    .shopReadPageSize()
+                    .accessibilityHidden(true)
+                    .allowsHitTesting(false)
+            }
         }
         .presentationDragIndicator(.visible)
         .interactiveDismissDisabled(read.adding)
@@ -83,9 +87,10 @@ struct ShopReadSheet: View {
             ShopReadingView(read: read, cancel: close)
         case .picking(let list):
             ShopPickListView(read: read, list: list, allInPeek: false, onAdd: { onAdd(list) }, onMissing: { send(.missing) },
-                             close: close)
+                             onAgain: onAgain, close: close)
         case .allInPeek(let list):
-            ShopPickListView(read: read, list: list, allInPeek: true, onAdd: {}, onMissing: { send(.missing) }, close: close)
+            ShopPickListView(read: read, list: list, allInPeek: true, onAdd: {}, onMissing: { send(.missing) },
+                             onAgain: onAgain, close: close)
         case .nothing:
             ShopReadMessage(title: localizer.text("shopImport.nothing.title"), line: localizer.text("shopImport.nothing.line"),
                             pip: true) {
@@ -183,19 +188,23 @@ private struct ShopReadingView: View {
     }
 }
 
-/// The pick list: "Pick what to follow" with Select all, the orders with something still to come, then those delivered,
-/// newest first, each a card with its day, its first item and how many more, and a line for each package with its
-/// tick, and "Something missing? Send the page to Peek" where the shop takes pages (`onMissing`); under it why a line
-/// couldn't be added, if one couldn't, then Not now and Add n parcels, which shows how far it is while it adds several. Where every line is in Peek already
-/// (`allInPeek`), "All in Peek already" and why head the list, and Done closes it.
+/// The pick list: "Pick what to follow" with Select all, the packages with something still to come, then those
+/// delivered, newest first, each a card as the parcel list draws it, and "Something missing? Send the page to Peek"
+/// where the shop takes pages (`onMissing`); under it why a line couldn't be added, if one couldn't, then Not now and
+/// Add n parcels, which shows how far it is while it adds several. A line that can be ticked has its tick beside its card,
+/// and the whole row ticks it; one in Peek already has a soft check there. Where every line is in Peek already
+/// (`allInPeek`), "All in Peek already" and why head the cards, with no ticks, and Done closes it. A list shown again
+/// from the site's last read (`ShopRead.fromKept`) says when that was, with Read again (`onAgain`), counted as Read now
+/// (`shop-import-read-now`, by site).
 private struct ShopPickListView: View {
     @ObservedObject var read: ShopRead
     let list: ShopPickList
-    /// Every line is in Peek already: "All in Peek already" and why over the list, and Done in place of Tick all, Not
-    /// now and Add.
+    /// Every line is in Peek already: "All in Peek already" over the cards, and Done in place of Select all, Not now and
+    /// Add.
     let allInPeek: Bool
     let onAdd: () -> Void
     let onMissing: () -> Void
+    let onAgain: () -> Void
     let close: () -> Void
 
     @EnvironmentObject private var localizer: Localizer
@@ -204,7 +213,7 @@ private struct ShopPickListView: View {
         let count = read.picked(list).count
         VStack(spacing: 0) {
             ScrollView {
-                VStack(alignment: .leading, spacing: 14) {
+                VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
                         Text(localizer.text(allInPeek ? "shopImport.allInPeek.title" : "shopImport.pick.title"))
                             .font(.title2.bold()).foregroundStyle(Brand.ink)
@@ -224,12 +233,12 @@ private struct ShopPickListView: View {
                             .accessibilityIdentifier("shopRead.all")
                         }
                     }
-                    .padding(.bottom, allInPeek ? 0 : 4)
-                    if allInPeek {
+                    if read.fromKept {
+                        keptLine
+                    } else if allInPeek {
                         Text(localizer.text("shopImport.allInPeek.line"))
                             .font(.subheadline).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
-                            .padding(.bottom, 4)
                     }
                     if !list.onTheWay.isEmpty { section(localizer.text("shopImport.pick.onTheWay"), list.onTheWay) }
                     if !list.delivered.isEmpty { section(localizer.text("shopImport.pick.delivered"), list.delivered) }
@@ -242,7 +251,7 @@ private struct ShopPickListView: View {
                             .accessibilityIdentifier("shopRead.missing")
                     }
                 }
-                .padding(.horizontal, 24).padding(.vertical, 8)
+                .padding(.horizontal, 20).padding(.vertical, 8)
                 .frame(maxWidth: 520)
                 .frame(maxWidth: .infinity)
             }
@@ -299,145 +308,217 @@ private struct ShopPickListView: View {
         }
     }
 
+    /// "Read 2 hours ago · Read again", under the title of a list shown again from the site's last read.
+    private var keptLine: some View {
+        HStack(spacing: 6) {
+            Text(localizer.text("shopImport.read", ["age": localizer.relativeTime(read.readAt, now: Date())]))
+                .foregroundStyle(Brand.secondaryText)
+            Text(verbatim: "·").foregroundStyle(Brand.secondaryText).accessibilityHidden(true)
+            Button {
+                DeliveryAnalytics.shared.action("shop-import-read-now", reason: read.site.site)
+                onAgain()
+            } label: {
+                Text(localizer.text("shopImport.readAgain"))
+                    .foregroundStyle(Brand.ink)
+                    .underline(color: Brand.sheetLine(0.6))
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .disabled(read.adding)
+            .accessibilityIdentifier("shopRead.readAgain")
+        }
+        .font(.subheadline)
+        .padding(.top, -10)
+    }
+
     @ViewBuilder private func section(_ title: String, _ orders: [ShopPickOrder]) -> some View {
         Text(title.uppercased(with: localizer.language.locale))
             .font(.caption.weight(.semibold)).tracking(1.5).foregroundStyle(Brand.secondaryText)
-            .padding(.top, 8).padding(.leading, 2)
+            .padding(.top, 10).padding(.leading, 2)
             .accessibilityAddTraits(.isHeader)
-        ForEach(orders) { ShopPickOrderCard(read: read, order: $0) }
-    }
-}
-
-/// An order: the day it was ordered, its first item and how many more, then a line for each of its packages.
-private struct ShopPickOrderCard: View {
-    @ObservedObject var read: ShopRead
-    let order: ShopPickOrder
-
-    @EnvironmentObject private var localizer: Localizer
-
-    var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
-        VStack(alignment: .leading, spacing: 12) {
-            VStack(alignment: .leading, spacing: 4) {
-                if let placed = order.placed {
-                    Text(localizer.text("shopImport.pick.ordered", ["date": localizer.shortDate(placed)])
-                        .uppercased(with: localizer.language.locale))
-                        .font(.caption.weight(.medium)).tracking(1.2).foregroundStyle(Brand.secondaryText)
-                }
-                if let first = order.items.first {
-                    let more = order.items.count - 1
-                    Text(more > 0 ? localizer.text("shopImport.pick.more", ["item": first, "n": more]) : first)
-                        .font(.headline).foregroundStyle(Brand.ink)
-                        .lineLimit(2)
-                        .fixedSize(horizontal: false, vertical: true)
-                }
-            }
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(.isHeader)
-            ForEach(order.picks) { ShopPickLine(read: read, pick: $0, order: order) }
+        ForEach(orders) { order in
+            ForEach(order.picks) { ShopPickRow(read: read, pick: $0, order: order, ticks: !allInPeek) }
         }
-        .padding(.horizontal, 18).padding(.vertical, 16)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Brand.raised, in: shape)
-        .overlay(shape.stroke(Brand.sheetLine(0.25), lineWidth: 0.5))
-        .accessibilityIdentifier("shopRead.order.\(order.order ?? "")")
     }
 }
 
-/// A package's line: its tick (filled where ticked, a ring where not, dashed where it can't be), what carries it
-/// ("Package 1 of 2 · DHL", "Amazon delivers" where the shop delivers it itself, or not shipped yet), the shop's words
-/// for where it is, and what is in it where its order has several packages. VoiceOver reads it as one switch where it
-/// can be ticked.
-private struct ShopPickLine: View {
+/// A line of the pick list, as the parcel list draws a parcel's card: the parcel or order in Peek it is, as it stands
+/// there, with the full names of its items under its name; else the package as the shop shows it, in its carrier's
+/// colours (the shop's where it delivers it itself or hasn't shipped it), its first item for its name and the others
+/// under it, "From Amazon", which package of the order it is, and the shop's words for where it is; and in the date's
+/// place the day it was ordered. Where the list has `ticks`, its tick beside it: the whole row a switch for VoiceOver
+/// where it can be ticked, a soft check where it is in Peek.
+private struct ShopPickRow: View {
     @ObservedObject var read: ShopRead
     let pick: ShopPick
     let order: ShopPickOrder
+    let ticks: Bool
 
     @EnvironmentObject private var localizer: Localizer
+    @EnvironmentObject private var parcels: ParcelStore
 
     var body: some View {
         let added = read.done.contains(pick.key)
-        let pickable = pick.pickable && !added
-        if pickable {
-            Toggle(isOn: Binding(get: { read.ticked(pick) }, set: { read.tick(pick, $0) })) { words(inPeek: false) }
+        let inPeek = pick.kind == .inPeek || added
+        if pick.pickable && !added {
+            Toggle(isOn: Binding(get: { read.ticked(pick) }, set: { read.tick(pick, $0) })) { card(inPeek: false) }
                 .toggleStyle(ShopPickToggleStyle())
                 .disabled(read.adding)
                 .accessibilityIdentifier("shopRead.pick.\(pick.key)")
-        } else {
-            HStack(spacing: 14) {
-                ShopPickTick(ticked: false, pickable: false)
-                words(inPeek: pick.kind == .inPeek || added)
+        } else if ticks {
+            HStack(spacing: 12) {
+                ShopPickTick(state: inPeek ? .inPeek : .none)
+                card(inPeek: inPeek)
             }
-            .opacity(0.55)
             .accessibilityElement(children: .combine)
+            .accessibilityValue(inPeek ? localizer.text("shopImport.pick.inPeek") : "")
             .accessibilityIdentifier("shopRead.pick.\(pick.key)")
+        } else {
+            card(inPeek: inPeek)
+                .accessibilityValue(inPeek ? localizer.text("shopImport.pick.inPeek") : "")
+                .accessibilityIdentifier("shopRead.pick.\(pick.key)")
         }
     }
 
-    private func words(inPeek: Bool) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(spacing: 8) {
-                if !title.isEmpty {
-                    Text(verbatim: title).font(.subheadline.weight(.semibold)).foregroundStyle(Brand.ink)
-                        .fixedSize(horizontal: false, vertical: true)
+    @ViewBuilder private func card(inPeek: Bool) -> some View {
+        if inPeek, let parcel = ShopReading.parcel(pick, added: read.became, parcels: parcels.parcels) {
+            StillParcelCard(parcel: parcel, detail: ShopReading.detail(pick.items, name: parcel.label))
+        } else if inPeek, let kept = ShopReading.order(pick, in: order, added: read.became, orders: parcels.orders) {
+            let identity = CarrierVisualIdentity.of(kept, localizer: localizer)
+            ShopPickCard(identity: identity,
+                         trailing: kept.orderedDay(localizer: localizer).map { localizer.text("order.ordered", ["date": $0]) },
+                         name: kept.label, detail: ShopReading.detail(pick.items, name: kept.label),
+                         status: kept.status(localizer: localizer)) {
+                OrderMark(order: kept, identity: identity)
+            }
+        } else {
+            let identity = identity
+            let items = pick.items.compactMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty }
+            ShopPickCard(identity: identity, trailing: ordered, name: items.first ?? read.rules.name,
+                         detail: items.count > 1 ? items.dropFirst().joined(separator: " · ") : nil,
+                         shop: FromShop(stored: read.rules.name), lines: lines(inPeek: inPeek), status: status,
+                         delivered: pick.stage == .delivered || pick.kind == .delivered) {
+                if pick.kind == .notShipped {
+                    AwaitedFleetMark(identity: identity)
+                } else {
+                    CarrierFleetMark(identity: identity)
                 }
-                if inPeek {
-                    HStack(spacing: 4) {
-                        Image(systemName: "checkmark").font(.caption2.weight(.bold)).accessibilityHidden(true)
-                        Text(localizer.text("shopImport.pick.inPeek")).font(.caption).lineLimit(1)
-                    }
-                    .foregroundStyle(Brand.secondaryText)
-                    .padding(.horizontal, 9).padding(.vertical, 3)
-                    .background(Brand.sheetLine(0.1), in: Capsule())
-                    .fixedSize()
-                }
             }
-            if let line {
-                Text(verbatim: line).font(.subheadline).foregroundStyle(lineColor)
-                    .fixedSize(horizontal: false, vertical: true)
-            }
-            if order.picks.count > 1 && !pick.items.isEmpty {
-                Text(verbatim: pick.items.joined(separator: ", ")).font(.footnote).foregroundStyle(Brand.secondaryText)
-                    .lineLimit(2)
-            }
+            .opacity(pick.kind == .nothing ? 0.6 : 1)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
-    private var title: String {
-        let carrier: String? = switch pick.kind {
+    /// The colours of the carrier the package is filed under, as Add would file it, else of the carrier the shop names;
+    /// the shop's where it delivers it itself, hasn't shipped it, or there is nothing to track.
+    private var identity: CarrierVisualIdentity {
+        let shop = CarrierVisualIdentity(platform: read.rules.shop, name: read.rules.name)
+        guard !pick.byShop, pick.kind != .notShipped, pick.kind != .nothing else { return shop }
+        if let number = pick.number {
+            let carrier = ShopReading.carrier(number, named: pick.carrier)
+            if carrier != .unknown { return .of(carrier, language: localizer.language) }
+        }
+        return pick.carrier.map { CarrierVisualIdentity(neutral: $0) } ?? shop
+    }
+
+    /// "Ordered 8 Dec", in the date's place.
+    private var ordered: String? {
+        order.placed.map { localizer.text("shopImport.pick.ordered", ["date": localizer.shortDate($0)]) }
+    }
+
+    /// "Package 1 of 2" where the order has several, and what Add does with a line not shipped yet.
+    private func lines(inPeek: Bool) -> [String] {
+        var lines: [String] = []
+        if pick.of > 1 { lines.append(localizer.text("shopImport.pick.package", ["i": pick.index, "n": pick.of])) }
+        if pick.kind == .notShipped && !inPeek { lines.append(localizer.text("shopImport.pick.notShippedLine")) }
+        return lines
+    }
+
+    private var status: String? {
+        switch pick.kind {
         case .notShipped: localizer.text("shopImport.pick.notShipped")
         case .nothing: localizer.text("shopImport.pick.nothing")
-        default: pick.byShop ? localizer.text("shopImport.pick.shopDelivers", ["shop": read.rules.name]) : pick.carrier
-        }
-        let package = pick.of > 1 ? localizer.text("shopImport.pick.package", ["i": pick.index, "n": pick.of]) : nil
-        return [package, carrier].compactMap { $0 }.joined(separator: " · ")
-    }
-
-    private var line: String? {
-        switch pick.kind {
-        case .notShipped: localizer.text("shopImport.pick.notShippedLine")
-        case .nothing: nil
         default: pick.status
         }
     }
+}
 
-    private var lineColor: Color {
-        if pick.kind == .notShipped || pick.stage == .delivered { return Brand.secondaryText }
-        return pick.stage == .outForDelivery ? ExperimentalPalette.delivered : ExperimentalPalette.transit
+/// A card of the pick list drawn as a parcel's on the parcel list, in its room and on its face: its `mark` and, in the
+/// date's place, `trailing`; its name, `detail` under it in the secondary ink, "From Amazon" (`shop`), its `lines`, and
+/// its status in the card's ink, with a tick once `delivered`, on the paler face of a past delivery. Read as one.
+private struct ShopPickCard<Mark: View>: View {
+    let identity: CarrierVisualIdentity
+    var trailing: String?
+    let name: String
+    var detail: String?
+    var shop: FromShop?
+    var lines: [String] = []
+    var status: String?
+    var delivered = false
+    @ViewBuilder let mark: Mark
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 5) {
+            ViewThatFits(in: .horizontal) {
+                HStack(alignment: .top, spacing: 12) {
+                    mark.fixedSize()
+                    Spacer(minLength: 0)
+                    if let trailing { date(trailing).fixedSize() }
+                }
+                VStack(alignment: .leading, spacing: 6) {
+                    mark
+                    if let trailing { date(trailing) }
+                }
+            }
+            .padding(.bottom, 3)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(verbatim: name)
+                    .font(.headline.weight(.semibold))
+                    .lineLimit(3)
+                    .fixedSize(horizontal: false, vertical: true)
+                if let detail {
+                    Text(verbatim: detail)
+                        .font(.footnote).foregroundStyle(Brand.secondaryText)
+                        .lineLimit(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, -2)
+                }
+                if let shop { ShopLine(shop: shop) }
+                ForEach(lines, id: \.self) { line in
+                    Text(verbatim: line)
+                        .font(.caption).foregroundStyle(Brand.secondaryText)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                if let status {
+                    HStack(spacing: 5) {
+                        if delivered { Image(systemName: "checkmark").font(.caption2.weight(.light)).accessibilityHidden(true) }
+                        Text(verbatim: status)
+                    }
+                    .font(.caption)
+                    .foregroundStyle(identity.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+        }
+        .parcelCardRoom()
+        .parcelCardFace(surface: identity.surface.opacity(delivered ? 0.35 : 1), selected: false)
+        .accessibilityElement(children: .combine)
+    }
+
+    private func date(_ text: String) -> some View {
+        Text(verbatim: text).font(.caption).foregroundStyle(identity.ink)
+            .fixedSize(horizontal: false, vertical: true)
     }
 }
 
-/// A line that can be ticked: its tick, then its words; 44 tall at least, the whole line pressable. VoiceOver reads it
-/// as a switch.
+/// A line that can be ticked: its tick, then its card; the whole row pressable. VoiceOver reads it as a switch.
 private struct ShopPickToggleStyle: ToggleStyle {
     func makeBody(configuration: Configuration) -> some View {
         Button { configuration.isOn.toggle() } label: {
-            HStack(spacing: 14) {
-                ShopPickTick(ticked: configuration.isOn, pickable: true)
+            HStack(spacing: 12) {
+                ShopPickTick(state: configuration.isOn ? .ticked : .open)
                 configuration.label
             }
-            .frame(minHeight: 44)
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
@@ -445,20 +526,28 @@ private struct ShopPickToggleStyle: ToggleStyle {
     }
 }
 
-/// A tick of 28: filled in the ink with a check where ticked, a ring where not, a faint dashed ring where it can't be.
+/// A tick of 28 beside a card: filled in the ink with a check where ticked, a ring where not, a soft disc with a check
+/// in the secondary ink where the line is in Peek already, and room alone where it can't be ticked.
 private struct ShopPickTick: View {
-    let ticked: Bool
-    let pickable: Bool
+    enum State {
+        case ticked, open, inPeek, none
+    }
+
+    let state: State
 
     var body: some View {
         ZStack {
-            if ticked {
+            switch state {
+            case .ticked:
                 Circle().fill(Brand.ink)
                 Image(systemName: "checkmark").font(.system(size: 13, weight: .bold)).foregroundStyle(Brand.raised)
-            } else if pickable {
+            case .open:
                 Circle().strokeBorder(Brand.secondaryText, lineWidth: 1.5)
-            } else {
-                Circle().strokeBorder(Brand.sheetLine(0.3), style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
+            case .inPeek:
+                Circle().fill(Brand.sheetLine(0.12))
+                Image(systemName: "checkmark").font(.system(size: 12, weight: .bold)).foregroundStyle(Brand.secondaryText)
+            case .none:
+                Color.clear
             }
         }
         .frame(width: 28, height: 28)

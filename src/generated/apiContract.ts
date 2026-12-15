@@ -161178,6 +161178,7 @@ export interface ApiCreatePackageRequest {
 export interface ApiRenamePackageRequest {
   "label"?: string;
   "note"?: string | null;
+  "shop"?: string | null;
   "remove_email_note"?: boolean;
 }
 

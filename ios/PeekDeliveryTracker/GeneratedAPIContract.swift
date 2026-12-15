@@ -11580,6 +11580,7 @@ struct CreatePackageRequest: Codable, Equatable, Hashable, Sendable {
 struct RenamePackageRequest: Codable, Equatable, Hashable, Sendable {
     var label: String? = nil
     var note: String? = nil
+    var shop: String? = nil
     var removeEmailNote: Bool? = nil
 }
 

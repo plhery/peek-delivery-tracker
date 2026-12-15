@@ -200,18 +200,24 @@ export function packageNote(value: unknown): string | null {
 }
 
 /**
- * What a PATCH of a parcel changes: its name, its note (null deletes it), or both, and `remove_email_note: true` when
- * the owner removes what the emails said (the owner never writes it).
+ * What a PATCH of a parcel changes: its name, its note (null deletes it), the shop it was bought from (null or blank
+ * forgets it), and `remove_email_note: true` when the owner removes what the emails said (the owner never writes it).
  */
-export function packageChanges(payload: JsonObject): { label?: string; note?: string | null; removeEmailNote?: true } {
-  const changes: { label?: string; note?: string | null; removeEmailNote?: true } = {};
+export function packageChanges(payload: JsonObject): {
+  label?: string; note?: string | null; shop?: string | null; removeEmailNote?: true;
+} {
+  const changes: { label?: string; note?: string | null; shop?: string | null; removeEmailNote?: true } = {};
   if (payload.label !== undefined) changes.label = packageLabel(payload);
   if (payload.note !== undefined) changes.note = packageNote(payload.note);
+  if (payload.shop !== undefined) {
+    if (payload.shop !== null && typeof payload.shop !== 'string') throw new HttpError(400, 'A shop must be a name or null');
+    changes.shop = shopName(payload.shop);
+  }
   if (payload.remove_email_note !== undefined) {
     if (typeof payload.remove_email_note !== 'boolean') throw new HttpError(400, 'remove_email_note must be true or false');
     if (payload.remove_email_note) changes.removeEmailNote = true;
   }
-  if (Object.keys(changes).length === 0) throw new HttpError(400, 'Send a label, a note or remove_email_note to change');
+  if (Object.keys(changes).length === 0) throw new HttpError(400, 'Send a label, a note, a shop or remove_email_note to change');
   return changes;
 }
 

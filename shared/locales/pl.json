@@ -1772,6 +1772,7 @@
   "shopImport.inPeek.few": "{{count}} przesyłki w Peek",
   "shopImport.inPeek.many": "{{count}} przesyłek w Peek",
   "shopImport.readNow": "Odczytaj teraz",
+  "shopImport.readAgain": "Odczytaj ponownie",
   "shopImport.sites": "Strony",
   "shopImport.signedOut": "Wylogowano",
   "shopImport.confirm": "Potwierdź, że to ty",

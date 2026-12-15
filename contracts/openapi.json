@@ -167828,12 +167828,20 @@
             "maxLength": 1000,
             "description": "Up to 1,000 characters (Unicode code points)."
           },
+          "shop": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 80,
+            "description": "The shop it was bought from, as its card names it (\"From Amazon\"): a known shop's id, name or site gives its name, any other name is kept to 40 characters. Null or blank forgets it."
+          },
           "remove_email_note": {
             "type": "boolean",
             "description": "`true` removes what the emails said on the parcel, for good: later emails add none. Sent with `note` to keep it in the owner's note."
           }
         },
-        "description": "A new name, a new note, or both. A null or blank note deletes the note's text. `remove_email_note: true` removes what the emails said."
+        "description": "A new name, a new note, the shop it was bought from, or more than one. A null or blank note deletes the note's text. `remove_email_note: true` removes what the emails said."
       },
       "SameParcelRequest": {
         "type": "object",

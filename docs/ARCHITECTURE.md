@@ -915,23 +915,29 @@ Key server modules:
     page to the shop, at most five a read, each waited for 10 seconds at most, and a link
     asked once per device. Add adds such a package by its link, as an `amazon-order` parcel
     the server follows; where none came or the server can't read it, by its number, else as
-    an order. The packages found make a list to pick from, by order: those on
-    their way and orders not shipped yet ticked, delivered ones not, numbers already in Peek
-    greyed; where all it found is in Peek already, it says so over the list, and with nothing
-    to follow, that no order is on its way. Nothing leaves the phone during a read but what moves on in Peek: an order kept
-    without a number takes its number, and a parcel the phone follows gets what its Track page
-    said. Add sends the numbers ticked as parcels of
+    an order. The packages found make a list to pick from, by order, drawn as the parcel
+    list's cards: those on their way and orders not shipped yet ticked, delivered ones not; a
+    package already in Peek shows its parcel's own card, its name in Peek over the items as
+    the shop names them, and is not ticked. Where all it found is in Peek already, it says so
+    over the list, and with nothing to follow, that no order is on its way. Nothing leaves the
+    phone during a read but what moves on in Peek: an order kept without a number takes its
+    number, a parcel the phone follows gets what its Track page said, and a parcel in Peek, or
+    one Add adds, is given the shop's name where it names none and, in its note, the items the
+    note doesn't hold yet (`shop` and `note` on `PATCH /api/packages/{id}`), once a package on
+    each device; its name stays the reader's. Add sends the numbers ticked as parcels of
     the site, an order not shipped yet as an order with its shop, the day it was placed and its
     stage (the orders page's, else what its Track page said, else ordered), and what a Track page said only for a
     parcel the server can't follow; the server hears how each read ended.
   - Several sites of a shop can be connected at once. The phone keeps, for each account and
-    site, how its last read ended and when, and what each line added became: a line added is
-    never offered again, and an order kept without a number takes the first number its
+    site, how its last read ended and when, what it found, and what each line added became:
+    tapping a site's row on the shop's screen shows the list its last read found at once,
+    against what Peek holds now, with when it was read and Read again (a site with nothing
+    kept is read instead); a line added is never offered again, and an order kept without a number takes the first number its
     packages show at a later read, in place of the order. Once a site connects, the shop's
     other open sites are offered next, so they are signed in to one after another. The shop's
     screen reads its sites one after another (a read that finds nothing to add, or whose lines
     are all added, hands over to the next) and disconnects one or all of them: a site
-    disconnected loses its web data at once, and the server hears it.
+    disconnected loses its web data and its last list at once, and the server hears it.
   - As Peek comes to the front, each site connected on the device whose last read is 30
     minutes old or more is read the same way, one after another, in a page under the app's
     screen. The packages found that the reader hasn't been shown wait in one line at the top

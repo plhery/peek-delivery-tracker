@@ -54,7 +54,7 @@ private struct Lenient<Value: Decodable & Equatable>: Decodable, Equatable {
 }
 
 /// An order on the orders page, newest first: its number, day, items and a package per Track link.
-struct ShopReaderOrder: Decodable, Equatable {
+struct ShopReaderOrder: Codable, Equatable {
     var order: String?
     /// The day it was placed, `2026-12-08`.
     var placed: String?
@@ -69,7 +69,7 @@ struct ShopReaderOrder: Decodable, Equatable {
 
 /// A package of an order, by its Track link, with the items and status line of its box; where the orders page names
 /// them (Temu's, Shein's), its number, carrier and stage too.
-struct ShopReaderPackage: Decodable, Equatable {
+struct ShopReaderPackage: Codable, Equatable {
     var order: String?
     var shipment: String?
     var item: String?
@@ -94,7 +94,7 @@ struct ShopReaderPackage: Decodable, Equatable {
 }
 
 /// A package's Track page: its number, carrier, status and updates.
-struct ShopReaderParcel: Decodable, Equatable {
+struct ShopReaderParcel: Codable, Equatable {
     var order: String?
     var shipment: String?
     var index: String?
@@ -109,7 +109,7 @@ struct ShopReaderParcel: Decodable, Equatable {
 }
 
 /// One of a Track page's updates, its time with its offset.
-struct ShopReaderUpdate: Decodable, Equatable {
+struct ShopReaderUpdate: Codable, Equatable {
     var at: String?
     var text: String?
     var place: String?
@@ -436,6 +436,51 @@ enum ShopReading {
         return match.candidates.first ?? .unknown
     }
 
+    /// The parcel in Peek a line of the list is (`pick`), among `parcels`: the one it became (`added`, by key), else the
+    /// one of its number.
+    static func parcel(_ pick: ShopPick, added: [String: ShopImport], parcels: [Parcel]) -> Parcel? {
+        if let id = added[pick.key]?.parcel, let parcel = parcels.first(where: { $0.id == id }) { return parcel }
+        guard let number = pick.number else { return nil }
+        return parcels.first { Self.number($0.trackingNumber) == number }
+    }
+
+    /// The order kept without a number in Peek that a line of `order` waits as (`pick`), among `orders`: its own line's,
+    /// or its order's (`added`, by key).
+    static func order(_ pick: ShopPick, in order: ShopPickOrder, added: [String: ShopImport],
+                      orders: [ParcelOrder]) -> ParcelOrder? {
+        guard let id = added[pick.key]?.order ?? added[orderKey(order.order)]?.order else { return nil }
+        return orders.first { $0.id == id }
+    }
+
+    /// The items of a line the parcel's name doesn't say as they are: its full names, under the name the reader kept,
+    /// joined by " · "; nil where the name is the one item.
+    static func detail(_ items: [String], name: String) -> String? {
+        let named = items.compactMap { $0.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty }
+        guard !named.isEmpty, !(named.count == 1 && fold(named[0]) == fold(name)) else { return nil }
+        return named.joined(separator: " · ")
+    }
+
+    /// What a read writes on a parcel in Peek of a line whose items are `items`, from `shop`'s site: the shop's name where
+    /// the parcel names none ("From Amazon"), and the items its note doesn't hold yet, each on a line, under the note's
+    /// own words. None where the parcel holds both already; an item that is the parcel's whole name isn't written. The
+    /// reader's name and note are never changed otherwise.
+    static func description(_ parcel: Parcel, items: [String], shop: String) -> ShopDescription? {
+        let note = parcel.note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        let folded = note.lowercased()
+        var missing: [String] = []
+        for item in items {
+            let name = item.trimmingCharacters(in: .whitespacesAndNewlines)
+            guard !name.isEmpty, !missing.contains(name), fold(name) != fold(parcel.label),
+                  !folded.contains(name.lowercased()) else { continue }
+            missing.append(name)
+        }
+        let named = parcel.fromShop == nil ? shop.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty : nil
+        let written = missing.isEmpty ? nil
+            : ParcelNoteText.clip(note.isEmpty ? missing.joined(separator: "\n") : note + "\n\n" + missing.joined(separator: "\n"))
+        guard named != nil || written != nil else { return nil }
+        return ShopDescription(shop: named, note: written)
+    }
+
     /// What the phone read on `pick`'s Track page, as the server takes it for a parcel it follows from the phone.
     static func readingRequest(_ pick: ShopPick, site: String, rulesVersion: String, readAt: Date) -> ShopReadingRequest? {
         guard let reading = pick.reading else { return nil }
@@ -469,15 +514,32 @@ enum ShopReading {
     }
 }
 
+/// What a read writes on a parcel in Peek (`ShopReading.description`): the shop it was bought from, and its whole note.
+struct ShopDescription: Equatable {
+    var shop: String?
+    var note: String?
+}
+
+/// What a read of a site found, as the shop reader answered it, kept on this device to show its list again without
+/// reading (`ShopRead.show`): its orders, the Track pages read and the share links the shop gave, by package, and when.
+struct ShopReadKept: Codable, Equatable {
+    var readAt: Date
+    var orders: [ShopReaderOrder]
+    var readings: [String: ShopReaderParcel]
+    var shares: [String: String] = [:]
+}
+
 /// What a line of the pick list became in Peek: the parcel added, or the order kept until a number comes.
 struct ShopImport: Codable, Equatable {
     var parcel: UUID? = nil
     var order: UUID? = nil
 }
 
-/// What the lines of an account's pick lists became in Peek, by site and by the line's key (`ShopPick.key`), and the
-/// lines it was shown, so that a read on opening tells only of packages it hasn't seen: kept on this device alone, never
-/// synced, and kept when a site is disconnected, for a later sign-in to it.
+/// What the lines of an account's pick lists became in Peek, by site and by the line's key (`ShopPick.key`), the lines
+/// it was shown, so that a read on opening tells only of packages it hasn't seen, and those whose parcel a read described
+/// (`ShopReading.description`), once each: kept on this device alone, never synced, and kept when a site is
+/// disconnected, for a later sign-in to it. What each site's last read found (`ShopReadKept`) is kept too, until the
+/// site is disconnected.
 struct ShopImports {
     /// The most lines kept as seen for a site: a read shows a few dozen at most.
     static let mostSeen = 500
@@ -519,14 +581,53 @@ struct ShopImports {
         defaults.set(try? JSONEncoder().encode(all), forKey: Self.seenKey(account))
     }
 
-    /// `from`'s lines and the lines it was shown join `to`'s, `to`'s own kept where both have one; `from`'s go.
+    /// The keys of the lines of `site` whose parcel a read described for `account` on this device.
+    func described(_ account: UUID, site: String) -> Set<String> {
+        Set(allDescribed(account)[site] ?? [])
+    }
+
+    /// A read described the parcel of the line `key` of `site`: kept, the latest `mostSeen` of each site.
+    func describe(_ account: UUID, site: String, key: String) {
+        var all = allDescribed(account)
+        let kept = all[site] ?? []
+        guard !kept.contains(key) else { return }
+        all[site] = Array((kept + [key]).suffix(Self.mostSeen))
+        defaults.set(try? JSONEncoder().encode(all), forKey: Self.describedKey(account))
+    }
+
+    /// What the last read of `site` found for `account`, if one kept it here.
+    func kept(_ account: UUID, site: String) -> ShopReadKept? {
+        allKept(account)[site]
+    }
+
+    /// The read of `site` found `kept`: it stands for the site's last read.
+    func keep(_ account: UUID, site: String, _ kept: ShopReadKept) {
+        var all = allKept(account)
+        all[site] = kept
+        defaults.set(try? JSONEncoder().encode(all), forKey: Self.keptKey(account))
+    }
+
+    /// What `site`'s last read found goes: the site was disconnected.
+    func forget(_ account: UUID, site: String) {
+        var all = allKept(account)
+        guard all.removeValue(forKey: site) != nil else { return }
+        defaults.set(try? JSONEncoder().encode(all), forKey: Self.keptKey(account))
+    }
+
+    /// `from`'s lines, the lines it was shown and described, and its sites' last reads join `to`'s, `to`'s own kept where
+    /// both have one; `from`'s go.
     func move(from: UUID, to: UUID) {
         var lines = all(to)
         for (site, theirs) in all(from) { lines[site] = (lines[site] ?? [:]).merging(theirs) { mine, _ in mine } }
         if !lines.isEmpty { defaults.set(try? JSONEncoder().encode(lines), forKey: Self.key(to)) }
         for (site, keys) in allSeen(from) { saw(to, site: site, keys: keys) }
+        for (site, keys) in allDescribed(from) { keys.forEach { describe(to, site: site, key: $0) } }
+        let reads = allKept(to).merging(allKept(from)) { mine, _ in mine }
+        if !reads.isEmpty { defaults.set(try? JSONEncoder().encode(reads), forKey: Self.keptKey(to)) }
         defaults.removeObject(forKey: Self.key(from))
         defaults.removeObject(forKey: Self.seenKey(from))
+        defaults.removeObject(forKey: Self.describedKey(from))
+        defaults.removeObject(forKey: Self.keptKey(from))
     }
 
     /// The order `old`, kept from a line, is `new` from now on: a guest's order moved into the account.
@@ -556,9 +657,21 @@ struct ShopImports {
         defaults.data(forKey: Self.seenKey(account)).flatMap { try? JSONDecoder().decode([String: [String]].self, from: $0) } ?? [:]
     }
 
+    private func allDescribed(_ account: UUID) -> [String: [String]] {
+        defaults.data(forKey: Self.describedKey(account)).flatMap { try? JSONDecoder().decode([String: [String]].self, from: $0) } ?? [:]
+    }
+
+    private func allKept(_ account: UUID) -> [String: ShopReadKept] {
+        defaults.data(forKey: Self.keptKey(account)).flatMap { try? JSONDecoder().decode([String: ShopReadKept].self, from: $0) } ?? [:]
+    }
+
     static func key(_ account: UUID) -> String { "sdt.shopImports.v1.\(account.uuidString.lowercased())" }
 
     static func seenKey(_ account: UUID) -> String { "sdt.shopImportsSeen.v1.\(account.uuidString.lowercased())" }
+
+    static func describedKey(_ account: UUID) -> String { "sdt.shopImportsDescribed.v1.\(account.uuidString.lowercased())" }
+
+    static func keptKey(_ account: UUID) -> String { "sdt.shopReadKept.v1.\(account.uuidString.lowercased())" }
 }
 
 extension Parcel {

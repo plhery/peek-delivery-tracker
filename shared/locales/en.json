@@ -1772,6 +1772,7 @@
   "shopImport.inPeek.few": "{{count}} parcels in Peek",
   "shopImport.inPeek.many": "{{count}} parcels in Peek",
   "shopImport.readNow": "Read now",
+  "shopImport.readAgain": "Read again",
   "shopImport.sites": "Sites",
   "shopImport.signedOut": "Signed out",
   "shopImport.confirm": "Confirm it’s you",

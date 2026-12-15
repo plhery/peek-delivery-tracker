@@ -26,6 +26,7 @@ interface StoredFile { id: string; name: string; content_type: string; size: num
 let note: string | null;
 let files: StoredFile[];
 let emailNote: { note: JsonObject; removed: boolean } | null;
+let shop: string | null;
 let userRequest: MockInstance<SupabaseUserClient['request']>;
 
 /** The account's parcel as PostgREST gives its owner: the columns, with its note and files embedded. */
@@ -33,7 +34,7 @@ function storedParcel(): JsonObject {
   return {
     id: parcelId, tracking_number: 'TESTNOTE0001', label: 'Boots', carrier: 'dhl', created_at: '2026-11-20T08:00:00+00:00',
     expected_delivery: null, last_status_text: null, last_synced_at: null, sync_status: 'ok', sync_error: null, tracking_url: null,
-    dpd_postcode: null, carrier_data: {}, archived_at: null, notifications_muted: false, tracking_events: [],
+    dpd_postcode: null, carrier_data: {}, archived_at: null, notifications_muted: false, tracking_events: [], shop_name: shop,
     package_notes: note === null ? null : { body: note },
     package_files: files,
     // Row-level security serves the owner no note from emails they removed.
@@ -115,6 +116,7 @@ beforeEach(async () => {
   note = null;
   files = [];
   emailNote = null;
+  shop = null;
   userRequest = vi.spyOn(SupabaseUserClient.prototype, 'request').mockImplementation(database);
   photo ??= await sharp({ create: { width: 800, height: 600, channels: 3, background: { r: 10, g: 120, b: 200 } } }).jpeg().toBuffer();
 });
@@ -176,6 +178,29 @@ describe('PATCH /api/packages/{id}', () => {
     expect(parcel.note).toBe('Gift for Sam\n2 × Example wool socks, Forest Green');
     expect(parcel).not.toHaveProperty('email_note');
     expect(emailNote).toEqual({ note: {}, removed: true });
+  });
+
+  it('names the shop it was bought from with the note in one change, or forgets it', async () => {
+    const named = vi.spyOn(SupabaseServiceClient.prototype, 'updateAccountPackage').mockImplementation(async (owner, id, values) => {
+      if (owner !== userId || id !== parcelId) return false;
+      shop = values.shop_name ?? null;
+      return true;
+    });
+    const both = await patch({ shop: 'amazon.fr', note: 'Example walking boots, size 42' });
+    expect(both.status).toBe(200);
+    expect(await both.json()).toMatchObject({ from_shop: { id: 'amazon', name: 'Amazon' }, note: 'Example walking boots, size 42' });
+    expect(named).toHaveBeenCalledExactlyOnceWith(userId, parcelId, { shop_name: 'Amazon' });
+
+    await patch({ shop: '  Example   Outdoor Store  ' });
+    expect(shop).toBe('Example Outdoor Store');
+    for (const forgotten of [null, ' ']) {
+      shop = 'Amazon';
+      const response = await patch({ shop: forgotten });
+      expect(response.status).toBe(200);
+      expect(await response.json()).not.toHaveProperty('from_shop');
+    }
+    expect((await patch({ shop: 42 })).status).toBe(400);
+    expect((await patch({ shop: 'Amazon' }, otherParcelId)).status).toBe(404);
   });
 
   it('takes only true to remove what the emails said', async () => {

@@ -1604,6 +1604,27 @@ final class ParcelStore: ObservableObject {
         upsert(updated)
     }
 
+    /// Names the shop a parcel was bought from and writes its whole note, as Import from shops describes a parcel it found
+    /// in Peek (`ShopReading.description`): nil leaves either as it is. An account's go to the service in one change, a
+    /// guest's own lookup's stay on this device; the demo's and a parcel followed through someone else's link aren't.
+    func describe(_ parcel: Parcel, shop: String?, note: String?) async throws {
+        guard !isDemo, shop != nil || note != nil else { return }
+        let generation = session.generation
+        let updated: Parcel
+        if isGuest {
+            guard device.takesNote(id: parcel.id) else { return }
+            var changed = parcel
+            if let shop { changed = try device.setShop(id: parcel.id, shop: shop) }
+            if let note { changed = try device.setNote(id: parcel.id, note: note) }
+            updated = changed
+        } else {
+            guard session.user != nil else { return }
+            updated = try await api.describe(id: parcel.id, shop: shop, note: note.map(ParcelNoteText.clip))
+        }
+        try session.checkGeneration(generation)
+        upsert(updated)
+    }
+
     /// Whether the parcel's page shows what a shop's email listed about it: an account's parcel only, never a guest's or
     /// the demo's.
     func takesEmailNote(_ parcel: Parcel) -> Bool {

@@ -22,8 +22,8 @@ export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
 /**
- * A new name, a new private note (null or blank deletes it), or both; `remove_email_note: true` removes what the emails
- * said on it, so that "Keep in my note" is one change.
+ * A new name, a new private note (null or blank deletes it), the shop it was bought from (null or blank forgets it);
+ * `remove_email_note: true` removes what the emails said on it, so that "Keep in my note" is one change.
  */
 export const PATCH = apiRoute<PackageParameters>(async (context) => {
   const { id } = await context.route.params;
@@ -39,7 +39,13 @@ export const PATCH = apiRoute<PackageParameters>(async (context) => {
     throw new HttpError(404, 'Package not found');
   }
   if (changes.removeEmailNote && !await client.removePackageEmailNote(packageId)) throw new HttpError(404, 'Package not found');
-  await keptByOwner(requireService(context), requireUser(context).id, found);
+  const service = requireService(context);
+  const userId = requireUser(context).id;
+  // The owner's grants leave the shop to the service, as for an assistant's update_order.
+  if (changes.shop !== undefined && !await service.updateAccountPackage(userId, packageId, { shop_name: changes.shop })) {
+    throw new HttpError(404, 'Package not found');
+  }
+  await keptByOwner(service, userId, found);
   const parcel = await client.getPackage(packageId);
   if (!parcel) throw new HttpError(404, 'Package not found');
   return json(await servedOwnParcel(client, parcel, clientInputs(context.request)));

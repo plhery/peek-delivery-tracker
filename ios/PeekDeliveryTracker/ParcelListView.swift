@@ -2335,6 +2335,10 @@ private struct ExperimentalParcelPassCard: View {
     /// The parcel shown beside the list.
     var selected = false
     var menu: CardMenu?
+    /// Shown outside the list, held still: read as one, with no swipe, menu or opening, and counted nowhere.
+    var still = false
+    /// Words under its name, in the secondary ink: the full names of what a shop's order says it holds.
+    var detail: String?
     let onOpen: () -> Void
     let onArchive: (() async -> Bool)?
 
@@ -2398,6 +2402,8 @@ private struct ExperimentalParcelPassCard: View {
     var body: some View {
         if decorative {
             card.allowsHitTesting(false).accessibilityHidden(true)
+        } else if still {
+            card.accessibilityElement(children: .combine)
         } else {
             card
                 .matchedTransitionSource(id: parcel.id, in: transition)
@@ -2471,6 +2477,13 @@ private struct ExperimentalParcelPassCard: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .onGeometryChange(for: CGFloat.self) { $0.frame(in: .named(DeliveryListSpace.name)).midY } action: { onName?($0) }
                 if let snippet { NoteMatchLine(snippet: snippet).padding(.top, -3) }
+                if let detail {
+                    Text(verbatim: detail)
+                        .font(.footnote).foregroundStyle(Brand.secondaryText)
+                        .lineLimit(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .padding(.top, -2)
+                }
                 if shop != nil || parcel.shopStopped != nil { ShopLine(shop: shop, stopped: parcel.shopStopped != nil) }
                 AutomaticCarrierNotice(parcel: parcel)
                 if let delivering = parcel.deliveringCarrier {
@@ -2539,6 +2552,20 @@ private struct ExperimentalParcelPassCard: View {
     private func checkedAgo(_ check: ParcelCheck?, now: Date) -> Text {
         guard let words = localizer.checkedAgo(parcel, check: check, now: now) else { return Text(verbatim: "") }
         return Text(" · " + words).foregroundStyle((drawsRoute ? identity.mapInk : identity.ink).opacity(0.7))
+    }
+}
+
+/// A parcel's card as the list draws it, held still: no swipe, menu or opening, nor the dot of a new update, and `detail`
+/// under its name. Import from shops' list shows the parcels it found in Peek so (ShopReadView.swift).
+struct StillParcelCard: View {
+    let parcel: Parcel
+    var detail: String?
+    @Namespace private var transition
+
+    var body: some View {
+        ExperimentalParcelPassCard(parcel: parcel, notice: nil, transition: transition, still: true, detail: detail,
+                                   onOpen: {}, onArchive: nil)
+            .environment(\.marksNewUpdates, false)
     }
 }
 

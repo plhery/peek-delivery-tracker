@@ -386,6 +386,12 @@ final class DeliveryAPIClient {
         try await request("/api/packages/\(id.uuidString)", method: "PATCH", body: NoteChange(note: note))
     }
 
+    /// Names the shop the parcel was bought from, writes its whole note, or both, in one change: nil leaves either as it
+    /// is. Import from shops describes the parcels it finds so (`ParcelStore.describe`).
+    func describe(id: UUID, shop: String?, note: String?) async throws -> Parcel {
+        try await request("/api/packages/\(id.uuidString)", method: "PATCH", body: RenamePackageRequest(note: note, shop: shop))
+    }
+
     /// Removes what the emails said about the parcel for good; with `keeping`, saves that as its note in the same change.
     func removeEmailNote(id: UUID, keeping note: String?) async throws -> Parcel {
         try await request("/api/packages/\(id.uuidString)", method: "PATCH", body: EmailNoteRemoval(note: note))

@@ -1772,6 +1772,7 @@
   "shopImport.inPeek.few": "{{count}} colis dans Peek",
   "shopImport.inPeek.many": "{{count}} colis dans Peek",
   "shopImport.readNow": "Lire maintenant",
+  "shopImport.readAgain": "Relire",
   "shopImport.sites": "Sites",
   "shopImport.signedOut": "Session fermée",
   "shopImport.confirm": "Confirme que c’est toi",

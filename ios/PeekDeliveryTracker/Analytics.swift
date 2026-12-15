@@ -25,11 +25,12 @@ struct AnalyticsCatalog: Decodable {
                   let action = value["action"] as? String else { return nil }
             return friendActions[action]
         }
-        // A note saved or deleted, or what the emails said kept or removed, counts as such where it happens, never as a
-        // rename.
+        // A note saved or deleted, what the emails said kept or removed, or the shop Import from shops names, counts as such
+        // where it happens, never as a rename.
         if method == "PATCH", path.range(of: "^/api/packages/[^/]+$", options: .regularExpression) != nil, let body,
            let value = try? JSONSerialization.jsonObject(with: body) as? [String: Any],
-           value.keys.contains("note") || value.keys.contains("remove_email_note"), value["label"] == nil {
+           value.keys.contains("note") || value.keys.contains("remove_email_note") || value.keys.contains("shop"),
+           value["label"] == nil {
             return nil
         }
         // An order a guest kept on this iPhone, brought into the account on signing in, was counted as it was kept.

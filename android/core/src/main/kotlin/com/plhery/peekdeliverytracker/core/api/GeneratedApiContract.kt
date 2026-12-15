@@ -11541,6 +11541,7 @@ data class CreatePackageRequest(
 data class RenamePackageRequest(
     val label: String? = null,
     val note: String? = null,
+    val shop: String? = null,
     @SerialName("remove_email_note") val removeEmailNote: Boolean? = null,
 )
 

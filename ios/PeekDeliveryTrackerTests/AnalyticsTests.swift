@@ -5,6 +5,9 @@ final class AnalyticsTests: XCTestCase {
     func testSharedCatalogExcludesPollingAndPrivateInputs() throws {
         let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
         XCTAssertEqual(catalog.event(path: "/api/packages/private-id?token=secret", method: "PATCH", body: nil), "parcel-rename")
+        // The shop and note a read of a shop writes on a parcel count as that, not as a rename.
+        XCTAssertNil(catalog.event(path: "/api/packages/private-id", method: "PATCH", body: Data("{\"shop\":\"Amazon\",\"note\":\"Kettle\"}".utf8)))
+        XCTAssertEqual(catalog.event(path: "/api/packages/private-id", method: "PATCH", body: Data("{\"label\":\"Kettle\",\"shop\":null}".utf8)), "parcel-rename")
         XCTAssertNil(catalog.event(path: "/api/sync/jobs?ids=private", method: "GET", body: nil))
         XCTAssertNil(catalog.event(path: "/api/push/devices", method: "POST", body: Data("{\"token\":\"secret\"}".utf8)))
         XCTAssertEqual(catalog.event(path: "/api/friends", method: "POST", body: Data("{\"action\":\"accept_invite\",\"code\":\"secret\"}".utf8)), "friend-invite-accept")

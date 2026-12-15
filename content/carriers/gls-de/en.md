@@ -1,12 +1,12 @@
 ---
 title: GLS tracking in Germany: statuses, ParcelShops and contact
-description: Track a GLS parcel in Germany or across Europe: 11- or 12-digit parcel number plus postcode, English statuses, 9,000 ParcelShops, delivery times and contact.
+description: Track a GLS parcel in Germany or across Europe: 11- or 12-digit parcel number plus postcode, English statuses, 9,780 Parcel Shops, delivery times and contact.
 slug: gls-tracking-germany
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
-Track a GLS parcel in Germany or sent internationally across Europe by entering its 11- or 12-digit parcel number and the recipient's postcode on [gls-group.com/EU/en/parcel-tracking](https://gls-group.com/EU/en/parcel-tracking) or in the box above. GLS Germany delivers Monday to Friday across a network of 9,000 ParcelShops and 200 Parcelstations, and its group says a parcel usually arrives in under 24 hours within one country and in 24 to 96 hours across Europe; your parcel number is in the shop's shipping email.
+Track a GLS parcel in Germany or sent internationally across Europe by entering its 11- or 12-digit parcel number and the recipient's postcode on [gls-group.com/EU/en/parcel-tracking](https://gls-group.com/EU/en/parcel-tracking) or in the box above. GLS Germany delivers Monday to Friday across a network of 9,780 Parcel Shops and 2,520 Parcel Lockers (GLS figures as of March 2026), and its group says a parcel usually arrives in under 24 hours within one country and in 24 to 96 hours across Europe; your parcel number is in the shop's shipping email.
 
 ## GLS tracking number and Track-ID: where to find them
 
@@ -17,7 +17,7 @@ Peek knows these shapes:
 | Number (invented) | What it is |
 | --- | --- |
 | `11111111111` | 11 digits. Also fits [GLS Switzerland](carrier:gls-ch), [GLS France](carrier:gls-fr), GLS Austria, GLS Poland, PostLogistics and others. |
-| `123459999981` | 12 digits, the last a check digit. Also fits [BRT](carrier:brt), [Mondial Relay](carrier:mondial-relay), Colis Privé and others. |
+| `482917365424` | 12 digits, the last a check digit. Also fits [BRT](carrier:brt), [Mondial Relay](carrier:mondial-relay), Colis Privé and others. |
 | `AB123456` | 8 letters and digits: a Track-ID can look like this too. Also fits GLS Switzerland, GLS France, GLS Netherlands and Loggi. |
 | Track-ID | Six letters, on the notification card. Peek reads it like a parcel number; if it doesn't take yours, use the parcel number. |
 
@@ -71,23 +71,27 @@ GLS's contract is with the sender, so refunds go through the shop.
 
 ## GLS Germany customer service and contact
 
-For a parcel from a shop, the shop is your first contact. GLS Germany's own contact options are on gls-pakete.de, its German site. GLS's group asks you to send questions about a parcel's status to your country's customer service, and says the hotline number is on that country's GLS site; the [group's contact form](https://gls-group.com/GROUP/en/contact-form/) also takes recipients' requests. If you sent a parcel yourself through GLS-Pakete.de or the app, its terms (August 2023) give versand-service@gls-germany.com and +49 6677 646907040.
+As read on gls-group.com on 15 December 2026, for a parcel from a shop, the shop is your first contact. GLS Germany's own contact options are on gls-pakete.de, its German site. GLS's group asks you to send questions about a parcel's status to your country's customer service, and says the hotline number is on that country's GLS site; the [group's contact form](https://gls-group.com/GROUP/en/contact-form/) also takes recipients' requests. If you sent a parcel yourself through GLS-Pakete.de or the app, its terms (August 2023) give versand-service@gls-germany.com and +49 6677 646907040.
 
 > GLS's group warns of fake emails, SMS and websites in its name. Its main website is gls-group.com, and only that site and the sites it links to, such as gls-pakete.de, are genuine. GLS never asks recipients by email to pay for goods by card, transfer or online payment. For a parcel from outside the EU, though, GLS or an authorised agent may ask you by email, SMS or letter to pay duties and taxes. Cash-on-delivery parcels sent with the GLS Cash Service are handed over only against cash paid to the driver, and GLS advises against paying for a cash-on-delivery parcel you didn't expect, for yourself or for a neighbour. Send suspicious emails as an attachment to security@gls-group.com.
 
 ## Tracking a GLS Germany parcel with Peek
 
-[Peek](/) asks the likely carriers about the number shapes above. GLS answers for German and Swiss parcels alike, and Peek names GLS Germany ("GLS Germany has this parcel"), or GLS France if it knows the parcel. In Switzerland or Liechtenstein (by your phone's region or web connection) it names GLS Switzerland, with a 4-digit postcode field: for a parcel to Germany, press "Change" and pick GLS Germany. A pasted gls-pakete.de link, or a gls-group one with /DE/, /EU/ or /GROUP/, also names GLS Germany.
+[Peek](/) asks the likely carriers about the shapes above: 11 digits, 12 digits with a valid GLS check digit (or starting with `0` and passing a GS1 check digit, where Peek asks GLS Germany together with [Purolator](carrier:purolator), then tracking services, then regional last resorts), 8 characters containing a letter, or 6 letters. GLS answers for German and Swiss parcels alike: in Germany or elsewhere outside Switzerland and Liechtenstein — or when you type a number in the box on this page from anywhere — Peek asks GLS Germany together with [GLS France](carrier:gls-fr) and [GLS Switzerland](carrier:gls-ch) and names GLS Germany ("GLS Germany has this parcel."), or GLS France if it knows the parcel. In Switzerland or Liechtenstein (by your phone's region or web connection), Peek names GLS Switzerland first, with a 4-digit postcode field: for a parcel to Germany, press "Change" and pick GLS Germany. Picked by hand with "Change", GLS Germany accepts an 8-character Track-ID containing a letter, 6 letters, or an 11- to 14-digit parcel number. Pasted tracking links from gls-pakete.de, gls-group.eu or gls-group.com (for Germany or the EU tracker, and group or other European GLS links when the number fits) or go.mygls.be also work.
 
 GLS needs the delivery postcode for the detailed history, so the "Delivery postcode" field is required, and if GLS doesn't find the parcel with the one you gave, Peek says so and lets you change it. Any country's format works. It goes to GLS and, when needed, to tracking services.
 
-You then see the status, each scan's town and country on a map, the expected day, the weight, the delivery time and, at a ParcelShop, its name and address. Your name, address and contact details, the signature and the sender's reference are dropped. Peek shows GLS's ParcelShop step as "Ready for pickup". Times are read as German time. Peek checks GLS about once an hour, delivery day included (4 hours after a failed check), and refreshing by hand doesn't make it check sooner; after seven days without news at "Label created", it checks every 6 hours. Only a parcel GLS hands to Swiss Post is followed to another carrier. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek can notify you of each change.
+You then see the status, each scan's town and country on a map, the expected day, the weight, the delivery time and, at a ParcelShop, its name and address. Your name, address and contact details, the signature and the sender's reference are dropped. Peek shows GLS's ParcelShop step as "Ready for pickup". Times are read as German time and shown in your device's time zone; under the timeline Peek shows "Times are in your time zone:" and the zone's name. The parcel's page has an "Open the GLS Germany website" link (GLS's EU tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
+
+While GLS's own tracker answers, Peek checks about once an hour, delivery day included (every 4 hours after a failed check), and refreshing by hand doesn't make it check sooner; after seven days without news at "Label created", it checks every 6 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. If GLS still hasn't listed the parcel two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. Only a parcel GLS hands to Swiss Post is followed to another carrier. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to GLS Germany yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GLS Germany" link to GLS Germany's contact page (or "Get help from Swiss Post" once Swiss Post has the parcel). After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about GLS tracking in Germany
 
 ### How do I track an international GLS parcel to or from Germany?
 
-Enter your 11- or 12-digit GLS parcel number and the delivery postcode on GLS's group tracking page (`gls-group.com/EU/en/parcel-tracking`) or in Peek: the same number tracks across European borders, and GLS's group says a parcel across Europe usually arrives in 24 to 96 hours. Parcels sent with FlexDeliveryService let you choose delivery options in advance.
+Enter your 11- or 12-digit GLS parcel number and the delivery postcode on GLS's group tracking page (gls-group.com/EU/en/parcel-tracking) or in Peek: the same number tracks across European borders, and GLS's group says a parcel across Europe usually arrives in 24 to 96 hours. Parcels sent with FlexDeliveryService let you choose delivery options in advance.
 
 ### Where is my GLS package?
 
@@ -108,9 +112,9 @@ After a missed delivery, the ParcelShop, depot or Parcelstation keeps it at leas
 :::sources
 - [GLS: Parcel Tracking](https://gls-group.com/EU/en/parcel-tracking) – GLS's group tracking page, Track-ID on the notification card
 - [GLS: About us](https://gls-group.com/GROUP/en/about-us/) – ParcelShops and lockers in Germany (March 2026)
-- [GLS: Parcel, Logistics & Express](https://gls-group.com/GROUP/en/our-business/parcels/) – delivery times within a country and across Europe, duty, taxes and clearance fee before delivery (read 9 November 2026)
-- [GLS: B2C Services](https://gls-group.com/GROUP/en/our-business/cross-border-services/b2c/) – FlexDeliveryService and ShopDeliveryService for parcels from abroad (read 9 November 2026)
-- [GLS: Contact](https://gls-group.com/GROUP/en/contact-form/) – contact form, hotline on each country's GLS site (read 9 November 2026)
+- [GLS: Parcel, Logistics & Express](https://gls-group.com/GROUP/en/our-business/parcels/) – delivery times within a country and across Europe, duty, taxes and clearance fee before delivery
+- [GLS: B2C Services](https://gls-group.com/GROUP/en/our-business/cross-border-services/b2c/) – FlexDeliveryService and ShopDeliveryService for parcels from abroad
+- [GLS: Contact](https://gls-group.com/GROUP/en/contact-form/) – contact form, hotline on each country's GLS site
 - [GLS Germany: General Terms and Conditions for business customers](https://gls-group.com/DE/media/downloads/AGB_GLS_Germany_2025-01_EN_2024-10-25_FINAL-WEB.pdf) – no Saturday, estimated times, small parcels in the letterbox, neighbours, two attempts, ParcelShop, depot or Parcelstation, seven working days, return to sender, Parcelstations, delivery options, Guaranteed24Service
 - [GLS Germany: Terms for GLS-Pakete.de and the app](https://gls-group.com/DE/media/downloads/AGB_GLS-paketeApp_EN_2023-08-21.pdf) – company, notification card or email, drop-off permit, Schlichtungsstelle Post, contact for senders
 - [GLS Germany: Consumer information on delivery options](https://gls-group.com/DE/media/downloads/180130_Verbraucherinformation_Umverfuegung_DE_EN.pdf) – free for recipients (January 2018)

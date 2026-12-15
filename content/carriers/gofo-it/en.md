@@ -3,23 +3,23 @@ title: GOFO Italy tracking: GFIT numbers, statuses and complaints
 description: Track a GOFO Italy (CIRRO Parcel Italy) parcel: GFIT and CIIT numbers, Italian status translations, missed deliveries, EU 30-day rule and AGCOM complaints.
 slug: gofo-italy-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 GOFO Italy (also listed as CIRRO Parcel Italy, operated by GOFO Italia s.r.l.) is GOFO's domestic delivery network across Italy. Track a `GFIT` or `CIIT` parcel on GOFO Express's Italian tracker on gofo.com, or paste the tracking number in the box above. If you don't have a number yet, see [how to find a tracking number](guide:find-tracking-number).
 
 ## GOFO tracking number: what it looks like
 
-These are the shapes Peek files under GOFO Italy, in capitals or not:
+These are the shapes Peek names as GOFO Italy by shape alone, in capitals or not:
 
 | Shape | Invented example |
 | --- | --- |
 | GFIT and 13 digits | `GFIT4829105736284` |
-| GFIT and 14 digits | `GFIT48291057362848` |
+| GFIT and 14 digits (valid check digit) | `GFIT48291057362848` |
 | CIIT and 13 digits | `CIIT4829105736284` |
 | CIIT and 14 digits | `CIIT48291057362841` |
 
-GOFO's other networks follow the same pattern, with their own country after `GF` or `CI`. `GFFR` and `CIFR` numbers belong to [GOFO France](carrier:gofo-fr), `GFNL` to GOFO Netherlands and `GFES` to GOFO Spain. `GFUS` with 14 digits, `GF` with only 13, or `CR` with 12 belong to [GOFO Express](carrier:gofo) in the United States, a separate network, and `GFCA` with 14 digits to [GOFO Canada](carrier:gofo-ca). A number that starts with `GFIT` but has 12 or 15 digits isn't one Peek files under GOFO Italy: check it for a typo. More on telling shapes apart: [tracking number formats](guide:tracking-number-formats).
+GOFO's other networks follow the same pattern, with their own country after `GF` or `CI`. `GFFR` and `CIFR` numbers belong to [GOFO France](carrier:gofo-fr), `GFNL` to GOFO Netherlands and `GFES` to GOFO Spain. `GFUS` with 14 digits, `GF` with only 13, or `CR` with 12 belong to [GOFO Express](carrier:gofo) in the United States, a separate network, and `GFCA` with 14 digits to [GOFO Canada](carrier:gofo-ca). A number that starts with `GFIT` but has 12 or 15 digits — or a 14-digit `GFIT` number with a wrong last check digit — isn't named as GOFO Italy by shape alone: check it for a typo. More on telling shapes apart: [tracking number formats](guide:tracking-number-formats).
 
 ## GOFO tracking statuses: what the Italian words mean
 
@@ -46,7 +46,7 @@ If [YunExpress](carrier:yunexpress) handed your parcel to GOFO Italy, YunExpress
 
 ## GOFO parcel late, missed, lost or damaged
 
-**Not moving.** Peek keeps asking GOFO. If four days pass without a new scan before the parcel is out for delivery, Peek's parcel page says so and links to GOFO Italy's help page ("Get help from GOFO Italy"). If only the sender's preparation line shows, the page says instead, from the next day, "The sender hasn’t handed it to GOFO Italy yet." See also [why tracking stops updating](guide:tracking-not-updating).
+**Not moving.** Peek keeps asking GOFO. When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to GOFO Italy yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day; at "Received by carrier" or "In transit", the parcel's page adds a quiet-parcel note and a "Get help from GOFO Italy" link to GOFO Italy's contact page. See also [why tracking stops updating](guide:tracking-not-updating).
 
 **Missed delivery.** After `Consegna fallita, tipo:Destinatario assente` or `Consegna fallita, tipo:L'indirizzo è errato`, Peek shows "Delivery attempted", and so does a failed attempt with any other reason after `tipo:`. What happens next is up to GOFO: see [missed deliveries](guide:missed-delivery) for what to check.
 
@@ -68,13 +68,17 @@ AGCOM can order refunds or compensation set by the rules, not damages; for those
 
 ## GOFO Italy customer service
 
-GOFO Italy's help page is on its Italian site, gofo.com, and Peek links to it as "Get help from GOFO Italy" when four days pass without a new scan, once GOFO has the parcel, before it is out for delivery. The company behind it, GOFO Italia s.r.l., has its registered office at Via Juan Manuel Fangio 11, 20045 Lainate (MI). Keep your `GFIT` or `CIIT` number and your order number at hand.
+As read on agcom.it on 15 December 2026, GOFO Italia s.r.l. has its registered office at Via Juan Manuel Fangio 11, 20045 Lainate (MI). GOFO Italy's contact page is on its Italian site, gofo.com, and Peek links to it as "Get help from GOFO Italy" when four days pass without a new scan at "Received by carrier" or "In transit". Keep your `GFIT` or `CIIT` number and your order number at hand.
 
 ## Tracking a GOFO Italy parcel with Peek
 
-[Peek](/) recognises `GFIT` and `CIIT` numbers by themselves. You can also paste a link from GOFO's Italian tracking page (on gofo.com or gofoexpress.it, with `id=` and the number).
+[Peek](/) names GOFO Italy by shape alone (without waiting on tracking services) for `GFIT` and 13 digits, `CIIT` and 13 or 14 digits, and `GFIT` and 14 digits with a valid check digit. If a 14-digit `GFIT` number fails its check digit, pick "GOFO Italy" with "Change" — picked by hand, Peek accepts only `GFIT` or `CIIT` followed by 13 or 14 digits. You can also paste a GOFO Italy tracking link from gofo.com or gofoexpress.it holding the number.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek reads GOFO's Italian tracking up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day GOFO scans the parcel out for delivery, while GOFO's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It shows the status, the history with the place GOFO names for each scan, the delivery time and those places on a map, and it can notify you of every scan, important steps only or delivery day only. Where GOFO gives only a depot code or the country, the scan shows no place. Until GOFO lists a first scan, Peek shows "Waiting for GOFO Italy" and keeps asking rather than calling the number unknown at once. If GOFO still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and Peek from then on checks it daily, and weekly once a week has passed since you added it. If GOFO lists the shipment but hasn't scanned it yet, it knows the number: Peek keeps checking and shows "Waiting for GOFO Italy", with no request to check the number. Peek shows GOFO's expected delivery date until the parcel is out for delivery, delivered, returned or at a pickup point; it shows no weight and leaves out delivery photos and GOFO's notices. It can't contact GOFO or the shop for you.
+Peek shows the status, the history with the place GOFO names for each scan on a map, the delivery time and GOFO's expected delivery date until the parcel is out for delivery, delivered, returned or at a pickup point. Where GOFO gives only a depot code or the country, the scan shows no place. Scan times are read on the clock of the scan's place (else Italian time), shown in your device's time zone, and under the timeline Peek shows "Times are in your time zone:" and the zone's name. It shows no weight and leaves out delivery photos and GOFO's notices. The parcel's page has an "Open the GOFO Italy website" link (GOFO Italy's tracking page for that number, or the link you pasted; when only a tracking service answered, a link to that service's site instead).
+
+While GOFO Italy's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day GOFO scans the parcel out for delivery, from 6 a.m. where the parcel is (Italian time in Italy), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Until GOFO lists a first scan, Peek shows "Waiting for GOFO Italy" and keeps asking rather than calling the number unknown at once. If GOFO still doesn't know the number two days after its first not-found answer and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. If GOFO lists the shipment without scans yet, Peek keeps checking and shows "Waiting for GOFO Italy", with no request to check the number. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel stays at "Label created" for 24 hours, Peek shows "The sender hasn’t handed it to GOFO Italy yet." instead of a quiet-parcel note. When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". At "Received by carrier" or "In transit", the parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from GOFO Italy" link to GOFO Italy's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact GOFO or the shop for you.
 
 ## Questions about GOFO tracking
 

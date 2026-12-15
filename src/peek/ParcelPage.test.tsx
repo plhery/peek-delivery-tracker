@@ -16,6 +16,7 @@ import { ParcelLinkError, type ParcelLinkView } from './links';
 import { ParcelPage } from './ParcelPage';
 import { NoticeToast } from './parcel/Toast';
 import { clearPendingKeep, onKeepOutcome, PENDING_KEEP_STORAGE_KEY, pendingKeep, rememberPendingKeep, announceKeepOutcome, type KeepOutcome } from './pending';
+import { resetShopShown } from '../lib/shopShown';
 import { archiveRecent, forgetAllRecents, freezeRecent, MAX_RECENTS, recentFor, rememberParcel } from './recents';
 import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
@@ -173,6 +174,28 @@ describe('ParcelPage', () => {
     open();
     await screen.findByRole('heading', { level: 1, name: 'In transit' });
     expect(screen.queryByText('Updates from Amazon stopped')).toBeNull();
+  });
+
+  it('shows the shop the link names in a badge under the carrier, counted shown, and none on a gift on its way', async () => {
+    const tracked = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    resetShopShown();
+    history.replaceState(null, '', `/p/${LINK_ID}#n=Boots&s=${encodeURIComponent('Corner Shop')}`);
+    mocks.read.mockResolvedValue(testView({ owner: false }));
+    open();
+    await screen.findByText('Boots');
+    const badge = card().querySelector('.peekp-card__marks .shop-badge');
+    expect(badge).toHaveTextContent(/^Corner ShopFrom Corner Shop$/);
+    expect(tracked).toHaveBeenCalledWith('shop-badge-page-shown', undefined, undefined, 'other');
+    cleanup();
+    forgetAllRecents();
+    tracked.mockClear();
+    const gift = testView({ owner: false });
+    mocks.read.mockResolvedValue({ ...gift, link: { ...gift.link, gift: true } });
+    open();
+    await screen.findByRole('heading', { level: 1 });
+    expect(document.querySelector('.shop-badge')).toBeNull();
+    expect(tracked).not.toHaveBeenCalledWith('shop-badge-page-shown', expect.anything(), expect.anything(), expect.anything());
+    tracked.mockRestore();
   });
 
   it('shows a viewer the masked number, the name the link carries and the carrier’s page without the number, and nothing an owner does', async () => {

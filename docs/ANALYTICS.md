@@ -113,8 +113,11 @@ are virtual names, never real URLs.
   order a guest's device brings into the account on signing in is no new `order-add`.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.
   An order that names its shop counts its card shown (`shop-order-shown`, once per order and page load or launch)
-  and opened (`shop-order-open`), and a parcel card's line naming its shop counts the same (`shop-line-shown`,
-  `shop-line-open`), each by shop (`reason`: a shop Peek knows, else `other`), a guest's cards as an account's.
+  and opened (`shop-order-open`), and a parcel card's shop badge counts the same (`shop-badge-shown`,
+  `shop-badge-open`), as does the badge on a parcel's page (`shop-badge-page-shown`), a shared link's included. The
+  share sheet of a parcel with a shop counts its "Show the shop" switch shown (`parcel-link-shop-shown`) and turned on
+  (`parcel-link-shop-on`). Each is by shop (`reason`: a shop Peek knows, else `other`), a guest's parcels as an
+  account's. `shop-line-shown` and `shop-line-open` come from apps older than the badge.
   A parcel added from a shop that only the phone's reads of the shop follow, while reading that site is paused,
   counts its card's "Updates stopped" and its page's notice shown (`shop-stopped-shown`, `spot` `card` or `page`,
   once per parcel and place per page load or launch) and, in the apps, the notice's button pressed

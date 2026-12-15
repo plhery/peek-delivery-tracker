@@ -42,6 +42,7 @@ import { Actions, type PingAction } from './parcel/Actions';
 import { AlertsSheet } from './parcel/AlertsSheet';
 import { deliveryCalendar, deliverySlot, downloadCalendar } from './parcel/calendar';
 import { CardBell, LinkCard } from './parcel/Card';
+import { useShopShown } from '../lib/shopShown';
 import { carrierHelp, carrierLinks, FreshnessLine, Notes, NumberSection, ShipmentFacts } from './parcel/Details';
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from './parcel/Feedback';
 import { missingStep, updateIdentity } from './parcel/feedbackModel';
@@ -261,6 +262,9 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const present = wrapped || opened;
   // The recipient of a gift reads its name as what is inside, and only once it is there.
   const name = present ? null : sample ? (renamed ? renamed.name : parcel.label || null) : state.name;
+  // The shop it came from, in a badge under the carrier: a gift's once it is delivered.
+  const shop = wrapped ? null : state.shop;
+  useShopShown('shop-badge-page-shown', linkId, shop);
   const displayed = carrierInfo(displayedCarrierId(parcel), locale);
   const moving = parcelHasCarrierUpdate(parcel);
   // No carrier has been found for the number yet: the card stays neutral.
@@ -665,7 +669,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {followed && <AlreadyFollowed name={followed.label || t('common.parcel')} onOpen={() => { trackAction('parcel-link-open-existing'); openDeliveries?.(followed.id); }} />}
         {sample ? <SampleNote landingPath={landingPath} onLanding={toLanding} /> : !owner && !present && <SharedWithYou visitor={!signedIn} until={worksUntil} />}
         <LinkCard parcel={parcel} stage={stage} written={writtenStep?.stage} carrier={carrierKnown ? displayed : null} likely={likelyName} delivery={delivering}
-          headline={headline} name={name} detail={detail} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}
+          headline={headline} name={name} shop={shop} detail={detail} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}
           sweep={sweeping} check={rechecking === 'slow' ? { words: t('check.still', { carrier: displayed.name }) }
             : rechecking === 'failed' ? { words: t('check.noAnswer', { carrier: displayed.name }), failed: true } : null}
           gift={wrapped ? 'wrapped' : opened ? 'opened' : link.gift ? 'own' : undefined}
@@ -753,7 +757,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
     {word?.kind === 'calendar-failed' && <Toast mark={<Glyph name="info" />}>{t('alerts.calendar.failed')}</Toast>}
     {keepSheet && session.signInWith && <KeepSheet linkId={linkId} carrier={displayed} title={name ?? number ?? t('common.parcel')} summary={summary}
       email={keepSheet === 'email'} methods={session.signInWith} onClose={() => setKeepSheet(null)} />}
-    {sharing && key && <LinkShareSheet linkId={linkId} ownerKey={key} view={view} name={name} onChanged={adopt}
+    {sharing && key && <LinkShareSheet linkId={linkId} ownerKey={key} view={view} name={name} shop={state.shop} onChanged={adopt}
       worksUntil={final ? forgetOn : null} onAccount={visitor ? signInToKeep : undefined} onClose={() => setSharing(false)} />}
     {alerting && <AlertsSheet linkId={linkId} ownerKey={key} name={name} alerts={link.alerts} initialPreset={early ? 'all' : 'important'}
       calendar={calendarWindow} onCalendar={calendarFile}

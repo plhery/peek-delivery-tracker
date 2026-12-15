@@ -231,7 +231,7 @@ export function ownerKeyFor(id: string): string | null {
  * server starts an account's parcel. A copy of a forgotten lookup of the same
  * number makes way: the new answer follows the parcel again.
  */
-export function rememberParcel({ id, view, key, name, shop, suggestedName, now = Date.now() }: {
+export function rememberParcel({ id, view, key, name, shop, suggestedName, suggestedShop, now = Date.now() }: {
   id: string;
   view: ParcelLinkView;
   key?: string | null;
@@ -239,6 +239,8 @@ export function rememberParcel({ id, view, key, name, shop, suggestedName, now =
   /** The shop it came from; left out, the device's stays. */
   shop?: string | null;
   suggestedName?: string | null;
+  /** The shop a shared link names, kept while the device has none for the parcel. */
+  suggestedShop?: string | null;
   now?: number;
 }): void {
   if (!isParcelLinkId(id)) return;
@@ -252,7 +254,8 @@ export function rememberParcel({ id, view, key, name, shop, suggestedName, now =
   // A new lookup that takes a frozen copy's place takes its note and files along.
   const replaced = list.filter((candidate) => candidate.id !== id && superseded(candidate));
   const note = existing?.note ?? replaced.find((candidate) => candidate.note)?.note;
-  const fromShop = (shop !== undefined ? shopName(shop) : null) ?? existing?.shop ?? replaced.find((candidate) => candidate.shop)?.shop;
+  const fromShop = (shop !== undefined ? shopName(shop) : null) ?? existing?.shop ?? replaced.find((candidate) => candidate.shop)?.shop
+    ?? shopName(suggestedShop) ?? undefined;
   const marked = existing?.markedDeliveredAt && !markOvertaken(view.parcel.events, existing.markedDeliveredAt) ? existing.markedDeliveredAt : undefined;
   const recent: RecentParcel = withMark({
     id,

@@ -1,8 +1,6 @@
 import { useEffect } from 'react';
 import type { FromShop } from '../types';
 import { trackAction, type ShopReason } from './analytics';
-import type { Translate } from './messages';
-import { shopLineShop } from './shops';
 
 const counted = new Set<string>();
 
@@ -12,10 +10,11 @@ export function shopReason(shop: FromShop): ShopReason {
 }
 
 /**
- * Counts a shop's order card (`shop-order-shown`) or a parcel card's line naming its shop (`shop-line-shown`) as the
- * list shows it, by shop: once for each order or parcel on this page load.
+ * Counts, by shop, once for each order or parcel on this page load: a shop's order card (`shop-order-shown`), a parcel
+ * card's shop badge (`shop-badge-shown`), or the badge on a parcel's page (`shop-badge-page-shown`), an account's,
+ * a guest's or a shared link's.
  */
-export function useShopShown(action: 'shop-order-shown' | 'shop-line-shown', id: string, shop: FromShop | null | undefined): void {
+export function useShopShown(action: 'shop-order-shown' | 'shop-badge-shown' | 'shop-badge-page-shown', id: string, shop: FromShop | null | undefined): void {
   const reason = shop ? shopReason(shop) : null;
   useEffect(() => {
     if (!reason) return;
@@ -24,16 +23,6 @@ export function useShopShown(action: 'shop-order-shown' | 'shop-line-shown', id:
     counted.add(key);
     trackAction(action, undefined, undefined, reason);
   }, [action, id, reason]);
-}
-
-/**
- * The line a parcel's card writes under its name for the shop it came from ("From Amazon"), unless its name says it
- * already, counted as shown: the same for an account's parcel and a guest's.
- */
-export function useShopLine(id: string, name: string, shop: FromShop | null | undefined, t: Translate): { shop: FromShop | null; line: string | null } {
-  const named = shopLineShop(name, shop);
-  useShopShown('shop-line-shown', id, named);
-  return { shop: named, line: named && t('parcel.fromShop', { shop: named.name }) };
 }
 
 /** Forgets what was counted, for tests. */

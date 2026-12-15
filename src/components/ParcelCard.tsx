@@ -10,14 +10,15 @@ import { hasNewUpdate, useMarkNewUpdates } from '../lib/newUpdate';
 import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel, shownCarrier, writtenAheadLine, writtenAheadOnly, writtenAheadStep, writtenAheadStepLine } from '../lib/parcelStatus';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { trackAction } from '../lib/analytics';
-import { shopReason, useShopLine } from '../lib/shopShown';
+import { shopReason, useShopShown } from '../lib/shopShown';
 import { shopStopped, useShopStoppedShown } from '../lib/shopStopped';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { pickupPoint } from '../lib/pickupPoint';
 import { currentEvent, isDelivered } from '../lib/stages';
 import type { ParcelWithEvents } from '../types';
 import { CarrierMark } from './CarrierMark';
-import { ShopCardLine } from './ShopStoppedNotice';
+import { ShopStoppedLine } from './ShopStoppedNotice';
+import { ShopBadge } from './ShopBadge';
 import { carrierBrand } from '../lib/carrierBrand';
 import { Icon } from './Icon';
 import { CardRoute, NextUpEngraving, useParcelRoute } from './ParcelMap';
@@ -81,9 +82,10 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   // A parcel waiting for collection says where.
   const pickupPlace = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint)?.name : undefined;
   const parcelName = parcel.label || t('common.parcel');
-  // The shop it was bought from, under its name, unless its name says it already ("Amazon order").
-  const { shop: fromShop, line: shopLine } = useShopLine(parcel.id, parcelName, parcel.fromShop, t);
-  // A parcel only the phone's reads of its shop follow says when they stopped, after the shop line.
+  // The shop it was bought from, in a badge beside its carrier.
+  const fromShop = parcel.fromShop ?? null;
+  useShopShown('shop-badge-shown', parcel.id, fromShop);
+  // A parcel only the phone's reads of its shop follow says when they stopped, under its name.
   const stopped = shopStopped(parcel);
   useShopStoppedShown(parcel.id, 'card', stopped);
   const stoppedWords = stopped && t('parcel.shopStopped');
@@ -141,7 +143,7 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
   // New since the parcel was last opened: a dot before the status line, which a screen reader hears first.
   const marked = useMarkNewUpdates() && hasNewUpdate(parcel);
   const described = [statusAria, sweeping && t('check.aria', { carrier: carrier.name }), unanswered,
-    peekAiWords && t('peekAi.says', { words: peekAiWords }), !unflagging && flag, shopLine, stoppedWords, deliveryLabel].filter(Boolean).join('. ');
+    peekAiWords && t('peekAi.says', { words: peekAiWords }), !unflagging && flag, fromShop && t('parcel.fromShop', { shop: fromShop.name }), stoppedWords, deliveryLabel].filter(Boolean).join('. ');
   const placedLabel = hero && !arrived ? `${t('app.nextUp')}: ${described}` : described;
   const label = marked ? `${t('parcel.newUpdate')}. ${placedLabel}` : placedLabel;
   // Always there, so it fades and the words slide back as it clears.
@@ -157,27 +159,27 @@ export function ParcelCard({ parcel, onOpen, onArchive, onDelete, notice, varian
         disabled={archiving} aria-busy={archiving} aria-label={label}
         onClick={(event) => {
           if (swipe.current?.consumeClick()) return;
-          if (fromShop) trackAction('shop-line-open', undefined, undefined, shopReason(fromShop));
+          if (fromShop) trackAction('shop-badge-open', undefined, undefined, shopReason(fromShop));
           onOpen(parcel, event.currentTarget);
         }}>
         {hero ? <>
           {placed && <NextUpEngraving route={route} stage={current?.stage} />}
-          <span className="parcel-card__hero-top"><CarrierMark carrier={carrier} /><span className="parcel-card__next-label">{t('app.nextUp')}</span></span>
+          <span className="parcel-card__hero-top"><span className="parcel-card__marks"><CarrierMark carrier={carrier} /><ShopBadge shop={fromShop} /></span><span className="parcel-card__next-label">{t('app.nextUp')}</span></span>
           <span className="parcel-card__hero-main"><strong className="parcel-card__label">{shownName}</strong><ParcelStamp parcel={parcel} /></span>
           {noteMatch}
-          <ShopCardLine line={shopLine} stopped={stoppedWords} />
+          <ShopStoppedLine stopped={stoppedWords} />
           {deliveryLabel && <span className="parcel-card__sender">{deliveryLabel}</span>}
           <AutoCarrierNotice parcel={parcel} className="parcel-card__sender" />
           <span className="parcel-card__summary"><span className="parcel-card__state">{mark}{arrived && check}{stageWords}</span>{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{(expectedDelivery || (arrived && completionDate)) && <><span aria-hidden="true">·</span><span className={`parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}</span></>}{peekAiWords && <><span aria-hidden="true">·</span><PeekAiPhrase words={peekAiWords} className="parcel-card__eta" /></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>
           {flagChip}
         </> : <>
           {placed && <CardRoute route={route} />}
-          <span className="parcel-card__top"><CarrierMark carrier={carrier} />{peekAiWords
+          <span className="parcel-card__top"><span className="parcel-card__marks"><CarrierMark carrier={carrier} /><ShopBadge shop={fromShop} /></span>{peekAiWords
             ? <span className="parcel-card__dates">{expectedDay && <span className={`parcel-card__eta${sweep}`} title={estimateTitle}>{expectedDay}</span>}<PeekAiPhrase words={peekAiWords} /></span>
             : (expectedDay || completionDate) && <span className={completionDate ? 'parcel-card__completion' : `parcel-card__eta${sweep}`} title={shownDateTitle}>{expectedDay || completionDate}</span>}</span>
           <strong className="parcel-card__label">{shownName}</strong>
           {noteMatch}
-          <ShopCardLine line={shopLine} stopped={stoppedWords} />
+          <ShopStoppedLine stopped={stoppedWords} />
           {deliveryLabel && <span className="parcel-card__sender">{deliveryLabel}</span>}
           <AutoCarrierNotice parcel={parcel} className="parcel-card__sender" />
           {(!flag || parcelHasCarrierUpdate(parcel)) && <span className="parcel-card__state">{mark}{check}{stageWords}{pickupPlace && <><span aria-hidden="true">·</span><span className="parcel-card__place">{pickupPlace}</span></>}{unanswered && <><span aria-hidden="true">·</span><span className="parcel-card__checked">{unanswered}</span></>}</span>}

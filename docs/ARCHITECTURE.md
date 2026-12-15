@@ -312,8 +312,8 @@ Key server modules:
     it finds no number in as one; its card opens the order's page, and a number given there runs
     the door's lookup, whose parcel takes the order's name, its shop and its note (a note the parcel
     already has stays), and the order goes; a number the device already follows opens that parcel, which takes them the same
-    way. The parcel keeps its shop in the device's list beside its name, and its card says "From <shop>" as an
-    account's card does (`useShopLine`). Signing in offers the orders with the device's parcels and keeps each with
+    way. The parcel keeps its shop in the device's list beside its name, and its card and page show it in a badge
+    beside the carrier as an account's do (`ShopBadge`), whether or not its name says it already. Signing in offers the orders with the device's parcels and keeps each with
     `POST /api/orders`, its shop, day and stage (the server dates the stage; one the server refuses leaves the order
     its name and note), and `from_device`, counted as moved rather than kept, then drops the device's copy; one the account has no room for stays, to
     be offered again. The demo keeps none. The iPhone, iPad, Mac and Android apps keep a guest's orders the same way, in
@@ -417,7 +417,9 @@ Key server modules:
   `/api/packages/{id}/share` run under the user's token and refuse another account's parcel
   like a missing one. A lookup's owner changes its link with the owner key.
   - A viewer's answer uses the same allow-list for both kinds of link. A public name can
-    travel after `#n=…`, and the shop the parcel came from after `#s=…`. Gift names, shops,
+    travel after `#n=…`, and the shop the parcel came from after `#s=…`, which the share sheet offers, off at
+    first, under the name for a parcel with a shop; the page shows it in a badge under the carrier and keeps it on the
+    device while the device has none. Gift names, shops,
     messages and signatures are stored with the link,
     saved before sharing or copying, and sent only to its owner or after delivery; a sender
     who shows the note early (`gift_words.early`) has its message and signature sent from the

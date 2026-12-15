@@ -60,6 +60,24 @@ const pip = (stage: Stage | undefined, floor?: number): PipPlacing | null => {
  */
 export const HANDOVER_ROOM = 40;
 
+/**
+ * The shop's badge stands under the carrier's mark as a second carrier's does, and takes the same room. Under both
+ * marks, it adds a line to them.
+ */
+export const SHOP_ROOM = 24;
+
+/** The smallest box around the marks a card writes over its map, either of them absent. */
+export function coveredBoth(first: Rect | null, second: Rect | null): Rect | null {
+  if (!first || !second) return first ?? second;
+  const x = Math.min(first.x, second.x);
+  const y = Math.min(first.y, second.y);
+  return {
+    x, y,
+    width: Math.max(first.x + first.width, second.x + second.width) - x,
+    height: Math.max(first.y + first.height, second.y + second.height) - y,
+  };
+}
+
 /** On the opened map he keeps clear of what lies over it: the summary and the button that closes it. */
 const pipOnMap = (stage: Stage | undefined): PipPlacing | null => {
   const mood = pipMood(stage);

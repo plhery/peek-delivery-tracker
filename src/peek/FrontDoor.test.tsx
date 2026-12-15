@@ -1495,7 +1495,7 @@ describe('FrontDoor: on this device', () => {
     expect(deviceLink()).toHaveTextContent('DEMOGLS…0001');
   });
 
-  it('says which shop a parcel came from under its name, as an account’s card does, unless its name says it', async () => {
+  it('shows the shop a parcel came from in a badge beside its carrier, as an account’s card does, its name naming it or not', async () => {
     const tracked = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), name: 'Running shoes', shop: 'Amazon', now: Date.now() });
     rememberParcel({ id: OTHER_LINK_ID, key: OWNER_KEY, view: testView({ id: OTHER_LINK_ID }), name: 'Temu haul', shop: 'Temu', now: Date.now() - 1 });
@@ -1503,15 +1503,16 @@ describe('FrontDoor: on this device', () => {
     const cards = deviceLinks();
     const shoes = cards.find((card) => card.getAttribute('data-parcel-link') === LINK_ID)!;
     const haul = cards.find((card) => card.getAttribute('data-parcel-link') === OTHER_LINK_ID)!;
-    expect(shoes.querySelector('.parcel-card__sender')).toHaveTextContent('From Amazon');
-    expect(haul.querySelector('.parcel-card__sender')).toBeNull();
-    // Counted as shown, by shop, as the account's line is.
-    expect(tracked).toHaveBeenCalledWith('shop-line-shown', undefined, undefined, 'amazon');
-    expect(tracked).not.toHaveBeenCalledWith('shop-line-shown', undefined, undefined, 'temu');
+    expect(shoes.querySelector('.parcel-card__marks .shop-badge')).toHaveTextContent(/^AmazonFrom Amazon$/);
+    expect(haul.querySelector('.parcel-card__marks .shop-badge')).toHaveTextContent(/^Temu/);
+    expect(shoes.querySelector('.parcel-card__sender')).toBeNull();
+    // Counted as shown, by shop, as the account's badge is.
+    expect(tracked).toHaveBeenCalledWith('shop-badge-shown', undefined, undefined, 'amazon');
+    expect(tracked).toHaveBeenCalledWith('shop-badge-shown', undefined, undefined, 'temu');
     tracked.mockRestore();
   });
 
-  it('says after a guest’s shop line that its updates stopped, while only the phone’s reads of the shop follow it', async () => {
+  it('says under a guest’s parcel’s name that its updates stopped, while only the phone’s reads of the shop follow it', async () => {
     const tracked = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     const shop = { site: 'amazon.fr', readAt: '2026-10-01T09:00:00.000Z', paused: 'check' as const };
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ parcel: { carrier: 'amazon-logistics', trackingNumber: 'FR0000000001', shop } }),
@@ -1521,9 +1522,10 @@ describe('FrontDoor: on this device', () => {
     const cards = deviceLinks();
     const lamp = cards.find((card) => card.getAttribute('data-parcel-link') === LINK_ID)!;
     const boots = cards.find((card) => card.getAttribute('data-parcel-link') === OTHER_LINK_ID)!;
-    expect(lamp.querySelector('.parcel-card__sender')).toHaveTextContent('From Amazon · Updates stopped');
+    expect(lamp.querySelector('.parcel-card__sender')).toHaveTextContent(/^Updates stopped$/);
     // DHL follows the other: it keeps updating.
-    expect(boots.querySelector('.parcel-card__sender')).toHaveTextContent(/^From Amazon$/);
+    expect(boots.querySelector('.parcel-card__sender')).toBeNull();
+    expect(boots.querySelector('.shop-badge')).toHaveTextContent(/^Amazon/);
     expect(tracked.mock.calls.filter(([name]) => name === 'shop-stopped-shown')).toEqual([['shop-stopped-shown', undefined, 'card', 'check']]);
     tracked.mockRestore();
   });

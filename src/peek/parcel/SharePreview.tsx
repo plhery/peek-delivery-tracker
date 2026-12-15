@@ -1,10 +1,12 @@
 import { useId } from 'react';
 import { CarrierMark } from '../../components/CarrierMark';
+import { ShopBadge } from '../../components/ShopBadge';
 import { ParcelIllustration } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, deliveringCarrierId, displayedCarrierId, formatTrackingNumber } from '../../lib/carriers';
 import { likelyCarrier, parcelHasCarrierUpdate } from '../../lib/parcelStatus';
+import { fromShop } from '../../lib/shops';
 import type { ParcelWithEvents } from '../../types';
 import { maskedNumber, numberEnds } from '../links';
 import { giftArrival, giftDelivered, parcelDetail, parcelHeadline, parcelStage } from './summary';
@@ -14,10 +16,12 @@ import { giftArrival, giftDelivered, parcelDetail, parcelHeadline, parcelStage }
  * switches under it change it, so none of them needs a sentence. A gift on
  * its way is the wrapped parcel, with no number and no name.
  */
-export function SharePreview({ parcel, name, showNumber, gift, early }: {
+export function SharePreview({ parcel, name, shop = null, showNumber, gift, early }: {
   parcel: ParcelWithEvents;
   /** The name the link carries, when it carries one. */
   name: string | null;
+  /** The shop the link names, when it names one: its badge stands under the carrier's marks, as on the page. */
+  shop?: string | null;
   showNumber: boolean;
   gift: boolean;
   /** A gift's note and who it is from, shown before it is delivered. */
@@ -37,6 +41,8 @@ export function SharePreview({ parcel, name, showNumber, gift, early }: {
   const delivery = deliveringId ? carrierInfo(deliveringId, locale) : null;
   const headline = wrapped ? t('share.gift.headline') : gift ? t('share.gift.here') : parcelHeadline(parcel, t, languageTag);
   const detail = wrapped ? giftArrival(parcel, wording) : (gift ? giftDelivered(parcel, wording) : null) ?? parcelDetail(parcel, wording);
+  // A gift on its way keeps its shop, as its name, for the delivery.
+  const badge = shop && !wrapped ? fromShop(shop) : null;
   const number = showNumber ? formatTrackingNumber(parcel.trackingNumber, parcel.carrier) : maskedNumber(numberEnds(parcel.trackingNumber));
 
   return <div role="group" aria-labelledby={caption}>
@@ -45,9 +51,10 @@ export function SharePreview({ parcel, name, showNumber, gift, early }: {
       <div className="peeks-preview__text">
         {!known ? <span className="peeks-preview__nocarrier">
           {likely ? t('link.likely.carrier', { carrier: carrierInfo(likely.carrier, locale).name }) : t('link.unknown.carrier')}</span>
-          : delivery ? <span className="peeks-preview__marks">
+          : delivery || badge ? <span className="peeks-preview__marks">
             <CarrierMark carrier={carrier} />
-            <span className="peeks-preview__delivery" style={carrierBrand(delivery).style}><CarrierMark carrier={delivery} /></span>
+            {delivery && <span className="peeks-preview__delivery" style={carrierBrand(delivery).style}><CarrierMark carrier={delivery} /></span>}
+            <ShopBadge shop={badge} />
           </span>
           : <CarrierMark carrier={carrier} />}
         {name && !wrapped && <span className="peeks-preview__name">{gift ? `${t('share.gift.inside')} ${name}` : name}</span>}

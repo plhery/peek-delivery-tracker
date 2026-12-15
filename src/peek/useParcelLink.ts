@@ -5,8 +5,9 @@ import { markOvertaken, withDeliveryMark } from '../lib/markedDelivery';
 import { quietRetryDelay } from '../lib/maintenance';
 import { useSeenWhileOpen } from '../lib/newUpdate';
 import { parcelHasCarrierUpdate } from '../lib/parcelStatus';
+import { fromShop } from '../lib/shops';
 import { currentEvent, currentStage } from '../lib/stages';
-import type { TrackingEvent } from '../types';
+import type { FromShop, TrackingEvent } from '../types';
 import { isWrappedGift, ParcelLinkError, readParcelLink, type ParcelLinkView } from './links';
 import { forgetRecent, freezeRecent, markRecentSeen, ownerKeyFor, recentFor, rememberParcel, useRecents } from './recents';
 import { hashWithoutOwnerKey, linkWordsFromHash, type LinkWords } from './route';
@@ -64,6 +65,8 @@ export interface ParcelLinkState {
   view: ParcelLinkView | null;
   /** The name this device has for the parcel, or the one the link carries. */
   name: string | null;
+  /** The shop this device keeps for the parcel, or the one the link names. None for a gift on its way. */
+  shop: FromShop | null;
   /** The device keeps the parcel, and with it a name given here: a link opened from someone else may find no room. */
   onDevice: boolean;
   /** The device archived the parcel: its list folds it away. */
@@ -226,8 +229,9 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
         const earlier = shown?.parcel.expectedDelivery;
         const moved = !!earlier && !!result.parcel.expectedDelivery && earlier !== result.parcel.expectedDelivery;
         shown = result;
-        // A gift on its way keeps its name to itself: the device does not learn it before the delivery.
-        rememberParcel({ id: linkId, view: result, suggestedName: isWrappedGift(result) ? null : (result.link.giftWords ?? linkWordsFromHash(window.location.hash)).name });
+        // A gift on its way keeps its name and shop to itself: the device does not learn them before the delivery.
+        const carried = isWrappedGift(result) ? null : result.link.giftWords ?? linkWordsFromHash(window.location.hash);
+        rememberParcel({ id: linkId, view: result, suggestedName: carried?.name ?? null, suggestedShop: carried?.shop ?? null });
         setAnswer({ view: result, gone: false, trouble: null });
         downs = 0;
         if (scan || moved) {
@@ -322,12 +326,13 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   // Until the first answer says what the link is, nothing it carries is shown: it may be a gift.
   // A gift on its way may show its note and who it is from early; what is inside waits for the delivery.
   const early = view && isWrappedGift(view) && view.link.giftWords?.early
-    ? { name: null, note: view.link.giftWords.note ?? null, from: view.link.giftWords.from ?? null, early: true } : null;
+    ? { name: null, shop: null, note: view.link.giftWords.note ?? null, from: view.link.giftWords.from ?? null, early: true } : null;
   const words = early ?? (view && !isWrappedGift(view) ? view.link.giftWords ?? carried : NO_WORDS);
   return {
     status: frozen ? 'ready' : answer.gone || (view ? 'ready' : 'loading'),
     view,
     name: recent?.name ?? words.name,
+    shop: view && isWrappedGift(view) ? null : fromShop(recent?.shop ?? words.shop),
     onDevice: !!recent,
     archived: !!recent?.archivedAt,
     note: recent?.note,

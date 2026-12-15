@@ -2,7 +2,8 @@ import { useEffect, useId, useState } from 'react';
 import { Icon } from '../../components/Icon';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
-import type { ParcelWithEvents } from '../../types';
+import type { FromShop, ParcelWithEvents } from '../../types';
+import { shopReason } from '../../lib/shopShown';
 import { noteLink, useLinkNote, type ShareWords } from '../deviceNotes';
 import {
   cleanLinkText,
@@ -25,7 +26,7 @@ const NO_WORDS: ShareWords = { name: false, note: '', from: '' };
 
 /** The words a link was shared with, as the sheet edits them. */
 const sharedWords = (gift: NonNullable<ParcelLinkChanges['giftWords']>): ShareWords => ({
-  name: !!gift.name, note: gift.note ?? '', from: gift.from ?? '', ...(gift.early ? { early: true } : {}),
+  name: !!gift.name, ...(gift.shop ? { shop: true } : {}), note: gift.note ?? '', from: gift.from ?? '', ...(gift.early ? { early: true } : {}),
 });
 
 interface Settings { showNumber: boolean; gift: boolean }
@@ -35,7 +36,7 @@ interface Settings { showNumber: boolean; gift: boolean }
  * switches that change it, the link, and the way to stop sharing. Gift words
  * are saved before handing out the link and released only after delivery.
  */
-function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, stoppedLine, pendingLine, name, worksUntil, words,
+function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, stoppedLine, pendingLine, name, shop, worksUntil, words,
   onWords, onChange, onLink, onStop, onAgain, onAccount, onClose }: {
   title: string;
   parcel: ParcelWithEvents;
@@ -51,6 +52,11 @@ function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, sto
   pendingLine: string;
   /** The name the link can carry. A parcel without a name has no such choice. */
   name: string | null;
+  /**
+   * The shop the link can name. A parcel without a shop has no such choice, and its link names none: a shop that comes
+   * later waits for its switch.
+   */
+  shop: FromShop | null;
   /** The day the link stops working, for a link Peek forgets by itself: "30 oct". */
   worksUntil?: string | null;
   words: ShareWords;
@@ -83,7 +89,13 @@ function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, sto
   const shown = { ...settings, ...saving };
   // One change at a time: a later answer must not be overtaken by an earlier one, nor a switch save a link being stopped.
   const pending = working || Object.keys(saving).length > 0;
-  const carried = { name: words.name && name ? name : null, note: shown.gift ? words.note : null, from: shown.gift ? words.from : null };
+  const carried = {
+    name: words.name && name ? name : null, shop: words.shop && shop ? shop.name : null,
+    note: shown.gift ? words.note : null, from: shown.gift ? words.from : null,
+  };
+  // The shop's switch is counted each time the sheet offers it.
+  const offered = !stopped && shop ? shopReason(shop) : null;
+  useEffect(() => { if (offered) trackAction('parcel-link-shop-shown', undefined, undefined, offered); }, [offered]);
   const address = linkId ? parcelShareURL(linkId, shown.gift ? {} : carried) : null;
 
   useEffect(() => {
@@ -127,6 +139,7 @@ function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, sto
   const handOut = (how: 'share' | 'copy') => run(async () => {
     const protectedWords = shown.gift ? {
       name: carried.name, note: cleanLinkText(carried.note, MAX_GIFT_NOTE_LENGTH), from: cleanLinkText(carried.from, MAX_GIFT_FROM_LENGTH),
+      ...(carried.shop ? { shop: carried.shop } : {}),
       ...(words.early ? { early: true } : {}),
     } : undefined;
     const url = parcelShareURL(await onLink(protectedWords), shown.gift ? {} : carried);
@@ -150,13 +163,18 @@ function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, sto
         <button type="button" className="button button--primary" disabled={working} onClick={() => void run(onAgain)}>{t('share.again')}</button>
       </div>}
     </> : <>
-      <SharePreview parcel={parcel} name={carried.name} showNumber={shown.showNumber} gift={shown.gift}
+      <SharePreview parcel={parcel} name={carried.name} shop={carried.shop} showNumber={shown.showNumber} gift={shown.gift}
         early={shown.gift && words.early ? { note: cleanLinkText(note, MAX_GIFT_NOTE_LENGTH), from: cleanLinkText(from, MAX_GIFT_FROM_LENGTH) } : undefined} />
       <div className="peeks-switches peeks-switches--joined">
         <SwitchRow icon={<Glyph name="receipt" />} title={t('share.number.title')}
           checked={shown.showNumber} disabled={loading || working} busy={'showNumber' in saving} onChange={(value) => void change('showNumber', value)} />
         {name && <SwitchRow icon={<Glyph name="pencil" />} title={t('share.name.title')} value={name}
           checked={words.name} disabled={loading} onChange={(value) => onWords({ ...words, name: value })} />}
+        {shop && <SwitchRow icon={<Icon name="storefront" />} title={t('share.shop.title')} value={shop.name}
+          checked={!!words.shop} disabled={loading} onChange={(value) => {
+            if (value) trackAction('parcel-link-shop-on', undefined, undefined, shopReason(shop));
+            onWords({ ...words, shop: value });
+          }} />}
         <SwitchRow icon={<Icon name="gift" />} title={t('share.gift.title')}
           checked={shown.gift} disabled={loading || working} busy={'gift' in saving} onChange={(value) => void change('gift', value)} />
       </div>
@@ -199,12 +217,14 @@ function ShareSheetView({ title, parcel, linkId, settings, loading, stopped, sto
  * Sharing a looked-up parcel, for the device that holds its owner key. The
  * switches are saved at once, and the page takes the answer.
  */
-export function LinkShareSheet({ linkId, ownerKey, view, name, worksUntil, onChanged, onAccount, onClose }: {
+export function LinkShareSheet({ linkId, ownerKey, view, name, shop, worksUntil, onChanged, onAccount, onClose }: {
   linkId: string;
   ownerKey: string;
   view: ParcelLinkView;
   /** The name this device has for the parcel. */
   name: string | null;
+  /** The shop this device keeps for the parcel. */
+  shop: FromShop | null;
   /** The day Peek forgets the parcel, once its journey is over: "30 oct". */
   worksUntil: string | null;
   onChanged: (view: ParcelLinkView) => void;
@@ -236,6 +256,7 @@ export function LinkShareSheet({ linkId, ownerKey, view, name, worksUntil, onCha
     stoppedLine={t('share.stopped.owner')}
     pendingLine=""
     name={name}
+    shop={shop}
     worksUntil={worksUntil}
     words={words}
     onWords={(next) => noteLink(linkId, { share: next })}
@@ -304,6 +325,7 @@ export function AccountShareSheet({ parcel, client, onClose }: {
     stoppedLine=""
     pendingLine={t(state.stopped ? 'share.stopped.account' : 'share.pending')}
     name={name}
+    shop={parcel.fromShop ?? null}
     words={words}
     onWords={(next) => { if (state.link) noteLink(state.link.id, { share: next }); else setDraft(next); }}
     onChange={async (next) => { if (state.link) await share(next); else setChosen(next); }}

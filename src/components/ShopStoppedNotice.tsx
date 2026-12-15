@@ -23,11 +23,8 @@ export function ShopStoppedNotice({ parcel, className = '' }: { parcel: ParcelWi
   </div>;
 }
 
-/**
- * A card's shop line, "From Amazon", followed by "Updates stopped" in the attention tone while the parcel's updates
- * from the shop stopped; alone where the card names no shop.
- */
-export function ShopCardLine({ line, stopped, className = 'parcel-card__sender' }: { line: string | null; stopped: string | null; className?: string }) {
-  if (!line && !stopped) return null;
-  return <span className={className}>{line}{line && stopped && ' · '}{stopped && <span className="parcel-card__stopped">{stopped}</span>}</span>;
+/** A card's line under its name, "Updates stopped" in the attention tone, while the parcel's updates from its shop stopped. */
+export function ShopStoppedLine({ stopped, className = 'parcel-card__sender' }: { stopped: string | null; className?: string }) {
+  if (!stopped) return null;
+  return <span className={className}><span className="parcel-card__stopped">{stopped}</span></span>;
 }

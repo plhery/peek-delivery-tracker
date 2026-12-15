@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LINK_ID, OTHER_LINK_ID, OWNER_KEY, testParcel, testView } from '../../test/parcelLinks';
 import { forgetAllLinkNotes, linkNote, noteLink } from '../deviceNotes';
 import { ParcelLinkError, type ParcelLinkChanges, type ParcelLinkView, type ParcelShare, type ParcelShareClient } from '../links';
+import type { FromShop } from '../../types';
 import { AccountShareSheet, LinkShareSheet } from './ShareSheet';
 
 const mocks = vi.hoisted(() => ({ update: vi.fn(), track: vi.fn() }));
@@ -24,10 +25,10 @@ const clipboard = () => {
 };
 
 /** The sheet over a page that takes its answers, as the parcel page does. */
-function OwnerSheet({ initial = owned(), name = 'New sneakers' as string | null, worksUntil = null as string | null, onAccount = undefined as (() => void) | undefined,
-  onClose = () => undefined, onChanged = (() => undefined) as (view: ParcelLinkView) => void }) {
+function OwnerSheet({ initial = owned(), name = 'New sneakers' as string | null, shop = null as FromShop | null, worksUntil = null as string | null,
+  onAccount = undefined as (() => void) | undefined, onClose = () => undefined, onChanged = (() => undefined) as (view: ParcelLinkView) => void }) {
   const [view, setView] = useState(initial);
-  return <LinkShareSheet linkId={LINK_ID} ownerKey={OWNER_KEY} view={view} name={name} worksUntil={worksUntil} onAccount={onAccount}
+  return <LinkShareSheet linkId={LINK_ID} ownerKey={OWNER_KEY} view={view} name={name} shop={shop} worksUntil={worksUntil} onAccount={onAccount}
     onChanged={(next) => { onChanged(next); setView(next); }} onClose={onClose} />;
 }
 /** The small card that shows what the link shows. Pip's label repeats the number, so the card's own line is asked for. */
@@ -155,6 +156,45 @@ describe('the share sheet of a looked-up parcel', () => {
     expect(screen.queryByRole('switch', { name: 'Show its name' })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Name it' })).toBeNull();
     expect(screen.getByLabelText('Parcel link')).toHaveTextContent(new RegExp(`${LINK_ID}$`));
+  });
+
+  it('offers the shop under the name, off at first, and names it in the address and on the card only when asked', async () => {
+    const user = userEvent.setup();
+    const copied = clipboard();
+    render(<OwnerSheet shop={{ id: 'temu', name: 'Temu' }} />);
+    expect(screen.getAllByRole('switch').indexOf(toggle('Show the shop'))).toBe(screen.getAllByRole('switch').indexOf(toggle('Show its name')) + 1);
+    expect(toggle('Show the shop')).not.toBeChecked();
+    expect(document.querySelector('.peeks-preview .shop-badge')).toBeNull();
+    expect(mocks.track).toHaveBeenCalledWith('parcel-link-shop-shown', undefined, undefined, 'temu');
+    await user.click(toggle('Show the shop'));
+    expect(mocks.track).toHaveBeenCalledWith('parcel-link-shop-on', undefined, undefined, 'temu');
+    expect(document.querySelector('.peeks-preview .shop-badge')).toHaveTextContent(/^Temu/);
+    expect(screen.getByLabelText('Parcel link')).toHaveTextContent(`localhost/p/${LINK_ID}#s=Temu`);
+    await user.click(toggle('Show its name'));
+    await user.click(screen.getByRole('button', { name: 'Copy' }));
+    expect(copied).toHaveBeenCalledWith(`${ADDRESS}#n=New%20sneakers&s=Temu`);
+    expect(linkNote(LINK_ID).share).toMatchObject({ name: true, shop: true });
+    expect(mocks.update).not.toHaveBeenCalled();
+  });
+
+  it('offers no shop to show for a parcel without one, and names none that a shop coming later would bring', () => {
+    noteLink(LINK_ID, { share: { name: false, shop: true, note: '', from: '' } });
+    render(<OwnerSheet />);
+    expect(screen.queryByRole('switch', { name: 'Show the shop' })).toBeNull();
+    expect(screen.getByLabelText('Parcel link')).toHaveTextContent(new RegExp(`${LINK_ID}$`));
+    expect(mocks.track).not.toHaveBeenCalledWith('parcel-link-shop-shown', expect.anything(), expect.anything(), expect.anything());
+  });
+
+  it('keeps a gift’s shop with its words, out of the address and off the wrapped card', async () => {
+    const user = userEvent.setup();
+    clipboard();
+    render(<OwnerSheet shop={{ id: 'temu', name: 'Temu' }} />);
+    await user.click(toggle('Show the shop'));
+    await user.click(toggle('Wrap as a gift'));
+    expect(document.querySelector('.peeks-preview .shop-badge')).toBeNull();
+    expect(screen.getByLabelText('Parcel link')).toHaveTextContent(new RegExp(`${LINK_ID}$`));
+    await user.click(screen.getByRole('button', { name: 'Copy' }));
+    expect(mocks.update).toHaveBeenLastCalledWith(LINK_ID, OWNER_KEY, { giftWords: { name: null, note: null, from: null, shop: 'Temu' } });
   });
 
   it('saves gift words with the owner key before sharing a URL that contains none of them', async () => {

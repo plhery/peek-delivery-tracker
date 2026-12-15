@@ -3,13 +3,14 @@ import { AutoCarrierNotice } from '../../components/AutoCarrierNotice';
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon, PARCEL, ParcelIllustration } from '../../components/Icon';
 import type { Rect } from '../../components/map/WorldMap';
-import { useCoveredBox } from '../../components/ParcelMap';
+import { coveredBoth, useCoveredBox } from '../../components/ParcelMap';
+import { ShopBadge } from '../../components/ShopBadge';
 import { ProgressTrack } from '../../components/ProgressTrack';
 import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import type { CarrierInfo } from '../../lib/carriers';
 import { attentionLabel } from '../../lib/parcelStatus';
-import type { ParcelWithEvents, Stage } from '../../types';
+import type { FromShop, ParcelWithEvents, Stage } from '../../types';
 import { PIP_TRANSITION_NAME } from '../route';
 import { Glyph } from './glyphs';
 import type { ParcelAttention } from '../../lib/parcelPriority';
@@ -64,9 +65,9 @@ function KraftPip({ carrier, number, open, hero, sparks, ribbon = false }: {
 }
 
 /**
- * A second carrier's mark adds a line to the card's top row. Its map is taller than the opened card's, so the route only
- * starts below the mark, keeping the room it has on any other card, and the card grows by that much, all of it map.
- * ParcelPage.css gives the same height.
+ * A second carrier's mark, or the shop's badge, adds a line to the card's top row; both add two. Its map is taller than
+ * the opened card's, so the route only starts below them, keeping the room it has on any other card, and the card grows
+ * by that much, all of it map. ParcelPage.css gives the same height.
  */
 const HANDOVER_ROOM = 24;
 
@@ -91,7 +92,7 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
  * the open box in the middle (`hero`), or not at all when the map beside the
  * card has him.
  */
-export function LinkCard({ parcel, stage, written, carrier, likely, delivery, headline, name, detail, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
+export function LinkCard({ parcel, stage, written, carrier, likely, delivery, headline, name, shop = null, detail, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
   parcel: ParcelWithEvents;
   stage: Stage | null;
   /** The stage the carrier's route written in advance reaches past the scans (`writtenAheadStep`), dashed on the track. */
@@ -104,6 +105,8 @@ export function LinkCard({ parcel, stage, written, carrier, likely, delivery, he
   delivery: CarrierInfo | null;
   headline: string;
   name: string | null;
+  /** The shop it came from: its badge stands under the carrier's marks. */
+  shop?: FromShop | null;
   detail: string | null;
   /** The detail is a day that passed ("Was expected Tue 17 Nov"), said quietly. */
   detailMuted?: boolean;
@@ -137,14 +140,18 @@ export function LinkCard({ parcel, stage, written, carrier, likely, delivery, he
   const present = gift === 'wrapped' || gift === 'opened';
   const card = useRef<HTMLElement>(null);
   const handedOver = carrier && delivery;
-  // The second mark stands over the map, which keeps clear of it.
+  const shopped = carrier && shop;
+  // The second mark, and the shop's badge under the marks, stand over the map, which keeps clear of them.
   const [deliveryMark, deliveryMarkBox] = useCoveredBox<HTMLSpanElement>(card, figure === 'map' && !!handedOver);
+  const [shopMark, shopMarkBox] = useCoveredBox<HTMLSpanElement>(card, figure === 'map' && !!shopped);
+  const rows = (handedOver ? 1 : 0) + (shopped ? 1 : 0);
   return <section ref={card} className={`peekp-card peekp-card--${figure}${carrier ? '' : ' peekp-card--neutral'}${present ? ` peekp-card--gift peekp-card--${gift}` : ''}`} aria-label={headline} data-settled={settled || undefined}>
-    {figure === 'map' && map?.(deliveryMarkBox, handedOver ? HANDOVER_ROOM : 0)}
+    {figure === 'map' && map?.(coveredBoth(deliveryMarkBox, shopMarkBox), rows * HANDOVER_ROOM)}
     <div className="peekp-card__top">
-      {handedOver ? <span className="peekp-card__marks">
+      {carrier && rows ? <span className="peekp-card__marks">
         <CarrierMark carrier={carrier} />
-        <span ref={deliveryMark} className="peekp-card__delivery" style={carrierBrand(delivery).style}><CarrierMark carrier={delivery} /></span>
+        {handedOver && <span ref={deliveryMark} className="peekp-card__delivery" style={carrierBrand(delivery).style}><CarrierMark carrier={delivery} /></span>}
+        <ShopBadge ref={shopMark} shop={shopped || null} />
       </span>
         : carrier ? <CarrierMark carrier={carrier} />
         : <span className="peekp-card__nocarrier"><Icon name="detect" />

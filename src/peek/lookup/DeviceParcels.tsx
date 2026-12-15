@@ -36,9 +36,10 @@ import { peekAiCardLikely, peekAiCardWords } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import type { Translate } from '../../lib/messages';
 import { pickupPoint } from '../../lib/pickupPoint';
-import { shopReason, useShopLine } from '../../lib/shopShown';
+import { shopReason, useShopShown } from '../../lib/shopShown';
 import { shopStopped, useShopStoppedShown } from '../../lib/shopStopped';
-import { ShopCardLine } from '../../components/ShopStoppedNotice';
+import { ShopStoppedLine } from '../../components/ShopStoppedNotice';
+import { ShopBadge } from '../../components/ShopBadge';
 import { fromShop, type FromShop } from '../../lib/shops';
 import { currentStage, isDelivered, isFinal } from '../../lib/stages';
 import { useRefreshAnimation } from '../../lib/useRefreshAnimation';
@@ -107,25 +108,26 @@ function useNewUpdate(recent: RecentParcel) {
 }
 
 /**
- * The shop a card names under its name, as an account's parcel's card does: the one the device keeps for the parcel,
- * read against the name the card shows; and, for its owner, "Updates stopped" after it while only the phone's reads of
- * the shop follow the parcel and they stopped.
+ * The shop a card's badge names beside its carrier, as an account's parcel's card does: the one the device keeps for
+ * the parcel; and, for its owner, "Updates stopped" under its name while only the phone's reads of the shop follow the
+ * parcel and they stopped.
  */
 function useCardShop(recent: RecentParcel, archived = false) {
   const { t } = useI18n();
-  const line = useShopLine(recent.id, useParcelTitle(recent), fromShop(recent.shop), t);
+  const shop = fromShop(recent.shop);
+  useShopShown('shop-badge-shown', recent.id, shop);
   const stopped = archived ? null : shopStopped(recent.snapshot.parcel);
   useShopStoppedShown(recent.id, 'card', stopped);
-  return { ...line, stopped: stopped && t('parcel.shopStopped') };
+  return { shop, stopped: stopped && t('parcel.shopStopped') };
 }
 
 /**
  * A modified click opens the link the browser's way, in a new tab or window. Any other opens the page out of the card.
- * A card that names its shop counts the open, as an account's does.
+ * A card with a shop's badge counts the open, as an account's does.
  */
 function openOnClick(id: string, shop: FromShop | null = null) {
   return (event: MouseEvent<HTMLElement>) => {
-    if (shop) trackAction('shop-line-open', undefined, undefined, shopReason(shop));
+    if (shop) trackAction('shop-badge-open', undefined, undefined, shopReason(shop));
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
     event.preventDefault();
     openParcelLink(id, { from: event.currentTarget });
@@ -237,12 +239,12 @@ function DeviceParcel({ recent, arrived = false, archived = false, notice, onArc
   return <Swipeable recent={recent} title={title} card={link} onArchive={onArchive} onDelete={onDelete}><a ref={link} className={`door-parcel${placed ? ' door-parcel--route' : ''}`} style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined}
     draggable={onArchive || onDelete ? false : undefined} onClick={openOnClick(recent.id, shop.shop)}>
     {placed && <CardRoute route={route} />}
-    <span className="door-parcel__top">{news.said}<CarrierMark carrier={carrier} />{peekAiWords
+    <span className="door-parcel__top">{news.said}<span className="parcel-card__marks"><CarrierMark carrier={carrier} /><ShopBadge shop={shop.shop} /></span>{peekAiWords
       ? <span className="door-parcel__dates">{when && <span className="door-parcel__when">{when}</span>}<PeekAiPhrase words={peekAiWords} /></span>
       : when && <span className="door-parcel__when">{when}</span>}</span>
     <strong><CardName recent={recent} title={title} /></strong>
     <CardNoteMatch recent={recent} />
-    <ShopCardLine line={shop.line} stopped={shop.stopped} />
+    <ShopStoppedLine stopped={shop.stopped} />
     {/* A chip that says it all stands in for the status, unless the carrier has scanned the parcel. */}
     {(!flagged || archived || parcelHasCarrierUpdate(parcel)) && <span className="door-parcel__state">{news.dot}{parcelStatusLabel(parcel, t, locale, languageTag)}{stale && ` · ${t('link.frozen.label')}`}{archived && ` · ${t('app.archived')}`}</span>}
     {flagged && <CardFlag parcel={parcel} notice={notice} />}
@@ -297,12 +299,12 @@ function LeadParcel({ recent, arrived = false, onArchive, onDelete }: { recent: 
     </span>
     <span className="door-nextup__top">
       {news.said}
-      <CarrierMark carrier={carrier} />
+      <span className="parcel-card__marks"><CarrierMark carrier={carrier} /><ShopBadge shop={shop.shop} /></span>
       <span className="door-nextup__fresh">{freshness.dot && <i aria-hidden="true" />}{freshness.label}</span>
     </span>
     <span className="door-nextup__text">
       <span className="door-nextup__name"><CardName recent={recent} title={title} /></span>
-      <ShopCardLine line={shop.line} stopped={shop.stopped} />
+      <ShopStoppedLine stopped={shop.stopped} />
       <strong>{news.dot}{parcelHeadline(parcel, t, languageTag, now)}</strong>
       {detail && <span className="door-nextup__detail">{detail}</span>}
       {peekAiWords && <PeekAiPhrase words={peekAiWords} className="door-nextup__ai" />}

@@ -14,10 +14,18 @@
 .detail--postcard .detail__carrier { min-height: 36px; padding: 0; }
 .detail--postcard .detail__carrier .carrier-mark__truck { width: 27px; height: 18px; }
 /* Handed from one carrier to another, the card carries both marks: the delivering carrier's under the first, in its own
-   colours. The first mark and the buttons beside it stay where they are on any other card. */
-.detail--postcard .detail__hero--handover .detail__hero-meta { align-items: flex-start; }
-.detail--postcard .detail__hero--handover .detail__carrier { display: grid; justify-items: start; gap: 7px; padding-top: 13px; }
+   colours. The shop the parcel came from stands in its badge under them, 7px under the last mark as the second mark is
+   under the first (the button's 36px already hold 5 of them). The first mark and the buttons beside it stay where they
+   are on any other card. */
+.detail--postcard .detail__hero--stacked .detail__hero-meta { align-items: flex-start; }
+.detail--postcard .detail__hero--stacked .detail__carrier { display: grid; justify-items: start; gap: 7px; padding-top: 13px; }
 .detail--postcard .detail__delivery-mark { display: flex; --carrier-brand: light-dark(var(--carrier-brand-light), var(--carrier-brand-dark)); }
+.detail__marks { display: flex; flex: 0 1 auto; flex-direction: column; align-items: flex-start; min-width: 0; }
+.detail__marks > .detail__carrier { flex: none; }
+.detail__marks .carrier-mark__name { white-space: nowrap; }
+.detail__hero-meta > .detail__hero-actions { flex: none; }
+.detail__shop { margin-top: 2px; }
+.detail__hero--stacked-twice .detail__shop { margin-top: 7px; }
 .detail--postcard .detail__notification { display: grid; place-items: center; width: 44px; height: 44px; background: transparent; color: var(--tone); opacity: .75; }
 .detail--postcard .detail__notification svg { width: 18px; height: 18px; stroke-width: 1.2; }
 .detail__notification .parcel-bell__body { transform-origin: 12px 4px; }

@@ -20,6 +20,8 @@ const eventName = 'peek-link-notes-change';
 export interface ShareWords {
   /** The link carries the parcel's name. */
   name: boolean;
+  /** The link names the shop the parcel came from, when it has one. */
+  shop?: boolean;
   /** A gift's note, and who it is from. */
   note: string;
   from: string;
@@ -68,6 +70,7 @@ function note(value: unknown): LinkNote | null {
   if (share && typeof share === 'object') {
     kept.share = {
       name: share.name === true,
+      ...(share.shop === true ? { shop: true } : {}),
       note: cleanLinkText(typeof share.note === 'string' ? share.note : '', MAX_GIFT_NOTE_LENGTH) ?? '',
       from: cleanLinkText(typeof share.from === 'string' ? share.from : '', MAX_GIFT_FROM_LENGTH) ?? '',
       ...(share.early === true ? { early: true } : {}),

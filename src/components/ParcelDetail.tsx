@@ -75,11 +75,13 @@ import { ChangeCarrierSheet } from './ChangeCarrierSheet';
 import { DeleteDialog } from './DeleteDialog';
 import { TrackingJournal } from './TrackingJournal';
 import { CarrierMark } from './CarrierMark';
+import { ShopBadge } from './ShopBadge';
+import { useShopShown } from '../lib/shopShown';
 import { carrierBrand } from '../lib/carrierBrand';
 import { Icon } from './Icon';
 import { ParcelStamp } from './ParcelStamp';
 import { parcelTone } from '../lib/parcelDesign';
-import { HANDOVER_ROOM, ParcelMapSheet, RouteEngraving, useCoveredBox, useParcelRoute } from './ParcelMap';
+import { coveredBoth, HANDOVER_ROOM, ParcelMapSheet, RouteEngraving, SHOP_ROOM, useCoveredBox, useParcelRoute } from './ParcelMap';
 import { ProgressTrack } from './ProgressTrack';
 import { PickupPointCard } from './PickupPointCard';
 import { PeekAiCard } from './PeekAi';
@@ -396,8 +398,11 @@ export function ParcelDetail({
   const actionsMenu = useRef<HTMLDetailsElement>(null);
   const header = useRef<HTMLElement>(null);
   const hero = useRef<HTMLElement>(null);
-  // The second mark stands over the map, which keeps clear of it.
+  // The second mark, and the shop's badge under the marks, stand over the map, which keeps clear of them.
   const [deliveryMark, deliveryMarkBox] = useCoveredBox<HTMLSpanElement>(hero, placed && !!deliveryLabel);
+  const shop = parcel.fromShop ?? null;
+  useShopShown('shop-badge-page-shown', parcel.id, shop);
+  const [shopMark, shopMarkBox] = useCoveredBox<HTMLSpanElement>(hero, placed && !!shop);
   // The page opens out of its card and goes back into it: the hero is the card's counterpart.
   // The page itself takes the focus: a back button focused on a cold start, as from a notification, would wear its focus ring.
   const [dialog, onBack] = useCardDialog<HTMLDivElement>(onDismissed, undefined, {
@@ -725,9 +730,11 @@ export function ParcelDetail({
       </header>
 
       {onExitDemo && <div className="demo-banner demo-banner--detail"><span>{t('app.demo')}</span><button type="button" onClick={onExitDemo}>{t('native.exitDemo')}<Icon name="close" /></button></div>}
-      <section ref={hero} className={`detail__hero${placed ? ' detail__hero--map' : ''}${deliveryLabel ? ' detail__hero--handover' : ''}`}>
-        {placed && <RouteEngraving route={route} stage={current?.stage} onOpen={openMap} covered={deliveryMarkBox} room={deliveryLabel ? HANDOVER_ROOM : 0} />}
+      <section ref={hero} className={`detail__hero${placed ? ' detail__hero--map' : ''}${deliveryLabel || shop ? ' detail__hero--stacked' : ''}${deliveryLabel && shop ? ' detail__hero--stacked-twice' : ''}`}>
+        {placed && <RouteEngraving route={route} stage={current?.stage} onOpen={openMap} covered={coveredBoth(deliveryMarkBox, shopMarkBox)}
+          room={(deliveryLabel || shop ? HANDOVER_ROOM : 0) + (deliveryLabel && shop ? SHOP_ROOM : 0)} />}
         <div className="detail__hero-meta">
+          <span className="detail__marks">
           <button
             type="button"
             className="detail__carrier detail__carrier--editable"
@@ -737,6 +744,8 @@ export function ParcelDetail({
             <CarrierMark carrier={headerCarrier} />
             {delivery && <span ref={deliveryMark} className="detail__delivery-mark" style={carrierBrand(delivery).style}><CarrierMark carrier={delivery} /></span>}
           </button>
+          <ShopBadge ref={shopMark} shop={shop} className="detail__shop" />
+          </span>
           <span className="detail__hero-actions">
           {placed && <button type="button" className="detail__map-button" disabled={!route} onClick={openMap} aria-label={t('map.open')}>
             <Icon name="globe" />

@@ -34,7 +34,7 @@
 .peekp-card__top .carrier-mark { min-width: 0; }
 .peekp-card__top .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; overflow: visible; }
 /* Handed from one carrier to another, the card carries both marks: the delivering carrier's under the first, in its own
-   colours. The first mark stays where it is on any other card. */
+   colours; the shop it came from stands in its badge under them. The first mark stays where it is on any other card. */
 .peekp-card__top:has(.peekp-card__marks) { align-items: flex-start; }
 .peekp-card__marks { display: grid; justify-items: start; gap: 7px; min-width: 0; padding-top: 9px; }
 .peekp-card__delivery { display: flex; min-width: 0; --carrier-brand: light-dark(var(--carrier-brand-light), var(--carrier-brand-dark)); }
@@ -136,10 +136,12 @@
 .peekp-map__open:focus-visible { outline-offset: -5px; }
 .peekp-map--card { position: absolute; top: 0; right: 0; left: 0; z-index: 0; height: 236px; border-radius: 24px 24px 0 0; }
 .peekp-card--map { padding-top: 236px; }
-/* A second carrier's mark adds a line to the top row: the route starts below it, and the card grows by that much
-   (HANDOVER_ROOM in Card.tsx), all of it map. */
+/* A second carrier's mark, or the shop's badge, adds a line to the top row, and both add two: the route starts below
+   them, and the card grows by that much (HANDOVER_ROOM in Card.tsx), all of it map. */
 .peekp-card--map:has(.peekp-card__marks) { padding-top: 260px; }
 .peekp-card--map:has(.peekp-card__marks) .peekp-map--card { height: 260px; }
+.peekp-card--map:has(.peekp-card__marks > :nth-child(3)) { padding-top: 284px; }
+.peekp-card--map:has(.peekp-card__marks > :nth-child(3)) .peekp-map--card { height: 284px; }
 .peekp-card--map .peekp-card__top { position: absolute; top: 16px; right: 16px; left: 20px; z-index: 1; pointer-events: none; }
 .peekp-card--map .peekp-card__top button { pointer-events: auto; }
 .peekp-card--map .peekp-card__body { margin-top: 0; }
@@ -376,6 +378,8 @@
   .peekp-map--card { height: 200px; }
   .peekp-card--map:has(.peekp-card__marks) { padding-top: 224px; }
   .peekp-card--map:has(.peekp-card__marks) .peekp-map--card { height: 224px; }
+  .peekp-card--map:has(.peekp-card__marks > :nth-child(3)) { padding-top: 248px; }
+  .peekp-card--map:has(.peekp-card__marks > :nth-child(3)) .peekp-map--card { height: 248px; }
   .peekp-card--map .peekp-card__top { top: 12px; right: 12px; left: 16px; }
 }
 /* A visitor's header holds four controls: on the narrowest phones Peek's name gives way to them, its mark stays. */

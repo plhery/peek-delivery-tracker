@@ -446,8 +446,20 @@ describe('useParcelLink', () => {
     expect(recentFor(LINK_ID)!.name).toBe('My own name');
   });
 
+  it('takes the shop the address names, keeps it on the device, and lets the device’s own shop win', async () => {
+    history.replaceState(null, '', `/p/${LINK_ID}#n=Boots&s=Temu`);
+    answers(testView({ owner: false }));
+    const hook = renderHook(() => useParcelLink(LINK_ID));
+    expect(hook.result.current.shop).toBeNull();
+    await pass(0);
+    expect(hook.result.current.shop).toEqual({ id: 'temu', name: 'Temu' });
+    expect(recentFor(LINK_ID)).toMatchObject({ name: 'Boots', shop: 'Temu' });
+    act(() => rememberParcel({ id: LINK_ID, view: testView({ owner: false }), shop: 'Corner Shop' }));
+    expect(hook.result.current.shop).toEqual({ id: null, name: 'Corner Shop' });
+  });
+
   it('keeps what a gift’s link carries to itself until the parcel is delivered, on the page and on the device', async () => {
-    history.replaceState(null, '', `/p/${LINK_ID}#n=${encodeURIComponent('trail running shoes')}&g=${encodeURIComponent('Happy birthday!')}&f=Sam`);
+    history.replaceState(null, '', `/p/${LINK_ID}#n=${encodeURIComponent('trail running shoes')}&s=Temu&g=${encodeURIComponent('Happy birthday!')}&f=Sam`);
     const gift = (stages: Stage[]): ParcelLinkView => {
       const view = testView({ owner: false, stages });
       return { ...view, link: { ...view.link, gift: true } };
@@ -455,13 +467,15 @@ describe('useParcelLink', () => {
     answers(gift(['accepted', 'in_transit']), gift(['accepted', 'in_transit', 'delivered']));
     const hook = renderHook(() => useParcelLink(LINK_ID));
     await pass(0);
-    expect(hook.result.current).toMatchObject({ status: 'ready', name: null, words: { name: null, note: null, from: null } });
-    // The device's list does not learn the name either.
+    expect(hook.result.current).toMatchObject({ status: 'ready', name: null, shop: null, words: { name: null, note: null, from: null } });
+    // The device's list does not learn the name or the shop either.
     expect(recentFor(LINK_ID)).toMatchObject({ name: null });
+    expect(recentFor(LINK_ID)?.shop).toBeUndefined();
     expect(location.hash).toContain('g=Happy');
     await pass(30_000);
-    expect(hook.result.current).toMatchObject({ name: 'trail running shoes', words: { name: 'trail running shoes', note: 'Happy birthday!', from: 'Sam' } });
-    expect(recentFor(LINK_ID)).toMatchObject({ name: 'trail running shoes' });
+    expect(hook.result.current).toMatchObject({ name: 'trail running shoes', shop: { id: 'temu', name: 'Temu' },
+      words: { name: 'trail running shoes', note: 'Happy birthday!', from: 'Sam' } });
+    expect(recentFor(LINK_ID)).toMatchObject({ name: 'trail running shoes', shop: 'Temu' });
   });
 
   it('reveals server-held words on delivery without ever putting them in the address', async () => {
@@ -488,7 +502,7 @@ describe('useParcelLink', () => {
     answers({ ...underway, link: { ...underway.link, gift: true, giftWords: { name: null, note: 'Happy birthday!', from: 'Sam', early: true } } });
     const { result } = renderHook(() => useParcelLink(LINK_ID));
     await pass(0);
-    expect(result.current.words).toEqual({ name: null, note: 'Happy birthday!', from: 'Sam', early: true });
+    expect(result.current.words).toEqual({ name: null, shop: null, note: 'Happy birthday!', from: 'Sam', early: true });
     expect(result.current.name).toBeNull();
     expect(recentFor(LINK_ID)?.name).toBeNull();
   });

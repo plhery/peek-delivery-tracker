@@ -61,32 +61,36 @@ describe('a card’s day', () => {
 
 describe('a card’s shop', () => {
   beforeEach(() => { resetShopShown(); vi.mocked(trackAction).mockClear(); });
+  const badge = (card: HTMLElement) => card.querySelector('.parcel-card__marks .shop-badge');
 
-  it('says the shop it was bought from under its name, and counts it shown once and opened', () => {
+  it('shows the shop it was bought from in a badge beside its carrier, and counts it shown once and opened', () => {
     const onOpen = vi.fn();
     const { rerender } = render(<ParcelCard parcel={{ ...labelOnly, fromShop: { id: 'temu', name: 'Temu' } }} onOpen={onOpen} />);
     const card = screen.getByRole('button', { name: /Winter coat/ });
-    expect(card).toHaveTextContent('From Temu');
+    expect(badge(card)).toHaveTextContent(/^TemuFrom Temu$/);
+    expect(badge(card)).toHaveAttribute('title', 'From Temu');
     expect(card).toHaveAccessibleName(/From Temu/);
-    rerender(<ParcelCard parcel={{ ...labelOnly, fromShop: { id: 'temu', name: 'Temu' } }} onOpen={onOpen} />);
-    expect(vi.mocked(trackAction).mock.calls).toEqual([['shop-line-shown', undefined, undefined, 'temu']]);
-    card.click();
-    expect(vi.mocked(trackAction)).toHaveBeenLastCalledWith('shop-line-open', undefined, undefined, 'temu');
+    rerender(<ParcelCard parcel={{ ...labelOnly, fromShop: { id: 'temu', name: 'Temu' } }} variant="hero" onOpen={onOpen} />);
+    expect(badge(screen.getByRole('button', { name: /Winter coat/ }))).toHaveTextContent(/^Temu/);
+    expect(vi.mocked(trackAction).mock.calls).toEqual([['shop-badge-shown', undefined, undefined, 'temu']]);
+    screen.getByRole('button', { name: /Winter coat/ }).click();
+    expect(vi.mocked(trackAction)).toHaveBeenLastCalledWith('shop-badge-open', undefined, undefined, 'temu');
     expect(onOpen).toHaveBeenCalledTimes(1);
   });
 
-  it('says nothing more when its name already says the shop, or it names none', () => {
+  it('shows the badge even where its name says the shop, and none for a parcel without a shop', () => {
     render(<ParcelCard parcel={{ ...labelOnly, id: 'named', label: 'Amazon order', fromShop: { id: 'amazon', name: 'Amazon' } }} onOpen={vi.fn()} />);
     render(<ParcelCard parcel={{ ...labelOnly, id: 'plain' }} onOpen={vi.fn()} />);
-    expect(screen.getByRole('button', { name: /Amazon order/ })).not.toHaveTextContent('From Amazon');
+    expect(badge(screen.getByRole('button', { name: /Amazon order/ }))).toHaveTextContent(/^Amazon/);
+    expect(badge(screen.getByRole('button', { name: /Winter coat/ }))).toBeNull();
     expect(screen.getByRole('button', { name: /Winter coat/ })).not.toHaveTextContent(/From/);
-    expect(trackAction).not.toHaveBeenCalled();
+    expect(vi.mocked(trackAction).mock.calls).toEqual([['shop-badge-shown', undefined, undefined, 'amazon']]);
   });
 
   it('names a shop Peek doesn’t know, counted as another', () => {
     render(<ParcelCard parcel={{ ...labelOnly, fromShop: { id: null, name: 'Corner Shop' } }} onOpen={vi.fn()} />);
-    expect(screen.getByRole('button', { name: /Winter coat/ })).toHaveTextContent('From Corner Shop');
-    expect(trackAction).toHaveBeenCalledExactlyOnceWith('shop-line-shown', undefined, undefined, 'other');
+    expect(badge(screen.getByRole('button', { name: /Winter coat/ }))).toHaveTextContent(/^Corner Shop/);
+    expect(trackAction).toHaveBeenCalledExactlyOnceWith('shop-badge-shown', undefined, undefined, 'other');
   });
 });
 
@@ -97,10 +101,11 @@ describe('a card whose updates from the shop stopped', () => {
   beforeEach(() => { resetShopShown(); resetShopStoppedShown(); vi.mocked(trackAction).mockClear(); });
   const shownStopped = () => vi.mocked(trackAction).mock.calls.filter(([name]) => name === 'shop-stopped-shown');
 
-  it('says so after its shop line, and counts it shown once by reason', () => {
+  it('says so under its name, the shop’s badge beside its carrier, and counts it shown once by reason', () => {
     const { rerender } = render(<ParcelCard parcel={stopped} onOpen={vi.fn()} />);
     const card = screen.getByRole('button', { name: /Lamp/ });
-    expect(card.querySelector('.parcel-card__sender')).toHaveTextContent('From Amazon · Updates stopped');
+    expect(card.querySelector('.parcel-card__sender')).toHaveTextContent(/^Updates stopped$/);
+    expect(card.querySelector('.shop-badge')).toHaveTextContent(/^Amazon/);
     expect(card.querySelector('.parcel-card__stopped')).toHaveTextContent(/^Updates stopped$/);
     expect(card).toHaveAccessibleName(/From Amazon\. Updates stopped/);
     rerender(<ParcelCard parcel={stopped} variant="hero" onOpen={vi.fn()} />);

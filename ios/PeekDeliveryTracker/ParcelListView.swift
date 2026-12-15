@@ -1878,7 +1878,7 @@ private struct DeliveryListView: View {
 
     /// An order's card swiped left, as a parcel's is.
     private func orderSwipe(for order: ParcelOrder) -> CardSwipe {
-        CardSwipe(title: localizer.text(swipeAction.titleKey), symbol: swipeAction.symbol) {
+        CardSwipe(title: localizer.text(swipeAction.titleKey), kind: swipeAction) {
             DeliveryAnalytics.shared.action(swipeAction.swipeEvent)
             switch swipeAction {
             case .archive: return await archive(order)
@@ -2167,7 +2167,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .accessibilityElement(children: .combine)
                 .newUpdateSaidFirst(marked)
                 .experimentalSwipeToArchive(
-                    title: localizer.text(swipeAction.titleKey), symbol: swipeAction.symbol, cornerRadius: 24,
+                    title: localizer.text(swipeAction.titleKey), kind: swipeAction, cornerRadius: 24,
                     onOpen: { opened() }, action: onArchive
                 )
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 24, style: .continuous))
@@ -2407,7 +2407,7 @@ private struct ExperimentalParcelPassCard: View {
                 .accessibilityElement(children: .combine)
                 #endif
                 .experimentalSwipeToArchive(
-                    title: localizer.text(swipeAction.titleKey), symbol: swipeAction.symbol, cornerRadius: 16, shadow: false,
+                    title: localizer.text(swipeAction.titleKey), kind: swipeAction, cornerRadius: 16, shadow: false,
                     onOpen: { opened() }, action: onArchive
                 )
                 .accessibilityElement(children: .combine)
@@ -2832,7 +2832,7 @@ private extension View {
     /// `accessible`: the card gives VoiceOver the press and the swipe's action itself, as an order's does on its name.
     func experimentalSwipeToArchive(
         title: String,
-        symbol: String = SwipeAction.archive.symbol,
+        kind: SwipeAction = .archive,
         cornerRadius: CGFloat,
         shadow: Bool = true,
         accessible: Bool = true,
@@ -2841,7 +2841,7 @@ private extension View {
     ) -> some View {
         modifier(ExperimentalSwipeToArchiveModifier(
             title: title,
-            symbol: symbol,
+            kind: kind,
             cornerRadius: cornerRadius,
             shadow: shadow,
             accessible: accessible,
@@ -2855,7 +2855,7 @@ extension View {
     /// A pending card's press, and its swipe left when it has one, as a parcel card's (`experimentalSwipeToArchive`).
     @ViewBuilder func pendingCardPress(_ swipe: CardSwipe?, onOpen: @escaping () -> Void) -> some View {
         if let swipe {
-            experimentalSwipeToArchive(title: swipe.title, symbol: swipe.symbol, cornerRadius: 16, shadow: false,
+            experimentalSwipeToArchive(title: swipe.title, kind: swipe.kind, cornerRadius: 16, shadow: false,
                                        accessible: false, onOpen: onOpen, action: swipe.action)
         } else {
             // A press as a parcel's card takes one that cannot be swiped.
@@ -3264,7 +3264,8 @@ enum ArchivePanStep: Equatable {
 
 private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
     let title: String
-    let symbol: String
+    /// The action the tray shows: its symbol and colours.
+    let kind: SwipeAction
     let cornerRadius: CGFloat
     let shadow: Bool
     let accessible: Bool
@@ -3361,14 +3362,14 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
         let blockStart = tray + width - actionWidth - shift
         let gap = (1 - shown.spread) * max(0, visible - actionWidth)
         return ZStack(alignment: .leading) {
-            Brand.warningSoft
+            kind.softTint
                 .offset(x: tray)
-            Brand.warning
+            kind.tint
                 .frame(width: width)
                 .offset(x: blockStart)
             // Only while the action touches the card; otherwise the tray shows in the gap. It stays
             // solid across the last few points of a leap, which would leave a hairline of tray.
-            Brand.warning
+            kind.tint
                 .frame(width: reach)
                 .offset(x: blockStart - reach)
                 .opacity(min(1, max(0, 1 - (gap - 3) / 6)))
@@ -3376,7 +3377,7 @@ private struct ExperimentalSwipeToArchiveModifier: ViewModifier {
                 trigger(action, provideFeedback: true)
             } label: {
                 VStack(spacing: 5) {
-                    Image(systemName: symbol)
+                    Image(systemName: kind.symbol)
                         .font(.system(size: 18, weight: .bold))
                         .scaleEffect(armed && !reduceMotion ? 1.2 : 1)
                         .symbolEffect(.bounce, value: armed && !reduceMotion)

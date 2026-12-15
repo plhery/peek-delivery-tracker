@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import XCTest
 @testable import PeekDeliveryTracker
 
@@ -280,6 +281,30 @@ final class ParcelOrderTests: XCTestCase {
         for key in ["settings.swipeAction", "settings.swipeArchive", "settings.swipeDelete", "settings.swipeActionHint"] {
             XCTAssertNotEqual(english.text(key), key, key)
         }
+    }
+
+    /// Delete's tray is the system's red, as every button that deletes is, its soft shade that red at 15%; Archive's keeps
+    /// the warning orange, in light and in dark.
+    func testDeletesTrayIsTheSystemsRedAndArchivesKeepsItsOrange() {
+        func rgba(_ color: UIColor, _ traits: UITraitCollection) -> [CGFloat] {
+            var red: CGFloat = 0, green: CGFloat = 0, blue: CGFloat = 0, alpha: CGFloat = 0
+            color.resolvedColor(with: traits).getRed(&red, green: &green, blue: &blue, alpha: &alpha)
+            return [red, green, blue, alpha]
+        }
+        func assertSame(_ shown: [CGFloat], _ expected: [CGFloat], _ message: String) {
+            for (channel, (value, wanted)) in zip(shown, expected).enumerated() {
+                XCTAssertEqual(value, wanted, accuracy: 0.002, "\(message), channel \(channel)")
+            }
+        }
+        for (name, traits) in [("light", UITraitCollection(userInterfaceStyle: .light)), ("dark", UITraitCollection(userInterfaceStyle: .dark))] {
+            let red = rgba(.systemRed, traits)
+            assertSame(rgba(UIColor(SwipeAction.delete.tint), traits), red, "Delete, \(name)")
+            assertSame(rgba(UIColor(SwipeAction.delete.softTint), traits), Array(red.prefix(3)) + [0.15], "Delete's shade, \(name)")
+            assertSame(rgba(UIColor(SwipeAction.archive.tint), traits), rgba(UIColor(Brand.warning), traits), "Archive, \(name)")
+            assertSame(rgba(UIColor(SwipeAction.archive.softTint), traits), rgba(UIColor(Brand.warningSoft), traits), "Archive's shade, \(name)")
+        }
+        XCTAssertNotEqual(rgba(.systemRed, UITraitCollection(userInterfaceStyle: .light)),
+                          rgba(.systemRed, UITraitCollection(userInterfaceStyle: .dark)))
     }
 
     /// An account's archive and restore are counted by the service's routes; a guest's are counted here.

@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Swiping a card left, as a parcel's card is swiped: the tray's word and symbol, and what completing it does, which
-/// answers whether the card left.
+/// Swiping a card left, as a parcel's card is swiped: the tray's word, the action it shows (its symbol and colours), and
+/// what completing it does, which answers whether the card left.
 struct CardSwipe {
     let title: String
-    let symbol: String
+    let kind: SwipeAction
     let action: () async -> Bool
 }
 

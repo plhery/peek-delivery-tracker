@@ -119,6 +119,11 @@ enum SwipeAction: String, CaseIterable {
     var titleKey: String { self == .archive ? "parcel.archive" : "parcel.delete" }
     var symbol: String { self == .archive ? "archivebox.fill" : "trash.fill" }
 
+    /// The tray's colours: the action's own, and the soft shade between it and the card. Archive's are the warning
+    /// orange; Delete's the system's red, as every button that deletes is, its shade that red at 15% over the page.
+    var tint: Color { self == .archive ? Brand.warning : .red }
+    var softTint: Color { self == .archive ? Brand.warningSoft : .red.opacity(0.15) }
+
     /// What a card swiped this way counts (`card-swipe-archive`, `card-swipe-delete`), and the setting chosen.
     var swipeEvent: String { "card-swipe-\(rawValue)" }
     var settingEvent: String { "swipe-action-\(rawValue)" }

@@ -4,7 +4,9 @@ name: Server channels
 # publishes: every night `nightly` and `<YYYY.MM.DD>-nightly`, every Monday `weekly` and
 # `<YYYY.MM.DD>-weekly` with a GitHub release listing the week's commits. Each points at the
 # image CI already published for the newest `main` commit that passed CI; nothing is rebuilt.
-# While `main`'s latest finished CI run failed, the channel stays where it is.
+# While `main`'s latest finished CI run failed, the channel stays where it is. Before a channel
+# moves, a database is upgraded from the `weekly` image to the new one (server-upgrade.yml); if
+# that fails, the channel stays too.
 
 run-name: Server channel ${{ inputs.channel || (github.event.schedule == '47 2 * * 1' && 'weekly') || 'nightly' }}
 
@@ -23,32 +25,35 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: server-channel-${{ inputs.channel || (github.event.schedule == '47 2 * * 1' && 'weekly') || 'nightly' }}
+  cancel-in-progress: false
+
+env:
+  CHANNEL: ${{ inputs.channel || (github.event.schedule == '47 2 * * 1' && 'weekly') || 'nightly' }}
+  IMAGE_REPOSITORY: ${{ vars.CONTAINER_IMAGE_REPOSITORY || github.repository }}
+
 defaults:
   run:
     shell: bash
 
 jobs:
-  channel:
-    name: Tag the channel
+  pick:
+    name: Pick the commit
     # Only where CI publishes the image (docs/DEPLOYMENT.md).
     if: vars.NEXT_PUBLIC_SUPABASE_URL != ''
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-    concurrency:
-      group: server-channel-${{ inputs.channel || (github.event.schedule == '47 2 * * 1' && 'weekly') || 'nightly' }}
-      cancel-in-progress: false
+    timeout-minutes: 10
     permissions:
-      contents: write
-      packages: write
+      contents: read
+      packages: read
       actions: read
-    env:
-      CHANNEL: ${{ inputs.channel || (github.event.schedule == '47 2 * * 1' && 'weekly') || 'nightly' }}
-      IMAGE_REPOSITORY: ${{ vars.CONTAINER_IMAGE_REPOSITORY || github.repository }}
+    outputs:
+      image: ${{ steps.pick.outputs.image }}
+      commit: ${{ steps.move.outputs.commit }}
+      dated: ${{ steps.move.outputs.dated }}
+      weekly: ${{ steps.move.outputs.weekly }}
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          fetch-depth: 0
-          persist-credentials: false
       - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
       - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
         with:
@@ -80,8 +85,8 @@ jobs:
             fi
           done < <(head -n 30 runs.txt)
           echo "::notice::No image found for the last commits that passed CI: $CHANNEL stays where it is."
-      - name: Move the channel's tags
-        id: tag
+      - name: Check that the channel moves
+        id: move
         if: steps.pick.outputs.commit != ''
         env:
           IMAGE: ${{ steps.pick.outputs.image }}
@@ -99,19 +104,66 @@ jobs:
             echo "::notice::$IMAGE:$dated is already published."
             exit 0
           fi
-          # A single-platform source would otherwise be wrapped in a new index with another digest.
-          docker buildx imagetools create --prefer-index=false -t "$IMAGE:$dated" -t "$IMAGE:$CHANNEL" "$IMAGE:$COMMIT"
+          echo "commit=$COMMIT" >> "$GITHUB_OUTPUT"
           echo "dated=$dated" >> "$GITHUB_OUTPUT"
-          echo "::notice::$IMAGE:$CHANNEL and :$dated are $COMMIT."
+          if docker buildx imagetools inspect "$IMAGE:weekly" > /dev/null 2>&1; then
+            echo "weekly=$IMAGE:weekly" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No weekly image yet: $CHANNEL moves without the upgrade test."
+          fi
+
+  # A self-hosted instance upgrades from the image it runs: the channel moves only once the new
+  # image's migrations apply to the weekly image's database.
+  upgrade:
+    name: Upgrade from weekly
+    needs: pick
+    if: needs.pick.outputs.commit != '' && needs.pick.outputs.weekly != ''
+    permissions:
+      contents: read
+      packages: read
+    uses: ./.github/workflows/server-upgrade.yml
+    with:
+      from: ${{ needs.pick.outputs.weekly }}
+      to: ${{ needs.pick.outputs.image }}:${{ needs.pick.outputs.commit }}
+
+  channel:
+    name: Tag the channel
+    needs: [pick, upgrade]
+    if: >-
+      ${{ !cancelled() && needs.pick.result == 'success' && needs.pick.outputs.commit != ''
+        && (needs.upgrade.result == 'success' || (needs.upgrade.result == 'skipped' && needs.pick.outputs.weekly == '')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    env:
+      IMAGE: ${{ needs.pick.outputs.image }}
+      COMMIT: ${{ needs.pick.outputs.commit }}
+      DATED: ${{ needs.pick.outputs.dated }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - uses: docker/login-action@dbcb813823bdd20940b903addbd779551569679f # v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Move the channel's tags
+        run: |
+          set -euo pipefail
+          # A single-platform source would otherwise be wrapped in a new index with another digest.
+          docker buildx imagetools create --prefer-index=false -t "$IMAGE:$DATED" -t "$IMAGE:$CHANNEL" "$IMAGE:$COMMIT"
+          echo "::notice::$IMAGE:$CHANNEL and :$DATED are $COMMIT."
       # The release never becomes the repository's latest: the Android app's F-Droid build sends
       # readers to the latest release for its APK.
       - name: Publish the week's release
-        if: env.CHANNEL == 'weekly' && steps.tag.outputs.dated != ''
+        if: env.CHANNEL == 'weekly'
         env:
           GH_TOKEN: ${{ github.token }}
-          IMAGE: ${{ steps.pick.outputs.image }}
-          COMMIT: ${{ steps.pick.outputs.commit }}
-          DATED: ${{ steps.tag.outputs.dated }}
         run: |
           set -euo pipefail
           tag="server-$DATED"

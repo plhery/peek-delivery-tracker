@@ -42,6 +42,7 @@
     "app/**/*.tsx",
     "src/**/*.ts",
     "src/**/*.tsx",
+    "scripts/migrate/**/*.ts",
     "vitest.config.ts",
     "vitest.server.config.ts",
     "next.config.ts",

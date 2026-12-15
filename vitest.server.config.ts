@@ -8,7 +8,8 @@ export default defineConfig({
     },
   },
   test: {
-    include: ['src/server/**/*.test.ts'],
+    // With the image's `migrate` command, whose tests against Postgres run where TEST_DATABASE_URL is set.
+    include: ['src/server/**/*.test.ts', 'scripts/migrate/**/*.test.ts'],
     environment: 'node',
     // A run took every core of the shared machine beside other projects' suites. Four is the scraper's
     // cap, and as many as a CI runner has.

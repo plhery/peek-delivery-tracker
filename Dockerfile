@@ -27,6 +27,8 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run validate:production-config \
     && npm run build
+# The `migrate` command, one script with its Postgres client (docs/DEPLOYMENT.md).
+RUN node scripts/migrate/bundle.mjs /app/migrate.mjs
 
 FROM node:26-trixie-slim@sha256:36793bcbb160a6a16cede1e62b93f84e26b78a972a8a4c0b879c1c12f22761ec AS runtime
 WORKDIR /app
@@ -42,7 +44,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl chromium c
     && groupadd --system --gid 10001 delivery \
     && useradd --system --uid 10001 --gid delivery --create-home delivery \
     && install -d -o delivery -g delivery /app/static-archive
+# `migrate` applies the image's migrations to MIGRATION_DATABASE_URL (docs/DEPLOYMENT.md). Only someone who types it
+# runs it: neither the image's start nor the deployment calls it.
+RUN printf '#!/bin/sh\nexec node /app/migrate.mjs "$@"\n' > /usr/local/bin/migrate \
+    && chmod 755 /usr/local/bin/migrate
 COPY --from=build --chown=delivery:delivery /app/.next/standalone ./
+COPY --from=build /app/migrate.mjs ./migrate.mjs
+COPY supabase/migrations ./supabase/migrations
 # The commit the image was built from. It names the release in error reports; a platform
 # that sets IMAGE_COMMIT at runtime overrides it.
 ARG IMAGE_COMMIT

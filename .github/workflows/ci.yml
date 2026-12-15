@@ -83,7 +83,7 @@ jobs:
     needs: changes
     if: needs.changes.outputs.migrations == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     services:
       postgres:
         image: postgres:16-alpine@sha256:721873c34ceb9f8d8fc265984940dc982404c105f19ad51be9fdc5970a6080ea
@@ -102,6 +102,23 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: scripts/test-migrations.sh
+      # The image's `migrate` command (docs/DEPLOYMENT.md): its tests, in a database of their own, then the whole
+      # history through the script the image carries, on a clean database.
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npx vitest run --config vitest.server.config.ts scripts/migrate
+      - name: Apply every migration with the migrate command
+        run: |
+          set -euo pipefail
+          psql "$TEST_DATABASE_URL" -X -q -v ON_ERROR_STOP=1 -c 'create database migrate_history'
+          export MIGRATION_DATABASE_URL="${TEST_DATABASE_URL%/*}/migrate_history"
+          psql "$MIGRATION_DATABASE_URL" -X -q -v ON_ERROR_STOP=1 -f supabase/tests/bootstrap.sql
+          node scripts/migrate/bundle.mjs "$RUNNER_TEMP/migrate.mjs"
+          node "$RUNNER_TEMP/migrate.mjs" --after-server --migrations-dir supabase/migrations
+          node "$RUNNER_TEMP/migrate.mjs" status --migrations-dir supabase/migrations
 
   # The suite runs on eight runners at once; each one builds the app and takes an eighth of the tests.
   browser:

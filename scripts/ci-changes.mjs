@@ -44,6 +44,10 @@ export function selectSuites(files) {
       || file.startsWith('.github/ISSUE_TEMPLATE/') || file === '.github/pull_request_template.md') continue;
     if (file.startsWith('supabase/') || file === 'scripts/test-migrations.sh') {
       suites.migrations = true;
+    } else if (file.startsWith('scripts/migrate/')) {
+      // The image's `migrate` command: the migration job runs it.
+      suites.web = true;
+      suites.migrations = true;
     } else if (isSharedResource(file) || file.startsWith(widgetSample) || file === sharedConfiguration) {
       suites.ios = true;
       suites.android = true;

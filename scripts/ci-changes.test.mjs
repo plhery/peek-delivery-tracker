@@ -35,6 +35,12 @@ describe('test suite boundaries', () => {
     }
   });
 
+  it('runs the SQL suite and the web checks for the image\'s migrate command', () => {
+    for (const file of ['scripts/migrate/run.ts', 'scripts/migrate/bundle.mjs']) {
+      assert.deepEqual(selectSuites([file]), { ...none, web: true, migrations: true });
+    }
+  });
+
   it('runs native tests for native code and build configuration', () => {
     for (const file of ['ios/PeekDeliveryTracker/Parcel.swift', 'ios/Configuration/Local.xcconfig.example',
       'ios/PeekDeliveryTracker/GeneratedAPIContract.swift',

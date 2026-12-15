@@ -22,8 +22,9 @@ arguments.
 ## 1. Database
 
 Back up, then apply every `supabase/migrations/*.sql` in filename order, stopping at the
-first error. CI applies the full history to a clean Postgres 16 and runs the RLS
-assertions. To do the same locally, point `TEST_DATABASE_URL` at a disposable database and
+first error; the server image's `migrate` command does this for you (below). CI applies the
+full history to a clean Postgres 16 and runs the RLS assertions, then applies it again with
+`migrate`. To do the same locally, point `TEST_DATABASE_URL` at a disposable database and
 run `scripts/test-migrations.sh`. It first refuses two migrations with the same number
 (the timestamp before the first `_`), even without a database: give the newer one a later
 number before it is applied. With `git config core.hooksPath .githooks`, set once per clone, a
@@ -55,6 +56,28 @@ undo nothing. `scripts/test-migrations.sh` refuses one and applies each file in 
 as the dry run and the apply do. A query left running holds its locks too,
 and killing the local `psql` or `ssh` does not stop it on the server, so a query run by hand
 on production sets `statement_timeout`.
+
+**From the image.** The server image carries its migrations and a `migrate` command. Nothing
+runs it by itself, neither the image's start nor the deployment. Back up, then run the image
+you are about to start, with `MIGRATION_DATABASE_URL` set in your shell to a direct or
+session-mode connection (the command holds a session advisory lock, which a transaction-mode
+pooler loses); add `--network host` to reach a database on the same host:
+
+```bash
+docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/<owner>/<repository>:<tag> migrate status
+docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/<owner>/<repository>:<tag> migrate
+```
+
+`migrate` applies the migrations `public.applied_migrations` lacks, in filename order, each in
+a transaction of its own with the lock timeout above and a statement timeout of 10 minutes
+(`MIGRATION_STATEMENT_TIMEOUT_SECONDS`). One that cannot have its locks is rolled back and tried
+again, up to five times 10 s apart (`MIGRATION_LOCK_TRIES`, `MIGRATION_LOCK_RETRY_SECONDS`); any
+other error rolls it back and stops. A second `migrate` waits up to 60 s for the first
+(`MIGRATION_LOCK_WAIT_SECONDS`). It stops before the first migration that follows its server:
+start the new server, and once it serves, run `migrate --after-server`. `migrate status` changes
+nothing. Both exit with 0 when nothing is left, 3 when only migrations that follow their server
+are, 4 (`status` only) when `migrate` has some to apply, 2 on a usage error and 1 on any failure,
+including a database that records migrations the image lacks: an older image applies nothing.
 
 Supabase grants every table, sequence and function a migration creates in `public` to
 `anon`, `authenticated` and `service_role`. A migration revokes what it does not mean to
@@ -277,7 +300,11 @@ Self-hosted instances can follow a slower channel of the published image. Every 
 `main` commit that passed CI is also tagged `nightly` and `<YYYY.MM.DD>-nightly`, and every Monday
 `weekly` and `<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that lists the
 week's commits; a channel stays where it is while `main`'s latest CI run failed
-([server-channels.yml](../.github/workflows/server-channels.yml)). Pull the channel's tag to
+([server-channels.yml](../.github/workflows/server-channels.yml)). Before a channel moves,
+[server-upgrade.yml](../.github/workflows/server-upgrade.yml) builds the `weekly` image's database
+and upgrades it with the new image's `migrate` ([test-image-upgrade.sh](../scripts/test-image-upgrade.sh));
+when that fails, the channel stays too. Run it by hand with
+`gh workflow run server-upgrade.yml -f from=<tag> -f to=<tag>`. Pull the channel's tag to
 follow it, or pin a dated tag: Renovate updates a dated tag only to newer ones with the same suffix.
 GitHub runs that schedule late or not at all, so two timers on the netcup server,
 `peek-channel-dispatch-nightly.timer` and `peek-channel-dispatch-weekly.timer`, also start the workflow

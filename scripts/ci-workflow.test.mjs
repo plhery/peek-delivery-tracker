@@ -61,6 +61,49 @@ it('moves the nightly and weekly server channels to published images, without ta
   assert.match(workflow, /gh release create [\s\S]*?--latest=false\n/);
 });
 
+// A channel moves only once a database upgrades from the weekly image to the new one (server-upgrade.yml).
+it('moves a server channel only once a database upgrades from the weekly image to the new one', () => {
+  const workflow = load(read('.github/workflows/server-channels.yml'));
+  const { pick, upgrade, channel } = workflow.jobs;
+  assert.equal(upgrade.uses, './.github/workflows/server-upgrade.yml');
+  assert.equal(upgrade.needs, 'pick');
+  assert.deepEqual(upgrade.with, { from: '${{ needs.pick.outputs.weekly }}', to: '${{ needs.pick.outputs.image }}:${{ needs.pick.outputs.commit }}' });
+  assert.deepEqual(upgrade.permissions, { contents: 'read', packages: 'read' });
+  assert.deepEqual(channel.needs, ['pick', 'upgrade']);
+  // Skipped only when there is no weekly image yet; a failed upgrade leaves the channel where it is.
+  assert.match(channel.if, /needs\.upgrade\.result == 'success' \|\| \(needs\.upgrade\.result == 'skipped' && needs\.pick\.outputs\.weekly == ''\)/);
+  assert.ok(channel.steps.some((entry) => entry.name === "Move the channel's tags"));
+  assert.ok(!pick.steps.some((entry) => /imagetools create/.test(entry.run ?? '')), 'the tags move after the upgrade');
+  assert.match(pick.steps.find((entry) => entry.id === 'move').run, /echo "weekly=\$IMAGE:weekly"/);
+});
+
+it('upgrades a database between published images with a read-only token, on the Postgres CI tests with', () => {
+  const text = read('.github/workflows/server-upgrade.yml');
+  const workflow = load(text);
+  assert.deepEqual(Object.keys(workflow.on).sort(), ['workflow_call', 'workflow_dispatch']);
+  assert.deepEqual(workflow.permissions, { contents: 'read', packages: 'read' });
+  assert.deepEqual([...text.matchAll(/secrets\.([A-Z_]+)/g)].map((match) => match[1]), ['GITHUB_TOKEN']);
+  const ci = load(read('.github/workflows/ci.yml'));
+  assert.equal(workflow.jobs.upgrade.services.postgres.image, ci.jobs.migrations.services.postgres.image);
+  assert.match(workflow.jobs.upgrade.steps.at(-1).run, /\nscripts\/test-image-upgrade\.sh "\$\(reference "\$FROM"\)" "\$\(reference "\$TO"\)"\n$/);
+});
+
+// The image carries `migrate` (docs/DEPLOYMENT.md), and only someone who types it runs it.
+it('tests the migrate command on every migration change, and never runs it in the image\'s start or a deploy', () => {
+  const steps = load(read('.github/workflows/ci.yml')).jobs.migrations.steps.map((entry) => entry.run ?? '').join('\n');
+  assert.match(steps, /npx vitest run --config vitest\.server\.config\.ts scripts\/migrate/);
+  assert.match(steps, /bootstrap\.sql\n[^]*node scripts\/migrate\/bundle\.mjs "\$RUNNER_TEMP\/migrate\.mjs"\n[^]*--after-server[^]*status/);
+  const dockerfile = read('Dockerfile');
+  assert.match(dockerfile, /\nRUN node scripts\/migrate\/bundle\.mjs \/app\/migrate\.mjs\n/);
+  assert.match(dockerfile, /\nCOPY supabase\/migrations \.\/supabase\/migrations\n/);
+  for (const line of dockerfile.split('\n').filter((entry) => /^(?:CMD|ENTRYPOINT|HEALTHCHECK|\s+CMD)\b/.test(entry))) {
+    assert.doesNotMatch(line, /migrate/, line);
+  }
+  for (const file of ['.github/workflows/deploy.yml', 'scripts/check-production-migrations.sh']) {
+    assert.doesNotMatch(read(file), /\bmigrate\b(?!\.)/, file);
+  }
+});
+
 const job = (workflow, id) => {
   const start = workflow.indexOf(`\n  ${id}:\n`);
   assert.ok(start >= 0, `no ${id} job`);

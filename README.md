@@ -184,7 +184,8 @@ bundle (`CarrierCatalog.json` and `Reading.json`), are licensed under
 [AGPL-3.0-only](https://github.com/plhery/universal-parcel-scraper/blob/main/NOTICE), like Peek.
 
 **The database.** Apply every file in [`supabase/migrations`](supabase/migrations) in
-filename order, each in its own transaction, stopping at the first error. To try them
+filename order, each in its own transaction, stopping at the first error, or let the server
+image's `migrate` command do it ([Deployment](docs/DEPLOYMENT.md)). To try them
 first, point `TEST_DATABASE_URL` at a throwaway Postgres 16 and run
 `scripts/test-migrations.sh`: it applies them all and runs the access tests.
 

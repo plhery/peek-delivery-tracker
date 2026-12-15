@@ -13,8 +13,10 @@ supabase
 docs
 e2e
 ops
-# Except the email Worker, which the route tests run against the server.
+# Except the email Worker, which the route tests run against the server, and the migrations, which the image carries
+# for its `migrate` command.
 !ops/cloudflare/inbound-email-worker.js
+!supabase/migrations/*.sql
 node_modules
 playwright-report
 test-results

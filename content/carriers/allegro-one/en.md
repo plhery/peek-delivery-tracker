@@ -21,7 +21,7 @@ Peek can track these shapes with Allegro One (characters invented):
 | Shape | Whose it is |
 | --- | --- |
 | `A0K4829105` | Allegro One: `A0` and 8 letters or digits, 10 characters. |
-| `AD0K4829105736491` | Allegro Delivery: `AD0` and 14 digits or consonants, 17 characters, named Allegro One too. |
+| `AD0K4829105736491` | Allegro Delivery: `AD0` and 14 digits or consonants other than Y, 17 characters, named Allegro One too. |
 | `ADK4829105` | An earlier Allegro Delivery form, still on some returns: `AD` and 8 letters or digits. |
 | `ALE482910573649` | An older Allegro One form: `ALE` and 12 digits. |
 
@@ -76,7 +76,7 @@ Some lines look worse than they are. `Parcel may be delivered with delay` and `P
 
 As read on Allegro's help pages on 14 December 2026, Allegro handles customer service for Allegro Delivery parcels, Allegro One's included:
 
-- **Complaints:** to Allegro, as above (for stalled parcels, Peek also links Allegro's late-parcel help article as "Get help from Allegro One").
+- **Complaints:** to Allegro, as above (for a parcel stuck at "Received by carrier" or "In transit" for four days, Peek also links Allegro's late-parcel help article as "Get help from Allegro One").
 - **A One Box that won't open:** the technical helpline whose number is on the locker.
 - **The seller:** for a late parcel, report a purchase problem, as above.
 
@@ -88,7 +88,7 @@ It reads Allegro's tracking in English, or in Polish if you use Peek in Polish, 
 
 After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — alongside a "Get help from Allegro One" link to Allegro's late-parcel help page. A shipment still on "Label created" gets neither note nor link: after 24 hours without a handover scan, Peek says "The sender hasn’t handed it to Allegro One yet."
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. until midnight Poland time on the day Allegro One scans the parcel out for delivery, while Allegro One's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise it checks hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. until midnight Poland time on the day Allegro One scans the parcel out for delivery, while Allegro One's own tracker answers. The rest of the time, it checks hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Allegro One tracking
 

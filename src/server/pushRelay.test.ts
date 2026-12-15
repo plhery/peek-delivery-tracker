@@ -101,7 +101,8 @@ describe('the endpoint', () => {
     // Another credential, another transport's letter, or a changed character opens nothing.
     expect(openHandle(handle, () => randomBytes(32))).toBeNull();
     expect(openHandle(`f${handle.slice(1)}`, () => key)).toBeNull();
-    expect(openHandle(handle.slice(0, -2) + (handle.endsWith('A') ? 'BA' : 'AA'), () => key)).toBeNull();
+    // The one before the last: all six of its bits are the seal's, so the bytes change whatever the handle ends with.
+    expect(openHandle(`${handle.slice(0, -2)}${handle.at(-2) === 'A' ? 'B' : 'A'}${handle.at(-1)}`, () => key)).toBeNull();
     expect(openHandle('a', () => key)).toBeNull();
     expect(openHandle('x' + handle.slice(1), () => key)).toBeNull();
     // Nor does another spelling of the same bytes.

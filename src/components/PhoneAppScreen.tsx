@@ -81,7 +81,7 @@ function PhoneApp({ source, guides }: { source?: string; guides?: { iphone: Guid
       <div className="phone-app__buttons">
         {offered && <a className="button button--apple" href={offered} target="_blank" rel="noopener noreferrer"><PlatformLogo name="apple" />{t('landing.more.app')}</a>}
         {android && <a className="button button--android" href={android} onClick={() => trackAction('android-test-open', undefined, 'get-app')}>
-          <PlatformLogo name="android" />{t('landing.more.android')}
+          <PlatformLogo name="android" />{t('landing.more.androidApp')}
         </a>}
       </div>
       {guides && <p className="phone-app__guides">

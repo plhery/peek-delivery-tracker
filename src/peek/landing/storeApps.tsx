@@ -6,7 +6,7 @@ import { useSeen } from './counts';
 
 /** What each app's link says. */
 export const STORE_APP_LABEL: Record<StoreApp, MessageKey> = {
-  iphone: 'landing.more.app', ipad: 'landing.more.ipad', android: 'landing.more.android', fdroid: 'landing.more.fdroid', mac: 'landing.more.mac',
+  iphone: 'landing.more.app', ipad: 'landing.more.ipadApp', android: 'landing.more.androidApp', fdroid: 'landing.more.fdroid', mac: 'landing.more.macApp',
   windows: 'landing.more.windows',
 };
 

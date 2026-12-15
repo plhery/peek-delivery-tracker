@@ -88,6 +88,7 @@ menubar.rectangle	toolbar	0	SettingsViews:975 mac	close
 note.text	sticky_note_2	0	android:ParcelNote inherited; android:ParcelLogic menu	close
 note.text.badge.plus	note_add	0	android:ParcelLogic menu	close
 paperclip	attach_file	0	android:ParcelNote inherited; android:ParcelNote 17 regular; ParcelNoteViews:941 inherited; ParcelNoteViews:1028 28 regular	close
+pause.circle	pause_circle	0	ParcelDetailView:2609 12 semibold	close
 pencil	edit	0	ParcelShareSheet:180 16 regular; ParcelLogic:918 menu	close
 person.2.fill	group	1	ParcelListView:41 tab; SignInView:192 30 medium; FriendsView:572 20 regular	close
 person.badge.key.fill	passkey	1	SignInView:589 inherited	close

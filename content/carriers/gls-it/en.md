@@ -3,7 +3,7 @@ title: GLS Italy tracking: numbers, statuses and missed deliveries
 description: Track a GLS Italy parcel in English: national or 11-digit codes, status meanings, Flex Delivery redelivery, 10-day giacenza/GLS Point holds and phone lines.
 slug: gls-italy-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 GLS Italy is the Italian arm of the GLS parcel group, operating franchised local depots (each called a Sede) under GLS Italy S.p.A. Track a parcel in English with the shipment number from the sender or missed-delivery notice on GLS's [Track & Trace page](https://gls-group.com/IT/en/online-services/track-trace/), in the free GLS app, or in the box above. Below: English status explanations, Flex Delivery redelivery, GLS Point and giacenza storage limits, and support numbers.
@@ -68,22 +68,24 @@ You can also complain yourself with the form attached to GLS's service charter, 
 
 ## GLS Italy contact number and customer service
 
-GLS Italy's channels:
+As read on gls-group.com/IT and GLS Italy's Service Charter on 15 December 2026:
 
 - **Freephone** 800 184726, GLS's central customer care.
 - **Automated tracking line** 02 98 03 55 56, 24 hours; from abroad +39 02 98 03 55 56.
-- **Email** customerservice@gls-italy.com, or the form behind "Continue and contact Customer Service" on GLS's [Customer Service updates](https://gls-group.com/IT/en/online-services/contacts/) page. The charter gives Monday to Friday, 9.00 to 13.00 and 14.30 to 17.30 Italian time, holidays excluded.
+- **Email and contact form:** customerservice@gls-italy.com, or the [contact form](https://glsitaly.service-now.com/gls_create_report) behind "Continue and contact Customer Service" on GLS's [Customer Service updates](https://gls-group.com/IT/en/online-services/contacts/) page. The form gives Monday to Friday 9.00 to 12.30 and 14.30 to 17.30 Italian time, excluding public holidays and eves (the Service Charter gives 9.00 to 13.00 and 14.30 to 17.30).
 - **Your local Sede**: phone and email on the Trova Sede locator.
 
 > GLS Italy warns that it never asks for card payment by SMS or email. Don't click or pay; report fake messages to cybersec@gls-italy.com. Parcels from outside the EU can bring a genuine request for duties and taxes.
 
 ## Tracking GLS Italy parcels with Peek
 
-[Peek](/) asks GLS Italy about two letters and nine digits, or a letter, a digit and nine digits, and says "GLS Italy has this parcel." when GLS knows it. For a national number with fewer than nine digits, pick GLS Italy with "Change"; Peek can't track an ID Collo, so give the shipment number. A gls-group.com or gls-group.eu tracking link with /IT/ in its path works too; gls-italy.com links don't. Peek asks GLS France, Germany and Switzerland about 11-digit international numbers, never GLS Italy; if GLS Germany knows yours, Peek asks for the delivery postcode.
+[Peek](/) asks GLS Italy about three national shapes: two letters and nine digits, two letters and eight digits (together with [TNT Italy](carrier:tnt-it)), and a letter followed by ten digits — unless another carrier's rule claims the prefix outright (such as [Packeta](carrier:packeta)'s `Z` with ten digits, AyMakan's `AY` or Shipa's `SD` with nine, or [Allegro One](carrier:allegro-one)'s `AD` or Qwintry's `QR` with eight; a few other prefixes also ask another carrier beside GLS Italy). Typed in the box on this page, any national shipment number (including one to seven digits) or a 16-character GLS Italy label barcode (the 11-character national number plus parcel count, type and destination depot code) is asked of GLS Italy first alongside other fitting carriers, unless another carrier's rule claims it outright; when several know it, Peek's usual rules still decide (two GLS networks settle automatically, otherwise you choose yours). When none knows it, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." and you can still pick GLS Italy with "Change". Picked by hand, Peek accepts only a national shipment number (a letter, a letter or digit, and one to nine digits) or a 16-character label barcode (trimmed to the national number), never an ID Collo or an 11-digit international number. An Italian tracking link from gls-group.com or gls-group.eu carrying the number works too; gls-italy.com links don't. For 11-digit international numbers, Peek asks [GLS France](carrier:gls-fr), [PostLogistics](carrier:postlogistics), [GLS](carrier:gls-de), [GLS Switzerland](carrier:gls-ch) (asking for the postcode when GLS or GLS Switzerland knows it) and any other fitting carrier where you are, with [GLS Poland](carrier:gls-pl) and [GLS Austria](carrier:gls-at) as last resorts outside their countries — never GLS Italy. "Open the GLS Italy website" opens the shipment on gls-group.com (in Italian), or the GLS Italy link you added it from (the tracking service's site while only a tracking service has answered).
 
-GLS Italy's scan times carry no time zone: Peek reads them on Italian time and lists GLS Italy's own history. When the newest scan has a day but no time, Peek dates the history from universal tracking services that know the parcel. History lines keep GLS's English wording; the parcel's status shows in your language, such as "Delivered". The weight shows too.
+GLS Italy's timed scans are read in Italian time and shown in your device's time zone; date-only scans carry no time of day, and when the newest scan has no time, Peek dates the history from tracking services that know the parcel. If GLS Italy's receiving depot dates a delay notice ahead of time, Peek holds that line back until then. History lines keep GLS's English wording; the parcel's status shows in your language, and weight shows too.
 
-The only expected delivery day it shows is the one you book a redelivery for after a missed delivery: GLS writes it as `Consegna prenotata il` and the date, in Italian even among its English statuses. It shows no pickup point or sender and drops your name; your town, which GLS gives with the delivery address, places the end of the route on your own map, and shared links never show it. A parcel forwarded or returned under a new number isn't followed, and old shipments come back as not found.
+The only expected delivery day Peek shows is a redelivery you booked (`Consegna prenotata il` and the date, in Italian even among English statuses). It shows no pickup point, sender, recipient name or signature; your town ends the route on your Peek account map only (never on shared links). Parcels forwarded or returned under a new number aren't followed, and old shipments return not found.
+
+While GLS Italy's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day GLS Italy scans the parcel out for delivery, from 6 a.m. Italian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under GLS Italy, if GLS Italy still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet; after four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it and offers "Get help from GLS Italy" (to GLS Italy's contact page, in Italian). Peek can notify you when the status changes.
 
 ## Questions about GLS tracking in Italy
 
@@ -105,7 +107,7 @@ Only if the sender paid for Saturday delivery, which covers provincial capitals.
 
 ### How do I contact GLS Italy customer service?
 
-Call the Italian freephone 800 184726 or the 24-hour automated tracking line on 02 98 03 55 56 (+39 02 98 03 55 56 from abroad), email customerservice@gls-italy.com (Monday to Friday 9.00–13.00 and 14.30–17.30 Italian time), use the form on GLS's [Customer Service updates](https://gls-group.com/IT/en/online-services/contacts/) page, or look up your local Sede on Trova Sede.
+Call the Italian freephone 800 184726 or the 24-hour automated tracking line on 02 98 03 55 56 (+39 02 98 03 55 56 from abroad), email customerservice@gls-italy.com or use the [contact form](https://glsitaly.service-now.com/gls_create_report) behind GLS's [Customer Service updates](https://gls-group.com/IT/en/online-services/contacts/) page (Monday to Friday 9.00–12.30 and 14.30–17.30 Italian time on the form; 9.00–13.00 and 14.30–17.30 in the Service Charter), or look up your local Sede on Trova Sede.
 
 :::sources
 - [GLS Italy: Frequently asked questions](https://gls-group.com/IT/en/faq/) – numbers, status labels, delays, damage, contacts
@@ -125,6 +127,8 @@ Call the Italian freephone 800 184726 or the 24-hour automated tracking line on 
 - [GLS Italia: Allarme sicurezza](https://gls-group.com/IT/it/gls-informa/sicurezza/) – no card payment by SMS, cybersec address
 - [GLS Italia: Uso improprio del marchio GLS](https://gls-group.com/IT/it/misuse-gls-brand-fraud/) – genuine duty requests
 - [GLS Italy: Customer Service updates](https://gls-group.com/IT/en/online-services/contacts/) – contact form
+- [GLS Italia: Contatti](https://gls-group.com/IT/it/servizi-online/contatti/) – Italian contact page linked from Peek's help button
+- [GLS Italia: Segnalazione Customer Care](https://glsitaly.service-now.com/gls_create_report) – contact form, categories, hours
 - [GLS Italia: Aggiornamenti operativi](https://gls-group.com/IT/it/aggiornamenti_operativi/) – local slowdowns
 - [GLS Italia: Trova Sede e GLS Point](https://gls-group.com/IT/it/trova-sede-parcelshop/) – depots, shops, lockers
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads

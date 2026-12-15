@@ -3,7 +3,7 @@ title: Correios Brazil tracking: codes, statuses and customs
 description: Track a Correios Brazil parcel in English: 13-character BR codes, Portuguese status translations, Minhas Importações taxes (Remessa Conforme), CPF and SAC.
 slug: correios-brazil-tracking
 published: 2026-10-23
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Correios (*Empresa Brasileira de Correios e Telégrafos*) is Brazil's national post. Outbound parcels keep their 13-character `BR` code for delivery by the destination country's post, while inbound parcels from abroad are delivered in Brazil under the sending post's code. Track up to 20 codes (or a CPF/CNPJ) on [Correios' tracker](https://rastreamento.correios.com.br/app/index.php) or paste the code in the box above. Below: English translations of Portuguese statuses, Minhas Importações and Remessa Conforme taxes, and customer service numbers.
@@ -89,24 +89,24 @@ Over US$3,000, or if customs won't release a parcel for another reason, Correios
 
 ## Correios contact number and customer service
 
-Correios lists, in Portuguese (hours in Brasília time):
+As read on correios.com.br on 15 December 2026, in Portuguese:
 
-- **Phone (SAC)**: 4003 8210 in state capitals and metro areas, and from mobiles elsewhere; 0800 881 8210 from landlines elsewhere. Monday to Friday 8:00 to 20:00, Saturday 8:00 to 14:00, except public holidays.
+- **Phone (SAC)**: 4003 8210 in state capitals and metro areas, and from mobiles elsewhere; 0800 881 8210 from landlines elsewhere. Monday to Friday 8:00 to 20:00, Saturday 8:00 to 14:00 Brasília time, except public holidays.
 - **WhatsApp**: (11) 4003-8210, which also handles tracking.
-- **Chat**: Carol, on correios.com.br.
+- **Chat**: Carol, on correios.com.br (24-hour automated assistant).
 - **Complaints**: the [Fale Conosco](https://faleconosco.correios.com.br/inicio) portal.
 
 Sorting and delivery units take no calls.
 
 ## Track a Correios parcel with Peek
 
-[Peek](/) names Correios at once for two letters, nine digits and `BR` when the check digit is right. With a wrong one, Peek names no carrier, and if you pick Correios with "Change" it says Correios "doesn’t issue numbers like this one": check the code. Correios tracking links with `objetos=` work too.
+[Peek](/) names Correios Brazil at once for two letters, nine digits and `BR` when the check digit is right, except codes starting `PS` (checked with [Bulgarian Posts](carrier:bulgarian-posts) first) and `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` (checked with [Chronopost](carrier:chronopost) first), followed by tracking services when that carrier doesn't know the parcel; if none finds it, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." and you can still pick Correios Brazil with "Change". With a wrong check digit, Peek names no carrier, and if you pick Correios Brazil with "Change" it says Correios Brazil "doesn’t issue numbers like this one": check the code. Picked by hand, Peek accepts only a valid 13-character postal S10 code (ending in `BR` or another post's country code). Pasting a Correios tracking link from correios.com.br that carries the code works too. "Open the Correios Brazil website" opens the parcel's page on rastreamento.correios.com.br (in Portuguese), or the Correios link you added it from (the tracking service's site while only a tracking service has answered).
 
-Peek fetches Correios' history and shows the status, each scan with its town and state, and Correios' expected delivery date while the parcel is in transit and not late. Scan times are read on the zone Correios gives each scan in Brazil, and on the clock of the country that issued the code for the sending post's scans, and shown in your device's time zone. Statuses stay in Portuguese.
+Peek fetches Correios' history and shows the status, each scan with its town and state, and Correios' expected delivery date while the parcel is in transit and not late. Scan times are read on the zone Correios gives each scan in Brazil (Brasília time when none is given), and on the main clock of the country that issued the code for the sending post's scans abroad, and shown in your device's time zone. Statuses stay in Portuguese.
 
 Correios doesn't tell Peek where a parcel is going, so outside Brazil Peek also asks your national post (USPS, Royal Mail, Canada Post, An Post or Australia Post, for example) with the same code and switches once it shows a scan no older than Correios' newest, keeping Correios' history. A parcel coming into Brazil under another post's code is followed on that post; Peek also asks Correios once that post names Brazil as the destination (or, if it names none, when you're in Brazil).
 
-Peek checks Correios at most once an hour, and up to every 30 minutes on the day Correios scans the parcel out for delivery while you have it open in Peek or with notifications on; a refresh by hand waits the same. After seven days at "Label created" with nothing new, it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact Correios, pay taxes or file a claim for you.
+While Correios Brazil's own tracker answers, Peek checks at most hourly, and up to every 30 minutes on the day Correios scans the parcel out for delivery while you have it open in Peek or its notifications on; a refresh by hand waits the same. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 30 minutes on the day it is out for delivery while you have it open or its notifications on. After seven days without news at "Label created", it checks every 6 hours. For a parcel filed under Correios Brazil, if Correios still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet; after four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it and offers "Get help from Correios Brazil" (to Correios' Central de Atendimento, in Portuguese; once Peek follows the parcel at the delivering post, the label and link switch to that post when it has a help page). It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact Correios, pay taxes or file a claim for you.
 
 ## Questions about Correios Brazil tracking
 
@@ -131,7 +131,8 @@ Transit time depends on the service and destination postcode (CEP), with a deliv
 Yes — use the same 13-character code on Correios' tracker and then on your destination post's tracker once it arrives. Correios SAC is 4003 8210 (capitals/mobiles), 0800 881 8210 (other landlines), WhatsApp (11) 4003-8210 and [Fale Conosco](https://faleconosco.correios.com.br/inicio); outside Brazil, ask the sender to claim.
 
 :::sources
-- [Correios: Rastreamento](https://rastreamento.correios.com.br/app/index.php) – tracker, 20 codes or a CPF or CNPJ, image check
+- [Correios: Rastreamento](https://rastreamento.correios.com.br/app/index.php) – tracker, 20 codes or a CPF or CNPJ
+- [Correios: Minhas Importações](https://portalimportador.correios.com.br) – import portal sign-in
 - [Correios: Recebimento de Encomendas Internacionais](https://www.correios.com.br/receber/encomenda/internacional) – CPF, Minhas Importações, payment, review, broker, customs status
 - [Correios: Como importar pelos Correios (PDF)](https://www.correios.com.br/receber/encomenda/arquivos/internacional/como-importar-pelos-correios-2024-1.pdf) – code format, Aguardando pagamento, delivery time
 - [Correios: Prazo de Guarda Objetos Internacionais](https://www.correios.com.br/receber/prazo-de-guarda-objetos-internacionais) – 20 and 7 days

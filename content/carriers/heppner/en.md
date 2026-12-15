@@ -3,7 +3,7 @@ title: Heppner tracking: number, postcode and delivery slots
 description: Track a Heppner delivery in France or Switzerland: where the 8-digit number is, why it needs your postcode, what the statuses mean and who to contact.
 slug: heppner-tracking
 published: 2026-10-12
-updated: 2026-11-17
+updated: 2026-12-15
 ---
 
 Heppner is a French road freight company, from small parcels to pallets and full lorry loads, and its Heppner CONNECT service brings online orders to private homes, even ones over 30 kg. It delivers in France and, through its Swiss company SAFRAM, in Switzerland. Track your order on [Heppner's consignee page](https://www.heppner-group.com/en/consignee-track-your-order/) with the tracking number from Heppner's notifications and your delivery postcode, or paste the number in the box above.
@@ -12,7 +12,7 @@ Heppner is a French road freight company, from small parcels to pallets and full
 
 Heppner says the tracking number "can be found in the notifications sent by Heppner (if applicable)"; it also calls it the receipt number. Its form asks for that number, the delivery postcode and the delivery country (France preselected; Switzerland and Belgium are in the list). The number field also takes the shop's order reference, which Heppner says "is normally available from your supplier". If you have neither, Heppner says: "Contact your shipper directly." See [how to find your tracking number](guide:find-tracking-number).
 
-Heppner publishes no format. Peek takes 8 digits for Heppner (digits invented):
+Heppner's tracking page doesn't state a length for the receipt number. Picked by hand, Peek tracks 8-digit receipt numbers for Heppner (digits invented):
 
 | Number | Whose it may be |
 | --- | --- |
@@ -74,22 +74,22 @@ Your contract is with the shop; Heppner's claims sheet and terms address senders
 
 ## Heppner contact and customer service
 
-As listed on Heppner's pages:
+As read on heppner-group.com on 15 December 2026:
 
-- **France:** no national phone number, email or chat for recipients. Use the [Contactez-nous form](https://www.heppner-group.com/contactez-nous/) with the subject "Suivi d'un transport en cours" and your tracking number.
+- **France:** Heppner's contact page lists no national phone number, email or chat; use the [Contactez-nous form](https://www.heppner-group.com/contactez-nous/) (in French) with the subject "Suivi d'un transport en cours" and your tracking number (the form marks a company field as required).
 - **Your branch:** the tracking page shows "Your branch" with its opening hours and phone number. Every branch is in [Heppner's network finder](https://www.heppner-group.com/reseau/).
 - **Switzerland (SAFRAM):** Geneva (Satigny) +41 22 827 03 11, Basel +41 61 338 93 33, Bardonnex customs office +41 22 771 43 13, each Monday to Friday 08:00 to 17:00 (Swiss time).
 - **Claims:** indemnisations.nationales@heppner-group.com for France, indemnisations.internationales@heppner-group.com for international transport. For the shop or sender.
 
 ## Tracking a Heppner delivery with Peek
 
-[Peek](/) can't ask Heppner, Mondial Relay or Colisweb whether they know an 8-digit number, so the number alone names no carrier: press "Change" and pick Heppner. From Switzerland, Peek already offers Heppner's postcode field; from France, Belgium, Luxembourg, Spain or Portugal it offers Mondial Relay's, so pick Heppner first. Heppner links give it nothing; type the digits.
+[Peek](/) can't ask Heppner, Mondial Relay or Colisweb whether they know an 8-digit number (Heppner requires the delivery postcode, even when you type the number in the box on this page), so if tracking services don't find it, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." and you can still pick Heppner with "Change". From Switzerland, Peek already offers Heppner's postcode field; from France, Belgium, Luxembourg, Spain, Portugal or the Netherlands it offers Mondial Relay's, so pick Heppner with "Change" first. Heppner links give Peek nothing; type the 8-digit receipt number (not a shop order reference). "Open the Heppner website" opens Heppner's French tracking search page on heppner-group.com, where you enter the number and postcode yourself (or the tracking service's site while only a tracking service has answered).
 
-It then asks for the delivery postcode and can't ask Heppner without it: 5 digits are looked up in France; 4 digits in Switzerland first, then in Belgium and Luxembourg. A wrong postcode reads like an unknown number.
+Once Heppner is chosen, Peek asks for the delivery postcode and can't check Heppner without it: a 5-digit postcode is looked up in France, and a 4-digit postcode in Switzerland first, then Belgium and Luxembourg. Picked by hand, Peek accepts only an 8-digit receipt number with a 4- or 5-digit postcode. A wrong postcode reads like an unknown number.
 
-It shows the status and history with exact times, every step in Peek's own words: Shipment collected, In transit, Shipment forwarded, Out for delivery, Delivered, Returned to sender, Awaiting delivery instructions, Shipment exception. Awaiting instructions, an inbound-scan issue and a cancelled shipment ("Shipment cancelled") count as problems. Heppner's message that your order will go to a new address under a new reference shows as "Forwarded to a new address under a new reference", still in transit. There are no scan places, expected date or pickup point, and it leaves out the sender, your address and delivery instructions.
+Peek shows the status and history with exact times in your device's time zone, every step in Peek's own English words: Shipment collected, In transit, Shipment forwarded, Out for delivery, Delivered, Returned to sender, Delivery instructions required, Shipment exception. Delivery instructions required, an inbound-scan issue and a cancelled shipment ("Shipment cancelled") count as problems. Heppner's message that your order will go to a new address under a new reference shows as "Forwarded to a new address under a new reference", still in transit. When Heppner returns a recipient name, Peek shows it under "Recipient" in your Peek account only (never on shared links). There are no scan places, expected date, pickup point, sender, address or delivery instructions.
 
-While you have the order open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 from 6 a.m. local time on the day Heppner scans the order out for delivery, while Heppner's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you of every scan, important steps only or delivery day only. After two days without news (12 hours while the order still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the order's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't book your slot: do that on Heppner's page.
+While Heppner's own tracker answers, Peek checks up to every 10 minutes while you have the order open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Heppner scans the order out for delivery, from 6 a.m. French time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the order still shows "Received by carrier"), Peek checks hourly. For an order filed under Heppner, if Heppner still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the order's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a new scan while the order still shows "Received by carrier" or "In transit", Peek flags it and offers "Get help from Heppner" (to Heppner's Contactez-nous page, in French). Peek can notify you of every scan, important steps only or delivery day only. It can't book your slot: do that on Heppner's page.
 
 ## Questions about Heppner tracking
 

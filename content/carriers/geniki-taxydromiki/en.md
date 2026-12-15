@@ -3,14 +3,14 @@ title: Geniki Taxydromiki tracking: vouchers, statuses, contacts
 description: Track a Geniki Taxydromiki parcel in Greece or Cyprus: 10-digit voucher, English and Greek statuses, BOX NOW lockers, claims and phone +30 210 4851100.
 slug: geniki-taxydromiki-tracking
 published: 2026-10-13
-updated: 2026-11-29
+updated: 2026-12-15
 ---
 
 Geniki Taxydromiki (Γενική Ταχυδρομική, General Post) is a Greek courier founded in 1994 operating across Greece, Cyprus, Bulgaria and Romania. Track your 10-digit voucher (SYDETA) number on taxydromiki.com or paste it in the box above; below are English and Greek status meanings, Geniki's indicative delivery times (1–2 business days on the Greek mainland, the next business day within Cyprus), BOX NOW locker and store pickup, claims and Call Center contacts.
 
 ## Geniki Taxydromiki tracking number: what it looks like
 
-Geniki calls it the shipment number of the courier consignment note (ΣΥ.ΔΕ.ΤΑ., written SYDETA on its complaint form). Its tracker calls it the voucher. Geniki publishes no format, but the vouchers Peek reads are 10 digits.
+Geniki calls it the shipment number of the courier consignment note (ΣΥ.ΔΕ.ΤΑ., written SYDETA on its complaint form). Its tracker calls it the voucher. Geniki's tracking and FAQ pages don't state a voucher length; picked by hand, Peek tracks 10-digit vouchers.
 
 | Shape (invented) | What it is |
 | --- | --- |
@@ -68,7 +68,7 @@ A voucher Geniki doesn't find gives a notice in Greek only, even on the English 
 
 ## Geniki Taxydromiki customer service and address
 
-Geniki's channels on taxydromiki.com:
+As read on taxydromiki.com on 15 December 2026:
 
 - **Call Center (Greece):** +30 210 4851100, Monday to Friday 08:00 to 20:00, Saturday 09:00 to 14:00, Greek time. Geniki has no office in the UK, Luxembourg or Malta, so use this number from there too.
 - **Email:** info@taxydromiki.gr, or the contact form ("Having an issue with your shipment?").
@@ -80,11 +80,11 @@ Geniki's channels on taxydromiki.com:
 
 ## Tracking a Geniki Taxydromiki parcel with Peek
 
-[Peek](/) can't tell a Geniki voucher from its 10 digits alone. When the last digit passes the check Geniki shares with ACS and DHL Express, Peek asks Geniki, DHL Express, ACS and other carriers the number fits, such as [DHL eCommerce Iberia](carrier:dhl-ecommerce-es) and, if the first digit isn't 0, [Packeta](carrier:packeta), whether they know it. If Geniki alone knows it, you'll see "Geniki Taxydromiki has this parcel."; if another carrier knows it too, even DHL Express, you choose. Otherwise pick "Geniki Taxydromiki" with "Change": searching Bulgaria, Cyprus or Romania finds it too, as does its Bulgarian name, Геники Тахидромики. Or paste a full tracking link such as `https://taxydromiki.com/track/4829173650` (or `/en/track/`, `/bg/track/`, `/ro/track/`), which names Geniki at once. Under "Fits this number", a reader in Greece, Bulgaria, Cyprus or Romania sees Geniki ahead of carriers that, in Peek's catalog, don't cover that country. A link holding several vouchers joined by `-` isn't tracked: paste each voucher alone.
+[Peek](/) can't tell a Geniki Taxydromiki voucher from its 10 digits alone. Elsewhere in Peek from Greece, Cyprus, Bulgaria or Romania, when the last digit passes the check digit Geniki shares with [ACS Courier](carrier:acs-courier) and [DHL Express](carrier:dhl-express), Peek asks Geniki Taxydromiki together with DHL Express, [Packeta](carrier:packeta) (when the number doesn't start with 0) and other local carriers whose rules fit (ACS Courier in Greece and Cyprus, and [BOX NOW](carrier:box-now) in Greece, Cyprus and Bulgaria); outside those four countries, Peek doesn't ask Geniki Taxydromiki automatically on a bare 10-digit number (it asks DHL Express, Packeta and any local matching carriers, then tracking services). Typed in the box on this page, any 10-digit number is asked of Geniki Taxydromiki in the first batch together with the other carriers whose rules fit, wherever you are; when several carriers know it, Peek's usual rules still decide. If Geniki alone knows it, Peek names Geniki Taxydromiki; if another carrier knows it too, even DHL Express, you choose yours. When none knows it, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." and you can still pick Geniki Taxydromiki with "Change" (searching Bulgaria, Cyprus or Romania finds it too, as does its Bulgarian name, Геники Тахидромики). Picked by hand, Peek accepts any 10-digit number. Or paste a tracking link from taxydromiki.com for one voucher (in Greek, English, Bulgarian or Romanian), which names Geniki Taxydromiki at once; a link holding several vouchers joined by `-` isn't tracked, so paste each voucher alone. "Open the Geniki Taxydromiki website" opens the voucher's page on taxydromiki.com (in Greek), or the taxydromiki.com link you added it from (the tracking service's site while only a tracking service has answered).
 
-Geniki's tracker gives times without a time zone: Peek reads them on Greek time and lists Geniki's own history. Scans appear in Geniki's English wording, as in the table. A scan the table doesn't list keeps Geniki's wording, without a stage of its own. A scan Geniki cancelled is hidden together with its cancellation.
+Geniki's tracker gives times without a time zone: Peek reads them on Greek time (the carrier's clock, or the scan place's clock when known) and shows them in your device's time zone. Scans appear in Geniki's English wording, as in the table; a scan the table doesn't list keeps Geniki's wording without a stage of its own. A scan Geniki cancelled is hidden together with its cancellation. Geniki gives no expected delivery day, no pickup point and no weight, so Peek can't show them. Peek recognises a voucher as Geniki's only if it had a scan in the last 60 days (30 days once delivered or returned); for an older one, pick Geniki Taxydromiki with "Change".
 
-Geniki gives no expected delivery day, no pickup point and no weight, so Peek can't show them. Peek recognises a voucher as Geniki's only if it had a scan in the last 60 days; for an older one, pick Geniki with "Change". Peek can notify you of every scan, important steps only, or on delivery day only. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 minutes from 6 a.m. Greek time on the day it goes `Out for Delivery`, while Geniki's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It also checks hourly after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While Geniki Taxydromiki's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Geniki scans the parcel out for delivery, from 6 a.m. Greek time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Geniki Taxydromiki, if Geniki still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet; after four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it and offers "Get help from Geniki Taxydromiki" (to Geniki's contact page, in Greek). Peek can notify you of every scan, important steps only, or on delivery day only.
 
 ## Questions about Geniki Taxydromiki tracking
 
@@ -111,6 +111,7 @@ Call +30 210 4851100 in Greece (Mon–Fri 08:00–20:00, Sat 09:00–14:00 Greek
 :::sources
 - [Geniki Taxydromiki: Home Page](https://taxydromiki.com/en/home/) – network countries, D2SP, BOX NOW lockers, up to 10 tracking numbers
 - [Geniki Taxydromiki: Track](https://taxydromiki.com/en/track/) – voucher, tracking language, Greek-only not-found notice
+- [Γενική Ταχυδρομική: Αναζήτηση Αποστολής](https://taxydromiki.com/track/) – Greek tracking page linked from Peek
 - [Geniki Taxydromiki: Consumer Obligations Charter](https://taxydromiki.com/en/consumer-obligations-charter/) – SYDETA number, EETT licence, delivery, adult household member, attempts, address change, signature-free delivery for senders, lockers 48 hours, reservations, six months, delivery times, claims, complaints
 - [Geniki Taxydromiki: General Terms of Carriage](https://taxydromiki.com/en/genikoi-oroi-analipsis-metaforas/) – second attempt, six-month claims, two working days
 - [Geniki Taxydromiki: Frequently Asked Questions](https://taxydromiki.com/en/eksypiretisi-pelaton/erotiseis-kai-apantiseis/) – delivery days in Greece and Cyprus, contacting a store, 20-day request
@@ -118,6 +119,7 @@ Call +30 210 4851100 in Greece (Mon–Fri 08:00–20:00, Sat 09:00–14:00 Greek
 - [Geniki Taxydromiki: Services in Cyprus](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-kyprou/) – D2SP in Cyprus, Greece–Cyprus delivery times
 - [Geniki Taxydromiki: Basic Greek Services](https://taxydromiki.com/en/eksypiretisi-pelaton/ypiresies-elladas/vasikes-ypiresies-elladas/) – D2SP, partners abroad
 - [Geniki Taxydromiki: Contact Us](https://taxydromiki.com/en/our-company/epikoinonia/) – call centre, hours, email, form, head office, Cyprus office
+- [Γενική Ταχυδρομική: Επικοινωνία](https://taxydromiki.com/i-etaireia/epikoinonia/) – Greek contact page linked from Peek's help button
 - [Geniki Taxydromiki: Complaint Submission](https://taxydromiki.com/en/complaint-submission/) – complaint form fields
 - [Geniki Taxydromiki: Attempted Fraud Using the Brand Name Geniki Taxydromiki](https://taxydromiki.com/en/announcements/prospatheia-eksapatisis-me-chrisi-tis-eponymias-geniki-tachydromiki/) – fake SMS, email and Viber messages, official email addresses
 - [Geniki Taxydromiki: Office Network](https://taxydromiki.com/en/diktyo-katastimaton/) – store finder

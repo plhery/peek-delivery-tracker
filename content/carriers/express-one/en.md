@@ -3,7 +3,7 @@ title: Express One tracking: statuses, parcel points, contacts
 description: Track an Express One Hungary parcel: package ID, EXOHU status meanings, 2-hour delivery slots, Exopoint parcel points, missed deliveries and +36 1 8 777 400.
 slug: express-one-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-12-15
 ---
 
 Express One Hungary (an [Austrian Post](carrier:austrian-post) subsidiary) delivers online orders across Hungary with around 700 couriers and over 2,300 Exopoint parcel points and lockers. Track your shipment by package ID on [tracking.expressone.hu](https://tracking.expressone.hu/) or paste it in the box above. Express One emails your package ID once the sender registers and hands over the parcel.
@@ -14,11 +14,11 @@ Express One emails you a pre-notice once the sender has registered the parcel an
 
 The tracker also takes the shipper's reference or document number, but those need the sender's 5-digit Company ID, so use the package ID (the barcode number).
 
-Express One publishes no format. Package IDs seen so far come in two shapes (digits invented):
+Express One's tracking and FAQ pages don't state a digit length. Picked by hand, Peek tracks 13- and 24-digit package IDs (digits invented):
 
 | Number | Whose it is |
 | --- | --- |
-| `0482917364829` | 13 digits: an Express One package ID, but [DPD France](carrier:dpd-fr) and other carriers use this length too. |
+| `0482917364829` | 13 digits: an Express One package ID, though several other carriers use 13 digits too. |
 | `148291736482917364821011` | 24 digits, ending in a Hungarian postcode: Express One. Austrian Post, [InPost](carrier:inpost), [bpost](carrier:bpost) and [Ciblex](carrier:ciblex) also use 24 digits. |
 | `48291736482917` | 14 digits: DPD, never Express One. |
 | `48291736482` | 11 or 12 digits: GLS, never Express One. |
@@ -69,7 +69,7 @@ EXOHU is Express One Hungary: the first status means only the label exists. The 
 
 ## Express One contact number and customer service
 
-As listed on Express One's English contact page, on working days from 8 am to 5 pm Hungarian time (the FAQ says until 6 pm):
+As read on Express One's English contact page on 15 December 2026 (customer-service hours: working days 8:00 to 17:00 Hungarian time; the FAQ lists 8:00 to 18:00):
 
 - **Customer service:** +36 1 8 777 400, ugyfelszolgalat@expressone.hu, also if your courier doesn't answer. In busy periods Express One suggests writing.
 - **International customer service:** +36 1 8 777 410, intcs@expressone.hu; complaints intcsreklamacio@expressone.hu.
@@ -80,9 +80,11 @@ Express One's Parcel Tracking page also lists +36 1 8 777 444 and a chatbot.
 
 ## Tracking Express One parcels with Peek
 
-[Peek](/) doesn't ask Express One about a 13-digit number on its own: it offers it to other carriers. A 24-digit number goes to Express One first when you search from Hungary, ahead of Austrian Post, InPost and Ciblex; elsewhere Peek asks those three first, then Express One. When none knows it you'll see "not found yet · Peek keeps checking": pick "Express One" with "Change". Or paste a tracking.expressone.hu link with `?plc_number=`, which names Express One whatever the number.
+[Peek](/) doesn't ask Express One about a 13-digit number elsewhere in Peek: it asks other carriers whose rules fit and tracking services instead. For a 24-digit number from Hungary (unless another carrier's rule claims the prefix outright, such as Pannon XP's `35814`), Peek asks Express One together with [Austrian Post](carrier:austrian-post) and [InPost](carrier:inpost); outside Hungary, Peek asks Austrian Post and InPost (and any other matching carriers where you are) first, then tracking services, and asks Express One only as a last resort if none of them knows the parcel. Typed in the box on this page, both 13- and 24-digit numbers are asked of Express One in the first batch together with any other carriers that fit, unless another carrier's rule claims the shape outright (such as [Planzer](carrier:planzer)'s `99990` for 13 digits or Pannon XP's `35814` for 24 digits); when several carriers know it, Peek's usual rules still decide. If Express One alone knows it, Peek names Express One; if another carrier knows it too, you choose yours. When none knows it, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it." and you can still pick Express One with "Change". Picked by hand, Peek accepts only 13- or 24-digit package IDs (not a shipper reference or document number). Pasting a tracking.expressone.hu parcel link names Express One at once. "Open the Express One website" opens the parcel's page on tracking.expressone.hu, or the Express One link you added it from (the tracking service's site while only a tracking service has answered).
 
-Express One's scans carry a time without a time zone: Peek reads them on the clock of the scan's place, Hungarian time for scans in Hungary, and lists Express One's own history. From Express One it reads the status and, for hub scans, the town and country. Wordings stay as Express One writes them, except `Out for delivery`; `Successful delivery` counts as delivered and a return trip as returned. A scan Peek doesn't know shows Express One's wording without a stage. You can be notified when the status changes. There's no expected delivery, weight or pickup point, and the progress bar and signature are left out.
+Express One's scans carry a time without a time zone: Peek reads them on the clock of the scan's place, Hungarian time for scans in Hungary, and shows them in your device's time zone. From Express One it reads the status and, for hub scans, the town and country. History lines stay in Express One's English wording (the parcel's status headline shows in your language), and a scan Peek doesn't recognise keeps Express One's wording without a stage. A return leg counts as returned. There is no expected delivery date, arrival window, weight or pickup point, and the progress bar and signature are left out.
+
+While Express One's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Express One scans the parcel out for delivery, from 6 a.m. Hungarian time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under Express One, if Express One still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet; after four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it and offers "Get help from Express One" (to Express One's contact page, in Hungarian). You can be notified when the status changes.
 
 ## Questions about Express One tracking
 
@@ -112,6 +114,7 @@ No—while those companies also belong to Austrian Post, they operate separately
 - [Express One: Frequently asked questions](https://expressone.hu/en/gyik) – modification, 2-hour window, Saturday, cash on delivery, damage, wrong item
 - [Express One: GYIK](https://expressone.hu/gyik) – cash-on-delivery limits
 - [Express One: Contact](https://expressone.hu/en/kapcsolat) – phones, emails, hours, form, logistics centre
+- [Express One: Kapcsolat](https://expressone.hu/kapcsolat) – Hungarian contact page linked from Peek's help button
 - [Express One: Parcel point](https://expressone.hu/en/csomagpont) – 2,300 points and lockers, one week, 24/7, checkout choice
 - [Express One: Home](https://expressone.hu/en) – Austrian Post, 700 couriers, redirect up to an hour before
 - [Express One: General Terms and Conditions](https://expressone.hu/downloads/General_Terms_and_Conditions_2026_08_15.pdf) – attempts, hold, ID, change fee, claims, complaints, NMHH, data erasure
@@ -120,7 +123,7 @@ No—while those companies also belong to Austrian Post, they operate separately
 - [Express One: Minden, amit az EXOPOINT megoldásokról tudni érdemes](https://expressone.hu/blog/minden-amit-az-exopoint-megoldasokrol-tudni-erdemes) – opening hours, 3, 2 and 7 days
 - [Express One: Csomagküldés csomagautomatába](https://expressone.hu/blog/csomagkuldes-csomagautomataba-miert-valasztjak-egyre-tobben) – 72 hours in a locker
 - [Express One: eBOX GYIK](https://expressone.hu/ebox/faq) – notification contents, none for export, 250,000 Ft cash at an Exopoint
-- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390/) – subsidiary
-- [Austrian Post: International subsidiaries](https://post.at/en/j/c/careers-austrian-post-subsidiaries-international) – Express One companies in other countries
+- [Austrian Post: Austrian Post Group acquires Hungarian parcel delivery provider](https://news.post.at/presse/en/post/id/2255390) – subsidiary
+- [Austrian Post: International subsidiaries](https://www.post.at/en/j/c/careers-austrian-post-subsidiaries-international) – Express One companies in other countries
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
 :::

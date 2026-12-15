@@ -5,6 +5,7 @@ import { ABSTAINED_REASONS, carrierErrorReason, refusedNumberCode, selfPacedRefu
 
 import { DateTime } from 'luxon';
 import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, unrecognizedTrackingNumber } from '../lib/carriers';
+import { EVENT_STAGE_ORDER } from '../lib/stages';
 import { activeRequirements, AUTOMATIC_CARRIER_IDS, carrierAdapter, carrierTimezone, requiredRequirements } from './carriers';
 import { checksumRejections, fillPartialAnswer, inferStage, isPartialAnswer, normalizeCarrierResult, resultStage, STAGES, type CarrierResult } from 'universal-parcel-scraper';
 import { isRecord, type JsonObject } from './types';
@@ -1566,6 +1567,17 @@ export class TrackingRouter {
       const newest = latest(value);
       return newest > 0 && !asNewAs(newest, watermark) && !asNewAs(newest, this.options.withoutCopies?.(watermark, value, provider) ?? watermark);
     };
+    // The status alone (`summary_only`, bound to the number) of the network this check's recognition settled on, for a
+    // brand a provider named alone (GLS's overview of a Track ID, which lists no scans without the postcode), at a
+    // milestone further on than the parcel's: the parcel at a ParcelShop while the provider still shows the round.
+    const summaryAhead = (carrier: string, value: RoutedResult) => {
+      if (value.result.summary_only !== true || value.sourceCarrierId !== carrier || carrier !== recognized) return false;
+      const names: unknown[] = Array.isArray(state.reported_carriers_seen) ? state.reported_carriers_seen : [];
+      if (!names.some((name) => typeof name === 'string' && !carrierIdFromName(name) && brandCarrierIds(name).includes(carrier))) return false;
+      const stage = resultStage(value.result), saved = rereadStage(parcel);
+      return Boolean(stage) && !['delivered', 'returned'].includes(saved)
+        && EVENT_STAGE_ORDER.indexOf(String(stage)) > EVENT_STAGE_ORDER.indexOf(saved);
+    };
     // A parcel filed under a carrier with no adapter of its own, which the delivery carrier a provider
     // named took over: the filed carrier's lookup asks that carrier, as after any handoff.
     const handedOver = metadata.original_carrier === declared && typeof metadata.active_tracking_carrier === 'string'
@@ -1714,8 +1726,9 @@ export class TrackingRouter {
           return null;
         }
         // An answer without a date is neither older nor newer than the parcel's dated progress,
-        // so it cannot displace it either.
-        if (candidate && !latest(value) && millis(state.last_event_at)) {
+        // so it cannot displace it either, unless it is the carrier's own status further on (summaryAhead): that
+        // files the parcel and sets its stage, and the provider's rows stay its history.
+        if (candidate && !latest(value) && millis(state.last_event_at) && !summaryAhead(carrier, value)) {
           setAsideAs('undated', value);
           return null;
         }

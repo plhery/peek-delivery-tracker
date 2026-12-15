@@ -2003,6 +2003,55 @@ describe('persistent tracking routing', () => {
         expect(result.result.routing).toMatchObject({ configured_carrier: 'unknown', input_needed: { carrier: 'gls-at', field: 'dpdPostcode' } });
       });
     });
+    describe('a GLS Track ID a provider follows', () => {
+      // Without the postcode, GLS's overview of a Track ID gives the parcel's status alone: no scan, no date.
+      const number = 'TQ4X27PK';
+      // At a ParcelShop after the round, its status reads out for delivery and its stage ready for pickup.
+      const overview = (stage: string, status: NonNullable<CarrierResult['status']> = 'out_for_delivery'): RoutedResult => ({
+        sourceCarrierId: 'gls-de', swissPostReady: null, handoffFallbackErrorType: null,
+        result: { status, current_stage: stage, last_update: null, summary_only: true, events: [] } });
+      // The provider's newest row put the parcel on the round; it names GLS alone.
+      const followed = (names: string[] = ['GLS']) => parcel({ tracking_number: number, current_stage: 'out_for_delivery',
+        carrier_data: { routing: state({ preferred_provider: 'ParcelsApp', last_event_at: '2026-09-10T05:59:00.000Z',
+          reported_carriers_seen: names }) } });
+      const check = async (answer: RoutedResult | Error, names?: string[]) => {
+        const { router, direct, recognize } = setup();
+        recognize.mockImplementation(knows('gls-ch', 'gls-de'));
+        if (answer instanceof Error) direct.mockRejectedValue(answer);
+        else direct.mockResolvedValue(answer);
+        return { result: await router.fetch(followed(names), false), direct };
+      };
+
+      it('files the parcel under the network recognition settled on, at the later milestone its overview shows', async () => {
+        const { result, direct } = await check(overview('ready_for_pickup'));
+        expect(direct).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ tracking_number: number }), 'gls-de');
+        expect(result).toMatchObject({ correction: { carrier: 'gls-de' },
+          result: { current_stage: 'ready_for_pickup', routing: { confirmed_carrier: 'gls-de' } } });
+        expect(result.result.routing).not.toHaveProperty('set_aside');
+      });
+
+      it.each(['out_for_delivery', 'in_transit'] as const)('sets aside an overview at the same or an earlier milestone (%s)', async (stage) => {
+        const { result } = await check(overview(stage, stage));
+        expect(result.correction).toBeUndefined();
+        expect(result.result.routing).toMatchObject({ configured_carrier: 'unknown', set_aside: { 'gls-de': { reason: 'undated' } } });
+        expect(result.result.routing).not.toHaveProperty('confirmed_carrier');
+      });
+
+      it('sets aside an overview further on when no provider named GLS', async () => {
+        const { result } = await check(overview('ready_for_pickup'), []);
+        expect(result.correction).toBeUndefined();
+        expect(result.result.routing).toMatchObject({ set_aside: { 'gls-de': { reason: 'undated' } } });
+      });
+
+      it('changes nothing when the overview is another parcel\'s', async () => {
+        // The adapter checks the overview's identity before it answers, and turns another parcel's away as not found.
+        const { result } = await check(new NotFoundError('GLS'));
+        expect(result.correction).toBeUndefined();
+        expect(result.result.routing).toMatchObject({ configured_carrier: 'unknown' });
+        expect(result.result.routing).not.toHaveProperty('confirmed_carrier');
+        expect(result.result.routing).not.toHaveProperty('set_aside');
+      });
+    });
     it.each(['3SABCD826405193', '3SABCD8264051'])('offers the owner the postcode the filed carrier asks for (%s)', async (number) => {
       // PostNL shows a 3S parcel sent within the Netherlands only with its delivery postcode.
       const needs = () => new InputRequiredError('PostNL', 'postcode', 'PostNL shows a parcel sent within the Netherlands only with its delivery postcode');

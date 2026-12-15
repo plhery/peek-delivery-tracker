@@ -166,6 +166,31 @@ describe('the watch on sign-in codes Auth could not send', () => {
     expect(reported).toHaveBeenCalledOnce();
   });
 
+  it("counts an address the mail service refused as the sender's typo, not a code Auth could not send", async () => {
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    // Resend's answer for an address at a domain kept for examples, and an SMTP server's for a mailbox that does not exist.
+    const typos = lokiAnswer([
+      { error: '500: Error sending confirmation email: 550 Invalid `to` field. Please use our testing email address instead of domains like `example.com`.', lines: 2 },
+      { error: '500: Error sending magic link email: 550 5.1.1 The email account that you tried to reach does not exist', lines: 1 },
+    ]);
+    clock = minutes(10);
+    await watch(typos).look();
+    expect(reported).not.toHaveBeenCalled();
+    expect(logged).toHaveBeenCalledWith('sign_in_sends_address_refused', { refused: 3 }, 'info');
+    expect(logged).not.toHaveBeenCalledWith('sign_in_sends_failed', expect.anything(), expect.anything());
+
+    // Beside a send that failed for Peek's side, such as the mail service refusing Peek's own sender, only that one counts.
+    const mixed = lokiAnswer([
+      { error: '500: Error sending magic link email: 550 Invalid `to` field.', lines: 1 },
+      { error: '500: Error sending magic link email: 550 5.1.8 Bad sender address', lines: 2 },
+    ]);
+    await watch(mixed).look();
+    expect(reported).toHaveBeenCalledExactlyOnceWith('sign_in_send', expect.objectContaining({
+      failed_sends: 2,
+      errors: '500: Error sending magic link email: 550 5.1.8 Bad sender address',
+    }));
+  });
+
   it('looks for nothing without Loki, and one failing part does not stop the other', async () => {
     const fetcher = lokiAnswer([{ error: '500: Error sending magic link email', lines: 1 }]);
     clock = minutes(10);

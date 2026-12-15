@@ -1099,8 +1099,9 @@ Key JSON events:
 - `delivery_email` (by `package_id`): how one delivery email ended, with its `stage`, `outcome` and
   `reason`; a refusal by the mail server adds `error_code` and `smtp_status`.
   `delivery_emails_capped` when emails were skipped for a daily allowance,
-  `sign_in_sends_failed` (error, with `failed` and Auth's `errors`) and `outgoing_emails_warning`
-  (warning) from the outgoing email watch, `outgoing_email_watch_failed` when one of its
+  `sign_in_sends_failed` (error, with `failed` and Auth's `errors`),
+  `sign_in_sends_address_refused` (with `refused`, the sends the mail service refused for the
+  address itself) and `outgoing_emails_warning` (warning) from the outgoing email watch, `outgoing_email_watch_failed` when one of its
   looks could not be made, and
   `delivery_email_finish_failed` when an ending could not be recorded: that email stays
   claimed and is not sent again.
@@ -1203,7 +1204,9 @@ provider failure in an `AggregateError` so every cause is visible.
   delivery emails were skipped at Peek's caps, `smtp` when the mail service refused one
   (`smtp_status`, `error_code`), and `sign_in_send` when Auth could not send sign-in codes:
   every ten minutes the server reads Auth's failed sends (5xx on its email paths) from Loki
-  (`LOKI_URL`), with Auth's own words in `errors`. A warning, `day_warning`, once on a UTC day
+  (`LOKI_URL`), with Auth's own words in `errors`. A send the mail service refused for the address
+  itself, made up or mistyped (Resend's "Invalid `to` field", as for an example.com address, or
+  SMTP's 5.1.1–5.1.3 and 5.1.10), is the sender's typo: it is logged, not reported. A warning, `day_warning`, once on a UTC day
   whose delivery emails and sign-in codes together pass `OUTGOING_EMAILS_WARNING_PER_DAY`
   (default 80, under the free plan's 100 a day), or whose emails of the one kind
   `OUTGOING_EMAILS_WARNING_COUNTS` names do, as `counted` says: a server started after the

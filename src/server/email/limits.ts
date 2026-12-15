@@ -31,6 +31,13 @@ const FAILED_SENDS_READ = 100;
 export const FAILED_SENDS_QUERY = '{app="delivery-tracker-auth"} |= "request completed" | json | __error__="" | status >= 500'
   + ' | path =~ "/(otp|magiclink|recover|resend|signup|invite)"';
 
+/**
+ * The mail service's refusals of the address itself, made up or mistyped: Resend's "Invalid `to` field", such as for
+ * an example.com address, and SMTP's 5.1.1, 5.1.2, 5.1.3 and 5.1.10 for a mailbox, domain or address that takes no
+ * mail. The sender's typo, not a code Peek failed to send: counted in the logs, never reported.
+ */
+const REFUSED_ADDRESS = /invalid [`'"]?to[`'"]? field|\b5\.1\.(?:1|2|3|10)\b/i;
+
 const reportedAt = new Map<OutgoingEmailLimit, number>();
 
 /** Reports a limit to Sentry, unless this server reported its kind in the last hour. True when it did. */
@@ -159,15 +166,21 @@ export class OutgoingEmailWatch {
     });
     if (!response.ok) throw new Error(`Loki answered ${response.status}`);
     const body = await response.json() as { data?: { result?: { stream?: Record<string, string>; values?: unknown[] }[] } };
-    const streams = body.data?.result ?? [];
-    const failed = streams.reduce((total, stream) => total + (stream.values?.length ?? 0), 0);
+    const results = body.data?.result ?? [];
+    const lines = (streams: typeof results) => streams.reduce((total, stream) => total + (stream.values?.length ?? 0), 0);
+    const refusedAddress = (stream: (typeof results)[number]) => REFUSED_ADDRESS.test(stream.stream?.error ?? '');
+    const read = lines(results);
+    const refused = lines(results.filter(refusedAddress));
+    if (refused > 0) logOperationalEvent('sign_in_sends_address_refused', { refused }, 'info');
+    const streams = results.filter((stream) => !refusedAddress(stream));
+    const failed = lines(streams);
     if (failed === 0) return;
     // Auth's words for why, such as "500: Error sending magic link email": never the reader's address or network.
     const errors = [...new Set(streams.map((stream) => stream.stream?.error ?? '').filter(Boolean))]
       .slice(0, 3).map((error) => error.slice(0, 200));
     logOperationalEvent('sign_in_sends_failed', { failed, errors: errors.join(' | ') }, 'error');
     reportEmailLimit('sign_in_send', {
-      failed_sends: failed >= FAILED_SENDS_READ ? `at least ${FAILED_SENDS_READ}` : failed,
+      failed_sends: read >= FAILED_SENDS_READ ? `at least ${failed}` : failed,
       since: since.toISOString(),
       errors: errors.join(' | ') || null,
     }, now.getTime());

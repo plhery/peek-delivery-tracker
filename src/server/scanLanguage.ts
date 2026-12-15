@@ -88,3 +88,13 @@ export function otherLanguages(text: unknown, other: unknown): boolean {
   const otherLanguage = latinLanguage(otherWords);
   return language !== null && otherLanguage !== null && language !== otherLanguage;
 }
+
+/**
+ * The one language a scan's words plainly show: the script's, for letters other than Latin ('zh' for Chinese), else
+ * the language its Latin words alone use. Null when they show none, or several.
+ */
+export function scanLanguage(text: unknown): string | null {
+  const words = String(text ?? '').normalize('NFC');
+  const script = scriptOf(words);
+  return script === 'latin' ? latinLanguage(words) : script;
+}

@@ -69,7 +69,9 @@
  */
 import { CARRIER_DEFINITIONS, type CarrierId } from 'universal-parcel-scraper';
 import { trackingPlace } from 'universal-parcel-scraper/app';
-import { placesApart, placesConflict, placeWithin, placeWords, sameMinuteScan } from './eventIdentity';
+import { clockDay, placesApart, placesConflict, placeWithin, placeWords, sameMinuteScan, scanDay } from './eventIdentity';
+import { scanLanguage } from './scanLanguage';
+import { scanSource } from './scanRepeats';
 import { isRecord, type JsonObject } from './types';
 
 /** A copy is stamped within this of the scan it repeats, either way. */
@@ -394,6 +396,39 @@ export function providerTwins(events: readonly JsonObject[], paired: ReadonlySet
     for (const other of others) twins.set(String(other.id), String(lead!.id));
   }
   return twins;
+}
+
+/**
+ * One scan stored in Chinese and in English (17TRACK's Chinese and ParcelsApp's English of a consolidator's scan, or a
+ * carrier that writes each scan in both): each Chinese row with the id of the English row the timeline shows it under,
+ * served in the English words (eventPlaces.ts), so the step shows once, in the words more readers read. Only rows no
+ * other pair holds, dated to the second, at one instant and stage, that instant's only Chinese row and only English one
+ * of that stage, from places that are not apart: a place written in Chinese letters names no other. When one source
+ * wrote both rows, it must write two of the parcel's scans so at least: a carrier that words some scans in Chinese and
+ * others in English stamps two of them at one second now and then (SF Express's arrival in a town beside its departure
+ * for the next). Two rows of one language never pair.
+ */
+export function languageTwins(events: readonly JsonObject[], paired: ReadonlySet<string> = new Set()): Map<string, string> {
+  const instants = new Map<string, { zh: JsonObject[]; en: JsonObject[] }>();
+  for (const event of events) {
+    const at = Date.parse(String(event.occurred_at));
+    const language = scanLanguage(event.description);
+    if (paired.has(String(event.id)) || !Number.isFinite(at) || ['', 'app'].includes(source(event))
+      || event.observed === true || scanDay(event) || clockDay(event) || (language !== 'zh' && language !== 'en')) continue;
+    const key = `${Math.floor(at / SECOND_MS)} ${String(event.stage)}`;
+    const instant = instants.get(key) ?? { zh: [], en: [] };
+    instant[language].push(event);
+    instants.set(key, instant);
+  }
+  const from = (event: JsonObject) => scanSource(event.provider_event_id, event.universal_provider);
+  const twins = [...instants.values()].flatMap(({ zh, en }) => zh.length === 1 && en.length === 1
+    && !(placesApart(zh[0]!, en[0]!) && !placeWithin(zh[0]!, en[0]!) && !placeWithin(en[0]!, zh[0]!)) ? [[zh[0]!, en[0]!] as const] : []);
+  const bilingual = new Map<string, number>();
+  for (const [chinese, english] of twins) {
+    if (from(chinese) === from(english)) bilingual.set(from(chinese), (bilingual.get(from(chinese)) ?? 0) + 1);
+  }
+  return new Map(twins.filter(([chinese, english]) => from(chinese) !== from(english) || bilingual.get(from(chinese))! >= 2)
+    .map(([chinese, english]) => [String(chinese.id), String(english.id)]));
 }
 
 /**

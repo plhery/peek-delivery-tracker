@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { otherLanguages } from './scanLanguage';
+import { otherLanguages, scanLanguage } from './scanLanguage';
 
 describe('otherLanguages', () => {
   it('tells two scripts apart, a Latin place name in the other script\'s row aside', () => {
@@ -25,5 +25,16 @@ describe('otherLanguages', () => {
     // A row in two languages shows none.
     expect(otherLanguages('Votre colis est livré / Your parcel was delivered', 'Delivered')).toBe(false);
     expect(otherLanguages('', 'Delivered')).toBe(false);
+  });
+});
+
+describe('scanLanguage', () => {
+  it('names the one language a scan\'s words plainly show, or none', () => {
+    expect(scanLanguage('快件已到达 Shenzhen 转运中心')).toBe('zh');
+    expect(scanLanguage('Arrived at the sorting center')).toBe('en');
+    expect(scanLanguage('Colis trié')).toBe('fr');
+    expect(scanLanguage('In transit')).toBeNull();
+    expect(scanLanguage('Votre colis est livré / Your parcel was delivered')).toBeNull();
+    expect(scanLanguage('')).toBeNull();
   });
 });

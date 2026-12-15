@@ -9,8 +9,8 @@ import { scanTemplate, trackingLocationCountries, trackingPlace } from 'universa
 import { placesForEvents, type EventPoint } from 'universal-parcel-scraper/places';
 import { clockDay, placesApart, placeWithin, placeWords, scanDay, UNWORDED_STEP } from './eventIdentity';
 import { DIRECT_HISTORY, heldRows, providerCopies, providerCopyScans } from './providerCopies';
-import { copyTellsProblem, currentCarrier, providerTwins, relayCopies } from './relayCopies';
-import { otherLanguages } from './scanLanguage';
+import { copyTellsProblem, currentCarrier, languageTwins, providerTwins, relayCopies } from './relayCopies';
+import { otherLanguages, scanLanguage } from './scanLanguage';
 import { repeatFolds, scanSource, wordingTwins } from './scanRepeats';
 import { noticeScan, stageNotices } from './stageNotices';
 import { servedCarrierOutage } from './carrierOutages';
@@ -837,7 +837,9 @@ function placedEvents(row: JsonObject): JsonObject {
   if (!Array.isArray(row.tracking_events) || !row.tracking_events.length) return row;
   const events = shownEvents(stored);
   const relayed = relayCopies({ ...row, tracking_events: events });
-  const pairs = new Map([...relayed, ...providerTwins(events, new Set([...relayed.keys(), ...relayed.values()]))]);
+  const twins = new Map([...relayed, ...providerTwins(events, new Set([...relayed.keys(), ...relayed.values()]))]);
+  const translated = languageTwins(events, new Set([...twins.keys(), ...twins.values()]));
+  const pairs = new Map([...twins, ...translated]);
   const current = currentCarrier(row);
   const relays = relayLeads(events, pairs, current);
   const apart = new Set([...relays.keys(), ...relays.values()]);
@@ -851,12 +853,19 @@ function placedEvents(row: JsonObject): JsonObject {
   // whichever row is on top. Such a row takes the template of the row whose words it is served in too, so a reader of
   // another language reads both rows in the same words and the step once (YunExpress tells J&T Germany's English
   // scans in German at their second: the German reader read J&T's template in German and J&T's English words under it).
+  // A scan stored in Chinese and in English (`languageTwins`) is served in the English words on both rows.
   const retold = new Map([...pairs].map(([copy, scan]) => [byId.get(copy)!, byId.get(scan)!] as const)
-    .filter(([copy, scan]) => copyMisleads(copy, scan) || (toldAgain(copy, scan) && !copyTellsProblem(copy, scan))
-      || handOver(copy, scan, current))
+    .filter(([copy, scan]) => translated.has(String(copy.id)) || copyMisleads(copy, scan)
+      || (toldAgain(copy, scan) && !copyTellsProblem(copy, scan)) || handOver(copy, scan, current))
     .map(([copy, scan]) => [String(copy.id), scan]));
+  // A step told in Chinese and in English is served in the English words, whichever row is on top: more readers read them.
+  const english = new Map([...retold].flatMap(([copy, scan]) => scanLanguage(scan.description) === 'zh'
+    && scanLanguage(byId.get(copy)!.description) === 'en' ? [[String(scan.id), byId.get(copy)!] as const] : []));
   // The row whose words a row is served in: its own, or those of the scan it tells.
-  const told = (event: JsonObject) => retold.get(String(event.id)) ?? event;
+  const told = (event: JsonObject) => {
+    const words = retold.get(String(event.id)) ?? event;
+    return english.get(String(words.id)) ?? words;
+  };
   const wordedBy = (event: JsonObject, under: JsonObject | undefined) => {
     const own = told(event);
     const other = under && told(under);

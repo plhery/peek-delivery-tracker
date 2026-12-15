@@ -652,6 +652,61 @@ describe('withEventPlaces', () => {
     });
   });
 
+  it('serves one scan stored in Chinese and in English as one step, in the English words', () => {
+    const row = (id: string, source: string, stage: string, occurredAt: string, location: string | null, description: string) => ({
+      ...event(id, location, occurredAt), stage, description, stored_at: '2026-12-01T12:00:00Z',
+      ...source.includes('/') ? { provider_event_id: `unknown:${id}`, universal_provider: source.split('/')[1] }
+        : { provider_event_id: `${source}:${id}` },
+    });
+    const serve = (tracking_events: object[]) => Object.fromEntries((withEventPlaces({ id: 'parcel', carrier: 'jrt', carrier_data: {},
+      tracking_events }) as { tracking_events: Record<string, unknown>[] }).tracking_events
+      .map(({ id, relay_of, description }) => [id, [relay_of ?? null, description]]));
+    expect(serve([
+      // 17TRACK's Chinese and ParcelsApp's English of one scan, beside ParcelsApp's row there in no plain language: the
+      // Chinese row goes under the English one, in its words.
+      row('arrived-zh', 'unknown/17TRACK', 'in_transit', '2026-12-01T08:00:00Z', null, '快件已到达转运中心'),
+      row('arrived-en', 'unknown/ParcelsApp', 'in_transit', '2026-12-01T08:00:00Z', 'Shenzhen, China', 'Arrived at the transit center'),
+      row('arrived-hub', 'unknown/ParcelsApp', 'in_transit', '2026-12-01T08:00:00Z', null, 'Hub scan'),
+      // Two Chinese rows of one instant, rows of one language, or rows a few seconds apart: each its own step.
+      row('sorted-zh', 'unknown/17TRACK', 'in_transit', '2026-12-01T09:00:00Z', null, '快件已分拣'),
+      row('weighed-zh', 'unknown/17TRACK', 'in_transit', '2026-12-01T09:00:00Z', null, '快件已称重'),
+      row('sorted-en', 'unknown/ParcelsApp', 'in_transit', '2026-12-01T09:00:00Z', null, 'Parcel sorted at the facility'),
+      row('loaded-en', 'unknown/17TRACK', 'in_transit', '2026-12-01T09:30:00Z', null, 'Loaded onto the vehicle'),
+      row('left-en', 'unknown/17TRACK', 'in_transit', '2026-12-01T09:30:00Z', null, 'Departed from the facility'),
+      row('flown-zh', 'unknown/17TRACK', 'in_transit', '2026-12-01T10:00:10Z', null, '航班已起飞'),
+      row('flown-en', 'unknown/ParcelsApp', 'in_transit', '2026-12-01T10:00:30Z', null, 'The flight has departed'),
+    ])).toEqual({
+      'arrived-zh': ['arrived-en', 'Arrived at the transit center'], 'arrived-en': [null, 'Arrived at the transit center'],
+      'arrived-hub': [null, 'Hub scan'],
+      'sorted-zh': [null, '快件已分拣'], 'weighed-zh': [null, '快件已称重'], 'sorted-en': [null, 'Parcel sorted at the facility'],
+      'loaded-en': [null, 'Loaded onto the vehicle'], 'left-en': [null, 'Departed from the facility'],
+      'flown-zh': [null, '航班已起飞'], 'flown-en': [null, 'The flight has departed'],
+    });
+    // A carrier that writes the parcel's scans in both languages tells each twice; one that words some in Chinese and
+    // others in English, at one second once, tells two scans.
+    const bilingual = [
+      row('picked-zh', 'jrt', 'in_transit', '2026-12-02T08:00:00Z', 'Shenzhen, China', '快件已揽收'),
+      row('picked-en', 'jrt', 'in_transit', '2026-12-02T08:00:00Z', 'Shenzhen, China', 'Picked up by the courier'),
+      row('handed-zh', 'jrt', 'customs', '2026-12-02T12:00:00Z', 'Shenzhen, China', '已交航空公司'),
+      row('handed-en', 'jrt', 'customs', '2026-12-02T12:00:00Z', 'Shenzhen, China', 'Handed over to the airline'),
+    ];
+    expect(serve(bilingual)).toEqual({
+      'picked-zh': ['picked-en', 'Picked up by the courier'], 'picked-en': [null, 'Picked up by the courier'],
+      'handed-zh': ['handed-en', 'Handed over to the airline'], 'handed-en': [null, 'Handed over to the airline'],
+    });
+    expect(serve(bilingual.slice(0, 2))).toEqual({
+      'picked-zh': [null, '快件已揽收'], 'picked-en': [null, 'Picked up by the courier'],
+    });
+    // Two providers' rows of one scan already shown as one step, the Chinese one on top for naming the town: the step
+    // reads in the English words.
+    expect(serve([
+      row('landed-zh', 'unknown/17TRACK', 'in_transit', '2026-12-03T08:00:00Z', 'Shenzhen, China', '航班已到达'),
+      row('landed-en', 'unknown/ParcelsApp', 'in_transit', '2026-12-03T08:00:00Z', 'China', 'The flight has arrived'),
+    ])).toEqual({
+      'landed-zh': [null, 'The flight has arrived'], 'landed-en': ['landed-zh', 'The flight has arrived'],
+    });
+  });
+
   it('serves a universal row stored without a provider\'s name and a named provider\'s row of that scan as one step', () => {
     const row = (id: string, provider: string | null, stage: string, occurredAt: string, location: string, description: string) => ({
       ...event(id, location, occurredAt), stage, description, provider_event_id: `unknown:${id}`,

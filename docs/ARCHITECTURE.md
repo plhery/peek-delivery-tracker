@@ -339,7 +339,9 @@ Key server modules:
     flagged with what it needs as an account's is, the rest on their way, the orders, Past deliveries and Returned.
   - Archiving a parcel is the browser's alone, as in the apps: its page offers Archive among
     its actions once the journey is over, and at its foot before then, and its card swipes away
-    on the list, with a few seconds to undo it, as an account's does. The list folds the
+    on the list, with a few seconds to undo it, as an account's does, or, when the browser's
+    Settings choose Delete, asks as its page does and goes for good. An order's card swipes
+    as a parcel's does. The list folds the
     archived parcels at its end, never leads with one and doesn't read them in the
     background; their alerts stay as they were, but turning alerts on for every parcel
     passes them over. Kept in an account, a parcel archived here is archived there too, and

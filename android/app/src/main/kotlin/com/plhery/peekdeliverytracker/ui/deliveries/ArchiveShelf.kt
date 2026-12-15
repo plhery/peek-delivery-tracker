@@ -235,10 +235,11 @@ fun ArchivedParcelGroup(
 }
 
 /**
- * An archived order's row, drawn as an archived parcel's ([ArchivedParcelRow]): the hourglass of a parcel still to come,
- * its name, its shop (or "Order") and where it stands, and the day it was archived. One button, its texts read
- * together, that opens the order's page; selected while that page shows beside the list. No menu: its page's ••• has
- * Restore and Delete permanently.
+ * An archived order's row, drawn as an archived parcel's ([ArchivedParcelRow]): a shipping box in its shop's ink, or in
+ * the ink of no carrier for one that names none ([orderIdentity]), as the iPhone's `ArchivedOrderRow` draws it; its name,
+ * its shop (or "Order") and where it stands, and the day it was archived. One button, its texts read together, that
+ * opens the order's page; selected while that page shows beside the list. No menu: its page's ••• has Restore and
+ * Delete permanently.
  */
 @Composable
 fun ArchivedOrderRow(order: ParcelOrder, onOpen: () -> Unit, modifier: Modifier = Modifier, selected: Boolean = false) {
@@ -246,7 +247,9 @@ fun ArchivedOrderRow(order: ParcelOrder, onOpen: () -> Unit, modifier: Modifier 
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val large = PeekTheme.dynamicTypeSize.isAccessibilitySize
-    val detail = "${order.fromShop?.name ?: localizer.text("order.mark")} · ${localizer.orderStatus(order)}"
+    val mark = localizer.text("order.mark")
+    val identity = orderIdentity(order, mark)
+    val detail = "${order.fromShop?.name ?: mark} · ${localizer.orderStatus(order)}"
     val date = order.archivedAt?.let(DateParser::date)?.let(localizer::shortDate)
     val lines = if (large) Int.MAX_VALUE else 1
     Row(
@@ -264,8 +267,8 @@ fun ArchivedOrderRow(order: ParcelOrder, onOpen: () -> Unit, modifier: Modifier 
         verticalAlignment = Alignment.CenterVertically,
     ) {
         if (!large) {
-            Box(Modifier.width(28.dp), contentAlignment = Alignment.Center) {
-                PeekSymbol("hourglass", font = type.subheadline, tint = colors.secondaryText)
+            Box(Modifier.width(28.dp).testTag(ARCHIVED_ORDER_SYMBOL), contentAlignment = Alignment.Center) {
+                PeekSymbol("shippingbox", font = type.subheadline, tint = colors.resolve(identity.ink))
             }
         }
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
@@ -284,6 +287,9 @@ fun ArchivedOrderRow(order: ParcelOrder, onOpen: () -> Unit, modifier: Modifier 
 
 /** An archived order's row on the shelf. */
 const val ARCHIVED_ORDER_ROW = "deliveries.archivedOrder"
+
+/** The symbol at the start of an archived order's row. */
+const val ARCHIVED_ORDER_SYMBOL = "deliveries.archivedOrder.symbol"
 
 /**
  * `ExperimentalArchivedParcelRow` (A-S40): an archived parcel's stage symbol in its tint, its name with its note mark,

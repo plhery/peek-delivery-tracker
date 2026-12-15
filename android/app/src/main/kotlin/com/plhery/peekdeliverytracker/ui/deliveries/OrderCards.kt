@@ -150,7 +150,7 @@ internal fun OrderCard(state: DeliveriesState, order: ParcelOrder, modifier: Mod
     val action = remember(swipe, title) { archiveAction(swipe, title) }
     val tap = remember(swipe, open) { { swipe.tap { open(false) } } }
     val excluded by remember(state, swipe) { derivedStateOf { state.openSwipes.lastOrNull() === swipe } }
-    SwipeToArchive(swipe, title, Radii.card, shadow = false, modifier.then(place.modifier), excluded, symbol = swiping.symbol) { moved ->
+    SwipeToArchive(swipe, title, Radii.card, shadow = false, modifier.then(place.modifier), excluded, action = swiping) { moved ->
         // "Add number" stands over the card, outside its element: it moves with it.
         Box(moved) { OrderPass(state, order, identity, cardLabel(shop?.name, name, status, ordered), name, status, ordered, adds, addWords, focus, action, tap, open) }
     }

@@ -94,7 +94,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.max
 import com.plhery.peekdeliverytracker.core.AppNotices
 import com.plhery.peekdeliverytracker.core.AuthenticationState
-import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelArrival
@@ -107,6 +106,7 @@ import com.plhery.peekdeliverytracker.core.WrittenAheadLine
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.archived
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
@@ -606,7 +606,7 @@ private sealed interface ListItem {
     @Immutable
     data class OnTheWay(val parcel: Parcel, val attention: Boolean) : ListItem
 
-    /** The archived parcels: on the shelf, with the archived orders, or in a custom view as a group under its header. */
+    /** The archived parcels, then the archived orders: on the shelf, or in a custom view as a group under its header. */
     @Immutable
     data class Archive(
         val parcels: List<Parcel>,
@@ -678,8 +678,9 @@ private fun listEntries(
     }
 
     val custom = state.hasCustomView
-    // An archived order waits on the shelf with the archived parcels, last archived first, never among the cards.
-    val archivedOrders = allOrders.filter { it.isArchived }.sortedByDescending { order -> order.archivedAt?.let(DateParser::date) }
+    // An archived order waits with the archived parcels, last archived first, never among the cards; a custom view shows
+    // those its search and filters find. The open ones show whatever the search and filters, as the waits for shops do.
+    val archivedOrders = allOrders.archived(state.query, state.statusFilter, state.carrierFilter)
     val orders = allOrders.filterNot { it.isArchived }
     appNotice?.let { first("appNotice-${it.id}", "appNotice", it) }
     if (parcels.isNotEmpty()) first(OVERVIEW_KEY, "overview", ListItem.Overview(layout.active.size, sideBySide, change))
@@ -716,17 +717,22 @@ private fun listEntries(
     if (guest && parcels.isNotEmpty() && !custom && state.source.accountInvitation.stands) {
         section("deviceAccount", "deviceAccount", SECTION_SPACING, ListItem.DeviceAccount)
     }
-    var shelved = false
+    // A custom view shows the archived parcels and orders it finds under their header, counted together, rather than on
+    // the shelf.
+    fun archive(found: List<Parcel>) {
+        if (custom) {
+            val header = "section-${ParcelSectionKind.Archived.name}"
+            section(header, "header", SECTION_SPACING, ListItem.Header(ParcelSectionKind.Archived, found.size + archivedOrders.size, change))
+            section(ARCHIVE_KEY, "archiveGroup", GROUP_SPACING, ListItem.Archive(found, grouped = true, orders = archivedOrders))
+        } else {
+            section(ARCHIVE_KEY, "archive", SECTION_SPACING, ListItem.Archive(found, grouped = false, orders = archivedOrders))
+        }
+    }
+    var archived = false
     for (section in layout.sections) {
         if (section.kind == ParcelSectionKind.Archived) {
-            // A custom view shows the archived parcels it finds under their header, rather than on the shelf.
-            if (custom) {
-                section("section-${section.kind.name}", "header", SECTION_SPACING, ListItem.Header(section.kind, section.parcels.size, change))
-                section(ARCHIVE_KEY, "archiveGroup", GROUP_SPACING, ListItem.Archive(section.parcels, grouped = true))
-            } else {
-                section(ARCHIVE_KEY, "archive", SECTION_SPACING, ListItem.Archive(section.parcels, grouped = false, orders = archivedOrders))
-                shelved = true
-            }
+            archive(section.parcels)
+            archived = true
             continue
         }
         val group = "section-${section.kind.name}"
@@ -736,10 +742,8 @@ private fun listEntries(
             section(cardKey(group, parcel.id), "card", spacing, ListItem.SectionCard(section.kind, parcel, parcel.id == layout.next?.id))
         }
     }
-    // Archived orders alone have the shelf too.
-    if (!shelved && !custom && !firstLoad && archivedOrders.isNotEmpty()) {
-        section(ARCHIVE_KEY, "archive", SECTION_SPACING, ListItem.Archive(emptyList(), grouped = false, orders = archivedOrders))
-    }
+    // Archived orders and no archived parcel: the archive holds the orders alone.
+    if (!archived && !firstLoad && archivedOrders.isNotEmpty()) archive(emptyList())
     // The foot ends the list once there is one: the first load shows its own message.
     if (!firstLoad) section("foot", "foot", SECTION_SPACING, ListItem.Foot(state.source.homePageUrl, state.source.privacyUrl))
     return entries
@@ -1209,7 +1213,7 @@ private fun SwipeableCard(
     val action = remember(swipe, title) { archiveAction(swipe, title) }
     val tap = remember(swipe, open) { { swipe.tap(open) } }
     val excluded by remember(state, swipe) { derivedStateOf { state.openSwipes.lastOrNull() === swipe } }
-    SwipeToArchive(swipe, title, cornerRadius, shadow, menu.modifier, excluded, symbol = swiping.symbol) { moved ->
+    SwipeToArchive(swipe, title, cornerRadius, shadow, menu.modifier, excluded, action = swiping) { moved ->
         card(moved.then(menu.target).zoomSource(parcel.id, state.zoom, cornerRadius, menu.focus), open, tap, menu::open, action)
     }
 }
@@ -1250,7 +1254,8 @@ private fun ArchiveItem(state: DeliveriesState, item: ListItem.Archive) {
     val open = { id: UUID -> if (orders.any { it.id == id }) state.openAwaited(id, focuses[id]) else state.navigator.open(id) }
     if (item.grouped) {
         ArchivedParcelGroup(
-            parcels, onOpen = state.navigator::open, selected = selected, onLongClick = { menus[it.id]?.open() }, rowModifier = rowModifier,
+            parcels, onOpen = open, selected = selected, onLongClick = { menus[it.id]?.open() }, rowModifier = rowModifier,
+            orders = orders, orderModifier = orderModifier,
         )
     } else {
         ArchiveShelf(

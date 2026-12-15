@@ -43,6 +43,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.theme.DynamicTypeSize
 import com.plhery.peekdeliverytracker.ui.theme.Haptics
@@ -64,7 +65,8 @@ import org.robolectric.shadows.ShadowVibrator.PrimitiveEffect
 /**
  * A swiping card's row on its own (ExperimentalSwipeToArchiveModifier): its press, told by the row's own drag as
  * ArchivePanGestureRecognizer tells it (A-AN32, A-G02), the open action dimming under the finger as a plain button
- * (A-G03), its word shrinking rather than being cut off (A-AX04), and the swipe's haptics (A-H04, A-H05).
+ * (A-G03), its word shrinking rather than being cut off (A-AX04), the swipe's haptics (A-H04, A-H05), and the tray's
+ * colour: Archive's orange, Delete's red.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -82,13 +84,22 @@ class SwipeRowTest {
     private val words = mutableListOf<TextLayoutResult>()
     private lateinit var swipe: ArchiveSwipe
     private var opened = 0
+    private var warning = Color.Unspecified
+    private var red = Color.Unspecified
 
-    /** The row with a grey card, `title` its action's word, on black in 24 points of margin. */
-    private fun row(reduceMotion: Boolean = false, title: String = "Archive", typeSize: DynamicTypeSize = DynamicTypeSize.Large) {
+    /** The row with a grey card, `title` its action's word and `action` its colour, on black in 24 points of margin. */
+    private fun row(
+        reduceMotion: Boolean = false,
+        title: String = "Archive",
+        typeSize: DynamicTypeSize = DynamicTypeSize.Large,
+        action: SwipeAction = SwipeAction.Archive,
+    ) {
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density, 1f), LocalArchiveWord provides { words += it }) {
                 PeekTheme(dark = false, highContrast = false, reduceMotion = reduceMotion, dynamicTypeSize = typeSize, carrierIdentities = null) {
+                    warning = PeekTheme.colors.warning
+                    red = PeekTheme.colors.red
                     val scope = rememberCoroutineScope()
                     val made = remember { ArchiveSwipe(scope, { haptics }, reduceMotion) }
                     swipe = made
@@ -96,7 +107,7 @@ class SwipeRowTest {
                     LaunchedEffect(motion) { if (motion != null) made.run(motion) }
                     LaunchedEffect(made) { made.presses.interactions.collect { interactions += it } }
                     Box(Modifier.testTag(FRAME).background(Color.Black).padding(24.dp)) {
-                        SwipeToArchive(made, title, 16.dp, shadow = false) { moved ->
+                        SwipeToArchive(made, title, 16.dp, shadow = false, action = action) { moved ->
                             Box(
                                 moved
                                     .fillMaxWidth()
@@ -283,6 +294,35 @@ class SwipeRowTest {
         val pressed = whiteness(action)
         assertTrue("$pressed", pressed < 255 - 30)
         node.performTouchInput { cancel() }
+    }
+
+    /** The open action's colour, a tenth of the way down its middle, above its symbol and word. */
+    private fun actionColour(): Color {
+        val action = compose.onNode(hasTestTag(ARCHIVE_ACTION) and hasClickAction()).fetchSemanticsNode().boundsInRoot
+        val pixel = drawing().getPixel(action.center.x.roundToInt(), (action.top + action.height / 10).roundToInt())
+        return Color(pixel)
+    }
+
+    private fun assertColour(expected: Color, actual: Color) {
+        val channels = listOf(Color::red, Color::green, Color::blue)
+        for (channel in channels) assertEquals("$expected, $actual", channel(expected) * 255, channel(actual) * 255, 2f)
+    }
+
+    @Test
+    fun archivesActionIsTheWarningOrange() {
+        row()
+        open()
+        assertColour(warning, actionColour())
+    }
+
+    @Test
+    fun deletesActionIsTheSystemsRedAsEveryButtonThatDeletesIs() {
+        row(title = "Delete", action = SwipeAction.Delete)
+        open()
+        val colour = actionColour()
+        assertColour(red, colour)
+        // The iPhone's systemRed in light: 255, 56, 60.
+        assertColour(Color(255, 56, 60), colour)
     }
 
     @Test

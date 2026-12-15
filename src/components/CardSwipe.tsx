@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
+import { useEffect, useRef, useState, type ComponentType, type ReactNode, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
-import { useI18n } from '../i18n';
+import { useI18n, type MessageKey } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { useSwipeAction, type SwipeAction } from '../lib/swipeAction';
 import { bindSwipeRow, type SwipeRow } from '../lib/swipeRow';
@@ -17,12 +17,13 @@ export interface CardSwipeActions {
 const ARCHIVE_FAILED = { parcel: 'detail.archiveFailed', order: 'order.archiveFailed' } as const;
 
 /**
- * A parcel's or an order's card swiped left: the tray behind the card, with the action Settings chose for this
- * browser (archive unless it says delete, `swipeAction.ts`), and what completing the swipe does. A delete first asks
- * as the page's "Delete permanently" does, the card waiting out of sight; Cancel brings it back. A card with neither
- * action, or without the one chosen and no archive, does not swipe.
+ * A parcel's or an order's card swiped left, an account's or a guest's: the tray behind the card, with the action
+ * Settings chose for this browser (archive unless it says delete, `swipeAction.ts`), red for a delete, and what
+ * completing the swipe does. A delete first asks as the page's "Delete permanently" does, or as `ask` does, the card
+ * waiting out of sight; Cancel brings it back. A card with neither action, or without the one chosen and no archive,
+ * does not swipe.
  */
-export function useCardSwipe(card: RefObject<HTMLElement | null>, { kind, name, question = name, reflow, onArchive, onDelete }: CardSwipeActions & {
+export function useCardSwipe(card: RefObject<HTMLElement | null>, { kind, name, question = name, reflow, onArchive, onDelete, ask, deleteFailed }: CardSwipeActions & {
   kind: keyof typeof DELETE_WORDING;
   /** The card's name, for the action's label. */
   name: string;
@@ -30,6 +31,10 @@ export function useCardSwipe(card: RefObject<HTMLElement | null>, { kind, name, 
   question?: string;
   /** The cards after it close the gap as it leaves. */
   reflow: boolean;
+  /** The question a delete asks instead, given its answer: a guest's parcel asks as its own page does. */
+  ask?: ComponentType<{ answer: (yes: boolean) => void }>;
+  /** What a refused delete says, from its reason, when not the page's "Delete permanently" words. */
+  deleteFailed?: (reason: unknown) => MessageKey;
 }): {
   row: RefObject<HTMLDivElement | null>;
   swipe: RefObject<SwipeRow | null>;
@@ -54,8 +59,8 @@ export function useCardSwipe(card: RefObject<HTMLElement | null>, { kind, name, 
   const [error, setError] = useState<string | null>(null);
   const [asking, setAsking] = useState(false);
   const answer = useRef<((yes: boolean) => void) | null>(null);
-  const latest = useRef({ onArchive, onDelete, t });
-  useEffect(() => { latest.current = { onArchive, onDelete, t }; });
+  const latest = useRef({ onArchive, onDelete, deleteFailed, t });
+  useEffect(() => { latest.current = { onArchive, onDelete, deleteFailed, t }; });
   useEffect(() => {
     if (!action || !row.current || !card.current || !tray.current || !block.current || !ears.current || !button.current) return;
     const controller = bindSwipeRow({ row: row.current, card: card.current, tray: tray.current, block: block.current, ears: ears.current, action: button.current }, {
@@ -71,13 +76,14 @@ export function useCardSwipe(card: RefObject<HTMLElement | null>, { kind, name, 
         setAsking(true);
       }) : undefined,
       onArchive: async () => {
-        const { onArchive, onDelete, t } = latest.current;
+        const { onArchive, onDelete, deleteFailed, t } = latest.current;
         try {
           await (action === 'delete' ? onDelete : onArchive)?.();
           return true;
         } catch (reason) {
           setBusy(false);
-          setError(userErrorMessage(reason, t, action === 'delete' ? DELETE_WORDING[kind].failed : ARCHIVE_FAILED[kind]));
+          setError(action === 'delete' && deleteFailed ? t(deleteFailed(reason))
+            : userErrorMessage(reason, t, action === 'delete' ? DELETE_WORDING[kind].failed : ARCHIVE_FAILED[kind]));
           return false;
         }
       },
@@ -99,9 +105,10 @@ export function useCardSwipe(card: RefObject<HTMLElement | null>, { kind, name, 
   }
 
   const deleting = action === 'delete';
+  const Ask = ask;
   return {
     row, swipe, busy, error,
-    tray: action && <div ref={tray} className="parcel-card-swipe__tray">
+    tray: action && <div ref={tray} className={`parcel-card-swipe__tray${deleting ? ' parcel-card-swipe__tray--delete' : ''}`}>
       <div ref={block} className="parcel-card-swipe__block">
         <span ref={ears} className="parcel-card-swipe__ears" />
         <button ref={button} type="button" className="parcel-card-swipe__archive" aria-label={t(deleting ? 'parcel.deleteAria' : 'parcel.archiveAria', { name })}
@@ -110,6 +117,7 @@ export function useCardSwipe(card: RefObject<HTMLElement | null>, { kind, name, 
         </button>
       </div>
     </div>,
-    dialog: asking && createPortal(<DeleteDialog kind={kind} name={question} deleting={false} onCancel={() => answered(false)} onDelete={() => answered(true)} />, document.body),
+    dialog: asking && createPortal(Ask ? <Ask answer={answered} />
+      : <DeleteDialog kind={kind} name={question} deleting={false} onCancel={() => answered(false)} onDelete={() => answered(true)} />, document.body),
   };
 }

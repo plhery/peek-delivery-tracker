@@ -23,6 +23,8 @@ import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from './deviceOr
 import { archiveRecent, forgetAllRecents, freezeRecent, markRecentSeen, noteParcel, recentFor, RECENTS_STORAGE_KEY, rememberParcel, renameParcel } from './recents';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from '../lib/newUpdate';
+import { SWIPE_ACTION_STORAGE_KEY } from '../lib/swipeAction';
+import { NoticeToast } from './parcel/Toast';
 import { WIDGET_SNAPSHOT } from '../lib/widgetBoard';
 import { CARRIER_HANDOFF_STORAGE_KEY, writeCarrierHandoff } from '../lib/carrierHandoff';
 import { DEVICE_POSTCODE_STORAGE_KEY, devicePostcode, saveDevicePostcode } from '../lib/devicePostcode';
@@ -79,6 +81,15 @@ function placedView(id: string, stages: Stage[], owner = true) {
 /** The parcels of this device; the page around them has links of its own. */
 const deviceLinks = () => within(screen.getByRole('region', { name: 'On this device' })).getAllByRole('link');
 const deviceLink = () => within(screen.getByRole('region', { name: 'On this device' })).getByRole('link');
+/** A finger dragging `card` most of the way across the row, left, and letting go. */
+const swipeAway = (card: Element) => act(() => {
+  const pointer = (type: string, clientX: number) => card.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerId: 1, isPrimary: true, pointerType: 'touch', clientX, clientY: 100 }));
+  pointer('pointerdown', 300);
+  pointer('pointermove', 20);
+  pointer('pointerup', 20);
+});
+/** The tray behind a card, which turns red for a delete. */
+const trayOf = (card: Element) => card.closest('.parcel-card-swipe')!.querySelector('.parcel-card-swipe__tray')!;
 /** A reader who asked for less motion gets no recognise beat: the answer hands over at once. */
 const stillMotion = (still: boolean) => vi.stubGlobal('matchMedia', vi.fn((query: string) => ({
   matches: still && query.includes('reduce'), addEventListener: vi.fn(), removeEventListener: vi.fn(),
@@ -1203,6 +1214,77 @@ describe('FrontDoor: on this device', () => {
     await waitFor(() => expect(listed()).toEqual([`/p/${LINK_ID}`, `/p/${OTHER_LINK_ID}`]));
   });
 
+  it('forgets a parcel this device looked up when its card is swiped away and Settings say delete, once its page’s question is answered', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    renameParcel(LINK_ID, 'New sneakers');
+    rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID, owner: false }), now: Date.now() - 60_000 });
+    const { user } = door();
+    render(<NoticeToast />);
+    const card = deviceLinks()[0];
+    expect(card).toHaveAttribute('href', `/p/${LINK_ID}`);
+    // The tray is red, and its action says it deletes.
+    expect(trayOf(card)).toHaveClass('parcel-card-swipe__tray--delete');
+    expect(trayOf(card).querySelector('.parcel-card-swipe__archive')).toHaveAttribute('aria-label', 'Delete New sneakers');
+    swipeAway(card);
+    // The click that ends the swipe opens nothing.
+    fireEvent.click(card);
+    expect(location.pathname).toBe('/');
+    let question = await screen.findByRole('dialog', { name: 'Forget this parcel?' });
+    expect(question).toHaveTextContent('The link stops working and the number is deleted.');
+    expect(counted).toHaveBeenCalledWith('card-swipe-delete');
+    // Cancel brings the card back, and nothing is forgotten.
+    await user.click(within(question).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    await waitFor(() => expect(card.closest('.parcel-card-swipe')).not.toHaveAttribute('data-swipe'));
+    expect(mocks.forget).not.toHaveBeenCalled();
+    expect(recentFor(LINK_ID)).not.toBeNull();
+
+    swipeAway(card);
+    question = await screen.findByRole('dialog', { name: 'Forget this parcel?' });
+    await user.click(within(question).getByRole('button', { name: 'Forget it now' }));
+    await waitFor(() => expect(recentFor(LINK_ID)).toBeNull());
+    expect(mocks.forget).toHaveBeenCalledExactlyOnceWith(LINK_ID, OWNER_KEY);
+    expect(counted).toHaveBeenCalledWith('parcel-link-forget', 'success');
+    expect(counted.mock.calls.filter(([action]) => action.startsWith('card-swipe'))).toEqual([['card-swipe-delete'], ['card-swipe-delete']]);
+    expect(await screen.findByText('Parcel forgotten')).toBeVisible();
+    await waitFor(() => expect(deviceLinks().map((link) => link.getAttribute('href'))).toEqual([`/p/${OTHER_LINK_ID}`]));
+    expect(document.querySelector('.door-archived')).toBeNull();
+    counted.mockRestore();
+  });
+
+  it('takes a parcel shared with this device off it when its card is swiped away to delete, once asked', async () => {
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    rememberParcel({ id: OTHER_LINK_ID, view: testView({ id: OTHER_LINK_ID, owner: false }), now: Date.now() - 60_000 });
+    renameParcel(OTHER_LINK_ID, 'Gift from Ana');
+    const { user } = door();
+    render(<NoticeToast />);
+    const card = deviceLinks().find((link) => link.getAttribute('href') === `/p/${OTHER_LINK_ID}`)!;
+    swipeAway(card);
+    // Its page removes it without forgetting the link, which others still use: the swipe asks as an account's does.
+    const question = await screen.findByRole('dialog', { name: 'Permanently delete Gift from Ana?' });
+    await user.click(within(question).getByRole('button', { name: 'Delete permanently' }));
+    await waitFor(() => expect(recentFor(OTHER_LINK_ID)).toBeNull());
+    expect(mocks.forget).not.toHaveBeenCalled();
+    expect(recentFor(LINK_ID)).not.toBeNull();
+    expect(await screen.findByText('Parcel removed from this device')).toBeVisible();
+  });
+
+  it('says under its card that a parcel couldn’t be forgotten, as its page would, and keeps it', async () => {
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    mocks.forget.mockRejectedValueOnce(new Error('The server answered 500'));
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    const { user } = door();
+    swipeAway(deviceLink());
+    await user.click(within(await screen.findByRole('dialog', { name: 'Forget this parcel?' })).getByRole('button', { name: 'Forget it now' }));
+    const list = screen.getByRole('region', { name: 'On this device' });
+    expect(await within(list).findByRole('alert')).toHaveTextContent('Couldn’t forget this parcel. Try again.');
+    expect(recentFor(LINK_ID)).not.toBeNull();
+    expect(deviceLink()).toHaveAttribute('href', `/p/${LINK_ID}`);
+  });
+
   it('refreshes from its button: the owner asks for a check, a shared link is read as it stands, and it says how it went', async () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
@@ -2082,6 +2164,65 @@ describe('FrontDoor: orders without a tracking number', () => {
     // The page stays open on the order, back on the list.
     expect(within(page).queryByRole('button', { name: 'Restore order' })).toBeNull();
     expect(within(list).queryByRole('group')).toBeNull();
+    counted.mockRestore();
+  });
+
+  it('archives an order its card is swiped away from, with a moment to undo it, each counted', async () => {
+    keepDeviceOrder('Running shoes');
+    keepDeviceOrder('Desk lamp');
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    const { user } = door();
+    const face = card('Running shoes').querySelector('.order-card__face')!;
+    // Archive's tray keeps its colour, and its action waits out of reach until a swipe shows it.
+    expect(trayOf(face)).not.toHaveClass('parcel-card-swipe__tray--delete');
+    const action = trayOf(face).querySelector('.parcel-card-swipe__archive');
+    expect(action).toHaveAttribute('aria-label', 'Archive Running shoes');
+    expect(action).toHaveAttribute('aria-hidden', 'true');
+    swipeAway(face);
+    // The click that ends the swipe opens nothing.
+    fireEvent.click(opens('Running shoes'));
+    expect(screen.queryByRole('dialog', { name: 'Running shoes' })).toBeNull();
+    await waitFor(() => expect(deviceOrders()).toMatchObject([{ name: 'Running shoes', archivedAt: expect.any(String) }, { name: 'Desk lamp' }]));
+    expect(counted).toHaveBeenCalledWith('card-swipe-archive');
+    expect(counted).toHaveBeenCalledWith('order-archive', 'success');
+    const toast = document.querySelector<HTMLElement>('.undo-toast')!;
+    expect(toast).toHaveAttribute('role', 'status');
+    expect(toast).toHaveTextContent('Running shoes archived');
+    const list = screen.getByRole('region', { name: 'On this device' });
+    expect(within(list).getByRole('group')).toHaveTextContent('Archived');
+    await user.click(within(toast).getByRole('button', { name: 'Undo' }));
+    expect(deviceOrders()[0]).not.toHaveProperty('archivedAt');
+    expect(counted).toHaveBeenCalledWith('order-restore', 'success');
+    expect(document.querySelector('.undo-toast')).toBeNull();
+    await waitFor(() => expect([...list.querySelectorAll('.door-device__cards [data-order] strong')].map((found) => found.textContent)).toEqual(['Running shoes', 'Desk lamp']));
+    counted.mockRestore();
+  });
+
+  it('deletes an order its card is swiped away from when Settings say delete, once its page’s question is answered', async () => {
+    localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
+    keepDeviceOrder('Running shoes');
+    keepDeviceOrder('Desk lamp');
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    const { user } = door();
+    render(<NoticeToast />);
+    const face = card('Running shoes').querySelector('.order-card__face')!;
+    expect(trayOf(face)).toHaveClass('parcel-card-swipe__tray--delete');
+    expect(trayOf(face).querySelector('.parcel-card-swipe__archive')).toHaveAttribute('aria-label', 'Delete Running shoes');
+    swipeAway(face);
+    let question = await screen.findByRole('dialog', { name: 'Permanently delete Running shoes?' });
+    expect(question).toHaveTextContent('Its name, note and shop will be erased. This can’t be undone.');
+    expect(counted).toHaveBeenCalledWith('card-swipe-delete');
+    await user.click(within(question).getByRole('button', { name: 'Cancel' }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+    expect(deviceOrders()).toHaveLength(2);
+
+    swipeAway(face);
+    question = await screen.findByRole('dialog', { name: 'Permanently delete Running shoes?' });
+    await user.click(within(question).getByRole('button', { name: 'Delete permanently' }));
+    await waitFor(() => expect(deviceOrders()).toMatchObject([{ name: 'Desk lamp' }]));
+    expect(counted).toHaveBeenCalledWith('order-remove', 'success');
+    expect(await screen.findByText('Running shoes permanently deleted')).toBeVisible();
+    await waitFor(() => expect(screen.getByRole('region', { name: 'On this device' }).querySelectorAll('[data-order]')).toHaveLength(1));
     counted.mockRestore();
   });
 

@@ -43,6 +43,18 @@ export async function removeSharedParcel(linkId: string): Promise<void> {
   trackAction('parcel-link-remove', 'success');
 }
 
+/** Takes a copy no longer updated off this device: nothing is left of it on the server. */
+export function removeFrozenParcel(linkId: string): void {
+  forgetRecent(linkId);
+  trackAction('parcel-link-remove', 'success');
+}
+
+/** What a forget that failed says: the link's own reason, else that it couldn't be forgotten. */
+export function forgetFailedKey(reason: unknown): MessageKey {
+  const key = parcelLinkErrorKey(reason);
+  return key === 'error.generic' ? 'link.forget.failed' : key;
+}
+
 /**
  * Asks once before a parcel is forgotten for good. With `arrived`, it is the
  * owner's gentle exit after "I have it": forget the parcel now, or keep it
@@ -78,8 +90,7 @@ export function ForgetDialog({ onForget, onCancel, arrived }: {
     try {
       await onForget();
     } catch (reason) {
-      const key = parcelLinkErrorKey(reason);
-      setError(key === 'error.generic' ? 'link.forget.failed' : key);
+      setError(forgetFailedKey(reason));
       setWorking(false);
     }
   }

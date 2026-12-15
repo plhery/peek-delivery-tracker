@@ -204,10 +204,13 @@ button .carrier-mark__truck { width: 27px; height: 18px; flex-shrink: 0; stroke:
 /* The postmark keeps its place and size relative to the stamp and reaches past the paper's edge, in an ink that shows on light and dark surfaces. */
 .postage-stamp__cancel { position: absolute; width: 44.4%; aspect-ratio: 1; border: 1px solid rgb(128 132 120 / 55%); border-radius: 50%; bottom: 3.5%; right: -9.7%; }
 .postage-stamp__cancel::after { content: ''; position: absolute; inset: 10%; border: 1px solid rgb(128 132 120 / 32%); border-radius: 50%; }
-/* Swipe to archive: the action rides on the card's edge, then leaps to it past the commit point. */
+/* Swipe to archive or delete: the action rides on the card's edge, then leaps to it past the commit point. */
 .parcel-card-swipe__tray { position: absolute; inset: 0; background: var(--orange-soft); }
 .parcel-card-swipe:not([data-swipe]) .parcel-card-swipe__tray { visibility: hidden; }
 .parcel-card-swipe__block { position: absolute; top: 0; bottom: 0; left: calc(100% - 88px); width: 100%; background: var(--orange-text); }
+/* A delete is the apps' system red, its tray that red at 15%. */
+.parcel-card-swipe__tray--delete { background: color-mix(in srgb, var(--red) 15%, transparent); }
+.parcel-card-swipe__tray--delete .parcel-card-swipe__block { background: var(--red); }
 /* Fills under the card's round corners while the action touches it, and runs on past the row's end: iOS Safari leaves the block
    unpainted under the edge of a same-coloured fill, so an edge inside the action showed the tray as a 1 px line. */
 .parcel-card-swipe__ears { position: absolute; inset: 0 -24px; background: inherit; }

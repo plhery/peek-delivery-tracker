@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreateParcelOrderRequest
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
@@ -115,6 +116,24 @@ data class ShopOrder(val name: String, val orderedOn: LocalDate? = null, val sta
 /** Whether the order waits in the Archived section rather than on the list. */
 val ParcelOrder.isArchived: Boolean
     get() = archivedAt != null
+
+/**
+ * The archived orders the Archived section shows, the last archived first (the iPhone's `ParcelOrders.archived`). A
+ * search or a filter keeps those whose name or note holds the words searched, case and accents aside, under the
+ * Archived status or none, and no carrier chosen: an order has none. The open orders show whatever the search and
+ * filters, as the waits for shops do.
+ */
+fun List<ParcelOrder>.archived(
+    query: String = "",
+    status: ParcelStatusFilter = ParcelStatusFilter.All,
+    carrier: CarrierId? = null,
+): List<ParcelOrder> {
+    if ((status != ParcelStatusFilter.All && status != ParcelStatusFilter.Archived) || carrier != null) return emptyList()
+    val words = query.trimmingWhitespacesAndNewlines().foldingCaseAndDiacritics()
+    return filter { order ->
+        order.isArchived && (words.isEmpty() || listOfNotNull(order.label, order.note).any { it.foldingCaseAndDiacritics().contains(words) })
+    }.sortedByDescending { order -> order.archivedAt?.let(DateParser::date) }
+}
 
 /** The shop a kept order names, with the day it was ordered and its stage; none where it names no shop. */
 val ParcelOrder.shopOrder: ShopOrder?

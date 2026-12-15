@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type MouseEvent, type ReactNode, type RefObject } from 'react';
+import { useCardSwipe } from '../../components/CardSwipe';
 import { CarrierMark } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
 import { MaintenanceStrip } from '../../components/MaintenanceStrip';
 import { PullToRefresh } from '../../components/PullToRefresh';
 import { ToastMark } from '../../components/ToastMark';
-import { listedOrders, OrderCard } from '../../components/orders/OrderCards';
+import { listedOrders, OrderCard, type OrderAction } from '../../components/orders/OrderCards';
 import { OrderPage } from '../../components/orders/OrderPage';
 import { attentionNotice, cardFlag } from '../../lib/cardFlag';
 import { captureCardOrigin, type CardOrigin } from '../../lib/cardTransition';
@@ -18,7 +19,7 @@ import { WorldMap } from '../../components/map/WorldMap';
 import { CardRoute, useParcelRoute } from '../../components/ParcelMap';
 import { PeekAiPhrase, useParcelPeekAi } from '../../components/PeekAi';
 import { ProgressTrack } from '../../components/ProgressTrack';
-import { localizedExpectedDay, useI18n, type Locale } from '../../i18n';
+import { localizedExpectedDay, useI18n, type Locale, type MessageKey } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { ON_THE_WAY, useDeliveredHold } from '../../lib/deliveredHold';
 import type { CardList } from '../../lib/deliveredMove';
@@ -40,16 +41,16 @@ import { shopStopped, useShopStoppedShown } from '../../lib/shopStopped';
 import { ShopCardLine } from '../../components/ShopStoppedNotice';
 import { fromShop, type FromShop } from '../../lib/shops';
 import { currentStage, isDelivered, isFinal } from '../../lib/stages';
-import { bindSwipeRow, type SwipeRow } from '../../lib/swipeRow';
 import { useRefreshAnimation } from '../../lib/useRefreshAnimation';
 import { REFRESH_MESSAGES, refreshOutcome, type RefreshOutcome } from '../../lib/userMessages';
 import type { ParcelWithEvents } from '../../types';
 import { maskedNumber } from '../links';
-import { announceNotice } from '../parcel/Toast';
 import { archiveDeviceOrder, asParcelOrder, changeDeviceOrder, forgetAllDeviceOrders, forgetDeviceOrder, useDeviceOrders, type DeviceOrder } from '../deviceOrders';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles, type DeviceNoteFile } from '../noteFiles';
+import { ForgetDialog, forgetFailedKey, forgetParcel, removeFrozenParcel, removeSharedParcel } from '../parcel/Forget';
 import { Glyph } from '../parcel/glyphs';
 import { useMedia, useNow } from '../parcel/hooks';
+import { announceNotice } from '../parcel/Toast';
 import { parcelDetail, parcelFreshness, parcelHeadline, parcelStage } from '../parcel/summary';
 import { archiveRecent, frozenOnTheWay, hasUnopenedNews, strandedParcels, useRecents, type RecentParcel } from '../recents';
 import { openParcelLink, parcelLinkPath } from '../route';
@@ -139,63 +140,54 @@ const DOOR_CARDS: CardList = {
 
 /** Archives a parcel from its card, under the name the card gives it. */
 type Archive = (recent: RecentParcel, title: string) => void;
+/** Deletes a parcel from its card once asked, as its page does; a refusal is thrown. */
+type Delete = (recent: RecentParcel) => Promise<void>;
+
+/** Whether a parcel's page forgets it everywhere, as the device that looked it up can; any other only leaves this device. */
+const forgets = (recent: RecentParcel) => Boolean(recent.key) && !recent.frozen;
+
+/** The question the parcel's page asks before forgetting it, asked by its card. */
+function ForgetQuestion({ answer }: { answer: (yes: boolean) => void }) {
+  return <ForgetDialog onForget={async () => answer(true)} onCancel={() => answer(false)} />;
+}
 
 /**
- * A card the reader swipes left to archive, as an account's: the action shows beside it, and a long swipe or a throw
- * archives at once. The click that ends a swipe opens nothing.
+ * A card the reader swipes left, as an account's (`CardSwipe.tsx`): the action Settings chose shows beside it, and a
+ * long swipe or a throw takes it. A delete asks first: the parcel's page's own question before forgetting it, else the
+ * account's before it leaves this device. The click that ends a swipe opens nothing.
  */
-function Swipeable({ recent, title, lead = false, onArchive, children }: {
+function Swipeable({ recent, title, card, lead = false, onArchive, onDelete, children }: {
   recent: RecentParcel;
   title: string;
+  /** The card's link. */
+  card: RefObject<HTMLAnchorElement | null>;
   lead?: boolean;
   onArchive?: Archive;
+  onDelete?: Delete;
   children: ReactNode;
 }) {
-  const { t } = useI18n();
-  const row = useRef<HTMLDivElement>(null);
-  const tray = useRef<HTMLDivElement>(null);
-  const block = useRef<HTMLDivElement>(null);
-  const ears = useRef<HTMLSpanElement>(null);
-  const action = useRef<HTMLButtonElement>(null);
-  const swipe = useRef<SwipeRow | null>(null);
-  const [open, setOpen] = useState(false);
-  const [archiving, setArchiving] = useState(false);
-  const latest = useRef({ recent, title, onArchive });
-  useEffect(() => { latest.current = { recent, title, onArchive }; });
-  const swipeable = Boolean(onArchive);
-  useEffect(() => {
-    const card = row.current?.querySelector<HTMLElement>('[data-parcel-link]');
-    if (!swipeable || !row.current || !card || !tray.current || !block.current || !ears.current || !action.current) return;
-    const controller = bindSwipeRow({ row: row.current, card, tray: tray.current, block: block.current, ears: ears.current, action: action.current }, {
-      // The card leaves the list as its parcel does, and the cards after it take its place.
-      reflow: false,
-      onOpenChange: setOpen,
-      onArchiveStart: () => setArchiving(true),
-      onArchive: async () => {
-        const { recent, title, onArchive } = latest.current;
-        onArchive?.(recent, title);
-        return true;
-      },
-    });
-    swipe.current = controller;
-    return () => { controller.destroy(); swipe.current = null; };
-  }, [swipeable, lead]);
-  if (!onArchive) return children;
+  const forgotten = forgets(recent);
+  const { row, swipe, error, tray, dialog } = useCardSwipe(card, {
+    kind: 'parcel', name: title,
+    // The card leaves the list as its parcel does, and the cards after it take its place.
+    reflow: false,
+    onArchive: onArchive && (async () => onArchive(recent, title)),
+    onDelete: onDelete && (() => onDelete(recent)),
+    ask: forgotten ? ForgetQuestion : undefined,
+    deleteFailed: (reason) => forgotten ? forgetFailedKey(reason) : 'link.remove.failed',
+  });
+  if (!tray) return children;
   return <div ref={row} className={`parcel-card-swipe door-swipe${lead ? ' door-swipe--lead' : ''}`}>
     <div className="parcel-card-swipe__clip" onClickCapture={(event) => {
       if (!(event.target instanceof Element) || !event.target.closest('[data-parcel-link]') || !swipe.current?.consumeClick()) return;
       event.preventDefault();
       event.stopPropagation();
     }}>
-      <div ref={tray} className="parcel-card-swipe__tray">
-        <div ref={block} className="parcel-card-swipe__block">
-          <span ref={ears} className="parcel-card-swipe__ears" />
-          <button ref={action} type="button" className="parcel-card-swipe__archive" aria-label={t('parcel.archiveAria', { name: title })}
-            aria-hidden={!open} tabIndex={open ? 0 : -1} disabled={archiving} onClick={() => swipe.current?.archive()}><Icon name="archive" /><span>{t('parcel.archive')}</span></button>
-        </div>
-      </div>
+      {tray}
       {children}
     </div>
+    {error && <p className="parcel-card__error" role="alert">{error}</p>}
+    {dialog}
   </div>;
 }
 
@@ -215,14 +207,15 @@ function CardFlag({ parcel, notice }: { parcel: ParcelWithEvents; notice?: strin
 /**
  * A card of the list, with the parcel's route small at its end once a scan has a place. `arrived` marks one whose
  * parcel has just been delivered; `archived`, one found by a search though archived. `notice` says what a parcel that
- * needs attention needs, and `onArchive` lets the card be swiped away.
+ * needs attention needs, and `onArchive` and `onDelete` let the card be swiped away.
  */
-function DeviceParcel({ recent, arrived = false, archived = false, notice, onArchive }: {
+function DeviceParcel({ recent, arrived = false, archived = false, notice, onArchive, onDelete }: {
   recent: RecentParcel;
   arrived?: boolean;
   archived?: boolean;
   notice?: string;
   onArchive?: Archive;
+  onDelete?: Delete;
 }) {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const { parcel } = recent.snapshot;
@@ -240,8 +233,9 @@ function DeviceParcel({ recent, arrived = false, archived = false, notice, onArc
   const peekAiWords = peekAi && !stale ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime }) !== null);
   const flagged = !stale && !arrived && cardFlag(parcel, notice, t, locale) !== null;
-  return <Swipeable recent={recent} title={title} onArchive={onArchive}><a className={`door-parcel${placed ? ' door-parcel--route' : ''}`} style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined}
-    draggable={onArchive ? false : undefined} onClick={openOnClick(recent.id, shop.shop)}>
+  const link = useRef<HTMLAnchorElement>(null);
+  return <Swipeable recent={recent} title={title} card={link} onArchive={onArchive} onDelete={onDelete}><a ref={link} className={`door-parcel${placed ? ' door-parcel--route' : ''}`} style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined}
+    draggable={onArchive || onDelete ? false : undefined} onClick={openOnClick(recent.id, shop.shop)}>
     {placed && <CardRoute route={route} />}
     <span className="door-parcel__top">{news.said}<CarrierMark carrier={carrier} />{peekAiWords
       ? <span className="door-parcel__dates">{when && <span className="door-parcel__when">{when}</span>}<PeekAiPhrase words={peekAiWords} /></span>
@@ -271,7 +265,7 @@ const LEAD_FLOOR = 150;
  * status as the headline, what is known about its arrival, and its route in
  * the carrier's colours with Pip beside the parcel.
  */
-function LeadParcel({ recent, arrived = false, onArchive }: { recent: RecentParcel; arrived?: boolean; onArchive?: Archive }) {
+function LeadParcel({ recent, arrived = false, onArchive, onDelete }: { recent: RecentParcel; arrived?: boolean; onArchive?: Archive; onDelete?: Delete }) {
   const { t, locale, languageTag, use24HourTime } = useI18n();
   const now = useNow();
   useRoundOverShown(recent.snapshot.parcel.id, parcelRoundOver(recent.snapshot.parcel, now));
@@ -293,8 +287,9 @@ function LeadParcel({ recent, arrived = false, onArchive }: { recent: RecentParc
   const estimate = parcelDeliveryEstimate(parcel, now);
   const peekAiWords = peekAi && !frozenOnTheWay(recent) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime, now }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime, now }) !== null);
-  return <Swipeable recent={recent} title={title} lead onArchive={onArchive}><a className="door-nextup" style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined}
-    draggable={onArchive ? false : undefined} onClick={openOnClick(recent.id, shop.shop)}>
+  const link = useRef<HTMLAnchorElement>(null);
+  return <Swipeable recent={recent} title={title} card={link} lead onArchive={onArchive} onDelete={onDelete}><a ref={link} className="door-nextup" style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined}
+    draggable={onArchive || onDelete ? false : undefined} onClick={openOnClick(recent.id, shop.shop)}>
     <span className="door-nextup__map" aria-hidden="true">
       {route && <WorldMap route={route} mode={defaultMode(route, stage ?? undefined)} time={time} look="tint" labels="ends" context={false}
         live={!stage || !isFinal(stage)} pip={mood && { mood, ceiling: LEAD_CEILING, floor: beside ? undefined : LEAD_FLOOR }} languageTag={languageTag}
@@ -341,16 +336,18 @@ interface OpenDeviceOrder { id: string; origin: CardOrigin | null; forNumber: bo
 
 /**
  * The orders kept on this device, on the cards an account's orders have and in their order, as items of the list
- * they end, after its parcels, so that no cell stays empty between them: each opens its page. A search says which
- * are archived.
+ * they end, after its parcels, so that no cell stays empty between them: each opens its page, and swipes away as an
+ * account's does with `onArchive` and `onDelete`. A search says which are archived.
  */
-function DeviceOrders({ orders, onOpen, marked = false }: {
+function DeviceOrders({ orders, onOpen, onArchive, onDelete, marked = false }: {
   orders: readonly DeviceOrder[];
   onOpen: (page: OpenDeviceOrder) => void;
+  onArchive?: OrderAction;
+  onDelete?: OrderAction;
   marked?: boolean;
 }) {
   return <>{listedOrders(orders.map(asParcelOrder)).map((order) => <li key={order.id}>
-    <OrderCard door order={order} archived={marked && Boolean(order.archived_at)}
+    <OrderCard door order={order} archived={marked && Boolean(order.archived_at)} onArchive={onArchive} onDelete={onDelete}
       onOpen={(_, card, forNumber) => onOpen({ id: order.id, origin: captureCardOrigin(card), forNumber })} />
   </li>)}</>;
 }
@@ -387,7 +384,7 @@ function ArchivedParcels({ archived, orders, onOpen }: { archived: RecentParcel[
  * follow, flagged with what they need, then the rest on their way, the orders
  * still waiting for a tracking number, the past deliveries and the returns.
  * The archived parcels and orders wait folded at its end. A card swipes away to archive,
- * with a moment to undo it, and the list refreshes by its button or a pull. A
+ * with a moment to undo it, or to delete once asked, as Settings choose, and the list refreshes by its button or a pull. A
  * longer list can be searched, archived parcels included, and any downloads
  * as a file. They live in the browser only; forgetting them all also forgets,
  * on the server, the lookups this device made.
@@ -459,8 +456,8 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   const delivered = useDeliveredHold(parcels, watching && !asking && !matches, cards, DOOR_CARDS, ON_THE_WAY.device);
   // What a parcel needs, and whether it is due today, as of the minute.
   const now = useNow();
-  // A card swiped away says so for a moment, with a way to bring it back.
-  const [undo, setUndo] = useState<{ id: string; title: string } | null>(null);
+  // A card swiped away to archive says so for a moment, with a way to bring it back.
+  const [undo, setUndo] = useState<{ kind: 'parcel' | 'order'; id: string; title: string } | null>(null);
   useEffect(() => {
     if (!undo) return;
     const timer = setTimeout(() => setUndo(null), 7_000);
@@ -470,14 +467,44 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
     archiveRecent(recent.id, true);
     trackAction('parcel-archive', 'success');
     setRefreshNotice(null);
-    setUndo({ id: recent.id, title });
+    setUndo({ kind: 'parcel', id: recent.id, title });
+  };
+  const archiveOrder: OrderAction = async (order) => {
+    archiveDeviceOrder(order.id, true);
+    trackAction('order-archive', 'success');
+    setRefreshNotice(null);
+    setUndo({ kind: 'order', id: order.id, title: order.label });
   };
   function restore() {
     if (!undo) return;
-    archiveRecent(undo.id, false);
-    trackAction('parcel-restore', 'success');
+    if (undo.kind === 'parcel') {
+      archiveRecent(undo.id, false);
+      trackAction('parcel-restore', 'success');
+    } else {
+      archiveDeviceOrder(undo.id, false);
+      trackAction('order-restore', 'success');
+    }
     setUndo(null);
   }
+  // A card deleted goes as its page lets it go, and says so in place of any other toast, past the list should it go
+  // with it: a parcel this device looked up is forgotten everywhere, any other leaves this device.
+  function deleted(text: MessageKey, values?: Record<string, string>) {
+    setUndo(null);
+    setRefreshNotice(null);
+    announceNotice(text, values);
+  }
+  const remove: Delete = async (recent) => {
+    const forgotten = forgets(recent);
+    if (forgotten) await forgetParcel(recent.id, recent.key!);
+    else if (recent.frozen) removeFrozenParcel(recent.id);
+    else await removeSharedParcel(recent.id);
+    deleted(forgotten ? 'link.forget.done' : 'link.remove.done');
+  };
+  const removeOrder: OrderAction = async (order) => {
+    forgetDeviceOrder(order.id);
+    trackAction('order-remove', 'success');
+    deleted('app.deletedToast', { name: order.label });
+  };
   // The button says how a refresh went in a toast; a pull, in its own mark.
   const { icon: refreshIcon, busy: refreshing, run: animateRefresh } = useRefreshAnimation();
   const [refreshNotice, setRefreshNotice] = useState<{ text: string; mark: 'pending' | 'success'; working?: boolean } | null>(null);
@@ -544,7 +571,7 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
   const returned = past((parcel) => currentStage(parcel.events, parcel.returnHeld) === 'returned');
   const leadMoving = lead !== null && isActiveParcel(led!.snapshot.parcel);
   const onTheWay = moving.length + Number(leadMoving);
-  const leadCard = lead && <ul className="door-device__list"><li key={lead.id} className="door-device__lead"><LeadParcel recent={lead} arrived={arrived(lead)} onArchive={archive} /></li></ul>;
+  const leadCard = lead && <ul className="door-device__list"><li key={lead.id} className="door-device__lead"><LeadParcel recent={lead} arrived={arrived(lead)} onArchive={archive} onDelete={remove} /></li></ul>;
   return <section className="door-device" aria-labelledby="door-device-title">
     <div className="door-device__heading">
       <h2 id="door-device-title">{t('peek.onThisDevice')}</h2>
@@ -608,21 +635,21 @@ export function DeviceParcels({ onSignIn, onForgotten, onAddNumber, covered = fa
           <h3 id="door-attention-title" className="sr-only">{t('app.needsAttention')}</h3>
           <ul className="door-device__list">
             {attention.map(({ recent, reason }) => <li key={recent.id}>
-              <DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive}
+              <DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} onDelete={remove}
                 notice={arrived(recent) ? undefined : attentionNotice(recent.snapshot.parcel, reason, t, languageTag, now)} />
             </li>)}
           </ul>
         </section>}
         {/* The orders end the parcels on their way, in their list: an odd parcel leaves no empty cell before them. */}
         {(coming.length > 0 || (!matches && listedOrdersHere.length > 0)) && <ul className="door-device__list">
-          {coming.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} /></li>)}
-          {!matches && <DeviceOrders orders={listedOrdersHere} onOpen={openOrderPage} />}
+          {coming.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} onDelete={remove} /></li>)}
+          {!matches && <DeviceOrders orders={listedOrdersHere} onOpen={openOrderPage} onArchive={archiveOrder} onDelete={removeOrder} />}
         </ul>}
         {deliveredOnes.length > 0 && <DeviceSection id="door-past-title" title={t('app.pastDeliveries')} count={deliveredOnes.length} className="door-section--past">
-          {deliveredOnes.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} /></li>)}
+          {deliveredOnes.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} onDelete={remove} /></li>)}
         </DeviceSection>}
         {returned.length > 0 && <DeviceSection id="door-returned-title" title={t('app.returned')} count={returned.length} className="door-section--past">
-          {returned.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} /></li>)}
+          {returned.map((recent) => <li key={recent.id}><DeviceParcel recent={card(recent)} arrived={arrived(recent)} onArchive={archive} onDelete={remove} /></li>)}
         </DeviceSection>}
       </div>
     </PullToRefresh>

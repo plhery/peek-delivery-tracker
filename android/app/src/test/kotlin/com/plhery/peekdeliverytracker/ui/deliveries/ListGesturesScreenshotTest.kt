@@ -23,6 +23,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.ParcelStore
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
@@ -36,7 +37,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The list's gestures on the iPhone the captures were taken on (440 × 956 points at three pixels to the point), in the
- * demo, light and dark: a card swiped open on its action, a card's menu, its delete question (on a tablet too), the Undo
+ * demo, light and dark: a card swiped open on its action, Archive or Delete, a card's menu, its delete question (on a tablet too), the Undo
  * of an archive, the pull halfway to its threshold, and the seal's tick once every parcel has been checked.
  */
 @RunWith(AndroidJUnit4::class)
@@ -103,10 +104,13 @@ class ListGesturesScreenshotTest {
         compose.waitForIdle()
     }
 
-    private fun swipeOpen(dark: Boolean) {
+    private fun swipeOpen(dark: Boolean, action: SwipeAction = SwipeAction.Archive) {
         show(dark)
+        source.swipeAction.value = action
+        compose.waitForIdle()
         swipe("Birthday gift", -60f)
-        compose.screenshot("gestures_swipe_open_${theme(dark)}")
+        val delete = if (action == SwipeAction.Delete) "delete_" else ""
+        compose.screenshot("gestures_swipe_open_$delete${theme(dark)}")
     }
 
     private fun menu(dark: Boolean) {
@@ -163,6 +167,13 @@ class ListGesturesScreenshotTest {
 
     @Test
     fun aCardSwipedOpenInDark() = swipeOpen(dark = true)
+
+    /** With swipes on Delete in Settings: the system's red, as every button that deletes is. */
+    @Test
+    fun aCardSwipedOpenOnDelete() = swipeOpen(dark = false, action = SwipeAction.Delete)
+
+    @Test
+    fun aCardSwipedOpenOnDeleteInDark() = swipeOpen(dark = true, action = SwipeAction.Delete)
 
     @Test
     fun aCardsMenu() = menu(dark = false)

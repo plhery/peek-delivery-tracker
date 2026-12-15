@@ -2,17 +2,20 @@ import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { I18nProvider } from '../i18n';
+import * as analytics from '../lib/analytics';
 import { APPEARANCE_STORAGE_KEY } from '../lib/appearance';
 import { DEVICE_POSTCODE_STORAGE_KEY } from '../lib/devicePostcode';
 import { MARK_NEW_UPDATES_STORAGE_KEY } from '../lib/newUpdate';
 import { SHOW_PEEK_AI_STORAGE_KEY } from '../lib/peekAi';
 import { PLAIN_SITE } from '../lib/site';
+import { SWIPE_ACTION_STORAGE_KEY } from '../lib/swipeAction';
 import { SiteProvider } from '../SiteContext';
 import { GuestSettings } from './GuestSettings';
 
 afterEach(() => {
   window.localStorage.clear();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('GuestSettings', () => {
@@ -26,9 +29,8 @@ describe('GuestSettings', () => {
     await user.click(trigger);
     const sheet = screen.getByRole('dialog', { name: 'Settings' });
     expect(within(sheet).getByText('Kept in this browser only.')).toBeInTheDocument();
-    // No language here: the page's own footer holds it. Nor the swipe's choice: a visitor's swipe always archives.
+    // No language here: the page's own footer holds it.
     expect(within(sheet).queryByRole('combobox', { name: 'Language' })).not.toBeInTheDocument();
-    expect(within(sheet).queryByRole('combobox', { name: 'Swipe left on a card' })).not.toBeInTheDocument();
 
     await user.click(within(sheet).getByRole('button', { name: /Dark/ }));
     expect(window.localStorage.getItem(APPEARANCE_STORAGE_KEY)).toBe('dark');
@@ -59,6 +61,22 @@ describe('GuestSettings', () => {
 
     await user.click(within(sheet).getByRole('button', { name: 'Close' }));
     await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('chooses what a card swiped left does, as an account’s Settings do, and counts it', async () => {
+    const counted = vi.spyOn(analytics, 'trackAction');
+    const user = userEvent.setup();
+    render(<I18nProvider initialLocale="en"><GuestSettings /></I18nProvider>);
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    const swipe = within(screen.getByRole('dialog', { name: 'Settings' })).getByRole('combobox', { name: 'Swipe left on a card' });
+    expect(swipe).toHaveValue('archive');
+    expect(swipe).toHaveAccessibleDescription('Peek asks before deleting anything for good.');
+    const swipeCounts = () => counted.mock.calls.map(([action]) => action).filter((action) => action.startsWith('swipe-action'));
+    expect(swipeCounts()).toEqual(['swipe-action-shown']);
+    await user.selectOptions(swipe, 'delete');
+    expect(swipe).toHaveValue('delete');
+    expect(window.localStorage.getItem(SWIPE_ACTION_STORAGE_KEY)).toBe('delete');
+    expect(swipeCounts()).toEqual(['swipe-action-shown', 'swipe-action-delete']);
   });
 
   it('shows no Peek AI switch on a server with no model', async () => {

@@ -74,7 +74,7 @@ export function OrderMark({ order }: { order: ApiParcelOrder }) {
 
 /**
  * One order's card; on the front door (`door`), a visitor's list draws its own orders with it, as its parcels' cards
- * are, and a search there says which are `archived`.
+ * are, swiped away as they are there, and a search there says which are `archived`.
  */
 export function OrderCard({ order, onOpen, onArchive, onDelete, door = false, archived = false }: {
   order: ApiParcelOrder;
@@ -95,8 +95,9 @@ export function OrderCard({ order, onOpen, onArchive, onDelete, door = false, ar
   const ordered = orderedDay(order, languageTag);
   useShopShown('shop-order-shown', order.id, shop);
   const { row, swipe, busy, error, tray, dialog } = useCardSwipe(faceRef, {
-    kind: 'order', name: order.label, reflow: true,
-    onArchive: !door && onArchive ? () => onArchive(order) : undefined, onDelete: !door && onDelete ? () => onDelete(order) : undefined,
+    // On the front door a card leaves its list as a parcel's does there, the cards after it taking its place.
+    kind: 'order', name: order.label, reflow: !door,
+    onArchive: onArchive && (() => onArchive(order)), onDelete: onDelete && (() => onDelete(order)),
   });
   const open = (forNumber: boolean) => {
     // A press that ends a swipe opens nothing.
@@ -120,11 +121,11 @@ export function OrderCard({ order, onOpen, onArchive, onDelete, door = false, ar
     <span className={door ? 'door-parcel__state' : 'parcel-card__state'}>{status}</span>
   </>;
   const style = orderStyle(order);
-  if (door) return <div className="door-parcel order-card order-card__face" data-order={order.id} data-shop={shop?.id ?? undefined} style={style}>{face}</div>;
-  return <div ref={row} className="parcel-card-swipe order-card" data-order={order.id} data-shop={shop?.id ?? undefined} style={style}>
+  if (door && !tray) return <div className="door-parcel order-card order-card__face" data-order={order.id} data-shop={shop?.id ?? undefined} style={style}>{face}</div>;
+  return <div ref={row} className={`parcel-card-swipe order-card${door ? ' door-swipe' : ''}`} data-order={order.id} data-shop={shop?.id ?? undefined} style={style}>
     <div className="parcel-card-swipe__clip">
       {tray}
-      <div ref={faceRef} className="parcel-card order-card__face">{face}</div>
+      <div ref={faceRef} className={`${door ? 'door-parcel' : 'parcel-card'} order-card__face`}>{face}</div>
     </div>
     {error && <p className="parcel-card__error" role="alert">{error}</p>}
     {dialog}

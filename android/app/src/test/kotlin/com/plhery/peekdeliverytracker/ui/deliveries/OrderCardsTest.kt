@@ -30,7 +30,10 @@ import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.DeviceOrders
 import com.plhery.peekdeliverytracker.core.Localizer
+import com.plhery.peekdeliverytracker.core.ParcelSectionKind
+import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.SwipeAction
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -40,6 +43,7 @@ import com.plhery.peekdeliverytracker.ui.RootHost
 import java.util.UUID
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -53,7 +57,8 @@ import org.robolectric.annotation.GraphicsMode
  * Orders without a tracking number yet: a parcel's card each, in no carrier's colours, after the cards on their way;
  * pressed, the order's page, whose number field adds the number at once where Add would save it as it stands and opens
  * Add with it otherwise; its ••• renames, writes the note, archives or restores and deletes, as its card's swipe archives or deletes. Add keeps an order by its name alone for an
- * account, both fields optional and the button "Add parcel". Guests and the demo get none of it.
+ * account, both fields optional and the button "Add parcel". A search or filters show the archived orders they find
+ * under the Archived header. A guest's orders, kept on this phone, swipe as an account's; the demo has none.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -154,6 +159,28 @@ class OrderCardsTest {
         node(ADD_BUTTON).performClick()
         settle()
     }
+
+    /** The list's search holds `words`, as typed in its field. */
+    private fun search(words: String) {
+        compose.runOnUiThread { deliveries.query = words }
+        settle()
+    }
+
+    private fun filter(status: ParcelStatusFilter = ParcelStatusFilter.All, carrier: CarrierId? = null) {
+        compose.runOnUiThread {
+            deliveries.statusFilter = status
+            deliveries.carrierFilter = carrier
+        }
+        settle()
+    }
+
+    private val archiveHeader = "section-${ParcelSectionKind.Archived.name}"
+
+    /** The Archived header's count, in a custom view. */
+    private fun archivedCount(): String? = compose.onNodeWithTag(sectionCount(ParcelSectionKind.Archived), useUnmergedTree = true)
+        .fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
+
+    private fun phoneOrders(): List<ParcelOrder> = DeviceOrders(source.deviceOrderDefaults).load()
 
     // The list
 
@@ -458,6 +485,92 @@ class OrderCardsTest {
         assertFalse(keys().toString(), key(shoes) in keys())
         // In the page's alert, as a parcel's restore at the limit is.
         assertTrue(says(localizer.errorMessage(full, "order.restoreFailed")))
+    }
+
+    // A search and filters: the archived orders they find under the Archived header (the iPhone's `ParcelOrders.archived`)
+
+    @Test
+    fun aSearchShowsTheArchivedOrderItFindsUnderTheArchivedHeaderCountedThere() {
+        show(orders = listOf(shoes.copy(archivedAt = ParcelOrderFixtures.ARCHIVED_AT), lamp))
+        // By its note's words; no archived parcel matches, the order stands under the header alone.
+        search("Blue")
+        assertTrue(keys().toString(), archiveHeader in keys())
+        node(PARCEL_LIST).performScrollToKey(ARCHIVE_KEY)
+        settle()
+        assertEquals("1", archivedCount())
+        assertTrue(exists(ARCHIVED_ORDER_ROW))
+        // The open order shows whatever the search, as on the iPhone.
+        assertTrue(keys().toString(), key(lamp) in keys())
+        node(ARCHIVED_ORDER_ROW).performClick()
+        settle()
+        assertEquals(shoes.id, shown())
+    }
+
+    @Test
+    fun aSearchThatDoesntFindTheArchivedOrderLeavesItOut() {
+        show(orders = listOf(shoes.copy(archivedAt = ParcelOrderFixtures.ARCHIVED_AT), lamp))
+        search("lamp")
+        assertFalse(keys().toString(), ARCHIVE_KEY in keys() || archiveHeader in keys())
+        assertTrue(keys().toString(), key(lamp) in keys())
+        // Cleared, the order waits on the shelf again.
+        search("")
+        assertTrue(keys().toString(), ARCHIVE_KEY in keys())
+        assertFalse(keys().toString(), archiveHeader in keys())
+    }
+
+    @Test
+    fun theArchivedFilterCountsTheArchivedOrdersWithTheArchivedParcelsAndOtherFiltersLeaveThemOut() {
+        val archived = DemoCards.archived()
+        show(parcels = parcels() + archived, orders = listOf(shoes.copy(archivedAt = ParcelOrderFixtures.ARCHIVED_AT), lamp))
+        filter(ParcelStatusFilter.Archived)
+        node(PARCEL_LIST).performScrollToKey(ARCHIVE_KEY)
+        settle()
+        assertEquals("${archived.size + 1}", archivedCount())
+        assertTrue(exists(ARCHIVED_ORDER_ROW))
+
+        // Under the Active status, or a carrier chosen, no archived order: an order has neither. The carrier's archived
+        // parcels still stand under the header.
+        filter(ParcelStatusFilter.Active)
+        assertFalse(keys().toString(), ARCHIVE_KEY in keys())
+        filter(carrier = archived.first().carrier)
+        node(PARCEL_LIST).performScrollToKey(ARCHIVE_KEY)
+        settle()
+        assertTrue(keys().toString(), archiveHeader in keys())
+        assertFalse(exists(ARCHIVED_ORDER_ROW))
+    }
+
+    // A guest's cards swipe as an account's
+
+    @Test
+    fun aGuestsOrderCardSwipesToTheArchiveOnThisPhoneCountedAsAnAccountsIs() {
+        show(session = AuthenticationState.Welcome, onPhone = listOf(shoes, lamp))
+        scrollTo(shoes)
+        cardAction(text("parcel.archive"))
+        assertNotNull(phoneOrders().single { it.id == shoes.id }.archivedAt)
+        assertFalse(keys().toString(), key(shoes) in keys())
+        undoShown(shoes.label).assertExists()
+        assertEquals(listOf("card-swipe-archive"), source.actions.filter { it.startsWith("card-swipe-") })
+        assertEquals(1, source.actions.count { it == "order-archive" })
+        assertEquals(emptyList<String>(), client.requests)
+    }
+
+    @Test
+    fun withSwipesOnDeleteAGuestsOrderCardAsksBeforeDeletingItFromThisPhone() {
+        show(session = AuthenticationState.Welcome, onPhone = listOf(shoes, lamp))
+        source.swipeAction.value = SwipeAction.Delete
+        settle()
+        scrollTo(shoes)
+        cardAction(text("parcel.delete"))
+        assertEquals(listOf("card-swipe-delete"), source.actions.filter { it.startsWith("card-swipe-") })
+        assertTrue(says(text("order.deleteQuestion")))
+        assertTrue(keys().toString(), key(shoes) in keys())
+        assertEquals(listOf(shoes.id, lamp.id), phoneOrders().map { it.id })
+        node(DELETE_CONFIRM).performClick()
+        settle()
+        assertEquals(listOf(lamp.id), phoneOrders().map { it.id })
+        assertFalse(keys().toString(), key(shoes) in keys())
+        assertEquals(1, source.actions.count { it == "order-remove" })
+        assertEquals(emptyList<String>(), client.requests)
     }
 
     // Add: both fields optional

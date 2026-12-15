@@ -405,6 +405,49 @@ class ParcelOrdersTests {
         assertEquals(listOf(shoes, lamp), store.orders(reader))
     }
 
+    // The archive (the iPhone's `ParcelOrders.archived`)
+
+    private val open = ParcelOrder(id = UUID(0, 1), label = "Desk lamp", createdAt = "2026-10-28T09:00:00.000Z")
+    private val jacket = ParcelOrder(
+        id = UUID(0, 2), label = "Rain jacket", note = "Size M, café colour", createdAt = "2026-10-28T09:00:00.000Z",
+        archivedAt = "2026-12-09T08:00:00.000Z",
+    )
+    private val tent = ParcelOrder(id = UUID(0, 3), label = "Tent", createdAt = "2026-10-28T09:00:00.000Z", archivedAt = "2026-12-11T08:00:00.000Z")
+    private val all = listOf(open, jacket, tent)
+
+    /** The archived orders, off the list, the last archived first; with no search or filter, all of them. */
+    @Test
+    fun theArchiveHoldsTheArchivedOrdersTheLastArchivedFirst() {
+        assertEquals(listOf(tent, jacket), all.archived())
+        assertEquals(listOf(open), all.filterNot { it.isArchived }.settledLast())
+        assertEquals(emptyList<ParcelOrder>(), listOf(open).archived())
+    }
+
+    /** A search keeps the archived orders whose name or note holds its words, case and accents aside, trimmed. */
+    @Test
+    fun aSearchKeepsTheArchivedOrdersWhoseNameOrNoteHoldsItsWords() {
+        assertEquals(listOf(jacket), all.archived(query = "jacket"))
+        assertEquals(listOf(jacket), all.archived(query = "  RAIN Jacket "))
+        assertEquals("Its note too", listOf(jacket), all.archived(query = "size m"))
+        assertEquals("Accents aside", listOf(jacket), all.archived(query = "Cafe"))
+        assertEquals("An open order is never in the archive", emptyList<ParcelOrder>(), all.archived(query = "lamp"))
+        assertEquals(emptyList<ParcelOrder>(), all.archived(query = "bicycle"))
+        assertEquals(listOf(tent, jacket), all.archived(query = " \n"))
+    }
+
+    /** A status keeps them only under All and Archived, and a carrier never: an order has none. */
+    @Test
+    fun aStatusKeepsThemUnderAllAndArchivedAndACarrierNever() {
+        assertEquals(listOf(tent, jacket), all.archived(status = ParcelStatusFilter.All))
+        assertEquals(listOf(tent, jacket), all.archived(status = ParcelStatusFilter.Archived))
+        assertEquals(listOf(jacket), all.archived(query = "jacket", status = ParcelStatusFilter.Archived))
+        for (status in listOf(ParcelStatusFilter.Active, ParcelStatusFilter.Attention, ParcelStatusFilter.Today, ParcelStatusFilter.Delivered)) {
+            assertEquals("$status", emptyList<ParcelOrder>(), all.archived(status = status))
+        }
+        assertEquals(emptyList<ParcelOrder>(), all.archived(carrier = CarrierId("dhl")))
+        assertEquals(emptyList<ParcelOrder>(), all.archived(status = ParcelStatusFilter.Archived, carrier = CarrierId("dhl")))
+    }
+
     @Test
     fun anAccountAndAGuestOwnOrdersAndTheDemoNone() {
         assertEquals(reader, AuthenticationState.SignedIn(AuthUser(reader.id)).ordersOwner)

@@ -110,11 +110,18 @@ describe('an order in the list', () => {
     expect(findOrderCard(order.id)).toBe(open);
   });
 
-  it('draws a visitor\'s order on the front door as its parcels\' cards are, without a swipe', () => {
-    render(<OrderCard order={order} onOpen={vi.fn()} onArchive={vi.fn()} door />);
-    const card = document.querySelector<HTMLElement>(`[data-order="${order.id}"]`)!;
-    expect(card).toHaveClass('door-parcel');
+  it('draws a visitor\'s order on the front door as its parcels\' cards are, swiped as they are there', () => {
+    const { unmount } = render(<OrderCard order={order} onOpen={vi.fn()} onArchive={vi.fn()} onDelete={vi.fn()} door />);
+    let card = document.querySelector<HTMLElement>(`[data-order="${order.id}"]`)!;
+    expect(card).toHaveClass('door-swipe');
+    expect(card.querySelector('.order-card__face')).toHaveClass('door-parcel');
     expect(within(card).getByRole('button', { name: 'Add tracking number' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Archive Shoes from the shop')).toBeInTheDocument();
+    unmount();
+    // One with nothing to swipe to, as a search finds it, is the card alone.
+    render(<OrderCard order={order} onOpen={vi.fn()} door />);
+    card = document.querySelector<HTMLElement>(`[data-order="${order.id}"]`)!;
+    expect(card).toHaveClass('door-parcel');
     expect(card.querySelector('.parcel-card-swipe__tray')).toBeNull();
   });
 
@@ -124,6 +131,7 @@ describe('an order in the list', () => {
     render(<OrderCards orders={[order]} onOpen={vi.fn()} onArchive={onArchive} onDelete={vi.fn()} />);
     const tray = screen.getByLabelText('Archive Shoes from the shop');
     expect(tray).toHaveTextContent('Archive');
+    expect(tray.closest('.parcel-card-swipe__tray')).not.toHaveClass('parcel-card-swipe__tray--delete');
     fireEvent.click(tray);
     await waitFor(() => expect(onArchive).toHaveBeenCalledExactlyOnceWith(order));
     expect(trackAction).toHaveBeenCalledWith('card-swipe-archive');
@@ -133,6 +141,8 @@ describe('an order in the list', () => {
     localStorage.setItem(SWIPE_ACTION_STORAGE_KEY, 'delete');
     const onDelete = vi.fn(async () => {});
     render(<OrderCards orders={[order]} onOpen={vi.fn()} onArchive={vi.fn()} onDelete={onDelete} />);
+    // Its tray is red.
+    expect(screen.getByLabelText('Delete Shoes from the shop').closest('.parcel-card-swipe__tray')).toHaveClass('parcel-card-swipe__tray--delete');
     fireEvent.click(screen.getByLabelText('Delete Shoes from the shop'));
     const question = await screen.findByRole('dialog', { name: 'Permanently delete Shoes from the shop?' });
     expect(question).toHaveTextContent('Order actions');

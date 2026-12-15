@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.ui.screenshot
 import org.junit.Rule
 import org.junit.Test
@@ -13,7 +14,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The archive under the deliveries as the iPhone's list draws it on its captures (A-S39, A-S40): closed, its header
- * alone; and open, the archived parcels' rows on one surface.
+ * alone; and open, the archived parcels' rows on one surface, then the archived orders', each a shipping box in its
+ * shop's ink.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -35,6 +37,12 @@ class ArchiveShelfScreenshotTest {
 
     @Test
     fun openDark() = shot("shelf_open_dark", expanded = true, dark = true)
+
+    @Test
+    fun openWithOrdersLight() = shot("shelf_open_orders_light", expanded = true, orders = archivedOrders)
+
+    @Test
+    fun openWithOrdersDark() = shot("shelf_open_orders_dark", expanded = true, dark = true, orders = archivedOrders)
 
     @Test
     fun openGerman() = shot("shelf_open_de_light", expanded = true, language = AppLanguage.De)
@@ -60,16 +68,21 @@ class ArchiveShelfScreenshotTest {
         language: AppLanguage = AppLanguage.En,
         fontScale: Float = 1f,
         selected: Int? = null,
+        orders: List<ParcelOrder> = emptyList(),
     ) {
         val parcels = DemoCards.archived(language)
         compose.setContent {
             CardHost(language, dark, fontScale) {
                 ArchiveShelf(
                     parcels, expanded = expanded, onExpandedChange = {}, onOpen = {},
-                    selected = selected?.let { parcels[it].id },
+                    selected = selected?.let { parcels[it].id }, orders = orders,
                 )
             }
         }
         compose.screenshot(name)
     }
+
+    /** An order from a shop and one that names none. */
+    private val archivedOrders = listOf(ParcelOrderFixtures.headphones, ParcelOrderFixtures.lamp)
+        .map { it.copy(archivedAt = ParcelOrderFixtures.ARCHIVED_AT) }
 }

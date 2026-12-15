@@ -45,7 +45,7 @@ import { carrierHelp, carrierLinks, FreshnessLine, Notes, NumberSection, Shipmen
 import { FeedbackOverlays, FeedbackQuestion, useParcelFeedback } from './parcel/Feedback';
 import { missingStep, updateIdentity } from './parcel/feedbackModel';
 import { linkFeedbackNotes } from './parcel/feedbackNotes';
-import { ForgetDialog, ForgetFooter, forgetParcel, removeSharedParcel } from './parcel/Forget';
+import { ForgetDialog, ForgetFooter, forgetParcel, removeFrozenParcel, removeSharedParcel } from './parcel/Forget';
 import { GiftNote, GiftSurprise } from './parcel/Gift';
 import { Glyph } from './parcel/glyphs';
 import { MaintenanceStrip, maintenanceText } from '../components/MaintenanceStrip';
@@ -74,7 +74,7 @@ import {
 } from './parcel/summary';
 import { announceNotice, Toast } from './parcel/Toast';
 import { announceKeepOutcome, onKeepOutcome, usePendingKeep, type KeepOutcome } from './pending';
-import { archiveRecent, forgetRecent, recentFor, renameParcel } from './recents';
+import { archiveRecent, recentFor, renameParcel } from './recents';
 import { deviceNoteFilesOf, useAllDeviceNoteFiles } from './noteFiles';
 import { GuestNote } from './parcel/GuestNote';
 import { nonTrackingNote, nonTrackingShape } from './lookup/reading';
@@ -489,8 +489,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   // A copy no longer updated has nothing left on the server: it leaves the device at once.
   function removeFrozen() {
     leave();
-    forgetRecent(linkId);
-    trackAction('parcel-link-remove', 'success');
+    removeFrozenParcel(linkId);
     announceNotice('link.remove.done');
   }
 

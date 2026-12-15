@@ -134,6 +134,8 @@ describe('a card swiped left', () => {
   it('archives it, unless this browser’s Settings say delete', async () => {
     const onArchive = vi.fn(async () => {});
     render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} onArchive={onArchive} onDelete={vi.fn()} />);
+    // Archive's tray keeps its orange.
+    expect(document.querySelector('.parcel-card-swipe__tray')).not.toHaveClass('parcel-card-swipe__tray--delete');
     fireEvent.click(screen.getByLabelText('Archive Winter coat'));
     await waitFor(() => expect(onArchive).toHaveBeenCalledOnce());
     expect(trackAction).toHaveBeenCalledExactlyOnceWith('card-swipe-archive');
@@ -145,6 +147,8 @@ describe('a card swiped left', () => {
     render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} onArchive={vi.fn()} onDelete={onDelete} />);
     const tray = screen.getByLabelText('Delete Winter coat');
     expect(tray).toHaveTextContent('Delete');
+    // A delete's tray is red.
+    expect(tray.closest('.parcel-card-swipe__tray')).toHaveClass('parcel-card-swipe__tray--delete');
     fireEvent.click(tray);
     let question = await screen.findByRole('dialog', { name: 'Permanently delete Winter coat?' });
     expect(question).toHaveTextContent('Its tracking history will be erased. This can’t be undone.');

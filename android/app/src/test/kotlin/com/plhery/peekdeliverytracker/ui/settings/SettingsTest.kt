@@ -1030,6 +1030,23 @@ class SettingsTest {
         assertEquals(1, source.actions.count { it == "swipe-action-shown" })
     }
 
+    /** A guest's Settings offer the same menu, counted as an account's is. */
+    @Test
+    fun aGuestChoosesWhatTheSwipeDoesAsAnAccountDoes() {
+        show(AuthenticationState.Welcome) { isGuest = true }
+        open()
+        node(SETTINGS_SWIPE_ACTION).performScrollTo()
+        settle()
+        assertEquals(1, source.actions.count { it == "swipe-action-shown" })
+        assertEquals(text("settings.swipeArchive"), node(SETTINGS_SWIPE_ACTION).fetchSemanticsNode().config[SemanticsProperties.StateDescription])
+
+        compose.onNodeWithTag(SETTINGS_SWIPE_ACTION_PICKER, useUnmergedTree = true).performClick()
+        settle()
+        tap("$SETTINGS_SWIPE_ACTION.delete")
+        assertEquals(SwipeAction.Delete, source.swipeAction.value)
+        assertEquals(listOf("swipe-action-delete"), source.actions.filter { it.startsWith("swipe-action-") && it != "swipe-action-shown" })
+    }
+
     @Test
     fun pagesPushAndTheBackPopsThemBeforeClosingTheSheet() {
         show { signedInWithEmail(choice = false) }

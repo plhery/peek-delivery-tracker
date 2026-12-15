@@ -39,6 +39,7 @@ import androidx.compose.ui.draw.dropShadow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.isSecondaryPressed
 import androidx.compose.ui.input.pointer.pointerInput
@@ -70,6 +71,7 @@ import com.plhery.peekdeliverytracker.core.ArchiveSwipePose
 import com.plhery.peekdeliverytracker.core.ArchiveSwipeState
 import com.plhery.peekdeliverytracker.core.Brand
 import com.plhery.peekdeliverytracker.core.Size as SwipeSize
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.SwipeSpring
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.ExperimentalSurfaceShadow
@@ -417,7 +419,8 @@ internal fun rememberArchiveSwipe(state: DeliveriesState, parcelId: UUID, action
  * focus, outside the row's cut, which would hide a ring drawn by the card ([LocalCardInteractions]).
  *
  * While `excluded`, the action's strip is kept from the system's back gesture ([keptFromBack]). The action shows
- * `title` and `symbol`: Archive's, or Delete's where Settings has swipes delete ([DeliveriesState.swiped]).
+ * `title` with `action`'s symbol and colours ([trayColors]): Archive's, or Delete's where Settings has swipes delete
+ * ([DeliveriesState.swiped]).
  */
 @Composable
 internal fun SwipeToArchive(
@@ -427,7 +430,7 @@ internal fun SwipeToArchive(
     shadow: Boolean,
     modifier: Modifier = Modifier,
     excluded: Boolean = false,
-    symbol: String = "archivebox.fill",
+    action: SwipeAction = SwipeAction.Archive,
     card: @Composable (Modifier) -> Unit,
 ) {
     val shape = ContinuousRoundedShape(cornerRadius)
@@ -446,7 +449,7 @@ internal fun SwipeToArchive(
             .onGloballyPositioned { origin = it.positionInWindow() }
             .pointerInput(swipe) { archivePan(swipe) { origin } },
     ) {
-        ActionLayers(swipe, title, symbol, Modifier.matchParentSize())
+        ActionLayers(swipe, title, action, Modifier.matchParentSize())
         CompositionLocalProvider(LocalCardInteractions provides interactions) {
             card(Modifier.offset { IntOffset(-(swipe.cardOffset() * density.density).toInt(), 0) })
         }
@@ -561,17 +564,29 @@ internal const val PRESS_DELAY = 50L
 internal val PRESS_SLOP = 6.dp
 
 /**
+ * The tray's colours for `action`, the action's own and the soft shade between it and the card (the iPhone's
+ * `SwipeAction.tint` and `softTint`): Archive's the warning orange; Delete's the system's red, as every button that
+ * deletes is, its shade that red at 15 % over the page.
+ */
+@Composable
+internal fun trayColors(action: SwipeAction): Pair<Color, Color> {
+    val colors = PeekTheme.colors
+    return when (action) {
+        SwipeAction.Archive -> colors.warning to colors.warningSoft
+        SwipeAction.Delete -> colors.red to colors.red.copy(alpha = colors.red.alpha * 0.15f)
+    }
+}
+
+/**
  * A soft tray behind the card, and the action that rides on the card's edge until it is fully shown, then leaps to
  * that edge past the commit point; on the way out its label moves to the middle of the row. Hidden at rest, so no
  * colour shows through the card's corners.
  */
 @Composable
-private fun ActionLayers(swipe: ArchiveSwipe, title: String, symbol: String, modifier: Modifier) {
-    val colors = PeekTheme.colors
-    val warning = colors.warning
-    val warningSoft = colors.warningSoft
+private fun ActionLayers(swipe: ArchiveSwipe, title: String, action: SwipeAction, modifier: Modifier) {
+    val (tint, soft) = trayColors(action)
     val density = LocalDensity.current
-    val action = ArchiveSwipeState.ACTION_WIDTH
+    val actionWidth = ArchiveSwipeState.ACTION_WIDTH
     Box(
         modifier
             .graphicsLayer { alpha = if (swipe.visible() > 0.25) 1f else 0f }
@@ -579,23 +594,23 @@ private fun ActionLayers(swipe: ArchiveSwipe, title: String, symbol: String, mod
                 val shown = swipe.shown()
                 val width = size.width / density.density
                 val visible = min(shown.reveal, width.toDouble())
-                val tray = max(0.0, action - visible)
-                val shift = shown.spread * max(0.0, visible - action)
-                val blockStart = tray + width - action - shift
-                val gap = (1 - shown.spread) * max(0.0, visible - action)
+                val tray = max(0.0, actionWidth - visible)
+                val shift = shown.spread * max(0.0, visible - actionWidth)
+                val blockStart = tray + width - actionWidth - shift
+                val gap = (1 - shown.spread) * max(0.0, visible - actionWidth)
                 val unit = density.density
-                drawRect(warningSoft, topLeft = Offset((tray * unit).toFloat(), 0f))
-                drawRect(warning, topLeft = Offset((blockStart * unit).toFloat(), 0f), size = Size(width * unit, size.height))
+                drawRect(soft, topLeft = Offset((tray * unit).toFloat(), 0f))
+                drawRect(tint, topLeft = Offset((blockStart * unit).toFloat(), 0f), size = Size(width * unit, size.height))
                 // Only while the action touches the card; otherwise the tray shows in the gap. It stays solid across
                 // the last few points of a leap, which would leave a hairline of tray.
                 val reach = (1 - (gap - 3) / 6).coerceIn(0.0, 1.0).toFloat()
                 drawRect(
-                    warning, topLeft = Offset(((blockStart - REACH) * unit).toFloat(), 0f), size = Size((REACH * unit).toFloat(), size.height),
+                    tint, topLeft = Offset(((blockStart - REACH) * unit).toFloat(), 0f), size = Size((REACH * unit).toFloat(), size.height),
                     alpha = reach,
                 )
             },
     ) {
-        ActionButton(swipe, title, symbol)
+        ActionButton(swipe, title, action.symbol)
     }
 }
 

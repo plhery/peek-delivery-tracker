@@ -24,6 +24,7 @@ import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.height
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -40,7 +41,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * A card swiped to the archive on a phone (A-G01–G03): which drags the swipe takes and which it leaves to the list,
  * opening, flicking, throwing and dragging past the commit point, cards left open, a tap that closes, TalkBack's
- * action, and the Undo that follows.
+ * action, and the Undo that follows; a guest's card swipes as an account's, and with swipes on Delete asks first.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -51,9 +52,9 @@ class ArchiveSwipeTest {
 
     private lateinit var source: FakeDeliveries
 
-    private fun show(reduceMotion: Boolean = false) {
-        source = FakeDeliveries(DemoCards.parcels(), AuthenticationState.Demo)
-        compose.setContent { RootHost(state = AuthenticationState.Demo, source = source, reduceMotion = reduceMotion) }
+    private fun show(reduceMotion: Boolean = false, session: AuthenticationState = AuthenticationState.Demo) {
+        source = FakeDeliveries(DemoCards.parcels(), session).apply { isGuest = session == AuthenticationState.Welcome }
+        compose.setContent { RootHost(state = session, source = source, reduceMotion = reduceMotion) }
         compose.waitForIdle()
     }
 
@@ -245,6 +246,40 @@ class ArchiveSwipeTest {
             val labels = compose.card(name).fetchSemanticsNode().config.getOrNull(SemanticsActions.CustomActions).orEmpty().map { it.label }
             assertEquals(name, listOf("Archive"), labels)
         }
+    }
+
+    // A guest's card, whose parcels live on this phone
+
+    @Test
+    fun aGuestsCardSwipesToTheArchiveAndIsCountedAsAnAccountsIs() {
+        show(session = AuthenticationState.Welcome)
+        drag("Birthday gift", distance = -60f)
+        compose.onNode(hasTestTag(ARCHIVE_ACTION) and hasClickAction()).assertContentDescriptionEquals("Archive").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(DemoCards.parcel("Birthday gift").id), source.archived)
+        undoShown("Birthday gift").assertExists()
+        assertEquals(listOf("card-swipe-archive"), source.actions.filter { it.startsWith("card-swipe-") })
+    }
+
+    @Test
+    fun withSwipesOnDeleteAGuestsCardAsksBeforeDeletingIt() {
+        show(session = AuthenticationState.Welcome)
+        source.swipeAction.value = SwipeAction.Delete
+        compose.waitForIdle()
+        drag("Birthday gift", distance = -60f)
+        compose.onNode(hasTestTag(ARCHIVE_ACTION) and hasClickAction()).assertContentDescriptionEquals("Delete").performClick()
+        compose.waitForIdle()
+        assertEquals(listOf("card-swipe-delete"), source.actions.filter { it.startsWith("card-swipe-") })
+        compose.onNode(hasText("Delete this parcel permanently?"), useUnmergedTree = true).assertExists()
+        assertEquals(emptyList<Any>(), source.deleted + source.archived)
+        // The card stays while it asks, under the question.
+        compose.onNode(cardNamed("Birthday gift"), useUnmergedTree = true).assertExists()
+
+        compose.onNodeWithTag(DELETE_CONFIRM).performClick()
+        compose.waitForIdle()
+        assertEquals(listOf(DemoCards.parcel("Birthday gift").id), source.deleted)
+        assertEquals(emptyList<Any>(), source.archived)
+        compose.onNode(cardNamed("Birthday gift") and hasAnyAncestor(hasTestTag(PARCEL_LIST))).assertDoesNotExist()
     }
 
     @Test

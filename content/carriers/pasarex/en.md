@@ -31,9 +31,9 @@ PasarEX groups scan rows under broad category headings on its tracker (`COMMENTS
 | `Ingresó a bodega` / `Package received in warehouse.` / `Shipment in warehouse.` / `Reception of consolidated cargo at a station.` | Checked into a PasarEX warehouse or destination station between legs of the domestic route. |
 | `Package in transit` / `Package in ground transit` / `Package in air transit.` | Moving by road or air between PasarEX stations. |
 | `Vuelo retrasado` / `International flight delayed.` | The international flight is delayed; the parcel stays in transit. |
-| `Applies to cargo that may experience delivery delays due to disturbances or protests` / `Applies to shipments that go out on route and the courier is unable to make a delivery attempt.` | Service or route delay advisory without a door attempt; the shipment remains in transit. |
+| `Applies to cargo that may experience delivery delays due to disturbances or protests` / `Applies to shipments that go out on route and the courier is unable to make a delivery attempt.` | A delay notice: possible disruption from protests, or a round that ended without trying your door. Peek shows the parcel as "In transit". |
 | `Shipment left to local route for final delivery` | Out on a local delivery route with the courier today. |
-| `No one at home at the time of delivery` | The courier attempted delivery with no one at the address; wait for the next delivery round. |
+| `No one at home at the time of delivery` | The courier tried to deliver but found no one at the address. If no new round follows, contact PasarEX. |
 | `Shipment delivered in perfect condition` | Delivered to the recipient's address. |
 
 A notice such as `A delivery agreement has been made with the consignee` records an arrangement during the round without changing the parcel's stage.
@@ -47,7 +47,7 @@ Because PasarEX clears cross-border imports directly as a customs broker before 
 
 ## Tracking PasarEX with Peek
 
-Paste an `AMZPSR` + 9-digit number (for example `AMZPSR482917360`, invented) or a tracking.pasarex.com link (`/` or `/tracking` with `awb=`) into [Peek](/), which follows more than 5,500 carriers. Peek recognises both at once as PasarEX by shape or host alone — without checking tracking services — and queries PasarEX directly. For any other PasarEX guide number (6 to 30 letters and digits with at least one digit), Peek does not ask PasarEX automatically: tap "Change" (or "Change carrier") and pick PasarEX manually.
+Paste an `AMZPSR` + 9-digit number (for example `AMZPSR482917360`, invented) or a tracking.pasarex.com link (`/` or `/tracking` with `awb=`) into [Peek](/), which follows more than 5,500 carriers. Peek recognises both at once as PasarEX from the number's shape or the link alone — without checking tracking services — and queries PasarEX directly. For any other PasarEX guide number (6 to 30 letters and digits with at least one digit), Peek can't tell PasarEX from the shape: it may still find it through a tracking service, but to be sure, tap "Change" (or "Change carrier") and pick PasarEX yourself.
 
 PasarEX's tracker requires an interactive verification step on each lookup, which Peek handles automatically. Peek reads every scan's wording, city and time and lists them newest first rather than by PasarEX's headings. PasarEX gives local times without an offset: Peek dates each on its city's zone (New York time for Miami, Bogotá time for Bogotá, Medellín and Cali, and Santiago, Panama or Barbados time for those places), a scan without a city on its neighbour's, else on Bogotá time, and shows every scan on your device's clock. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. PasarEX's tracker does not publish an estimated delivery date, weight, or proof of delivery. Once PasarEX's own tracker answers, "Open the PasarEX website" under the number opens the tracking.pasarex.com link you added the parcel from when there is one, or tracking.pasarex.com/?awb=… otherwise; while only a tracking service has answered, the link opens that service's site (such as "Open the 17TRACK website").
 
@@ -93,10 +93,10 @@ In Colombia, call +57 601 384 7000, +57 601 390 6000 (Bogotá PQR line) or +57 6
 
 :::sources
 - [PasarEX Colombia](https://pasarex.com/co/) – services, countries served, Miami logistics centre, multimodal routes from China
-- [PasarEX Colombia — Soporte y PQR](https://pasarex.com/co/soporte/) – Colombia, Chile, Panama and Barbados phone lines, sac@pasar.net, pqr@pasar.net, Law 1369/2009 and CRC Resolution 5050/2016 claim and PQR deadlines
+- [PasarEX Colombia — Soporte y PQR](https://pasarex.com/co/soporte/) – Colombia, Chile, Panama and Barbados phone lines, sac@pasar.net, pqr@pasar.net, Law 1369/2009 and CRC Resolution 5050/2016 claim and PQR deadlines and the documents a claim needs
 - [PasarEX Colombia — Nosotros](https://pasarex.com/co/nosotros/) – PASAR EXPRESS SAS overview
 - [PasarEX Chile](https://pasarex.com/cl/) – founded in Colombia in 1993, Chile phone +56 2 2571 7500 and clgestionpe@pasar.net
 - [PasarEX Panamá](https://pasarex.com/pa/) – Panama phone +507 836 0399, pagestionpe@pasar.net and pqr@pasar.net
-- [PasarEX: Tracking portal](https://tracking.pasarex.com/) – public tracking page (`?awb=`)
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^AMZPSR\d{9}$` high-confidence detection rule, `tracking.pasarex.com` link rule, 60-minute refresh floor, Spanish and English scan map and local-clock city dating
+- [PasarEX: Tracking portal](https://tracking.pasarex.com/) – PasarEX's public tracker
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `AMZPSR` + 9 digits recognised at once, tracking.pasarex.com link rule, reCAPTCHA check on each lookup, 60-minute refresh floor, what the tracker shows (no delivery date, weight or proof of delivery), Spanish and English scan map and local-clock city dating
 :::

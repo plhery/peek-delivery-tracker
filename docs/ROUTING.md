@@ -1308,7 +1308,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   since the handoff (a scan with only its wall clock, on every clock; a scan it places in a country the origin delivers in
   and it does not is the origin's, as USPS tells China Post's export scans) and shows no delivery round, problem, delivery or return (JRT hands a parcel
   to DHL at the shipper's pre-advice and flies it days later), the origin is asked after the
-  partner's answer every 3 h, for up to 14 days after the handoff. A partner whose lookup fails
+  partner's answer every 3 h, for up to 14 days after the handoff. When the partner's identity
+  policy reads the origin's rows as its own (Royal Mail's tracker answers for Parcelforce), the
+  origin's scans that the partner lists at the same instant, matching by the policy, are left out
+  of the check, so each scan is stored once (`sharedNetworkCopies`). A partner whose lookup fails
   stops none of this: the origin is asked as it would have been, the partner's stored rows and
   the parcel's stage judging whether the partner still only announces the parcel. Its scans new
   to the parcel are stored with the failure, which keeps the stage, summary and watermark, except for

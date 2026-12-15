@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { JsonObject } from './types';
-import { datedObservations, filledPlaceholders, heldPastFirstStored, misdatedCopies, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, sharedScans, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { datedObservations, filledPlaceholders, heldPastFirstStored, misdatedCopies, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, sharedNetworkCopies, sharedScans, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 
 // New events carry the sync's ISO spelling; stored rows come back from
 // PostgREST with an explicit +00:00 offset. Both name the same instant.
@@ -513,6 +513,34 @@ describe('a scan its source dates in two feeds, to the minute and to the second'
     expect(sameInstantIdentities([appScan, app('again', '2026-10-20T08:15:59.000Z')], [guestRow], 'dpd-de').size).toBe(0);
     const other = (row: JsonObject) => ({ ...row, provider_event_id: String(row.provider_event_id).replace('dpd-de:', 'dhl-express:') });
     expect(sameInstantIdentities([other(appScan)], [other(guestRow)], 'dhl-express').size).toBe(0);
+  });
+});
+
+describe("the earlier carrier's copies of the scans a handover's answer lists", () => {
+  // Royal Mail's answer for a Parcelforce parcel lists Parcelforce's scans at the same instant with the same code (synthetic).
+  const scan = (source: string, name: string, occurredAt: string, code: string, extra: JsonObject = {}) => ({
+    package_id: 'package-1', provider_event_id: `${source}:${name}`, occurred_at: occurredAt, stage: 'in_transit',
+    description: 'Item received at hub', location: 'Example Hub', raw_data: { provider_code: code }, ...extra });
+  const royal = [scan('royal-mail', 'hub', '2026-12-13T14:17:07Z', 'EVIAV'),
+    scan('royal-mail', 'round', '2026-12-14T04:58:57Z', 'EVGPD', { stage: 'out_for_delivery', description: 'Out for delivery' })];
+  const parcelforce = [scan('parcelforce', 'hub', '2026-12-13T14:17:07Z', 'EVIAV'),
+    scan('parcelforce', 'round', '2026-12-14T04:58:57Z', 'EVGPD', { stage: 'out_for_delivery', description: 'Out for delivery' }),
+    scan('parcelforce', 'collected', '2026-12-12T09:00:00Z', 'EVPPA', { stage: 'accepted', description: 'Collected' })];
+
+  it('leaves out each scan the answering carrier lists too, and keeps the rest', () => {
+    expect([...sharedNetworkCopies(parcelforce, royal, 'royal-mail', 'parcelforce')]).toEqual(['parcelforce:hub', 'parcelforce:round']);
+    expect([...sharedNetworkCopies(royal, parcelforce, 'parcelforce', 'royal-mail')]).toEqual(['royal-mail:hub', 'royal-mail:round']);
+  });
+
+  it("needs the same instant and code (Royal Mail's policy), one match each way, and carriers whose policy shares rows", () => {
+    for (const different of [
+      { occurred_at: '2026-12-13T14:17:08Z' }, { raw_data: { provider_code: 'EVDAC' } }, { raw_data: {} },
+    ]) expect(sharedNetworkCopies([{ ...parcelforce[0]!, ...different }], royal, 'royal-mail', 'parcelforce').size).toBe(0);
+    expect(sharedNetworkCopies(parcelforce, [...royal, { ...royal[0]!, provider_event_id: 'royal-mail:again' }], 'royal-mail', 'parcelforce'))
+      .toEqual(new Set(['parcelforce:round']));
+    const other = (row: JsonObject) => ({ ...row, provider_event_id: String(row.provider_event_id).replace('royal-mail:', 'dhl:') });
+    expect(sharedNetworkCopies(parcelforce, royal.map(other), 'dhl', 'parcelforce').size).toBe(0);
+    expect(sharedNetworkCopies(royal, royal, 'royal-mail', 'royal-mail').size).toBe(0);
   });
 });
 

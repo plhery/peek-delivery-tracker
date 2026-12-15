@@ -223,6 +223,41 @@ export function sameInstantIdentities(
 }
 
 /**
+ * The earlier carrier's scans a handover's answer carries that the answering carrier lists too, by the answering
+ * carrier's policy when it shares rows with the earlier one (`storedSources`): Royal Mail and Parcelforce read one
+ * network, and Royal Mail's answer for a Parcelforce parcel lists its scans at the same instant with the same code.
+ * Each copy would claim its own stored row, so neither could take the other's over and both would be stored. The
+ * earlier carrier's copy is left out; the answering carrier's stores the scan once.
+ */
+export function sharedNetworkCopies(
+  earlier: readonly JsonObject[],
+  events: readonly JsonObject[],
+  sourceCarrierId: string,
+  earlierCarrierId: string,
+): Set<string> {
+  const copies = new Set<string>();
+  const policy = sameInstantIdentityPolicy(sourceCarrierId, { supportsScanMatching: true });
+  if (!policy || sourceCarrierId === earlierCarrierId || !policy.storedSources.includes(earlierCarrierId)) return copies;
+  const own = byInstant(events.filter((event) => identity(event).startsWith(`${sourceCarrierId}:`) && !observedOnly(event)));
+  const theirs = byInstant(earlier.filter((event) => identity(event).startsWith(`${earlierCarrierId}:`) && !observedOnly(event)));
+  const matchEach = policy.requireProviderCode || (policy.matchEachScan === true && policy.matches !== undefined);
+  const matches = (scan: JsonObject, copy: JsonObject) => {
+    const code = providerCode(scan);
+    if (policy.requireProviderCode && (!code || code.toLowerCase() === 'unknown' || code !== providerCode(copy))) return false;
+    return !policy.matches || policy.matches(scanEvidence(scan), scanEvidence(copy));
+  };
+  for (const [instant, scans] of own) {
+    const rows = theirs.get(instant) ?? [];
+    if (!matchEach && (scans.length !== 1 || rows.length !== 1)) continue;
+    for (const scan of scans) {
+      const matching = rows.filter((row) => matches(scan, row));
+      if (matching.length === 1 && scans.filter((other) => matches(other, matching[0]!)).length === 1) copies.add(identity(matching[0]!));
+    }
+  }
+  return copies;
+}
+
+/**
  * One scan its source restated with or without its milliseconds: Royal Mail
  * first dated a locker drop-off 16:31:18.092, then 16:31:18. The same second,
  * one of the times that whole second, the same location and wording apart

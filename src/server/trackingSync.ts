@@ -53,7 +53,7 @@ import { PushDispatchError, type CompositePushNotificationService, type PushChan
 import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
 import { providerAllowed } from './providerPolicy';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, filledPlaceholders, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedScans, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, filledPlaceholders, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -3360,9 +3360,14 @@ export class TrackingSyncService {
           || summaryBehindScan(summaryText, progressEvent))
           ? String(progressEvent.description ?? '').trim() || null : null;
         // The delivery carrier answers for the parcel's stage: the earlier
-        // carrier's stage, seen without a time of its own, dates no row.
-        const earlierEvents = fetched.earlierResult && fetched.earlierCarrierId
+        // carrier's stage, seen without a time of its own, dates no row. Its
+        // copies of the scans the delivery carrier lists too are left out
+        // (`sharedNetworkCopies`): Royal Mail and Parcelforce store one row a scan.
+        const earlierBuilt = fetched.earlierResult && fetched.earlierCarrierId
           ? buildEvents(parcel, fetched.earlierResult, fetched.earlierCarrierId, undefined, normalizedEvents) : [];
+        const copies = fetched.earlierCarrierId
+          ? sharedNetworkCopies(earlierBuilt, normalizedEvents, sourceCarrierId!, fetched.earlierCarrierId) : new Set<string>();
+        const earlierEvents = earlierBuilt.filter((event) => !copies.has(String(event.provider_event_id)));
         // Unless the earlier carrier, asked again, has followed the parcel far past everything the partner shows.
         const partnerAt = Math.max(...[newestEvents[0]?.occurred_at,
           eventTimestamp(result!.last_update, resultTimezone(sourceCarrierId!, result!))]

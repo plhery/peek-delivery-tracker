@@ -313,6 +313,10 @@ settings with `node scripts/check-mac-entitlements.mjs`; before uploading a Mac 
 signed app too with `node scripts/check-mac-entitlements.mjs --app PATH`. Change the list in the
 same commit as an entitlement.
 
+Android draws each SF Symbol the app names with a Material Symbols outline from
+`android/tools/material-symbols.tsv`. Before pushing a new `systemName:` or `systemImage:`, run
+`sh android/tools/check-symbol-table.sh`; the iPhone workflow runs it too, and it says how to add a missing symbol.
+
 To run the unit tests, swap `build` for `test`, name a real simulator, for example
 `-destination 'platform=iOS Simulator,name=iPhone 18 Pro'`, and add
 `-parallel-testing-enabled NO`: parallel testing boots a clone of the simulator for each

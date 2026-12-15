@@ -36,6 +36,16 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: node scripts/ci-changes.mjs ios.yml
 
+  # Android draws each SF Symbol the app names from its own table, so a symbol new in ios/ fails here, on its own
+  # commit and within a minute, rather than later in Android's tests. A job of its own: the native suites still run.
+  symbols:
+    name: Android symbol table
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - run: sh android/tools/check-symbol-table.sh
+
   ios:
     name: Native iPhone app
     needs: changes

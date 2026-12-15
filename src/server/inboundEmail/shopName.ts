@@ -1,5 +1,7 @@
 import 'server-only';
 
+import { site } from './carrierSender';
+
 /**
  * A carrier's email names the shop it carries for, in its subject ("Colis de Example Shop livré", "Paket von
  * Example Shop ist unterwegs", "Your Example Shop shipment is on its way"), in its first sentence ("Ihre Sendung
@@ -261,11 +263,32 @@ function withoutWarehouse(name: string): string {
  * it was. `origin` is the address that wrote the email.
  */
 export function shopNameOf(sender: string, origin = '', text = ''): string {
-  // An address without a name gives only its domain: the shop's thanks in its text say how it calls itself.
-  const thanked = text && domainOnly(sender, origin) ? named(THANKED, text.slice(0, MOST_TEXT_LENGTH)) : '';
-  if (thanked) return thanked;
+  // An address without a name gives only its domain: the shop's thanks in its text say how it calls itself, or else,
+  // for a domain the shop didn't write itself ("Example.de" is its own), the domain's name as the text writes it.
+  if (text && domainOnly(sender, origin)) {
+    const top = text.slice(0, MOST_TEXT_LENGTH);
+    const written = named(THANKED, top) || (sender === sender.toLowerCase() ? writtenName(sender, top) : '');
+    if (written) return written;
+  }
   const shop = withoutTeam(sender, origin);
   return tidy(shop) || shop;
+}
+
+/**
+ * The domain's name as a word of the shop's text, with its capitals: "example.co" writing "Your Example order" is
+ * "Example". Written in small letters only, or as part of a link, an address or a domain ("example.co"), it is no name.
+ */
+function writtenName(domain: string, text: string): string {
+  const name = site(domain)?.name ?? '';
+  if (!/^[\p{L}\p{N}]{3,}$/u.test(name)) return '';
+  const spellings = new Map<string, number>();
+  for (const [word] of text.matchAll(new RegExp(String.raw`(?<![\p{L}\p{N}@./_-])${name}(?![\p{L}\p{N}@/_-]|\.[\p{L}\p{N}])`, 'giu'))) {
+    if (word !== word.toLowerCase()) spellings.set(word, (spellings.get(word) ?? 0) + 1);
+  }
+  // The way most of its words write it, before a heading's capitals.
+  const capitals = (word: string) => (word === word.toUpperCase() ? 1 : 0);
+  const [best] = [...spellings].sort(([a, many], [b, more]) => capitals(a) - capitals(b) || more - many);
+  return best ? tidy(best[0]) : '';
 }
 
 /** Whether the sender's name is only the domain of its address, as an address without a name is called. */

@@ -264,6 +264,24 @@ describe('a shop known only by its address', () => {
     // A domain that is not the address's is the name its sender gave.
     expect(shopNameOf('example.org', 'no-reply@example-shop.com', 'Thank you for shopping at Other Shop.')).toBe('example.org');
   });
+
+  it('writes the domain\'s name as its text does', () => {
+    const named = (text: string, sender = 'examplo.co', origin = 'orders@examplo.co') => shopNameOf(sender, origin, text);
+    expect(named('Your Examplo order has partially shipped!\nVisit https://www.examplo.co/account')).toBe('Examplo');
+    expect(named('YOUR EXAMPLO ORDER\nThanks, the ExamPlo crew. ExamPlo ships fast.')).toBe('ExamPlo');
+    // In capitals only, it is said as a name, or as initials when short.
+    expect(named('EXAMPLOS\nEXAMPLO')).toBe('Examplo');
+    expect(named('Your QXZ order', 'qxz.shop', 'orders@qxz.shop')).toBe('QXZ');
+    expect(named('Hello from Examplo.', 'examplo.co.uk', 'news@mail.examplo.co.uk')).toBe('Examplo');
+    // In small letters, in a link, an address or a domain only, it is no name; nor a name the sender gave.
+    for (const text of ['your examplo order', 'See www.examplo.co or https://examplo.co/track', 'Write to help@examplo.co',
+      'Shop at Examplo.co today', ''])
+      expect(named(text)).toBe('examplo.co');
+    expect(named('Your Examplo order', 'Other Shop')).toBe('Other Shop');
+    expect(named('Your Examplo order', 'Examplo.co')).toBe('Examplo.co');
+    // Thanks that name the shop come first.
+    expect(named('Your Examplo order\nThank you for shopping at Examplo Home.')).toBe('Examplo Home');
+  });
 });
 
 describe('an email eBay passes on from one of its members', () => {

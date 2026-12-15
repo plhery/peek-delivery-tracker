@@ -129012,6 +129012,14 @@
     ]
   },
   {
+    "input": "SWECN999999999960YO",
+    "carrier": "shouwu",
+    "confidence": "high",
+    "candidates": [
+      "shouwu"
+    ]
+  },
+  {
     "input": "SWECN999999999980YQ",
     "carrier": "shouwu",
     "confidence": "high",
@@ -134389,9 +134397,11 @@
   },
   {
     "input": "XSECN2201403703YQ",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "xs-express",
+    "confidence": "high",
+    "candidates": [
+      "xs-express"
+    ]
   },
   {
     "input": "XSO000001356184",

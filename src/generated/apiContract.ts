@@ -72020,7 +72020,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^XSECN\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ],
     "trackingUrlTemplate": "http://tms.xs-exp.com:8082/trackIndex.htm?documentCode={trackingNumber}",
     "trackingSearchUrl": "http://tms.xs-exp.com:8082/trackIndex.htm"
   },

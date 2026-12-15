@@ -9,6 +9,7 @@ import { healthMessage, healthReviewSignal, proxyAccountRefusal } from './tracki
 import { isRecord, type JsonObject } from './types';
 import { scrubAddress, scrubQuery, scrubQueryString, scrubValue, shopPageAddress, withoutCredentials } from '../lib/credentials';
 import { UpstreamHttpError, type UpstreamHttpDiagnostics } from 'universal-parcel-scraper/node';
+import { carrierErrorKind } from 'universal-parcel-scraper';
 
 /**
  * What a check learnt that the catalog, detection or the adapters could act on.
@@ -611,6 +612,9 @@ export function reportRoutingEvent(code: string, context: RoutingEventContext): 
       decision: code, carrier: context.carrier, provider: context.provider,
       category: context.category ?? null, tracking_number: context.trackingNumber ?? null,
       error_type: context.errorClass ?? null,
+      // The scraper's kind of the failure, as the health samples keep it: routing files a refusal it could not read
+      // (`indeterminate`) under `transport`, as a lost connection.
+      error_kind: carrierErrorKind(context.error) ?? undefined,
       error_reason: carrierErrorReason(context.error),
       // Per-attempt failures no longer reach Sentry, so the log line carries the provider's wording.
       error_message: context.error instanceof Error ? withoutCredentials(context.error.message).slice(0, 200) : undefined,

@@ -903,7 +903,8 @@ Key JSON events:
   without access values.
   A `tracking_routing` line is a warning for `transport_fallback`, `provider_blocked`,
   `provider_budget_spent` and `provider_failed`, except a provider's `no_history` answer, which is info. One with an error has its
-  `error_type` and, when the carrier gave one, its `error_reason` (such as `parcel_found`
+  `error_type`, the scraper's `error_kind` (a refusal routing files under `transport` is `indeterminate` there, as in
+  the health samples) and, when the carrier gave one, its `error_reason` (such as `parcel_found`
   or `postcode_mismatch`), read through the error's causes and kept only when it reads as
   a code;
 - `tracking_sync_audit_write_failed`, `tracking_sync_audit_read_failed`, `tracking_sync_audit_maintenance_failed`,

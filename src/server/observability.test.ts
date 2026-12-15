@@ -186,6 +186,16 @@ describe('routing log levels', () => {
     });
     expect(info.mock.calls.map(([line]) => JSON.parse(String(line)).error_reason)).toEqual(['parcel_found', undefined, undefined]);
   });
+
+  it('names the scraper\'s kind of a failure routing files under another category', () => {
+    vi.spyOn(console, 'log').mockImplementation(() => undefined);
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    reportRoutingEvent('provider_failed', {
+      carrier: 'imile', provider: 'imile', category: 'transport', error: new Error('lookup failed', { cause: new IndeterminateError('imile', 'refused') }),
+    });
+    reportRoutingEvent('provider_failed', { carrier: 'unknown', provider: 'Ship24', category: 'transport', error: new Error('socket hang up') });
+    expect(warn.mock.calls.map(([line]) => JSON.parse(String(line)).error_kind)).toEqual(['indeterminate', undefined]);
+  });
 });
 
 describe('observability configuration', () => {

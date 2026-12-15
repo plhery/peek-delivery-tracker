@@ -768,7 +768,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   const server = new McpServer(
     // The version of what the tools take and answer: a minor step for each field added, a major one for a field removed
     // or changed (docs/ARCHITECTURE.md).
-    { name: serverName(title), title, version: '1.10.0' },
+    { name: serverName(title), title, version: '1.10.1' },
     {
       // Peek's tools never change while it runs, and `/mcp` refuses the stream that would say so (mcp.ts): a client told
       // the list may change opens `subscriptions/listen` and retries it.
@@ -871,7 +871,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       postcodeCountry: z.string().max(2).optional().describe('The postcode\'s country as two letters, such as "DE", when '
         + 'it is not the carrier\'s own'),
     }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     _meta: security('add_parcels'),
   }, allowed('add_parcels', async ({ text, name, note: written, shop: bought, carrier: named, postcode: given, postcodeCountry }: {
     text: string; name?: string; note?: string; shop?: string; carrier?: string; postcode?: string; postcodeCountry?: string;
@@ -950,7 +950,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       ordered: ORDER_DAY.optional(),
       stage: ORDER_STAGE.optional(),
     }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('keep_order'),
   }, allowed('keep_order', async ({ title, note, shop, ordered, stage }: {
     title: string; note?: string; shop?: string; ordered?: string; stage?: typeof ORDER_STAGES[number];
@@ -1012,7 +1012,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       postcodeCountry: z.string().max(2).optional().describe('The postcode\'s country as two letters, such as "DE", when '
         + 'it is not the carrier\'s own'),
     }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
     _meta: security('add_order_number'),
   }, allowed('add_order_number', async ({ order: named, trackingNumber, name, carrier, postcode: given, postcodeCountry }: {
     order: string; trackingNumber: string; name?: string; carrier?: string; postcode?: string; postcodeCountry?: string;
@@ -1057,7 +1057,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       forget: z.array(z.enum(['shop', 'ordered', 'stage'])).max(3).optional().describe('What Peek should no longer '
         + 'show: "shop", "ordered" for the day it was ordered, "stage"'),
     }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('update_order'),
   }, allowed('update_order', async ({ order: named, title, note, shop: given, ordered, stage, forget = [] }: {
     order: string; title?: string; note?: string; shop?: string; ordered?: string; stage?: typeof ORDER_STAGES[number];
@@ -1451,7 +1451,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       link: z.string().max(4096).optional().describe('A public https link to the photo or PDF, when it is not a file shared in the chat'),
       name: z.string().max(400).optional().describe('What to call the file, such as "Receipt"; its own name unless given'),
     }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     _meta: { ...security('add_parcel_file'), 'openai/fileParams': ['file'] },
   }, allowed('add_parcel_file', async ({ parcel: named, file, link, name }: {
     parcel: string; file?: { download_url: string; file_name?: string }; link?: string; name?: string;
@@ -1698,7 +1698,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       giftNoteNow: z.boolean().optional().describe('true to show the gift\'s note and who it is from before delivery; '
         + 'what is inside still waits for it'),
     }),
-    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: true },
+    annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: true },
     _meta: security('share_parcel'),
   }, allowed('share_parcel', async ({ parcel: named, showNumber, showName, gift, giftNote, giftFrom, giftNoteNow }: {
     parcel: string; showNumber?: boolean; showName?: boolean; gift?: boolean; giftNote?: string; giftFrom?: string; giftNoteNow?: boolean;
@@ -1888,7 +1888,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       + 'when the carrier could not be read, or "running" when it takes longer: get_parcel has its news a little later. A carrier '
       + 'that may be asked only so often is not asked again before its time, and the parcel stays as it was.',
     inputSchema: z.object({ parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number') }),
-    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
+    annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('check_parcel'),
   }, allowed('check_parcel', async ({ parcel: named }: { parcel: string }) => {
     const row = await ownedRow(service, caller.userId, named);

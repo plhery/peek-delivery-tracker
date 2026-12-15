@@ -330,7 +330,7 @@ describe('the MCP endpoint', () => {
     expect(started.status).toBe(200);
     const initialized = (await rpc(started)).result!;
     // The tool list never changes, so a client has no stream to open for it: Peek refuses `subscriptions/listen`.
-    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.10.0' }, capabilities: { tools: { listChanged: false } } });
+    expect(initialized).toMatchObject({ protocolVersion: LATEST_PROTOCOL_VERSION, serverInfo: { name: 'peek-parcel-tracker', title: 'Peek Parcel Tracker', version: '1.10.1' }, capabilities: { tools: { listChanged: false } } });
     const discovered = await mcp(reader, 'server/discover', {}, 'modern');
     expect(discovered.status).toBe(200);
     expect((await rpc(discovered)).result).toMatchObject({ capabilities: { tools: { listChanged: false } } });
@@ -400,19 +400,23 @@ describe('the MCP endpoint', () => {
       'remove_parcel_file', 'rename_parcel', 'report_tracking_difference', 'restore_parcel', 'set_parcel_note', 'set_parcel_notifications',
       'share_parcel', 'stop_sharing_parcel', 'stop_shop_wait', 'update_order',
     ]);
-    // A new name, note or carrier replaces the old one, a parcel deleted, a file or an email's list removed, an order
-    // without a number removed, a wait or a link stopped is gone, and a merge or its undo changes which parcels there
-    // are; nothing else is lost, and every call may be repeated.
+    // A new name, note, carrier, shop or stage replaces the old one, as an order's does when it is kept again under its
+    // title or updated; a parcel deleted, a file or an email's list removed, an order without a number removed or
+    // turned into its parcel, a wait or a link stopped is gone; a merge or its undo changes which parcels there are;
+    // and a link shared shows a parcel to whoever has it, which stopping it can't take back from those who read it.
+    // Nothing else is lost, and every call may be repeated.
     expect(tools.filter(({ annotations }) => annotations?.destructiveHint !== false).map(({ name }) => name).sort())
       .toEqual([
-        'answer_same_parcel', 'change_carrier', 'delete_parcel', 'remove_email_note', 'remove_order', 'remove_parcel_file', 'rename_parcel',
-        'set_parcel_note', 'stop_sharing_parcel', 'stop_shop_wait',
+        'add_order_number', 'answer_same_parcel', 'change_carrier', 'delete_parcel', 'keep_order', 'remove_email_note', 'remove_order',
+        'remove_parcel_file', 'rename_parcel', 'set_parcel_note', 'share_parcel', 'stop_sharing_parcel', 'stop_shop_wait', 'update_order',
       ]);
+    // A check queues work and may bring scans and their notifications, so it is no read.
     expect(tools.filter(({ annotations }) => annotations?.readOnlyHint).map(({ name }) => name).sort())
-      .toEqual(['amazon_import_steps', 'check_parcel', 'find_carriers', 'get_parcel', 'list_parcels']);
-    // A share is the one call that shows a parcel to people outside the account.
-    expect(tools.filter(({ annotations }) => (annotations as { openWorldHint?: boolean } | undefined)?.openWorldHint).map(({ name }) => name))
-      .toEqual(['share_parcel']);
+      .toEqual(['amazon_import_steps', 'find_carriers', 'get_parcel', 'list_parcels']);
+    // The calls that reach outside the account: those that read a link the caller gives, and the share, which shows a
+    // parcel to people outside it.
+    expect(tools.filter(({ annotations }) => (annotations as { openWorldHint?: boolean } | undefined)?.openWorldHint).map(({ name }) => name).sort())
+      .toEqual(['add_order_number', 'add_parcel_file', 'add_parcels', 'share_parcel']);
     for (const { annotations } of tools) expect(annotations?.idempotentHint).toBe(true);
     expect(Object.keys(tokenApi).filter((name) => /^[A-Z]+$/.test(name))).toEqual(['GET']);
   });

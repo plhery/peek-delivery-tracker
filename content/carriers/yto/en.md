@@ -82,7 +82,7 @@ If you're out, its FAQ says to follow the "Redelivery Notification" to arrange a
 As read on yto.net.cn and ytoglobal.com on 14 December 2026, YTO lists these numbers:
 
 - **95554**: "Service Hotline" (`服务热线`), a domestic Chinese hotline for YTO Express.
-- **400 60 95554**: YTO International's "Service Hotline", a domestic Chinese hotline for shipments abroad.
+- **400 60 95554**: YTO International's "Service Hotline" for shipments abroad; like 95554, a number in China.
 - **95161**: "Courier Outbound Hotline", the domestic Chinese line YTO's couriers call from.
 - **+86 21-69777888** (021-69777888 within China): listed next to them, without a label.
 
@@ -98,7 +98,7 @@ YTO gives no expected delivery date. Peek leaves out couriers' names and phone n
 
 After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date of the latest scan ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — alongside "Get help from YTO Express". A shipment still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to YTO Express yet."
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. until midnight China time on the day YTO scans the parcel out for delivery, while YTO's own tracker answers. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours; otherwise hourly. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without a new scan (12 hours while it shows "Label created" or "Received by carrier"), it checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". It can't contact YTO or the seller for you.
+While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. until midnight China time on the day YTO scans the parcel out for delivery, while YTO's own tracker answers; otherwise hourly. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without a new scan (12 hours while it shows "Label created" or "Received by carrier"), it checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only". It can't contact YTO or the seller for you.
 
 ## Questions about YTO Express tracking
 
@@ -120,7 +120,7 @@ YTO International does, with its own tracker on ytoglobal.com. Its pages don't s
 
 ### What is YTO Express's phone number?
 
-95554 for domestic YTO Express and 400 60 95554 for YTO International (both domestic Chinese hotlines), plus +86 21-69777888 (021-69777888 within China). YTO publishes no hours for them. Calls from 95161 come from YTO's couriers in China.
+95554 for YTO Express in China and 400 60 95554 for YTO International (both domestic Chinese hotlines), plus +86 21-69777888 (021-69777888 within China). YTO publishes no hours for them. Calls from 95161 come from YTO's couriers in China.
 
 :::sources
 - [YTO Express: About YTO (English)](https://www.yto.net.cn/en/aboutYto/about) – founded 28 May 2000 in Shanghai, listed companies, branches, employees

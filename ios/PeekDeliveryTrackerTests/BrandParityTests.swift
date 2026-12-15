@@ -288,7 +288,7 @@ final class BrandParityTests: XCTestCase {
 
     func testDecalGeometryMatchesTheSharedDefinition() throws {
         let expected = try brand().truck.decals
-        let actual = CarrierBrandAssets.shared.truck.decals
+        let actual = CarrierBrandAssets.truckDecals
         XCTAssertEqual(Set(actual.keys), Set(expected.keys))
         for (name, shapes) in expected {
             let rendered = try XCTUnwrap(actual[name])

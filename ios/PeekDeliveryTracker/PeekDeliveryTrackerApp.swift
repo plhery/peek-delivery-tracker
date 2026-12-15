@@ -27,6 +27,7 @@ struct PeekDeliveryTrackerApp: App {
             _ = CarrierBrandAssets.shared
             TrackingLocation.prepare()
         }
+        Task.detached(priority: .utility) { _ = CarrierBrandAssets.truckDecals }
     }
 
     var body: some Scene {

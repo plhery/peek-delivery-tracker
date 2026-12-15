@@ -434,7 +434,10 @@ struct CarrierBrandAssets: Decodable {
         let maxChroma: Double
     }
 
-    struct Truck: Decodable { let decals: [String: [DecalShape]] }
+    private struct Truck: Decodable {
+        struct Livery: Decodable { let decals: [String: [DecalShape]] }
+        let truck: Livery
+    }
     /// A shop, or a shop's tracking platform, that holds an order before a carrier does, drawn as a carrier is: its
     /// colour, its livery, and the palette's properties it sets by hand, as a carrier's identity does.
     struct Platform: Decodable {
@@ -451,16 +454,20 @@ struct CarrierBrandAssets: Decodable {
     let palettes: [String: [String: String]]
     let decals: [String: String]
     let platforms: [String: Platform]
-    let truck: Truck
 
-    static let shared: CarrierBrandAssets = {
+    static let shared: CarrierBrandAssets = decoded(CarrierBrandAssets.self)
+    /// The trucks' liveries, most of the file, read on their own: a carrier's colours, which every card needs, don't
+    /// wait for them, and the liveries are only read where a truck is drawn.
+    static let truckDecals: [String: [DecalShape]] = decoded(Truck.self).truck.decals
+
+    private static func decoded<Part: Decodable>(_ part: Part.Type) -> Part {
         guard let url = Bundle.main.url(forResource: "Brand", withExtension: "json"),
               let data = try? Data(contentsOf: url),
-              let assets = try? JSONDecoder().decode(CarrierBrandAssets.self, from: data) else {
+              let decoded = try? JSONDecoder().decode(part, from: data) else {
             preconditionFailure("Missing or invalid bundled carrier brand data")
         }
-        return assets
-    }()
+        return decoded
+    }
 }
 
 struct CarrierVisualIdentity {
@@ -695,7 +702,7 @@ enum CarrierTruckGeometry {
         context.fill(cab, with: .color(identity.truck))
         context.stroke(cab, with: .color(edge), lineWidth: strokeWidth)
         context.fill(polygon(windshield), with: .color(Color(hex: dark ? windshieldDarkColor : windshieldColor)))
-        let decals = CarrierBrandAssets.shared.truck.decals
+        let decals = CarrierBrandAssets.truckDecals
         for shape in decals[identity.decal] ?? decals["default"]! {
             let paint = GraphicsContext.Shading.color(identity.paint(shape.paint))
             if shape.type == .line {

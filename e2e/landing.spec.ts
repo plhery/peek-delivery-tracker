@@ -416,10 +416,6 @@ test('fits a 320 px phone in every language, from the field to the foot of the p
 });
 
 test('a section in one column stands on the page’s middle, and a tablet keeps the phone beside the words', async ({ page }) => {
-  // A device with no app of its own, whatever machine runs the journey: the apps' card lists all four.
-  await page.addInitScript(() => Object.defineProperty(navigator, 'userAgent', {
-    value: 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36',
-  }));
   // A small window: one column, as wide as the journey's card, centred like the field above it.
   await page.setViewportSize({ width: 800, height: 900 });
   await openLanding(page);

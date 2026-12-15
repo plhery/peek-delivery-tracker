@@ -6,13 +6,12 @@ import { useSeen } from './counts';
 
 /** What each app's link says. */
 export const STORE_APP_LABEL: Record<StoreApp, MessageKey> = {
-  iphone: 'landing.more.app', ipad: 'landing.more.ipadApp', android: 'landing.more.androidApp', fdroid: 'landing.more.fdroid', mac: 'landing.more.macApp',
-  windows: 'landing.more.windows',
+  iphone: 'landing.more.app', android: 'landing.more.androidApp', fdroid: 'landing.more.fdroid', mac: 'landing.more.macApp', windows: 'landing.more.windows',
 };
 
 /** The App Store's apps, which share its link and its rating. */
 export function onAppStore(app: StoreApp): boolean {
-  return app === 'iphone' || app === 'ipad' || app === 'mac';
+  return app === 'iphone' || app === 'mac';
 }
 
 /**

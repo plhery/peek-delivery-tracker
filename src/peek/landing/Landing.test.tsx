@@ -362,39 +362,26 @@ describe('Landing', () => {
     expect(screen.queryByText(/early access/)).not.toBeInTheDocument();
   });
 
-  it('lists the app made for the device alone: the iPhone’s, the iPad’s, the Android one on Google Play and F-Droid, the Mac’s', () => {
+  it('lists every app on every device, the phones’ then the computers’, F-Droid last, with the App Store’s rating and the robot’s credit', () => {
     const agent = vi.spyOn(navigator, 'userAgent', 'get');
-    let touches = 0;
-    Object.defineProperty(navigator, 'maxTouchPoints', { configurable: true, get: () => touches });
-    const listed = () => [...document.querySelectorAll('.landing-apps__buttons a, .landing-apps__buttons button')].map((app) => [app.textContent, app.getAttribute('href')]);
-    const footed = () => within(screen.getByRole('contentinfo')).getAllByRole('link').filter((link) => / app$/.test(link.textContent ?? '')).map((link) => link.textContent);
+    const listed = () => [...document.querySelectorAll('.landing-apps__buttons a, .landing-apps__buttons button')].map((app) => app.textContent);
+    const footed = () => within(screen.getByRole('contentinfo')).getAllByRole('link').filter((link) => / app$|^F-Droid$/.test(link.textContent ?? '')).map((link) => link.textContent);
     try {
-      for (const [userAgent, touchPoints, app, href] of [
-        [IPHONE, 5, 'iPhone app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=8'],
-        // An iPad's Safari says it is a Mac, but takes more than one finger.
-        [MAC, 5, 'iPad app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=8'],
-        [ANDROID, 5, 'Android app', '/android'],
-        [MAC, 0, 'Mac app', 'https://apps.apple.com/app/apple-store/id6823615370?pt=129628155&ct=web-more&mt=12'],
-      ] as const) {
+      for (const userAgent of [IPHONE, ANDROID, MAC, WINDOWS]) {
         agent.mockReturnValue(userAgent);
-        touches = touchPoints;
         const view = render(<><Landing onSignIn={onSignIn} /><LandingFooter /></>, { wrapper: peekWith({ appStoreRating: 4.8 }) });
-        // Android's app is on F-Droid too, its button named alone.
-        expect(listed()).toEqual(app === 'Android app' ? [[app, href], ['F-Droid', FDROID]] : [[app, href]]);
-        expect(footed()).toEqual([app]);
-        expect(within(screen.getByRole('contentinfo')).queryByRole('link', { name: 'F-Droid' })?.getAttribute('href')).toBe(app === 'Android app' ? FDROID : undefined);
-        // The App Store's rating stands under its apps alone; Google's robot is credited only where its button draws it.
-        expect(document.querySelector('.landing-apps .landing-rating') !== null).toBe(app !== 'Android app');
-        expect(screen.queryByText(/The Android robot/) !== null).toBe(app === 'Android app');
+        expect(listed(), userAgent).toEqual(['iPhone app', 'Android app', 'Mac app', 'Windows app', 'F-Droid']);
+        expect(footed(), userAgent).toEqual(['iPhone app', 'Android app', 'Mac app', 'Windows app', 'F-Droid']);
+        expect(document.querySelector('.landing-apps .landing-rating')).not.toBeNull();
+        expect(screen.getByText(/The Android robot/)).toBeInTheDocument();
         view.unmount();
       }
     } finally {
       agent.mockRestore();
-      Reflect.deleteProperty(navigator, 'maxTouchPoints');
     }
   });
 
-  it('lists every app where it can’t tell the device, the Windows one at the Microsoft Store, each counted as shown and followed', async () => {
+  it('links each app at its store, the Windows one at the Microsoft Store, each counted as shown and followed', async () => {
     const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
     renderOnPeek(<><Landing onSignIn={onSignIn} /><LandingFooter /></>);
     const buttons = document.querySelector<HTMLElement>('.landing-apps__buttons')!;
@@ -440,24 +427,26 @@ describe('Landing', () => {
       act(() => holdPromptForTest({ prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome: 'dismissed' as const }) }));
       const store = screen.getByRole('link', { name: 'Windows app' });
       expect(store).toHaveAttribute('href', 'https://apps.microsoft.com/detail/9MWQCVHZZBLQ?mode=direct&cid=web-landing');
-      expect(document.querySelectorAll('.landing-apps__buttons > *')).toHaveLength(1);
+      expect(screen.getByRole('link', { name: 'iPhone app' })).toBeInTheDocument();
       vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
       scroll(store, 1);
       scroll(store.parentElement!, 1);
       pass(SHOWN_AFTER_MS);
-      expect(counted.mock.calls).toEqual([['computer-app-view', undefined, 'landing'], ['store-app-view', undefined, 'landing', 'windows']]);
+      expect(counted.mock.calls).toEqual([
+        ['computer-app-view', undefined, 'landing'],
+        ...['iphone', 'android', 'mac', 'windows', 'fdroid'].map((app) => ['store-app-view', undefined, 'landing', app]),
+      ]);
       store.addEventListener('click', (event) => event.preventDefault());
       fireEvent.click(store);
       expect(counted.mock.calls.slice(-2)).toEqual([['computer-app-store', undefined, 'landing'], ['store-app-open', undefined, 'landing', 'windows']]);
       view.unmount();
       act(() => resetInstallPrompt());
       render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ microsoftStore: undefined }) });
-      // Without a listing, the phones' apps, until the browser holds its prompt.
+      // Without a listing, no Windows app until the browser holds its prompt; the others stay.
       expect(screen.queryByRole('button', { name: 'Windows app' })).not.toBeInTheDocument();
-      expect(screen.getByRole('link', { name: 'iPhone app' })).toBeInTheDocument();
       const prompt = { prompt: vi.fn(async () => {}), userChoice: Promise.resolve({ outcome: 'dismissed' as const }) };
       act(() => holdPromptForTest(prompt));
-      expect(screen.queryByRole('link', { name: 'iPhone app' })).not.toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'iPhone app' })).toBeInTheDocument();
       fireEvent.click(screen.getByRole('button', { name: 'Windows app' }));
       expect(prompt.prompt).toHaveBeenCalledOnce();
     } finally {

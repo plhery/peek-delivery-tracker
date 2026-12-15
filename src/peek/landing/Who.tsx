@@ -7,7 +7,7 @@ import { androidAppLink, fdroidLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
 import { microsoftStoreLink } from '../../lib/computerApp';
 import { LANDING_PATH, landingAtRoot } from '../../lib/experience';
-import { storeAppsFor, useStoreAppDevice, type StoreApp } from '../../lib/storeApps';
+import { STORE_APPS, type StoreApp } from '../../lib/storeApps';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
 import { useShown } from './counts';
@@ -52,7 +52,7 @@ export function Who() {
 
 /**
  * The foot of the page: the name, the guides, the privacy notice, the accessibility page, the apps as the card above
- * lists them (this device's, or all of them), the code, the language, what else its author makes, and the Android
+ * lists them, the code, the language, what else its author makes, and the Android
  * robot's credit; each where the site has it.
  */
 export function LandingFooter() {
@@ -61,8 +61,7 @@ export function LandingFooter() {
   const appStore = useAppStore();
   const android = androidAppLink(site.android);
   const fdroid = fdroidLink(site.android);
-  const device = useStoreAppDevice();
-  const apps = storeAppsFor(device, (app) => app === 'android' ? Boolean(android) : app === 'fdroid' ? Boolean(fdroid)
+  const apps = STORE_APPS.filter((app) => app === 'android' ? Boolean(android) : app === 'fdroid' ? Boolean(fdroid)
     : app === 'windows' ? Boolean(site.microsoftStore) : Boolean(appStore));
   const footer = useRef<HTMLElement>(null);
   useStoreAppsSeen(footer, 'footer', apps);

@@ -52,9 +52,8 @@ parcel's page, the opened map, Peek AI, the passport and the Add sheet.
 ## On the website
 
 `MICROSOFT_STORE_ID` holds the Store ID (Product identity) in the app's environment
-([DEPLOYMENT.md](../DEPLOYMENT.md)). On Windows the landing's apps, its foot and Settings offer
-the Store's page; a device that has no app of its own, or that the page can't tell, sees the
-Windows app among the others.
+([DEPLOYMENT.md](../DEPLOYMENT.md)). The landing's apps and its foot list the Windows app beside
+the others on every device, and on Windows Settings offers the Store's page too.
 
 Edge opens the Store's app with `app-info://platform/microsoft-store` as its first page's
 referrer; the app keeps that, and tags its events `store=microsoft`

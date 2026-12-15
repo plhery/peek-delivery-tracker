@@ -9,7 +9,7 @@ import { androidAppLink, fdroidLink } from '../../lib/androidTest';
 import { appStoreLink } from '../../lib/appStore';
 import { microsoftStoreLink, useComputerApp } from '../../lib/computerApp';
 import { DEMO_PATH } from '../../lib/experience';
-import { storeAppsFor, useStoreAppDevice, type StoreApp } from '../../lib/storeApps';
+import { STORE_APPS, type StoreApp } from '../../lib/storeApps';
 import { useAppStore, useSite } from '../../SiteContext';
 import { usePeekSession } from '../session';
 import { seen, useSeen, useShown } from './counts';
@@ -42,10 +42,10 @@ const DELIVERED = 10;
  * "Following more than one?": the deliveries list as the app shows it, what
  * signing in adds, and the passport, where a stamp lands each time the
  * journey above delivers. One button signs in, with the demo deliveries a link beside it to try first; the site's apps,
- * where it has any, stand in one card: the one made for this device (Android's on Google Play and on F-Droid), or all of
- * them where the site has none for it or can't tell ([storeApps.ts](../../lib/storeApps.ts)), with the App Store's rating under its apps where the site states
- * one and, on a computer, a code to scan for a phone. On Windows the card's app is the Microsoft Store's, or the web app
- * the browser installs; on Linux and ChromeOS the browser's install joins the list ([computerApp.ts](../../lib/computerApp.ts)).
+ * where it has any, stand in one card, the same on every device ([storeApps.ts](../../lib/storeApps.ts)), with the App
+ * Store's rating under them where the site states one and, on a computer, a code to scan for a phone. On Windows the
+ * Windows app is installed through the computer's offer: the Microsoft Store's page, or where the site has no listing the
+ * web app the browser installs; on Linux and ChromeOS the browser's install joins the list ([computerApp.ts](../../lib/computerApp.ts)).
  */
 export function More({ onSignIn, landed }: {
   onSignIn: () => void;
@@ -58,16 +58,16 @@ export function More({ onSignIn, landed }: {
   const appStore = useAppStore();
   const android = androidAppLink(site.android);
   const fdroid = fdroidLink(site.android);
-  const device = useStoreAppDevice();
   // Windows installs the web app from its Store, or from the browser; Linux and ChromeOS from the browser alone.
   const computer = useComputerApp(site.microsoftStore);
   const computerButton = useRef<HTMLElement>(null);
   const computerShown = () => trackAction('computer-app-view', undefined, 'landing');
   // The button turns into the browser's prompt once the browser offers one, where the site has no Store listing.
   useSeen(computerButton, 'computer-app', computerShown, computer?.kind);
-  // Windows' own app is the computer's offer, gone once installed; any other device is sent to the Store's page.
-  const apps = storeAppsFor(device, (app) => app === 'android' ? Boolean(android) : app === 'fdroid' ? Boolean(fdroid)
-    : app === 'windows' ? Boolean(device === 'windows' ? computer : site.microsoftStore)
+  // On Windows its app is the computer's offer, which counts as its own; any other device, or Windows once Peek is
+  // installed there, is sent to the Store's page.
+  const apps = STORE_APPS.filter((app) => app === 'android' ? Boolean(android) : app === 'fdroid' ? Boolean(fdroid)
+    : app === 'windows' ? Boolean(site.microsoftStore || computer?.system === 'windows')
     : Boolean(appStore));
   const desktop = computer?.kind === 'prompt' && computer.system === 'linux' ? computer : null;
   const buttons = useRef<HTMLDivElement>(null);
@@ -79,11 +79,11 @@ export function More({ onSignIn, landed }: {
       // While the Android app is a closed test, the steps lead there: Google Play lets in only the testers' group.
       return <a key={app} className="button" href={android!} onClick={() => { trackAction('android-test-open', undefined, 'landing'); storeAppOpened('landing', app); }}>{label}</a>;
     }
-    if (app === 'windows' && device === 'windows' && computer?.kind === 'prompt') {
+    if (app === 'windows' && computer?.system === 'windows' && computer.kind === 'prompt') {
       return <button key={app} ref={(element) => { computerButton.current = element; }} type="button" className="button"
         onClick={() => { seen('computer-app', computerShown); storeAppOpened('landing', app); void computer.install('landing'); }}>{label}</button>;
     }
-    if (app === 'windows' && device === 'windows' && computer?.kind === 'store') {
+    if (app === 'windows' && computer?.system === 'windows' && computer.kind === 'store') {
       return <a key={app} ref={(element) => { computerButton.current = element; }} className="button" href={computer.href('landing')} target="_blank" rel="noopener noreferrer"
         onClick={() => { seen('computer-app', computerShown); trackAction('computer-app-store', undefined, 'landing'); storeAppOpened('landing', app); }}>{label}</a>;
     }

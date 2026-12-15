@@ -218,11 +218,11 @@ are virtual names, never real URLs.
   it is a Mac, gets a page with the code and both apps (`get-app`); the iPad goes on to the App
   Store from there, uncounted.
 - **Apps on the web** (web): the landing's apps card and the page's foot list the apps, `spot`
-  `landing` or `footer`, and `/android` links F-Droid's listing, `spot` `android`. A device sees its own app alone
-  (the iPhone's, the iPad's, Android's on Google Play and on F-Droid, the Mac's or Windows'), any other device, or one the page can't tell, every app the site has. Each
+  `landing` or `footer`, and `/android` links F-Droid's listing, `spot` `android`. Every device
+  sees every app the site has, in the same order: iPhone, Android, Mac, Windows, then F-Droid. Each
   app counts `store-app-view` once per page load, after a second with the list on screen, and
-  `store-app-open` as it is followed, `reason` the app (`iphone`, `ipad`, `android`, `fdroid`,
-  `mac` or `windows`). The App Store links carry `ct=web-more` or `web-footer`, the Microsoft Store's
+  `store-app-open` as it is followed, `reason` the app (`iphone`, `android`, `fdroid`, `mac` or
+  `windows`). The App Store links carry `ct=web-more` or `web-footer`, the Microsoft Store's
   `cid=web-landing` or `web-footer`.
 - **Computer app** (web): on Windows, Linux and ChromeOS, which have no app of their own, the
   landing's apps card and Settings offer the web app, `spot` `landing` or `settings`. Each counts

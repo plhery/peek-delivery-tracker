@@ -180,6 +180,22 @@ it('fails an Android run on main when one of its jobs failed or was canceled', (
   assert.match(result, /select\(\.value\.result \| IN\("success", "skipped", "abandoned"\) \| not\)/);
 });
 
+// GitHub fails a job no runner took (it had no macOS runner free) without starting it. On main its run goes
+// again while it is its workflow's newest; a job that failed after it started keeps the run failed.
+it('re-runs a native run on main whose failed jobs never got a runner', () => {
+  const workflow = read('.github/workflows/runner-retry.yml');
+  const names = ['android.yml', 'ios.yml'].map(file => load(read(`.github/workflows/${file}`)).name);
+  assert.deepEqual(load(workflow).on, { workflow_run: { workflows: names, types: ['completed'], branches: ['main'] } });
+  assert.match(workflow, /\npermissions: \{\}\n/);
+  assert.match(workflow, /\n {4}permissions:\n {6}actions: write\n {4}steps:/);
+  for (const condition of ["conclusion == 'failure'", "event == 'push'", 'head_repository.full_name == github.repository', 'run_attempt < 3']) {
+    assert.ok(workflow.includes(`github.event.workflow_run.${condition}`), condition);
+  }
+  assert.match(workflow, /runs\?branch=main&event=push&per_page=1/, 'only the newest run on main goes again');
+  assert.match(workflow, /\(\.runner_id \/\/ 0\) == 0/);
+  assert.match(workflow, /grep -q '\^ran ' failed\.txt[\s\S]*exit 0[\s\S]*gh run rerun "\$RUN" --failed/);
+});
+
 // An outage of the audit endpoint skips the audit; a vulnerability still fails the job.
 it('audits the production dependencies through the script that tells the two apart', () => {
   const ci = read('.github/workflows/ci.yml');

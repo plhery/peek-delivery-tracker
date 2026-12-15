@@ -316,7 +316,9 @@ successful `main` ancestor of that workflow, or with the pull request base. This
 changes from canceled and replaced runs. Without a trusted baseline, every suite runs. On
 `main`, the Android workflow's last job fails the run when one of its jobs failed or was canceled
 after it started. GitHub fails a run with a job no runner took itself; the last job then passes
-with a warning that names it.
+with a warning that names it. When that was the only failure in the Android or iPhone workflow,
+[runner-retry.yml](../.github/workflows/runner-retry.yml) runs its failed jobs again, up to the
+run's third attempt, while it is still the workflow's newest run on `main`.
 Documentation skips application tests. SQL changes run migration tests; iPhone and Android
 changes run their app's tests, and the data files and widget sample the Android app copies
 from the iPhone app run both; web changes run web checks, unit tests, browser journeys and the

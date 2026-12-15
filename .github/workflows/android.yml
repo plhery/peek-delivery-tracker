@@ -203,8 +203,9 @@ jobs:
   # A job that times out, loses its runner or is stopped ends canceled, which reads like a run a newer push
   # replaced. On main no push replaces a run in progress, so this fails the run instead. A job no runner took
   # (GitHub had no macOS runner free) ends abandoned: GitHub fails the run itself, and this job passes with a
-  # warning that names it, which tells a runner shortage from a failed test. A run that didn't succeed, like one
-  # replaced before it started, is no baseline, so the next run tests its changes too (scripts/ci-changes.mjs).
+  # warning that names it, which tells a runner shortage from a failed test; runner-retry.yml runs it again.
+  # A run that didn't succeed, like one replaced before it started, is no baseline, so the next run tests its
+  # changes too (scripts/ci-changes.mjs).
   result:
     name: Android result
     needs: [changes, build, screenshots, release]

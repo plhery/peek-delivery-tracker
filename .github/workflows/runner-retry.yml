@@ -1,0 +1,48 @@
+name: Jobs no runner took
+
+# GitHub fails a job that no runner takes within about 15 minutes, which happens when it has no macOS
+# runner free. Such a job never started, so on main its run is run again, up to the run's third attempt,
+# as long as it is still its workflow's newest run on main: a newer run tests the same changes, since a
+# run that failed is no baseline (scripts/ci-changes.mjs).
+on:
+  workflow_run:
+    workflows: [Android app, iPhone app]
+    types: [completed]
+    branches: [main]
+
+permissions: {}
+
+jobs:
+  rerun:
+    name: Re-run jobs no runner took
+    if: >-
+      github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.event == 'push'
+      && github.event.workflow_run.head_repository.full_name == github.repository
+      && github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - name: Re-run the run if only jobs no runner took failed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          WORKFLOW: ${{ github.event.workflow_run.workflow_id }}
+          NAME: ${{ github.event.workflow_run.name }}
+        run: |
+          newest=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW/runs?branch=main&event=push&per_page=1" --jq '.workflow_runs[0].id')
+          if [ "$newest" != "$RUN" ]; then
+            echo "::notice::$NAME has a newer run on main, which tests these changes too: run $RUN stays as it is."
+            exit 0
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/attempts/$ATTEMPT/jobs?per_page=100" \
+            --jq '.jobs[] | select(.conclusion | IN("failure", "cancelled", "timed_out")) | "\(if (.runner_id // 0) == 0 then "unclaimed" else "ran" end) \(.name)"' > failed.txt
+          cat failed.txt
+          if [ ! -s failed.txt ] || grep -q '^ran ' failed.txt; then
+            echo "::notice::A job of $NAME failed after it started: run $RUN stays failed."
+            exit 0
+          fi
+          echo "::warning::$NAME run $RUN attempt $ATTEMPT: no runner took $(sed 's/^unclaimed //' failed.txt | paste -sd, -). Running it again."
+          gh run rerun "$RUN" --failed --repo "$GITHUB_REPOSITORY"

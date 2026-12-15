@@ -212,6 +212,11 @@ docker build -t peek .
 docker run -d --name peek --restart unless-stopped --env-file .env -p 3000:3000 peek
 ```
 
+Or skip the build and run Peek's published image, `ghcr.io/plhery/delivery-tracker`, at
+`weekly`, `nightly` or a dated tag ([Deployment](docs/DEPLOYMENT.md)). It is built with
+peektracker.com's public Supabase values and sign-in methods, so give it your own
+`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `AUTH_*` at runtime.
+
 The image turns on the API and email sign-in by default; `AUTH_*` runtime variables (or
 `NEXT_PUBLIC_AUTH_*` build arguments) change the sign-in methods. Public Supabase values
 built in with `--build-arg NEXT_PUBLIC_SUPABASE_URL=…` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=…`

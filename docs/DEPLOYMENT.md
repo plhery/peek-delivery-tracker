@@ -61,11 +61,12 @@ on production sets `statement_timeout`.
 runs it by itself, neither the image's start nor the deployment. Back up, then run the image
 you are about to start, with `MIGRATION_DATABASE_URL` set in your shell to a direct or
 session-mode connection (the command holds a session advisory lock, which a transaction-mode
-pooler loses); add `--network host` to reach a database on the same host:
+pooler loses); add `--network host` to reach a database on the same host. With Peek's published
+image (its tags are under Deploying from CI below), or your own build in its place:
 
 ```bash
-docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/<owner>/<repository>:<tag> migrate status
-docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/<owner>/<repository>:<tag> migrate
+docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/plhery/delivery-tracker:<tag> migrate status
+docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/plhery/delivery-tracker:<tag> migrate
 ```
 
 `migrate` applies the migrations `public.applied_migrations` lacks, in filename order, each in
@@ -296,7 +297,11 @@ in the repository:
   and a `production` deploy. Without a repository integration in Sentry the commits are
   read from git. A failure there is shown but never fails the deploy.
 
-Self-hosted instances can follow a slower channel of the published image. Every night the newest
+Self-hosted instances can run Peek's published image, `ghcr.io/plhery/delivery-tracker`, instead
+of building their own. It is built with peektracker.com's public Supabase values and sign-in methods
+as defaults, so set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and the
+`AUTH_*` methods at runtime: an image built with public values ignores `SUPABASE_PUBLIC_URL` and
+`SUPABASE_PUBLISHABLE_KEY`. It can follow a slower channel than the per-commit tags. Every night the newest
 `main` commit that passed CI is also tagged `nightly` and `<YYYY.MM.DD>-nightly`, and every Monday
 `weekly` and `<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that lists the
 week's commits; a channel stays where it is while `main`'s latest CI run failed

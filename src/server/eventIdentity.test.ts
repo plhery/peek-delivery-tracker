@@ -1846,6 +1846,16 @@ describe('a carrier\'s scan whose zone the scraper deduced', () => {
     expect([...inferred.shifted]).toEqual(['unknown:transit']);
   });
 
+  it('shows no clock offset of a stored copy stating the offset of the carrier\'s scan that takes it over', () => {
+    const taking = sharedScans([deduced], [storedCopy]);
+    expect(pairs(taking.reused)).toEqual([['usps:transit', 'unknown:transit']]);
+    expect(taking.shifted.size).toBe(0);
+    // One whose offset the provider inferred still shows one.
+    const inferred = sharedScans([deduced], [{ ...storedCopy, time_provenance: 'provider_inferred' }]);
+    expect(pairs(inferred.reused)).toEqual([['usps:transit', 'unknown:transit']]);
+    expect([...inferred.shifted]).toEqual(['usps:transit']);
+  });
+
   it('lets a copy stating the carrier\'s offset take the row over, and the carrier\'s next scans keep that offset', () => {
     const taking = sharedScans([copy()], [stored]);
     expect(pairs(taking.reused)).toEqual([['unknown:transit', 'usps:transit']]);

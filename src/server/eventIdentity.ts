@@ -1614,7 +1614,8 @@ export function sharedScans(
     const row = storedById.get(rowId)!;
     const offset = instantOf(scan) !== instantOf(row) && !sameTruncated(instantOf(scan), instantOf(row))
       && !nextMinute(instantOf(scan), instantOf(row));
-    const restated = offset && sourceOf(id) === UNIVERSAL && restates(scan, row);
+    // Either way round: a copy that states the offset of the carrier's scan it meets, or the scan of a stored copy's.
+    const restated = offset && (sourceOf(id) === UNIVERSAL ? restates(scan, row) : sourceOf(rowId) === UNIVERSAL && restates(row, scan));
     // The provider's own row of a scan it gave in words no release classified then, which a fix now reads as a stage
     // (ParcelsApp's Russian Post delivery): the row takes it rather than staying pending beside the parcel's stage.
     const classified = instantOf(scan) === instantOf(row) && followsClock(row, scan) && stageOf(row) === 'pending'

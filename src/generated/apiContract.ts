@@ -9189,7 +9189,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^WNB[A-Z]{2}\\d{10}[A-Z]{2}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "https://tracking.wanbexpress.com/?trackingNumbers={trackingNumber}",
+    "trackingSearchUrl": "https://tracking.wanbexpress.com/"
   },
   "whistl": {
     "displayName": "Whistl",
@@ -11233,7 +11235,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://anjuntrack.com/trajectory"
+    "trackingSearchUrl": "https://anjuntrack.com/trajectory",
+    "helpUrl": "https://www.anjunexpress.com/courier"
   },
   "anteraja": {
     "displayName": "Anteraja",
@@ -13571,7 +13574,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.jadlog.com.br/jadlog/home"
+    "trackingSearchUrl": "https://www.jadlog.com.br/jadlog/home",
+    "helpUrl": "https://www.jadlog.com.br/jadlog/atendimento"
   },
   "jersey-post": {
     "displayName": "Jersey Post",
@@ -16302,7 +16306,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.17feia.com/"
+    "trackingSearchUrl": "https://www.17feia.com/",
+    "helpUrl": "https://www.17feia.com/about"
   },
   "celeritas": {
     "displayName": "Celeritas",
@@ -16465,7 +16470,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.dhlink.com/trackQuery"
+    "trackingSearchUrl": "https://www.dhlink.com/trackQuery",
+    "helpUrl": "https://www.dhlink.com/about/connect"
   },
   "geodis-pl": {
     "displayName": "GEODIS Poland",
@@ -16503,7 +16509,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://strefaklienta.pekaes.geodis.pl/en/"
+    "trackingSearchUrl": "https://strefaklienta.pekaes.geodis.pl/en/",
+    "helpUrl": "https://geodis.com/pl-pl/skontaktuj-sie-z-nami"
   },
   "gzyl": {
     "displayName": "GZYL",
@@ -17524,7 +17531,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://182.254.194.208:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://182.254.194.208:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://182.254.194.208:8082/trackIndex.htm",
+    "helpUrl": "http://www.mtswl.com.cn/?contact/"
   },
   "speedaf": {
     "displayName": "Speedaf",
@@ -20677,7 +20685,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "aymakan",
       "recognitionRank": 942
     },
-    "trackingUrlTemplate": "https://aymakan.com/tracking/{trackingNumber}",
+    "trackingUrlTemplate": "https://aymakan.com/en/tracking/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -20700,7 +20708,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://aymakan.com/tracking",
+    "trackingSearchUrl": "https://aymakan.com/en/tracking",
     "helpUrl": "https://aymakan.com/faqs"
   },
   "azerpost": {
@@ -22799,7 +22807,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://www.jtexpress.mx/trajectoryQuery"
+    "trackingSearchUrl": "https://www.jtexpress.mx/trajectoryQuery",
+    "helpUrl": "https://www.jtexpress.mx/aboutNew?flag=6"
   },
   "jamaica-post": {
     "displayName": "Jamaica Post",
@@ -24915,7 +24924,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.js-exp.com/index.php?catid=19",
-    "helpUrl": "https://www.js-exp.com/EN/index.php?page=35"
+    "helpUrl": "https://www.js-exp.com/EN/index.php?page=35",
+    "trackingUrlTemplate": "https://www.js-exp.com/EN/index.php?page=19&card_num={trackingNumber}"
   },
   "relaytech": {
     "displayName": "Relay",
@@ -33298,7 +33308,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://www.hh-exp.cn/WebTrack/CargoTrack.html"
+    "trackingSearchUrl": "https://www.hh-exp.cn/WebTrack/CargoTrack.html",
+    "helpUrl": "https://www.hh-exp.com/lxwm"
   },
   "anserx": {
     "displayName": "AnserX",
@@ -33658,7 +33669,10 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^1ST\\d{11}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.firstline56.com/track.php?number={trackingNumber}",
+    "trackingSearchUrl": "http://www.firstline56.com/track.php",
+    "helpUrl": "http://www.firstline56.com/contact.php"
   },
   "j-and-t-de": {
     "displayName": "J&T Express Germany",
@@ -33782,7 +33796,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^JXO[A-Z]{2}\\d{10}YQ$",
         "confidence": "low"
       }
-    ]
+    ],
+    "helpUrl": "https://juxiex.com/contact.php"
   },
   "techlink": {
     "displayName": "Techlink",
@@ -33809,7 +33824,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^ZHPHD\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{6}ML$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://www.techlinksz.cn/trajectory"
   },
   "z-leading": {
     "displayName": "Z-Leading",
@@ -34802,7 +34818,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://track.szty56.com/"
+    "trackingSearchUrl": "https://track.szty56.com/",
+    "helpUrl": "https://szty56.com/view?path=about/about"
   },
   "yfhex": {
     "displayName": "YFHEX",
@@ -35533,7 +35550,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://www.szjf56.cn/"
+    "trackingSearchUrl": "https://www.szjf56.cn/",
+    "helpUrl": "https://www.szjf56.cn/#concat"
   },
   "youbang-express": {
     "displayName": "YouBang Express",
@@ -83606,7 +83624,6 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "haokangwl"
     },
-    "trackingUrlTemplate": "https://wx.lqfast.com/Pub/UnitListDetail?companyid=%2B%2F6oBIYETGC0KFVIdcjA1Q%3D%3D&unit={trackingNumber}",
     "linkRules": [
       {
         "domains": [

@@ -37966,6 +37966,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "turkish-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -37977,7 +37978,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "turkish-cargo"
+    ],
     "asked": [
+      "turkish-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -37989,6 +37994,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "turkish-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -38000,7 +38006,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "turkish-cargo"
+    ],
     "asked": [
+      "turkish-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -38012,6 +38022,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "turkish-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -38023,7 +38034,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "turkish-cargo"
+    ],
     "asked": [
+      "turkish-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -38035,6 +38050,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "turkish-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -38047,7 +38063,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "turkish-cargo"
+    ],
     "asked": [
+      "turkish-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -38059,6 +38079,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "turkish-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -38070,7 +38091,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "turkish-cargo"
+    ],
     "asked": [
+      "turkish-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -38082,6 +38107,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "turkish-cargo",
       "postlogistics",
       "gls-de",
       "gls-ch",
@@ -38093,7 +38119,11 @@
       "nationex",
       "ppl"
     ],
+    "preferred": [
+      "turkish-cargo"
+    ],
     "asked": [
+      "turkish-cargo",
       "gls-fr",
       "gls-de",
       "gls-ch",
@@ -96339,6 +96369,28 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "BOBFQK7XZMW",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "bob-go"
+    ],
+    "asked": [
+      "bob-go"
+    ]
+  },
+  {
+    "input": "BOBRQ7KXZM",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "bob-go"
+    ],
+    "asked": [
+      "bob-go"
+    ]
   },
   {
     "input": "BOK2023192",

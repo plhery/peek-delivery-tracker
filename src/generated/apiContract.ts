@@ -47887,7 +47887,8 @@ export const CARRIER_CAPABILITIES = {
           "placeholder": "https://api.7hoursexpress.com/tracking/?objectId=…",
           "help": "The tracking link from 7 Hours Express's message keeps the letter case of your order id, which its tracker needs. Without it, other sources are asked."
         }
-      ]
+      ],
+      "linkToken": true
     },
     "linkRules": [
       {
@@ -66512,7 +66513,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Johannesburg",
     "tracking": {
       "mode": "automatic",
-      "adapter": "bob-go"
+      "adapter": "bob-go",
+      "recognitionRank": 666
     },
     "trackingUrlTemplate": "https://track.bobgo.co.za/{trackingNumber}",
     "linkRules": [
@@ -66523,7 +66525,12 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/([A-Za-z0-9]{6,30})/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^BOB[A-Z][A-Z0-9]{6,7}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://track.bobgo.co.za/",
     "helpUrl": "https://help.bobgo.co.za/portal/en/home"
   },
@@ -135194,7 +135201,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Istanbul",
     "tracking": {
       "mode": "automatic",
-      "adapter": "turkish-cargo"
+      "adapter": "turkish-cargo",
+      "recognitionRank": 964
     },
     "trackingUrlTemplate": "https://www.turkishcargo.com/en/cargo-tracking",
     "linkRules": [
@@ -135207,7 +135215,13 @@ export const CARRIER_CAPABILITIES = {
         "query": "^(?=(?:.*&)?awbPrefix=235(?:&|$))(?:.*&)?awbNumber=(\\d{8})(?=&|$)"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^235\\d{8}$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingSearchUrl": "https://www.turkishcargo.com/en/cargo-tracking"
   },
   "abeexp": {

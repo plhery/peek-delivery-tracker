@@ -131595,7 +131595,12 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [
+      {
+        "pattern": "^SSJ\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ]
   },
   "shenzhen-airlines-cargo": {
     "displayName": "Shenzhen Airlines Cargo",

@@ -127578,6 +127578,14 @@
     ]
   },
   {
+    "input": "SSJ9999999981YQ",
+    "carrier": "shenshijie",
+    "confidence": "high",
+    "candidates": [
+      "shenshijie"
+    ]
+  },
+  {
     "input": "SSLJKSINCF7963",
     "carrier": "unknown",
     "confidence": "none",

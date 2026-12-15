@@ -16,7 +16,8 @@ const SAVED: NotificationPreferences = {
 const session = () => ({ userId: 'user-1', getAccessToken: vi.fn().mockResolvedValue('token') });
 const postcode = () => screen.getByRole('textbox', { name: 'Delivery postcode' }) as HTMLInputElement;
 const country = () => screen.getByRole('combobox', { name: 'Delivery country' }) as HTMLSelectElement;
-const save = () => screen.getByRole('button', { name: 'Save postcode' }) as HTMLButtonElement;
+const save = () => screen.getByRole('button', { name: 'Save' }) as HTMLButtonElement;
+const saveShown = () => screen.queryByRole('button', { name: 'Save' });
 
 beforeEach(() => {
   vi.mocked(getNotificationPreferences).mockReset().mockResolvedValue(SAVED);
@@ -36,7 +37,7 @@ describe('the delivery postcode in Settings', () => {
   it('saves a postcode with its country, as carriers print it, and counts the row and the save', async () => {
     const auth = await shown();
     expect(trackAction).toHaveBeenCalledExactlyOnceWith('delivery-postcode-shown');
-    expect(save().disabled).toBe(true);
+    expect(saveShown()).toBeNull();
     expect(screen.queryByRole('button', { name: 'Forget this postcode' })).toBeNull();
 
     fireEvent.change(country(), { target: { value: 'GB' } });
@@ -49,9 +50,12 @@ describe('the delivery postcode in Settings', () => {
     await waitFor(() => expect(screen.getByRole('status').textContent).toBe('Postcode saved'));
     expect(postcode().value).toBe('SW1A 1AA');
     expect(trackAction).toHaveBeenLastCalledWith('delivery-postcode-save');
-    // Saved: nothing new to save, and it can be forgotten.
-    expect(save().disabled).toBe(true);
+    // Saved: nothing new to save, and the ✕ in Save's place forgets it.
+    expect(saveShown()).toBeNull();
     expect(screen.getByRole('button', { name: 'Forget this postcode' })).toBeTruthy();
+    fireEvent.change(postcode(), { target: { value: 'SW1A 2AA' } });
+    expect(save().disabled).toBe(false);
+    expect(screen.queryByRole('button', { name: 'Forget this postcode' })).toBeNull();
   });
 
   it('starts from the saved postcode and forgets it', async () => {

@@ -34,16 +34,14 @@
 .refined-settings .settings-mark { border-top: 1px solid var(--line); padding: 10px 13px; }
 .settings-mark__text { display: grid; gap: 2px; flex: 1; }
 .settings-mark__text small { color: var(--ink-soft); font-size: 11px; line-height: 1.5; }
-/* What a swipe left does: its name and hint, beside the choice. */
-.refined-settings .settings-swipe { padding-block: 10px; }
-.settings-swipe label { cursor: pointer; }
-/* The account's delivery postcode: its name and hint, then the postcode beside its country, then Save. */
+/* The account's delivery postcode: its name and hint, then the postcode beside its country and Save, or the ✕ that forgets it. */
 .settings-postcode { display: grid; gap: 10px; padding: 10px 13px 13px; border-top: 1px solid var(--line); font-size: 13px; }
 .settings-postcode .field__input, .settings-postcode .postcode-country { min-height: 44px; border-radius: 12px; }
 .settings-postcode .field__input { padding: 10px 12px; }
-.settings-postcode__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
-.settings-postcode__actions .button { min-height: 38px; padding: 7px 14px; border-radius: 12px; font-size: 13px; }
-.settings-postcode__forget { min-height: 38px; padding: 0 4px; border: 0; background: none; color: var(--ink-soft); font: inherit; font-size: 12px; text-decoration: underline; cursor: pointer; }
+.settings-postcode .postcode-input .button { flex-shrink: 0; min-height: 44px; padding: 0 14px; border-radius: 12px; font-size: 13px; }
+.settings-postcode__forget { display: grid; flex-shrink: 0; place-items: center; width: 44px; height: 44px; margin-left: -6px; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--ink-soft); cursor: pointer; }
+.settings-postcode__forget svg { width: 16px; height: 16px; }
+.settings-postcode__forget:disabled { opacity: .5; cursor: default; }
 .settings-postcode__note { color: var(--ink-soft); font-size: 11px; }
 .refined-settings .language-control--account select { background: transparent; color: var(--ink-soft); padding-right: 0; font-size: 12px; max-width: 60%; }
 .settings-back { display: flex; gap: 6px; align-items: center; background: transparent; color: var(--ink-soft); padding: 0; min-height: 44px; font-size: 12px; }

@@ -364,8 +364,7 @@ internal fun SettingsClockRow() {
 
 /**
  * "settings.swipeAction" in a [SettingsPickerRow]: what swiping a card left does on this phone, Archive or Delete, which
- * asks first as a page's "Delete permanently" does, with "settings.swipeActionHint" under it in caption, in the
- * secondary grey, 15 in and 13 over the row's foot, as the iPhone's `SettingsSwipeActionRow`. Kept on this phone, not
+ * asks first as a page's "Delete permanently" does, as the iPhone's `SettingsSwipeActionRow`. Kept on this phone, not
  * with the account. Counted as Settings shows it (`swipe-action-shown`) and as a choice changes it.
  */
 @Composable
@@ -377,26 +376,19 @@ internal fun SettingsSwipeActionRow(source: DeliveriesSource) {
     val options = remember(localizer, language) {
         SwipeAction.entries.map { MenuOption(localizer.text(it.settingKey), tag = "$SETTINGS_SWIPE_ACTION.${it.code}") }
     }
-    Column(Modifier.fillMaxWidth()) {
-        SettingsPickerRow(
-            label = localized("settings.swipeAction"),
-            shown = localized(chosen.settingKey),
-            options = options,
-            selected = SwipeAction.entries.indexOf(chosen),
-            rowTag = SETTINGS_SWIPE_ACTION,
-            pickerTag = SETTINGS_SWIPE_ACTION_PICKER,
-        ) {
-            val action = SwipeAction.entries[it]
-            if (action != chosen) {
-                source.setSwipeAction(action)
-                source.action(action.settingEvent)
-            }
+    SettingsPickerRow(
+        label = localized("settings.swipeAction"),
+        shown = localized(chosen.settingKey),
+        options = options,
+        selected = SwipeAction.entries.indexOf(chosen),
+        rowTag = SETTINGS_SWIPE_ACTION,
+        pickerTag = SETTINGS_SWIPE_ACTION_PICKER,
+    ) {
+        val action = SwipeAction.entries[it]
+        if (action != chosen) {
+            source.setSwipeAction(action)
+            source.action(action.settingEvent)
         }
-        Text(
-            localized("settings.swipeActionHint"),
-            Modifier.padding(start = ROW_PADDING, end = ROW_PADDING, bottom = 13.dp),
-            color = PeekTheme.colors.secondaryText, style = PeekTheme.type.caption.sfLines(),
-        )
     }
 }
 

@@ -70,7 +70,6 @@ describe('GuestSettings', () => {
     await user.click(screen.getByRole('button', { name: 'Settings' }));
     const swipe = within(screen.getByRole('dialog', { name: 'Settings' })).getByRole('combobox', { name: 'Swipe left on a card' });
     expect(swipe).toHaveValue('archive');
-    expect(swipe).toHaveAccessibleDescription('Peek asks before deleting anything for good.');
     const swipeCounts = () => counted.mock.calls.map(([action]) => action).filter((action) => action.startsWith('swipe-action'));
     expect(swipeCounts()).toEqual(['swipe-action-shown']);
     await user.selectOptions(swipe, 'delete');
@@ -107,7 +106,7 @@ describe('GuestSettings', () => {
     const field = await within(sheet).findByRole('textbox', { name: 'Delivery postcode' });
     await user.selectOptions(within(sheet).getByRole('combobox', { name: 'Delivery country' }), 'CH');
     await user.type(field, '8001');
-    await user.click(within(sheet).getByRole('button', { name: 'Save postcode' }));
+    await user.click(within(sheet).getByRole('button', { name: 'Save' }));
     expect(JSON.parse(window.localStorage.getItem(DEVICE_POSTCODE_STORAGE_KEY)!)).toEqual({ postcode: '8001', country: 'CH' });
     expect(fetch).not.toHaveBeenCalled();
   });

@@ -579,9 +579,9 @@ struct AccountView: View {
                         settingsDivider
                         SettingsWeightRow()
                         settingsDivider
-                        SettingsMarkNewUpdatesRow()
-                        settingsDivider
                         SettingsSwipeActionRow()
+                        settingsDivider
+                        SettingsMarkNewUpdatesRow()
                         // Not on a server with no model, where it would switch nothing.
                         if store.configuration.offersPeekAi {
                             settingsDivider
@@ -1182,23 +1182,14 @@ private struct SettingsSwipeActionRow: View {
     @AppStorage(SwipeAction.storageKey) private var action = SwipeAction.defaultValue
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 0) {
-            SettingsPickerRow(title: localizer.text("settings.swipeAction"), shown: label(action), spoken: label(action),
-                              selection: Binding(get: { action }, set: { chosen in
-                                  guard chosen != action else { return }
-                                  action = chosen
-                                  DeliveryAnalytics.shared.action(chosen.settingEvent)
-                              })) {
-                ForEach(SwipeAction.allCases, id: \.self) { choice in Text(label(choice)).tag(choice) }
-            }
-            Text(localizer.text("settings.swipeActionHint"))
-                .font(.caption)
-                .foregroundStyle(Brand.secondaryText)
-                .fixedSize(horizontal: false, vertical: true)
-                .padding(.horizontal, 15)
-                .padding(.bottom, 13)
+        SettingsPickerRow(title: localizer.text("settings.swipeAction"), shown: label(action), spoken: label(action),
+                          selection: Binding(get: { action }, set: { chosen in
+                              guard chosen != action else { return }
+                              action = chosen
+                              DeliveryAnalytics.shared.action(chosen.settingEvent)
+                          })) {
+            ForEach(SwipeAction.allCases, id: \.self) { choice in Text(label(choice)).tag(choice) }
         }
-        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("settings.swipeAction")
         // Counted each time Settings shows the row.
         .onAppear { DeliveryAnalytics.shared.action("swipe-action-shown") }
@@ -1240,7 +1231,8 @@ private struct SettingsPeekAiRow: View {
 }
 
 /// The account's delivery postcode and its country, which Peek gives carriers that need a postcode or show more with
-/// one, and which a carrier's postcode field starts from where it fits (`CarrierCatalog.settingsPostcode`).
+/// one, and which a carrier's postcode field starts from where it fits (`CarrierCatalog.settingsPostcode`). One field
+/// holds the country, the postcode and, at its end, Save or the ✕ that forgets it.
 private struct SettingsDeliveryPostcodeRow: View {
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var localizer: Localizer
@@ -1292,33 +1284,11 @@ private struct SettingsDeliveryPostcodeRow: View {
                 .accessibilityLabel(localizer.text("settings.deliveryPostcode"))
                 .accessibilityIdentifier("settings.deliveryPostcode.field")
                 .padding(12)
+                fieldAction
             }
+            .frame(minHeight: 44)
             .background(Brand.raised, in: RoundedRectangle(cornerRadius: 12))
             .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Brand.sheetLine(0.3), lineWidth: 0.7))
-            HStack(spacing: 16) {
-                Button(action: save) {
-                    HStack(spacing: 6) {
-                        if working { ProgressView().controlSize(.small) }
-                        Text(localizer.text("settings.deliveryPostcodeSave"))
-                    }
-                    .font(.subheadline.weight(.medium))
-                    .padding(.horizontal, 14).padding(.vertical, 8)
-                    .foregroundStyle(Brand.onAccent)
-                    .background(Brand.accent, in: Capsule())
-                    .opacity(changed ? 1 : 0.45)
-                }
-                .buttonStyle(.plain)
-                .disabled(!changed || working)
-                .accessibilityIdentifier("settings.deliveryPostcode.save")
-                if saved != nil {
-                    Button(localizer.text("add.forgetPostcode"), action: forget)
-                        .font(.subheadline)
-                        .buttonStyle(.borderless)
-                        .tint(Brand.secondaryText)
-                        .disabled(working)
-                        .accessibilityIdentifier("settings.deliveryPostcode.forget")
-                }
-            }
             switch message {
             case .saved:
                 Text(localizer.text("settings.deliveryPostcodeSaved")).font(.caption).foregroundStyle(settingsGreen)
@@ -1339,6 +1309,37 @@ private struct SettingsDeliveryPostcodeRow: View {
             guard message == .saved else { return }
             try? await Task.sleep(for: .seconds(3))
             if !Task.isCancelled, message == .saved { message = nil }
+        }
+    }
+
+    /// At the field's end: Save once the postcode or its country is not what is saved, otherwise a ✕ that forgets the
+    /// saved one, and a spinner while either is sent.
+    @ViewBuilder private var fieldAction: some View {
+        if working {
+            ProgressView().controlSize(.small).padding(.trailing, 14)
+        } else if changed {
+            Button(action: save) {
+                Text(localizer.text("settings.deliveryPostcodeSave"))
+                    .font(.subheadline.weight(.medium))
+                    .lineLimit(1)
+                    .padding(.horizontal, 12).padding(.vertical, 6)
+                    .foregroundStyle(Brand.onAccent)
+                    .background(Brand.accent, in: Capsule())
+                    .frame(minHeight: 44)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .fixedSize()
+            .padding(.trailing, 7)
+            .accessibilityIdentifier("settings.deliveryPostcode.save")
+        } else if saved != nil {
+            Button(action: forget) {
+                Image(systemName: "xmark.circle.fill").foregroundStyle(.tertiary)
+                    .frame(width: 40, height: 44).contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel(localizer.text("add.forgetPostcode"))
+            .accessibilityIdentifier("settings.deliveryPostcode.forget")
         }
     }
 

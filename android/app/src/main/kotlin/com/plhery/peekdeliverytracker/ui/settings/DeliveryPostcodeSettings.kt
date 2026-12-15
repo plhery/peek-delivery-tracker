@@ -4,14 +4,15 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.text.input.TextFieldLineLimits
@@ -54,6 +55,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.localized
 import com.plhery.peekdeliverytracker.ui.draw.ActivityIndicator
 import com.plhery.peekdeliverytracker.ui.draw.ContinuousRoundedShape
 import com.plhery.peekdeliverytracker.ui.draw.stroke
+import com.plhery.peekdeliverytracker.ui.symbols.PeekSymbol
 import com.plhery.peekdeliverytracker.ui.theme.IosTextStyle
 import com.plhery.peekdeliverytracker.ui.theme.PeekTheme
 import com.plhery.peekdeliverytracker.ui.theme.button
@@ -63,7 +65,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.launch
 
-/** What the row says under its buttons: the postcode was saved, it has no postcode's shape, or the save failed. */
+/** What the row says under its field: the postcode was saved, it has no postcode's shape, or the save failed. */
 private enum class PostcodeNote { Saved, Invalid, Failed }
 
 /**
@@ -71,7 +73,8 @@ private enum class PostcodeNote { Saved, Invalid, Failed }
  * and what Peek does with it,
  * then the country beside the postcode's field (the one saved, else this phone's, else none until one is chosen; this
  * phone's first in the menu, then every country by name) and the postcode in capitals, its country's example as the
- * placeholder; Save once what is typed or the country is not what is saved, and Forget this postcode while one is saved.
+ * placeholder; at the field's end, Save once what is typed or the country is not what is saved, otherwise a ✕ that forgets
+ * the saved one, and a spinner while either is sent.
  * What is typed is checked as the server checks it before it is sent. "Postcode saved" shows for a few seconds after a
  * save; a postcode of the wrong shape or a failed save says so. Each time Settings shows it is counted, and each save and
  * clear that the server, or for a guest the phone, takes.
@@ -194,17 +197,11 @@ internal fun SettingsDeliveryPostcodeRow(source: DeliveriesSource, saved: Delive
                     },
                 )
             }
-        }
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            itemVerticalAlignment = Alignment.CenterVertically,
-        ) {
-            PostcodeButton(localized("settings.deliveryPostcodeSave"), SETTINGS_DELIVERY_POSTCODE_SAVE, form.canSave && !working, filled = true, onClick = save)
-            if (saved != null) {
-                PostcodeButton(localized("add.forgetPostcode"), SETTINGS_DELIVERY_POSTCODE_FORGET, !working, filled = false) { send(null) }
+            when {
+                working -> ActivityIndicator(Modifier.padding(end = 14.dp), size = REGULAR_SPINNER)
+                form.canSave -> PostcodeSave(localized("settings.deliveryPostcodeSave"), save)
+                saved != null -> PostcodeForget(localized("add.forgetPostcode")) { send(null) }
             }
-            if (working) ActivityIndicator(size = REGULAR_SPINNER)
         }
         val words = when (note) {
             PostcodeNote.Saved -> localized("settings.deliveryPostcodeSaved")
@@ -227,27 +224,44 @@ internal fun SettingsDeliveryPostcodeRow(source: DeliveriesSource, saved: Delive
 }
 
 /**
- * Save, on the control's ground where [filled], or Forget this postcode, plain: words in subheadline medium in the ink,
- * 36 tall at least, fading under the finger; grey while off.
+ * Save at the field's end, on the control's ground: subheadline medium in the ink, on one line, in a touch 44 tall,
+ * fading under the finger.
  */
 @Composable
-private fun PostcodeButton(title: String, tag: String, enabled: Boolean, filled: Boolean, onClick: () -> Unit) {
+private fun PostcodeSave(title: String, onClick: () -> Unit) {
     val colors = PeekTheme.colors
-    val shape = ContinuousRoundedShape(10.dp)
     Box(
         Modifier
-            .heightIn(min = 36.dp)
-            .testTag(tag)
-            .then(if (filled) Modifier.background(colors.sheetControl, shape) else Modifier)
-            .button(interactionSource = null, indication = PlainPress, enabled = enabled, role = Role.Button, onClick = onClick)
-            .padding(horizontal = if (filled) 14.dp else 0.dp, vertical = 8.dp),
+            .heightIn(min = 44.dp)
+            .testTag(SETTINGS_DELIVERY_POSTCODE_SAVE)
+            .button(interactionSource = null, indication = PlainPress, role = Role.Button, onClick = onClick)
+            .padding(start = 4.dp, end = 7.dp),
         contentAlignment = Alignment.Center,
     ) {
         Text(
             title,
-            color = if (enabled) colors.ink else colors.tertiaryLabel,
+            Modifier.background(colors.sheetControl, ContinuousRoundedShape(10.dp)).padding(horizontal = 12.dp, vertical = 6.dp),
+            color = colors.ink, maxLines = 1,
             style = PeekTheme.type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(),
         )
+    }
+}
+
+/** The ✕ at the field's end that forgets the saved postcode: a disc in the tertiary grey, in a touch 44 across. */
+@Composable
+private fun PostcodeForget(label: String, onClick: () -> Unit) {
+    val colors = PeekTheme.colors
+    Box(
+        Modifier
+            .size(44.dp)
+            .testTag(SETTINGS_DELIVERY_POSTCODE_FORGET)
+            .button(interactionSource = null, indication = PlainPress, role = Role.Button, shape = CircleShape, onClick = onClick)
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        Box(Modifier.size(18.dp).background(colors.tertiaryLabel, CircleShape), contentAlignment = Alignment.Center) {
+            PeekSymbol("xmark", font = PeekTheme.type.fixed(9f, FontWeight.Bold), tint = colors.sheet)
+        }
     }
 }
 

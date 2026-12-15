@@ -599,6 +599,9 @@ private fun SettingsRootPage(
                         SettingsDistanceRow()
                         SettingsDivider()
                         SettingsWeightRow()
+                        // What swiping a card left does, on this phone: cards swipe everywhere on Android.
+                        SettingsDivider()
+                        SettingsSwipeActionRow(source)
                         SettingsDivider()
                         // The web's "Dot on updated parcels" (#72): the account's, kept with its notification preferences,
                         // or this phone's for a guest.
@@ -611,9 +614,6 @@ private fun SettingsRootPage(
                             localized("settings.markNewUpdates"), SETTINGS_MARK_NEW_UPDATES,
                             detail = localized("settings.markNewUpdatesHint"),
                         )
-                        // What swiping a card left does, on this phone: cards swipe everywhere on Android.
-                        SettingsDivider()
-                        SettingsSwipeActionRow(source)
                         // Peek AI's own estimates on cards, pages and widgets, kept the same way as the dot, its name after
                         // its sparkle in the ink, 12 grown with subheadline, as the iPhone's `SettingsPeekAiRow`; not on a
                         // server with no model, where it would switch nothing.

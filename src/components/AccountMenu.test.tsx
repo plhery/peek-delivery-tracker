@@ -105,7 +105,6 @@ describe('AccountMenu', () => {
     await user.click(screen.getByLabelText('Account options for owner@example.test'));
     const swipe = screen.getByRole('combobox', { name: 'Swipe left on a card' });
     expect(swipe).toHaveValue('archive');
-    expect(swipe).toHaveAccessibleDescription('Peek asks before deleting anything for good.');
     expect(counted.mock.calls.filter(([action]) => action.startsWith('swipe-action'))).toEqual([['swipe-action-shown']]);
     await user.selectOptions(swipe, 'delete');
     expect(swipe).toHaveValue('delete');

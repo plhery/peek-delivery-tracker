@@ -278,7 +278,7 @@ final class ParcelOrderTests: XCTestCase {
         let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
         let counted = ["swipe-action-shown"] + SwipeAction.allCases.flatMap { [$0.swipeEvent, $0.settingEvent] }
         XCTAssertTrue(Set(catalog.actions).isSuperset(of: counted))
-        for key in ["settings.swipeAction", "settings.swipeArchive", "settings.swipeDelete", "settings.swipeActionHint"] {
+        for key in ["settings.swipeAction", "settings.swipeArchive", "settings.swipeDelete"] {
             XCTAssertNotEqual(english.text(key), key, key)
         }
     }

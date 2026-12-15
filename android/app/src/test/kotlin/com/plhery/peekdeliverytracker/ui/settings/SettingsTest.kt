@@ -642,10 +642,10 @@ class SettingsTest {
         node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty()
 
     /**
-     * An account's Delivery postcode, after Peek AI, counted as it shows: Save is off until a postcode is typed beside a
+     * An account's Delivery postcode, after Peek AI, counted as it shows: Save shows once a postcode is typed beside a
      * country; one of the wrong shape asks for one like the country's example and is not sent; one with a postcode's
-     * shape is saved in capitals, counted and confirmed; Forget this postcode clears it, counted too. A failed save says
-     * so, and what was saved stays.
+     * shape is saved in capitals, counted and confirmed, and the ✕ that forgets it takes Save's place; it clears it,
+     * counted too. A failed save says so, and what was saved stays.
      */
     @Test
     fun anAccountSavesAndForgetsItsDeliveryPostcode() {
@@ -656,7 +656,7 @@ class SettingsTest {
         assertTrue(shows(text("settings.deliveryPostcode")))
         assertTrue(shows(text("settings.deliveryPostcodeHint")))
         assertFalse(exists(SETTINGS_DELIVERY_POSTCODE_FORGET))
-        node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsNotEnabled()
+        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE_SAVE))
 
         node(SETTINGS_DELIVERY_POSTCODE_COUNTRY).performScrollTo().performClick()
         settle()
@@ -678,7 +678,7 @@ class SettingsTest {
         assertTrue(shows(text("settings.deliveryPostcodeSaved")))
         assertEquals("8001", fieldText(SETTINGS_DELIVERY_POSTCODE_FIELD))
         // Nothing new to save.
-        node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsNotEnabled()
+        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE_SAVE))
 
         tap(SETTINGS_DELIVERY_POSTCODE_FORGET)
         assertEquals(null, source.savedDeliveryPostcodes.last())
@@ -704,12 +704,13 @@ class SettingsTest {
         assertEquals("75001", fieldText(SETTINGS_DELIVERY_POSTCODE_FIELD))
         val country = node(SETTINGS_DELIVERY_POSTCODE_COUNTRY).fetchSemanticsNode().config.getOrNull(SemanticsProperties.StateDescription)
         assertEquals(TrackingLocation.countryName("FR", AppLanguage.En), country)
-        node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsNotEnabled()
+        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE_SAVE))
         node(SETTINGS_DELIVERY_POSTCODE_FORGET).assertIsEnabled()
         node(SETTINGS_DELIVERY_POSTCODE_FIELD).performTextReplacement("sw1a 1aa")
         settle()
         assertEquals("SW1A 1AA", fieldText(SETTINGS_DELIVERY_POSTCODE_FIELD))
         node(SETTINGS_DELIVERY_POSTCODE_SAVE).assertIsEnabled()
+        assertFalse(exists(SETTINGS_DELIVERY_POSTCODE_FORGET))
     }
 
     /**
@@ -1004,8 +1005,8 @@ class SettingsTest {
     }
 
     /**
-     * "Swipe left on a card" starts on Archive and is this phone's, under its hint. Counted as Settings shows it and as a
-     * choice changes it; choosing what it already is counts nothing.
+     * "Swipe left on a card" starts on Archive and is this phone's. Counted as Settings shows it and as a choice changes
+     * it; choosing what it already is counts nothing.
      */
     @Test
     fun theSwipeMenuChoosesArchiveOrDeleteOnThisPhoneAndCountsTheChange() {
@@ -1016,7 +1017,6 @@ class SettingsTest {
         assertEquals(1, source.actions.count { it == "swipe-action-shown" })
         assertEquals(text("settings.swipeAction"), node(SETTINGS_SWIPE_ACTION).fetchSemanticsNode().config[SemanticsProperties.ContentDescription].single())
         assertEquals(text("settings.swipeArchive"), node(SETTINGS_SWIPE_ACTION).fetchSemanticsNode().config[SemanticsProperties.StateDescription])
-        assertTrue(shows(text("settings.swipeActionHint")))
 
         compose.onNodeWithTag(SETTINGS_SWIPE_ACTION_PICKER, useUnmergedTree = true).performClick()
         settle()

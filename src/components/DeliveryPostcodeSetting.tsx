@@ -7,6 +7,7 @@ import { saveDevicePostcode, useDevicePostcode } from '../lib/devicePostcode';
 import { anyCountryPostcode, COUNTRIES, printedPostcode } from '../lib/postcodeCountry';
 import { countryPostcodeExample, deviceCountry } from '../lib/postcodeExample';
 import { loadNotificationPreferences, saveDeliveryPostcode, useNotificationPreferences } from '../store/notificationPreferences';
+import { Icon } from './Icon';
 
 type Status = 'idle' | 'saving' | 'saved' | 'invalid' | 'failed';
 type SavedPostcode = { postcode: string; country: string };
@@ -14,7 +15,8 @@ type SavedPostcode = { postcode: string; country: string };
 /**
  * Settings > Preferences: the account's delivery postcode and the country it is from. Peek gives it to the carriers
  * that need a postcode or show more with one (src/server/accountPostcode.ts), and the Add sheet offers it first
- * (src/lib/postcodeMemory.ts). The country starts on the saved one, otherwise this device's.
+ * (src/lib/postcodeMemory.ts). The country starts on the saved one, otherwise this device's. Save follows the field once
+ * the postcode or its country is not what is saved; otherwise a ✕ there forgets the saved one.
  */
 export function DeliveryPostcodeSetting({ apiAuth }: { apiAuth: ApiAuth }) {
   const saved = useNotificationPreferences(apiAuth)?.deliveryPostcode ?? null;
@@ -94,14 +96,11 @@ function PostcodeForm({ saved, save }: { saved: SavedPostcode | null; save: (val
           {countries.others.map(option)}
         </select>
       </span>
-    </span>
-    <span className="settings-postcode__actions">
-      <button className="button button--secondary" type="submit" disabled={busy || !changed} aria-busy={busy || undefined}>
+      {changed ? <button className="button button--secondary" type="submit" disabled={busy} aria-busy={busy || undefined}>
         {t('settings.deliveryPostcodeSave')}
       </button>
-      {saved && <button className="settings-postcode__forget" type="button" disabled={busy} onClick={() => void change(null)}>
-        {t('add.forgetPostcode')}
-      </button>}
+        : saved && <button className="settings-postcode__forget" type="button" disabled={busy} aria-label={t('add.forgetPostcode')}
+          onClick={() => void change(null)}><Icon name="close" /></button>}
     </span>
     {status === 'saved' && <small className="settings-postcode__note" role="status">{t('settings.deliveryPostcodeSaved')}</small>}
     {status === 'invalid' && <p className="sheet__error" role="alert">{t('settings.deliveryPostcodeInvalid', { example })}</p>}

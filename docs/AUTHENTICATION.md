@@ -297,9 +297,10 @@ sending a code. The page knows the address only by its SHA-256 digest. No other 
 other address offer a password.
 
 Supabase Auth takes a password for any account that has one
-(`/token?grant_type=password`, on with the Email provider). No other account has one: the
-gateway refuses password sign-up (Email codes, above), and an account made with a
-code, Google or Apple starts without one. Auth's token limit (`GOTRUE_RATE_LIMIT_TOKEN_REFRESH`) counts
+(`/token?grant_type=password`, on with the Email provider). No other account has one that
+anyone knows: the gateway refuses password sign-up (Email codes, above), an account made
+with Google or Apple starts without one, and Auth gives one made with a code a random
+password it tells no one. Auth's token limit (`GOTRUE_RATE_LIMIT_TOKEN_REFRESH`) counts
 these sign-ins per network, through `X-Client-Network`, as its verify limit counts code
 checks. A password sign-in counts as a recent sign-in.
 

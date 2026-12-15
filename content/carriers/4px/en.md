@@ -62,17 +62,17 @@ Attempts, notice cards, rescheduling and how long a parcel is held are that carr
 
 ## 4PX customer service and contact number
 
-As read on track.4px.com on 15 December 2026, 4PX's tracking site lists one contact under Help, Contact Us:
+As read on 15 December 2026, 4PX's tracking site, track.4px.com, lists one contact under Help, Contact Us:
 
 - **Phone**: 0755-23508000, a number in Shenzhen, China (+86 755 2350 8000 from abroad). No hours or languages are given.
 - **Email**: track@4px.com.
 - **Address**: 4PX Express Co., Ltd., No.12 Building, FuYong e-cool, BaoAn District, ShenZhen, GuangDong, China.
 
-4PX's Contact Us page lists no separate recipient contact for the UK, Ireland, the US or any other country. For anything about the order, the shop is quicker; for the final delivery, use the local carrier in the "Terminal Service Provider" box.
+The tracking site's Contact Us page lists no separate recipient contact for the UK, Ireland, the US or any other country. For anything about the order, the shop is quicker; for the final delivery, use the local carrier in the "Terminal Service Provider" box.
 
 ## Track a 4PX parcel with Peek
 
-[Peek](/) names 4PX at once for `4PX` followed by 13 digits and `CN` when its check digit passes, and also accepts a mistyped `4XP` prefix with those digits and `CN`, fixing it to `4PX`. For a `4PX306` number of 13 digits and `CN` without that check digit, an `LP` number of 13 digits and `CN`, `CN` followed by a 6-digit date and 8 digits, `OLS` and 13 digits, or `FPX`, two letters and 10 digits, Peek asks 4PX first and shows "4PX has this parcel." when 4PX knows it; for `EM` followed by 16 digits and `CA` it asks 4PX and Emile together, and for `311` followed by 9 digits it asks 4PX (alongside matching local carriers where relevant), preferring 4PX when it knows the parcel. If neither 4PX nor tracking services find the number yet, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it.", or you can pick 4PX with "Change". Picked by hand, Peek accepts at 4PX any 8 to 40 letters and digits. A result link from track.4px.com is read as 4PX whatever number it holds, so it works for the local "Tracking No." too. Orders of several packages go to tracking services.
+[Peek](/) names 4PX at once for `4PX` followed by 13 digits and `CN` when its check digit passes, and also accepts a mistyped `4XP` prefix with those digits and `CN`, fixing it to `4PX`. For `4PX306` followed by 10 digits and `CN` without that check digit, an `LP` number of 13 digits and `CN`, `CN` followed by a 6-digit date and 8 digits, `OLS` and 13 digits, or `FPX`, two letters and 10 digits, Peek asks 4PX first and shows "4PX has this parcel." when 4PX knows it; for `EM` followed by 16 digits and `CA` it asks 4PX and Emile together, and for `311` followed by 9 digits it asks 4PX (alongside matching local carriers where relevant), preferring 4PX when it knows the parcel. If neither 4PX nor tracking services find the number yet, Peek shows "Not found by tracking services yet. Peek will keep checking after you add it.", and you can still pick 4PX with "Change". Picked by hand, Peek accepts at 4PX any 8 to 40 letters and digits. A result link from track.4px.com is read as 4PX whatever number it holds, so it works for the local "Tracking No." too. Orders of several packages go to tracking services.
 
 It reads 4PX in English and shows the status, the history with the place of each scan on a map, the delivery time, the destination country, the pickup point when a partner's scan names one, and the local carrier with its number when that carrier is in Peek's list (USPS, for example). The parcel can then be followed there once it shows newer progress. `Out for delivery`, `Delivery attempt unsuccessful` and a line that reads only `In transit` appear in Peek's own words; other lines as 4PX writes them. 4PX gives no expected delivery date or weight. "Open the 4PX website" opens the parcel's result page on track.4px.com (or the tracking service's site while only a tracking service has answered).
 
@@ -96,13 +96,13 @@ The seller has created the shipment and sent its details, but 4PX hasn't receive
 
 ### How long does 4PX shipping take?
 
-4PX's tracking and company pages list no delivery times for recipients, so the estimate to go by is the one the shop or marketplace shows for your order. If nothing moves for 15 days, 4PX treats the parcel as stalled.
+4PX's company site gives times by service for the sellers who ship with it: 3 to 5 working days to the UK on its dedicated lines and 3 to 10 elsewhere, and 3 to 10, 7 to 10 or 15 to 28 working days on its small-parcel service, depending on the option. The estimate to go by is still the one the shop or marketplace shows for your order. If nothing moves for 15 days, 4PX treats the parcel as stalled.
 
 :::sources
 - [4PX: Global Order Tracking](https://track.4px.com/) – number rules, summary labels, translation, Terminal Service Provider box
 - [4PX: tracking site language file](https://track.4px.com/js/index.6aecf0a2c58f0d7c56a3.js) – label hints, handover to the local carrier, no-trace message
 - [4PX: Contact Us](https://track.4px.com/#/help/contact) – phone, email, address
-- [4PX: Privacy Policy](https://track.4px.com/#/help/privacy) – 4PX Group, claims
+- [4PX: 发货 (shipping)](https://www.4px.com/view/send.html) – delivery times by service, insurance and claims for sellers
 - [4PX: For Perfect X-border](https://www.4px.com/view/index.html) – company and seller services
 - [4PX: 退换货 (returns)](https://www.4px.com/view/return.html) – returns as a seller service
 - [4PX: 递四方成都至伦敦全货机航线成功首航](https://www.4px.com/view/newsCenterContentfive.html) – founded in 2004

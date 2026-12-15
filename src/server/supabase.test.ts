@@ -207,9 +207,10 @@ describe('guarded tracking writes', () => {
     await user.listActivePackages();
 
     const identities = `${STORED_EVENT_IDENTITIES}:tracking_events(provider_event_id,occurred_at,stage,description,location,time:raw_data->>time,provider_code:raw_data->>provider_code,observed_without_provider_timestamp:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,local_time:raw_data->>local_time,time_zone:raw_data->>time_zone,time_zone_basis:raw_data->>time_zone_basis,time_provenance:raw_data->>time_provenance,provider_time_iso:raw_data->>provider_time_iso,retimed_from:raw_data->>retimed_from,stage_source:raw_data->>stage_source,summary_snapshot:raw_data->summary_snapshot,provider_leg:raw_data->>provider_leg,created_at)`;
-    // With the mark on a parcel to verify and what its first answer is checked against (firstAnswer.ts).
-    expect(select(serviceRequest, 0).endsWith(`,owner_locale,verify_until,verify_context,${identities}`)).toBe(true);
-    expect(select(serviceRequest, 1).endsWith(`,owner_locale,verify_until,verify_context,${identities}`)).toBe(true);
+    // With the mark on a parcel to verify and what its first answer is checked against (firstAnswer.ts), and the carrier's
+    // number the phone read on a shop's page (shopImport/readings.ts).
+    expect(select(serviceRequest, 0).endsWith(`,owner_locale,verify_until,verify_context,shop_number,${identities}`)).toBe(true);
+    expect(select(serviceRequest, 1).endsWith(`,owner_locale,verify_until,verify_context,shop_number,${identities}`)).toBe(true);
     // The API's package shape reads provider_event_id only to tell Peek's own rows, the stage source and its mark only to
     // tell a notice, and the stored times only to name a scan's day, which eventPlaces.ts serves without them, and never when
     // the parcel joined its account. When a scan was stored only dates the parcel's news, and with the time a carrier
@@ -433,7 +434,7 @@ describe('one-off parcels and their links', () => {
       body: { p_added_since: '2026-09-21T10:00:00.000Z', p_carriers: ['unknown', 'intl-post', 'z-leading'] } });
     // The other candidates' columns, without what the sync loaders read besides them.
     expect(params(request.mock.calls[2][0]).get('select')!.startsWith(
-      `${params(path).get('select')},owner_locale,verify_until,verify_context,${STORED_EVENT_IDENTITIES}:`))
+      `${params(path).get('select')},owner_locale,verify_until,verify_context,shop_number,${STORED_EVENT_IDENTITIES}:`))
       .toBe(true);
     expect(params(path).get('select')).not.toContain(STORED_EVENT_IDENTITIES);
     expect(params(path).get('order')).toBe('id.asc');

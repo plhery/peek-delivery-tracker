@@ -2707,7 +2707,7 @@ class DeviceParcelTests {
         // The service never learns it: its answer names none, and this phone's name for the shop stays over it.
         assertNull(storage.parcels.single().parcel.fromShop)
         // The card says it as an account's parcel's card does.
-        assertEquals(FromShop(ShopId.Amazon, "Amazon"), store.parcels.single().shownShop("Running shoes"))
+        assertEquals(FromShop(ShopId.Amazon, "Amazon"), store.parcels.single().badgeShop)
         assertEquals(emptyList<ParcelOrder>(), DeviceOrders(defaults).load())
 
         // A shop written another way is kept in the shop's own spelling; none leaves the one it has.
@@ -3170,6 +3170,24 @@ class DeviceParcelTests {
         assertEquals(listOf("read 33333333333A -"), calls.all)
         assertTrue(again.isEmpty)
         assertTrue(storage.parcels.isEmpty())
+    }
+
+    @Test
+    fun aParcelFollowedThroughALinkKeepsTheShopTheLinkNames() = runTest {
+        val id = UUID.randomUUID()
+        val storage = Memory()
+        val device = device(client(Calls()), storage, this)
+
+        device.follow(PublicParcelResponse(link = reader("33333333333A"), parcel = pkg(id)), key = null, label = "Desk lamp", shop = "amazon.fr")
+        assertEquals("Amazon", storage.parcels.single().shop)
+        assertEquals(FromShop(ShopId.Amazon, "Amazon"), device.list().single().fromShop)
+        assertEquals(FromShop(ShopId.Amazon, "Amazon"), device.list().single().badgeShop)
+        // An account that keeps it takes the shop with it.
+        assertEquals(listOf(ClaimParcelLink(id = "33333333333A", label = "Desk lamp", shop = "Amazon")), device.claims)
+
+        // A link that names none keeps none.
+        device.follow(PublicParcelResponse(link = reader("33333333333B"), parcel = pkg(UUID.randomUUID())), key = null, label = null, shop = "  ")
+        assertNull(storage.parcels.first { it.linkId == "33333333333B" }.shop)
     }
 
     @Test

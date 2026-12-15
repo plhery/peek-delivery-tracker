@@ -1533,9 +1533,9 @@ class DeviceParcels(
      * Keeps the parcel behind a link on this phone. With the link's owner key, handed over by the site, the parcel is
      * this phone's own, as a lookup made here would be; without it, it is followed as its reader. A parcel here already
      * stays as it is, unless the key makes someone else's parcel this phone's own. `added` is false when it was here
-     * already.
+     * already. A new one keeps the [shop] the link names, as [ShopNames] keeps it.
      */
-    fun follow(response: PublicParcelResponse, key: String?, label: String?): Followed {
+    fun follow(response: PublicParcelResponse, key: String?, label: String?, shop: String? = null): Followed {
         val linkId = response.link.id
         if (!ParcelLinkRoute.validId(linkId)) throw DeliveryApiError.InvalidResponse()
         val key = key?.takeIf { response.link.role == ParcelLinkRole.Owner && ParcelLinkRoute.validKey(it) }
@@ -1556,7 +1556,7 @@ class DeviceParcels(
         var entry = DeviceParcel(
             linkId = linkId, label = label?.nonEmpty ?: superseded.name ?: "", archivedAt = null,
             parcel = Parcel(shared = response.parcel, link = response.link), checkedAt = now().timeIntervalSinceReferenceDate,
-            linkCreatedAt = response.link.createdAt,
+            linkCreatedAt = response.link.createdAt, shop = shop?.let(ShopNames::stored),
         ).startingSeen()
         entry = carryOver(superseded, entry)
         // Followed again before its notifications were turned off: they go on, and are its own again.

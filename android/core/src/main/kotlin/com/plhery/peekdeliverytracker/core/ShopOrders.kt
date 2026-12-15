@@ -69,13 +69,10 @@ val FromShop.reason: String get() = id?.rawValue ?: "other"
 fun FromShop.identity(): CarrierVisualIdentity = CarrierVisualIdentity.platform(id?.rawValue.orEmpty(), name)
 
 /**
- * The shop a parcel's card names under its name ("From Amazon"), [name] being the name the card shows: none where the
- * parcel names no shop, or its name says it already ("Amazon order"), in any case.
+ * The shop a parcel's card and page name in the pill beside its carrier: the one it came from, on every parcel that
+ * names one, even where its name says it already ("Amazon order"); none where it names no shop.
  */
-fun Parcel.shownShop(name: String): FromShop? {
-    val shop = fromShop?.takeIf { it.name.isNotBlank() } ?: return null
-    return shop.takeUnless { name.lowercase().contains(shop.name.lowercase()) }
-}
+val Parcel.badgeShop: FromShop? get() = fromShop?.takeIf { it.name.isNotBlank() }
 
 /**
  * Why the updates of a parcel only the phone follows from its shop stopped: the shop signed the reader out of the site
@@ -149,16 +146,19 @@ fun Localizer.orderedDay(order: ParcelOrder, now: Instant = AppClock.now(), zone
 }
 
 /**
- * Counts a shop's order card (`shop-order-shown`) or a parcel card's line naming its shop (`shop-line-shown`) as the list
- * shows it, by shop: once for each order or parcel while the app runs, as the web counts it on a page load. And a parcel
- * whose updates stopped ([shopStopped]), as its card or page says so (`shop-stopped-shown`, by [STOPPED_CARD] or
- * [STOPPED_PAGE] and why), once for each parcel and place, and the page's button pressed (`shop-stopped-open`).
+ * Counts a shop's order card (`shop-order-shown`), a parcel card's pill naming its shop (`shop-badge-shown`) as the list
+ * shows it, and a parcel page's pill (`shop-badge-page-shown`, the account's page or a link's, the owner's or the
+ * receiver's), by shop: once for each order or parcel while the app runs, as the web counts it on a page load. A card
+ * with a pill opened counts `shop-badge-open`. And a parcel whose updates stopped ([shopStopped]), as its card or page
+ * says so (`shop-stopped-shown`, by [STOPPED_CARD] or [STOPPED_PAGE] and why), once for each parcel and place, and the
+ * page's button pressed (`shop-stopped-open`).
  */
 object ShopShown {
     const val ORDER_SHOWN = "shop-order-shown"
     const val ORDER_OPEN = "shop-order-open"
-    const val LINE_SHOWN = "shop-line-shown"
-    const val LINE_OPEN = "shop-line-open"
+    const val BADGE_SHOWN = "shop-badge-shown"
+    const val BADGE_OPEN = "shop-badge-open"
+    const val BADGE_PAGE_SHOWN = "shop-badge-page-shown"
     const val STOPPED_SHOWN = "shop-stopped-shown"
     const val STOPPED_OPEN = "shop-stopped-open"
     const val STOPPED_CARD = "card"

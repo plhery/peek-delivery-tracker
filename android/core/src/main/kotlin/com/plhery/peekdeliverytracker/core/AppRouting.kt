@@ -107,19 +107,22 @@ object FriendInvitationLink {
 }
 
 /**
- * A link's public name and gift message. Older links carry them in the fragment; new gift links read the message
- * from the service after delivery.
+ * A link's public name, the shop its parcel came from, and its gift message. Older links carry them in the fragment;
+ * new gift links read the message, and the name and shop of what is inside, from the service after delivery.
  */
 data class ParcelLinkWords(
     val name: String? = null,
     val note: String? = null,
     val from: String? = null,
+    /** The shop, as [ShopNames] keeps its name (`s=`). Left out by links made before a link could name it. */
+    val shop: String? = null,
 ) {
     /** The same words as the `#` part of an address, encoded as the site encodes them. Nil when there are none. */
     val fragment: String?
         get() {
             val parts = listOf(
                 "n" to name?.let(::cleanName),
+                "s" to shop?.let(ShopNames::stored),
                 "g" to note?.let { clean(it, limit = noteLimit) },
                 "f" to from?.let { clean(it, limit = fromLimit) },
             ).mapNotNull { (key, value) -> value?.let { "$key=${it.addingPercentEncoding(unescaped)}" } }
@@ -134,7 +137,10 @@ data class ParcelLinkWords(
         /** A parcel's name holds 80 UTF-16 units, the length its account accepts. */
         const val nameLimit = 80
 
-        /** Reads `n=<name>&g=<note>&f=<from>`, each percent-encoded and cleaned to what it may hold. */
+        /**
+         * Reads `n=<name>&s=<shop>&g=<note>&f=<from>`, each percent-encoded and cleaned to what it may hold: the shop as
+         * a shop's name is kept, a known shop in its own spelling ("amazon" is Amazon), else one line of 40 at most.
+         */
         operator fun invoke(fragment: String?): ParcelLinkWords {
             val parts = fragment?.splitOnCharacter("&") ?: emptyList()
             fun value(key: String): String? =
@@ -143,6 +149,7 @@ data class ParcelLinkWords(
                 name = value("n")?.let(::cleanName),
                 note = value("g")?.let { clean(it, limit = noteLimit) },
                 from = value("f")?.let { clean(it, limit = fromLimit) },
+                shop = value("s")?.let(ShopNames::stored),
             )
         }
 
@@ -186,8 +193,8 @@ data class ParcelLinkWords(
 }
 
 /**
- * A parcel link, `/p/<id>`. The id is the capability. A name someone gave the parcel, and a gift's note and
- * signature, can be read from older fragments or from the service after delivery.
+ * A parcel link, `/p/<id>`. The id is the capability. A name someone gave the parcel, the shop it came from, and a
+ * gift's note and signature, can be read from older fragments or from the service after delivery.
  */
 class ParcelLinkRoute(
     val id: String,
@@ -196,6 +203,8 @@ class ParcelLinkRoute(
     val note: String? = null,
     val from: String? = null,
     key: String? = null,
+    /** The shop the parcel came from, which its sharer chose to show (`s=`, or a delivered gift's words). */
+    val shop: String? = null,
 ) {
     /**
      * The link's owner key, when the site hands a parcel it followed over to this phone with `#k=<key>`. A
@@ -209,13 +218,14 @@ class ParcelLinkRoute(
         note: String? = this.note,
         from: String? = this.from,
         key: String? = this.key,
-    ): ParcelLinkRoute = ParcelLinkRoute(id, name, note, from, key)
+        shop: String? = this.shop,
+    ): ParcelLinkRoute = ParcelLinkRoute(id, name, note, from, key, shop)
 
     override fun equals(other: Any?): Boolean =
         other is ParcelLinkRoute && id == other.id && name == other.name && note == other.note && from == other.from &&
-            key == other.key
+            key == other.key && shop == other.shop
 
-    override fun hashCode(): Int = listOf(id, name, note, from, key).hashCode()
+    override fun hashCode(): Int = listOf(id, name, note, from, key, shop).hashCode()
 
     /**
      * Swift's `==`, which compares each String canonically. `equals` compares them as they are, so a StateFlow holding
@@ -223,7 +233,7 @@ class ParcelLinkRoute(
      */
     internal fun equalsCanonically(other: ParcelLinkRoute): Boolean =
         id.equalsCanonically(other.id) && name.equalsCanonically(other.name) && note.equalsCanonically(other.note) &&
-            from.equalsCanonically(other.from) && key.equalsCanonically(other.key)
+            from.equalsCanonically(other.from) && key.equalsCanonically(other.key) && shop.equalsCanonically(other.shop)
 
     /** Swift's `description` and `debugDescription`: the id alone, never the key. */
     override fun toString(): String = "ParcelLinkRoute($id)"
@@ -255,11 +265,14 @@ class ParcelLinkRoute(
             return if (validKey(value)) value else null
         }
 
-        /** The link's address on the site, with an optional public name. Gift messages never go in URLs. */
+        /**
+         * The link's address on the site, with an optional public name and shop (`#n=<name>&s=<shop>`). Gift messages
+         * never go in URLs.
+         */
         fun address(id: String, words: ParcelLinkWords = ParcelLinkWords(), baseUrl: String): String {
             val components = UrlComponents.parse(baseUrl.appendingPath("p").appendingPath(id))!!
             components.query = null
-            components.percentEncodedFragment = ParcelLinkWords(name = words.name).fragment
+            components.percentEncodedFragment = ParcelLinkWords(name = words.name, shop = words.shop).fragment
             return components.url!!
         }
 
@@ -277,7 +290,7 @@ class ParcelLinkRoute(
             if (!validId(id)) return null
             val fragment = link.fragment
             val words = ParcelLinkWords(fragment = fragment)
-            return ParcelLinkRoute(id, words.name, words.note, words.from, key(inFragment = fragment))
+            return ParcelLinkRoute(id, words.name, words.note, words.from, key(inFragment = fragment), words.shop)
         }
 
         /** `n=<percent-encoded name>`, cleaned to what a parcel's name may hold. */

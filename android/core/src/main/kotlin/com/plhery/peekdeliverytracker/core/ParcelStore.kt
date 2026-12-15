@@ -1142,7 +1142,9 @@ class ParcelStore(
     suspend fun keep(link: ParcelLinkRoute): ParcelLinkClaim {
         if (session.user == null) throw DeliveryApiError.AuthenticationExpired()
         val generation = session.generation
-        val response = api.claimParcels(ClaimParcelsRequest(listOf(ClaimParcelLink(id = link.id, key = link.key, label = link.name))))
+        val response = api.claimParcels(
+            ClaimParcelsRequest(listOf(ClaimParcelLink(id = link.id, key = link.key, label = link.name, shop = link.shop?.let(ShopNames::stored)))),
+        )
         session.checkGeneration(generation)
         val claim = ParcelLinkClaim(response, link.id) ?: throw DeliveryApiError.InvalidResponse()
         when (claim) {
@@ -1160,8 +1162,9 @@ class ParcelStore(
     fun follow(link: ParcelLinkRoute, response: PublicParcelResponse): ParcelLinkClaim {
         if (!tracksWithoutAccount || session.user != null) throw DeliveryApiError.ServiceFailed(503)
         if (!isGuest) session.showWelcome()
-        // A wrapped gift's name is what is inside.
-        val followed = device.follow(response, key = link.key, label = if (response.gift == ParcelLinkGift.Wrapped) null else link.name)
+        // A wrapped gift's name is what is inside, and its shop waits with it.
+        val wrapped = response.gift == ParcelLinkGift.Wrapped
+        val followed = device.follow(response, key = link.key, label = if (wrapped) null else link.name, shop = if (wrapped) null else link.shop)
         mutationRevision += 1
         parcels = deviceList()
         beginDevicePolling()

@@ -36,10 +36,13 @@ data class ParcelShareWords(
     val from: String = "",
     /** A gift's note and who it is from show before it is delivered; what is inside still waits. */
     val early: Boolean = false,
+    /** The link names the shop the parcel came from, as it names the parcel: after `#`, or with a gift's words. */
+    val shop: Boolean = false,
 ) {
     /** Swift's `==`, which compares the note and who it is from canonically. */
     internal fun equalsCanonically(other: ParcelShareWords): Boolean =
-        name == other.name && note.equalsCanonically(other.note) && from.equalsCanonically(other.from) && early == other.early
+        name == other.name && note.equalsCanonically(other.note) && from.equalsCanonically(other.from) && early == other.early &&
+            shop == other.shop
 
     /** The words as a link may carry them: one line each, within their limits. */
     val cleaned: ParcelShareWords
@@ -193,6 +196,7 @@ class ParcelShareModel(
     private val client: Client,
     private val notes: ParcelShareNotes,
     private val baseUrl: String,
+    shop: String? = null,
 ) {
     /** What the service keeps for a link. */
     data class Settings(
@@ -227,6 +231,9 @@ class ParcelShareModel(
 
     /** The parcel's name, which the link carries when its sharer says so. */
     val name: String? = name?.let(ParcelLinkWords::cleanName)
+
+    /** The shop the parcel came from, which the link names when its sharer says so; none offers no switch. */
+    val shop: String? = shop?.let(ShopNames::stored)
 
     private val linkState = MutableStateFlow<ParcelShare?>(null)
     private val loadingState = MutableStateFlow(true)
@@ -301,7 +308,8 @@ class ParcelShareModel(
     var words: ParcelShareWords
         get() = wordsState.value
         set(value) {
-            wordsState.value = value.limited
+            // A parcel that names no shop has no switch for it, and it stays off.
+            wordsState.value = value.limited.let { if (shop == null) it.copy(shop = false) else it }
             remember()
         }
 
@@ -319,11 +327,14 @@ class ParcelShareModel(
 
     fun isSaving(field: Field): Boolean = saving[field] != null
 
-    /** What the link carries: the name when it is shared, and a gift's note and signature. */
+    /** What the link carries: the name and the shop when they are shared, and a gift's note and signature. */
     val carried: ParcelLinkWords
         get() {
             val gift = shown.gift
-            return ParcelLinkWords(name = if (words.name) name else null, note = if (gift) words.note else null, from = if (gift) words.from else null)
+            return ParcelLinkWords(
+                name = if (words.name) name else null, note = if (gift) words.note else null, from = if (gift) words.from else null,
+                shop = if (words.shop) shop else null,
+            )
         }
 
     val savingChanges: Boolean get() = saving.isNotEmpty()
@@ -420,6 +431,8 @@ class ParcelShareModel(
                         name = clean.name,
                         note = ParcelLinkWords.clean(clean.note ?: "", limit = ParcelLinkWords.noteLimit),
                         from = ParcelLinkWords.clean(clean.from ?: "", limit = ParcelLinkWords.fromLimit),
+                        // Released with the name on delivery; left out unless its switch is on.
+                        shop = clean.shop,
                         // Off goes out as null, as the other words do.
                         early = if (words.early) true else null,
                     ),
@@ -445,7 +458,9 @@ class ParcelShareModel(
         val saved = answer.giftWords
         val kept = if (words == ParcelShareWords() && saved == null) notes.words(parcelId) else null
         if (words == ParcelShareWords() && saved != null) {
-            words = ParcelShareWords(name = saved.name != null, note = saved.note ?: "", from = saved.from ?: "", early = saved.early == true)
+            words = ParcelShareWords(
+                name = saved.name != null, note = saved.note ?: "", from = saved.from ?: "", early = saved.early == true, shop = saved.shop != null,
+            )
         } else if (kept != null) {
             remembered = kept
             words = kept

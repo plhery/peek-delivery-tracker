@@ -343,6 +343,37 @@ class AppRoutingTests {
         assertNull(ParcelLinkRoute.name(inFragment = null))
     }
 
+    @Test
+    fun aParcelLinkNamesItsShopAfterItsName() {
+        val base = "https://peektracker.com"
+        val id = "k7Qm2xHd9RtW"
+        fun opened(fragment: String): ParcelLinkRoute? = route(parsed("https://peektracker.com/p/$id$fragment"), baseUrl = base)
+
+        assertEquals(ParcelLinkRoute(id, name = "Moon lamp", shop = "Corner Shop"), opened("#n=Moon%20lamp&s=Corner%20Shop"))
+        assertEquals("Corner Shop", opened("#s=Corner%20Shop")?.shop)
+        assertNull(opened("#s=Corner%20Shop")?.name)
+        // Cleaned as a shop's name is kept: a known shop in its own spelling, else one line of 40 at most.
+        assertEquals("Amazon", opened("#s=amazon.fr")?.shop)
+        assertEquals("eBay", opened("#s=EBAY")?.shop)
+        assertEquals("Corner Shop", opened("#s=%20Corner%0AShop%20")?.shop)
+        assertEquals("a".repeat(40), opened("#s=" + "a".repeat(60))?.shop)
+        for (fragment in listOf("", "#s=", "#s=%20%20", "#shop=Amazon", "#n=Moon%20lamp", "?s=Amazon")) {
+            assertNull(fragment, opened(fragment)?.shop)
+        }
+
+        // The address the app builds names the shop after the name, each percent-encoded; with no shop, nothing.
+        val address = ParcelLinkRoute.address(id = id, words = ParcelLinkWords(name = "Moon lamp", shop = "Corner & Co"), baseUrl = base)
+        assertEquals("https://peektracker.com/p/$id#n=Moon%20lamp&s=Corner%20%26%20Co", address)
+        assertEquals("Corner & Co", opened(address.substringAfter(id))?.shop)
+        assertEquals("https://peektracker.com/p/$id#s=Amazon", ParcelLinkRoute.address(id = id, words = ParcelLinkWords(shop = "amazon"), baseUrl = base))
+        assertEquals("https://peektracker.com/p/$id", ParcelLinkRoute.address(id = id, words = ParcelLinkWords(shop = "  "), baseUrl = base))
+        // A gift's message never goes in the address, the shop beside it or not.
+        assertEquals(
+            "https://peektracker.com/p/$id#s=Amazon",
+            ParcelLinkRoute.address(id = id, words = ParcelLinkWords(note = "Enjoy", from = "Sam", shop = "Amazon"), baseUrl = base),
+        )
+    }
+
     /** Swift's `description` and `debugDescription` are both `toString()` here. */
     @Test
     fun aHandedOverLinkCarriesItsOwnerKeyBesideItsWords() {

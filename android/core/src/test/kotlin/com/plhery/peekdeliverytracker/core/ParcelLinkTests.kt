@@ -318,6 +318,42 @@ class ParcelLinkTests {
         assertEquals("Trail shoes", store.route?.name)
         assertEquals("Happy birthday!", store.route?.note)
         assertEquals("Sam", store.route?.from)
+        assertNull(store.route?.shop)
+    }
+
+    @Test
+    fun aDeliveredGiftsWordsNameItsShop() = runTest {
+        var answer = fixture().publicParcel
+        answer = answer.copy(link = answer.link.copy(gift = true))
+        val store = ParcelLinkStore(defaults = MemoryDefaults(), read = { _, _ -> answer })
+        store.open(ParcelLinkRoute(linkId))
+        store.load()
+        assertNull("A wrapped gift keeps its shop with its name", store.route?.shop)
+        val events = answer.parcel.trackingEvents
+        answer = answer.copy(
+            parcel = answer.parcel.copy(trackingEvents = listOf(events[0].copy(stage = TrackingStage.Delivered)) + events.drop(1)),
+            link = answer.link.copy(giftWords = GiftWords(name = "Trail shoes", shop = "amazon.de")),
+        )
+        store.load()
+        assertEquals("Trail shoes", store.route?.name)
+        assertEquals("Amazon", store.route?.shop)
+
+        // A plain link's address names it; gift words without one leave it.
+        val plain = fixture().publicParcel
+        val named = ParcelLinkStore(defaults = MemoryDefaults(), read = { _, _ -> plain.copy(link = plain.link.copy(giftWords = GiftWords(name = "Lamp"))) })
+        named.open(ParcelLinkRoute(linkId, shop = "Corner Shop"))
+        named.load()
+        assertEquals("Corner Shop", named.route?.shop)
+    }
+
+    @Test
+    fun aLinksShopWaitsWithItThroughSignIn() {
+        val defaults = MemoryDefaults()
+        val store = ParcelLinkStore(defaults = defaults, read = { _, _ -> null })
+        store.open(ParcelLinkRoute(linkId, name = "Desk lamp", shop = "Corner Shop"))
+        store.rememberForSignIn()
+        val later = ParcelLinkStore(defaults = defaults, read = { _, _ -> null })
+        assertEquals(ParcelLinkRoute(linkId, name = "Desk lamp", shop = "Corner Shop"), later.remembered)
     }
 
     @Test

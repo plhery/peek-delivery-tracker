@@ -496,6 +496,7 @@ class ParcelLinkStore(
         val note: String? = null,
         val from: String? = null,
         val receivedAt: Double,
+        val shop: String? = null,
     )
 
     fun open(link: ParcelLinkRoute) {
@@ -529,7 +530,9 @@ class ParcelLinkStore(
                 if (response.link.role != ParcelLinkRole.Owner) next = next.copy(key = null)
                 val words = response.link.giftWords
                 if (response.gift != ParcelLinkGift.Wrapped && words != null) {
-                    next = ParcelLinkRoute(id = route.id, name = words.name, note = words.note, from = words.from, key = next.key)
+                    // The shop the words name, else the one the address named.
+                    val shop = words.shop?.let(ShopNames::stored) ?: route.shop
+                    next = ParcelLinkRoute(id = route.id, name = words.name, note = words.note, from = words.from, key = next.key, shop = shop)
                 }
                 // Swift compares the words canonically: the same words written another way keep the route.
                 if (!next.equalsCanonically(route)) this.route = next
@@ -608,7 +611,10 @@ class ParcelLinkStore(
      */
     fun rememberForSignIn() {
         val route = route ?: return
-        val pending = Pending(id = route.id, name = route.name, note = route.note, from = route.from, receivedAt = now().timeIntervalSinceReferenceDate)
+        val pending = Pending(
+            id = route.id, name = route.name, note = route.note, from = route.from, receivedAt = now().timeIntervalSinceReferenceDate,
+            shop = route.shop,
+        )
         defaults.set(JsonEncoder().encode(Pending.serializer(), pending), forKey = storageKey)
     }
 
@@ -640,7 +646,7 @@ class ParcelLinkStore(
                 defaults.removeObject(forKey = storageKey)
                 return null
             }
-            return ParcelLinkRoute(id = pending.id, name = pending.name, note = pending.note, from = pending.from)
+            return ParcelLinkRoute(id = pending.id, name = pending.name, note = pending.note, from = pending.from, shop = pending.shop)
         }
 
     /** Acts on how keeping the parcel ended. An added parcel closes the sheet, and the list shows it. */

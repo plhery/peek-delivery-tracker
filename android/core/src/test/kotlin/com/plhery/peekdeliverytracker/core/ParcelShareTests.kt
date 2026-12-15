@@ -378,8 +378,14 @@ class ParcelShareTests {
             )
     }
 
-    private fun model(service: Service, parcelId: UUID = UUID.randomUUID(), name: String? = "New sneakers", defaults: UserDefaults): ParcelShareModel =
-        ParcelShareModel(parcelId = parcelId, name = name, client = service.client, notes = ParcelShareNotes(defaults), baseUrl = base)
+    private fun model(
+        service: Service,
+        parcelId: UUID = UUID.randomUUID(),
+        name: String? = "New sneakers",
+        defaults: UserDefaults,
+        shop: String? = null,
+    ): ParcelShareModel =
+        ParcelShareModel(parcelId = parcelId, name = name, client = service.client, notes = ParcelShareNotes(defaults), baseUrl = base, shop = shop)
 
     @Test
     fun theLinkIsMadeOnTheFirstShareOrCopy() = runTest {
@@ -632,6 +638,70 @@ class ParcelShareTests {
         unnamed.words = unnamed.words.copy(name = true)
         assertNull(unnamed.name)
         assertNull(unnamed.carried.name)
+    }
+
+    @Test
+    fun theLinkNamesTheShopOnlyWhenItsSwitchIsOn() = runTest {
+        val defaults = MemoryDefaults()
+        val service = Service()
+        service.link = ParcelShare(id = linkId, showNumber = true, gift = false, createdAt = "2026-10-01T08:00:00.000Z")
+        val parcelId = UUID.randomUUID()
+        val model = model(service, parcelId = parcelId, defaults = defaults, shop = "amazon.co.uk")
+        model.load()
+
+        // Off at first: the link names nothing.
+        assertEquals("Amazon", model.shop)
+        assertFalse(model.words.shop)
+        assertNull(model.carried.shop)
+        assertEquals("https://peektracker.com/p/g8Rn3yJe2SuX", model.address)
+
+        model.words = model.words.copy(shop = true)
+        assertEquals("Amazon", model.carried.shop)
+        assertEquals("https://peektracker.com/p/g8Rn3yJe2SuX#s=Amazon", model.address)
+        model.words = model.words.copy(name = true)
+        assertEquals("https://peektracker.com/p/g8Rn3yJe2SuX#n=New%20sneakers&s=Amazon", model.address)
+        // The device keeps the choice for this link, and the sheet opens with it again.
+        assertEquals(ParcelShareWords(name = true, shop = true), ParcelShareNotes(defaults).words(parcelId))
+        val again = model(service, parcelId = parcelId, defaults = defaults, shop = "Amazon")
+        again.load()
+        assertTrue(again.words.shop)
+        assertEquals(model.address, again.address)
+
+        // A gift keeps the shop with its words until delivery, never in its address; off, it leaves the shop out.
+        model.set(ParcelShareModel.Field.Gift, to = true)
+        assertEquals("https://peektracker.com/p/g8Rn3yJe2SuX", model.address)
+        model.addressToHandOut()
+        assertEquals(GiftWords(name = "New sneakers", shop = "Amazon"), service.link?.giftWords)
+        model.words = model.words.copy(shop = false)
+        model.addressToHandOut()
+        assertEquals(GiftWords(name = "New sneakers"), service.link?.giftWords)
+        val body = Json.parseToJsonElement(JsonEncoder().encode(GiftWords.serializer(), GiftWords(name = "Lamp")).decodeToString()).jsonObject
+        assertSame("An app that encodes every field sends no shop as null", JsonNull, body["shop"])
+
+        // A link found again with the shop in its gift words shows the switch on.
+        val found = Service()
+        found.link = ParcelShare(
+            id = linkId, showNumber = false, gift = true, createdAt = "2026-10-01T08:00:00.000Z", giftWords = GiftWords(name = "Lamp", shop = "Amazon"),
+        )
+        val elsewhere = model(found, defaults = MemoryDefaults(), shop = "Amazon")
+        elsewhere.load()
+        assertEquals(ParcelShareWords(name = true, shop = true), elsewhere.words)
+    }
+
+    @Test
+    fun aParcelWithoutAShopHasNoShopToShow() = runTest {
+        val service = Service()
+        service.link = ParcelShare(id = linkId, showNumber = true, gift = false, createdAt = "2026-10-01T08:00:00.000Z")
+        for (shop in listOf(null, "", "  \n ")) {
+            val model = model(service, defaults = MemoryDefaults(), shop = shop)
+            model.load()
+            assertNull(model.shop)
+            // The setting stays off, whatever asks for it.
+            model.words = model.words.copy(shop = true)
+            assertFalse(model.words.shop)
+            assertNull(model.carried.shop)
+            assertEquals("https://peektracker.com/p/g8Rn3yJe2SuX", model.address)
+        }
     }
 
     @Test

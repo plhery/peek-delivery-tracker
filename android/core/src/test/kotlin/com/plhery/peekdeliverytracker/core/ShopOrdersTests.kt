@@ -133,17 +133,16 @@ class ShopOrdersTests {
         assertFalse(order(1, OrderStage.OutForDelivery).isSettled)
     }
 
-    // A parcel's line
+    // A parcel's pill
 
     @Test
-    fun aParcelNamesItsShopUnlessItsNameSaysItAlready() {
-        assertEquals(amazon, parcel("Wireless headphones", amazon).shownShop("Wireless headphones"))
-        assertNull(parcel("Amazon order", amazon).shownShop("Amazon order"))
-        assertNull(parcel("my AMAZON box", amazon).shownShop("my AMAZON box"))
-        assertNull(parcel("Wireless headphones", null).shownShop("Wireless headphones"))
-        assertNull(parcel("Wireless headphones", FromShop(null, "  ")).shownShop("Wireless headphones"))
-        // A parcel without a name is named "Parcel" on its card, which names no shop.
-        assertEquals(corner, parcel("", corner).shownShop(localizer.text("common.parcel")))
+    fun everyParcelWithAShopWearsItsPillEvenWhenItsNameSaysItAlready() {
+        assertEquals(amazon, parcel("Wireless headphones", amazon).badgeShop)
+        assertEquals(amazon, parcel("Amazon order", amazon).badgeShop)
+        assertEquals(amazon, parcel("my AMAZON box", amazon).badgeShop)
+        assertEquals(corner, parcel("", corner).badgeShop)
+        assertNull(parcel("Wireless headphones", null).badgeShop)
+        assertNull(parcel("Wireless headphones", FromShop(null, "  ")).badgeShop)
     }
 
     @Test
@@ -156,7 +155,9 @@ class ShopOrdersTests {
     fun eachCardIsCountedShownOnceAWhileTheAppRuns() {
         assertTrue(ShopShown.take(ShopShown.ORDER_SHOWN, UUID(0, 1)))
         assertFalse(ShopShown.take(ShopShown.ORDER_SHOWN, UUID(0, 1)))
-        assertTrue(ShopShown.take(ShopShown.LINE_SHOWN, UUID(0, 1)))
+        assertTrue(ShopShown.take(ShopShown.BADGE_SHOWN, UUID(0, 1)))
+        assertTrue(ShopShown.take(ShopShown.BADGE_PAGE_SHOWN, UUID(0, 1)))
+        assertFalse(ShopShown.take(ShopShown.BADGE_PAGE_SHOWN, UUID(0, 1)))
         assertTrue(ShopShown.take(ShopShown.ORDER_SHOWN, UUID(0, 2)))
     }
 

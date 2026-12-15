@@ -1,0 +1,108 @@
+/* The installed app's front door: what the iPad and Mac apps open on, not the site's landing. No pitch below, no
+   footer, no source link above (FrontDoor). Before the page is live it isn't known to be the app's, so only the name
+   stands, as it does for a visitor whose parcels are on their way (html[data-entry=device]). */
+@media (display-mode: standalone) {
+  .door:not([data-app]) > :not(.door-header), .door:not([data-app]) :is(.door-header__actions, .door-header__actions *) { visibility: hidden; }
+}
+
+/* A visitor's first screen: the journey's map across the window, the question and its field over it, the parcel named
+   at its foot over the carriers rolling by. The words stand over the map; what is between them opens the parcel. */
+.door[data-app][data-view=first] { display: flex; flex-direction: column; padding: 0; }
+.door[data-app][data-view=first] > main { display: flex; flex: 1; flex-direction: column; }
+.door[data-app][data-view=first] .door-hero { display: flex; flex: 1; flex-direction: column; position: static; isolation: auto; }
+.door[data-app][data-view=first] :is(.door-header, .door-body, .door-ribbon) { position: relative; z-index: 1; }
+.door[data-app][data-view=first] .door-header { width: 100%; min-height: 76px; padding: 0 28px; }
+.door[data-app][data-view=first] .door-signin { border-color: transparent; background: color-mix(in srgb, var(--paper) 55%, transparent); }
+.door[data-app][data-view=first] .door-body { width: min(100%, 780px); margin: clamp(8px, 9vh - 40px, 72px) auto 0; padding: 0 40px; }
+.door[data-app][data-view=first] .door-body h1 { font-size: clamp(40px, min(7.2vw, 8.5vh), 76px); font-weight: 700; letter-spacing: -.035em; text-wrap: balance; }
+.door[data-app][data-view=first] .door-lead { margin-top: 10px; font-size: 20px; }
+.door[data-app][data-view=first] .door-form { margin-top: 30px; }
+.door[data-app][data-view=first] .door-field { min-height: 64px; padding-left: 20px; border-radius: 20px; }
+.door[data-app][data-view=first] :is(.door-field textarea, .door-field__number, .door-field__placeholder) { padding: 15px 0; font-size: 18px; line-height: 22px; }
+/* Paste and track stands beside the field while it is empty, as in the apps; Track takes its place once it has text,
+   and stays reachable by keyboard meanwhile. */
+.door[data-app][data-view=first] .door-paste { display: none; }
+.door[data-app][data-view=first] .door-action { display: grid; }
+.door[data-app][data-view=first] .door-action .button { grid-area: 1 / 1; min-height: 64px; padding: 0 30px; border-radius: 20px; font-size: 18px; font-weight: 600; }
+.door[data-app][data-view=first] .door-action .door-action__paste { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
+.door[data-app][data-view=first] .door-action__paste svg { width: 21px; height: 21px; }
+.door[data-app][data-view=first] .door-action[data-paste] .button[type=submit]:not(:focus-visible) { opacity: 0; pointer-events: none; }
+.door[data-app][data-view=first] .door-action[data-paste] .button[type=submit]:focus-visible { z-index: 1; }
+.door[data-app][data-view=first] .door-ribbon { margin-top: 0; padding-bottom: 20px; }
+
+/* The picture fills the window in its carrier's colours, under everything else on it. */
+.door-app__picture {
+  --tone: light-dark(var(--carrier-ink-light), var(--carrier-ink-dark)); --tone-surface: light-dark(var(--carrier-surface-light), var(--carrier-surface-dark));
+  position: absolute; inset: 0; z-index: 0; overflow: hidden; background: var(--tone-surface); animation: door-fade .6s var(--ease-out) both;
+}
+/* The question reads over a quiet sky: a route that leaves the window fades out under it. */
+.door-app__picture::after {
+  content: ''; position: absolute; inset: 0 0 auto; height: var(--door-app-sky, 45%); pointer-events: none;
+  background: linear-gradient(color-mix(in srgb, var(--tone-surface) 90%, transparent), color-mix(in srgb, var(--tone-surface) 60%, transparent), transparent);
+}
+/* The route in the card's own ink, as the parcel's page draws it. */
+.door-app__picture .door-app__canvas {
+  --map-space: transparent; --map-ocean: transparent; --map-land: color-mix(in srgb, var(--tone) 10%, transparent);
+  --map-visited: color-mix(in srgb, var(--tone) 17%, transparent); --map-border: color-mix(in srgb, var(--tone-surface) 80%, transparent);
+  --map-night: transparent; --map-grid: transparent; --map-shade: transparent; --map-current-ring: var(--paper); --map-limb: color-mix(in srgb, var(--tone) 16%, transparent);
+  --map-route: var(--tone); --map-route-muted: color-mix(in srgb, var(--tone) 45%, transparent); --map-accent: var(--tone);
+  --map-label: var(--tone); --map-label-strong: var(--tone); --map-label-bg: color-mix(in srgb, var(--tone-surface) 92%, transparent);
+  --map-dot-ring: var(--tone-surface);
+  position: absolute; inset: 0; animation: door-fade .5s var(--ease-out) both;
+}
+.door-app__picture .door-app__canvas * { -webkit-backdrop-filter: none; backdrop-filter: none; }
+/* In a window nobody looks at, the map's pulse and Pip hold still. */
+.door-app__picture[data-paused] .door-app__canvas :is([data-kind=current] > *, [data-mood], [style*='--twinkle']) { animation-play-state: paused; }
+/* All of it opens the sample parcel; it presses in a little, as a card does. */
+.door-app__open { position: absolute; inset: 0; z-index: 1; border-radius: inherit; outline-offset: -6px; -webkit-tap-highlight-color: transparent; }
+.door-app__picture:has(.door-app__open:active) { filter: brightness(.98); }
+
+/* The parcel's name in the corner of its map, its stamp in the other, over the carriers. */
+.door-app__caption {
+  --tone: light-dark(var(--carrier-ink-light), var(--carrier-ink-dark)); --tone-surface: light-dark(var(--carrier-surface-light), var(--carrier-surface-dark));
+  --carrier-brand: light-dark(var(--carrier-brand-light), var(--carrier-brand-dark));
+  position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
+  margin-top: auto; padding: 24px 44px 26px; pointer-events: none; animation: door-fade .6s var(--ease-out) .2s both;
+}
+.door-app__words { display: grid; justify-items: start; gap: 10px; min-width: 0; }
+.door-app__stack { display: grid; }
+.door-app__stack > * { grid-area: 1 / 1; opacity: 0; transition: opacity .3s linear; }
+.door-app__stack > [data-on] { opacity: 1; }
+.door-app__pings { margin-bottom: 8px; }
+.door-app__pings > [data-on] { animation: door-in .35s var(--ease-out) both; }
+.door-app__ping { display: inline-flex; align-items: center; justify-self: start; gap: 6px; min-height: 26px; padding: 0 10px; border-radius: 999px; background: color-mix(in srgb, var(--tone) 10%, transparent); color: var(--tone); font-size: 12px; font-weight: 550; white-space: nowrap; }
+.door-app__ping svg { width: 11px; height: 11px; fill: currentColor; }
+.door-app__name { color: var(--ink); font-size: 34px; font-weight: 650; line-height: 1.12; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.door-app__status { color: var(--tone); font-size: 15px; }
+.door-app__caption .parcel-stamp { width: 64px; height: 81px; }
+
+/* A narrow or short window, as on a phone: the map takes the top, its corners rounded, with the name over it and the
+   parcel named at its foot; the question and its field stand under it, and the page scrolls when they need more room. */
+@media (max-width: 599px), (max-height: 599px) {
+  .door[data-app][data-view=first] .door-header { position: absolute; top: 0; right: 0; left: 0; z-index: 2; min-height: 0; padding: calc(env(safe-area-inset-top) + 10px) 20px 0; }
+  .door[data-app][data-view=first] .door-hero { display: grid; grid-template-areas: 'picture' 'body' 'ribbon'; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); }
+  .door-app__picture { position: relative; inset: auto; grid-area: picture; height: clamp(300px, 100dvh - 404px, 446px); border-radius: 0 0 38px 38px; }
+  .door-app__picture::after { display: none; }
+  .door-app__caption { grid-area: picture; align-self: end; margin: 0; padding: 0 26px 24px; }
+  .door-app__words { gap: 8px; }
+  .door-app__pings { margin-bottom: 4px; }
+  .door-app__name { font-size: 22px; }
+  .door-app__status { font-size: 12px; }
+  .door-app__caption .parcel-stamp { width: 50px; height: 63px; }
+  .door[data-app][data-view=first] .door-body { grid-area: body; width: min(100%, 560px); margin: 22px auto 0; padding: 0 24px; }
+  .door[data-app][data-view=first] .door-body h1 { max-width: none; font-size: 34px; letter-spacing: -1.2px; }
+  .door[data-app][data-view=first] .door-lead { max-width: none; margin-top: 8px; font-size: 15px; }
+  .door[data-app][data-view=first] .door-form { margin-top: 18px; }
+  .door[data-app][data-view=first] .door-entry { display: grid; gap: 10px; }
+  .door[data-app][data-view=first] .door-field { min-height: 58px; border-radius: 18px; }
+  .door[data-app][data-view=first] :is(.door-field textarea, .door-field__number, .door-field__placeholder) { padding: 12px 0; font-size: 16px; }
+  .door[data-app][data-view=first] .door-action .button { width: 100%; min-height: 54px; border-radius: 16px; font-size: 16px; }
+  .door[data-app][data-view=first] .door-ribbon { grid-area: ribbon; margin-top: 8px; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+}
+/* The carriers roll by only where the window has the room for them, as on a phone. */
+@media (max-height: 799px) and (max-width: 599px), (max-height: 599px) {
+  .door[data-app][data-view=first] .door-ribbon { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .door-app__picture, .door-app__picture .door-app__canvas, .door-app__caption, .door-app__pings > [data-on] { animation: none; }
+}

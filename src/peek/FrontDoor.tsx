@@ -14,9 +14,12 @@ import { catalogCode } from '../lib/catalogCode';
 import { whenIdle } from '../lib/idle';
 import { focusClickedButton } from '../lib/modal';
 import { useTabTitle } from '../lib/tabTitle';
+import { runsInstalled } from '../lib/webStore';
 import { useSite } from '../SiteContext';
 import type { CarrierId } from '../types';
+import { AppJourney } from './landing/AppDoor';
 import { CarrierRibbon } from './landing/CarrierRibbon';
+import { seen as countShown } from './landing/counts';
 import { LandingIcon } from './landing/glyphs';
 import { HeroPills } from './landing/HeroPills';
 import { HeroPip } from './landing/HeroPip';
@@ -42,6 +45,11 @@ import { usePeekSession } from './session';
 import { UnlockSheet, type UnlockReason } from './Unlock';
 
 const subscribeToHydration = () => () => undefined;
+const subscribeToDisplay = (notify: () => void) => {
+  const query = window.matchMedia?.('(display-mode: standalone)');
+  query?.addEventListener?.('change', notify);
+  return () => query?.removeEventListener?.('change', notify);
+};
 
 /**
  * An order's number the device already follows: its parcel opens with no lookup, and takes the order's name and shop,
@@ -82,6 +90,9 @@ function orderName(text: string): string | null {
  * device already looked up. A first visit gets the whole first screen: the
  * field shows what it takes until someone touches it, and Pip opens a sample
  * parcel. Below, three more sections answer what a visitor asks next.
+ *
+ * The installed app opens as the iPad and Mac apps do, without the site's pitch: a first visit gets the sample parcel's
+ * journey across the window under the question and its field (`AppJourney`), and parcels on the device get their list.
  */
 export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   onTracked: (tracked: TrackedParcel) => void;
@@ -105,6 +116,11 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const screens = parcelCode.useCode(!firstVisit);
   // The buttons wait for the page to be live; what was typed into the field before that stays.
   const ready = useSyncExternalStore(subscribeToHydration, () => true, () => false);
+  // The installed app, known once the page is live: until then its stylesheet shows only the name (AppDoor.css).
+  const app = useSyncExternalStore(subscribeToDisplay, runsInstalled, () => false);
+  const poster = app && firstVisit;
+  const header = useRef<HTMLElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   // What reads the field, the carrier catalog with it, is fetched once the page is live: until it is here the door
   // stands as the server drew it, and Paste and Track wait.
   const fetched = doorCode.useCode(true);
@@ -174,7 +190,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     send({ type: 'edit', text: '', via: 'typing' });
     field.current?.focus();
   } : undefined;
-  const beat = useSampleLoop(SAMPLE_COUNT, Boolean(works) && firstVisit && !touched && !written && !unboxing && !still && live && !covered);
+  const beat = useSampleLoop(SAMPLE_COUNT, Boolean(works) && firstVisit && !app && !touched && !written && !unboxing && !still && live && !covered);
   // What reads numbers is fetched once the landing is idle, so a lookup does not wait for it; on a first visit, the
   // sample's story too, so Pip's box opens on it. Both after the door's own code.
   useEffect(() => whenIdle(() => {
@@ -186,6 +202,10 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   useEffect(() => {
     if (account !== 'checking' && !covered) trackScreen('front-door', account === 'signed-in' ? 'account' : 'anonymous');
   }, [account, covered]);
+  // The installed app's first screen is counted once a page load, as it shows (`app-door-view`).
+  useEffect(() => {
+    if (poster && account !== 'checking' && !covered) countShown('app-door', () => trackAction('app-door-view'));
+  }, [poster, account, covered]);
 
   // Each notice or question that stops the door is counted once as it appears, never with what the field holds.
   // A failed browser check says why in one word.
@@ -391,11 +411,18 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     '--tone-surface': 'light-dark(var(--carrier-surface-light), var(--carrier-surface-dark))',
   } as CSSProperties : undefined;
 
-  return <div className="door" style={tone} data-view={firstVisit ? 'first' : 'device'} data-engaged={written || undefined} onClickCapture={focusClickedButton}>
-    <header className="door-header">
+  // The sample opens as Pip's box does, without the box: its story is read as the door idles.
+  const openSample = () => {
+    setUnboxing(true);
+    startSample(locale).then(onSample, () => setUnboxing(false));
+  };
+
+  return <div className="door" style={tone} data-view={firstVisit ? 'first' : 'device'} data-app={app || undefined} data-engaged={written || undefined}
+    onClickCapture={focusClickedButton}>
+    <header ref={header} className="door-header">
       <PeekLockup />
       <div className="door-header__actions">
-        <a className="door-github" href={source} target="_blank" rel="noopener noreferrer"><LandingIcon name="github" />GitHub</a>
+        {!app && <a className="door-github" href={source} target="_blank" rel="noopener noreferrer"><LandingIcon name="github" />GitHub</a>}
         {account !== 'signed-in' && <GuestSettings className="door-settings" />}
         {mine
           // eslint-disable-next-line @next/next/no-html-link-for-pages -- followed in place: the app itself answers at `/`
@@ -405,14 +432,14 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
           : <button type="button" className="door-signin" disabled={!ready} onClick={onSignIn}>{t('arrival.signInTitle')}</button>}
       </div>
     </header>
-    <AndroidTestBanner />
+    {!poster && <AndroidTestBanner />}
     <main>
       <section ref={hero} className="door-hero" aria-labelledby="door-title" data-resting={(ready && !live) || undefined}>
         {opening && named && <div className="door-wash" aria-hidden="true" />}
-        <div className="door-body">
-          {firstVisit && <HeroPills />}
+        <div ref={body} className="door-body">
+          {firstVisit && !app && <HeroPills />}
           <h1 id="door-title">{t('peek.title')}</h1>
-          {firstVisit && <p className="door-lead">{t('landing.lead')}</p>}
+          {firstVisit && <p className="door-lead">{t(app ? 'native.pasteLead' : 'landing.lead')}</p>}
           <form ref={form} className="door-form" noValidate onSubmit={track}>
             {filling && <p id="door-for-order" className="door-for-order">
               <Icon name="hourglass" />
@@ -442,7 +469,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
                   onKeyDown={onKeyDown} />
                   {/* Browsers cut a long placeholder off mid-letter in a multi-line field; this one ends in an ellipsis. */}
                   <span className="door-field__placeholder" aria-hidden="true">{t('add.trackingPlaceholder')}</span>
-                  {firstVisit && !written && <SampleText beat={beat} />}
+                  {firstVisit && !written && !app && <SampleText beat={beat} />}
                 </span>
                 {opening && <span className="door-field__number">{number}</span>}
                 {opening && <span className="door-field__check"><Icon name="check" /></span>}
@@ -459,7 +486,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             </div>
             {/* The carrier's line has its place from the start, so neither a sample nor an answer moves what is below. */}
             <div className="door-says">
-              {firstVisit && !written && <SampleLine beat={beat} />}
+              {firstVisit && !written && !app && <SampleLine beat={beat} />}
               {/* An empty field's feedback is this empty box, which the server draws too. */}
               {works ? <works.LookupFeedback lookup={found === surveyed ? lookup : { ...lookup, found }} pointer={pointer} onUnlock={unlockFor}
                 onPickCarrier={() => setPicking(true)} onSuggestion={put} onKeepOrder={keepOrder} /> : <div className="door-feedback" />}
@@ -468,17 +495,18 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             </div>
           </form>
           <p className="sr-only" role="status">{opening ? t('door.opening') : ''}</p>
-          {pip && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written} happy={beat.phase === 'found'}
+          {pip && !poster && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written} happy={beat.phase === 'found'}
             hop={answered} named={!covered} onOpening={() => { setUnboxing(true); sample.current = startSample(locale); }}
             onOpen={() => void sample.current?.then(onSample)} />}
           {opening && <div className="door-skeleton" aria-hidden="true"><span /><span /><span /></div>}
           {screens && <screens.DeviceParcels onSignIn={onSignIn} onForgotten={() => field.current?.focus()} onAddNumber={addNumber} covered={covered} />}
         </div>
-        <CarrierRibbon />
+        {poster && <AppJourney header={header} body={body} paused={written || unboxing || covered} onOpen={openSample} />}
+        {(firstVisit || !app) && <CarrierRibbon />}
       </section>
-      <Landing onSignIn={onSignIn} />
+      {!app && <Landing onSignIn={onSignIn} />}
     </main>
-    <LandingFooter />
+    {!app && <LandingFooter />}
     {unlock && signInWith && <UnlockSheet reason={unlock} methods={signInWith} before={() => rememberPendingAdd(state.text)}
       onClose={() => { clearPendingAdd(); setUnlock(null); }} />}
     {picking && found.match && works && <works.CarrierPickerSheet

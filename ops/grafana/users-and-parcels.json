@@ -6845,13 +6845,87 @@
       "interval": "1d"
     },
     {
+      "type": "table",
+      "id": 131,
+      "title": "Installed app's first screen: shown and used per week",
+      "description": "The installed web app's first screen for a visitor with no parcels on the device: the sample parcel's journey under the question, as the iPad and Mac apps open. Each week (from Monday, UTC), by system as Umami reads the browser; a session counts once a week. Sample opened: the journey's map opened the sample parcel. Looked a parcel up: a lookup that found a parcel after the screen showed, in the same session. Used of shown is the share of sessions shown that did either. From Umami's app-door-view, app-door-open and parcel-lookup events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 331,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with shown as (\n  select date_trunc('week', e.created_at)::date as week, e.session_id, min(e.created_at) as at,\n    case when s.os like 'Windows%' then 'Windows' when s.os = 'Chrome OS' then 'ChromeOS' when s.os = 'Android OS' then 'Android' when s.os = 'Mac OS' then 'Mac' when s.os = 'iOS' then 'iPhone and iPad' else coalesce(nullif(s.os, ''), 'Other') end as system\n  from website_event e\n  join session s on s.session_id = e.session_id\n  where e.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and e.event_type = 2 and e.event_name = 'app-door-view'\n    and $__timeFilter(e.created_at)\n  group by 1, 2, 4\n), used as (\n  select sh.week, sh.system,\n    exists (select 1 from website_event o\n      where o.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and o.session_id = sh.session_id and o.event_type = 2 and o.event_name = 'app-door-open' and o.created_at >= sh.at) as opened,\n    exists (select 1 from website_event l\n      where l.website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and l.session_id = sh.session_id and l.event_type = 2 and l.event_name = 'parcel-lookup' and l.created_at >= sh.at\n        and coalesce((select o.string_value from event_data o where o.website_event_id = l.event_id and o.data_key = 'outcome' limit 1), 'success') = 'success') as looked\n  from shown sh\n)\nselect week as \"Week\", system as \"System\", count(*) as \"Sessions shown\",\n  count(*) filter (where opened) as \"Sample opened\",\n  count(*) filter (where looked) as \"Looked a parcel up\",\n  round(100.0 * count(*) filter (where opened or looked) / nullif(count(*), 0), 1) as \"Used of shown\"\nfrom used\ngroup by 1, 2\norder by 1 desc, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Used of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
       "type": "row",
       "id": 84,
       "title": "Advanced switches",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 331,
+        "y": 340,
         "w": 24,
         "h": 1
       },
@@ -6868,7 +6942,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 332,
+        "y": 341,
         "w": 12,
         "h": 7
       },
@@ -6914,7 +6988,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 332,
+        "y": 341,
         "w": 6,
         "h": 7
       },
@@ -6977,7 +7051,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 332,
+        "y": 341,
         "w": 6,
         "h": 7
       },
@@ -7040,7 +7114,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 339,
+        "y": 348,
         "w": 24,
         "h": 8
       },
@@ -7094,7 +7168,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 347,
+        "y": 356,
         "w": 24,
         "h": 1
       },
@@ -7111,7 +7185,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 348,
+        "y": 357,
         "w": 24,
         "h": 9
       },
@@ -7229,7 +7303,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 357,
+        "y": 366,
         "w": 24,
         "h": 1
       },
@@ -7246,7 +7320,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 358,
+        "y": 367,
         "w": 24,
         "h": 9
       },
@@ -7384,7 +7458,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 367,
+        "y": 376,
         "w": 24,
         "h": 8
       },
@@ -7442,7 +7516,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 367,
+        "y": 376,
         "w": 24,
         "h": 9
       },
@@ -7576,7 +7650,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 376,
+        "y": 385,
         "w": 24,
         "h": 1
       },
@@ -7593,7 +7667,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 377,
+        "y": 386,
         "w": 24,
         "h": 9
       },
@@ -7679,7 +7753,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 378,
+        "y": 387,
         "w": 24,
         "h": 1
       },
@@ -7696,7 +7770,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 379,
+        "y": 388,
         "w": 12,
         "h": 8
       },
@@ -7811,7 +7885,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 379,
+        "y": 388,
         "w": 12,
         "h": 8
       },
@@ -7894,7 +7968,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 387,
+        "y": 396,
         "w": 24,
         "h": 9
       },
@@ -7952,7 +8026,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 396,
+        "y": 405,
         "w": 24,
         "h": 8
       },
@@ -8010,7 +8084,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 404,
+        "y": 413,
         "w": 24,
         "h": 8
       },
@@ -8068,7 +8142,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 412,
+        "y": 421,
         "w": 24,
         "h": 9
       },
@@ -8126,7 +8200,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 421,
+        "y": 430,
         "w": 24,
         "h": 8
       },
@@ -8180,7 +8254,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 429,
+        "y": 438,
         "w": 24,
         "h": 1
       },
@@ -8197,7 +8271,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 430,
+        "y": 439,
         "w": 24,
         "h": 9
       },
@@ -8267,7 +8341,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 439,
+        "y": 448,
         "w": 24,
         "h": 1
       },
@@ -8284,7 +8358,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 440,
+        "y": 449,
         "w": 24,
         "h": 9
       },
@@ -8354,7 +8428,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 449,
+        "y": 458,
         "w": 24,
         "h": 1
       },
@@ -8371,7 +8445,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 450,
+        "y": 459,
         "w": 12,
         "h": 8
       },
@@ -8429,7 +8503,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 450,
+        "y": 459,
         "w": 6,
         "h": 8
       },
@@ -8492,7 +8566,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 450,
+        "y": 459,
         "w": 6,
         "h": 8
       },
@@ -8555,7 +8629,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 458,
+        "y": 467,
         "w": 24,
         "h": 9
       },
@@ -8613,7 +8687,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 467,
+        "y": 476,
         "w": 24,
         "h": 8
       },
@@ -8671,7 +8745,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 475,
+        "y": 484,
         "w": 24,
         "h": 9
       },
@@ -8745,7 +8819,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 484,
+        "y": 493,
         "w": 24,
         "h": 8
       },
@@ -8835,7 +8909,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 492,
+        "y": 501,
         "w": 24,
         "h": 9
       },

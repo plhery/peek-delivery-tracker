@@ -240,6 +240,10 @@ are virtual names, never real URLs.
   click on its icon in Windows' taskbar or Start menu, a long press on Android) count
   `shortcut-add` and `shortcut-paste` as they open the app. The menu itself counts nothing, so
   the installed app's readers (`platform=pwa`) stand for those who see it.
+- **App's first screen** (web): the installed app opens a visitor with no parcels on the device
+  on the sample parcel's journey under the question, as the iPad and Mac apps do. It counts
+  `app-door-view` as it shows, once per page load, and `app-door-open` as its map opens the
+  sample parcel. What the field looks up counts as `parcel-lookup`, as on the landing.
 - **Widget** (web, Windows 11's widgets board): the service worker notes the widget placed
   (`widget-place`) and removed (`widget-remove`), and each day the board showed it
   (`widget-show`, once a day); the app sends those at its next open. A tap opens the app and

@@ -3,7 +3,7 @@ title: XDP tracking: consignment numbers, statuses and delivery
 description: Track an XDP parcel in the UK: where the consignment number comes from, why XDP asks for your postcode, what its statuses mean and how to reach XDP.
 slug: xdp-tracking
 published: 2026-10-13
-updated: 2026-10-26
+updated: 2026-12-15
 ---
 
 XDP (XDP Express) is a UK parcel and freight network that delivers large and heavy items for shops: furniture, mattresses, garden and gym equipment, often with one or two drivers. Track a parcel on [XDP's tracking page](https://xdp.co.uk/track/) or in the XDP app with the consignment number and the delivery postcode, or paste the number in the box above. The number comes from the shop that sent the item, not from XDP.
@@ -74,10 +74,10 @@ XDP works for the sender, not for you. Its advice for any delivery issue is to t
 
 ## XDP contact number and customer service
 
-XDP's channels for recipients:
+As read on xdp.co.uk on 15 December 2026, XDP's channels for recipients are:
 
 - **Delivery Query form** on XDP's [contact page](https://xdp.co.uk/contact/). The "New Business Enquiry" form there is for sales only.
-- **Email** trackingupdates@xdp.co.uk.
+- **Email:** trackingupdates@xdp.co.uk.
 - **Live chat** on xdp.co.uk and in the XDP app; XDP publishes no hours.
 - **App contact form**, asking for your name, postcode, email and, optionally, the consignment number.
 
@@ -85,11 +85,15 @@ XDP's website gives no phone number. Its app mentions calls charged at a premium
 
 ## Tracking XDP parcels with Peek
 
-[Peek](/) recognises a `ZDB` number straight away as XDP's. Links from xdp.co.uk (`/track/` followed by the number, or `track.php?c=`) work too, though a postcode inside the link isn't taken.
+[Peek](/) recognises a `ZDB` number (`ZDB` plus three letters and six digits, with or without a leading `0`) straight away as XDP's and shows "Detected carrier". Links from xdp.co.uk (`/track/` followed by the number, or `track.php?c=`) work too, though a postcode inside the link isn't taken.
 
 Peek shows an optional "Delivery or collection postcode" field for XDP. Without a postcode, XDP isn't asked at all and the parcel is followed only through [universal tracking services](guide:universal-tracker). With it, Peek reads XDP's tracking page; the postcode is sent to XDP and, when needed, to tracking services. XDP answers a wrong postcode as it does an unknown number, so check both.
 
-XDP's scan times carry no time zone: Peek reads them on UK time and lists XDP's own history. Statuses keep XDP's wording, except `Delivered`, which Peek writes in its own words; the weight can be shown, and Peek can notify you when the status changes. There's no expected delivery day, no places for the scans and no window, except inside a wording like `Scheduled for Delivery - Route 11 - ETA: 10:51am to 12:51pm`. While you have the parcel open, or on its delivery day with notifications on, Peek checks XDP up to every 10 minutes (up to every 2 minutes from 6 a.m. UK time on the day it's out for delivery, while XDP's tracker answers); otherwise, and after two days without news (12 hours at "Label created" or "Received by carrier"), hourly. Without a postcode, through tracking services alone: hourly, every 3 hours after a quiet day, and up to every 15 minutes on the delivery day while the parcel is open or notifications are on. In both cases, every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+XDP's scan times carry no time zone: Peek reads them on UK time, shows every time in your device's time zone (on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name) and lists XDP's own history, leaving out `Label printed` (`PRINT`) as a non-movement line and XDP's automated email and SMS rows. Statuses keep XDP's wording, except `Delivered`, which Peek writes in its own words; the weight can be shown. There's no expected delivery day, no places for the scans and no window field, except inside a wording like `Scheduled for Delivery - Route 11 - ETA: 10:51am to 12:51pm`. When the result comes from XDP's own site, "Open the XDP website" opens the consignment on xdp.co.uk (or on the XDP link you added it from); while only a tracking service has answered, the link opens that service's site instead.
+
+As long as XDP's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day XDP shows `Scheduled for Delivery` or `Next stop:`, those checks come up to every 2 minutes from 6 a.m. UK time. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Without a postcode — or whenever only tracking services answer — Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date of the latest scan ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also says "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — with a "Get help from XDP" link to XDP's contact page. A parcel still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to XDP yet." You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about XDP tracking
 

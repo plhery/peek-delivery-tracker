@@ -3,7 +3,7 @@ title: Whistl tracking: who delivers your parcel and what to do
 description: Track a Whistl parcel: where the reference comes from, what each status means, which carrier delivers it after Whistl and who to ask when it goes wrong.
 slug: whistl-tracking
 published: 2026-10-13
-updated: 2026-10-26
+updated: 2026-12-15
 ---
 
 Whistl, formerly TNT Post UK, is a UK delivery company that ships parcels for shops and hands them to carriers such as [Royal Mail](carrier:royal-mail), Evri or DPD for the last mile. Track it on Whistl's Parcelhub tracker with the reference from the shop's dispatch email or tracking link, or paste its tracking link in the box above. Once the parcel is handed over, the delivering carrier's own number and tracking usually tell you more.
@@ -54,22 +54,9 @@ Three that confuse people:
 
 ## Whistl parcel delivery and missed deliveries
 
-The delivering carrier, not Whistl, brings the parcel, and its rules apply. After a missed delivery, the carrier leaves a card or electronic notice saying who called and when it will try again.
+The delivering carrier, not Whistl, brings the parcel, and its rules apply. Whistl's domestic fully tracked guide names [DPD UK](carrier:dpd-uk), [Evri](carrier:evri), [Royal Mail](carrier:royal-mail) and Yodel (now part of [InPost](carrier:inpost)) among its UK delivery carriers. After a missed delivery, the carrier leaves a missed delivery notification showing the date of attempt, the courier's name and contact number, how many attempts have been made and when the next attempt is due; for day-specific services, subsequent attempts are made on the following working days. On UK part-tracked postal items handed to Royal Mail, an undelivered item is held at the local delivery office for up to 18 days before returning to the sender.
 
-Whistl's Parcelhub carrier guide (August 2025) lists, per carrier:
-
-| Carrier | Attempts and what happens next |
-| --- | --- |
-| Royal Mail | 1 attempt and a "something for you" card; pick it up from a delivery office or post office, or it goes back after 18 days. Since May 2023, if a parcel won't fit the letterbox or needs a signature and you're out, it leaves it safe or with a neighbour. |
-| Evri | Up to three attempts; set preferences in the Evri app; 2-hour window by email or text. |
-| DPD | Card plus text or email to choose a neighbour, safe place, new date or pickup shop; one-hour window. |
-| Yodel | Up to three attempts; offshore addresses may get only one before you're asked to pick it up from a post office. |
-| [Amazon Shipping](carrier:amazon-shipping) | Up to three attempts over 3 consecutive days. |
-| DHL Parcel UK | Up to 2 attempts. |
-| [Parcelforce](carrier:parcelforce) | 1 attempt, with leave-safe and divert options. |
-| UPS | 1 attempt, then a digital notification with redelivery instructions. |
-
-Part-tracked items abroad go to international partners, so the local post's rules apply. Whistl has no pickup points of its own: `Delivered col. point` means the carrier's shop or locker. A refused parcel goes back to the sender and can't be redelivered.
+Part-tracked items abroad go to international partners, so the local post's rules apply. Whistl has no pickup points of its own: `Delivered col. point` means the carrier's shop or locker. A refused parcel is treated as undeliverable, goes back to the sender and redelivery cannot be rearranged.
 
 Marked delivered but not there? Whistl's guides say to check the calling card, safe places and neighbours first. Then see [delivered but not received](guide:delivered-not-received).
 
@@ -79,19 +66,19 @@ Whistl's contact page tells the public to "contact the retailer from which you p
 
 What Whistl's guides say:
 
-- A UK parcel that can't be delivered goes back to the sender within 5 working days of reaching Whistl's network.
-- For part-tracked items, no compensation is paid for delays, and Whistl can't help once an item has been handed over and not delivered.
-- Senders' claim deadlines depend on the carrier, such as within 28 days of despatch for Evri, or for Royal Mail a wait of at least 10 calendar days before claiming and a claim within 80 days. Ask the shop early.
+- A UK parcel that can't be delivered goes back to the sender within 5 working days of reaching Whistl's network (unless the sender has a weekly returns agreement).
+- For part-tracked items, no compensation is paid for delays in postal processing, handover or delivery, and Whistl can't help once an item has been handed over and not delivered.
+- Senders must submit claims on Whistl's claims portal within the delivering carrier's required deadline, so ask the shop early.
 
 When tracking stalls, start with [why tracking stops updating](guide:tracking-not-updating).
 
 ## Whistl contact number and customer service
 
-Whistl's contact page gives:
+As read on [Whistl's contact page](https://www.whistl.co.uk/contact) on 15 December 2026:
 
 - **About your parcel:** the shop you bought from.
 - **Tracking:** the "Whistl Tracking Portal" button on the contact page.
-- **General enquiries:** 01628 702 965, between 8.30am and 5.30pm UK time.
+- **General enquiries:** 01628 702 965 (+44 1628 702 965 from abroad), between 8:30am and 5:30pm UK time.
 - **Customer Services email:** packagescustomerservices@whistl.co.uk, which "cannot assist the public with item-related tracking queries".
 - **Head office:** Network House, Third Avenue, Marlow, Buckinghamshire, SL7 1EY.
 
@@ -99,21 +86,25 @@ Ask the shop, and once the parcel is handed over, the carrier or local post name
 
 ## Tracking Whistl parcels with Peek
 
-For a reference made of `L` and 17 digits, such as `L48291736482917364`, Peek asks Whistl directly and shows "Whistl has this parcel." once Whistl knows it. Other Whistl references have no shape of their own, so paste a Whistl link instead (web.parcelhub.net or despatch.whistl.co.uk `/Tracking/reference/…`, or trackmyitem.whistl.co.uk `/tracking/…`), or add the reference and pick "Whistl" with "Change". No postcode is needed. A reference shaped like another carrier's number, such as the delivering carrier's own (a Royal Mail `…GB` number, say), tracks that carrier, not Whistl.
+For a reference made of `L` and 17 digits, such as `L48291736482917364` (invented), the shape only suggests Whistl: Peek asks Whistl directly ("Checking tracking services…") and shows "Whistl has this parcel." once Whistl knows it. Other Whistl references have no shape of their own, so paste a Whistl link instead (web.parcelhub.net or despatch.whistl.co.uk `/Tracking/reference/…`, or trackmyitem.whistl.co.uk `/tracking/…`), or add the reference and pick "Whistl" with "Change" (or "Change carrier" later). No postcode is needed. A reference shaped like another carrier's number, such as the delivering carrier's own (a Royal Mail `…GB` number, say), tracks that carrier, not Whistl.
 
-[Peek](/) reads Whistl's Parcelhub tracker. Its times carry no time zone: Peek reads them on the clock of the scan's place when Whistl names one, otherwise on UK time, and lists Whistl's own history. Peek can show the carrier that delivers the parcel with that carrier's number, and can notify you when the status changes. There's no expected delivery day, weight or pickup point. Statuses keep Whistl's English wording, except plain `Delivered`, `In transit` and `Returned to sender`, shown in Peek's words.
+[Peek](/) reads Whistl's Parcelhub tracker. Its times carry no time zone: Peek reads them on the clock of the scan's place when Whistl names one, otherwise on UK time, and shows every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Peek lists Whistl's own history and can show the carrier that delivers the parcel with that carrier's number. There's no expected delivery day, weight or pickup point. Statuses keep Whistl's English wording, except plain `Delivered`, `In transit` and `Returned to sender`, shown in Peek's words. When the result comes from Whistl's own tracker, "Open the Whistl website" opens the parcel on web.parcelhub.net (or on the Whistl or Parcelhub link you added it from); while only a tracking service has answered, the link opens that service's site instead.
 
 When Whistl names Royal Mail, Parcelforce Worldwide, DPD UK, DHL Parcel UK, Amazon Shipping, [InPost](carrier:inpost) (Yodel included, which Peek tracks as InPost), [UPS](carrier:ups), [FedEx](carrier:fedex) or Evri, Peek can follow the parcel there. A parcel named only as DPD isn't followed: add the carrier's own number. A reference covering several parcels isn't tracked: add each parcel number.
+
+As long as Whistl's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day Whistl says the parcel is out for delivery, those checks come up to every 2 minutes from 6 a.m. local time (UK time when Whistl doesn't name a place) — or every 5 minutes after a check that had to open Whistl's tracker in a browser. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". Once Peek follows the delivering carrier instead, that carrier's pace and limits apply (for example, hourly for Royal Mail, out for delivery too). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After four days without a new scan while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date of the latest scan ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also says "Parcels often go quiet on long flights, at customs or over a weekend." — or, after three weeks, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." — with a "Get help from Whistl" link to Whistl's contact page, switching to the delivering carrier's help page once that carrier takes over and Peek has one. A parcel still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to Whistl yet." You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Whistl tracking
 
 ### Is Whistl part of Royal Mail?
 
-No. Whistl UK Ltd is a separate company, the former TNT Post UK. It hands many items to Royal Mail for the last mile, which is why `Handed over to Royal Mail` appears.
+No. Whistl UK Ltd is a separate company, the former TNT Post UK. It hands many items to Royal Mail for final delivery, which is why `Handed over to Royal Mail` appears.
 
 ### Who delivers Whistl parcels?
 
-Usually another carrier: DPD, Evri, Yodel, Royal Mail, Amazon Shipping, DHL Parcel UK, Parcelforce or UPS in the UK, and partners abroad.
+Usually another carrier: DPD, Evri, Yodel, Royal Mail and other UK parcel carriers, and international postal partners abroad.
 
 ### Is Whistl tracking legit?
 
@@ -124,14 +115,13 @@ Yes. Whistl's own tracking runs on web.parcelhub.net, despatch.whistl.co.uk and 
 The tracker answers "Unable to find shipment" when it doesn't know the reference. Check it with the shop, or track the delivering carrier's number from its text or email.
 
 :::sources
-- [Whistl: Contact Us](https://www.whistl.co.uk/contact) – public told to ask the retailer, phone and hours, Customer Services email, tracking portal, head office
+- [Whistl: Contact Us](https://www.whistl.co.uk/contact) – public told to ask the retailer, phone 01628 702 965 and hours, Customer Services email, tracking portal, head office
 - [Whistl: home page](https://www.whistl.co.uk/) – Whistl UK Ltd, business services, Parcelhub part of the Whistl Group
-- [Whistl: Domestic Fully Tracked Customer Guide (October 2025)](https://www.whistl.co.uk/1817/6062/1711/Whistl_Domestic_Fully_Tracked_Customer_Guide_-_V2.2_October_2025.pdf) – UPI and consignment, normalised events, carrier texts and emails, missed delivery notice, refused, lost, 5 working days, sender's queries and claims
-- [Whistl: Part Tracked Services Customer Guide v1.7](https://www.whistl.co.uk/download_file/force/3171/250) – handover to Royal Mail and partners, 18 days, no compensation for delay, tracking links, branded emails
-- [Parcelhub: Domestic Carrier Guide (August 2025)](https://www.whistlparcels.co.uk/hubfs/Parcels/Documents/Parcelhub_Carrier_Guide_Domestic_-_V1.1_Aug_2025.pdf) – carriers used, attempts and options per carrier, sender claim deadlines
+- [Whistl: Domestic Fully Tracked Customer Guide (October 2025)](https://www.whistl.co.uk/1817/6062/1711/Whistl_Domestic_Fully_Tracked_Customer_Guide_-_V2.2_October_2025.pdf) – DPD, Evri, Royal Mail and Yodel, UPI and consignment, normalised events, missed delivery notice, refused delivery, 5 working days return, sender queries and claims portal
+- [Whistl: Part Tracked Services Customer Guide v1.7](https://www.whistl.co.uk/download_file/force/3171/250) – handover to Royal Mail and international partners, 18 days holding at Royal Mail delivery office, no compensation for delay
 - [Parcelhub: Part Tracked Services Customer Guide V1.0](https://www.whistlparcels.co.uk/hubfs/Parcels/Documents/Parcelhub_Part_Tracked_Customer_Guide_-_V1_September_2024.pdf) – tracking portals, search by UPI or consignment, no help after handover
-- [Parcelhub: Tracking](https://web.parcelhub.net/Tracking) – form fields, result layout, English only
+- [Parcelhub: Tracking](https://web.parcelhub.net/Tracking) – public Parcelhub tracking page
 - [Whistl Despatch: Tracking](https://despatch.whistl.co.uk/tracking) – same tracker under Whistl's name
-- [Wikipedia: Whistl](https://en.wikipedia.org/wiki/Whistl) – rebrand from TNT Post UK, Royal Mail final mile
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, recorded statuses, number detection
+- [Wikipedia: Whistl](https://en.wikipedia.org/wiki/Whistl) – rebrand from TNT Post UK, Royal Mail final delivery
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, recorded statuses, number detection, browser fallback and partner handovers
 :::

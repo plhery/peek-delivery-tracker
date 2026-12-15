@@ -3,7 +3,7 @@ title: Metropolitan Warehouse tracking (MWD): furniture delivery
 description: Track a Metropolitan Warehouse & Delivery (MWD) order: the 12-digit number, what each status means, delivery appointments, damage deadlines and contacts.
 slug: metropolitan-warehouse-tracking
 published: 2026-10-28
-updated: 2026-11-23
+updated: 2026-12-15
 ---
 
 Metropolitan Warehouse & Delivery (MWD) is a family-owned furniture carrier founded in 1989 in Perth Amboy, New Jersey. It delivers furniture into homes for online shops, furniture retailers and designers across the 48 contiguous states. Track an order with its 12-digit tracking number on [MWD's tracking page](https://www.gomwd.com/track-a-shipment), or paste the number in the box above.
@@ -31,14 +31,19 @@ MWD's tracker writes its history in English, newest first, with a date, the line
 | `Pickup completed, No exceptions` | Received by carrier | MWD has collected it, with no problem noted. |
 | `Order enroute to Metro-Hub` | In transit | On its way to an MWD hub. |
 | `Furniture Received by Metro-Hub` | In transit | Scanned into an MWD hub, named by its town. |
+| `Order enroute to Final Mile Hub` | In transit | On its way from the receiving hub to the hub that delivers it. |
 | `Reached Delivery Hub` | In transit | At the hub that will deliver it to you. |
+| `Ready to schedule`, `First Offered Appointment Date: 11/09/2026` | no change | Ready at the delivery hub for you to book an appointment; delivery is still to come. |
 | `Delivery Scheduled for WEEK OF 11/09/2026` | no change | Your delivery is planned for that week. It's still to come. |
 | `Delivery Rescheduled for WEEK OF 11/16/2026` | no change | The delivery has moved to another week. |
 | `Delivery Appointment Canceled` | no change | The appointment was cancelled. A new one normally follows; if none does, ask the shop or MWD. |
+| `Delivery Address Changed` | no change | The delivery address was updated while the order waited at the delivery hub. |
+| `Departed Delivery Hub` | Out for delivery | The truck left the delivery hub on the morning of your delivery day. |
 | `Arrived at Delivery Location` | Out for delivery | The crew is at your address. |
 | `Delivery Completed, No Exceptions` | Delivered | Delivered, with no problem noted (see damage below). |
+| `POD …` | no change | Proof-of-delivery paperwork filed after delivery. |
 
-MWD's page writes the hub as `Metro-<Warehouse>-Hub`, a name it leaves blank; Peek shows `Metro-Hub`. No line Peek knows says "out for delivery": in the history, the first delivery-day line is `Arrived at Delivery Location`, with the crew already at your door.
+MWD's page writes the hub as `Metro-<Warehouse>-Hub`, a name it leaves blank; Peek shows `Metro-Hub`. On delivery day, `Departed Delivery Hub` is the first line Peek maps to "Out for delivery", followed by `Arrived at Delivery Location` when the crew reaches your door.
 
 ## MWD delivery: appointment, service level and the crew
 
@@ -61,33 +66,33 @@ Assembly or debris removal you don't see in your level is a question for the sho
 
 ## MWD delivery damaged, late or missing
 
-**Damaged.** Check every piece before the crew leaves. MWD's terms of carriage, the bill-of-lading terms on its client portal, set 72 hours after delivery for a written claim for loss or damage, and let MWD repair or replace the item. Without a written contract that says otherwise, MWD's liability stops at $500 per shipment, unless the shipper declared a higher value in writing and paid for MWD's Enhanced Valuation option. MWD isn't liable for concealed damage to an item the shipper packed, unless the packaging shows signs of mishandling. The shop is MWD's client, so tell it at once. More in [damaged parcels](guide:damaged-parcel).
+**Damaged.** Check every piece before the crew leaves. MWD's terms of use set 30 days after delivery for a written claim for loss or damage, and let MWD repair or replace the item with materials of like kind, quality and condition. Without a written contract that says otherwise, MWD's maximum liability is limited to $1.00 per pound and $1,000.00 per shipment, unless the shipper declares a higher value in writing and insures the goods at a premium rate. MWD isn't liable for concealed damage to an item the shipper pre-packaged, unless the packaging shows visible signs of mishandling. The shop is MWD's client, so tell it at once. More in [damaged parcels](guide:damaged-parcel).
 
-**Late.** While the history stops at `Pickup scheduled for`, MWD hasn't collected your item. The FTC counts an order as shipped once it's in the carrier's hands. Under its Mail, Internet, or Telephone Order Merchandise Rule, an online, phone or mail-order seller that can't ship within the time it stated, or within 30 days if it stated none, must ask for your consent to the delay, and its notice must say you can cancel instead for a full and prompt refund. Nothing new for days after the pickup? See [tracking that isn't updating](guide:tracking-not-updating).
+**Late.** While the history stops at `Pickup scheduled for`, MWD hasn't collected your item yet — contact the shop for an updated dispatch date. Nothing new for days after the pickup? See [tracking that isn't updating](guide:tracking-not-updating).
 
-**Missing or delivered but not received.** The same terms give 30 days, after a reasonable time for delivery has passed, for a written claim for non-delivery. If MWD turns a claim down in writing, a lawsuit must follow within six months. Ask the shop and MWD, and see [delivered but not received](guide:delivered-not-received) and [lost parcels](guide:lost-parcel).
+**Missing or delivered but not received.** MWD's terms give 30 days, after a reasonable time for delivery has elapsed, for a written claim for non-delivery. If MWD turns a claim down in writing, a lawsuit must follow within six months. Ask the shop and MWD, and see [delivered but not received](guide:delivered-not-received) and [lost parcels](guide:lost-parcel).
 
 ## MWD contact and phone number
 
-From [MWD's contact page](https://www.gomwd.com/contact-us):
+As read on [MWD's contact page](https://www.gomwd.com/contact-us) on 15 December 2026:
 
 - **Support line:** (800) 300-7417. MWD says its team is available Monday to Friday, without giving hours.
 - **Email:** comments@gomwd.com, for general inquiries.
-- **Corporate office:** 310 Ramco Street, Suite 150, West Sacramento, CA 95691. MWD's headquarters are in Perth Amboy, New Jersey, where it started.
+- **Corporate headquarters:** 960 High Street, Perth Amboy, NJ 08861.
 
 The contact page's "Info About My Order" route is for clients, the businesses that ship with MWD: the shop that sold you the item can resolve an issue with MWD's customer success team.
 
 ## Track an MWD order with Peek
 
-[Peek](/) can't tell MWD from the number alone: twelve digits fit many carriers ([why lengths overlap](guide:tracking-number-formats)). Paste it all the same: Peek follows more than 5,500 carriers. It asks the carriers whose numbers look like it whether they know it, and shows "Metropolitan Warehouse & Delivery has this parcel." when MWD does. In the US, MWD is among the first it asks; elsewhere, Peek asks MWD only once every other likely carrier has missed the number. Type the number in the box on this page and Peek asks MWD first, wherever you are. You can also pick Metropolitan Warehouse & Delivery with "Change" as you add the parcel, or "Change carrier" on a parcel already added (searching "MWD" finds it too). Spaces are fine. Paste the number itself: Peek has no rule for MWD's links.
+[Peek](/) doesn't name MWD from the number alone: a 12-digit number starting with `00` only suggests MWD alongside other carriers ([why lengths overlap](guide:tracking-number-formats)). Paste it all the same: Peek follows more than 5,500 carriers. For a 12-digit number starting with `00`, Peek asks matching carriers whether they know it — asking MWD first for lookups from the US, and only as a last resort elsewhere — and shows "Metropolitan Warehouse & Delivery has this parcel." when MWD does. For a 12-digit number that doesn't start with `00`, Peek doesn't ask MWD automatically: type the number in the box on this page, or pick Metropolitan Warehouse & Delivery with "Change" as you add the parcel, or "Change carrier" on a parcel already added (searching "MWD" finds it too). Spaces are fine. Paste the number itself: Peek has no rule for MWD's links.
 
-Peek reads MWD's own tracker: the status, the history in MWD's words, each line's town and state on a map, and the weight. It shows each time in your device's time zone. Peek leaves out your town and zip code, the order and client references, the partner carrier's PRO number, the item count and volume, and the progress steps MWD draws above the history. It shows no expected delivery date, no proof of delivery and no live crew tracking, and it doesn't follow a partner carrier.
+Peek reads MWD's own tracker: the status, the history in MWD's words, each line's town and state on a map, and the weight. It shows each time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. Peek leaves out your town and zip code, the order and client references, the partner carrier's PRO number, the item count and volume, and the progress steps MWD draws above the history. It shows no expected delivery date, no proof of delivery and no live crew tracking, and it doesn't follow a partner carrier. Because MWD has no per-parcel tracking URL in Peek, there is no "Open the Metropolitan Warehouse & Delivery website" button when MWD answers; while only a tracking service has answered, the link opens that service's site instead.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; once MWD shows `Arrived at Delivery Location`, every 2 minutes from 6 a.m. local time while MWD's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When MWD's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+As long as MWD's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek, or on its delivery day with notifications on, and hourly otherwise. On the day MWD shows `Departed Delivery Hub` or `Arrived at Delivery Location`, those checks come up to every 2 minutes from 6 a.m. local time. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Metropolitan Warehouse & Delivery" link to MWD's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". On "Received by carrier" or "In transit", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Metropolitan Warehouse & Delivery" link to MWD's contact page — or, after three weeks with no new scan, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." An order still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to Metropolitan Warehouse & Delivery yet."
 
-Peek can notify you of "Every scan", "Important steps" or "Delivery only", which with MWD starts at `Arrived at Delivery Location`. Peek can't book or change the appointment, file a claim, or contact MWD or the shop for you.
+Peek can notify you of "Every scan", "Important steps" or "Delivery only", which with MWD starts at `Departed Delivery Hub`. Peek can't book or change the appointment, file a claim, or contact MWD or the shop for you.
 
 ## Questions about Metropolitan Warehouse tracking
 
@@ -109,17 +114,16 @@ MWD's pages describe booking the window through self-service scheduling but not 
 
 ### How long do I have to report damage to MWD?
 
-MWD's terms of carriage, on its client portal, set 72 hours after delivery for a written claim for loss or damage. The shop is MWD's client, so tell it right away too.
+MWD's terms of use set 30 days after delivery for a written claim for loss or damage. The shop is MWD's client, so tell it right away too.
 
 :::sources
 - [Metropolitan Warehouse & Delivery: Home](https://www.gomwd.com/) – since 1989, who it delivers for, support line, address
 - [MWD: About Us](https://www.gomwd.com/about-metropolitan) – family-owned, headquarters in Perth Amboy, 48 contiguous states
 - [MWD: Track a Shipment](https://www.gomwd.com/track-a-shipment) – where to track, appointment window, proof of delivery
-- [MWD: Track Your Order](https://main.gomwd.com/client/wixtrackorder) – the tracker: one 12-digit field, error message, captcha
+- [MWD: Track Your Order](https://main.gomwd.com/client/wixtrackorder) – MWD's order-tracking portal
 - [MWD: White Glove Delivery](https://www.gomwd.com/services/white-glove-delivery) – service levels, self-service scheduling, reminders, live tracking link
 - [MWD: Services](https://www.gomwd.com/services) – Doorstep Delivery, live tracking links on delivery day, branded tracking pages
-- [MWD: Contact Us](https://www.gomwd.com/contact-us) – support line, Monday to Friday, email, corporate office, clients' order route
-- [MWD: Terms & Conditions](https://sso.gomwd.com/Account/TermsandConditions) – terms of carriage: 72-hour claims for loss or damage, repair or replacement, the $500 limit and Enhanced Valuation, concealed damage, 30-day non-delivery claims, six months to sue, storage and public sale after a failed delivery
-- [FTC: Business Guide to the Mail, Internet, or Telephone Order Merchandise Rule](https://www.ftc.gov/business-guidance/resources/business-guide-ftcs-mail-internet-or-telephone-order-merchandise-rule) – shipment, 30 days, consent to a delay, cancelling for a refund
-- [Universal Parcel Scraper: Metropolitan Warehouse & Delivery](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/metropolitan-warehouse) – number shape, unknown-number message, order page fields, statuses and stages, what Peek keeps
+- [MWD: Contact Us](https://www.gomwd.com/contact-us) – support line, Monday to Friday, email, corporate headquarters at 960 High Street, Perth Amboy, clients' order route
+- [MWD: Terms of Use](https://www.gomwd.com/terms-of-use) – terms of carriage: 30-day written claims for loss, damage or non-delivery, repair or replacement, $1.00/lb and $1,000.00 shipment limits, concealed damage, six months to sue, storage and public sale after a failed delivery
+- [Universal Parcel Scraper: Metropolitan Warehouse & Delivery](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/metropolitan-warehouse) – `00` 12-digit shape, unknown-number message, order page fields, statuses and stages, what Peek keeps
 :::

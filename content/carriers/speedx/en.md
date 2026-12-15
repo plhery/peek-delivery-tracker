@@ -3,7 +3,7 @@ title: SpeedX tracking: statuses, missed deliveries and contact
 description: Track a SpeedX package in the US: what an SPX tracking number looks like, what SpeedX's statuses mean, attempted deliveries, photos and how to reach support.
 slug: speedx-tracking
 published: 2026-10-15
-updated: 2026-11-17
+updated: 2026-12-15
 ---
 
 SpeedX (Speed Xpress Inc., New Hyde Park, New York) is a last-mile delivery company that brings online orders to the door in the United States. Track a parcel on [tracking.speedx.io](https://tracking.speedx.io/) or paste its number in the box above. The number comes from the shop you ordered from: SpeedX makes the label for the shop, so the shop has it before SpeedX has the parcel.
@@ -31,6 +31,7 @@ SpeedX's tracking page is in English only. These are the lines a parcel usually 
 | --- | --- | --- |
 | `Shipping Label Created` | The shop made a label. SpeedX doesn't have the parcel yet. | "Label created" |
 | `Pickup Requested` | The shop booked SpeedX to collect the parcel. SpeedX doesn't have it yet. | "Label created" |
+| `Pickup Failure:Customer Not Available`, `Pickup Failure:Closed Business Hours`, `Pickup Failure:Discrepancy in parcel quantity` | The driver couldn't collect the parcel from the shop; SpeedX still doesn't hold it, and it isn't a delivery attempt to you. | "Label created" |
 | `Parcel Picked Up` | SpeedX's driver has collected the parcel from the shop. | "Received by carrier" |
 | `Processing at Origin Facility` | SpeedX has it and is sorting it at the first facility. | "In transit" |
 | `In transit to destination facility` | On its way between SpeedX facilities. | "In transit" |
@@ -78,25 +79,25 @@ When the latest event is a problem (`Parcel Void`, `Parcel Disposal`, a parcel n
 
 ## SpeedX customer service number and chat
 
-SpeedX's channels for recipients in the US, as listed on its [support page](https://speedx.io/customer-service-and-support/):
+As read on SpeedX's [support page](https://speedx.io/customer-service-and-support/) on 15 December 2026, SpeedX lists these channels for US recipients:
 
 - **Chat:** Miles, SpeedX's chatbot, 8 am to 8 pm ET every day. Open tracking, enter your number and the chat appears in the bottom corner of the screen.
-- **Phone:** 1-949-667-6769, 9 am to 9 pm EST Monday to Friday and 11 am to 8 pm EST on weekends. The same page also says SpeedX has no phone number and points to Miles, so expect to be sent to the chat.
-- **Email:** speedxops@speedx.io.
+- **Phone:** 1-948-218-8088, 9 am to 9 pm EST Monday to Friday and 11 am to 8 pm EST on weekends. Lower down, the same page's FAQ still says SpeedX has no phone number and points to Miles, so expect to be sent to the chat.
+- **Email:** speedxsupport@speedx.io.
 
 ## Tracking SpeedX packages with Peek
 
-[Peek](/) names SpeedX at once from an SPX number of either shape, or from a tracking.speedx.io link with the number in it.
+[Peek](/) names SpeedX at once from an SPX number of either shape (and shows "Detected carrier"), or from a tracking.speedx.io link with the number in it.
 
-It reads SpeedX's own tracking page and shows the status and each scan with its town on a map, at the time SpeedX recorded it, plus the delivery time and, when SpeedX's page gives one, the estimated delivery day. It leaves out the delivery photo, so look at SpeedX's page for it. While the parcel is on its way, your own map's route can end at your town; shared links don't show it. When SpeedX adds a note on where the parcel was left, the delivery line keeps it as written; on a shared link it shows only "Delivered". Other lines show as SpeedX writes them, `Out for Delivery` included. There's no handoff to another carrier to follow.
+Peek reads SpeedX's own tracking page and shows the status and each scan with its town on a map, shown in your device's time zone (on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name), plus the delivery time and, when SpeedX's page gives one, the estimated delivery day. It leaves out the delivery photo, so look at SpeedX's page for it. While the parcel is on its way, your own map's route can end at your town; shared links don't show it. When SpeedX adds a note on where the parcel was left, the delivery line keeps it as written; on a shared link it shows only "Delivered". Other lines show as SpeedX writes them, `Out for Delivery` included. When the result comes from SpeedX's own site, "Open the SpeedX website" opens the parcel on tracking.speedx.io (or on the SpeedX link you added it from); while only a tracking service has answered, the link opens that service's site instead. There's no handoff to another carrier to follow.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or up to every 2 minutes from 6 a.m. local time on the day SpeedX scans the parcel out for delivery, while SpeedX's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days with no new scan while the parcel shows "Label created", "Received by carrier" or "In transit", Peek says it has gone quiet and links to SpeedX's support page ("Get help from SpeedX"). A parcel still on "Label created" gets no such note: Peek says "The sender hasn’t handed it to SpeedX yet." If SpeedX's page doesn't answer, other tracking sources rarely hold SpeedX parcels, so there may be nothing new until it does.
+As long as SpeedX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open, or on its delivery day with notifications on, and hourly otherwise. On the day SpeedX scans the parcel out for delivery, those checks come up to every 2 minutes from 6 a.m. local time. That 2-minute pace drops to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly even while the parcel is open, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days with no new scan while the parcel shows "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags the date of the latest scan ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks, it says to ask the seller instead) and adds a "Get help from SpeedX" link to SpeedX's support page. A parcel still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to SpeedX yet." You can choose alerts for "Every scan", "Important steps" or "Delivery only". If SpeedX's page doesn't answer, other tracking sources rarely hold SpeedX parcels, so there may be nothing new until it does.
 
 ## Questions about SpeedX tracking
 
 ### Is SpeedX tracking legit?
 
-Yes. SpeedX is the brand of Speed Xpress Inc., a last-mile delivery company founded in 2022 in New York that delivers for online shops across the US. Reviewers mention parcels from Temu, among others.
+Yes. SpeedX is the brand of Speed Xpress Inc., a delivery company founded in 2022 in New York that delivers for online shops across the US.
 
 ### Can I pick up my SpeedX package?
 
@@ -111,12 +112,11 @@ SpeedX publishes no delivery time for recipients. It sells next-day and second-d
 SpeedX's tracking page says the sender may not have sent it the parcel data yet, or the number is wrong. SpeedX suggests checking the number with the merchant, as the parcel may be with another delivery company.
 
 :::sources
-- [SpeedX: Customer Service and Support](https://speedx.io/customer-service-and-support/) – SPX prefix, glossary, SMS, weekends, signature, photos, instructions, address changes, no pickup, delays, parcels marked delivered early, claims, returns, phone, email, chatbot hours
-- [SpeedX: Tracking](https://tracking.speedx.io/) – status wordings, notes, categories, unknown-number message, English only
-- [SpeedX: Tech-Enabled Last Mile Delivery](https://speedx.io/) – last-mile provider, labels made by SpeedX, US ZIP code coverage, next-day and 2nd-day services, proof of delivery photos
+- [SpeedX: Customer Service and Support](https://speedx.io/customer-service-and-support/) – SPX prefix, glossary, SMS, weekends, signature, photos, instructions, address changes, no pickup, delays, parcels marked delivered early, claims, returns, phone 1-948-218-8088, email speedxsupport@speedx.io, chatbot hours
+- [SpeedX: Tracking](https://tracking.speedx.io/) – English-only public tracking portal
+- [SpeedX: Tech-Enabled Last Mile Delivery](https://speedx.io/) – US delivery company, labels made by SpeedX, US ZIP code coverage, next-day and 2nd-day services, proof of delivery photos
 - [SpeedX: Cross-Border Shipping](https://speedx.io/cross-border-shipping/) – parcels from abroad at US airport hubs, customs brokerage, sorting into SpeedX's network
 - [SpeedX: About Us](https://speedx.io/about-us/) – founded 2022 in New York, US cities
 - [SpeedX: Privacy Policy](https://speedx.io/privacy-policy/) – Speed Xpress Inc., New Hyde Park address
-- [Trustpilot: SpeedX Reviews](https://www.trustpilot.com/review/speedx.io) – reviewers mentioning Temu parcels
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads from SpeedX, what it shows for each status and which numbers it recognises
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads from SpeedX, status wordings, notes, categories, pickup failures and which numbers it recognises
 :::

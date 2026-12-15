@@ -3,7 +3,7 @@ title: Morning Global tracking: BR…MG numbers, statuses, contact
 description: Track a Morning Global (MG) parcel: BR…MG numbers, status meanings like Handed Over for Delivery, local delivery partners and customer service contact.
 slug: morning-global-tracking
 published: 2026-11-02
-updated: 2026-11-29
+updated: 2026-12-15
 ---
 
 Morning Global (MG), founded in 1987, is the international division of Morning Express Group, a Hong Kong courier group shipping parcels for online shops and marketplaces across more than 220 destinations. It usually hands your parcel to a local partner in your country for final delivery. Paste the tracking number the shop gave you (such as a `BR…MG` number) in the box above, or enter it on Morning Global's [Trace & Track page](https://www.morninglobal.com/trace-track/).
@@ -42,6 +42,7 @@ Morning Global's tracker lists the parcel's lines under `Shipment Journey`, each
 | `Customs Clearance Begins` | Your country's customs have it. | "At customs" |
 | `Customs Cleared` | Customs have let it through. | "In transit" |
 | `Handed Over for Delivery` | Handed to the partner that delivers it in your country. It isn't out for delivery yet. | "In transit" |
+| `Arrived at sorting center`, `Departed from sorting center` | Sorted at the delivery partner's sorting centre before the delivery round. | "In transit" |
 | `Out for Delivery` | On the delivery run. | "Out for delivery" |
 | `Delivered` | Delivered. | "Delivered" |
 
@@ -67,13 +68,13 @@ With `Handed Over for Delivery`, Morning Global hands the parcel to the partner 
 
 Morning Global's customers are the shops that book it. For a late, lost, damaged or returned parcel, contact the shop or the marketplace first.
 
-**Not found yet.** If Peek doesn't know the carrier yet but the number is in Morning Global's BR…MG shape, Peek says "Probably Morning Global" and shows "Waiting for Morning Global’s first scan" while it keeps asking. A BR…MG number that also passes the check digit postal numbers carry gets neither: Peek asks Morning Global and Chronopost, and names the one that knows the number. For a parcel already filed under Morning Global, it shows "Waiting for Morning Global". If nothing comes after a week, check the number with the shop.
+**Not found yet.** If Peek doesn't know the carrier yet but the number is in Morning Global's BR…MG shape, Peek says "Probably Morning Global" and shows "Waiting for Morning Global’s first scan" while it keeps asking. A BR…MG number that also passes the check digit postal numbers carry gets neither: Peek asks Chronopost and Morning Global, and names the one that knows the number. For a parcel already filed under Morning Global, it shows "Waiting for Morning Global". If nothing comes after a week, check the number with the shop.
 
 **Stuck at `Order Created`.** The shop has booked the shipment but hasn't handed the parcel over yet. Ask the shop when it will.
 
 **At customs.** `Customs Clearance Begins` means your country's customs have the parcel. If you're asked to pay, see [parcels held at customs](guide:customs); if it stays there long, tell the shop.
 
-**No update for days.** When a parcel still on its way has had no new line for four days, Peek flags it with the day of its latest line ("No tracking update since Mon 12 Oct") and notes that parcels often go quiet on long flights, at customs or over a weekend. After `Handed Over for Delivery`, ask for the delivering partner's number. See [why tracking stops updating](guide:tracking-not-updating).
+**No update for days.** After four days without a new line while the parcel is on "Label created", "Received by carrier" or "In transit" (not "At customs"), Peek flags it with the day of its latest line ("No tracking update since Mon 12 Oct"). On "Received by carrier" or "In transit", it also notes that parcels often go quiet on long flights, at customs or over a weekend (after three weeks, it says to ask the seller instead) and adds a "Get help from Morning Global" link to Morning Global's contact page. A parcel still on "Label created" gets neither note nor link: after 24 hours with no handover scan, Peek says "The sender hasn’t handed it to Morning Global yet." After `Handed Over for Delivery`, ask for the delivering partner's number. See [why tracking stops updating](guide:tracking-not-updating).
 
 **Lost or damaged.** Act fast. Morning Global's terms give its customer, the shop, 30 days from the day Morning Global accepted the parcel to report a claim, and 90 days to send the documents. They cap compensation at the parcel's declared value, at most US$50 a parcel, when Morning Global was at fault. Ask the shop for a refund or a new parcel. See [lost parcels](guide:lost-parcel) and [damaged parcels](guide:damaged-parcel).
 
@@ -83,7 +84,7 @@ Morning Global's customers are the shops that book it. For a late, lost, damaged
 
 ## Morning Global customer service and contact
 
-On Morning Global's [Contact page](https://www.morninglobal.com/contact/), for shipment enquiries:
+As read on Morning Global's [Contact page](https://www.morninglobal.com/contact/) on 15 December 2026, for shipment enquiries:
 
 - **United States**: cs.mgus@morninglobal.com, +1 888 981 8688.
 - **United Kingdom**: cs.mgeu@morninglobal.com, +44 20 7019 9035.
@@ -98,7 +99,7 @@ Morning Global gives no opening hours. Its tracker asks you to give your trackin
 
 [Peek](/) doesn't name Morning Global from a BR…MG or BS…MG number alone. Paste it all the same: Peek follows more than 5,500 carriers. It checks the number ("Checking tracking services…") and says "Morning Global has this parcel." when Morning Global's tracker knows it. A www.morninglobal.com tracking link with `tracking_number=` or `ydh=` files the parcel under Morning Global at once ("Detected carrier"). If Peek doesn't find it, tap "Change" and pick Morning Global under "Fits this number" or "All carriers", or use "Change carrier" on a parcel you've already added.
 
-Peek reads Morning Global's own tracker by the number alone, with no postcode. It shows the status, each line with its place, the destination country and the delivery time. It reads a line's time on the UTC offset given beside the country, a line without one on the clock of its place, a neighbouring line's or Hong Kong's, and shows every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It leaves out the origin, the `Estimated Delivery`, the weight, the pieces, the `Reference` and the `Signed By` field, so it shows no expected delivery date.
+Peek reads Morning Global's own tracker by the number alone, with no postcode. It shows the status, each line with its place, the destination country and the delivery time. It reads a line's time on the UTC offset given beside the country, a line without one on the clock of its place, a neighbouring line's or Hong Kong's, and shows every time in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name. It leaves out the origin, the `Estimated Delivery`, the weight, the pieces, the `Reference` and the `Signed By` field, so it shows no expected delivery date. When the result comes from Morning Global's own site, "Open the Morning Global website" opens the parcel on morninglobal.com (or on the Morning Global link you added it from); while only a tracking service has answered, the link opens that service's site instead.
 
 As Morning Global names no delivering partner, Peek follows the parcel on Morning Global's tracker to the end, even when the number also passes the check digit postal numbers carry: it doesn't ask your country's post about it.
 

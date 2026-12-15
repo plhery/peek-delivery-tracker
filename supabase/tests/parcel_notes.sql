@@ -459,7 +459,8 @@ declare
   answer jsonb;
 begin
   answer := public.parcel_link_view(link_id);
-  if answer::text ~ '7Q' or answer::text like '%' || current_setting('note_test.file') || '%'
+  -- The note's words and file name, not their marker alone: a link id is random and can hold "7Q".
+  if answer::text ~ 'Private (words|receipt) 7Q' or answer::text like '%' || current_setting('note_test.file') || '%'
       or answer->'package' ?| array['note', 'files', 'label', 'package_notes', 'package_files'] then
     raise exception 'A link carries the private note or its files: %', answer;
   end if;
@@ -484,7 +485,7 @@ begin
   if answer#>'{link,gift_words}' <> '{"name":"Trail shoes","note":"Happy birthday!","from":"Sam","early":true}' then
     raise exception 'A delivered gift gives its words as %', answer#>'{link,gift_words}';
   end if;
-  if answer::text ~ '7Q' then
+  if answer::text ~ 'Private (words|receipt) 7Q' then
     raise exception 'A delivered gift''s link carries the private note or its files';
   end if;
 end;

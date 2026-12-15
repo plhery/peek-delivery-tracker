@@ -25,6 +25,11 @@ final class ShopReadTests: XCTestCase {
 
     private let account = UUID(uuidString: "00000000-0000-4000-8000-000000000007")!
 
+    /// Each test starts without the share links an earlier test was given.
+    override func setUp() async throws {
+        ShopRead.links = [:]
+    }
+
     /// A page that answers, once each address has loaded, what the reader would read there: nil never loads.
     private final class AnswerPage: ShopWebPage {
         weak var owner: ShopRead?
@@ -383,8 +388,9 @@ final class ShopReadTests: XCTestCase {
         let outcome = await read.run(inPeek: [])
         XCTAssertEqual(outcome, .read)
         XCTAssertEqual(page.loads.count, 5)
-        // The orders page read three times, the next once, the UPS package's Track page twice, the two others once.
-        XCTAssertEqual(page.scripts.count, 3 + 1 + 2 + 1 + 1)
+        // The orders page read three times, the next once, the UPS package's Track page twice, the two others once,
+        // and the lamp, not shipped yet, asked once for its share link.
+        XCTAssertEqual(page.scripts.count, 3 + 1 + 2 + 1 + 1 + 1)
         XCTAssertTrue(page.building.values.allSatisfy(\.isEmpty))
         // The UPS package, read once its Track page showed it.
         let list = try list(read)

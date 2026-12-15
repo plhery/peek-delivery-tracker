@@ -1,12 +1,12 @@
 ---
 title: E24 (Metro Supply Chain) tracking: numbers, statuses & help
-description: Track an E24 (Metro E24 / Metro Supply Chain) parcel in Canada: 14-character hex numbers, English and French statuses, "find my package" help and HQ info.
+description: Track an E24 (Metro E24 / Metro Supply Chain) parcel in Canada: its 14-character numbers, English and French statuses, "find my package" help and HQ info.
 slug: e24metro-ca-tracking
 published: 2026-11-23
 updated: 2026-12-15
 ---
 
-**E24** (*Metro E24*, *Metro E24 Solutions*) is listed in Peek as a Canadian delivery carrier alongside **Metro Supply Chain** ([metroscg.com](https://www.metroscg.com/), whose website doesn't use the name E24). Based in Montreal, Metro Supply Chain operates 190 sites from 6 countries with 22.5 million square feet of warehousing and completes 7 million last-mile deliveries a year in North America, including White Glove, Last-Mile and Time Critical Logistics. Paste your 14-character E24 number above—with or without the dash—or select **E24** manually if your reference uses another shape.
+**E24** (*Metro E24*, *Metro E24 Solutions*) is listed in Peek as a Canadian delivery carrier alongside **Metro Supply Chain** ([metroscg.com](https://www.metroscg.com/), whose website doesn't use the name E24). Based in Montreal, Metro Supply Chain operates 190 sites from 6 countries with 22.5 million square feet of warehousing and completes 7 million last-mile deliveries a year in North America, including White Glove, Last-Mile and Time Critical Logistics. Paste your 14-character E24 number above, with or without the dash; if Peek doesn't suggest E24, select it yourself.
 
 ## E24 (Metro Supply Chain) tracking numbers
 
@@ -14,10 +14,10 @@ E24's tracker accepts 14 hexadecimal characters (`0`–`9` and `A`–`F`), writt
 
 | Number (invented) | What it is |
 | --- | --- |
-| `363C38-8B1AA496` | 14 characters of `0`–`9` and `A`–`F`, with a dash after the sixth. Lower case, spaces and the dash don't matter in Peek. |
+| `5D20E7-94B3A61C` | 14 characters of `0`–`9` and `A`–`F`, with a dash after the sixth. Lower case, spaces and the dash don't matter in Peek. |
 
 - **Where to find your number:** use the tracking reference in your retailer's shipping confirmation or order page.
-- **How Peek matches it:** a 14-character code of `0`–`9` and `A`–`F` containing at least two letters `A`–`F` only suggests E24 rather than naming it from the shape alone: in Canada, Peek asks E24's tracker before filing the parcel there, and outside Canada it asks E24 only as a last resort. If your 14-character E24 number has fewer than two letters `A`–`F`, select **E24** yourself. Peek has no tracking-link rule for E24. See [tracking number formats](guide:tracking-number-formats).
+- **How Peek matches it:** a 14-character code of `0`–`9` and `A`–`F` containing at least two letters `A`–`F` only suggests E24 rather than naming it from the shape alone: in Canada, Peek asks E24's tracker before filing the parcel there, and outside Canada it asks E24 only as a last resort. If your 14-character E24 number has fewer than two letters `A`–`F`, select **E24** yourself. See [tracking number formats](guide:tracking-number-formats).
 
 ## Metro Supply Chain's services
 
@@ -58,7 +58,7 @@ As read on metroscg.com on 15 December 2026, Metro Supply Chain lists no recipie
 
 ## Track an E24 parcel with Peek
 
-A 14-character code of `0`–`9` and `A`–`F` with at least two letters `A`–`F` only suggests E24 in [Peek](/): in Canada, Peek asks E24's tracker before filing it there, and outside Canada it tries E24 only as a last resort. Peek has no tracking-link rule for E24; for a number with fewer than two letters `A`–`F` (or not found yet), tap "Change" (or "Change carrier") and pick **E24** (searching "Metro E24", "Metro E24 Solutions", "e24 Metro" or "Metro Supply Chain" finds it too).
+A 14-character code of `0`–`9` and `A`–`F` with at least two letters `A`–`F` only suggests E24 in [Peek](/): in Canada, Peek asks E24's tracker before filing it there, and outside Canada it tries E24 only as a last resort. For a number with fewer than two letters `A`–`F` (or not found yet), tap "Change" (or "Change carrier") and pick **E24** (searching "Metro E24", "Metro E24 Solutions", "e24 Metro" or "Metro Supply Chain" finds it too).
 
 Peek asks E24's own tracker directly and, when it doesn't answer, tracking services, showing the stage and scan history (no scan location, expected delivery date, weight, sender or recipient name; delivery photos and remarks are left out). When the result comes from E24's own tracker, "Open the E24 website" opens the parcel on tracking-ca.fareye.co; while only a tracking service has answered, the link opens that service's site instead. E24's tracker reports each scan's time in UTC, and Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and the zone's name.
 
@@ -74,7 +74,7 @@ Peek lists E24 as a Canadian delivery carrier under the aliases Metro E24, Metro
 
 ### How does Peek recognise an E24 tracking number?
 
-A 14-character code of `0`–`9` and `A`–`F` (such as invented `363C38-8B1AA496`) with at least two letters `A`–`F` suggests E24: in Canada, Peek asks E24's tracker before filing it there, and outside Canada it asks E24 only as a last resort. For a number with fewer than two letters `A`–`F` (or if it isn't found yet), tap "Change" (or "Change carrier" later) and select **E24**.
+A 14-character code of `0`–`9` and `A`–`F` (such as invented `5D20E7-94B3A61C`) with at least two letters `A`–`F` suggests E24: in Canada, Peek asks E24's tracker before filing it there, and outside Canada it asks E24 only as a last resort. For a number with fewer than two letters `A`–`F` (or if it isn't found yet), tap "Change" (or "Change carrier" later) and select **E24**.
 
 ### How do I track or reschedule a Metro Supply Chain (E24) delivery?
 
@@ -91,5 +91,5 @@ Metro Supply Chain Inc. is headquartered at 1002 Sherbrooke St West, Suite 2000,
 :::sources
 - [Metro Supply Chain: Official Website](https://www.metroscg.com/) – 3PL fulfillment, white-glove & last-mile delivery, 22.5M sq ft warehousing, 190 sites from 6 countries, 7M last-mile deliveries a year in North America and the "find my package" support
 - [Metro Supply Chain: Contact Us](https://www.metroscg.com/contact-us/) – Montreal Canadian headquarters, UK office and online consultation/contact portal
-- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – aliases (*Metro E24*, *Metro Supply Chain*), 14-character hex format, English/French status wordings, UTC scan times, Toronto clock and E24's own tracker on tracking-ca.fareye.co
+- [Universal Parcel Scraper: e24metro-ca](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/e24metro-ca) – aliases (*Metro E24*, *Metro Supply Chain*), Canadian region, the 14-character number rule, English/French status wordings, UTC scan times, the details its tracker leaves out, Toronto clock and E24's own tracker on tracking-ca.fareye.co
 :::

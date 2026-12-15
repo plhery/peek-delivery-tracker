@@ -60,6 +60,12 @@
     "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
   },
   {
+    "page": "carriers/posti/en.md",
+    "line": "The €3 duty applies until 1 July 2028.",
+    "until": "2028-07-01",
+    "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
     "page": "carriers/cacesa/en.md",
     "line": "The €3 duty applies until 1 July 2028.",
     "until": "2028-07-01",

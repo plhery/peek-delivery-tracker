@@ -404,9 +404,10 @@ export function providerTwins(events: readonly JsonObject[], paired: ReadonlySet
  * served in the English words (eventPlaces.ts), so the step shows once, in the words more readers read. Only rows no
  * other pair holds, dated to the second, at one instant and stage, that instant's only Chinese row and only English one
  * of that stage, from places that are not apart: a place written in Chinese letters names no other. When one source
- * wrote both rows, it must write two of the parcel's scans so at least: a carrier that words some scans in Chinese and
- * others in English stamps two of them at one second now and then (SF Express's arrival in a town beside its departure
- * for the next). Two rows of one language never pair.
+ * wrote both rows, it must write two of the parcel's scans so at least, or have told the scan again in the other
+ * language at a later check (ParcelsApp's English words of a customs scan it gave in Chinese a check before): a carrier
+ * that words some scans in Chinese and others in English stamps two of them at one second now and then (SF Express's
+ * arrival in a town beside its departure for the next), and they come in one answer. Two rows of one language never pair.
  */
 export function languageTwins(events: readonly JsonObject[], paired: ReadonlySet<string> = new Set()): Map<string, string> {
   const instants = new Map<string, { zh: JsonObject[]; en: JsonObject[] }>();
@@ -421,13 +422,15 @@ export function languageTwins(events: readonly JsonObject[], paired: ReadonlySet
     instants.set(key, instant);
   }
   const from = (event: JsonObject) => scanSource(event.provider_event_id, event.universal_provider);
+  const stored = (event: JsonObject) => String(event.created_at ?? event.stored_at ?? '');
   const twins = [...instants.values()].flatMap(({ zh, en }) => zh.length === 1 && en.length === 1
     && !(placesApart(zh[0]!, en[0]!) && !placeWithin(zh[0]!, en[0]!) && !placeWithin(en[0]!, zh[0]!)) ? [[zh[0]!, en[0]!] as const] : []);
   const bilingual = new Map<string, number>();
   for (const [chinese, english] of twins) {
     if (from(chinese) === from(english)) bilingual.set(from(chinese), (bilingual.get(from(chinese)) ?? 0) + 1);
   }
-  return new Map(twins.filter(([chinese, english]) => from(chinese) !== from(english) || bilingual.get(from(chinese))! >= 2)
+  return new Map(twins.filter(([chinese, english]) => from(chinese) !== from(english) || bilingual.get(from(chinese))! >= 2
+    || stored(chinese) !== stored(english))
     .map(([chinese, english]) => [String(chinese.id), String(english.id)]));
 }
 

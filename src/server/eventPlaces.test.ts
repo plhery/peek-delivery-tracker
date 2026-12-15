@@ -697,6 +697,14 @@ describe('withEventPlaces', () => {
     expect(serve(bilingual.slice(0, 2))).toEqual({
       'picked-zh': [null, '快件已揽收'], 'picked-en': [null, 'Picked up by the courier'],
     });
+    // One source that told a scan in Chinese, and in English at a later check, tells it once.
+    expect(serve([
+      { ...row('cleared-zh', 'unknown/ParcelsApp', 'customs', '2026-12-04T08:40:00Z', null, '清关开始'), stored_at: '2026-12-04T09:00:00Z' },
+      { ...row('cleared-en', 'unknown/ParcelsApp', 'customs', '2026-12-04T08:40:00Z', 'Netherlands', 'Customs clearance begins'),
+        stored_at: '2026-12-04T15:00:00Z' },
+    ])).toEqual({
+      'cleared-zh': ['cleared-en', 'Customs clearance begins'], 'cleared-en': [null, 'Customs clearance begins'],
+    });
     // Two providers' rows of one scan already shown as one step, the Chinese one on top for naming the town: the step
     // reads in the English words.
     expect(serve([

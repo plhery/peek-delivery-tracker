@@ -1362,9 +1362,9 @@ number, which no carrier tracks.
   (`providerTwins` in `src/server/relayCopies.ts`). A universal row stored without a provider's name counts as one
   more provider's (China Post's minute beside 17TRACK's second). One scan stored in Chinese and in
   English, at one instant and stage, that instant's only row of each language, from places that are not apart, is
-  one step too, the Chinese row under the English one, when two sources wrote the rows or one source writes two of
-  the parcel's scans so: a carrier that words some scans in Chinese and others in English stamps two at one second
-  now and then (`languageTwins`). A step told in Chinese and in English is served in the English words, whichever
+  one step too, the Chinese row under the English one, when two sources wrote the rows, one source writes two of
+  the parcel's scans so, or one source told it again in the other language at a later check: a carrier that words
+  some scans in Chinese and others in English stamps two at one second now and then, in one answer (`languageTwins`). A step told in Chinese and in English is served in the English words, whichever
   row is on top. A scan La Poste lists twice at one
   instant, as "votre colis" and as "votre Colissimo", is shown once, as the row with a
   place, then the first stored, even when the two were read in different stages, and so are a copying

@@ -200,8 +200,9 @@ jobs:
           retention-days: 7
 
   # A job that times out, loses its runner or is stopped ends canceled, which reads like a run a newer push
-  # replaced. On main no push replaces a run in progress, so this fails the run instead. A run replaced before it
-  # started has no jobs, and the next run tests its changes too (scripts/ci-changes.mjs).
+  # replaced. On main no push replaces a run in progress, so this fails the run instead. A job no runner took
+  # (GitHub had no macOS runner free) also ends canceled: that leaves the run canceled, not failed. A canceled run,
+  # like one replaced before it started, is no baseline, so the next run tests its changes too (scripts/ci-changes.mjs).
   result:
     name: Android result
     needs: [changes, build, screenshots, release]
@@ -209,12 +210,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Fail when a job failed or was canceled
+      - name: Fail when a job failed or was canceled after it started
         env:
           NEEDS: ${{ toJSON(needs) }}
+          GH_TOKEN: ${{ github.token }}
+          JOBS: repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/attempts/${{ github.run_attempt }}/jobs
         run: |
           ended=$(jq -r 'to_entries[] | select(.value.result != "success" and .value.result != "skipped") | "\(.key) ended \(.value.result)"' <<< "$NEEDS")
-          if [ -n "$ended" ]; then
-            while read -r line; do echo "::error::$line"; done <<< "$ended"
-            exit 1
+          [ -z "$ended" ] && exit 0
+          canceled=$(jq '[.[] | select(.result == "cancelled")] | length' <<< "$NEEDS")
+          unstarted=$(gh api "$JOBS" --jq '[.jobs[] | select(.conclusion == "cancelled" and (.runner_id // 0) == 0)] | length')
+          if ! grep -qv ' ended cancelled$' <<< "$ended" && [ "$canceled" = "$unstarted" ]; then
+            while read -r line; do echo "::warning::$line before a runner took it"; done <<< "$ended"
+            exit 0
           fi
+          while read -r line; do echo "::error::$line"; done <<< "$ended"
+          exit 1

@@ -162,6 +162,16 @@ describe('reading a forwarded shipping email', () => {
     });
   });
 
+  it('names the sender, not who passed it on, in a display name "<sender> via <them>" or "<sender> (via <them>)"', async () => {
+    for (const [from, sender] of [
+      ['"Example Shop via Example Group" <group@example.com>', 'Example Shop'],
+      ['"Example Shop (via Alex Example)" <alex@example.com>', 'Example Shop'],
+      ['"InPost (via Alex Example)" <alex@example.com>', 'InPost'],
+      ['"Via Example" <orders@via-example.com>', 'Via Example'],
+      ['"Example Viaduct Shop" <orders@example.com>', 'Example Viaduct Shop'],
+    ]) expect((await readInboundMail(mime({ From: from, Subject: 'Shipped' }, UPS))).sender).toBe(sender);
+  });
+
   it('keeps a long sender name within a parcel name\'s 80 characters', async () => {
     const mail = await readInboundMail(mime({ From: `"${'Shop '.repeat(30)}" <a@example.com>`, Subject: 'x' }, UPS));
     expect([...mail.sender].length).toBeLessThanOrEqual(80);

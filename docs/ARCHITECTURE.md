@@ -605,7 +605,7 @@ Key server modules:
     run together, holds that run as its own number. Invisible padding is dropped before the
     reading. It reads at most 16,000 characters, with patterns that stay linear on any
     input, so no email holds the server up, and adds at most 20 numbers, a business's pasted status table's day. Each is added as the Add sheet adds it, with the same daily allowance and
-    parcel limit, labelled with the sender's name, without trademark signs or legal form and in
+    parcel limit, labelled with the sender's name (not who passed it on: "Example Shop (via Alex)" is "Example Shop"), without trademark signs or legal form and in
     the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop", "E X A M P L E" is "Example"), and without the team, customer-service or service-desk words a shop signs with
     when its domain holds the rest ("Team Example" from example.com is "Example"; "example.ch Customer Service" from example.com is "example.ch"). A sender without a name, or with its
     address for one, is called by its domain, unless the shop's thanks for the order name it ("Thank you for shopping

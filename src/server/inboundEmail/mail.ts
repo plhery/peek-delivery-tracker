@@ -234,7 +234,8 @@ function domainName(address: string): string {
 function cleanLabel(name: string): string {
   const words = name.slice(0, MOST_LINE_LENGTH)
     .replace(/["“”«»]/g, '')
-    .replace(/\s+via\s+.*$/i, '')
+    // "Example Shop via Example Group" and "Example Shop (via Alex Example)": the sender, not who passed it on.
+    .replace(/\s+\(?via\s+.*$/i, '')
     .replace(/\s+/g, ' ')
     .trim();
   return [...words].slice(0, LABEL_LENGTH).join('').trim();

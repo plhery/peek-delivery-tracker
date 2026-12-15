@@ -11430,6 +11430,7 @@ data class Parcel(
     @SerialName("phone_digits") val phoneDigits: String? = null,
     @SerialName("carrier_data") val carrierData: CarrierData? = null,
     @SerialName("archived_at") val archivedAt: String? = null,
+    @SerialName("marked_delivered_at") val markedDeliveredAt: String? = null,
     @SerialName("notifications_muted") val notificationsMuted: Boolean,
     @SerialName("tracking_events") @Serializable(with = TrackingEventsSerializer::class) val trackingEvents: List<TrackingEvent> = emptyList(),
     @SerialName("planned_events") val plannedEvents: List<PlannedTrackingEvent>? = null,

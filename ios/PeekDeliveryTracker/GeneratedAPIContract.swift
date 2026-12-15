@@ -11397,6 +11397,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var phoneDigits: String? = nil
     var carrierData: CarrierData? = nil
     var archivedAt: String? = nil
+    var markedDeliveredAt: String? = nil
     var notificationsMuted: Bool
     var trackingEvents: [TrackingEvent] = []
     var plannedEvents: [PlannedTrackingEvent]? = nil
@@ -11438,6 +11439,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case phoneDigits
         case carrierData
         case archivedAt
+        case markedDeliveredAt
         case notificationsMuted
         case trackingEvents
         case plannedEvents
@@ -13447,6 +13449,7 @@ extension Parcel {
         phoneDigits = try values.decodeIfPresent(String.self, forKey: .phoneDigits)
         carrierData = try values.decodeIfPresent(CarrierData.self, forKey: .carrierData)
         archivedAt = try values.decodeIfPresent(String.self, forKey: .archivedAt)
+        markedDeliveredAt = try values.decodeIfPresent(String.self, forKey: .markedDeliveredAt)
         notificationsMuted = try values.decode(Bool.self, forKey: .notificationsMuted)
         trackingEvents = try values.decodeIfPresent([TrackingEvent].self, forKey: .trackingEvents) ?? []
         plannedEvents = try values.decodeIfPresent([PlannedTrackingEvent].self, forKey: .plannedEvents)

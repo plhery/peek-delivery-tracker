@@ -155711,6 +155711,63 @@
         }
       }
     },
+    "/api/packages/{packageId}/delivered": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/PackageId"
+        }
+      ],
+      "put": {
+        "operationId": "markPackageDelivered",
+        "description": "Marks the parcel as delivered by its owner's word, when its carrier never said so (`marked_delivered_at`). Marking one already marked keeps the first moment. Peek stops checking it on schedule.",
+        "responses": {
+          "200": {
+            "description": "The parcel, marked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageRow"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "unmarkPackageDelivered",
+        "description": "Takes back the owner's delivered mark: the parcel shows what its scans say again and Peek checks it as before.",
+        "responses": {
+          "200": {
+            "description": "The parcel, no longer marked",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PackageRow"
+                }
+              }
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
     "/api/packages/{packageId}/carrier": {
       "parameters": [
         {
@@ -167277,6 +167334,11 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "marked_delivered_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When the owner marked the parcel as delivered, which its carrier never said. While it is set the apps show the parcel as delivered, by the owner's word and on this moment, its stalled flag and estimates gone, and Peek no longer checks it on schedule; a refresh still does. It is not a scan: tracking_events keep only what carriers said. Absent otherwise, and once the scans say the parcel was delivered or returned. Served only on the account's own routes. PUT /api/packages/{packageId}/delivered sets it, DELETE takes it back."
           },
           "notifications_muted": {
             "type": "boolean"

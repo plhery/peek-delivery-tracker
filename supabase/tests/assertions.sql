@@ -963,6 +963,30 @@ begin
     raise exception 'package notification mute was not stored';
   end if;
 
+  if not public.set_owned_package_delivered(
+    (select id from public.packages where tracking_number = 'CROSSTENANT9'),
+    true
+  ) then
+    raise exception 'owner could not mark a package as delivered';
+  end if;
+  if not exists (
+    select 1 from public.packages
+    where tracking_number = 'CROSSTENANT9'
+      and marked_delivered_at is not null
+  ) or exists (
+    select 1 from public.packages
+    where tracking_number <> 'CROSSTENANT9'
+      and marked_delivered_at is not null
+  ) then
+    raise exception 'the delivered mark was not stored for that package alone';
+  end if;
+  if not public.set_owned_package_delivered(
+    (select id from public.packages where tracking_number = 'CROSSTENANT9'),
+    false
+  ) or exists (select 1 from public.packages where marked_delivered_at is not null) then
+    raise exception 'owner could not take the delivered mark back';
+  end if;
+
   if not public.set_owned_package_email_muted(
     (select id from public.packages where tracking_number = 'CROSSTENANT9'),
     true
@@ -1075,6 +1099,12 @@ begin
     true
   ) then
     raise exception 'second user muted a first-user package through the RPC';
+  end if;
+  if public.set_owned_package_delivered(
+    '40000000-0000-0000-0000-000000000004',
+    true
+  ) then
+    raise exception 'second user marked a first-user package as delivered through the RPC';
   end if;
   if public.set_owned_package_email_muted(
     '40000000-0000-0000-0000-000000000004',

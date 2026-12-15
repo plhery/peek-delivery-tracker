@@ -161056,6 +161056,7 @@ export interface ApiPackageRow {
   "unconfirmed_delivery_until"?: string | null;
 };
   "archived_at": string | null;
+  "marked_delivered_at"?: string;
   "notifications_muted": boolean;
   "tracking_events": Array<ApiTrackingEventRow> | null;
   "planned_events"?: Array<ApiPlannedTrackingEvent>;

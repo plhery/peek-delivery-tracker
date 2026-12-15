@@ -1,0 +1,5 @@
+Mark a parcel as delivered from the ••• menu on its page.
+A quiet parcel offers “Already have it? Mark as delivered”, and “It has arrived” marks it, with Undo.
+If the carrier scans it later, the carrier’s word wins.
+Import from shops, in Settings, reads your Amazon orders and adds the parcels you pick, with or without an account.
+Settings keeps a delivery postcode and lets you choose what swiping a card left does: archive or delete.

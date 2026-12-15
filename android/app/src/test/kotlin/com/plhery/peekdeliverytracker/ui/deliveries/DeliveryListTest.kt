@@ -885,7 +885,7 @@ class DeliveryListTest {
         assertEquals(24f, (row.top - compose.card(last.label).getBoundsInRoot().bottom).value, 0.5f)
 
         fun bounds(key: String) = compose.onNode(hasText(localizer.text(key)), useUnmergedTree = true).getBoundsInRoot()
-        val words = maxOf(bounds("link.account.title").right, bounds("native.guest.kept").right)
+        val words = maxOf(bounds("link.account.title").right, bounds("native.guest.offer").right)
         // The capsule's left, 12 before its word.
         val capsule = bounds("arrival.signInTitle").left - 12.dp
         assertTrue("${capsule - words}", capsule - words >= 31.5.dp)

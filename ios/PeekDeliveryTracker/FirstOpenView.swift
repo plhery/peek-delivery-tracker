@@ -1005,8 +1005,9 @@ final class AccountInvitationVisit {
     }
 }
 
-/// Under the parcels someone follows without an account: the account, offered quietly. After a few visits a × hides
-/// it for a while, or at once for good on a server that reminds no one (`AccountInvitationMemory`).
+/// Under the parcels someone follows without an account: the account, offered quietly with what it brings. After a few
+/// visits a × hides it for a while, or at once for good on a server that reminds no one (`AccountInvitationMemory`).
+/// Counted as it is drawn (`account-offer-shown`) and tapped (`account-offer-open`).
 struct DeviceAccountRow: View {
     let invitation: AccountInvitationVisit
 
@@ -1017,7 +1018,10 @@ struct DeviceAccountRow: View {
 
     var body: some View {
         let stacked = dynamicTypeSize.isAccessibilitySize
-        Button { unlock = .account } label: {
+        Button {
+            DeliveryAnalytics.shared.action("account-offer-open")
+            unlock = .account
+        } label: {
             // At the largest text sizes the button goes under the words, which keep the row's width.
             let layout = stacked
                 ? AnyLayout(VStackLayout(alignment: .leading, spacing: 10))
@@ -1027,7 +1031,7 @@ struct DeviceAccountRow: View {
                     Text(localizer.text("link.account.title"))
                         .font(.subheadline.weight(.medium))
                         .foregroundStyle(Brand.ink)
-                    Text(localizer.text("native.guest.kept"))
+                    Text(localizer.text("native.guest.offer"))
                         .font(.caption)
                         .foregroundStyle(Brand.secondaryText)
                 }
@@ -1069,7 +1073,10 @@ struct DeviceAccountRow: View {
                 .accessibilityIdentifier("deliveries.account.hide")
             }
         }
-        .onAppear { invitation.appeared() }
+        .onAppear {
+            invitation.appeared()
+            DeliveryAnalytics.shared.action("account-offer-shown")
+        }
         .onDisappear { invitation.disappeared() }
         .unlockSheet($unlock)
     }

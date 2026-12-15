@@ -779,7 +779,13 @@ private fun ListItemContent(state: DeliveriesState, item: ListItem) {
         is ListItem.ShopWait -> ShopWaitCard(state, item.wait)
         is ListItem.Order -> OrderCard(state, item.order)
         ListItem.DeviceAccount -> DeviceAccountRow(
-            state.source.accountInvitation, onSignIn = { state.source.askToSignIn(UnlockReason.Account) }, onClose = state::closeAccountInvitation,
+            state.source.accountInvitation,
+            onShown = { state.source.action("account-offer-shown") },
+            onSignIn = {
+                state.source.action("account-offer-open")
+                state.source.askToSignIn(UnlockReason.Account)
+            },
+            onClose = state::closeAccountInvitation,
         )
     }
 }
@@ -910,7 +916,7 @@ private fun ShopFoundRow(item: ListItem.ShopFound, onReview: () -> Unit) {
 
 /**
  * FirstOpenView's `DeviceAccountRow` (A-S19): "link.account.title" in subheadline medium in the ink over
- * "native.guest.kept" in caption secondary, 2 apart, and 32 at least from "arrival.signInTitle" in footnote medium on a
+ * "native.guest.offer" in caption secondary, 2 apart, and 32 at least from "arrival.signInTitle" in footnote medium on a
  * cream capsule 34 tall, 12 in (`HStack(spacing: 12)` round a `Spacer(minLength: 8)`); or the capsule 10 under the
  * words at the accessibility sizes. The row is 15 in, 10 above and below, 66 tall at least, on the paper with 16-point
  * continuous corners and a hairline of 0.75 in the separator at 0.3, and gives under the finger; a tap asks to sign in
@@ -919,10 +925,11 @@ private fun ShopFoundRow(item: ListItem.ShopFound, onReview: () -> Unit) {
  * From its sixth visit ([AccountInvitationVisit.closable]) an × in caption semibold secondary stands at the row's end,
  * beside the capsule, or in its top corner at the accessibility sizes, in a target of its own 48 square that the row
  * leaves room for: "link.account.hide" closes the invitation for a while, and never signs in. The row is counted as
- * seen as it is drawn ([AccountInvitationVisit.appeared]).
+ * seen as it is drawn ([AccountInvitationVisit.appeared]), and in the analytics as `account-offer-shown`; a tap counts
+ * `account-offer-open`.
  */
 @Composable
-private fun DeviceAccountRow(invitation: AccountInvitationVisit, onSignIn: () -> Unit, onClose: () -> Unit) {
+private fun DeviceAccountRow(invitation: AccountInvitationVisit, onShown: () -> Unit, onSignIn: () -> Unit, onClose: () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val shape = ContinuousRoundedShape(16.dp)
@@ -930,12 +937,13 @@ private fun DeviceAccountRow(invitation: AccountInvitationVisit, onSignIn: () ->
     val closable = invitation.closable
     DisposableEffect(invitation) {
         invitation.appeared()
+        onShown()
         onDispose(invitation::disappeared)
     }
     val words = @Composable {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(localized("link.account.title"), color = colors.ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines())
-            Text(localized("native.guest.kept"), color = colors.secondaryText, style = type.caption.sfLines())
+            Text(localized("native.guest.offer"), color = colors.secondaryText, style = type.caption.sfLines())
         }
     }
     val capsule = @Composable {

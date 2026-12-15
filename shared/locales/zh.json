@@ -1353,6 +1353,7 @@
   "native.guest.kept.ipad": "目前只保存在这台 iPad 上。",
   "native.guest.kept.mac": "目前只保存在这台 Mac 上。",
   "native.guest.kept.android": "目前只保存在这台设备上。",
+  "native.guest.offer": "在你的所有设备和 ChatGPT 中查看，直接从邮件添加，还有更多。",
   "native.follow.action": "在这台 iPhone 上跟踪",
   "native.follow.action.ipad": "在这台 iPad 上跟踪",
   "native.follow.action.mac": "在这台 Mac 上跟踪",

@@ -161,6 +161,27 @@ class AccountInvitationTest {
         assertFalse("Away for 30 days", offered())
     }
 
+    /** The row says what an account brings, and counts as it is drawn and tapped; its × is neither. */
+    @Test
+    fun theRowSaysWhatAnAccountBringsAndCountsShownAndOpened() {
+        show { _, now -> visits(5, now) }
+        scrollToTheOffer()
+        inOffer("native.guest.offer")
+        assertTrue(source.actions.toString(), "account-offer-shown" in source.actions)
+        assertFalse("account-offer-open" in source.actions)
+
+        compose.onNodeWithTag(DEVICE_ACCOUNT_ROW).performClick()
+        compose.waitForIdle()
+        assertEquals(1, source.actions.count { it == "account-offer-open" })
+        assertEquals(UnlockReason.Account, source.unlock.reason)
+        compose.runOnUiThread { source.unlock.close() }
+        compose.waitForIdle()
+
+        compose.onNodeWithTag(DEVICE_ACCOUNT_HIDE).performClick()
+        compose.waitForIdle()
+        assertEquals("The × opens nothing", 1, source.actions.count { it == "account-offer-open" })
+    }
+
     /** A server that reminds no one of accounts: the row has its × on its first visit, and once closed it stays away. */
     @Test
     fun onAServerThatRemindsNoOneTheRowClosesAtOnceForGood() {
@@ -231,7 +252,7 @@ class AccountInvitationTest {
         assertEquals(row.top.value, cross.top.value, 0.5f)
         assertEquals(row.right.value, cross.right.value, 0.5f)
         assertTrue("Clear of the words", inOffer("link.account.title").right <= cross.left)
-        assertTrue("The button under them", inOffer("arrival.signInTitle").top > inOffer("native.guest.kept").bottom)
+        assertTrue("The button under them", inOffer("arrival.signInTitle").top > inOffer("native.guest.offer").bottom)
     }
 
     private companion object {

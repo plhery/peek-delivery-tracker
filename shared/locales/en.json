@@ -1353,6 +1353,7 @@
   "native.guest.kept.ipad": "On this iPad only, for now.",
   "native.guest.kept.mac": "On this Mac only, for now.",
   "native.guest.kept.android": "On this device only, for now.",
+  "native.guest.offer": "On all your devices and in ChatGPT, added from your emails, and much more.",
   "native.follow.action": "Follow on this iPhone",
   "native.follow.action.ipad": "Follow on this iPad",
   "native.follow.action.mac": "Follow on this Mac",

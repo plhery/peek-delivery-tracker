@@ -271,11 +271,11 @@ class LargeTextDeviceTest {
         walk.fontScale = 1.3f
         walk.show(demo, session = AuthenticationState.Welcome) { isGuest = true }
         val title = walk.text("link.account.title")
-        val kept = walk.text("native.guest.kept")
+        val offered = walk.text("native.guest.offer")
         val signIn = walk.text("arrival.signInTitle")
         revealOffer()
         val heading = inOffer(title)
-        val words = inOffer(kept)
+        val words = inOffer(offered)
         val capsule = inOffer(signIn)
         assertTrue("The capsule 32 after the words: $capsule, $words", capsule.left - maxOf(heading.right, words.right) >= 32.dp - TOLERANCE)
         assertTrue("Level with the words: $capsule, $heading to $words", capsule.top < words.bottom && capsule.bottom > heading.top)
@@ -284,7 +284,7 @@ class LargeTextDeviceTest {
         at(1.5f)
         revealOffer()
         val stackedHeading = inOffer(title)
-        val stackedWords = inOffer(kept)
+        val stackedWords = inOffer(offered)
         val stackedCapsule = inOffer(signIn)
         assertTrue("The capsule 10 under the words: $stackedCapsule, $stackedWords", stackedCapsule.top - stackedWords.bottom >= 10.dp - TOLERANCE)
         // The capsule's words are 12 in from its edge, which starts where the words do.

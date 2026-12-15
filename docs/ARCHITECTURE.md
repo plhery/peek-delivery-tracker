@@ -729,7 +729,8 @@ Key server modules:
     marketplace's, pairs none, and so does a text an assistant sends. The account's export
     lists the pairs; deleting the parcel deletes its pairs.
   - A carrier's own email that names a parcel by two values on one line, joined by " / "
-    (Chronopost's number, then the DPD number it came under with a check letter) or the
+    (Chronopost's number, then the DPD number it came under with a check letter; DHL eCommerce's
+    shipment, then "Tracking ID" and its last-mile carrier's number) or the
     second in brackets after the first (GLS Germany's parcel number, then its TrackID), names one
     parcel: when the account follows either value, under any carrier, or a parcel whose
     number the other holds, the email's number is that parcel, nothing is added, and the

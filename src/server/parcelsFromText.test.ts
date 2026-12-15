@@ -389,11 +389,27 @@ describe('a value that holds the number of a parcel the account follows', () => 
     }
   });
 
+  it('is the parcel the account follows under a " / " pair whose second value comes with its label', async () => {
+    // DHL eCommerce names a shipment the account follows, then its last-mile carrier's number: "<id> / Tracking ID <number>".
+    const SHIPMENT = 'QZXWV31415926535897932384626433';
+    for (const joiner of [' / Tracking ID ', ' / tracking number: ', ' / Shipment No. ']) {
+      const text = `We are pleased to advise that your Shipment Id\n${SHIPMENT}${joiner}${CHRONOPOST} (placed on 09/12/2027) is submitted.`;
+      const { service, create } = database([{ id: 'kept', carrier: 'dhl-ecommerce', trackingNumber: SHIPMENT }], new Map([[SHIPMENT, 'kept']]));
+      const twin = vi.spyOn(service, 'recordTwinNumbers').mockResolvedValue(true);
+      const added = await addParcelsFromText(service, 'user', text, '', ['chronopost'], { twins: true });
+      expect(outcomes(added)).toEqual([['chronopost', 'known', 'kept']]);
+      expect(create).not.toHaveBeenCalled();
+      expect(twin).toHaveBeenCalledWith('user', 'kept', SHIPMENT, CHRONOPOST);
+      vi.restoreAllMocks();
+    }
+  });
+
   it('adds the carrier\'s number when the account follows neither value, or the values are no " / " pair', async () => {
     for (const [text, parcels] of [
       [chronopostEmail(`${DPD}Q`), [{ id: 'other', carrier: 'ups', trackingNumber: UPS }]],
       [chronopostEmail(`${DPD}Q`, '/'), [{ id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }]],
       [chronopostEmail(`${DPD}Q`, ' and '), [{ id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }]],
+      [chronopostEmail(`${DPD}Q`, ' / Order number '), [{ id: 'kept', carrier: 'dpd-de', trackingNumber: DPD }]],
     ] as const) {
       const { service, create } = database([...parcels]);
       const twin = vi.spyOn(service, 'recordTwinNumbers').mockResolvedValue(true);

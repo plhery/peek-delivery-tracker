@@ -204,12 +204,15 @@ export function twinNumbers(numbers: readonly NumberInText[]): TwinNumbers | nul
 
 /** A value of a pair (NUMBER_PAIR): 8 to 40 letters and digits with a digit. */
 const PAIR_VALUE = String.raw`((?=[A-Za-z]*\d)[A-Za-z0-9]{8,40})`;
+/** The label the second value of a " / " pair may come with: "Tracking ID", "Tracking number:", "Shipment no.". */
+const PAIR_LABEL = String.raw`(?:[Tt]racking|[Ss]hipment)[ \t]+(?:I[Dd]|id|[Nn]umber|[Nn]o\.?)[ \t]*:?[ \t]*`;
 /**
  * Two values on one line of a carrier's own email that name one parcel: joined by " / ", as Chronopost names a parcel
- * by its own number and the DPD number it came under, or the second in brackets after the first, as GLS Germany prints
- * its parcel number and its TrackID, an empty "( )" (a copy button) between them. Apart from a link's path.
+ * by its own number and the DPD number it came under, and DHL eCommerce a shipment and its last-mile carrier's number
+ * ("<id> / Tracking ID <number>"), or the second in brackets after the first, as GLS Germany prints its parcel number
+ * and its TrackID, an empty "( )" (a copy button) between them. Apart from a link's path.
  */
-const NUMBER_PAIR = new RegExp(String.raw`(?<![\p{L}\p{N}/._-])${PAIR_VALUE}(?:[ \t]+\/[ \t]+${PAIR_VALUE}(?![\p{L}\p{N}/_-])`
+const NUMBER_PAIR = new RegExp(String.raw`(?<![\p{L}\p{N}/._-])${PAIR_VALUE}(?:[ \t]+\/[ \t]+(?:${PAIR_LABEL})?${PAIR_VALUE}(?![\p{L}\p{N}/_-])`
   + String.raw`|(?:[ \t]*\([ \t]*\))?[ \t]*\(${PAIR_VALUE}\))`, 'gu');
 
 /** Two values a carrier's own email names one parcel by (numberPairs). */

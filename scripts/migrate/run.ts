@@ -169,7 +169,7 @@ async function apply(
   const steps = plan(migrations, await recordedNames(client), options.mode);
   if (steps.unknown.length > 0) {
     throw new Stop(`The database records ${steps.unknown.length} migrations this image does not have, so the image is older`
-      + ` than the database; nothing was applied. Use an image as new as the database:\n  ${steps.unknown.join('\n  ')}`);
+      + ` than the database; nothing was applied. Use an image as new as the database:\n  ${steps.unknown.join('\n  ')}`, EXIT.older);
   }
   if (steps.pending.length === 0) {
     output.out(`Nothing to apply: the database has all ${migrations.length} migrations of this image.`);

@@ -44,8 +44,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl chromium c
     && groupadd --system --gid 10001 delivery \
     && useradd --system --uid 10001 --gid delivery --create-home delivery \
     && install -d -o delivery -g delivery /app/static-archive
-# `migrate` applies the image's migrations to MIGRATION_DATABASE_URL (docs/SELF-HOSTING.md). Only someone who types it
-# runs it: neither the image's start nor the deployment calls it. `keys` prints new keys for a server's settings.
+# `migrate` applies the image's migrations to MIGRATION_DATABASE_URL (docs/SELF-HOSTING.md). It runs when someone types
+# it, or at the image's start with MIGRATE_ON_START=true, which Peek's own deployment never sets. `keys` prints new keys
+# for a server's settings.
 RUN printf '#!/bin/sh\nexec node /app/migrate.mjs "$@"\n' > /usr/local/bin/migrate \
     && printf '#!/bin/sh\nexec node /app/keys.mjs "$@"\n' > /usr/local/bin/keys \
     && chmod 755 /usr/local/bin/migrate /usr/local/bin/keys
@@ -53,6 +54,7 @@ COPY --from=build --chown=delivery:delivery /app/.next/standalone ./
 COPY --from=build /app/migrate.mjs ./migrate.mjs
 COPY supabase/migrations ./supabase/migrations
 COPY scripts/keys.mjs ./keys.mjs
+COPY scripts/start.sh ./start.sh
 # The commit the image was built from. It names the release in error reports; a platform
 # that sets IMAGE_COMMIT at runtime overrides it.
 ARG IMAGE_COMMIT
@@ -66,6 +68,6 @@ HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
   CMD ["curl", "--fail", "--silent", "--show-error", "--max-time", "5", "http://127.0.0.1:3000/health"]
 # Reap the helper processes left by browser lookups.
 ENTRYPOINT ["/usr/bin/tini", "--"]
-# The preload serves the scripts and stylesheets compressed with Brotli at build time, and the static files of
-# earlier builds (docs/SELF-HOSTING.md).
-CMD ["node", "--import", "./precompressed-static.mjs", "server.js"]
+# start.sh starts the server, after `migrate` with MIGRATE_ON_START=true. Its preload serves the scripts and stylesheets
+# compressed with Brotli at build time, and the static files of earlier builds (docs/SELF-HOSTING.md).
+CMD ["/bin/sh", "/app/start.sh"]

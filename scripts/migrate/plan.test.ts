@@ -81,7 +81,7 @@ describe('the plan', () => {
       expect(steps.unknown).toEqual(['20990108000000_new', '20990109000000_newer']);
       expect(names(steps.pending)).toEqual(['20990102000000_second']);
       expect(steps.apply).toEqual([]);
-      expect(applyExit(steps)).toBe(EXIT.failed);
+      expect(applyExit(steps)).toBe(EXIT.older);
     }
   });
 
@@ -90,7 +90,7 @@ describe('the plan', () => {
     expect(statusExit(plan(history, names(history), 'status'))).toBe(EXIT.done);
     expect(statusExit(plan(history, [], 'status'))).toBe(EXIT.pending);
     expect(statusExit(plan(history, names(history.slice(0, 2)), 'status'))).toBe(EXIT.afterServer);
-    expect(statusExit(plan(history, [...names(history), '20990109000000_newer'], 'status'))).toBe(EXIT.failed);
+    expect(statusExit(plan(history, [...names(history), '20990109000000_newer'], 'status'))).toBe(EXIT.older);
     expect(plan(history, [...names(history), '20990109000000_newer'], 'status').unknown).toEqual(['20990109000000_newer']);
   });
 });

@@ -69,10 +69,12 @@ describe('.env.example', () => {
   it('lists nothing the server no longer reads', () => {
     const templates = [...code.matchAll(/`([A-Z][A-Z0-9_]*)\$\{[^}`]+\}([A-Z0-9_]*)`/g)]
       .map((match) => new RegExp(`^${match[1]}[A-Z0-9_]+${match[2]}$`));
-    const dockerfile = readFileSync(path.join(root, 'Dockerfile'), 'utf8');
+    // The image's start and its migrate command read some too.
+    const image = ['Dockerfile', 'scripts/start.sh', 'scripts/migrate/plan.ts']
+      .map((file) => readFileSync(path.join(root, file), 'utf8')).join('\n');
     const unread = [...listed.keys()].filter((name) => {
       const word = new RegExp(`\\b${name}\\b`);
-      return !word.test(code) && !word.test(dockerfile) && !templates.some((template) => template.test(name));
+      return !word.test(code) && !word.test(image) && !templates.some((template) => template.test(name));
     });
     assert.deepEqual(unread, [], `in .env.example but read nowhere: ${unread.join(', ')}`);
   });

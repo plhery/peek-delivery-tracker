@@ -1,5 +1,6 @@
-// The server image's `migrate` command (docs/SELF-HOSTING.md). It runs only when someone types it: nothing in the
-// image's start or the deployment calls it. bundle.mjs builds it into one script, pg included.
+// The server image's `migrate` command (docs/SELF-HOSTING.md). It runs when someone types it, or at the image's start
+// with MIGRATE_ON_START=true (scripts/start.sh), which Peek's own deployment never sets. bundle.mjs builds it into one
+// script, pg included.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { EXIT, parseCommand, USAGE } from './plan';

@@ -6,7 +6,7 @@ export const AFTER_SERVER_LINE = '-- After its server.';
 export const EXIT = {
   /** Nothing left to apply. */
   done: 0,
-  /** A connection, lock, migration or record failed, or the database records migrations the image lacks. */
+  /** A connection, lock, migration or record failed. */
   failed: 1,
   /** The command was called wrongly. */
   usage: 2,
@@ -14,6 +14,8 @@ export const EXIT = {
   afterServer: 3,
   /** `status` only: migrations are pending that `migrate` applies. */
   pending: 4,
+  /** The database records migrations the image lacks: the image is older than the database, and applies nothing. */
+  older: 5,
 } as const;
 export type ExitCode = (typeof EXIT)[keyof typeof EXIT];
 
@@ -67,14 +69,14 @@ export function plan<T extends Migration>(migrations: T[], recorded: Iterable<st
 
 /** How `migrate status` exits for a plan: what `migrate` would find. */
 export function statusExit(status: Plan): ExitCode {
-  if (status.unknown.length > 0) return EXIT.failed;
+  if (status.unknown.length > 0) return EXIT.older;
   if (status.pending.length === 0) return EXIT.done;
   return status.pending[0].afterServer ? EXIT.afterServer : EXIT.pending;
 }
 
 /** How `migrate` or `migrate --after-server` exits once it applied its plan without failing. */
 export function applyExit(applied: Plan): ExitCode {
-  if (applied.unknown.length > 0) return EXIT.failed;
+  if (applied.unknown.length > 0) return EXIT.older;
   return applied.stop ? EXIT.afterServer : EXIT.done;
 }
 
@@ -112,7 +114,8 @@ Settings (environment):
   MIGRATION_LOCK_RETRY_SECONDS         the pause between those tries (10)
 
 Exit codes: 0 nothing left, 1 failure, 2 usage, 3 only migrations that follow their
-server are left, 4 (status) migrations are pending that migrate applies.`;
+server are left, 4 (status) migrations are pending that migrate applies, 5 the database
+records migrations this image lacks (an older image applies nothing).`;
 
 type Environment = Record<string, string | undefined>;
 

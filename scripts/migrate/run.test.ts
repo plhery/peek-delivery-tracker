@@ -210,11 +210,11 @@ ${record('20990101000000_records')}`);
     await peer.query("insert into public.applied_migrations (name) values ('20990199000000_newer')");
     try {
       const applied = await migrate({ ...options(), mode: 'after-server' });
-      expect(applied.code).toBe(EXIT.failed);
+      expect(applied.code).toBe(EXIT.older);
       expect(applied.output).toContain('the image is older than the database; nothing was applied');
       expect(applied.output).toContain('\n  20990199000000_newer');
       const status = await migrate({ ...options(), mode: 'status' });
-      expect(status.code).toBe(EXIT.failed);
+      expect(status.code).toBe(EXIT.older);
       expect(status.output).toContain('Pending (1):\n  20990110000000_pending\n');
       expect(status.output).toContain('Recorded in the database but not in this image (1): the image is older than the database.\n  20990199000000_newer');
       expect(await recorded()).not.toContain('20990110000000_pending');

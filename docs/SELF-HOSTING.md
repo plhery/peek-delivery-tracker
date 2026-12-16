@@ -51,7 +51,7 @@ It names the Sentry release, unless the platform sets `IMAGE_COMMIT` at runtime,
 
 Next.js compresses what it sends with gzip, as it answers. The build also writes a Brotli copy
 (`.br`) of every script and stylesheet into the self-contained server, at Brotli's highest level,
-which is too slow to run per request. The image starts the server with
+which is too slow to run per request. The image's start ([start.sh](../scripts/start.sh)) runs
 `node --import ./precompressed-static.mjs server.js`, and `npm start` does the same: the preload
 ([scripts/precompressed-static.mjs](../scripts/precompressed-static.mjs)) sends those copies, with
 the headers Next.js gives the files, to browsers that take Brotli, and leaves every other request
@@ -62,8 +62,8 @@ throughout.
 
 Back up, then apply every `supabase/migrations/*.sql` in filename order, each in its own
 transaction, stopping at the first error. The image does it for you: it carries its migrations and
-a `migrate` command, which nothing runs by itself, neither the image's start nor a deployment.
-Back up, then run the image you are about to start, with `MIGRATION_DATABASE_URL` set in your shell to a direct or
+a `migrate` command, which runs when you type it, or at each start if you turn that on (below).
+Run the image you are about to start, with `MIGRATION_DATABASE_URL` set in your shell to a direct or
 session-mode connection (the command holds a session advisory lock, which a transaction-mode
 pooler loses); add `--network host` to reach a database on the same host. With Peek's published
 image, or your own build in its place:
@@ -81,8 +81,16 @@ other error rolls it back and stops. A second `migrate` waits up to 60 s for the
 (`MIGRATION_LOCK_WAIT_SECONDS`). It stops before the first migration that follows its server:
 start the new server, and once it serves, run `migrate --after-server`. `migrate status` changes
 nothing. Both exit with 0 when nothing is left, 3 when only migrations that follow their server
-are, 4 (`status` only) when `migrate` has some to apply, 2 on a usage error and 1 on any failure,
-including a database that records migrations the image lacks: an older image applies nothing.
+are, 4 (`status` only) when `migrate` has some to apply, 5 when the database records migrations
+the image lacks (an older image applies nothing), 2 on a usage error and 1 on any other failure.
+
+**At start.** With `MIGRATE_ON_START=true` and `MIGRATION_DATABASE_URL` in the server's settings,
+the image runs `migrate` before the server listens and `migrate --after-server` once it answers, so
+an upgrade is starting the new tag, after a backup all the same. A failed `migrate` stops the
+container before the server starts (a restart policy tries again); a database newer than the image
+is left as it is and the server starts; a failed `migrate --after-server` leaves the server serving.
+The server's settings then hold the database owner's password, and containers that start together
+take turns on the lock. Left unset, nothing migrates by itself.
 
 A running server checks too: at start, and every 10 minutes while some are missing, it logs which of
 its image's migrations the database lacks, and `/health` counts them (step 4).

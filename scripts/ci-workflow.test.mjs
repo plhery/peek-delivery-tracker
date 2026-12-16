@@ -88,8 +88,9 @@ it('upgrades a database between published images with a read-only token, on the 
   assert.match(workflow.jobs.upgrade.steps.at(-1).run, /\nscripts\/test-image-upgrade\.sh "\$\(reference "\$FROM"\)" "\$\(reference "\$TO"\)"\n$/);
 });
 
-// The image carries `migrate` (docs/SELF-HOSTING.md), and only someone who types it runs it.
-it('tests the migrate command on every migration change, and never runs it in the image\'s start or a deploy', () => {
+// The image carries `migrate` (docs/SELF-HOSTING.md): someone types it, or start.sh runs it with MIGRATE_ON_START=true
+// (scripts/start.test.mjs). Peek's own deploy does neither.
+it('tests the migrate command on every migration change, and never runs it in a deploy', () => {
   const steps = load(read('.github/workflows/ci.yml')).jobs.migrations.steps.map((entry) => entry.run ?? '').join('\n');
   assert.match(steps, /npx vitest run --config vitest\.server\.config\.ts scripts\/migrate/);
   assert.match(steps, /bootstrap\.sql\n[^]*node scripts\/migrate\/bundle\.mjs "\$RUNNER_TEMP\/migrate\.mjs"\n[^]*--after-server[^]*status/);

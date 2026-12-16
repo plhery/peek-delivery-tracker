@@ -99,9 +99,6 @@ are virtual names, never real URLs.
   and in both apps, and `parcel-written-ahead-shown` when, with nothing confirmed past the
   order's registration, it says "Yusuda posts a pre-written timeline, not real scans"; the "Written in advance"
   table splits them by line and adds the "is this right?" answers to what the session did next.
-  A parcel's page that names a label's day as the carrier's ("Swiss Post estimate: tomorrow", while Peek doubts
-  it) counts `parcel-carrier-estimate-shown` once per parcel and day, on the web and in both apps; the "A label's
-  day named as the carrier's" table counts what the session did next, as the "Written in advance" one does.
   A parcel checked with its carrier as the app opens (its status words shimmer) counts `parcel-checking-shown`
   once per check as it shows, and once as it ends: `parcel-checking-news`, `parcel-checking-no-news`, or
   `parcel-checking-no-answer` when the carrier didn't answer in time; a link's page counts the same events for the
@@ -111,6 +108,10 @@ are virtual names, never real URLs.
   most likely Thursday") counts `peek-ai-likely-shown` once per parcel and day, on the web and in both apps. The
   "Peek AI's likeliest day" table counts, per platform, the sessions that went on to open what Peek AI expects
   (`peek-ai-open`).
+  A card, a parcel's page or a link's page that puts Peek AI's "?" after the carrier's date (Peek AI doubts it:
+  "maybe later") counts `peek-ai-doubt-shown` once per parcel and day, on the web and in both apps. The "Peek AI's
+  doubt on the carrier's date" table counts, per platform, the sessions that went on to open what Peek AI expects
+  and those that answered "is this right?".
 - **Orders**: an order kept without a tracking number, renamed, archived, restored or deleted, and its number added
   (`order-add`, `order-edit`, `order-archive`, `order-restore`, `order-remove`, `order-number`), in an account or on
   a guest's device. An

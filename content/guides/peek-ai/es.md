@@ -4,10 +4,10 @@ description: Peek IA es la estimación del propio Peek de cuándo llegará tu pa
 slug: cuando-llega-mi-paquete
 picture: Pip, el paquete con cara, asomado a un móvil en el que la tarjeta de un paquete muestra un pequeño destello y «Peek IA antes de las 16:00» bajo la fecha del transportista.
 published: 2026-11-24
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 
-Cuando [Peek](/) tiene una pista clara de cuándo llegará tu paquete, Peek IA lo dice junto a la fecha del transportista, o en su lugar si el transportista no da ninguna: «probablemente antes de las 16:00», «probablemente hoy o mañana», «quizá antes» o «hoy es poco probable». Es una estimación del propio Peek, nunca una promesa del transportista, y la mayoría de los paquetes no muestran ninguna.
+Cuando [Peek](/) tiene una pista clara de cuándo llegará tu paquete, Peek IA lo dice junto a la fecha del transportista, o en su lugar si el transportista no da ninguna: «probablemente antes de las 16:00», «probablemente hoy o mañana», «quizá antes» o «hoy es poco probable». Un «✦ ?» tras la fecha del transportista significa que Peek IA duda de ella: «quizá más tarde». Es una estimación del propio Peek, nunca una promesa del transportista, y la mayoría de los paquetes no muestran ninguna.
 
 Está activado de forma predeterminada, con o sin cuenta, en peektracker.com, en la app para iPhone, iPad y Mac y en la [app de Android](guide:android-app), que se instala desde Google Play, desde F-Droid, desde el repositorio de F-Droid del propio Peek o desde GitHub.
 
@@ -18,11 +18,11 @@ Está activado de forma predeterminada, con o sin cuenta, en peektracker.com, en
 - Lee los detalles | A menudo, los días o las horas probables, sombreados según su probabilidad; luego «Por qué», «Fiabilidad» y el interruptor «Mostrar Peek IA».
 :::
 
-El widget «Paquetes» del [iPhone](guide:iphone-app) y de Android la muestra donde cabe, y los [asistentes conectados](guide:ai-assistants) la reciben como estimación de Peek IA, no del transportista. Las [notificaciones](guide:parcel-notifications), los correos de entrega, los pasaportes de tus amigos y la vista previa de un enlace compartido no la incluyen. La [demo de Peek](https://peektracker.com/demo) tiene paquetes de ejemplo con una estimación.
+El widget «Paquetes» del [iPhone](guide:iphone-app) y de Android la muestra donde cabe, con un «?» tras una fecha de la que Peek IA duda, y los [asistentes conectados](guide:ai-assistants) la reciben como estimación de Peek IA, no del transportista. Las [notificaciones](guide:parcel-notifications), los correos de entrega, los pasaportes de tus amigos y la vista previa de un enlace compartido no la incluyen. La [demo de Peek](https://peektracker.com/demo) tiene paquetes de ejemplo con una estimación.
 
 ## ¿Cuándo llegará mi paquete? Lo que Peek IA te puede decir
 
-Peek IA solo dice algo cuando tiene una de estas cinco pistas, cada una de las cuales ha acertado al menos 7 de cada 10 veces con los paquetes que Peek ha seguido.
+Peek IA solo da una estimación cuando tiene una de estas cinco pistas, cada una de las cuales ha acertado al menos 7 de cada 10 veces con los paquetes que Peek ha seguido. Su duda sobre la fecha de un transportista, «quizá más tarde», pide menos y se explica más abajo.
 
 | La pista | Peek IA dice | Por qué lo dice, por ejemplo |
 | --- | --- | --- |
@@ -34,22 +34,27 @@ Peek IA solo dice algo cuando tiene una de estas cinco pistas, cada una de las c
 
 DPD y UPS ocupan el lugar de tu transportista. En una tarjeta, «hoy es poco probable» se queda en «hoy no», o en «poco probable» junto a una fecha del transportista que es hoy. Las horas siguen tu formato de 12 o 24 horas.
 
-Cada estimación desaparece cuando vence, aunque la página siga abierta: «hoy es poco probable» a medianoche, «probablemente antes de las 16:00» a las 16:00, «quizá antes» al llegar la fecha del transportista, y la de un día, cuando ese día termina.
+Cada estimación desaparece cuando vence, aunque la página siga abierta: «hoy es poco probable» a medianoche, «probablemente antes de las 16:00» a las 16:00, «quizá antes» al llegar la fecha del transportista, «quizá más tarde» cuando esa fecha ya ha pasado, y la de un día, cuando ese día termina.
 
 ### ¿Por qué mi paquete no muestra ninguna estimación?
 
 Normalmente, porque Peek no tiene una pista clara. Peek IA tampoco dice nada:
 
 - cuando el paquete ya se ha entregado, está archivado, espera en un punto de recogida o está en devolución, o tras un intento de entrega (mira [qué hacer si falla la entrega](guide:missed-delivery));
-- antes de su primer escaneo real: una etiqueta sola no basta;
+- antes de su primer escaneo real: una etiqueta sola no basta para una estimación, solo para dudar de la fecha del transportista («quizá más tarde»);
 - cuando el transportista incluye la entrega entre sus pasos previstos, o da para hoy una hora o una franja que aún no ha pasado;
 - antes de que el paquete salga a reparto, si Peek no lo ha consultado hace poco (en 36 horas, salvo para «hoy es poco probable»);
 - cuando la fecha del transportista pasó hace más de un día (mira [cuándo preocuparte](guide:tracking-not-updating));
 - para «quizá antes» y las estimaciones sin fecha del transportista, 45 días después del primer escaneo o 30 días después del último.
 
-## ¿Es fiable la fecha de entrega del transportista? «Quizá antes» y «hoy es poco probable»
+## ¿Es fiable la fecha de entrega del transportista? «Quizá antes», «quizá más tarde» y «hoy es poco probable»
 
-No siempre, y Peek IA lo dice en dos casos: «quizá antes», cuando los paquetes con escaneos como los del tuyo suelen llegar antes de la fecha del transportista, y «hoy es poco probable», cuando el transportista dice hoy pero por la tarde el paquete aún no ha salido a reparto.
+No siempre, y Peek IA lo dice en tres casos: «quizá antes», cuando los paquetes con escaneos como los del tuyo suelen llegar antes de la fecha del transportista, «quizá más tarde», cuando a menudo llegaron después, y «hoy es poco probable», cuando el transportista dice hoy pero por la tarde el paquete aún no ha salido a reparto.
+
+«Quizá más tarde» es una duda, no una estimación: la fecha del transportista se mantiene, con un pequeño «✦ ?» detrás en la tarjeta, en «Lo próximo» y en la página del paquete, y Peek IA no propone ningún día propio. Aparece cuando los paquetes como el tuyo llegaron después de la fecha del transportista al menos una de cada dos veces, en dos casos:
+
+- el transportista tiene la etiqueta, pero aún no ha escaneado el paquete: «DPD solo ha registrado la etiqueta por ahora. En esta fase, los paquetes llegaron después de la fecha del transportista 6 de cada 10 veces.»;
+- la fecha es el próximo día de reparto del transportista y el paquete parece ir con retraso: «Según DPD, llega el vie 27 nov. Los paquetes con actualizaciones como las de este llegaron después de la fecha del transportista 5 de cada 10 veces.»
 
 «Quizá antes» puede indicar el primer día probable («quizá antes, a partir de mañana», «quizá antes, a partir del jue 26 nov») y nunca aparece cuando el transportista da un intervalo de días.
 
@@ -73,7 +78,7 @@ El modelo, un clasificador de gradient boosting formado por árboles de decisió
 
 El servidor calcula la estimación cada vez que envía los datos del paquete a tu móvil o a tu navegador, sin recurrir a ningún servicio externo; estos solo la muestran. Solo el servidor de Peek tiene el modelo: ni el modelo ni su código de entrenamiento están en [el código abierto de Peek](guide:developers). No es un chatbot.
 
-«Fiabilidad» dice «Acierta 7 de cada 10 veces con paquetes como este.» o, para «hoy es poco probable», «Acierta 7 de cada 10 veces a esta hora.» El número es 7, 8 o 9: Peek IA no muestra nada por debajo de 7 de cada 10, nunca dice más de 9 y redondea hacia abajo.
+«Fiabilidad» dice «Acierta 7 de cada 10 veces con paquetes como este.» o, para «hoy es poco probable», «Acierta 7 de cada 10 veces a esta hora.» El número es 7, 8 o 9: Peek IA no muestra nada por debajo de 7 de cada 10, nunca dice más de 9 y redondea hacia abajo. «Quizá más tarde» es la excepción y aparece desde 5 de cada 10: su «Fiabilidad» dice con qué frecuencia no se cumplió la fecha del transportista, como en «Los paquetes como este llegaron después de la fecha del transportista 6 de cada 10 veces.»
 
 ## ¿Cómo desactivo Peek IA?
 
@@ -88,7 +93,7 @@ Desactiva «Peek IA» en «Preferencias», dentro de los «Ajustes» de Peek, o 
 Con una cuenta, tu elección te sigue a tus otros dispositivos, y los asistentes conectados dejan de recibir la estimación. Sin cuenta, se queda en ese navegador o en ese dispositivo; [Peek sin cuenta](guide:account-or-guest) compara las dos opciones.
 
 :::sources
-- [Peek: Peek IA en el servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – las cinco pistas, 7 de cada 10, 36 horas, cuándo no dice nada, el inicio del reparto, los 30 casos más recientes, festivos
+- [Peek: Peek IA en el servidor](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – las cinco pistas, 7 de cada 10, la duda sobre la fecha del transportista desde 5 de cada 10, 36 horas, cuándo no dice nada, el inicio del reparto, los 30 casos más recientes, festivos
 - [Peek: las palabras de Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – lo que dicen las tarjetas y las páginas, cuándo vence cada estimación, Fiabilidad
 - [Peek: la tarjeta y la hoja de Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – la tarjeta, la hoja de (i), Mostrar Peek IA
 - [Peek: el modelo](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – árboles de decisión, lo que lee, 45 y 30 días

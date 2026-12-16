@@ -58,6 +58,7 @@ import com.plhery.peekdeliverytracker.core.Parcel
 import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
+import com.plhery.peekdeliverytracker.core.PeekAiDoubtShown
 import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
@@ -108,6 +109,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CARD
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CHECK
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CHECKS_STOPPED
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_CLOSE
+import com.plhery.peekdeliverytracker.ui.deliveries.LINK_DETAIL
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FAILED
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_FOLLOW
 import com.plhery.peekdeliverytracker.ui.deliveries.LINK_GIFT_CARD
@@ -134,6 +136,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_COPY_NUMBER
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_NUMBER
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_SHOP_BADGE
 import com.plhery.peekdeliverytracker.ui.deliveries.PEEK_AI_CARD
+import com.plhery.peekdeliverytracker.ui.deliveries.PEEK_AI_DOUBT
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import com.plhery.peekdeliverytracker.ui.deliveries.assertAnnounced
 import com.plhery.peekdeliverytracker.ui.deliveries.guideIdentities
@@ -1303,6 +1306,28 @@ class ParcelLinkSheetTest {
         open(giftId)
         check(exists(LINK_SURPRISE))
         assertFalse(exists(PEEK_AI_CARD))
+    }
+
+    /** As the web's: a day Peek AI doubts takes its "?", read "Peek AI: maybe later", counted shown once a day. */
+    @Test
+    fun aDayPeekAiDoubtsTakesItsMarkCountedShownOnce() {
+        PeekAiDoubtShown.reset()
+        val ai = PeekAi(says = PeekAiSays.Later, why = PeekAiWhy.Behind, sure = 0.58, carrierDay = "2026-10-30")
+        show(FakeParcelLinks(answer = LinkFixtures.viewer().let { it.copy(parcel = it.parcel.copy(peekAi = ai)) }))
+        open()
+        assertTrue(exists(PEEK_AI_DOUBT))
+        val detail = compose.onNodeWithTag(LINK_DETAIL).fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString()
+        assertTrue(detail.orEmpty(), detail.orEmpty().endsWith(", Peek AI: maybe later"))
+        assertEquals(1, links.actions.count { it == "peek-ai-doubt-shown" })
+        compose.onNodeWithTag(LINK_CLOSE).performClick()
+        settle()
+        open()
+        assertEquals(1, links.actions.count { it == "peek-ai-doubt-shown" })
+
+        compose.runOnUiThread { links.setShowPeekAi(false) }
+        settle()
+        assertFalse(exists(PEEK_AI_DOUBT))
+        PeekAiDoubtShown.reset()
     }
 
     // Sign-in

@@ -144,6 +144,33 @@ begin
 end;
 $$;
 
+-- A doubt on the carrier's day is right when the parcel came after that day, wrong when it came by its end.
+do $$
+declare
+  slipped public.packages;
+  held public.packages;
+  monday date := date_trunc('week', current_date - 28)::date;
+begin
+  insert into public.packages(user_id, tracking_number, carrier, last_synced_at) values ('10000000-0000-0000-0000-000000000001', 'EXAMPLE0000000027', 'swiss-post', now()) returning * into slipped;
+  insert into public.packages(user_id, tracking_number, carrier, last_synced_at) values ('10000000-0000-0000-0000-000000000001', 'EXAMPLE0000000028', 'swiss-post', now()) returning * into held;
+  perform public.note_peek_ai_estimates(jsonb_build_array(
+    jsonb_build_object('package_id', slipped.id, 'shown_on', monday, 'utc_offset', 60, 'says', 'later', 'why', 'label',
+      'carrier_day', monday + 1, 'ends_at', (monday + 2)::timestamp at time zone 'Europe/Zurich', 'sure', 0.6, 'carrier', 'swiss-post',
+      'carrier_expected', (monday + 1)::text, 'model_version', 'test'),
+    jsonb_build_object('package_id', held.id, 'shown_on', monday, 'utc_offset', 60, 'says', 'later', 'why', 'label',
+      'carrier_day', monday + 1, 'ends_at', (monday + 2)::timestamp at time zone 'Europe/Zurich', 'sure', 0.6, 'carrier', 'swiss-post',
+      'carrier_expected', (monday + 1)::text, 'model_version', 'test')));
+  insert into public.tracking_events(package_id, provider_event_id, stage, description, occurred_at) values
+    (slipped.id, 'swiss-post:slipped', 'delivered', 'Delivered', (monday + 3)::timestamp at time zone 'Europe/Zurich' + interval '10 hours'),
+    (held.id, 'swiss-post:held', 'delivered', 'Delivered', (monday + 1)::timestamp at time zone 'Europe/Zurich' + interval '10 hours');
+  perform public.settle_peek_ai_estimates();
+  if (select (kind, shown, known, "right", closed, closed_right) from metrics.peek_ai_estimate_weeks where week = monday and says = 'later')
+      is distinct from ('Maybe later than the carrier''s day (only a label)'::text, 2::bigint, 2::bigint, 1::bigint, 2::bigint, 1::bigint) then
+    raise exception 'Peek AI''s doubt on a carrier''s day scored wrong';
+  end if;
+end;
+$$;
+
 -- A reader may say the estimate was wrong.
 do $$
 begin

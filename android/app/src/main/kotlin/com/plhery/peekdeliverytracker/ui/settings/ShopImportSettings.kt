@@ -15,6 +15,7 @@ import com.plhery.peekdeliverytracker.core.inPeek
 import com.plhery.peekdeliverytracker.core.orderStatus
 import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
+import com.plhery.peekdeliverytracker.core.peekAiExpectedDay
 import com.plhery.peekdeliverytracker.core.shopsListed
 import com.plhery.peekdeliverytracker.ui.deliveries.orderIdentity
 import com.plhery.peekdeliverytracker.ui.draw.CarrierFleetMark
@@ -841,6 +842,8 @@ private fun ShopSitesPage(
     val session by source.session.collectAsState()
     val orders = shownOrders.orders(session.ordersOwner)
     val held = remember(rules, parcels, orders) { rules.held(parcels, orders) }
+    // A day Peek AI doubts takes its "?", as on the widget.
+    val showPeekAi by source.showPeekAi.collectAsState()
     val open = rules.openSites
     val readable = connections.sortedBy { it.troubled }.mapNotNull { connection -> open.firstOrNull { it.site == connection.site } }
     // The site the reader asked to disconnect, or every one ([ALL_SITES]), until they answer.
@@ -880,7 +883,7 @@ private fun ShopSitesPage(
                         HeldRow(
                             parcel.id, parcel.label.ifEmpty { localizer.text("common.parcel") },
                             shownCarrierIdentity(parcel, localizer, localizer.language) ?: CarrierVisualIdentity.none(""),
-                            listOfNotNull(localizer.parcelStatus(parcel, now), localizer.parcelExpectedDay(parcel, now)).joinToString(" · "),
+                            listOfNotNull(localizer.parcelStatus(parcel, now), localizer.peekAiExpectedDay(parcel, showPeekAi, now)).joinToString(" · "),
                         ) { openHeld(parcel.id) }
                     }
                     held.orders.forEachIndexed { index, order ->

@@ -11320,6 +11320,7 @@ enum class PeekAiSays(val rawValue: String) {
     @SerialName("this_week") ThisWeek("this_week"),
     @SerialName("by_end_of_next_week") ByEndOfNextWeek("by_end_of_next_week"),
     @SerialName("sooner") Sooner("sooner"),
+    @SerialName("later") Later("later"),
     ;
 
     companion object {
@@ -11335,6 +11336,8 @@ enum class PeekAiWhy(val rawValue: String) {
     @SerialName("missed_date") MissedDate("missed_date"),
     @SerialName("ahead") Ahead("ahead"),
     @SerialName("no_date") NoDate("no_date"),
+    @SerialName("label") Label("label"),
+    @SerialName("behind") Behind("behind"),
     ;
 
     companion object {

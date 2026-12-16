@@ -17,7 +17,7 @@ import { pipMood } from '../../components/map/Pip';
 import { defaultMode } from '../../components/map/route';
 import { WorldMap } from '../../components/map/WorldMap';
 import { CardRoute, useParcelRoute } from '../../components/ParcelMap';
-import { PeekAiPhrase, useParcelPeekAi } from '../../components/PeekAi';
+import { PeekAiPhrase, useParcelPeekAi, usePeekAiDoubt } from '../../components/PeekAi';
 import { ProgressTrack } from '../../components/ProgressTrack';
 import { localizedExpectedDay, useI18n, type Locale, type MessageKey } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
@@ -26,13 +26,13 @@ import type { CardList } from '../../lib/deliveredMove';
 import { carrierInfo, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber } from '../../lib/carriers';
 import { useMarkNewUpdates } from '../../lib/newUpdate';
 import { isActiveParcel, prioritizeActiveParcels } from '../../lib/parcelPriority';
-import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useRoundOverShown } from '../../lib/roundOverShown';
 import { trackAction, trackOverlay } from '../../lib/analytics';
 import { useWidgetBoard } from '../../lib/widgetBoardPage';
 import { noteSearchText } from '../../lib/parcelNote';
 import { parcelMatchesSearch, sortPastParcels } from '../../lib/parcelView';
-import { peekAiCardLikely, peekAiCardWords } from '../../lib/peekAi';
+import { peekAiCardLikely, peekAiCardWords, peekAiDoubts } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import type { Translate } from '../../lib/messages';
 import { pickupPoint } from '../../lib/pickupPoint';
@@ -224,15 +224,17 @@ function DeviceParcel({ recent, arrived = false, archived = false, notice, onArc
   useRoundOverShown(parcel.id, parcelRoundOver(parcel));
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const stale = frozenOnTheWay(recent);
-  const estimate = stale ? null : listedDeliveryEstimate(parcel);
+  const estimate = stale ? null : parcelDeliveryEstimate(parcel);
   const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : localizedParcelCompletionDate(parcel, languageTag, t);
   const title = useParcelTitle(recent);
   const shop = useCardShop(recent, archived);
   const { placed, route } = useParcelRoute(parcel, languageTag);
   const news = useNewUpdate(recent);
-  // Peek AI's own estimate, as on the account's cards: under the carrier's date, or in its place.
+  // Peek AI's own estimate, as on the account's cards: under the carrier's date, or in its place; its doubt on that
+  // date, a "?" after it.
   const peekAi = useParcelPeekAi(parcel);
-  const peekAiWords = peekAi && !stale ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
+  const doubt = usePeekAiDoubt(parcel.id, peekAi, !!estimate);
+  const peekAiWords = peekAi && !stale && !peekAiDoubts(peekAi) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime }) !== null);
   const flagged = !stale && !arrived && cardFlag(parcel, notice, t, locale) !== null;
   const link = useRef<HTMLAnchorElement>(null);
@@ -241,7 +243,7 @@ function DeviceParcel({ recent, arrived = false, archived = false, notice, onArc
     {placed && <CardRoute route={route} />}
     <span className="door-parcel__top">{news.said}<span className="parcel-card__marks"><CarrierMark carrier={carrier} /><ShopBadge shop={shop.shop} /></span>{peekAiWords
       ? <span className="door-parcel__dates">{when && <span className="door-parcel__when">{when}</span>}<PeekAiPhrase words={peekAiWords} /></span>
-      : when && <span className="door-parcel__when">{when}</span>}</span>
+      : when && <span className="door-parcel__when">{when}{doubt.mark}</span>}</span>
     <strong><CardName recent={recent} title={title} /></strong>
     <CardNoteMatch recent={recent} />
     <ShopStoppedLine stopped={shop.stopped} />
@@ -287,7 +289,9 @@ function LeadParcel({ recent, arrived = false, onArchive, onDelete }: { recent: 
   const news = useNewUpdate(recent);
   const peekAi = useParcelPeekAi(parcel);
   const estimate = parcelDeliveryEstimate(parcel, now);
-  const peekAiWords = peekAi && !frozenOnTheWay(recent) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime, now }) : null;
+  // Its doubt on the carrier's date follows that date, which is the detail while the parcel is on its way.
+  const doubt = usePeekAiDoubt(parcel.id, peekAi, !!estimate && !frozenOnTheWay(recent));
+  const peekAiWords = peekAi && !frozenOnTheWay(recent) && !peekAiDoubts(peekAi) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime, now }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime, now }) !== null);
   const link = useRef<HTMLAnchorElement>(null);
   return <Swipeable recent={recent} title={title} card={link} lead onArchive={onArchive} onDelete={onDelete}><a ref={link} className="door-nextup" style={carrierBrand(carrier).style} href={parcelLinkPath(recent.id)} data-parcel-link={recent.id} data-arrived={arrived ? '' : undefined}
@@ -306,7 +310,7 @@ function LeadParcel({ recent, arrived = false, onArchive, onDelete }: { recent: 
       <span className="door-nextup__name"><CardName recent={recent} title={title} /></span>
       <ShopStoppedLine stopped={shop.stopped} />
       <strong>{news.dot}{parcelHeadline(parcel, t, languageTag, now)}</strong>
-      {detail && <span className="door-nextup__detail">{detail}</span>}
+      {detail && <span className="door-nextup__detail">{detail}{doubt.mark}</span>}
       {peekAiWords && <PeekAiPhrase words={peekAiWords} className="door-nextup__ai" />}
       {!arrived && <CardFlag parcel={parcel} />}
     </span>

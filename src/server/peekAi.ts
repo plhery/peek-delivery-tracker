@@ -30,6 +30,10 @@ import { isRecord, type JsonObject } from './types';
  * - no carrier date: a day, today or tomorrow, this week or the end of next week, where the model is sure enough, with
  *   the day the model finds likeliest when one stands out (`likely_day`).
  *
+ * And it doubts a carrier's day that parcels like this one came after at least every other time (`later`,
+ * `PeekAiDoubt`): one given while the parcel has only its label, and one for the next delivery day when the model
+ * finds the parcel behind. The apps keep the carrier's date and mark it; the call says how often it came later.
+ *
  * How sure is sure enough is measured on parcels the model had not learned from, apart for parcels that stay in one
  * country, cross a border or show no origin, and a carrier whose parcels the calls did not hold for gets none.
  *
@@ -68,6 +72,21 @@ type Claim = [from: number, sure: number];
 interface LaneClaims { soon: Claim; day: Claim; week: Claim; far?: Claim }
 
 /**
+ * The carrier's day doubted: how often parcels came after it, for each case that was at least every other time.
+ */
+export interface PeekAiDoubt {
+  /** With only a label, no scan of the parcel itself: how often it came after the carrier's day, on how many parcels. */
+  label?: { sure: number; parcels?: number };
+  /**
+   * Moving, the carrier's day at most `ahead` delivery days away: [the model's chance of coming after it from, how
+   * often it came after], ascending.
+   */
+  behind?: { ahead: number; steps: Array<[number, number]>; parcels?: number };
+  /** Carriers whose day is not doubted. */
+  quiet?: string[];
+}
+
+/**
  * What a model trained on any hour of the day carries besides: read at the current hour, with the scans Peek had
  * stored by then and the carrier's date, as it was trained.
  */
@@ -84,6 +103,8 @@ export interface PeekAiHourly {
   likely: Array<[number, number]>;
   /** Carriers the calls did not hold for: with no carrier date (`noDate`), and sooner than their date (`sooner`). */
   quiet: { noDate: string[]; sooner: string[] };
+  /** The carrier's day doubted (`later`); a model without it doubts none. */
+  doubt?: PeekAiDoubt;
 }
 
 /** The document the database stores (`peek_ai_models.model`), written by the private training. */
@@ -111,6 +132,11 @@ const MAX_SURE = 0.95;
  * its calls should hold above that is the training's choice, between holding more often and saying more, sooner.
  */
 const MIN_SURE = 0.7;
+/**
+ * A doubt on the carrier's day (`later`) is said from every other time: it claims no day of its own, and the apps say
+ * how often such parcels came later, in those words.
+ */
+const MIN_DOUBT = 0.5;
 /**
  * A call the training measured on a wider set of parcels than the server makes it for waits for the server's own cases
  * (`peek_ai_call_cases`): it is made once this many are known and it was right on at least `MIN_SURE` of the latest
@@ -396,7 +422,19 @@ function hourlyFrom(value: unknown): PeekAiHourly | null {
       && (lane.far === undefined || pair(lane.far)));
   const strings = (list: unknown) => Array.isArray(list) && list.every((item) => typeof item === 'string');
   return tables && claims && value.likely.every(pair) && strings(value.quiet.noDate) && strings(value.quiet.sooner)
-    && (value.farAhead === undefined || typeof value.farAhead === 'number') ? value as unknown as PeekAiHourly : null;
+    && (value.farAhead === undefined || typeof value.farAhead === 'number')
+    && (value.doubt === undefined || doubtFrom(value.doubt, pair, strings)) ? value as unknown as PeekAiHourly : null;
+}
+
+/** Whether the doubt part of a stored document holds what Peek AI reads of it. */
+function doubtFrom(value: unknown, pair: (item: unknown) => boolean, strings: (list: unknown) => boolean): boolean {
+  if (!isRecord(value)) return false;
+  const { label, behind, quiet } = value;
+  const count = (parcels: unknown) => parcels === undefined || typeof parcels === 'number';
+  return (label === undefined || (isRecord(label) && typeof label.sure === 'number' && count(label.parcels)))
+    && (behind === undefined || (isRecord(behind) && typeof behind.ahead === 'number' && Array.isArray(behind.steps)
+      && behind.steps.every(pair) && count(behind.parcels)))
+    && (quiet === undefined || strings(quiet));
 }
 
 const mod = (a: number, b: number) => ((a % b) + b) % b;
@@ -834,7 +872,7 @@ export function peekAiCall(row: JsonObject, served: JsonObject, now = new Date()
   const local = DateTime.fromJSDate(now, { zone });
   const read: { features?: AiFeatures | null } = {};
   const ai = call(row, c, placed, local, blob, read);
-  if (!ai || !(ai.sure >= MIN_SURE)) return null;
+  if (!ai || !(ai.sure >= (ai.says === 'later' ? MIN_DOUBT : MIN_SURE))) return null;
   const ends = endsAt(ai, local);
   return { ai: ends ? { ...ai, ends_at: ends } : ai, local, carrier: c, features: read.features ?? null, version: blob.version };
 }
@@ -847,6 +885,8 @@ function endsAt(ai: PeekAi, local: DateTime): string | null {
   const end = ai.says === 'not_today' || ai.why === 'missed_date' ? local.startOf('day').plus({ days: 1 })
     : ai.says === 'by_time' ? (ai.time ? local.set({ hour, minute, second: 0, millisecond: 0 }) : null)
     : ai.says === 'sooner' ? day(ai.carrier_day)
+    // A doubt on the carrier's day holds until that day is over: the parcel came after it, or it didn't.
+    : ai.says === 'later' ? day(ai.carrier_day)?.plus({ days: 1 }) ?? null
     : day(ai.day)?.plus({ days: 1 }) ?? null;
   return end?.isValid ? end.toISO({ suppressMilliseconds: true }) : null;
 }
@@ -867,8 +907,7 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
   const nowS = local.toSeconds();
   const past = placed.scans.filter((scan) => scan.ts <= nowS);
   const newest = past.at(-1);
-  if (!newest || !past.some((scan) => PHYSICAL_STAGES.has(scan.stage)) || ARRIVAL_STAGES.has(newest.stage)
-    || past.some((scan) => scan.stage === 'returned')) return null;
+  if (!newest || ARRIVAL_STAGES.has(newest.stage) || past.some((scan) => scan.stage === 'returned')) return null;
   const zone = local.zone;
   const today = ordinal(local);
   const days = blob.deliveryDays[c]?.length ? blob.deliveryDays[c]! : DEFAULT_DELIVERY_DAYS;
@@ -887,10 +926,19 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
   // Not today never contradicts an hour or slot the carrier names for today before it has passed.
   const slot = slotEnd(row.expected_delivery, zone);
   const slotOpen = slot !== null && slot > local && ordinal(slot.setZone(zone)) === today;
+  const hourly = blob.hourly;
+  const doubt = hourly?.doubt && !hourly.doubt.quiet?.includes(c) ? hourly.doubt : null;
+
+  // Only a label so far: the model reads nothing before the parcel's first scan, and a day the carrier names this
+  // early often doesn't hold.
+  if (!past.some((scan) => PHYSICAL_STAGES.has(scan.stage))) {
+    const rule = doubt?.label;
+    if (!rule || carrierDay === null || carrierDay < today || checkedHours > FRESH_HOURS) return null;
+    return { says: 'later', why: 'label', carrier_day: isoDay(carrierDay), sure: capped(rule.sure), ...counted(rule.parcels) };
+  }
 
   // Out for delivery today: by the carrier's usual hour, or not today once it is late.
   const out = [...past].reverse().find((scan) => scan.stage === 'out_for_delivery');
-  const hourly = blob.hourly;
   if (out && ordinal(DateTime.fromSeconds(out.ts, { zone })) === today) {
     if (blob.ofdUnreliable.includes(c) || slotOpen) return null;
     if (hourly) {
@@ -968,14 +1016,21 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
   if (carrierDay !== null) {
     // Sooner than a window of days the carrier gives would only repeat its first day.
     const from = /^\d{4}-\d{2}-\d{2}/.exec(text(isRecord(row.carrier_data) ? row.carrier_data.expected_delivery_from : null) ?? '')?.[0];
-    if ((from && dayOf(from) < carrierDay) || hourly?.quiet.sooner.includes(c)) return null;
     const before = daysBetween(delivers, snapDay, carrierDay);
-    if (carrierDay - snapDay < soonerLead || before < 1 || F[Math.min(before - 1, H)]! < soonerTau) return null;
-    const first = range && range.a >= 1 ? endDay(delivers, snapDay, range.a) : null;
-    const most = likely ? endDay(delivers, snapDay, likely.days) : null;
-    return { says: 'sooner', why: 'ahead', carrier_day: isoDay(carrierDay), sure: capped(blob.sure.sooner!), ...counted(blob.parcels), days: strip,
-      ...first !== null && first > today && first < carrierDay ? { day: isoDay(first) } : {},
-      ...likely && most !== null && most < carrierDay ? { likely_day: isoDay(most), likely_sure: likely.sure } : {} };
+    if (!(from && dayOf(from) < carrierDay) && !hourly?.quiet.sooner.includes(c) && carrierDay - snapDay >= soonerLead && before >= 1
+      && F[Math.min(before - 1, H)]! >= soonerTau) {
+      const first = range && range.a >= 1 ? endDay(delivers, snapDay, range.a) : null;
+      const most = likely ? endDay(delivers, snapDay, likely.days) : null;
+      return { says: 'sooner', why: 'ahead', carrier_day: isoDay(carrierDay), sure: capped(blob.sure.sooner!), ...counted(blob.parcels), days: strip,
+        ...first !== null && first > today && first < carrierDay ? { day: isoDay(first) } : {},
+        ...likely && most !== null && most < carrierDay ? { likely_day: isoDay(most), likely_sure: likely.sure } : {} };
+    }
+    // Later than the carrier's day: a day close enough for the model's chance of missing it to have held.
+    const behind = doubt?.behind;
+    if (!behind || before < 1 || before > behind.ahead) return null;
+    const late = 1 - F[Math.min(before, H)]!;
+    const step = [...behind.steps].reverse().find(([chance]) => late >= chance);
+    return step ? { says: 'later', why: 'behind', carrier_day: isoDay(carrierDay), sure: capped(step[1]), ...counted(behind.parcels), days: strip } : null;
   }
 
   const dest = text(isRecord(row.carrier_data) ? row.carrier_data.destination_country : null);

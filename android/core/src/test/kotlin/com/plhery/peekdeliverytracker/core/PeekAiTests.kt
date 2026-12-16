@@ -69,6 +69,11 @@ class PeekAiTests {
         days = listOf(PeekAiDay("2026-11-24", 0.05), PeekAiDay("2026-11-25", 0.34), PeekAiDay("2026-11-26", 0.41), PeekAiDay("2026-11-27", 0.12)),
     )
     private val sooner = PeekAi(says = PeekAiSays.Sooner, why = PeekAiWhy.Ahead, day = "2026-11-25", carrierDay = "2026-11-27", sure = 0.71)
+    private val label = PeekAi(says = PeekAiSays.Later, why = PeekAiWhy.Label, carrierDay = "2026-11-26", sure = 0.62)
+    private val behind = PeekAi(
+        says = PeekAiSays.Later, why = PeekAiWhy.Behind, carrierDay = "2026-11-25", sure = 0.58, parcelsAbout = PeekAiParcelsAbout.Dozens,
+        days = listOf(PeekAiDay("2026-11-25", 0.18), PeekAiDay("2026-11-26", 0.47), PeekAiDay("2026-11-27", 0.21)),
+    )
 
     @Test
     fun saysNotTodayOnlyOnTheCarriersDayOrTheDayTheParcelWentOut() {
@@ -94,6 +99,18 @@ class PeekAiTests {
         assertSame(sooner, currentPeekAi(sooner, at(26, 23, 59)))
         assertNull(currentPeekAi(sooner, at(27, 0, 1)))
         assertNull(currentPeekAi(null, now))
+    }
+
+    @Test
+    fun holdsADoubtOnTheCarriersDayUntilThatDayHasPassed() {
+        assertSame(label, currentPeekAi(label, at(26, 23, 59)))
+        assertNull(currentPeekAi(label, at(27, 0, 1)))
+        assertNull(currentPeekAi(label.copy(carrierDay = null), now))
+        val zurich = label.copy(endsAt = "2026-11-27T00:00:00+01:00")
+        assertSame(zurich, currentPeekAi(zurich, Instant.parse("2026-11-26T22:59:00Z")))
+        assertNull(currentPeekAi(zurich, Instant.parse("2026-11-26T23:00:00Z")))
+        assertEquals(at(27, 0), peekAiUntil(label))
+        assertNull(parcelPeekAi(parcel(TrackingStage.Delivered, label), now))
     }
 
     @Test
@@ -268,6 +285,78 @@ class PeekAiTests {
         assertEquals("Right 8 times in 10 at this hour.", english.peekAiRecord(notToday))
         assertEquals("Right 8 times in 10 on parcels like this one.", english.peekAiRecord(noDate))
         assertEquals("Right 9 times in 10 on parcels like this one.", english.peekAiRecord(noDate.copy(sure = 0.95)))
+    }
+
+    @Test
+    fun doubtsTheCarriersDateWithHowOftenSuchADateWasMissedRoundedDown() {
+        assertEquals(listOf(true, true, false, false), listOf(label.doubts, behind.doubts, sooner.doubts, null.doubts))
+        assertEquals("maybe later", english.peekAiCardWords(label, "2026-11-26", now))
+        assertEquals("maybe later", english.peekAiClaim(label, now))
+        assertEquals("Maybe later", english.peekAiHeading(behind, now))
+        assertNull(english.peekAiCardLikely(behind, now))
+        // The carrier's word under the heading is the date the page gives, or the day doubted on a copy kept without one.
+        assertEquals("Quickpac says Thu 26 Nov", english.peekAiCarrierWord(label, "Quickpac", null))
+        assertEquals("DPD says tomorrow", english.peekAiCarrierWord(behind, "DPD", "tomorrow"))
+        assertEquals(
+            "Quickpac hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.",
+            english.peekAiWhy(label, "Quickpac", now),
+        )
+        assertEquals(
+            "DPD says Wed 25 Nov. Parcels with scans like this one’s arrived after the carrier’s date 5 times in 10.",
+            english.peekAiWhy(behind, "DPD", now),
+        )
+        assertEquals(
+            "Quickpac gave this date before scanning the parcel. Parcels Peek has followed that had a date this early often arrived after it.",
+            english.peekAiReason(label, "Quickpac", now),
+        )
+        assertEquals(
+            "Quickpac gave this date before scanning the parcel. Of hundreds of parcels Peek has followed that had a date this early, many arrived after it.",
+            english.peekAiReason(label.copy(parcelsAbout = PeekAiParcelsAbout.Hundreds), "Quickpac", now),
+        )
+        assertEquals(
+            "The carrier’s date is the next delivery day. Of dozens of parcels Peek has followed with scans like this one’s that close to their date, many arrived after it.",
+            english.peekAiReason(behind, "DPD", now),
+        )
+        assertEquals(
+            "The carrier’s date is the next delivery day. Parcels Peek has followed with scans like this one’s that close to their date often arrived after it.",
+            english.peekAiReason(behind.copy(parcelsAbout = null), "DPD", now),
+        )
+        // Never "right": a doubt claims only how often such parcels came later.
+        assertEquals("Parcels like this one arrived after the carrier’s date 6 times in 10.", english.peekAiRecord(label, now))
+        assertEquals("Parcels like this one arrived after the carrier’s date 5 times in 10.", english.peekAiRecord(behind, now))
+        // Its strip rings the carrier's day among the days the model expects.
+        assertEquals(listOf("25" to true, "26" to false, "27" to false), english.peekAiStrip(behind, now)?.cells?.map { it.main to it.carrier })
+        assertNull(english.peekAiStrip(label, now))
+    }
+
+    /**
+     * A card shows a doubt as Peek AI's "?" after the carrier's date, never as its words: TalkBack hears "Peek AI: maybe
+     * later" in their place. None where the card shows no carrier's date, nor once the parcel has arrived, nor with Peek
+     * AI switched off. Counted once a day for each parcel.
+     */
+    @Test
+    fun aCardMarksTheCarriersDateItDoubtsWithAQuestionMarkInPlaceOfItsWords() {
+        val doubted = parcel(TrackingStage.Registered, label, expectedDelivery = "2026-11-26")
+        assertNull(english.parcelPeekAiWords(doubted, show = true, now))
+        assertEquals("Peek AI: maybe later", english.parcelPeekAiDoubt(doubted, show = true, now))
+        assertNull(english.parcelPeekAiDoubt(doubted, show = false, now))
+        assertNull("No date to follow", english.parcelPeekAiDoubt(parcel(TrackingStage.Registered, label), show = true, now))
+        assertNull(english.parcelPeekAiDoubt(parcel(TrackingStage.Delivered, label, expectedDelivery = "2026-11-26"), show = true, now))
+        assertNull("Gone once the carrier's day has passed", english.parcelPeekAiDoubt(doubted, show = true, at(27, 0, 1)))
+        assertNull(english.parcelPeekAiDoubt(parcel(TrackingStage.InTransit, sooner, expectedDelivery = "2026-11-27"), show = true, now))
+        assertEquals("expected Thu 26 Nov?", english.peekAiExpectedDay(doubted, show = true, now))
+        assertEquals("expected Thu 26 Nov", english.peekAiExpectedDay(doubted, show = false, now))
+        val spanish = requireNotNull(Localizer(AppLanguage.Es).peekAiExpectedDay(doubted, show = true, now))
+        assertTrue(spanish, spanish.startsWith("¿") && spanish.endsWith("?"))
+        // Without the call, a parcel with only its label shows its day plainly.
+        assertEquals("expected Thu 26 Nov", english.peekAiExpectedDay(parcel(TrackingStage.Registered, null, expectedDelivery = "2026-11-26"), show = true, now))
+
+        PeekAiDoubtShown.reset()
+        assertTrue(PeekAiDoubtShown.take(doubted.id, now, zone))
+        assertFalse(PeekAiDoubtShown.take(doubted.id, at(24, 22), zone))
+        assertTrue("Again the next day", PeekAiDoubtShown.take(doubted.id, at(25, 9), zone))
+        assertEquals("peek-ai-doubt-shown", PeekAiDoubtShown.action)
+        PeekAiDoubtShown.reset()
     }
 
     @Test
@@ -461,6 +550,7 @@ class PeekAiTests {
         val known = """{"says":"by_day","why":"no_date","sure":0.81,"day":"2026-11-26","ends_at":"2026-11-27T00:00:00+01:00","likely_day":"2026-11-25","likely_sure":0.55}"""
         val unread = listOf(
             """{"says":"by_moonrise","why":"no_date","sure":0.81}""",
+            """{"says":"later","why":"tea_leaves","sure":0.62,"carrier_day":"2026-11-26"}""",
             """{"says":"by_day","why":"tea_leaves","sure":0.81,"day":"2026-11-26"}""",
             """{"says":"by_day","why":"no_date","sure":0.81,"day":"2026-11-26","last":{"kind":"drone","at":"2026-11-24T08:00:00+01:00"}}""",
             """{"says":"by_day"}""",

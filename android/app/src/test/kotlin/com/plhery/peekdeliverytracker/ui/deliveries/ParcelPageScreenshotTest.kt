@@ -22,6 +22,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
+import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
@@ -39,7 +40,7 @@ import org.robolectric.annotation.GraphicsMode
  * Chinese, still checking with its carrier light and dark and once its carrier didn't answer, its ••• menu open without and with a keyboard, its rename alert light and dark, at an accessibility text
  * size and under Reduce Transparency light and dark, its delete question light and dark, the list's error alert light and dark, the page of a parcel gone, and the
  * page beside the list on a tablet on its side, the history beside the pass. Then a guest's page of a parcel Peek forgot, and
- * Peek AI's sheet light and dark, with the hours light and dark, and on a tablet. The page dragged down, under its bar, is
+ * Peek AI's sheet light and dark, with the hours light and dark, and on a tablet; a day Peek AI doubts, and its sheet. The page dragged down, under its bar, is
  * ParcelZoomScreenshotTest's.
  */
 @RunWith(AndroidJUnit4::class)
@@ -56,8 +57,8 @@ class ParcelPageScreenshotTest {
 
     /**
      * The demo's list in `language` with the window's bars in points: the iPhone's status bar 62 tall and gesture bar 24
-     * by default. Transparency is full unless [reduceTransparency]. In the demo unless `session` says otherwise, its
-     * stores as `prepare` leaves them.
+     * by default. Transparency is full unless [reduceTransparency]. In the demo unless `session` says otherwise, with
+     * `parcels`, its stores as `prepare` leaves them.
      */
     private fun show(
         dark: Boolean = false,
@@ -68,9 +69,10 @@ class ParcelPageScreenshotTest {
         keyboard: Boolean = false,
         reduceTransparency: Boolean = false,
         session: AuthenticationState = AuthenticationState.Demo,
+        parcels: List<Parcel> = DemoCards.parcels(language),
         prepare: FakeDeliveries.() -> Unit = {},
     ) {
-        val source = FakeDeliveries(DemoCards.parcels(language), session).apply(prepare)
+        val source = FakeDeliveries(parcels, session).apply(prepare)
         compose.waitsForMaps()
         compose.setContent {
             view = LocalView.current
@@ -329,6 +331,35 @@ class ParcelPageScreenshotTest {
         show(dark = true)
         peekAiSheet()
         compose.screenshot("page_peek_ai_dark")
+    }
+
+    /** The demo, the film rolls with Peek AI's doubt on An Post's day. */
+    private fun doubted(): List<Parcel> = DemoCards.parcels().map { if (it.label == DemoCards.doubted().label) DemoCards.doubted() else it }
+
+    /** The film rolls' page, opened as a notification opens it: the last card sits under the tab bar. */
+    private fun openDoubted() {
+        compose.runOnUiThread { deliveries.navigator.open(DemoCards.doubted().id) }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    /** The film rolls' page: Peek AI's "?" after An Post's day, and its card saying how often such a day was missed. */
+    @Test
+    fun aDayPeekAiDoubts() {
+        show(parcels = doubted())
+        openDoubted()
+        compose.screenshot("page_peek_ai_doubt_light")
+    }
+
+    /** Its sheet: "Maybe later" over An Post's word, why such a day is doubted, and how sure; no days. */
+    @Test
+    fun peekAisSheetOnADayItDoubts() {
+        show(parcels = doubted())
+        openDoubted()
+        compose.onNodeWithTag(PEEK_AI_INFO).performClick()
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.screenshot("page_peek_ai_doubt_sheet_light")
     }
 
     /** Belgian chocolate's, out for delivery: the hours shaded by their chance, the ones gone faded. */

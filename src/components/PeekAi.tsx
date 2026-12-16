@@ -1,4 +1,4 @@
-import { useId, useState, useSyncExternalStore } from 'react';
+import { useId, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { localizedDeliveryEstimate, useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import type { ApiAuth } from '../lib/apiClient';
@@ -6,19 +6,20 @@ import { carrierBrand } from '../lib/carrierBrand';
 import { carrierInfo, displayedCarrierId } from '../lib/carriers';
 import { parcelDeliveryEstimate } from '../lib/parcelStatus';
 import {
-  parcelPeekAi, peekAiCarrierWord, peekAiClaim, peekAiHeading, peekAiLikely, peekAiReason, peekAiRecord, peekAiWhy, useShowPeekAi,
+  parcelPeekAi, peekAiCarrierWord, peekAiClaim, peekAiDoubts, peekAiHeading, peekAiLikely, peekAiReason, peekAiRecord, peekAiWhy, useShowPeekAi,
   useShowPeekAiChoice,
   type PeekAiWording,
 } from '../lib/peekAi';
+import { usePeekAiDoubtShown } from '../lib/peekAiDoubtShown';
 import { usePeekAiLikelyShown } from '../lib/peekAiLikelyShown';
 import type { ParcelWithEvents, PeekAi } from '../types';
 import { Sheet, SwitchRow } from '../peek/parcel/Sheet';
 import { Glyph } from '../peek/parcel/glyphs';
 import { CarrierMark } from './CarrierMark';
 import { ParcelIllustration } from './Icon';
-import { line, PeekAiPhrase, PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph } from './PeekAiParts';
+import { line, PeekAiDoubt, PeekAiPhrase, PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph } from './PeekAiParts';
 
-export { PeekAiPhrase, PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph };
+export { PeekAiDoubt, PeekAiPhrase, PeekAiRecordGlyph, PeekAiSparkle, PeekAiStrip, PeekAiWhyGlyph };
 
 // Every card with an estimate shares one timer, set for the next minute; a page coming back into view looks again.
 const minuteListeners = new Set<() => void>();
@@ -59,6 +60,20 @@ export function useParcelPeekAi(parcel: ParcelWithEvents): PeekAi | null {
   const shown = useShowPeekAi();
   const now = usePeekAiNow(shown && !!parcel.peekAi);
   return shown ? parcelPeekAi(parcel, now) : null;
+}
+
+/**
+ * Peek AI's doubt on the carrier's date where a card or a page shows that date (`dated`): the "?" to put after it, and
+ * its words for a screen reader ("Peek AI: maybe later"). None for its other estimates, which are words after its
+ * name. Counted as shown.
+ */
+export function usePeekAiDoubt(parcelId: string, ai: PeekAi | null, dated: boolean): { mark: ReactNode; said: string | null } {
+  const { t } = useI18n();
+  const shown = dated && peekAiDoubts(ai);
+  usePeekAiDoubtShown(parcelId, shown);
+  if (!shown) return { mark: null, said: null };
+  const said = t('peekAi.says', { words: t('peekAi.card.later') });
+  return { mark: <PeekAiDoubt label={said} />, said };
 }
 
 const EYE = 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12s-3.5 6.5-9.5 6.5S2.5 12 2.5 12Zm9.5 2.8a2.8 2.8 0 1 0 0-5.6 2.8 2.8 0 0 0 0 5.6Z';

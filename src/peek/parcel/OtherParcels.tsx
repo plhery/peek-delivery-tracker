@@ -1,13 +1,13 @@
 import { useEffect, useRef, type MouseEvent } from 'react';
 import { CarrierTruck } from '../../components/CarrierMark';
 import { Icon } from '../../components/Icon';
-import { PeekAiPhrase, useParcelPeekAi } from '../../components/PeekAi';
+import { PeekAiPhrase, useParcelPeekAi, usePeekAiDoubt } from '../../components/PeekAi';
 import { localizedExpectedDay, useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
 import { carrierInfo, displayedCarrierId } from '../../lib/carriers';
-import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
+import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelRoundOver, parcelStatusLabel } from '../../lib/parcelStatus';
 import { useRoundOverShown } from '../../lib/roundOverShown';
-import { peekAiCardLikely, peekAiCardWords } from '../../lib/peekAi';
+import { peekAiCardLikely, peekAiCardWords, peekAiDoubts } from '../../lib/peekAi';
 import { usePeekAiLikelyShown } from '../../lib/peekAiLikelyShown';
 import { maskedNumber } from '../links';
 import { shortNumber } from '../lookup/DeviceParcels';
@@ -24,10 +24,11 @@ function OtherParcel({ recent }: { recent: RecentParcel }) {
   useRoundOverShown(parcel.id, parcelRoundOver(parcel));
   const carrier = carrierInfo(displayedCarrierId(parcel), locale);
   const stale = frozenOnTheWay(recent);
-  const estimate = stale ? null : listedDeliveryEstimate(parcel);
+  const estimate = stale ? null : parcelDeliveryEstimate(parcel);
   const when = estimate ? localizedExpectedDay(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) : localizedParcelCompletionDate(parcel, languageTag, t);
   const peekAi = useParcelPeekAi(parcel);
-  const peekAiWords = peekAi && !stale ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
+  const doubt = usePeekAiDoubt(parcel.id, peekAi, !!estimate);
+  const peekAiWords = peekAi && !stale && !peekAiDoubts(peekAi) ? peekAiCardWords(peekAi, estimate, { t, languageTag, use24HourTime }) : null;
   usePeekAiLikelyShown(parcel.id, !!peekAi && !!peekAiWords && peekAiCardLikely(peekAi, { t, languageTag, use24HourTime }) !== null);
   const number = parcel.trackingNumber ? shortNumber(parcel.trackingNumber, parcel.carrier)
     : numberHint ? maskedNumber(numberHint) : t('common.parcel');
@@ -43,7 +44,7 @@ function OtherParcel({ recent }: { recent: RecentParcel }) {
     <CarrierTruck carrier={carrier} />
     <span>
       <strong>{recent.name ?? number}</strong>
-      <small>{[parcelStatusLabel(parcel, t, locale, languageTag), stale ? t('link.frozen.label') : when].filter(Boolean).join(' · ')}
+      <small>{[parcelStatusLabel(parcel, t, locale, languageTag), stale ? t('link.frozen.label') : when].filter(Boolean).join(' · ')}{doubt.mark}
         {peekAiWords && <>{' · '}<PeekAiPhrase words={peekAiWords} /></>}</small>
     </span>
     <Icon name="chevron" />

@@ -2,8 +2,8 @@ import { carrierInfo, displayedCarrierId, type CarrierInfo } from './carriers';
 import type { Locale } from './locale';
 import { localizedDeliveryEstimate, type MessageKey, type Translate } from './messages';
 import { isActiveParcel, nextPriorityParcel, prioritizeActiveParcels } from './parcelPriority';
-import { listedDeliveryEstimate, localizedParcelCompletionDate, parcelCompletionScan, parcelStatusLabel, shownCarrier } from './parcelStatus';
-import { parcelPeekAi, peekAiCardWords } from './peekAi';
+import { localizedParcelCompletionDate, parcelDeliveryEstimate, parcelCompletionScan, parcelStatusLabel, shownCarrier } from './parcelStatus';
+import { parcelPeekAi, peekAiCardWords, peekAiDoubts } from './peekAi';
 import { pickupPoint } from './pickupPoint';
 import { currentEvent, currentStage } from './stages';
 import type { ParcelWithEvents } from '../types';
@@ -137,12 +137,13 @@ function shownParcel(parcel: ParcelWithEvents, section: SectionKind, wording: Wi
   const carrier = shownCarrier(parcel, carrierInfo(displayedCarrierId(parcel), locale), t, locale);
   const current = currentEvent(parcel.events, parcel.returnHeld);
   const pickupPlace = current?.stage === 'ready_for_pickup' ? pickupPoint(parcel.pickupPoint)?.name : undefined;
-  // None while the carrier has only the label, whose day often doesn't hold, as on the cards.
-  const estimate = listedDeliveryEstimate(parcel, at);
+  const estimate = parcelDeliveryEstimate(parcel, at);
   const expected = estimate ? localizedDeliveryEstimate(parcel.expectedDeliveryFrom, estimate, t, languageTag, at, use24HourTime) : null;
-  const expectedDay = expected && t('parcel.expectedDay', { date: expected });
   const completion = localizedParcelCompletionDate(parcel, languageTag, t, at);
   const ai = wording.peekAi && !completion ? parcelPeekAi(parcel, at) : null;
+  // Peek AI's doubt on the carrier's date is a "?" after that date, as on the cards: a widget has no line to spare.
+  const doubted = peekAiDoubts(ai);
+  const expectedDay = expected && t(doubted ? 'peekAi.doubted' : 'parcel.expectedDay', doubted ? { date: t('parcel.expectedDay', { date: expected }) } : { date: expected });
   return {
     id: parcel.id,
     verb: `${wording.links ? 'link' : 'parcel'}:${parcel.id}`,
@@ -150,7 +151,7 @@ function shownParcel(parcel: ParcelWithEvents, section: SectionKind, wording: Wi
     name: parcel.label?.trim() || (carrier.id === 'unknown' ? t('common.parcel') : carrier.name),
     status: [parcelStatusLabel(parcel, t, locale, languageTag, at), pickupPlace].filter(Boolean).join(' · '),
     day: expectedDay || completion || '',
-    ai: ai ? t('peekAi.says', { words: peekAiCardWords(ai, expected ? estimate : null, { t, languageTag, use24HourTime, now: at }) }) : '',
+    ai: ai && !doubted ? t('peekAi.says', { words: peekAiCardWords(ai, expected ? estimate : null, { t, languageTag, use24HourTime, now: at }) }) : '',
     tone: section === 'attention' ? 'Warning' : 'Default',
     delivered: section === 'delivered',
   };

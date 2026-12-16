@@ -10,7 +10,7 @@ import type { Rect } from '../components/map/WorldMap';
 import type { CarrierId } from '../types';
 // The journal and the pickup card keep their styles with the deliveries' detail.
 import { PeekLockup } from '../components/PeekMark';
-import { PeekAiCard } from '../components/PeekAi';
+import { PeekAiCard, useParcelPeekAi, usePeekAiDoubt } from '../components/PeekAi';
 import { PickupPointCard } from '../components/PickupPointCard';
 import { stampOrigin } from '../components/ParcelStamp';
 import { TrackingJournal } from '../components/TrackingJournal';
@@ -18,7 +18,6 @@ import { localizedDeliveryWindow, localizedScanWording, stageLabel, trackingFail
 import { trackAction, trackScreen } from '../lib/analytics';
 import { useParcelCheck, useSweepInStep } from '../lib/parcelCheck';
 import { useRoundOverShown } from '../lib/roundOverShown';
-import { useCarrierEstimateShown } from '../lib/carrierEstimateShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { carrierBrand } from '../lib/carrierBrand';
 import { activeTrackingCarrierId, carrierInfo, deliveringCarrierId, deliveryLineKey, displayedCarrierId, formatTrackingNumber, normalizeTrackingNumber, scheduledDelivery, tracksAutomatically, writtenDelivery } from '../lib/carriers';
@@ -31,7 +30,7 @@ import { markableStage } from '../lib/markedDelivery';
 import { captureCardOrigin } from '../lib/cardTransition';
 import { useCardDialog } from '../lib/cardDialog';
 import { focusClickedButton } from '../lib/modal';
-import { labelDayCarrier, likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
+import { likelyCarrier, parcelDeliveryEstimate, parcelHasCarrierUpdate, parcelIsUnannounced, parcelPassedEstimate, parcelRoundOver, writtenAheadLine, writtenAheadOnly, writtenAheadPlanLine, writtenAheadStep } from '../lib/parcelStatus';
 import { pickupPoint } from '../lib/pickupPoint';
 import { awaitingHandover, currentEvent, heldReturn, isFinal, linkAlertsOver, sortEventsDesc } from '../lib/stages';
 import { useTabTitle } from '../lib/tabTitle';
@@ -284,8 +283,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const passedDay = present || roundOver ? null : parcelPassedEstimate(parcel, now);
   const detail = wrapped ? giftArrival(parcel, wording) : (opened ? giftDelivered(parcel, wording) : null)
     ?? (passedDay ? t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) }) : parcelDetail(parcel, wording, true, true));
-  // A day Peek doubts, named as the carrier's ("Swiss Post estimate: tomorrow"), is counted shown.
-  useCarrierEstimateShown(parcel.id, !wrapped && !opened && !passedDay && Boolean(labelDayCarrier(parcel) && parcelDeliveryEstimate(parcel, now)));
+  // Peek AI's doubt on the carrier's date: a "?" after it on the card, and its own card under this one says how often.
+  const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !present && !!parcelDeliveryEstimate(parcel, now));
   const offline = useOffline() || trouble?.kind === 'offline';
   // The server down for maintenance is not the parcel's trouble: the page keeps it as it was, and says so.
   const down = !offline ? trouble?.down ?? null : null;
@@ -669,7 +668,7 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
         {followed && <AlreadyFollowed name={followed.label || t('common.parcel')} onOpen={() => { trackAction('parcel-link-open-existing'); openDeliveries?.(followed.id); }} />}
         {sample ? <SampleNote landingPath={landingPath} onLanding={toLanding} /> : !owner && !present && <SharedWithYou visitor={!signedIn} until={worksUntil} />}
         <LinkCard parcel={parcel} stage={stage} written={writtenStep?.stage} carrier={carrierKnown ? displayed : null} likely={likelyName} delivery={delivering}
-          headline={headline} name={name} shop={shop} detail={detail} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}
+          headline={headline} name={name} shop={shop} detail={detail} detailMark={doubt.mark} detailMuted={!!passedDay} notes={notes} flag={outageFlag ? null : flag} outage={outageFlag} figure={figure} number={number} settled={entrance === 'reveal' && !checking}
           sweep={sweeping} check={rechecking === 'slow' ? { words: t('check.still', { carrier: displayed.name }) }
             : rechecking === 'failed' ? { words: t('check.noAnswer', { carrier: displayed.name }), failed: true } : null}
           gift={wrapped ? 'wrapped' : opened ? 'opened' : link.gift ? 'own' : undefined}

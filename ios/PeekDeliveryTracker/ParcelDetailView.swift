@@ -388,6 +388,8 @@ struct ParcelDetailView: View {
         // A lookup the service forgot is this iPhone's copy alone: nothing on it can be shared, changed or notified any more.
         let frozen = store.isFrozen(parcel)
         let editable = sample == nil && readerLink == nil && !frozen
+        // Peek AI doubts the carrier's date: a "?" after it.
+        let doubted = !frozen && localizer.parcelPeekAiDoubts(parcel, shown: store.showPeekAi)
         // While a check on opening runs the status and the arrival shimmer, with a line under the status from 10 seconds;
         // VoiceOver hears each of its states, the carrier's silence included.
         let check = self.check(parcel)
@@ -649,7 +651,9 @@ struct ParcelDetailView: View {
                                 Text(date.text).font(.caption).foregroundStyle(Brand.secondaryText)
                                     .accessibilityIdentifier("parcel.wasExpected")
                             } else {
+                                // Peek AI's doubt on the carrier's date: a "?" after it, and its card under this one says how often.
                                 Text(date.text).font(.caption).fullDateHelp(localizer.parcelCompletionFullDate(parcel))
+                                    .peekAiDoubt(doubted ? localizer.peekAiDoubtSaid : nil)
                                     .checkSweep(sweeping)
                             }
                         }
@@ -658,7 +662,7 @@ struct ParcelDetailView: View {
                     .fixedSize(horizontal: false, vertical: true)
                     .countsRoundOver(parcel)
                     .countsWrittenAhead(parcel, shown: frozen ? nil : parcel.writtenAheadLine)
-                    .countsCarrierEstimate(parcel, shown: localizer.pageNamesCarrierEstimate(parcel, frozen: frozen))
+                    .countsPeekAiDoubt(parcel, shown: doubted)
                     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;
                     // unless the carrier wrote the rest of its timeline ahead, whose line in the history says the rest are predictions.
                     if !parcel.isArchived, !frozen, parcel.awaitingHandover(), parcel.writtenAheadBy == nil {

@@ -58,8 +58,10 @@ export function currentPeekAi(ai: PeekAi | undefined, now = Date.now()): PeekAi 
     const at = new Date(now);
     return `${pad(at.getHours())}:${pad(at.getMinutes())}` < ai.time ? ai : null;
   }
-  // Earlier than the carrier's date holds until that date comes; the other days, until their own has passed.
+  // Earlier than the carrier's date holds until that date comes; a doubt on it, until it has passed; the other days,
+  // until their own has.
   if (ai.says === 'sooner') return !ai.carrier_day || ai.carrier_day > today ? ai : null;
+  if (ai.says === 'later') return ai.carrier_day && ai.carrier_day >= today ? ai : null;
   return !ai.day || ai.day >= today ? ai : null;
 }
 
@@ -75,6 +77,13 @@ export function parcelPeekAi(parcel: Pick<ParcelWithEvents, 'peekAi' | 'events' 
   if (parcel.archivedAt || (stage && NOT_DUE.has(stage))) return null;
   return currentPeekAi(parcel.peekAi, now);
 }
+
+/**
+ * Whether Peek AI doubts the carrier's date ("maybe later"). The date stays where it is, with Peek AI's "?" after it
+ * (`PeekAiDoubt`), where its other estimates are words after its name; the parcel's page says how often such a date
+ * was missed.
+ */
+export const peekAiDoubts = (ai: PeekAi | null | undefined): boolean => ai?.says === 'later';
 
 /** How the reader writes dates and times. */
 export interface PeekAiWording {
@@ -138,6 +147,7 @@ function cardWords(ai: PeekAi, estimate: string | null, wording: PeekAiWording):
     case 'this_week': return t('peekAi.card.thisWeek');
     case 'by_end_of_next_week': return t('peekAi.card.byEndOfNextWeek');
     case 'sooner': return t('peekAi.card.sooner');
+    case 'later': return t('peekAi.card.later');
   }
 }
 
@@ -168,6 +178,7 @@ function claimWords(ai: PeekAi, wording: PeekAiWording): string {
       if (!ai.day || ai.day < today) return t('peekAi.claim.sooner');
       return ai.day === addDays(today, 1) ? t('peekAi.claim.soonerTomorrow') : t('peekAi.claim.soonerFrom', { date: calendar(ai.day, wording) });
     }
+    case 'later': return t('peekAi.claim.later');
   }
 }
 
@@ -186,7 +197,8 @@ export function peekAiCarrierWord(ai: PeekAi, carrier: string, estimate: string 
   if (ai.why === 'missed_date') return t('peekAi.carrier.wasDue', { carrier });
   if (ai.why === 'out_for_delivery') return t('peekAi.carrier.noHour', { carrier });
   if (ai.why === 'no_out_for_delivery' || ai.why === 'late_out') return t('peekAi.carrier.saysToday', { carrier });
-  if (ai.why === 'ahead' && ai.carrier_day) return t('peekAi.carrier.saysDate', { carrier, date: calendar(ai.carrier_day, wording) });
+  // A doubt is on the date the page gives, in the page's own words; a copy kept without one names the day doubted.
+  if (ai.carrier_day && (ai.why === 'ahead' || (ai.says === 'later' && !estimate))) return t('peekAi.carrier.saysDate', { carrier, date: calendar(ai.carrier_day, wording) });
   return estimate ? t('peekAi.carrier.saysDate', { carrier, date: estimate }) : t('peekAi.carrier.noDate', { carrier });
 }
 
@@ -225,6 +237,9 @@ export function peekAiWhy(ai: PeekAi, carrier: string, wording: PeekAiWording): 
     case 'missed_date': return t('peekAi.why.missedDate', { carrier });
     case 'ahead': return t('peekAi.why.ahead', { carrier, date: ai.carrier_day ? calendar(ai.carrier_day, wording) : '' });
     case 'no_date': return withLastStep(t('peekAi.why.noDate', { carrier }), ai, wording);
+    // A doubt says how often such a date was missed, here and not only in the sheet: the figure is what it has to say.
+    case 'label': return t('peekAi.why.label', { carrier, n: timesInTen(ai.sure) });
+    case 'behind': return t('peekAi.why.behind', { carrier, date: ai.carrier_day ? calendar(ai.carrier_day, wording) : '', n: timesInTen(ai.sure) });
   }
 }
 
@@ -248,6 +263,8 @@ export function peekAiReason(ai: PeekAi, carrier: string, wording: PeekAiWording
       case 'late_out': return t(`peekAi.counted.lateOut.${about}`);
       case 'ahead': return t(`peekAi.counted.ahead.${about}`);
       case 'no_date': return withLastStep(t(`peekAi.counted.noDate.${about}`), ai, wording);
+      case 'label': return t(`peekAi.counted.label.${about}`, { carrier });
+      case 'behind': return t(`peekAi.counted.behind.${about}`);
       case 'missed_date': break;
     }
   }
@@ -258,19 +275,24 @@ export function peekAiReason(ai: PeekAi, carrier: string, wording: PeekAiWording
     case 'missed_date': return t('peekAi.reason.missedDate');
     case 'ahead': return t('peekAi.reason.ahead');
     case 'no_date': return withLastStep(t('peekAi.reason.noDate'), ai, wording);
+    case 'label': return t('peekAi.reason.label', { carrier });
+    case 'behind': return t('peekAi.reason.behind');
   }
 }
 
 /** A share as times in 10, rounded down so it never says more than it was. */
-const timesInTen = (share: number) => Math.min(9, Math.max(1, Math.floor(share * 10 + 1e-9)));
+function timesInTen(share: number): number {
+  return Math.min(9, Math.max(1, Math.floor(share * 10 + 1e-9)));
+}
 
 /**
  * How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often
- * its likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10."
+ * its likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10." A doubt
+ * says how often such parcels came after their carrier's date, which is all it claims.
  */
 export function peekAiRecord(ai: PeekAi, wording: PeekAiWording): string {
   const { t, languageTag } = wording;
-  const record = t(ai.says === 'not_today' ? 'peekAi.sure.hour' : 'peekAi.sure.parcels', { n: timesInTen(ai.sure) });
+  const record = t(ai.says === 'later' ? 'peekAi.sure.later' : ai.says === 'not_today' ? 'peekAi.sure.hour' : 'peekAi.sure.parcels', { n: timesInTen(ai.sure) });
   if (ai.likely_sure === undefined || !peekAiLikely(ai, wording)) return record;
   const likely = t('peekAi.sure.likely', { n: timesInTen(ai.likely_sure) });
   return new Intl.Locale(languageTag).language === 'zh' ? `${record}${likely}` : `${record} ${likely}`;

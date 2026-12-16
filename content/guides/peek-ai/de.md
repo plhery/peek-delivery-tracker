@@ -4,10 +4,10 @@ description: Peek AI ist Peeks eigene Schätzung, wann dein Paket kommt, neben d
 slug: wann-kommt-mein-paket
 picture: Pip, das Paket mit Gesicht, späht auf ein Handy, auf dem die Karte eines Pakets unter dem Datum des Paketdienstes ein kleines Funkeln und „Peek AI bis 16:00“ zeigt.
 published: 2026-11-24
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 
-Wenn [Peek](/) einen starken Hinweis hat, wann dein Paket ankommt, sagt Peek AI es neben dem Datum des Paketdienstes, oder an dessen Stelle, wenn der Paketdienst keins nennt: „wahrscheinlich bis 16:00“, „wahrscheinlich heute oder morgen“, „vielleicht früher“ oder „heute eher nicht“. Das ist Peeks eigene Schätzung, nie ein Versprechen des Paketdienstes, und bei den meisten Paketen steht keine.
+Wenn [Peek](/) einen starken Hinweis hat, wann dein Paket ankommt, sagt Peek AI es neben dem Datum des Paketdienstes, oder an dessen Stelle, wenn der Paketdienst keins nennt: „wahrscheinlich bis 16:00“, „wahrscheinlich heute oder morgen“, „vielleicht früher“ oder „heute eher nicht“. Ein „✦ ?“ hinter dem Datum des Paketdienstes heißt, dass Peek AI daran zweifelt: „vielleicht später“. Das ist Peeks eigene Schätzung, nie ein Versprechen des Paketdienstes, und bei den meisten Paketen steht keine.
 
 Peek AI ist standardmäßig eingeschaltet, mit oder ohne Konto: auf peektracker.com, in der App für iPhone, iPad und Mac und in der [Android-App](guide:android-app), ob von Google Play, von F-Droid, aus Peeks eigener F-Droid-Paketquelle oder von GitHub.
 
@@ -18,11 +18,11 @@ Peek AI ist standardmäßig eingeschaltet, mit oder ohne Konto: auf peektracker.
 - Lies die Einzelheiten | Oft die wahrscheinlichen Tage oder Uhrzeiten, farblich abgestuft nach ihrer Wahrscheinlichkeit; dann „Warum“, „Wie sicher“ und der Schalter „Peek AI zeigen“.
 :::
 
-Das Widget „Pakete“ auf dem [iPhone](guide:iphone-app) und unter Android zeigt die Schätzung, wo sie Platz hat, und [verbundene Assistenten](guide:ai-assistants) bekommen sie als Schätzung von Peek AI, nicht als Angabe des Paketdienstes. [Benachrichtigungen](guide:parcel-notifications), Zustell-E-Mails, die Reisepässe von Freunden und die Vorschau eines geteilten Links lassen sie weg. [Peeks Demo](https://peektracker.com/demo) hat Beispielpakete mit einer Schätzung.
+Das Widget „Pakete“ auf dem [iPhone](guide:iphone-app) und unter Android zeigt die Schätzung, wo sie Platz hat, mit einem „?“ hinter einem Datum, an dem Peek AI zweifelt, und [verbundene Assistenten](guide:ai-assistants) bekommen sie als Schätzung von Peek AI, nicht als Angabe des Paketdienstes. [Benachrichtigungen](guide:parcel-notifications), Zustell-E-Mails, die Reisepässe von Freunden und die Vorschau eines geteilten Links lassen sie weg. [Peeks Demo](https://peektracker.com/demo) hat Beispielpakete mit einer Schätzung.
 
 ## Wann kommt mein Paket an? Was Peek AI dir sagen kann
 
-Peek AI meldet sich nur, wenn einer von fünf Hinweisen zutrifft, von denen jeder bei den Paketen, die Peek verfolgt hat, in mindestens 7 von 10 Fällen richtig lag.
+Peek AI gibt nur dann eine Schätzung ab, wenn einer von fünf Hinweisen zutrifft, von denen jeder bei den Paketen, die Peek verfolgt hat, in mindestens 7 von 10 Fällen richtig lag. Für seinen Zweifel am Datum des Paketdienstes, „vielleicht später“, braucht es weniger; mehr dazu weiter unten.
 
 | Der Hinweis | Peek AI sagt | Die Zeile mit dem Grund, zum Beispiel |
 | --- | --- | --- |
@@ -34,22 +34,27 @@ Peek AI meldet sich nur, wenn einer von fünf Hinweisen zutrifft, von denen jede
 
 DPD und UPS stehen hier für deinen Paketdienst. Auf einer Karte wird „heute eher nicht“ zu „nicht heute“, oder zu „eher nicht“ neben einem Datum des Paketdienstes, das heute ist. Uhrzeiten richten sich nach deiner Einstellung (12- oder 24-Stunden-Format).
 
-Jede Schätzung verschwindet, wenn sie abläuft, auch von einer offen gelassenen Seite: „heute eher nicht“ um Mitternacht, „wahrscheinlich bis 16:00“ um 16 Uhr, „vielleicht früher“ am Datum des Paketdienstes und ein Tag, sobald er vorbei ist.
+Jede Schätzung verschwindet, wenn sie abläuft, auch von einer offen gelassenen Seite: „heute eher nicht“ um Mitternacht, „wahrscheinlich bis 16:00“ um 16 Uhr, „vielleicht früher“ am Datum des Paketdienstes, „vielleicht später“, wenn dieses Datum verstrichen ist, und ein Tag, sobald er vorbei ist.
 
 ### Warum zeigt mein Paket keine Schätzung?
 
 Meist, weil Peek keinen starken Hinweis hat. Peek AI schweigt außerdem:
 
 - sobald das Paket zugestellt, archiviert, an einer Abholstelle oder auf dem Rückweg ist, oder nach einem Zustellversuch (siehe [Paket verpasst](guide:missed-delivery));
-- vor seinem ersten echten Scan: Ein Etikett allein reicht nicht;
+- vor seinem ersten echten Scan: Ein Etikett allein reicht nicht für eine Schätzung, nur für einen Zweifel am Datum des Paketdienstes („vielleicht später“);
 - wenn der Paketdienst die Zustellung unter seinen geplanten Schritten führt oder für heute eine Uhrzeit oder ein Zeitfenster nennt, das noch nicht vorbei ist;
 - bevor das Paket in Zustellung ist, wenn Peek es länger nicht abgefragt hat (seit 36 Stunden, außer bei „heute eher nicht“);
 - sobald das Datum des Paketdienstes mehr als einen Tag zurückliegt (siehe [wann du dir Sorgen machen solltest](guide:tracking-not-updating));
 - bei „vielleicht früher“ und Schätzungen ohne Datum des Paketdienstes 45 Tage nach dem ersten Scan oder 30 Tage nach dem neuesten Scan.
 
-## Stimmt das Lieferdatum des Paketdienstes? „Vielleicht früher“ und „heute eher nicht“
+## Stimmt das Lieferdatum des Paketdienstes? „Vielleicht früher“, „Vielleicht später“ und „heute eher nicht“
 
-Nicht immer, und Peek AI sagt es in zwei Fällen: „vielleicht früher“, wenn Pakete mit Scans wie deinen meist vor dem Datum des Paketdienstes ankommen, und „heute eher nicht“, wenn der Paketdienst heute sagt, das Paket aber am Nachmittag noch nicht in Zustellung ist.
+Nicht immer, und Peek AI sagt es in drei Fällen: „vielleicht früher“, wenn Pakete mit Scans wie deinen meist vor dem Datum des Paketdienstes ankommen, „vielleicht später“, wenn sie oft erst danach ankamen, und „heute eher nicht“, wenn der Paketdienst heute sagt, das Paket aber am Nachmittag noch nicht in Zustellung ist.
+
+„Vielleicht später“ ist ein Zweifel, keine Schätzung: Das Datum des Paketdienstes bleibt stehen, mit einem kleinen „✦ ?“ dahinter auf der Karte, bei „Als Nächstes“ und auf der Seite des Pakets, und Peek AI nennt keinen eigenen Tag. Es erscheint, wenn Pakete wie deins mindestens in jedem zweiten Fall nach dem Datum des Paketdienstes ankamen, und zwar in zwei Fällen:
+
+- der Paketdienst hat das Etikett, aber das Paket selbst noch nicht gescannt: „DPD hat das Paket noch nicht gescannt. In diesem Stadium kamen Pakete in 6 von 10 Fällen nach dem Datum des Paketdienstes an.“;
+- das Datum ist der nächste Zustelltag des Paketdienstes, und das Paket scheint im Verzug: „Laut DPD kommt das Paket am Fr 27. Nov. Pakete mit ähnlichen Scans kamen in 5 von 10 Fällen nach dem Datum des Paketdienstes an.“
 
 „Vielleicht früher“ kann den ersten wahrscheinlichen Tag nennen („vielleicht früher, ab morgen“, „vielleicht früher, ab Do 26. Nov“) und kommt nie, wenn der Paketdienst eine Spanne von Tagen nennt.
 
@@ -73,7 +78,7 @@ Das Modell, ein Gradient-Boosting-Klassifikator aus Entscheidungsbäumen, gibt d
 
 Der Server berechnet die Schätzung jedes Mal, wenn er die Angaben zum Paket an dein Handy oder deinen Browser schickt, ohne einen externen Dienst aufzurufen; dort wird sie nur angezeigt. Nur Peeks Server hat das Modell: Weder das Modell noch der Code, mit dem es trainiert wird, steht in [Peeks Open-Source-Code](guide:developers). Peek AI ist kein Chatbot.
 
-„Wie sicher“ sagt „Bei Paketen wie diesem in 7 von 10 Fällen richtig.“, bei „heute eher nicht“ dagegen „Zu dieser Uhrzeit in 7 von 10 Fällen richtig.“ Die Zahl ist 7, 8 oder 9: Peek AI zeigt nichts unter 7 von 10, behauptet nie mehr als 9 und rundet ab.
+„Wie sicher“ sagt „Bei Paketen wie diesem in 7 von 10 Fällen richtig.“, bei „heute eher nicht“ dagegen „Zu dieser Uhrzeit in 7 von 10 Fällen richtig.“ Die Zahl ist 7, 8 oder 9: Peek AI zeigt nichts unter 7 von 10, behauptet nie mehr als 9 und rundet ab. „Vielleicht später“ ist die Ausnahme und erscheint schon ab 5 von 10: Dann sagt „Wie sicher“, wie oft das Datum des Paketdienstes verfehlt wurde, etwa „Pakete wie dieses kamen in 6 von 10 Fällen nach dem Datum des Paketdienstes an.“
 
 ## Wie schalte ich Peek AI aus?
 
@@ -88,7 +93,7 @@ Schalte „Peek AI“ unter „Präferenzen“ in Peeks „Einstellungen“ aus,
 Mit Konto folgt dir die Wahl auf deine anderen Geräte, und verbundene Assistenten bekommen die Schätzung nicht mehr. Ohne Konto bleibt sie in diesem Browser oder auf diesem Gerät; [Peek ohne Konto nutzen](guide:account-or-guest) vergleicht beides.
 
 :::sources
-- [Peek: Peek AI auf dem Server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – die fünf Hinweise, 7 von 10, 36 Stunden, wann Peek AI schweigt, der Start der Tour, die letzten 30 Fälle, Feiertage
+- [Peek: Peek AI auf dem Server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – die fünf Hinweise, 7 von 10, der Zweifel am Datum des Paketdienstes ab 5 von 10, 36 Stunden, wann Peek AI schweigt, der Start der Tour, die letzten 30 Fälle, Feiertage
 - [Peek: die Worte von Peek AI](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – die Worte auf Karten und Seiten, wann jede Schätzung abläuft, „Wie sicher“
 - [Peek: Karte und Fenster von Peek AI](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – die Karte, das Fenster hinter (i), „Peek AI zeigen“
 - [Peek: das Modell](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – Entscheidungsbäume, was es liest, 45 und 30 Tage

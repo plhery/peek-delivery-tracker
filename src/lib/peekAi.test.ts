@@ -7,7 +7,7 @@ import type { Locale } from './locale';
 import type { Messages, Translate } from './messages';
 import type { PeekAi } from '../types';
 import {
-  currentPeekAi, peekAiCardLikely, peekAiCardWords, peekAiCarrierWord, peekAiClaim, peekAiHeading, peekAiLikely, peekAiReason, peekAiRecord, peekAiShades, peekAiStrip,
+  currentPeekAi, peekAiCardLikely, peekAiCardWords, peekAiCarrierWord, peekAiClaim, peekAiDoubts, peekAiHeading, peekAiLikely, peekAiReason, peekAiRecord, peekAiShades, peekAiStrip,
   peekAiStripSpoken, peekAiWhy,
   type PeekAiWording,
 } from './peekAi';
@@ -29,6 +29,12 @@ const NO_DATE: PeekAi = {
   days: [{ day: '2026-11-24', p: 0.05 }, { day: '2026-11-25', p: 0.34 }, { day: '2026-11-26', p: 0.41 }, { day: '2026-11-27', p: 0.12 }],
 };
 const SOONER: PeekAi = { says: 'sooner', why: 'ahead', day: '2026-11-25', carrier_day: '2026-11-27', sure: 0.88 };
+// Doubts on the carrier's day: a parcel with only its label, and one whose scans are behind for the next delivery day.
+const LABEL: PeekAi = { says: 'later', why: 'label', carrier_day: '2026-11-26', sure: 0.62 };
+const BEHIND: PeekAi = {
+  says: 'later', why: 'behind', carrier_day: '2026-11-25', sure: 0.58, parcels_about: 'dozens',
+  days: [{ day: '2026-11-25', p: 0.18 }, { day: '2026-11-26', p: 0.47 }, { day: '2026-11-27', p: 0.21 }],
+};
 
 describe('Peek AI on this device’s clock', () => {
   it('says not today only on the carrier’s day, or the day the parcel went out', () => {
@@ -51,6 +57,15 @@ describe('Peek AI on this device’s clock', () => {
     expect(currentPeekAi(SOONER, new Date(2026, 10, 26, 23, 59).getTime())).toBe(SOONER);
     expect(currentPeekAi(SOONER, new Date(2026, 10, 27, 0, 1).getTime())).toBeNull();
     expect(currentPeekAi(undefined, NOW)).toBeNull();
+  });
+
+  it('holds a doubt on the carrier’s day until that day has passed', () => {
+    expect(currentPeekAi(LABEL, new Date(2026, 10, 26, 23, 59).getTime())).toBe(LABEL);
+    expect(currentPeekAi(LABEL, new Date(2026, 10, 27, 0, 1).getTime())).toBeNull();
+    expect(currentPeekAi({ ...LABEL, carrier_day: undefined }, NOW)).toBeNull();
+    const zurich: PeekAi = { ...LABEL, ends_at: '2026-11-27T00:00:00+01:00' };
+    expect(currentPeekAi(zurich, Date.parse('2026-11-26T22:59:00Z'))).toBe(zurich);
+    expect(currentPeekAi(zurich, Date.parse('2026-11-26T23:00:00Z'))).toBeNull();
   });
 
   it('ends at the moment the server gives, whatever this device’s zone', () => {
@@ -144,6 +159,32 @@ describe('Peek AI’s words', () => {
     expect(peekAiRecord(NOT_TODAY, words())).toBe('Right 8 times in 10 at this hour.');
     expect(peekAiRecord(NO_DATE, words())).toBe('Right 8 times in 10 on parcels like this one.');
     expect(peekAiRecord({ ...NO_DATE, sure: 0.95 }, words())).toBe('Right 9 times in 10 on parcels like this one.');
+  });
+
+  it('doubts the carrier’s date with how often such a date was missed, rounded down', () => {
+    expect([peekAiDoubts(LABEL), peekAiDoubts(BEHIND), peekAiDoubts(SOONER), peekAiDoubts(null)]).toEqual([true, true, false, false]);
+    expect(peekAiCardWords(LABEL, '2026-11-26', words())).toBe('maybe later');
+    expect(peekAiClaim(LABEL, words())).toBe('maybe later');
+    expect(peekAiHeading(BEHIND, words())).toBe('Maybe later');
+    expect(peekAiCardLikely(BEHIND, words())).toBeNull();
+    // The carrier's word under the heading is the date the page gives, or the day doubted on a copy kept without one.
+    expect(peekAiCarrierWord(LABEL, 'Quickpac', null, words())).toBe('Quickpac says Thu 26 Nov');
+    expect(peekAiCarrierWord(BEHIND, 'DPD', 'tomorrow', words())).toBe('DPD says tomorrow');
+    expect(peekAiWhy(LABEL, 'Quickpac', words())).toBe('Quickpac hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.');
+    expect(peekAiWhy(BEHIND, 'DPD', words())).toBe('DPD says Wed 25 Nov. Parcels with scans like this one’s arrived after the carrier’s date 5 times in 10.');
+    expect(peekAiReason(LABEL, 'Quickpac', words())).toBe('Quickpac gave this date before scanning the parcel. Parcels Peek has followed that had a date this early often arrived after it.');
+    expect(peekAiReason({ ...LABEL, parcels_about: 'hundreds' }, 'Quickpac', words()))
+      .toBe('Quickpac gave this date before scanning the parcel. Of hundreds of parcels Peek has followed that had a date this early, many arrived after it.');
+    expect(peekAiReason(BEHIND, 'DPD', words()))
+      .toBe('The carrier’s date is the next delivery day. Of dozens of parcels Peek has followed with scans like this one’s that close to their date, many arrived after it.');
+    expect(peekAiReason({ ...BEHIND, parcels_about: undefined }, 'DPD', words()))
+      .toBe('The carrier’s date is the next delivery day. Parcels Peek has followed with scans like this one’s that close to their date often arrived after it.');
+    // Never "right": a doubt claims only how often such parcels came later.
+    expect(peekAiRecord(LABEL, words())).toBe('Parcels like this one arrived after the carrier’s date 6 times in 10.');
+    expect(peekAiRecord(BEHIND, words())).toBe('Parcels like this one arrived after the carrier’s date 5 times in 10.');
+    // Its strip rings the carrier's day among the days the model expects.
+    expect(peekAiStrip(BEHIND, words())?.cells.map((cell) => [cell.main, cell.carrier])).toEqual([['25', true], ['26', false], ['27', false]]);
+    expect(peekAiStrip(LABEL, words())).toBeNull();
   });
 
   it('adds its likeliest day to a claim that says by when, and to a card only after a week or sooner', () => {

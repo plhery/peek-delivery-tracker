@@ -45,6 +45,7 @@ import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.isFinal
+import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.parcelPeekAiWords
 import com.plhery.peekdeliverytracker.core.pickupPlace
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
@@ -132,6 +133,8 @@ fun ParcelPassCard(
 
     val date = if (stale) null else localizer.parcelExpectedDay(parcel, now) ?: localizer.parcelCompletionDate(parcel, now)
     val peekAiWords = if (stale) null else localizer.parcelPeekAiWords(parcel, peekAi, now)
+    // Peek AI's doubt on the carrier's date is a "?" after that date, in place of its words.
+    val doubt = if (stale) null else localizer.parcelPeekAiDoubt(parcel, peekAi, now)
     // Scans with places are drawn as a small route at the end of the card; at the largest text sizes the words take
     // the whole card, and the route goes.
     val placed = parcel.hasMappedPlace
@@ -195,7 +198,7 @@ fun ParcelPassCard(
         cardLabel(
             identity.fullName, date, name, noteHeard(parcel, noteHit, localizer), detail, cardShopWords(fromShop, stopped), carrierNotice, delivering,
             status.takeIf { showsStatus }, checkHeard(localizer, parcel, check, identities, language), unanswered?.takeIf { showsStatus },
-            peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
+            peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) } ?: doubt, flag,
         ),
     )
     Box(
@@ -249,7 +252,7 @@ fun ParcelPassCard(
             CardHeader(
                 mark = { CarrierFleetMark(identity) },
                 dates = listOfNotNull(
-                    date?.let { @Composable { Text(it, Modifier.checkSweep(sweeping), color = ink, style = type.caption.sfLines()) } },
+                    date?.let { @Composable { PeekAiDoubtedText(it, doubt != null, ink, type.caption.sfLines(), Modifier.checkSweep(sweeping)) } },
                     peekAiWords?.let { @Composable { PeekAiPhrase(it, ink, type.caption) } },
                 ),
                 modifier = Modifier.padding(bottom = 3.dp),

@@ -161428,9 +161428,9 @@ export interface ApiCarrierOutage {
   "tracking_url"?: string;
 }
 
-export type ApiPeekAiSays = "not_today" | "by_time" | "by_day" | "today_or_tomorrow" | "this_week" | "by_end_of_next_week" | "sooner";
+export type ApiPeekAiSays = "not_today" | "by_time" | "by_day" | "today_or_tomorrow" | "this_week" | "by_end_of_next_week" | "sooner" | "later";
 
-export type ApiPeekAiWhy = "no_out_for_delivery" | "out_for_delivery" | "late_out" | "missed_date" | "ahead" | "no_date";
+export type ApiPeekAiWhy = "no_out_for_delivery" | "out_for_delivery" | "late_out" | "missed_date" | "ahead" | "no_date" | "label" | "behind";
 
 export type ApiPeekAiParcelsAbout = "dozens" | "hundreds" | "thousands";
 

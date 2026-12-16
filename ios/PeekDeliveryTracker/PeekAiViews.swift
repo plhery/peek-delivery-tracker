@@ -10,6 +10,45 @@ extension Localizer {
     var peekAiCopy: PeekAiCopy { PeekAiCopy(name: text("peekAi.name"), says: text("peekAi.says", ["words": "{{words}}"])) }
 }
 
+/// Peek AI's doubt on the carrier's date, after it: its sparkle and a "?" in its pill, in the date's own colour.
+/// VoiceOver reads it as `said`, "Peek AI: maybe later".
+struct PeekAiDoubt: View {
+    let said: String
+    @ScaledMetric(relativeTo: .caption2) private var sparkle: CGFloat = 9
+
+    var body: some View {
+        HStack(spacing: 1) {
+            PeekAiSparkle().frame(width: sparkle, height: sparkle)
+            Text(verbatim: "?").fontWeight(.semibold)
+        }
+        .font(.caption2)
+        .lineLimit(1)
+        .fixedSize()
+        .padding(.leading, 4)
+        .padding(.trailing, 5)
+        .padding(.vertical, 1)
+        .background(.foreground.opacity(0.14), in: Capsule())
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(said)
+        .help(said)
+    }
+}
+
+extension View {
+    /// A date of the carrier's, followed 5 points after its last line by Peek AI's "?" while `said` gives its words
+    /// (`Localizer.peekAiDoubtSaid`).
+    @ViewBuilder func peekAiDoubt(_ said: String?) -> some View {
+        if let said {
+            HStack(alignment: .lastTextBaseline, spacing: 5) {
+                self
+                PeekAiDoubt(said: said)
+            }
+        } else {
+            self
+        }
+    }
+}
+
 /// The parcel whose estimate Peek AI's sheet explains. The sheet reads the parcel as it is now, from the page that holds
 /// it, so that it goes once the estimate does and switching Peek AI off there leaves it.
 struct PeekAiSheetRequest: Identifiable {

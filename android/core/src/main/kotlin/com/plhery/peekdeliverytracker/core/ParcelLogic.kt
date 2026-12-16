@@ -619,13 +619,6 @@ fun Parcel.roundOver(now: Instant = AppClock.now()): Boolean =
 object RoundOverShown : ShownOnceADay("parcel-round-over-shown")
 
 /**
- * Counts `parcel-carrier-estimate-shown` as a parcel's page names a day Peek doubts as the carrier's ("Swiss Post
- * estimate: tomorrow", `Localizer.carrierEstimate`): at most once a day for each parcel while the app runs, as the web
- * counts it on a page load (`useCarrierEstimateShown`).
- */
-object CarrierEstimateShown : ShownOnceADay("parcel-carrier-estimate-shown")
-
-/**
  * Counts `parcel-written-ahead-shown` as a card's flag or a parcel's page says the carrier posts a pre-written timeline,
  * not real scans ([writtenAheadOnly]): at most once a day for each parcel while the app runs, as the web counts it on a
  * page load (`useWrittenAheadShown`).
@@ -1799,3 +1792,10 @@ class DeliveryListLayout(
         return changes
     }
 }
+
+/**
+ * Counts `peek-ai-doubt-shown` as a card or a parcel's page marks the carrier's date with Peek AI's "?" ("maybe later",
+ * [parcelPeekAiDoubt]): at most once a day for each parcel while the app runs, as the web counts it on a page load
+ * (`usePeekAiDoubtShown`).
+ */
+object PeekAiDoubtShown : ShownOnceADay("peek-ai-doubt-shown")

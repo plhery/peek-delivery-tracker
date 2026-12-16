@@ -2336,6 +2336,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .countsRoundOver(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi))
+                .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi))
                 .countsShopBadge(parcel, shop: shop)
                 .countsShopStopped(parcel, spot: "card")
         }
@@ -2415,7 +2416,8 @@ private struct ExperimentalNextDeliveryPass: View {
                                        localizer.parcelExpectedDay(parcel) ?? (arrived ? localizer.parcelCompletionDate(parcel) : nil)]
                         .compactMap { $0 }.joined(separator: " · "))
                         + checkedAgo(check, now: now)
-                    // Peek AI's own estimate beside the status, or under it where the line has no room.
+                    // Peek AI's own estimate beside the status, or under it where the line has no room; its doubt on the
+                    // carrier's date, a "?" after that date.
                     if let words = localizer.parcelPeekAiWords(parcel, shown: showsPeekAi, now: now) {
                         ViewThatFits(in: .horizontal) {
                             HStack(spacing: 5) {
@@ -2431,6 +2433,7 @@ private struct ExperimentalNextDeliveryPass: View {
                         }
                     } else {
                         status.checkSweep(check?.sweeping == true).checkSaid(heard)
+                            .peekAiDoubt(localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi, now: now) ? localizer.peekAiDoubtSaid : nil)
                     }
                 }
                 .deliveredLine(arrived)
@@ -2534,6 +2537,10 @@ private struct ExperimentalParcelPassCard: View {
     }
     /// Peek AI's own estimate, under the carrier's date or in its place; none on a copy no longer updated.
     private func peekAi(at now: Date) -> String? { frozen ? nil : localizer.parcelPeekAiWords(parcel, shown: showsPeekAi, now: now) }
+    /// Peek AI's doubt on the carrier's date, a "?" after it: its words for VoiceOver, while it shows.
+    private func doubt(at now: Date) -> String? {
+        localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi && !frozen, now: now) ? localizer.peekAiDoubtSaid : nil
+    }
     /// Scans with places are drawn as a small route at the end of the card.
     private var placed: Bool { parcel.hasMappedPlace }
     /// At the largest text sizes the words take the whole card, and the route goes.
@@ -2587,6 +2594,7 @@ private struct ExperimentalParcelPassCard: View {
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .countsRoundOver(parcel)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi && !frozen))
+                .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi && !frozen))
                 // Its flag names the carrier's plan, the step its pre-written route reaches and its day, or says it posts a
                 // pre-written timeline (not while the outage chip takes its place).
                 .countsWrittenAhead(parcel, shown: flag != nil && flag == notice
@@ -2614,6 +2622,7 @@ private struct ExperimentalParcelPassCard: View {
         let date = self.date
         let fullDate = date == nil ? nil : localizer.parcelCompletionFullDate(parcel)
         let peekAi = self.peekAi(at: now)
+        let doubt = self.doubt(at: now)
         let check = self.check
         let sweeping = check?.sweeping == true
         return VStack(alignment: .leading, spacing: 5) {
@@ -2624,7 +2633,8 @@ private struct ExperimentalParcelPassCard: View {
                     CarrierFleetMark(identity: identity).fixedSize()
                     if let shop { ShopBadge(name: shop.name, ink: badgeInk).carrierShopPart(.pill) }
                     if let date {
-                        dateLabel(date, full: fullDate).multilineTextAlignment(.trailing).checkSweep(sweeping).carrierShopPart(.date)
+                        dateLabel(date, full: fullDate, doubt: doubt).multilineTextAlignment(.trailing).checkSweep(sweeping)
+                            .carrierShopPart(.date)
                     }
                     if let peekAi { peekAiLabel(peekAi).fixedSize().carrierShopPart(.aside) }
                 }
@@ -2633,7 +2643,7 @@ private struct ExperimentalParcelPassCard: View {
                         CarrierFleetMark(identity: identity)
                         if let shop { ShopBadge(name: shop.name, ink: identity.ink).carrierShopPart(.pill) }
                     }
-                    if let date { dateLabel(date, full: fullDate).checkSweep(sweeping) }
+                    if let date { dateLabel(date, full: fullDate, doubt: doubt).checkSweep(sweeping) }
                     if let peekAi { peekAiLabel(peekAi, wraps: true) }
                 }
             }
@@ -2711,10 +2721,13 @@ private struct ExperimentalParcelPassCard: View {
     /// The pill's ink: the card's, or over the start of the route's map, the ink that reads on it.
     private var badgeInk: Color { drawsRoute ? identity.mapInk(backing: 0.07) : identity.ink }
 
-    private func dateLabel(_ date: String, full: String?) -> some View {
-        Text(date).font(.caption).foregroundStyle(identity.ink)
+    /// The date, followed by Peek AI's "?" while it doubts it (`doubt`, its words for VoiceOver).
+    private func dateLabel(_ date: String, full: String?, doubt: String?) -> some View {
+        Text(date).font(.caption)
             .fixedSize(horizontal: false, vertical: true)
             .fullDateHelp(full)
+            .peekAiDoubt(doubt)
+            .foregroundStyle(identity.ink)
     }
 
     /// Peek AI's words on one line beside the date, or, where they `wrap`, on as many as they need under it.
@@ -4381,13 +4394,6 @@ extension View {
             .onChange(of: roundOver) { _, now in RoundOverShown.count(parcel.id, now) }
     }
 
-    /// Counts a parcel's page naming a day Peek doubts as the carrier's ("Swiss Post estimate: tomorrow"), while `shown`:
-    /// once a day for each parcel (`CarrierEstimateShown`), as the web and Android count their pages.
-    func countsCarrierEstimate(_ parcel: Parcel, shown: Bool) -> some View {
-        onAppear { CarrierEstimateShown.count(parcel.id, shown) }
-            .onChange(of: shown) { _, now in CarrierEstimateShown.count(parcel.id, now) }
-    }
-
     /// Counts a card's flag or a parcel's page saying of a carrier that writes its route ahead the line `shown`
     /// (`Parcel.writtenAheadLine`): its plan, how far that route goes and on which day (`WrittenAheadStepShown`), or that
     /// it posts a pre-written timeline, not real scans (`WrittenAheadShown`); each once a day for each parcel, as the web
@@ -4420,5 +4426,12 @@ extension View {
     func countsPeekAiLikely(_ parcel: Parcel, shown: Bool) -> some View {
         onAppear { PeekAiLikelyShown.count(parcel.id, shown) }
             .onChange(of: shown) { _, now in PeekAiLikelyShown.count(parcel.id, now) }
+    }
+
+    /// Counts a card or a parcel's page marking the carrier's date with Peek AI's "?", while `shown`: once a day for each
+    /// parcel (`PeekAiDoubtShown`), as the web counts its cards and pages.
+    func countsPeekAiDoubt(_ parcel: Parcel, shown: Bool) -> some View {
+        onAppear { PeekAiDoubtShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in PeekAiDoubtShown.count(parcel.id, now) }
     }
 }

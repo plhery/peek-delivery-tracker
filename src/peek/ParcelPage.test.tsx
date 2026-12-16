@@ -22,7 +22,7 @@ import { SAMPLE_LINK_ID } from './sample';
 import { PeekSessionProvider, type PeekSession } from './session';
 import { servingGuides } from '../test/guidePages';
 import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
-import { resetCarrierEstimateShown } from '../lib/carrierEstimateShown';
+import { resetPeekAiDoubtShown } from '../lib/peekAiDoubtShown';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
 // catalog gives them.
@@ -60,7 +60,7 @@ const clipboard = (writeText: (text: string) => Promise<void>) => Object.defineP
 
 beforeEach(() => {
   resetWrittenAheadShown();
-  resetCarrierEstimateShown();
+  resetPeekAiDoubtShown();
   mocks.read.mockReset();
   mocks.forget.mockReset().mockResolvedValue(undefined);
   mocks.addPostcode.mockReset();
@@ -684,19 +684,22 @@ describe('ParcelPage stages and troubles', () => {
     expect(screen.queryByRole('button', { name: /found/i })).toBeNull();
   });
 
-  it('names a label’s day as the carrier’s and counts it shown, but not a day the carrier gives once the parcel moves', async () => {
+  it('gives a label’s day as any other, and Peek AI’s “?” after a day it doubts, counted shown', async () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     onTestFinished(() => counted.mockRestore());
+    const doubts = () => counted.mock.calls.filter(([name]) => name === 'peek-ai-doubt-shown');
     await shown(view([scan('registered', 20)], { expectedDelivery: '2099-01-05' }));
-    expect(within(card()).getByText(/^DHL estimate: /)).toBeVisible();
-    expect(counted.mock.calls.filter(([name]) => name === 'parcel-carrier-estimate-shown')).toHaveLength(1);
+    expect(within(card()).getByText(/^Expected: /)).toBeVisible();
+    expect(screen.queryByRole('img', { name: 'Peek AI: maybe later' })).toBeNull();
+    expect(doubts()).toHaveLength(0);
     // A fresh visit, with no copy of the page kept from the first.
     cleanup();
     forgetAllRecents();
-    resetCarrierEstimateShown();
-    await shown(view(journey, { expectedDelivery: '2099-01-05' }));
-    expect(within(card()).getByText(/^Expected: /)).toBeVisible();
-    expect(counted.mock.calls.filter(([name]) => name === 'parcel-carrier-estimate-shown')).toHaveLength(1);
+    resetPeekAiDoubtShown();
+    await shown(view([scan('registered', 20)], { expectedDelivery: '2099-01-05', peekAi: { says: 'later', why: 'label', carrier_day: '2099-01-05', sure: 0.62 } }));
+    expect(within(within(card()).getByText(/^Expected: /)).getByRole('img', { name: 'Peek AI: maybe later' })).toHaveTextContent('?');
+    expect(screen.getByText('DHL hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.')).toBeVisible();
+    expect(doubts()).toHaveLength(1);
   });
 
   it('flags a parcel at customs', async () => {

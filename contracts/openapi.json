@@ -167064,9 +167064,10 @@
           "today_or_tomorrow",
           "this_week",
           "by_end_of_next_week",
-          "sooner"
+          "sooner",
+          "later"
         ],
-        "description": "What Peek AI says. not_today: it will not come today (beside a carrier's today: \"unlikely\"). by_time: out for delivery, it comes by `time`. by_day: by `day`. today_or_tomorrow: today or tomorrow, by `day`. this_week: by Sunday `day`. by_end_of_next_week: by next week's Sunday `day`. sooner: before the carrier's day (`carrier_day`), from `day` when set."
+        "description": "What Peek AI says. not_today: it will not come today (beside a carrier's today: \"unlikely\"). by_time: out for delivery, it comes by `time`. by_day: by `day`. today_or_tomorrow: today or tomorrow, by `day`. this_week: by Sunday `day`. by_end_of_next_week: by next week's Sunday `day`. sooner: before the carrier's day (`carrier_day`), from `day` when set. later: a doubt on the carrier's day (`carrier_day`), which parcels like it came after at least every other time; the apps keep the carrier's date and mark it with a \"?\"."
       },
       "PeekAiWhy": {
         "type": "string",
@@ -167076,9 +167077,11 @@
           "late_out",
           "missed_date",
           "ahead",
-          "no_date"
+          "no_date",
+          "label",
+          "behind"
         ],
-        "description": "The hint behind it. no_out_for_delivery: the carrier says today and nothing has gone out for delivery this afternoon. out_for_delivery: out for delivery since `out_since`, and the carrier's deliveries mostly come by `time`. late_out: out for delivery since `out_since` and still not there late in the day. missed_date: the carrier's day (`carrier_day`) passed yesterday and a scan came since. ahead: parcels like it usually come before the carrier's day. no_date: the carrier gives no date; `last` names how far it has come."
+        "description": "The hint behind it. no_out_for_delivery: the carrier says today and nothing has gone out for delivery this afternoon. out_for_delivery: out for delivery since `out_since`, and the carrier's deliveries mostly come by `time`. late_out: out for delivery since `out_since` and still not there late in the day. missed_date: the carrier's day (`carrier_day`) passed yesterday and a scan came since. ahead: parcels like it usually come before the carrier's day. no_date: the carrier gives no date; `last` names how far it has come. label: the carrier names a day while the parcel has only its label, no scan of the parcel itself. behind: the carrier's day is the next delivery day, and parcels with scans like its own often came after theirs."
       },
       "PeekAiParcelsAbout": {
         "type": "string",
@@ -167097,7 +167100,7 @@
           "why",
           "sure"
         ],
-        "description": "Peek AI: Peek's own estimate of when the parcel will come, learned from the parcels Peek has followed, set only when Peek has a strong hint; most parcels have none. It is never the carrier's word: the apps name it \"Peek AI\" with a sparkle, beside the carrier's date and after it. Days are on the parcel's clock. Absent on a wrapped gift, an archived parcel and one delivered, returned, waiting at a pickup point or after a delivery attempt.",
+        "description": "Peek AI: Peek's own estimate of when the parcel will come, learned from the parcels Peek has followed, set only when Peek has a strong hint, or a doubt on the carrier's date it can put a figure on (`later`); most parcels have none. It is never the carrier's word: the apps name it \"Peek AI\" with a sparkle, beside the carrier's date and after it. Days are on the parcel's clock. Absent on a wrapped gift, an archived parcel and one delivered, returned, waiting at a pickup point or after a delivery attempt.",
         "properties": {
           "says": {
             "$ref": "#/components/schemas/PeekAiSays"
@@ -167109,7 +167112,7 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1,
-            "description": "How often Peek AI was right when it said this, measured on parcels it had not learned from; at most 0.95. The apps say it as times in 10, rounded down."
+            "description": "How often Peek AI was right when it said this, measured on parcels it had not learned from; at most 0.95, at least 0.7. For later: how often such parcels came after the carrier's day, at least 0.5. The apps say it as times in 10, rounded down."
           },
           "day": {
             "type": "string",
@@ -167142,7 +167145,7 @@
           "ends_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When the estimate stops holding, as a moment with the parcel's offset: the hour by_time names, the end of the day not_today speaks of, the start of the carrier's day for sooner, the end of `day` for the others. The apps drop the estimate then, whatever the device's clock."
+            "description": "When the estimate stops holding, as a moment with the parcel's offset: the hour by_time names, the end of the day not_today speaks of, the start of the carrier's day for sooner and its end for later, the end of `day` for the others. The apps drop the estimate then, whatever the device's clock."
           },
           "likely_day": {
             "type": "string",
@@ -167164,7 +167167,7 @@
             "items": {
               "$ref": "#/components/schemas/PeekAiDay"
             },
-            "description": "The parcel's likeliest days from today, as the sheet behind the (i) shows them."
+            "description": "The parcel's likeliest days from today, as the sheet behind the (i) shows them. None for a call the model did not make (later with label)."
           },
           "hours": {
             "type": "array",
@@ -167266,7 +167269,7 @@
             "type": "number",
             "minimum": 0,
             "maximum": 1,
-            "description": "How often it was right when it said this."
+            "description": "How often it was right when it said this; for later, how often such parcels came after the carrier's day."
           },
           "day": {
             "type": "string",

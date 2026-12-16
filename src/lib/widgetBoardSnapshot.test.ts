@@ -86,6 +86,16 @@ describe("the Widgets Board widget's words", () => {
     expect(rows[0]!.verb).toBe('parcel:Missed');
   });
 
+  it('puts Peek AI’s “?” after a day it doubts, in place of a line of its own, while the reader shows Peek AI', () => {
+    const doubted = [
+      parcel('Label', 'registered', { expectedDelivery: day(1), peekAi: { says: 'later', why: 'label', carrier_day: day(1), sure: 0.62 } }),
+      parcel('Missed', 'failed_attempt'),
+    ];
+    const tile = (shown: boolean) => widgetDataAt(widgetSnapshot(doubted, { ...wording, peekAi: shown }, NOW), NOW)!.medium.tiles.find((card) => card.name === 'Label')!;
+    expect([tile(true).day, tile(true).ai]).toEqual(['Expected tomorrow?', '']);
+    expect([tile(false).day, tile(false).ai]).toEqual(['Expected tomorrow', '']);
+  });
+
   it('puts the day at the top of a card and a wide pass, and after the status on a small pass', () => {
     const two = [parcel('Tomorrow', 'in_transit', { expectedDelivery: day(1) }), parcel('Missed', 'failed_attempt')];
     const card = dataAt(two).medium.tiles.find((tile) => tile.name === 'Tomorrow')!;

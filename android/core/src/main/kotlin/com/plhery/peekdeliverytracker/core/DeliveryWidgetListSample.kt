@@ -66,8 +66,7 @@ object DeliveryWidgetListSample {
             val key = sample.stage?.localizationKey ?: "status.unannounced"
             val status = localizer.text(key)
             val arrived = sample.delivered?.let { now.minus(it) }
-            // As the store words it: a parcel the carrier has only the label of gives no day, as such a day often doesn't hold.
-            val estimate = sample.day?.takeIf { sample.stage !in labelOnly }?.let { offset ->
+            val estimate = sample.day?.let { offset ->
                 val day = today.plusDays(offset)
                 val hours = sample.hours
                 val words = if (hours == null) {
@@ -92,7 +91,8 @@ object DeliveryWidgetListSample {
                 section = section(sample).rawValue,
                 nextUp = sample.stage == TrackingStage.ReadyForPickup,
                 carrierId = sample.carrierId,
-                dayAlone = (estimate != null && section(sample) != ParcelSectionKind.Attention).takeIf { it },
+                // As the store publishes it: one not handed over yet keeps its stage where the line holds one or the other.
+                dayAlone = (estimate != null && sample.stage !in labelOnly && section(sample) != ParcelSectionKind.Attention).takeIf { it },
             )
         }
         return DeliveryWidgetSnapshot(now, localizer.language.rawValue, parcels)

@@ -25,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
  * The cards of the parcels on their way as the iPhone's list draws them on its captures (A-S35): each carrier's tint,
  * with a date and without, with a route and without a place to draw; a card's problem kept on it (A-ST20); a parcel's
  * probable carrier (A-S103); a parcel just delivered among them; the parcel shown beside the list; and a scan the
- * reader hasn't seen (#72).
+ * reader hasn't seen (#72); Peek AI's "?" after a day it doubts.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -78,6 +78,13 @@ class ParcelPassCardScreenshotTest {
 
     @Test
     fun withoutAPlaceDark() = shot("card_unplaced_dark", dark = true) { DemoCards.parcel("35mm film rolls") }
+
+    /** At its label, An Post's day doubted by Peek AI: its "?" after the date, and no phrase under the status. */
+    @Test
+    fun peekAiDoubtLight() = shot("card_peek_ai_doubt_light", peekAi = true) { DemoCards.doubted() }
+
+    @Test
+    fun peekAiDoubtDark() = shot("card_peek_ai_doubt_dark", dark = true, peekAi = true) { DemoCards.doubted() }
 
     /** No estimate: no date. */
     @Test
@@ -225,6 +232,7 @@ class ParcelPassCardScreenshotTest {
         arrived: Boolean = false,
         selected: Boolean = false,
         newUpdate: Boolean = false,
+        peekAi: Boolean = false,
         parcel: () -> Parcel,
     ) {
         compose.waitsForMaps()
@@ -232,7 +240,7 @@ class ParcelPassCardScreenshotTest {
         val said = if (noticed) DemoCards.notice(shown, language) else null
         compose.setContent {
             CardHost(language, dark, fontScale, highContrast) {
-                ParcelPassCard(shown, notice = said, onOpen = {}, arrived = arrived, selected = selected, newUpdate = newUpdate)
+                ParcelPassCard(shown, notice = said, onOpen = {}, arrived = arrived, selected = selected, newUpdate = newUpdate, peekAi = peekAi)
             }
         }
         compose.screenshot(name)

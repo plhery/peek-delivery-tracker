@@ -14,6 +14,9 @@ import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.PeekAi
+import com.plhery.peekdeliverytracker.core.api.PeekAiSays
+import com.plhery.peekdeliverytracker.core.api.PeekAiWhy
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.notice
 import com.plhery.peekdeliverytracker.platform.PreferencesDefaults
@@ -63,6 +66,14 @@ object DemoCards {
     fun handover(): Parcel {
         val gift = parcel("Birthday gift")
         return gift.copy(carrierData = (gift.carrierData ?: CarrierData()).copy(activeTrackingCarrier = CarrierId.SwissPost, originalCarrier = gift.carrier))
+    }
+
+    /**
+     * The film rolls at their label, with Peek AI's doubt on An Post's day: parcels with only their label came after
+     * the carrier's day 62 times in 100.
+     */
+    fun doubted(language: AppLanguage = AppLanguage.En): Parcel = parcel("35mm film rolls", language).let { rolls ->
+        rolls.copy(peekAi = PeekAi(says = PeekAiSays.Later, why = PeekAiWhy.Label, sure = 0.62, carrierDay = rolls.expectedDelivery?.take(10)))
     }
 
     /** A parcel nobody has answered for yet, whose number points to GLS, which does not list it yet (A-S103). */

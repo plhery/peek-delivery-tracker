@@ -68,16 +68,18 @@ fun currentPeekAi(ai: PeekAi?, now: Instant = AppClock.now()): PeekAi? {
             val at = now.atZone(ZoneId.systemDefault())
             ai.takeIf { String.format(Locale.ROOT, "%02d:%02d", at.hour, at.minute) < time }
         }
-        // Earlier than the carrier's date holds until that date comes; the other days, until their own has passed.
+        // Earlier than the carrier's date holds until that date comes; a doubt on it, until it has passed; the other
+        // days, until their own has.
         PeekAiSays.Sooner -> ai.takeIf { ai.carrierDay.let { it == null || it > today } }
+        PeekAiSays.Later -> ai.takeIf { ai.carrierDay.let { it != null && it >= today } }
         else -> ai.takeIf { ai.day.let { it == null || it >= today } }
     }
 }
 
 /**
  * When [currentPeekAi] stops holding, for a widget drawn while the app is closed and a screen left open: the moment the
- * server gives, else the hour it named, the start of the carrier's day for "maybe sooner" or the end of its day. None
- * while it holds all along.
+ * server gives, else the hour it named, the start of the carrier's day for "maybe sooner", the end of the carrier's day
+ * for "maybe later", or the end of its own day. None while it holds all along.
  */
 fun peekAiUntil(ai: PeekAi, zone: ZoneId = ZoneId.systemDefault()): Instant? {
     ai.endsAtMoment?.let { return it }
@@ -91,6 +93,7 @@ fun peekAiUntil(ai: PeekAi, zone: ZoneId = ZoneId.systemDefault()): Instant? {
             day.atTime(time).atZone(zone).toInstant()
         }
         PeekAiSays.Sooner -> start(ai.carrierDay)
+        PeekAiSays.Later -> after(ai.carrierDay)
         else -> after(ai.day)
     }
 }
@@ -117,6 +120,12 @@ fun parcelPeekAi(parcel: Parcel, now: Instant = AppClock.now()): PeekAi? {
     if (parcel.isArchived || parcel.currentStage in notDue) return null
     return currentPeekAi(parcel.peekAi, now)
 }
+
+/**
+ * Whether Peek AI doubts the carrier's date ("maybe later"). The date stays where it is, with Peek AI's "?" after it,
+ * where its other estimates are words after its name; the parcel's page says how often such a date was missed.
+ */
+val PeekAi?.doubts: Boolean get() = this?.says == PeekAiSays.Later
 
 /**
  * When what Peek AI says of the parcel on a card can next change, for a list left open: the moment its estimate ends
@@ -190,15 +199,16 @@ private fun Localizer.cardWords(ai: PeekAi, estimate: String?, now: Instant): St
     PeekAiSays.ThisWeek -> text("peekAi.card.thisWeek")
     PeekAiSays.ByEndOfNextWeek -> text("peekAi.card.byEndOfNextWeek")
     PeekAiSays.Sooner -> text("peekAi.card.sooner")
+    PeekAiSays.Later -> text("peekAi.card.later")
 }
 
 /**
  * Peek AI's words on a parcel's card while `show` is on and its call holds: none once the parcel has arrived, nor while
- * Peek AI says nothing.
+ * Peek AI says nothing, nor for its doubt on the carrier's date, which is a "?" after that date ([parcelPeekAiDoubt]).
  */
 fun Localizer.parcelPeekAiWords(parcel: Parcel, show: Boolean, now: Instant = AppClock.now()): String? {
     if (!show || parcelCompletionDate(parcel, now) != null) return null
-    val ai = parcelPeekAi(parcel, now) ?: return null
+    val ai = parcelPeekAi(parcel, now)?.takeUnless { it.doubts } ?: return null
     // The carrier's estimate as the card shows it, beside which Peek AI says "unlikely".
     val estimate = if (parcelDeliveryEstimate(parcel, now) != null) shownEstimate(parcel, now) else null
     return peekAiCardWords(ai, estimate, now)
@@ -212,6 +222,27 @@ fun Localizer.parcelPeekAiLikelyShown(parcel: Parcel, show: Boolean, now: Instan
     if (!show || parcelCompletionDate(parcel, now) != null) return false
     val ai = parcelPeekAi(parcel, now) ?: return false
     return peekAiCardLikely(ai, now) != null
+}
+
+/**
+ * Peek AI's doubt on the carrier's date where a card, a row or the parcel's page shows that date, while `show` is on and
+ * the call holds: what a screen reader hears in the mark's place ("Peek AI: maybe later"), counted as
+ * `peek-ai-doubt-shown`. None where the place shows no carrier's date, nor once the parcel has arrived.
+ */
+fun Localizer.parcelPeekAiDoubt(parcel: Parcel, show: Boolean, now: Instant = AppClock.now()): String? {
+    if (!show || parcelCompletionDate(parcel, now) != null || parcelDeliveryEstimate(parcel, now) == null) return null
+    if (!parcelPeekAi(parcel, now).doubts) return null
+    return text("peekAi.says", mapOf("words" to text("peekAi.card.later")))
+}
+
+/**
+ * The expected day as a widget or another plain line writes it ([Localizer.parcelExpectedDay]), with Peek AI's "?" while
+ * `show` is on and it doubts the carrier's date: "expected tomorrow?". Notifications, shared words and titles keep the
+ * day plain.
+ */
+fun Localizer.peekAiExpectedDay(parcel: Parcel, show: Boolean, now: Instant = AppClock.now()): String? {
+    val day = parcelExpectedDay(parcel, now) ?: return null
+    return if (show && parcelPeekAi(parcel, now).doubts) text("peekAi.doubted", mapOf("date" to day)) else day
 }
 
 /**
@@ -232,6 +263,7 @@ private fun Localizer.claimWords(ai: PeekAi, now: Instant): String = when (ai.sa
     PeekAiSays.TodayOrTomorrow -> text("peekAi.claim.todayOrTomorrow")
     PeekAiSays.ThisWeek -> text("peekAi.claim.thisWeek")
     PeekAiSays.ByEndOfNextWeek -> text("peekAi.claim.byEndOfNextWeek")
+    PeekAiSays.Later -> text("peekAi.claim.later")
     PeekAiSays.Sooner -> {
         val today = now.atZone(ZoneId.systemDefault()).toLocalDate()
         val day = ai.day
@@ -263,7 +295,9 @@ fun Localizer.peekAiCarrierWord(ai: PeekAi, carrier: String, estimate: String?):
         ai.why == PeekAiWhy.MissedDate -> text("peekAi.carrier.wasDue", named)
         ai.why == PeekAiWhy.OutForDelivery -> text("peekAi.carrier.noHour", named)
         ai.why == PeekAiWhy.NoOutForDelivery || ai.why == PeekAiWhy.LateOut -> text("peekAi.carrier.saysToday", named)
-        ai.why == PeekAiWhy.Ahead && ai.carrierDay != null -> text("peekAi.carrier.saysDate", named + ("date" to calendar(ai.carrierDay!!)))
+        // A doubt is on the date the page gives, in the page's own words; a copy kept without one names the day doubted.
+        (ai.why == PeekAiWhy.Ahead || (ai.doubts && estimate == null)) && ai.carrierDay != null ->
+            text("peekAi.carrier.saysDate", named + ("date" to calendar(ai.carrierDay!!)))
         estimate != null -> text("peekAi.carrier.saysDate", named + ("date" to estimate))
         else -> text("peekAi.carrier.noDate", named)
     }
@@ -317,6 +351,12 @@ fun Localizer.peekAiWhy(ai: PeekAi, carrier: String, now: Instant = AppClock.now
         PeekAiWhy.MissedDate -> text("peekAi.why.missedDate", named)
         PeekAiWhy.Ahead -> text("peekAi.why.ahead", named + ("date" to (ai.carrierDay?.let { calendar(it, now) } ?: "")))
         PeekAiWhy.NoDate -> withLastStep(text("peekAi.why.noDate", named), ai, now)
+        // A doubt says how often such a date was missed, here and not only in the sheet: the figure is what it has to say.
+        PeekAiWhy.Label -> text("peekAi.why.label", named + ("n" to timesInTen(ai.sure)))
+        PeekAiWhy.Behind -> text(
+            "peekAi.why.behind",
+            named + ("date" to (ai.carrierDay?.let { calendar(it, now) } ?: "")) + ("n" to timesInTen(ai.sure)),
+        )
     }
 }
 
@@ -337,6 +377,8 @@ fun Localizer.peekAiReason(ai: PeekAi, carrier: String, now: Instant = AppClock.
         PeekAiWhy.MissedDate -> text("peekAi.reason.missedDate")
         PeekAiWhy.Ahead -> text("peekAi.reason.ahead")
         PeekAiWhy.NoDate -> withLastStep(text("peekAi.reason.noDate"), ai, now)
+        PeekAiWhy.Label -> text("peekAi.reason.label", mapOf("carrier" to carrier))
+        PeekAiWhy.Behind -> text("peekAi.reason.behind")
     }
 }
 
@@ -361,6 +403,8 @@ private fun Localizer.peekAiCounted(ai: PeekAi, carrier: String, now: Instant): 
         PeekAiWhy.LateOut -> text("peekAi.counted.lateOut.$about")
         PeekAiWhy.Ahead -> text("peekAi.counted.ahead.$about")
         PeekAiWhy.NoDate -> withLastStep(text("peekAi.counted.noDate.$about"), ai, now)
+        PeekAiWhy.Label -> text("peekAi.counted.label.$about", mapOf("carrier" to carrier))
+        PeekAiWhy.Behind -> text("peekAi.counted.behind.$about")
         PeekAiWhy.MissedDate -> null
     }
 }
@@ -370,10 +414,16 @@ private fun timesInTen(share: Double): Int = floor(share * 10 + 1e-9).toInt().co
 
 /**
  * How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often its
- * likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10."
+ * likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10." A doubt says how
+ * often such parcels came after their carrier's date, which is all it claims.
  */
 fun Localizer.peekAiRecord(ai: PeekAi, now: Instant = AppClock.now()): String {
-    val record = text(if (ai.says == PeekAiSays.NotToday) "peekAi.sure.hour" else "peekAi.sure.parcels", mapOf("n" to timesInTen(ai.sure)))
+    val key = when (ai.says) {
+        PeekAiSays.Later -> "peekAi.sure.later"
+        PeekAiSays.NotToday -> "peekAi.sure.hour"
+        else -> "peekAi.sure.parcels"
+    }
+    val record = text(key, mapOf("n" to timesInTen(ai.sure)))
     val sure = ai.likelySure ?: return record
     if (peekAiLikely(ai, now) == null) return record
     val likely = text("peekAi.sure.likely", mapOf("n" to timesInTen(sure)))

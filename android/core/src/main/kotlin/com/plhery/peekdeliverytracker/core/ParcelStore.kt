@@ -2952,16 +2952,20 @@ class ParcelStore(
         // As JSONEncoder.deliveryTracker writes the iPhone's models.
         private val exportEncoder = JsonEncoder(sortedKeys = true, swiftKeys = true)
 
-        /** `midnights` are those the details are also worded for, as the widgets show them while the app stays closed. */
+        /**
+         * `midnights` are those the details are also worded for, as the widgets show them while the app stays closed. A
+         * day Peek AI doubts takes its "?" while `showPeekAi` ([peekAiExpectedDay]).
+         */
         fun nextDeliveries(
             parcels: List<Parcel>,
             localizer: Localizer,
             now: Instant = AppClock.now(),
             midnights: List<Instant> = emptyList(),
+            showPeekAi: Boolean = true,
         ): List<DeliveryWidgetParcel> {
             val ordered = ParcelOrganizer.visible(parcels, query = "", status = ParcelStatusFilter.Active, carrier = null, sort = ParcelSort.Eta, now = now)
             return ordered.map { parcel ->
-                val item = widgetParcel(parcel, localizer, now, midnights) { localizer.parcelExpectedDay(parcel, it) }
+                val item = widgetParcel(parcel, localizer, now, midnights) { localizer.peekAiExpectedDay(parcel, showPeekAi, it) }
                 // Where its line holds one or the other, a parcel the carrier has keeps its day, which says it is
                 // expected; one not handed over yet keeps its stage, as a label's date often doesn't hold, and so does
                 // one that needs the reader ("At customs"), which its day alone would read as on its way.
@@ -3007,7 +3011,7 @@ class ParcelStore(
                 }
             // The iPhone's nextDeliveries estimates with Date() rather than this `now`; passing it on can only make the two agree.
             val ordered = DeliveryWidgetSelection.ordered(
-                onTheWay = nextDeliveries(parcels, localizer, now, days), delivered = delivered, now = now,
+                onTheWay = nextDeliveries(parcels, localizer, now, days, showPeekAi), delivered = delivered, now = now,
             )
             // What the widget shows besides: where the app's list puts each parcel, which is its Next up, the
             // carrier shown, and the last steps of the first parcels. Whichever ends up alone in the list is among

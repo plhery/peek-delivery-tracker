@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import XCTest
 @testable import PeekDeliveryTracker
 
@@ -275,6 +276,160 @@ final class PeekAiTests: XCTestCase {
         XCTAssertEqual(english.peekAiRecord(notToday), "Right 8 times in 10 at this hour.")
         XCTAssertEqual(english.peekAiRecord(noDate), "Right 8 times in 10 on parcels like this one.")
         XCTAssertEqual(english.peekAiRecord(with(noDate) { $0.sure = 0.95 }), "Right 9 times in 10 on parcels like this one.")
+    }
+
+    // MARK: Its doubt on the carrier's date
+
+    /// The carrier gave a day while the parcel has only its label: such parcels came after it 62 times in 100.
+    private let label = PeekAi(says: .later, why: .label, sure: 0.62, carrierDay: "2026-11-25")
+    /// The carrier's day is the next delivery day, and parcels with scans like this one's often came after theirs.
+    private let behind = PeekAi(
+        says: .later, why: .behind, sure: 0.58, carrierDay: "2026-11-25",
+        days: [("2026-11-25", 0.42), ("2026-11-26", 0.35), ("2026-11-27", 0.15)].map { PeekAiDay(day: $0, p: $1) }
+    )
+
+    /// A label's parcel, the carrier's day tomorrow, and Peek AI's doubt on it.
+    private func doubted(_ ai: PeekAi? = nil) -> Parcel {
+        var parcel = Parcel(id: UUID(), trackingNumber: "TEST0000000013", label: "Winter boots", carrier: .ups,
+                            createdAt: "2026-11-20T08:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.trackingEvents = [event(parcel, .registered)]
+        parcel.expectedDelivery = "2026-11-25"
+        parcel.peekAi = ai ?? label
+        return parcel
+    }
+
+    /// As every call it holds until the moment the server gives; a copy without one, until the carrier's day has passed.
+    func testADoubtHoldsUntilTheCarriersDayHasPassed() {
+        XCTAssertEqual(label.current(at: now), label)
+        XCTAssertEqual(label.current(at: at(2026, 11, 25, 23, 59)), label)
+        XCTAssertNil(label.current(at: at(2026, 11, 26, 0, 1)))
+        XCTAssertNil(with(label) { $0.carrierDay = nil }.current(at: now), "No day to doubt")
+        XCTAssertEqual(label.end(after: now), at(2026, 11, 26))
+        let ends = with(label) { $0.endsAt = DateParser.isoString(at(2026, 11, 25, 18)) }
+        XCTAssertEqual(ends.current(at: at(2026, 11, 25, 17, 59)), ends)
+        XCTAssertNil(ends.current(at: at(2026, 11, 25, 18)))
+    }
+
+    /// On a card it is no words after Peek AI's name but a "?" after the carrier's date, which VoiceOver reads as
+    /// "Peek AI: maybe later", where Settings shows Peek AI and the parcel is on its way with a date of the carrier's.
+    func testADoubtIsAMarkAfterTheCarriersDateOnACardNotAPhrase() {
+        var parcel = doubted()
+        XCTAssertNil(english.parcelPeekAiWords(parcel, shown: true, now: now))
+        XCTAssertFalse(english.parcelPeekAiLikelyShown(parcel, shown: true, now: now))
+        XCTAssertTrue(english.parcelPeekAiDoubts(parcel, shown: true, now: now))
+        XCTAssertEqual(english.peekAiDoubtSaid, "Peek AI: maybe later")
+        XCTAssertEqual(english.parcelExpectedDay(parcel, now: now), "expected tomorrow")
+        XCTAssertFalse(english.parcelPeekAiDoubts(parcel, shown: false, now: now))
+        XCTAssertFalse(english.parcelPeekAiDoubts(parcel, shown: true, now: at(2026, 11, 26, 9)))
+        parcel.trackingEvents.append(event(parcel, .delivered))
+        XCTAssertFalse(english.parcelPeekAiDoubts(parcel, shown: true, now: now), "Not once the parcel has arrived")
+        parcel = doubted()
+        parcel.archivedAt = "2026-11-24T10:00:00Z"
+        XCTAssertFalse(english.parcelPeekAiDoubts(parcel, shown: true, now: now))
+        parcel = doubted()
+        parcel.expectedDelivery = nil
+        XCTAssertFalse(english.parcelPeekAiDoubts(parcel, shown: true, now: now), "Where no carrier's date shows, nothing")
+        XCTAssertEqual(english.peekAiCardWords(label, estimate: "2026-11-25", now: now), "maybe later")
+    }
+
+    /// The page's card says "maybe later" and, as its why, how often such a date was missed.
+    func testADoubtSaysOnThePageHowOftenSuchADateWasMissed() {
+        XCTAssertEqual(english.peekAiClaim(label, now: now), "maybe later")
+        XCTAssertEqual(english.peekAiHeading(label, now: now), "Maybe later")
+        XCTAssertEqual(english.peekAiWhy(label, carrier: "UPS", now: now),
+                       "UPS hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.")
+        XCTAssertEqual(english.peekAiWhy(behind, carrier: "DPD", now: now),
+                       "DPD says Wed 25 Nov. Parcels with scans like this one’s arrived after the carrier’s date 5 times in 10.")
+    }
+
+    /// The sheet: the carrier's date in the page's words (the day doubted on a copy without one), why, and how often
+    /// such parcels came after it, never how often Peek AI was right.
+    func testADoubtsSheetSaysWhatTheCarrierSaysWhyAndHowSure() throws {
+        XCTAssertEqual(english.peekAiCarrierWord(label, carrier: "UPS", estimate: "tomorrow"), "UPS says tomorrow")
+        XCTAssertEqual(english.peekAiCarrierWord(label, carrier: "UPS", estimate: nil), "UPS says Wed 25 Nov")
+        XCTAssertEqual(english.peekAiReason(label, carrier: "UPS", now: now),
+                       "UPS gave this date before scanning the parcel. Parcels Peek has followed that had a date this early often arrived after it.")
+        XCTAssertEqual(english.peekAiReason(with(label) { $0.parcelsAbout = .dozens }, carrier: "UPS", now: now),
+                       "UPS gave this date before scanning the parcel. Of dozens of parcels Peek has followed that had a date this early, many arrived after it.")
+        XCTAssertEqual(english.peekAiReason(behind, carrier: "DPD", now: now), english.text("peekAi.reason.behind"))
+        XCTAssertEqual(english.peekAiReason(with(behind) { $0.parcelsAbout = .thousands }, carrier: "DPD", now: now),
+                       "The carrier’s date is the next delivery day. Of thousands of parcels Peek has followed with scans like this one’s that close to their date, many arrived after it.")
+        XCTAssertEqual(english.peekAiRecord(label), "Parcels like this one arrived after the carrier’s date 6 times in 10.")
+        XCTAssertEqual(english.peekAiRecord(behind), "Parcels like this one arrived after the carrier’s date 5 times in 10.")
+        XCTAssertNil(english.peekAiStrip(label, now: now))
+        let strip = try XCTUnwrap(english.peekAiStrip(behind, now: now))
+        XCTAssertEqual(strip.cells.map(\.carrier), [true, false, false])
+    }
+
+    /// A widget has no room for the mark: its day takes a "?" ("expected tomorrow?") in place of a Peek AI line, while
+    /// Settings shows Peek AI and the doubt holds.
+    func testAWidgetWritesADoubtedDayWithAQuestionMark() throws {
+        let parcel = doubted()
+        let shown = try XCTUnwrap(ParcelStore.widgetDeliveries(of: [parcel], localizer: english, peekAi: true, now: now).first)
+        XCTAssertEqual(shown.listLine.day, "expected tomorrow?")
+        XCTAssertNil(shown.peekAi)
+        XCTAssertNil(shown.peekAiAlone)
+        XCTAssertEqual(shown.worded(at: at(2026, 11, 25, 9)).listLine.day, "expected today?")
+        XCTAssertFalse(shown.worded(at: at(2026, 11, 26, 9)).detail.contains("?"), "Gone once the day has passed")
+        let hidden = try XCTUnwrap(ParcelStore.widgetDeliveries(of: [parcel], localizer: english, now: now).first)
+        XCTAssertEqual(hidden.listLine.day, "expected tomorrow")
+        XCTAssertEqual(english.parcelExpectedDay(parcel, peekAi: true, now: now), "expected tomorrow?")
+        english.language = .fr
+        XCTAssertEqual(english.parcelExpectedDay(parcel, peekAi: true, now: now), "prévu demain\u{202F}?")
+        english.language = .es
+        XCTAssertEqual(english.parcelExpectedDay(parcel, peekAi: true, now: now), "¿previsto mañana?")
+    }
+
+    /// As src/lib/peekAiDoubtShown.ts: the mark counts as shown once a day for each parcel.
+    func testADoubtCountsAsShownOnceADayForEachParcel() throws {
+        PeekAiDoubtShown.reset()
+        defer { PeekAiDoubtShown.reset() }
+        let calendar = Calendar(identifier: .gregorian)
+        let first = UUID()
+        XCTAssertEqual(PeekAiDoubtShown.action, "peek-ai-doubt-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(PeekAiDoubtShown.action))
+        XCTAssertTrue(PeekAiDoubtShown.take(first, now: now, calendar: calendar))
+        XCTAssertFalse(PeekAiDoubtShown.take(first, now: now.addingTimeInterval(3_600), calendar: calendar))
+        XCTAssertTrue(PeekAiDoubtShown.take(UUID(), now: now, calendar: calendar))
+        XCTAssertTrue(PeekAiDoubtShown.take(first, now: now.addingTimeInterval(86_400), calendar: calendar))
+    }
+
+    /// The cards and the page's parts as drawn: the date followed by the "?" in Peek AI's pill, no phrase.
+    func testADoubtsMarkIsDrawnAfterTheDate() throws {
+        func render(_ view: some View, name: String, width: CGFloat = 390) throws -> CGImage {
+            let renderer = ImageRenderer(content: view.frame(width: width).environmentObject(english))
+            renderer.scale = 2
+            let image = try XCTUnwrap(renderer.cgImage)
+            let attachment = XCTAttachment(image: UIImage(cgImage: image))
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            return image
+        }
+        func pixels(_ image: CGImage) -> Data? { image.dataProvider?.data as Data? }
+        // The cards draw at this moment: the carrier's day is tomorrow on this device's clock.
+        let today = Date()
+        let tomorrow = PeekAi.day(of: today.addingTimeInterval(86_400))
+        var parcel = doubted(with(label) { $0.carrierDay = tomorrow })
+        parcel.expectedDelivery = tomorrow
+        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: parcel.id, stage: .registered, description: "",
+                                               occurredAt: DateParser.isoString(today.addingTimeInterval(-3_600)))]
+        var plain = parcel
+        plain.peekAi = nil
+        for kind in [ParcelListCardPicture.Kind.card, .nextUp] {
+            let with = try render(ParcelListCardPicture(parcel: parcel, kind: kind), name: "doubt-\(kind)")
+            let without = try render(ParcelListCardPicture(parcel: plain, kind: kind), name: "doubt-\(kind)-plain")
+            XCTAssertNotEqual(pixels(with), pixels(without), "\(kind)")
+            let off = try render(ParcelListCardPicture(parcel: parcel, kind: kind).environment(\.showsPeekAi, false), name: "doubt-\(kind)-off")
+            XCTAssertEqual(pixels(off), pixels(without), "\(kind)")
+        }
+        let ai = try XCTUnwrap(parcel.peekAi)
+        let page = VStack(alignment: .leading, spacing: 12) {
+            Text(english.parcelPageDate(parcel, frozen: false)?.text ?? "").font(.caption).peekAiDoubt(english.peekAiDoubtSaid)
+            PeekAiCard(parcel: parcel, ai: ai, now: today) { _ in }
+        }
+        .padding(18)
+        _ = try render(page, name: "doubt-page")
     }
 
     func testItAddsItsLikeliestDayToAClaimThatSaysByWhenAndToACardOnlyAfterAWeekOrSooner() {
@@ -583,6 +738,13 @@ final class PeekAiTests: XCTestCase {
             XCTAssertNil(shared.peekAi, peekAi)
         }
         XCTAssertEqual(try decoder.decode(PublicPackage.self, from: Data(package(read).utf8)).peekAi?.day, "2026-11-26")
+        // A doubt on the carrier's date reads, with no day of its own.
+        let doubt = #"{"says":"later","why":"label","sure":0.62,"carrier_day":"2026-11-25","ends_at":"2026-11-26T00:00:00+01:00","parcels_about":"dozens"}"#
+        let later = try decoder.decode(Parcel.self, from: Data(package(doubt).utf8)).peekAi
+        XCTAssertEqual(later?.says, .later)
+        XCTAssertEqual(later?.why, .label)
+        XCTAssertEqual(later?.carrierDay, "2026-11-25")
+        XCTAssertEqual(later?.parcelsAbout, .dozens)
     }
 
     // MARK: The sheet

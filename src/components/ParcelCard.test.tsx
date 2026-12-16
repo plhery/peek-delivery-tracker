@@ -25,23 +25,39 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('a card’s day', () => {
-  it('gives no day while the carrier has only the label, whose day often doesn’t hold', () => {
+  /** Peek AI's doubt on the carrier's day: parcels with only a label came after theirs 62 times in 100. */
+  const doubted: ParcelWithEvents = { ...labelOnly, peekAi: { says: 'later', why: 'label', carrier_day: '2026-11-27', sure: 0.62 } };
+
+  it('is the carrier’s while it has only the label, as for any other parcel', () => {
     render(<ParcelCard parcel={labelOnly} onOpen={vi.fn()} />);
     const card = screen.getByRole('button', { name: /Winter coat/ });
-    expect(card.querySelector('.parcel-card__eta')).toBeNull();
-    expect(card).not.toHaveTextContent(/today|expected|Planzer says/);
-    expect(card).not.toHaveAccessibleName(/today|expected/);
+    expect(card.querySelector('.parcel-card__top > .parcel-card__eta')).toHaveTextContent(/^expected today$/);
+    expect(card.querySelector('.peek-ai-doubt')).toBeNull();
+    expect(card).toHaveAccessibleName(/expected: today/);
+    expect(card).not.toHaveAccessibleName(/Peek AI/);
+    expect(trackAction).not.toHaveBeenCalledWith('peek-ai-doubt-shown');
   });
 
-  it('gives the stage alone on Next up', () => {
-    render(<ParcelCard parcel={labelOnly} variant="hero" onOpen={vi.fn()} />);
+  it('takes Peek AI’s “?” while it doubts the day, in place of words after its name, and is counted shown', () => {
+    render(<ParcelCard parcel={doubted} onOpen={vi.fn()} />);
+    const card = screen.getByRole('button', { name: /Winter coat/ });
+    const day = card.querySelector('.parcel-card__top > .parcel-card__eta');
+    expect(day).toHaveTextContent(/^expected today\?$/);
+    expect(day?.querySelector('.peek-ai-doubt')).toHaveAccessibleName('Peek AI: maybe later');
+    expect(card.querySelector('.peek-ai-phrase')).toBeNull();
+    expect(card).toHaveAccessibleName(/expected: today\. Peek AI: maybe later/);
+    expect(trackAction).toHaveBeenCalledWith('peek-ai-doubt-shown');
+  });
+
+  it('takes it on Next up too, after the stage and the day', () => {
+    render(<ParcelCard parcel={doubted} variant="hero" onOpen={vi.fn()} />);
     const summary = screen.getByRole('button', { name: /Winter coat/ }).querySelector('.parcel-card__summary');
-    expect(summary?.querySelector('.parcel-card__eta')).toBeNull();
     expect(summary?.querySelector('.parcel-card__state')).toHaveTextContent('Label created');
-    expect(summary).not.toHaveTextContent(/today/);
+    expect(summary?.querySelector('.parcel-card__eta')).toHaveTextContent(/^expected today\?$/);
+    expect(summary?.querySelector('.peek-ai-phrase')).toBeNull();
   });
 
-  it('says the day is expected again once the parcel moves', () => {
+  it('says the day is expected once the parcel moves', () => {
     const moving = { ...labelOnly, events: [...labelOnly.events,
       { id: 'scan', parcelId: 'parcel', stage: 'in_transit' as const, description: 'Scan', occurredAt: new Date(2026, 10, 27, 9, 0).toISOString() }] };
     render(<ParcelCard parcel={moving} onOpen={vi.fn()} />);

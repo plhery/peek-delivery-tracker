@@ -114,7 +114,8 @@ carrier picked, with a note once the number settles.
 Peek AI, the server's `peekAi` on a parcel ([ARCHITECTURE.md](../docs/ARCHITECTURE.md)), is worded
 as the web words it (`PeekAi.swift`): a line on the card, beside the status on Next up, and on the
 parcel's page a short card whose (i) opens the days or hours shaded by their chance, why, how sure and its switch
-(`PeekAiViews.swift`). It shows only while the parcel is on its way and its call still holds: until
+(`PeekAiViews.swift`). A call that the carrier's date may slip (`later`) is no line on a card: the date keeps its
+place, followed by Peek AI's sparkle and a "?" (`PeekAiDoubt`), on the card, Next up and the page. It shows only while the parcel is on its way and its call still holds: until
 the moment the server gives (`endsAt`), whatever the device's zone. The sheet closes when it ends.
 One the app cannot read, in a newer server's words, is left out and the parcel kept.
 Settings has the same switch: the device keeps the choice, and an account's follows it
@@ -261,8 +262,8 @@ former. Server settings are in [DEPLOYMENT.md](../docs/DEPLOYMENT.md).
   and Next up for the coming week, the days around each delivery estimate and the end of each delivery round, and the
   widget and Siri's Next delivery read the words for the moment they show: "tomorrow" reads "today" on the day, last
   night's delivery "yesterday", and a passed estimate gives way to the status. An estimate says it is expected
-  ("expected tomorrow"), as a bare day reads as the day a parcel came; while the carrier has only the label, it is the
-  carrier's word ("Planzer says tomorrow"), as such a day often doesn't hold. A row too narrow for the stage and the day
+  ("expected tomorrow"), as a bare day reads as the day a parcel came; while Peek AI doubts the carrier's day, the day
+  is asked ("expected tomorrow?"). A row too narrow for the stage and the day
   keeps the day only for a parcel the carrier has that needs nothing of the reader (`dayAlone`): "At customs" stays. A parcel out for delivery leads the
   widgets and Siri's answer until its round ends, at midnight on the carrier's clock, then waits among the others, its
   row saying "In transit" until a scan comes. The widget's timeline has an entry at those midnights, at the end of each round, and at

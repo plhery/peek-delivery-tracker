@@ -788,6 +788,86 @@ describe('a model trained on the hour', () => {
     expect(ai(out({ carrier: 'china-post', last_synced_at: '2026-11-20T20:00:00Z' }), '2026-11-20T20:30:00Z', hourly())).toBeNull();
   });
 
+  describe("doubting the carrier's day", () => {
+    const LABEL = [scan('registered', '2026-11-19T09:00:00Z')];
+    const doubting = (F?: readonly number[], doubt: PeekAiHourly['doubt'] = { label: { sure: 0.62, parcels: 20 }, behind: { ahead: 1, steps: [[0.8, 0.58], [0.9, 0.66]], parcels: 80 } }) =>
+      hourly(F, { doubt });
+
+    it('says maybe later of a day the carrier names while the parcel has only its label, with how often such parcels came after it', () => {
+      // Friday afternoon: the carrier says Saturday. Twenty parcels are too few to name as dozens.
+      expect(ai(row({ expected_delivery: '2026-11-21' }, LABEL), at, doubting())).toEqual({
+        says: 'later', why: 'label', carrier_day: '2026-11-21', sure: 0.62, ends_at: '2026-11-22T00:00:00+01:00',
+      });
+      // A day far ahead, and today's until the day is over.
+      expect(ai(row({ expected_delivery: '2026-12-02' }, LABEL), at, doubting())).toMatchObject({ says: 'later', carrier_day: '2026-12-02' });
+      expect(ai(row({ expected_delivery: '2026-11-20T18:00:00+01:00' }, LABEL), at, doubting()))
+        .toMatchObject({ says: 'later', why: 'label', carrier_day: '2026-11-20', ends_at: '2026-11-21T00:00:00+01:00' });
+      // No date, a date gone by, a check too old to tell that it still hasn't moved.
+      expect(ai(row({}, LABEL), at, doubting())).toBeNull();
+      expect(ai(row({ expected_delivery: '2026-11-19' }, LABEL), at, doubting())).toBeNull();
+      expect(ai(row({ expected_delivery: '2026-11-21', last_synced_at: '2026-11-18T14:00:00Z' }, LABEL), at, doubting())).toBeNull();
+      // A model that measured no such doubt, one whose measure fell under every other time, a carrier it is not said for.
+      expect(ai(row({ expected_delivery: '2026-11-21' }, LABEL), at, hourly())).toBeNull();
+      expect(ai(row({ expected_delivery: '2026-11-21' }, LABEL), at, doubting(undefined, { label: { sure: 0.49 } }))).toBeNull();
+      expect(ai(row({ expected_delivery: '2026-11-21' }, LABEL), at, doubting(undefined, { label: { sure: 0.62 }, quiet: ['swiss-post'] }))).toBeNull();
+      // Many parcels are named in words.
+      expect(ai(row({ expected_delivery: '2026-11-21' }, LABEL), at, doubting(undefined, { label: { sure: 0.62, parcels: 240 } })))
+        .toMatchObject({ says: 'later', parcels_about: 'hundreds' });
+    });
+
+    it('says nothing of a parcel with only its label when the carrier names no day, as before', () => {
+      expect(ai(row({}, LABEL), at, doubting())).toBeNull();
+      expect(ai(row({}, LABEL), at, blob())).toBeNull();
+      expect(ai(row({ expected_delivery: '2026-11-21' }, LABEL), at, blob())).toBeNull();
+    });
+
+    it("says maybe later of the next delivery day when the model finds the parcel behind, from the chance it was measured at", () => {
+      // Saturday is the next day Swiss Post delivers: 85 in 100 that it comes after it.
+      const behind = ai(row({ expected_delivery: '2026-11-21' }), at, doubting([0.02, 0.15, 0.6, 0.99]))!;
+      expect(behind).toMatchObject({
+        says: 'later', why: 'behind', carrier_day: '2026-11-21', sure: 0.58, parcels_about: 'dozens', ends_at: '2026-11-22T00:00:00+01:00',
+      });
+      expect(behind.days?.map(({ day }) => day)).toEqual(['2026-11-20', '2026-11-21', '2026-11-23', '2026-11-24']);
+      expect(behind).not.toHaveProperty('day');
+      // A higher chance, a higher step.
+      expect(ai(row({ expected_delivery: '2026-11-21' }), at, doubting([0.01, 0.05, 0.6, 0.99]))).toMatchObject({ says: 'later', sure: 0.66 });
+      // Not behind enough, and a day further ahead than the measure went.
+      expect(ai(row({ expected_delivery: '2026-11-21' }), at, doubting([0.02, 0.3, 0.6, 0.99]))).toBeNull();
+      expect(ai(row({ expected_delivery: '2026-11-23' }), at, doubting([0.02, 0.05, 0.1, 0.99]))).toBeNull();
+      // A Sunday is one delivery day away too: Saturday.
+      expect(ai(row({ expected_delivery: '2026-11-22' }), at, doubting([0.02, 0.05, 0.1, 0.99]))).toMatchObject({ says: 'later', carrier_day: '2026-11-22' });
+      // A carrier it is not said for, and a model with no such measure.
+      expect(ai(row({ expected_delivery: '2026-11-21' }), at, doubting([0.02, 0.15, 0.6, 0.99], { behind: { ahead: 1, steps: [[0.8, 0.58]] }, quiet: ['swiss-post'] }))).toBeNull();
+      expect(ai(row({ expected_delivery: '2026-11-21' }), at, hourly([0.02, 0.15, 0.6, 0.99]))).toBeNull();
+    });
+
+    it('still says maybe sooner where that holds, and doubts a day in a window of days', () => {
+      expect(ai(row({ expected_delivery: '2026-11-24' }), at, doubting([0.02, 0.85, 0.95, 0.99]))).toMatchObject({ says: 'sooner' });
+      const window = row({ expected_delivery: '2026-11-21', carrier_data: { timezone: 'Europe/Zurich', expected_delivery_from: '2026-11-20' } });
+      expect(ai(window, at, doubting([0.02, 0.15, 0.6, 0.99]))).toMatchObject({ says: 'later', why: 'behind', carrier_day: '2026-11-21' });
+    });
+
+    it('is stored with the estimates served, to be counted right when the parcel came after that day', () => {
+      const parcel = row({ id: '00000000-0000-4000-8000-000000000205', expected_delivery: '2026-11-21' }, LABEL);
+      const made = peekAiCall(parcel, parcel, new Date(at), doubting())!;
+      expect(shownEstimate(parcel, made, new Date(at))).toMatchObject({
+        says: 'later', why: 'label', day: null, carrier_day: '2026-11-21', ends_at: '2026-11-22T00:00:00+01:00', sure: 0.62, carrier_expected: '2026-11-21',
+      });
+    });
+
+    it('is read only when well formed', () => {
+      expect(peekAiBlobFrom(doubting())).not.toBeNull();
+      expect(peekAiBlobFrom(doubting(undefined, {}))).not.toBeNull();
+      const broken = (doubt: unknown) => peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, doubt } });
+      expect(broken({ label: {} })).toBeNull();
+      expect(broken({ label: { sure: 0.6, parcels: 'many' } })).toBeNull();
+      expect(broken({ behind: { ahead: 1, steps: [[0.8]] } })).toBeNull();
+      expect(broken({ behind: { steps: [[0.8, 0.58]] } })).toBeNull();
+      expect(broken({ quiet: [1] })).toBeNull();
+      expect(broken('none')).toBeNull();
+    });
+  });
+
   it('is accepted only with every part read of it', () => {
     expect(peekAiBlobFrom(hourly())).not.toBeNull();
     const without = (part: keyof PeekAiHourly) => {

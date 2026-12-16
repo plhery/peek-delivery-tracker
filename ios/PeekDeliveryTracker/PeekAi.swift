@@ -63,6 +63,10 @@ extension PeekAi {
             // Earlier than the carrier's date holds until that date comes.
             guard let carrierDay, !carrierDay.isEmpty else { return self }
             return carrierDay > today ? self : nil
+        case .later:
+            // A doubt on the carrier's date holds until that date has passed.
+            guard let carrierDay, !carrierDay.isEmpty else { return nil }
+            return carrierDay >= today ? self : nil
         default:
             // A day holds until it has passed.
             guard let day, !day.isEmpty else { return self }
@@ -71,8 +75,8 @@ extension PeekAi {
     }
 
     /// When the estimate stops holding, for a screen or a widget that shows it unseen: the moment the server gives, else
-    /// the hour it named, the start of the carrier's day for "maybe sooner", or the midnight after its day on this
-    /// device's clock. None for one that holds until the parcel moves on.
+    /// the hour it named, the start of the carrier's day for "maybe sooner", the midnight after it for "maybe later", or
+    /// the midnight after its day on this device's clock. None for one that holds until the parcel moves on.
     func end(after now: Date = Date()) -> Date? {
         if let end = serverEnd { return end }
         let calendar = Self.calendar
@@ -86,6 +90,8 @@ extension PeekAi {
             return calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day)
         case .sooner:
             return carrierDay.flatMap(Self.date(of:))
+        case .later:
+            return nextDay(carrierDay)
         default:
             return nextDay(day)
         }
@@ -226,15 +232,28 @@ extension Localizer {
         case .thisWeek: return text("peekAi.card.thisWeek")
         case .byEndOfNextWeek: return text("peekAi.card.byEndOfNextWeek")
         case .sooner: return text("peekAi.card.sooner")
+        case .later: return text("peekAi.card.later")
         }
     }
 
     /// Peek AI's words on a parcel's card, or none: the parcel's own estimate while it holds, where the reader shows
-    /// them and the card gives no day it ended on.
+    /// them and the card gives no day it ended on. Its doubt on the carrier's date has none: it is a "?" after that date
+    /// (`parcelPeekAiDoubts`).
     func parcelPeekAiWords(_ parcel: Parcel, shown: Bool, now: Date = Date()) -> String? {
-        guard shown, parcelCompletionDate(parcel, now: now) == nil, let ai = parcel.shownPeekAi(at: now) else { return nil }
+        guard shown, parcelCompletionDate(parcel, now: now) == nil, let ai = parcel.shownPeekAi(at: now), ai.says != .later else { return nil }
         return peekAiCardWords(ai, estimate: shownEstimate(parcel, now: now), now: now)
     }
+
+    /// Whether Peek AI's "?" follows the carrier's date on the parcel's card or page: it doubts that date ("maybe
+    /// later") while it holds, where the reader shows Peek AI (`shown`) and a date of the carrier's is given, not the day
+    /// the parcel ended on. Its page's card says how often such a date was missed.
+    func parcelPeekAiDoubts(_ parcel: Parcel, shown: Bool, now: Date = Date()) -> Bool {
+        shown && parcel.shownPeekAi(at: now)?.says == .later && parcelCompletionDate(parcel, now: now) == nil
+            && shownEstimate(parcel, now: now) != nil
+    }
+
+    /// What VoiceOver reads for Peek AI's "?": "Peek AI: maybe later".
+    var peekAiDoubtSaid: String { text("peekAi.says", ["words": text("peekAi.card.later")]) }
 
     /// Whether a card of the parcel adds Peek AI's likeliest day to its words, as `parcelPeekAiWords` gives them.
     func parcelPeekAiLikelyShown(_ parcel: Parcel, shown: Bool, now: Date = Date()) -> Bool {
@@ -264,6 +283,7 @@ extension Localizer {
             guard let day = ai.day, day >= PeekAi.day(of: now) else { return text("peekAi.claim.sooner") }
             let tomorrow = PeekAi.calendar.date(byAdding: .day, value: 1, to: now).map(PeekAi.day(of:))
             return day == tomorrow ? text("peekAi.claim.soonerTomorrow") : text("peekAi.claim.soonerFrom", ["date": peekAiCalendar(day, now: now)])
+        case .later: return text("peekAi.claim.later")
         }
     }
 
@@ -274,7 +294,8 @@ extension Localizer {
     }
 
     /// What the carrier says, under Peek AI's heading in its sheet: "DPD says today", "UPS gives no date". `estimate` is
-    /// the carrier's estimate as the card words it.
+    /// the carrier's estimate as the card words it. A doubt is on that date, in those words; a copy kept without one
+    /// names the day doubted.
     func peekAiCarrierWord(_ ai: PeekAi, carrier: String, estimate: String?) -> String {
         switch ai.why {
         case .missedDate: return text("peekAi.carrier.wasDue", ["carrier": carrier])
@@ -282,7 +303,7 @@ extension Localizer {
         // A parcel still out late is one the carrier set out to deliver today.
         case .noOutForDelivery, .lateOut: return text("peekAi.carrier.saysToday", ["carrier": carrier])
         default:
-            if ai.why == .ahead, let day = ai.carrierDay {
+            if let day = ai.carrierDay, ai.why == .ahead || (ai.says == .later && estimate == nil) {
                 return text("peekAi.carrier.saysDate", ["carrier": carrier, "date": peekAiCalendar(day)])
             }
             return estimate.map { text("peekAi.carrier.saysDate", ["carrier": carrier, "date": $0]) }
@@ -332,6 +353,12 @@ extension Localizer {
         case .missedDate: return text("peekAi.why.missedDate", ["carrier": carrier])
         case .ahead: return text("peekAi.why.ahead", ["carrier": carrier, "date": ai.carrierDay.map { peekAiCalendar($0, now: now) } ?? ""])
         case .noDate: return peekAiWithLastStep(text("peekAi.why.noDate", ["carrier": carrier]), ai, now: now)
+        // A doubt says how often such a date was missed, here and not only in the sheet: the figure is what it has to say.
+        case .label: return text("peekAi.why.label", ["carrier": carrier, "n": Self.timesInTen(ai.sure)])
+        case .behind:
+            return text("peekAi.why.behind", [
+                "carrier": carrier, "date": ai.carrierDay.map { peekAiCalendar($0, now: now) } ?? "", "n": Self.timesInTen(ai.sure),
+            ])
         }
     }
 
@@ -353,6 +380,8 @@ extension Localizer {
             case .lateOut: return text("peekAi.counted.lateOut.\(about)")
             case .ahead: return text("peekAi.counted.ahead.\(about)")
             case .noDate: return peekAiWithLastStep(text("peekAi.counted.noDate.\(about)"), ai, now: now)
+            case .label: return text("peekAi.counted.label.\(about)", ["carrier": carrier])
+            case .behind: return text("peekAi.counted.behind.\(about)")
             // A missed date names none.
             case .missedDate: break
             }
@@ -367,6 +396,8 @@ extension Localizer {
         case .missedDate: return text("peekAi.reason.missedDate")
         case .ahead: return text("peekAi.reason.ahead")
         case .noDate: return peekAiWithLastStep(text("peekAi.reason.noDate"), ai, now: now)
+        case .label: return text("peekAi.reason.label", ["carrier": carrier])
+        case .behind: return text("peekAi.reason.behind")
         }
     }
 
@@ -374,9 +405,11 @@ extension Localizer {
     private static func timesInTen(_ share: Double) -> Int { min(9, max(1, Int((share * 10 + 1e-9).rounded(.down)))) }
 
     /// How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often
-    /// its likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10."
+    /// its likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10." A doubt
+    /// says how often such parcels came after their carrier's date, which is all it claims.
     func peekAiRecord(_ ai: PeekAi, now: Date = Date()) -> String {
-        let record = text(ai.says == .notToday ? "peekAi.sure.hour" : "peekAi.sure.parcels", ["n": Self.timesInTen(ai.sure)])
+        let key = ai.says == .later ? "peekAi.sure.later" : ai.says == .notToday ? "peekAi.sure.hour" : "peekAi.sure.parcels"
+        let record = text(key, ["n": Self.timesInTen(ai.sure)])
         guard let sure = ai.likelySure, peekAiLikely(ai, now: now) != nil else { return record }
         let likely = text("peekAi.sure.likely", ["n": Self.timesInTen(sure)])
         // Chinese joins its sentences without a space.

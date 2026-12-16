@@ -92,7 +92,7 @@ const FLAG_ICONS: Record<ParcelAttention, ReactNode> = {
  * the open box in the middle (`hero`), or not at all when the map beside the
  * card has him.
  */
-export function LinkCard({ parcel, stage, written, carrier, likely, delivery, headline, name, shop = null, detail, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
+export function LinkCard({ parcel, stage, written, carrier, likely, delivery, headline, name, shop = null, detail, detailMark, detailMuted, notes, flag, outage, figure, number, map, bell, settled, gift, sweep, check }: {
   parcel: ParcelWithEvents;
   stage: Stage | null;
   /** The stage the carrier's route written in advance reaches past the scans (`writtenAheadStep`), dashed on the track. */
@@ -109,6 +109,8 @@ export function LinkCard({ parcel, stage, written, carrier, likely, delivery, he
   shop?: FromShop | null;
   detail: string | null;
   /** The detail is a day that passed ("Was expected Tue 17 Nov"), said quietly. */
+  /** What follows the detail on its line: Peek AI's "?" after a date of the carrier's that it doubts. */
+  detailMark?: ReactNode;
   detailMuted?: boolean;
   /** Each a line of text, or an element with its own key. */
   notes: readonly (string | ReactElement)[];
@@ -169,7 +171,7 @@ export function LinkCard({ parcel, stage, written, carrier, likely, delivery, he
         {gift === 'own' && <p className="peekp-card__gift"><Icon name="gift" />{t('share.gift.marker')}</p>}
         {name && <p className="peekp-card__name">{name}</p>}
         <h1 className={sweep ? 'check-sweep' : undefined}>{headline}</h1>
-        {detail && <p className={`peekp-card__detail${detailMuted ? ' peekp-card__detail--muted' : ''}${sweep ? ' check-sweep' : ''}`}>{detail}</p>}
+        {detail && <p className={`peekp-card__detail${detailMuted ? ' peekp-card__detail--muted' : ''}${sweep ? ' check-sweep' : ''}`}>{detail}{detailMark}</p>}
         {check && <p className={`peekp-card__check${check.failed ? ' peekp-card__check--failed' : ''}`} aria-hidden="true">{check.words}</p>}
         {notes.map((note) => <p key={typeof note === 'string' ? note : note.key} className="peekp-card__note">{note}</p>)}
         <AutoCarrierNotice parcel={parcel} className="peekp-card__note" />

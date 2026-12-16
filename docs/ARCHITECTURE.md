@@ -1568,7 +1568,14 @@ number, which no carrier tracks.
   (`peek_ai_call_cases`, with the end of the day it names), and says it once it was right on
   at least 7 in 10 of the latest 30 it can score, of the last year (`peek_ai_call_record`,
   read hourly); a parcel counts once it arrived or was checked after that day, and an arrival
-  counts as right unless a scan of the parcel on its way followed it before the parcel was noted. The model reads, at the
+  counts as right unless a scan of the parcel on its way followed it before the parcel was noted.
+  It also doubts the carrier's own day (`later`) when parcels like this one came after theirs at
+  least every other time: a day given while the carrier has only the label (`label`), and the next
+  delivery day when the model finds the parcel behind (`behind`), as the model's `hourly.doubt`
+  measured them; a model without it doubts none. A doubt names no day: the web and the apps keep the
+  carrier's date and put Peek AI's "?" after it, on cards, the parcel's page and a link's, and in
+  the widgets' line ("Expected tomorrow?"), and the page's Peek AI card says how often such parcels
+  came later ("6 times in 10"). It holds until the carrier's day is over. The model reads, at the
   current hour, the scans stored by now and where they place the parcel, the carrier's own date,
   the days the carrier delivers on next and how parcels fared after the same status and place. It and its tables are trained in
   private on production data and kept in `peek_ai_models`, which only the service role reads;

@@ -45,6 +45,7 @@ import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
+import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.parcelPeekAiWords
 import com.plhery.peekdeliverytracker.core.pickupPlace
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
@@ -167,9 +168,11 @@ fun NextDeliveryPass(
         localizer.parcelExpectedDay(parcel, now) ?: if (arrived) localizer.parcelCompletionDate(parcel, now) else null,
     ).joinToString(" · ")
     val peekAiWords = localizer.parcelPeekAiWords(parcel, peekAi, now)
+    // Peek AI's doubt on the carrier's date is a "?" after that date, which ends the status, in place of its words.
+    val doubt = localizer.parcelPeekAiDoubt(parcel, peekAi, now)
     // As the parcel arrives on its card, the line it showed fades out, then the delivered one fades in: its status, its
     // tick and Peek AI's words, but not the dot of a new update before them.
-    val line = deliveredLine(arrived, NextStatusLine(status, arrived, peekAiWords))
+    val line = deliveredLine(arrived, NextStatusLine(status, arrived, peekAiWords, doubt != null))
     // The carrier's site down for every parcel says so calmly, in place of the failed update.
     val outage = parcel.shownCarrierOutage?.let {
         localizer.text("attention.carrier_outage", mapOf("carrier" to identities.displayName(it.carrier, language)))
@@ -187,7 +190,7 @@ fun NextDeliveryPass(
                     localizer.text("parcel.newUpdate").takeIf { newUpdate },
                     cardLabel(
                         identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), cardShopWords(fromShop, stopped), notice, delivering, status,
-                        checkHeard(localizer, parcel, check, identities, language), unanswered, peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
+                        checkHeard(localizer, parcel, check, identities, language), unanswered, peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) } ?: doubt, flag,
                     ),
                 ),
                 hint = localizer.text("detail.label"),
@@ -272,9 +275,10 @@ fun NextDeliveryPass(
                             if (line.line.delivered) {
                                 PeekSymbol("checkmark", font = type.style(IosTextStyle.Caption2, FontWeight.Light), tint = ink)
                             }
+                            val (doubted, marks) = peekAiDoubted(line.line.status, line.line.doubted, ink, type.caption.sfLines())
                             Text(
-                                withCheckedAgo(line.line.status, unanswered, ink), Modifier.checkSweep(check.sweeping), color = ink,
-                                style = type.caption.sfLines(),
+                                withCheckedAgo(doubted, unanswered, ink), Modifier.checkSweep(check.sweeping), color = ink,
+                                style = type.caption.sfLines(), inlineContent = marks,
                             )
                         }
                     }
@@ -324,8 +328,11 @@ private fun NextUpHeader(mark: @Composable () -> Unit, badge: (@Composable () ->
     }
 }
 
-/** What the card's status line says: its status, whether it takes the delivered tick, and Peek AI's words. */
-private data class NextStatusLine(val status: String, val delivered: Boolean, val peekAi: String?)
+/**
+ * What the card's status line says: its status, whether it takes the delivered tick, Peek AI's words, and whether its
+ * date ends in Peek AI's doubt.
+ */
+private data class NextStatusLine(val status: String, val delivered: Boolean, val peekAi: String?, val doubted: Boolean = false)
 
 /**
  * The card's status, then Peek AI's words after a dot, on their first baseline, where the two fit on one line; else the

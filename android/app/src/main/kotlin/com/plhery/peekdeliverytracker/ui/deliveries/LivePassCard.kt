@@ -176,6 +176,9 @@ internal class PassBell(
  * `onPostcodeAskShown` the postcode a guest's page asks its owner for, by why ([postcodeAsk]), as the website counts it,
  * and `onShopShown` the pill naming the parcel's shop by its carrier, by shop ([reason]).
  *
+ * `peekAiDoubt`, Peek AI's doubt on the carrier's date as TalkBack hears it ("Peek AI: maybe later",
+ * `parcelPeekAiDoubt`): its "?" after the date the pass gives, while the reader shows Peek AI.
+ *
  * `check`, the check its opening brought forward: while it runs the status and its date shimmer ([checkSweep]), and
  * from 10 s "Still checking with DHL…" goes under the status, in the carrier's ink, which TalkBack skips. TalkBack
  * hears the check, its slowness or the carrier's silence on the status itself, as it changes.
@@ -192,6 +195,7 @@ internal fun LivePassCard(
     guest: Boolean = false,
     knowsPhoneDigits: Boolean = !guest,
     postcodeGiven: Boolean = false,
+    peekAiDoubt: String? = null,
     onMap: (AccessibilityFocus?) -> Unit,
     onEditCarrier: (initialCarrier: CarrierId?, focus: AccessibilityFocus?) -> Unit,
     onRename: (AccessibilityFocus?) -> Unit,
@@ -501,12 +505,19 @@ internal fun LivePassCard(
                 checksStopped?.let {
                     Text(it, Modifier.testTag(PAGE_CHECKS_STOPPED), color = secondary, style = type.caption.sfLines())
                 }
-                // A copy Peek no longer updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A day
-                // Peek doubts is named as the carrier's ("Swiss Post estimate: tomorrow – Mon 14 Dec"), on two lines if need be.
-                val date = localizer.parcelCompletionDate(parcel, now)
-                    ?: if (frozen) null else localizer.parcelDeliveryWindow(parcel, now)?.let { localizer.carrierEstimate(parcel, it) }
+                // A copy Peek no longer updates says no estimate of its own, nor one that has passed (`parcelPageDate`). A date
+                // Peek AI doubts takes its "?".
+                val completion = localizer.parcelCompletionDate(parcel, now)
+                val date = completion ?: if (frozen) null else localizer.parcelDeliveryWindow(parcel, now)
                 if (date != null) {
-                    Text(date, Modifier.checkSweep(check.sweeping), color = ink, style = type.caption.sfLines())
+                    val doubt = peekAiDoubt.takeIf { completion == null }
+                    PeekAiDoubtedText(
+                        date, doubt != null, ink, type.caption.sfLines(),
+                        Modifier
+                            .checkSweep(check.sweeping)
+                            .testTag(PAGE_DATE)
+                            .then(if (doubt == null) Modifier else Modifier.semantics { contentDescription = "$date, $doubt" }),
+                    )
                 } else if (!roundOver && !frozen) {
                     // A day the carrier expected that has passed: when it was, muted, for a week.
                     localizer.parcelPassedEstimate(parcel, now)?.let {

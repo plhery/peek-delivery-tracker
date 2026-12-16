@@ -11304,6 +11304,7 @@ enum PeekAiSays: String, Codable, CaseIterable, Hashable, Sendable, Identifiable
     case thisWeek = "this_week"
     case byEndOfNextWeek = "by_end_of_next_week"
     case sooner
+    case later
 
     var id: String { rawValue }
 }
@@ -11315,6 +11316,8 @@ enum PeekAiWhy: String, Codable, CaseIterable, Hashable, Sendable, Identifiable 
     case missedDate = "missed_date"
     case ahead
     case noDate = "no_date"
+    case label
+    case behind
 
     var id: String { rawValue }
 }

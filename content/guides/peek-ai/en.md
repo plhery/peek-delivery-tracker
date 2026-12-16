@@ -4,10 +4,10 @@ description: Peek AI is Peek's own estimate of when your parcel will come, besid
 slug: when-will-my-parcel-arrive
 picture: Pip, the parcel with a face, peering at a phone where a parcel's card shows a small sparkle and "Peek AI by 16:00" under the carrier's date.
 published: 2026-11-24
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 
-When [Peek](/) has a strong hint about when your parcel will arrive, Peek AI says so beside the carrier's date, or in its place when the carrier gives none: "likely by 16:00", "likely today or tomorrow", "maybe sooner" or "today is unlikely". It is Peek's own estimate, never a promise from the carrier, and most parcels show none.
+When [Peek](/) has a strong hint about when your parcel will arrive, Peek AI says so beside the carrier's date, or in its place when the carrier gives none: "likely by 16:00", "likely today or tomorrow", "maybe sooner" or "today is unlikely". A "✦ ?" after the carrier's date means Peek AI doubts it: "maybe later". It is Peek's own estimate, never a promise from the carrier, and most parcels show none.
 
 It's on by default, with or without an account, on peektracker.com, in the iPhone, iPad and Mac app, and in the [Android app](guide:android-app), from Google Play, F-Droid, Peek's own F-Droid repository or GitHub.
 
@@ -18,11 +18,11 @@ It's on by default, with or without an account, on peektracker.com, in the iPhon
 - Read the details | Often the likely days or hours, shaded by their chance; then "Why", "How sure" and the "Show Peek AI" switch.
 :::
 
-The "Parcels" widget on [iPhone](guide:iphone-app) and Android shows it where it fits, and [connected assistants](guide:ai-assistants) get it as Peek AI's, not the carrier's. [Notifications](guide:parcel-notifications), delivery emails, friends' passports and a shared link's preview leave it out. [Peek's demo](https://peektracker.com/demo) has sample parcels with an estimate.
+The "Parcels" widget on [iPhone](guide:iphone-app) and Android shows it where it fits, with a "?" after a date Peek AI doubts, and [connected assistants](guide:ai-assistants) get it as Peek AI's, not the carrier's. [Notifications](guide:parcel-notifications), delivery emails, friends' passports and a shared link's preview leave it out. [Peek's demo](https://peektracker.com/demo) has sample parcels with an estimate.
 
 ## When will my package arrive? What Peek AI can tell you
 
-Peek AI speaks up only when one of five hints applies, each right at least 7 times in 10 on the parcels Peek has followed.
+Peek AI gives an estimate only when one of five hints applies, each right at least 7 times in 10 on the parcels Peek has followed. Its doubt on a carrier's date, "maybe later", takes less and is explained below.
 
 | The hint | Peek AI says | Its line of why, for example |
 | --- | --- | --- |
@@ -34,22 +34,27 @@ Peek AI speaks up only when one of five hints applies, each right at least 7 tim
 
 DPD and UPS stand in for your carrier. On a card, "today is unlikely" shortens to "not today", or to "unlikely" beside a carrier's date of today. Times follow your 12- or 24-hour setting.
 
-Each estimate goes when it ends, even from a page left open: "today is unlikely" at midnight, "likely by 16:00" at 16:00, "maybe sooner" on the carrier's date, and a day once it's over.
+Each estimate goes when it ends, even from a page left open: "today is unlikely" at midnight, "likely by 16:00" at 16:00, "maybe sooner" on the carrier's date, "maybe later" once that date is over, and a day once it's over.
 
 ### Why does my parcel show no estimate?
 
 Usually because Peek has no strong hint. Peek AI also stays quiet:
 
 - once the parcel is delivered, archived, at a pickup point or being returned, or after a delivery attempt (see [missed delivery](guide:missed-delivery));
-- before its first real scan: a label alone isn't enough;
+- before its first real scan: a label alone isn't enough for an estimate, only for a doubt on the carrier's date ("maybe later");
 - when the carrier lists the delivery among its planned steps, or gives an hour or slot for today that hasn't passed;
 - before the parcel is out for delivery, if Peek hasn't checked it lately (in 36 hours, except for "today is unlikely");
 - once the carrier's date is more than a day past (see [when to worry](guide:tracking-not-updating));
 - for "maybe sooner" and estimates without a carrier date, 45 days after the first scan, or 30 days after the newest scan.
 
-## Is the carrier's delivery date accurate? "Maybe sooner" and "today is unlikely"
+## Is the carrier's delivery date accurate? "Maybe sooner", "maybe later" and "today is unlikely"
 
-Not always, and Peek AI says so in two cases: "maybe sooner" when parcels with scans like yours usually beat the carrier's date, and "today is unlikely" when the carrier says today but the parcel isn't out for delivery by the afternoon.
+Not always, and Peek AI says so in three cases: "maybe sooner" when parcels with scans like yours usually beat the carrier's date, "maybe later" when they often arrived after it, and "today is unlikely" when the carrier says today but the parcel isn't out for delivery by the afternoon.
+
+"Maybe later" is a doubt, not an estimate: the carrier's date stays, with a small "✦ ?" after it on the card, on "Next up" and on the parcel's page, and Peek AI names no day of its own. It shows when parcels like yours arrived after the carrier's date at least every other time, in two cases:
+
+- the carrier has the label but hasn't scanned the parcel itself: "DPD hasn’t scanned the parcel yet. At this stage, parcels arrived after the carrier’s date 6 times in 10.";
+- the date is the carrier's next delivery day and the parcel looks behind: "DPD says Fri 27 Nov. Parcels with scans like this one’s arrived after the carrier’s date 5 times in 10."
 
 "Maybe sooner" can name the first likely day ("maybe sooner, from tomorrow", "maybe sooner, from Thu 26 Nov"), and never comes when the carrier gives a range of days.
 
@@ -73,7 +78,7 @@ The model, a gradient-boosted classifier made of decision trees, gives the chanc
 
 The server works the estimate out each time it sends the parcel's details to your phone or browser, calling no outside service; they only show it. Only Peek's server holds the model: neither it nor its training code is in [Peek's open-source code](guide:developers). It isn't a chatbot.
 
-"How sure" says "Right 7 times in 10 on parcels like this one.", or "at this hour" for "today is unlikely". The number is 7, 8 or 9: Peek AI shows nothing below 7 in 10, never claims more than 9, and rounds down.
+"How sure" says "Right 7 times in 10 on parcels like this one.", or "at this hour" for "today is unlikely". The number is 7, 8 or 9: Peek AI shows nothing below 7 in 10, never claims more than 9, and rounds down. "Maybe later" is the exception, shown from 5 times in 10: its "How sure" says how often the carrier's date was missed, as in "Parcels like this one arrived after the carrier’s date 6 times in 10."
 
 ## How do I turn Peek AI off?
 
@@ -88,7 +93,7 @@ Switch off "Peek AI" under "Preferences" in Peek's "Settings", or tap (i) on a p
 With an account, the choice follows you to your other devices, and connected assistants stop getting the estimate. Without one, it stays in that browser or on that device; [Peek without an account](guide:account-or-guest) compares the two.
 
 :::sources
-- [Peek: Peek AI on the server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – the five hints, 7 times in 10, 36 hours, when it says nothing, the round's start, the latest 30 cases, holidays
+- [Peek: Peek AI on the server](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – the five hints, 7 times in 10, the doubt on the carrier's date from 5 in 10, 36 hours, when it says nothing, the round's start, the latest 30 cases, holidays
 - [Peek: Peek AI's words](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – the words on cards and pages, when each estimate ends, How sure
 - [Peek: the Peek AI card and sheet](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – the card, the (i) sheet, Show Peek AI
 - [Peek: the model](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – decision trees, what it reads, 45 and 30 days

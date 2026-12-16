@@ -151,7 +151,8 @@ struct ParcelLinkSheet: View {
                         }
                     } else {
                         SharedParcelCard(parcel: parcel, name: links.route?.name, shop: shop, numberHint: response.package.numberHint,
-                                         gift: gift == .own, check: check, checkedCarrier: checkedCarrier, refreshing: refreshing) {
+                                         gift: gift == .own, check: check, checkedCarrier: checkedCarrier,
+                                         showsPeekAi: parcels.showPeekAi, refreshing: refreshing) {
                             Task { await refresh() }
                         }
                     }
@@ -476,6 +477,8 @@ private struct SharedParcelCard: View {
     /// The check opening the link queued, and the carrier it asks (`ParcelLinkStore.check`).
     var check: ParcelCheck? = nil
     var checkedCarrier = ""
+    /// Whether the reader shows Peek AI, whose doubt on the carrier's date is a "?" after it.
+    var showsPeekAi = false
     let refreshing: Bool
     let onRefresh: () -> Void
 
@@ -582,10 +585,14 @@ private struct SharedParcelCard: View {
                         .checkSweep(check?.sweeping == true)
                         .checkHeard(check.map { localizer.checkLine($0, carrier: checkedCarrier) })
                     if let detail {
+                        let doubted = localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi)
+                        // Peek AI's doubt on the carrier's date: a "?" after it, and its card under this one says how often.
                         Text(detail)
                             .font(.subheadline.weight(.medium))
+                            .peekAiDoubt(doubted ? localizer.peekAiDoubtSaid : nil)
                             .foregroundStyle(identity.ink)
                             .checkSweep(check?.sweeping == true)
+                            .countsPeekAiDoubt(parcel, shown: doubted)
                     }
                     // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
                     // VoiceOver hears it from the status.
@@ -717,10 +724,8 @@ private struct SharedParcelCard: View {
 
 extension Localizer {
     /// Where a shared parcel waits and when it is expected, or the day it arrived. It is a line of its own, so it starts with a capital.
-    /// While Peek doubts the carrier's day, it says whose estimate it is, as the parcel's page does (`carrierEstimate`).
     func sharedParcelDetail(_ parcel: Parcel, now: Date = Date()) -> String? {
-        let doubted = doubtedEstimateCarrier(parcel) == nil ? nil : parcelDeliveryEstimate(parcel, now: now).map { carrierEstimate(parcel, date: $0) }
-        let line = [parcel.pickupPlace, parcelCompletionDate(parcel, now: now) ?? doubted ?? parcelExpectedDay(parcel, now: now)]
+        let line = [parcel.pickupPlace, parcelCompletionDate(parcel, now: now) ?? parcelExpectedDay(parcel, now: now)]
             .compactMap { $0 }.joined(separator: " · ")
         return (line.prefix(1).uppercased(with: language.locale) + line.dropFirst()).nonEmpty
     }

@@ -3362,10 +3362,11 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(DeliveryWidgetSelection.listed(published, now: saturday.addingTimeInterval(8 * 3_600)).map(\.detail), ["In transit"])
     }
 
-    /// A parcel the carrier has only the label of: its day often doesn't hold, so the widgets and the list give the stage
-    /// alone, while its page and a shared card say whose estimate it is. Once the parcel moves, the day is expected again.
+    /// A parcel the carrier has only the label of gives the carrier's day as any other: on the widgets, the list, a
+    /// shared card and its page, with no word on whose estimate it is. Where a line holds one or the other, it keeps its
+    /// stage until the parcel moves.
     @MainActor
-    func testALabelsDayIsLeftOffListsAndNamedAsTheCarriersOnItsPage() throws {
+    func testALabelsDayIsGivenAsAnyOther() throws {
         let localizer = Localizer()
         localizer.language = .fr
         let now = try XCTUnwrap(DateParser.date("2026-11-27T15:00:00Z"))
@@ -3375,50 +3376,23 @@ final class ParcelLogicTests: XCTestCase {
 
         let published = try XCTUnwrap(ParcelStore.nextDeliveries(of: [labelOnly], localizer: localizer, now: now,
                                                                   midnights: DeliveryWidgetDays.midnights(after: now)).first)
-        XCTAssertNil(published.listLine.day)
+        XCTAssertEqual(published.listLine.day, "prévu aujourd’hui")
         XCTAssertEqual(published.listLine.status, localizer.widgetStatus(labelOnly, now: now))
-        XCTAssertNil(localizer.parcelExpectedDay(labelOnly, now: now))
-        XCTAssertEqual(localizer.sharedParcelDetail(labelOnly, now: now), "Estimation UPS\u{a0}: aujourd’hui")
-        XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "Estimation UPS\u{a0}: aujourd’hui")
+        XCTAssertNil(published.dayAlone)
+        XCTAssertEqual(localizer.sharedParcelDetail(labelOnly, now: now), "Prévu aujourd’hui")
+        XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "aujourd’hui")
         localizer.language = .en
-        XCTAssertNil(localizer.parcelExpectedDay(labelOnly, now: now))
-        XCTAssertNil(try XCTUnwrap(ParcelStore.nextDeliveries(of: [labelOnly], localizer: localizer, now: now).first).listLine.day)
-        XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "UPS estimate: today")
-        XCTAssertTrue(localizer.pageNamesCarrierEstimate(labelOnly, frozen: false, now: now))
-        XCTAssertFalse(localizer.pageNamesCarrierEstimate(labelOnly, frozen: true, now: now))
-        // A parcel no carrier is known for yet gives its day as expected, and its page the day alone.
-        var unknown = labelOnly
-        unknown.carrier = .unknown
-        XCTAssertEqual(localizer.parcelExpectedDay(unknown, now: now), "expected today")
-        XCTAssertEqual(localizer.parcelPageDate(unknown, frozen: false, now: now)?.text, "today")
-        XCTAssertFalse(localizer.pageNamesCarrierEstimate(unknown, frozen: false, now: now))
+        XCTAssertEqual(localizer.parcelExpectedDay(labelOnly, now: now), "expected today")
+        XCTAssertEqual(localizer.parcelExpectedDay(labelOnly, peekAi: true, now: now), "expected today", "No “?” without Peek AI's doubt")
+        XCTAssertEqual(localizer.parcelPageDate(labelOnly, frozen: false, now: now)?.text, "today")
+        XCTAssertFalse(localizer.parcelPeekAiDoubts(labelOnly, shown: true, now: now))
         localizer.language = .fr
-
-        let nextDay = now.addingTimeInterval(86_400)
-        XCTAssertNil(try XCTUnwrap(ParcelStore.nextDeliveries(of: [labelOnly], localizer: localizer, now: nextDay).first).listLine.day)
 
         var moving = labelOnly
         moving.trackingEvents.append(event(id, .inTransit, "2026-11-27T06:00:00Z"))
         let carried = try XCTUnwrap(ParcelStore.nextDeliveries(of: [moving], localizer: localizer, now: now).first)
         XCTAssertEqual(carried.listLine.day, "prévu aujourd’hui")
         XCTAssertEqual(carried.dayAlone, true)
-        XCTAssertFalse(localizer.pageNamesCarrierEstimate(moving, frozen: false, now: now))
-    }
-
-    /// As src/lib/carrierEstimateShown.ts: a page naming a label's day as the carrier's counts once a day for each parcel.
-    @MainActor
-    func testALabelsDayNamedAsTheCarriersCountsAsShownOnceADayForEachParcel() throws {
-        CarrierEstimateShown.reset()
-        defer { CarrierEstimateShown.reset() }
-        let calendar = Calendar(identifier: .gregorian)
-        let morning = try XCTUnwrap(DateParser.date("2026-12-14T08:00:00Z"))
-        let first = UUID()
-        XCTAssertEqual(CarrierEstimateShown.action, "parcel-carrier-estimate-shown")
-        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(CarrierEstimateShown.action))
-        XCTAssertTrue(CarrierEstimateShown.take(first, now: morning, calendar: calendar))
-        XCTAssertFalse(CarrierEstimateShown.take(first, now: morning.addingTimeInterval(3_600), calendar: calendar))
-        XCTAssertTrue(CarrierEstimateShown.take(UUID(), now: morning, calendar: calendar))
-        XCTAssertTrue(CarrierEstimateShown.take(first, now: morning.addingTimeInterval(86_400), calendar: calendar))
     }
 
     /// A parcel at customs, under Needs attention: a row too narrow for its stage and its day keeps "At customs", which

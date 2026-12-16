@@ -8,7 +8,6 @@ import { SameParcelNotice } from './SameParcelNotice';
 import { ShopStoppedNotice } from './ShopStoppedNotice';
 import { trackAction } from '../lib/analytics';
 import { useRoundOverShown } from '../lib/roundOverShown';
-import { useCarrierEstimateShown } from '../lib/carrierEstimateShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
 import { carrierHasWebsite } from '../lib/carrierWebsite';
@@ -48,8 +47,6 @@ import { formatDimensions, formatWeight } from '../lib/units';
 import { useShowPeekAi } from '../lib/peekAi';
 import {
   awaitedCarrier,
-  carrierEstimate,
-  labelDayCarrier,
   localizedParcelCompletionDate,
   parcelCompletionScan,
   parcelDeliveryEstimate,
@@ -84,7 +81,7 @@ import { parcelTone } from '../lib/parcelDesign';
 import { coveredBoth, HANDOVER_ROOM, ParcelMapSheet, RouteEngraving, SHOP_ROOM, useCoveredBox, useParcelRoute } from './ParcelMap';
 import { ProgressTrack } from './ProgressTrack';
 import { PickupPointCard } from './PickupPointCard';
-import { PeekAiCard } from './PeekAi';
+import { PeekAiCard, useParcelPeekAi, usePeekAiDoubt } from './PeekAi';
 import { pickupPoint } from '../lib/pickupPoint';
 import { importChargesLine } from '../lib/importCharges';
 import type { CardOrigin } from '../lib/cardTransition';
@@ -292,8 +289,8 @@ export function ParcelDetail({
   useRoundOverShown(parcel.id, roundOver);
   const completionDate = localizedParcelCompletionDate(parcel, languageTag, t);
   const estimate = parcelDeliveryEstimate(parcel);
-  // A day Peek doubts, named as the carrier's ("Swiss Post estimate: tomorrow"), is counted shown.
-  useCarrierEstimateShown(parcel.id, !completionDate && Boolean(estimate && labelDayCarrier(parcel)));
+  // Peek AI's doubt on the carrier's date: a "?" after it here, and its card under this one says how often.
+  const doubt = usePeekAiDoubt(parcel.id, useParcelPeekAi(parcel), !completionDate && !!estimate);
   // An estimate whose day passed in the last week still says when the parcel was due, muted, on this page alone.
   // Not beside a delivery round that is over, which says the day and that no delivery was recorded.
   const passedDay = completionDate || roundOver ? null : parcelPassedEstimate(parcel);
@@ -889,8 +886,7 @@ export function ParcelDetail({
           <p className={`detail__arrival${sweep}`} title={arrivalTitle}>
             {completionDate
               ? localizedDatePhrase(completionDate, t)
-              // While the carrier has only the label, its day often doesn't hold: the page says whose estimate it is.
-              : carrierEstimate(localizedDeliveryWindow(parcel.expectedDeliveryFrom, estimate!, t, languageTag, undefined, use24HourTime), labelDayCarrier(parcel, locale), t)}
+              : <>{localizedDeliveryWindow(parcel.expectedDeliveryFrom, estimate!, t, languageTag, undefined, use24HourTime)}{doubt.mark}</>}
           </p>
         )}
         {passedDay && <p className="detail__arrival detail__arrival--passed" title={dateTitle({ date: passedDay })}>{t('parcel.wasExpected', { date: localizedCalendarDate(passedDay, languageTag) })}</p>}

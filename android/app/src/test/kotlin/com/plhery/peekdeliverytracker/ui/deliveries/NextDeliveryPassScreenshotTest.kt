@@ -18,7 +18,7 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * The Next up card as the iPhone's list draws it on its captures (A-S34): the demo's trainers waiting at a kiosk, their
  * route across the top of the card; a parcel whose scans have no places; one just delivered; one whose update failed;
- * and the parcel shown beside the list.
+ * the parcel shown beside the list; and Peek AI's "?" after a day it doubts.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -76,6 +76,10 @@ class NextDeliveryPassScreenshotTest {
     @Test
     fun withoutAPlaceDark() = shot("nextup_unplaced_dark", dark = true) { DemoCards.parcel("35mm film rolls") }
 
+    /** At its label, An Post's day doubted by Peek AI: its "?" after the status and the date. */
+    @Test
+    fun peekAiDoubtLight() = shot("nextup_peek_ai_doubt_light", peekAi = true) { DemoCards.doubted() }
+
     @Test
     fun arrivedLight() = shot("nextup_arrived_light", arrived = true) { DemoCards.parcel("Coffee beans") }
 
@@ -105,13 +109,14 @@ class NextDeliveryPassScreenshotTest {
         arrived: Boolean = false,
         selected: Boolean = false,
         newUpdate: Boolean = false,
+        peekAi: Boolean = false,
         parcel: () -> Parcel,
     ) {
         compose.waitsForMaps()
         val shown = parcel()
         compose.setContent {
             CardHost(language, dark, fontScale, highContrast) {
-                NextDeliveryPass(shown, onOpen = {}, arrived = arrived, selected = selected, newUpdate = newUpdate)
+                NextDeliveryPass(shown, onOpen = {}, arrived = arrived, selected = selected, newUpdate = newUpdate, peekAi = peekAi)
             }
         }
         compose.screenshot(name)

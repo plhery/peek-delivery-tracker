@@ -2,7 +2,7 @@ import { localizedCalendarDate, scanDate } from './format';
 import { estimateDay, localizedDatePhrase, localizedDeliveryDate, numberToCheck, stageLabel, type MessageKey, type Translate } from './messages';
 import type { CarrierId, ParcelWithEvents, PlannedEvent } from '../types';
 import { currentEvent, stageMeta } from './stages';
-import { activeTrackingCarrierId, carrierInfo, displayedCarrierId, tracksAutomatically } from './carriers';
+import { activeTrackingCarrierId, carrierInfo, tracksAutomatically } from './carriers';
 import type { ParcelAttention } from './parcelPriority';
 
 export interface ParcelDisplayStatus {
@@ -329,28 +329,6 @@ export function parcelStatusLabel(parcel: ParcelWithEvents, t: Translate, locale
 export function shownCarrier<T extends { id: CarrierId; name: string }>(parcel: ParcelWithEvents, carrier: T, t: Translate, locale?: string): T {
   const likely = carrier.id === 'unknown' ? likelyCarrier(parcel) : null;
   return likely ? { ...carrier, name: t('link.likely.carrier', { carrier: carrierInfo(likely.carrier, locale).name }) } : carrier;
-}
-
-/**
- * The carrier's name while it has only the label: its day often doesn't hold, so Peek doubts it. A list's line, a widget
- * and a tab leave that day out (`listedDeliveryEstimate`); a line about the parcel alone, as its page gives it, names
- * whose estimate it is ("Swiss Post estimate: tomorrow", `carrierEstimate`). None once the parcel moves, nor for a
- * carrier not known yet.
- */
-export function labelDayCarrier(parcel: ParcelWithEvents, locale?: string): string | undefined {
-  const stage = currentEvent(parcel.events, parcel.returnHeld)?.stage;
-  const carrier = displayedCarrierId(parcel);
-  return (!stage || stage === 'pending' || stage === 'registered') && carrier !== 'unknown' ? carrierInfo(carrier, locale).name : undefined;
-}
-
-/** The estimate a list's line, a widget or a tab gives: the carrier's, unless Peek doubts it (`labelDayCarrier`). */
-export function listedDeliveryEstimate(parcel: ParcelWithEvents, now = Date.now()): string | null {
-  return labelDayCarrier(parcel) ? null : parcelDeliveryEstimate(parcel, now);
-}
-
-/** A doubted estimate's words, given whose it is: "Swiss Post estimate: tomorrow – Mon 14 Dec". The rest as they are. */
-export function carrierEstimate(date: string, carrier: string | undefined, t: Translate): string {
-  return carrier ? t('detail.carrierEstimate', { carrier, date }) : date;
 }
 
 /** The actual completion date shown beside a final-state status tag. */

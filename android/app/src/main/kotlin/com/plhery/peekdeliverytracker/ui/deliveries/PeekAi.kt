@@ -2,6 +2,8 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.InlineTextContent
+import androidx.compose.foundation.text.appendInlineContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -66,6 +68,11 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.Placeholder
+import androidx.compose.ui.text.PlaceholderVerticalAlign
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -74,10 +81,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import com.plhery.peekdeliverytracker.core.PeekAiDoubtShown
 import com.plhery.peekdeliverytracker.core.PeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.PeekAiStrip
 import com.plhery.peekdeliverytracker.core.PipLabel
@@ -122,6 +132,7 @@ import com.plhery.peekdeliverytracker.ui.theme.shownCarrierIdentity
 import java.time.Duration
 import java.time.Instant
 import java.time.temporal.ChronoUnit
+import java.util.UUID
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.StateFlow
 
@@ -206,6 +217,87 @@ internal fun PeekAiPhrase(
         measurePolicy = remember(wraps, stacked) { PhraseLayout(wraps, stacked) },
     )
 }
+
+/**
+ * `text` with Peek AI's doubt on the carrier's date after it where `doubted`, as the web's `PeekAiDoubt`: its sparkle and
+ * a "?" where its name would be, in the pill [PeekAiPhrase] puts its name in, 5 after the date, in `ink` like the date,
+ * held to its last word. The inline content to draw the line with goes with it; none without the mark. TalkBack hears
+ * the doubt in the label of the card or line it sits in ([parcelPeekAiDoubt]), not the mark itself.
+ */
+@Composable
+internal fun peekAiDoubted(
+    text: AnnotatedString,
+    doubted: Boolean,
+    ink: Color,
+    style: TextStyle,
+): Pair<AnnotatedString, Map<String, InlineTextContent>> {
+    if (!doubted) return text to emptyMap()
+    val density = LocalDensity.current
+    val measurer = rememberTextMeasurer()
+    val mark = style.copy(fontWeight = FontWeight.SemiBold, fontSize = style.fontSize * 0.92f, lineHeight = TextUnit.Unspecified)
+    val question = remember(measurer, mark, density) { measurer.measure("?", mark, softWrap = false, maxLines = 1).size }
+    val line = with(density) {
+        val font = style.fontSize.toPx()
+        val sparkle = style.fontSize.toPx() * 0.95f
+        val width = DOUBT_GAP.toPx() + DOUBT_PADDING_START.toPx() + sparkle + DOUBT_SPACING.toPx() + question.width + DOUBT_PADDING_END.toPx()
+        val height = maxOf(sparkle, question.height.toFloat()) + 2 * DOUBT_PADDING_VERTICAL.toPx()
+        Placeholder((width / font).em, (height / font).em, PlaceholderVerticalAlign.TextCenter)
+    }
+    val worded = remember(text) {
+        buildAnnotatedString {
+            append(text)
+            appendInlineContent(PEEK_AI_DOUBT, "?")
+        }
+    }
+    val content = mapOf(
+        PEEK_AI_DOUBT to InlineTextContent(line) {
+            Box(Modifier.fillMaxSize().clearAndSetSemantics { testTag = PEEK_AI_DOUBT }, contentAlignment = Alignment.CenterEnd) {
+                Row(
+                    Modifier
+                        .background(ink.copy(alpha = ink.alpha * 0.14f), RoundedCornerShape(50))
+                        .padding(start = DOUBT_PADDING_START, end = DOUBT_PADDING_END, top = DOUBT_PADDING_VERTICAL, bottom = DOUBT_PADDING_VERTICAL),
+                    horizontalArrangement = Arrangement.spacedBy(DOUBT_SPACING),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    PeekAiIcon(SPARKLE, ink, with(density) { style.fontSize.toDp() } * 0.95f)
+                    BasicText("?", style = mark.copy(color = ink), maxLines = 1, softWrap = false)
+                }
+            }
+        },
+    )
+    return worded to content
+}
+
+/** [peekAiDoubted] for words without styles of their own. */
+@Composable
+internal fun peekAiDoubted(text: String, doubted: Boolean, ink: Color, style: TextStyle): Pair<AnnotatedString, Map<String, InlineTextContent>> =
+    peekAiDoubted(remember(text) { AnnotatedString(text) }, doubted, ink, style)
+
+/** A line of `text` with Peek AI's doubt mark after it where `doubted` ([peekAiDoubted]). */
+@Composable
+internal fun PeekAiDoubtedText(text: String, doubted: Boolean, ink: Color, style: TextStyle, modifier: Modifier = Modifier, textAlign: TextAlign? = null) {
+    val (worded, content) = peekAiDoubted(text, doubted, ink, style)
+    Text(worded, modifier, color = ink, style = style, textAlign = textAlign, inlineContent = content)
+}
+
+/**
+ * Counts Peek AI's doubt mark as a card, a row or a parcel's page shows it (`shown`): once a day for each parcel
+ * ([PeekAiDoubtShown]), with `action`, as the web counts its cards and its page.
+ */
+@Composable
+internal fun PeekAiDoubtCounted(parcelId: UUID, shown: Boolean, action: (String) -> Unit) {
+    val now = LocalNow.current
+    LaunchedEffect(parcelId, shown) {
+        if (shown && PeekAiDoubtShown.take(parcelId, now())) action(PeekAiDoubtShown.action)
+    }
+}
+
+/** The room before the doubt's pill, after the date, and inside it. */
+private val DOUBT_GAP = 5.dp
+private val DOUBT_PADDING_START = 4.dp
+private val DOUBT_PADDING_END = 5.dp
+private val DOUBT_PADDING_VERTICAL = 1.dp
+private val DOUBT_SPACING = 1.dp
 
 /**
  * [PeekAiPhrase]'s pill and words: on one line, on the first baseline, where they go there; else the words 1 under it,
@@ -776,6 +868,7 @@ private fun KeyWords(words: String, tint: Color) {
 
 // Test tags, named apart from the copy's `peekAi.*` keys.
 internal const val PEEK_AI_CARD = "$PARCEL_PAGE.peekAi"
+internal const val PEEK_AI_DOUBT = "peekAiDoubt"
 internal const val PEEK_AI_INFO = "$PEEK_AI_CARD.info"
 internal const val PEEK_AI_SHEET = "peekAiSheet"
 internal const val PEEK_AI_CLOSE = "$PEEK_AI_SHEET.close"

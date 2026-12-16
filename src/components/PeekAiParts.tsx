@@ -20,6 +20,14 @@ export function PeekAiPhrase({ words, className = '' }: { words: string; classNa
   </span>;
 }
 
+/**
+ * Peek AI's doubt on the carrier's date, after it: its sparkle and a "?" in its pill. `label` says it in words
+ * ("Peek AI: maybe later") to a screen reader and on hovering it.
+ */
+export function PeekAiDoubt({ label }: { label: string }) {
+  return <span className="peek-ai-sig peek-ai-doubt" role="img" aria-label={label} title={label}><PeekAiSparkle />?</span>;
+}
+
 export const line = (d: string) => <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 const BULB = 'M12 3a6 6 0 0 0-3.5 10.9V16h7v-2.1A6 6 0 0 0 12 3ZM9.5 20h5';
 const CHART = 'M4 19V5m0 14h16M8 15v-3m4 3V8m4 7v-5';

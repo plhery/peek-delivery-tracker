@@ -2,7 +2,9 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.event
 import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
-import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.PeekAi
+import com.plhery.peekdeliverytracker.core.api.PeekAiSays
+import com.plhery.peekdeliverytracker.core.api.PeekAiWhy
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
 import java.util.TimeZone
@@ -203,35 +205,44 @@ class WidgetDayRolloverTest {
     }
 
     /**
-     * A parcel the carrier has only the label of: its day often doesn't hold, so the widgets and the list give the stage
-     * alone, while its page and a shared parcel's line say whose estimate it is. A parcel no carrier is known for yet gives
-     * its day as expected. Once the parcel moves, the day is expected again.
+     * A parcel the carrier has only the label of gives its day as any other: expected, after its stage, on the widgets,
+     * the list and a shared parcel's line. A row too narrow for both keeps its stage. Once the day has passed with no
+     * scan, the stage alone.
      */
     @Test
-    fun aLabelsDayIsLeftOffListsAndNamedAsTheCarriersOnItsPage() {
+    fun aLabelsDayIsExpectedAsAnyOther() {
         val french = Localizer(AppLanguage.Fr)
         val labelOnly = parcel.copy(trackingEvents = listOf(event(id, TrackingStage.Registered, "2026-11-12T12:33:00Z")))
         val row = ParcelStore.widgetOrder(listOf(labelOnly), french, morning).single()
-        assertNull(row.listDay)
-        assertEquals(french.widgetStatus(labelOnly, morning), row.listLine)
-        assertEquals(french.widgetStatus(labelOnly, morning), row.listStatus)
+        assertEquals("prévu aujourd’hui", row.listDay)
+        assertEquals("${french.widgetStatus(labelOnly, morning)} · prévu aujourd’hui", row.listLine)
         assertNull(row.dayAlone)
-        assertNull(row.listDayAlone)
-        assertNull(french.parcelExpectedDay(labelOnly, morning))
-        assertEquals("Estimation UPS\u00a0: aujourd’hui", french.sharedParcelDetail(labelOnly, morning))
-        assertEquals("Estimation UPS\u00a0: aujourd’hui", french.carrierEstimate(labelOnly, french.parcelDeliveryWindow(labelOnly, morning)!!))
-        assertNull(localizer.parcelExpectedDay(labelOnly, morning))
-        assertEquals("UPS estimate: today", localizer.carrierEstimate(labelOnly, localizer.parcelDeliveryWindow(labelOnly, morning)!!))
-        // A parcel no carrier is known for yet gives its day as expected, and its page the day alone.
-        val unknown = labelOnly.copy(carrier = CarrierId.Unknown)
-        assertEquals("expected today", localizer.parcelExpectedDay(unknown, morning))
-        assertEquals("today", localizer.carrierEstimate(unknown, localizer.parcelDeliveryWindow(unknown, morning)!!))
+        assertEquals("prévu aujourd’hui", french.parcelExpectedDay(labelOnly, morning))
+        assertEquals("Prévu aujourd’hui", french.sharedParcelDetail(labelOnly, morning))
+        assertEquals("expected today", localizer.parcelExpectedDay(labelOnly, morning))
 
         val nextMorning = Instant.parse("2026-11-14T07:00:00Z")
         assertNull(ParcelStore.widgetOrder(listOf(labelOnly), french, nextMorning).single().listDay)
+    }
 
-        val carried = ParcelStore.widgetOrder(listOf(parcel), french, morning).single()
-        assertEquals("prévu aujourd’hui", carried.listDayAlone)
+    /**
+     * Peek AI's doubt on the carrier's date puts its "?" after the day on the widgets, in place of a line of its own,
+     * while the reader shows Peek AI, as the web's Widgets Board does; the day goes plain once the doubt has ended.
+     */
+    @Test
+    fun aDayPeekAiDoubtsTakesItsQuestionMarkWhilePeekAiShows() {
+        val french = Localizer(AppLanguage.Fr)
+        val doubt = PeekAi(says = PeekAiSays.Later, why = PeekAiWhy.Label, carrierDay = "2026-11-13", sure = 0.62)
+        val labelOnly = parcel.copy(trackingEvents = listOf(event(id, TrackingStage.Registered, "2026-11-12T12:33:00Z")), peekAi = doubt)
+        val shown = ParcelStore.widgetOrder(listOf(labelOnly), localizer, published).single()
+        assertEquals("expected tomorrow?", shown.listDay)
+        assertNull(shown.peekAi)
+        assertEquals("expected today?", shown.worded(morning).listDay)
+        assertEquals("prévu aujourd’hui\u202f?", ParcelStore.widgetOrder(listOf(labelOnly), french, morning).single().listDay)
+        assertEquals("expected today", ParcelStore.widgetOrder(listOf(labelOnly), localizer, morning, showPeekAi = false).single().listDay)
+        // Notifications, shared words and titles keep the day plain.
+        assertEquals("expected today", localizer.parcelExpectedDay(labelOnly, morning))
+        assertEquals("Expected today", localizer.sharedParcelDetail(labelOnly, morning))
     }
 
     /**

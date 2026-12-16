@@ -96,6 +96,7 @@ import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasNewUpdate
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.marksDelivered
+import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.shipmentFacts
 import com.plhery.peekdeliverytracker.core.waitingAt
@@ -440,7 +441,6 @@ private fun LiveParcelPass(state: DeliveriesState, parcel: Parcel, pageId: UUID,
             EmailOfferSlot(state, parcel, pageId, Modifier.padding(top = PASS_SPACING))
         }
         RoundOverCounted(state, parcel)
-        CarrierEstimateCounted(state, parcel)
         WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !state.source.isFrozen(parcel) }) { state.source.action(it) }
         // Peek AI's own estimate while it holds; none on a copy no longer updated, as on the iPhone.
         if (!state.source.isFrozen(parcel)) PeekAiPageCard(state, parcel)
@@ -468,6 +468,10 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val email by state.source.deliveryEmail.collectAsState()
     val sample = state.sample(pageId) != null
     val frozen = state.source.isFrozen(parcel)
+    // Peek AI's doubt on the carrier's date: a "?" after it on the pass, and its card under the pass says how often.
+    val showPeekAi by state.source.showPeekAi.collectAsState()
+    val doubt = if (frozen) null else LocalLocalizer.current.parcelPeekAiDoubt(parcel, showPeekAi, LocalNow.current())
+    PeekAiDoubtCounted(parcel.id, doubt != null, state.source::action)
     // A scan has a place, so the card shows the route once the map data has loaded.
     val atlas = rememberWorldAtlas(wanted = parcel.trackingEvents.any { it.place != null })
     val opensAlerts = session != AuthenticationState.Welcome && email?.bellOpensAlerts(parcel) == true
@@ -493,7 +497,7 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     LivePassCard(
         parcel, atlas, sample = sample, readerLink = state.source.viewerLink(parcel) != null, frozen = frozen, bell = bell,
         working = state.pageWorking(pageId), guest = state.source.isGuest, knowsPhoneDigits = state.source.knowsPhoneDigits(parcel),
-        postcodeGiven = state.source.postcodeGiven(parcel),
+        postcodeGiven = state.source.postcodeGiven(parcel), peekAiDoubt = doubt,
         onMap = { state.openMap(pageId, it) },
         onEditCarrier = { carrier, focus -> state.editCarrier(pageId, carrier, focus) }, onRename = { state.renameOnPage(pageId, it) },
         onShare = { state.shareOnPage(pageId, it) },

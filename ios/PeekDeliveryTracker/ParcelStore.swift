@@ -2618,9 +2618,10 @@ final class ParcelStore: ObservableObject {
         return Self.nextDeliveries(of: parcels.filter { !frozen.contains($0.id) }, localizer: localizer)
     }
 
-    /// `midnights` are those the details are also worded for, as the widgets show them while the app stays closed.
+    /// `midnights` are those the details are also worded for, as the widgets show them while the app stays closed. Where
+    /// the reader shows Peek AI (`peekAi`), its doubt on the carrier's date is a "?" after it: "expected tomorrow?".
     static func nextDeliveries(of parcels: [Parcel], localizer: Localizer, now: Date = Date(),
-                               midnights: [Date] = []) -> [DeliveryWidgetParcel] {
+                               midnights: [Date] = [], peekAi: Bool = false) -> [DeliveryWidgetParcel] {
         let ordered = ParcelOrganizer.visible(
             parcels,
             query: "",
@@ -2629,7 +2630,9 @@ final class ParcelStore: ObservableObject {
             sort: .standard
         )
         return ordered.map { parcel in
-            var item = widgetParcel(parcel, localizer: localizer, now: now, midnights: midnights) { localizer.parcelExpectedDay(parcel, now: $0) }
+            var item = widgetParcel(parcel, localizer: localizer, now: now, midnights: midnights) {
+                localizer.parcelExpectedDay(parcel, peekAi: peekAi, now: $0)
+            }
             // Where its line holds one or the other, a parcel the carrier has keeps its day, which says it is expected;
             // one not handed over yet keeps its stage, as a label's date often doesn't hold, and so does one that needs
             // the reader ("At customs"), which its day alone would read as on its way.
@@ -2645,7 +2648,7 @@ final class ParcelStore: ObservableObject {
     /// those midnights, the carrier shown, and the last steps of the first parcels. Whichever ends up alone in the widget
     /// is among them: one on its way comes first, and with none, the one delivered last stays longest and leads. Which
     /// parcels the list marks with the dot for new updates, `marking` as Settings has it, and Peek AI's words while they
-    /// hold, where Settings shows them (`peekAi`).
+    /// hold, or its "?" after a carrier's date it doubts, where Settings shows them (`peekAi`).
     static func widgetDeliveries(
         of parcels: [Parcel], localizer: Localizer, marking: Bool = true, peekAi: Bool = false, now: Date = Date()
     ) -> [DeliveryWidgetParcel] {
@@ -2677,7 +2680,7 @@ final class ParcelStore: ObservableObject {
                 return item
             }
         let ordered = DeliveryWidgetSelection.parcels(
-            onTheWay: nextDeliveries(of: parcels, localizer: localizer, now: now, midnights: midnights),
+            onTheWay: nextDeliveries(of: parcels, localizer: localizer, now: now, midnights: midnights, peekAi: peekAi),
             delivered: delivered, now: now
         )
         func sections(at date: Date) -> [UUID: String] {

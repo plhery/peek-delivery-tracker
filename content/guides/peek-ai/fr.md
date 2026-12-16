@@ -4,10 +4,10 @@ description: Peek IA est l'estimation de Peek pour l'arrivée de ton colis, à c
 slug: quand-arrive-mon-colis
 picture: Pip, le colis avec un visage, regarde un téléphone où la carte d'un colis affiche, sous la date du transporteur, une petite étincelle et « Peek IA avant 16:00 ».
 published: 2026-11-24
-updated: 2026-12-13
+updated: 2026-12-16
 ---
 
-Quand [Peek](/) a un indice solide sur l'arrivée de ton colis, Peek IA le dit à côté de la date du transporteur, ou à sa place quand le transporteur n'en donne pas : « probablement avant 16:00 », « probablement aujourd’hui ou demain », « peut-être plus tôt » ou « peu probable aujourd’hui ». C'est l'estimation de Peek, jamais une promesse du transporteur, et la plupart des colis n'en affichent aucune.
+Quand [Peek](/) a un indice solide sur l'arrivée de ton colis, Peek IA le dit à côté de la date du transporteur, ou à sa place quand le transporteur n'en donne pas : « probablement avant 16:00 », « probablement aujourd’hui ou demain », « peut-être plus tôt » ou « peu probable aujourd’hui ». Un « ✦ ? » après la date du transporteur signifie que Peek IA en doute : « peut-être plus tard ». C'est l'estimation de Peek, jamais une promesse du transporteur, et la plupart des colis n'en affichent aucune.
 
 Peek IA est activé par défaut, avec ou sans compte : sur peektracker.com, dans l'app iPhone, iPad et Mac, et dans l'[app Android](guide:android-app), qu'elle vienne de Google Play, de F-Droid, du dépôt F-Droid de Peek ou de GitHub.
 
@@ -18,11 +18,11 @@ Peek IA est activé par défaut, avec ou sans compte : sur peektracker.com, dans
 - Lis les détails | Souvent les jours ou les heures probables, plus ou moins teintés selon leurs chances ; puis « Pourquoi », « Fiabilité » et l'interrupteur « Afficher Peek IA ».
 :::
 
-Le widget « Colis » sur [iPhone](guide:iphone-app) et sur Android l'affiche quand il y a la place, et les [assistants connectés](guide:ai-assistants) la reçoivent comme l'estimation de Peek IA, pas celle du transporteur. Les [notifications](guide:parcel-notifications), les e-mails de livraison, les passeports des amis et l'aperçu d'un lien partagé ne la montrent pas. La [démo de Peek](https://peektracker.com/demo) a des colis d'exemple avec une estimation.
+Le widget « Colis » sur [iPhone](guide:iphone-app) et sur Android l'affiche quand il y a la place, avec un « ? » après une date dont Peek IA doute, et les [assistants connectés](guide:ai-assistants) la reçoivent comme l'estimation de Peek IA, pas celle du transporteur. Les [notifications](guide:parcel-notifications), les e-mails de livraison, les passeports des amis et l'aperçu d'un lien partagé ne la montrent pas. La [démo de Peek](https://peektracker.com/demo) a des colis d'exemple avec une estimation.
 
 ## Quand vais-je recevoir mon colis ? Ce que Peek IA peut te dire
 
-Peek IA ne se prononce que lorsque l'un des cinq indices ci-dessous s'applique, chacun juste au moins 7 fois sur 10 sur les colis suivis par Peek.
+Peek IA ne donne d'estimation que lorsque l'un des cinq indices ci-dessous s'applique, chacun juste au moins 7 fois sur 10 sur les colis suivis par Peek. Son doute sur la date d'un transporteur, « peut-être plus tard », demande moins et est expliqué plus bas.
 
 | L'indice | Peek IA dit | Sa ligne d'explication, par exemple |
 | --- | --- | --- |
@@ -34,22 +34,27 @@ Peek IA ne se prononce que lorsque l'un des cinq indices ci-dessous s'applique, 
 
 DPD et UPS tiennent ici la place de ton transporteur. Sur une carte, « peu probable aujourd’hui » devient « pas aujourd’hui », ou « peu probable » à côté d'une date du transporteur qui tombe aujourd'hui. Les heures s'affichent selon ton réglage (12 h ou 24 h).
 
-Chaque estimation disparaît quand elle expire, même d'une page restée ouverte : « peu probable aujourd’hui » à minuit, « probablement avant 16:00 » à 16 h, « peut-être plus tôt » à la date du transporteur, et un jour une fois qu'il est passé.
+Chaque estimation disparaît quand elle expire, même d'une page restée ouverte : « peu probable aujourd’hui » à minuit, « probablement avant 16:00 » à 16 h, « peut-être plus tôt » à la date du transporteur, « peut-être plus tard » une fois cette date dépassée, et un jour une fois qu'il est passé.
 
 ### Pourquoi mon colis n'affiche-t-il aucune estimation ?
 
 En général, parce que Peek n'a pas d'indice solide. Peek IA se tait aussi :
 
 - une fois le colis livré, archivé, en point de retrait ou en retour, ou après une tentative de livraison (voir [avis de passage](guide:missed-delivery)) ;
-- avant son premier vrai scan : une étiquette seule ne suffit pas ;
+- avant son premier vrai scan : une étiquette seule ne suffit pas pour une estimation, seulement pour un doute sur la date du transporteur (« peut-être plus tard ») ;
 - quand le transporteur range la livraison parmi ses étapes prévues, ou donne pour aujourd'hui une heure ou un créneau pas encore passé ;
 - avant que le colis soit en cours de livraison, si Peek ne l'a pas vérifié récemment (depuis 36 heures, sauf pour « peu probable aujourd’hui ») ;
 - une fois la date du transporteur dépassée de plus d'un jour (voir [quand s'inquiéter](guide:tracking-not-updating)) ;
 - pour « peut-être plus tôt » et les estimations sans date du transporteur, 45 jours après le premier scan, ou 30 jours après le scan le plus récent.
 
-## La date de livraison du transporteur est-elle fiable ? « Peut-être plus tôt » et « peu probable aujourd’hui »
+## La date de livraison du transporteur est-elle fiable ? « Peut-être plus tôt », « peut-être plus tard » et « peu probable aujourd’hui »
 
-Pas toujours, et Peek IA le dit dans deux cas : « peut-être plus tôt » quand les colis aux scans semblables à ceux du tien arrivent généralement avant la date du transporteur, et « peu probable aujourd’hui » quand le transporteur dit aujourd'hui mais que le colis n'est pas parti en livraison l'après-midi.
+Pas toujours, et Peek IA le dit dans trois cas : « peut-être plus tôt » quand les colis aux scans semblables à ceux du tien arrivent généralement avant la date du transporteur, « peut-être plus tard » quand ils sont souvent arrivés après, et « peu probable aujourd’hui » quand le transporteur dit aujourd'hui mais que le colis n'est pas parti en livraison l'après-midi.
+
+« Peut-être plus tard » est un doute, pas une estimation : la date du transporteur reste affichée, suivie d'un petit « ✦ ? » sur la carte, dans « À suivre » et sur la page du colis, et Peek IA n'avance aucun jour de son côté. Il apparaît quand les colis comme le tien sont arrivés après la date du transporteur au moins une fois sur deux, dans deux cas :
+
+- le transporteur a l'étiquette mais n'a pas encore scanné le colis lui-même : « DPD n’a pas encore scanné le colis. À ce stade, les colis sont arrivés après la date du transporteur 6 fois sur 10. » ;
+- la date est le prochain jour de livraison du transporteur et le colis semble en retard : « DPD annonce le ven 27 nov. Les colis dont les scans ressemblent à ceux de ce colis sont arrivés après la date du transporteur 5 fois sur 10. »
 
 « Peut-être plus tôt » peut nommer le premier jour probable (« peut-être plus tôt, dès demain », « peut-être plus tôt, dès le jeu 26 nov »), et n'apparaît jamais quand le transporteur donne une fourchette de jours.
 
@@ -73,7 +78,7 @@ Le modèle, un classifieur à gradient boosting fait d'arbres de décision, donn
 
 Le serveur calcule l'estimation chaque fois qu'il envoie les informations du colis à ton téléphone ou à ton navigateur, sans appeler aucun service extérieur ; ceux-ci ne font que l'afficher. Seul le serveur de Peek détient le modèle : ni lui ni son code d'entraînement ne sont dans [le code open source de Peek](guide:developers). Ce n'est pas un chatbot.
 
-« Fiabilité » dit « Voit juste 7 fois sur 10 pour les colis comme celui-ci. », ou « Voit juste 7 fois sur 10 à cette heure-ci. » pour « peu probable aujourd’hui ». Le nombre est 7, 8 ou 9 : Peek IA n'affiche rien sous 7 sur 10, n'annonce jamais plus de 9, et arrondit à l'inférieur.
+« Fiabilité » dit « Voit juste 7 fois sur 10 pour les colis comme celui-ci. », ou « Voit juste 7 fois sur 10 à cette heure-ci. » pour « peu probable aujourd’hui ». Le nombre est 7, 8 ou 9 : Peek IA n'affiche rien sous 7 sur 10, n'annonce jamais plus de 9, et arrondit à l'inférieur. « Peut-être plus tard » fait exception, affiché dès 5 fois sur 10 : sa « Fiabilité » dit combien de fois la date du transporteur a été dépassée, par exemple « Les colis comme celui-ci sont arrivés après la date du transporteur 6 fois sur 10. »
 
 ## Comment désactiver Peek IA ?
 
@@ -88,7 +93,7 @@ Désactive « Peek IA » sous « Préférences » dans les « Réglages » de Pe
 Avec un compte, ton choix te suit sur tes autres appareils, et les assistants connectés ne reçoivent plus l'estimation. Sans compte, il reste dans ce navigateur ou sur cet appareil ; [Utiliser Peek sans compte](guide:account-or-guest) compare les deux.
 
 :::sources
-- [Peek : Peek IA sur le serveur](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – les cinq indices, 7 fois sur 10, 36 heures, quand il ne dit rien, l'heure de départ de la tournée, les 30 derniers cas, les jours fériés
+- [Peek : Peek IA sur le serveur](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAi.ts) – les cinq indices, 7 fois sur 10, le doute sur la date du transporteur dès 5 fois sur 10, 36 heures, quand il ne dit rien, l'heure de départ de la tournée, les 30 derniers cas, les jours fériés
 - [Peek : les mots de Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/lib/peekAi.ts) – les mots des cartes et des pages, quand chaque estimation expire, « Fiabilité »
 - [Peek : la carte et le panneau Peek IA](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/PeekAi.tsx) – la carte, le panneau du (i), « Afficher Peek IA »
 - [Peek : le modèle](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/peekAiModel.ts) – arbres de décision, ce qu'il lit, 45 et 30 jours

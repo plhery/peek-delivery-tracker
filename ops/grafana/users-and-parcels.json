@@ -7564,144 +7564,6 @@
       }
     },
     {
-      "type": "table",
-      "id": 116,
-      "title": "A label's day named as the carrier's: shown and what readers did next, per week",
-      "description": "While a parcel has only its label, the carrier's day often doesn't hold, so the parcel's page names it as the carrier's (\"Swiss Post estimate: tomorrow\") and list lines leave it out. Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel once a day), and the share of those sessions that then said the page was wrong or right, went to the carrier (its help page or its site), said the parcel never came, or archived it. Counted by parcel-carrier-estimate-shown.",
-      "datasource": {
-        "type": "grafana-postgresql-datasource",
-        "uid": "${umami}"
-      },
-      "gridPos": {
-        "x": 0,
-        "y": 376,
-        "w": 24,
-        "h": 9
-      },
-      "targets": [
-        {
-          "datasource": {
-            "type": "grafana-postgresql-datasource",
-            "uid": "${umami}"
-          },
-          "refId": "A",
-          "editorMode": "code",
-          "rawQuery": true,
-          "format": "table",
-          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-carrier-estimate-shown', 'parcel-feedback-wrong', 'parcel-feedback-right', 'parcel-carrier-help', 'parcel-carrier-link', 'parcel-feedback-not-received', 'parcel-archive')\n), shown as (\n  select date_trunc('week', min(created_at))::date as week, platform, session_id,\n    min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name = 'parcel-carrier-estimate-shown'\n  group by platform, session_id\n), next as (\n  select sh.week, sh.platform, sh.session_id, sh.parcels,\n    bool_or(e.event_name = 'parcel-feedback-wrong') as wrong,\n    bool_or(e.event_name = 'parcel-feedback-right') as right_answer,\n    bool_or(e.event_name in ('parcel-carrier-help', 'parcel-carrier-link')) as carrier,\n    bool_or(e.event_name = 'parcel-feedback-not-received') as not_received,\n    bool_or(e.event_name = 'parcel-archive') as archived\n  from shown sh\n  left join events e on e.session_id = sh.session_id and e.event_name <> 'parcel-carrier-estimate-shown'\n    and e.created_at >= sh.first_shown\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  round(100.0 * count(*) filter (where wrong) / count(*), 1) as \"Then said wrong\",\n  round(100.0 * count(*) filter (where right_answer) / count(*), 1) as \"Then said right\",\n  round(100.0 * count(*) filter (where carrier) / count(*), 1) as \"Then the carrier\",\n  round(100.0 * count(*) filter (where not_received) / count(*), 1) as \"Then never came\",\n  round(100.0 * count(*) filter (where archived) / count(*), 1) as \"Then archived\"\nfrom next\ngroup by week, platform\norder by week desc, platform"
-        }
-      ],
-      "fieldConfig": {
-        "defaults": {},
-        "overrides": [
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Week"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "time:YYYY-MM-DD"
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Then said wrong"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percent"
-              },
-              {
-                "id": "decimals",
-                "value": 1
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Then said right"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percent"
-              },
-              {
-                "id": "decimals",
-                "value": 1
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Then the carrier"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percent"
-              },
-              {
-                "id": "decimals",
-                "value": 1
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Then never came"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percent"
-              },
-              {
-                "id": "decimals",
-                "value": 1
-              }
-            ]
-          },
-          {
-            "matcher": {
-              "id": "byName",
-              "options": "Then archived"
-            },
-            "properties": [
-              {
-                "id": "unit",
-                "value": "percent"
-              },
-              {
-                "id": "decimals",
-                "value": 1
-              }
-            ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "cellHeight": "sm",
-        "footer": {
-          "show": false,
-          "reducer": [
-            "sum"
-          ],
-          "countRows": false,
-          "fields": ""
-        }
-      }
-    },
-    {
       "type": "row",
       "id": 96,
       "title": "Checks on opening",
@@ -8452,6 +8314,125 @@
             "matcher": {
               "id": "byName",
               "options": "Then opened Peek AI"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
+      "type": "row",
+      "id": 140,
+      "title": "Peek AI's doubt on the carrier's date",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 458,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "table",
+      "id": 141,
+      "title": "Peek AI's doubt on the carrier's date: shown and its sheet opened, per week",
+      "description": "Peek AI's “?” after the carrier's date, on cards, Next up, the parcel's page and a link's page, when parcels like this one often arrived after their carrier's date: the carrier has only the label so far, or the date is the next delivery day and Peek AI finds the parcel behind. The parcel's page says how often in Peek AI's card (“maybe later”). Per week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app: sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), the sessions that went on, after it showed, to open what Peek AI expects, with their share, and the share that then said the page was wrong or right. The apps count it from their release after this panel. How often the parcel did arrive later is on the carrier dashboard (\"Peek AI estimates right, weekly\", the two \"Maybe later\" kinds). From Umami's peek-ai-doubt-shown, peek-ai-open, parcel-feedback-wrong and parcel-feedback-right events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 459,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('peek-ai-doubt-shown', 'peek-ai-open', 'parcel-feedback-wrong', 'parcel-feedback-right')\n), shown as (\n  select date_trunc('week', min(created_at))::date as week, platform, session_id, min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name = 'peek-ai-doubt-shown'\n  group by platform, session_id\n), next as (\n  select sh.week, sh.platform, sh.session_id, sh.parcels,\n    bool_or(e.event_name = 'peek-ai-open') as opened,\n    bool_or(e.event_name = 'parcel-feedback-wrong') as wrong,\n    bool_or(e.event_name = 'parcel-feedback-right') as right_answer\n  from shown sh\n  left join events e on e.session_id = sh.session_id and e.event_name <> 'peek-ai-doubt-shown' and e.created_at >= sh.first_shown\n  group by 1, 2, 3, 4\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  count(*) filter (where opened) as \"Sessions that opened Peek AI\",\n  round(100.0 * count(*) filter (where opened) / count(*), 1) as \"Then opened Peek AI\",\n  round(100.0 * count(*) filter (where wrong) / count(*), 1) as \"Then said wrong\",\n  round(100.0 * count(*) filter (where right_answer) / count(*), 1) as \"Then said right\"\nfrom next\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then opened Peek AI"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then said wrong"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then said right"
             },
             "properties": [
               {

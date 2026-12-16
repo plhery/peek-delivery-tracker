@@ -139,6 +139,7 @@ import com.plhery.peekdeliverytracker.core.heldReturn
 import com.plhery.peekdeliverytracker.core.masked
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
+import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
 import com.plhery.peekdeliverytracker.core.writtenAheadLine
@@ -1021,6 +1022,10 @@ private fun SharedParcelCard(
     val checksStopped = if (gift) null else localizer.checksStoppedText(parcel)
     val writtenStep = if (gift) null else parcel.writtenAheadStep
     WrittenAheadCounted(parcel.id, parcel.writtenAheadLine.takeIf { !gift }) { source.action(it) }
+    // Peek AI's doubt on the carrier's date: a "?" after the date the card gives, and its card under this one says how often.
+    val showPeekAi by source.showPeekAi.collectAsState()
+    val doubt = localizer.parcelPeekAiDoubt(parcel, showPeekAi, now())
+    PeekAiDoubtCounted(parcel.id, doubt != null, source::action)
     val arrived = !placed && parcel.currentStage == TrackingStage.Delivered && !large
     val label = if (parcel.carrier != CarrierId.Unknown || parcel.hasCarrierUpdate) {
         PipLabel(identity, numberHint?.masked ?: CarrierCatalog.format(parcel.trackingNumber, parcel.carrier))
@@ -1136,9 +1141,13 @@ private fun SharedParcelCard(
                         textAlign = textAlign,
                     )
                     localizer.sharedParcelDetail(parcel, now())?.let {
-                        Text(
-                            it, Modifier.checkSweep(check.sweeping),
-                            color = ink, style = type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(), textAlign = textAlign,
+                        PeekAiDoubtedText(
+                            it, doubt != null, ink, type.style(IosTextStyle.Subheadline, FontWeight.Medium).sfLines(),
+                            Modifier
+                                .checkSweep(check.sweeping)
+                                .testTag(LINK_DETAIL)
+                                .then(if (doubt == null) Modifier else Modifier.semantics { contentDescription = "$it, $doubt" }),
+                            textAlign = textAlign,
                         )
                     }
                     // Still at it from 10 s, in the carrier's ink, or the carrier didn't answer, in the warning's orange.
@@ -1722,6 +1731,7 @@ const val LINK_WRITTEN_AHEAD = "parcelLink.writtenAhead"
 const val LINK_CHECKS_STOPPED = "parcelLink.checksStopped"
 const val LINK_STATUS = "parcelLink.status"
 const val LINK_CHECK = "parcelLink.check"
+const val LINK_DETAIL = "parcelLink.detail"
 const val LINK_REFRESH = "parcelLink.refresh"
 const val LINK_NOTE = "parcelLink.note"
 const val LINK_ADD = "parcelLink.add"

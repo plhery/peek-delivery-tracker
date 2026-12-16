@@ -71,7 +71,11 @@ internal fun checkedAgo(localizer: Localizer, parcel: Parcel, check: ParcelCheck
         ?.let { localizer.text("check.checkedAgo", mapOf("age" to localizer.relativeTime(it, now))) }
 
 /** A status line with [checkedAgo] after it, " · " between, in its ink at 70 %. */
-internal fun withCheckedAgo(status: String, unanswered: String?, ink: Color): AnnotatedString = buildAnnotatedString {
+internal fun withCheckedAgo(status: String, unanswered: String?, ink: Color): AnnotatedString =
+    withCheckedAgo(AnnotatedString(status), unanswered, ink)
+
+/** [withCheckedAgo] after a status with marks of its own (Peek AI's doubt, [peekAiDoubted]). */
+internal fun withCheckedAgo(status: AnnotatedString, unanswered: String?, ink: Color): AnnotatedString = buildAnnotatedString {
     append(status)
     if (unanswered != null) withStyle(SpanStyle(color = ink.copy(alpha = ink.alpha * 0.7f))) { append(" · $unanswered") }
 }

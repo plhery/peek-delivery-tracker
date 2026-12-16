@@ -102,7 +102,6 @@ import com.plhery.peekdeliverytracker.core.shopStoppedBanners
 import com.plhery.peekdeliverytracker.core.ParcelArrival
 import com.plhery.peekdeliverytracker.core.ParcelSectionKind
 import com.plhery.peekdeliverytracker.core.PeekAiLikelyShown
-import com.plhery.peekdeliverytracker.core.CarrierEstimateShown
 import com.plhery.peekdeliverytracker.core.RoundOverShown
 import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadLine
@@ -115,6 +114,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
 import com.plhery.peekdeliverytracker.core.notice
+import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.parcelPeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.settledLast
@@ -1100,7 +1100,7 @@ private fun NextCard(state: DeliveriesState, item: ListItem.Next) {
     val peekAi by state.source.showPeekAi.collectAsState()
     CardComposed(parcel.id)
     RoundOverCounted(state, parcel)
-    PeekAiLikelyCounted(state, shown, peekAi)
+    PeekAiCounted(state, shown, peekAi)
     ArrivalCelebration(state, parcel.id, place, ParcelArrival.NEXT_STUB_INSET) {
         SwipeableCard(state, shown, Radii.nextUp, shadow = true, pictured = true) { moved, open, tap, menu, archive ->
             CompositionLocalProvider(LocalPipSight provides sight) {
@@ -1146,7 +1146,7 @@ private fun OnTheWayCard(state: DeliveriesState, item: ListItem.OnTheWay) {
     WrittenAheadCounted(parcel.id, parcel.writtenAheadFlag(parcel.notice(now())).takeIf { item.attention && !state.source.isFrozen(parcel) }) {
         state.source.action(it)
     }
-    PeekAiLikelyCounted(state, shown, peekAi, frozen = state.source.isFrozen(shown))
+    PeekAiCounted(state, shown, peekAi, frozen = state.source.isFrozen(shown))
     val place = state.cardPlace(parcel.id)
     val onName = state.names(parcel.id)
     ArrivalCelebration(state, parcel.id, place) {
@@ -1192,7 +1192,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
             }
         }
         item.next -> {
-            PeekAiLikelyCounted(state, parcel, peekAi)
+            PeekAiCounted(state, parcel, peekAi)
             ArrivalCelebration(state, parcel.id, stubInset = ParcelArrival.SECTION_NEXT_STUB_INSET) {
                 SwipeableCard(state, parcel, Radii.nextUp, shadow = true) { moved, open, tap, menu, archive ->
                     NextDeliveryPass(
@@ -1208,7 +1208,7 @@ private fun SectionCard(state: DeliveriesState, item: ListItem.SectionCard) {
             }
             val flagged = item.kind == ParcelSectionKind.Attention && !state.source.isFrozen(parcel)
             WrittenAheadCounted(parcel.id, parcel.writtenAheadFlag(parcel.notice(now())).takeIf { flagged }) { state.source.action(it) }
-            PeekAiLikelyCounted(state, parcel, peekAi, frozen = state.source.isFrozen(parcel))
+            PeekAiCounted(state, parcel, peekAi, frozen = state.source.isFrozen(parcel))
             // An archived parcel found here isn't archived again by a swipe; its menu restores it.
             ArrivalCelebration(state, parcel.id) {
                 SwipeableCard(state, parcel, Radii.card, shadow = false, swipes = !parcel.isArchived) { moved, open, tap, menu, archive ->
@@ -1408,34 +1408,19 @@ internal fun RoundOverCounted(state: DeliveriesState, parcel: Parcel) {
 }
 
 /**
- * Counts a parcel's page naming a day Peek doubts as the carrier's ("Swiss Post estimate: tomorrow"), as its pass card
- * words its date: none on a copy no longer updated, nor beside the day it was delivered. Once a day for each parcel
- * ([CarrierEstimateShown]), as the web counts its page.
- */
-@Composable
-internal fun CarrierEstimateCounted(state: DeliveriesState, parcel: Parcel) {
-    val now = LocalNow.current
-    val localizer = LocalLocalizer.current
-    val shown = !state.source.isFrozen(parcel) && localizer.doubtedEstimateCarrier(parcel) != null &&
-        localizer.parcelCompletionDate(parcel, now()) == null && localizer.parcelDeliveryWindow(parcel, now()) != null
-    LaunchedEffect(parcel.id, shown) {
-        if (shown && CarrierEstimateShown.take(parcel.id, now())) state.source.action(CarrierEstimateShown.action)
-    }
-}
-
-/**
  * Counts a card adding Peek AI's likeliest day to its words while Peek AI is on (`peekAi`) and the card isn't a copy
  * no longer updated (`frozen`) ([parcelPeekAiLikelyShown]): once a day for each parcel ([PeekAiLikelyShown]), as the web
- * counts its card and its page.
+ * counts its card and its page. And its doubt's "?" after the carrier's date ([parcelPeekAiDoubt], [PeekAiDoubtCounted]).
  */
 @Composable
-private fun PeekAiLikelyCounted(state: DeliveriesState, parcel: Parcel, peekAi: Boolean, frozen: Boolean = false) {
+private fun PeekAiCounted(state: DeliveriesState, parcel: Parcel, peekAi: Boolean, frozen: Boolean = false) {
     val localizer = LocalLocalizer.current
     val now = LocalNow.current
     val shown = !frozen && localizer.parcelPeekAiLikelyShown(parcel, peekAi, now())
     LaunchedEffect(parcel.id, shown) {
         if (shown && PeekAiLikelyShown.take(parcel.id, now())) state.source.action(PeekAiLikelyShown.action)
     }
+    PeekAiDoubtCounted(parcel.id, !frozen && localizer.parcelPeekAiDoubt(parcel, peekAi, now()) != null, state.source::action)
 }
 
 /**

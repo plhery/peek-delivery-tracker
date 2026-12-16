@@ -21,6 +21,7 @@
   "add.amazonAccount": "Les livraisons Amazon Logistics se suivent généralement dans Vos commandes sur Amazon.",
   "add.amazonHistoryExpired": "Amazon ne fournit plus l’historique de suivi de ce colis. Tu peux le garder ici comme référence.",
   "add.amazonShippingConfirmed": "Le suivi public est disponible avec Amazon Shipping. Peek te tiendra au courant de cette livraison.",
+  "add.amazonAccountOnly": "Peek ne peut pas suivre ce numéro : Amazon n’affiche son suivi que dans ton compte Amazon.",
   "add.amazonCheckUnavailable": "Impossible de vérifier Amazon Shipping pour le moment. Réessaie ou suis cette livraison dans ton compte Amazon.",
   "add.amazonGuide": "Les colis Amazon se suivent aussi : voici comment trouver le numéro",
   "add.amazonShare": "Dans l’app Amazon, ouvre le suivi du colis, partage-le et choisis Peek, ou colle le lien dans Peek.",

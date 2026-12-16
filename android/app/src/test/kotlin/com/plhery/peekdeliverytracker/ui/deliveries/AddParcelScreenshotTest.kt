@@ -24,6 +24,7 @@ import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
+import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
@@ -44,10 +45,10 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Adding a parcel over the demo's list, signed in, with the iPhone's bars: Add empty, light and dark; a number UPS
  * claims with its name, light and dark; several numbers, and a guest's with the offer to sign in; Mondial Relay's
- * postcode with its country, in English and German; Amazon unable to answer; a check digit that doesn't add up; the
- * picker over Add; Add saving; a save that failed, and a number in the box already; at the largest Android text size;
- * side by side on a tablet, light and dark, and with the keyboard up; and its other ways under its button, with the
- * keyboard up, light and dark. On synthetic numbers and offers, with the catalog pinned ([pinnedIdentities]) where no
+ * postcode with its country, in English and German; Amazon unable to answer, and a number only an Amazon account
+ * follows; a check digit that doesn't add up; the picker over Add; Add saving; a save that failed, and a number in the
+ * box already; at the largest Android text size; side by side on a tablet, light and dark, and with the keyboard up;
+ * and its other ways under its button, with the keyboard up, light and dark. On synthetic numbers and offers, with the catalog pinned ([pinnedIdentities]) where no
  * Amazon is shown.
  */
 @RunWith(AndroidJUnit4::class)
@@ -212,6 +213,14 @@ class AddParcelScreenshotTest {
         show(identities = guideIdentities)
         typeAndLeave("FR4829173650")
         compose.screenshot("add_parcel_amazon_light")
+    }
+
+    @Test
+    fun amazonOnlyAnAccountFollows() {
+        val number = "FR4829173650"
+        show(identities = guideIdentities) { detections[number] = CarrierDetectionResponse(number, carrier = CarrierId.AmazonLogistics) }
+        typeAndLeave(number)
+        compose.screenshot("add_parcel_amazon_account_light")
     }
 
     @Test

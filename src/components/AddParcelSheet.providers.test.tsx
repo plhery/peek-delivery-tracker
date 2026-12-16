@@ -295,12 +295,13 @@ describe('Amazon Logistics account-only tracking', () => {
       const user = userEvent.setup();
       render(<AddParcelSheet onAdd={onAdd} onClose={vi.fn()} initialTrackingInput={number} />, { wrapper: servingGuides });
       expect(screen.getByText('Amazon Logistics')).toBeInTheDocument();
-      expect(screen.getByText(/Amazon Logistics deliveries are usually tracked in Your Orders on Amazon/)).toBeInTheDocument();
+      expect(screen.getByText('Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.')).toBeInTheDocument();
       // Amazon's app shares the parcel as a link Peek follows without the account.
       expect(screen.getByText('In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.')).toBeInTheDocument();
       expect(screen.getByRole('link', { name: 'Open my Amazon orders' }))
         .toHaveAttribute('href', 'https://www.amazon.fr/gp/your-account/order-history');
-      expect(screen.getByRole('link', { name: /Amazon parcels can be tracked/ })).toHaveAttribute('href', '/guides/amazon-order-tracking');
+      // The guide's ways are these: the note links none.
+      expect(screen.queryByRole('link', { name: /Amazon parcels can be tracked/ })).not.toBeInTheDocument();
       const button = screen.getByRole('button', { name: /^add parcel$/i });
       expect(button).toBeDisabled();
       await user.click(button);
@@ -331,11 +332,12 @@ describe('public Amazon Shipping discovery', () => {
     render(<AddParcelSheet apiAuth={apiAuth} onAdd={onAdd} onClose={vi.fn()} initialTrackingInput="uk 9999-999980" />, { wrapper: servingGuides });
     const button = screen.getByRole('button', { name: /^add parcel$/i });
     expect(button).toBeDisabled();
-    expect(screen.getByText(/Amazon Logistics deliveries are usually tracked/)).toBeInTheDocument();
+    // The account's note waits for Amazon's answer.
+    expect(screen.queryByText(/Peek can’t follow this number/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Checking for public Amazon Shipping tracking/)).not.toBeInTheDocument();
     await waitFor(() => expect(button).toBeEnabled());
     expect(screen.getByText('Amazon Shipping')).toBeInTheDocument();
-    expect(screen.queryByText(/Amazon Logistics deliveries are usually tracked/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/Peek can’t follow this number/)).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Open my Amazon orders' })).not.toBeInTheDocument();
     expect(screen.getByText(amazonShippingStatus === 'available' ? /Public tracking is available/ : /Amazon no longer provides this parcel’s tracking history/)).toBeInTheDocument();
     await user.click(button);

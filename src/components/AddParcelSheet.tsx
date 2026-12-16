@@ -1,6 +1,4 @@
 import { amazonOrdersUrl, isAmazonTrackingNumber, requiresAmazonAccount } from '../lib/amazon';
-import { useGuidePages } from '../guides/GuidePagesContext';
-import { guideHref } from '../guides/guideLookup';
 import type { AddWay } from '../lib/addWays';
 import { trackAction } from '../lib/analytics';
 import { isDemoBuild } from '../lib/buildMode';
@@ -245,8 +243,6 @@ export function AddParcelSheet({
   const shippingConfirmed = amazonNumber && currentVerification?.carrier === 'amazon-shipping'
     && ['available', 'expired'].includes(currentVerification.amazonShippingStatus ?? '');
   const accountRequired = amazonNumber ? !shippingConfirmed : requiresAmazonAccount(selectedCarrier);
-  // Amazon's carriers can be tracked: the guide shows where an Amazon order's tracking number is.
-  const amazonGuide = useGuidePages() ? guideHref(locale, 'amazon-orders') : null;
   const detectedCarrier = shouldLookup && currentVerification ? currentVerification.carrier
     : recognizedCarrier ?? parsedTracking.carrier;
   const resolvedCarrier = amazonNumber ? shippingConfirmed ? 'amazon-shipping' : 'amazon-logistics'
@@ -259,6 +255,10 @@ export function AddParcelSheet({
   // carrier: no carrier issues either. A demo build looks nothing up.
   const placeholder = !isDemoBuild && !pickupCode && notTrackingNumber(normalizedNumber, dialling);
   const placeholderNotice = placeholder && normalizeTrackingNumber(settledTrackingNumber) === normalizedNumber;
+  const amazonUnavailable = amazonNumber && currentVerification?.amazonShippingStatus === 'unavailable';
+  // The note for a number only an Amazon account follows: an Amazon number waits for Amazon's answer where it is
+  // asked, and a placeholder or a check that couldn't answer says so instead, as on the front door.
+  const accountNote = accountRequired && !(amazonNumber && (placeholder || lookingUp || amazonUnavailable));
   // An ID no carrier's rule recognises is added all the same: with automatic detection, the line says so once typing
   // pauses, and the picker stays one tap away.
   const unrecognizedNotice = selectedCarrier === 'auto' && parsedTracking.unrecognized === true
@@ -349,7 +349,8 @@ export function AddParcelSheet({
       ? t('add.confirmCarrier', {
         carriers: carrierNameList(parsedTracking.candidates, locale, languageTag, 'disjunction'),
       })
-      : t(carrierTrackingHintKey(carrier.id), { carrier: carrier.name })
+      // A number only an Amazon account follows: why Add stays off, before the ways to follow it all the same.
+      : t(accountNote ? 'add.amazonAccountOnly' : carrierTrackingHintKey(carrier.id), { carrier: carrier.name })
     : '';
   const carrierNames = (ids: readonly CarrierId[]) => carrierNameList(ids, locale, languageTag);
   const automatic = selectedCarrier === 'auto';
@@ -644,13 +645,13 @@ export function AddParcelSheet({
                       </button>
                     </div>
                   )}
-                  {(shippingConfirmed || requiresCarrierConfirmation || !tracksAutomatically(carrier.id)) && (
+                  {(shippingConfirmed || requiresCarrierConfirmation || accountNote || (!accountRequired && !tracksAutomatically(carrier.id))) && (
                     <p className="add-parcel-carrier__hint">{carrierHint}</p>
                   )}
                   {/* Amazon's app shares a parcel it delivers itself as a link Peek follows without the account. */}
-                  {accountRequired && <p className="add-parcel-carrier__hint">{t('add.amazonShare')}</p>}
+                  {accountNote && <p className="add-parcel-carrier__hint">{t('add.amazonShare')}</p>}
                   {/* The apps import the reader's Amazon orders, this parcel's among them. */}
-                  {accountRequired && <ShopImportOffer className="add-parcel-carrier__app" shop="amazon" spot="account" number={normalizedNumber} />}
+                  {accountNote && <ShopImportOffer className="add-parcel-carrier__app" shop="amazon" spot="account" number={normalizedNumber} />}
                   {unrecognizedNotice && <p className="add-parcel-carrier__hint" role="status">{t('add.unrecognized')}</p>}
                   {knownElsewhere && (
                     <div>
@@ -668,19 +669,16 @@ export function AddParcelSheet({
                       </button>
                     </div>
                   )}
-                  {amazonNumber && currentVerification?.amazonShippingStatus === 'unavailable' && (
+                  {amazonUnavailable && (
                     <div>
                       <p className="add-parcel-carrier__hint">{t('add.amazonCheckUnavailable')}</p>
                       <button type="button" className="add-parcel-carrier__account-link" onClick={() => { setVerifiedCarrier(undefined); setLookupAttempt((attempt) => attempt + 1); }}>{t('add.amazonRetry')}</button>
                     </div>
                   )}
-                  {accountRequired && (
+                  {(accountNote || amazonUnavailable) && (
                     <a className="add-parcel-carrier__account-link" href={amazonOrdersUrl(normalizedNumber)} target="_blank" rel="noopener noreferrer">
                       {t('add.openAmazonOrders')}
                     </a>
-                  )}
-                  {accountRequired && amazonGuide && (
-                    <a className="add-parcel-carrier__account-link" href={amazonGuide} target="_blank" rel="noopener">{t('add.amazonGuide')}</a>
                   )}
                 </div>
               )}

@@ -1405,8 +1405,10 @@ class AddParcelTest {
         open()
         type(number)
         leave()
-        // Amazon couldn't answer: ask again.
+        // Amazon couldn't answer: ask again, with Amazon's orders and none of the account's note.
         assertTrue(exists(ADD_AMAZON_UNAVAILABLE))
+        assertTrue(exists(ADD_AMAZON_ORDERS))
+        assertFalse(exists(ADD_AMAZON_SHARE))
         node(ADD_SAVE).assertIsNotEnabled()
         // An Amazon number keeps its carrier.
         assertTrue(node(ADD_CARRIER).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Disabled) != null)
@@ -1435,7 +1437,7 @@ class AddParcelTest {
         node(ADD_HINT).assertTextEquals(text("add.amazonShippingConfirmed"))
     }
 
-    /** Amazon's orders, how to share the parcel from Amazon's app, and the guide; no Add. */
+    /** Why Add stays off, how to share the parcel from Amazon's app and Amazon's orders; no guide, whose ways these are, and no Add. */
     @Test
     fun anAmazonNumberOnlyAnAccountFollowsOffersItsOrdersAndNoAdd() {
         val number = "FR4829173650"
@@ -1443,9 +1445,26 @@ class AddParcelTest {
         open()
         type(number)
         settle()
+        node(ADD_HINT).assertTextEquals(text("add.amazonAccountOnly"))
         assertTrue(exists(ADD_AMAZON_ORDERS))
         node(ADD_AMAZON_SHARE).assertTextEquals(text("add.amazonShare"))
-        assertTrue(exists(ADD_AMAZON_GUIDE))
+        assertFalse(exists(ADD_AMAZON_GUIDE))
+        assertFalse(exists(ADD_AMAZON_UNAVAILABLE))
+        node(ADD_SAVE).assertIsNotEnabled()
+    }
+
+    /** A placeholder shaped as Amazon's own is never asked about: its note says it isn't a real number, and Amazon's notes stay away. */
+    @Test
+    fun anAmazonPlaceholderIsNotAskedAbout() {
+        show()
+        open()
+        type("TBA123456789014")
+        leave()
+        assertEquals(emptyList<String>(), source.detected)
+        assertTrue(exists(ADD_PLACEHOLDER))
+        assertFalse(exists(ADD_AMAZON_UNAVAILABLE))
+        assertFalse(exists(ADD_AMAZON_SHARE))
+        assertFalse(exists(ADD_AMAZON_ORDERS))
         node(ADD_SAVE).assertIsNotEnabled()
     }
 

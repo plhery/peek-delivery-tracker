@@ -615,12 +615,13 @@ struct AddParcelView: View {
                 numberChoice
             }
 
-            if !automatic || shippingConfirmed {
-                Text(localizer.text(shippingConfirmed ? (currentVerification?.amazonShippingStatus == .expired ? "add.amazonHistoryExpired" : "add.amazonShippingConfirmed") : catalog.trackingHintKey(for: resolvedCarrier), ["carrier": definition.displayName]))
+            // A number only an Amazon account follows says first why Add stays off, then how to follow it all the same.
+            if shippingConfirmed || accountNote || (!automatic && !accountRequired) {
+                Text(localizer.text(shippingConfirmed ? (currentVerification?.amazonShippingStatus == .expired ? "add.amazonHistoryExpired" : "add.amazonShippingConfirmed") : accountNote ? "add.amazonAccountOnly" : catalog.trackingHintKey(for: resolvedCarrier), ["carrier": definition.displayName]))
                     .font(.caption)
                     .foregroundStyle(Brand.secondaryText)
                     .fixedSize(horizontal: false, vertical: true)
-                if !shippingConfirmed, catalog.requiresAmazonAccount(resolvedCarrier) { amazonShareNote }
+                if accountNote { amazonShareNote }
             }
             // An ID no carrier's rule recognises is added all the same: under automatic detection the line says so once
             // the number settles, and the picker stays one tap away. VoiceOver reads it with the notes under the field.
@@ -658,17 +659,21 @@ struct AddParcelView: View {
                 }
                 .font(.subheadline)
             }
-            if amazonNumber && currentVerification?.amazonShippingStatus == .unavailable {
-                Text(localizer.text("add.amazonCheckUnavailable")).font(.caption).foregroundStyle(Brand.secondaryText)
+            // Amazon's check couldn't answer: it says so in place of the account's note, and can be asked again.
+            if amazonCheckUnavailable {
+                Text(localizer.text("add.amazonCheckUnavailable"))
+                    .font(.caption)
+                    .foregroundStyle(Brand.secondaryText)
+                    .fixedSize(horizontal: false, vertical: true)
                 Button(localizer.text("add.amazonRetry")) {
                     verifiedCarrier = nil
                     lookupAttempt += 1
                 }.font(.subheadline)
+                OutLink(url: CarrierCatalog.amazonOrdersURL(parsed.trackingNumber), key: "add.openAmazonOrders")
             }
-            if accountRequired {
+            if accountNote {
                 shopImportOffer("amazon", spot: "account")
                 OutLink(url: CarrierCatalog.amazonOrdersURL(parsed.trackingNumber), key: "add.openAmazonOrders")
-                amazonGuideLink
             }
         }
         .foregroundStyle(Brand.ink)
@@ -1472,6 +1477,21 @@ struct AddParcelView: View {
         amazonNumber ? !shippingConfirmed : catalog.requiresAmazonAccount(carrierOverride ?? parsed.carrier)
     }
 
+    /// Amazon's check couldn't answer for this number: it can be asked again.
+    private var amazonCheckUnavailable: Bool {
+        amazonNumber && currentVerification?.amazonShippingStatus == .unavailable
+    }
+
+    /// The note for a number only an Amazon account follows: why Add stays off, Amazon's share, Import from Amazon and
+    /// Amazon's orders. An Amazon number waits for Amazon's answer where it is asked, and a placeholder or a check that
+    /// couldn't answer says so instead, as on the front door.
+    private var accountNote: Bool {
+        guard accountRequired else { return false }
+        guard amazonNumber else { return true }
+        let checking = lookupTrackingNumber != nil && currentVerification == nil
+        return !placeholderNumber && !checking && !amazonCheckUnavailable
+    }
+
     private var resolvedCarrier: CarrierID {
         if amazonNumber { return shippingConfirmed ? .amazonShipping : .amazonLogistics }
         if let carrierOverride { return carrierOverride }
@@ -1480,8 +1500,9 @@ struct AddParcelView: View {
     }
 
     /// Amazon numbers must be verified before they can be added.
+    /// A placeholder is never asked about: the service refuses it, and its own note says why.
     private var lookupTrackingNumber: String? {
-        guard !store.isDemo, amazonNumber else { return nil }
+        guard !store.isDemo, amazonNumber, !placeholderNumber else { return nil }
         return normalizedNumber
     }
 

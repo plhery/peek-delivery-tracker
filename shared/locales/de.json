@@ -21,6 +21,7 @@
   "add.amazonAccount": "Lieferungen von Amazon Logistics lassen sich meist unter „Meine Bestellungen“ bei Amazon verfolgen.",
   "add.amazonHistoryExpired": "Amazon stellt den Sendungsverlauf dieses Pakets nicht mehr bereit. Du kannst es hier als Referenz behalten.",
   "add.amazonShippingConfirmed": "Amazon Shipping bietet eine öffentliche Sendungsverfolgung an. Peek hält diese Lieferung für dich aktuell.",
+  "add.amazonAccountOnly": "Peek kann diese Nummer nicht verfolgen: Amazon zeigt die Sendungsverfolgung nur in deinem Amazon-Konto.",
   "add.amazonCheckUnavailable": "Amazon Shipping konnte gerade nicht geprüft werden. Versuche es erneut oder verfolge die Lieferung in deinem Amazon-Konto.",
   "add.amazonGuide": "Amazon-Pakete lassen sich verfolgen: So findest du die Nummer",
   "add.amazonShare": "Öffne in der Amazon-App die Sendungsverfolgung, teile sie und wähle Peek, oder füge den Link in Peek ein.",

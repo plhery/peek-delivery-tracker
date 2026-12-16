@@ -1464,7 +1464,7 @@ private fun TintedButton(text: AnnotatedString, onClick: () -> Unit, tag: String
  * `carrierFeedback`: the carrier line, and the number found in a link or a text, or the choice between several numbers;
  * how the carrier tracks, or what Amazon said; a carrier that knows the number better than the one picked by hand, or
  * that may have it with the postcode when the one picked refuses it; Amazon's check to ask again; and, where only an
- * account follows the parcel, Import from Amazon where it is offered, Amazon's orders and Peek's guide to finding the number.
+ * account follows the parcel, Amazon's share, Import from Amazon where it is offered and Amazon's orders.
  */
 @Composable
 private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, form: AddForm, actions: AddActions) {
@@ -1503,7 +1503,7 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
         }
         addition.hint(localizer)?.let { Text(it, Modifier.testTag(ADD_HINT), color = colors.secondaryText, style = type.caption.sfLines()) }
         // Amazon's app shares a parcel it delivers itself as a link Peek follows without the account.
-        if (addition.accountRequired) {
+        if (addition.accountNote) {
             Text(localized("add.amazonShare"), Modifier.testTag(ADD_AMAZON_SHARE), color = colors.secondaryText, style = type.caption.sfLines())
             ShopImportOffer(state, form, OrderShop.Amazon.rawValue, addition.parsed.trackingNumber, SHOP_IMPORT_OFFER_ACCOUNT)
         }
@@ -1523,6 +1523,7 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
             Text(localizer.text("detail.inputSuggested", mapOf("carrier" to name)), color = colors.secondaryText, style = type.caption.sfLines())
             TintedButton(AnnotatedString(localizer.text("add.useCarrier", mapOf("carrier" to name))), { form.carrierOverride = offered }, ADD_USE_SUGGESTED)
         }
+        // Amazon's check couldn't answer: it says so in place of the account's note, and can be asked again.
         if (addition.amazonCheckUnavailable) {
             Text(localized("add.amazonCheckUnavailable"), Modifier.testTag(ADD_AMAZON_UNAVAILABLE), color = colors.secondaryText, style = type.caption.sfLines())
             TintedButton(
@@ -1534,10 +1535,7 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
                 ADD_AMAZON_RETRY,
             )
         }
-        if (addition.accountRequired) {
-            AmazonOrdersLink(addition.parsed.trackingNumber)
-            AmazonGuideLink(state.source.linkBaseUrl)
-        }
+        if (addition.accountNote || addition.amazonCheckUnavailable) AmazonOrdersLink(addition.parsed.trackingNumber)
     }
 }
 

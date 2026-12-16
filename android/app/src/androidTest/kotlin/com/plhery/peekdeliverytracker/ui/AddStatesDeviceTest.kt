@@ -303,7 +303,7 @@ class AddStatesDeviceTest {
     }
 
     /**
-     * B-ST20: an Amazon number only an account follows stays Amazon Logistics, says "add.amazonAccount" and offers
+     * B-ST20: an Amazon number only an account follows stays Amazon Logistics, says "add.amazonAccountOnly" and offers
      * "add.openAmazonOrders", Add off; where Amazon's check can't answer, "add.amazonCheckUnavailable" with
      * "add.amazonRetry", Add off, and the retry asks again (`carrierFeedback`, `accountRequired`, `lookupAttempt`).
      */
@@ -314,7 +314,7 @@ class AddStatesDeviceTest {
         compose.waitUntil(LONG_MILLIS) { LOGISTICS in asked() }
         walk.settle()
         assertEquals(listOf(walk.text("add.openAmazonOrders")), walk.texts(ADD_AMAZON_ORDERS))
-        assertEquals(walk.text("add.amazonAccount"), hint())
+        assertEquals(walk.text("add.amazonAccountOnly"), hint())
         assertEquals("${carrierName(CarrierId.AmazonLogistics)}, ${walk.text("add.detectedCarrier")}", line())
         assertFalse(walk.exists(ADD_AMAZON_UNAVAILABLE))
         walk.node(ADD_SAVE).assertIsNotEnabled()
@@ -354,7 +354,7 @@ class AddStatesDeviceTest {
         assertEquals("Nothing asked", emptyList<String>(), asked())
         assertFalse(walk.exists(ADD_AMAZON_UNAVAILABLE))
         assertTrue(walk.exists(ADD_AMAZON_ORDERS))
-        assertEquals(walk.text("add.amazonAccount"), hint())
+        assertEquals(walk.text("add.amazonAccountOnly"), hint())
         walk.node(ADD_SAVE).assertIsNotEnabled()
         walk.shot("B-ST20-demo", alsoDark = false)
     }

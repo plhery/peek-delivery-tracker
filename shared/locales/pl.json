@@ -21,6 +21,7 @@
   "add.amazonAccount": "Dostawy Amazon Logistics można zwykle śledzić w sekcji „Twoje zamówienia” na Amazonie.",
   "add.amazonHistoryExpired": "Amazon nie udostępnia już historii śledzenia tej przesyłki. Możesz zachować ją tutaj jako informację.",
   "add.amazonShippingConfirmed": "Publiczne śledzenie jest dostępne w Amazon Shipping. Peek będzie aktualizować informacje o tej dostawie.",
+  "add.amazonAccountOnly": "Peek nie może śledzić tego numeru: Amazon pokazuje śledzenie tylko na twoim koncie Amazon.",
   "add.amazonCheckUnavailable": "Nie udało się teraz sprawdzić Amazon Shipping. Spróbuj ponownie lub śledź dostawę na swoim koncie Amazon.",
   "add.amazonGuide": "Paczki z Amazona da się śledzić: zobacz, jak znaleźć numer",
   "add.amazonShare": "W aplikacji Amazon otwórz śledzenie paczki, udostępnij je i wybierz Peek albo wklej link w Peek.",

@@ -70,7 +70,7 @@ test('explains Amazon Logistics account tracking and blocks addition', async ({ 
   const dialog = page.getByRole('dialog', { name: 'Add a parcel' });
   await dialog.getByLabel('Tracking number or link').fill('FR3000000001');
   await expect(dialog.getByText('Amazon Logistics', { exact: true })).toBeVisible();
-  await expect(dialog.getByText(/Amazon Logistics deliveries are usually tracked in Your Orders on Amazon/)).toBeVisible();
+  await expect(dialog.getByText(/Peek can’t follow this number: Amazon shows its tracking only in your Amazon account/)).toBeVisible();
   await expect(dialog.getByRole('link', { name: 'Open my Amazon orders' }))
     .toHaveAttribute('href', 'https://www.amazon.fr/gp/your-account/order-history');
   await expect(dialog.getByRole('button', { name: 'Add parcel', exact: true })).toBeDisabled();

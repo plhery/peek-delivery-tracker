@@ -21,6 +21,7 @@
   "add.amazonAccount": "As entregas da Amazon Logistics são geralmente acompanhadas na página «Os meus pedidos» da Amazon.",
   "add.amazonHistoryExpired": "A Amazon já não disponibiliza o histórico de seguimento desta encomenda. Podes guardá-la aqui como referência.",
   "add.amazonShippingConfirmed": "A Amazon Shipping disponibiliza seguimento público para esta encomenda. O Peek mantém esta entrega atualizada.",
+  "add.amazonAccountOnly": "O Peek não consegue acompanhar este número: a Amazon só mostra o seguimento na tua conta Amazon.",
   "add.amazonCheckUnavailable": "Não foi possível consultar a Amazon Shipping. Tenta novamente ou acompanha esta entrega na tua conta Amazon.",
   "add.amazonGuide": "As encomendas da Amazon também se seguem: vê como encontrar o número",
   "add.amazonShare": "Na app da Amazon, abre o seguimento da encomenda, partilha-o e escolhe o Peek, ou cola a ligação no Peek.",

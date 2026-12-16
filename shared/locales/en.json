@@ -21,6 +21,7 @@
   "add.amazonAccount": "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.",
   "add.amazonHistoryExpired": "Amazon no longer provides this parcel’s tracking history. You can keep it here for reference.",
   "add.amazonShippingConfirmed": "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.",
+  "add.amazonAccountOnly": "Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.",
   "add.amazonCheckUnavailable": "Peek couldn’t check Amazon Shipping right now. Try again, or follow this delivery in your Amazon account.",
   "add.amazonGuide": "Amazon parcels can be tracked: here’s how to find the number",
   "add.amazonShare": "In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.",

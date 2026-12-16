@@ -21,6 +21,7 @@
   "add.amazonAccount": "Le consegne Amazon Logistics si seguono di solito da «I miei ordini» su Amazon.",
   "add.amazonHistoryExpired": "Amazon non fornisce più la cronologia di tracciamento di questo pacco. Puoi conservarlo qui come riferimento.",
   "add.amazonShippingConfirmed": "Il tracciamento pubblico è disponibile con Amazon Shipping. Peek terrà aggiornata questa consegna.",
+  "add.amazonAccountOnly": "Peek non può seguire questo numero: Amazon ne mostra il tracciamento solo nel tuo account Amazon.",
   "add.amazonCheckUnavailable": "Impossibile verificare Amazon Shipping al momento. Riprova oppure segui questa consegna dal tuo account Amazon.",
   "add.amazonGuide": "I pacchi Amazon si possono tracciare: ecco come trovare il numero",
   "add.amazonShare": "Nell’app Amazon apri il tracciamento del pacco, condividilo e scegli Peek, oppure incolla il link in Peek.",

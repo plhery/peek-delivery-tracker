@@ -401,7 +401,14 @@ class ParcelAdditionTests {
         assertEquals(CarrierId.AmazonLogistics, form.resolvedCarrier)
         assertTrue(form.accountRequired)
         assertFalse(form.canSave)
-        assertEquals(localizer.text("add.amazonAccount", mapOf("carrier" to catalog.info(CarrierId.AmazonLogistics, AppLanguage.En).displayName)), form.hint(localizer))
+        // Until Amazon answers, the account's note waits.
+        assertFalse(form.accountNote)
+        assertNull(form.hint(localizer))
+
+        val accountOnly = form.copy(verifiedCarrier = CarrierDetectionResponse(number, CarrierDetectionResponseAmazonShippingStatus.NotFound, CarrierId.AmazonLogistics))
+        assertTrue(accountOnly.accountNote)
+        assertFalse(accountOnly.canSave)
+        assertEquals(localizer.text("add.amazonAccountOnly"), accountOnly.hint(localizer))
 
         val confirmed = form.copy(
             verifiedCarrier = CarrierDetectionResponse(number, CarrierDetectionResponseAmazonShippingStatus.Available, CarrierId.AmazonShipping),
@@ -424,6 +431,16 @@ class ParcelAdditionTests {
         assertTrue(unavailable.amazonCheckUnavailable)
         assertTrue(unavailable.accountRequired)
         assertFalse(unavailable.canSave)
+        // A check that couldn't answer says so in place of the account's note.
+        assertFalse(unavailable.accountNote)
+        assertNull(unavailable.hint(localizer))
+        // A placeholder is never asked about, and shows its own note rather than the account's.
+        val placeholder = addition("TBA123456789014")
+        assertTrue(placeholder.amazonNumber)
+        assertTrue(placeholder.placeholderNumber)
+        assertNull(placeholder.lookupTrackingNumber)
+        assertFalse(placeholder.accountNote)
+        assertFalse(placeholder.canSave)
         // Another number's answer is not this one's.
         assertNull(form.copy(verifiedCarrier = confirmed.verifiedCarrier!!.copy(trackingNumber = "DE4829173650")).currentVerification)
         // The demo asks Amazon nothing.

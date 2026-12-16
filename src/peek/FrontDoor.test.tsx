@@ -453,9 +453,10 @@ describe('FrontDoor', () => {
     mocks.detect.mockResolvedValueOnce({ trackingNumber: 'TBA123476789012', carrier: 'amazon-logistics', amazonShippingStatus: 'not-found' });
     const { user, field } = door();
     await user.type(field, 'TBA123476789012{Enter}');
-    expect(await screen.findByText('Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.')).toBeVisible();
+    expect(await screen.findByText('Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.')).toBeVisible();
     expect(screen.getByText('In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.')).toBeVisible();
-    expect(screen.getByRole('link', { name: /Amazon parcels can be tracked/ })).toHaveAttribute('href', '/guides/amazon-order-tracking');
+    // The guide's ways are these: the note links none.
+    expect(screen.queryByRole('link', { name: /Amazon parcels can be tracked/ })).not.toBeInTheDocument();
     // A site whose apps don't import from Amazon doesn't offer them.
     expect(screen.queryByText(/in the Peek app/)).not.toBeInTheDocument();
     expect(mocks.lookup).not.toHaveBeenCalled();
@@ -471,7 +472,7 @@ describe('FrontDoor', () => {
     mocks.detect.mockResolvedValueOnce({ trackingNumber: 'TBA123476789012', carrier: 'amazon-logistics', amazonShippingStatus: 'not-found' });
     const { user, field } = door({ ...PEEK_SITE, shopImport: ['amazon'] });
     await user.type(field, 'TBA123476789012{Enter}');
-    const note = (await screen.findByText('Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.')).closest('.door-note') as HTMLElement;
+    const note = (await screen.findByText('Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.')).closest('.door-note') as HTMLElement;
     expect(note).toHaveTextContent('Import from Amazon in the Peek app');
     expect(within(note).getByRole('link', { name: 'Android app' })).toHaveAttribute('href', '/android');
     expect(counted.mock.calls.filter(([name]) => name === 'shop-import-offer-shown')).toEqual([['shop-import-offer-shown', undefined, 'account', 'amazon']]);

@@ -494,11 +494,16 @@ data class ParcelAddition(
             return parsed.carrier
         }
 
-    /** The line under the carrier: how it tracks, or what Amazon said, where the carrier doesn't track by itself. */
+    /**
+     * The line under the carrier: how it tracks, or what Amazon said, where the carrier doesn't track by itself. A number
+     * only an Amazon account follows says why Add stays off ([accountNote]), and nothing while that isn't known yet.
+     */
     fun hint(localizer: Localizer): String? {
         val confirmed = shippingConfirmed
         if (catalog.tracksAutomatically(resolvedCarrier) && !confirmed) return null
+        if (accountRequired && !accountNote) return null
         val key = when {
+            accountNote -> "add.amazonAccountOnly"
             !confirmed -> catalog.trackingHintKey(resolvedCarrier)
             currentVerification?.amazonShippingStatus == CarrierDetectionResponseAmazonShippingStatus.Expired -> "add.amazonHistoryExpired"
             else -> "add.amazonShippingConfirmed"
@@ -510,8 +515,21 @@ data class ParcelAddition(
     val amazonCheckUnavailable: Boolean
         get() = amazonNumber && currentVerification?.amazonShippingStatus == CarrierDetectionResponseAmazonShippingStatus.Unavailable
 
-    /** Amazon numbers must be verified before they can be added. */
-    val lookupTrackingNumber: String? get() = if (!demo && amazonNumber) normalizedNumber else null
+    /** Amazon numbers must be verified before they can be added. A placeholder is never asked about: the service refuses it, and its own note says why. */
+    val lookupTrackingNumber: String? get() = if (!demo && amazonNumber && !placeholderNumber) normalizedNumber else null
+
+    /**
+     * The note for a number only an Amazon account follows: why Add stays off, Amazon's share, Import from Amazon and
+     * Amazon's orders. An Amazon number waits for Amazon's answer where it is asked, and a placeholder or a check that
+     * couldn't answer says so instead, as on the front door.
+     */
+    val accountNote: Boolean
+        get() {
+            if (!accountRequired) return false
+            if (!amazonNumber) return true
+            val checking = lookupTrackingNumber != null && currentVerification == null
+            return !placeholderNumber && !checking && !amazonCheckUnavailable
+        }
 
     /**
      * For a carrier picked by hand that the number cannot belong to (a forwarder such as Asendia for a DPD number), the

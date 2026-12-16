@@ -21,6 +21,7 @@
   "add.amazonAccount": "Amazon Logistics 派送的包裹通常要在 Amazon 的“我的订单”里跟踪。",
   "add.amazonHistoryExpired": "Amazon 已不再提供这个包裹的物流记录。你可以把它留在这里备查。",
   "add.amazonShippingConfirmed": "Amazon Shipping 提供公开的物流信息。Peek 会及时更新这个包裹的动态。",
+  "add.amazonAccountOnly": "Peek 无法跟踪这个运单号：Amazon 只在你的 Amazon 账号里显示它的物流信息。",
   "add.amazonCheckUnavailable": "Peek 暂时无法查询 Amazon Shipping。请重试，或在你的 Amazon 账号中跟踪这个包裹。",
   "add.amazonGuide": "Amazon 包裹也能跟踪：教你找到运单号（英文）",
   "add.amazonShare": "在 Amazon App 里打开包裹的物流跟踪，分享并选择 Peek，或把链接粘贴到 Peek。",

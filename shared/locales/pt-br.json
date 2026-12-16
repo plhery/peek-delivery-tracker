@@ -21,6 +21,7 @@
   "add.amazonAccount": "As entregas da Amazon Logistics costumam ser acompanhadas em “Seus pedidos”, na Amazon.",
   "add.amazonHistoryExpired": "A Amazon não disponibiliza mais o histórico de rastreamento desta encomenda. Você pode mantê-la aqui como referência.",
   "add.amazonShippingConfirmed": "A Amazon Shipping oferece rastreamento público. O Peek vai manter esta entrega atualizada.",
+  "add.amazonAccountOnly": "O Peek não consegue acompanhar este código: a Amazon só mostra o rastreamento na sua conta da Amazon.",
   "add.amazonCheckUnavailable": "O Peek não conseguiu consultar a Amazon Shipping agora. Tente novamente ou acompanhe esta entrega na sua conta da Amazon.",
   "add.amazonGuide": "Dá para rastrear encomendas da Amazon: veja como achar o código",
   "add.amazonShare": "No app da Amazon, abra o rastreamento do pacote, compartilhe e escolha o Peek, ou cole o link no Peek.",

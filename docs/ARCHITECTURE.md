@@ -818,6 +818,12 @@ Key server modules:
     tracking link is not counted. Each address takes `INBOUND_EMAILS_RECEIVED_PER_ACCOUNT_PER_DAY` emails a UTC
     day, read or not, counted before the email is parsed. `inbound_mailboxes` and the kept
     emails are service-role only.
+- **Add's other ways**: under Add's button, "or let Peek add them" and three chips, each where
+  the server offers it: Shops (a shop the rules offer), Emails (`INBOUND_EMAIL_ADDRESS`) and
+  ChatGPT (assistants on). In the apps each opens its page: Import from shops, Add by email,
+  Assistants. Emails and ChatGPT need an account, so a guest's open sign-in first. The web
+  reads no shop: its Shops chip is marked App and shows the apps' links under the chips. A
+  web guest finds the chips under the front door's field.
 - **Import from shops**: every account, and every guest, can let the iPhone and Android apps
   read its orders on a shop's site, signed in on the phone, and follow the parcels in them, from
   the shops in `shared/shop-import/`. It reaches readers with the app releases that bring it.

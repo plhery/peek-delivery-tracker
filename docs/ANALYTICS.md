@@ -128,6 +128,10 @@ are virtual names, never real URLs.
   per site and pause) and, in the apps, the notice's or the banner's button pressed (`shop-stopped-open`, `spot`
   `page` or `banner`), each by pause (`reason`: `signed_out`, `check` or `disconnected`). The web shows the notice
   and the banner without a button.
+- **Add's other ways**: the chips under Add's button count once each time Add opens with them, or the front door
+  shows them (`add-ways-shown`), and as one is pressed (`add-ways-open`), by chip (`reason`: `shops`, `emails` or
+  `chatgpt`) and what it did (`spot`: `page`, `sign-in` where a guest signs in first, or `app` where the web shows
+  the apps). An app's link under the web's Shops counts `add-ways-app-open` (`reason`: `iphone`, `android` or `mac`).
 - **Import from shops offered in Add**: a number that is a shop's own, an Amazon tracking number only Amazon's
   account tracks (`spot` `account`) or a shop's order number (`spot` `order`), offers the import where the apps
   import from that shop: the apps' row opens Import from shops on the shop's page, the web's field and Add sheet

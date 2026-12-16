@@ -188,6 +188,23 @@ describe('reading a forwarded shipping email', () => {
     ]) expect((await readInboundMail(mime({ From: from, Subject: 'Shipped' }, UPS))).sender).toBe(sender);
   });
 
+  it('reads the sender an alias service writes into its display name', async () => {
+    const read = async (from: string, subject = 'Shipped', body = UPS) => {
+      const mail = await readInboundMail(mime({ From: from, To: 'alex@example.net', Subject: subject }, body));
+      return [mail.sender, mail.origin];
+    };
+    expect(await read('"Example Shop - orders(a)example-shop.com" <orders_at_example-shop_com_k2q9@alias.example>'))
+      .toEqual(['Example Shop', 'orders@example-shop.com']);
+    expect(await read('"EXAMPLE STORE - support(a)mail.example-shop.co" <r7x2@alias.example>')).toEqual(['EXAMPLE STORE', 'support@mail.example-shop.co']);
+    expect(await read('"noreply(a)example-shop.com" <r7x2@alias.example>')).toEqual(['example-shop.com', 'noreply@example-shop.com']);
+    expect(await read('"Alex Example" <alex@example.net>', 'Fwd: Shipped',
+      `---------- Forwarded message ---------\nFrom: Example Shop - orders(a)example-shop.com <r7x2@alias.example>\nSubject: Shipped\n\n${UPS}`))
+      .toEqual(['Example Shop', 'orders@example-shop.com']);
+    // A name with a dash, or an address written another way, is the name as it is.
+    expect(await read('"Example - Shop" <orders@example-shop.com>')).toEqual(['Example - Shop', 'orders@example-shop.com']);
+    expect(await read('"Example Shop - orders(a)example" <orders@example-shop.com>')).toEqual(['Example Shop - orders(a)example', 'orders@example-shop.com']);
+  });
+
   it('keeps a long sender name within a parcel name\'s 80 characters', async () => {
     const mail = await readInboundMail(mime({ From: `"${'Shop '.repeat(30)}" <a@example.com>`, Subject: 'x' }, UPS));
     expect([...mail.sender].length).toBeLessThanOrEqual(80);

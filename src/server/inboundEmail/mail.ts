@@ -251,11 +251,26 @@ function senderName(name: string, address: string): string {
   return shown ? domainName(shown) : label || domainName(address);
 }
 
+/**
+ * A display name an alias service writes the sender's address into, sending from an address of its own: "Example Shop -
+ * orders(a)example-shop.com", or the address alone.
+ */
+const ALIASED_NAME = /^\s*["“]?(?:(.*?)\s+-\s+)?([^\s@()<>"]+)\(a\)([a-z0-9-]+(?:\.[a-z0-9-]+)+)["”]?\s*$/i;
+
+/** The sender an alias service passed the email on for (`ALIASED_NAME`), else the name and address as they are. */
+function unaliased(name: string, address: string): { name: string; address: string } {
+  const found = ALIASED_NAME.exec(name.slice(0, MOST_LINE_LENGTH));
+  return found ? { name: found[1] ?? '', address: `${found[2]}@${found[3]}` } : { name, address };
+}
+
 /** "Name <address>" or a bare address, as a forwarded message's From line writes it. */
 function senderOfLine(line: string): { name: string; address: string } {
   const value = line.slice(0, MOST_LINE_LENGTH).replace(/^[\s*]+|[\s*]+$/g, '');
   const named = /^(.*?)\s*[<[]\s*(?:mailto:)?([^\s<>[\]]+@[^\s<>[\]]+)\s*[>\]]\s*$/.exec(value);
-  if (named) return { name: senderName(named[1]!, named[2]!), address: named[2]!.toLowerCase() };
+  if (named) {
+    const { name, address } = unaliased(named[1]!, named[2]!);
+    return { name: senderName(name, address), address: address.toLowerCase() };
+  }
   const bare = /^[^\s@]+@[^\s@]+$/.exec(value.trim());
   return bare ? { name: domainName(bare[0]), address: bare[0].toLowerCase() } : { name: cleanLabel(value), address: '' };
 }
@@ -275,7 +290,8 @@ function forwardedAgain(lines: readonly string[], index: number): boolean {
  * and the shop's on the first From line of the forwarded part, which is read instead. A forward of a forward names
  * the person who forwarded it first there, with a forward's subject below: the next From line down is read, the
  * shop's. Some mail apps forward a message whole under its own subject, opened by a line with its date and sender:
- * that sender is read too, unless it is the forwarder's own address.
+ * that sender is read too, unless it is the forwarder's own address. An alias service's From stands for the sender
+ * its display name writes (`unaliased`).
  */
 function senderOf(email: Email, text: string): { name: string; address: string } {
   if (FORWARDED_SUBJECT.test((email.subject ?? '').slice(0, MOST_SUBJECT_LENGTH))) {
@@ -300,7 +316,8 @@ function senderOf(email: Email, text: string): { name: string; address: string }
     if (sender.name && sender.address !== from?.address.trim().toLowerCase()) return sender;
   }
   if (!from) return { name: '', address: '' };
-  return { name: senderName(from.name, from.address), address: from.address.trim().toLowerCase() };
+  const { name, address } = unaliased(from.name, from.address);
+  return { name: senderName(name, address), address: address.trim().toLowerCase() };
 }
 
 /** The link as stored, written the one way the database takes: on Google's mail hosts, with no user or port. */

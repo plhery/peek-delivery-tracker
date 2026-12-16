@@ -1,0 +1,4 @@
+Import from shops now adds new orders on their way by itself. Your list says what Peek added, and when Peek reads your shops in the background, a notification says so too.
+Under its button, Add a parcel offers “or let Peek add them”: Shops, Emails and ChatGPT open Import from shops, Add parcels by email and Assistants.
+Import from shops lists your connected shops first and fills its list in as it reads.
+If a shop’s site signs you out, a banner above your parcels says so, with Sign in.

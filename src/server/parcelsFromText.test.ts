@@ -33,6 +33,23 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read('Shipment Number: 4829173651')).toEqual(['4829173651 unknown']);
   });
 
+  it('names the carrier a seller\'s line names, among those a number\'s shape fits', () => {
+    const notice = (carrier: string) => `Suivi colis\nTransporteur : ${carrier}\nNuméro de suivi : 48371926\nNom du client : Alex Example`;
+    expect(read(notice('Mondial Relay - Point Relais'))).toEqual(['48371926 mondial-relay']);
+    expect(read(notice('Express Mondial Relay - Point Relais'))).toEqual(['48371926 mondial-relay']);
+    // A line that names two carriers says neither.
+    expect(read(notice('Colissimo ou Mondial Relay'))).toEqual(['48371926 unknown']);
+    expect(read('Carrier: **Mondial Relay**\nTracking number: 48371926')).toEqual(['48371926 mondial-relay']);
+    // Eleven digits fit GLS's units in several countries, and other couriers.
+    const parcel = (carrier: string) => `Transporteur : ${carrier}\nNuméro de suivi : 52817394603`;
+    expect(read(parcel('GLS France'))).toEqual(['52817394603 gls-fr']);
+    // A group's name standing for several units, a name the number's shape doesn't fit, and no carrier's name leave it unknown.
+    for (const carrier of ['GLS', 'Chronopost', 'La Poste', 'Express 24h']) expect(read(parcel(carrier)), carrier).toEqual(['52817394603 unknown']);
+    // A carrier's own email names its own; a number whose shape proves its carrier keeps it.
+    expect(read(notice('Mondial Relay'), ['colisweb'])).toEqual(['48371926 colisweb']);
+    expect(read(`Carrier: Mondial Relay\nTracking number: ${UPS}`)).toEqual([`${UPS} ups`]);
+  });
+
   it('reads a label alone on its line above its number, as a shop\'s table prints one', () => {
     expect(read('Livraison\n\nExpress \n\nVotre numéro de colis\n\n1234567899 \n\nPaiement')).toEqual(['1234567899 unknown']);
     expect(read('Tracking number\n1234567899')).toEqual(['1234567899 unknown']);

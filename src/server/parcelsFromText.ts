@@ -8,6 +8,7 @@ import {
 } from '../peek/lookup/reading';
 import type { ApiShopWait } from '../generated/apiContract';
 import { CARRIER_DEFINITIONS, type ShopTrackingLink } from 'universal-parcel-scraper';
+import { carrierBrand } from 'universal-parcel-scraper/app';
 import type { CarrierId } from '../types';
 import { claimAccountTracking } from './accountTrackingBudget';
 import { verifyAmazonShippingAddition } from './amazonShippingEligibility';
@@ -93,7 +94,8 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  *
  * `carriers` are those the text's writer is, when it is a carrier's own email: a number whose shape proved no
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
- * their shape is taken (`carrierNumberInText`).
+ * their shape is taken (`carrierNumberInText`). Any other text's line that names the carrier ("Transporteur : Mondial
+ * Relay") names it for a number whose shape fits it and others (`fromCarrierLine`).
  *
  * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`). A shop's email that labels a number
  * as short as an order's names one of the couriers it fits (`unnamedShortNumber`).
@@ -109,7 +111,84 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
     const bare = carrierNumberInText(read, carriers) ?? (trust ? numberAlone(read, trust === 'named') : null);
     if (bare) numbers.push(bare);
   }
-  return linkedNumbersOnce(numbers.map((number) => fromCarrier(number, carriers))).slice(0, MOST_NUMBERS_PER_TEXT);
+  const lines = carriers.length ? [] : carriersOfLines(read);
+  return linkedNumbersOnce(numbers.map((number) => fromCarrier(number, carriers)))
+    .map((number) => fromCarrierLine(number, lines)).slice(0, MOST_NUMBERS_PER_TEXT);
+}
+
+/**
+ * A line that names the carrier, as a shop's or a seller's tool writes it under the parcel's number: "Transporteur :
+ * Mondial Relay - Point Relais", "Carrier: DHL eCommerce", "Versanddienstleister: Hermes". Its name is read after
+ * the label.
+ */
+const CARRIER_LINE = /^[\s*_>]*(?:shipping\s+|delivery\s+)?(?:carrier|courier|transporteur|versanddienstleister|paketdienst|zusteller|corriere|vettore|transportista|transportadora|vervoerder|bezorger|przewo[źz]nik|kurier|dopravce)[\s*_]*[:：]\s*(.+)$/iu;
+
+/** A carrier's name or alias, by its first word: the carrier, or a group's name ("GLS") that stands for several. */
+let carrierNames: Map<string, { carrier: CarrierId | null; name: RegExp }[]> | undefined;
+
+/**
+ * The carrier a carrier line's name stands for: the one carrier its words name, each by its longest name or alias
+ * ("Express Mondial Relay - Point Relais"), when no other name stands beside it and the name is no group's ("GLS",
+ * "DPD" and "DHL" stand for several countries' units, "DHL eCommerce" for one).
+ */
+function carrierOfLine(value: string): CarrierId | null {
+  if (!carrierNames) {
+    carrierNames = new Map();
+    for (const [id, definition] of Object.entries(CARRIER_DEFINITIONS)) {
+      if (id === 'unknown') continue;
+      const names = [definition.displayName, ...(definition.aliases ?? []), ...Object.values(definition.displayNames ?? {})];
+      for (const written of new Set(names.filter((each): each is string => Boolean(each)))) {
+        const words = written.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+        if (!words.length) continue;
+        const named = carrierNames.get(words[0]!) ?? [];
+        named.push({
+          carrier: compact(written) === carrierBrand(id) ? null : id as CarrierId,
+          name: new RegExp(String.raw`^${words.join(String.raw`[\s.-]?`)}(?![\p{L}\p{N}])`, 'iu'),
+        });
+        carrierNames.set(words[0]!, named);
+      }
+    }
+  }
+  const named = new Set<CarrierId | null>();
+  let end = 0;
+  for (const word of value.matchAll(/[\p{L}\p{N}]+/gu)) {
+    if (word.index < end) continue;
+    const rest = value.slice(word.index);
+    let longest = '';
+    const carriers = new Set<CarrierId | null>();
+    for (const { carrier, name } of carrierNames.get(word[0].toLowerCase()) ?? []) {
+      const found = name.exec(rest)?.[0] ?? '';
+      if (!found || found.length < longest.length) continue;
+      if (found.length > longest.length) carriers.clear();
+      longest = found;
+      carriers.add(carrier);
+    }
+    for (const carrier of carriers) named.add(carrier);
+    end = word.index + longest.length;
+  }
+  const [carrier, ...others] = named;
+  return carrier && !others.length ? carrier : null;
+}
+
+/** The carriers a text's carrier lines name (CARRIER_LINE), each once. */
+function carriersOfLines(text: string): CarrierId[] {
+  const carriers = new Set<CarrierId>();
+  for (const line of text.split(/\r?\n/)) {
+    const value = CARRIER_LINE.exec(line)?.[1];
+    const carrier = value ? carrierOfLine(value) : null;
+    if (carrier) carriers.add(carrier);
+  }
+  return [...carriers];
+}
+
+/**
+ * A number whose shape fits several carriers and proved none, with the one a carrier line of its text names among
+ * them: an eight-digit number may be Mondial Relay's or another courier's, and the seller's line says which.
+ */
+function fromCarrierLine(number: NumberInText, carriers: readonly CarrierId[]): NumberInText {
+  if (number.match.confidence === 'high' || number.match.carrier !== 'unknown' || !carriers.length) return number;
+  const named = number.match.candidates.filter((candidate) => carriers.includes(candidate));
+  return named.length === 1 ? { ...number, match: { ...number.match, carrier: named[0]! } } : number;
 }
 
 /** The part of a text that is read, with a number glued to the next cell's words set on its own line (GLUED_CELL). */

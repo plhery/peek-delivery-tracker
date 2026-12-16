@@ -1797,6 +1797,7 @@
   "appIntents.nextDeliveryDescription": "Te dit quel colis arrive ensuite, sans ouvrir Peek.",
   "appIntents.addParcel": "Ajouter un colis",
   "appIntents.addParcelDescription": "Ouvre Peek avec le numéro de suivi prêt à ajouter. Rien n’est ajouté avant que tu confirmes.",
+  "appFunctions.description": "Permet à un assistant sur cet appareil de lire tes colis, d’en ouvrir un dans Peek ou d’ouvrir Peek avec un numéro de suivi prêt à ajouter. Rien n’est ajouté avant que tu confirmes.",
   "appIntents.trackingNumber": "Numéro de suivi",
   "appIntents.trackingNumberQuestion": "Quel est le numéro de suivi ?",
   "appIntents.name": "Nom",

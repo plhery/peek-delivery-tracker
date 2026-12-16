@@ -1797,6 +1797,7 @@
   "appIntents.nextDeliveryDescription": "Diz-te qual é a próxima encomenda a chegar, sem abrir o Peek.",
   "appIntents.addParcel": "Adicionar uma encomenda",
   "appIntents.addParcelDescription": "Abre o Peek com o número de seguimento pronto a adicionar. Nada é adicionado até confirmares.",
+  "appFunctions.description": "Permite que um assistente neste dispositivo leia as tuas encomendas, abra uma no Peek ou abra o Peek com um número de seguimento pronto a adicionar. Nada é adicionado até confirmares.",
   "appIntents.trackingNumber": "Número de seguimento",
   "appIntents.trackingNumberQuestion": "Qual é o número de seguimento?",
   "appIntents.name": "Nome",

@@ -117,6 +117,28 @@ Long-pressing the icon offers the iPhone's two App Shortcuts (`ShortcutIntents.s
   signed in; a copy pinned to the home screen stays, greyed, as "Next delivery" in the app's language, renamed when it
   changes.
 
+## Assistants on the phone
+
+Google Play's build offers the iPhone's App Intents to an assistant on the phone, such as Gemini on Android 16 and
+later, as Android's app functions (`src/play/…/platform/PeekAppFunctions.kt`): `listParcels`, `getParcel`,
+`openParcel` and `addParcel`. KSP writes their service and schema from that class, and `src/play/res/xml/
+app_metadata.xml` tells the assistant how they go together. They read the stores the window reads, made as a
+background check makes them, and read the list again first when it is more than a minute old. `openParcel` and
+`addParcel` give the assistant a page to open; Add adds nothing until the reader confirms. Gemini calls only the apps
+Google has admitted; `adb` calls them on Android 17 and later, whose shell has `cmd app_function`. In demo, the
+functions that read parcels answer that the demo holds none of the reader's. `--pending-intent-path` opens the page a
+function gives:
+
+```sh
+adb shell cmd app_function list-app-functions --package com.plhery.peekdeliverytracker
+adb shell "cmd app_function execute-app-function --package com.plhery.peekdeliverytracker \
+  --function 'com.plhery.peekdeliverytracker.platform.PeekAppFunctions#listParcels' --parameters '{\"status\":\"all\"}'"
+adb shell "cmd app_function execute-app-function --package com.plhery.peekdeliverytracker \
+  --function 'com.plhery.peekdeliverytracker.platform.PeekAppFunctions#addParcel' \
+  --parameters '{\"trackingNumber\":\"LX123456789CN\"}' \
+  --pending-intent-path 'property/androidAppfunctionsReturnValue.property/screen'"
+```
+
 ## Home screen widget
 
 The widget, **Parcels** (`ParcelsWidget.kt`), reads only what the app publishes for it (`DeliveryWidgetSharedStore`):

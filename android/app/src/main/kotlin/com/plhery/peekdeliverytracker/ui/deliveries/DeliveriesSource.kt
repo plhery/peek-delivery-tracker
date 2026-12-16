@@ -68,6 +68,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ParcelAlertPreset
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestApp
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
+import com.plhery.peekdeliverytracker.platform.AppFunctionLinks
 import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.LauncherShortcuts
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
@@ -1377,6 +1378,7 @@ class DeliveriesInbox(
     private val repeated: (String) -> Boolean = { false },
     private val shortcutUsed: (String) -> Unit = {},
     private val sharedDraftWaiting: () -> Boolean = { false },
+    private val functionOpened: (String) -> Unit = {},
 ) {
     private val parcelState = MutableStateFlow(parcel)
     private val addState = MutableStateFlow(add)
@@ -1484,7 +1486,8 @@ class DeliveriesInbox(
      * and the same again within a second isn't followed again where RootView's `open(_:)` would drop it: a parcel's link,
      * a friend, an invitation. The list's own routes, `parcel/<uuid>`, `parcels` and `add`, which ParcelListView's
      * `handleURL` follows unguarded, open again. One of the shortcuts on the app's icon opens one of those, and is reported used
-     * ([shortcutUsed], [LauncherShortcuts]). A notification the app posted, opened, comes before them all
+     * ([shortcutUsed], [LauncherShortcuts]). A page an app function gave an assistant is counted by its function
+     * ([functionOpened], [AppFunctionLinks]). A notification the app posted, opened, comes before them all
      * ([AppNotifications.payload], which reads the app's own alone).
      */
     fun follow(intent: Intent?) {
@@ -1497,6 +1500,7 @@ class DeliveriesInbox(
         opened()
         val shortcut = LauncherShortcuts.shortcut(intent)
         shortcut?.let(shortcutUsed)
+        AppFunctionLinks.function(intent)?.let(functionOpened)
         val repeat = repeated(url)
         when (val route = NativeRoute(url)) {
             is NativeRoute.Parcel -> open(route.id)
@@ -1554,7 +1558,8 @@ class DeliveriesInbox(
          * A notification opened is followed the same way, the window's own or one that comes after, its push's data
          * forgotten once read, and counted once by its kind ([notificationOpened]). Add's text waits as the parcel does. A link
          * the app had just followed, in this window or another, is not followed again ([repeated]). A shortcut on the
-         * app's icon that opened the window is reported used once ([shortcutUsed]).
+         * app's icon that opened the window is reported used once ([shortcutUsed]), and a page an app function gave
+         * counted once ([functionOpened]).
          */
         fun of(
             activity: ComponentActivity,
@@ -1566,6 +1571,7 @@ class DeliveriesInbox(
             notificationOpened: (PushKind) -> Unit = {},
             repeated: (String) -> Boolean = { false },
             shortcutUsed: (String) -> Unit = {},
+            functionOpened: (String) -> Unit = {},
         ): DeliveriesInbox {
             val registry = activity.savedStateRegistry
             val saved = registry.consumeRestoredStateForKey(SAVED)
@@ -1573,7 +1579,7 @@ class DeliveriesInbox(
                 saved?.getString(PARCEL)?.let(UUID::fromString), parcelLink, sharedDrafts, saved?.getString(FRIEND)?.let(UUID::fromString),
                 invitationLink, opened, saved?.getString(NOTIFIED_FRIEND)?.let(UUID::fromString), saved?.getString(NOTIFIED_LINK),
                 notificationOpened, saved?.getString(ADD)?.let { AddLink(it, saved.getBoolean(ADD_SHORTCUT)) }, repeated, shortcutUsed,
-                sharedDraftWaiting,
+                sharedDraftWaiting, functionOpened,
             )
             registry.registerSavedStateProvider(SAVED) {
                 Bundle().apply {

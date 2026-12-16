@@ -1797,6 +1797,7 @@
   "appIntents.nextDeliveryDescription": "Сообщает, какая посылка придёт следующей. Открывать Peek не нужно.",
   "appIntents.addParcel": "Добавить посылку",
   "appIntents.addParcelDescription": "Открывает Peek с уже введённым трек-номером. Посылка добавится, только когда вы подтвердите.",
+  "appFunctions.description": "Позволяет ассистенту на этом устройстве читать ваши посылки, открывать их в Peek или открывать Peek с уже введённым трек-номером. Посылка добавится, только когда вы подтвердите.",
   "appIntents.trackingNumber": "Трек-номер",
   "appIntents.trackingNumberQuestion": "Какой трек-номер?",
   "appIntents.name": "Название",

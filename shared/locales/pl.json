@@ -1797,6 +1797,7 @@
   "appIntents.nextDeliveryDescription": "Mówi, która przesyłka dotrze jako następna, bez otwierania aplikacji Peek.",
   "appIntents.addParcel": "Dodaj przesyłkę",
   "appIntents.addParcelDescription": "Otwiera aplikację Peek z numerem śledzenia gotowym do dodania. Nic nie zostanie dodane, dopóki nie potwierdzisz.",
+  "appFunctions.description": "Pozwala asystentowi na tym urządzeniu odczytać twoje przesyłki, otworzyć jedną z nich w Peek albo otworzyć Peek z numerem śledzenia gotowym do dodania. Nic nie zostanie dodane, dopóki nie potwierdzisz.",
   "appIntents.trackingNumber": "Numer śledzenia",
   "appIntents.trackingNumberQuestion": "Jaki jest numer śledzenia?",
   "appIntents.name": "Nazwa",

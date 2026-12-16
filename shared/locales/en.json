@@ -1797,6 +1797,7 @@
   "appIntents.nextDeliveryDescription": "Tells you which parcel comes next, without opening Peek.",
   "appIntents.addParcel": "Add a parcel",
   "appIntents.addParcelDescription": "Opens Peek with the tracking number ready to add. Nothing is added until you confirm.",
+  "appFunctions.description": "Lets an assistant on this device read your parcels, open one in Peek, or open Peek with a tracking number ready to add. Nothing is added until you confirm.",
   "appIntents.trackingNumber": "Tracking number",
   "appIntents.trackingNumberQuestion": "What’s the tracking number?",
   "appIntents.name": "Name",

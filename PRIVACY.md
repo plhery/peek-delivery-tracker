@@ -153,6 +153,13 @@ When it opens a parcel, it also receives what Peek kept from your emails about
 that parcel: the items, order number, pickup or return code and days to return.
 Its provider's own privacy terms then apply to what it receives.
 Home Assistant, connected through Peek's integration, and a tool you give a personal token receive the same.
+On Android 16 and later, an assistant on your phone that you let use Peek, such
+as Gemini, can ask the Android app from Google Play for the parcels it lists:
+their names, carriers, tracking numbers, statuses, expected days, pickup points
+and scans, never your notes or what you gave a carrier. It can also open a
+parcel's page, or Add with a tracking number, which adds nothing until you
+confirm. The app answers on the phone, and the assistant's provider's own
+privacy terms then apply to what it receives.
 
 To check and improve how it reads the emails you forward, Peek may send some of
 the kept emails to Anthropic, PBC, in the United States, whose AI model Claude

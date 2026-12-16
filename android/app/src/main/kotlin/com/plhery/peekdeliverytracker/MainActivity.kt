@@ -85,7 +85,7 @@ class MainActivity : ComponentActivity() {
             this, parcelLink = app::openParcelLink, sharedDrafts = { ShareInbox.consume(app.shareDefaults()) },
             sharedDraftWaiting = { ShareInbox.isPending(app.shareDefaults()) }, invitationLink = app::openInvitation,
             opened = app::linkOpened, notificationOpened = app::notificationOpened, repeated = app::isRepeat,
-            shortcutUsed = { LauncherShortcuts.used(this, it) },
+            shortcutUsed = { LauncherShortcuts.used(this, it) }, functionOpened = app::appFunctionOpened,
         )
         splash.setKeepOnScreenCondition {
             val now = SystemClock.uptimeMillis()

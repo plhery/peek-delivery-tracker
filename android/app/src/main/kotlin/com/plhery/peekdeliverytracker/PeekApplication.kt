@@ -23,6 +23,7 @@ import com.plhery.peekdeliverytracker.core.ShareInbox
 import com.plhery.peekdeliverytracker.core.ServerChoice
 import com.plhery.peekdeliverytracker.core.SharedResources
 import com.plhery.peekdeliverytracker.core.UserDefaults
+import com.plhery.peekdeliverytracker.platform.AppFunctionLinks
 import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.BuildSettings
 import com.plhery.peekdeliverytracker.platform.CustomTabSignIn
@@ -86,6 +87,9 @@ open class PeekApplication : Application(), Configuration.Provider {
 
     /** The kinds of the notifications opened before the stores were made, counted once they are ([notificationOpened]). */
     private val waitingNotificationOpens = mutableListOf<PushKind>()
+
+    /** The functions whose pages the window opened before the stores were made, counted once they are ([appFunctionOpened]). */
+    private val waitingFunctionOpens = mutableListOf<String>()
 
     /** The app in front or left, as the stores follow it: its windows', the share card's aside ([AppForeground]). */
     internal val foreground = AppForeground()
@@ -187,6 +191,8 @@ open class PeekApplication : Application(), Configuration.Provider {
             waitingOpens = 0
             waitingNotificationOpens.forEach(container::notificationOpened)
             waitingNotificationOpens.clear()
+            waitingFunctionOpens.forEach(container::appFunctionOpened)
+            waitingFunctionOpens.clear()
             containerState.value = container
         }
     }
@@ -282,5 +288,14 @@ open class PeekApplication : Application(), Configuration.Provider {
     fun notificationOpened(kind: PushKind) {
         val container = container.value
         if (container != null) container.notificationOpened(kind) else waitingNotificationOpens += kind
+    }
+
+    /**
+     * `app-function-open` for the page an app function gave an assistant, opened in the window ([AppFunctionLinks]),
+     * by the function: counted once the stores are made if it comes before. On the main thread.
+     */
+    fun appFunctionOpened(function: String) {
+        val container = container.value
+        if (container != null) container.appFunctionOpened(function) else waitingFunctionOpens += function
     }
 }

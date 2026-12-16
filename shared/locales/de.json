@@ -1797,6 +1797,7 @@
   "appIntents.nextDeliveryDescription": "Sagt dir, welches Paket als Nächstes kommt, ohne Peek zu öffnen.",
   "appIntents.addParcel": "Paket hinzufügen",
   "appIntents.addParcelDescription": "Öffnet Peek mit der Sendungsnummer zum Hinzufügen. Hinzugefügt wird erst, wenn du bestätigst.",
+  "appFunctions.description": "Lässt einen Assistenten auf diesem Gerät deine Pakete lesen, eines in Peek öffnen oder Peek mit einer Sendungsnummer zum Hinzufügen öffnen. Hinzugefügt wird erst, wenn du bestätigst.",
   "appIntents.trackingNumber": "Sendungsnummer",
   "appIntents.trackingNumberQuestion": "Wie lautet die Sendungsnummer?",
   "appIntents.name": "Name",

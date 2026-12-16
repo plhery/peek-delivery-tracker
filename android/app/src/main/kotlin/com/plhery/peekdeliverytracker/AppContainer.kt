@@ -84,6 +84,7 @@ import com.plhery.peekdeliverytracker.core.WeightPreference
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.identifying
 import com.plhery.peekdeliverytracker.platform.AndroidPushNotifications
+import com.plhery.peekdeliverytracker.platform.AppFunctionLinks
 import com.plhery.peekdeliverytracker.platform.AppNotifications
 import com.plhery.peekdeliverytracker.platform.BuildSettings
 import com.plhery.peekdeliverytracker.platform.CacheExportFiles
@@ -756,6 +757,20 @@ class AppContainer(
 
     /** `notification-open`: a notification was opened, with what it was about ([PeekApplication.notificationOpened]). */
     fun notificationOpened(kind: PushKind) = analytics.action("notification-open", spot = kind.rawValue)
+
+    /**
+     * `app-function`: an assistant called the app function `function` ([AppFunctionLinks]' names, `list-parcels` or
+     * `get-parcel`), which answered, or failed, `failure` saying why.
+     */
+    fun appFunctionCalled(function: String, failure: String? = null) = analytics.action(
+        "app-function",
+        if (failure == null) DeliveryAnalytics.Outcome.Success else DeliveryAnalytics.Outcome.Error,
+        spot = function,
+        reason = failure,
+    )
+
+    /** `app-function-open`: the window opened on the page an app function gave ([PeekApplication.appFunctionOpened]). */
+    fun appFunctionOpened(function: String) = analytics.action("app-function-open", spot = function)
 
     private fun analyticsMode(): DeliveryAnalytics.Mode = when {
         session.isDemo -> DeliveryAnalytics.Mode.Demo

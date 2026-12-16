@@ -9,6 +9,8 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.roborazzi)
+    // Writes the app functions' service and schema (src/play/…/platform/PeekAppFunctions.kt).
+    alias(libs.plugins.ksp)
 }
 
 /** The settings of the xcconfig at `path` (from android/, or absolute), by name; null where it can't be read. */
@@ -401,6 +403,8 @@ val systemStrings = tasks.register<SystemStrings>("systemStrings") {
     strings.put("widget_gallery_description", "widget.listGalleryDescription")
     // The "Add a parcel" shortcut on the app's icon (res/xml/shortcuts.xml), the iPhone's AddParcelIntent's title.
     strings.put("shortcut_add_parcel", "appIntents.addParcel")
+    // What the system says an assistant can do with the app's functions (src/play/res/xml/app_metadata.xml).
+    strings.put("app_functions_description", "appFunctions.description")
     qualifiers.putAll(appLanguages)
     outputDirectory.set(layout.buildDirectory.dir("generated/systemStrings"))
 }
@@ -561,6 +565,10 @@ dependencies {
     // The notifications through the UnifiedPush distributor the reader chose (platform/UnifiedPush.kt): F-Droid's, and
     // Google Play's on a server that can't send them through Firebase.
     implementation(libs.unifiedpush.connector)
+    // The iPhone's App Intents for an assistant on the phone: Android's app functions, which Gemini calls (src/play/…/
+    // platform/PeekAppFunctions.kt). Google Play's build alone, as Gemini is Google's.
+    "playImplementation"(libs.appfunctions)
+    "kspPlay"(libs.appfunctions.compiler)
     debugImplementation(libs.compose.ui.tooling)
     debugImplementation(libs.compose.ui.test.manifest)
 

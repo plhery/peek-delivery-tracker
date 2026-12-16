@@ -53,9 +53,10 @@ struct ParcelDetailView: View {
     @State private var peekAiSheet: PeekAiSheetRequest?
     @State private var emailOffer = DeliveryEmailOffer.Phase.open
     @State private var atlas: WorldAtlas?
-    /// Where the delivering carrier's mark and the shop's pill stand on the card, under the first mark, which the map keeps
-    /// clear of.
+    /// Where the delivering carrier's mark and the shop's pill stand on the card, which the map keeps clear of.
     @State private var lowerMarks: CGRect?
+    /// The shop's pill stands beside the first mark, where the card takes no room for it.
+    @State private var shopBeside = false
     /// Where the globe, share and bell buttons stand on the card, which the map's names keep clear of.
     @State private var buttonRow: CGRect?
     /// How tall the card's top row stands, which at the largest text sizes holds the buttons on a line of their own.
@@ -363,13 +364,14 @@ struct ParcelDetailView: View {
         // Handed from one carrier to another, or about to be, the card carries both marks and says who delivers, as its card in the list does.
         let delivering = parcel.deliveringCarrier
         let delivery = delivering.map { CarrierVisualIdentity.of($0, catalog: catalog, language: localizer.language) }
-        // The shop it was bought from, in a pill under the carrier.
+        // The shop it was bought from, in a pill beside the carrier or under it.
         let shop = parcel.badgeShop
         let placed = parcel.hasMappedPlace
-        // Over its map, a second mark or the shop's pill takes no room of its own: the card is taller by theirs, all of it
-        // map. At the largest text sizes they stand above the buttons' line, which `lower` makes room for.
+        // Over its map, a second mark or the shop's pill under the first takes no room of its own: the card is taller by
+        // theirs, all of it map. A pill beside the first mark adds nothing. At the largest text sizes they stand above the
+        // buttons' line, which `lower` makes room for.
         let over = placed && !typeSize.isAccessibilitySize
-        let room = over ? ParcelPageMarks.room(delivery: delivery != nil, shop: shop != nil) : 0
+        let room = over ? ParcelPageMarks.room(delivery: delivery != nil, pillUnder: shop != nil && !shopBeside) : 0
         // At the largest text sizes the buttons' line under the marks pushes the map down by as much as it adds.
         let lower = typeSize.isAccessibilitySize ? max(0, headerHeight - 44) : 0
         let deliveryLine = delivering.map {
@@ -404,12 +406,12 @@ struct ParcelDetailView: View {
                 let header = typeSize.isAccessibilitySize
                     ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .firstMark, spacing: 0))
                 AnyView(header {
-                    // The delivering carrier's mark and the shop's pill under the first mark, which stays where every card
-                    // has it. The pill grows up to the buttons beside the marks.
+                    // The delivering carrier's mark under the first mark, which stays where every card has it, and the
+                    // shop's pill beside the first in the room before the buttons, or under the marks.
                     let marks = ParcelPageMarks(
                         identity: branding, delivery: delivery, shop: shop,
-                        ink: placed ? branding.mapInk(backing: 0.07) : branding.ink, over: over,
-                        widest: (buttonRow?.minX ?? 190) - 18 - 12, space: Self.cardSpace
+                        ink: placed ? branding.mapInk(backing: 0.07) : branding.ink, over: over, space: Self.cardSpace,
+                        shopBeside: { shopBeside = $0 }
                     ) { lowerMarks = $0 }
                     if editable {
                         let label = [
@@ -705,7 +707,7 @@ struct ParcelDetailView: View {
             .padding(18)
             .coordinateSpace(.named(Self.cardSpace))
             .background(alignment: .top) {
-                // A map that keeps clear of the second mark and the buttons waits to know where they stand, rather than moving
+                // A map that keeps clear of the second mark, the pill and the buttons waits to know where they stand, rather than moving
                 // once it does.
                 let marked = delivery != nil || shop != nil
                 if let atlas, let route, !marked || lowerMarks != nil, buttonRow != nil,

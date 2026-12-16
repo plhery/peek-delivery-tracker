@@ -2223,11 +2223,12 @@ private struct ExperimentalNextDeliveryPass: View {
 
     private func card(at now: Date) -> some View {
         VStack(alignment: .leading, spacing: 0) {
-            HStack(alignment: .top, spacing: 12) {
-                // The shop's pill gives way before NEXT UP does.
-                CarrierShopMarks(identity: identity, shop: shop, ink: placed ? identity.mapInk(backing: 0.07) : identity.ink)
-                    .layoutPriority(shop == nil ? 0 : 1)
-                Spacer(minLength: 0)
+            // The shop's pill beside the carrier where NEXT UP leaves it room, under it where it doesn't.
+            CarrierShopLine {
+                CarrierFleetMark(identity: identity)
+                if let shop {
+                    ShopBadge(name: shop.name, ink: placed ? identity.mapInk(backing: 0.07) : identity.ink).carrierShopPart(.pill)
+                }
                 // A parcel that has arrived is nobody's next: the words keep their room and go.
                 // It keeps to the top of the card, clear of the route drawn below it, in the card's ink: anything fainter
                 // reads under 4.5:1 on some carriers' cards. Over the map, the ink that reads on its countries (`ContrastTests`).
@@ -2242,7 +2243,7 @@ private struct ExperimentalNextDeliveryPass: View {
                     .opacity(arrived ? 0 : 1)
                     .animation(arrived ? .easeIn(duration: 0.1) : nil, value: arrived)
                     .accessibilityHidden(arrived)
-                    .layoutPriority(shop == nil ? 0 : 2)
+                    .carrierShopPart(.aside)
             }
             HStack(alignment: .center, spacing: 16) {
                 let name = parcel.label.nonEmpty ?? localizer.text("common.parcel")
@@ -2484,19 +2485,21 @@ private struct ExperimentalParcelPassCard: View {
         let sweeping = check?.sweeping == true
         return VStack(alignment: .leading, spacing: 5) {
             ViewThatFits(in: .horizontal) {
-                HStack(alignment: .top, spacing: 12) {
-                    // The shop's pill takes the room the date leaves, and ends in "…" where that is too little.
-                    CarrierShopMarks(identity: identity, shop: shop, ink: badgeInk, fixed: true)
-                        .layoutPriority(1)
-                    Spacer(minLength: 0)
-                    VStack(alignment: .trailing, spacing: 3) {
-                        if let date { dateLabel(date, full: fullDate).checkSweep(sweeping).fixedSize() }
-                        if let peekAi { peekAiLabel(peekAi).fixedSize() }
+                // The carrier's mark keeps its whole width beside the date. The shop's pill stands beside the mark where
+                // the date, on one line or two, leaves it room, and under the mark where it doesn't.
+                CarrierShopLine {
+                    CarrierFleetMark(identity: identity).fixedSize()
+                    if let shop { ShopBadge(name: shop.name, ink: badgeInk).carrierShopPart(.pill) }
+                    if let date {
+                        dateLabel(date, full: fullDate).multilineTextAlignment(.trailing).checkSweep(sweeping).carrierShopPart(.date)
                     }
+                    if let peekAi { peekAiLabel(peekAi).fixedSize().carrierShopPart(.aside) }
                 }
                 VStack(alignment: .leading, spacing: 6) {
-                    CarrierFleetMark(identity: identity)
-                    if let shop { ShopBadge(name: shop.name, ink: identity.ink) }
+                    CarrierShopLine {
+                        CarrierFleetMark(identity: identity)
+                        if let shop { ShopBadge(name: shop.name, ink: identity.ink).carrierShopPart(.pill) }
+                    }
                     if let date { dateLabel(date, full: fullDate).checkSweep(sweeping) }
                     if let peekAi { peekAiLabel(peekAi, wraps: true) }
                 }
@@ -2714,21 +2717,22 @@ struct ShopStoppedLine: View {
     }
 }
 
-/// The shop a parcel was bought from, in a small neutral pill: beside its carrier on a card, under it on its page.
-/// Never in the shop's or the carrier's colours: the ink of what it lies on, at 7 % behind its name. Only the pill
-/// gives way: a long name ends in "…" where the row is tight (`ShopBadgeRoom`). On a card VoiceOver says "From Amazon"
-/// where it reads the parcel's name (`shopSaid`), not the pill itself; elsewhere the pill says it, when `spoken`.
+/// The shop a parcel was bought from, in a small neutral pill: beside its carrier where the line leaves it room, under it
+/// where it doesn't (`CarrierShopLayout`). Never in the shop's or the carrier's colours: the ink of what it lies on, at 7 %
+/// behind its name. Offered less than its whole name, the name ends in "…". On a card VoiceOver says "From Amazon" where
+/// it reads the parcel's name (`shopSaid`), not the pill itself; elsewhere the pill says it, when `spoken`.
 struct ShopBadge: View {
     let name: String
     /// The ink of the card or page it lies on.
     var ink: Color = Brand.ink
     /// What VoiceOver says of it, "From Amazon"; nil where the card says it with the parcel's name.
     var spoken: String? = nil
-    /// The widest it grows where its row asks what it needs, as where it hangs under a page's carrier, clear of the buttons.
-    var widest = ShopBadgeLayout.least
 
-    @ScaledMetric(relativeTo: .caption2) private var size: CGFloat = 10.5
+    @ScaledMetric(relativeTo: .caption2) private var size: CGFloat = ShopBadge.textSize
     @ScaledMetric(relativeTo: .caption2) private var height: CGFloat = 18
+
+    /// The size of its name at the default text size, which grows with it as `.caption2` does.
+    static let textSize: CGFloat = 10.5
 
     var body: some View {
         Text(verbatim: name)
@@ -2739,74 +2743,232 @@ struct ShopBadge: View {
             .padding(.horizontal, 7)
             .frame(minHeight: height)
             .background(ink.opacity(0.07), in: Capsule())
-            .modifier(ShopBadgeRoom(widest: widest))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(spoken ?? "")
             .accessibilityHidden(spoken == nil)
             .accessibilityIdentifier("parcel.shopBadge")
     }
 
-    /// The room a pill takes under a carrier's mark on a parcel's page: its height and the gap above it.
+    /// The room a pill under a carrier's mark takes on a parcel's page: its height and the gap above it.
     static let pageRoom: CGFloat = 25
 }
 
-/// The pill asks for no more than a few letters' room when a row measures what it ideally needs, so a long shop's
-/// name doesn't push a card's top row into its stacked form, and takes what it is offered, up to its whole name.
-private struct ShopBadgeRoom: ViewModifier {
-    let widest: CGFloat
-    func body(content: Content) -> some View { ShopBadgeLayout(widest: widest) { content } }
+/// What a view stands for in a `CarrierShopLine`.
+enum CarrierShopPart {
+    /// The carrier's mark, first on the line.
+    case mark
+    /// The delivering carrier's mark, under the first.
+    case second
+    /// The shop's pill.
+    case pill
+    /// A card's date on the right, which may take two lines to leave the pill room beside the mark.
+    case date
+    /// One line on the right, under the date if there is one: Peek AI's words, or NEXT UP.
+    case aside
 }
 
-struct ShopBadgeLayout: Layout {
-    /// What the pill asks for when nothing is proposed: room for "Amazo…" and no more.
-    static let least: CGFloat = 58
-    var widest = least
+private struct CarrierShopPartKey: LayoutValueKey {
+    static let defaultValue = CarrierShopPart.mark
+}
 
-    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        guard let pill = subviews.first else { return .zero }
-        let whole = pill.sizeThatFits(.unspecified)
-        let width = min(whole.width, proposal.width ?? widest)
-        return pill.sizeThatFits(ProposedViewSize(width: width, height: proposal.height))
-    }
-
-    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
-        guard let pill = subviews.first else { return }
-        pill.place(at: CGPoint(x: bounds.minX, y: bounds.midY), anchor: .leading,
-                   proposal: ProposedViewSize(width: bounds.width, height: bounds.height))
+extension View {
+    /// What this view stands for in a `CarrierShopLine`; a view not named so is the carrier's mark.
+    func carrierShopPart(_ part: CarrierShopPart) -> some View {
+        layoutValue(key: CarrierShopPartKey.self, value: part)
     }
 }
 
-/// A card's carrier mark with the shop's pill after it, 8 pt apart. The mark never shrinks or wraps while there is room
-/// for it: only the pill gives way. Without a shop, the mark alone.
-struct CarrierShopMarks: View {
-    let identity: CarrierVisualIdentity
-    let shop: FromShop?
-    /// The ink the pill takes: the card's.
-    var ink: Color
-    /// The mark keeps its whole width, as on a card's top row beside its date.
-    var fixed = false
+/// Where the shop's pill stands on a line that starts with its carrier's mark and may end with a column on the right.
+/// The pill stands beside the mark, 8 pt after it, when the room left gives it its whole name or, for a long name, a
+/// good part of it (`part`): a short name is never cut. To leave it that room a date on the right may take two lines,
+/// never more. Otherwise the pill goes on a line of its own under the mark, and the column keeps its one line.
+struct CarrierShopFit: Equatable {
+    /// On the mark's line; otherwise on a line of its own under it.
+    let beside: Bool
+    /// The width the pill is offered beside the mark.
+    let pill: CGFloat
+    /// The width the column on the right is offered.
+    let column: CGFloat
+
+    /// The gap between the mark and the pill beside it.
+    static let gap: CGFloat = 8
+    /// The gap between the mark, or the pill beside it, and the column on the right.
+    static let columnGap: CGFloat = 12
+
+    /// `mark` and `pill` are their whole widths; `column` is the column's width on one line, `narrowest` the least it
+    /// takes on two (both 0 without one).
+    static func fit(width: CGFloat, mark: CGFloat, pill: CGFloat, part: CGFloat, column: CGFloat, narrowest: CGFloat) -> CarrierShopFit {
+        let need = min(pill, part)
+        let left = width - mark - gap - (column > 0 ? columnGap : 0)
+        if left - column >= need - 0.5 {
+            return CarrierShopFit(beside: true, pill: min(pill, left - column), column: column)
+        }
+        let narrowest = min(narrowest, column)
+        if left - narrowest >= need - 0.5 {
+            let offered = min(pill, left - narrowest)
+            return CarrierShopFit(beside: true, pill: offered, column: max(narrowest, left - offered))
+        }
+        return CarrierShopFit(beside: false, pill: 0, column: column)
+    }
+}
+
+/// A carrier's mark with the shop's pill beside it or under it (`CarrierShopFit`), the delivering carrier's mark under the
+/// first, and on a card's top row the date and one more line on the right (`CarrierShopPart`). Under, the pill takes up
+/// to its whole name, as wide as its line. The column keeps to the top and ends at the right edge; the mark keeps its
+/// whole width while it fits, and wraps or shrinks before the column does.
+struct CarrierShopLine<Content: View>: View {
+    /// The gap above a mark or a pill on a line of its own: 4 pt on cards, 7 pt on pages.
+    var under: CGFloat = 4
+    /// The lines under the first take no room: they hang under it, over a page's route.
+    var over = false
+    @ViewBuilder let content: Content
+
+    /// The pill's text size, as `ShopBadge` scales it.
+    @ScaledMetric(relativeTo: .caption2) private var size: CGFloat = ShopBadge.textSize
 
     var body: some View {
-        if let shop {
-            HStack(alignment: .center, spacing: 8) {
-                mark.layoutPriority(1)
-                ShopBadge(name: shop.name, ink: ink)
+        // The least a long name's pill takes beside the mark: 6 em of the pill's own text, its padding included, 63 pt
+        // at the default size.
+        CarrierShopLayout(part: 6 * size, under: under, over: over) { content }
+    }
+}
+
+/// `CarrierShopLine`'s layout. It decides from the width it is offered, never from the screen or the device: an iPad's
+/// list column beside a page, a sheet, a Mac window as it is resized. Measured without a width, as `ViewThatFits` measures, a line with a column on the right
+/// asks for the mark and the column on one line, the pill under them; one without asks for everything on one line.
+/// The first mark's middle is its `.firstMark`, which a page's buttons line up with.
+struct CarrierShopLayout: Layout {
+    var part: CGFloat
+    var under: CGFloat = 4
+    var over = false
+
+    struct Cache {
+        /// The least width the date takes on two lines, once measured.
+        var twoLines: CGFloat?
+    }
+
+    func makeCache(subviews: Subviews) -> Cache { Cache() }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) -> CGSize {
+        arrange(proposal.width, subviews, &cache).size
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout Cache) {
+        let arranged = arrange(proposal.width, subviews, &cache)
+        for (index, subview) in subviews.enumerated() {
+            guard let frame = arranged.frames[index] else {
+                subview.place(at: bounds.origin, proposal: .zero)
+                continue
             }
-        } else {
-            mark
+            subview.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY),
+                          proposal: ProposedViewSize(frame.size))
         }
     }
 
-    @ViewBuilder private var mark: some View {
-        if fixed { CarrierFleetMark(identity: identity).fixedSize() } else { CarrierFleetMark(identity: identity) }
+    func explicitAlignment(of guide: VerticalAlignment, in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews,
+                           cache: inout Cache) -> CGFloat? {
+        guard guide == .firstMark else { return nil }
+        return bounds.minY + arrange(proposal.width, subviews, &cache).mark.midY
+    }
+
+    struct Arranged {
+        var frames: [Int: CGRect] = [:]
+        var size = CGSize.zero
+        var mark = CGRect.zero
+    }
+
+    func arrange(_ proposed: CGFloat?, _ subviews: Subviews, _ cache: inout Cache) -> Arranged {
+        func first(_ part: CarrierShopPart) -> Int? { subviews.indices.first { subviews[$0][CarrierShopPartKey.self] == part } }
+        let markIndex = first(.mark), secondIndex = first(.second), pillIndex = first(.pill)
+        let dateIndex = first(.date), asideIndex = first(.aside)
+        let whole = subviews.map { $0.sizeThatFits(.unspecified) }
+        func wide(_ index: Int?) -> CGFloat { index.map { whole[$0].width } ?? 0 }
+        let mark = wide(markIndex), pill = wide(pillIndex), aside = wide(asideIndex)
+        let column = max(wide(dateIndex), aside)
+        let columnGap = column > 0 ? CarrierShopFit.columnGap : 0
+        let besideAll = mark + (pillIndex == nil ? 0 : CarrierShopFit.gap + pill)
+        let width = switch proposed {
+        case nil: column > 0 ? mark + columnGap + column : max(besideAll, wide(secondIndex))
+        case let width? where width == .infinity: max(besideAll + columnGap + column, wide(secondIndex))
+        case let width?: max(0, width)
+        }
+
+        // The date's least width on two lines, measured only when its one line leaves the pill too little room.
+        var narrowest = column
+        if pillIndex != nil, let dateIndex,
+           width - mark - CarrierShopFit.gap - columnGap - column < min(pill, part) - 0.5 {
+            narrowest = max(aside, twoLines(subviews[dateIndex], whole: whole[dateIndex], cache: &cache))
+        }
+        let fit = pillIndex == nil ? nil
+            : CarrierShopFit.fit(width: width, mark: mark, pill: pill, part: part, column: column, narrowest: narrowest)
+        let columnWidth = min(fit?.column ?? column, width)
+
+        var arranged = Arranged()
+        // The column on the right, at the top: the date, then the aside 3 pt under it.
+        var columnHeight: CGFloat = 0
+        for index in [dateIndex, asideIndex].compactMap({ $0 }) {
+            let size = subviews[index].sizeThatFits(ProposedViewSize(width: columnWidth, height: nil))
+            if columnHeight > 0 { columnHeight += 3 }
+            arranged.frames[index] = CGRect(x: width - size.width, y: columnHeight, width: size.width, height: size.height)
+            columnHeight += size.height
+        }
+
+        // The mark's line: the mark, and the pill centred on it when it stands beside.
+        let markRoom = column > 0 ? width - columnGap - columnWidth : width
+        let markSize = markIndex.map { subviews[$0].sizeThatFits(ProposedViewSize(width: max(0, min(mark, markRoom)), height: nil)) } ?? .zero
+        var pillSize = CGSize.zero
+        if let pillIndex, let fit, fit.beside {
+            pillSize = subviews[pillIndex].sizeThatFits(ProposedViewSize(width: fit.pill, height: nil))
+        }
+        let line = max(markSize.height, pillSize.height)
+        arranged.mark = CGRect(x: 0, y: (line - markSize.height) / 2, width: markSize.width, height: markSize.height)
+        if let markIndex { arranged.frames[markIndex] = arranged.mark }
+        var right = markSize.width
+        if let pillIndex, fit?.beside == true {
+            arranged.frames[pillIndex] = CGRect(x: markSize.width + CarrierShopFit.gap, y: (line - pillSize.height) / 2,
+                                                width: pillSize.width, height: pillSize.height)
+            right = markSize.width + CarrierShopFit.gap + pillSize.width
+        }
+
+        // The lines under it: the second mark, then the pill, each as wide as its line, clear of the column.
+        var bottom = line
+        for index in [secondIndex, fit?.beside == false ? pillIndex : nil].compactMap({ $0 }) {
+            let top = bottom + under
+            let room = column > 0 && columnHeight > top ? width - columnGap - columnWidth : width
+            let size = subviews[index].sizeThatFits(ProposedViewSize(width: max(0, min(whole[index].width, room)), height: nil))
+            arranged.frames[index] = CGRect(x: 0, y: top, width: size.width, height: size.height)
+            right = max(right, size.width)
+            bottom = top + size.height
+        }
+
+        arranged.size = CGSize(width: column > 0 ? width : min(right, width), height: max(over ? line : bottom, columnHeight))
+        return arranged
+    }
+
+    /// The least width at which the date takes no more than two lines.
+    private func twoLines(_ date: LayoutSubview, whole: CGSize, cache: inout Cache) -> CGFloat {
+        if let twoLines = cache.twoLines { return twoLines }
+        var short: CGFloat = 0, long = whole.width
+        while long - short > 0.5 {
+            let middle = (short + long) / 2
+            if date.sizeThatFits(ProposedViewSize(width: middle, height: nil)).height <= whole.height * 2 + 1 {
+                long = middle
+            } else {
+                short = middle
+            }
+        }
+        cache.twoLines = long
+        return long
     }
 }
 
 /// A parcel's carrier mark at the top of its page or its link's card, the delivering carrier's under it when the parcel
-/// was handed from one to the other, and under them the pill of the shop it was bought from. `over` a route, the marks
-/// under the first take no room, and the first stays where every card has it; elsewhere they take their own. Either way
-/// they say where they stand (`covered`), for the map to keep clear of. The buttons beside them line up with the first
-/// mark (`.firstMark`).
+/// was handed from one to the other, and the pill of the shop it was bought from: beside the first mark where the room
+/// before the buttons leaves it, under the marks where it doesn't (`CarrierShopLine`). `over` a route, the lines under the
+/// first take no room, and the first stays where every card has it; elsewhere they take their own. Either way the second
+/// mark and the pill say where they stand (`covered`), for the map to keep clear of, and `shopBeside` tells whether the
+/// pill stands beside, where the card takes no room for it (`room`). The buttons beside them line up with the first mark
+/// (`.firstMark`).
 struct ParcelPageMarks: View {
     let identity: CarrierVisualIdentity
     var delivery: CarrierVisualIdentity?
@@ -2814,49 +2976,71 @@ struct ParcelPageMarks: View {
     /// The card's ink, which the pill takes.
     var ink: Color
     let over: Bool
-    /// The widest the pill grows where it hangs over the route: up to the buttons.
-    var widest: CGFloat = 160
     /// The card's coordinate space, where `covered` is measured.
     let space: String
+    var shopBeside: (Bool) -> Void = { _ in }
     var covered: (CGRect) -> Void = { _ in }
 
     @EnvironmentObject private var localizer: Localizer
+    @State private var placed = Placed()
+
+    private static let marksSpace = "parcel-page-marks"
+
+    /// Where the second mark and the pill stand, in the card's space, and whether the pill stands beside the first mark.
+    struct Placed: Equatable {
+        var second: CGRect?
+        var pill: CGRect?
+        var beside = false
+    }
+
+    private struct PillPlace: Equatable {
+        var frame: CGRect
+        var beside: Bool
+    }
 
     var body: some View {
-        if delivery == nil, shop == nil {
+        CarrierShopLine(under: 7, over: over) {
             CarrierFleetMark(identity: identity)
-        } else if over {
-            CarrierFleetMark(identity: identity)
-                .overlay(alignment: .topLeading) {
-                    // An unseen copy of the first mark, as wide and on as many lines, holds its room.
-                    VStack(alignment: .leading, spacing: 7) {
-                        CarrierFleetMark(identity: identity).hidden()
-                        under.fixedSize()
-                    }
-                    .fixedSize(horizontal: false, vertical: true)
-                }
-        } else {
-            VStack(alignment: .leading, spacing: 7) {
-                CarrierFleetMark(identity: identity).alignmentGuide(.firstMark) { $0[VerticalAlignment.center] }
-                under
+            if let delivery {
+                CarrierFleetMark(identity: delivery)
+                    .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(space)) } action: { placed.second = $0 }
+                    .carrierShopPart(.second)
             }
-        }
-    }
-
-    private var under: some View {
-        VStack(alignment: .leading, spacing: 7) {
-            if let delivery { CarrierFleetMark(identity: delivery) }
             if let shop {
-                ShopBadge(name: shop.name, ink: ink, spoken: localizer.text("parcel.fromShop", ["shop": shop.name]),
-                          widest: max(ShopBadgeLayout.least, widest))
+                ShopBadge(name: shop.name, ink: ink, spoken: localizer.text("parcel.fromShop", ["shop": shop.name]))
+                    .onGeometryChange(for: PillPlace.self) {
+                        PillPlace(frame: $0.frame(in: .named(space)), beside: $0.frame(in: .named(Self.marksSpace)).minX > 0.5)
+                    } action: {
+                        placed.pill = $0.frame
+                        placed.beside = $0.beside
+                    }
+                    .carrierShopPart(.pill)
             }
         }
-        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named(space)) } action: { covered($0) }
+        .coordinateSpace(.named(Self.marksSpace))
+        .onChange(of: report, initial: true) { _, report in
+            guard let report else { return }
+            shopBeside(report.beside)
+            if let area = report.covered { covered(area) }
+        }
     }
 
-    /// How much taller the marks under the first make a card whose route they lie over.
-    static func room(delivery: Bool, shop: Bool) -> CGFloat {
-        (delivery ? RouteEngraving.handoverRoom : 0) + (shop ? ShopBadge.pageRoom : 0)
+    private struct Report: Equatable {
+        var beside: Bool
+        var covered: CGRect?
+    }
+
+    /// What it tells once the second mark and the pill it shows have stood somewhere.
+    private var report: Report? {
+        guard delivery == nil || placed.second != nil, shop == nil || placed.pill != nil else { return nil }
+        let frames = [delivery == nil ? nil : placed.second, shop == nil ? nil : placed.pill].compactMap { $0 }
+        return Report(beside: shop != nil && placed.beside, covered: frames.dropFirst().reduce(frames.first) { $0?.union($1) })
+    }
+
+    /// How much taller the lines under the first mark make a card whose route they lie over: a second mark's, and the
+    /// pill's when it stands under the marks.
+    static func room(delivery: Bool, pillUnder: Bool) -> CGFloat {
+        (delivery ? RouteEngraving.handoverRoom : 0) + (pillUnder ? ShopBadge.pageRoom : 0)
     }
 }
 
@@ -3986,14 +4170,11 @@ private struct ExperimentalArchivedParcelRow: View {
                         .font(.caption)
                         .foregroundStyle(Brand.secondaryText)
                         .lineLimit(large ? nil : 1)
-                    // The shop's pill after the carrier, which gives way before the carrier and the status do.
-                    if let shop, large {
-                        line
-                        ShopBadge(name: shop.name)
-                    } else if let shop {
-                        HStack(spacing: 8) {
-                            line.layoutPriority(1)
-                            ShopBadge(name: shop.name)
+                    // The shop's pill after the carrier and the status where they leave it room, under them where they don't.
+                    if let shop {
+                        CarrierShopLine {
+                            line
+                            ShopBadge(name: shop.name).carrierShopPart(.pill)
                         }
                     } else {
                         line

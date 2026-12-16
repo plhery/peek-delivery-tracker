@@ -562,7 +562,7 @@ final class ParcelOrderTests: XCTestCase {
 
     /// The cards as drawn: an Amazon order in Amazon's livery, not the neutral card; a parcel from a shop with its pill
     /// beside the carrier, no taller, also when its name says Amazon, on the list's cards, Next up and the archive; a long
-    /// shop's name cut short rather than pushing the date under the carrier; "Updates stopped" on a line of its own.
+    /// shop's name cut short beside the carrier where a good part of it fits; "Updates stopped" on a line of its own.
     func testAShopsOrderCardAndAParcelsPillAreDrawn() throws {
         func render(_ view: some View, name: String, width: CGFloat = 390) throws -> CGImage {
             let renderer = ImageRenderer(content: view.frame(width: width).environmentObject(english))
@@ -601,7 +601,7 @@ final class ParcelOrderTests: XCTestCase {
             XCTAssertNotEqual(pixels(namedCard), pixels(namedPlain), "\(kind): the pill also where the name says the shop")
         }
 
-        // On a narrow card a long shop's name ends in "…": the top row keeps the date beside the carrier.
+        // On a narrow card a long shop's name ends in "…" beside the carrier.
         let long = FromShop(id: nil, name: "Mechanical Keyboard Workshop Berlin")
         let short = try render(ParcelListCardPicture(parcel: parcel.with(shop: Self.amazon)), name: "narrow-card-shop", width: 320)
         let longCard = try render(ParcelListCardPicture(parcel: parcel.with(shop: long)), name: "narrow-card-long-shop", width: 320)
@@ -642,6 +642,261 @@ final class ParcelOrderTests: XCTestCase {
             let notice = try render(ShopStoppedNotice(parcel: stopped, pause: pause, site: "amazon.fr", tint: Brand.ink)
                 .padding(16).background(Color.white).environmentObject(store), name: "page-notice-\(pause.rawValue)")
             XCTAssertGreaterThan(notice.height, 60)
+        }
+    }
+
+    /// The rule on widths, as on the web and Android: the pill stands beside its carrier's mark when the room left gives it
+    /// its whole name or, for a long name, a good part of it; a short name is never cut. A date on the right may take two
+    /// lines, never more, to leave it that room. Otherwise the pill goes under the mark, and the date keeps its one line.
+    func testTheShopsPillStandsBesideItsCarrierWhereTheRoomLeftHoldsItAndUnderWhereNot() {
+        func fit(_ width: CGFloat, mark: CGFloat = 60, pill: CGFloat, column: CGFloat = 0, narrowest: CGFloat = 0) -> CarrierShopFit {
+            CarrierShopFit.fit(width: width, mark: mark, pill: pill, part: 64, column: column, narrowest: narrowest)
+        }
+        // A short name, whole beside or under.
+        XCTAssertEqual(fit(300, pill: 50), CarrierShopFit(beside: true, pill: 50, column: 0))
+        XCTAssertEqual(fit(118, pill: 50), CarrierShopFit(beside: true, pill: 50, column: 0), "Just its whole name's room")
+        XCTAssertFalse(fit(116, pill: 50).beside, "Never cut: it goes under")
+        // A long name beside with a good part of it, else under.
+        XCTAssertEqual(fit(300, pill: 200), CarrierShopFit(beside: true, pill: 200, column: 0))
+        XCTAssertEqual(fit(200, pill: 200), CarrierShopFit(beside: true, pill: 132, column: 0), "Cut short, beside")
+        XCTAssertEqual(fit(132, pill: 200), CarrierShopFit(beside: true, pill: 64, column: 0))
+        XCTAssertFalse(fit(130, pill: 200).beside)
+        // A date on one line leaves it room.
+        XCTAssertEqual(fit(320, mark: 80, pill: 50, column: 140, narrowest: 80), CarrierShopFit(beside: true, pill: 50, column: 140))
+        // On two lines it does; the pill takes its whole name and the date the rest.
+        XCTAssertEqual(fit(260, mark: 80, pill: 50, column: 140, narrowest: 80), CarrierShopFit(beside: true, pill: 50, column: 110))
+        // A long name takes what two lines leave.
+        XCTAssertEqual(fit(260, mark: 80, pill: 200, column: 140, narrowest: 80), CarrierShopFit(beside: true, pill: 80, column: 80))
+        // Not even on two: under, and the date keeps its one line.
+        XCTAssertEqual(fit(200, mark: 80, pill: 50, column: 140, narrowest: 80), CarrierShopFit(beside: false, pill: 0, column: 140))
+        XCTAssertFalse(fit(240, mark: 80, pill: 200, column: 140, narrowest: 80).beside, "60 pt is less than a good part")
+    }
+
+    /// The line as laid out: a mark and its pill on one line where it has room, the pill under the mark, 4 pt down, where
+    /// it hasn't; a long name cut short beside, never under a good part.
+    func testTheCarriersLineLaysThePillBesideOrUnderTheMark() {
+        let dhl = CarrierVisualIdentity.of(.dhl, language: .en)
+        func size(_ shop: String?, width: CGFloat) -> CGSize {
+            let line = CarrierShopLine {
+                CarrierFleetMark(identity: dhl)
+                if let shop { ShopBadge(name: shop).carrierShopPart(.pill) }
+            }
+            return UIHostingController(rootView: line).sizeThatFits(in: CGSize(width: width, height: 1_000))
+        }
+        let alone = size(nil, width: 390)
+        let amazon = size("Amazon", width: 390)
+        XCTAssertEqual(amazon.height, alone.height, accuracy: 0.5, "Beside: no taller")
+        XCTAssertGreaterThan(amazon.width, alone.width + 8 + 40)
+        let whole = amazon.width - alone.width - 8
+        let tight = size("Amazon", width: alone.width + 8 + whole - 6)
+        XCTAssertGreaterThan(tight.height, alone.height + 4 + 17, "Under, whole, rather than cut")
+        XCTAssertEqual(tight.width, max(alone.width, whole), accuracy: 0.5)
+
+        let long = "Atelier Lumière Concept Store"
+        let cut = size(long, width: alone.width + 8 + 90)
+        XCTAssertEqual(cut.height, alone.height, accuracy: 0.5, "A good part of a long name beside")
+        XCTAssertLessThanOrEqual(cut.width, alone.width + 8 + 90 + 0.5)
+        XCTAssertGreaterThan(cut.width, alone.width + 8 + 64)
+        let under = size(long, width: alone.width + 8 + 50)
+        XCTAssertGreaterThan(under.height, alone.height + 4 + 17, "Less than a good part: under")
+    }
+
+    /// A parcel's page and a link's card: the pill beside the first mark in the room before the buttons, where the card
+    /// takes no room for it; under the marks where that room is too little, where the card takes `ShopBadge.pageRoom`.
+    /// Either way the map is told where it stands.
+    func testOnAPageThePillStandsBesideTheCarrierBeforeTheButtonsOrUnderIt() async throws {
+        let dhl = CarrierVisualIdentity.of(.dhl, language: .en)
+        final class Told {
+            var beside: Bool?
+            var covered: CGRect?
+        }
+        struct Header: View {
+            let identity: CarrierVisualIdentity
+            var delivery: CarrierVisualIdentity?
+            let shop: FromShop
+            let over: Bool
+            let told: Told
+            var body: some View {
+                HStack(alignment: .firstMark, spacing: 0) {
+                    ParcelPageMarks(identity: identity, delivery: delivery, shop: shop, ink: Brand.ink, over: over, space: "card",
+                                    shopBeside: { told.beside = $0 }) { told.covered = $0 }
+                        .layoutPriority(1)
+                    Spacer(minLength: 8)
+                    // The globe, share and bell buttons.
+                    Color.gray.opacity(0.2).frame(width: 132, height: 44)
+                }
+                .padding(18)
+                .coordinateSpace(.named("card"))
+            }
+        }
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        func header(_ shop: String, width: CGFloat, over: Bool = true, delivery: CarrierVisualIdentity? = nil) async throws -> Told {
+            let told = Told()
+            let view = Header(identity: dhl, delivery: delivery, shop: FromShop(id: nil, name: shop), over: over, told: told)
+                .frame(width: width).background(Color.white).environmentObject(english)
+            let window = UIWindow(windowScene: scene)
+            let host = UIHostingController(rootView: view)
+            window.rootViewController = host
+            window.isHidden = false
+            defer { window.isHidden = true }
+            for _ in 0..<40 where told.beside == nil || told.covered == nil { try await Task.sleep(for: .milliseconds(50)) }
+            let renderer = ImageRenderer(content: view)
+            renderer.scale = 2
+            if let image = renderer.uiImage {
+                let attachment = XCTAttachment(image: image)
+                attachment.name = "page-marks-\(shop)-\(Int(width))\(over ? "" : "-plain")\(delivery == nil ? "" : "-handover")"
+                attachment.lifetime = .keepAlways
+                add(attachment)
+            }
+            return told
+        }
+
+        // A wide page: beside the carrier, on the first mark's line, and the card takes no room for it.
+        let wide = try await header("Amazon", width: 390)
+        XCTAssertEqual(wide.beside, true)
+        let besideArea = try XCTUnwrap(wide.covered)
+        XCTAssertLessThan(besideArea.maxY, 18 + 44, "On the buttons' line")
+        XCTAssertGreaterThan(besideArea.minX, 18 + 40, "After the carrier's mark")
+        XCTAssertEqual(ParcelPageMarks.room(delivery: false, pillUnder: !(wide.beside ?? false)), 0)
+        // A long name: a good part of it beside, up to the buttons.
+        let long = try await header("Atelier Lumière Concept Store", width: 390)
+        XCTAssertEqual(long.beside, true)
+        XCTAssertLessThanOrEqual(try XCTUnwrap(long.covered).maxX, 390 - 18 - 132 - 8 + 0.5)
+        // Too little room before the buttons: under the carrier, and the card takes the pill's room.
+        let narrow = try await header("Amazon", width: 260)
+        XCTAssertEqual(narrow.beside, false)
+        let underArea = try XCTUnwrap(narrow.covered)
+        XCTAssertEqual(underArea.minX, 18, accuracy: 0.5, "Under the carrier's mark")
+        XCTAssertEqual(ParcelPageMarks.room(delivery: false, pillUnder: !(narrow.beside ?? true)), ShopBadge.pageRoom)
+        // Handed over: under both marks where it doesn't fit beside the first.
+        let dpd = CarrierVisualIdentity.of(.dpd, language: .en)
+        let handover = try await header("Amazon", width: 260, delivery: dpd)
+        XCTAssertEqual(handover.beside, false)
+        XCTAssertGreaterThan(try XCTUnwrap(handover.covered).height, 18 + 7 + 17)
+
+        // Without a route the marks take their own room: none more for a pill beside, its line for one under.
+        func marks(_ shop: FromShop?, width: CGFloat) -> CGSize {
+            let view = ParcelPageMarks(identity: dhl, shop: shop, ink: Brand.ink, over: false, space: "card")
+                .environmentObject(english)
+            return UIHostingController(rootView: view).sizeThatFits(in: CGSize(width: width, height: 1_000))
+        }
+        let amazon = FromShop(id: nil, name: "Amazon")
+        let alone = marks(nil, width: 214)
+        XCTAssertEqual(marks(amazon, width: 214).height, alone.height, accuracy: 0.5, "Beside: no taller")
+        XCTAssertGreaterThanOrEqual(marks(amazon, width: 84).height, alone.height + 7 + 17, "Under: its own line")
+    }
+
+    /// The cards as drawn: a short name beside the carrier, no taller, while the date keeps its one line; a long name cut
+    /// short beside; on Next up, whose NEXT UP never wraps, a short name either whole beside or under the carrier, never
+    /// cut, at every width.
+    func testTheCardsPutThePillBesideTheirCarrierOrUnderItNeverCuttingAShortName() throws {
+        func render(_ view: some View, name: String, width: CGFloat) throws -> CGImage {
+            let renderer = ImageRenderer(content: view.frame(width: width).environmentObject(english))
+            renderer.scale = 2
+            let image = try XCTUnwrap(renderer.cgImage)
+            let attachment = XCTAttachment(image: UIImage(cgImage: image))
+            attachment.name = name
+            attachment.lifetime = .keepAlways
+            add(attachment)
+            return image
+        }
+        // Expected in three days, between 10:50 and 11:50, with a carrier's long name.
+        var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123790", label: "Desk lamp", carrier: .mondialRelay,
+                            createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: parcel.id, stage: .inTransit, description: "In transit",
+                                               occurredAt: "2026-12-02T09:00:00Z")]
+        let calendar = Calendar.current
+        let day = try XCTUnwrap(calendar.date(byAdding: .day, value: 3, to: Date()))
+        let start = try XCTUnwrap(calendar.date(bySettingHour: 10, minute: 50, second: 0, of: day))
+        parcel.carrierData = CarrierData(expectedDeliveryFrom: DateParser.isoString(start))
+        parcel.expectedDelivery = DateParser.isoString(start.addingTimeInterval(3_600))
+        XCTAssertNotNil(english.parcelExpectedDay(parcel), "The card has a date on the right")
+
+        // Wide: beside, and no taller than without a shop.
+        let plain = try render(ParcelListCardPicture(parcel: parcel), name: "card-dated-430", width: 430)
+        let amazon = try render(ParcelListCardPicture(parcel: parcel.with(shop: Self.amazon)), name: "card-dated-amazon-beside-430", width: 430)
+        XCTAssertEqual(amazon.height, plain.height, "Beside the carrier")
+        let long = FromShop(id: nil, name: "Atelier Lumière Concept Store")
+        let cut = try render(ParcelListCardPicture(parcel: parcel.with(shop: long)), name: "card-dated-long-beside-430", width: 430)
+        XCTAssertEqual(cut.height, plain.height, "A good part of a long name beside")
+        // Narrower: the date takes two lines, or the pill goes under; pictures kept with the results.
+        for width: CGFloat in [390, 360, 340] {
+            _ = try render(ParcelListCardPicture(parcel: parcel.with(shop: Self.amazon)), name: "card-dated-amazon-\(Int(width))", width: width)
+            _ = try render(ParcelListCardPicture(parcel: parcel.with(shop: long)), name: "card-dated-long-\(Int(width))", width: width)
+        }
+
+        // Next up: a short name whole beside, or under, never cut; under somewhere as the card narrows.
+        var unders: [CGFloat] = []
+        for width in stride(from: CGFloat(250), through: 430, by: 10) {
+            let without = try render(ParcelListCardPicture(parcel: parcel, kind: .nextUp), name: "next-\(Int(width))", width: width)
+            let with = try render(ParcelListCardPicture(parcel: parcel.with(shop: Self.amazon), kind: .nextUp),
+                                  name: "next-amazon-\(Int(width))", width: width)
+            let taller = CGFloat(with.height - without.height) / 2
+            XCTAssertTrue(taller == 0 || taller >= 4 + 17, "\(width): beside, or a line of its own under the carrier (\(taller))")
+            if taller > 0 { unders.append(width) }
+        }
+        XCTAssertFalse(unders.isEmpty, "Under the carrier on a tight row")
+        XCTAssertFalse(unders.contains(430), "Beside on a wide one")
+        if let widest = unders.max() {
+            XCTAssertFalse(stride(from: CGFloat(250), through: widest, by: 10).contains { !unders.contains($0) },
+                           "Under at every width up to the widest where it is")
+        }
+    }
+
+    /// A parcel's page as the list opens it, on a phone upright and on its side (which keeps the list stacked, so the page
+    /// stands over it): the pill beside the carrier, before the share and bell buttons.
+    func testAParcelsPageDrawsThePillBesideItsCarrier() async throws {
+        var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123791", label: "Desk lamp", carrier: .dhl,
+                            createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: parcel.id, stage: .inTransit, description: "In transit",
+                                               occurredAt: "2026-12-02T09:00:00Z")]
+        parcel.fromShop = Self.amazon
+        let storage = ShopWaitTestStorage()
+        storage.parcels = [DeviceParcel(linkID: "test-link", label: "Desk lamp", parcel: parcel, checkedAt: Date())]
+        let configuration = AppConfiguration(mode: .demo, apiBaseURL: URL(string: "https://render.test")!, supabaseURL: nil,
+                                             supabasePublishableKey: "", googleAuthEnabled: false, appleAuthEnabled: false,
+                                             emailOTPEnabled: false, appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence())
+        let store = ParcelStore(configuration: configuration, session: session, localizer: english,
+                                device: DeviceParcels(client: nil, storage: storage),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+        store.setDeliveryLiveActivitiesEnabled(false)
+        // A guest: the store lists the parcels this device follows.
+        session.showWelcome()
+        for _ in 0..<20 where store.parcels.isEmpty { try await Task.sleep(for: .milliseconds(100)) }
+        let shown = try XCTUnwrap(store.parcels.first, "The guest's parcel is listed")
+        XCTAssertEqual(shown.badgeShop, Self.amazon)
+
+        struct Page: View {
+            let id: UUID
+            @Namespace private var transition
+            var body: some View { NavigationStack { ParcelDetailView(parcelID: id, transition: transition) } }
+        }
+        let links = ParcelLinkStore(defaults: defaults, configuration: configuration)
+        let news = PassportNews(defaults: defaults)
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        for size in [CGSize(width: 430, height: 932), CGSize(width: 320, height: 700), CGSize(width: 956, height: 440)] {
+            let host = UIHostingController(rootView: Page(id: shown.id)
+                .environmentObject(session).environmentObject(store).environmentObject(english)
+                .environmentObject(FriendInvitationStore(defaults: defaults)).environmentObject(FriendsActivityStore())
+                .environmentObject(links).environmentObject(news)
+                // A Pro Max on its side: regular width, compact height.
+                .environment(\.horizontalSizeClass, size.width > 900 ? .regular : .compact)
+                .environment(\.verticalSizeClass, size.width > size.height ? .compact : .regular))
+            host.overrideUserInterfaceStyle = .light
+            let window = UIWindow(windowScene: scene)
+            window.rootViewController = host
+            window.frame = CGRect(origin: .zero, size: size)
+            window.isHidden = false
+            defer { window.isHidden = true }
+            try await Task.sleep(for: .milliseconds(600))
+            let image = UIGraphicsImageRenderer(size: size).image { _ in
+                host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true)
+            }
+            let attachment = XCTAttachment(image: image)
+            attachment.name = "page-amazon-\(Int(size.width))"
+            attachment.lifetime = .keepAlways
+            add(attachment)
         }
     }
 

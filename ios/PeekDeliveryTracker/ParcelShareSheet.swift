@@ -464,12 +464,14 @@ private struct SharePreviewCard: View {
                 .padding(.horizontal, 2)
             HStack(alignment: .center, spacing: 12) {
                 VStack(alignment: .leading, spacing: 3) {
-                    VStack(alignment: .leading, spacing: 7) {
+                    // As on the link's card: the pill beside the first mark where it has room, under the marks where not.
+                    CarrierShopLine(under: 7) {
                         CarrierFleetMark(identity: identity)
-                        if let delivery { CarrierFleetMark(identity: delivery) }
+                        if let delivery { CarrierFleetMark(identity: delivery).carrierShopPart(.second) }
                         if let shop, !wrapped {
                             ShopBadge(name: shop, ink: gift ? Brand.ink : identity.ink,
                                       spoken: localizer.text("parcel.fromShop", ["shop": shop]))
+                                .carrierShopPart(.pill)
                         }
                     }
                     .padding(.bottom, 4)

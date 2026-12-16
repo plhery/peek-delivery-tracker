@@ -223,7 +223,7 @@ extension FromShop {
 }
 
 extension Parcel {
-    /// The shop it was bought from, in the pill beside its carrier on its card and under it on its page (`ShopBadge`):
+    /// The shop it was bought from, in the pill beside its carrier, or under it where the line has no room (`ShopBadge`):
     /// on every parcel that has one, also when its name says it already ("Amazon order").
     var badgeShop: FromShop? {
         guard let shop = fromShop, !shop.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { return nil }

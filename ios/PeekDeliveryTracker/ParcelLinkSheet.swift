@@ -467,7 +467,7 @@ struct ParcelLinkSheet: View {
 private struct SharedParcelCard: View {
     let parcel: Parcel
     let name: String?
-    /// The shop it was bought from, when the link shows it: in a pill under the carrier.
+    /// The shop it was bought from, when the link shows it: in a pill beside the carrier or under it.
     var shop: FromShop? = nil
     /// What stands for the number when the link hides it.
     var numberHint: ParcelNumberHint? = nil
@@ -487,9 +487,10 @@ private struct SharedParcelCard: View {
     @State private var showingMap = false
     /// How far the box of a parcel that arrived has opened: it is seen closed first, so the opening is seen.
     @State private var open = 0.0
-    /// Where the delivering carrier's mark and the shop's pill stand on the card, under the first mark, which the map keeps
-    /// clear of.
+    /// Where the delivering carrier's mark and the shop's pill stand on the card, which the map keeps clear of.
     @State private var lowerMarks: CGRect?
+    /// The shop's pill stands beside the first mark, where the card takes no room for it.
+    @State private var shopBeside = false
     /// Where the refresh and globe buttons stand on the card, which the map's names keep clear of. Each is measured on its
     /// own, so the row shares out its width as it always has.
     @State private var refreshButton: CGRect?
@@ -518,17 +519,19 @@ private struct SharedParcelCard: View {
         // parcel's own card does.
         let delivering = parcel.deliveringCarrier
         let delivery = delivering.map { CarrierVisualIdentity.of($0, catalog: catalog, language: localizer.language) }
-        // With a second mark or the shop's pill over its map, the card is taller by theirs, all of it map.
-        let room = ParcelPageMarks.room(delivery: delivery != nil, shop: shop != nil)
+        // With a second mark or the shop's pill under the first over its map, the card is taller by theirs, all of it map.
+        // A pill beside the first mark adds nothing.
+        let room = ParcelPageMarks.room(delivery: delivery != nil, pillUnder: shop != nil && !shopBeside)
         let deliveryLine = delivering.map {
             localizer.text(parcel.deliveryLineKey, ["carrier": catalog.info(for: $0, language: localizer.language).displayName])
         }
         VStack(alignment: .leading, spacing: 16) {
             HStack(alignment: .firstMark, spacing: 4) {
-                // Over the route, the marks under the first take no room of their own, and the map keeps clear of them;
-                // on a card without one they take their own. The pill grows up to the buttons.
+                // Over the route, the lines under the first mark take no room of their own, and the map keeps clear of
+                // them; on a card without one they take their own. The pill stands beside the first mark where the room
+                // before the buttons leaves it.
                 ParcelPageMarks(identity: identity, delivery: delivery, shop: shop, ink: placed ? identity.mapInk(backing: 0.07) : identity.ink,
-                                over: placed, widest: (refreshButton?.minX ?? 190) - 18 - 12, space: Self.cardSpace) { lowerMarks = $0 }
+                                over: placed, space: Self.cardSpace, shopBeside: { shopBeside = $0 }) { lowerMarks = $0 }
                     .layoutPriority(1)
                 Spacer(minLength: 8)
                 // Over the map, the ink that reads on its countries.
@@ -669,7 +672,7 @@ private struct SharedParcelCard: View {
         .padding(18)
         .coordinateSpace(.named(Self.cardSpace))
         .background(alignment: .top) {
-            // A map that keeps clear of the second mark and the buttons waits to know where they stand, rather than moving
+            // A map that keeps clear of the second mark, the pill and the buttons waits to know where they stand, rather than moving
             // once it does.
             let marked = delivery != nil || shop != nil
             if let atlas, let route, !marked || lowerMarks != nil, let refreshButton, let globeButton {
@@ -797,7 +800,7 @@ private struct LinkRefreshButton: View {
 private struct GiftParcelCard: View {
     let parcel: Parcel
     let opened: Bool
-    /// The shop it was bought from, when its sender shows it: once it is delivered, in a pill under the carrier.
+    /// The shop it was bought from, when its sender shows it: once it is delivered, in a pill beside the carrier or under it.
     var shop: FromShop? = nil
     let refreshing: Bool
     let onRefresh: () -> Void

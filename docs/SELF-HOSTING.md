@@ -23,8 +23,9 @@ Peek's published image, `ghcr.io/plhery/delivery-tracker`, saves building your o
 for amd64 (x86-64) only, with peektracker.com's public Supabase values and sign-in methods as
 defaults, which the first block of your settings replaces (step 4). Besides a tag per commit, it
 has two slower channels. Every night the newest `main` commit that passed CI is also tagged `nightly` and `<YYYY.MM.DD>-nightly`, and every Monday
-`weekly` and `<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that lists the
-week's commits; a channel stays where it is while `main`'s latest CI run failed
+`weekly` and `<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that starts with
+what upgrading asks (new migrations, settings `.env.example` gained or lost, and any step a commit
+names) and lists the week's commits; a channel stays where it is while `main`'s latest CI run failed
 ([server-channels.yml](../.github/workflows/server-channels.yml)). Before a channel moves,
 [server-upgrade.yml](../.github/workflows/server-upgrade.yml) builds the `weekly` image's database
 and upgrades it with the new image's `migrate` ([test-image-upgrade.sh](../scripts/test-image-upgrade.sh));

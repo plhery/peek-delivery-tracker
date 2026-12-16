@@ -62,6 +62,10 @@ elsewhere, run `:app:testDebugUnitTest` instead of `:app:verifyRoborazziDebug` a
 - **Accessibility page**: edit `ACCESSIBILITY.md`, then run `npm run accessibility`.
   It writes `public/accessibility.html`.
 - Keep commits small enough to review on their own.
+- A commit that asks something of a self-hosted server when it upgrades (a setting to add,
+  rename or change, a step to take by hand) says what in an `Upgrade:` trailer, one per step.
+  The weekly server release lists them first, with the new migrations and the settings
+  `.env.example` gained or lost ([scripts/release-notes.mjs](scripts/release-notes.mjs)).
 
 By contributing, you agree that your contribution is licensed under the GNU
 Affero General Public License, version 3 only, with the additional term in

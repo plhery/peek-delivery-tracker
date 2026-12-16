@@ -58,7 +58,7 @@ it('moves the nightly and weekly server channels to published images, without ta
   assert.doesNotMatch(workflow, /build-push-action|docker (?:buildx )?build /, 'the channels retag CI\'s images, never build');
   assert.match(workflow, /actions\/workflows\/ci\.yml\/runs\?branch=main&event=push/);
   assert.match(workflow, /imagetools create --prefer-index=false /, 'the channel tags must keep the commit image\'s digest');
-  assert.match(workflow, /gh release create [\s\S]*?--latest=false\n/);
+  assert.match(workflow, /\n {10}node scripts\/release-notes\.mjs "\$previous" > notes\.md\n {10}gh release create [\s\S]*?--notes-file notes\.md --latest=false\n/);
 });
 
 // A channel moves only once a database upgrades from the weekly image to the new one (server-upgrade.yml).

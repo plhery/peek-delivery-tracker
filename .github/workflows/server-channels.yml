@@ -2,7 +2,8 @@ name: Server channels
 
 # Gives self-hosted instances two slower channels of the server image than the per-commit one CI
 # publishes: every night `nightly` and `<YYYY.MM.DD>-nightly`, every Monday `weekly` and
-# `<YYYY.MM.DD>-weekly` with a GitHub release listing the week's commits. Each points at the
+# `<YYYY.MM.DD>-weekly` with a GitHub release of what upgrading asks and the week's commits
+# (scripts/release-notes.mjs). Each points at the
 # image CI already published for the newest `main` commit that passed CI; nothing is rebuilt.
 # While `main`'s latest finished CI run failed, the channel stays where it is. Before a channel
 # moves, a database is upgraded from the `weekly` image to the new one (server-upgrade.yml); if
@@ -168,25 +169,7 @@ jobs:
           set -euo pipefail
           tag="server-$DATED"
           previous="$(git tag --list 'server-*-weekly' --sort=-creatordate | sed -n 1p)"
-          if [ -n "$previous" ]; then
-            range="$previous..$COMMIT"
-          else
-            range="$COMMIT --since=$(date -u -d "@$(( $(git show -s --format=%ct "$COMMIT") - 7 * 86400 ))" +%Y-%m-%dT%H:%M:%SZ)"
-          fi
-          # shellcheck disable=SC2086
-          git log --no-merges --format='- %s (%h)' $range > commits.md
-          {
-            echo "Server image \`$IMAGE:$DATED\` (also \`$IMAGE:weekly\`), commit $COMMIT."
-            echo
-            if [ -n "$previous" ]; then echo "Changes since $previous:"; else echo "Changes of the last 7 days:"; fi
-            echo
-            # GitHub keeps a release body under 125,000 characters.
-            if [ "$(wc -c < commits.md)" -gt 110000 ]; then
-              head -c 110000 commits.md | sed '$d'
-              echo "- … and more: https://github.com/$GITHUB_REPOSITORY/compare/${previous:-$COMMIT~1}...$COMMIT"
-            else
-              cat commits.md
-            fi
-          } > notes.md
+          # What upgrading asks (`Upgrade:` trailers, new migrations, settings), then the week's commits.
+          node scripts/release-notes.mjs "$previous" > notes.md
           gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$COMMIT" \
             --title "Peek server ${DATED%-weekly} (weekly)" --notes-file notes.md --latest=false

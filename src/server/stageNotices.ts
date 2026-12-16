@@ -8,6 +8,7 @@
  * it announces nothing, at the check that brings it or a later one (push.ts). A scan in transit is
  * none of them, as one no rule reads is in transit in `none` too, and news that the parcel moves,
  * but for one stored as a notice its carrier's map says keeps the stage (`kept_stage`, keptNotices).
+ * Such a notice after a delivery or a return, stored pending (`scanStages`), goes under that scan too.
  */
 import { scanSource } from './scanRepeats';
 import type { JsonObject } from './types';
@@ -27,6 +28,9 @@ const ADD_TIME_SOURCE = 'unknown';
 /** Stages a notice in `none` can't be told apart in unless it is stored as one, or that no stage of a scan's own is in. */
 const NOT_NOTICES = new Set(['pending', 'in_transit']);
 
+/** The stages after which the sync stores a notice that keeps the stage pending (`scanStages`, disputedDelivery.ts). */
+const ENDS = new Set(['delivered', 'returned']);
+
 /** A stored or served row as `stageNotices` reads it. */
 export function noticeScan(event: JsonObject): NoticeScan {
   return {
@@ -45,7 +49,8 @@ export function keptStage(value: unknown): boolean {
  * Each notice in the stage of its scan before it, with that scan's id: the newest scan of the
  * notice's source, or of the answer stored when the parcel was added (`ADD_TIME_SOURCE`), in a stage
  * dated at or before it, other such notices aside (a mail notice and a text message of one instant
- * both go under the scan). Peek's own rows are neither. Rows already shown with another (`paired`)
+ * both go under the scan); for a notice that keeps the stage stored pending, a delivery or a return
+ * (RAM's proof of delivery returned and captured after the delivery). Peek's own rows are neither. Rows already shown with another (`paired`)
  * are no notices, but can be the scan before one.
  */
 export function stageNotices(scans: readonly NoticeScan[], paired: ReadonlySet<string> = new Set()): Map<string, string> {
@@ -53,7 +58,7 @@ export function stageNotices(scans: readonly NoticeScan[], paired: ReadonlySet<s
   const notices = new Map<string, string>();
   for (const notice of ordered) {
     if (notice.stageSource !== 'none' || notice.source === '' || notice.source === 'app' || paired.has(notice.id)
-      || (NOT_NOTICES.has(notice.stage) && !(notice.kept && notice.stage === 'in_transit'))) continue;
+      || (NOT_NOTICES.has(notice.stage) && !notice.kept)) continue;
     let lead: NoticeScan | undefined;
     for (const scan of ordered) {
       if (scan.at > notice.at) break;
@@ -63,7 +68,7 @@ export function stageNotices(scans: readonly NoticeScan[], paired: ReadonlySet<s
       if (scan.at === notice.at && scan.stageSource === 'none' && scan.stage === notice.stage) continue;
       if (!lead || scan.at > lead.at || (scan.at === lead.at && scan.stage === notice.stage)) lead = scan;
     }
-    if (lead?.stage === notice.stage) notices.set(notice.id, lead.id);
+    if (lead && (lead.stage === notice.stage || (notice.stage === 'pending' && ENDS.has(lead.stage)))) notices.set(notice.id, lead.id);
   }
   return notices;
 }

@@ -1495,6 +1495,35 @@ describe('withEventPlaces', () => {
     ]);
   });
 
+  it('serves a carrier\'s notices that keep the stage after a delivery, stored pending, under the delivery', () => {
+    // Synthetic RAM rows: the proof of delivery returned and captured hours after the delivery. The carrier's map says
+    // they keep the stage (keptNotices); after a delivery the sync stores them pending (scanStages).
+    const scan = (id: string, stage: string, occurredAt: string, stageSource: string, extra: Record<string, unknown> = {}) => ({
+      ...event(id, null, occurredAt), stage, description: `Fixture ${id}`, provider_event_id: `ram-hand-to-hand:${id}`,
+      stage_source: stageSource, ...extra,
+    });
+    const row = (end: string) => ({
+      id: 'parcel', carrier: 'ram-hand-to-hand', tracking_events: [
+        scan('round', 'out_for_delivery', '2026-12-15T05:32:00Z', 'carrier_map'),
+        scan('end', end, '2026-12-15T10:20:00Z', 'carrier_map'),
+        { ...event('added', null, '2026-12-15T13:02:36Z'), stage: 'pending', description: 'Tracking added', provider_event_id: 'app:pending' },
+        scan('returned-pod', 'pending', '2026-12-15T13:41:00Z', 'none', { kept_stage: true }),
+        scan('captured-pod', 'pending', '2026-12-15T18:55:00Z', 'none', { kept_stage: true }),
+        // A scan no rule reads after the delivery, stored pending, is the carrier's news: a step of its own.
+        scan('unread', 'pending', '2026-12-15T19:00:00Z', 'none'),
+      ],
+    });
+    const relays = (end: string) => (withEventPlaces(row(end)) as { tracking_events: Record<string, unknown>[] }).tracking_events
+      .map(({ id, relay_of }) => [id, relay_of]);
+    // Peek's own row is not served.
+    const expected = [['round', undefined], ['end', undefined], ['returned-pod', 'end'], ['captured-pod', 'end'], ['unread', undefined]];
+    expect(relays('delivered')).toEqual(expected);
+    expect(relays('returned')).toEqual(expected);
+    // Before the end, a notice stored pending follows no scan it keeps the stage of: it stays a step.
+    expect(relays('out_for_delivery')).toEqual([['round', undefined], ['end', undefined], ['returned-pod', undefined],
+      ['captured-pod', undefined], ['unread', undefined]]);
+  });
+
   it('serves a notice its carrier sent twice as one step, headed by the newer row', () => {
     // Synthetic DPD Germany rows: the first step, a stage-less notice, sent again in the same words 19 minutes later.
     const scan = (id: string, stage: string, occurredAt: string, stageSource: string) => ({

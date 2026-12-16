@@ -20,6 +20,7 @@ Server runtime values:
 
 ```dotenv
 SUPABASE_URL=https://supabase.example.com
+SUPABASE_PUBLIC_URL=https://supabase.example.com
 SUPABASE_PUBLISHABLE_KEY=sb_publishable_example
 SUPABASE_SERVICE_ROLE_KEY=server-only-service-role-key
 AUTH_GOOGLE_ENABLED=true
@@ -27,11 +28,11 @@ AUTH_APPLE_ENABLED=false
 AUTH_EMAIL_OTP_ENABLED=false
 ```
 
-An image built without `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
-reads `SUPABASE_PUBLIC_URL` (or runtime `NEXT_PUBLIC_SUPABASE_URL`), `SUPABASE_PUBLISHABLE_KEY`
-and the `AUTH_*` flags from the server's environment at each request and hands them to the pages
-through `SiteProvider` and `GET /api/public/instance`. When `NEXT_PUBLIC_*` values are built into
-the image, `AUTH_*` overrides the sign-in methods at runtime without rebuilding.
+The server reads `SUPABASE_PUBLIC_URL` (or runtime `NEXT_PUBLIC_SUPABASE_URL`),
+`SUPABASE_PUBLISHABLE_KEY` (or runtime `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`) and the `AUTH_*`
+flags from its environment at each request and hands them to the pages through `SiteProvider` and
+`GET /api/public/instance`. They replace the `NEXT_PUBLIC_*` values built into an image, which
+stay as defaults, so one environment serves Peek's published image and a build of your own.
 
 The URL and publishable key are public; RLS protects the rows. The service-role key
 bypasses RLS. It must never get a `NEXT_PUBLIC_` prefix or appear in logs, screenshots,

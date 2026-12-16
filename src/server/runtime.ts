@@ -31,8 +31,8 @@ function validHttpOrigin(value: string): string | null {
 }
 
 /**
- * The Supabase origins a page may connect to: the one built into its scripts, or the public one resolved by
- * `siteAuth()` (`SUPABASE_PUBLIC_URL` or runtime `NEXT_PUBLIC_SUPABASE_URL`) when the image has none built in.
+ * The Supabase origins a page may connect to: the one built into its scripts, and the public one resolved by
+ * `siteAuth()` (`SUPABASE_PUBLIC_URL`, then runtime `NEXT_PUBLIC_SUPABASE_URL`, then the built one).
  * Never exposes the server-only `SUPABASE_URL`.
  */
 export function pageSupabaseOrigins(env: NodeJS.ProcessEnv = process.env): string[] {

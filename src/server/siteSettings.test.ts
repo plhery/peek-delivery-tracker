@@ -177,8 +177,8 @@ describe('each setting', () => {
       oidc: null,
     });
 
-    // When the build already holds a public Supabase origin and key, a server-only SUPABASE_URL or a
-    // migration SUPABASE_PUBLIC_URL does not overwrite them, while runtime AUTH_* flags still take effect.
+    // What the build holds is a default: SUPABASE_PUBLIC_URL and SUPABASE_PUBLISHABLE_KEY replace it, then the
+    // runtime NEXT_PUBLIC_* names, and AUTH_* the sign-in methods. The server-only SUPABASE_URL never does.
     const built = {
       url: 'https://built.example.com',
       publishableKey: 'sb_built',
@@ -187,11 +187,19 @@ describe('each setting', () => {
       emailOtpEnabled: true,
       oidc: { provider: 'custom:company' as const, name: 'Company' },
     };
+    expect(siteAuth(env({ SUPABASE_URL: 'http://supabase.internal:8000' }), built)).toEqual(built);
     expect(siteAuth(env({
       SUPABASE_URL: 'http://supabase.internal:8000',
-      SUPABASE_PUBLIC_URL: 'https://old.example.com',
+      SUPABASE_PUBLIC_URL: 'https://own.example.com/',
       SUPABASE_PUBLISHABLE_KEY: 'sb_runtime',
-    }), built)).toEqual(built);
+      NEXT_PUBLIC_SUPABASE_URL: 'https://second.example.com',
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_second',
+    }), built)).toEqual({ ...built, url: 'https://own.example.com', publishableKey: 'sb_runtime' });
+    expect(siteAuth(env({
+      NEXT_PUBLIC_SUPABASE_URL: 'https://second.example.com',
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_second',
+    }), built)).toEqual({ ...built, url: 'https://second.example.com', publishableKey: 'sb_second' });
+    expect(siteAuth(env({ SUPABASE_ANON_KEY: 'anon-key' }), built)).toEqual({ ...built, publishableKey: 'anon-key' });
     expect(siteAuth(env({
       AUTH_APPLE_ENABLED: 'false',
       AUTH_OIDC_PROVIDER: '',

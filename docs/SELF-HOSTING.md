@@ -117,11 +117,10 @@ For Web Push and the install counts, `docker run --rm ghcr.io/plhery/delivery-tr
 Set them once and keep them: new VAPID keys end the notification subscriptions made with the old
 ones, and a new `COUNTING_KEY` counts every install as new once.
 
-The first block sets the sign-in methods with `AUTH_*`, which replace those built into the image
-(`NEXT_PUBLIC_AUTH_*` build arguments; the image turns on email sign-in by default). Public Supabase
-values built in with `--build-arg` are defaults too: runtime variables of the same names replace
-them. `SUPABASE_PUBLIC_URL` and `SUPABASE_PUBLISHABLE_KEY` give the pages their Supabase only in an
-image built without them.
+The first block's `SUPABASE_PUBLIC_URL`, `SUPABASE_PUBLISHABLE_KEY` and `AUTH_*` replace the public
+Supabase values and sign-in methods built into an image (`NEXT_PUBLIC_*` build arguments; an image
+turns on email sign-in by default), and so do runtime `NEXT_PUBLIC_SUPABASE_URL` and
+`NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` after them.
 
 - Expose port `3000` behind HTTPS.
 - `GET /health` returns `{"ok": true}` when the database answers within 2.5 s and the

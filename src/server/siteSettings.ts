@@ -154,8 +154,9 @@ function firstSet(...values: Array<string | undefined>): string | undefined {
 
 /**
  * The site's sign-in settings for the pages and `GET /api/public/instance`: read from the server's environment
- * (`SUPABASE_PUBLIC_URL` or runtime `NEXT_PUBLIC_SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `AUTH_*`), with any
- * `NEXT_PUBLIC_*` values built into the image as defaults. Never falls back to `SUPABASE_URL`, which is often a
+ * (`SUPABASE_PUBLIC_URL`, then runtime `NEXT_PUBLIC_SUPABASE_URL`; `SUPABASE_PUBLISHABLE_KEY`, then runtime
+ * `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`; `AUTH_*`), with any `NEXT_PUBLIC_*` values built into the image as defaults,
+ * so one environment serves a build with them and one without. Never falls back to `SUPABASE_URL`, which is often a
  * server-internal address. Null when neither sets both a valid Supabase origin and a publishable key.
  */
 export function siteAuth(
@@ -169,12 +170,13 @@ export function siteAuth(
     env.NEXT_PUBLIC_AUTH_OIDC_NAME,
   ].some((value) => value !== undefined);
   return authConfigFromEnvironment({
-    supabaseUrl: built
-      ? firstSet(env.NEXT_PUBLIC_SUPABASE_URL, built.url)
-      : firstSet(env.SUPABASE_PUBLIC_URL, env.NEXT_PUBLIC_SUPABASE_URL),
-    supabasePublishableKey: built
-      ? firstSet(env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, built.publishableKey)
-      : firstSet(env.SUPABASE_PUBLISHABLE_KEY, env.SUPABASE_ANON_KEY, env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY),
+    supabaseUrl: firstSet(env.SUPABASE_PUBLIC_URL, env.NEXT_PUBLIC_SUPABASE_URL, built?.url),
+    supabasePublishableKey: firstSet(
+      env.SUPABASE_PUBLISHABLE_KEY,
+      env.SUPABASE_ANON_KEY,
+      env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY,
+      built?.publishableKey,
+    ),
     googleEnabled: firstSet(env.AUTH_GOOGLE_ENABLED, env.NEXT_PUBLIC_AUTH_GOOGLE_ENABLED)
       ?? (built ? String(built.googleEnabled) : undefined),
     appleEnabled: firstSet(env.AUTH_APPLE_ENABLED, env.NEXT_PUBLIC_AUTH_APPLE_ENABLED)

@@ -99331,9 +99331,11 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
-      "aliexpress"
+      "aliexpress",
+      "cn-express-za"
     ],
     "asked": [
+      "cn-express-za",
       "aliexpress"
     ]
   },
@@ -99346,6 +99348,17 @@
     ],
     "asked": [
       "rl-carriers"
+    ]
+  },
+  {
+    "input": "CN7391582046193",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "cn-express-za"
+    ],
+    "asked": [
+      "cn-express-za"
     ]
   },
   {
@@ -119872,6 +119885,17 @@
     ]
   },
   {
+    "input": "P739158D739158204T",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "zeleris"
+    ],
+    "asked": [
+      "zeleris"
+    ]
+  },
+  {
     "input": "P81162KW030CM",
     "carrier": "unknown",
     "confidence": "low",
@@ -120324,6 +120348,17 @@
     "confidence": "high",
     "candidates": [
       "pdn-express"
+    ]
+  },
+  {
+    "input": "PDUA7391582CR",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "pdu"
+    ],
+    "asked": [
+      "pdu"
     ]
   },
   {
@@ -127444,6 +127479,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "SJSEE7391582046YQ",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "four-seasons-fly"
+    ],
+    "asked": [
+      "four-seasons-fly"
+    ]
   },
   {
     "input": "SK0SCZD9999999980N",
@@ -135659,6 +135705,19 @@
     "confidence": "high",
     "candidates": [
       "yypost"
+    ]
+  },
+  {
+    "input": "YY739158204",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "byt",
+      "gls-it"
+    ],
+    "asked": [
+      "gls-it",
+      "byt"
     ]
   },
   {

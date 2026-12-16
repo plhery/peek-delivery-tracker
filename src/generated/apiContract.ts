@@ -9426,6 +9426,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^[0-9A-F]{8}\\d{9}[A-Z]$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^P\\d{6}D\\d{9}T$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.zeleris.com/seguimiento-de-envios/",
@@ -62284,7 +62288,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "cn-express-za"
+      "adapter": "cn-express-za",
+      "recognitionRank": 619
     },
     "trackingUrlTemplate": "https://www.cnexpressintl.com/service-support/track?order_no={trackingNumber}",
     "linkRules": [
@@ -62299,7 +62304,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^CN\\d{12,13}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://www.cnexpressintl.com/service-support/track"
   },
   "correios-cabo-verde": {
@@ -66055,6 +66065,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^[A-Z]{2}\\d{8}PD$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^PDU[A-Z]\\d{7}[A-Z]{2}$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.pduni.com/MV/en/customer-services/waybill-inquiry"
@@ -66074,7 +66088,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "byt"
+      "adapter": "byt",
+      "recognitionRank": 667
     },
     "linkRules": [
       {
@@ -66091,6 +66106,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^BYT\\d{14}$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^YY\\d{9}$",
+        "confidence": "low"
       }
     ],
     "trackingUrlTemplate": "https://tms.byt56.com.cn/trackIndex.htm?documentCode={trackingNumber}",
@@ -117903,10 +117922,16 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "four-seasons-fly"
+      "adapter": "four-seasons-fly",
+      "recognitionRank": 629
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^SJS[A-Z]{2}\\d{10}YQ$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "http://www.fourseasonsfly.net/tracking"
   },
   "airfex": {

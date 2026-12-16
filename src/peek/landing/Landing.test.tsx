@@ -154,14 +154,14 @@ describe('Landing', () => {
     const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
     const all = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, emailImport: true, shopImport: ['amazon', 'temu', 'shein'] }) });
     expect(auto()).toHaveTextContent('No: forward the shipping email, leave it to your assistant, or connect your shops in the Peek app.');
-    // The two others side by side; Import from shops last, across the section under them.
+    // Three cards side by side, Import from shops last.
     expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent))
       .toEqual(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini', 'Import from your shops']);
-    const shops = auto().querySelector<HTMLElement>('.landing-auto__card[data-wide]')!;
+    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '3');
+    const shops = auto().querySelector<HTMLElement>('.landing-auto__card[data-part=auto-shops]')!;
+    expect(shops.parentElement?.lastElementChild).toBe(shops);
     // The shops in the reader's language, with the engine's own commas.
     expect(shops.querySelector('p')).toHaveTextContent(/^Connect Amazon, Temu,? or Shein in the Peek app: it finds the parcels in your orders and adds each new one by itself\. Peek never sees your password\.$/);
-    expect(shops.parentElement).not.toHaveClass('landing-auto__cards');
-    expect(shops.previousElementSibling).toHaveClass('landing-auto__cards');
     // The web reads no shop: the apps' links, the same on every device, each counted by its app.
     expect(within(shops).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
       ['iPhone app', expect.stringMatching(/^https:\/\/apps\.apple\.com\/.*[?&]ct=web-auto-shops&mt=8$/)],
@@ -193,13 +193,13 @@ describe('Landing', () => {
     const alone = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ shopImport: ['amazon'] }) });
     expect(auto()).toHaveTextContent('No: connect your shops in the Peek app, and it adds your parcels by itself.');
     expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Import from your shops']);
-    expect(auto().querySelector('.landing-auto__cards')).toBeNull();
+    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '1');
     // One shop has nothing more to connect.
     expect(auto().querySelectorAll('.landing-shops__list li')).toHaveLength(1);
     alone.unmount();
     const withEmail = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ emailImport: true, shopImport: ['amazon'] }) });
     expect(auto()).toHaveTextContent('No: forward the shipping email, or connect your shops in the Peek app.');
-    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-alone');
+    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '2');
     withEmail.unmount();
     render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, shopImport: ['amazon'] }) });
     expect(auto()).toHaveTextContent('No: leave it to your assistant, or connect your shops in the Peek app.');
@@ -226,7 +226,7 @@ describe('Landing', () => {
     expect(pictures.map((picture) => picture.parentElement?.lastElementChild === picture)).toEqual([true, true]);
     expect(pictures.map((picture) => [...picture.querySelectorAll('.landing-window__tabs li')].map((tab) => tab.textContent))).toEqual([['Your order has shipped'], ['Claude', 'ChatGPT', 'Gemini']]);
     expect(pictures[0].querySelector('.landing-note')).toHaveTextContent('Added from your emailnowExample Shop · DHL');
-    expect(auto().querySelector('.landing-auto__cards')).not.toHaveAttribute('data-alone');
+    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '2');
     // The hero's pill leads here, and hands the section the focus.
     expect(auto()).toHaveAttribute('id', 'landing-auto');
     expect(auto()).toHaveAttribute('tabindex', '-1');
@@ -237,7 +237,7 @@ describe('Landing', () => {
     expect(auto()).toHaveTextContent('Not with an account: forward the shipping email and Peek adds the parcel.');
     expect(within(auto()).getAllByRole('heading', { level: 3 })).toHaveLength(1);
     expect(within(auto()).queryByRole('link', { name: 'Connect an assistant' })).not.toBeInTheDocument();
-    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-alone');
+    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '1');
     email.unmount();
     render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true }) });
     expect(auto()).toHaveTextContent('Not with an account: your assistant can add them for you.');

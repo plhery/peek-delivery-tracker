@@ -147,15 +147,15 @@ type WayLink = { href: string; label: string; app?: StoreApp };
 
 /**
  * One way a parcel reaches the list by itself: the words first, under a drawing on a phone and over a picture of it on
- * a wide screen, or beside it where the card is `wide`. `part` is the name it is counted under.
+ * a wide screen. `part` is the name it is counted under, and the stylesheet's.
  */
-function Way({ part, picture, icon, title, body, links, wide }: {
-  part: LandingPart; picture: ReactNode; icon: ReactNode; title: string; body: string; links: readonly WayLink[]; wide?: boolean;
+function Way({ part, picture, icon, title, body, links }: {
+  part: LandingPart; picture: ReactNode; icon: ReactNode; title: string; body: string; links: readonly WayLink[];
 }) {
   const card = useRef<HTMLElement>(null);
   const rise = useRise(card);
   useShown(card, part);
-  return <article ref={card} className="landing-auto__card landing-rise" data-wide={wide || undefined} data-rise={rise}>
+  return <article ref={card} className="landing-auto__card landing-rise" data-part={part} data-rise={rise}>
     <span className="landing-benefits__icon landing-auto__icon" aria-hidden="true">{icon}</span>
     <h3>{title}</h3>
     {/* A list of shops is the engine's own (Intl.ListFormat): a browser may write it differently from the server. */}
@@ -177,11 +177,11 @@ function intro(email: boolean, assistants: boolean, shops: boolean): MessageKey 
 }
 
 /**
- * "Do I have to paste every number?": the ways a parcel reaches the list by itself. A forwarded shipping email and an
- * assistant, side by side, where the server offers them (`emailImport`, `assistants`), first, as the hero's pill on
- * assistants leads here; under them Import from shops, in the apps, across the section, where the apps import from a
- * shop and the site has an app (`shopImport`), as Add's Shops does. A site with none has no such section. The apps'
- * links are the same on every device, as the landing's card of apps: whoever reads here may hold the app on another.
+ * "Do I have to paste every number?": the ways a parcel reaches the list by itself, side by side. A forwarded shipping
+ * email and an assistant where the server offers them (`emailImport`, `assistants`), first, as the hero's pill on
+ * assistants leads here; then Import from shops, in the apps, where the apps import from a shop and the site has an
+ * app (`shopImport`), as Add's Shops does. A site with none has no such section. The apps' links are the same on every
+ * device, as the landing's card of apps: whoever reads here may hold the app on another.
  */
 export function Auto() {
   const { t, locale, languageTag } = useI18n();
@@ -197,21 +197,20 @@ export function Auto() {
     ...appStore ? [{ app: 'mac' as const, href: appStoreLink(appStore, 'web-auto-shops', true) }] : [],
   ].map((link) => ({ ...link, label: t(STORE_APP_LABEL[link.app]) }));
   const shops = apps.length > 0 ? site.shopImport ?? [] : [];
-  if (!shops.length && !email && !assistants) return null;
+  const ways = Number(email) + Number(assistants) + Number(shops.length > 0);
+  if (!ways) return null;
   const guide = guides ? href : null;
   return <section id={AUTO_ID} tabIndex={-1} className="landing-section landing-auto" aria-labelledby="landing-auto-title">
     <div className="landing-auto__intro">
       <h2 id="landing-auto-title">{t('landing.auto.title')}</h2>
       <p>{t(intro(email, assistants, shops.length > 0))}</p>
     </div>
-    <div className="landing-auto__ways">
-      {(email || assistants) && <div className="landing-auto__cards" data-alone={!(email && assistants) || undefined}>
-        {email && <Way part="auto-email" picture={<MailPicture />} icon={<Icon name="mail" />} title={t('landing.auto.email.title')}
-          body={t('landing.auto.email.body')} links={guide ? [{ href: guide, label: t('landing.auto.email.more') }] : []} />}
-        {assistants && <Way part="auto-assistant" picture={<ChatPicture />} icon={<PeekAiSparkle />} title={t('landing.auto.assistant.title')}
-          body={t('landing.auto.assistant.body')} links={[{ href: assistantsPath(locale), label: t('landing.auto.assistant.more') }]} />}
-      </div>}
-      {shops.length > 0 && <Way part="auto-shops" wide picture={<ShopsPicture shops={shops} />} icon={<Icon name="storefront" />} title={t('landing.auto.shops.title')}
+    <div className="landing-auto__cards" data-ways={ways}>
+      {email && <Way part="auto-email" picture={<MailPicture />} icon={<Icon name="mail" />} title={t('landing.auto.email.title')}
+        body={t('landing.auto.email.body')} links={guide ? [{ href: guide, label: t('landing.auto.email.more') }] : []} />}
+      {assistants && <Way part="auto-assistant" picture={<ChatPicture />} icon={<PeekAiSparkle />} title={t('landing.auto.assistant.title')}
+        body={t('landing.auto.assistant.body')} links={[{ href: assistantsPath(locale), label: t('landing.auto.assistant.more') }]} />}
+      {shops.length > 0 && <Way part="auto-shops" picture={<ShopsPicture shops={shops} />} icon={<Icon name="storefront" />} title={t('landing.auto.shops.title')}
         body={t('landing.auto.shops.body', { shops: new Intl.ListFormat(languageTag, { type: 'disjunction' }).format(shops.map((shop) => SHOPS[shop])) })} links={apps} />}
     </div>
   </section>;

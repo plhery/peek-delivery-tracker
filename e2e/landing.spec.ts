@@ -118,11 +118,10 @@ test('asks its questions in order, with the field first and the name, the code a
   await expect(reviews.locator('figcaption')).toHaveText(['b1ob · United Kingdom', 'andersonozin · Brazil', 'rk7410 · Norway']);
   await expect(reviews.getByRole('link', { name: 'More reviews on the App Store' })).toHaveAttribute('href', /[?&]ct=web-reviews(&|$)/);
 
-  // The ways a parcel reaches the list by itself, with their pictures where there is room for them: an email and an
-  // assistant side by side, and the shops across the section under them.
+  // The ways a parcel reaches the list by itself, side by side, with their pictures where there is room for them.
   const auto = page.getByRole('region', { name: 'Do I have to paste every number?' });
   await expect(auto.getByRole('heading', { level: 3 })).toHaveText(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini', 'Import from your shops']);
-  const shops = auto.locator('.landing-auto__card[data-wide]');
+  const shops = auto.locator('.landing-auto__card[data-part=auto-shops]');
   await expect(shops.getByRole('link')).toHaveText(['iPhone app', 'Android app', 'Mac app']);
   await expect(shops.getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', /[?&]ct=web-auto-shops&mt=8$/);
   await expect(shops.locator('.landing-shops__list li b')).toHaveText(['Amazon', 'AliExpress', 'Temu', 'eBay', 'Shein']);
@@ -130,28 +129,24 @@ test('asks its questions in order, with the field first and the name, the code a
   await expect(auto.getByRole('link', { name: 'Connect an assistant' })).toHaveAttribute('href', '/assistants');
   await expect(auto.locator('.landing-auto__picture:visible')).toHaveCount(wide ? 3 : 0);
   if (wide) {
-    // The shops' words stand beside their phone, which shows its notification whole inside its picture.
-    await shops.scrollIntoViewIfNeeded();
-    const across = await shops.evaluate((card) => {
-      const [words, picture, note] = ['p', '.landing-auto__picture', '.landing-note'].map((selector) => card.querySelector(selector)!.getBoundingClientRect());
-      return { beside: picture.left - words.right, inside: Math.min(picture.right - note.right, picture.bottom - note.bottom) };
-    });
-    expect(across.beside).toBeGreaterThan(0);
-    expect(across.inside).toBeGreaterThanOrEqual(8);
-    // The words come first, on the same lines in both cards; the pictures under them are as tall, and each shows a
-    // browser's window whole: no tab is cut short, and the notification stays inside its picture. Where each stands is
-    // read from the layout, which a card still rising into place does not change.
-    const cards = await auto.locator('.landing-auto__cards > .landing-auto__card').evaluateAll((all) => all.map((card) => {
+    // Three cards in one row, as wide as each other. The words come first, on the same lines in each; the pictures
+    // under them are as tall, the phone's cut as the windows are, and each shows its screen whole: no tab is cut short,
+    // and the notification stays inside its picture. Where each stands is read from the layout, which a card still
+    // rising into place does not change.
+    const cards = await auto.locator('.landing-auto__card').evaluateAll((all) => all.map((card) => {
       const [link, picture] = [card.querySelector<HTMLElement>(':scope > .landing-auto__links')!, card.querySelector<HTMLElement>('.landing-auto__picture')!];
       const [frame, last] = [picture.getBoundingClientRect(), card.querySelector('.landing-note, .landing-chat__it')!.getBoundingClientRect()];
       return {
+        row: (card as HTMLElement).offsetTop, width: (card as HTMLElement).offsetWidth,
         link: link.offsetTop, top: picture.offsetTop, height: picture.offsetHeight, under: picture.offsetTop - link.offsetTop - link.offsetHeight,
         inside: Math.min(frame.right - last.right, frame.bottom - last.bottom),
         cut: [...card.querySelectorAll('.landing-window__tabs li > span')].filter((tab) => tab.scrollWidth > tab.clientWidth).length,
       };
     }));
-    expect(cards).toHaveLength(2);
-    for (const key of ['link', 'top', 'height'] as const) expect(Math.abs(cards[0][key] - cards[1][key])).toBeLessThan(1);
+    expect(cards).toHaveLength(3);
+    for (const key of ['row', 'width', 'link', 'top', 'height'] as const) {
+      for (const card of cards.slice(1)) expect(Math.abs(card[key] - cards[0][key]), key).toBeLessThan(1);
+    }
     for (const card of cards) {
       expect(card.under).toBeGreaterThan(0);
       expect(card.inside).toBeGreaterThanOrEqual(8);
@@ -452,6 +447,13 @@ test('a section in one column stands on the page’s middle, and a tablet keeps 
   const cover = (await page.locator('.landing-passport__cover').boundingBox())!;
   const stamps = (await page.locator('.landing-passport__stamps').boundingBox())!;
   expect(stamps.x).toBeGreaterThan(cover.x + cover.width);
+  // Three ways to add a parcel are too narrow side by side there: Import from shops goes across the section under the
+  // two others, its phone beside its words.
+  const ways = await page.locator('.landing-auto__card').evaluateAll((all) => all.map((card) => card.getBoundingClientRect().toJSON() as DOMRect));
+  expect(ways[2].top).toBeGreaterThan(ways[0].bottom);
+  expect(Math.abs(ways[2].width - (ways[1].right - ways[0].left))).toBeLessThan(1);
+  expect(await page.locator('.landing-auto__card[data-part=auto-shops]').evaluate((card) =>
+    card.querySelector('.landing-auto__picture')!.getBoundingClientRect().left - card.querySelector('p')!.getBoundingClientRect().right)).toBeGreaterThan(0);
   expect(await overflowing(page)).toEqual([]);
 
   // A phone: the same middle, down to the card that says who is behind Peek, and buttons as wide as the column.

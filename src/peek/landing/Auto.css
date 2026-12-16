@@ -1,15 +1,15 @@
-/* "Do I have to paste every number?": the ways a parcel reaches the list by itself. A forwarded email and an assistant
-   side by side, and Import from shops across the section under them, the words beside its picture. */
+/* "Do I have to paste every number?": the ways a parcel reaches the list by itself, side by side. Where three are too
+   narrow side by side, Import from shops goes across the section under the two others, its words beside its picture. */
 .landing-auto { display: grid; justify-items: center; gap: 36px; }
 /* The hero's pill leads here and hands it the focus: the section is not a control, so it shows no ring. */
 .landing-auto:focus { outline: none; }
 .landing-auto__intro { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .landing-auto__intro p { max-width: 620px; }
-.landing-auto__ways { display: grid; gap: 18px; width: 100%; }
 .landing-auto__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; }
-.landing-auto__cards[data-alone] { grid-template-columns: minmax(0, 541px); justify-content: center; }
-/* The words first, then the picture. Both cards share their rows, so the names, the words, the links and the pictures
-   each start on one line, and the pictures are as tall as the taller needs. */
+.landing-auto__cards[data-ways="3"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.landing-auto__cards[data-ways="1"] { grid-template-columns: minmax(0, 541px); justify-content: center; }
+/* The words first, then the picture. The cards share their rows, so the names, the words, the links and the pictures
+   each start on one line, and the pictures are as tall as the tallest window needs. */
 .landing-auto__card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: span 4; justify-items: start; row-gap: 10px; padding: 26px 14px 14px; border: 1px solid var(--line); border-radius: 28px; background: var(--paper); text-align: start; }
 .landing-auto__card > :not(.landing-auto__picture) { margin-inline: 12px; }
 .landing-auto__card > h3 { grid-row: 1; }
@@ -21,14 +21,6 @@
 .landing-auto__card > p { margin-block: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
 .landing-auto__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 .landing-auto__links a { color: var(--ink); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
-/* Across the section: the words on the left, on the picture's middle, and the picture on the right. It rises alone,
-   without waiting for the cards above it. */
-.landing-auto__ways > .landing-auto__card[data-wide] { --rise-after: 0s; }
-.landing-auto__card[data-wide] { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr auto auto 1fr; grid-row: auto; column-gap: 30px; padding: 14px; }
-.landing-auto__card[data-wide] > h3 { grid-row: 1; align-self: end; margin-top: 12px; }
-.landing-auto__card[data-wide] > p { grid-row: 2; max-width: 420px; }
-.landing-auto__card[data-wide] > .landing-auto__links { grid-row: 3; margin-bottom: 12px; padding-top: 4px; }
-.landing-auto__card[data-wide] > .landing-auto__picture { grid-column: 2; grid-row: 1 / -1; height: 384px; margin-top: 0; }
 /* A browser's window stands in each picture, so it reads as a screen: it reaches past the picture's foot, which cuts
    it. `--side` is the room beside the window, `--over` how far the notification reaches into it. */
 .landing-auto__picture { --side: 28px; --over: 36px; grid-row: 4; justify-self: stretch; display: grid; justify-items: center; margin-top: 14px; padding: 28px var(--side) 0; overflow: hidden; border-radius: 18px; background: var(--yellow-soft); }
@@ -86,6 +78,8 @@
 .landing-shops__connect { flex: none; padding: 4px 11px; border-radius: 999px; background: var(--control); font-size: 11.5px; font-weight: 600; }
 /* The notification comes between the shops, over the phone's edge. */
 .landing-device .landing-note { margin: 4px calc(-1 * var(--over)) 4px 0; }
+/* The phone is taller than a window: the windows beside it set its picture's height, and the picture's foot cuts it. */
+.landing-auto__card[data-part=auto-shops] > .landing-auto__picture { contain: size; min-height: 352px; }
 
 /* A question to an assistant, and its answer. */
 .landing-chat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -103,7 +97,20 @@
 .landing-auto__card[data-rise=go] .landing-chat__you { animation: door-in .36s var(--ease-out) calc(var(--rise-after, 0s) + .45s) both; }
 .landing-auto__card[data-rise=go] .landing-chat__it { animation: door-in .4s var(--ease-out) calc(var(--rise-after, 0s) + .9s) both; }
 
-/* Two narrow cards: the windows take more of their pictures, and three tabs still fit their bar. */
+/* Narrow cards: the windows take more of their pictures, and three tabs still fit their bar. */
+.landing-auto__cards[data-ways="3"] .landing-auto__picture { --side: 20px; --over: 28px; padding-top: 22px; }
+.landing-auto__cards[data-ways="3"] .landing-window__bar { gap: 10px; padding: 0 10px; }
+.landing-auto__cards[data-ways="3"] .landing-window__tabs li { padding: 0 8px; }
+/* Three are too narrow side by side: Import from shops goes under the two others, across the section, its words on
+   the left, on the picture's middle, and its picture on the right. It rises alone, without waiting for the others. */
+@media (min-width: 761px) and (max-width: 1079px) {
+  .landing-auto__cards[data-ways="3"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing-auto__cards[data-ways="3"] > [data-part=auto-shops] { --rise-after: 0s; grid-column: 1 / -1; grid-row: auto; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 30px; padding: 14px; }
+  .landing-auto__cards[data-ways="3"] > [data-part=auto-shops] > h3 { align-self: end; margin-top: 12px; }
+  .landing-auto__cards[data-ways="3"] > [data-part=auto-shops] > p { max-width: 420px; }
+  .landing-auto__cards[data-ways="3"] > [data-part=auto-shops] > .landing-auto__links { margin-bottom: 12px; padding-top: 4px; }
+  .landing-auto__cards[data-ways="3"] > [data-part=auto-shops] > .landing-auto__picture { --side: 28px; --over: 36px; grid-column: 2; grid-row: 1 / -1; height: 384px; margin-top: 0; padding-top: 28px; }
+}
 @media (max-width: 900px) {
   .landing-auto__picture { --side: 20px; --over: 28px; padding-top: 22px; }
   .landing-window__bar { gap: 10px; padding: 0 10px; }
@@ -113,11 +120,8 @@
 @media (max-width: 760px) {
   .landing-auto { gap: 22px; }
   .landing-auto__intro { gap: 10px; }
-  .landing-auto__cards, .landing-auto__cards[data-alone] { grid-template-columns: minmax(0, 620px); justify-content: center; gap: 12px; }
-  .landing-auto__ways > .landing-auto__card { justify-self: center; width: min(100%, 620px); }
-  .landing-auto__card, .landing-auto__card[data-wide] { display: flex; flex-direction: column; align-items: flex-start; grid-row: auto; padding: 24px 14px; border-radius: 24px; }
-  .landing-auto__card[data-wide] > :is(h3, .landing-auto__links) { align-self: auto; margin-block: 0; padding-top: 0; }
-  .landing-auto__ways { gap: 12px; }
+  .landing-auto__cards, .landing-auto__cards[data-ways] { grid-template-columns: minmax(0, 620px); justify-content: center; gap: 12px; }
+  .landing-auto__card { display: flex; flex-direction: column; align-items: flex-start; grid-row: auto; padding: 24px 14px; border-radius: 24px; }
   .landing-auto__picture { display: none; }
   .landing-auto__icon { display: grid; }
   .landing-auto__card h3 { font-size: 17px; }

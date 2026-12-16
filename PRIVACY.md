@@ -160,6 +160,12 @@ and scans, never your notes or what you gave a carrier. It can also open a
 parcel's page, or Add with a tracking number, which adds nothing until you
 confirm. The app answers on the phone, and the assistant's provider's own
 privacy terms then apply to what it receives.
+In a browser with an agent built in that you let use Peek's page, such as
+Gemini in Chrome, the page can give that agent the same details of the parcels
+it lists, never your notes or what you gave a carrier, and open a parcel's page
+or Add the same way, whether you are signed in or use Peek without an account,
+whose parcels are those your browser keeps. The page answers in your browser,
+and the agent's provider's own privacy terms then apply to what it receives.
 
 To check and improve how it reads the emails you forward, Peek may send some of
 the kept emails to Anthropic, PBC, in the United States, whose AI model Claude

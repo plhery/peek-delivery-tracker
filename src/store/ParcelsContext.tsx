@@ -80,6 +80,8 @@ interface ParcelsState {
   refreshParcel: (id: string) => Promise<boolean>;
   retryLoad: () => Promise<void>;
   resetDemoData: () => Promise<void>;
+  /** The list as it stands now, a read that just ended included, before the page shows it. */
+  currentParcels: () => ParcelWithEvents[];
 }
 
 const ParcelsContext = createContext<ParcelsState | null>(null);
@@ -198,7 +200,10 @@ export function ParcelsProvider({
     try {
       const list = await repo.list();
       if (isCurrent()) {
-        setParcels(seenAsHere(list, seenHere.current));
+        const read = seenAsHere(list, seenHere.current);
+        // What waited for the read, such as an assistant's call (pageTools.ts), reads it before the page shows it.
+        parcelsRef.current = read;
+        setParcels(read);
         setError(null);
         setAuthenticationRequired(false);
         setUsingCachedData(false);
@@ -565,6 +570,8 @@ export function ParcelsProvider({
     }
   }, [repo, rememberError]);
 
+  const currentParcels = useCallback(() => parcelsRef.current, []);
+
   const value = useMemo(
     () => ({
       parcels,
@@ -595,6 +602,7 @@ export function ParcelsProvider({
       refreshParcel,
       retryLoad,
       resetDemoData,
+      currentParcels,
     }),
     [
       parcels,
@@ -625,6 +633,7 @@ export function ParcelsProvider({
       refreshParcel,
       retryLoad,
       resetDemoData,
+      currentParcels,
     ],
   );
 

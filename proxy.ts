@@ -17,6 +17,7 @@ import { guidePagesOn } from './src/server/guideSettings';
 import { pageSupabaseOrigins } from './src/server/runtime';
 import { legacyHostRedirect } from './src/server/siteHosts';
 import { androidStoreApp, appStoreApp, appStoreHeldBackVersions, legalPagesOn } from './src/server/siteSettings';
+import { webMcpOriginTrialToken } from './src/server/webMcp';
 
 // The app and the static documents (the privacy notice, the terms, the help page and the accessibility page, where the
 // site serves them) use this exact, fixed prepaint script.
@@ -115,6 +116,10 @@ export function proxy(request: NextRequest) {
     : NextResponse.next({ request: { headers: requestHeaders } });
   response.headers.set('Content-Security-Policy', contentSecurityPolicy);
   response.headers.set('Cache-Control', 'private, no-store');
+  // Chrome's origin trial for WebMCP, while the site has a token: an agent in the browser calls the page's assistant
+  // functions (pageTools.ts).
+  const originTrial = webMcpOriginTrialToken();
+  if (originTrial) response.headers.set('Origin-Trial', originTrial);
   return response;
 }
 

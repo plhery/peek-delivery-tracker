@@ -1257,6 +1257,25 @@ Key server modules:
   - Personal tokens, for scripts that can't sign in, are off unless `PERSONAL_TOKENS` is
     `on`: Settings has no screen that makes one, so making one answers 404, and `/mcp`,
     `GET /api/parcels` and `/api/orders` take none.
+- **Assistants in the browser**: the web's pages give an agent built into the browser, such as
+  Gemini in Chrome, the Android app's functions through WebMCP (`src/lib/pageTools.ts`):
+  `list_parcels`, `get_parcel`, `open_parcel` and `add_parcel`, whatever `ASSISTANTS` says.
+  A page registers them on `document.modelContext` (`navigator.modelContext` in earlier
+  builds) while it shows the reader's parcels, and aborts their signal as it goes: an
+  account's deliveries or the demo's (`App`), a signed-in reader's parcel page or landing
+  (`SignedInPeek`), whose `open_parcel` and `add_parcel` lead to their deliveries, and a
+  guest's front door and parcel pages (`PeekRoot`, which fetches `devicePageTools.ts` only in
+  a browser with WebMCP). A guest's parcels are the lookups this browser keeps, which `/mcp`
+  can't reach, by their link ids.
+  - The tools read the list the page holds, read again first when it was read more than a
+    minute ago, for 8 seconds at most, and give what the Android app's do: never a note or
+    its files, the sender or recipient, or what the reader gave a carrier, and the search
+    reads no note. The demo's parcels are no one's, so the tools that read them refuse.
+  - `open_parcel` opens the parcel's page as tapping its card does. `add_parcel` opens Add
+    filled in, as a share does; a guest's Add is the front door's field, filled as if typed.
+    Nothing is added until the reader confirms it.
+  - Chrome turns WebMCP on in an origin trial: `WEBMCP_ORIGIN_TRIAL_TOKEN` goes out as each
+    page's `Origin-Trial` header ([DEPLOYMENT.md](DEPLOYMENT.md)).
 - **Private data**: tracking numbers, labels, carrier history, push endpoints and capability
   URLs (the tracking links a carrier keeps, such as Planzer's or a Freightways network's) never
   go into analytics. They do appear in operator logs and Sentry; see

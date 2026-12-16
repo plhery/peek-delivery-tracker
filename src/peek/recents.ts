@@ -203,6 +203,11 @@ export function useRecents(): RecentParcel[] {
   return useSyncExternalStore(subscribe, read, () => EMPTY);
 }
 
+/** The same, read outside a component, such as by an assistant's call (devicePageTools.ts). */
+export function deviceRecents(): RecentParcel[] {
+  return read();
+}
+
 export function recentFor(id: string): RecentParcel | null {
   return read().find((recent) => recent.id === id) ?? null;
 }

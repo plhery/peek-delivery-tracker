@@ -18,6 +18,7 @@ import { ParcelLinkError, type ParcelLookup } from './links';
 import { forgetDeviceChecks } from './lookup/deviceList';
 import { LookupVerificationError } from './lookup/verification';
 import { takePendingAdd } from './pendingAdd';
+import { askAdd, askedAdd, takeAskedAdd } from './askedAdd';
 import { holdTrackLink, takeTrackLink } from './trackAddress';
 import { addDeviceNoteFile, resetDeviceNoteFilesForTests } from './noteFiles';
 import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from './deviceOrders';
@@ -2423,5 +2424,34 @@ describe('FrontDoor: orders without a tracking number', () => {
     await user.click(within(screen.getByRole('group', { name: 'Forget these 5 parcels?' })).getByRole('button', { name: 'Forget' }));
     await waitFor(() => expect(screen.queryByRole('region', { name: 'On this device' })).not.toBeInTheDocument());
     expect(deviceOrders()).toEqual([]);
+  });
+});
+
+describe('FrontDoor: an assistant in the browser', () => {
+  beforeEach(() => { onTestFinished(() => { takeAskedAdd(); }); });
+
+  it('fills the field with the number it was asked to add, and asks nobody until Track', async () => {
+    const { field, user } = door();
+    act(() => askAdd(UPS));
+    await waitFor(() => expect(field).toHaveValue(UPS));
+    expect(askedAdd()).toBeNull();
+    expect(field).toHaveFocus();
+    expect(mocks.detect).not.toHaveBeenCalled();
+    expect(mocks.lookup).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: 'Track' }));
+    await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+    expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal));
+  });
+
+  it('keeps the number while a parcel\'s page covers the door, and fills the field once it closes', async () => {
+    askAdd(UPS);
+    const view = render(<FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} covered />, { wrapper: servingGuides });
+    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)); });
+    const field = screen.getByRole('textbox', { name: 'Tracking number or link' });
+    expect(field).toHaveValue('');
+    expect(askedAdd()).toBe(UPS);
+    view.rerender(<FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} />);
+    await waitFor(() => expect(field).toHaveValue(UPS));
+    expect(askedAdd()).toBeNull();
   });
 });

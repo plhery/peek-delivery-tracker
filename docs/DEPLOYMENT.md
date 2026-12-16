@@ -353,6 +353,13 @@ mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
   `npm run review-password -- <email>` sets that password, and `REVIEW_DEMO_ACCOUNTS` lists
   by id the accounts whose `TEST…` numbers are demo parcels
   ([AUTHENTICATION.md](AUTHENTICATION.md)).
+- **In the browser**: the pages give an agent built into the browser, such as Gemini in
+  Chrome, the parcels of the account signed in or of the guest, through WebMCP, whatever
+  `ASSISTANTS` says ([ARCHITECTURE.md](ARCHITECTURE.md)). Chrome turns it on for an origin
+  in its origin trial: register the origin in Chrome's origin trials console and set
+  `WEBMCP_ORIGIN_TRIAL_TOKEN` to the token it gives, which each page sends as its
+  `Origin-Trial` header. Without it no header goes, and only a browser that has WebMCP on
+  by itself gets the functions.
 - **Cloudflare**: assistants call `/mcp`, `/api/parcels`, `/oauth/token`,
   `/oauth/register`, `/oauth/revoke` and `/.well-known/oauth-*` from their own servers,
   as do scripts with a personal token, the server reads its own `/oauth/clients/*` through

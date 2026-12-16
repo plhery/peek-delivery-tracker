@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useState } from 'react';
 import { flushSync } from 'react-dom';
+import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { catalogCode } from '../lib/catalogCode';
 import { whenIdle } from '../lib/idle';
+import { modelContext } from '../lib/modelContext';
 import { AlertEveryParcel } from './alertsForAll';
 import { deviceOrderFor, forgetDeviceOrder } from './deviceOrders';
 import { FrontDoor, type TrackedParcel } from './FrontDoor';
@@ -92,6 +94,18 @@ export function PeekRoot({ session, serverLinkId = null }: {
 
   const signIn = session.signIn;
   const onSignIn = useCallback(() => signIn(), [signIn]);
+
+  // A visitor's parcels live in this browser: an agent built into it, such as Gemini in Chrome, reads them and opens a
+  // parcel or Add (devicePageTools.ts), fetched only by a browser that has one. Someone signed in has their account's.
+  const visitor = session.account === 'visitor';
+  const { t, locale } = useI18n();
+  useEffect(() => {
+    if (!visitor || !modelContext()) return;
+    const registration = new AbortController();
+    void import('./devicePageTools').then(({ registerDevicePageTools }) => registerDevicePageTools({ t, locale }, registration.signal))
+      .catch(() => undefined);
+    return () => registration.abort();
+  }, [visitor, t, locale]);
   const answer = revealed?.id === linkId ? revealed.view : undefined;
 
   const Page = linkId && screens ? screens.ParcelPage : null;

@@ -39,6 +39,7 @@ import { useLookup, type Relinking } from './lookup/useLookup';
 import { LookupVerification } from './lookup/LookupVerification';
 import { parcelCode } from './parcelCode';
 import { deviceOrderFor, forgetDeviceOrder, keepDeviceOrder, useDeviceOrders, type DeviceOrder } from './deviceOrders';
+import { askedAdd, onAskedAdd, takeAskedAdd } from './askedAdd';
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
 import { cleanParcelName, MAX_NAME_LENGTH, noteParcel, recentFor, recentsRoom, renameParcel, shopParcel, useRecents } from './recents';
 import { usePeekSession } from './session';
@@ -345,6 +346,24 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     fromLink.current = true;
     setLinked(text);
   }, [account, covered, works, send, touch]);
+
+  // An assistant in the browser asked Add to hold a number (devicePageTools.ts), once a parcel's page over the door has
+  // closed: the number goes in the field as if typed, under the same wait, and waits there for the reader to track it.
+  const asked = useSyncExternalStore(onAskedAdd, askedAdd, () => null);
+  useEffect(() => {
+    if (!asked || account === 'checking' || covered || !works) return;
+    const text = takeAskedAdd();
+    if (!text) return;
+    if (field.current) field.current.value = text;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- what the browser's agent asked, which only the live page hears
+    touch();
+    send({ type: 'edit', text, via: 'typing' });
+    send({ type: 'pause', text });
+    // The number is no link's: what it adds is not counted as one.
+    fromLink.current = false;
+    form.current?.scrollIntoView?.({ block: 'center', behavior: still ? 'instant' : 'smooth' });
+    field.current?.focus({ preventScroll: true });
+  }, [asked, account, covered, works, send, touch, still]);
 
   // Where going on stopped is where the visitor continues: the choice to make or the input to give.
   // Without either, the focus stays where it is; only a focus left nowhere is brought back.

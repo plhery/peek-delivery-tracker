@@ -213,12 +213,15 @@ are virtual names, never real URLs.
   a link in `shared/assistant-setups.json`) counts `chatgpt-listing-shown` as it shows (as
   ChatGPT's steps open in Settings, or as it comes into view on the page on connecting an
   assistant or in a guide) and `chatgpt-listing-open` as it is followed.
-- **App functions** (Android): an assistant on the phone, such as Gemini, calls the Google Play build's functions
-  (`PeekAppFunctions.kt`). Each call counts `app-function`, `spot` the function (`list-parcels`, `get-parcel`,
-  `open-parcel`, `add-parcel`), `outcome` `success`, or `error` with `reason` `invalid`, `not-found`, `demo` or
-  `failed`. The page `open-parcel` or `add-parcel` gives counts `app-function-open`, `spot` the function, as the window
-  opens on it, beside its `deep-link-open`. A call that starts the app's process counts its `app-open`, as a background
-  check does. The usage dashboard's "Android app functions" panel shows them per week.
+- **App functions** (Android and the web): an assistant on the phone, such as Gemini, calls the Google Play build's
+  functions (`PeekAppFunctions.kt`), and an agent built into the browser, such as Gemini in Chrome, the same ones in the
+  web's pages through WebMCP (`pageTools.ts`), for an account or a guest. Each call counts `app-function`, `spot` the
+  function (`list-parcels`, `get-parcel`, `open-parcel`, `add-parcel`), `outcome` `success`, or `error` with `reason`
+  `invalid`, `not-found`, `demo` or `failed`; a call the agent gave up on counts nothing. On Android the page
+  `open-parcel` or `add-parcel` gives counts `app-function-open`, `spot` the function, as the window opens on it, beside
+  its `deep-link-open`, and a call that starts the app's process counts its `app-open`, as a background check does. The
+  web sends no `app-function-open`: the call itself opens the page in the tab the agent works in. The usage dashboard's
+  "Assistant functions on Android and the web" panel shows them per week and platform.
 - **Rating** (iPhone and Android): each time the app asks for a rating with the system's
   prompt (StoreKit's, Play In-App Review), on the screen it asks from: `parcel` after a "Yes"
   there, `deliveries` after a parcel seen arriving. Neither store says whether the prompt

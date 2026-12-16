@@ -60,6 +60,7 @@ import { takeTrackLink } from './peek/trackAddress';
 import type { AppShortcut } from './lib/appShortcut';
 import { takeAppShortcut } from './lib/appShortcutLaunch';
 import { useWidgetBoard } from './lib/widgetBoardPage';
+import { listedSource, usePageTools } from './lib/pageTools';
 import { currentStage, isDelivered } from './lib/stages';
 import { loadNotificationPreferences, saveShownUnits, useNotificationPreferences } from './store/notificationPreferences';
 import { useParcels } from './store/ParcelsContext';
@@ -159,6 +160,7 @@ export default function App({
     refreshParcel,
     retryLoad,
     resetDemoData,
+    currentParcels,
   } = useParcels();
   const shopWaits = useShopWaits(mode, apiAuth, () => void refresh());
   const parcelOrders = useParcelOrders(mode, apiAuth);
@@ -407,6 +409,25 @@ export default function App({
     () => parcels.find((p) => p.id === openParcelId || p.originalParcelId === openParcelId || p.mergedParcel?.id === openParcelId) ?? null,
     [parcels, openParcelId],
   );
+  // An agent in the browser, such as Gemini in Chrome, reads the list and opens a parcel's page, or Add filled in with a
+  // number, which the reader then adds or not (pageTools.ts). Add opens again with a new number.
+  const [addSheet, setAddSheet] = useState(0);
+  // The number an assistant gave is no link's: what it adds is not counted as one.
+  useEffect(() => { if (addSheet) fromLink.current = false; }, [addSheet]);
+  usePageTools(listedSource({ mode, readAt, retryLoad, currentParcels }, {
+    open: (id) => {
+      closeAdd();
+      if (openParcelId !== id) openParcelDetail(id);
+    },
+    add: (text) => {
+      if (openParcelId) closeParcelDetail();
+      setNumberFor(null);
+      setPasteOnOpen(false);
+      setShared({ input: { label: '', trackingInput: text } });
+      setAddSheet((count) => count + 1);
+      setAdding(true);
+    },
+  }));
   // What opens over the deliveries comes once they are drawn, or at once when it is asked for first; until it is here,
   // what was asked for waits, and opens when it comes.
   const screens = accountScreensCode.useCode(!loading || adding || Boolean(openParcelId) || tab !== 'deliveries' || Boolean(cardPage));
@@ -930,6 +951,7 @@ export default function App({
 
       {adding && screens && (
         <screens.AddParcelSheet
+          key={addSheet}
           apiAuth={apiAuth}
           onAdd={addParcel}
           onClose={closeAdd}

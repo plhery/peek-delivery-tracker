@@ -29,6 +29,8 @@ import { NoticeToast } from './peek/parcel/Toast';
 import { PeekRoot } from './peek/PeekRoot';
 import { keepParcelLink } from './peek/pending';
 import { leaveParcelLink, openLanding } from './peek/route';
+import { rememberPendingAdd } from './peek/pendingAdd';
+import { listedSource, usePageTools } from './lib/pageTools';
 import type { PeekSession, SignInMethods } from './peek/session';
 import type { ParcelRepo } from './types';
 
@@ -199,7 +201,7 @@ function AuthenticatedInvitation(props: ComponentProps<typeof FriendInvitation>)
  * back to their deliveries.
  */
 function SignedInPeek({ auth, email, serverLinkId }: { auth: ApiAuth; email?: string; serverLinkId: string | null }) {
-  const { parcels, loading, retryLoad } = useParcels();
+  const { parcels, loading, retryLoad, readAt, mode, currentParcels } = useParcels();
   const session = useMemo<PeekSession>(() => ({
     account: 'signed-in',
     email,
@@ -216,6 +218,16 @@ function SignedInPeek({ auth, email, serverLinkId }: { auth: ApiAuth; email?: st
       window.scrollTo({ top: 0, behavior: 'instant' });
     },
   }), [auth, email, parcels, loading, retryLoad]);
+  // An agent in the browser reads their deliveries here too, and opens a parcel or Add among them (pageTools.ts): what
+  // Add is to hold waits for the deliveries' add sheet, as what a visitor typed at the door before signing in does.
+  const { openDeliveries } = session;
+  usePageTools(listedSource({ mode, readAt, retryLoad, currentParcels }, {
+    open: (id) => openDeliveries?.(id),
+    add: (text) => {
+      rememberPendingAdd(text);
+      openDeliveries?.();
+    },
+  }));
   return <PeekRoot session={session} serverLinkId={serverLinkId} />;
 }
 

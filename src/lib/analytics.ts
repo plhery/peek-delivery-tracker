@@ -23,7 +23,11 @@ export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 're
  * or what a link to a number filled: the front door's field (`door`) or the deliveries' Add (`add`).
  */
 export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order' | 'sign-in' | 'app' | 'door' | 'add'
-  | LandingPart | PushKind;
+  | LandingPart | PushKind | AppFunction;
+/** A function an assistant calls in the page (pageTools.ts), sent with `app-function` as the Android app's are. */
+export type AppFunction = 'list-parcels' | 'get-parcel' | 'open-parcel' | 'add-parcel';
+/** Why an assistant's call failed, sent with `app-function` ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
+export type AppFunctionFailure = 'invalid' | 'not-found' | 'demo' | 'failed';
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
 /** A Turnstile error code's family, its first three digits. */
@@ -42,7 +46,8 @@ export type ShopReason = ShopId | 'other';
  * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
 export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unverified' | 'provider';
-export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay;
+export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
+  | AppFunctionFailure;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

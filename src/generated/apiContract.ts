@@ -68601,7 +68601,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "xingyou"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://xygyl.rtb56.com/track_query.aspx"
   },
   "yitu": {
     "displayName": "YITU",
@@ -69973,7 +69974,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "woori-taekbae"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.honamlogis.co.kr/page/?pid=tracking_number",
+    "helpUrl": "http://www.honamlogis.co.kr/page/?pid=contactus"
   },
   "datian-logistics": {
     "displayName": "DTW Logistics",
@@ -70104,7 +70107,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "yaoqi-logistics"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.yaoqi56.com/"
   },
   "yuxin-logistics": {
     "displayName": "Yuxin Logistics",
@@ -70124,7 +70128,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "yuxin-logistics"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.yx56.cn/ix/m/orderQuery.html",
+    "helpUrl": "http://www.yx56.cn/ix/list-6aa2c196b3f4401c921f809a3c0b0f56.html"
   },
   "zto-freight": {
     "displayName": "ZTO Freight",
@@ -70229,7 +70235,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "disu-logistics"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.d-exp.cn/",
+    "helpUrl": "http://www.d-exp.cn/Home/Contact"
   },
   "feibao-logistics": {
     "displayName": "Feibao Logistics",
@@ -70251,7 +70259,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "feibao-logistics"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.fb56.com/GoodsTrace?funcid=14&companyid=1",
+    "helpUrl": "http://www.fb56.com/SingleContent/indexNew?companyid=1&funcid=51"
   },
   "huaqi-express": {
     "displayName": "Huaqi Express",
@@ -70334,7 +70344,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "wanjia-logistics"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.manco-logistics.com/h-col-122.html",
+    "helpUrl": "http://www.manco-logistics.com/h-col-102.html"
   },
   "fsqh": {
     "displayName": "Foshan Qianhe",
@@ -70398,7 +70410,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "leda-express"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.leda-express.com/queryexpress.html",
+    "helpUrl": "http://www.leda-express.com/5-c-contact.html"
   },
   "qlgj": {
     "displayName": "Qilin International",
@@ -72680,7 +72694,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.spcworldwidexp.com/tracking.aspx",
+    "helpUrl": "http://www.spcworldwidexp.com/contact.aspx"
   },
   "srj": {
     "displayName": "SRJ",
@@ -72745,7 +72761,8 @@ export const CARRIER_CAPABILITIES = {
         "query": "^(?=(?:.*&)?s=/Index/chaxun(?:&|$))(?:.*&)?sn=([^&]+)(?=&|$)"
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.lianhesudi.com/"
   },
   "xendnow": {
     "displayName": "XendNow",
@@ -73661,7 +73678,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "ljs"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://115.29.184.71:8082/trackIndex.htm",
+    "helpUrl": "http://www.bt-exp.com/cgi-bin/GInfo.dll?DispInfo&w=ljs56&nid=6"
   },
   "sunson": {
     "displayName": "Sunson Logistics",
@@ -73910,7 +73929,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^HDC\\d{11}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://www.hdc-express.com/"
   },
   "jytwl": {
     "displayName": "JYTWL",
@@ -74075,7 +74095,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "bjytsywl"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.bjytsywl.com/",
+    "helpUrl": "http://www.bjytsywl.com/lianxi.html"
   },
   "bluegrace-logistics": {
     "displayName": "BlueGrace Logistics",
@@ -74196,7 +74218,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^CHNYJS\\d{8}$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://www.yjs-china.com/Home/QueryOrder",
+    "helpUrl": "http://www.yjs-china.com/contact.html"
   },
   "gls-ro": {
     "displayName": "GLS Romania",
@@ -74751,7 +74775,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "cloudlogistics365"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://z.cloudlogistics365.com/",
+    "helpUrl": "http://z.cloudlogistics365.com/project/About/office_about"
   },
   "cyxfx": {
     "displayName": "C&Y Global Logistics",
@@ -74773,7 +74799,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "cyxfx"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.cyxfx.com/track-html/",
+    "helpUrl": "http://www.cyxfx.com/contact-us/"
   },
   "darna-express": {
     "displayName": "Darna Express",
@@ -74891,7 +74919,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^TK\\d{12}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://www.global-99.com/article-56-view.html",
+    "helpUrl": "http://www.global-99.com/article-36-view.html"
   },
   "gopost": {
     "displayName": "GoPost",
@@ -75449,7 +75479,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "yijiangky"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.yijiangky.com/",
+    "helpUrl": "http://www.yijiangky.com/m_list.aspx?_action=one&pID=8&mID=8"
   },
   "ztcce": {
     "displayName": "ZTCCE",
@@ -75846,7 +75878,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "chinaqingguan"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.chinaqingguan.com/cha/index.php?m=Index&a=search",
+    "helpUrl": "http://www.chinaqingguan.com/backstage/portal.php?mod=list&catid=6"
   },
   "courier-connection": {
     "displayName": "The Courier Connection",
@@ -76173,7 +76207,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^E2G\\d{9}US$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://www.hainaexpress.com/track"
   },
   "fast-est": {
     "displayName": "Fast.Est",
@@ -76495,7 +76530,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^YCJ\\d{7}HK$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://www.jdxexpress.com/select.html"
   },
   "jet-delivery": {
     "displayName": "Jet Delivery",
@@ -78074,7 +78110,9 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/index\\.php/Home/Index/getExpTrack/expNo/([A-Za-z0-9]{8,30})/?$"
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.dragonfe.com/",
+    "helpUrl": "http://www.dragonfe.com/index.php/Home/Index/article/id/7"
   },
   "nanbei-express": {
     "displayName": "Nanbei Express",
@@ -78181,7 +78219,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "yadex"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://yadex.com.cn:9000/"
   },
   "iag-cargo": {
     "displayName": "IAG Cargo",
@@ -78269,7 +78308,8 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://cn.aaeweb.com/searchwaybill"
   },
   "cdxinchen56": {
     "displayName": "Xinchen Logistics",
@@ -78320,7 +78360,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "dyb-express"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.dybservice.com/order/track"
   },
   "gdqwwl": {
     "displayName": "Quanwang Logistics",
@@ -78341,7 +78382,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "gdqwwl"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://wx.gdqwwl.com:8080/XBM_RootDir/TPL_Base/FORM_99_5.bsp"
   },
   "hongshu-express": {
     "displayName": "HongShu Express",
@@ -78363,7 +78405,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "hongshu-express"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://hexpress.ca/",
+    "helpUrl": "http://hexpress.ca/Contact/Index"
   },
   "huaxia-express": {
     "displayName": "Huaxia Express",
@@ -78437,7 +78481,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "stwles"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.stwles.com/",
+    "helpUrl": "http://www.stwles.com/lxwm"
   },
   "xhongda56": {
     "displayName": "Xinhongda Logistics",
@@ -78457,7 +78503,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "xhongda56"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.xhongda56.com/",
+    "helpUrl": "http://www.xhongda56.com/cgi-bin/GInfo.dll?DispInfo&w=auexp&nid=21"
   },
   "caifengwl": {
     "displayName": "Caifeng Logistics",
@@ -78525,7 +78573,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "huaxintai"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://se.keppon.cn:8057/OnlineTrack.aspx?cid=3356"
   },
   "kqtwl": {
     "displayName": "Kaiqitong Logistics",
@@ -78586,7 +78635,9 @@ export const CARRIER_CAPABILITIES = {
         "query": "^(?:.*&)?code=([^&]+)(?=&|$)"
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.ks2home.de/express/query/",
+    "helpUrl": "http://www.ks2home.de/page/contact/"
   },
   "mengxiangtong": {
     "displayName": "Mengxiangtong Logistics",
@@ -78738,7 +78789,9 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/Tracking_([A-Za-z0-9]{5,30})\\.shtml$"
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.xsb56.cn/Tracking.shtml",
+    "helpUrl": "http://www.xsb56.cn/Preview_332.shtml"
   },
   "xydwl": {
     "displayName": "Xinyuda Logistics",
@@ -78757,7 +78810,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "xydwl"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.xydwl.cn/search.html",
+    "helpUrl": "http://www.xydwl.cn/service14.html"
   },
   "chengyangex": {
     "displayName": "Chengyang Express",
@@ -78929,7 +78984,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "tcxfx"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.tcxfx.cn/feixia/html/seach/index.html"
   },
   "yiluyz": {
     "displayName": "Yilu Yunzhuan",
@@ -79049,7 +79105,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "gdkl"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.gdkuailong.com/p-contact.html"
   },
   "fuliyuan": {
     "displayName": "Fuliyuan Logistics",
@@ -79068,7 +79125,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "fuliyuan"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://se.keppon.cn:8057/OnlineTrack.aspx?cid=6212"
   },
   "jiajisong": {
     "displayName": "Jiajisong Transport",
@@ -79087,7 +79145,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "jiajisong"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://se.keppon.cn:8056/OnlineTrack.aspx?cid=6022"
   },
   "suyoukd": {
     "displayName": "Suyou International Express",
@@ -79128,7 +79187,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "gyjjwl"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://se.keppon.cn:8057/OnlineTrack.aspx?cid=7103"
   },
   "pengyuntong": {
     "displayName": "Pengyuntong Freight",
@@ -79148,7 +79208,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "pengyuntong"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.pyt88888.com/default.aspx",
+    "helpUrl": "http://www.pyt88888.com/contact.aspx"
   },
   "gdjida56": {
     "displayName": "Jida Logistics",
@@ -79401,7 +79463,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.changwooair.com/Home/Tracking",
+    "helpUrl": "http://www.changwooair.com/Home/%E8%81%94%E7%B3%BB%E6%88%91%E4%BB%AC"
   },
   "homecourier": {
     "displayName": "Home Courier",
@@ -79456,7 +79520,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "shengtongscm"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://stilexpress.com.cn/track/index.html"
   },
   "yuansuhy": {
     "displayName": "Yuansu Freight",
@@ -79476,7 +79541,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "yuansuhy"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://yuansuhy.com/"
   },
   "alibaba-com-logistics": {
     "displayName": "Alibaba.com Logistics",
@@ -79832,7 +79898,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "fandaguoji"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://43.247.68.241:8028/queryEn.aspx"
   },
   "stonewzealand": {
     "displayName": "Stone New Zealand",
@@ -79855,7 +79922,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "stonewzealand"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.stonewzealand.com/",
+    "helpUrl": "http://www.stonewzealand.com/newsto/158/d.htm"
   },
   "smurfs-express": {
     "displayName": "Smurf's Express",
@@ -79882,7 +79951,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^LP\\d{8}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://track.smurfsexpress.com/freight/",
+    "helpUrl": "http://www.smurfsexpress.com/contact-us.html"
   },
   "unieuro": {
     "displayName": "Unieuro",
@@ -82701,7 +82772,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^RD\\d{10}HM$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://xygyl.rtb56.com/track_query.aspx",
+    "helpUrl": "http://rundingsupply.com/Contact.aspx?ClassID=23"
   },
   "tengyun": {
     "displayName": "Tengyun International",
@@ -82812,7 +82885,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^ST\\d{10}NB$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://106.55.154.6:8082/trackIndex.htm",
+    "helpUrl": "https://shengtu56.com/index/contact.html"
   },
   "szst": {
     "displayName": "SZST",
@@ -82839,7 +82914,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^SZST\\d{10}CN$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingSearchUrl": "http://111.230.100.99:8082/trackIndex.htm"
   },
   "ybdexpress": {
     "displayName": "Ybd Express",
@@ -96202,7 +96278,9 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.wcsdistribution.com/cgi-bin/wbprotrk",
+    "helpUrl": "http://www.wcsdistribution.com/contact.htm"
   },
   "1-800-courier": {
     "displayName": "1-800 Courier",
@@ -119887,7 +119965,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://palaupost.pw/contact.aspx"
   },
   "posta-uganda": {
     "displayName": "Posta Uganda",
@@ -124902,7 +124981,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.8europe.com/",
+    "helpUrl": "http://www.8europe.com/service118.html"
   },
   "ab-custom": {
     "displayName": "AB Custom",
@@ -125229,7 +125310,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.anlexpress.cn/postdh.php",
+    "helpUrl": "http://www.anlexpress.cn/article.php?id=70"
   },
   "anxin-international": {
     "displayName": "Anxin International Logistics",
@@ -125543,7 +125626,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.bcytexp.com/",
+    "helpUrl": "http://www.bcytexp.com/contact/contact.aspx"
   },
   "bdt-post": {
     "displayName": "BDT Post",
@@ -125763,7 +125848,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.bnexp.com/"
   },
   "boxin": {
     "displayName": "Boxin",
@@ -125783,7 +125869,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.boxinexpress.com:82/lxwm.html"
+    "helpUrl": "http://www.boxinexpress.com:82/lxwm.html",
+    "trackingSearchUrl": "http://www.boxinexpress.com:82/"
   },
   "bringer-air-cargo": {
     "displayName": "Bringer Air Cargo",
@@ -125902,7 +125989,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.lynrex56.com/index2.html"
   },
   "cargo-friend": {
     "displayName": "Cargo Friend",
@@ -126089,7 +126177,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.chcn56.com/Index.asp?Col5/"
+    "helpUrl": "http://www.chcn56.com/Index.asp?Col5/",
+    "trackingSearchUrl": "http://www.chcn56.com/"
   },
   "china-southern-cargo": {
     "displayName": "China Southern Airlines Cargo",
@@ -126178,7 +126267,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://circlelogisticsca.com/"
   },
   "cle": {
     "displayName": "CLE",
@@ -126422,7 +126512,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.kstexp.cn/aboutus/contact"
+    "helpUrl": "http://www.kstexp.cn/aboutus/contact",
+    "trackingSearchUrl": "http://www.kstexp.cn/track.html"
   },
   "csa-transportation": {
     "displayName": "CSA Transportation",
@@ -126629,7 +126720,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.dgrcex.com/track.php",
+    "helpUrl": "http://www.dgrcex.com/aboutus.php?id=6"
   },
   "dhl-supply-chain": {
     "displayName": "DHL Supply Chain",
@@ -126729,7 +126822,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.rcostp.com/postdh.php",
+    "helpUrl": "http://www.rcostp.com/news/317.html"
   },
   "dingli-tongyun": {
     "displayName": "Dingli Tongyun",
@@ -126934,7 +127029,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.eagledhl.com/?about_15/",
+    "helpUrl": "http://www.eagledhl.com/?about_4/"
   },
   "eagleship": {
     "displayName": "EagleShip",
@@ -127031,7 +127128,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.edlexp.com/contact"
+    "helpUrl": "http://www.edlexp.com/contact",
+    "trackingSearchUrl": "http://www.edlexp.com/track"
   },
   "egyptair-cargo": {
     "displayName": "EGYPTAIR Cargo",
@@ -127086,7 +127184,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.empsexpress.com/contactus.html"
+    "helpUrl": "http://www.empsexpress.com/contactus.html",
+    "trackingSearchUrl": "http://www.empsexpress.com/IrobotBox/TrackingNoSerach/"
   },
   "envoi-ca": {
     "displayName": "Envoi",
@@ -127613,7 +127712,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.fuyicargo.com/"
   },
   "fuzhou-airlines": {
     "displayName": "Fuzhou Airlines",
@@ -128055,7 +128155,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.hnfywl.com/contact.html"
+    "helpUrl": "http://www.hnfywl.com/contact.html",
+    "trackingSearchUrl": "http://www.hnfywl.com/extend/html/bill.html"
   },
   "hha-logistics": {
     "displayName": "HHA International Logistics",
@@ -128272,7 +128373,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.huaheint.com/"
   },
   "hualiangang": {
     "displayName": "Hualiangang Logistics",
@@ -128293,7 +128395,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.hualiangang.com/"
   },
   "huanyi-tongda": {
     "displayName": "Huanyi Tongda",
@@ -128522,7 +128625,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.imlb2c.com/",
+    "helpUrl": "http://www.imlb2c.com/contact_us.html"
   },
   "imx-logis": {
     "displayName": "IMX Logis",
@@ -128542,7 +128647,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.imxlogis.com/",
+    "helpUrl": "http://www.imxlogis.com/?k=5a3ae4b1-d65f-4545-abb9-cc5fa668a72c"
   },
   "inexpost": {
     "displayName": "InexPost",
@@ -128795,7 +128902,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.jiehao56.com/contact.aspx"
+    "helpUrl": "http://www.jiehao56.com/contact.aspx",
+    "trackingSearchUrl": "http://www.jiehao56.com/"
   },
   "jieshuntong": {
     "displayName": "JUST Supply Chain",
@@ -128966,7 +129074,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.jinexpress.cn/contact.html"
+    "helpUrl": "http://www.jinexpress.cn/contact.html",
+    "trackingSearchUrl": "http://www.jinexpress.cn/"
   },
   "jiuwei-international": {
     "displayName": "JiuWei International",
@@ -129061,7 +129170,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.jjwex.com/contact"
+    "helpUrl": "http://www.jjwex.com/contact",
+    "trackingSearchUrl": "http://www.jjwex.com/"
   },
   "joodex": {
     "displayName": "Joodex",
@@ -129634,7 +129744,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.jztx-global.com/"
   },
   "leyi-cross-border": {
     "displayName": "Leyi Cross-border",
@@ -129652,7 +129763,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.leyikj.com/Content/2033493.html"
   },
   "linktrans": {
     "displayName": "Linktrans",
@@ -129788,7 +129900,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.logisters.com/",
+    "helpUrl": "http://www.logisters.com/kontak"
   },
   "logistify": {
     "displayName": "Logistify",
@@ -129824,7 +129938,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://lygj688.chishiyuming.top/",
+    "helpUrl": "http://lygj688.chishiyuming.top/?list_4/"
   },
   "lt-century": {
     "displayName": "LT Century",
@@ -129843,7 +129959,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.ltsj56.com/lianxiwomen.html"
   },
   "luhaikong": {
     "displayName": "Land, Sea and Air Logistics",
@@ -129975,7 +130092,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://mailiancn.com/"
   },
   "mailog": {
     "displayName": "Mailog",
@@ -130192,7 +130310,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://client.mctransexpress.com/web/exstate.html",
+    "helpUrl": "http://www1.mctransexpress.cn/web/about_contants.html"
   },
   "mgoship": {
     "displayName": "Mgoship",
@@ -130666,7 +130786,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.onixcargo.com/index.php?m=home&c=Lists&a=index&tid=6"
   },
   "p2p-global": {
     "displayName": "Point 2 Point Global",
@@ -130724,7 +130845,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.palexpress.com.hk/contact.html"
   },
   "pan-asia-international": {
     "displayName": "Pan-Asia International",
@@ -131420,7 +131542,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.richlinkcn.com/index/tracking?id=5",
+    "helpUrl": "http://www.richlinkcn.com/index/contact?id=3"
   },
   "ruixin-logistics": {
     "displayName": "Ruixin Logistics",
@@ -132354,7 +132478,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.starglobal.com.cn/contact/"
   },
   "suchen-logistics": {
     "displayName": "ISC Suchen Logistics",
@@ -132375,7 +132500,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://suchen.nextsls.com/tracking/app#/tracking",
+    "helpUrl": "http://www.isc-group.com.cn/contact_us"
   },
   "sufeng-express": {
     "displayName": "Sufeng Express",
@@ -132575,7 +132702,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.sxg-express.com/",
+    "helpUrl": "http://www.sxg-express.com/WebSite/Contact"
   },
   "syrian-post": {
     "displayName": "Syrian Post",
@@ -132665,7 +132794,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.tggjth.com/h-col-102.html"
   },
   "tazmanian-freight": {
     "displayName": "Tazmanian Freight Systems",
@@ -133166,7 +133296,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.tie-xin.com.tw/"
   },
   "tyhco": {
     "displayName": "TYHCO Logistics",
@@ -133282,7 +133413,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://flowlinkusa7ex.changyunda.cn/"
   },
   "usky-express": {
     "displayName": "USKY Express",
@@ -133508,7 +133640,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.vlcargo.in/tracking.aspx",
+    "helpUrl": "http://www.vlcargo.in/contact.aspx"
   },
   "wanshuntong": {
     "displayName": "Wanshuntong Supply Chain",
@@ -133549,7 +133683,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://cod.wy-spd.com/tracking.html"
   },
   "wanyuntong": {
     "displayName": "Wanyuntong",
@@ -133569,7 +133704,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.wyt-express.com/postdh.php"
   },
   "warning-group": {
     "displayName": "Warning Group",
@@ -133839,7 +133975,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.elxiangbei.com/contactus.html"
+    "helpUrl": "http://www.elxiangbei.com/contactus.html",
+    "trackingSearchUrl": "http://www.elxiangbei.com/"
   },
   "xiangzhixing-supply-chain": {
     "displayName": "Xiangzhixing Supply Chain",
@@ -133859,7 +133996,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.xzx2021-express.com.cn/?contact/"
   },
   "xiapu-logistics": {
     "displayName": "Xiapu Logistics",
@@ -133901,7 +134039,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://xichen-888.com/trackCn.html"
   },
   "xieda-international": {
     "displayName": "Xieda International",
@@ -133922,7 +134061,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://xieda56.com/zh/index.php?option=com_content&view=frontpage&tmpl=index-col&Itemid=12"
+    "helpUrl": "http://xieda56.com/zh/index.php?option=com_content&view=frontpage&tmpl=index-col&Itemid=12",
+    "trackingSearchUrl": "http://xieda56.com/zh/"
   },
   "xinglian-international": {
     "displayName": "Xinglian International",
@@ -134054,7 +134194,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.sz-xkp.com/DsDefault/DsDefault.aspx",
+    "helpUrl": "http://www.sz-xkp.com/Company/CompanyWe.aspx?CompanyTypeId=1&Id=313"
   },
   "xinshida-international": {
     "displayName": "Xinshida International Logistics",
@@ -134211,7 +134353,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.xuansiexpress.com/",
+    "helpUrl": "http://www.xuansiexpress.com/Contact%20Us.html"
   },
   "xunyue-logistics": {
     "displayName": "Xunyue Logistics",
@@ -134310,7 +134454,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.ydcn666.com/h-col-107.html"
   },
   "yihong-technology": {
     "displayName": "Yihong Technology",
@@ -134413,7 +134558,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://cn.yngl56.net/",
+    "helpUrl": "http://www.yngl56.com/col.jsp?id=102"
   },
   "yiwu-nanyang": {
     "displayName": "Yiwu Nanyang",
@@ -134453,7 +134600,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.easylink56.cn/track.php"
   },
   "ylt-global-cargo": {
     "displayName": "YLT Global Cargo",
@@ -134500,7 +134648,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.youdaguoji.com/index.php?g=home&m=page&a=index&id=6"
   },
   "youpin-lianda": {
     "displayName": "Youpin Lianda",
@@ -134575,7 +134724,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.ytgj188cn.com/col.jsp?id=114"
   },
   "youtu-express": {
     "displayName": "YTU Express",
@@ -134810,7 +134960,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.ytdtexp.com/",
+    "helpUrl": "http://www.ytdtexp.com/contact.html"
   },
   "yunxi-international": {
     "displayName": "Yunxi International Logistics",
@@ -134875,7 +135027,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.zjgjhd.com/h-col-107.html"
   },
   "zelo": {
     "displayName": "Zelo",
@@ -134916,7 +135069,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.szzmexp.com/list/9"
   },
   "zhencheng-international": {
     "displayName": "Zhencheng International Logistics",
@@ -134958,7 +135112,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://47.115.23.24:5001/#/tracking",
+    "helpUrl": "http://www.zygj828.com/index.php?c=category&id=8"
   },
   "zhicheng-international": {
     "displayName": "Zhicheng International",
@@ -135001,7 +135157,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.zhizunda.com/"
   },
   "zhongfei-international": {
     "displayName": "Zhongfei International",
@@ -135083,7 +135240,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.ztjyun.com/WebSite/Contact"
   },
   "zhongyida-international": {
     "displayName": "Zhongyida International",
@@ -135103,7 +135261,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.zydgj.cn/",
+    "helpUrl": "http://www.zydgj.cn/?contact/"
   },
   "ziing": {
     "displayName": "Ziing",
@@ -135314,7 +135474,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://abe.oms.goto56.com/guest-track?companyId=1895399876775129089",
+    "helpUrl": "http://www.abeexp.com/page159"
   },
   "acs-worldwide-express": {
     "displayName": "ACS Worldwide Express",
@@ -135740,7 +135902,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.aqrum.com/contact.asp"
   },
   "aus-express": {
     "displayName": "AUSExpress",
@@ -135759,7 +135922,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.aus-express.com/"
   },
   "bahrain-post": {
     "displayName": "Bahrain Post",
@@ -136072,7 +136236,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://1.12.49.84:20000/outtrack?companyId=40",
+    "helpUrl": "http://www.chhto.com/p-contact.html"
   },
   "cn56": {
     "displayName": "Cn56",
@@ -136090,7 +136256,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.china-56.cn/col.jsp?id=124",
+    "helpUrl": "http://www.china-56.cn/col.jsp?id=102"
   },
   "cntoin": {
     "displayName": "CNTOIN",
@@ -136109,7 +136277,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.cntoin.com/"
   },
   "condor-cargo": {
     "displayName": "Condor Cargo",
@@ -136416,7 +136585,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.hhyexpress.com/h-col-102.html"
   },
   "hilife": {
     "displayName": "Hi-Life",
@@ -136475,7 +136645,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.hotsin-cargo.com/Contact/index.html"
   },
   "huahang-jiyun": {
     "displayName": "HuaHang Express",
@@ -136685,7 +136856,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://user.mx-56.com/",
+    "helpUrl": "http://www.mx-56.com/h-col-102.html"
   },
   "oman-air-cargo": {
     "displayName": "Oman Air Cargo",
@@ -136894,7 +137067,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.szbl56.com/index.php?catid=13"
   },
   "sinoair": {
     "displayName": "Sinoair",
@@ -136998,7 +137172,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.sprintpack.com.cn/customerservice.html"
   },
   "ssd-express": {
     "displayName": "SSD",
@@ -137059,7 +137234,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://ets.feizhou56.cn/",
+    "helpUrl": "http://www.etongs.cn/Index/about.html?type=2"
   },
   "taishi-freight": {
     "displayName": "TaiShi Freight",
@@ -137079,7 +137256,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.gztaishi.com/products.aspx?nid=3&typeid=12",
+    "helpUrl": "http://www.gztaishi.com/contactus.aspx?nid=1&typeid=163"
   },
   "tuowei-tianhai": {
     "displayName": "Tuowei Tianhai",
@@ -138220,7 +138399,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.jingleexpressx.com/",
+    "helpUrl": "http://www.jingleexpressx.com/#/contact-way"
   },
   "jusda": {
     "displayName": "JUSDA",
@@ -138410,7 +138591,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.klv56.com/index.php?catid=13"
+    "helpUrl": "http://www.klv56.com/index.php?catid=13",
+    "trackingSearchUrl": "http://120.79.69.85/guest-track?companyId=1509095506715103233"
   },
   "lantumeng": {
     "displayName": "Lantumeng",
@@ -138602,7 +138784,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.mahangguoji.com/Contact/contact.html"
+    "helpUrl": "http://www.mahangguoji.com/Contact/contact.html",
+    "trackingSearchUrl": "http://www.mahangguoji.com/"
   },
   "mai-cargo": {
     "displayName": "MAI Cargo",
@@ -138765,7 +138948,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.haiouoms.com/mingrui/",
+    "helpUrl": "http://www.szmr56.cn/szmr56/bk_25258526.html"
   },
   "msc-air-cargo": {
     "displayName": "MSC Air Cargo",
@@ -138884,7 +139069,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://niceexpress.net/main.htm",
+    "helpUrl": "http://niceexpress.net/gedi.htm"
   },
   "nor-lines": {
     "displayName": "Nor Lines",
@@ -138981,7 +139168,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.omniehub.com/track_and_price.html"
   },
   "orcargo": {
     "displayName": "ORCARGO",
@@ -139199,7 +139387,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://rjexpress.cn/logisticsQuery",
+    "helpUrl": "http://rjexpress.cn/aboutus/contactus"
   },
   "sanmusha": {
     "displayName": "Sanmusha",
@@ -139495,7 +139685,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://sdg-sc.itdida.com/query.xhtml",
+    "helpUrl": "http://www.sdg-sc.com/lxwm"
   },
   "speed-logistics-global": {
     "displayName": "Speed Logistics Global",
@@ -140250,7 +140442,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://zygyl.gw.goto56.com/",
+    "helpUrl": "http://zygyl.gw.goto56.com/Contact/contact.html"
   },
   "zhengbo": {
     "displayName": "Zhengbo",
@@ -140292,7 +140486,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "helpUrl": "http://www.zwgji.com/?contact/"
+    "helpUrl": "http://www.zwgji.com/?contact/",
+    "trackingSearchUrl": "http://www.zwgji.com/"
   },
   "zhongou-chen": {
     "displayName": "Zhongou Chen International Logistics",
@@ -140313,7 +140508,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.gdzoc.net/col.jsp?id=102"
   },
   "zhoubotong": {
     "displayName": "Zhoubotong",
@@ -140374,7 +140570,9 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "http://www.zlantshipping.com/",
+    "helpUrl": "http://www.zlantshipping.com/h-col-107.html"
   },
   "triton-express": {
     "displayName": "Triton Express",
@@ -140427,7 +140625,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "comone-express",
+      "upstreamName": "ComOne Express"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -140435,7 +140634,8 @@ export const CARRIER_CAPABILITIES = {
       "CN",
       "MY"
     ],
-    "helpUrl": "https://www.com1logistics.com/"
+    "trackingUrlTemplate": "https://www.com1logistics.com/tracking.html?trackNo={trackingNumber}",
+    "trackingSearchUrl": "https://www.com1logistics.com/tracking.html"
   },
   "1sd": {
     "displayName": "1SD",
@@ -146362,7 +146562,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "kec-ecommerce",
+      "upstreamName": "KEC eCommerce"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -146370,7 +146571,9 @@ export const CARRIER_CAPABILITIES = {
       "HK",
       "CN"
     ],
-    "helpUrl": "https://kec.kln.com/en/contact-us/"
+    "helpUrl": "https://kec.kln.com/en/contact-us/",
+    "trackingUrlTemplate": "https://kec.kln.com/en/logistics-tracking/?tracking={trackingNumber}",
+    "trackingSearchUrl": "https://kec.kln.com/en/logistics-tracking/"
   },
   "kedaex": {
     "displayName": "KedaEX",
@@ -155189,7 +155392,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "http://www.tclcline.com.cn/Contact.html"
   },
   "tassili-airlines-cargo": {
     "displayName": "Domestic Airlines Cargo",

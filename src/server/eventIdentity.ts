@@ -227,14 +227,29 @@ export function sameInstantIdentities(
 
 /**
  * Whether two carriers' rows tell one scan to the letter: the same instant, stage, wording and place, apart from case
- * and spacing. Carriers that read one system give a handed-over parcel's scans so (DPD Group and DPD Germany, Yanwen
- * and the partner it hands its parcels to).
+ * and spacing (`samePlace`). Carriers that read one system give a handed-over parcel's scans so (DPD Group and DPD
+ * Germany, Yanwen and the partner it hands its parcels to, DHLink and GOFO).
  */
 function toTheLetter(scan: JsonObject, row: JsonObject): boolean {
   const instant = instantOf(scan);
-  const place = (event: JsonObject) => String(event.location ?? '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US');
   return Number.isFinite(instant) && instant === instantOf(row) && stageOf(scan) !== '' && stageOf(scan) === stageOf(row)
-    && wordingOf(scan) !== '' && wordingOf(scan) === wordingOf(row) && place(scan) === place(row);
+    && wordingOf(scan) !== '' && wordingOf(scan) === wordingOf(row) && samePlace(scan, row);
+}
+
+/**
+ * Two rows' places alike apart from case and spacing, or one place that only one of them names with its country after
+ * it, as `trackingPlace` reads a trailing country or country code: DHLink's "Carteret, NJ, US" is GOFO's "Carteret, NJ".
+ * A place that is no more than a country matches only the same country, and an empty place only an empty one.
+ */
+function samePlace(left: JsonObject, right: JsonObject): boolean {
+  const [first, second] = [placeOf(left), placeOf(right)];
+  if (first === second) return true;
+  if (first === '' || second === '') return false;
+  const [one, other] = [trackingPlace(String(left.location)), trackingPlace(String(right.location))];
+  const town = (place: string) => place.replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US');
+  const countriesAgree = one.country === null || other.country === null || one.country === other.country;
+  return countriesAgree && town(one.place) === town(other.place)
+    && (town(one.place) !== '' || (one.country !== null && one.country === other.country));
 }
 
 /**

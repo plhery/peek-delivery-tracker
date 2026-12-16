@@ -1321,8 +1321,8 @@ A parcel often changes carrier at the border. The origin history is always kept.
   policy reads the origin's rows as its own (Royal Mail's tracker answers for Parcelforce), the
   origin's scans that the partner lists at the same instant, matching by the policy, are left out
   of the check, so each scan is stored once (`sharedNetworkCopies`). Whatever the policies, an origin's
-  scan the partner gives to the letter (the same instant, stage, wording and place, as DPD Group and DPD
-  Germany give one parcel's scans), in its answer or in a row it stored, is one scan: it is left out of the
+  scan the partner gives to the letter (the same instant, stage, wording and place, the place with or without
+  its country after it, as DPD Group and DPD Germany or DHLink and GOFO give one parcel's scans), in its answer or in a row it stored, is one scan: it is left out of the
   check, also when a provider answers in the partner's place, and the partner's scan takes
   over such a row the origin stored (`handedOverTwins`). A partner whose lookup fails
   stops none of this: the origin is asked as it would have been, the partner's stored rows and

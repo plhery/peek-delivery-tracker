@@ -562,6 +562,21 @@ describe("a handed-over parcel's scans two carriers give to the letter", () => {
     expect([...sharedNetworkCopies([copy], [scan('dpd-de', 'hub')], 'dpd-de', 'dpd-group')]).toEqual(['dpd-group:hub']);
   });
 
+  it('takes a place with its country after it for the same place without it', () => {
+    // DHLink names the country after the place that GOFO, its US last mile, gives without it (synthetic).
+    const hub = (source: string, location: string) => scan(source, 'hub', { location });
+    for (const [earlier, later] of [['Example Town, NJ, US', 'Example Town, NJ'], ['Example Town, NJ, United States', 'EXAMPLE TOWN, NJ']]) {
+      expect([...sharedNetworkCopies([hub('dhlink', earlier!)], [hub('gofo', later!)], 'gofo', 'dhlink')]).toEqual(['dhlink:hub']);
+    }
+    expect([...handedOverTwins([hub('gofo', 'Example Town, NJ')], [scan('dhlink', 'stored', { location: 'Example Town, NJ, US' })], 'gofo', 'dhlink')])
+      .toEqual([['gofo:hub', 'dhlink:stored']]);
+    // Another country, another town, a country for a town or for no place at all is another place.
+    for (const [earlier, later] of [['Example Town, NJ, US', 'Example Town, NJ, CA'], ['Example Town, NJ, US', 'Other Town, NJ'],
+      ['Example Town, US', 'US'], ['US', '']]) {
+      expect(sharedNetworkCopies([hub('dhlink', earlier!)], [hub('gofo', later!)], 'gofo', 'dhlink').size).toBe(0);
+    }
+  });
+
   it('needs the same instant, stage, wording and place, and one twin each way', () => {
     for (const change of different) {
       expect(sharedNetworkCopies([scan('dpd-group', 'hub', change)], [scan('dpd-de', 'hub')], 'dpd-de', 'dpd-group').size).toBe(0);

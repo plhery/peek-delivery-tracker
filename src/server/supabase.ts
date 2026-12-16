@@ -705,8 +705,8 @@ export class SupabaseClient {
 
   /**
    * The parcels a check can still change: not delivered or returned, unless the delivery is
-   * only announced, or only a provider reported it and the carrier may yet dispute it, or the return
-   * is held while the carrier's later scans carry the parcel back, or was read lately (trackingSync.ts).
+   * only announced, or only a provider reported it and the carrier may yet dispute it, or came lately, or the
+   * return is held while the carrier's later scans carry the parcel back, or was read lately (trackingSync.ts).
    * A parcel its owner marked as delivered is left out: only a check of that parcel alone reads it again.
    */
   protected async activePackages(
@@ -717,6 +717,7 @@ export class SupabaseClient {
     return await this.everyCandidate('/rest/v1/packages', [
       ['select', select],
       ['or', `(current_stage.not.in.(delivered,returned),last_status_text.eq.TO_BE_DELIVERED,carrier_data->>unconfirmed_delivery_until.gt."${now}",carrier_data->>return_held.eq.true,`
+        + `and(current_stage.eq.delivered,carrier_data->>delivery_followed_until.gt."${now}"),`
         + `and(current_stage.eq.returned,carrier_data->>return_followed_until.gt."${now}"))`],
       ['marked_delivered_at', 'is.null'],
       ...filters,

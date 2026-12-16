@@ -16,6 +16,13 @@ export const UNCONFIRMED_DELIVERY_MS = 3 * 24 * 60 * 60_000;
  */
 export const RETURN_FOLLOWED_MS = 3 * 24 * 60 * 60_000;
 
+/**
+ * A delivery the parcel's own carrier reported is checked daily until this long after the delivery's scan
+ * (`delivery_followed_until` in `carrier_data`): the carrier can scan the parcel again after it, as USPS does a
+ * mailbox delivery whose forwarding order expired, then the parcel's return to its sender.
+ */
+export const DELIVERY_FOLLOWED_MS = 7 * 24 * 60 * 60_000;
+
 const FINAL_STAGES = new Set(['delivered', 'returned']);
 const VALID_STAGES = new Set<string>(STAGES);
 

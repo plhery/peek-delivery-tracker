@@ -78,7 +78,7 @@ import { collectedPickupPoint } from './collectedPickupPoint';
 import { afterSameDayScans } from './dayScans';
 import { aheadOfCheck, datedAfterCheck, insteadOfAheadLine, scanKey, storedAheadOfCheck, withoutAheadWatermark, withoutFutureSummary } from './futureScans';
 import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, hasUnresolvedDirectCurrent, localClockCarrier } from './directLocalHistory';
-import { carrierMovedAt, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
+import { carrierMovedAt, DELIVERY_FOLLOWED_MS, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { DIRECT_HISTORY, directHistory, heldRows } from './providerCopies';
 import { currentCarrier, earlierCarrier } from './relayCopies';
 import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
@@ -1088,8 +1088,10 @@ function cadenceDue(
   // late in one window is not followed by another as the next opens.
   const minimum = minimumMinutes(parcel, now);
   if (minimum && now.getTime() < lastChecked + minimum * 60_000 - RUN_SPREAD_MS) return false;
-  // Archived, daily around the clock, as is a delivery its carrier may yet dispute.
-  if (archived || unconfirmedDelivery(parcel, now)) return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
+  // Archived, daily around the clock, as is a delivery its carrier may yet dispute or scan the parcel again after.
+  if (archived || unconfirmedDelivery(parcel, now) || followedDelivery(parcel, now)) {
+    return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
+  }
   // Returned lately: hourly, whoever waits for it, until `return_followed_until`.
   if (followedReturn(parcel, now)) return lastChecked < hourStart.toMillis();
   // A carrier waits for the parcel's delivery postcode, which the parcel asks the owner for, or its
@@ -1249,6 +1251,26 @@ function unconfirmedDelivery(parcel: JsonObject, now: Date): boolean {
 }
 
 /**
+ * A delivery the parcel's own carrier reported lately: checked daily until `delivery_followed_until`
+ * (DELIVERY_FOLLOWED_MS after the delivery's scan), as the carrier can scan a return or a problem after it.
+ */
+function followedDelivery(parcel: JsonObject, now: Date): boolean {
+  const until = isRecord(parcel.carrier_data) ? Date.parse(String(parcel.carrier_data.delivery_followed_until ?? '')) : Number.NaN;
+  return parcel.current_stage === 'delivered' && until > now.getTime();
+}
+
+/**
+ * Until when a delivery the parcel's own carrier reported is followed (`followedDelivery`): DELIVERY_FOLLOWED_MS after
+ * the newest delivery among its rows, when that is still ahead. A parcel added long after its delivery is not followed.
+ */
+function deliveryFollowedUntil(rows: readonly JsonObject[], now: Date): string | undefined {
+  const delivered = Math.max(Number.NEGATIVE_INFINITY, ...rows.filter((row) => row.stage === 'delivered')
+    .map((row) => Date.parse(String(row.occurred_at ?? ''))).filter(Number.isFinite));
+  const until = delivered + DELIVERY_FOLLOWED_MS;
+  return until > now.getTime() ? new Date(until).toISOString() : undefined;
+}
+
+/**
  * How long a due parcel has been due, from the minute it came due. A parcel stays due from the moment
  * its cadence comes round until its check, so a search between its last check, or its addition, and
  * now finds that minute; parcels that came due in the same minute have waited as long. 0 for one that
@@ -1302,7 +1324,7 @@ function measureOverdue(
 export function isOpenedParcelSyncDue(parcel: JsonObject, now: Date): boolean {
   const open = !['delivered', 'returned'].includes(String(parcel.current_stage))
     || parcel.last_status_text === 'TO_BE_DELIVERED' || unconfirmedDelivery(parcel, now) || returnHeld(parcel)
-    || followedReturn(parcel, now);
+    || followedReturn(parcel, now) || followedDelivery(parcel, now);
   return open && parcel.archived_at == null && isScheduledTrackingSyncDue(parcel, now, { opened: true });
 }
 
@@ -3960,6 +3982,12 @@ export class TrackingSyncService {
         if ((values.current_stage ?? previousStage) === 'returned' && typeof returnFollowed === 'string') {
           carrierData.return_followed_until = returnFollowed;
         }
+        // A delivery the parcel's own carrier reported keeps it checked daily for a while after the delivery's scan
+        // (`followedDelivery`): the carrier can scan a return or a problem after it. A provider's has its own follow-up.
+        const deliveryFollowed = previousStage === 'delivered' ? previousData.delivery_followed_until
+          : typeof result.tracking_provider === 'string' ? undefined : deliveryFollowedUntil(rowsOnceSaved(), now);
+        if ((values.current_stage ?? previousStage) === 'delivered' && typeof deliveryFollowed === 'string'
+          && Date.parse(deliveryFollowed) > now.getTime()) carrierData.delivery_followed_until = deliveryFollowed;
         // A parcel collected from its pickup point keeps the point once the carrier stops naming it.
         const collectedAt = collectedPickupPoint(parcel, carrierData, String(values.current_stage ?? previousStage),
           fetched.correction?.carrier ?? carrierId, [...stored, ...events]);

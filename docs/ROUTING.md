@@ -592,6 +592,7 @@ and providers scan parcels across every time zone.
 | Number no carrier or provider has seen (no carrier identified, no history, no input asked), or whose own carrier has not known or shown it for two days (`carrier:number_unknown`, `carrier:tracking_withheld`) | hourly for 6 h after it was added, then every 6 h, daily after 48 h, weekly after 7 days, around the clock; manual refresh still allowed. An account's parcel, with its rechecks on: 1, 3 and 7 days after it was added, then no more after 14 days (below). An account's parcel whose number points to a carrier (`routing.likely_carrier`, Carrier recognition, below): hourly, as a parcel waiting for its carrier's first scan, for 30 days after it was added |
 | Archived, with a new event in the last 30 days (from when it was added), and no alert on a link shared with someone | daily around the clock; manual refresh still allowed |
 | Delivered on a provider's word alone, which the parcel's carrier did not show (below) | daily around the clock for 3 days |
+| Delivered on its carrier's own word (below) | daily around the clock until 7 days after the delivery's scan |
 | Its carrier wrote its delivery in advance (`written_ahead_by`) for a day over 30 days ago, and no real scan came since: none dated after that step, none stored once checks stopped, nor the carrier's newest (`routing.last_event_at`) | not on schedule (`checks_stopped_at`, `writtenDeliveryChecksStop`); a manual refresh or a link opened still checks it, and a real scan puts it back on its cadence |
 
 A carrier the parcel is not filed under keeps that interval (`tracking.refresh.minMinutes`, or
@@ -783,7 +784,11 @@ delivery only a provider reported that the parcel's carrier did not show, checke
 (daily once archived) for 3 days after the check, or the replay of stored scans, that first
 read it (`return_followed_until`): a return read in error, or one its carrier calls off, would
 otherwise end the checks of a parcel someone waits for. A guest can turn a link's alert on
-until then.
+until then. A delivery its carrier reported is checked daily too, until 7 days after the
+delivery's scan (`delivery_followed_until`): a carrier can scan the parcel again after it, as
+USPS does a mailbox delivery whose forwarding order expired, then the parcel's return to its
+sender, which replaces the delivery (Older or regressing result, below). A delivery over 7 days
+old when a check first reads it is not followed, and a link's alerts still end at the delivery.
 
 **A parcel its owner marked as delivered** ([ARCHITECTURE.md](ARCHITECTURE.md)) leaves the
 schedule and opening it queues no check: its owner has it. A scan stored after the mark, or
@@ -815,7 +820,8 @@ on is checked every 6 hours, as an account's parcel nobody waits for is (above):
 carrier is known for asks every provider in turn. A scheduled run takes at most `MAX_ONE_OFF_PACKAGES_PER_SYNC` lookups (`src/server/trackingSync.ts`), the longest due, whether someone waits
 for them or not, and checks them in its order (above). Their own checks queue behind every account's
 own check and go ahead of the scheduled run (above). A delivered or returned one is not checked, but for a
-delivery only a provider reported and a return read lately (above).
+delivery only a provider reported and a return read lately (above); opening a link of one its carrier delivered
+lately (`delivery_followed_until`) checks it daily.
 
 **An account's parcel whose number nobody has seen for a day**, with
 `TRACKING_ENABLE_UNSEEN_RECHECKS=true` (off by default), leaves that cadence for three

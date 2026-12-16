@@ -1,5 +1,12 @@
 \set ON_ERROR_STOP on
 begin;
+-- Each call deletes the samples a week old: a vacuum soon after keeps the next calls from reading them again.
+do $$
+begin
+  assert (select reloptions from pg_class where oid = 'public.tracking_health_samples'::regclass)
+    @> array['autovacuum_vacuum_scale_factor=0.02'], 'Health samples wait for the default vacuum';
+end;
+$$;
 truncate public.tracking_health_samples, public.tracking_health_incidents;
 create function pg_temp.health_sample(subject text, healthy boolean, kind text default 'provider', package_id uuid default '10000000-0000-4000-8000-000000000001', attempt_id uuid default gen_random_uuid())
 returns jsonb language sql as $$

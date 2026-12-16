@@ -4,11 +4,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 // The account's screens stand in as plain words, and arrive when the test lets them.
 const mocks = vi.hoisted(() => ({ auth: {} as Record<string, unknown>, arrive: () => undefined as void, fetched: 0 }));
 vi.mock('./auth/AuthContext', () => ({ useAuth: () => mocks.auth }));
-/** The code as the next page will fetch it: it counts the fetch, and arrives when the test says. */
+/**
+ * The code as the next page will fetch it: it counts the fetch, and arrives when the test says, whether the page
+ * asked for it before or after: the module loader can take its time to reach the fetch.
+ */
 function accountScreens() {
+  let arrive!: () => void;
+  const arrived = new Promise<void>((resolve) => { arrive = resolve; });
+  mocks.arrive = arrive;
   vi.doMock('./AccountApplication', async () => {
     mocks.fetched += 1;
-    await new Promise<void>((resolve) => { mocks.arrive = resolve; });
+    await arrived;
     return {
       ApiAccount: ({ auth, demoAddress }: { auth: { status: string }; demoAddress: boolean }) => <p>{demoAddress ? 'The demo' : auth.status === 'authenticated' ? 'The deliveries' : 'The sign-in step'}</p>,
       DemoAccount: () => <p>The demo deliveries</p>,

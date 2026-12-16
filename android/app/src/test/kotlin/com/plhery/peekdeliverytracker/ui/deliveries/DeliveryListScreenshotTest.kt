@@ -50,9 +50,12 @@ import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.api.AppNotice
 import com.plhery.peekdeliverytracker.core.api.AppNoticeText
+import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.ShopId
+import com.plhery.peekdeliverytracker.core.api.ShopPause
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.ui.LocalStatusBarHidden
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -505,6 +508,39 @@ class DeliveryListScreenshotTest {
             parcelOrdersClient.keepFailure = IOException("Offline")
         }
         compose.screenshot("list_shop_found_light")
+    }
+
+    /** Two parcels only the phone follows, from amazon.fr, which signed the reader out: the banner at the list's top. */
+    @Test
+    fun shopUpdatesStopped() {
+        showShopStopped()
+        compose.screenshot("list_shop_stopped_light")
+    }
+
+    @Test
+    fun shopUpdatesStoppedInDark() {
+        showShopStopped(dark = true)
+        compose.screenshot("list_shop_stopped_dark")
+    }
+
+    /** The demo's first two parcels on their way as Amazon's own, from amazon.fr, signed out. */
+    private fun showShopStopped(dark: Boolean = false) {
+        val site = ParcelShop("amazon.fr", readAt = "2026-12-10T08:00:00Z", paused = ShopPause.SignedOut)
+        val all = DemoCards.parcels()
+        val stopped = all.filter { it.archivedAt == null && !it.isDelivered }.take(2).map { it.id }
+        val parcels = all.map { parcel ->
+            val index = stopped.indexOf(parcel.id)
+            if (index < 0) parcel else parcel.copy(
+                carrier = CarrierId.AmazonLogistics, trackingNumber = "TBA31234567890${index + 1}", shop = site,
+                fromShop = FromShop(ShopId.Amazon, "Amazon"),
+            )
+        }
+        show(dark = dark, parcels = parcels, session = reader) {
+            shopImportFake.offer = ShopImportFixtures.offer()
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+        }
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
     }
 
     /** The reader's list as a read of amazon.fr, due as Peek opens, leaves it; the stores as [prepare] leaves them. */

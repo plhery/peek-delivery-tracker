@@ -81,6 +81,44 @@ class ShopOrdersTests {
         assertEquals(listOf("Sign in", "Confirm it’s you", "Connect"), listOf(ShopPause.SignedOut, ShopPause.Check, ShopPause.Disconnected).map { localizer.text(it.buttonKey) })
     }
 
+    @Test
+    fun theListsBannersAreOneForEachSiteAndWhyCountingTheirParcels() {
+        val stopped = listOf(
+            phoneFollowed().copy(id = UUID(0, 11)),
+            phoneFollowed(ShopPause.Check).copy(id = UUID(0, 12)),
+            phoneFollowed().copy(id = UUID(0, 13)),
+            phoneFollowed().copy(id = UUID(0, 14), shop = ParcelShop("amazon.de", readAt = "2026-12-10T08:00:00Z", paused = ShopPause.SignedOut)),
+            // Still moving: no banner.
+            phoneFollowed(paused = null).copy(id = UUID(0, 15)),
+            phoneFollowed().copy(id = UUID(0, 16), archivedAt = "2026-12-12T10:00:00Z"),
+        )
+        val banners = shopStoppedBanners(stopped)
+        assertEquals(
+            listOf(
+                ShopStoppedBanner("amazon.fr", ShopPause.SignedOut, 2),
+                ShopStoppedBanner("amazon.fr", ShopPause.Check, 1),
+                ShopStoppedBanner("amazon.de", ShopPause.SignedOut, 1),
+            ),
+            banners,
+        )
+        assertEquals(emptyList<ShopStoppedBanner>(), shopStoppedBanners(listOf(phoneFollowed(paused = null))))
+        val first = banners.first()
+        assertEquals(
+            "amazon.fr signed you out. 2 parcels stopped updating.",
+            localizer.text(first.titleKey, mapOf("site" to first.site)) + " " + localizer.text(ShopStoppedBanner.COUNT_KEY, mapOf("count" to first.count)),
+        )
+        assertEquals("amazon.fr wants to confirm it’s you.", localizer.text(banners[1].titleKey, mapOf("site" to "amazon.fr")))
+        assertEquals("You disconnected amazon.fr.", localizer.text(ShopStoppedBanner("amazon.fr", ShopPause.Disconnected, 1).titleKey, mapOf("site" to "amazon.fr")))
+        assertEquals("1 parcel stopped updating.", localizer.text(ShopStoppedBanner.COUNT_KEY, mapOf("count" to 1)))
+        // The page's buttons, but Open for the check.
+        assertEquals(listOf("Sign in", "Open", "Connect"), ShopPause.entries.map { localizer.text(ShopStoppedBanner("amazon.fr", it, 1).buttonKey) })
+        // Counted once for each site and why while the app runs.
+        assertTrue(ShopShown.takeBanner(first))
+        assertFalse(ShopShown.takeBanner(first.copy(count = 3)))
+        assertTrue(ShopShown.takeBanner(banners[1]))
+        assertTrue(ShopShown.takeBanner(banners[2]))
+    }
+
     // An order's status
 
     @Test

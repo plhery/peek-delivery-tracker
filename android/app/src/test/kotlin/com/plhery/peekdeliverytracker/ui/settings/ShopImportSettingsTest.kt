@@ -21,6 +21,13 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShopConnection
 import com.plhery.peekdeliverytracker.core.ShopConnections
+import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
+import com.plhery.peekdeliverytracker.core.api.ShopId
+import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
+import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.UserDefaults
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.shopProfile
@@ -228,12 +235,13 @@ class ShopImportSettingsTest {
         show { shopImportFake.offer = offer() }
         tap(SETTINGS_SHOP_IMPORT)
         assertEquals("shop-import", source.views.last())
-        assertTrue(shows(text("shopImport.whenOpen")))
+        // None connected here: the shops under Shops.
+        assertTrue(shows(text("shopImport.shops").uppercase()))
+        assertFalse(shows(text("shopImport.moreShops").uppercase()))
         assertEquals("Amazon, ${text("shopImport.connect")}", words(shopImportShopTag("amazon")))
         for (shop in listOf("vinted", "aliexpress", "temu", "ebay", "shein")) assertFalse(exists(shopImportShopTag(shop)))
 
         back()
-        assertFalse(shows(text("shopImport.whenOpen")))
         assertEquals("account", source.views.last())
     }
 
@@ -249,7 +257,8 @@ class ShopImportSettingsTest {
         val aliExpress = mapOf("shop" to "AliExpress")
         assertTrue(shows(localizer.text("shopImport.shop.title", aliExpress)))
         assertTrue(shows(localizer.text("shopImport.promisePassword", aliExpress)))
-        assertEquals("${localizer.text("shopImport.site", aliExpress)}, aliexpress.com", words(SHOP_IMPORT_SITE))
+        // Its one open site has no row to pick it.
+        assertFalse(exists(SHOP_IMPORT_SITE))
         assertTrue(shows(localizer.text("shopImport.continue", aliExpress)))
     }
 
@@ -266,17 +275,17 @@ class ShopImportSettingsTest {
         assertTrue(password.top >= find.bottom)
         assertFalse(shows(text("shopImport.promisePhone")))
         assertFalse(shows(text("shopImport.bg.title")))
-        assertEquals("${amazonText("shopImport.site")}, amazon.fr", words(SHOP_IMPORT_SITE))
+        assertFalse(exists(SHOP_IMPORT_SITE))
         assertFalse(exists(SHOP_IMPORT_SITE_PICKER))
         assertTrue(exists(SHOP_IMPORT_CONTINUE))
 
         // Back to the shops page, then to Settings.
         back()
         assertFalse(shows(amazonText("shopImport.shop.title")))
-        assertTrue(shows(text("shopImport.whenOpen")))
+        assertTrue(exists(shopImportShopTag("amazon")))
         back()
         assertTrue(exists(SETTINGS_SHOP_IMPORT))
-        assertFalse(shows(text("shopImport.whenOpen")))
+        assertFalse(exists(shopImportShopTag("amazon")))
     }
 
     /**
@@ -296,6 +305,84 @@ class ShopImportSettingsTest {
         val names = listOf("amazon.fr · France", "amazon.de · Germany", "amazon.it · Italy")
         val tops = names.map { name -> compose.onAllNodes(hasText(name)).fetchSemanticsNodes().single().boundsInRoot.top }
         assertEquals(tops.sorted(), tops)
+    }
+
+    /**
+     * A shop with a site connected here comes first, under Connected, saying how many of its parcels are in Peek and
+     * when it was last read; the others follow under More shops, each with Connect.
+     */
+    @Test
+    fun theShopsConnectedHereComeFirst() {
+        val defaults = MemoryDefaults()
+        ShopConnections(defaults).connected(UUID(0, 7), "aliexpress", "aliexpress.com", background = false)
+        ShopConnections(defaults).ended(UUID(0, 7), "aliexpress.com", ShopReadResultRequestOutcome.Read)
+        show(defaults = defaults) { shopImportFake.offer = offer(amazon(), aliExpress()) }
+        tap(SETTINGS_SHOP_IMPORT)
+        val connected = compose.onNode(hasText(text("shopImport.connected").uppercase())).fetchSemanticsNode().boundsInRoot
+        val more = compose.onNode(hasText(text("shopImport.moreShops").uppercase())).fetchSemanticsNode().boundsInRoot
+        val aliExpress = node(shopImportShopTag("aliexpress")).fetchSemanticsNode().boundsInRoot
+        val amazon = node(shopImportShopTag("amazon")).fetchSemanticsNode().boundsInRoot
+        assertTrue(connected.bottom <= aliExpress.top && aliExpress.bottom <= more.top && more.bottom <= amazon.top)
+        val line = localizer.text("shopImport.rowInPeek", mapOf("count" to 0, "age" to "")).substringBefore(" · ")
+        assertTrue(words(shopImportShopTag("aliexpress")).orEmpty(), words(shopImportShopTag("aliexpress")).orEmpty().startsWith("AliExpress, $line · "))
+        assertFalse(shows(text("shopImport.shops").uppercase()))
+        assertEquals("Amazon, ${text("shopImport.connect")}", words(shopImportShopTag("amazon")))
+    }
+
+    /**
+     * A shop's screen: its card says it is connected and that each new order is added by itself, with Read now; under In
+     * Peek, its parcels neither delivered nor archived, the one expected soonest first, then its orders waiting for it,
+     * each opening its page from the deliveries as it is counted. Another shop's order and a delivered parcel aren't
+     * there; a shop with none of them has no group.
+     */
+    @Test
+    fun theShopsScreenSaysHowItStandsAndWhatOfItIsInPeek() {
+        val defaults = MemoryDefaults()
+        // Read in the background already, so the screen doesn't ask.
+        ShopConnections(defaults).connected(UUID(0, 7), "amazon", "amazon.fr", background = true)
+        ShopConnections(defaults).ended(UUID(0, 7), "amazon.fr", ShopReadResultRequestOutcome.Read)
+        val all = DemoCards.parcels().filter { it.archivedAt == null }
+        val (later, sooner) = all.filter { !it.isDelivered }.take(2)
+        val site = ParcelShop("amazon.fr", readAt = "2026-12-10T08:00:00Z")
+        val parcels = listOf(
+            later.copy(shop = site, expectedDelivery = "2026-12-30"),
+            sooner.copy(shop = site, expectedDelivery = "2026-12-28"),
+            all.first { it.isDelivered }.copy(shop = site),
+        )
+        val waiting = ParcelOrder(UUID(1, 1), "Paperback notebook", createdAt = "2026-12-09T10:00:00Z", fromShop = FromShop(ShopId.Amazon, "Amazon"))
+        val elsewhere = ParcelOrder(UUID(1, 2), "Desk lamp", createdAt = "2026-12-09T10:00:00Z", fromShop = FromShop(ShopId.Temu, "Temu"))
+        show(defaults = defaults) {
+            this.parcels.value = parcels + DemoCards.parcels().filter { it.id !in parcels.map(Parcel::id) }
+            parcelOrdersClient.orders = listOf(waiting, elsewhere)
+            shopImportFake.offer = offer()
+        }
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        assertTrue(shows(text("shopImport.connected")))
+        assertTrue(shows(text("shopImport.promiseFind")))
+        assertTrue(exists(SHOP_IMPORT_READ_NOW))
+        assertTrue(exists(SHOP_IMPORT_IN_PEEK))
+        val tops = listOf(sooner.id, later.id, waiting.id).map { node(shopImportHeldTag(it)).fetchSemanticsNode().boundsInRoot.top }
+        assertEquals(tops.sorted(), tops)
+        assertFalse(exists(shopImportHeldTag(parcels[2].id)))
+        assertFalse(exists(shopImportHeldTag(elsewhere.id)))
+        assertTrue(words(shopImportHeldTag(waiting.id)).orEmpty().startsWith("Paperback notebook, "))
+
+        tap(shopImportHeldTag(sooner.id))
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-shop-parcel-open"))
+        assertFalse(deliveries.showingAccount)
+        assertEquals(listOf(sooner.id), deliveries.navigator.navigation.path)
+    }
+
+    @Test
+    fun aShopWithNothingInPeekHasNoInPeekGroup() {
+        val defaults = MemoryDefaults()
+        ShopConnections(defaults).connected(UUID(0, 7), "amazon", "amazon.fr", background = false)
+        show(defaults = defaults) { shopImportFake.offer = offer() }
+        tap(SETTINGS_SHOP_IMPORT)
+        tap(shopImportShopTag("amazon"))
+        assertTrue(exists(SHOP_IMPORT_READ_NOW))
+        assertFalse(exists(SHOP_IMPORT_IN_PEEK))
     }
 
     /** A shop paused on every site it was open on says so, and Connect is not there. */

@@ -199,6 +199,13 @@ internal class ShopRead(
     var progress by mutableFloatStateOf(0f)
         private set
 
+    /**
+     * The list as far as the read has come: the lines its orders pages give, each updated as its Track page is read;
+     * null before the orders pages are read, and once the read ends, when the list it ends with takes its place.
+     */
+    var partial by mutableStateOf<ShopPickList?>(null)
+        private set
+
     /** What the server is told of the read, once it has ended. */
     var outcome: ShopReadResultRequestOutcome? = null
         private set
@@ -334,6 +341,9 @@ internal class ShopRead(
         var asked = 0
         var sharing = true
         readAt = now()
+        // The list as far as the read has come, once the orders pages are read, then as each Track page is.
+        val fill = { partial = shopPickList(orders, readings, inPeek, rules.name, added, shares) }
+        fill()
         tracks.forEachIndexed { index, box ->
             progress = (pages + index).toFloat() / (pages + tracks.size)
             val answer = box.track?.let { open(page, it) } ?: return@forEachIndexed
@@ -341,13 +351,15 @@ internal class ShopRead(
             val parcel = answer.parcel
             if (answer.page != TRACK || answer.understood != true || parcel == null) return@forEachIndexed
             readings[box.key] = parcel
-            if (!sharing || asked >= MOST_SHARES || !shopShares(parcel, box.key, rules.name, inPeek, added)) return@forEachIndexed
-            asked++
-            when (val shared = share(page, box.key)) {
-                is Shared.Link -> shares[box.key] = shared.link
-                Shared.None -> sharing = false
-                is Shared.Failed -> source.action("shop-import-share-failed", reason = shared.why)
+            if (sharing && asked < MOST_SHARES && shopShares(parcel, box.key, rules.name, inPeek, added)) {
+                asked++
+                when (val shared = share(page, box.key)) {
+                    is Shared.Link -> shares[box.key] = shared.link
+                    Shared.None -> sharing = false
+                    is Shared.Failed -> source.action("shop-import-share-failed", reason = shared.why)
+                }
             }
+            fill()
         }
         progress = 1f
         imports.keep(account, site.site, ShopReadKept(readAt, orders, readings, shares))
@@ -574,6 +586,7 @@ internal class ShopRead(
     private fun end(state: ShopReadState, outcome: ShopReadResultRequestOutcome): ShopReadResultRequestOutcome {
         this.state = state
         this.outcome = outcome
+        partial = null
         return outcome
     }
 
@@ -731,9 +744,9 @@ internal class ShopRead(
         if (pick.pickable && pick.key !in done && !adding) ticks[pick.key] = on
     }
 
-    /** Ticks every line that can be. */
-    fun tickAll(list: ShopPickList) {
-        if (!adding) list.picks.filter { it.pickable && it.key !in done }.forEach { ticks[it.key] = true }
+    /** Ticks every line of [picks] that can be: those the list shows. */
+    fun tickAll(picks: List<ShopPick>) {
+        if (!adding) picks.filter { it.pickable && it.key !in done }.forEach { ticks[it.key] = true }
     }
 
     /** The lines ticked, with their orders. */

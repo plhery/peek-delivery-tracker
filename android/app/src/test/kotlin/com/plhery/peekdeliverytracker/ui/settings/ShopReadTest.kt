@@ -29,6 +29,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopLinkParcelConfidence
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
+import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.PHONE
@@ -165,6 +166,11 @@ class ShopReadTest {
 
     private fun counted(name: String) = source.actions.indices.filter { source.actions[it] == name }.map { source.reasons[it] }
 
+    /** Opens the row the delivered lines fold into, where they are folded. */
+    private fun unfoldDelivered() {
+        if (!exists(lamp)) tap(SHOP_READ_DELIVERED)
+    }
+
     private val kettle = shopReadPickTag(key(KETTLE, "S1"))
     private val tea = shopReadPickTag(key(KETTLE, "S2"))
     private val notebook = shopReadPickTag("$NOTEBOOK/")
@@ -195,12 +201,16 @@ class ShopReadTest {
         assertEquals(listOf(ORDERS, track(KETTLE, "S1"), track(KETTLE, "S2"), track(LAMP, "S4")), page.loads)
         assertTrue(page.scripts.isNotEmpty() && page.scripts.all { it.contains("\"amazon.fr\"") })
 
-        // On their way and not shipped ticked; delivered not; the gift card can't be.
+        // On their way and not shipped ticked; delivered folded into its row, and not once it opens; the gift card, with
+        // nothing to track, isn't listed.
         assertEquals(ToggleableState.On, tick(kettle))
         assertEquals(ToggleableState.On, tick(tea))
         assertEquals(ToggleableState.On, tick(notebook))
+        assertFalse(exists(lamp))
+        unfoldDelivered()
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-delivered-open"))
         assertEquals(ToggleableState.Off, tick(lamp))
-        assertNull(tick(giftCard))
+        assertFalse(exists(giftCard))
         // Each a card as the main screen draws a parcel's: its carrier, the day it was ordered, its first item for its name,
         // the shop, which package of the order it is, and the shop's words for where it is.
         assertEquals("La Poste / Colissimo, Ordered Thu 10 Dec, $KETTLE_NAME, From Amazon, Package 1 of 2, Arriving Tuesday", heard(kettle))
@@ -267,6 +277,7 @@ class ShopReadTest {
             assertNull(tick(line))
             assertTrue(heard(line), heard(line).endsWith(localizer.text("shopImport.pick.inPeek")))
         }
+        unfoldDelivered()
         assertEquals(ToggleableState.Off, tick(lamp))
         assertTrue(exists(SHOP_READ_ALL))
         // Nothing ticked: Done alone.
@@ -289,6 +300,7 @@ class ShopReadTest {
         assertEquals(3, counted("shop-import-auto-add").size)
         assertEquals(2, source.additions.size)
         assertTrue(shows(localizer.text("shopImport.pick.title")))
+        unfoldDelivered()
         assertEquals(ToggleableState.Off, tick(lamp))
     }
 
@@ -381,6 +393,7 @@ class ShopReadTest {
         assertEquals(listOf(followed, followed), source.shopImportFake.readings.map { it.first })
         // The lamp is still there to pick; the parcels added aren't.
         assertNull(tick(tea))
+        unfoldDelivered()
         assertEquals(ToggleableState.Off, tick(lamp))
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read, "amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
     }
@@ -501,19 +514,30 @@ class ShopReadTest {
     @Test
     fun ordersAllInPeekAreListedAsSuch() {
         read(FakeShop.pages())
+        unfoldDelivered()
         tap(SHOP_READ_ALL)
         press(SHOP_READ_ADD)
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER, LAMP_NUMBER), source.additions.map { it.trackingNumber })
         assertFalse(exists(SHOP_READ))
+        // Peek follows the lamp, the last added, as delivered; the next read opens no Track page for it.
+        val lampParcel = source.parcels.value.last()
+        val handed = TrackingEvent(
+            id = UUID.randomUUID(), packageId = lampParcel.id, stage = TrackingStage.Delivered, description = "",
+            occurredAt = "2026-12-13T10:00:00Z",
+        )
+        source.parcels.value = source.parcels.value.dropLast(1) + lampParcel.copy(trackingEvents = listOf(handed))
         tap(SHOP_IMPORT_READ_NOW)
         repeat(10) { settle() }
         assertTrue(exists(SHOP_READ_ALL_IN_PEEK))
         assertFalse(exists(SHOP_READ_NOTHING))
         assertFalse(exists(SHOP_READ_ADD))
-        for (line in listOf(kettle, tea, notebook, lamp)) {
+        for (line in listOf(kettle, tea, notebook)) {
             assertTrue(exists(line))
             assertNull(tick(line))
         }
+        // The delivered lamp, in Peek, isn't listed, nor its fold.
+        assertFalse(exists(lamp))
+        assertFalse(exists(SHOP_READ_DELIVERED))
         assertEquals(ShopReadResultRequestOutcome.Nothing, source.shopImportFake.results.last().second)
         assertTrue(shows(localizer.text("shopImport.allInPeek.title")))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
@@ -623,6 +647,7 @@ class ShopReadTest {
         assertFalse(exists(SHOP_READ_SEND_OFFER))
         // The kettle the read added is in Peek; a list shown again adds nothing by itself.
         assertNull(tick(kettle))
+        unfoldDelivered()
         assertEquals(ToggleableState.Off, tick(lamp))
         assertTrue(shows(localizer.text("shopImport.pick.title")))
         assertEquals(3, counted("shop-import-auto-add").size)
@@ -653,6 +678,7 @@ class ShopReadTest {
         assertTrue(heard(kettle), heard(kettle).startsWith("La Poste / Colissimo") && heard(kettle).endsWith(localizer.text("shopImport.pick.inPeek")))
         // The notebook's card is its order's: the order's day and status, not the shop's line.
         assertEquals("Amazon, ordered Wed 9 Dec, Paperback notebook, Waiting for Amazon to ship, ${localizer.text("shopImport.pick.inPeek")}", heard(notebook))
+        unfoldDelivered()
         assertEquals(ToggleableState.Off, tick(lamp))
         press(SHOP_READ_DONE)
 
@@ -689,8 +715,9 @@ class ShopReadTest {
     }
 
     /**
-     * A parcel a read adds is described as it goes in: the kettle's, whose name is its item cut short, has the full name
-     * in its note; the shop is named on each; an order kept without a number isn't a parcel to describe.
+     * A parcel a read adds is described as it goes in: the kettle's and the tea's, whose names are their items cut short,
+     * have the full names in their notes; the shop is named on each; an order kept without a number isn't a parcel to
+     * describe.
      */
     @Test
     fun aParcelAddedByAReadIsDescribedAsItGoesIn() {
@@ -698,7 +725,7 @@ class ShopReadTest {
         val kettleParcel = source.parcels.value.single { it.trackingNumber == CARRIER_NUMBER }
         val teaParcel = source.parcels.value.single { it.trackingNumber == AMAZON_NUMBER }
         assertEquals(
-            listOf(Triple(kettleParcel.id, "Amazon", KETTLE_NAME), Triple<UUID, String?, String?>(teaParcel.id, "Amazon", null)),
+            listOf(Triple(kettleParcel.id, "Amazon", KETTLE_NAME), Triple<UUID, String?, String?>(teaParcel.id, "Amazon", TEA)),
             source.descriptions,
         )
         assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), counted("shop-import-described"))

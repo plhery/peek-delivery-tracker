@@ -7,6 +7,7 @@ import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -15,6 +16,7 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShopShown
+import com.plhery.peekdeliverytracker.core.ShopStoppedBanner
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -144,7 +146,7 @@ class ShopStoppedTest {
         // Its carrier follows the other, and the third is delivered: they have no line, and all three wear the shop's pill.
         assertEquals(1, compose.onAllNodesWithTag(CARD_SHOP_LINE, useUnmergedTree = true).fetchSemanticsNodes().size)
         assertEquals(3, badges())
-        assertEquals(listOf(Triple("shop-stopped-shown", "signed_out", "card")), counted())
+        assertEquals(listOf(Triple("shop-stopped-shown", "signed_out", "card")), counted().filter { it.third == "card" })
     }
 
     @Test
@@ -152,7 +154,7 @@ class ShopStoppedTest {
         show(parcels(shop = null))
         assertEquals(1, lines(stoppedLine))
         assertEquals(0, badges())
-        assertEquals(listOf(Triple("shop-stopped-shown", "signed_out", "card")), counted())
+        assertEquals(listOf(Triple("shop-stopped-shown", "signed_out", "card")), counted().filter { it.third == "card" })
     }
 
     @Test
@@ -160,7 +162,53 @@ class ShopStoppedTest {
         show(parcels(paused = null))
         assertEquals(0, lines(stoppedLine))
         assertFalse(says(text("parcel.shopStopped")))
+        assertFalse(exists(listShopStoppedTag(ShopStoppedBanner("amazon.fr", ShopPause.SignedOut, 1))))
         assertEquals(emptyList<Triple<String, String?, String?>>(), counted())
+    }
+
+    // The list's banner
+
+    /** "amazon.fr signed you out. 1 parcel stopped updating.", counted once, and its Sign in begins the site's sign-in. */
+    @Test
+    fun theListsBannerSaysWhichSiteStoppedHowManyAndSignsIn() {
+        show()
+        val banner = ShopStoppedBanner("amazon.fr", ShopPause.SignedOut, 1)
+        assertTrue(exists(listShopStoppedTag(banner)))
+        val words = text("shopImport.stopped.signedOut", mapOf("site" to "amazon.fr")) + " " + text("shopImport.stopped.count.many", mapOf("count" to 1))
+        assertTrue(words, says(words))
+        assertTrue(says(text("shopImport.signIn")))
+        assertEquals(listOf(Triple("shop-stopped-shown", "signed_out", "banner")), counted().filter { it.third == "banner" })
+
+        compose.onNodeWithTag(LIST_SHOP_STOPPED_BUTTON, useUnmergedTree = true).performClick()
+        settle()
+        assertEquals(Triple("shop-stopped-open", "signed_out", "banner"), counted().last())
+        assertTrue(deliveries.showingAccount)
+        assertTrue(exists(SHOP_SIGN_IN))
+        assertEquals(shopProfile(account, "amazon.fr"), source.shopPages.made.last().profile)
+    }
+
+    /** One banner for each site and reason, counting its parcels, each counted shown once with why. */
+    @Test
+    fun eachSiteAndReasonHasItsBanner() {
+        val all = DemoCards.parcels().filter { it.archivedAt == null && !it.isDelivered }
+        fun own(parcel: Parcel, site: String, paused: ShopPause, number: String) =
+            parcel.copy(carrier = CarrierId.AmazonLogistics, trackingNumber = number, shop = ParcelShop(site, paused = paused), fromShop = amazon)
+        show(
+            listOf(
+                own(all[0], "amazon.fr", ShopPause.SignedOut, "TBA312345678901"),
+                own(all[1], "amazon.fr", ShopPause.SignedOut, "TBA312345678902"),
+                own(all[2], "amazon.de", ShopPause.Check, "TBA312345678903"),
+            ),
+        )
+        assertTrue(exists(listShopStoppedTag(ShopStoppedBanner("amazon.fr", ShopPause.SignedOut, 2))))
+        assertTrue(exists(listShopStoppedTag(ShopStoppedBanner("amazon.de", ShopPause.Check, 1))))
+        assertTrue(says(text("shopImport.stopped.signedOut", mapOf("site" to "amazon.fr")) + " " + text("shopImport.stopped.count.many", mapOf("count" to 2))))
+        assertTrue(says(text("shopImport.stopped.check", mapOf("site" to "amazon.de")) + " " + text("shopImport.stopped.count.many", mapOf("count" to 1))))
+        assertEquals(
+            setOf(Triple("shop-stopped-shown", "signed_out", "banner"), Triple("shop-stopped-shown", "check", "banner")),
+            counted().filter { it.third == "banner" }.toSet(),
+        )
+        assertEquals(2, counted().count { it.third == "banner" })
     }
 
     // The page
@@ -207,9 +255,11 @@ class ShopStoppedTest {
         val parcels = parcels(ShopPause.Check)
         show(parcels, offered = false)
         openPage(parcels[0])
-        // Import from shops isn't offered: the notice says why, with nothing to press.
+        // Import from shops isn't offered: the notice says why, with nothing to press, and so does the list's banner.
         assertTrue(exists(PAGE_SHOP_STOPPED))
         assertFalse(says(text("shopImport.confirm")))
+        assertTrue(exists(listShopStoppedTag(ShopStoppedBanner("amazon.fr", ShopPause.Check, 1))))
+        assertFalse(exists(LIST_SHOP_STOPPED_BUTTON))
         compose.runOnUiThread { deliveries.shopSignIn("amazon.fr", checking = true) }
         assertEquals(ShopSiteAsk("amazon.fr", checking = true), deliveries.shopAsk)
     }
@@ -286,7 +336,7 @@ class ShopStoppedTest {
                 Triple("shop-stopped-shown", "signed_out", "page"),
                 Triple("shop-stopped-open", "signed_out", "page"),
             ),
-            counted(),
+            counted().filter { it.third != "banner" },
         )
         assertTrue(exists(SHOP_SIGN_IN))
         assertEquals(shopProfile(GUEST_SHOP_OWNER, "amazon.fr"), source.shopPages.made.last().profile)

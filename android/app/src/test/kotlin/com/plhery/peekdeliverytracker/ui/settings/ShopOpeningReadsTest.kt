@@ -45,6 +45,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesInbox
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.GUEST_SHOP_OWNER
+import com.plhery.peekdeliverytracker.ui.deliveries.LIST_SHOP_ADDED_CLOSE
 import com.plhery.peekdeliverytracker.ui.deliveries.LIST_SHOP_FOUND
 import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
@@ -105,8 +106,8 @@ class ShopOpeningReadsTest {
     /** The lines a read adds by itself: all but the delivered lamp. */
     private val added = lines - key(LAMP, "S4")
 
-    /** The names the read adds the kettle, the tea and the notebook with. */
-    private val names = "Synthetic kettle, 1.7 litres, brushed · Loose-leaf tea, 100 g · Paperback notebook"
+    /** The names the read adds the kettle and the tea with, on their way: the notification's words. */
+    private val names = "Synthetic kettle · Loose-leaf tea"
 
     /**
      * amazon.fr connected [ago] ago and not read since, its pages the fake shop's; then Peek opened on the parcel list,
@@ -228,9 +229,10 @@ class ShopOpeningReadsTest {
         assertTrue("keep Paperback notebook from Amazon 2026-12-09 ordered" in source.parcelOrdersClient.requests)
         assertEquals(List<String?>(3) { "amazon.fr" }, counted("shop-import-auto-add"))
         assertEquals(added, ShopImports(defaults).told(account, "amazon.fr"))
-        // The notification: how many, and their names; counted as it is posted.
+        // The notification: how many on their way, and their names, the notebook not shipped yet left out; counted as it
+        // is posted.
         val posted = requireNotNull(notification()) { "Nothing posted" }
-        assertEquals("3 Amazon packages added", posted.extras.getString(Notification.EXTRA_TITLE))
+        assertEquals("2 new parcels from Amazon", posted.extras.getString(Notification.EXTRA_TITLE))
         assertEquals(names, posted.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString())
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-added-shown"))
         assertTrue(counted("shop-import-bg-found-shown").isEmpty())
@@ -263,23 +265,33 @@ class ShopOpeningReadsTest {
     }
 
     /**
-     * The notification names three parcels at most, then how many more: "3 Amazon packages added" over their names,
-     * opening the site's list.
+     * The notification tells of the packages on their way alone: one by its name, with its carrier where Peek knows it and
+     * it isn't the shop's own, else from the shop; several by how many, over three names at most, then how many more;
+     * opening the site's list. An order not shipped yet tells of nothing.
      */
     @Test
-    fun theNotificationNamesThreeParcelsThenHowManyMore() {
+    fun theNotificationTellsOfThePackagesOnTheirWay() {
         val rules = amazon()
         val read = ShopRead(rules, rules.openSites.first(), "profile", "", "", account, ShopImports(defaults), ShopAddPace())
-        fun line(item: String) = ShopPick(item, ShopPick.Kind.OnTheWay, 1, 1, null, false, null, null, null, listOf(item), null) to
-            ShopPickOrder(null, null, listOf(item), emptyList())
-        val five = listOf("Kettle", "Tea", "Notebook", "Lamp", "Rug").map(::line)
-        val told = ShopBackgroundReads.notification(localizer, read, five)
-        assertEquals("5 Amazon packages added", told["title"])
+        fun line(item: String, kind: ShopPick.Kind = ShopPick.Kind.OnTheWay, number: String? = null, carrier: String? = null) =
+            ShopPick(item, kind, 1, 1, carrier, carrier == "Amazon", number, null, null, listOf(item), null) to
+                ShopPickOrder(null, null, listOf(item), emptyList())
+        val five = listOf("Kettle", "Tea", "Notebook", "Lamp", "Rug").map { line(it) }
+        val told = requireNotNull(ShopBackgroundReads.notification(localizer, read, five))
+        assertEquals("5 new parcels from Amazon", told["title"])
         assertEquals("Kettle · Tea · Notebook + 2 more", told["body"])
         assertEquals("shop_found", told["kind"])
         assertEquals("amazon.fr", told["shop_site"])
-        assertEquals("1 Amazon package added", ShopBackgroundReads.notification(localizer, read, five.take(1))["title"])
-        assertEquals("Kettle", ShopBackgroundReads.notification(localizer, read, five.take(1))["body"])
+        val notShipped = line("Paperback notebook", ShopPick.Kind.NotShipped)
+        assertEquals("2 new parcels from Amazon", ShopBackgroundReads.notification(localizer, read, five.take(2) + notShipped)?.get("title"))
+
+        val one = requireNotNull(ShopBackgroundReads.notification(localizer, read, listOf(line("Synthetic kettle", number = CARRIER_NUMBER, carrier = "Colissimo"), notShipped)))
+        assertEquals("Synthetic kettle is on its way", one["title"])
+        assertEquals("From Amazon, with La Poste / Colissimo.", one["body"])
+        // The shop's own delivery, or a carrier Peek doesn't know: from the shop alone.
+        assertEquals("From Amazon.", ShopBackgroundReads.notification(localizer, read, listOf(line("Tea", number = AMAZON_NUMBER, carrier = "Amazon")))?.get("body"))
+        assertEquals("From Amazon.", ShopBackgroundReads.notification(localizer, read, five.take(1))?.get("body"))
+        assertNull(ShopBackgroundReads.notification(localizer, read, listOf(notShipped)))
     }
 
     /** Not allowed to, or read lately with nothing waiting, a site isn't read while the app is closed, nor are the parcels. */
@@ -367,7 +379,7 @@ class ShopOpeningReadsTest {
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
         assertEquals(List<String?>(3) { "amazon.fr" }, counted("shop-import-auto-add"))
 
-        assertEquals("3 Amazon packages added, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+        assertEquals("Peek added 3 parcels from Amazon", words(LIST_SHOP_FOUND))
         assertEquals(listOf<String?>("amazon"), counted("shop-import-added-shown"))
         assertTrue(counted("shop-import-found-shown").isEmpty())
 
@@ -381,6 +393,19 @@ class ShopOpeningReadsTest {
         assertFalse(exists(SHOP_READ))
         assertFalse(exists(LIST_SHOP_FOUND))
         assertEquals(2, source.additions.size)
+        assertEquals(lines, ShopImports(defaults).seen(account, "amazon.fr"))
+    }
+
+    /** The line's × puts it away, counted: the finds' lists count as seen, as if they had been shown. */
+    @Test
+    fun theLinesCloseButtonPutsItAway() {
+        open()
+        assertTrue(exists(LIST_SHOP_FOUND))
+        tap(LIST_SHOP_ADDED_CLOSE)
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-added-close"))
+        assertTrue(counted("shop-import-added-open").isEmpty())
+        assertFalse(exists(LIST_SHOP_FOUND))
+        assertFalse(exists(SHOP_READ))
         assertEquals(lines, ShopImports(defaults).seen(account, "amazon.fr"))
     }
 
@@ -399,6 +424,7 @@ class ShopOpeningReadsTest {
         assertEquals(listOf<String?>("amazon"), counted("shop-import-found-shown"))
         assertTrue(counted("shop-import-added-shown").isEmpty())
 
+        assertFalse(exists(LIST_SHOP_ADDED_CLOSE))
         tap(LIST_SHOP_FOUND)
         assertEquals(listOf<String?>("amazon"), counted("shop-import-found-review"))
         assertTrue(exists(SHOP_READ_PICK))
@@ -420,7 +446,7 @@ class ShopOpeningReadsTest {
         open(ago = Duration.ofMinutes(10), inbox = inbox)
         assertTrue(source.shopPages.made.isEmpty())
         compose.runOnUiThread {
-            inbox.follow(notificationTap(mapOf("title" to "3 Amazon packages added", "body" to names, "kind" to "shop_found", "shop_site" to "amazon.fr")))
+            inbox.follow(notificationTap(mapOf("title" to "2 new parcels from Amazon", "body" to names, "kind" to "shop_found", "shop_site" to "amazon.fr")))
         }
         repeat(10) { settle() }
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-added-open"))
@@ -438,7 +464,7 @@ class ShopOpeningReadsTest {
         assertEquals(shopProfile(GUEST_SHOP_OWNER, "amazon.fr"), page.profile)
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
         assertNotNull(ShopConnections(defaults).connections(GUEST_SHOP_OWNER).single().read)
-        assertEquals("3 Amazon packages added, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+        assertEquals("Peek added 3 parcels from Amazon", words(LIST_SHOP_FOUND))
         assertEquals(listOf<String?>("amazon"), counted("shop-import-added-shown"))
         assertEquals(3, ShopImports(defaults).of(GUEST_SHOP_OWNER, "amazon.fr").size)
 
@@ -448,11 +474,17 @@ class ShopOpeningReadsTest {
         assertTrue(ShopImports(defaults).seen(account, "amazon.fr").isEmpty())
     }
 
-    /** Add on a find's list adds what the reader ticks there, as from Settings (the delivered lamp), and the list closes. */
+    /**
+     * Add on a find's list adds what the reader ticks there, as from Settings (the delivered lamp, once its row shows the
+     * delivered lines, counted), and the list closes.
+     */
     @Test
     fun addOnAFindsListAddsWhatIsTicked() {
         open()
         tap(LIST_SHOP_FOUND)
+        assertFalse(exists(shopReadPickTag(key(LAMP, "S4"))))
+        tap(SHOP_READ_DELIVERED)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-delivered-open"))
         tap(shopReadPickTag(key(LAMP, "S4")))
         press(SHOP_READ_ADD)
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-add"))

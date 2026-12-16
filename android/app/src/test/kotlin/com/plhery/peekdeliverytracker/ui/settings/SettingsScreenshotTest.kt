@@ -24,17 +24,24 @@ import androidx.core.graphics.Insets
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.NotificationPreset
 import com.plhery.peekdeliverytracker.core.ServerAnswer
 import com.plhery.peekdeliverytracker.core.ServerChoice
 import com.plhery.peekdeliverytracker.core.ServerSetting
+import com.plhery.peekdeliverytracker.core.ShopConnections
+import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.api.AddByEmailEntry
 import com.plhery.peekdeliverytracker.core.api.AddByEmailResult
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.InstanceResponse
 import com.plhery.peekdeliverytracker.core.api.InstanceResponsePush
 import com.plhery.peekdeliverytracker.core.api.NotificationPreferences
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
@@ -72,7 +79,8 @@ import org.robolectric.Shadows.shadowOf
  * rows before the server answers and their pages waiting for the offer; Add parcels by email's row, its page in light
  * and dark, and Gmail's steps open on its confirmation; Server's sheet on Peek's server, with a server found, one that
  * couldn't be reached, and on another server, in light and dark; a read of a shop's orders, the packages to
- * pick from in light and dark, what a read added by itself in light and dark, and a read with nothing to pick.
+ * pick from in light and dark, what a read added by itself in light and dark, a read with nothing to pick and one that
+ * failed in light and dark, and the shops page and a shop's screen with what of it is in Peek in light and dark.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -394,11 +402,12 @@ class SettingsScreenshotTest {
 
     /**
      * Amazon connected on amazon.fr, Read now on its screen: a read of the local fake shop's [pages]. Unless [fresh],
-     * the reader was shown its lines before, so the read adds none of them by itself.
+     * the reader was shown its lines before, so the read adds none of them by itself; where [samples], Amazon's rules
+     * take pages.
      */
-    private fun readShop(dark: Boolean = false, pages: Map<String, String> = FakeShop.pages(), fresh: Boolean = false) {
+    private fun readShop(dark: Boolean = false, pages: Map<String, String> = FakeShop.pages(), fresh: Boolean = false, samples: Boolean? = null) {
         show(dark = dark) {
-            shopImportFake.offer = ShopImportFixtures.offer()
+            shopImportFake.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(samples = samples))
             shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
             shopConnections.connected(UUID(0, 7), "amazon", "amazon.fr", background = true)
             shopPages.shop = { pages[it] }
@@ -473,6 +482,66 @@ class SettingsScreenshotTest {
     fun nothingToPickFromAShop() {
         readShop(pages = FakeShop.nothing())
         compose.screenshot("settings_shop_nothing_light")
+    }
+
+    @Test
+    fun nothingToPickFromAShopInDark() {
+        readShop(dark = true, pages = FakeShop.nothing())
+        compose.screenshot("settings_shop_nothing_dark")
+    }
+
+    /** A read whose orders page the reader didn't understand, once its time is up: Try again, and the offer to send it. */
+    @Test
+    fun aShopReadThatFailed() {
+        readShop(pages = mapOf(FakeShop.ORDERS to FakeShop.NOT_UNDERSTOOD), samples = true)
+        repeat(30) { settle() }
+        compose.screenshot("settings_shop_failed_light")
+    }
+
+    @Test
+    fun aShopReadThatFailedInDark() {
+        readShop(dark = true, pages = mapOf(FakeShop.ORDERS to FakeShop.NOT_UNDERSTOOD), samples = true)
+        repeat(30) { settle() }
+        compose.screenshot("settings_shop_failed_dark")
+    }
+
+    /**
+     * Amazon connected on amazon.fr, read an hour ago, with two of the demo's parcels on their way and an order waiting
+     * in Peek: the shops page, Amazon under Connected with its count and AliExpress under More shops; then Amazon's
+     * screen, its card, and its parcels and order under In Peek.
+     */
+    @Test
+    fun aShopWithParcelsInPeek() {
+        showShopInPeek()
+        tap(SETTINGS_SHOP_IMPORT)
+        compose.screenshot("settings_shops_connected_light")
+        tap(shopImportShopTag("amazon"))
+        compose.screenshot("settings_shop_in_peek_light")
+    }
+
+    @Test
+    fun aShopWithParcelsInPeekInDark() {
+        showShopInPeek(dark = true)
+        tap(SETTINGS_SHOP_IMPORT)
+        compose.screenshot("settings_shops_connected_dark")
+        tap(shopImportShopTag("amazon"))
+        compose.screenshot("settings_shop_in_peek_dark")
+    }
+
+    private fun showShopInPeek(dark: Boolean = false) {
+        val amazon = FromShop(ShopId.Amazon, "Amazon")
+        val site = ParcelShop("amazon.fr", readAt = "2026-12-10T08:00:00Z")
+        val held = DemoCards.parcels().filter { it.archivedAt == null && !it.isDelivered }.take(2).map { it.id }.toSet()
+        show(dark = dark) {
+            shopImportFake.offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(), ShopImportFixtures.aliExpress())
+            // Read in the background already, so the screen doesn't ask.
+            ShopConnections(shopImportDefaults) { AppClock.now().minus(Duration.ofHours(1)) }.run {
+                connected(UUID(0, 7), "amazon", "amazon.fr", background = true)
+                ended(UUID(0, 7), "amazon.fr", ShopReadResultRequestOutcome.Read)
+            }
+            parcels.value = parcels.value.map { if (it.id in held) it.copy(shop = site, fromShop = amazon) else it }
+            parcelOrdersClient.orders = listOf(ParcelOrder(UUID(1, 1), "Paperback notebook", createdAt = "2026-12-09T10:00:00Z", fromShop = amazon))
+        }
     }
 
     /** Amazon paused on its one open site while Peek fixes how it reads it: no Connect. */

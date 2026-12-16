@@ -260,6 +260,16 @@ class ShopFinds {
         found.removeAll { it.read.site.site == read.site.site }
     }
 
+    /**
+     * The parcel list's line put away (its ×): every find's list is seen, as if it had been shown ([shown]), and the line
+     * goes.
+     */
+    internal fun putAway(source: DeliveriesSource) {
+        val account = account ?: return
+        for (find in found.toList()) shown(source, account, find.read)
+        found.clear()
+    }
+
     /** Review, or the list reviewed added: the next find's list, if any; [site]'s first where it has one. */
     internal fun review(site: String? = null) {
         reviewing = (found.firstOrNull { it.read.site.site == site } ?: found.firstOrNull())?.read

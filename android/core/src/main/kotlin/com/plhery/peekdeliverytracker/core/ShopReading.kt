@@ -462,6 +462,55 @@ fun shopPickList(
     return ShopPickList(made.filterNot { it.delivered }, made.filter { it.delivered })
 }
 
+/** A line of a read's list, with its order. */
+data class ShopPickLine(val pick: ShopPick, val order: ShopPickOrder)
+
+/**
+ * A read's list as its screen shows it: the packages on their way, in Peek or not ([onTheWay]); the orders not shipped
+ * yet, kept or not ([notShipped]); and the delivered packages not in Peek, folded into one row ([delivered]). A delivered
+ * package in Peek, and a line with nothing to track, aren't shown.
+ */
+data class ShopPickSections(
+    val onTheWay: List<ShopPickLine> = emptyList(),
+    val notShipped: List<ShopPickLine> = emptyList(),
+    val delivered: List<ShopPickLine> = emptyList(),
+) {
+    /** The lines shown, with the delivered ones where the reader opened their row. */
+    fun shown(deliveredOpen: Boolean): List<ShopPickLine> = onTheWay + notShipped + if (deliveredOpen) delivered else emptyList()
+
+    /** How many lines a read found so far that it adds or that are in Peek: on their way or not shipped yet. */
+    val found: Int get() = onTheWay.size + notShipped.size
+}
+
+/**
+ * [list] in the sections its screen shows ([ShopPickSections]), each in the list's order. A line in Peek is not shipped
+ * yet where it has no number and was kept as an order ([added], by key: its own, or its order's line), else on its way,
+ * unless delivered: by its Track page, or as its parcel in Peek ([parcels]) stands where the page wasn't read this time.
+ */
+fun shopPickSections(list: ShopPickList, added: Map<String, ShopImport>, parcels: List<Parcel> = emptyList()): ShopPickSections {
+    val onTheWay = mutableListOf<ShopPickLine>()
+    val notShipped = mutableListOf<ShopPickLine>()
+    val delivered = mutableListOf<ShopPickLine>()
+    for (order in list.orders) {
+        for (pick in order.picks) {
+            val line = ShopPickLine(pick, order)
+            when (pick.kind) {
+                ShopPick.Kind.OnTheWay -> onTheWay += line
+                ShopPick.Kind.NotShipped -> notShipped += line
+                ShopPick.Kind.Delivered -> delivered += line
+                ShopPick.Kind.Nothing -> Unit
+                ShopPick.Kind.InPeek -> {
+                    if (pick.stage == TrackingStage.Delivered || shopParcel(pick, added, parcels)?.isDelivered == true) continue
+                    val kept = added[pick.key]?.parcel == null &&
+                        (added[pick.key]?.order != null || added[shopOrderKey(order.order)]?.order != null)
+                    if (kept && pick.number == null && pick.share == null) notShipped += line else onTheWay += line
+                }
+            }
+        }
+    }
+    return ShopPickSections(onTheWay, notShipped, delivered)
+}
+
 /** The key of an order's own line, which stands for it while it has no package: its number and a slash. */
 fun shopOrderKey(order: String?): String = "${order.orEmpty()}/"
 
@@ -509,15 +558,38 @@ fun shopNumbering(list: ShopPickList, kept: Map<String, UUID>): List<Triple<Shop
 fun shopNumber(number: String): String = number.uppercase(Locale.ROOT).filter { it.isLetterOrDigit() }
 
 /**
- * The name a parcel added from a read's list takes: its first item, else its order's, else the shop's name. A shop's
- * names are long: it keeps their first words, up to [MOST_LABEL_LENGTH] characters.
+ * The name a parcel added from a read's list takes: its first item's, by [shopLabel], else its order's first item's, else
+ * the shop's name.
  */
-fun shopLabel(pick: ShopPick, order: ShopPickOrder, shop: String): String {
-    val name = (pick.items.firstOrNull() ?: order.items.firstOrNull())?.trim()?.takeIf { it.isNotEmpty() } ?: return shop
-    if (name.length <= MOST_LABEL_LENGTH) return name
-    val cut = name.take(MOST_LABEL_LENGTH + 1)
-    val words = cut.substringBeforeLast(' ', "").trimEnd { !it.isLetterOrDigit() }
-    return words.ifEmpty { name.take(MOST_LABEL_LENGTH).let { if (it.last().isHighSurrogate()) it.dropLast(1) else it } }
+fun shopLabel(pick: ShopPick, order: ShopPickOrder, shop: String): String =
+    shopLabel(pick.items.firstOrNull() ?: order.items.firstOrNull() ?: "").ifEmpty { shop }
+
+/**
+ * A shop's long item title made a parcel's name, by the rule both apps share (shared/shop-import/labels.json's cases):
+ * without the bracketed groups it starts with, cut before its first separator (a dash, a bar, a comma, an opening
+ * bracket, a colon), and before a joining word ("for", "pour", …) once [LABEL_LEAD] characters are kept, then at most
+ * [MOST_LABEL_LENGTH] characters, on a word. A title that leaves nothing keeps its whole.
+ */
+fun shopLabel(title: String): String {
+    val whole = title.replace(LABEL_SPACES, " ").trim(' ')
+    var name = whole
+    while (true) name = name.replaceFirst(LABEL_LEADING_GROUP, "").takeIf { it != name } ?: break
+    val at = LABEL_SEPARATORS.mapNotNull { separator -> name.indexOf(separator).takeIf { it >= 0 } }.minOrNull()
+    if (at != null) name = name.substring(0, at)
+    var kept = ""
+    for ((index, word) in name.split(' ').withIndex()) {
+        if (index > 0 && kept.length >= LABEL_LEAD && word.lowercase(Locale.ROOT) in LABEL_JOINS) break
+        kept = if (index > 0) "$kept $word" else word
+    }
+    name = kept.replace(LABEL_EDGES, "").ifEmpty { whole }
+    val characters = name.codePoints().toArray()
+    if (characters.size > MOST_LABEL_LENGTH) {
+        val most = String(characters, 0, MOST_LABEL_LENGTH)
+        val cut = String(characters, 0, MOST_LABEL_LENGTH + 1)
+        val space = cut.lastIndexOf(' ')
+        name = (if (space > 0) cut.substring(0, space) else most).replace(LABEL_EDGES, "").ifEmpty { most }
+    }
+    return name
 }
 
 /**
@@ -604,5 +676,15 @@ private fun day(value: String): LocalDate? = try {
 private fun fold(value: String): String =
     Normalizer.normalize(value, Normalizer.Form.NFD).replace(Regex("\\p{M}+"), "").lowercase(Locale.ROOT).filter { it.isLetterOrDigit() }
 
-private const val MOST_LABEL_LENGTH = 40
+/** How long a parcel's name from a read's list may be, in characters, and how much of it comes before a joining word ends it. */
+private const val MOST_LABEL_LENGTH = 36
+private const val LABEL_LEAD = 16
+private val LABEL_JOINS = setOf("for", "with", "pour", "avec", "für", "mit", "para", "con", "per", "com", "voor", "met", "dla", "для")
+private val LABEL_SEPARATORS = listOf(" - ", " – ", " — ", " | ", "|", ", ", "，", "、", "(", "（", "[", "【", ": ", "：", "; ")
+
+/** JavaScript's white space, which the rule's `\s` is. */
+private const val LABEL_SPACE = "\\t\\n\\u000B\\f\\r \\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000\\uFEFF"
+private val LABEL_SPACES = Regex("[$LABEL_SPACE]+")
+private val LABEL_LEADING_GROUP = Regex("^[$LABEL_SPACE]*(?:\\([^)]*\\)|\\[[^\\]]*\\]|【[^】]*】|（[^）]*）)[$LABEL_SPACE]*")
+private val LABEL_EDGES = Regex("^[$LABEL_SPACE\\-–—|,;:/&+·•.]+|[$LABEL_SPACE\\-–—|,;:/&+·•.]+$")
 private const val MOST_READING_UPDATES = 50

@@ -6,6 +6,7 @@ import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopId
+import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopPause
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.time.Instant
@@ -107,6 +108,47 @@ val ShopPause.buttonKey: String
         ShopPause.Disconnected -> "shopImport.connect"
     }
 
+/**
+ * The parcel list's banner for a site whose parcels' updates stopped ([shopStopped]) for one reason: "amazon.fr signed
+ * you out. 2 parcels stopped updating.", [count] being those parcels.
+ */
+data class ShopStoppedBanner(val site: String, val pause: ShopPause, val count: Int) {
+    /** What it is counted shown by, once while the app runs ([ShopShown.takeBanner]). */
+    val key: String get() = "$site ${pause.rawValue}"
+
+    /** Its words: why, with the site (`{{site}}`), then how many stopped ([COUNT_KEY]). */
+    val titleKey: String
+        get() = when (pause) {
+            ShopPause.SignedOut -> "shopImport.stopped.signedOut"
+            ShopPause.Check -> "shopImport.stopped.check"
+            ShopPause.Disconnected -> "shopImport.stopped.disconnected"
+        }
+
+    /** Its button, which does what the parcel's page's does: Sign in, Open (the check) or Connect. */
+    val buttonKey: String
+        get() = when (pause) {
+            ShopPause.SignedOut -> "shopImport.signIn"
+            ShopPause.Check -> "shopImport.open"
+            ShopPause.Disconnected -> "shopImport.connect"
+        }
+
+    companion object {
+        /** How many of its parcels stopped: "2 parcels stopped updating." (`{{count}}`). */
+        const val COUNT_KEY = "shopImport.stopped.count.many"
+    }
+}
+
+/** The banners of [parcels]: one for each site and reason among those whose updates stopped, in the order of their first parcels. */
+fun shopStoppedBanners(parcels: List<Parcel>): List<ShopStoppedBanner> {
+    val counts = LinkedHashMap<Pair<String, ShopPause>, Int>()
+    for (parcel in parcels) {
+        val pause = parcel.shopStopped ?: continue
+        val site = parcel.shop?.site?.takeIf { it.isNotBlank() } ?: continue
+        counts[site to pause] = (counts[site to pause] ?: 0) + 1
+    }
+    return counts.map { (at, count) -> ShopStoppedBanner(at.first, at.second, count) }
+}
+
 /** An order its shop delivered or cancelled: nothing more to wait for. */
 val ParcelOrder.isSettled: Boolean get() = stage == OrderStage.Delivered || stage == OrderStage.Cancelled
 
@@ -150,8 +192,9 @@ fun Localizer.orderedDay(order: ParcelOrder, now: Instant = AppClock.now(), zone
  * shows it, and a parcel page's pill (`shop-badge-page-shown`, the account's page or a link's, the owner's or the
  * receiver's), by shop: once for each order or parcel while the app runs, as the web counts it on a page load. A card
  * with a pill opened counts `shop-badge-open`. And a parcel whose updates stopped ([shopStopped]), as its card or page
- * says so (`shop-stopped-shown`, by [STOPPED_CARD] or [STOPPED_PAGE] and why), once for each parcel and place, and the
- * page's button pressed (`shop-stopped-open`).
+ * says so (`shop-stopped-shown`, by [STOPPED_CARD] or [STOPPED_PAGE] and why), once for each parcel and place, or the
+ * list's banner ([STOPPED_BANNER]) once for each site and why, and the page's or banner's button pressed
+ * (`shop-stopped-open`).
  */
 object ShopShown {
     const val ORDER_SHOWN = "shop-order-shown"
@@ -163,6 +206,7 @@ object ShopShown {
     const val STOPPED_OPEN = "shop-stopped-open"
     const val STOPPED_CARD = "card"
     const val STOPPED_PAGE = "page"
+    const val STOPPED_BANNER = "banner"
 
     private val counted = mutableSetOf<String>()
 
@@ -170,9 +214,44 @@ object ShopShown {
     @Synchronized
     fun take(action: String, id: UUID): Boolean = counted.add("$action:$id")
 
+    /** Whether [banner] counts as shown: the first time for its site and why. */
+    @Synchronized
+    fun takeBanner(banner: ShopStoppedBanner): Boolean = counted.add("$STOPPED_BANNER:${banner.key}")
+
     /** Forgets what was counted, for tests. */
     @Synchronized
     fun reset() = counted.clear()
+}
+
+/** This shop's parcels in Peek: those of [parcels] from its sites, delivered, archived or not, as its row counts them. */
+fun ShopImportRules.inPeek(parcels: List<Parcel>): List<Parcel> {
+    val names = sites.map { it.site }.toSet()
+    return parcels.filter { it.shop?.site in names }
+}
+
+/** What a shop's screen lists under In Peek ([held]): its parcels, then its orders. */
+data class ShopHeld(val parcels: List<Parcel> = emptyList(), val orders: List<ParcelOrder> = emptyList()) {
+    val isEmpty: Boolean get() = parcels.isEmpty() && orders.isEmpty()
+}
+
+/**
+ * What the shop's screen lists under In Peek: its parcels in [parcels] neither delivered nor archived, the one expected
+ * soonest first and those with no day after them, then its orders in [orders] (by its id, else its name) that its shop
+ * hasn't delivered or cancelled and aren't archived, as the list has them.
+ */
+fun ShopImportRules.held(parcels: List<Parcel>, orders: List<ParcelOrder>): ShopHeld {
+    val expected = { parcel: Parcel -> parcel.expectedDelivery?.let(DateParser::deliveryDate) }
+    val shown = inPeek(parcels).filter { !it.isArchived && !it.isDelivered }
+        .sortedWith(compareBy(nullsLast()) { parcel: Parcel -> expected(parcel) })
+    val name = this.name.lowercase()
+    return ShopHeld(
+        shown,
+        orders.filter { order ->
+            val from = order.fromShop ?: return@filter false
+            !order.isArchived && order.stage != OrderStage.Delivered && order.stage != OrderStage.Cancelled &&
+                (from.id?.let { it.rawValue == shop } ?: (from.name.lowercase() == name))
+        },
+    )
 }
 
 internal fun calendarDay(value: String): LocalDate? = try {

@@ -178,6 +178,18 @@ fun shopStanding(connections: List<ShopConnection>): ShopStanding? =
     if (connections.isEmpty()) null else ShopStanding(connections.size, connections.mapNotNull { it.read }.maxOrNull(), connections.firstOrNull { it.troubled })
 
 /**
+ * The shops page's groups: those of [shops] with a site connected on this device ([connections]) under Connected, then
+ * the others; each in the order the server lists them.
+ */
+data class ShopsListed(val connected: List<ShopImportRules>, val more: List<ShopImportRules>)
+
+/** [shops] as the shops page lists them ([ShopsListed]). */
+fun shopsListed(shops: List<ShopImportRules>, connections: List<ShopConnection>): ShopsListed {
+    val (connected, more) = shops.partition { rules -> connections.any { it.shop == rules.shop } }
+    return ShopsListed(connected, more)
+}
+
+/**
  * The sites this phone is connected to, for each account signed in to Peek on it: kept on this device alone, never
  * synced. [flow] follows an account's. A site disconnected leaves its web data's profile to be deleted ([forgotten]), as a
  * WebView profile can't be while this run of the app has loaded it; signing in to the site again keeps it.

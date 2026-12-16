@@ -25,7 +25,9 @@ import java.util.Base64
 import java.util.UUID
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -336,6 +338,57 @@ class ShopReadingTests {
         val waiting = ShopReaderOrder(order = "402-0000000-0000007", placed = "2026-12-13", items = listOf("Tapis de yoga"), packages = emptyList(), nothing = false)
         val kept = mapOf(shopOrderKey("402-0000000-0000007") to ShopImport(order = lampOrder.toString()))
         assertEquals(ShopPick.Kind.InPeek, shopPickList(listOf(waiting), emptyMap(), emptySet(), "Amazon", kept).picks.single().kind)
+    }
+
+    @Test
+    fun theReadsScreenShowsWhatIsOnItsWayThenNotShippedAndFoldsTheDeliveredOnes() {
+        val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon")
+        val sections = shopPickSections(list, emptyMap())
+        assertEquals(listOf("402-0000000-0000001/SynthShip02/0"), sections.onTheWay.map { it.pick.key })
+        assertEquals(listOf("402-0000000-0000002/SynthShip03/0"), sections.notShipped.map { it.pick.key })
+        assertEquals("402-0000000-0000002", sections.notShipped.single().order.order)
+        // The delivered kettle folds into the row; the e-book, with nothing to send, isn't shown.
+        assertEquals(listOf("402-0000000-0000001/SynthShip01/0"), sections.delivered.map { it.pick.key })
+        assertEquals(2, sections.found)
+        assertEquals(sections.onTheWay + sections.notShipped, sections.shown(deliveredOpen = false))
+        assertEquals(sections.onTheWay + sections.notShipped + sections.delivered, sections.shown(deliveredOpen = true))
+
+        // In Peek: a parcel on its way stays on its way, an order kept without a number stays not shipped, and a
+        // delivered one in Peek isn't shown.
+        val added = mapOf(
+            "402-0000000-0000001/SynthShip01/0" to ShopImport(parcel = "00000000-0000-4000-8000-0000000000a1"),
+            "402-0000000-0000002/SynthShip03/0" to ShopImport(order = "00000000-0000-4000-8000-0000000000a2"),
+        )
+        val inPeek = shopPickList(orders, read, inPeek = setOf(shopNumber("1Z999AA10123456784")), shop = "Amazon", added = added)
+        val kept = shopPickSections(inPeek, added)
+        assertEquals(listOf("402-0000000-0000001/SynthShip02/0"), kept.onTheWay.map { it.pick.key })
+        assertEquals(listOf("402-0000000-0000002/SynthShip03/0"), kept.notShipped.map { it.pick.key })
+        assertEquals(emptyList<ShopPickLine>(), kept.delivered)
+        assertEquals(2, kept.found)
+
+        // Where its Track page wasn't read this time, a line in Peek whose parcel stands delivered isn't shown either.
+        val lampId = UUID.fromString("00000000-0000-4000-8000-0000000000a3")
+        val lampAdded = mapOf("402-0000000-0000001/SynthShip02/0" to ShopImport(parcel = lampId.toString()))
+        val unread = shopPickList(orders, readings(amazonDelivered, notShipped), inPeek = emptySet(), shop = "Amazon", added = lampAdded)
+        val lamp = makeParcel(lampId, events = listOf(event(lampId, TrackingStage.Delivered, "2026-12-14T10:00:00Z")))
+        assertEquals(listOf("402-0000000-0000001/SynthShip02/0"), shopPickSections(unread, lampAdded).onTheWay.map { it.pick.key })
+        assertEquals(emptyList<ShopPickLine>(), shopPickSections(unread, lampAdded, listOf(lamp)).onTheWay)
+    }
+
+    @Test
+    fun aReadsListFillsInAsItsTrackPagesAreRead() {
+        // Once the orders pages are read: the lines they give alone, an order not shipped yet with no package among them.
+        val waiting = ShopReaderOrder(order = "402-0000000-0000007", placed = "2026-12-13", items = listOf("Tapis de yoga"), packages = emptyList(), nothing = false)
+        val known = shopPickSections(shopPickList(orders + waiting, emptyMap(), emptySet(), "Amazon"), emptyMap())
+        assertEquals(listOf(shopOrderKey("402-0000000-0000007")), known.notShipped.map { it.pick.key })
+        assertEquals(1, known.found)
+        // Each Track page read adds its line, in its order's place.
+        val one = shopPickSections(shopPickList(orders + waiting, readings(amazonDelivered, upsOutForDelivery), emptySet(), "Amazon"), emptyMap())
+        assertEquals(listOf("402-0000000-0000001/SynthShip02/0"), one.onTheWay.map { it.pick.key })
+        assertEquals(2, one.found)
+        val all = shopPickSections(shopPickList(orders + waiting, read, emptySet(), "Amazon"), emptyMap())
+        assertEquals(listOf("402-0000000-0000002/SynthShip03/0", shopOrderKey("402-0000000-0000007")), all.notShipped.map { it.pick.key })
+        assertEquals(3, all.found)
     }
 
     @Test
@@ -735,12 +788,26 @@ class ShopReadingTests {
     fun aParcelIsNamedAfterItsFirstItemsFirstWords() {
         val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon")
         val order = list.onTheWay.first()
-        assertEquals("Filtres à eau, lot de 3", shopLabel(order.picks[1], order, "Amazon"))
+        assertEquals("Filtres à eau", shopLabel(order.picks[1], order, "Amazon"))
 
         val long = ShopPickOrder("o", null, listOf("Casque audio sans fil à réduction de bruit active, noir, 40 heures d’autonomie"), emptyList())
         val pick = shopPickList(listOf(ShopReaderOrder(order = "o", items = long.items)), emptyMap(), emptySet(), "Amazon").orders.single().picks.single()
         assertEquals("Casque audio sans fil à réduction de", shopLabel(pick, long, "Amazon"))
         assertEquals("Amazon", shopLabel(pick.copy(items = emptyList()), long.copy(items = emptyList()), "Amazon"))
+    }
+
+    @Test
+    fun aParcelsNameFollowsTheRuleBothAppsShare() {
+        val cases = Json.parseToJsonElement(File("../../shared/shop-import/labels.json").readText()).jsonArray
+        assertTrue(cases.size >= 19)
+        for (case in cases) {
+            val title = case.jsonObject.getValue("title").jsonPrimitive.content
+            assertEquals(title, case.jsonObject.getValue("label").jsonPrimitive.content, shopLabel(title))
+        }
+        // A title of spaces names nothing: the shop's name stands.
+        val order = ShopPickOrder("o", null, listOf("   "), emptyList())
+        val pick = shopPickList(listOf(ShopReaderOrder(order = "o", items = order.items)), emptyMap(), emptySet(), "Temu").orders.single().picks.single()
+        assertEquals("Temu", shopLabel(pick, order, "Temu"))
     }
 
     @Test

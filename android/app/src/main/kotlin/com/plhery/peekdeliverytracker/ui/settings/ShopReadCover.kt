@@ -6,6 +6,19 @@ import android.view.MotionEvent
 import android.view.ViewGroup.LayoutParams.MATCH_PARENT
 import android.widget.FrameLayout
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.MutableTransitionState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.foundation.layout.width
+import androidx.compose.ui.draw.rotate
+import com.plhery.peekdeliverytracker.core.ExperimentalPalette
+import com.plhery.peekdeliverytracker.core.ShopPickLine
+import com.plhery.peekdeliverytracker.core.ShopPickSections
+import com.plhery.peekdeliverytracker.core.shopPickSections
+import com.plhery.peekdeliverytracker.ui.draw.SmallPip
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -116,13 +129,14 @@ import java.time.ZoneId
 import kotlinx.coroutines.launch
 
 /**
- * A read of a shop's site over the whole window: "Reading your {{shop}} orders…" with its progress while the shop's pages
- * load out of sight, then the list of what it found, what it added by itself among it (all of it greyed where it is in
- * Peek), or that there was nothing to add, or that a page didn't load; a list shown again from the site's last read
- * comes at once, with no page. Where the shop's rules take pages, a page that didn't load or wasn't understood, or a
- * list that misses something, can be sent to Peek masked ([SendOffer]). It holds [read] while there is one and keeps it
- * on its way down. [onAdd] adds what the reader ticked; [onAgain] reads again; [onClose] from ‹, Not now and the
- * system's back, and [onDone] from the list's Done (where nothing is ticked), [onClose] unless given.
+ * A read of a shop's site over the whole window: "Reading your {{shop}} orders…" with its progress and how many it found
+ * while the shop's pages load out of sight, its lines filling in as they are read; then the same list, on their way,
+ * not shipped yet and the delivered folded, with what it added by itself among it (all of it greyed where it is in
+ * Peek), or that the shop is connected with nothing on its way, or that a page didn't load; a list shown again from the
+ * site's last read comes at once, with no page. Where the shop's rules take pages, a page that didn't load or wasn't
+ * understood, or a list that misses something, can be sent to Peek masked ([SendOffer]). It holds [read] while there is
+ * one and keeps it on its way down. [onAdd] adds what the reader ticked; [onAgain] reads again; [onClose] from ‹, Not
+ * now and the system's back, and [onDone] from the list's Done (where nothing is ticked), [onClose] unless given.
  */
 @Composable
 internal fun ShopReadCover(
@@ -178,19 +192,28 @@ private fun ShopReadScreen(
                 )
             }
             Box(Modifier.fillMaxSize().background(colors.background)) {
-                when (val state = read.state) {
-                    ShopReadState.Reading -> Reading(read)
-                    is ShopReadState.Picking -> PickList(read, state.list, allInPeek = false, onAdd, onAgain, source, close, done) { SendOffer(read, source) }
-                    is ShopReadState.AllInPeek -> PickList(read, state.list, allInPeek = true, onAdd, onAgain, source, close, done) { SendOffer(read, source) }
-                    ShopReadState.Nothing -> Message(localized("shopImport.nothing.title"), localized("shopImport.nothing.line"), SHOP_READ_NOTHING) {
-                        ProminentButton(localized("shopImport.done"), MESSAGE_BUTTON, tag = SHOP_READ_DONE, wide = false, action = close)
-                    }
-                    // The sign-in frame takes over from a sign-in or a check: nothing to show meanwhile.
-                    ShopReadState.SignedOut, ShopReadState.Check -> Unit
-                    ShopReadState.Failed -> Message(localizer.text("shopImport.loadFailed", mapOf("shop" to read.rules.name)), null, SHOP_READ_FAILED) {
-                        ProminentButton(localized("app.tryAgain"), MESSAGE_BUTTON, tag = SHOP_READ_AGAIN, wide = false) { onAgain(read) }
-                        TextAction(localized("shopImport.done"), SHOP_READ_DONE, close)
-                        SendOffer(read, source)
+                val state = read.state
+                if (state == ShopReadState.Reading || state is ShopReadState.Picking || state is ShopReadState.AllInPeek) {
+                    // One screen from the read to its list, which fills in as it reads and stays as it ends.
+                    ReadList(read, onAdd, onAgain, source, close, done) { SendOffer(read, source) }
+                } else {
+                    when (state) {
+                        ShopReadState.Nothing -> Message(
+                            localizer.text("shopImport.nothing.connected", mapOf("shop" to read.rules.name)),
+                            localized("shopImport.nothing.connectedLine"), MessageBadge.Check, SHOP_READ_NOTHING,
+                        ) {
+                            ProminentButton(localized("shopImport.done"), MESSAGE_BUTTON, tag = SHOP_READ_DONE, wide = false, action = close)
+                        }
+                        ShopReadState.Failed -> Message(
+                            localizer.text("shopImport.failed.title", mapOf("shop" to read.rules.name)),
+                            localized("shopImport.failed.line"), MessageBadge.Pip, SHOP_READ_FAILED,
+                        ) {
+                            ProminentButton(localized("app.tryAgain"), MESSAGE_BUTTON, tag = SHOP_READ_AGAIN, wide = false) { onAgain(read) }
+                            TextAction(localized("shopImport.done"), SHOP_READ_DONE, close)
+                            SendOffer(read, source)
+                        }
+                        // The sign-in frame takes over from a sign-in or a check: nothing to show meanwhile.
+                        else -> Unit
                     }
                 }
             }
@@ -359,23 +382,159 @@ private fun ReadBar(name: String, enabled: Boolean, close: () -> Unit, modifier:
     }
 }
 
-/** The read under way, over its page: "Reading your {{shop}} orders…" with a thin line of how far it is. */
+/**
+ * A read and the list it ends with, in one screen, so that the list read so far stays as the read ends.
+ *
+ * While it reads, over its page: Pip and "Reading your Amazon orders…" (the shop named), how many parcels it found so
+ * far ("3 parcels found", once it found one), a thin line of how far it is, then the lines read so far
+ * ([ShopRead.partial]: those the orders pages give, each updated as its Track page is read), each sliding in as it comes,
+ * and a card waiting for the next (three before the first).
+ *
+ * Once it ends: "3 Amazon packages added" and "Peek follows them now…" where the read added lines by itself
+ * ([ShopRead.automatic]), else "All in Peek already" and why, or "Pick what to follow"; Select all while a line shown can
+ * still be added; the packages on their way, in Peek or not, then the orders not shipped yet ([shopPickSections]), a
+ * card for each as the parcel list draws a parcel's; the delivered ones not in Peek folded into one row ("12 delivered
+ * orders · not added") that shows them, unticked, for Add ("shop-import-delivered-open", by site); then [under] them.
+ * Under it why a line couldn't be added, if one couldn't, then Done ([done]) while nothing is ticked, else Not now and
+ * Add n parcels. Where a line shown can be ticked, each card has its tick beside it. A list shown again from the site's
+ * last read ([ShopRead.fromKept]) says under its title when that was, with Read again ([onAgain]) in place of why.
+ */
 @Composable
-private fun Reading(read: ShopRead) {
+private fun ReadList(
+    read: ShopRead,
+    onAdd: (ShopRead, ShopPickList) -> Unit,
+    onAgain: (ShopRead) -> Unit,
+    source: DeliveriesSource,
+    close: () -> Unit,
+    done: (ShopRead) -> Unit,
+    under: @Composable () -> Unit,
+) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val localizer = LocalLocalizer.current
-    Column(
-        Modifier.fillMaxSize().padding(32.dp).testTag(SHOP_READ_READING),
-        verticalArrangement = Arrangement.spacedBy(18.dp, Alignment.CenterVertically),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            localizer.text("shopImport.reading", mapOf("shop" to read.rules.name)),
-            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            color = colors.ink, style = type.headline.sfLines(), textAlign = TextAlign.Center,
-        )
-        Box(Modifier.widthIn(max = 220.dp).fillMaxWidth().height(4.dp).background(colors.divider, CapsuleShape)) {
+    val reading = read.state == ShopReadState.Reading
+    val allInPeek = read.state is ShopReadState.AllInPeek
+    val result = read.pickList
+    val parcels by source.parcels.collectAsState()
+    val sections = (result ?: read.partial)?.let { shopPickSections(it, read.became, parcels) } ?: ShopPickSections()
+    var deliveredOpen by remember { mutableStateOf(false) }
+    val shown = sections.shown(deliveredOpen = !reading && deliveredOpen)
+    val ticks = result != null && shown.any { it.pick.pickable && it.pick.key !in read.done }
+    val added = read.automatic.size
+    val shownOrders by source.parcelOrders.shownFlow.collectAsState()
+    val session by source.session.collectAsState()
+    val orders = shownOrders.orders(session.ordersOwner)
+    Column(Modifier.fillMaxSize().testTag(if (reading) SHOP_READ_READING else if (allInPeek) SHOP_READ_ALL_IN_PEEK else SHOP_READ_PICK)) {
+        Column(
+            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            if (reading) {
+                ReadingHeader(read, sections.found)
+            } else {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    val title = when {
+                        added > 0 -> localizer.text("shopImport.added.many", mapOf("count" to added, "shop" to read.rules.name))
+                        allInPeek -> localized("shopImport.allInPeek.title")
+                        else -> localized("shopImport.pick.title")
+                    }
+                    Text(
+                        title, Modifier.weight(1f).semantics { heading() },
+                        color = colors.ink, style = type.style(IosTextStyle.Title2, FontWeight.Bold).sfLines(),
+                    )
+                    if (ticks) {
+                        Text(
+                            localized("shopImport.pick.all"),
+                            Modifier
+                                .testTag(SHOP_READ_ALL)
+                                .button(interactionSource = null, indication = PlainPress, enabled = !read.adding, role = Role.Button) {
+                                    read.tickAll(shown.map { it.pick })
+                                }
+                                .padding(vertical = 8.dp, horizontal = 2.dp),
+                            color = colors.ink, style = type.subheadline.sfLines().copy(textDecoration = TextDecoration.Underline),
+                        )
+                    }
+                }
+                when {
+                    read.fromKept -> KeptLine(read, source, onAgain)
+                    added > 0 -> Text(localized("shopImport.added.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
+                    allInPeek -> Text(localized("shopImport.allInPeek.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
+                }
+            }
+            if (sections.onTheWay.isNotEmpty()) Section(localized("shopImport.pick.onTheWay"), sections.onTheWay, read, ticks, parcels, orders)
+            if (sections.notShipped.isNotEmpty()) Section(localized("shopImport.pick.notShipped"), sections.notShipped, read, ticks, parcels, orders)
+            if (reading) {
+                repeat(if (sections.found == 0) 3 else 1) { WaitingCard() }
+            } else {
+                if (sections.delivered.isNotEmpty()) {
+                    DeliveredRow(sections.delivered.size, deliveredOpen) {
+                        if (!deliveredOpen) source.action("shop-import-delivered-open", reason = read.site.site)
+                        deliveredOpen = !deliveredOpen
+                    }
+                }
+                if (deliveredOpen) {
+                    for (line in sections.delivered) key(line.pick.key) { Arriving { PickRow(line.pick, line.order, read, ticks, parcels, orders) } }
+                }
+                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { under() }
+            }
+        }
+        if (result != null) {
+            val count = read.picked(result).size
+            read.failure?.let { failure ->
+                Text(
+                    failure,
+                    Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 10.dp).testTag(SHOP_READ_ERROR)
+                        .semantics { liveRegion = LiveRegionMode.Polite },
+                    color = colors.warning, style = type.footnote.sfLines(), textAlign = TextAlign.Center,
+                )
+            }
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                if (allInPeek || count == 0 && !read.adding) {
+                    ProminentButton(localized("shopImport.done"), Modifier.weight(1f), tag = SHOP_READ_DONE) { done(read) }
+                } else {
+                    TextAction(localized("shopImport.notNow"), SHOP_READ_NOT_NOW, close, enabled = !read.adding)
+                    ProminentButton(
+                        localizer.text("shopImport.pick.add.many", mapOf("count" to count)),
+                        Modifier.weight(1f), enabled = count > 0, tag = SHOP_READ_ADD, working = read.adding,
+                    ) { onAdd(read, result) }
+                }
+            }
+        }
+    }
+}
+
+/** Pip and "Reading your Amazon orders…", how many parcels the read found so far, once it found one, and how far it is. */
+@Composable
+private fun ReadingHeader(read: ShopRead, found: Int) {
+    val colors = PeekTheme.colors
+    val type = PeekTheme.type
+    val localizer = LocalLocalizer.current
+    Column(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
+            SmallPip(Modifier.width(44.dp))
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                    localizer.text("shopImport.reading", mapOf("shop" to read.rules.name)),
+                    Modifier.semantics {
+                        heading()
+                        liveRegion = LiveRegionMode.Polite
+                    },
+                    color = colors.ink, style = type.style(IosTextStyle.Title3, FontWeight.Bold).sfLines(),
+                )
+                if (found > 0) {
+                    Text(
+                        localizer.text("shopImport.reading.found.many", mapOf("count" to found)),
+                        Modifier.testTag(SHOP_READ_FOUND),
+                        color = colors.secondaryText, style = type.subheadline.sfLines(),
+                    )
+                }
+            }
+        }
+        Box(Modifier.fillMaxWidth().height(4.dp).background(colors.divider, CapsuleShape)) {
             Box(
                 Modifier
                     .fillMaxWidth(read.progress.coerceIn(0.04f, 1f))
@@ -387,95 +546,68 @@ private fun Reading(read: ShopRead) {
     }
 }
 
+/** [content] sliding up into its place as it first shows, as a line the read found comes; not under Reduce Motion. */
+@Composable
+private fun Arriving(content: @Composable () -> Unit) {
+    val shown = remember { MutableTransitionState(false) }
+    shown.targetState = true
+    AnimatedVisibility(shown, enter = slideInVertically(tween(320)) { it / 3 } + fadeIn(tween(320)) + expandVertically(tween(320))) {
+        content()
+    }
+}
+
+/** A card where a line the read finds will be: three faint lines. */
+@Composable
+private fun WaitingCard() {
+    val colors = PeekTheme.colors
+    val shape = ContinuousRoundedShape(Radii.card)
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clearAndSetSemantics {}
+            .background(colors.raised.copy(alpha = colors.raised.alpha * 0.5f), shape)
+            .padding(horizontal = 16.dp, vertical = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        for ((width, height) in listOf(92.dp to 10.dp, 202.dp to 12.dp, 264.dp to 10.dp)) {
+            Box(Modifier.widthIn(max = width).fillMaxWidth().height(height).background(colors.sheetLine(0.08f), CapsuleShape))
+        }
+    }
+}
+
 /**
- * The pick list (the design's P1): "Pick what to follow" with Select all, the orders with something still to come,
- * then those delivered, newest first, a card for each of their lines as the parcel list draws a parcel's, with its tick
- * beside it, then [under] them; under it Not now and Add n parcels once a line is ticked, else Done ([done]). Counted
- * once as it shows ("shop-import-pick-shown"). Where the read added lines by itself ([ShopRead.automatic]), "3 Amazon
- * packages added" and that Peek follows them head the list, and those lines stand as in Peek. Where every line is in
- * Peek ([allInPeek]), the cards stand without ticks, under "All in Peek already" and why where the read added none. A
- * list shown again from the site's last read ([ShopRead.fromKept]) says under its title when that was, with Read again
- * ([onAgain]) in place of why.
+ * "12 delivered orders · not added" and a chevron, on a quiet ground: a tap shows those lines, or hides them again.
+ * TalkBack hears whether they show.
  */
 @Composable
-private fun PickList(
-    read: ShopRead,
-    list: ShopPickList,
-    allInPeek: Boolean,
-    onAdd: (ShopRead, ShopPickList) -> Unit,
-    onAgain: (ShopRead) -> Unit,
-    source: DeliveriesSource,
-    close: () -> Unit,
-    done: (ShopRead) -> Unit,
-    under: @Composable () -> Unit,
-) {
+private fun DeliveredRow(count: Int, open: Boolean, onClick: () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val localizer = LocalLocalizer.current
-    val count = read.picked(list).size
-    val added = read.automatic.size
-    val parcels by source.parcels.collectAsState()
-    val shownOrders by source.parcelOrders.shownFlow.collectAsState()
-    val session by source.session.collectAsState()
-    val orders = shownOrders.orders(session.ordersOwner)
-    Column(Modifier.fillMaxSize().testTag(if (allInPeek) SHOP_READ_ALL_IN_PEEK else SHOP_READ_PICK)) {
-        Column(
-            Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 20.dp, vertical = 8.dp),
-            verticalArrangement = Arrangement.spacedBy(10.dp),
-        ) {
-            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                val title = when {
-                    added > 0 -> localizer.text("shopImport.added.many", mapOf("count" to added, "shop" to read.rules.name))
-                    allInPeek -> localized("shopImport.allInPeek.title")
-                    else -> localized("shopImport.pick.title")
-                }
-                Text(
-                    title, Modifier.weight(1f).semantics { heading() },
-                    color = colors.ink, style = type.style(IosTextStyle.Title2, FontWeight.Bold).sfLines(),
-                )
-                if (!allInPeek) {
-                    Text(
-                        localized("shopImport.pick.all"),
-                        Modifier
-                            .testTag(SHOP_READ_ALL)
-                            .button(interactionSource = null, indication = PlainPress, enabled = !read.adding, role = Role.Button) { read.tickAll(list) }
-                            .padding(vertical = 8.dp, horizontal = 2.dp),
-                        color = colors.ink, style = type.subheadline.sfLines().copy(textDecoration = TextDecoration.Underline),
-                    )
-                }
-            }
-            when {
-                read.fromKept -> KeptLine(read, source, onAgain)
-                added > 0 -> Text(localized("shopImport.added.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
-                allInPeek -> Text(localized("shopImport.allInPeek.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
-            }
-            if (list.onTheWay.isNotEmpty()) Section(localized("shopImport.pick.onTheWay"), list.onTheWay, read, ticks = !allInPeek, parcels, orders)
-            if (list.delivered.isNotEmpty()) Section(localized("shopImport.pick.delivered"), list.delivered, read, ticks = !allInPeek, parcels, orders)
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) { under() }
-        }
-        read.failure?.let { failure ->
-            Text(
-                failure,
-                Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 10.dp).testTag(SHOP_READ_ERROR)
-                    .semantics { liveRegion = LiveRegionMode.Polite },
-                color = colors.warning, style = type.footnote.sfLines(), textAlign = TextAlign.Center,
-            )
-        }
-        Row(
-            Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp),
-            horizontalArrangement = Arrangement.spacedBy(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (allInPeek || count == 0 && !read.adding) {
-                ProminentButton(localized("shopImport.done"), Modifier.weight(1f), tag = SHOP_READ_DONE) { done(read) }
-            } else {
-                TextAction(localized("shopImport.notNow"), SHOP_READ_NOT_NOW, close, enabled = !read.adding)
-                ProminentButton(
-                    localizer.text("shopImport.pick.add.many", mapOf("count" to count)),
-                    Modifier.weight(1f), enabled = count > 0, tag = SHOP_READ_ADD, working = read.adding,
-                ) { onAdd(read, list) }
-            }
-        }
+    val state = localizer.text(if (open) "passport.expansionState.expanded" else "passport.expansionState.collapsed")
+    val shape = ContinuousRoundedShape(16.dp)
+    Row(
+        Modifier
+            .padding(top = 6.dp)
+            .fillMaxWidth()
+            .heightIn(min = 50.dp)
+            .clip(shape)
+            .background(colors.sheetLine(0.08f), shape)
+            .testTag(SHOP_READ_DELIVERED)
+            .button(interactionSource = null, indication = PressStyle.tactile(0.98f), role = Role.Button, onClick = onClick)
+            .semantics { stateDescription = state }
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            localizer.text("shopImport.deliveredRest.many", mapOf("count" to count)), Modifier.weight(1f),
+            color = colors.secondaryText, style = type.subheadline.sfLines(),
+        )
+        PeekSymbol(
+            "chevron.right", Modifier.rotate(if (open) 90f else 0f).clearAndSetSemantics {},
+            font = type.fixed(13f, FontWeight.SemiBold), tint = colors.secondaryText,
+        )
     }
 }
 
@@ -510,8 +642,9 @@ private fun KeptLine(read: ShopRead, source: DeliveriesSource, onAgain: (ShopRea
     }
 }
 
+/** A section's title, then its lines, each sliding in as the read finds it. */
 @Composable
-private fun Section(title: String, orders: List<ShopPickOrder>, read: ShopRead, ticks: Boolean, parcels: List<Parcel>, kept: List<ParcelOrder>) {
+private fun Section(title: String, lines: List<ShopPickLine>, read: ShopRead, ticks: Boolean, parcels: List<Parcel>, kept: List<ParcelOrder>) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val locale = LocalLanguage.current.locale
@@ -519,9 +652,7 @@ private fun Section(title: String, orders: List<ShopPickOrder>, read: ShopRead, 
         title.uppercase(locale), Modifier.padding(top = 10.dp, start = 2.dp).semantics { heading() },
         color = colors.secondaryText, style = type.tracking(type.style(IosTextStyle.Caption, FontWeight.SemiBold), 1.5f).sfLines(),
     )
-    for (order in orders) {
-        for (pick in order.picks) key(pick.key) { PickRow(pick, order, read, ticks, parcels, kept) }
-    }
+    for (line in lines) key(line.pick.key) { Arriving { PickRow(line.pick, line.order, read, ticks, parcels, kept) } }
 }
 
 /**
@@ -537,7 +668,7 @@ private fun PickRow(pick: ShopPick, order: ShopPickOrder, read: ShopRead, ticks:
     val tag = shopReadPickTag(pick.key)
     val card = @Composable { modifier: Modifier -> PickCard(pick, order, read, inPeek, parcels, kept, modifier) }
     when {
-        pick.pickable && !added -> {
+        ticks && pick.pickable && !added -> {
             val ticked = read.ticked(pick)
             Row(
                 Modifier
@@ -735,9 +866,12 @@ private fun Tick(state: TickState) {
     }
 }
 
-/** A message in the middle of the screen, its [line] under it, then its [actions]. */
+/** What heads a message: Pip, or a check in the success's green on its soft disc. */
+private enum class MessageBadge { Pip, Check }
+
+/** A message in the middle of the screen after its [badge], its [line] under it, then its [actions]. */
 @Composable
-private fun Message(title: String, line: String?, tag: String, actions: @Composable () -> Unit) {
+private fun Message(title: String, line: String, badge: MessageBadge, tag: String, actions: @Composable () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     Column(
@@ -745,11 +879,20 @@ private fun Message(title: String, line: String?, tag: String, actions: @Composa
         verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
+        when (badge) {
+            MessageBadge.Pip -> SmallPip(Modifier.width(56.dp))
+            MessageBadge.Check -> Box(
+                Modifier.size(58.dp).background(colors.resolve(ExperimentalPalette.deliveredSurface), CircleShape).clearAndSetSemantics {},
+                contentAlignment = Alignment.Center,
+            ) {
+                PeekSymbol("checkmark", font = type.fixed(22f, FontWeight.SemiBold), tint = colors.resolve(ExperimentalPalette.delivered))
+            }
+        }
         Text(
             title, Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            color = colors.ink, style = type.style(IosTextStyle.Title3, FontWeight.SemiBold).sfLines(), textAlign = TextAlign.Center,
+            color = colors.ink, style = type.style(IosTextStyle.Title2, FontWeight.Bold).sfLines(), textAlign = TextAlign.Center,
         )
-        if (line != null) Text(line, color = colors.secondaryText, style = type.body.sfLines(), textAlign = TextAlign.Center)
+        Text(line, color = colors.secondaryText, style = type.body.sfLines(), textAlign = TextAlign.Center)
         Box(Modifier.height(6.dp))
         actions()
     }
@@ -815,6 +958,8 @@ internal const val SHOP_READ = "shopRead"
 internal const val SHOP_READ_CLOSE = "shopRead.close"
 internal const val SHOP_READ_READING = "shopRead.reading"
 internal const val SHOP_READ_PROGRESS = "shopRead.progress"
+internal const val SHOP_READ_FOUND = "shopRead.found"
+internal const val SHOP_READ_DELIVERED = "shopRead.delivered"
 internal const val SHOP_READ_PICK = "shopRead.pick"
 internal const val SHOP_READ_ALL = "shopRead.all"
 internal const val SHOP_READ_ADD = "shopRead.add"

@@ -1359,6 +1359,9 @@ internal class DeliveriesState(
         revealParcel = parcelId
     }
 
+    /** A row of a shop's screen in Settings: Settings closes, and its parcel's or order's page opens ([show]). */
+    override fun openShopParcel(id: UUID) = show(id)
+
     /** "Open existing" (`dismiss(); onOpenParcel(id)`, the list's `show(_:)`): Add closes, and the parcel opens. */
     fun openExisting(parcelId: UUID) = show(parcelId)
 

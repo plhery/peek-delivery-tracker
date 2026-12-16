@@ -425,6 +425,14 @@ function scanSource(event: JsonObject): string | null {
 }
 
 /**
+ * FedEx's "Delivery option requested" (code RR): a choice the recipient made, which FedEx also writes after the
+ * delivery, read in transit but no scan of the parcel moving.
+ */
+function fedexOptionRequest(row: JsonObject): boolean {
+  return scanSource(row) === 'fedex' && row.provider_code === 'RR';
+}
+
+/**
  * Another source's scan that tells an answer's delivery was a hand-over. A parcel one network hands to another under
  * the same number (GLS delivering it to a locker network's hub, which sorts it on) reads delivered at the provider
  * that follows the first network, while another provider already shows the next network's scans. The newest stored
@@ -432,7 +440,7 @@ function scanSource(event: JsonObject): string | null {
  * stated instant (not the provider's UTC label, not a stage seen without a time, not a day alone: DHL's own scans
  * of the delivery's day, which a provider's delivery at that day's midnight would otherwise precede), not ahead of
  * its check and after every delivery or return the parcel shows, then gives the stage. The delivery stays, as the
- * hand-over it was.
+ * hand-over it was. FedEx's delivery option request is no such scan (`fedexOptionRequest`).
  */
 function siblingLead(
   answer: readonly JsonObject[], stored: readonly JsonObject[], earlierId: string | null, now: Date, storedAhead: ReadonlySet<string>,
@@ -446,7 +454,8 @@ function siblingLead(
   const candidates = stored.filter((row) => {
     const source = scanSource(row);
     return source !== null && !sources.has(source) && source !== earlierId && !listed.has(String(row.provider_event_id))
-      && MOVING_STAGES.has(String(row.stage)) && row.observed_without_provider_timestamp !== true && row.time_zone_basis !== 'label'
+      && MOVING_STAGES.has(String(row.stage)) && !fedexOptionRequest(row)
+      && row.observed_without_provider_timestamp !== true && row.time_zone_basis !== 'label'
       && scanDay(row) === null && Number.isFinite(at(row)) && !datedAfterCheck(row.occurred_at, 'UTC', now)
       && !storedAhead.has(scanKey(row.time, row.description)) && ends.every((end) => at(row) > end);
   });

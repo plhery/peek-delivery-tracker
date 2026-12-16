@@ -2680,6 +2680,40 @@ describe('TrackingSyncService', () => {
       await before('2026-12-14T10:40:00Z', following({ ...sorted, time: '2026-12-11T20:00:00Z' }));
       expect(await before('2026-12-14T16:40:00Z', handedOver)).toMatchObject({ current_stage: 'delivered' });
     });
+
+    it('keeps the delivery after FedEx\'s delivery option request, which moves nothing', async () => {
+      // A provider relays the delivery; FedEx's own answer then adds the recipient's request (code RR) an hour after
+      // it. The number and clocks are invented.
+      const store = eventStore();
+      const client = Object.assign(store.client, {
+        acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
+      let saved: JsonObject = { id: 'option-requested', carrier: 'fedex', tracking_number: 'TEST730418265', current_stage: 'pending',
+        created_at: '2026-12-11T00:00:00Z' };
+      const check = async (at: string, own: () => Promise<CarrierResult>, universal: () => Promise<CarrierResult>) => {
+        vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+        const adapter = { fetch: vi.fn(own), fetchUniversal: vi.fn(universal) };
+        await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+          .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+        saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
+        return { ...saved, anomalies: (client.completeSyncAttempt.mock.calls.at(-1)![1] as JsonObject).anomaly_codes } as JsonObject;
+      };
+      const round = { time: '2026-12-15T09:56:00Z', description: 'On FedEx vehicle for delivery', stage: 'out_for_delivery' };
+      const request = { time: '2026-12-15T12:04:35Z', description: 'Delivery option requested', stage: 'in_transit', provider_code: 'RR' };
+      const fedex = async (): Promise<CarrierResult> => ({ status: 'delivered', current_stage: 'delivered',
+        last_status_text: 'Delivered', last_update: request.time, events: [request,
+          { time: '2026-12-15T11:02:00Z', description: 'Delivered', stage: 'delivered', provider_code: 'DL' },
+          { ...round, provider_code: 'OD' }] });
+      const relayed = async (): Promise<CarrierResult> => ({ status: 'delivered', current_stage: 'delivered', tracking_provider: '17TRACK',
+        last_status_text: 'Delivered', last_update: '2026-12-15T11:02:00Z', events: [
+          { time: '2026-12-15T11:02:00Z', description: 'Delivered', stage: 'delivered' }, round] });
+      const down = async (): Promise<CarrierResult> => { throw new Error('down'); };
+
+      expect(await check('2026-12-15T11:30:00Z', down, relayed)).toMatchObject({ current_stage: 'delivered' });
+      await check('2026-12-15T12:30:00Z', fedex, down);
+      expect(await check('2026-12-15T16:00:00Z', down, relayed)).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered',
+        anomalies: [] });
+    });
   });
 
   describe('a delivery the carrier gives by its day alone', () => {

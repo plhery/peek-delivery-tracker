@@ -53,7 +53,7 @@ A app do Peek para iPhone, iPad, Mac e Android lê ela própria os teus pedidos 
 :::steps
 - Abre Importar de lojas | Na app, abre Definições, depois Importar de lojas, e escolhe Amazon.
 - Inicia sessão na Amazon | A própria página da Amazon abre na app. A tua sessão fica no teu dispositivo e o Peek nunca vê a tua palavra-passe.
-- Escolhe o que seguir | O Peek mostra as encomendas dos teus pedidos, incluindo as que a própria Amazon entrega e as que ainda não foram enviadas, e junta as que escolheres.
+- O Peek segue-as | O Peek junta as encomendas a caminho, incluindo as que a própria Amazon entrega, e os pedidos ainda não enviados. As já entregues podes juntá-las a partir da lista.
 :::
 
 Depois, os pedidos novos aparecem quando abres o Peek. Compras em mais de um site da Amazon, como a amazon.es e a amazon.fr? Junta cada um: cada site tem o seu próprio início de sessão. Se escreveres no Peek um número de pedido da Amazon, ou um número que só a tua conta Amazon segue, o Peek também te propõe aí a importação.

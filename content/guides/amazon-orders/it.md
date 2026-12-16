@@ -49,7 +49,7 @@ L'app Peek su iPhone, iPad, Mac e Android legge da sola i tuoi ordini su Amazon,
 :::steps
 - Apri Importa dai negozi | Nell'app apri Impostazioni, poi Importa dai negozi, e scegli Amazon.
 - Accedi ad Amazon | La pagina di Amazon si apre nell'app. Il tuo accesso resta sul tuo dispositivo e Peek non vede mai la tua password.
-- Scegli cosa seguire | Peek elenca i pacchi dei tuoi ordini, compresi quelli che consegna Amazon e quelli non ancora spediti, e aggiunge quelli che scegli.
+- Peek li segue | Peek aggiunge i pacchi in arrivo, compresi quelli che consegna Amazon, e gli ordini non ancora spediti. Quelli già consegnati puoi aggiungerli dalla lista.
 :::
 
 I nuovi ordini compaiono poi quando apri Peek. Compri su più siti Amazon, come amazon.it e amazon.de? Aggiungili tutti: ogni sito ha il suo accesso. Se scrivi in Peek un numero d'ordine Amazon, o un numero che solo il tuo account Amazon traccia, Peek ti propone l'importazione anche lì.

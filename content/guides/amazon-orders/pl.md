@@ -49,7 +49,7 @@ Aplikacja Peek na iPhone'a, iPada, Maca i Androida sama czyta twoje zamówienia 
 :::steps
 - Otwórz Import ze sklepów | W aplikacji otwórz Ustawienia, potem Import ze sklepów, i wybierz Amazon.
 - Zaloguj się na Amazonie | Strona Amazona otwiera się w aplikacji. Logowanie zostaje na twoim urządzeniu, a Peek nigdy nie widzi twojego hasła.
-- Wybierz, co śledzić | Peek pokazuje paczki z twoich zamówień, także te, które Amazon dostarcza sam, i te jeszcze niewysłane, a potem dodaje te, które wybierzesz.
+- Peek je śledzi | Peek dodaje paczki w drodze, także te, które Amazon dostarcza sam, i zamówienia jeszcze niewysłane. Już dostarczone możesz dodać z listy.
 :::
 
 Nowe zamówienia pojawiają się potem, gdy otwierasz Peek. Kupujesz w kilku wersjach Amazona, np. na amazon.pl i amazon.de? Dodaj każdą: każda strona ma własne logowanie. Jeśli wpiszesz w Peek numer zamówienia Amazon albo numer, który śledzi tylko twoje konto Amazon, Peek też zaproponuje tam import.

@@ -49,7 +49,7 @@ L'app Peek sur iPhone, iPad, Mac et Android lit elle-même tes commandes sur Ama
 :::steps
 - Ouvre Importer depuis les boutiques | Dans l'app, ouvre Réglages, puis Importer depuis les boutiques, et choisis Amazon.
 - Connecte-toi à Amazon | La page d'Amazon s'ouvre dans l'app. Ta connexion reste sur ton appareil, et Peek ne voit jamais ton mot de passe.
-- Choisis ce que tu veux suivre | Peek liste les colis de tes commandes, y compris ceux qu'Amazon livre lui-même et ceux pas encore expédiés, et ajoute ceux que tu choisis.
+- Peek les suit | Peek ajoute les colis en route, y compris ceux qu'Amazon livre lui-même, et les commandes pas encore expédiées. Ceux déjà livrés, tu peux les ajouter depuis la liste.
 :::
 
 Les nouvelles commandes apparaissent ensuite quand tu ouvres Peek. Tu commandes sur plusieurs sites Amazon, comme amazon.fr et amazon.de ? Ajoute chacun : chaque site a sa propre connexion. Si tu tapes dans Peek un numéro de commande Amazon, ou un numéro que seul ton compte Amazon suit, Peek te propose aussi l'import.

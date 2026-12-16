@@ -74,11 +74,15 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Quando apri Peek, un pacco in consegna o previsto per oggi viene prima controllato presso il corriere: il suo stato scintilla finché il corriere non risponde. Se ci vuole un po’, la pagina mostra «Controllo presso DHL ancora in corso…» e, se il corriere non ha risposto, te lo dice. Anche un link condiviso, quando lo apri, fa lo stesso.
-• Quando un corriere pubblica un percorso scritto in anticipo invece di scansioni reali, la scheda e la pagina del pacco ora lo segnalano e ne mostrano i passaggi già aperti.
-• Dopo che hai risposto a «Questo l’ho azzeccato?», Peek aspetta il prossimo aggiornamento del pacco prima di chiedertelo di nuovo; «Segnala un problema» nel menu del pacco fa tornare la domanda.
-• Senza account, «Aggiungi un pacco» ora conserva sul tuo iPhone o iPad un ordine che non ha ancora un numero di tracciamento, e l’ordine passa al tuo account quando accedi.
-• Per un pacco che Amazon consegna direttamente, «Aggiungi un pacco» ora spiega come condividerlo dall’app Amazon.
-• «Aggiungi pacchi via e-mail» e «Assistenti» non sono più contrassegnati come Beta.
-• Peek ora conosce 786 corrieri in più, e un pacco che Peek non trova non ti rimanda più al sito di un corriere che non ne ha uno.
+• Segna come consegnato: se un pacco ti è arrivato ma il corriere non l’ha mai segnalato, puoi segnarlo tu. Scegli «Segna come consegnato» nel menu ••• del pacco, tocca «Già arrivato? Segna come consegnato» su un pacco rimasto in silenzio, oppure seleziona «È arrivato» dopo «Questo l’ho azzeccato?», con «Annulla» a portata di mano. Se poi il corriere scansiona il pacco, l’ultima parola è sua.
+• Importa dai negozi, nelle Impostazioni: accedi ad Amazon, AliExpress, eBay, Shein o Temu direttamente in Peek, che legge i tuoi ordini e ti propone i loro pacchi come schede uguali a quelle del tuo elenco, anche prima della spedizione. I pacchi che aggiungi, e quelli già in Peek, vengono associati al loro negozio e la loro nota riporta i nomi degli articoli contenuti. Se aggiungendo un pacco scrivi il numero d’ordine di un negozio, o un numero che si segue solo dal tuo account Amazon, Peek ti propone «Importa da Amazon». Ogni volta che apri Peek ricontrolla, e nel tuo elenco compare «2 nuovi pacchi Amazon · Vedi»; tocca un sito collegato per vedere cosa ha trovato l’ultima volta. Puoi collegare più siti Amazon, con o senza un account Peek.
+• Gli ordini di un negozio ne portano i colori e dicono a che punto sono, e sotto il nome di un pacco di un negozio compare «Ordine Amazon». Quando da un negozio non arrivano più aggiornamenti su un pacco, la scheda e la pagina del pacco spiegano perché e cosa fare.
+• Un ordine senza numero di tracciamento ora si archivia, si ripristina e si elimina come un pacco, e con «Scorri una scheda a sinistra» nelle Impostazioni scegli tra «Archivia» ed «Elimina». Peek chiede conferma prima di eliminare per sempre.
+• Nuovo «Codice postale di consegna» nelle Impostazioni: Peek lo fornisce ai corrieri che richiedono un codice postale o che con il codice mostrano di più, come DPD.
+• Peek IA si pronuncia su più pacchi e, quando un giorno spicca, lo indica: «questa settimana, più probabile domani».
+• Quando un corriere scrive in anticipo il percorso di un pacco, Peek ne mostra piano e data precisando che non sono una scansione reale, e smette di controllare 30 giorni dopo quella data se non arriva niente di reale: sulla scheda compare «Peek ha smesso di controllare».
+• Quando la tua risposta a «Questo l’ho azzeccato?» fa pensare a un problema di consegna, Peek ti dice quale corriere contattare.
+• I link brevi di condivisione di Amazon (a.co, amzn.eu) ora aggiungono il loro pacco.
+• «Puntino sui pacchi aggiornati» ora resta disattivato finché non lo attivi.
+• Peek conosce 92 corrieri in più. Se l’accesso con Apple o Google non riesce, ora ti suggerisce di riprovare o di accedere con l’e-mail. Inoltre, Peek fa un secondo tentativo prima di dire che non è raggiungibile.
 ```

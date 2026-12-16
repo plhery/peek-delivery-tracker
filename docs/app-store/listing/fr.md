@@ -76,11 +76,15 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Quand tu ouvres Peek, un colis en livraison ou attendu aujourd’hui est d’abord vérifié auprès de son transporteur : son statut scintille jusqu’à ce que le transporteur réponde. Si cela prend du temps, la page affiche « Vérification toujours en cours auprès de DHL… », et elle t’indique quand le transporteur n’a pas répondu. Un lien partagé fait de même à l’ouverture.
-• Quand un transporteur publie un suivi écrit à l’avance plutôt que de vrais scans, la carte et la page du colis le signalent désormais, et ses étapes s’affichent dépliées.
-• Une fois que tu as répondu à « J’ai tout bon pour ce colis ? », Peek attend la prochaine mise à jour du colis avant de te reposer la question ; « Signaler un problème », dans le menu du colis, la fait revenir.
-• Sans compte, « Ajouter un colis » garde désormais sur ton iPhone ou ton iPad une commande qui n’a pas encore de numéro de suivi, et elle passe dans ton compte quand tu te connectes.
-• Pour un colis qu’Amazon livre lui-même, « Ajouter un colis » explique désormais comment le partager depuis l’app Amazon.
-• « Ajouter des colis par e-mail » et « Assistants » ne sont plus marqués Bêta.
-• Peek connaît désormais 786 transporteurs de plus, et un colis que Peek ne trouve pas ne te renvoie plus vers le site d’un transporteur qui n’en a pas.
+• Marquer comme livré : quand un colis t’est bien parvenu mais que son transporteur ne l’a jamais signalé, marque-le toi-même. Choisis « Marquer comme livré » dans le menu ••• du colis, touche « Déjà reçu ? Marquer comme livré » sur un colis resté silencieux, ou sélectionne « Il est arrivé » après « J’ai tout bon pour ce colis ? », avec « Annuler » juste à côté. Si le transporteur scanne le colis ensuite, c’est lui qui a le dernier mot.
+• Importer depuis les boutiques, dans Réglages : connecte-toi à Amazon, AliExpress, eBay, Shein ou Temu sans quitter Peek ; il lit tes commandes et te propose leurs colis sous forme de cartes comme celles de ta liste, même avant leur expédition. Les colis que tu ajoutes, comme ceux déjà dans Peek, sont rattachés à leur boutique, et leur note indique le nom des articles qu’ils contiennent. Si, en ajoutant un colis, tu saisis le numéro de commande d’une boutique ou un numéro que seul ton compte Amazon peut suivre, Peek te propose « Importer depuis Amazon ». Chaque fois que tu ouvres Peek, il regarde à nouveau, et ta liste affiche « 2 nouveaux colis Amazon · Voir » ; touche un site connecté pour voir ce que Peek y a trouvé la dernière fois. Tu peux connecter plusieurs sites Amazon, avec ou sans compte Peek.
+• Les commandes d’une boutique en prennent les couleurs et disent où elles en sont, et sous le nom d’un colis venu d’une boutique s’affiche « Commande Amazon ». Quand un colis ne reçoit plus de mises à jour de sa boutique, sa carte et sa page expliquent pourquoi et quoi faire.
+• Une commande sans numéro de suivi s’archive, se restaure et se supprime désormais comme un colis, et « Glisser une carte vers la gauche », dans Réglages, permet de choisir « Archiver » ou « Supprimer ». Peek demande confirmation avant de supprimer définitivement.
+• Nouveau dans Réglages : « Code postal de livraison ». Peek le transmet aux transporteurs qui ont besoin d’un code postal ou qui en affichent davantage grâce à lui, comme DPD.
+• Peek IA se prononce sur plus de colis, et quand un jour se détache, il le nomme : « cette semaine, plutôt demain ».
+• Quand un transporteur écrit à l’avance l’itinéraire d’un colis, Peek affiche son plan et sa date en précisant que ce n’est pas un vrai scan, et cesse de vérifier 30 jours après cette date si rien de réel n’arrive : la carte indique alors « Peek ne vérifie plus ».
+• Quand ta réponse à « J’ai tout bon pour ce colis ? » laisse deviner un problème de livraison, Peek t’indique quel transporteur contacter.
+• Les liens de partage courts d’Amazon (a.co, amzn.eu) ajoutent désormais leur colis.
+• « Point sur les colis mis à jour » est désormais désactivé tant que tu ne l’actives pas.
+• Peek connaît 92 transporteurs de plus. Quand une connexion avec Apple ou Google échoue, Peek te propose désormais de réessayer ou de te connecter par e-mail. De plus, Peek fait une nouvelle tentative avant d’annoncer qu’il est injoignable.
 ```

@@ -74,11 +74,15 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Gdy otwierasz Peek, przesyłka w doręczeniu lub spodziewana dzisiaj jest najpierw sprawdzana u przewoźnika: jej status migocze, dopóki przewoźnik nie odpowie. Jeśli trwa to dłużej, strona przesyłki pokazuje „Wciąż sprawdzamy u przewoźnika DHL…”, a gdy przewoźnik nie odpowie, informuje cię o tym. Udostępniony link po otwarciu działa tak samo.
-• Gdy przewoźnik publikuje z góry napisaną historię zamiast prawdziwych skanów, karta i strona przesyłki teraz o tym informują i pokazują jej etapy rozwinięte.
-• Gdy odpowiesz na „Dobrze to odczytałem?”, Peek przed ponownym pytaniem czeka na kolejną aktualizację przesyłki; „Zgłoś problem” w menu przesyłki przywraca to pytanie.
-• Bez konta ekran „Dodaj przesyłkę” zapisuje teraz na twoim iPhonie lub iPadzie zamówienie, które nie ma jeszcze numeru śledzenia, a po zalogowaniu trafia ono na twoje konto.
-• Przy przesyłce, którą Amazon doręcza sam, ekran „Dodaj przesyłkę” podpowiada teraz, jak udostępnić ją z aplikacji Amazon.
-• Funkcje „Dodawaj przesyłki e-mailem” i „Asystenci” nie są już oznaczone jako Beta.
-• Peek zna teraz 786 kolejnych przewoźników, a przesyłka, której Peek nie może znaleźć, nie odsyła cię już na stronę przewoźnika, który nie ma strony internetowej.
+• Oznacz jako dostarczoną: gdy przesyłka do ciebie dotarła, ale przewoźnik nigdy tego nie podał, oznacz ją samodzielnie. Wybierz „Oznacz jako dostarczoną” w menu ••• przesyłki, stuknij „Już masz? Oznacz jako dostarczoną” przy przesyłce, która zamilkła, albo po pytaniu „Dobrze to odczytałem?” wybierz „Już dotarła”, a przycisk „Cofnij” masz tuż obok. Jeśli przewoźnik zeskanuje przesyłkę później, ostatnie słowo należy do niego.
+• Import ze sklepów w Ustawieniach: zaloguj się do Amazon, AliExpress, eBay, Shein lub Temu bez wychodzenia z Peek, a Peek odczyta twoje zamówienia i zaproponuje ich przesyłki jako karty takie jak na twojej liście, nawet zanim zostaną wysłane. Przesyłki, które dodasz, i te, które już są w Peek, zostają przypisane do swojego sklepu, a w ich notatce pojawiają się nazwy zawartych w nich produktów. Gdy przy dodawaniu przesyłki wpiszesz numer zamówienia ze sklepu albo numer, który da się śledzić tylko na twoim koncie Amazon, Peek zaproponuje „Importuj z serwisu Amazon”. Przy każdym otwarciu Peek sprawdza ponownie, a na twojej liście pojawia się „Amazon: 2 nowe przesyłki · Zobacz”; stuknij połączoną stronę, by zobaczyć, co Peek znalazł na niej ostatnio. Możesz połączyć kilka stron Amazon, z kontem Peek lub bez niego.
+• Zamówienia ze sklepu mają jego kolory i pokazują, na jakim są etapie, a pod nazwą przesyłki ze sklepu widnieje „Sklep: Amazon”. Gdy ze sklepu przestają napływać aktualizacje przesyłki, jej karta i strona wyjaśniają, dlaczego tak jest i co zrobić.
+• Zamówienie bez numeru śledzenia można teraz archiwizować, przywracać i usuwać tak jak przesyłkę, a opcja „Przesunięcie karty w lewo” w Ustawieniach pozwala wybrać „Archiwizuj” lub „Usuń”. Peek zapyta, zanim coś trwale usunie.
+• Nowość w Ustawieniach: „Kod pocztowy odbiorcy”. Peek przekazuje go przewoźnikom, którzy potrzebują kodu pocztowego albo pokazują z nim więcej, takim jak DPD.
+• Peek AI zabiera głos przy większej liczbie przesyłek, a gdy któryś dzień się wyróżnia, wskazuje go: „w tym tygodniu, najpewniej jutro”.
+• Gdy przewoźnik z góry zapisuje trasę przesyłki, Peek pokazuje jego plan i datę z zaznaczeniem, że to nie prawdziwy skan, i przestaje sprawdzać 30 dni po tej dacie, jeśli nic prawdziwego nie nadejdzie: na karcie widać wtedy „Peek przestał sprawdzać”.
+• Gdy twoja odpowiedź na „Dobrze to odczytałem?” wskazuje na problem z doręczeniem, Peek podpowie, z którym przewoźnikiem się skontaktować.
+• Krótkie linki do udostępniania z Amazon (a.co, amzn.eu) dodają teraz swoją przesyłkę.
+• „Kropka przy zaktualizowanych przesyłkach” jest teraz wyłączona, dopóki jej nie włączysz.
+• Peek zna 92 kolejnych przewoźników. Po nieudanym logowaniu przez Apple lub Google pojawia się teraz podpowiedź, by spróbować ponownie albo zalogować się przez e-mail. Ponadto Peek ponawia próbę, zanim poinformuje, że nie można się z nim połączyć.
 ```

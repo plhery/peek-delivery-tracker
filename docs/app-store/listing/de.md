@@ -74,11 +74,15 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Öffnest du Peek, wird ein Paket, das in Zustellung ist oder heute erwartet wird, zuerst bei seinem Paketdienst geprüft: Sein Status schimmert, bis der Paketdienst antwortet. Dauert das länger, steht auf der Seite des Pakets „Wird noch bei DHL geprüft…“, und hat der Paketdienst nicht geantwortet, erfährst du das dort. Ein geteilter Link macht es beim Öffnen genauso.
-• Zeigt ein Paketdienst einen vorab geschriebenen Verlauf statt echter Scans, steht das jetzt auf der Karte und der Seite des Pakets, und die Schritte sind gleich aufgeklappt.
-• Hast du „Liege ich hier richtig?“ beantwortet, fragt Peek erst wieder, wenn es Neues zum Paket gibt; „Problem melden“ im Menü des Pakets holt die Frage zurück.
-• Ohne Konto speichert „Paket hinzufügen“ eine Bestellung, die noch keine Sendungsnummer hat, jetzt auf deinem iPhone oder iPad, und sobald du dich anmeldest, wandert sie in dein Konto.
-• Bei einem Paket, das Amazon selbst zustellt, erklärt „Paket hinzufügen“ jetzt, wie du es aus der Amazon-App teilst.
-• „Pakete per E-Mail hinzufügen“ und „Assistenten“ sind nicht mehr als Beta gekennzeichnet.
-• Peek kennt jetzt 786 weitere Paketdienste, und ein Paket, das Peek nicht findet, verweist dich nicht mehr auf die Website eines Paketdienstes, der gar keine hat.
+• Als zugestellt markieren: Ist ein Paket bei dir angekommen, ohne dass sein Paketdienst es je gemeldet hat, markiere es selbst. Wähle im •••-Menü des Pakets „Als zugestellt markieren“, tippe bei einem Paket, um das es still geworden ist, auf „Schon da? Als zugestellt markieren“, oder antworte auf „Liege ich hier richtig?“ mit „Es ist schon da“; „Rückgängig“ ist gleich daneben. Scannt der Paketdienst das Paket danach, hat er das letzte Wort.
+• Aus Shops importieren, in den Einstellungen: Melde dich direkt in Peek bei Amazon, AliExpress, eBay, Shein oder Temu an, dann liest Peek deine Bestellungen und bietet dir ihre Pakete als Karten an, wie du sie aus deiner Liste kennst, schon bevor sie verschickt werden. Pakete, die du hinzufügst, und solche, die schon in Peek sind, bekommen ihren Shop zugeordnet, und in ihrer Notiz stehen die Namen der enthaltenen Artikel. Gibst du beim Hinzufügen eines Pakets die Bestellnummer eines Shops oder eine Nummer ein, die sich nur in deinem Amazon-Konto verfolgen lässt, bietet dir Peek „Aus Amazon importieren“ an. Bei jedem Öffnen schaut Peek erneut nach, und deine Liste zeigt „2 neue Pakete von Amazon · Ansehen“; tippe auf eine verbundene Website, um zu sehen, was Peek dort zuletzt gefunden hat. Du kannst mehrere Amazon-Websites verbinden, mit oder ohne Peek-Konto.
+• Bestellungen aus einem Shop tragen seine Farben und zeigen, wie weit sie sind, und unter dem Namen eines Pakets aus einem Shop steht „Von Amazon“. Kommen zu einem Paket keine Updates vom Shop mehr, sagen seine Karte und seine Seite, warum und was zu tun ist.
+• Eine Bestellung ohne Sendungsnummer lässt sich jetzt wie ein Paket archivieren, wiederherstellen und löschen, und mit „Karte nach links wischen“ in den Einstellungen wählst du zwischen „Archivieren“ und „Löschen“. Peek fragt nach, bevor etwas endgültig gelöscht wird.
+• Neu in den Einstellungen: „Postleitzahl der Lieferadresse“. Peek gibt sie an Paketdienste weiter, die eine Postleitzahl brauchen oder mit ihr mehr zeigen, etwa DPD.
+• Peek AI meldet sich bei mehr Paketen zu Wort und nennt einen Tag, wenn einer heraussticht: „diese Woche, am ehesten morgen“.
+• Schreibt ein Paketdienst den Weg eines Pakets im Voraus, zeigt Peek dessen Plan und Datum an und macht klar, dass das kein echter Scan ist. Kommt bis 30 Tage nach diesem Datum nichts Echtes, prüft Peek nicht mehr, und auf der Karte steht „Peek prüft nicht mehr“.
+• Deutet deine Antwort auf „Liege ich hier richtig?“ auf ein Problem mit der Zustellung hin, nennt dir Peek den Paketdienst, an den du dich wenden kannst.
+• Kurze Amazon-Links zum Teilen (a.co, amzn.eu) fügen jetzt ihr Paket hinzu.
+• „Punkt bei aktualisierten Paketen“ ist jetzt aus, bis du ihn einschaltest.
+• Peek kennt 92 weitere Paketdienste. Schlägt die Anmeldung mit Apple oder Google fehl, rät Peek jetzt, es erneut zu versuchen oder dich mit E-Mail anzumelden. Außerdem unternimmt Peek einen zweiten Versuch, bevor es meldet, dass es nicht erreichbar ist.
 ```

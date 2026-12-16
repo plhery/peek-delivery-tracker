@@ -3660,10 +3660,17 @@ export class TrackingSyncService {
       // Nor one the parcel's carriers have shown later scans than: an earlier carrier's scans, stored from its
       // follow-ups after the handover, leave the watermark at the delivery partner's own newest, and a provider's
       // copy of China Post's customs scan before its departures would hold the parcel at customs.
-      const carriersNewest = Math.max(Number.NEGATIVE_INFINITY, ...stored
-        .filter((row) => !['unknown', 'app'].includes(String(row.provider_event_id).split(':')[0]!)
-          && row.observed_without_provider_timestamp !== true)
-        .map((row) => Date.parse(String(row.occurred_at))).filter((at) => at <= now.getTime()));
+      const carrierRows = stored.filter((row) => !['unknown', 'app'].includes(String(row.provider_event_id).split(':')[0]!)
+        && row.observed_without_provider_timestamp !== true && Date.parse(String(row.occurred_at)) <= now.getTime());
+      const carriersNewest = Math.max(Number.NEGATIVE_INFINITY, ...carrierRows.map((row) => Date.parse(String(row.occurred_at))));
+      // A carrier's scans dated by their day alone, stored in their order from that day's start, state no instant past
+      // it: a provider's delivery or return dated from that start is no older than them (17TRACK's DHL delivery at the
+      // midnight of DHL's scans of that day).
+      const dayStart = (row: JsonObject) => Math.min(...carrierRows.filter((other) => scanDay(other) === scanDay(row)
+        && scanSource(other) === scanSource(row)).map((other) => Date.parse(String(other.occurred_at))));
+      const dayAloneEnd = ['delivered', 'returned'].includes(selectedStage ?? '') && carrierRows.some((row) => scanDay(row) !== null)
+        && carrierRows.every((row) => Date.parse(String(row.occurred_at)) < returnedEventTime
+          || (scanDay(row) !== null && dayStart(row) <= returnedEventTime));
       // But the earlier carrier's delivery or return, stored past the watermark while the partner was down, proves the
       // provider's that tells it: it leads as soon as it is newer (`earlierLead`), whoever answers next (DHL eCommerce's
       // relayed delivery, then a provider's copy of it while USPS's lookup still fails).
@@ -3673,7 +3680,8 @@ export class TrackingSyncService {
           && String(row.provider_event_id).startsWith(`${earlierId}:`) && Date.parse(String(row.occurred_at)) > previousEventTime);
       const unprovenProviderSummary = typeof result.tracking_provider === 'string' && !fetched.correction
         && directCarrier(String(parcel.carrier)) && answeredByCarrier(parcel) && previousStage !== 'pending'
-        && Number.isFinite(previousEventTime) && !(returnedEventTime > Math.max(previousEventTime, carriersNewest)) && !earlierEnd;
+        && Number.isFinite(previousEventTime) && !(returnedEventTime > Math.max(previousEventTime, carriersNewest)) && !earlierEnd
+        && !dayAloneEnd;
       // A delivered or returned parcel keeps its summary, unless the answer disputes a provider's
       // delivery, reads the delivery's or return's own scans again, brings the return that came after the delivery,
       // or tells its delivery a hand-over that another source has followed past (`siblingLead`).

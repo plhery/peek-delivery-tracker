@@ -2717,6 +2717,37 @@ describe('TrackingSyncService', () => {
       expect(await check('2026-12-15T15:00:00Z', dhl(delivered, round, centre, hub), async () => relayed))
         .toMatchObject({ current_stage: 'delivered' });
     });
+
+    it('takes the delivery a provider alone gives at the midnight of the carrier\'s day', async () => {
+      // The watermark a provider's earlier answer left: the start of DHL's day, where 17TRACK dates the delivery too.
+      const marked = (parcel: JsonObject): JsonObject => {
+        const data = parcel.carrier_data as JsonObject;
+        return { ...parcel, carrier_data: { ...data, routing: { ...(data.routing as JsonObject), version: 1, last_event_at: '2026-12-14T23:00:00.000Z' } } };
+      };
+      const setUp = () => {
+        const store = eventStore();
+        let saved: JsonObject = { id: 'day-alone', carrier: 'dhl', tracking_number: 'TEST48201937', current_stage: 'pending',
+          created_at: '2026-12-14T19:00:00Z' };
+        return async (at: string, answer: CarrierResult) => {
+          const adapter = { fetch: vi.fn().mockResolvedValue(answer) };
+          await new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+            .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+          saved = marked({ ...saved, ...store.client.applyTrackingSync.mock.calls.at(-1)![1] });
+          return saved;
+        };
+      };
+      let check = setUp();
+      expect(await check('2026-12-15T08:00:00Z', dhl(round, centre, hub))).toMatchObject({ current_stage: 'out_for_delivery' });
+      // DHL is not asked again: 17TRACK alone tells the delivery, at the midnight DHL's scans of that day are stored from.
+      expect(await check('2026-12-15T15:00:00Z', relayed)).toMatchObject({ current_stage: 'delivered' });
+      // A provider's scan still on the way, at that midnight, does not take the parcel back from DHL's round.
+      check = setUp();
+      await check('2026-12-15T08:00:00Z', dhl(round, centre, hub));
+      expect(await check('2026-12-15T09:00:00Z', { ...relayed, status: 'in_transit', current_stage: 'in_transit',
+        last_status_text: 'Processed at the delivery centre', events: [
+          { time: '2026-12-14T23:00:00.000Z', description: 'Processed at the delivery centre', stage: 'in_transit' }] }))
+        .toMatchObject({ current_stage: 'out_for_delivery' });
+    });
   });
 
   describe('a label round whose provider the parcel does not keep', () => {

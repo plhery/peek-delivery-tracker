@@ -9045,6 +9045,80 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 136,
+      "title": "Settings from the apps' first screen: shown, pressed and a shop connected, per week",
+      "description": "The gear beside Sign in on the first screen a guest who follows nothing sees, in the iPhone, iPad and Mac app and in the Android app: how many sessions were shown it, how many pressed it, and how many of those connected a shop in Import from shops afterwards in the same session, each week (from Monday, UTC). Sessions shown counts each session once a week; pressed of shown is the share of those sessions. The apps count it from their release after this panel. From Umami's welcome-settings-shown, welcome-settings-open and shop-import-connected events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 519,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '1 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '2 Android')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id,\n    min(e.created_at) filter (where e.event_name = 'welcome-settings-shown') as first_shown,\n    min(e.created_at) filter (where e.event_name = 'welcome-settings-open') as first_press,\n    count(*) filter (where e.event_name = 'welcome-settings-open') as presses,\n    max(e.created_at) filter (where e.event_name = 'shop-import-connected') as connected\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('welcome-settings-shown', 'welcome-settings-open', 'shop-import-connected')\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) filter (where first_shown is not null) as \"Sessions shown\",\n  count(*) filter (where presses > 0) as \"Sessions that pressed\",\n  round(100.0 * count(*) filter (where first_shown is not null and presses > 0) / nullif(count(*) filter (where first_shown is not null), 0), 1) as \"Pressed of shown\",\n  count(*) filter (where connected > first_press) as \"Connected a shop after\",\n  sum(presses) as \"Presses\"\nfrom sessions\ngroup by week, platform\nhaving count(*) filter (where first_shown is not null or presses > 0) > 0\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Pressed of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

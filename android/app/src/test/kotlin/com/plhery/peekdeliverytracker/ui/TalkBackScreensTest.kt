@@ -128,6 +128,7 @@ class TalkBackScreensTest {
             "the first open",
             listOf(
                 "Peek, Parcel Tracker",
+                "Settings [button]",
                 "Sign in [button]",
                 "Where’s my parcel? [heading]",
                 "Paste a number, a link or a whole email.",

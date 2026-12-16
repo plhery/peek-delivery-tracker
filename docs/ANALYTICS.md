@@ -70,6 +70,10 @@ are virtual names, never real URLs.
   `account-offer-shown` each visit it is drawn and `account-offer-open` as it is tapped; the usage
   dashboard's "Account offer under a guest's parcels" panel shows them per week and platform, with
   the sessions that went on to sign in.
+  The gear beside Sign in on the apps' first screen counts `welcome-settings-shown` each time that
+  screen comes and `welcome-settings-open` as it is pressed; the usage dashboard's "Settings from
+  the apps' first screen" panel shows them per week and platform, with the sessions that went on to
+  connect a shop.
 - **Parcels**: add, rename, change carrier, archive, restore, delete, mute, refresh, copy,
   open carrier link, paste, scan, share-in, and the note on a number no carrier answered for that
   it is a shop's order number (`parcel-order-hint-<shop>`, the shop as `shared/reading.json` names

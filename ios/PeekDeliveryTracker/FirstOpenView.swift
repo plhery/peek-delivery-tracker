@@ -149,6 +149,8 @@ struct FirstOpenView: View {
     /// A sheet covers the screen: the journey waits.
     let covered: Bool
     let onAdd: (FirstParcelRequest) -> Void
+    /// Settings over the window, from the gear beside Sign in. A Mac opens its Settings window instead.
+    var showSettings: () -> Void = {}
 
     @EnvironmentObject private var session: SessionStore
     @EnvironmentObject private var store: ParcelStore
@@ -157,6 +159,9 @@ struct FirstOpenView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @Environment(\.scenePhase) private var scenePhase
+    #if os(macOS)
+    @Environment(\.openSettings) private var openSettings
+    #endif
     @State private var step = FirstOpenJourney.stillStep
     @State private var appeared = false
     @State private var atlas: WorldAtlas?
@@ -226,6 +231,7 @@ struct FirstOpenView: View {
             }
         }
         .task {
+            DeliveryAnalytics.shared.action("welcome-settings-shown")
             let loaded = await WorldAtlas.bundled.value
             // The story starts from its first scan; a still picture shows the parcel a day away.
             if !reduceMotion { step = 1 }
@@ -572,22 +578,61 @@ struct FirstOpenView: View {
         .accessibilityIdentifier("welcome.demo")
     }
 
-    /// The app's name, and the way back into an account.
+    /// The app's name, Settings, and the way back into an account.
     private var masthead: some View {
         HStack {
             PeekLockup().clearOfWindowControls()
             Spacer()
-            Button(localizer.text("arrival.signInTitle")) { session.showSignIn() }
-                .drawnButton()
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Brand.ink)
-                .padding(.horizontal, 14)
-                .frame(minHeight: 44)
-                .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
-                .accessibilityIdentifier("welcome.signIn")
+            HStack(spacing: 8) {
+                settingsButton
+                Button(localizer.text("arrival.signInTitle")) { session.showSignIn() }
+                    .drawnButton()
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 14)
+                    .frame(minHeight: 44)
+                    .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
+                    .accessibilityIdentifier("welcome.signIn")
+            }
         }
         .accessibilityElement(children: .contain)
         .accessibilitySortPriority(FirstOpenReading.masthead)
+    }
+
+    /// A gear on Sign in's paper: Settings before following anything, Import from shops with them. ⌘, presses it while
+    /// nothing stands over the screen, as it does the account's button. Counted as the screen shows
+    /// (`welcome-settings-shown`) and as it is pressed (`welcome-settings-open`).
+    private var settingsButton: some View {
+        Button(action: openSettingsWindow) {
+            Image(systemName: "gearshape")
+                .font(.body.weight(.medium))
+                .foregroundStyle(Brand.ink)
+                .frame(width: 44, height: 44)
+                .background(Brand.paper.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
+                .contentShape(RoundedRectangle(cornerRadius: 12))
+        }
+        .drawnButton()
+        #if os(iOS)
+        .keyboardShortcut(keysFree ? MenuKey.account : nil)
+        .focusedSceneValue(\.accountMenu, MenuBar.shown && keysFree ? AccountMenu(open: openSettingsWindow) : nil)
+        #endif
+        .accessibilityLabel(localizer.text("settings.title"))
+        .accessibilityIdentifier("welcome.settings")
+    }
+
+    /// Nothing stands over the screen: no sheet, no parcel link and not the sample's page.
+    private var keysFree: Bool { !covered && links.route == nil && !showingSample }
+
+    private func openSettingsWindow() {
+        #if os(macOS)
+        DeliveryAnalytics.shared.action("welcome-settings-open")
+        openSettings()
+        #else
+        // ⌘, reaches the button under a sheet of the screen as well: it waits for it.
+        guard !PlatformApplication.shared.windowCovered else { return }
+        DeliveryAnalytics.shared.action("welcome-settings-open")
+        showSettings()
+        #endif
     }
 
     private func status(_ parcel: Parcel) -> String {

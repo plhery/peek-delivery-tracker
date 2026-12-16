@@ -7572,10 +7572,10 @@ extension ParcelLogicTests {
         }
     }
 
-    /// VoiceOver reads the first open from its masthead: the app's name and Sign in, the question and the ways to answer
-    /// it, then the picture, though it starts at the window's top, and the carriers last. That holds on an iPhone, the
-    /// smallest one, one on its side, an iPad either way up and a Mac's window, with a server and in the demo. The
-    /// carriers' lane rolls by without moving or changing anything VoiceOver finds.
+    /// VoiceOver reads the first open from its masthead: the app's name, Settings and Sign in, the question and the ways
+    /// to answer it, then the picture, though it starts at the window's top, and the carriers last. That holds on an
+    /// iPhone, the smallest one, one on its side, an iPad either way up and a Mac's window, with a server and in the demo.
+    /// The carriers' lane rolls by without moving or changing anything VoiceOver finds.
     @MainActor func testVoiceOverReadsTheFirstOpenFromItsMasthead() async throws {
         let restore = try turnOnAccessibility()
         defer { restore() }
@@ -7615,7 +7615,8 @@ extension ParcelLogicTests {
                 defer { window.isHidden = true }
                 let label = "\(mode)-\(Int(size.width))x\(Int(size.height))"
                 let picture = localizer.text("landing.pip.open")
-                let order = [localizer.text("arrival.signInTitle"), localizer.text("peek.title"), answer, picture]
+                let order = [localizer.text("settings.title"), localizer.text("arrival.signInTitle"), localizer.text("peek.title"),
+                             answer, picture]
                 // What VoiceOver finds, in order and where: read once the screen has come in and stands still, which
                 // takes a slow machine a few seconds.
                 let found = { self.accessibilityElements(host.view).map { "\($0.accessibilityLabel ?? "") \($0.accessibilityFrame)" } }
@@ -7630,7 +7631,7 @@ extension ParcelLogicTests {
                 let at = order.map { word in heard.firstIndex(of: word) }
                 XCTAssertEqual(at.compactMap { $0 }.count, order.count, "\(label): \(heard)")
                 XCTAssertEqual(at.compactMap { $0 }, at.compactMap { $0 }.sorted(), "\(label): \(heard)")
-                // Only the app's name comes before Sign in.
+                // Only the app's name comes before Settings.
                 XCTAssertEqual(at.first.flatMap { $0 }, 1, "\(label): \(heard)")
                 XCTAssertEqual(heard.first?.hasPrefix(localizer.text("app.title")), true, "\(label): \(heard)")
                 // The carriers, where they show, come last.

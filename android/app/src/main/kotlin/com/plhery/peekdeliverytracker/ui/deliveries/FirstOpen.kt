@@ -177,6 +177,13 @@ internal class FirstOpen(shownState: MutableState<Boolean>, sampleState: Mutable
     var asked: FirstParcelAsk? by mutableStateOf(null)
         private set
 
+    /** Settings asked for from its gear, until the deliveries, whose Settings they are, take the ask. */
+    var settingsAsked: Boolean by mutableStateOf(false)
+        private set
+
+    /** The deliveries' Settings stand over the window: the journey waits, as it does under Add. */
+    var settingsOpen: Boolean by mutableStateOf(false)
+
     /** Add is open over the deliveries. */
     val addOpen: Boolean get() = adding.value != null
 
@@ -199,6 +206,20 @@ internal class FirstOpen(shownState: MutableState<Boolean>, sampleState: Mutable
 
     /** The first parcel asked for, taken once (`firstParcel = nil`). */
     fun take(): FirstParcelAsk? = asked.also { asked = null }
+
+    /**
+     * `showingSettings = true`, from the gear: the deliveries' tab is chosen and their Settings open over the window, so
+     * they stay as the first open lifts away under them once Import from shops has brought the first parcels in.
+     * Nothing while Add is up.
+     */
+    fun askSettings() {
+        if (addOpen) return
+        chooseDeliveries()
+        settingsAsked = true
+    }
+
+    /** Whether Settings were asked for, taken once. */
+    fun takeSettings(): Boolean = settingsAsked.also { settingsAsked = false }
 }
 
 /** A first parcel asked for from the first open, and where TalkBack goes back to once Add has gone. */
@@ -280,7 +301,15 @@ private fun FirstOpenView(firstOpen: FirstOpen, source: DeliveriesSource) {
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     val resumed = lifecycle.currentStateAsState().value.isAtLeast(Lifecycle.State.RESUMED)
     val linkOpen = LocalParcelLinkOpen.current
-    val running = !reduceMotion && resumed && !firstOpen.addOpen && atlas != null && !linkOpen && !firstOpen.sampleShown
+    val running = !reduceMotion && resumed && !firstOpen.addOpen && !firstOpen.settingsOpen && atlas != null && !linkOpen &&
+        !firstOpen.sampleShown
+    // The gear beside Sign in, counted once each time the first open comes (`welcome-settings-shown`).
+    var settingsCounted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        if (settingsCounted) return@LaunchedEffect
+        settingsCounted = true
+        source.action("welcome-settings-shown")
+    }
     LaunchedEffect(atlas != null) {
         if (atlas == null || appeared) return@LaunchedEffect
         // The story starts from its first scan; a still picture shows the parcel a day away.
@@ -769,11 +798,11 @@ internal fun FirstOpenPing(detail: String, identity: CarrierVisualIdentity, modi
 internal val LocalFirstOpenPing = staticCompositionLocalOf<((TextLayoutResult) -> Unit)?> { null }
 
 /**
- * `masthead`: the lockup (`PeekLockup`), and at the other end Sign in in subheadline medium in the ink, at least 44
- * tall, 14 in from its ends, on the paper at 55 % with corners of 12, fading under the finger as a system button's
- * title does. It opens the sign-in screen. Its words alone press it, as the iPhone's `Button` does with its padding,
- * frame and paper laid outside it; a finger on the pill round them does nothing, the paper taking it as a view over
- * the picture does ([takesTaps]).
+ * `masthead`: the lockup (`PeekLockup`), and at the other end the gear (`settingsButton`) and Sign in, 8 apart. Sign in
+ * is in subheadline medium in the ink, at least 44 tall, 14 in from its ends, on the paper at 55 % with corners of 12,
+ * fading under the finger as a system button's title does. It opens the sign-in screen. Its words alone press it, as
+ * the iPhone's `Button` does with its padding, frame and paper laid outside it; a finger on the pill round them does
+ * nothing, the paper taking it as a view over the picture does ([takesTaps]).
  */
 @Composable
 private fun FirstOpenMasthead(scene: FirstOpenScene, modifier: Modifier = Modifier) {
@@ -783,6 +812,8 @@ private fun FirstOpenMasthead(scene: FirstOpenScene, modifier: Modifier = Modifi
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
         PeekLockup(Modifier.takesTaps())
         Spacer(Modifier.weight(1f).widthIn(min = 8.dp))
+        FirstOpenSettings(scene)
+        Spacer(Modifier.width(8.dp))
         Box(
             Modifier
                 .heightIn(min = 44.dp)
@@ -801,6 +832,31 @@ private fun FirstOpenMasthead(scene: FirstOpenScene, modifier: Modifier = Modifi
                 style = type.style(IosTextStyle.Subheadline, FontWeight.Medium),
             )
         }
+    }
+}
+
+/**
+ * `settingsButton`: a gear in body medium in the ink on Sign in's paper, 44 square, the whole tile fading under the
+ * finger. Settings open as a guest has them, Import from shops with them, over the deliveries ([FirstOpen.askSettings]).
+ * TalkBack reads it "settings.title". Counted as it is pressed (`welcome-settings-open`).
+ */
+@Composable
+private fun FirstOpenSettings(scene: FirstOpenScene) {
+    val colors = PeekTheme.colors
+    val label = localized("settings.title")
+    Box(
+        Modifier
+            .size(44.dp)
+            .testTag(FIRST_OPEN_SETTINGS)
+            .button(interactionSource = null, indication = SystemPress, role = Role.Button) {
+                scene.state.source.action("welcome-settings-open")
+                scene.firstOpen.askSettings()
+            }
+            .background(colors.paper.copy(alpha = colors.paper.alpha * 0.55f), ContinuousRoundedShape(Radii.mastheadButton))
+            .semantics { contentDescription = label },
+        contentAlignment = Alignment.Center,
+    ) {
+        PeekSymbol("gearshape", font = PeekTheme.type.style(IosTextStyle.Body, FontWeight.Medium), tint = colors.ink)
     }
 }
 
@@ -1318,4 +1374,5 @@ const val FIRST_OPEN_SCAN = "firstOpen.scan"
 const val FIRST_OPEN_PASTE = "welcome.paste"
 const val FIRST_OPEN_DEMO = "welcome.demo"
 const val FIRST_OPEN_SIGN_IN = "welcome.signIn"
+const val FIRST_OPEN_SETTINGS = "welcome.settings"
 const val FIRST_OPEN_SIGN_IN_PILL = "firstOpen.signInPill"

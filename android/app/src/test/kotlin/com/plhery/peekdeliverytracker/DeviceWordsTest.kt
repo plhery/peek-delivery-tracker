@@ -26,7 +26,8 @@ class DeviceWordsTest {
     // iOS's accessibility identifiers, which the app's test tags carry: hooks for tests, not copy. The iOS generator
     // skips `.accessibilityIdentifier` for the same reason.
     private val identifiers = setOf(
-        "welcome.field", "welcome.paste", "welcome.signIn", "welcome.openParcel", "auth.card", "auth.demo", "auth.server", "friends.signIn", "friends.demoSignIn",
+        "welcome.field", "welcome.paste", "welcome.signIn", "welcome.settings", "welcome.openParcel", "auth.card", "auth.demo",
+        "auth.server", "friends.signIn", "friends.demoSignIn",
         "friends.invitationURL", "notifications.prompt", "notifications.prompt.error", "notifications.prompt.enable",
         "notifications.prompt.dismiss", "detail.emailOffer", "detail.emailOffer.on", "detail.emailOffer.error",
         "detail.emailOffer.turnOn", "detail.emailOffer.notNow",

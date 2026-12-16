@@ -237,6 +237,17 @@ fun DeliveriesTab(
         LaunchedEffect(state) {
             snapshotFlow { firstOpen.asked }.filterNotNull().collect { firstOpen.take()?.let { state.add(it.request, it.focus) } }
         }
+        // The first open's gear, which chose this tab first: Settings open here, and the first open knows while they do.
+        LaunchedEffect(state) {
+            launch {
+                try {
+                    snapshotFlow { state.showingAccount }.collect { firstOpen.settingsOpen = it }
+                } finally {
+                    firstOpen.settingsOpen = false
+                }
+            }
+            snapshotFlow { firstOpen.settingsAsked }.filter { it }.collect { if (firstOpen.takeSettings()) state.account() }
+        }
         DeliveriesKeys(state, scope, reduceMotion)
         // Android's back with the search open closes it, as the toggle and Esc do, where Esc does: the list in view (no
         // page over it, or beside a parcel, which takes no back) with nothing over it. Before the stack, whose page's

@@ -65,7 +65,7 @@ exclamationmark.triangle.fill	warning	1	ParcelFeedbackViews:434 inherited; Parce
 eye	visibility	0	PeekAiViews:218 16 regular	close
 folder	folder	0	ParcelNoteViews:939 menu	close
 gear	settings	0	SettingsViews:132 inherited	close
-gearshape	settings	0	SettingsViews:941 mac	close
+gearshape	settings	0	FirstOpenView:607 17 medium; SettingsViews:941 mac	close
 gift	featured_seasonal_and_gifts	0	ParcelShareSheet:184 16 regular; PassportView:284 22 ultraLight; FriendsStore:219 22 ultraLight; ParcelLinkSheet:502 12 semibold; ParcelLinkSheet:778 inherited; ParcelLinkSheet:827 inherited; SignInView:1141 12 medium	close
 globe	language	0	ParcelLinkSheet:475 17 regular; SignInView:1054 inherited; ParcelDetailView:307 17 regular; ParcelMapView:198 12 medium; PassportView:265 22 ultraLight; FriendsStore:219 22 ultraLight	close
 globe.europe.africa	globe_uk~	0	PassportView:270 22 ultraLight; FriendsStore:219 22 ultraLight	close: Material's globes draw their land solid; globe_uk, which faces Europe and Africa, hollowed to its coasts as SF outlines its land
@@ -120,6 +120,7 @@ wifi.exclamationmark	android_wifi_3_bar_alert	0	ParcelListView:748 17 semibold; 
 wifi.slash	wifi_off	0	ParcelNoteViews:853 16 semibold; ParcelNoteViews:903 inherited	close
 wrench.and.screwdriver.fill	construction	1	SignInView:530 17 semibold	close
 xmark	close	0	ParcelFeedbackViews:631 13 semibold; ParcelListView:1201 11 bold; ParcelMapView:145 15 semibold; ParcelShareSheet:124 13 semibold; AddParcelView:217 17 medium; ParcelAlerts:117 13 semibold; SignInView:230 inherited; FriendsView:579 inherited; ShopWaitViews:109 menu; ShopImportView:677 menu	close
+xmark.circle	-	0	ParcelLogic:1559 none	not drawn: the iPhone's "Mark as not delivered", where Android's menu draws arrow.uturn.backward.circle
 xmark.circle.fill	cancel	1	ParcelListView:150 20 regular hierarchical; ParcelListView:983 inherited	close
 25.circle	-	0	FriendsStore:219 none	not drawn: FriendsView.swift:517 writes the stamp's 25 as text
 seal	-	0	FriendsStore:219 none	not drawn: FriendsView.swift:517 writes the stamp's 10 as text

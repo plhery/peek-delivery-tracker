@@ -14,6 +14,9 @@ struct ParcelListView: View {
     @State private var adding = false
     /// Nobody is signed in and this iPhone follows nothing: the first screen stands over the deliveries.
     @State private var showsFirstOpen = false
+    /// Settings from the first screen's gear, over the window rather than the first screen: they stay open as it lifts
+    /// away under them, once Import from shops has brought the first parcels in.
+    @State private var showingSettings = false
     /// A sheet or an alert over a Mac's window: the tabs wait for it, and their menu items dim.
     @State private var sheetOver = false
     /// The stamps earned since the passport was last opened.
@@ -54,11 +57,14 @@ struct ParcelListView: View {
         .accessibilityHidden(showsFirstOpen)
         .overlay {
             if showsFirstOpen {
-                FirstOpenView(covered: adding) { firstParcel = $0 }
+                FirstOpenView(covered: adding || showingSettings, onAdd: { firstParcel = $0 },
+                              showSettings: { showingSettings = true })
                     // It lifts away, and the deliveries under it show the parcel that just came in.
                     .transition(.asymmetric(insertion: .opacity, removal: .move(edge: .top).combined(with: .opacity)))
             }
         }
+        .sheet(isPresented: $showingSettings) { AccountView().formOnPad() }
+        .onChange(of: showingSettings) { _, open in DeliveryAnalytics.shared.view(open ? "account" : "deliveries") }
         .onChange(of: FirstOpenPresence(guest: session.isGuest, empty: store.parcels.isEmpty && store.orders.isEmpty, adding: adding), initial: true) { before, now in
             // It comes back when the last parcel is forgotten, at once on a launch. It leaves when the
             // first parcel is in, once the sheet that added it has closed: the list is then seen receiving it.

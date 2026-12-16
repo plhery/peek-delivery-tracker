@@ -1005,6 +1005,9 @@ describe('carrier brand', () => {
       'ysd-post',
       'jingshengxin',
       'parcellab',
+      'temu',
+      'ebay',
+      'shein',
     ] as const) {
       for (const shape of SOURCE_DECALS[name]) {
         if (shape.type === 'circle') {

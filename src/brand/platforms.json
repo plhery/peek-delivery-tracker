@@ -1,6 +1,8 @@
 {
   "aliexpress": { "carrier": "aliexpress" },
   "amazon": { "carrier": "amazon-logistics" },
+  "ebay": { "color": "#0968f6", "decal": "ebay", "palette": { "truck": "#ffffff", "edge": "#767676" } },
   "parcellab": { "color": "#000c41", "decal": "parcellab" },
-  "temu": { "color": "#fb7701", "decal": "default" }
+  "shein": { "color": "#000000", "decal": "shein" },
+  "temu": { "color": "#fb7701", "decal": "temu" }
 }

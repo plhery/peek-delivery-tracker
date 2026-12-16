@@ -157,7 +157,7 @@ final class ParcelOrderTests: XCTestCase {
 
         let temu = CarrierVisualIdentity.of(Self.shopOrder(FromShop(id: .temu, name: "Temu")), localizer: english)
         XCTAssertEqual(temu.name, "Temu")
-        XCTAssertEqual(temu.decal, "default")
+        XCTAssertEqual(temu.decal, "temu")
         XCTAssertNotEqual(temu.colors, neutral.colors)
         XCTAssertEqual(CarrierBrandAssets.shared.platforms["temu"]?.color, "#fb7701")
 
@@ -165,7 +165,13 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertEqual(other.name, "Nordic Lamps")
         XCTAssertEqual(other.colors, neutral.colors)
         let shein = CarrierVisualIdentity.of(Self.shopOrder(FromShop(id: .shein, name: "Shein")), localizer: english)
-        XCTAssertEqual(shein.colors, neutral.colors, "A shop Peek knows without colours of its own")
+        XCTAssertEqual(shein.decal, "shein")
+        XCTAssertNotEqual(shein.colors, neutral.colors)
+        let ebay = CarrierVisualIdentity.of(Self.shopOrder(FromShop(id: .ebay, name: "eBay")), localizer: english)
+        XCTAssertEqual(ebay.decal, "ebay")
+        XCTAssertEqual(properties.firstIndex(of: "truck").map { ebay.colors[$0] }, "#ffffff")
+        let vinted = CarrierVisualIdentity.of(Self.shopOrder(FromShop(id: .vinted, name: "Vinted")), localizer: english)
+        XCTAssertEqual(vinted.colors, neutral.colors, "A shop Peek knows without colours of its own")
 
         let plain = CarrierVisualIdentity.of(Self.shopOrder(nil), localizer: english)
         XCTAssertEqual(plain.name, "Order")

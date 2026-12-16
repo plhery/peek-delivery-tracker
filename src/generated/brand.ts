@@ -2198,13 +2198,25 @@ export const SHOP_PLATFORM_BRANDS: Record<string, ShopPlatformBrand> = {
       "accent": "#ff9900"
     }
   },
+  "ebay": {
+    "color": "#0968f6",
+    "decal": "ebay",
+    "palette": {
+      "truck": "#ffffff",
+      "edge": "#767676"
+    }
+  },
   "parcellab": {
     "color": "#000c41",
     "decal": "parcellab"
   },
+  "shein": {
+    "color": "#000000",
+    "decal": "shein"
+  },
   "temu": {
     "color": "#fb7701",
-    "decal": "default"
+    "decal": "temu"
   }
 };
 
@@ -2250,4 +2262,4 @@ export const CARRIER_TRUCK: TruckGeometry = {
   }
 };
 
-export const LIVERY_VERSION = "c1842d5c2510";
+export const LIVERY_VERSION = "b3a871fdbe44";

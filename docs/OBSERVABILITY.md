@@ -1786,7 +1786,8 @@ cannot prove that both the page and FedEx's API went through its route fails as
 `outcome="transport"` usually mean the proxy's exit is down rather than FedEx refusing it.
 First browser attempts, including those after optional API credentials fail, remain
 `attempt="initial"`; with `FEDEX_FIRST_ROUTE=datacenter` as well they are `route="datacenter"`,
-so our own address sends FedEx nothing.
+so our own address sends FedEx nothing. When both reads fail, a windowed Chrome on a residential address
+(`FEDEX_BROWSER_WS_ENDPOINT`) reads the page last: `carrier_step_total{carrier="fedex",step="browser"}`.
 
 `tracking_proxy_bytes_total` (host) counts what each tunnel of the tracking proxy routes
 carried, both ways, on its socket to the proxy when it closes: the CONNECT exchange and the

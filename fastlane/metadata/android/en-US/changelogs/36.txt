@@ -1,0 +1,5 @@
+Import from shops shows the packages it finds as cards like the ones in your list.
+A parcel already in Peek keeps its name, with the shop’s item names under it.
+Packages you add, and those already in Peek, get their shop, and their note lists the items.
+Tap a connected site to see at once what Peek last found there.
+Add now offers “Import from Amazon” for a shop’s order number or a number only your Amazon account can track.

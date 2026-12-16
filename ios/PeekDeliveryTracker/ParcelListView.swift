@@ -72,9 +72,10 @@ struct ParcelListView: View {
             guard shows != showsFirstOpen else { return }
             if before == now { showsFirstOpen = shows } else { withAnimation(reduceMotion ? nil : .smooth(duration: 0.55)) { showsFirstOpen = shows } }
         }
-        // Text shared into Peek opens Add on the deliveries, which come forward for it from any tab, even before they
-        // were ever shown, and take it once they appear.
-        .onAppear { if ShareInbox.isPending() { selection = 0 } }
+        // Text shared into Peek, or a link to a number, opens Add on the deliveries, which come forward for it from any
+        // tab, even before they were ever shown, and take it once they appear.
+        .onAppear { if ShareInbox.isPending() || TrackLinks.isPending { selection = 0 } }
+        .onReceive(NotificationCenter.default.publisher(for: .didOpenTrackLink)) { _ in selection = 0 }
         .onReceive(NotificationCenter.default.publisher(for: PlatformApplication.didBecomeActiveNotification)) { _ in
             if ShareInbox.isPending() { selection = 0 }
         }
@@ -352,6 +353,8 @@ private struct DeliveryListView: View {
     @State private var sitePage: SitePage?
     @State private var archivedExpanded = false
     @State private var sharedDraft: SharedParcelDraft?
+    /// Add filled from a link to a number, counted as it shows the number and as it adds the parcel.
+    @State private var trackLinkAdd = TrackLinkAdd()
     /// The order Add gives its number to, when it was opened from the order's card.
     @State private var numberFor: ParcelOrder?
     /// Add's offer of Import from shops, or one of its other ways, was tapped: Settings opens on its page once Add has
@@ -617,6 +620,7 @@ private struct DeliveryListView: View {
         }
         .onAppear {
             consumeSharedDraft()
+            consumeTrackLink()
             consumePendingParcelNotification()
             #if os(macOS)
             consumeMenuBarRequest()
@@ -650,6 +654,7 @@ private struct DeliveryListView: View {
             consumeSharedDraft()
         }
         .onReceive(NotificationCenter.default.publisher(for: .didSaveSharedParcelDraft)) { _ in consumeSharedDraft() }
+        .onReceive(NotificationCenter.default.publisher(for: .didOpenTrackLink)) { _ in consumeTrackLink() }
         .onReceive(NotificationCenter.default.publisher(for: .didOpenParcelNotification)) { notification in
             openParcelNotification(AppDelegate.consumePendingParcelID() ?? (notification.object as? UUID))
         }
@@ -1013,6 +1018,7 @@ private struct DeliveryListView: View {
 
     private var addParcel: some View {
         AddParcelView(draft: sharedDraft, order: numberFor, scanning: scanning, onOpenParcel: show, onAdded: { id in
+            trackLinkAdd.added(from: sharedDraft)
             if showingAdd && scenePhase == .active { addedParcelID = id }
         }, onImport: importFromShop, onWay: openWay)
             .id(numberFor?.id)
@@ -2176,6 +2182,21 @@ private struct DeliveryListView: View {
         DeliveryAnalytics.shared.action("parcel-share-received")
         showList()
         sharedDraft = draft
+        showingAdd = true
+    }
+
+    /// A link to a number: Add, over the list it reveals the new parcel on, in front from any tab, filled with the
+    /// number, or empty when the link names none.
+    private func consumeTrackLink() {
+        guard let link = TrackLinks.consume() else { return }
+        showList()
+        if let number = link.trackingInput.nonEmpty {
+            let draft = SharedParcelDraft(trackingInput: number)
+            sharedDraft = draft
+            trackLinkAdd.shown(draft)
+        } else {
+            sharedDraft = nil
+        }
         showingAdd = true
     }
 

@@ -47,6 +47,10 @@ installed. Two things make that work, both set in `Configuration/Shared.xcconfig
 Elsewhere, `peekdeliverytracker://p/<id>` and `peekdeliverytracker://invite#<key>` open
 the same screens.
 
+The app also reads a link to a number from those hosts, `/track#<number>` with the number
+percent-encoded after the `#`: Add opens filled with the number and adds nothing until the
+person does, or opens empty when the link names none.
+
 A parcel's detail shares the parcel through such a link, built on the host of
 `SDT_API_BASE_URL`. The name travels after the link's `#` and never reaches the API. A gift's
 note and who it is from are kept by the service and shown once it is delivered, or from the

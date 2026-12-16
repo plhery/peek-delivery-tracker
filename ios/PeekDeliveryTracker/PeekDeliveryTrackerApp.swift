@@ -298,6 +298,8 @@ struct RootView: View {
 
     private func open(_ url: URL) {
         guard !deliveries.isRepeat(url) else { return }
+        // A link to a number opens Add on the deliveries, which take it once they are there.
+        if let track = TrackLinkRoute(url: url) { TrackLinks.send(track); return }
         #if os(macOS)
         // The window may open again for the link on another tab, before the deliveries are made: the parcel or Add
         // waits for them, as the menu bar's do.

@@ -54,7 +54,7 @@ enum SharedContent {
             let parts = (loaded.compactMap { $0 } + itemText).reduce(into: [String]()) { result, value in
                 if !result.contains(value) { result.append(value) }
             }
-            let trackingInput = String(parts.joined(separator: "\n").prefix(10_000))
+            let trackingInput = String(parts.joined(separator: "\n").prefix(ShareInbox.textLimit))
             completion(trackingInput.isEmpty ? nil : Read(label: label, trackingInput: trackingInput))
         }
     }

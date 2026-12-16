@@ -17,6 +17,8 @@ struct SharedParcelDraft: Codable, Identifiable, Equatable {
 
 enum ShareInbox {
     private static let key = "sdt.sharedParcelDraft"
+    /// As much text as a share, or a link to a number, brings to Add.
+    static let textLimit = 10_000
 
     static var defaults: UserDefaults? {
         let group = Bundle.main.object(forInfoDictionaryKey: "SDTAppGroupIdentifier") as? String

@@ -239,6 +239,96 @@ final class AppRoutingTests: XCTestCase {
         XCTAssertEqual(AppConfiguration.linkHosts(in: "https://delivery.plhery.com delivery.plhery.com:443 localhost user@old.example.com *.example.com -a.example.com"), [])
     }
 
+    func testALinkToANumberOpensAddWithItFromTheSitesHostsOnly() {
+        let base = URL(string: "https://peektracker.com")!
+        let earlier = ["delivery.plhery.com"]
+        func route(_ text: String) -> TrackLinkRoute? {
+            TrackLinkRoute(url: URL(string: text)!, baseURL: base, linkHosts: earlier)
+        }
+
+        // On the site's own host and on a host it answered on before, with or without the closing slash.
+        XCTAssertEqual(route("https://peektracker.com/track#TEST0001"), TrackLinkRoute(trackingInput: "TEST0001"))
+        XCTAssertEqual(route("https://PEEKTRACKER.com/track#TEST0001")?.trackingInput, "TEST0001")
+        XCTAssertEqual(route("https://peektracker.com/track/#TEST0001")?.trackingInput, "TEST0001")
+        XCTAssertEqual(route("https://delivery.plhery.com/track#TEST0001")?.trackingInput, "TEST0001")
+        XCTAssertNil(TrackLinkRoute(url: URL(string: "https://delivery.plhery.com/track#TEST0001")!, baseURL: base, linkHosts: []))
+        // Another deployment answers on its own origin only, port included.
+        let local = URL(string: "http://localhost:3000")!
+        XCTAssertEqual(TrackLinkRoute(url: URL(string: "http://localhost:3000/track#TEST0001")!, baseURL: local)?.trackingInput, "TEST0001")
+        XCTAssertNil(TrackLinkRoute(url: URL(string: "http://localhost:4000/track#TEST0001")!, baseURL: local))
+
+        // Decoded and trimmed, and no longer than a share's text.
+        XCTAssertEqual(route("https://peektracker.com/track#1Z999%20AA")?.trackingInput, "1Z999 AA")
+        XCTAssertEqual(route("https://peektracker.com/track#%20%0A1Z999%20AA%09")?.trackingInput, "1Z999 AA")
+        XCTAssertEqual(route("https://peektracker.com/track#TEST%2B0001%26")?.trackingInput, "TEST+0001&")
+        XCTAssertEqual(route("https://peektracker.com/track#TEST0001%")?.trackingInput, "TEST0001%")
+        XCTAssertEqual(route("https://peektracker.com/track#" + String(repeating: "7", count: 12_000))?.trackingInput,
+                       String(repeating: "7", count: ShareInbox.textLimit))
+
+        // Without a number, Add opens empty.
+        for text in ["https://peektracker.com/track", "https://peektracker.com/track/", "https://peektracker.com/track#",
+                     "https://peektracker.com/track#%20%20"] {
+            XCTAssertEqual(route(text), TrackLinkRoute(trackingInput: ""), text)
+        }
+
+        // The number is read after the `#` only: the query is never read, and a query instead of a `#` is not this link.
+        XCTAssertEqual(route("https://peektracker.com/track?tracking=TEST0002#TEST0001")?.trackingInput, "TEST0001")
+        XCTAssertEqual(route("https://peektracker.com/track?utm_source=chat#")?.trackingInput, "")
+        for text in ["https://peektracker.com/track?TEST0001",
+                     "https://peektracker.com/track?tracking=TEST0001",
+                     "https://peektracker.com/track/?tracking=TEST0001",
+                     "https://evil.example/track#TEST0001",
+                     "https://peektracker.com.evil.example/track#TEST0001",
+                     "https://old.delivery.plhery.com/track#TEST0001",
+                     "https://user@peektracker.com/track#TEST0001",
+                     "http://peektracker.com/track#TEST0001",
+                     "http://delivery.plhery.com/track#TEST0001",
+                     "https://peektracker.com:8443/track#TEST0001",
+                     "https://peektracker.com/Track#TEST0001",
+                     "https://peektracker.com/tracking#TEST0001",
+                     "https://peektracker.com/track/TEST0001",
+                     "https://peektracker.com/track//#TEST0001",
+                     "https://peektracker.com/fr/track#TEST0001",
+                     "https://peektracker.com/#TEST0001",
+                     "https://peektracker.com/p/k7Qm2xHd9RtW#TEST0001",
+                     "peekdeliverytracker://track#TEST0001",
+                     "peekdeliverytracker://add?tracking=TEST0001"] {
+            XCTAssertNil(route(text), text)
+        }
+
+        // It is no other link, and the other routes leave it alone.
+        let link = URL(string: "https://peektracker.com/track#TEST0001")!
+        XCTAssertNil(NativeRoute(url: link))
+        XCTAssertNil(ParcelLinkRoute(url: link, baseURL: base))
+        XCTAssertFalse(FriendInvitationLink.isInvitation(link, baseURL: base))
+    }
+
+    /// Add filled from a link to a number is counted as it shows the number and as it adds that parcel, at the `add`
+    /// spot; Add opened another way, or filled since with something else, counts nothing.
+    @MainActor func testAddFilledFromALinkToANumberIsCountedAsItShowsAndAsItAdds() throws {
+        var sent: [String] = []
+        let send = { (name: String, spot: String) in sent.append("\(name) \(spot)") }
+        var count = TrackLinkAdd()
+        let linked = SharedParcelDraft(trackingInput: "TEST0001")
+        let shared = SharedParcelDraft(trackingInput: "TEST0002")
+
+        count.added(from: nil, send: send)
+        count.added(from: shared, send: send)
+        XCTAssertEqual(sent, [])
+
+        count.shown(linked, send: send)
+        XCTAssertEqual(sent, ["track-link-shown add"])
+        count.added(from: shared, send: send)
+        count.added(from: nil, send: send)
+        XCTAssertEqual(sent, ["track-link-shown add"], "Filled since with something else")
+        count.added(from: linked, send: send)
+        count.added(from: linked, send: send)
+        XCTAssertEqual(sent, ["track-link-shown add", "track-link-add add"], "Once")
+
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["track-link-shown", "track-link-add"]))
+    }
+
     func testAMailToPeekNamesTheVersionAndNothingElse() {
         XCTAssertEqual(AppConfiguration.feedbackURL(version: "1.0.2").absoluteString,
                        "mailto:hello@peektracker.com?subject=Peek%201.0.2%20feedback")

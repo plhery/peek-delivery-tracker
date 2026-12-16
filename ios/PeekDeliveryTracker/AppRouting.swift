@@ -266,6 +266,77 @@ struct ParcelLinkRoute: Equatable, Sendable, CustomStringConvertible, CustomDebu
     }
 }
 
+/// A link to a number, `/track#<number>` on the site, the number percent-encoded after the `#`. Add opens filled with
+/// it, and adds nothing until the person does; without a number it opens empty. The number is read from the `#` part
+/// only: an address that carries a query and no `#` is not this link.
+struct TrackLinkRoute: Equatable {
+    /// What Add opens with: the number decoded and trimmed, as long as a share's text at most; empty when the link
+    /// names none. A `%` that starts no escape is part of the text.
+    let trackingInput: String
+
+    init(trackingInput: String) {
+        self.trackingInput = trackingInput
+    }
+
+    init?(
+        url: URL,
+        baseURL: URL = AppConfiguration.current.apiBaseURL,
+        linkHosts: [String] = AppConfiguration.current.linkHosts
+    ) {
+        guard SiteLink.belongs(url, baseURL: baseURL, linkHosts: linkHosts),
+              let components = URLComponents(url: url, resolvingAgainstBaseURL: false),
+              components.percentEncodedPath == "/track" || components.percentEncodedPath == "/track/" else { return nil }
+        let fragment = components.percentEncodedFragment
+        guard fragment != nil || components.percentEncodedQuery == nil else { return nil }
+        let text = fragment.map { $0.removingPercentEncoding ?? $0 } ?? ""
+        trackingInput = String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(ShareInbox.textLimit))
+    }
+}
+
+extension Notification.Name {
+    static let didOpenTrackLink = Notification.Name("SDTDidOpenTrackLink")
+}
+
+/// A link to a number, kept until the deliveries take it: on a launch, or from another tab, they may not be there yet.
+@MainActor
+enum TrackLinks {
+    private static var pending: TrackLinkRoute?
+
+    static var isPending: Bool { pending != nil }
+
+    static func send(_ link: TrackLinkRoute) {
+        pending = link
+        NotificationCenter.default.post(name: .didOpenTrackLink, object: nil)
+    }
+
+    static func consume() -> TrackLinkRoute? {
+        defer { pending = nil }
+        return pending
+    }
+}
+
+/// Add filled from a link to a number, counted at the `add` spot as it shows the number (`track-link-shown`) and as it
+/// adds that parcel (`track-link-add`). Add opened empty or another way, or filled since with something else, counts
+/// nothing.
+struct TrackLinkAdd {
+    static let spot = "add"
+    /// The draft the link filled Add with, until Add adds its parcel.
+    private var draft: UUID?
+
+    /// Add shows `draft`, the link's number.
+    @MainActor mutating func shown(_ draft: SharedParcelDraft, send: ((_ name: String, _ spot: String) -> Void)? = nil) {
+        self.draft = draft.id
+        (send ?? { DeliveryAnalytics.shared.action($0, spot: $1) })("track-link-shown", Self.spot)
+    }
+
+    /// Add added a parcel, filled last with `draft`: counted once when that was the link's number.
+    @MainActor mutating func added(from draft: SharedParcelDraft?, send: ((_ name: String, _ spot: String) -> Void)? = nil) {
+        guard let id = draft?.id, id == self.draft else { return }
+        self.draft = nil
+        (send ?? { DeliveryAnalytics.shared.action($0, spot: $1) })("track-link-add", Self.spot)
+    }
+}
+
 enum NativeRoute: Equatable {
     case parcel(UUID)
     /// The deliveries, as the widget opens them.

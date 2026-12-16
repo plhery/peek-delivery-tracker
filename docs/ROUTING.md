@@ -356,6 +356,12 @@ asked about it, and the web and front-door Add hold it back too. The server take
 (`lookupCountry`), or the account's for a parcel added from a text (`accountLookupCountry`); the browser takes it from
 its clock or languages.
 
+A Brazilian CPF, a person's tax id, typed as the number of a parcel in Brazil (`brazilianCpf`: the scraper's
+`isCpfNumber`, with Brazil from the lookup country or a carrier that delivers there alone) goes to no universal
+provider: Add's preflight skips them, and a check lists none, so only the carrier that tracks by it, Braspress, is
+asked. A number a Brazilian carrier's own check digit claims stays that carrier's, and the same digits typed from
+elsewhere go to the providers as before. `braspress_cpf_lookup_total` counts Braspress's answers.
+
 A scan an adapter dates by its day alone, with no clock (NACEX's history), is stored as a
 row of that day anyway, in the carrier's order: a second after the scan before it when that
 one is of the same day, else at the start of the day on the carrier's home clock, the one

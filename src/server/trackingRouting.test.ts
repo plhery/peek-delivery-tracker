@@ -169,6 +169,20 @@ describe('persistent tracking routing', () => {
     expect(universal).toHaveBeenCalledExactlyOnceWith('ParcelsApp', 'TEST1234', expect.any(Number), null, null, null);
   });
 
+  it('asks Braspress, and no universal provider, about a CPF typed for a parcel in Brazil', async () => {
+    // A valid CPF, the one ending of 100 whose check digits fit, found here and never written down.
+    const cpf = Array.from({ length: 100 }, (_, ending) => `123456789${String(ending).padStart(2, '0')}`).find((number) => scraper.isValidCpf(number))!;
+    const { router, direct, universal } = setup();
+    direct.mockRejectedValue(new NotFoundError('Braspress'));
+    await router.fetch(parcel({ carrier: 'braspress', tracking_number: cpf }), false).catch(() => undefined);
+    expect(direct.mock.calls.map((call) => call[1])).toContain('braspress');
+    await router.fetch(parcel({ tracking_number: cpf, carrier_data: { lookup_country_hint: 'BR' } }), false).catch(() => undefined);
+    expect(universal).not.toHaveBeenCalled();
+    // Typed from elsewhere, the same digits may be a tracking number the providers know.
+    await router.fetch(parcel({ tracking_number: cpf, carrier_data: { lookup_country_hint: 'FR' } }), false).catch(() => undefined);
+    expect(universal).toHaveBeenCalled();
+  });
+
   it('retains actionable input failures through a deferred lookup', async () => {
     const { router, direct, universal } = setup();
     direct.mockRejectedValue(new InputRequiredError('Heppner', 'postcode'));

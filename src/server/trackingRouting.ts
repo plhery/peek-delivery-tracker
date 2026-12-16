@@ -21,6 +21,7 @@ import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, I
 import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
 import type { ProviderMisses } from './providerMisses';
 import { providerAllowed, providerRefusedGuest } from './providerPolicy';
+import { brazilianCpf } from './cpfNumbers';
 import { captureDirectLocalHistory, directHistoryNumber, directLocalHistory, hasUnresolvedDirectCurrent, hasUnresolvedDirectHistory } from './directLocalHistory';
 import { withoutDisputedDelivery } from './disputedDelivery';
 import { plannedClocks } from './futureScans';
@@ -1214,7 +1215,9 @@ export class TrackingRouter {
       trackingNumber: universalNumber, enablePostalNinja: this.options.enablePostalNinja, enableTrack123: this.options.enableTrack123,
       background: scheduled, observed: this.options.observed?.(universalCarrier),
     });
-    const sources = plan.sources.filter((source) => providerAllowed(source, this.options.providers));
+    // A Brazilian CPF goes to no universal provider (brazilianCpf): only the carrier that tracks by it is asked.
+    const sources = brazilianCpf(universalNumber, countryHint, [universalCarrier, declared, state.confirmed_carrier,
+      state.discovered_carrier]) ? [] : plan.sources.filter((source) => providerAllowed(source, this.options.providers));
     // A provider that asked for a postcode the parcel still lacks would only ask
     // again: scheduled checks leave it until a postcode is given. One that asked with the
     // parcel's own is asked again after its wait: it may find the parcel once the carrier lists it.

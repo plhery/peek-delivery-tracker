@@ -11,6 +11,7 @@ import { HttpError } from './api';
 import { isPhoneNumber, isPlaceholderNumber, MAX_RECOGNITIONS, recognitionCandidates, recognizeAll, settleRecognition, type RecognitionCandidate } from 'universal-parcel-scraper';
 import { AUTOMATIC_CARRIER_IDS, carrierAdapter, requiredRequirements } from './carriers';
 import { preflightTracking } from './trackingPreflight';
+import { brazilianCpf } from './cpfNumbers';
 import { rememberPreflightRecognition } from './preflightRecognition';
 import { recordDetection, withLookupPurpose } from './metrics';
 import { logOperationalEvent } from './observability';
@@ -130,7 +131,8 @@ async function recognize(trackingNumber: string, typed: string, beforeAsking?: (
       Math.min(RECOGNITION_BUDGET_MS, Math.floor(deadline - performance.now())), signal));
   }
   const cheap = settleRecognition(outcomes);
-  const preflight = !cheap.carrier && !cheap.choices.length && health
+  // A Brazilian CPF goes to no universal provider (brazilianCpf).
+  const preflight = !cheap.carrier && !cheap.choices.length && health && !brazilianCpf(trackingNumber, countryHint, [hint])
     ? await preflightTracking(trackingNumber, health, signal) : undefined;
   let retried = false;
   if (!cheap.carrier && !cheap.choices.length && !preflight?.trackingFound) {

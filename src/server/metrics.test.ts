@@ -17,6 +17,21 @@ const metrics = await import('./metrics');
 const scraped = async (source = metrics) => { await source.metricsText(); return source.metricsText(); };
 
 describe('prometheus carrier metrics', () => {
+  it('counts Braspress lookups by the CPF as found, not found, refused or failed', async () => {
+    const lookup = { carrier: 'braspress', finalStep: 'direct', errorType: null, durationMs: 1200, attempts: 1 } as const;
+    metrics.prometheusStepRecorder.lookup({ ...lookup, outcome: 'ok' });
+    metrics.prometheusStepRecorder.lookup({ ...lookup, outcome: 'not_found', errorType: 'NotFoundError' });
+    metrics.prometheusStepRecorder.lookup({ ...lookup, outcome: 'not_found', errorType: 'NotFoundError' });
+    metrics.prometheusStepRecorder.lookup({ ...lookup, outcome: 'invalid_input', errorType: 'InvalidInputError' });
+    metrics.prometheusStepRecorder.lookup({ ...lookup, finalStep: 'retry', outcome: 'transport', errorType: 'TransportError', attempts: 2 });
+    metrics.prometheusStepRecorder.lookup({ ...lookup, carrier: 'jamef', outcome: 'ok' });
+    const text = await scraped();
+    expect(text).toContain('braspress_cpf_lookup_total{outcome="found"} 1');
+    expect(text).toContain('braspress_cpf_lookup_total{outcome="not_found"} 2');
+    expect(text).toContain('braspress_cpf_lookup_total{outcome="refused"} 1');
+    expect(text).toContain('braspress_cpf_lookup_total{outcome="failed"} 1');
+  });
+
   it('counts retry outcomes separately from first attempts and transitions from other steps', async () => {
     const first = { carrier: 'fedex', step: 'trawl', attempt: 1, outcome: 'challenge', errorType: 'ChallengeError',
       durationMs: 100, fallbackFrom: null, fallbackReason: null, fallbackErrorType: null } as const;

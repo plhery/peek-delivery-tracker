@@ -52,6 +52,7 @@ import type { DeliveryEmailService } from './email/deliveryEmails';
 import { PushDispatchError, type CompositePushNotificationService, type PushChannel, type PushSummary } from './push';
 import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
 import { providerAllowed } from './providerPolicy';
+import { brazilianCpf } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
 import { clockDay, datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
@@ -933,8 +934,9 @@ function checkKeys(parcel: JsonObject, background: boolean): string[] {
   const number = normalizeTrackingNumber(String(parcel.tracking_number ?? ''));
   // A parcel whose carrier has no adapter of its own asks the providers first: with none named yet,
   // it holds the one its plan puts first. Two checks would otherwise ask it at once, and the
-  // second would spend its time waiting for the first's call.
-  const plan = directCarrier(carrier) ? undefined : universalPlan({
+  // second would spend its time waiting for the first's call. A Brazilian CPF asks none (brazilianCpf).
+  const cpf = brazilianCpf(number, normalizedLookupCountry(data.lookup_country_hint), [carrier]);
+  const plan = directCarrier(carrier) || cpf ? undefined : universalPlan({
     carriers: [carrier], trackingNumber: number, background, observed: observedCoverage(carrier),
     enableTrack123: true, enablePostalNinja: process.env.TRACKING_ENABLE_POSTAL_NINJA === 'true',
   }).sources;

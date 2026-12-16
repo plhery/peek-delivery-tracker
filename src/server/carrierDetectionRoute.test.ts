@@ -1,5 +1,5 @@
 import { NextRequest } from 'next/server';
-import { ChallengeError, recognitionCandidates, type RecognitionOptions } from 'universal-parcel-scraper';
+import { ChallengeError, isValidCpf, recognitionCandidates, type RecognitionOptions } from 'universal-parcel-scraper';
 import type { TrackingContext } from 'universal-parcel-scraper/node';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { POST } from '../../app/api/carriers/detect/route';
@@ -130,6 +130,19 @@ it('asks nobody about a mobile number as dialled in the device region, and refus
   // Dialled elsewhere, the same digits may be a tracking number.
   recognize.mockImplementation(knows());
   expect((await detect('CH')).status).toBe(200);
+});
+
+it('asks no universal provider about a CPF typed in Brazil, and the providers about the same digits elsewhere', async () => {
+  // A valid CPF, the one ending of 100 whose check digits fit, found here and never written down.
+  const cpf = Array.from({ length: 100 }, (_, ending) => `123456789${String(ending).padStart(2, '0')}`).find((number) => isValidCpf(number))!;
+  const detect = (lookupCountryHint: string) => POST(new NextRequest('https://delivery.example/api/carriers/detect', {
+    method: 'POST', headers: { 'content-type': 'application/json', Authorization: 'Bearer detection-test' },
+    body: JSON.stringify({ trackingNumber: cpf, lookupCountryHint }),
+  }), { params: Promise.resolve({}) });
+  expect((await detect('BR')).status).toBe(200);
+  expect(preflightTracking).not.toHaveBeenCalled();
+  expect((await detect('FR')).status).toBe(200);
+  expect(preflightTracking).toHaveBeenCalledWith(cpf, expect.any(SupabaseServiceClient), expect.any(AbortSignal));
 });
 
 it("refuses a placeholder and asks nobody about it, Amazon's tracker included", async () => {

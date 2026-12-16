@@ -43,7 +43,7 @@ export type SyncQueueKind = 'account' | 'lookup' | 'scheduled' | 'release';
 export type SyncQueue = Record<SyncQueueKind, { queued: number; oldestSeconds: number }>;
 
 /** Bump when the series or their labels change, so a hot-reloaded copy does not reuse an older shape. */
-const RUNTIME_VERSION = 27;
+const RUNTIME_VERSION = 28;
 
 interface PrometheusRuntime {
   version: number;
@@ -58,6 +58,7 @@ interface PrometheusRuntime {
   browserNetworkTotal: Counter<'carrier' | 'attempt' | 'route' | 'family' | 'outcome' | 'history' | 'partial' | 'window' | 'reason'>;
   browserNetworkDuration: Histogram<'carrier' | 'attempt' | 'route' | 'outcome'>;
   fedexNetworkTotal: Counter<'attempt' | 'route' | 'family' | 'outcome' | 'history'>;
+  braspressCpfLookupTotal: Counter<'outcome'>;
   fedexNetworkDuration: Histogram<'attempt' | 'route' | 'outcome'>;
   statusMappingTotal: Counter<'carrier' | 'stage_source'>;
   detectionTotal: Counter<'result'>;
@@ -195,6 +196,11 @@ function createRuntime(): PrometheusRuntime {
       name: 'fedex_network_attempt_total',
       help: 'FedEx browser outcomes by selected network route and verified connection family.',
       labelNames: ['attempt', 'route', 'family', 'outcome', 'history'] as const, registers: [registry],
+    }),
+    braspressCpfLookupTotal: new Counter({
+      name: 'braspress_cpf_lookup_total',
+      help: 'Braspress lookups, each by the CPF typed as the number: found (a shipment), not_found, refused (not a CPF, or one Braspress refused) or failed.',
+      labelNames: ['outcome'] as const, registers: [registry],
     }),
     fedexNetworkDuration: new Histogram({
       name: 'fedex_network_attempt_duration_seconds',
@@ -610,6 +616,11 @@ function networkRoute(route: StepRecord['networkRoute'] | string): 'default' | '
   return route === 'default' || route === 'datacenter' || route === 'residential' ? route : 'other';
 }
 
+/** A Braspress lookup's outcome, which its adapter only makes by a CPF: found, not_found, refused (its own check), or failed. */
+function braspressOutcome(outcome: StepOutcome): 'found' | 'not_found' | 'refused' | 'failed' {
+  return outcome === 'ok' ? 'found' : outcome === 'not_found' ? 'not_found' : outcome === 'invalid_input' ? 'refused' : 'failed';
+}
+
 export const prometheusStepRecorder: StepRecorder = {
   step(record: StepRecord & { networkBytes?: number; browserWindow?: 'headed' | 'headless' }) {
     const timing = { carrier: record.carrier, step: record.step, outcome: counterOutcome(record.outcome, record.error) };
@@ -654,6 +665,7 @@ export const prometheusStepRecorder: StepRecorder = {
     }
   },
   lookup(record: LookupRecord) {
+    if (record.carrier === 'braspress') count(runtime.braspressCpfLookupTotal, 'braspress_cpf_lookup_total', { outcome: braspressOutcome(record.outcome) });
     count(runtime.lookupTotal, METRICS.lookupTotal, {
       carrier: record.carrier, final_step: record.finalStep ?? 'none', outcome: counterOutcome(record.outcome, record.error),
       attempts: String(Math.min(Math.max(Math.trunc(record.attempts) || 0, 0), 9)),

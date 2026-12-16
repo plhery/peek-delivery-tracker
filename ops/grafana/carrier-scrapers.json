@@ -4091,6 +4091,88 @@
           }
         }
       ]
+    },
+    {
+      "type": "row",
+      "id": 111,
+      "title": "Braspress by CPF",
+      "collapsed": true,
+      "gridPos": {"x": 0, "y": 223, "w": 24, "h": 1},
+      "panels": [
+        {
+          "type": "stat",
+          "id": 112,
+          "title": "Braspress lookups by CPF",
+          "description": "Braspress lookups, each by the CPF typed as the parcel's number, over the range: found (Braspress listed a shipment), not found, refused (not a CPF, or one Braspress refused) or failed. A CPF typed for a parcel in Brazil goes to no universal provider (docs/ROUTING.md), so these are the only lookups made with one.",
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "gridPos": {"x": 0, "y": 224, "w": 8, "h": 8},
+          "targets": [
+            {
+              "datasource": {"type": "prometheus", "uid": "${datasource}"},
+              "refId": "A",
+              "expr": "sum by (outcome) (increase(braspress_cpf_lookup_total[$__range]))",
+              "legendFormat": "{{outcome}}",
+              "instant": true
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "decimals": 0,
+              "noValue": "No lookups",
+              "color": {"mode": "thresholds"},
+              "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]},
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "textMode": "value_and_name",
+            "wideLayout": true
+          }
+        },
+        {
+          "type": "timeseries",
+          "id": 113,
+          "title": "Braspress lookups by CPF, per day",
+          "description": "The same lookups by how they ended, each UTC day.",
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "gridPos": {"x": 8, "y": 224, "w": 16, "h": 8},
+          "interval": "1d",
+          "targets": [
+            {
+              "datasource": {"type": "prometheus", "uid": "${datasource}"},
+              "refId": "A",
+              "expr": "sum by (outcome) (increase(braspress_cpf_lookup_total[1d]))",
+              "legendFormat": "{{outcome}}",
+              "range": true
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "short",
+              "decimals": 0,
+              "min": 0,
+              "color": {"mode": "palette-classic"},
+              "custom": {"drawStyle": "bars", "barAlignment": -1, "fillOpacity": 80, "lineWidth": 1, "showPoints": "never", "stacking": {"mode": "normal", "group": "A"}, "axisSoftMin": 0}
+            },
+            "overrides": [
+              {"matcher": {"id": "byName", "options": "found"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "green"}}]},
+              {"matcher": {"id": "byName", "options": "not_found"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "yellow"}}]},
+              {"matcher": {"id": "byName", "options": "refused"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "orange"}}]},
+              {"matcher": {"id": "byName", "options": "failed"}, "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "red"}}]}
+            ]
+          },
+          "options": {
+            "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+            "tooltip": {"mode": "multi", "sort": "desc"}
+          }
+        }
+      ]
     }
   ]
 }

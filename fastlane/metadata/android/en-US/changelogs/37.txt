@@ -1,0 +1,4 @@
+Import from shops no longer loops back to Temu’s or AliExpress’s sign-in: Peek waits until your orders show before it reads them.
+A parcel from a shop shows the shop’s name beside its carrier, on its card and on its page.
+When you share a parcel, “Show the shop” adds the shop to the link.
+Without an account, the gear beside Sign in on the first screen opens Settings, where Import from shops is.

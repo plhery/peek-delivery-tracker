@@ -31,8 +31,9 @@ export const SHOP_STOPPED_REASON_KEYS = {
 
 const counted = new Set<string>();
 
-/** Counts `shop-stopped-shown` by pause as a card or a page shows it: once for each parcel and place on this page load. */
-export function useShopStoppedShown(id: string, spot: 'card' | 'page', reason: ShopPause | null): void {
+/** Counts `shop-stopped-shown` by pause as a card, a page or the list's banner shows it: once for each parcel (a
+ * banner: each site) and place on this page load. */
+export function useShopStoppedShown(id: string, spot: 'card' | 'page' | 'banner', reason: ShopPause | null): void {
   useEffect(() => {
     if (!reason) return;
     const key = `${spot}:${id}`;
@@ -40,6 +41,32 @@ export function useShopStoppedShown(id: string, spot: 'card' | 'page', reason: S
     counted.add(key);
     trackAction('shop-stopped-shown', undefined, spot, reason);
   }, [id, spot, reason]);
+}
+
+/** The first sentence of the list's banner for a site, by pause. */
+export const SHOP_STOPPED_BANNER_KEYS = {
+  signed_out: 'shopImport.stopped.signedOut',
+  check: 'shopImport.stopped.check',
+  disconnected: 'shopImport.stopped.disconnected',
+} as const satisfies Record<ShopPause, string>;
+
+/** A site whose parcels' updates stopped, for the list's banner: why, and how many of `parcels` it stopped. */
+export interface StoppedSite { site: string; reason: ShopPause; count: number }
+
+/** The sites whose parcels in `parcels` stopped updating (`shopStopped`), one for each site and pause, in the order
+ * their first parcel comes. */
+export function stoppedSites(parcels: readonly Pick<ParcelWithEvents, 'shop' | 'carrier' | 'trackingNumber' | 'archivedAt' | 'events'>[]): StoppedSite[] {
+  const sites = new Map<string, StoppedSite>();
+  for (const parcel of parcels) {
+    const reason = shopStopped(parcel);
+    const site = parcel.shop?.site;
+    if (!reason || !site) continue;
+    const key = `${site} ${reason}`;
+    const known = sites.get(key);
+    if (known) known.count += 1;
+    else sites.set(key, { site, reason, count: 1 });
+  }
+  return [...sites.values()];
 }
 
 /** Forgets what was counted, for tests. */

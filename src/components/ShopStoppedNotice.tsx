@@ -1,5 +1,5 @@
 import { useI18n } from '../i18n';
-import { SHOP_STOPPED_REASON_KEYS, shopStopped, shopStoppedName, useShopStoppedShown } from '../lib/shopStopped';
+import { SHOP_STOPPED_BANNER_KEYS, SHOP_STOPPED_REASON_KEYS, shopStopped, shopStoppedName, stoppedSites, useShopStoppedShown, type StoppedSite } from '../lib/shopStopped';
 import type { ParcelWithEvents } from '../types';
 import { Glyph } from '../peek/parcel/glyphs';
 
@@ -27,4 +27,30 @@ export function ShopStoppedNotice({ parcel, className = '' }: { parcel: ParcelWi
 export function ShopStoppedLine({ stopped, className = 'parcel-card__sender' }: { stopped: string | null; className?: string }) {
   if (!stopped) return null;
   return <span className={className}><span className="parcel-card__stopped">{stopped}</span></span>;
+}
+
+/**
+ * Above the list's cards, one banner for each site whose parcels' updates stopped, and why ("amazon.fr signed you out.
+ * 2 parcels stopped updating."): the web has no Import from shops, so it names the device to open Peek on. Counted
+ * shown (`shop-stopped-shown`, spot `banner`) once for each site and pause.
+ */
+export function ShopStoppedBanners({ parcels }: { parcels: readonly ParcelWithEvents[] }) {
+  const sites = stoppedSites(parcels);
+  if (!sites.length) return null;
+  return <div className="shop-stopped-banners">
+    {sites.map((stopped) => <ShopStoppedBanner key={`${stopped.site} ${stopped.reason}`} stopped={stopped} />)}
+  </div>;
+}
+
+function ShopStoppedBanner({ stopped }: { stopped: StoppedSite }) {
+  const { t } = useI18n();
+  const { site, reason, count } = stopped;
+  useShopStoppedShown(site, 'banner', reason);
+  return <div className="shop-stopped-banner" role="note" data-shop-stopped={reason}>
+    <span className="shop-stopped-banner__icon" aria-hidden="true"><Glyph name="warning" /></span>
+    <p>
+      <strong>{t(SHOP_STOPPED_BANNER_KEYS[reason], { site })} {t(count === 1 ? 'shopImport.stopped.count.one' : 'shopImport.stopped.count.many', { count })}</strong>
+      <span>{t('parcel.shopStopped.web', { site })}</span>
+    </p>
+  </div>;
 }

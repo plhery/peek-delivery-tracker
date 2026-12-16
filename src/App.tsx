@@ -77,6 +77,7 @@ import { useParcelOrders } from './components/orders/useParcelOrders';
 import { keepOrder } from './lib/parcelOrdersApi';
 import type { ApiParcelOrder } from './generated/apiContract';
 import { NewStampLine } from './components/passport/NewStampLine';
+import { ShopStoppedBanners } from './components/ShopStoppedNotice';
 import { accountScreensCode } from './accountCode';
 
 const DETAIL_HISTORY_KEY = 'parcelPostDetail';
@@ -799,6 +800,7 @@ export default function App({
           </div>
         )}
 
+        {!loading && <ShopStoppedBanners parcels={parcels} />}
         {!loading && nextCard}
         {!loading && prioritized.attention.length > 0 && (
           <section className="delivery-attention" aria-labelledby="attention-parcels-title">

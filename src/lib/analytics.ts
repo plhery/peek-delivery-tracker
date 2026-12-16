@@ -20,7 +20,7 @@ export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 're
  * about, the kind of notification opened, whether a parcel's card or its page showed it (`card`, `page`), or the note
  * Import from shops is offered under: a number only the shop's account tracks (`account`), or its order number (`order`).
  */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'account' | 'order'
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order'
   | LandingPart | PushKind;
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';

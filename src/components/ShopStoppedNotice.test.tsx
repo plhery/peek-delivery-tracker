@@ -4,7 +4,7 @@ import { trackAction } from '../lib/analytics';
 import { resetShopStoppedShown } from '../lib/shopStopped';
 import type { ParcelWithEvents, ShopPause } from '../types';
 import { ParcelDetail } from './ParcelDetail';
-import { ShopStoppedNotice } from './ShopStoppedNotice';
+import { ShopStoppedBanners, ShopStoppedNotice } from './ShopStoppedNotice';
 
 vi.mock('../lib/analytics', async (original) => ({ ...await original<typeof import('../lib/analytics')>(), trackAction: vi.fn() }));
 
@@ -47,5 +47,36 @@ describe('a parcel’s page when its updates from the shop stopped', () => {
     render(<ShopStoppedNotice parcel={parcel(null)} />);
     expect(screen.queryByRole('note')).toBeNull();
     expect(trackAction).not.toHaveBeenCalled();
+  });
+});
+
+describe('the list’s banner for a site whose parcels stopped updating', () => {
+  const at = (id: string, site: string, paused: ShopPause | null): ParcelWithEvents =>
+    ({ ...parcel(paused), id, shop: { site, readAt: '2026-12-10T08:00:00Z', paused } });
+
+  it('says it once for each site and pause, with how many parcels stopped, and names the device', () => {
+    render(<ShopStoppedBanners parcels={[at('a', 'amazon.fr', 'signed_out'), at('b', 'amazon.fr', 'signed_out'),
+      at('c', 'amazon.de', 'check'), at('d', 'amazon.it', null)]} />);
+    const notes = screen.getAllByRole('note');
+    expect(notes).toHaveLength(2);
+    expect(notes[0]).toHaveTextContent('amazon.fr signed you out. 2 parcels stopped updating.');
+    expect(notes[0]).toHaveTextContent('Open Peek on the device you connected amazon.fr on.');
+    expect(notes[1]).toHaveTextContent('amazon.de wants to confirm it’s you. 1 parcel stopped updating.');
+    expect(screen.queryByRole('button')).toBeNull();
+    expect(vi.mocked(trackAction).mock.calls).toEqual([
+      ['shop-stopped-shown', undefined, 'banner', 'signed_out'], ['shop-stopped-shown', undefined, 'banner', 'check']]);
+  });
+
+  it('counts a site once on this page load', () => {
+    const { rerender } = render(<ShopStoppedBanners parcels={[at('a', 'amazon.fr', 'disconnected')]} />);
+    expect(screen.getByRole('note')).toHaveTextContent('You disconnected amazon.fr. 1 parcel stopped updating.');
+    rerender(<ShopStoppedBanners parcels={[at('a', 'amazon.fr', 'disconnected'), at('b', 'amazon.fr', 'disconnected')]} />);
+    expect(screen.getByRole('note')).toHaveTextContent('2 parcels stopped updating.');
+    expect(trackAction).toHaveBeenCalledExactlyOnceWith('shop-stopped-shown', undefined, 'banner', 'disconnected');
+  });
+
+  it('shows nothing while every site is read', () => {
+    const { container } = render(<ShopStoppedBanners parcels={[at('a', 'amazon.fr', null)]} />);
+    expect(container).toBeEmptyDOMElement();
   });
 });

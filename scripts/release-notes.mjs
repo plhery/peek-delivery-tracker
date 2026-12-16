@@ -47,7 +47,7 @@ export function releaseNotes({ image, dated, commit, repository, previous, commi
     list += `\n- … and more: https://github.com/${repository}/compare/${previous ?? `${commit}~1`}...${commit}`;
   }
   return [
-    `Server image \`${image}:${dated}\` (also \`${image}:weekly\`), commit ${commit}.`,
+    `Server image \`${image}:${dated}\` (also \`${image}:weekly\`) for amd64 and arm64, commit ${commit}.`,
     '',
     '## Upgrading',
     '',

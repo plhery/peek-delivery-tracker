@@ -102,7 +102,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - run: scripts/test-migrations.sh
-      # The image's `migrate` command (docs/DEPLOYMENT.md): its tests, in a database of their own, then the whole
+      # The image's `migrate` command (docs/SELF-HOSTING.md): its tests, in a database of their own, then the whole
       # history through the script the image carries, on a clean database.
       - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
         with:
@@ -151,7 +151,8 @@ jobs:
       - run: npm run test:e2e -- --shard=${{ matrix.shard }}/8
 
   # Builds the container while the tests run. On main, where the instance's public build
-  # values are set as repository variables, the image is also published for the deploy.
+  # values are set as repository variables, the image is also published for the deploy, and
+  # image-arm64.yml builds its arm64 twin once CI passes.
   image:
     name: Production image
     needs: changes

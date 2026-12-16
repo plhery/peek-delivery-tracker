@@ -3,8 +3,8 @@ name: Server channels
 # Gives self-hosted instances two slower channels of the server image than the per-commit one CI
 # publishes: every night `nightly` and `<YYYY.MM.DD>-nightly`, every Monday `weekly` and
 # `<YYYY.MM.DD>-weekly` with a GitHub release of what upgrading asks and the week's commits
-# (scripts/release-notes.mjs). Each points at the
-# image CI already published for the newest `main` commit that passed CI; nothing is rebuilt.
+# (scripts/release-notes.mjs). Each copies the `<commit>-multiarch` image (amd64 and arm64) of the newest `main`
+# commit that passed CI, which CI and image-arm64.yml published; nothing is rebuilt.
 # While `main`'s latest finished CI run failed, the channel stays where it is. Before a channel
 # moves, a database is upgraded from the `weekly` image to the new one (server-upgrade.yml); if
 # that fails, the channel stays too.
@@ -77,10 +77,11 @@ jobs:
             echo "::notice::main's latest CI run did not pass: $CHANNEL stays where it is."
             exit 0
           fi
-          # Documentation and SQL-only commits publish no image: take the newest that has one.
+          # Documentation and SQL-only commits publish no image, and the arm64 one follows CI by a few minutes: take
+          # the newest that has both.
           while read -r conclusion sha; do
             [ "$conclusion" = success ] || continue
-            if docker buildx imagetools inspect "$image:$sha" > /dev/null 2>&1; then
+            if docker buildx imagetools inspect "$image:$sha-multiarch" > /dev/null 2>&1; then
               echo "commit=$sha" >> "$GITHUB_OUTPUT"
               exit 0
             fi
@@ -96,7 +97,7 @@ jobs:
           set -euo pipefail
           dated="$(date -u +%Y.%m.%d)-$CHANNEL"
           digest() { docker buildx imagetools inspect --raw "$1" 2> /dev/null | sha256sum | cut -d' ' -f1; }
-          if [ "$(digest "$IMAGE:$CHANNEL")" = "$(digest "$IMAGE:$COMMIT")" ]; then
+          if [ "$(digest "$IMAGE:$CHANNEL")" = "$(digest "$IMAGE:$COMMIT-multiarch")" ]; then
             echo "::notice::$CHANNEL already is $COMMIT."
             exit 0
           fi
@@ -156,8 +157,8 @@ jobs:
       - name: Move the channel's tags
         run: |
           set -euo pipefail
-          # A single-platform source would otherwise be wrapped in a new index with another digest.
-          docker buildx imagetools create --prefer-index=false -t "$IMAGE:$DATED" -t "$IMAGE:$CHANNEL" "$IMAGE:$COMMIT"
+          # A copy of the commit's index: the tags keep its digest.
+          docker buildx imagetools create --prefer-index=false -t "$IMAGE:$DATED" -t "$IMAGE:$CHANNEL" "$IMAGE:$COMMIT-multiarch"
           echo "::notice::$IMAGE:$CHANNEL and :$DATED are $COMMIT."
       # The release never becomes the repository's latest: the Android app's F-Droid build sends
       # readers to the latest release for its APK.

@@ -1,7 +1,7 @@
 name: Server upgrade
 
 # Upgrades a database from one published server image to another with the images' `migrate` commands, as a self-hosted
-# instance does (scripts/test-image-upgrade.sh, docs/DEPLOYMENT.md). Server channels runs it before a channel moves.
+# instance does (scripts/test-image-upgrade.sh, docs/SELF-HOSTING.md). Server channels runs it before a channel moves.
 
 run-name: Server upgrade from ${{ inputs.from }} to ${{ inputs.to }}
 

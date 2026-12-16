@@ -68,7 +68,7 @@ describe('the weekly release notes', () => {
     });
     const short = (ref) => git(['rev-parse', '--short', ref]).trim();
     assert.equal(notes, [
-      `Server image \`ghcr.io/owner/image:2099.01.12-weekly\` (also \`ghcr.io/owner/image:weekly\`), commit ${last}.`,
+      `Server image \`ghcr.io/owner/image:2099.01.12-weekly\` (also \`ghcr.io/owner/image:weekly\`) for amd64 and arm64, commit ${last}.`,
       '',
       '## Upgrading',
       '',

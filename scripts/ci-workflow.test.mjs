@@ -57,8 +57,31 @@ it('moves the nightly and weekly server channels to published images, without ta
     'the run name, the concurrency group and CHANNEL must all read the weekly schedule as the weekly channel');
   assert.doesNotMatch(workflow, /build-push-action|docker (?:buildx )?build /, 'the channels retag CI\'s images, never build');
   assert.match(workflow, /actions\/workflows\/ci\.yml\/runs\?branch=main&event=push/);
-  assert.match(workflow, /imagetools create --prefer-index=false /, 'the channel tags must keep the commit image\'s digest');
+  assert.match(workflow, /imagetools create --prefer-index=false -t "\$IMAGE:\$DATED" -t "\$IMAGE:\$CHANNEL" "\$IMAGE:\$COMMIT-multiarch"\n/,
+    'the channel tags must copy the commit\'s multi-arch index and keep its digest');
+  assert.match(workflow, /imagetools inspect "\$image:\$sha-multiarch"/, 'a channel only takes a commit with both images');
+  assert.match(workflow, /"\$\(digest "\$IMAGE:\$CHANNEL"\)" = "\$\(digest "\$IMAGE:\$COMMIT-multiarch"\)"/);
   assert.match(workflow, /\n {10}node scripts\/release-notes\.mjs "\$previous" > notes\.md\n {10}gh release create [\s\S]*?--notes-file notes\.md --latest=false\n/);
+});
+
+// The arm64 image follows CI on main, built and checked as CI's amd64 one is; Peek's own deploy never waits for it.
+it('builds the arm64 image as CI builds the amd64 one, once CI passes, apart from the deploy', () => {
+  const ci = load(read('.github/workflows/ci.yml'));
+  const arm = load(read('.github/workflows/image-arm64.yml'));
+  assert.deepEqual(arm.on.workflow_run, { workflows: ['CI'], types: ['completed'], branches: ['main'] });
+  const job = arm.jobs.image;
+  assert.equal(job['runs-on'], 'ubuntu-24.04-arm');
+  assert.match(job.if, /github\.event\.workflow_run\.conclusion == 'success' && github\.event\.workflow_run\.event == 'push'/);
+  const step = (steps, name) => steps.find((entry) => entry.name === name);
+  const ciBuild = step(ci.jobs.image.steps, 'Build the image').with;
+  const armBuild = step(job.steps, 'Build the image').with;
+  assert.equal(armBuild['build-args'], ciBuild['build-args'].replaceAll('github.sha', 'env.COMMIT'));
+  assert.equal(armBuild.labels, ciBuild.labels.replaceAll('github.sha', 'env.COMMIT'));
+  assert.equal(armBuild.platforms, 'linux/arm64');
+  assert.equal(step(job.steps, 'Start the container and check it').run, step(ci.jobs.image.steps, 'Start the container and check it').run);
+  assert.match(step(job.steps, 'Publish the image').run, /\ndocker buildx imagetools create -t "\$MULTIARCH" "\$AMD64" "\$IMAGE"\n/);
+  assert.ok(!ci.jobs.deploy.needs.includes('image-arm64'));
+  assert.doesNotMatch(read('.github/workflows/deploy.yml'), /arm64|multiarch/);
 });
 
 // A channel moves only once a database upgrades from the weekly image to the new one (server-upgrade.yml).

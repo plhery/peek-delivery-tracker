@@ -19,11 +19,15 @@ arguments.
 
 ## 1. The image
 
-Peek's published image, `ghcr.io/plhery/delivery-tracker`, saves building your own. It is built
-for amd64 (x86-64) only, with peektracker.com's public Supabase values and sign-in methods as
-defaults, which the first block of your settings replaces (step 4). Besides a tag per commit, it
-has two slower channels. Every night the newest `main` commit that passed CI is also tagged `nightly` and `<YYYY.MM.DD>-nightly`, and every Monday
-`weekly` and `<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that starts with
+Peek's published image, `ghcr.io/plhery/delivery-tracker`, saves building your own. It has
+peektracker.com's public Supabase values and sign-in methods as defaults, which the first block of
+your settings replaces (step 4). Its channel and dated tags hold an amd64 (x86-64) and an arm64
+(64-bit ARM) image; a commit's own tag is amd64, with `<commit>-arm64` and `<commit>-multiarch`
+beside it ([image-arm64.yml](../.github/workflows/image-arm64.yml)). On arm64 the server and its
+browser start, but no carrier read through the browser has been tested there. Besides a tag per
+commit, it has two slower channels. Every night the newest `main` commit that passed CI and has
+both images is also tagged `nightly` and `<YYYY.MM.DD>-nightly`, and every Monday `weekly` and
+`<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that starts with
 what upgrading asks (new migrations, settings `.env.example` gained or lost, and any step a commit
 names) and lists the week's commits; a channel stays where it is while `main`'s latest CI run failed
 ([server-channels.yml](../.github/workflows/server-channels.yml)). Before a channel moves,

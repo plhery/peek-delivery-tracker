@@ -179,8 +179,10 @@ in the repository:
   and a `production` deploy. Without a repository integration in Sentry the commits are
   read from git. A failure there is shown but never fails the deploy.
 
-The nightly and weekly channels of the published image ([Self-hosting](SELF-HOSTING.md)) move
-by [server-channels.yml](../.github/workflows/server-channels.yml), once
+Once CI passes on `main`, [image-arm64.yml](../.github/workflows/image-arm64.yml) builds the
+commit's arm64 image; the deploy never waits for it. The nightly and weekly channels of the
+published image ([Self-hosting](SELF-HOSTING.md)), which take both, move by
+[server-channels.yml](../.github/workflows/server-channels.yml), once
 [server-upgrade.yml](../.github/workflows/server-upgrade.yml) has upgraded a `weekly` database with
 the new image. Run that by hand with `gh workflow run server-upgrade.yml -f from=<tag> -f to=<tag>`.
 GitHub runs the channels' schedule late or not at all, so two timers on the netcup server,

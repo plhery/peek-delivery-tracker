@@ -5105,6 +5105,14 @@ describe('TrackingSyncService', () => {
     await expect(check('2026-09-09T12:00:00Z', [routed({ ...refused, last_synced_at: null }, { ...refusal, ...unanswered })]))
       .resolves.toEqual(['refused']);
     await expect(check('2026-09-09T12:00:00Z', [owned('link', {}, { carrier: 'dhl', field: 'trackingUrl' })])).resolves.toEqual(['link']);
+    // So it goes while a provider waits for the postcode: one that never answers is not asked hourly for days.
+    const asked = { provider_input_needed: { provider: 'ParcelsApp', field: 'dpdPostcode' } };
+    await expect(check('2026-09-09T12:00:00Z', [routed(owned('provider'), asked)])).resolves.toEqual(['provider']);
+    const never = { ...asked, last_success_at: null };
+    await expect(check('2026-09-09T12:00:00Z', [routed(owned('provider', {}, null), { ...asked, ...unanswered })])).resolves.toEqual([]);
+    await expect(check('2026-09-09T12:00:00Z', [routed(owned('provider', { sync_status: 'waiting' }, null), never)])).resolves.toEqual([]);
+    await expect(check('2026-09-09T12:00:00Z', [routed(owned('provider', { sync_status: 'waiting', last_synced_at: '2026-09-08T11:00:15Z' }, null),
+      never)])).resolves.toEqual(['provider']);
     // A lookup without an account waits the same; opening its link checks it at that cadence.
     const lookup = { ...routed(owned('lookup'), unanswered), user_id: null, one_off: true };
     expect(isOpenedParcelSyncDue(lookup, new Date('2026-09-09T12:00:00Z'))).toBe(false);

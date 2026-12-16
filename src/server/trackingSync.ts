@@ -1165,9 +1165,10 @@ function stuckAtLabel(parcel: JsonObject, now: Date): boolean {
 /**
  * A carrier asks for the delivery postcode (`routing.input_needed`): one that knows the number,
  * whether the parcel is filed under it yet or not, or the parcel's own while the parcel has none; or
- * the parcel's own refuses the one stored (`routing.postcode_refused`). It counts only once no source
- * has answered for the parcel for POSTCODE_UNANSWERED_MS since it was added, as a provider may track
- * it without one.
+ * the parcel's own refuses the one stored (`routing.postcode_refused`); or a provider asks for it
+ * (`routing.provider_input_needed`, which a check keeps only while the parcel holds no postcode or the one it refused).
+ * It counts only once no source has answered for the parcel for POSTCODE_UNANSWERED_MS since it was added, as a
+ * provider may track it without one.
  */
 function waitsForPostcode(parcel: JsonObject, now: Date): boolean {
   const routing = routingState(parcel);
@@ -1175,7 +1176,8 @@ function waitsForPostcode(parcel: JsonObject, now: Date): boolean {
   const neededBy = isRecord(needed) && needed.field === 'dpdPostcode' && typeof needed.carrier === 'string' ? needed.carrier : null;
   const postcode = typeof parcel.dpd_postcode === 'string' && parcel.dpd_postcode.trim() !== '';
   const waits = (neededBy !== null && neededBy !== parcel.carrier)
-    || (postcode ? routing.postcode_refused?.carrier === parcel.carrier : neededBy === parcel.carrier);
+    || (postcode ? routing.postcode_refused?.carrier === parcel.carrier : neededBy === parcel.carrier)
+    || routing.provider_input_needed?.field === 'dpdPostcode';
   const answered = Math.max(Date.parse(String(routing.last_success_at ?? '')) || 0, Date.parse(String(parcel.created_at ?? '')) || 0);
   return waits && !(now.getTime() - answered < POSTCODE_UNANSWERED_MS);
 }

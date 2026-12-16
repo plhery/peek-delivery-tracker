@@ -87,6 +87,20 @@
                 <data android:host="friend" />
                 <data android:host="add" />
             </intent-filter>
+            <!-- On the site, a link to a number, https://<the site>/track#<number> (or /track/#<number>), and on the
+                 host it answered on before: an App Link, verified as the parcel links are (ParcelLinkActivity), which
+                 opens Add filled with the number, as peekdeliverytracker://add does. It carries no key, so it comes to
+                 the window itself, as Add's link does. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="${linkHost}" />
+                <data android:host="${linkHostLegacy}" />
+                <data android:path="/track" />
+                <data android:path="/track/" />
+            </intent-filter>
             <!-- The shortcuts on the app's icon: "Add a parcel" (res/xml/shortcuts.xml), and the next delivery, which the
                  app publishes (LauncherShortcuts). -->
             <meta-data
@@ -170,10 +184,11 @@
             </intent-filter>
             <!-- On the site, https://<the site>/p/<id>, /i/<id> and /invite#<code> (or /invite/#<code>), and on the
                  host it answered on before (the iPhone's associated domains, SDT_ASSOCIATED_DOMAIN and
-                 SDT_ASSOCIATED_DOMAIN_LEGACY): an App Link. Android verifies each host against its
-                 /.well-known/assetlinks.json, which names this package and the SHA-256 fingerprint of the key the app
-                 is signed with (the user's signing key, or Play's if Play signs the app). Until a host serves that
-                 file, Android opens that host's addresses in the browser. -->
+                 SDT_ASSOCIATED_DOMAIN_LEGACY): an App Link. With /track#<number> (or /track/#<number>), which goes to
+                 the app's window (MainActivity), these are the site's addresses that open in the app. Android verifies
+                 each host against its /.well-known/assetlinks.json, which names this package and the SHA-256
+                 fingerprint of the key the app is signed with (the user's signing key, or Play's if Play signs the
+                 app). Until a host serves that file, Android opens that host's addresses in the browser. -->
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />

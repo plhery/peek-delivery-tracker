@@ -81,11 +81,12 @@ class MainActivity : ComponentActivity() {
         // window itself still goes first, to the app's stores. What another app shared waits where ShareActivity saved it.
         // A notification opened brings its push's data, counted as the iPhone counts it. A link the app has just
         // followed, here or by ParcelLinkActivity, isn't followed again. A shortcut on the app's icon is reported used.
+        // A link to a number on the site comes here itself, as Add's link does, and opens Add with the number.
         val inbox = DeliveriesInbox.of(
             this, parcelLink = app::openParcelLink, sharedDrafts = { ShareInbox.consume(app.shareDefaults()) },
             sharedDraftWaiting = { ShareInbox.isPending(app.shareDefaults()) }, invitationLink = app::openInvitation,
             opened = app::linkOpened, notificationOpened = app::notificationOpened, repeated = app::isRepeat,
-            shortcutUsed = { LauncherShortcuts.used(this, it) }, functionOpened = app::appFunctionOpened,
+            shortcutUsed = { LauncherShortcuts.used(this, it) }, functionOpened = app::appFunctionOpened, trackLink = app::trackLink,
         )
         splash.setKeepOnScreenCondition {
             val now = SystemClock.uptimeMillis()

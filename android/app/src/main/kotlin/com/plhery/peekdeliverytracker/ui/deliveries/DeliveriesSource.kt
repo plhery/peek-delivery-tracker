@@ -1361,8 +1361,9 @@ class PageWork {
  * `parcel/<uuid>`), which the list shows and then takes. Each window has its own ([of]), as each iPhone scene follows
  * its own links, so the window the link came to opens it. The tabs bring the deliveries forward while one waits.
  * A friend a link asked for (`friend/<uuid>`) waits here too, for the window's root to take ([friend]), and Add with
- * the text a link gave (`add?tracking=<text>`), for the deliveries ([add]). The tabs bring the deliveries forward for
- * what another app shared too, while it waits ([sharedDraftWaits]), for them to take ([consumeSharedDraft]).
+ * the text a link gave (`add?tracking=<text>`, or a link to a number on the site, `/track#<number>`), for the
+ * deliveries ([add]). The tabs bring the deliveries forward for what another app shared too, while it waits
+ * ([sharedDraftWaits]), for them to take ([consumeSharedDraft]).
  */
 class DeliveriesInbox(
     parcel: UUID? = null,
@@ -1379,6 +1380,7 @@ class DeliveriesInbox(
     private val shortcutUsed: (String) -> Unit = {},
     private val sharedDraftWaiting: () -> Boolean = { false },
     private val functionOpened: (String) -> Unit = {},
+    private val trackLink: (String) -> String? = { null },
 ) {
     private val parcelState = MutableStateFlow(parcel)
     private val addState = MutableStateFlow(add)
@@ -1454,6 +1456,7 @@ class DeliveriesInbox(
      * `handleURL`'s `.add(trackingInput:)`: Add, filled with the text a link gave, which the deliveries open (or fill,
      * when Add is up already) and then take. The tabs bring the deliveries forward while one waits. A window that shows
      * no list (nobody signed in, or an invitation over everything) lets it go, as the iPhone's has no list to hear it.
+     * A link to a number on the site comes the same way ([AddLink.trackLink]).
      */
     val add: StateFlow<AddLink?> = addState.asStateFlow()
 
@@ -1479,16 +1482,17 @@ class DeliveriesInbox(
      * `.onOpenURL` (A-L02, A-L14), in `open(_:)`'s order: a parcel's link first, which [parcelLink] opens in its sheet,
      * then `peekdeliverytracker://parcel/<uuid>`, which opens the parcel on the deliveries, then
      * `peekdeliverytracker://friend/<uuid>`, the friend to reveal ([friend]), then `peekdeliverytracker://add`, Add with
-     * the link's text ([add]), and last a friend's invitation, which [invitationLink] shows over everything. The app's
-     * parcel and invitation links come by ParcelLinkActivity, which keeps them out of the window's intent; one sent to
-     * the window itself comes here. Each is counted ([opened], `deep-link-open`), whatever it leads to, as the iPhone's
-     * analytics hear every `.onOpenURL`. Each is noted as the address seen last ([repeated], `LinkDeliveries.isRepeat`),
-     * and the same again within a second isn't followed again where RootView's `open(_:)` would drop it: a parcel's link,
-     * a friend, an invitation. The list's own routes, `parcel/<uuid>`, `parcels` and `add`, which ParcelListView's
-     * `handleURL` follows unguarded, open again. One of the shortcuts on the app's icon opens one of those, and is reported used
-     * ([shortcutUsed], [LauncherShortcuts]). A page an app function gave an assistant is counted by its function
-     * ([functionOpened], [AppFunctionLinks]). A notification the app posted, opened, comes before them all
-     * ([AppNotifications.payload], which reads the app's own alone).
+     * the link's text ([add]), then a link to a number on the site, `/track#<number>`, Add with the number [trackLink]
+     * reads, and last a friend's invitation, which [invitationLink] shows over everything. The app's parcel and
+     * invitation links come by ParcelLinkActivity, which keeps them out of the window's intent; one sent to the window
+     * itself comes here. Each is counted ([opened], `deep-link-open`), whatever it leads to, as the iPhone's analytics
+     * hear every `.onOpenURL`. Each is noted as the address seen last ([repeated], `LinkDeliveries.isRepeat`), and the
+     * same again within a second isn't followed again where RootView's `open(_:)` would drop it: a parcel's link, a
+     * friend, a link to a number, an invitation. The list's own routes, `parcel/<uuid>`, `parcels` and `add`, which
+     * ParcelListView's `handleURL` follows unguarded, open again. One of the shortcuts on the app's icon opens one of
+     * those, and is reported used ([shortcutUsed], [LauncherShortcuts]). A page an app function gave an assistant is
+     * counted by its function ([functionOpened], [AppFunctionLinks]). A notification the app posted, opened, comes
+     * before them all ([AppNotifications.payload], which reads the app's own alone).
      */
     fun follow(intent: Intent?) {
         AppNotifications.payload(intent)?.let {
@@ -1507,7 +1511,12 @@ class DeliveriesInbox(
             NativeRoute.Parcels -> listState.value = true
             is NativeRoute.Add -> addState.value = AddLink(route.trackingInput, shortcut = shortcut == LauncherShortcuts.ADD)
             else -> if (!repeat && !parcelLink(url)) {
-                if (route is NativeRoute.Friend) friendState.value = route.id else invitationLink(url)
+                val number = trackLink(url)
+                when {
+                    route is NativeRoute.Friend -> friendState.value = route.id
+                    number != null -> addState.value = AddLink(number, trackLink = number.isNotEmpty())
+                    else -> invitationLink(url)
+                }
             }
         }
     }
@@ -1545,6 +1554,7 @@ class DeliveriesInbox(
         private const val NOTIFIED_LINK = "notifiedLink"
         private const val ADD = "add"
         private const val ADD_SHORTCUT = "addShortcut"
+        private const val ADD_TRACK_LINK = "addTrackLink"
 
         /**
          * The window's inbox, after its `super.onCreate`: it follows the link that started the window, and each link
@@ -1559,7 +1569,8 @@ class DeliveriesInbox(
          * forgotten once read, and counted once by its kind ([notificationOpened]). Add's text waits as the parcel does. A link
          * the app had just followed, in this window or another, is not followed again ([repeated]). A shortcut on the
          * app's icon that opened the window is reported used once ([shortcutUsed]), and a page an app function gave
-         * counted once ([functionOpened]).
+         * counted once ([functionOpened]). A link to a number on the site is read by [trackLink], which gives Add's
+         * text, null for any other address.
          */
         fun of(
             activity: ComponentActivity,
@@ -1572,14 +1583,16 @@ class DeliveriesInbox(
             repeated: (String) -> Boolean = { false },
             shortcutUsed: (String) -> Unit = {},
             functionOpened: (String) -> Unit = {},
+            trackLink: (String) -> String? = { null },
         ): DeliveriesInbox {
             val registry = activity.savedStateRegistry
             val saved = registry.consumeRestoredStateForKey(SAVED)
             val inbox = DeliveriesInbox(
                 saved?.getString(PARCEL)?.let(UUID::fromString), parcelLink, sharedDrafts, saved?.getString(FRIEND)?.let(UUID::fromString),
                 invitationLink, opened, saved?.getString(NOTIFIED_FRIEND)?.let(UUID::fromString), saved?.getString(NOTIFIED_LINK),
-                notificationOpened, saved?.getString(ADD)?.let { AddLink(it, saved.getBoolean(ADD_SHORTCUT)) }, repeated, shortcutUsed,
-                sharedDraftWaiting, functionOpened,
+                notificationOpened,
+                saved?.getString(ADD)?.let { AddLink(it, saved.getBoolean(ADD_SHORTCUT), saved.getBoolean(ADD_TRACK_LINK)) },
+                repeated, shortcutUsed, sharedDraftWaiting, functionOpened, trackLink,
             )
             registry.registerSavedStateProvider(SAVED) {
                 Bundle().apply {
@@ -1589,6 +1602,7 @@ class DeliveriesInbox(
                     putString(NOTIFIED_LINK, inbox.notifiedLink.value)
                     putString(ADD, inbox.add.value?.trackingInput)
                     putBoolean(ADD_SHORTCUT, inbox.add.value?.shortcut == true)
+                    putBoolean(ADD_TRACK_LINK, inbox.add.value?.trackLink == true)
                 }
             }
             val intent = activity.intent
@@ -1607,6 +1621,8 @@ class LinkAdded(val parcelId: UUID?)
 /**
  * Add with the text of one `peekdeliverytracker://add` link, opened once ([DeliveriesInbox.add]); a new one for each,
  * even with the same text, as each link makes the iPhone a new `SharedParcelDraft`. The "Add a parcel" shortcut on the
- * app's icon ([shortcut]) brings no text: Add already up keeps what it holds.
+ * app's icon ([shortcut]) brings no text: Add already up keeps what it holds. A link to a number on the site,
+ * `/track#<number>`, opens Add as an add link does; one that names a number ([trackLink]) is counted shown there and
+ * added once Add saves, and one that names none opens Add empty and counts nothing, as the iPhone's `TrackLinkAdd`.
  */
-class AddLink(val trackingInput: String, val shortcut: Boolean = false)
+class AddLink(val trackingInput: String, val shortcut: Boolean = false, val trackLink: Boolean = false)

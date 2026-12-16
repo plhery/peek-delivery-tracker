@@ -107,6 +107,27 @@ object FriendInvitationLink {
 }
 
 /**
+ * A link to a number, `https://<the site>/track#<number>` (or `/track/#<number>`), on the site or a host it answered on
+ * before: Add opens filled with the number, as the app's own `peekdeliverytracker://add?tracking=<text>` opens it, and
+ * adds nothing by itself. The number is the `#` part alone, which never travels in a request: a query beside it is not
+ * read, and an address with a query and no `#` is not this link.
+ */
+object TrackLink {
+    /**
+     * The text Add opens with: the `#` part percent-decoded (as written where it doesn't decode), trimmed, and cut to
+     * what a share brings ([SharedContent.textLimit]); empty without one. Null for any other address.
+     */
+    fun trackingInput(url: String, baseUrl: String, linkHosts: List<String>): String? {
+        val link = Url.parse(url) ?: return null
+        if (!SiteLink.belongs(link, Url.parse(baseUrl), linkHosts)) return null
+        if (link.components.percentEncodedPath !in setOf("/track", "/track/")) return null
+        val fragment = link.fragment ?: return if (link.query == null) "" else null
+        val text = fragment.removingPercentEncoding() ?: fragment
+        return text.trimmingWhitespacesAndNewlines().characterPrefix(SharedContent.textLimit)
+    }
+}
+
+/**
  * A link's public name, the shop its parcel came from, and its gift message. Older links carry them in the fragment;
  * new gift links read the message, and the name and shop of what is inside, from the service after delivery.
  */

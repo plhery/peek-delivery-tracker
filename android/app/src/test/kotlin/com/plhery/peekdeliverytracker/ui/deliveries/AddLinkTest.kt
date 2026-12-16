@@ -19,6 +19,7 @@ import androidx.core.content.pm.ShortcutManagerCompat
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.AddShortcutActivity
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.TrackLink
 import com.plhery.peekdeliverytracker.platform.LauncherShortcuts
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -39,7 +40,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * A window of the app as far as an add link goes: its own inbox, the links it counted, the shortcuts on the app's icon
- * it was opened on, and the deliveries' screens.
+ * it was opened on, and the deliveries' screens. Its site is [SITE], with no host before it, for a link to a number.
  */
 class AddLinkWindow : ComponentActivity() {
     val views = mutableListOf<String>()
@@ -49,7 +50,9 @@ class AddLinkWindow : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        inbox = DeliveriesInbox.of(this, opened = { opened++ }, shortcutUsed = { shortcuts += it })
+        inbox = DeliveriesInbox.of(
+            this, opened = { opened++ }, shortcutUsed = { shortcuts += it }, trackLink = { TrackLink.trackingInput(it, SITE, emptyList()) },
+        )
         setContent {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {
                 RootHost(state = state.value, source = source, onView = { views += it }, inbox = inbox)
@@ -61,6 +64,9 @@ class AddLinkWindow : ComponentActivity() {
         val state = mutableStateOf<AuthenticationState>(AuthenticationState.Demo)
         lateinit var source: FakeDeliveries
         internal var deliveries: DeliveriesState? = null
+
+        /** The window's site, synthetic. */
+        const val SITE = "https://peek.example.test"
     }
 }
 
@@ -70,7 +76,9 @@ class AddLinkWindow : ComponentActivity() {
  * Add already up takes the text in place (`fill(_:)`). It waits through a turn and after Android ended the process
  * while the session is read, and isn't opened again by the window made again or by Recents. Where the window shows no
  * list (nobody signed in, an invitation over everything) it goes, as the iPhone's list isn't there to hear it. Each is
- * counted as a link opened, and not as a share. On synthetic numbers.
+ * counted as a link opened, and not as a share. A link to a number on the site (`/track#<number>`) opens Add the same
+ * way, counted shown in Add (`track-link-shown`, spot `add`) as it opens or fills it, and its save counted
+ * (`track-link-add`, spot `add`); an add link is neither. On synthetic numbers.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -90,6 +98,15 @@ class AddLinkTest {
 
     private fun addLink(tracking: String? = "TEST%200001") =
         Intent(Intent.ACTION_VIEW, Uri.parse("peekdeliverytracker://add" + (tracking?.let { "?tracking=$it" } ?: "")))
+
+    /** A link to a number on the window's site, as a browser sends it: `/track#<number>`, or `/track` without one. */
+    private fun trackLink(number: String? = "TEST%200001", path: String = "/track") =
+        Intent(Intent.ACTION_VIEW, Uri.parse(AddLinkWindow.SITE + path + (number?.let { "#$it" } ?: "")))
+            .addCategory(Intent.CATEGORY_BROWSABLE)
+
+    /** The spots each `name` was counted with, in order. */
+    private fun counted(name: String): List<String?> =
+        AddLinkWindow.source.actions.indices.filter { AddLinkWindow.source.actions[it] == name }.map { AddLinkWindow.source.spots[it] }
 
     private fun window(intent: Intent? = null): ActivityController<AddLinkWindow> =
         (if (intent == null) Robolectric.buildActivity(AddLinkWindow::class.java) else Robolectric.buildActivity(AddLinkWindow::class.java, intent))
@@ -289,5 +306,161 @@ class AddLinkTest {
         AddLinkWindow.source = FakeDeliveries(emptyList(), AuthenticationState.Welcome)
         window(addLink())
         assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+    }
+
+    @Test
+    fun aLinkToANumberOpensAddWithItsNumberCountedShownInAddOnce() {
+        val window = window(trackLink())
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertEquals("", fieldText(ADD_NAME))
+        assertEquals("add-parcel", window.get().views.last())
+        assertNull(window.get().inbox.add.value)
+        assertNull("The link forgotten", window.get().intent.data)
+        assertEquals(1, window.get().opened)
+        assertEquals(listOf<String?>("add"), counted("track-link-shown"))
+        assertFalse(AddLinkWindow.source.actions.contains("parcel-share-received"))
+
+        window.recreate()
+        settle()
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertEquals("Not again as the window turns", listOf<String?>("add"), counted("track-link-shown"))
+        assertEquals(0, window.get().opened)
+    }
+
+    /**
+     * `/track/` is the same link; without a number, or with an empty one, Add opens empty and nothing is counted, as on
+     * the iPhone: neither shown nor, once Add saves what was typed in it, added.
+     */
+    @Test
+    fun aLinkToANumberWithoutOneOpensAddEmpty() {
+        val window = window(trackLink(number = null, path = "/track/"))
+        assertTrue(exists(ADD_PARCEL))
+        assertEquals("", fieldText(ADD_TRACKING))
+        compose.onNodeWithTag(ADD_CLOSE).performClick()
+        settle()
+
+        window.newIntent(trackLink(number = ""))
+        settle()
+        assertTrue(exists(ADD_PARCEL))
+        assertEquals("", fieldText(ADD_TRACKING))
+        compose.onNodeWithTag(ADD_TRACKING).performTextReplacement("1Z999AA10123456784")
+        compose.onNodeWithTag(ADD_SAVE).performClick()
+        settle()
+        assertEquals(1, AddLinkWindow.source.additions.size)
+        assertEquals(emptyList<String?>(), counted("track-link-shown"))
+        assertEquals(emptyList<String?>(), counted("track-link-add"))
+    }
+
+    /**
+     * The number is the `#` part alone: a query beside it isn't read, a query without one is no link to a number, nor
+     * is another path. Those open the window and nothing over it.
+     */
+    @Test
+    fun aLinkToANumberReadsNoQueryAndNoOtherPath() {
+        val window = window(trackLink(number = null, path = "/track?tracking=TEST0001"))
+        assertFalse(exists(ADD_PARCEL))
+
+        window.newIntent(trackLink(number = "TEST0002", path = "/track?tracking=TEST0001"))
+        settle()
+        assertTrue(exists(ADD_PARCEL))
+        assertEquals("TEST0002", fieldText(ADD_TRACKING))
+        compose.onNodeWithTag(ADD_CLOSE).performClick()
+        settle()
+
+        window.newIntent(trackLink(path = "/tracking"))
+        settle()
+        assertFalse(exists(ADD_PARCEL))
+        assertEquals(listOf<String?>("add"), counted("track-link-shown"))
+        assertEquals("Each counted as a link opened", 3, window.get().opened)
+    }
+
+    @Test
+    fun anAddLinkIsNotCountedAsALinkToANumber() {
+        window(addLink())
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertEquals(emptyList<String?>(), counted("track-link-shown"))
+    }
+
+    /** `.onChange(of: draft) { fill(draft) }`: the number in place of what Add holds, its name kept, counted shown. */
+    @Test
+    fun aLinkToANumberWhileAddIsUpFillsItInPlaceCountedShown() {
+        val window = window()
+        compose.onNodeWithTag(ADD_BUTTON).performClick()
+        settle()
+        val opening = deliveries.addition?.id
+        compose.onNodeWithTag(ADD_TRACKING).performTextReplacement("TESTTYPED0001")
+        compose.onNodeWithTag(ADD_NAME).performTextReplacement("Lamp")
+        settle()
+
+        window.newIntent(trackLink())
+        settle()
+        assertEquals("The same Add", opening, deliveries.addition?.id)
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertEquals("Lamp", fieldText(ADD_NAME))
+        assertEquals(listOf<String?>("add"), counted("track-link-shown"))
+    }
+
+    /** The parcel saved from Add a link to a number opened is counted added, once, from Add; a window turned on the way. */
+    @Test
+    fun addSavedFromALinkToANumberIsCountedAdded() {
+        val window = window(trackLink(number = "1Z999AA10123456784"))
+        window.recreate()
+        settle()
+        assertEquals("1Z999AA10123456784", fieldText(ADD_TRACKING))
+        compose.onNodeWithTag(ADD_SAVE).performClick()
+        settle()
+        assertFalse(exists(ADD_PARCEL))
+        assertEquals(listOf("1Z999AA10123456784"), AddLinkWindow.source.additions.map { it.trackingNumber })
+        assertEquals(listOf<String?>("add"), counted("track-link-add"))
+        assertEquals(listOf<String?>("add"), counted("track-link-shown"))
+    }
+
+    /** Add opened from an add link, from the +, or filled since by another add link, saves uncounted. */
+    @Test
+    fun addSavedOtherwiseIsNotCountedAsFromALinkToANumber() {
+        val window = window(addLink(tracking = "1Z999AA10123456784"))
+        compose.onNodeWithTag(ADD_SAVE).performClick()
+        settle()
+        assertEquals(1, AddLinkWindow.source.additions.size)
+
+        window.newIntent(trackLink(number = "TEST0001"))
+        settle()
+        window.newIntent(addLink(tracking = "1Z999AA10123456793"))
+        settle()
+        assertEquals("1Z999AA10123456793", fieldText(ADD_TRACKING))
+        compose.onNodeWithTag(ADD_SAVE).performClick()
+        settle()
+        assertEquals(2, AddLinkWindow.source.additions.size)
+        assertEquals(emptyList<String?>(), counted("track-link-add"))
+    }
+
+    @Test
+    fun aLinkToANumberWaitingWhileTheSessionIsReadIsKeptThroughATurnAndAfterTheProcessEnded() {
+        AddLinkWindow.state.value = AuthenticationState.Loading
+        val intent = trackLink()
+        val window = window(intent)
+        assertEquals(true, window.get().inbox.add.value?.trackLink)
+
+        window.recreate()
+        settle()
+        val restored = window.processEnded(intent)
+        assertEquals("TEST 0001", restored.get().inbox.add.value?.trackingInput)
+        assertEquals("After the process ended", true, restored.get().inbox.add.value?.trackLink)
+        assertEquals(emptyList<String?>(), counted("track-link-shown"))
+
+        session(AuthenticationState.Demo)
+        assertEquals("TEST 0001", fieldText(ADD_TRACKING))
+        assertEquals(listOf<String?>("add"), counted("track-link-shown"))
+    }
+
+    /** The arrival has no list to hear the link: it goes, opening nothing and counting nothing as shown. */
+    @Test
+    fun whileNobodyIsSignedInALinkToANumberOpensNothing() {
+        AddLinkWindow.state.value = AuthenticationState.Loading
+        val window = window(trackLink())
+        session(AuthenticationState.SignedOut)
+        assertNull(window.get().inbox.add.value)
+        assertEquals(1, window.get().opened)
+        assertEquals(emptyList<String?>(), counted("track-link-shown"))
     }
 }

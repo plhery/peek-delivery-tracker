@@ -2983,6 +2983,10 @@ class AddParcelTest {
             // An order's number, its name in the field and none yet in the number's.
             AddRequest(id, null, label = "Running shoes", order = UUID(0, 708)),
             AddRequest(id, "1Z999AA10123456784", label = "~2 @ shoes~", order = UUID(0, 708)),
+            // A link to a number gave its text, as it opened or filled in place.
+            AddRequest(id, "TEST 0001", trackLink = true), AddRequest(id, "", trackLink = true),
+            AddRequest(id, "TEST0001", label = "*1 #", fill = UUID(0, 709), trackLink = true),
+            AddRequest(id, null, scanning = true, label = "Lamp", order = UUID(0, 708), trackLink = true),
         )
         for (request in requests) assertEquals(request, AddRequest.from(request.saved))
     }

@@ -22,6 +22,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ShareInbox
 import com.plhery.peekdeliverytracker.core.ServerChoice
 import com.plhery.peekdeliverytracker.core.SharedResources
+import com.plhery.peekdeliverytracker.core.TrackLink
 import com.plhery.peekdeliverytracker.core.UserDefaults
 import com.plhery.peekdeliverytracker.platform.AppFunctionLinks
 import com.plhery.peekdeliverytracker.platform.AppNotifications
@@ -250,6 +251,15 @@ open class PeekApplication : Application(), Configuration.Provider {
         val container = container.value
         if (container != null) container.invitation.open(url) else waitingInvitation = url
         return true
+    }
+
+    /**
+     * A link to a number, on the site (`https://<the site>/track#<number>`, or a host it answered on before), which
+     * comes to the window itself: the text Add opens with ([TrackLink]), null for any other address.
+     */
+    fun trackLink(url: String): String? {
+        val configuration = BuildSettings.configuration
+        return TrackLink.trackingInput(url, configuration.apiBaseUrl, configuration.linkHosts)
     }
 
     /**

@@ -77,7 +77,9 @@ import org.robolectric.annotation.GraphicsMode
  * its kind (`notification-open`), and an intent from elsewhere with a notification's data not at all. The
  * same link again within a second is followed once (A-L01), by the trampoline or the window alike, and counted each
  * time, but for the list's own routes, which open again. Add's link (`add?tracking=`) goes to the window, which opens
- * Add with its text, counted even where no list hears it; sign-in's callback is never counted. Web sign-in opens over
+ * Add with its text, counted even where no list hears it; so does a link to a number on the site's hosts
+ * (`/track#<number>`), followed once within a second as the site's other links are, and counted shown in Add
+ * (`track-link-shown`). Sign-in's callback is never counted. Web sign-in opens over
  * the window that came to the top last. On the app's own stores, made offline with links read from memory,
  * the analytics answered on the client itself.
  */
@@ -155,9 +157,9 @@ class ParcelLinkActivityTest {
         }
     }
 
-    /** The kinds the notifications opened were counted with, in order. */
-    private fun spots(): List<String> = synchronized(sent) {
-        sent.filter { it.optString("name") == NOTIFICATION_OPEN }.map { it.getJSONObject("data").optString("spot") }
+    /** The kinds the notifications opened were counted with, in order, or the spots of [event]. */
+    private fun spots(event: String = NOTIFICATION_OPEN): List<String> = synchronized(sent) {
+        sent.filter { it.optString("name") == event }.map { it.getJSONObject("data").optString("spot") }
     }
 
     /** How many times the app was counted opened with a link, or as [event] says. */
@@ -573,6 +575,106 @@ class ParcelLinkActivityTest {
     }
 
     /**
+     * A link to a number, `/track#<number>` or `/track/#<number>` on the site's hosts, is an App Link to the window
+     * itself, as Add's link is; another path or host, or plain HTTP, isn't the app's. The fragment is no part of the
+     * match: `/track` without one comes to the window too, which opens Add empty, and so does `/track` with a query
+     * and no `#`, which the window doesn't read as a link to a number.
+     */
+    @Test
+    fun aLinkToANumberOnTheSitesHostsGoesToTheWindowItself() {
+        val window = listOf(MainActivity::class.java.name)
+        for (host in setOf(site) + configuration.linkHosts) {
+            assertEquals(host, window, takers("https://$host/track#TEST0001"))
+            assertEquals(host, window, takers("https://$host/track/#TEST0001"))
+            assertEquals(host, window, takers("https://$host/track"))
+            assertEquals(host, window, takers("https://$host/track?tracking=TEST0001"))
+            assertEquals(host, emptyList<String>(), takers("https://$host/track/TEST0001"))
+            assertEquals(host, emptyList<String>(), takers("https://$host/tracking#TEST0001"))
+            assertEquals(host, emptyList<String>(), takers("https://$host/Track#TEST0001"))
+            assertEquals(host, emptyList<String>(), takers("http://$host/track#TEST0001"))
+        }
+        assertEquals(emptyList<String>(), takers("https://elsewhere.example/track#TEST0001"))
+    }
+
+    /** It starts the window, which opens Add with the number over the first open of a guest following nothing. */
+    @Test
+    fun aLinkToANumberOpensTheWindowWithAddAndItsNumber() {
+        val window = Robolectric.buildActivity(MainActivity::class.java, toWindow("https://$site/track#TEST%200001")).setup()
+        val stores = awaitStores()
+        awaitSession(stores)
+        assertEquals(AuthenticationState.Welcome, stores.session.state)
+        settle()
+        val field = compose.onNodeWithTag(ADD_TRACKING).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text
+        assertEquals("TEST 0001", field)
+        assertNull(window.get().intent.data)
+    }
+
+    /** With the app running, the window already open takes it (singleTop) and opens Add with the number. */
+    @Test
+    fun aLinkToANumberWhileTheAppRunsOpensAddInTheWindowAlreadyOpen() {
+        val window = Robolectric.buildActivity(MainActivity::class.java, Intent.makeMainActivity(ComponentName(app, MainActivity::class.java))).setup()
+        awaitSession(awaitStores())
+        settle()
+        assertFalse(exists(ADD_PARCEL))
+
+        window.newIntent(toWindow("https://$site/track/#TEST0001"))
+        settle()
+        val field = compose.onNodeWithTag(ADD_TRACKING).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text
+        assertEquals("TEST0001", field)
+    }
+
+    /**
+     * Counted as a link opened (`deep-link-open`) and shown in Add (`track-link-shown`, spot `add`), once each, and not
+     * again as the window turns; Add's own link is not counted shown.
+     */
+    @Test
+    fun aLinkToANumberIsCountedOpenedAndShownInAddOnce() {
+        counting()
+        val window = Robolectric.buildActivity(MainActivity::class.java, toWindow("https://$site/track#TEST0001")).setup()
+        awaitSession(awaitStores())
+        settle()
+        assertTrue(exists(ADD_PARCEL))
+        assertOpens(1)
+        assertOpens(1, TRACK_LINK_SHOWN)
+        assertEquals(listOf("add"), spots(TRACK_LINK_SHOWN))
+        window.recreate()
+        assertOpens(1)
+        assertOpens(1, TRACK_LINK_SHOWN)
+
+        window.newIntent(toWindow("peekdeliverytracker://add?tracking=TEST0002"))
+        assertOpens(2)
+        assertOpens(1, TRACK_LINK_SHOWN)
+    }
+
+    /**
+     * A web link, which can reach the app twice: the same one again within a second isn't followed again, on the app's
+     * one rule, as a parcel's link isn't; a second on, it opens Add again.
+     */
+    @Test
+    fun theSameLinkToANumberWithinASecondIsFollowedOnce() {
+        clock()
+        val window = Robolectric.buildActivity(MainActivity::class.java, Intent.makeMainActivity(ComponentName(app, MainActivity::class.java))).setup()
+        awaitSession(awaitStores())
+        settle()
+        window.newIntent(toWindow("https://$site/track#TEST0001"))
+        settle()
+        assertTrue(exists(ADD_PARCEL))
+        compose.runOnIdle { window.get().onBackPressedDispatcher.onBackPressed() }
+        settle()
+        assertFalse(exists(ADD_PARCEL))
+
+        now = now.plusMillis(999)
+        window.newIntent(toWindow("https://$site/track#TEST0001"))
+        settle()
+        assertFalse("Not opened again", exists(ADD_PARCEL))
+
+        now = now.plusSeconds(1)
+        window.newIntent(toWindow("https://$site/track#TEST0001"))
+        settle()
+        assertTrue("A second on, opened again", exists(ADD_PARCEL))
+    }
+
+    /**
      * Sign-in's way back is no link: never counted, never followed, whether a sign-in waits for it or not. With none
      * waiting, it brings the sign-in's own window alone forward, which ends nothing and goes.
      */
@@ -619,6 +721,7 @@ class ParcelLinkActivityTest {
 
         const val DEEP_LINK_OPEN = "deep-link-open"
         const val NOTIFICATION_OPEN = "notification-open"
+        const val TRACK_LINK_SHOWN = "track-link-shown"
 
         /** Made-up invitation codes, in the 16-character form the service gives. */
         const val INVITATION = "Qa3vT8nL5wZ1pR7k"

@@ -449,6 +449,73 @@ class AppRoutingTests {
         )
     }
 
+    private fun trackingInput(url: String, baseUrl: String = currentBase, linkHosts: List<String> = currentLinkHosts) =
+        TrackLink.trackingInput(url, baseUrl, linkHosts)
+
+    /**
+     * A link to a number, `/track#<number>` on the site or the host it answered on before, `/track/` too: Add's text is
+     * the `#` part, percent-decoded with a `+` kept as it is, trimmed; empty or missing opens Add empty.
+     */
+    @Test
+    fun aLinkToANumberOnTheSiteOpensAddWithItsFragmentDecoded() {
+        assertEquals("1Z999 AA", trackingInput("https://peektracker.com/track#1Z999%20AA"))
+        assertEquals("TEST0001", trackingInput("https://peektracker.com/track/#TEST0001"))
+        assertEquals("TEST0001", trackingInput("https://delivery.plhery.com/track#TEST0001"))
+        assertEquals("TEST0001", trackingInput("https://PeekTracker.com/track#TEST0001"))
+        assertEquals("TEST+0001 & é=?", trackingInput("https://peektracker.com/track#TEST+0001%20%26%20%C3%A9%3D%3F"))
+        assertEquals("TEST 0001", trackingInput("https://peektracker.com/track#%20%0ATEST%200001%09%20"))
+        assertEquals("", trackingInput("https://peektracker.com/track#"))
+        assertEquals("", trackingInput("https://peektracker.com/track"))
+        assertEquals("", trackingInput("https://peektracker.com/track/"))
+        assertEquals("", trackingInput("https://peektracker.com/track#%20%20"))
+        // A broken escape stays as written.
+        assertEquals("TEST0001%", trackingInput("https://peektracker.com/track#TEST0001%"))
+    }
+
+    /** The query is never read: the number is the `#` part alone, and a query without one is no link to a number. */
+    @Test
+    fun aLinkToANumberReadsNoQuery() {
+        assertNull(trackingInput(parsed("https://peektracker.com/track?TEST0001")))
+        assertNull(trackingInput(parsed("https://peektracker.com/track?tracking=TEST0001")))
+        assertNull(trackingInput(parsed("https://peektracker.com/track/?tracking=TEST0001")))
+        assertNull(trackingInput(parsed("https://peektracker.com/track?")))
+        assertEquals("TEST0001", trackingInput(parsed("https://peektracker.com/track?utm_source=mail&tracking=TEST0002#TEST0001")))
+        assertEquals("", trackingInput(parsed("https://peektracker.com/track?tracking=TEST0001#")))
+    }
+
+    /** As much text as a share brings, whole characters only. */
+    @Test
+    fun aLinkToANumberIsCutToWhatAShareBrings() {
+        val text = "TEST0001 ".repeat(2_000) + "TEST0002"
+        val input = unwrap(trackingInput("https://peektracker.com/track#" + text.replace(" ", "%20")))
+        assertEquals(text.take(SharedContent.textLimit), input)
+        val thumbs = "%F0%9F%91%8D".repeat(SharedContent.textLimit + 5)
+        assertEquals("👍".repeat(SharedContent.textLimit), trackingInput("https://peektracker.com/track#$thumbs"))
+    }
+
+    /** Only the site's hosts, over HTTPS on its own port, and only `/track`. */
+    @Test
+    fun anotherHostOrPathIsNoLinkToANumber() {
+        for (text in listOf(
+            "http://delivery.plhery.com/track#TEST0001", "https://delivery.plhery.com:8443/track#TEST0001",
+            "https://user@peektracker.com/track#TEST0001", "https://peektracker.com.evil.example/track#TEST0001",
+            "https://www.peektracker.com/track#TEST0001", "https://evil.example/track#TEST0001",
+            "https://peektracker.com/tracking#TEST0001", "https://peektracker.com/track/TEST0001",
+            "https://peektracker.com/Track#TEST0001", "https://peektracker.com/fr/track#TEST0001",
+            "https://peektracker.com/track//#TEST0001", "https://peektracker.com/tr%61ck#TEST0001",
+            "https://peektracker.com/#TEST0001", "https://peektracker.com/p/k7Qm2xHd9RtW#TEST0001",
+            "peekdeliverytracker://track#TEST0001",
+        )) {
+            assertNull(text, trackingInput(parsed(text)))
+        }
+        assertNull(trackingInput(parsed("https://delivery.plhery.com/track#TEST0001"), linkHosts = emptyList()))
+        assertNull(trackingInput("not a url"))
+        // No other route reads it.
+        assertNull(NativeRoute(parsed("https://peektracker.com/track#TEST0001")))
+        assertNull(route(parsed("https://peektracker.com/track#TEST0001")))
+        assertFalse(isInvitation(parsed("https://peektracker.com/track#TEST0001")))
+    }
+
     /**
      * An invitation's `preview=` must be its code's hash; and `URL.path` drops the trailing slash, so `/invite/#<code>`
      * is an invitation as `/invite#<code>` is.

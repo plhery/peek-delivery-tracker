@@ -976,17 +976,19 @@ internal class DeliveriesState(
      * What another app shared (`consumeSharedDraft()`'s `sharedDraft = draft; showingAdd = true`): Add opens with its
      * name and its whole text (all a share brings, [ParcelAddition.tracking]), as the iPhone's `init(draft:)`; Add
      * already open takes them in place of what it holds, as a paste does (`fill(_:)`, [AddRequest.fill]), once it is
-     * not saving.
+     * not saving. Text from a link to a number on the site ([trackLink]) is counted shown in Add (`track-link-shown`),
+     * and Add's save then counted too ([saveAddition]).
      */
-    fun addSharedDraft(draft: SharedParcelDraft) {
+    fun addSharedDraft(draft: SharedParcelDraft, trackLink: Boolean = false) {
         val text = ParcelAddition.tracking(draft.trackingInput)
         val label = ParcelAddition.label(draft.label)
         val open = addition
         if (open != null) {
-            addition = open.copy(draft = text, label = label, fill = UUID.randomUUID())
+            addition = open.copy(draft = text, label = label, fill = UUID.randomUUID(), trackLink = trackLink)
         } else {
-            open(AddRequest(UUID.randomUUID(), text, label = label), focus = null)
+            open(AddRequest(UUID.randomUUID(), text, label = label, trackLink = trackLink), focus = null)
         }
+        if (trackLink) source.action("track-link-shown", spot = TRACK_LINK_SPOT)
     }
 
     /**
@@ -1150,16 +1152,19 @@ internal class DeliveriesState(
      * filled in, [ParcelAddition.sentCarrier]), the link and the postcode it needs,
      * the postcode's country, the phone digits its carrier asks for and the country picked to look it up for, goes to
      * the store, in the app's scope while Add waits, which a window made again still hears of ([PageWork.add], by the
-     * request's id).
+     * request's id). Where a link to a number on the site gave Add its text, as it opened or since, the save is counted
+     * once it is done (`track-link-add`).
      */
     fun saveAddition(request: AddRequest, form: ParcelAddition, label: String) {
         if (!form.canSave || addition?.id != request.id) return
+        val trackLink = addition?.trackLink == true
         source.pageWork.add(request.id, source.scope, source::errorMessage) {
             val parcel = source.add(
                 form.parsed.trackingNumber, label, form.sentCarrier, form.sentTrackingUrl, form.sentPostcode, form.sentPostcodeCountry,
                 form.sentPhoneDigits, form.pickedLookupCountry, request.order, form.carrierFrom, asTyped = form.parsed.unrecognized,
             )
             if (form.parsed.unrecognized) source.action("parcel-add-unrecognized")
+            if (trackLink) source.action("track-link-add", spot = TRACK_LINK_SPOT)
             // The order became this parcel: its card goes, and the orders are read again.
             request.order?.let { order ->
                 source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, order) }
@@ -1449,7 +1454,7 @@ internal class DeliveriesState(
         request?.let { source.pageWork.forget(it.id) }
         // What another app shared while Add saved, which waited for it to go, opens Add again.
         if (request?.fill != null) {
-            open(AddRequest(UUID.randomUUID(), request.draft, label = request.label), focus = null)
+            open(AddRequest(UUID.randomUUID(), request.draft, label = request.label, trackLink = request.trackLink), focus = null)
             return
         }
         val parcelId = addedParcel ?: return
@@ -2902,16 +2907,23 @@ internal data class AddRequest(
     val fill: UUID? = null,
     /** The account's order Add gives its number to, opened from the order's card: the parcel takes its place. */
     val order: UUID? = null,
+    /**
+     * Whether the text Add was given last, as it opened or filled in place, came from a link to a number on the site
+     * (`/track#<number>`): its save is counted (`track-link-add`).
+     */
+    val trackLink: Boolean = false,
 ) {
     /**
-     * As a window keeps it: the id, a `+` where it scans, `#` and the fill's id where one waits, `@` and the order's id
-     * where it gives one its number, `:` and the name's length where there is one, `~` where a name comes without a
-     * draft, then, after a space where there is either, the name and the draft.
+     * As a window keeps it: the id, a `+` where it scans, `*` where a link to a number gave its text, `#` and the
+     * fill's id where one waits, `@` and the order's id where it gives one its number, `:` and the name's length where
+     * there is one, `~` where a name comes without a draft, then, after a space where there is either, the name and the
+     * draft.
      */
     val saved: String
         get() = buildString {
             append(id)
             if (scanning) append(SCANNING)
+            if (trackLink) append(TRACK_LINK)
             fill?.let { append(FILL).append(it) }
             order?.let { append(ORDER).append(it) }
             if (draft == null && label.isEmpty()) return@buildString
@@ -2922,6 +2934,7 @@ internal data class AddRequest(
 
     companion object {
         private const val SCANNING = "+"
+        private const val TRACK_LINK = "*"
         private const val FILL = "#"
         private const val ORDER = "@"
         private const val LABEL = ":"
@@ -2933,12 +2946,14 @@ internal data class AddRequest(
             val withOrder = head.substringBefore(LABEL)
             val ids = withOrder.substringBefore(ORDER)
             val labelLength = head.substringAfter(LABEL, "").removeSuffix(NO_DRAFT).toIntOrNull() ?: 0
-            val opening = ids.substringBefore(FILL)
+            val linked = ids.substringBefore(FILL)
+            val opening = linked.removeSuffix(TRACK_LINK)
             val draft = if (head.endsWith(NO_DRAFT)) null else rest?.drop(labelLength)
             return AddRequest(
                 UUID.fromString(opening.removeSuffix(SCANNING)), draft, scanning = opening.endsWith(SCANNING),
                 label = rest?.take(labelLength).orEmpty(), fill = ids.substringAfter(FILL, "").ifEmpty { null }?.let(UUID::fromString),
                 order = withOrder.substringAfter(ORDER, "").ifEmpty { null }?.let(UUID::fromString),
+                trackLink = linked.endsWith(TRACK_LINK),
             )
         }
     }
@@ -2995,6 +3010,9 @@ internal const val ARCHIVE_KEY = "archive"
 
 /** The overview's key in the list: its first item, which holds the search. */
 internal const val OVERVIEW_KEY = "overview"
+
+/** Where a link to a number on the site is counted shown and added from (`track-link-shown`, `track-link-add`): Add. */
+private const val TRACK_LINK_SPOT = "add"
 
 /** `revealParcelID`'s scroll, `smooth(duration: 0.35)`. */
 private const val REVEAL_DURATION = 0.35

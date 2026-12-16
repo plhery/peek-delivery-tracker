@@ -1381,6 +1381,8 @@
   "door.verification.unrecognized": "Перевірка не розпізнала цей браузер: вимкніть VPN або розширення для приватності й спробуйте ще раз.",
   "door.verification.app.title": "Відстежуйте в застосунку Peek",
   "door.verification.app.body": "Застосунку зазвичай не потрібна перевірка браузера.",
+  "door.app.title": "Маєте застосунок Peek?",
+  "door.app.body": "Відкрийте цей трек-номер у ньому.",
   "door.verification.agents": "ШІ-асистенти мають власний доступ до Peek, без цієї перевірки:",
   "native.verification.title": "Швидка перевірка",
   "add.checkingServices": "Перевіряємо сервіси відстеження…",

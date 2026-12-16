@@ -1381,6 +1381,8 @@
   "door.verification.unrecognized": "A verificação não reconheceu este navegador: desativa a VPN ou as extensões de privacidade e tenta novamente.",
   "door.verification.app.title": "Acompanha-a na app Peek",
   "door.verification.app.body": "Normalmente, a app não precisa desta verificação.",
+  "door.app.title": "Tens a app Peek?",
+  "door.app.body": "Abre este número de seguimento na app.",
   "door.verification.agents": "Os assistentes de IA têm um acesso próprio ao Peek, sem esta verificação:",
   "native.verification.title": "Uma verificação rápida",
   "add.checkingServices": "A verificar serviços de seguimento…",

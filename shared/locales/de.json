@@ -1381,6 +1381,8 @@
   "door.verification.unrecognized": "Die Prüfung hat diesen Browser nicht erkannt: Schalte VPN oder Datenschutz-Erweiterungen aus und versuche es erneut.",
   "door.verification.app.title": "In der Peek-App verfolgen",
   "door.verification.app.body": "Die App braucht meist keine Browserprüfung.",
+  "door.app.title": "Hast du die Peek-App?",
+  "door.app.body": "Öffne diese Sendungsnummer darin.",
   "door.verification.agents": "KI-Assistenten haben einen eigenen Zugang zu Peek, ohne Browserprüfung:",
   "native.verification.title": "Eine kurze Überprüfung",
   "add.checkingServices": "Tracking-Dienste werden geprüft…",

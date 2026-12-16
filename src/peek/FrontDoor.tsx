@@ -42,6 +42,8 @@ import { deviceOrderFor, forgetDeviceOrder, keepDeviceOrder, useDeviceOrders, ty
 import { clearPendingAdd, rememberPendingAdd } from './pendingAdd';
 import { cleanParcelName, MAX_NAME_LENGTH, noteParcel, recentFor, recentsRoom, renameParcel, shopParcel, useRecents } from './recents';
 import { usePeekSession } from './session';
+import { takeTrackLink } from './trackAddress';
+import { TrackLinkApp } from './TrackLinkApp';
 import { UnlockSheet, type UnlockReason } from './Unlock';
 
 const subscribeToHydration = () => () => undefined;
@@ -132,8 +134,14 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
   const filling = orderId ? orders.find((order) => order.id === orderId) ?? null : null;
   const filled = useRef<string | null>(null);
   useEffect(() => { filled.current = filling?.id ?? null; });
-  const lookup = useLookup(works, useCallback(({ id, key, view }: ParcelLookup) =>
-    onTracked({ id, key, carrier: view.parcel.carrier, response: view, ...(filled.current ? { order: filled.current } : {}) }), [onTracked]), relinking,
+  // The number a link to it put in the field (`/track#<number>`), offered to the app on a phone; its first lookup is counted.
+  const [linked, setLinked] = useState<string | null>(null);
+  const fromLink = useRef(false);
+  const lookup = useLookup(works, useCallback(({ id, key, view }: ParcelLookup) => {
+    if (fromLink.current) trackAction('track-link-add', undefined, 'door');
+    fromLink.current = false;
+    onTracked({ id, key, carrier: view.parcel.carrier, response: view, ...(filled.current ? { order: filled.current } : {}) });
+  }, [onTracked]), relinking,
   useCallback((id: string) => { if (filled.current) foldOrder(filled.current, id); }, []));
   const { state, found: surveyed, retryIn, send } = lookup;
   // What signing in unlocks is asked here, over the door, and what was typed waits for the deliveries' add sheet.
@@ -321,6 +329,23 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once the door can take it
   }, [account, covered, works]);
 
+  // A link to a number opens Peek here for a visitor, under the same wait: the number goes in the field as if typed,
+  // and waits there for the reader to track it. A link is someone else's: it asks no carrier and spends nothing of
+  // the visitor's allowance until they do.
+  useEffect(() => {
+    if (account === 'checking' || covered || !works) return;
+    const text = takeTrackLink();
+    if (!text) return;
+    if (field.current) field.current.value = text;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- the address, which only the live page can read
+    touch();
+    send({ type: 'edit', text, via: 'typing' });
+    send({ type: 'pause', text });
+    trackAction('track-link-shown', undefined, 'door');
+    fromLink.current = true;
+    setLinked(text);
+  }, [account, covered, works, send, touch]);
+
   // Where going on stopped is where the visitor continues: the choice to make or the input to give.
   // Without either, the focus stays where it is; only a focus left nowhere is brought back.
   // A choice in the picker is counted in the drawing it belongs to: the effects of an earlier drawing, run late,
@@ -495,6 +520,7 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             </div>
           </form>
           <p className="sr-only" role="status">{opening ? t('door.opening') : ''}</p>
+          {linked && written && !app && !opening && <TrackLinkApp className="door-app" text={state.text.trim()} />}
           {/* A guest's Add: the other ways, once Peek holds their parcels or runs installed; a first visit has the landing's. */}
           {works && account !== 'signed-in' && (!firstVisit || app) && !opening && <works.AddWays className="door-ways" signedIn={false} onOpen={onSignIn} />}
           {pip && !poster && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written} happy={beat.phase === 'found'}

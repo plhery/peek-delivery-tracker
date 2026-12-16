@@ -15,6 +15,7 @@ export function llmsText(origin: URL, env: NodeJS.ProcessEnv = process.env): str
     '> A parcel tracker: paste a tracking number, a carrier\'s link or a shipping email and follow the parcel across carriers, with no account needed.',
     '',
     'Lookups on the website ask the browser for a quick check, which automated browsers usually fail.',
+    `To send someone a tracking number, link to ${new URL('/track', origin).href}#<number>, the number percent-encoded: the page opens with it filled in, and they track it from there.`,
   ];
   const assistants = assistantsConfigured(env);
   if (assistants) {

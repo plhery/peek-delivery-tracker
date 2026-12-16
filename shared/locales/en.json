@@ -1381,6 +1381,8 @@
   "door.verification.unrecognized": "The check didn’t recognize this browser: turn off any VPN or privacy extension, then try again.",
   "door.verification.app.title": "Track it in the Peek app",
   "door.verification.app.body": "The app usually needs no browser check.",
+  "door.app.title": "Have the Peek app?",
+  "door.app.body": "Open this tracking number in it.",
   "door.verification.agents": "AI assistants have their own way into Peek, with no browser check:",
   "native.verification.title": "A quick check",
   "add.checkingServices": "Checking tracking services…",

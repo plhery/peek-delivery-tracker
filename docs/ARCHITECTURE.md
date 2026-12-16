@@ -1297,6 +1297,7 @@ Key server modules:
 | `/home` | The landing to anyone. Someone signed in reaches it from the foot of their deliveries or from Settings, and it leads back to `/` |
 | `/de`, `/fr`, `/it`, `/es`, `/pt`, `/pt-br`, `/pl`, `/ru`, `/zh` | The landing in that language to anyone, whatever the browser prefers. English is at `/`, where `/en` leads |
 | `/p/<id>` | One parcel, to anyone with the link |
+| `/track#<number>` | A link to a number: the landing, its field filled with the number after the `#` as if typed, which waits there to be tracked, and on a phone a row that opens it in the app's Add (the apps' own scheme on an iPhone, an intent link with the app's page as fallback on Android). Someone signed in gets their deliveries with Add filled. The number, percent-encoded, stays after the `#`, which no server reads: `instrumentation-client.ts` takes it out of the address before the router reads it, and the page moves to `/` once it has put it in the field. The apps open the address in Add, filled; the Android app claims it, while the iPhone's association doesn't list it yet. `noindex` |
 | `/sample` | A made-up parcel on a parcel page, told by the browser: nothing is asked of the server or kept on the device. Its "Home page" link leads back to the landing |
 | `/i/<key>`, `/invite` | A friend invitation ([FRIENDS.md](FRIENDS.md)) |
 | `/demo` | The demo deliveries, kept on the device, to anyone; leaving the demo returns to `/` |

@@ -35,3 +35,16 @@ export function noteAppStoreVisit(): void {
     // A browser that keeps nothing offers the App Store again next time.
   }
 }
+
+/** The address that opens Add in the iPhone or Android app, filled with `text`: the apps' own scheme. */
+export function appAddURL(text: string): string {
+  return `${APP_SCHEME}://add?tracking=${encodeURIComponent(text)}`;
+}
+
+/**
+ * The same for a browser on Android, which opens an app's scheme from a page only through an intent link: Chrome opens
+ * the app `pkg` on it, or `fallback`, a whole address, where the app is not installed.
+ */
+export function androidAddURL(text: string, pkg: string, fallback: string): string {
+  return `intent://add?tracking=${encodeURIComponent(text)}#Intent;scheme=${APP_SCHEME};package=${pkg};S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
+}

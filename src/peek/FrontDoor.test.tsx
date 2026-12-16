@@ -18,6 +18,7 @@ import { ParcelLinkError, type ParcelLookup } from './links';
 import { forgetDeviceChecks } from './lookup/deviceList';
 import { LookupVerificationError } from './lookup/verification';
 import { takePendingAdd } from './pendingAdd';
+import { holdTrackLink, takeTrackLink } from './trackAddress';
 import { addDeviceNoteFile, resetDeviceNoteFilesForTests } from './noteFiles';
 import { deviceOrders, forgetAllDeviceOrders, keepDeviceOrder } from './deviceOrders';
 import { archiveRecent, forgetAllRecents, freezeRecent, markRecentSeen, noteParcel, recentFor, RECENTS_STORAGE_KEY, rememberParcel, renameParcel } from './recents';
@@ -1036,6 +1037,74 @@ describe('FrontDoor', () => {
     expect(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)).toBeNull();
     await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
     view.unmount();
+  });
+
+  describe('a link to a number', () => {
+    const linkTo = (text: string) => {
+      window.history.replaceState(null, '', `/track#${encodeURIComponent(text)}`);
+      holdTrackLink();
+      onTestFinished(() => { takeTrackLink(); });
+    };
+
+    it('fills the field as if typed, asks nobody until Track, and counts what it led to', async () => {
+      linkTo(` ${UPS} `);
+      const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+      const { field, user } = door();
+      await waitFor(() => expect(field).toHaveValue(UPS));
+      expect(window.location.pathname).toBe('/');
+      expect(window.location.hash).toBe('');
+      expect(counted).toHaveBeenCalledWith('track-link-shown', undefined, 'door');
+      expect(mocks.detect).not.toHaveBeenCalled();
+      expect(mocks.lookup).not.toHaveBeenCalled();
+      expect(field).not.toHaveFocus();
+      // A computer is offered no app.
+      expect(screen.queryByRole('link', { name: 'Open' })).toBeNull();
+      await user.click(screen.getByRole('button', { name: 'Track' }));
+      await waitFor(() => expect(onTracked).toHaveBeenCalledOnce());
+      expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: UPS, carrier: 'ups', carrierFrom: 'format' }, expect.any(AbortSignal));
+      expect(counted.mock.calls.filter(([name]) => name === 'track-link-add')).toEqual([['track-link-add', undefined, 'door']]);
+      counted.mockRestore();
+    });
+
+    it('offers an iPhone to open the number in the app, and Android its intent link to it', async () => {
+      const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+      const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)');
+      linkTo(UPS);
+      const iphone = door(PEEK_SITE);
+      const open = await screen.findByRole('link', { name: 'Open' });
+      expect(open).toHaveAttribute('href', `peekdeliverytracker://add?tracking=${UPS}`);
+      expect(screen.getByText('Have the Peek app?')).toBeInTheDocument();
+      expect(counted).toHaveBeenCalledWith('track-link-app-shown', undefined, 'door', 'iphone');
+      open.addEventListener('click', (event) => event.preventDefault());
+      await iphone.user.click(open);
+      expect(counted).toHaveBeenCalledWith('track-link-app-open', undefined, 'door', 'iphone');
+      // What the field holds goes to the app, as the reader left it.
+      type(iphone.field, 'TEST0001');
+      expect(open).toHaveAttribute('href', 'peekdeliverytracker://add?tracking=TEST0001');
+      iphone.view.unmount();
+      resetShown();
+
+      agent.mockReturnValue('Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Mobile Safari/537.36');
+      linkTo(UPS);
+      door(PEEK_SITE);
+      const intent = await screen.findByRole('link', { name: 'Open' });
+      // While its closed test is open, the way to the app is its steps' page.
+      expect(intent).toHaveAttribute('href', `intent://add?tracking=${UPS}#Intent;scheme=peekdeliverytracker;package=${PEEK_SITE.android!.package};`
+        + `S.browser_fallback_url=${encodeURIComponent(`${window.location.origin}/android`)};end`);
+      expect(counted).toHaveBeenCalledWith('track-link-app-shown', undefined, 'door', 'android');
+      agent.mockRestore();
+      counted.mockRestore();
+    });
+
+    it('waits for the account: someone signed in takes it in their own Add', async () => {
+      linkTo(UPS);
+      const session: PeekSession = { account: 'checking', signIn: vi.fn() };
+      const view = render(<PeekSessionProvider value={session}><FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} /></PeekSessionProvider>, { wrapper: servingGuides });
+      await act(async () => { await new Promise((resolve) => setTimeout(resolve, 50)); });
+      expect(screen.getByRole('textbox', { name: 'Tracking number or link' })).toHaveValue('');
+      view.unmount();
+      expect(takeTrackLink()).toBe(UPS);
+    });
   });
 
   describe('a share to the installed app', () => {

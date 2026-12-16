@@ -56,6 +56,7 @@ import {
   type SharedParcel,
 } from './lib/shareTarget';
 import { takePendingAdd } from './peek/pendingAdd';
+import { takeTrackLink } from './peek/trackAddress';
 import type { AppShortcut } from './lib/appShortcut';
 import { takeAppShortcut } from './lib/appShortcutLaunch';
 import { useWidgetBoard } from './lib/widgetBoardPage';
@@ -187,6 +188,9 @@ export default function App({
   const [adding, setAdding] = useState(false);
   // The add sheet opened from the app icon's "Paste tracking number" pastes as it opens.
   const [pasteOnOpen, setPasteOnOpen] = useState(false);
+  // The add sheet a link to a number opened, until it has closed: the parcel it adds is counted.
+  const fromLink = useRef(false);
+  useEffect(() => { if (!adding) fromLink.current = false; }, [adding]);
   const closeAdd = () => {
     setAdding(false);
     setShared(null);
@@ -196,6 +200,7 @@ export default function App({
   // Settings asked to open on a page: Add's Emails or ChatGPT.
   const [settingsAt, setSettingsAt] = useState<{ page: 'inbox' | 'assistants'; at: number }>();
   const appShortcut = useRef<AppShortcut | null>(null);
+  const trackLink = useRef<string | null | undefined>(undefined);
   const [parcelBurst, setParcelBurst] = useState<string | null>(null);
   const finishParcelBurst = useCallback(() => setParcelBurst(null), []);
   // What was just archived, a parcel or an order: the toast offers to bring it back.
@@ -273,18 +278,25 @@ export default function App({
   useShowPeekAiChoice(mode === 'api' ? apiAuth : undefined);
 
   // A share opens the add sheet: filled in with what came, or saying why nothing did. So does what a visitor typed at
-  // the door before signing in to follow it.
+  // the door before signing in to follow it, and a link to a number (`/track#<number>`), which waits there to be added.
   // The app icon's menu opens it too, to type a number or with the clipboard's.
   useEffect(() => {
     let active = true;
-    // Kept for a second run of this effect, as in development: the address no longer names it then.
+    // Kept for a second run of this effect, as in development: the address no longer names them then.
     appShortcut.current ??= takeAppShortcut();
+    if (trackLink.current === undefined) trackLink.current = takeTrackLink();
     const shortcut = appShortcut.current;
+    const linked = trackLink.current;
     void readSharedParcel().then((received) => {
       if (!active) return;
       if (received && 'input' in received) trackAction('parcel-share-received');
       const typed = received ? null : takePendingAdd();
-      const opened = received ?? (typed ? { input: { label: '', trackingInput: typed } } : null);
+      const given = typed ?? (received ? null : linked);
+      const opened = received ?? (given ? { input: { label: '', trackingInput: given } } : null);
+      if (!received && !typed && linked) {
+        trackAction('track-link-shown', undefined, 'add');
+        fromLink.current = true;
+      }
       if (opened) {
         setShared(opened);
         setAdding(true);
@@ -922,6 +934,8 @@ export default function App({
           onAdd={addParcel}
           onClose={closeAdd}
           onAdded={(id) => {
+            if (fromLink.current) trackAction('track-link-add', undefined, 'add');
+            fromLink.current = false;
             // The order whose number this was is the parcel now: its card and its page go.
             if (numberFor) {
               parcelOrders.taken(numberFor.order.id);

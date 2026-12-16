@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { LINK_ID, OWNER_KEY } from '../test/parcelLinks';
-import { appParcelURL, appStoreVisited, noteAppStoreVisit } from './appLink';
+import { androidAddURL, appAddURL, appParcelURL, appStoreVisited, noteAppStoreVisit } from './appLink';
 
 afterEach(() => localStorage.clear());
 
@@ -20,5 +20,17 @@ describe('the way into the iPhone app', () => {
     expect(appStoreVisited()).toBe(false);
     noteAppStoreVisit();
     expect(appStoreVisited()).toBe(true);
+  });
+});
+
+describe('the way into Add in the apps', () => {
+  it('fills Add with the text through the apps’ own scheme', () => {
+    expect(appAddURL('1Z999 AA&b=1')).toBe('peekdeliverytracker://add?tracking=1Z999%20AA%26b%3D1');
+  });
+
+  it('goes through an intent link on Android, which falls back to the app’s page without the app', () => {
+    expect(androidAddURL('1Z999 AA', 'com.example.peek', 'https://play.google.com/store/apps/details?id=com.example.peek'))
+      .toBe('intent://add?tracking=1Z999%20AA#Intent;scheme=peekdeliverytracker;package=com.example.peek;'
+        + 'S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.example.peek;end');
   });
 });

@@ -103,6 +103,8 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-paste[data-press] { animation: door-press .24s var(--ease-out); }
 .door-says { position: relative; min-height: 52px; }
 .door[data-view=device] .door-says { min-height: 0; }
+/* The app, offered under a number a link put in the field. */
+.door-app { margin-top: 14px; text-align: start; }
 .door-sample-line { position: absolute; inset: 8px 0 auto; height: 44px; pointer-events: none; }
 .door-sample-line > div { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; opacity: 0; transition: opacity .12s linear; }
 .door-sample-line[data-phase=finding] .door-sample-line__finding { opacity: 1; }

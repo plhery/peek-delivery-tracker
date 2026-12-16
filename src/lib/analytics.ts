@@ -19,9 +19,10 @@ export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 're
 /**
  * Where on a screen an invitation stands, when one screen holds it in more than one place, the landing's part an event is
  * about, the kind of notification opened, whether a parcel's card or its page showed it (`card`, `page`), or the note
- * Import from shops is offered under: a number only the shop's account tracks (`account`), or its order number (`order`).
+ * Import from shops is offered under: a number only the shop's account tracks (`account`), or its order number (`order`),
+ * or what a link to a number filled: the front door's field (`door`) or the deliveries' Add (`add`).
  */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order' | 'sign-in' | 'app'
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order' | 'sign-in' | 'app' | 'door' | 'add'
   | LandingPart | PushKind;
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';

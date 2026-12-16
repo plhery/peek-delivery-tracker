@@ -3,9 +3,11 @@ import { holdInstallPrompt } from './src/lib/installPrompt';
 import { toleratePageTranslation } from './src/lib/pageTranslation';
 import { standInForPerformance } from './src/lib/performanceStandIn';
 import { holdMove } from './src/peek/moveAddress';
+import { holdTrackLink } from './src/peek/trackAddress';
 
-// Before the router reads the address: a move's owner keys never reach it.
+// Before the router reads the address: a move's owner keys never reach it, nor a link's tracking number.
 holdMove();
+holdTrackLink();
 
 // Before React loads: its scheduler reads `performance` as it starts.
 standInForPerformance();

@@ -13,6 +13,7 @@ import { carrierPicker, everyCarrierListed, listedCarriers, pickCarrier } from '
 import { shutOff } from './test/modalBackground';
 import { RefreshTimeoutError, type ParcelRepo, type ParcelWithEvents } from './types';
 import { rememberPendingAdd } from './peek/pendingAdd';
+import { holdTrackLink } from './peek/trackAddress';
 
 function renderApp(repo: ParcelRepo = createDemoRepo(window.localStorage)) {
   return renderOnPeek(
@@ -403,6 +404,35 @@ describe('App', () => {
     renderApp();
     const sheet = await screen.findByRole('dialog', { name: 'Add a parcel' });
     expect(within(sheet).getByLabelText(/tracking number or link/i)).toHaveValue('1ZDEMO202600000001\n1ZDEMO202600000029');
+  });
+
+  it('opens the add sheet with a link’s number, and counts the parcel it adds', async () => {
+    const counted = vi.spyOn(await import('./lib/analytics'), 'trackAction');
+    onTestFinished(() => counted.mockRestore());
+    const repo = createDemoRepo(window.localStorage);
+    const add = vi.spyOn(repo, 'add');
+    window.history.replaceState({}, '', '/track#LF123436785DE');
+    holdTrackLink();
+    const user = userEvent.setup();
+    renderApp(repo);
+    const sheet = await screen.findByRole('dialog', { name: 'Add a parcel' });
+    expect(within(sheet).getByLabelText(/tracking number or link/i)).toHaveValue('LF123436785DE');
+    expect(window.location.pathname).toBe('/');
+    expect(counted).toHaveBeenCalledWith('track-link-shown', undefined, 'add');
+    expect(add).not.toHaveBeenCalled();
+    await user.click(within(sheet).getByRole('button', { name: 'Add parcel' }));
+    await waitFor(() => expect(add).toHaveBeenCalledWith(expect.objectContaining({ trackingNumber: 'LF123436785DE' })));
+    await waitFor(() => expect(counted).toHaveBeenCalledWith('track-link-add', undefined, 'add'));
+    // Another parcel added afterwards is no link's.
+    counted.mockClear();
+    await user.click(await screen.findByRole('button', { name: 'Add a parcel' }));
+    const again = await screen.findByRole('dialog', { name: 'Add a parcel' });
+    expect(within(again).getByLabelText(/tracking number or link/i)).toHaveValue('');
+    await user.type(within(again).getByLabelText(/tracking number or link/i), 'LX123436785NL');
+    await user.click(within(again).getByRole('button', { name: 'Add parcel' }));
+    await waitFor(() => expect(add).toHaveBeenCalledTimes(2));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Add a parcel' })).not.toBeInTheDocument());
+    expect(counted).not.toHaveBeenCalledWith('track-link-add', undefined, 'add');
   });
 
   it('says in the add sheet, once, why content shared to the installed PWA did not come through', async () => {

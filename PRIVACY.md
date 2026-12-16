@@ -623,7 +623,10 @@ chosen in the app is also kept in a first-party cookie, so pages open in that
 language; it contains only the language code. A number you track from the box
 of a carrier's page or from a guide's number checker waits in that tab's
 session storage until the landing opens and takes it, ten minutes at most; it
-never goes into an address. The number checker names a carrier from the number's
+never goes into an address. A link to a number (`/track#<number>`) carries the
+number after the `#`, which your browser never sends: the page takes it out of
+the address as it opens and puts it in the field, and nothing is looked up until
+you track it. The number checker names a carrier from the number's
 shape in your browser, without sending the number anywhere. The
 iPhone app stores its session
 in Keychain and a protected account-scoped parcel snapshot; it requests a

@@ -419,7 +419,7 @@ comes from. Peek's own site sets each of them.
   after a start, an iPhone or an iPad gets no banner, App Store link or invitation into the app,
   and `/app` sends it to the home page. Computers and Android phones keep both apps' links, and
   a later version brings everything back by itself, except on the home page a service worker
-  keeps (`/`, `/move`): that copy is the one the last deploy stored, and changes with the next.
+  keeps (`/`, `/move`, `/track`): that copy is the one the last deploy stored, and changes with the next.
   `APP_STORE_RATING` states the app's rating out of 5 on the landing, such as `4.9`, or `off`
   for none. Unset, the server works it out from the App Store's public lookup of every
   storefront, each weighed by the ratings behind it, every twelve hours, and the landing

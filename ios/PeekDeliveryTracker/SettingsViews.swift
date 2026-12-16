@@ -686,12 +686,13 @@ struct AccountView: View {
         shopImport.offersShops(to: ShopImportStore.account(store.shopImportOwner))
     }
 
-    /// Whether Settings shows the row of one of Add's other ways.
+    /// Whether Settings shows the row of one of Add's other ways, and its page has the account to read: pushed before
+    /// Settings' read begins, the page would wait for a read the push cancels.
     private func offers(_ way: AddWay) -> Bool {
         switch way {
         case .shops: shopsOffered
-        case .emails: addsByEmail
-        case .chatgpt: connectsAssistants
+        case .emails: addsByEmail && addByEmail.configured
+        case .chatgpt: connectsAssistants && assistants.configured
         }
     }
 

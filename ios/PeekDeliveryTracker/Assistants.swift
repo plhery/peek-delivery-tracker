@@ -242,6 +242,9 @@ final class AssistantsModel: ObservableObject {
     @Published private(set) var offer: AssistantsResponse?
     /// The server answered 404: it isn't set up for assistants, and the row goes until the account changes.
     @Published private(set) var unavailable = false
+    /// Whether Settings gave the model an account to read: Add's chip waits for it before it opens the page, which would
+    /// otherwise ask before Settings' read and show its spinner (`AddWays`).
+    @Published private(set) var configured = false
     @Published private(set) var working = false
     /// Why the last change failed, until the next one.
     @Published private(set) var failure: (any Error)?
@@ -250,12 +253,16 @@ final class AssistantsModel: ObservableObject {
     /// Counts the changes made here: a read that began before one would bring back what it replaced.
     private var changes = 0
     private var reads = 0
+    /// The newest read whose answer the model took: an older one answering later is out of date. One cancelled with
+    /// the view that asked never answers, so a read begun before it still counts.
+    private var applied = 0
 
     init(client: Client? = nil) { self.client = client }
 
     /// The account to read, or none. A new account starts with the row, whatever the last one's server answered.
     func configure(_ client: Client?) {
         self.client = client
+        configured = client != nil
         changes += 1
         unavailable = false
         if client == nil { offer = nil; failure = nil }
@@ -269,7 +276,8 @@ final class AssistantsModel: ObservableObject {
         let change = changes
         do {
             let next = try await client.read()
-            guard change == changes, read == reads, !Task.isCancelled else { return }
+            guard change == changes, read > applied else { return }
+            applied = read
             offer = next
             unavailable = next == nil
         } catch {

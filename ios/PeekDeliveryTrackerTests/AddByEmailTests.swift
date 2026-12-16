@@ -377,6 +377,47 @@ final class AddByEmailModelTests: XCTestCase {
         XCTAssertTrue(elsewhere.unavailable)
     }
 
+    func testThePageAddOpensGetsItsAnswerThoughSettingsReadIsCancelledWithThePush() async {
+        // Add's Emails chip opens the page as Settings opens: Settings' own read goes with the push, after the page
+        // asked, and the page's read still answers (`AddWays`). The chip waits until Settings gave the model its account.
+        nonisolated(unsafe) var release: CheckedContinuation<Void, Never>?
+        nonisolated(unsafe) var reads = 0
+        let model = AddByEmailModel()
+        XCTAssertFalse(model.configured)
+        model.configure(client(read: { [none] in
+            reads += 1
+            guard reads == 1 else { throw CancellationError() }
+            await withCheckedContinuation { release = $0 }
+            return none
+        }))
+        XCTAssertTrue(model.configured)
+        let page = Task { await model.loadIfMissing() }
+        while release == nil { await Task.yield() }
+        await model.load()
+        release?.resume()
+        await page.value
+        XCTAssertEqual(model.offer, none)
+        model.configure(nil)
+        XCTAssertFalse(model.configured)
+    }
+
+    func testAnOlderReadAnsweringLastLeavesTheNewerAnswer() async {
+        nonisolated(unsafe) var release: CheckedContinuation<Void, Never>?
+        nonisolated(unsafe) var reads = 0
+        let model = AddByEmailModel(client: client(read: { [none, on] in
+            reads += 1
+            guard reads == 1 else { return on }
+            await withCheckedContinuation { release = $0 }
+            return none
+        }))
+        let older = Task { await model.load() }
+        while release == nil { await Task.yield() }
+        await model.load()
+        release?.resume()
+        await older.value
+        XCTAssertEqual(model.offer, on)
+    }
+
     func testTurningOnRenewingAndOffKeepTheRowAndSayWhyAChangeFailed() async {
         nonisolated(unsafe) var opened: [Bool] = []
         nonisolated(unsafe) var closed = 0
@@ -942,6 +983,27 @@ final class AssistantsTests: XCTestCase {
         model.configure(nil)
         XCTAssertNil(model.offer)
         XCTAssertFalse(model.unavailable, "Signed out: the 404 goes with the account")
+    }
+
+    func testThePageAddOpensGetsItsAnswerThoughSettingsReadIsCancelledWithThePush() async {
+        let offer = AssistantsResponse(connections: [], mcpURL: address, notifyAdded: true)
+        nonisolated(unsafe) var release: CheckedContinuation<Void, Never>?
+        nonisolated(unsafe) var reads = 0
+        let model = AssistantsModel()
+        XCTAssertFalse(model.configured)
+        model.configure(AssistantsModel.Client(read: {
+            reads += 1
+            guard reads == 1 else { throw CancellationError() }
+            await withCheckedContinuation { release = $0 }
+            return offer
+        }, revoke: { _ in }))
+        XCTAssertTrue(model.configured)
+        let page = Task { await model.loadIfMissing() }
+        while release == nil { await Task.yield() }
+        await model.load()
+        release?.resume()
+        await page.value
+        XCTAssertEqual(model.offer, offer)
     }
 
     func testThePageReadsTheOfferWhenNoneCameAndTriesAgainAfterAFailedRead() async {

@@ -38,6 +38,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.layout.LayoutCoordinates
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
@@ -74,6 +75,7 @@ import com.plhery.peekdeliverytracker.core.api.TrackingEvent
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.awaitingHandover
+import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
@@ -90,6 +92,7 @@ import com.plhery.peekdeliverytracker.core.nonTrackingShape
 import com.plhery.peekdeliverytracker.core.postcodeAsk
 import com.plhery.peekdeliverytracker.core.providerRefusedPostcode
 import com.plhery.peekdeliverytracker.core.providerRequest
+import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.refusedPostcode
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
@@ -142,12 +145,13 @@ internal class PassBell(
  * The card of `liveParcelPass` (B-S02), in the carrier's colours with 18-point corners and 18 in, its parts 16 apart:
  *
  * - The carrier the card shows, a probable one named as such (B-S72), and under it the carrier that delivers where
- *   another does, which a tap offers to change (B-G03) on a parcel that is the reader's to change. At the trailing end,
+ *   another does, which a tap offers to change (B-G03) on a parcel that is the reader's to change; under them, the pill
+ *   naming the shop the parcel came from ([ShopBadge]). At the trailing end,
  *   44 square each at the default text size and 4 apart, so each has Android's 48 to tap ([HeaderButton]), the globe
  *   that opens the map (B-G02, where scans have places, once the route is drawn), the share button and the bell
  *   (B-S03), their symbols growing with the text and their buttons with them ([CardButtons]). At the accessibility
  *   sizes the marks take the line, and the buttons go under them.
- * - The route engraved behind the card's top, 176 tall, and 40 more under a second mark, once what it keeps clear of
+ * - The route engraved behind the card's top, 176 tall, and 40 more under a second mark and 30 under the pill, once what it keeps clear of
  *   is laid out; at the accessibility sizes it goes as much lower as the buttons' line adds. It fades in over 0.5 s
  *   once drawn (B-AN03, B-AN04), at once under Reduce Motion, and a tap on it opens the map. Decorative: the globe is
  *   TalkBack's way in.
@@ -167,8 +171,9 @@ internal class PassBell(
  * editor, on the carrier a prompt names, TalkBack going back to the mark or the button that opened it, `onRename`
  * the rename alert, TalkBack going back to the name, `onShare` the share sheet, or the reader link's own share,
  * TalkBack going back to the share button, `onTrackSuggested` Add with the number a mistyped one's note suggests,
- * `sameParcel` the answers about one parcel under two numbers, `onPromptShown` counts a note counted as it shows, and
- * `onPostcodeAskShown` the postcode a guest's page asks its owner for, by why ([postcodeAsk]), as the website counts it.
+ * `sameParcel` the answers about one parcel under two numbers, `onPromptShown` counts a note counted as it shows,
+ * `onPostcodeAskShown` the postcode a guest's page asks its owner for, by why ([postcodeAsk]), as the website counts it,
+ * and `onShopShown` the pill naming the parcel's shop under its carrier, by shop ([reason]).
  *
  * `check`, the check its opening brought forward: while it runs the status and its date shimmer ([checkSweep]), and
  * from 10 s "Still checking with DHL…" goes under the status, in the carrier's ink, which TalkBack skips. TalkBack
@@ -196,6 +201,7 @@ internal fun LivePassCard(
     onPromptShown: ((action: String) -> Unit)? = null,
     onPostcodeAskShown: ((reason: String) -> Unit)? = null,
     check: ParcelCheck = ParcelCheck.None,
+    onShopShown: ((reason: String) -> Unit)? = null,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -223,7 +229,14 @@ internal fun LivePassCard(
     val editable = !sample && !readerLink && !frozen
     val frames = remember { PassFrames() }
     var headerHeight by remember { mutableFloatStateOf(0f) }
-    val metrics = PassRouteMetrics.of(handover = delivery != null, largeText = large, headerHeight = headerHeight.toDouble())
+    // The shop it came from, in a pill under the marks.
+    val shop = parcel.badgeShop
+    val metrics = PassRouteMetrics.of(handover = delivery != null, largeText = large, headerHeight = headerHeight.toDouble(), shop = shop != null)
+    // At the accessibility sizes the buttons go under the marks, so the pill and the second mark above it take their room.
+    val hangs = !(large && shop != null)
+    val hang = remember { PassHang() }
+    val shopReason = shop?.reason
+    if (shopReason != null && onShopShown != null) LaunchedEffect(parcel.id, shopReason) { onShopShown(shopReason) }
     val globeFocus = remember { AccessibilityFocus() }
     val nameFocus = remember { AccessibilityFocus() }
     val marksFocus = remember { AccessibilityFocus() }
@@ -236,7 +249,9 @@ internal fun LivePassCard(
     // once it does.
     val buttons = frames.buttons
     val mark = frames.deliveryMark
-    val engraved = route?.takeIf { buttons != null && (delivery == null || mark != null) && (!large || headerHeight > 0f) }
+    val engraved = route?.takeIf {
+        buttons != null && (delivery == null || mark != null) && (shop == null || frames.badge != null) && (!large || headerHeight > 0f)
+    }
 
     Box(
         modifier
@@ -263,7 +278,7 @@ internal fun LivePassCard(
                 // The title is written over the bottom of the map, so Pip stays above it.
                 RouteEngraving(
                     atlas = atlas, route = engraved, stage = parcel.currentStage, identity = branding, language = language,
-                    modifier = Modifier.fillMaxSize(), floor = metrics.floor, covered = if (delivery == null) null else mark,
+                    modifier = Modifier.fillMaxSize(), floor = metrics.floor, covered = frames.covered,
                     buttons = buttons, room = metrics.routeRoom, entrance = if (reduceMotion) null else Motion.easeOut(0.5),
                 )
             }
@@ -296,6 +311,10 @@ internal fun LivePassCard(
                                 }
                             },
                         ),
+                    shop = shop?.name,
+                    spoken = shop?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) },
+                    hangs = hangs,
+                    hang = hang,
                 )
             }
             val buttonRow = @Composable {
@@ -328,7 +347,14 @@ internal fun LivePassCard(
                     buttonRow()
                 }
             } else {
-                Row(measured, verticalAlignment = Alignment.CenterVertically) {
+                // Without the map under them, what hangs under the marks keeps 7 clear of what follows.
+                val clear = if (placed) Modifier else Modifier.layout { measurable, constraints ->
+                    val row = measurable.measure(constraints)
+                    val reach = (row.height + hang.first) / 2 + hang.reach - row.height
+                    val extra = (reach + MARKS_SPACING.roundToPx() - 16.dp.roundToPx()).coerceAtLeast(0)
+                    layout(row.width, row.height + extra) { row.place(0, 0) }
+                }
+                Row(clear.then(measured), verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) { marks() }
                     Spacer(Modifier.width(8.dp))
                     buttonRow()
@@ -525,6 +551,11 @@ internal fun LivePassCard(
  * every card has it, and the second hangs below it at its own width, taking no room of the card's (the route below
  * starts lower instead). A tap on either `change`s the carrier, both dimming while either is pressed, as the iPhone's
  * button holds both; without `change` they take a tap all the same, rather than pass it to the map behind them.
+ *
+ * The pill naming the parcel's [shop] ([ShopBadge]) hangs under them, 7 apart, as wide as the marks' column at most:
+ * apart from the carrier's button, it takes a tap rather than pass it to the map, and TalkBack hears where the parcel
+ * came from ([spoken]). Where nothing may hang ([hangs] false: the buttons go under the marks at the accessibility
+ * sizes) the second mark and the pill take their room. [hang] says how far they reach below the first mark.
  */
 @Composable
 internal fun PassMarks(
@@ -533,6 +564,10 @@ internal fun PassMarks(
     frames: PassFrames,
     change: (() -> Unit)?,
     modifier: Modifier,
+    shop: String? = null,
+    spoken: String? = null,
+    hangs: Boolean = true,
+    hang: PassHang = remember { PassHang() },
 ) {
     val density = LocalDensity.current
     val press = remember { MutableInteractionSource() }
@@ -545,37 +580,94 @@ internal fun PassMarks(
     } else {
         Modifier.pointerInput(Unit) { detectTapGestures { } }
     }
+    val marks = @Composable {
+        Layout(
+            content = {
+                CarrierFleetMark(branding, pressed)
+                if (delivery != null) {
+                    CarrierFleetMark(
+                        delivery,
+                        Modifier
+                            .then(pressed)
+                            .then(taps(false))
+                            .onGloballyPositioned {
+                                frames.markNode = it
+                                frames.measure(density)
+                            },
+                    )
+                    DisposableEffect(Unit) {
+                        onDispose {
+                            frames.markNode = null
+                            frames.deliveryMark = null
+                        }
+                    }
+                }
+            },
+            modifier = modifier.then(taps(true)),
+        ) { measurables, constraints ->
+            val first = measurables[0].measure(constraints.copy(minWidth = 0, minHeight = 0))
+            val second = measurables.getOrNull(1)?.measure(Constraints())
+            hang.first = first.height
+            hang.below = second?.let { MARKS_SPACING.roundToPx() + it.height } ?: 0
+            val height = if (hangs) first.height else first.height + hang.below
+            layout(if (hangs) first.width else minOf(constraints.maxWidth, maxOf(first.width, second?.width ?: 0)), height) {
+                first.place(0, 0)
+                second?.place(0, first.height + MARKS_SPACING.roundToPx())
+            }
+        }
+    }
+    if (shop == null) {
+        marks()
+        hang.badge = 0
+        return
+    }
     Layout(
         content = {
-            CarrierFleetMark(branding, pressed)
-            if (delivery != null) {
-                CarrierFleetMark(
-                    delivery,
-                    Modifier
-                        .then(pressed)
-                        .then(taps(false))
-                        .onGloballyPositioned {
-                            frames.markNode = it
-                            frames.measure(density)
-                        },
-                )
-                DisposableEffect(Unit) {
-                    onDispose {
-                        frames.markNode = null
-                        frames.deliveryMark = null
-                    }
+            marks()
+            ShopBadge(
+                shop,
+                Modifier
+                    .pointerInput(Unit) { detectTapGestures { } }
+                    .onGloballyPositioned {
+                        frames.badgeNode = it
+                        frames.measure(density)
+                    },
+                tag = PAGE_SHOP_BADGE,
+                spoken = spoken,
+            )
+            DisposableEffect(Unit) {
+                onDispose {
+                    frames.badgeNode = null
+                    frames.badge = null
                 }
             }
         },
-        modifier = modifier.then(taps(true)),
     ) { measurables, constraints ->
-        val first = measurables[0].measure(constraints.copy(minWidth = 0, minHeight = 0))
-        val second = measurables.getOrNull(1)?.measure(Constraints())
-        layout(first.width, first.height) {
-            first.place(0, 0)
-            second?.place(0, first.height + MARKS_SPACING.roundToPx())
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val placed = measurables[0].measure(loose)
+        // Under the second mark where it hangs, else under the first.
+        val top = hang.first + hang.below + MARKS_SPACING.roundToPx()
+        val badge = measurables[1].measure(loose)
+        hang.badge = MARKS_SPACING.roundToPx() + badge.height
+        layout(placed.width, if (hangs) placed.height else top + badge.height) {
+            placed.place(0, 0)
+            badge.place(0, top)
         }
     }
+}
+
+/**
+ * How far below the card's first carrier mark ([first] tall) what [PassMarks] hangs under it reaches, in pixels: the
+ * second mark ([below]) and the pill naming the shop ([badge]), each with the 7 above it. Written as the marks are
+ * measured, for the card's top row to keep clear of them in the same pass.
+ */
+internal class PassHang {
+    var first = 0
+    var below = 0
+    var badge = 0
+
+    /** Everything that hangs, below the first mark. */
+    val reach: Int get() = below + badge
 }
 
 /**
@@ -791,13 +883,29 @@ internal class PassFrames {
     var card: LayoutCoordinates? = null
     var buttonsNode: LayoutCoordinates? = null
     var markNode: LayoutCoordinates? = null
+    var badgeNode: LayoutCoordinates? = null
     var buttons: Rect? by mutableStateOf(null)
     var deliveryMark: Rect? by mutableStateOf(null)
+
+    /** The pill naming the parcel's shop, under the marks ([PassMarks]). */
+    var badge: Rect? by mutableStateOf(null)
+
+    /** What hangs under the first mark, which the map keeps clear of: the second mark, the pill, or both together. */
+    val covered: Rect?
+        get() {
+            val mark = deliveryMark
+            val badge = badge
+            if (mark == null || badge == null) return mark ?: badge
+            val left = minOf(mark.x, badge.x)
+            val top = minOf(mark.y, badge.y)
+            return Rect(left, top, maxOf(mark.x + mark.width, badge.x + badge.width) - left, maxOf(mark.y + mark.height, badge.y + badge.height) - top)
+        }
 
     fun measure(density: Density) {
         val card = card?.takeIf { it.isAttached } ?: return
         buttons = buttonsNode?.takeIf { it.isAttached }?.let { frame(card, it, density) }
         deliveryMark = markNode?.takeIf { it.isAttached }?.let { frame(card, it, density) }
+        badge = badgeNode?.takeIf { it.isAttached }?.let { frame(card, it, density) }
     }
 
     private fun frame(card: LayoutCoordinates, node: LayoutCoordinates, density: Density): Rect {
@@ -825,9 +933,11 @@ internal data class CardButtons(val globe: Float) {
 
 /**
  * The heights of the route behind the card's top, in points. A second carrier's mark adds `room`
- * ([RouteEngravingMetrics.HANDOVER_ROOM]) and, at the accessibility sizes, the buttons' line under the marks pushes the
- * map down by as much as it adds to the 44 of the top row (`lower`): the map is that much taller, Pip's floor that much
- * lower, the space left for the map under the top row grows by `room`, and the route starts `room + lower` lower.
+ * ([RouteEngravingMetrics.HANDOVER_ROOM]), and so does the pill naming the shop ([RouteEngravingMetrics.SHOP_ROOM]),
+ * which hang under the top row. At the accessibility sizes the buttons' line under the marks, and the marks' own
+ * lines, push the map down by as much as they add to the 44 of the top row (`lower`) in place of `room`: the map is
+ * that much taller, Pip's floor that much lower, the space left for the map under the top row grows by `room`, and the
+ * route starts `room + lower` lower.
  */
 internal data class PassRouteMetrics(val room: Double, val lower: Double) {
     val height: Double get() = 176 + room + lower
@@ -836,8 +946,9 @@ internal data class PassRouteMetrics(val room: Double, val lower: Double) {
     val routeRoom: Double get() = room + lower
 
     companion object {
-        fun of(handover: Boolean, largeText: Boolean, headerHeight: Double): PassRouteMetrics = PassRouteMetrics(
-            room = if (handover) RouteEngravingMetrics.HANDOVER_ROOM else 0.0,
+        fun of(handover: Boolean, largeText: Boolean, headerHeight: Double, shop: Boolean = false): PassRouteMetrics = PassRouteMetrics(
+            room = (if (handover && !(largeText && shop)) RouteEngravingMetrics.HANDOVER_ROOM else 0.0) +
+                (if (shop && !largeText) RouteEngravingMetrics.SHOP_ROOM else 0.0),
             lower = if (largeText) max(0.0, headerHeight - 44) else 0.0,
         )
     }
@@ -849,4 +960,4 @@ internal val HEADER_BUTTON = 44.dp
 
 /** What the pass card's buttons are tapped round what they draw: half the room between two, which makes a 44 one 48. */
 internal val HEADER_TAP_ROOM = 2.dp
-private val MARKS_SPACING = 7.dp
+internal val MARKS_SPACING = 7.dp

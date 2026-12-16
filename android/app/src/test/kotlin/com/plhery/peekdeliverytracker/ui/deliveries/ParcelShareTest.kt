@@ -66,9 +66,11 @@ import com.plhery.peekdeliverytracker.core.JsonEncoder
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.ParcelSharePreview
 import com.plhery.peekdeliverytracker.core.ParcelShareWords
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.GiftWords
 import com.plhery.peekdeliverytracker.core.api.ParcelShare
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.Recreation
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -584,6 +586,103 @@ class ParcelShareTest {
         assertTrue(shows(PARCEL_SHARE_ADDRESS, "#n=Birthday"))
         // Another parcel's link doesn't carry it.
         assertNull(source.shareNotes.words(DemoCards.parcel("Moon lamp").id))
+    }
+
+    /** The gift bought from Amazon, in the list [show] shows. */
+    private fun FakeDeliveries.fromAmazon() {
+        parcels.value = parcels.value.map { if (it.id == gift) it.copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) else it }
+    }
+
+    /** The actions about the shop's switch counted, each with its shop. */
+    private fun shopActions(): List<Pair<String, String?>> =
+        source.actions.indices.filter { source.actions[it].startsWith("parcel-link-shop") }.map { source.actions[it] to source.reasons[it] }
+
+    @Test
+    fun aParcelWithoutAShopHasNoShopSwitch() {
+        show { shareLinks[gift] = giftLink }
+        openShare()
+        assertFalse(exists(PARCEL_SHARE_SHOP))
+        assertEquals(emptyList<Any>(), shopActions())
+    }
+
+    @Test
+    fun theShopSwitchStartsOffPutsTheShopInTheAddressAndThePreviewAndIsKeptForTheLink() {
+        show {
+            shareLinks[gift] = giftLink
+            fromAmazon()
+        }
+        openShare()
+        // Under the name's switch, naming the shop, off until turned on.
+        assertEquals(ToggleableState.Off, state(PARCEL_SHARE_SHOP))
+        assertTrue(compose.onAllNodes(hasTestTag(PARCEL_SHARE_SHOP) and hasText("Amazon", substring = true)).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(node(PARCEL_SHARE_SHOP).fetchSemanticsNode().boundsInRoot.top > node(PARCEL_SHARE_NAME).fetchSemanticsNode().boundsInRoot.top)
+        assertFalse(shows(PARCEL_SHARE_ADDRESS, "s="))
+        assertFalse(compose.onAllNodes(hasTestTag(PARCEL_SHARE_SHOP_BADGE), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        assertEquals(listOf("parcel-link-shop-shown" to "amazon"), shopActions())
+
+        flip(PARCEL_SHARE_SHOP)
+        settle()
+        assertEquals(ToggleableState.On, state(PARCEL_SHARE_SHOP))
+        assertTrue(shows(PARCEL_SHARE_ADDRESS, "example.com/p/TestLink2345#s=Amazon"))
+        assertTrue(compose.onAllNodes(hasTestTag(PARCEL_SHARE_SHOP_BADGE), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        // The shop goes in the address only: nothing is sent.
+        assertEquals(emptyList<Any>(), source.shareRequests)
+        assertEquals(true, source.shareNotes.words(gift)?.shop)
+        assertEquals(listOf("parcel-link-shop-shown" to "amazon", "parcel-link-shop-on" to "amazon"), shopActions())
+
+        // After the name, with it.
+        flip(PARCEL_SHARE_NAME)
+        settle()
+        val address = work().model.address.orEmpty()
+        assertTrue(address, address.contains("#n=Birthday") && address.endsWith("&s=Amazon"))
+
+        // Turned off, it is not counted; opened again, kept as it was, and counted shown again.
+        flip(PARCEL_SHARE_SHOP)
+        settle()
+        assertFalse(shows(PARCEL_SHARE_ADDRESS, "s=Amazon"))
+        flip(PARCEL_SHARE_SHOP)
+        settle()
+        node(PARCEL_SHARE_CLOSE).performClick()
+        settle()
+        node(PAGE_SHARE).performClick()
+        settle()
+        assertEquals(ToggleableState.On, state(PARCEL_SHARE_SHOP))
+        assertEquals(
+            listOf("shown", "on", "on", "shown").map { "parcel-link-shop-$it" to "amazon" },
+            shopActions(),
+        )
+    }
+
+    @Test
+    fun aGiftCarriesItsShopInItsWordsOnlyWhileItsSwitchIsOnAndItsPreviewKeepsItInside() {
+        show { fromAmazon() }
+        openShare()
+        flip(PARCEL_SHARE_GIFT)
+        settle()
+        flip(PARCEL_SHARE_SHOP)
+        settle()
+        // Wrapped until delivery, the preview shows no shop.
+        assertFalse(compose.onAllNodes(hasTestTag(PARCEL_SHARE_SHOP_BADGE), useUnmergedTree = true).fetchSemanticsNodes().isNotEmpty())
+        node(PARCEL_SHARE_ACTION).performClick()
+        settle()
+        val sent = source.shareRequests.single().second
+        assertEquals("Amazon", sent.giftWords?.shop)
+        // A gift's address carries nothing of it.
+        assertEquals("https://example.com/p/TestLink0001", handedOut())
+    }
+
+    @Test
+    fun aGiftWithTheShopSwitchOffSendsNoShop() {
+        show { fromAmazon() }
+        openShare()
+        flip(PARCEL_SHARE_GIFT)
+        settle()
+        node(PARCEL_SHARE_ACTION).performClick()
+        settle()
+        val sent = source.shareRequests.single().second
+        assertNull(sent.giftWords?.shop)
+        val body = JsonEncoder().encode(ShareParcelRequest.serializer(), sent.request).decodeToString()
+        assertTrue(body, body.contains("\"shop\":null"))
     }
 
     @Test

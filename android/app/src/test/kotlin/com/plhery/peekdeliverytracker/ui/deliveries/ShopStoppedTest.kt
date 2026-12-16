@@ -129,7 +129,11 @@ class ShopStoppedTest {
         settle()
     }
 
-    private val stoppedLine get() = "${text("parcel.fromShop", mapOf("shop" to "Amazon"))} · ${text("parcel.shopStopped")}"
+    /** The line under a card's name, now that the shop has its pill by the carrier's mark. */
+    private val stoppedLine get() = text("parcel.shopStopped")
+
+    /** How many cards wear their shop's pill. */
+    private fun badges(): Int = compose.onAllNodesWithTag(CARD_SHOP_BADGE, useUnmergedTree = true).fetchSemanticsNodes().size
 
     // The card
 
@@ -137,15 +141,17 @@ class ShopStoppedTest {
     fun onlyTheParcelThePhoneFollowsSaysItsUpdatesStoppedAndIsCountedOnce() {
         show()
         assertEquals(1, lines(stoppedLine))
-        // Its carrier follows the other, and the third is delivered: their lines name their shop alone.
-        assertEquals(2, lines(text("parcel.fromShop", mapOf("shop" to "Amazon"))))
+        // Its carrier follows the other, and the third is delivered: they have no line, and all three wear the shop's pill.
+        assertEquals(1, compose.onAllNodesWithTag(CARD_SHOP_LINE, useUnmergedTree = true).fetchSemanticsNodes().size)
+        assertEquals(3, badges())
         assertEquals(listOf(Triple("shop-stopped-shown", "signed_out", "card")), counted())
     }
 
     @Test
-    fun aCardWithoutAShopLineSaysItInItsPlace() {
+    fun aCardWithoutAShopSaysItAlone() {
         show(parcels(shop = null))
-        assertEquals(1, lines(text("parcel.shopStopped")))
+        assertEquals(1, lines(stoppedLine))
+        assertEquals(0, badges())
         assertEquals(listOf(Triple("shop-stopped-shown", "signed_out", "card")), counted())
     }
 

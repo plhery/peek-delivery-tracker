@@ -40,8 +40,8 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * The shop an order or a parcel was bought from: an order's card in its shop's colours, with its stage, the day it was
- * ordered and no "Add number", those settled last, and its page; a parcel card's "From Amazon" under its name. Each is
- * counted shown once and opened, by shop.
+ * ordered and no "Add number", those settled last, and its page; a parcel card's pill naming its shop by the carrier's
+ * mark, which TalkBack reads "From Amazon", and the pill on its page. Each is counted shown once and opened, by shop.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -176,7 +176,7 @@ class ShopCardsTest {
             reads(),
         )
         assertEquals(
-            listOf("shop-line-shown" to "amazon", "shop-line-shown" to "amazon", "shop-order-shown" to "amazon", "shop-order-shown" to "other"),
+            listOf("shop-badge-shown" to "amazon", "shop-badge-shown" to "amazon", "shop-order-shown" to "amazon", "shop-order-shown" to "other"),
             counted(),
         )
         compose.onNode(hasTestTag(ORDER_CARD) and hasContentDescription("Wireless headphones", substring = true)).performClick()
@@ -208,27 +208,71 @@ class ShopCardsTest {
         assertFalse(exists(ORDER_PAGE_ORDERED))
     }
 
-    // A parcel's line
+    // A parcel's pill
+
+    /** How many cards wear their shop's pill. */
+    private fun badges(): Int = compose.onAllNodesWithTag(CARD_SHOP_BADGE, useUnmergedTree = true).fetchSemanticsNodes().size
 
     @Test
-    fun aShopsParcelSaysWhereItCameFromAndIsCountedShownOnceAndOpened() {
+    fun aShopsParcelWearsItsPillReadsWhereItCameFromAndIsCountedShownOnceAndOpened() {
         show(parcels = parcels(FromShop(ShopId.Amazon, "Amazon")), orders = emptyList())
         val line = text("parcel.fromShop", mapOf("shop" to "Amazon"))
-        // On Next up's card and on the card after it.
-        assertEquals(2, compose.onAllNodes(hasTestTag(CARD_SHOP_LINE) and hasText(line), useUnmergedTree = true).fetchSemanticsNodes().size)
-        assertEquals(listOf("shop-line-shown" to "amazon", "shop-line-shown" to "amazon"), counted())
+        // On Next up's card and on the card after it, in place of a line under the name, which TalkBack still reads.
+        assertEquals(2, badges())
+        assertFalse(exists(CARD_SHOP_LINE))
+        assertFalse(says(line))
+        assertEquals(2, compose.onAllNodes(hasContentDescription(line, substring = true)).fetchSemanticsNodes().size)
+        assertEquals(listOf("shop-badge-shown" to "amazon", "shop-badge-shown" to "amazon"), counted())
+
+        // Drawn again, it isn't counted again.
+        compose.onNodeWithTag(PARCEL_LIST).performScrollToKey("section-Delivered")
+        settle()
+        assertEquals(2, counted().size)
 
         compose.onAllNodes(hasContentDescription(line, substring = true))[1].performClick()
         settle()
-        assertEquals("shop-line-open" to "amazon", counted().last())
-        assertEquals(3, counted().size)
+        assertEquals(listOf("shop-badge-open" to "amazon", "shop-badge-page-shown" to "amazon"), counted().drop(2))
     }
 
     @Test
-    fun aParcelWhoseNameSaysItsShopAlreadyHasNoLine() {
+    fun aParcelWhoseNameSaysItsShopStillWearsItsPill() {
         val named = parcels(FromShop(ShopId.Amazon, "Amazon")).mapIndexed { index, parcel -> if (index < 2) parcel.copy(label = "Amazon order $index") else parcel }
         show(parcels = named, orders = emptyList())
-        assertFalse(exists(CARD_SHOP_LINE))
+        assertEquals(2, badges())
+        assertEquals(listOf("shop-badge-shown" to "amazon", "shop-badge-shown" to "amazon"), counted())
+    }
+
+    @Test
+    fun aShopTheAppDoesntKnowIsCountedAsOther() {
+        show(parcels = parcels(FromShop(null, "Corner Print Shop")), orders = emptyList())
+        assertEquals(2, badges())
+        assertEquals(listOf("shop-badge-shown" to "other", "shop-badge-shown" to "other"), counted())
+    }
+
+    @Test
+    fun theParcelsPageWearsThePillUnderTheCarrierAndCountsItOnceWhileTheAppRuns() {
+        val parcels = parcels(FromShop(ShopId.Amazon, "Amazon"))
+        show(parcels = parcels, orders = emptyList())
+        compose.runOnUiThread { deliveries.navigator.open(parcels[1].id) }
+        settle()
+        assertTrue(exists(PAGE_SHOP_BADGE))
+        assertEquals(1, counted().count { it == "shop-badge-page-shown" to "amazon" })
+
+        // Back to the list and in again: shown once for each parcel while the app runs.
+        compose.runOnUiThread { deliveries.navigator.pop(emptyList()) }
+        settle()
+        compose.runOnUiThread { deliveries.navigator.open(parcels[1].id) }
+        settle()
+        assertEquals(1, counted().count { it == "shop-badge-page-shown" to "amazon" })
+    }
+
+    @Test
+    fun aParcelWithoutAShopWearsNoPill() {
+        show(parcels = parcels(), orders = emptyList())
+        assertEquals(0, badges())
+        compose.runOnUiThread { deliveries.navigator.open(parcels()[0].id) }
+        settle()
+        assertFalse(exists(PAGE_SHOP_BADGE))
         assertEquals(emptyList<Pair<String, String?>>(), counted())
     }
 }

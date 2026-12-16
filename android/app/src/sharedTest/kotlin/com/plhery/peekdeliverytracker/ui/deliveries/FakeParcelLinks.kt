@@ -144,6 +144,14 @@ class FakeParcelLinks(
         actions += name
     }
 
+    /** The reason of each action counted with one, by its place in [actions]. */
+    val reasons = mutableMapOf<Int, String?>()
+
+    override fun action(name: String, reason: String?) {
+        reasons[actions.size] = reason
+        actions += name
+    }
+
     /** The outcome of each answer counted, by its place in [actions]; null for any other action. */
     val outcomes = mutableMapOf<Int, DeliveryAnalytics.Outcome>()
 

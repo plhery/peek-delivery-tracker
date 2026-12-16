@@ -91,6 +91,9 @@ interface ParcelLinkSource {
     /** `DeliveryAnalytics.shared.action(_:)`. */
     fun action(name: String)
 
+    /** `DeliveryAnalytics.shared.action(_:reason:)`: the action, and why or for which shop. */
+    fun action(name: String, reason: String?) = action(name)
+
     /** The site the app's server serves, where a carrier's page explains its statuses ([carrierStatusesLink]). */
     val linkBaseUrl: String
 
@@ -150,6 +153,8 @@ class ContainerParcelLinks(private val container: AppContainer) : ParcelLinkSour
     override fun errorMessage(error: Throwable) = container.localizer.errorMessage(error)
 
     override fun action(name: String) = container.analytics.action(name)
+
+    override fun action(name: String, reason: String?) = container.analytics.action(name, reason = reason)
 
     override fun feedbackModel() = ParcelFeedbackModel(
         scope = container.scope, memory = ParcelFeedbackMemory(container.defaults),

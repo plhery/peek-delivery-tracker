@@ -176,7 +176,8 @@ internal class ShareNews(val address: String, val copy: Boolean)
  * shown by then has handed it out or copied it ([heard]), and the system's share sheet on its way ([choosing]). `demo`
  * says the demo's links are made up on this phone. A card's sheet keeps the parcel as the menu found it ([parcel]),
  * through the window made again, even once it has left the list. A debug build's `sdt.debug.parcelShare` ([preview])
- * puts the demo's link in its state before the sheet reads it, and stops it once read for `stopped`.
+ * puts the demo's link in its state before the sheet reads it, and stops it once read for `stopped`. [counted] counts
+ * what the reader does with the shop's switch, for the parcel's shop.
  */
 @Stable
 internal class ParcelShareSheetWork(
@@ -185,6 +186,7 @@ internal class ParcelShareSheetWork(
     private val scope: CoroutineScope,
     val parcel: Parcel? = null,
     private val preview: LaunchPreviews = LaunchPreviews(),
+    private val counted: (name: String) -> Unit = {},
 ) {
     /** `model.words` as the sheet shows them: the switches at once, what the fields hold once they hand it over. */
     var words: ParcelShareWords by mutableStateOf(model.words)
@@ -258,6 +260,12 @@ internal class ParcelShareSheetWork(
     fun type(words: ParcelShareWords) {
         model.words = words
         this.words = model.words
+    }
+
+    /** "share.shop.title" flipped: the link names the parcel's shop or stops naming it, counted `parcel-link-shop-on` when turned on. */
+    fun showShop(on: Boolean) {
+        type(words.copy(shop = on))
+        if (on && words.shop) counted(PARCEL_LINK_SHOP_ON)
     }
 
     /**
@@ -479,7 +487,7 @@ private fun Sharing(work: ParcelShareSheetWork, parcel: Parcel, working: Boolean
     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SharePreviewCard(
             parcel, name = model.carried.name, showNumber = shown.showNumber, gift = shown.gift,
-            early = if (shown.gift) words.shownEarly else null,
+            early = if (shown.gift) words.shownEarly else null, shop = model.carried.shop,
         )
         ShareOptions(work, shown, words, loading)
         if (shown.gift) GiftWords(work, words)
@@ -529,9 +537,10 @@ private fun ShareHeader(name: String?, working: Boolean, close: () -> Unit) {
 }
 
 /**
- * `options`: showing the number, the parcel's name (with the name itself) where it has one, and the gift, in one card
- * raised with 14-point continuous corners, a hairline of the sheet's line at half strength between them. The
- * switches wait while the link is read. A parcel without a name has no name to show.
+ * `options`: showing the number, the parcel's name (with the name itself) where it has one, its shop (with the shop's
+ * name) where it came from one, and the gift, in one card raised with 14-point continuous corners, a hairline of the
+ * sheet's line at half strength between them. The switches wait while the link is read. A parcel without a name has no
+ * name to show, nor one without a shop a shop.
  */
 @Composable
 private fun ShareOptions(work: ParcelShareSheetWork, shown: ParcelShareModel.Settings, words: ParcelShareWords, loading: Boolean) {
@@ -547,6 +556,11 @@ private fun ShareOptions(work: ParcelShareSheetWork, shown: ParcelShareModel.Set
             ShareSwitch(PARCEL_SHARE_NAME, "pencil", localizer.text("share.name.title"), name, words.name, enabled = !loading) {
                 work.type(work.words.copy(name = it))
             }
+        }
+        val shop = work.model.shop
+        if (shop != null) {
+            Hairline()
+            ShareSwitch(PARCEL_SHARE_SHOP, "storefront", localizer.text("share.shop.title"), shop, words.shop, enabled = !loading, flip = work::showShop)
         }
         Hairline()
         ShareSwitch(PARCEL_SHARE_GIFT, "gift", localizer.text("share.gift.title"), null, shown.gift, enabled = !loading) {
@@ -898,11 +912,12 @@ private fun ShareWarning(text: String) {
  * ink; and the number as the link shows it, whole or masked, in monospaced caption 3 under. Pip 12 beside them, except
  * at the accessibility sizes ([ShareFigure]). 16 and 14 in, on lilac's surface for a gift or the carrier's, with
  * 18-point continuous corners. A gift on its way is the wrapped parcel, with no number and no name; its note and who
- * it is from show 6 under the rest, in footnote, where the sender shows them before delivery (`early`). TalkBack reads
- * it as one.
+ * it is from show 6 under the rest, in footnote, where the sender shows them before delivery (`early`). The pill naming
+ * the [shop] the link names goes 7 under the marks, as on the link's page; a gift on its way keeps it inside. TalkBack
+ * reads it as one, the shop as "parcel.fromShop".
  */
 @Composable
-private fun SharePreviewCard(parcel: Parcel, name: String?, showNumber: Boolean, gift: Boolean, early: ParcelLinkWords? = null) {
+private fun SharePreviewCard(parcel: Parcel, name: String?, showNumber: Boolean, gift: Boolean, early: ParcelLinkWords? = null, shop: String? = null) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     LocalUse24HourTime.current
@@ -944,6 +959,9 @@ private fun SharePreviewCard(parcel: Parcel, name: String?, showNumber: Boolean,
                 Column(Modifier.padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
                     CarrierFleetMark(identity)
                     if (delivery != null) CarrierFleetMark(delivery)
+                    if (shop != null && !wrapped) {
+                        ShopBadge(shop, tag = PARCEL_SHARE_SHOP_BADGE, spoken = localizer.text("parcel.fromShop", mapOf("shop" to shop)))
+                    }
                 }
                 if (name != null && !wrapped) {
                     Text(
@@ -1064,6 +1082,12 @@ internal const val PARCEL_SHARE_CLOSE = "parcelShare.close"
 internal const val PARCEL_SHARE_PREVIEW = "parcelShare.preview"
 internal const val PARCEL_SHARE_NUMBER = "parcelShare.number"
 internal const val PARCEL_SHARE_NAME = "parcelShare.name"
+internal const val PARCEL_SHARE_SHOP = "parcelShare.shop"
+internal const val PARCEL_SHARE_SHOP_BADGE = "parcelShare.shopBadge"
+
+/** Each opening of a share sheet that offers to name the parcel's shop, and each time its switch is turned on, by the shop. */
+internal const val PARCEL_LINK_SHOP_SHOWN = "parcel-link-shop-shown"
+internal const val PARCEL_LINK_SHOP_ON = "parcel-link-shop-on"
 internal const val PARCEL_SHARE_GIFT = "parcelShare.gift"
 internal const val PARCEL_SHARE_NOTE = "parcelShare.note"
 internal const val PARCEL_SHARE_FROM = "parcelShare.from"

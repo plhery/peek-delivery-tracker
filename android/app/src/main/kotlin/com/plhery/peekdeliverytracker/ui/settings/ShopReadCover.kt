@@ -82,7 +82,6 @@ import com.plhery.peekdeliverytracker.ui.LocalLanguage
 import com.plhery.peekdeliverytracker.ui.LocalLocalizer
 import com.plhery.peekdeliverytracker.ui.LocalNow
 import com.plhery.peekdeliverytracker.ui.deliveries.CardHeader
-import com.plhery.peekdeliverytracker.ui.deliveries.CardShopLine
 import com.plhery.peekdeliverytracker.ui.deliveries.OrderMark
 import com.plhery.peekdeliverytracker.ui.deliveries.StillParcelCard
 import com.plhery.peekdeliverytracker.ui.deliveries.cardLabel
@@ -678,7 +677,7 @@ private fun ShopPickCard(
                         Text(detail, color = colors.secondaryText, style = type.footnote.sfLines(), maxLines = 3, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                CardShopLine(shop, null)
+                if (shop != null) Text(shop, color = colors.secondaryText, style = type.caption.sfLines())
                 for (line in lines) Text(line, color = colors.secondaryText, style = type.caption.sfLines())
                 if (status != null) {
                     Row(horizontalArrangement = Arrangement.spacedBy(5.dp), verticalAlignment = Alignment.CenterVertically) {

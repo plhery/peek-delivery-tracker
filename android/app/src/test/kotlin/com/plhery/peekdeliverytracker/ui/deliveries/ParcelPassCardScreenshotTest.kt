@@ -5,9 +5,11 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ShopPause
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import com.plhery.peekdeliverytracker.ui.screenshot
@@ -130,12 +132,30 @@ class ParcelPassCardScreenshotTest {
     @Test
     fun updateFailedDark() = shot("card_update_failed_dark", dark = true, noticed = true) { failed() }
 
-    /** Bought from a shop: "From Amazon" under its name. */
+    /** Bought from a shop: its pill 8 after the carrier's mark. */
     @Test
     fun fromShopLight() = shot("card_from_shop_light") { DemoCards.parcel("Moon lamp").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 
     @Test
     fun fromShopDark() = shot("card_from_shop_dark", dark = true) { DemoCards.parcel("Moon lamp").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
+
+    /** A long shop's name on a narrow phone: the mark whole, the date in its place, the pill cut short. */
+    @Test
+    @Config(qualifiers = "w320dp-h700dp-xhdpi")
+    fun fromALongShopOnANarrowPhone() = shot("card_from_long_shop_narrow_light") { DemoCards.parcel("Moon lamp").copy(fromShop = LONG_SHOP) }
+
+    /** At twice the text size the date goes under the mark, and the pill keeps beside it. */
+    @Test
+    fun fromShopLargeText() = shot("card_from_shop_light_text2", fontScale = 2f) { DemoCards.parcel("Moon lamp").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
+
+    /** Updates stopped where the shop was read: the pill by the mark, and the line under the name says why. */
+    @Test
+    fun fromShopStopped() = shot("card_from_shop_stopped_light") {
+        DemoCards.parcel("Moon lamp").copy(
+            carrier = CarrierId.AmazonLogistics, trackingNumber = "TBA312345678901",
+            shop = ParcelShop("amazon.fr", readAt = "2026-12-10T08:00:00Z", paused = ShopPause.SignedOut), fromShop = FromShop(ShopId.Amazon, "Amazon"),
+        )
+    }
 
     @Test
     fun probableCarrierLight() = shot("card_probable_light") { DemoCards.probable() }

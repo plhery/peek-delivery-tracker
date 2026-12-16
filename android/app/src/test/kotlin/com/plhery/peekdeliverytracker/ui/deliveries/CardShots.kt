@@ -38,6 +38,9 @@ import org.junit.Assert.assertTrue
 /** The iPhone the list's captures were taken on: 440 points wide at three pixels to the point. */
 const val CARD_PHONE = "w440dp-h956dp-xxhdpi"
 
+/** A shop whose name is longer than a card has room for beside its mark. */
+val LONG_SHOP = com.plhery.peekdeliverytracker.core.api.FromShop(null, "Mechanical Keyboard Workshop Berlin")
+
 /**
  * The pixels of `node`, drawn now in software, as the app's other pixel tests draw theirs: run with the whole suite,
  * `captureToImage` has given two different nodes the same picture.

@@ -64,11 +64,13 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShopWait
+import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.parcelName
+import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.trackingChanged
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.core.waits
@@ -1951,14 +1953,19 @@ internal class DeliveriesState(
     /**
      * Opens the share sheet of `request` on `parcel` (`ParcelShareSheet(parcel:client:demo:)`): its model, which starts
      * reading the parcel's link at once (`.task { await model.load() }`), held by the source while the sheet is open.
+     * A parcel from a shop offers to name it, counted `parcel-link-shop-shown` each time, by the shop.
      */
     private fun openShare(request: ShareRequest, parcel: Parcel) {
         sharing?.let { source.shares.forget(it.id) }
         sharingClosing = false
-        val model = ParcelShareModel(parcel.id, parcel.label, source.shareClient(parcel), source.shareNotes, source.linkBaseUrl)
+        val shop = parcel.badgeShop
+        val model = ParcelShareModel(parcel.id, parcel.label, source.shareClient(parcel), source.shareNotes, source.linkBaseUrl, shop = shop?.name)
+        val counted: (String) -> Unit = { name -> source.action(name, reason = shop?.reason) }
         val work = ParcelShareSheetWork(
             model, demo = source.isDemo, scope = source.scope, parcel = parcel.takeIf { request.pageId == null }, preview = source.launchPreviews,
+            counted = counted,
         )
+        if (model.shop != null) counted(PARCEL_LINK_SHOP_SHOWN)
         source.shares.open(request.id, work)
         sharing = request
     }

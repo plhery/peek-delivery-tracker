@@ -47,6 +47,7 @@ import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
+import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.displayDate
@@ -293,7 +294,8 @@ const val ARCHIVED_ORDER_SYMBOL = "deliveries.archivedOrder.symbol"
 
 /**
  * `ExperimentalArchivedParcelRow` (A-S40): an archived parcel's stage symbol in its tint, its name with its note mark,
- * its carrier and status, and the day it was delivered or archived, on one line each; while the list is searching, the
+ * its carrier and status with the pill naming its shop after them ([ShopBadge]), and the day it was delivered or
+ * archived, on one line each; while the list is searching, the
  * name marks the match and a match in the note shows its few words, as on a parcel's card; at the accessibility sizes the symbol goes and the words
  * wrap, with the day under them. One button, its texts read together, selected while the parcel is shown beside the
  * list; tinted with the ink then. A lift under the finger; a long press calls `onLongClick` ([cardTouches]). A pointer
@@ -320,10 +322,12 @@ fun ArchivedParcelRow(
     val lines = if (large) Int.MAX_VALUE else 1
     val nameMarks = listSearchMarks(parcel.label)
     val noteHit = listNoteMatch(parcel)
+    val shop = parcel.badgeShop
+    val fromShop = shop?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) }
 
     Row(
         modifier
-            .cardTouches(cardLabel(name, noteHeard(parcel, noteHit, localizer), detail, date), hint = null, selected = selected, onOpen = onOpen, onLongClick = onLongClick, indication = ArchivedRowPress)
+            .cardTouches(cardLabel(name, noteHeard(parcel, noteHit, localizer), fromShop, detail, date), hint = null, selected = selected, onOpen = onOpen, onLongClick = onLongClick, indication = ArchivedRowPress)
             .then(if (selected) Modifier.background(colors.ink.copy(alpha = colors.ink.alpha * 0.08f)) else Modifier)
             .fillMaxWidth()
             .heightIn(min = 58.dp)
@@ -340,14 +344,25 @@ fun ArchivedParcelRow(
                 )
             }
         }
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
+        // A row with a pill keeps its words 8 points from its edges, for the line the pill takes where it is short of room.
+        val apart = if (shop != null && !large) 8.dp else 0.dp
+        Column(Modifier.weight(1f).padding(vertical = apart), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             val (marked, markContent) = noteMarked(name, parcel)
             SearchMarkedText(
                 marked, nameMarks, Modifier, color = colors.label, style = type.style(IosTextStyle.Subheadline, FontWeight.SemiBold).sfLines(),
                 maxLines = lines, inlineContent = markContent,
             )
             if (noteHit != null) NoteMatchLine(noteHit)
-            Text(detail, color = colors.secondaryText, style = type.caption.sfLines(), maxLines = lines, overflow = TextOverflow.Ellipsis)
+            // The carrier keeps its room, and the pill takes what it leaves; at the largest sizes it goes under it.
+            val badge: (@Composable () -> Unit)? = shop?.let { { ShopBadge(it.name) } }
+            if (large) {
+                Text(detail, color = colors.secondaryText, style = type.caption.sfLines(), maxLines = lines, overflow = TextOverflow.Ellipsis)
+                badge?.invoke()
+            } else {
+                WithShopBadge(badge) {
+                    Text(detail, color = colors.secondaryText, style = type.caption.sfLines(), maxLines = lines, overflow = TextOverflow.Ellipsis)
+                }
+            }
             if (large && date != null) ArchivedDate(date)
         }
         // `Spacer(minLength: 6)`: the words take what the date leaves them.

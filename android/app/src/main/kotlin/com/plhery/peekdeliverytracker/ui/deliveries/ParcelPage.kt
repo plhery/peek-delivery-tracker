@@ -84,6 +84,7 @@ import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackSubject
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.ParcelPageColumns
+import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.answeredAt
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -500,6 +501,8 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
         onPromptShown = { state.source.action(it) },
         onPostcodeAskShown = { state.source.action("parcel-link-postcode-shown", reason = it) },
         check = state.source.parcelCheck(parcel),
+        // The pill naming its shop, once for each parcel while the app runs.
+        onShopShown = { if (ShopShown.take(ShopShown.BADGE_PAGE_SHOWN, parcel.id)) state.source.action(ShopShown.BADGE_PAGE_SHOWN, reason = it) },
     )
 }
 

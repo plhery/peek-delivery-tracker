@@ -35,11 +35,11 @@ import com.plhery.peekdeliverytracker.core.GradientColorSpace
 import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
+import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.currentEvent
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
-import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.isArchived
@@ -165,9 +165,10 @@ fun ParcelPassCard(
     val nameMarks = listSearchMarks(parcel.label)
     val noteHit = listNoteMatch(parcel)
     val carrierNotice = automaticCarrierNotice(parcel)
-    // The shop it was bought from, under its name, unless its name says it already ("Amazon order").
-    val shopLine = parcel.shownShop(name)?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) }
-    // "Updates stopped" after it where only the phone's reads of its shop moved the parcel on, and they stopped.
+    // The shop it was bought from, in a pill beside the carrier, even where its name says it already ("Amazon order").
+    val shop = parcel.badgeShop
+    val fromShop = shop?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) }
+    // "Updates stopped" under its name where only the phone's reads of its shop moved the parcel on, and they stopped.
     val stopped = localizer.cardStopped(parcel)
     val delivering = parcel.deliveringCarrier?.let {
         localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language)))
@@ -192,7 +193,7 @@ fun ParcelPassCard(
     val label = newUpdateLabel(
         localizer.text("parcel.newUpdate").takeIf { newUpdate && showsStatus },
         cardLabel(
-            identity.fullName, date, name, noteHeard(parcel, noteHit, localizer), detail, cardShopWords(shopLine, stopped), carrierNotice, delivering,
+            identity.fullName, date, name, noteHeard(parcel, noteHit, localizer), detail, cardShopWords(fromShop, stopped), carrierNotice, delivering,
             status.takeIf { showsStatus }, checkHeard(localizer, parcel, check, identities, language), unanswered?.takeIf { showsStatus },
             peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
         ),
@@ -252,6 +253,7 @@ fun ParcelPassCard(
                     peekAiWords?.let { @Composable { PeekAiPhrase(it, ink, type.caption) } },
                 ),
                 modifier = Modifier.padding(bottom = 3.dp),
+                badge = shop?.let { { ShopBadge(it.name) } },
             )
             Column(
                 Modifier.padding(end = if (drawsRoute) CardRouteMetrics.clearance else 0.dp),
@@ -272,7 +274,7 @@ fun ParcelPassCard(
                         Text(detail, Modifier.padding(top = 2.dp), color = colors.secondaryText, style = type.footnote.sfLines(), maxLines = 3, overflow = TextOverflow.Ellipsis)
                     }
                 }
-                CardShopLine(shopLine, stopped)
+                CardShopLine(stopped)
                 if (carrierNotice != null) Text(carrierNotice, color = colors.secondaryText, style = type.caption.sfLines())
                 if (delivering != null) Text(delivering, color = colors.secondaryText, style = type.caption.sfLines())
                 if (showsStatus) {
@@ -316,7 +318,7 @@ internal fun StillParcelCard(parcel: Parcel, detail: String?, modifier: Modifier
     ParcelPassCard(parcel, notice = null, onOpen = {}, modifier = modifier, still = true, detail = detail)
 }
 
-/** The line under a parcel card's name that says which shop it was bought from ("From Amazon"). */
+/** The line under a parcel card's name that says its shop's updates stopped ("Updates stopped"). */
 const val CARD_SHOP_LINE = "deliveries.card.shopLine"
 
 /** What a card's status line says, and whether it takes the delivered tick ([deliveredLine]). */
@@ -433,41 +435,58 @@ private fun androidx.compose.ui.layout.MeasureScope.trailingRoute(
  * `ViewThatFits(in: .horizontal)`: the carrier and the dates on one row, the dates at the trailing end, the carrier's
  * over Peek AI's 2 points apart, and all on top, when they fit at their own widths with 12 points either side of the
  * space between; else the dates under the carrier, 6 points down.
+ *
+ * A [badge], the pill naming the parcel's shop, goes 8 points after the carrier, centred on it, in the room the
+ * carrier and the dates leave it, 12 points clear of the dates: it never moves them, and its name ends in an ellipsis
+ * where the room is short. With less room than [badgeLeast] it goes on a line of its own under the carrier, 6 points
+ * down, over the dates where they are under it too.
  */
 @Composable
-internal fun CardHeader(mark: @Composable () -> Unit, dates: List<@Composable () -> Unit>, modifier: Modifier = Modifier) {
-    Layout(content = { mark(); dates.forEach { it() } }, modifier = modifier) { measurables, constraints ->
+internal fun CardHeader(
+    mark: @Composable () -> Unit,
+    dates: List<@Composable () -> Unit>,
+    modifier: Modifier = Modifier,
+    badge: (@Composable () -> Unit)? = null,
+) {
+    Layout(
+        contents = listOf<@Composable () -> Unit>(mark, { dates.forEach { it() } }, badge ?: {}),
+        modifier = modifier,
+    ) { (marks, dated, badges), constraints ->
         val spacing = 12.dp.roundToPx()
         val between = 2.dp.roundToPx()
-        val markIdeal = measurables[0].maxIntrinsicWidth(Constraints.Infinity)
-        val dated = measurables.drop(1)
+        val markIdeal = marks[0].maxIntrinsicWidth(Constraints.Infinity)
         val datesIdeal = dated.map { it.maxIntrinsicWidth(Constraints.Infinity) }
         val row = markIdeal + spacing + (datesIdeal.maxOrNull()?.let { it + spacing } ?: 0)
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
-        if (row <= constraints.maxWidth) {
-            val markPlaced = measurables[0].measure(loose.copy(maxWidth = markIdeal))
-            val datesPlaced = dated.mapIndexed { index, it -> it.measure(loose.copy(maxWidth = datesIdeal[index])) }
-            val datesHeight = datesPlaced.sumOf { it.height } + between * (datesPlaced.size - 1).coerceAtLeast(0)
-            layout(constraints.maxWidth, maxOf(markPlaced.height, datesHeight)) {
-                markPlaced.place(0, 0)
-                var y = 0
-                for (placed in datesPlaced) {
-                    placed.place(constraints.maxWidth - placed.width, y)
-                    y += placed.height + between
-                }
-            }
+        val inRow = row <= constraints.maxWidth
+        val markPlaced = marks[0].measure(if (inRow) loose.copy(maxWidth = markIdeal) else loose)
+        val datesPlaced = if (inRow) dated.mapIndexed { index, it -> it.measure(loose.copy(maxWidth = datesIdeal[index])) } else dated.map { it.measure(loose) }
+        val datesHeight = datesPlaced.sumOf { it.height } + between * (datesPlaced.size - 1).coerceAtLeast(0)
+        // The pill takes what the carrier and, on its row, the dates leave.
+        val badgeStart = markPlaced.width + SHOP_BADGE_GAP.roundToPx()
+        val datesRoom = if (inRow) datesPlaced.maxOfOrNull { it.width + spacing } ?: 0 else 0
+        val badgeRoom = constraints.maxWidth - badgeStart - datesRoom
+        val badge = badges.firstOrNull()
+        val beside = badge != null && badgeRoom >= badgeLeast(badge)
+        val badgePlaced = badge?.measure(loose.copy(maxWidth = if (beside) badgeRoom else constraints.maxWidth))
+        // A pill on a line of its own goes under the carrier's row, or between the carrier and the dates under it.
+        val under = SHOP_BADGE_UNDER.roundToPx()
+        val badgeLine = if (badgePlaced == null || beside) 0 else badgePlaced.height + under
+        val rowHeight = if (inRow) maxOf(markPlaced.height, datesHeight) else markPlaced.height
+        val height = if (inRow) {
+            rowHeight + badgeLine
         } else {
-            val markPlaced = measurables[0].measure(loose)
-            val datesPlaced = dated.map { it.measure(loose) }
-            val gap = if (datesPlaced.isNotEmpty()) 6.dp.roundToPx() else 0
-            val datesHeight = datesPlaced.sumOf { it.height } + between * (datesPlaced.size - 1).coerceAtLeast(0)
-            layout(constraints.maxWidth, markPlaced.height + gap + datesHeight) {
-                markPlaced.place(0, 0)
-                var y = markPlaced.height + gap
-                for (placed in datesPlaced) {
-                    placed.place(0, y)
-                    y += placed.height + between
-                }
+            rowHeight + badgeLine + (if (datesPlaced.isNotEmpty()) 6.dp.roundToPx() else 0) + datesHeight
+        }
+        layout(constraints.maxWidth, height) {
+            markPlaced.place(0, 0)
+            if (badgePlaced != null) {
+                if (beside) badgePlaced.place(badgeStart, (markPlaced.height - badgePlaced.height) / 2) else badgePlaced.place(0, rowHeight + under)
+            }
+            var y = if (inRow) 0 else rowHeight + badgeLine + 6.dp.roundToPx()
+            for (placed in datesPlaced) {
+                placed.place(if (inRow) constraints.maxWidth - placed.width else 0, y)
+                y += placed.height + between
             }
         }
     }

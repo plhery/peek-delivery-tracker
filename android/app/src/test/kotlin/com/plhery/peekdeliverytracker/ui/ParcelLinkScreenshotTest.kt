@@ -67,6 +67,8 @@ class ParcelLinkScreenshotTest {
         fontScale: Float = 1f,
         /** A debug build's `sdt.debug.parcelFeedback`: the question under the history in that state. */
         feedback: String? = null,
+        /** The shop the link's address names (`#s=`). */
+        shop: String? = null,
     ): FakeParcelLinks {
         val links = FakeParcelLinks(session = state).apply {
             read = { _, _ -> answer() }
@@ -84,7 +86,7 @@ class ParcelLinkScreenshotTest {
         }
         compose.waitForIdle()
         if (iPad) bars(status = 32, bottom = 20) else bars(status = 62, bottom = 24)
-        compose.runOnUiThread { links.links.open(ParcelLinkRoute(id = LinkFixtures.viewer().link.id)) }
+        compose.runOnUiThread { links.links.open(ParcelLinkRoute(id = LinkFixtures.viewer().link.id, shop = shop)) }
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
         return links
@@ -128,6 +130,39 @@ class ParcelLinkScreenshotTest {
     fun withARouteAtTheLargestTextSize() {
         show({ LinkFixtures.routed() }, fontScale = 2f)
         compose.screenshot("link_route_phone_text_largest")
+    }
+
+    /** A link naming its shop: the pill under the carrier's mark, the route that much lower. */
+    @Test
+    fun withARouteFromAShop() {
+        show({ LinkFixtures.routed() }, shop = "Amazon")
+        compose.screenshot("link_route_shop_phone_light")
+    }
+
+    @Test
+    fun withARouteFromAShopInDark() {
+        show({ LinkFixtures.routed() }, dark = true, shop = "Mechanical Keyboard Workshop Berlin")
+        compose.screenshot("link_route_shop_phone_dark")
+    }
+
+    @Test
+    fun withARouteFromAShopAtTheLargestTextSize() {
+        show({ LinkFixtures.routed() }, fontScale = 2f, shop = "Amazon")
+        compose.screenshot("link_route_shop_phone_text_largest")
+    }
+
+    /** Without a route the pill takes its room under the mark. */
+    @Test
+    fun withNeitherRouteNorArrivalFromAShop() {
+        show({ LinkFixtures.keepable() }, shop = "Amazon")
+        compose.screenshot("link_plain_shop_phone_light")
+    }
+
+    /** A gift delivered whose words name its shop. */
+    @Test
+    fun aGiftDeliveredFromAShop() {
+        show({ LinkFixtures.openedGift().let { it.copy(link = it.link.copy(giftWords = it.link.giftWords?.copy(shop = "Corner Print Shop"))) } })
+        compose.screenshot("link_gift_opened_shop_phone_light")
     }
 
     /** Answered on an earlier visit: a link to report a problem stands in the question's place, at the sheet's foot. */

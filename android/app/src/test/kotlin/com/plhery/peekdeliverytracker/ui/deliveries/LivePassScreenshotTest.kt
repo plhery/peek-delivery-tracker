@@ -23,8 +23,10 @@ import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.map.LocalMapSceneWatch
@@ -120,6 +122,25 @@ class LivePassScreenshotTest {
     /** Handed over to Swiss Post: its mark hangs under Chronopost's, and the map starts that much lower. */
     @Test
     fun aHandover() = pass("pass_handover_light") { DemoCards.handover() }
+
+    /** Bought from a shop: its pill under the carrier's mark, and the map that much lower. */
+    @Test
+    fun aShop() = pass("pass_from_shop_light") { DemoCards.parcel("Birthday gift").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
+
+    @Test
+    fun aShopInDark() = pass("pass_from_shop_dark", dark = true) { DemoCards.parcel("Birthday gift").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
+
+    /** Handed over to Swiss Post and bought from a shop: the pill under both marks, cut short at the card's width. */
+    @Test
+    fun aHandoverAndAShop() = pass("pass_handover_from_shop_light") { DemoCards.handover().copy(fromShop = LONG_SHOP) }
+
+    /** Without a place to draw: the pill under the mark, with room of its own over what follows. */
+    @Test
+    fun aShopWithoutAMap() = pass("pass_from_shop_unplaced_light") { DemoCards.parcel("35mm film rolls").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
+
+    /** At twice the text size the marks and the pill take their room, and the map starts under them. */
+    @Test
+    fun largeTextAndAShop() = pass("pass_from_shop_light_text2", fontScale = 2f) { DemoCards.handover().copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 
     /** At twice the text size, an accessibility size: the buttons under the marks, and the map that much lower. */
     @Test

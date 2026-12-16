@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -41,10 +40,10 @@ import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.EdgeInsets
 import com.plhery.peekdeliverytracker.core.ParcelCheck
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.currentStage
 import com.plhery.peekdeliverytracker.core.deliveringCarrier
 import com.plhery.peekdeliverytracker.core.deliveryLineKey
-import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.parcelPeekAiWords
 import com.plhery.peekdeliverytracker.core.pickupPlace
@@ -154,9 +153,10 @@ fun NextDeliveryPass(
     val noteHit = listNoteMatch(parcel)
     val nextUp = localizer.text("app.nextUp")
     val notice = automaticCarrierNotice(parcel)
-    // The shop it was bought from, under its name, unless its name says it already ("Amazon order").
-    val shopLine = parcel.shownShop(name)?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) }
-    // "Updates stopped" after it where only the phone's reads of its shop moved the parcel on, and they stopped.
+    // The shop it was bought from, in a pill beside the carrier, even where its name says it already ("Amazon order").
+    val shop = parcel.badgeShop
+    val fromShop = shop?.let { localizer.text("parcel.fromShop", mapOf("shop" to it.name)) }
+    // "Updates stopped" under its name where only the phone's reads of its shop moved the parcel on, and they stopped.
     val stopped = localizer.cardStopped(parcel)
     val delivering = parcel.deliveringCarrier?.let {
         localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language)))
@@ -186,7 +186,7 @@ fun NextDeliveryPass(
                 label = newUpdateLabel(
                     localizer.text("parcel.newUpdate").takeIf { newUpdate },
                     cardLabel(
-                        identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), cardShopWords(shopLine, stopped), notice, delivering, status,
+                        identity.fullName, nextUp.takeUnless { arrived }, name, noteHeard(parcel, noteHit, localizer), cardShopWords(fromShop, stopped), notice, delivering, status,
                         checkHeard(localizer, parcel, check, identities, language), unanswered, peekAiWords?.let { localizer.text("peekAi.says", mapOf("words" to it)) }, flag,
                     ),
                 ),
@@ -231,13 +231,13 @@ fun NextDeliveryPass(
                 .padding(18.dp),
             verticalArrangement = Arrangement.Center,
         ) {
-            Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.Top) {
-                CarrierFleetMark(identity)
-                Spacer(Modifier.weight(1f))
+            NextUpHeader(
+                mark = { CarrierFleetMark(identity) },
+                badge = shop?.let { { ShopBadge(it.name) } },
                 // A parcel that has arrived is nobody's next: the words keep their room and go. They keep to the top
                 // of the card, clear of the route drawn below them.
-                NextUpWords(nextUp, identity, language.locale, map = placed, Modifier.graphicsLayer { alpha = nextUpOpacity.value })
-            }
+                nextUp = { NextUpWords(nextUp, identity, language.locale, map = placed, Modifier.graphicsLayer { alpha = nextUpOpacity.value }) },
+            )
             Row(
                 Modifier.padding(top = if (placed) 101.dp else 19.dp, bottom = 15.dp),
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -257,7 +257,7 @@ fun NextDeliveryPass(
                 }
                 DeliveryPostageStamp(parcel, identity, appeared = appeared || decorative)
             }
-            CardShopLine(shopLine, stopped)
+            CardShopLine(stopped)
             if (notice != null) Text(notice, color = colors.secondaryText, style = type.caption.sfLines())
             if (delivering != null) Text(delivering, color = colors.secondaryText, style = type.caption.sfLines())
             StatusLine(
@@ -287,6 +287,38 @@ fun NextDeliveryPass(
             if (flag != null) ParcelFlag(flag, "arrow.clockwise", Modifier.padding(top = 8.dp), calm = outage != null)
         }
         SelectedCardRing(selected, Radii.nextUp, Modifier.matchParentSize())
+    }
+}
+
+/**
+ * The card's top row: the carrier, and "Next up" at the trailing end, both on top, at least 24 points apart. The
+ * [badge] naming the parcel's shop goes 8 points after the carrier, centred on it, in the room the two leave it, 12
+ * points clear of "Next up": it never moves them, and its name ends in an ellipsis where the room is short. With less
+ * room than [badgeLeast] it goes on a line of its own under the two, 6 points down.
+ */
+@Composable
+private fun NextUpHeader(mark: @Composable () -> Unit, badge: (@Composable () -> Unit)?, nextUp: @Composable () -> Unit) {
+    Layout(contents = listOf<@Composable () -> Unit>(mark, nextUp, badge ?: {})) { (marks, words, badges), constraints ->
+        val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val spacing = 12.dp.roundToPx()
+        // `HStack(spacing: 12)` with a spacer between: the carrier first, then "Next up" in what is left.
+        val markPlaced = marks[0].measure(loose.copy(maxWidth = (constraints.maxWidth - 2 * spacing).coerceAtLeast(0)))
+        val wordsPlaced = words[0].measure(loose.copy(maxWidth = (constraints.maxWidth - 2 * spacing - markPlaced.width).coerceAtLeast(0)))
+        val badgeStart = markPlaced.width + SHOP_BADGE_GAP.roundToPx()
+        val badgeRoom = constraints.maxWidth - badgeStart - wordsPlaced.width - spacing
+        val badge = badges.firstOrNull()
+        val beside = badge != null && badgeRoom >= badgeLeast(badge)
+        val badgePlaced = badge?.measure(loose.copy(maxWidth = if (beside) badgeRoom else constraints.maxWidth))
+        val rowHeight = maxOf(markPlaced.height, wordsPlaced.height)
+        val under = SHOP_BADGE_UNDER.roundToPx()
+        val height = if (badgePlaced == null || beside) rowHeight else rowHeight + under + badgePlaced.height
+        layout(constraints.maxWidth, height) {
+            markPlaced.place(0, 0)
+            if (badgePlaced != null) {
+                if (beside) badgePlaced.place(badgeStart, (markPlaced.height - badgePlaced.height) / 2) else badgePlaced.place(0, rowHeight + under)
+            }
+            wordsPlaced.place(constraints.maxWidth - wordsPlaced.width, 0)
+        }
     }
 }
 

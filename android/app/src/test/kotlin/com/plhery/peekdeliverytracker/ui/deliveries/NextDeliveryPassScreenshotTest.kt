@@ -44,6 +44,17 @@ class NextDeliveryPassScreenshotTest {
     fun fromShopLight() = shot("nextup_from_shop_light") { DemoCards.parcel("New trainers").copy(fromShop = FromShop(ShopId.Temu, "Temu")) }
 
     @Test
+    fun fromShopDark() = shot("nextup_from_shop_dark", dark = true) { DemoCards.parcel("New trainers").copy(fromShop = FromShop(ShopId.Temu, "Temu")) }
+
+    /** A long shop's name on a narrow phone: the pill cut short before "Next up". */
+    @Test
+    @Config(qualifiers = "w320dp-h700dp-xhdpi")
+    fun fromALongShopOnANarrowPhone() = shot("nextup_from_long_shop_narrow_light") { DemoCards.parcel("New trainers").copy(fromShop = LONG_SHOP) }
+
+    @Test
+    fun fromShopLargeText() = shot("nextup_from_shop_light_text2", fontScale = 2f) { DemoCards.parcel("New trainers").copy(fromShop = FromShop(ShopId.Temu, "Temu")) }
+
+    @Test
     fun routeGerman() = shot("nextup_route_de_light", AppLanguage.De) { DemoCards.parcel("New trainers", AppLanguage.De) }
 
     @Test

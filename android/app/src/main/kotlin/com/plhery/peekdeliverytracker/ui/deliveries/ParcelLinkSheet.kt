@@ -93,6 +93,7 @@ import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Brand
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ImportChargesLine
 import com.plhery.peekdeliverytracker.core.Parcel
@@ -111,6 +112,8 @@ import com.plhery.peekdeliverytracker.core.PickupPoint
 import com.plhery.peekdeliverytracker.core.PipGeometry
 import com.plhery.peekdeliverytracker.core.PipLabel
 import com.plhery.peekdeliverytracker.core.PullToRefreshModel
+import com.plhery.peekdeliverytracker.core.ShopNames
+import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.answeredAt
@@ -134,6 +137,7 @@ import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasMappedPlace
 import com.plhery.peekdeliverytracker.core.heldReturn
 import com.plhery.peekdeliverytracker.core.masked
+import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
 import com.plhery.peekdeliverytracker.core.sharedParcelDetail
 import com.plhery.peekdeliverytracker.core.shownCarrierOutage
@@ -650,11 +654,12 @@ private fun LinkShared(
         ) {
             Column(Modifier.widthIn(max = 560.dp).fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 if (wrapped || opened) {
-                    GiftParcelCard(parcel, opened, state.refreshing) { state.refresh(source) }
+                    // An opened gift's words name its shop with its name; a wrapped one keeps both.
+                    GiftParcelCard(source, parcel, opened, state.refreshing, shop = route?.shop?.takeIf { opened }) { state.refresh(source) }
                 } else {
                     SharedParcelCard(
                         source, parcel, route?.name, response.parcel.numberHint, gift == ParcelLinkGift.Own, state.refreshing,
-                        check = check, checkedCarrier = checkedCarrier,
+                        check = check, checkedCarrier = checkedCarrier, shop = route?.shop,
                     ) {
                         state.refresh(source)
                     }
@@ -978,7 +983,9 @@ private fun Modifier.washedOut(): Modifier = drawWithCache {
  * other the kraft parcel 84 wide beside them, its carrier's label on its side with the number as the link shows it;
  * neither at the accessibility sizes. Then a gift's marker for its sender, the name, the status in title (large title
  * once arrived) as a heading, where and when, the sender, the pickup point, who delivers and, but for a gift, that the
- * sender still has it; the journey rail at its foot. 18 in on the carrier's surface, with 24-point corners.
+ * sender still has it; the journey rail at its foot. 18 in on the carrier's surface, with 24-point corners. The pill
+ * naming the [shop] its sender showed goes under the marks, the map keeping clear of it as of a second mark, counted
+ * shown once for each parcel while the app runs.
  */
 @Composable
 private fun SharedParcelCard(
@@ -990,6 +997,7 @@ private fun SharedParcelCard(
     refreshing: Boolean,
     check: ParcelCheck = ParcelCheck.None,
     checkedCarrier: String = "",
+    shop: String? = null,
     onRefresh: () -> Unit,
 ) {
     val localizer = LocalLocalizer.current
@@ -1000,6 +1008,7 @@ private fun SharedParcelCard(
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val density = LocalDensity.current
+    LinkShopCounted(source, parcel, shop)
     val large = PeekTheme.dynamicTypeSize.isAccessibilitySize
     val reduceMotion = PeekTheme.reduceMotion
     val identity = remember(identities, parcel, language) { identities.of(parcel.displayedCarrier, language) }
@@ -1023,15 +1032,16 @@ private fun SharedParcelCard(
     val delivering = parcel.deliveringCarrier
     val delivery = remember(identities, delivering, language) { delivering?.let { identities.of(it, language) } }
     val deliveryLine = delivering?.let { localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language))) }
-    val metrics = PassRouteMetrics.of(handover = delivery != null, largeText = false, headerHeight = 0.0)
+    val metrics = PassRouteMetrics.of(handover = delivery != null, largeText = false, headerHeight = 0.0, shop = shop != null)
     val frames = remember { PassFrames() }
+    val fromShop = shop?.let { localizer.text("parcel.fromShop", mapOf("shop" to it)) }
     var showingMap by rememberSaveable { mutableStateOf(false) }
     val openMap = {
         source.action("parcel-map-open")
         showingMap = true
     }
     // A map that keeps clear of the second mark and the buttons waits to know where they stand.
-    val engraved = route?.takeIf { frames.buttons != null && (delivery == null || frames.deliveryMark != null) }
+    val engraved = route?.takeIf { frames.buttons != null && (delivery == null || frames.deliveryMark != null) && (shop == null || frames.badge != null) }
     Box(
         Modifier
             .fillMaxWidth()
@@ -1057,7 +1067,7 @@ private fun SharedParcelCard(
                 // The status is written over the bottom of the map, so Pip stays above it.
                 RouteEngraving(
                     atlas = atlas, route = engraved, stage = parcel.currentStage, identity = identity, language = language,
-                    modifier = Modifier.fillMaxSize(), floor = metrics.floor, covered = if (delivery == null) null else frames.deliveryMark,
+                    modifier = Modifier.fillMaxSize(), floor = metrics.floor, covered = frames.covered,
                     buttons = frames.buttons, room = metrics.routeRoom, entrance = if (reduceMotion) null else Motion.easeOut(0.5),
                 )
             }
@@ -1069,10 +1079,10 @@ private fun SharedParcelCard(
             val age = remember(ink, surface, placed, colors.label) { readableInk(ink, cardGrounds(ink, surface, placed), colors.label) }
             CardHeader(
                 marks = {
-                    // Over the route the second mark takes no room, and the map keeps clear of it.
-                    if (placed) PassMarks(identity, delivery, frames, change = null, Modifier) else CarrierFleetMark(identity)
+                    // Over the route the second mark and the shop's pill take no room, and the map keeps clear of them.
+                    if (placed) PassMarks(identity, delivery, frames, change = null, Modifier, shop = shop, spoken = fromShop) else CarrierFleetMark(identity)
                 },
-                second = if (!placed && delivery != null) ({ CarrierFleetMark(delivery) }) else null,
+                second = if (!placed && (delivery != null || shop != null)) ({ UnderMarks(delivery, shop, fromShop) }) else null,
                 buttons = {
                     Row(
                         Modifier.onGloballyPositioned {
@@ -1257,6 +1267,24 @@ private fun CardHeader(marks: @Composable () -> Unit, second: (@Composable () ->
     }
 }
 
+/** Under a link card's first mark, taking room of their own where no route is drawn: the [delivery] carrier's mark and the pill naming the [shop], 7 apart. */
+@Composable
+private fun UnderMarks(delivery: CarrierVisualIdentity?, shop: String?, spoken: String?) {
+    Column(verticalArrangement = Arrangement.spacedBy(MARKS_SPACING)) {
+        if (delivery != null) CarrierFleetMark(delivery)
+        if (shop != null) ShopBadge(shop, tag = PAGE_SHOP_BADGE, spoken = spoken)
+    }
+}
+
+/** Counts a link's card showing the pill naming its parcel's [shop] (`shop-badge-page-shown`), once for each parcel while the app runs. */
+@Composable
+private fun LinkShopCounted(source: ParcelLinkSource, parcel: Parcel, shop: String?) {
+    val reason = shop?.let { ShopNames.fromShop(it)?.reason } ?: return
+    LaunchedEffect(parcel.id, reason) {
+        if (ShopShown.take(ShopShown.BADGE_PAGE_SHOWN, parcel.id)) source.action(ShopShown.BADGE_PAGE_SHOWN, reason = reason)
+    }
+}
+
 /** "share.gift.marker" with the gift symbol in caption semibold lilac, 8 and 3 in on the paper at 72 %. */
 @Composable
 private fun GiftMarker() {
@@ -1355,10 +1383,11 @@ private fun LinkRefreshButton(parcel: Parcel, refreshing: Boolean, shade: Color,
  * about who sent it or what it is, and its box opening once delivered. Its carriers' marks and the refresh button,
  * the ribboned box (150 wide at the accessibility sizes, 250 open, 220 wrapped), "share.gift.here" in large title or
  * "share.gift.headline" in title as a heading, when it arrives or arrived, who delivers, and the journey rail until it
- * is there. 18 in, 10 at the top and 20 at the foot, on the lilac surface with 24-point corners.
+ * is there. 18 in, 10 at the top and 20 at the foot, on the lilac surface with 24-point corners. Once it is there, the
+ * pill naming the [shop] its sender showed goes under the marks, counted as on [SharedParcelCard].
  */
 @Composable
-private fun GiftParcelCard(parcel: Parcel, opened: Boolean, refreshing: Boolean, onRefresh: () -> Unit) {
+private fun GiftParcelCard(source: ParcelLinkSource, parcel: Parcel, opened: Boolean, refreshing: Boolean, shop: String?, onRefresh: () -> Unit) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
     LocalUse24HourTime.current
@@ -1372,6 +1401,8 @@ private fun GiftParcelCard(parcel: Parcel, opened: Boolean, refreshing: Boolean,
     val deliveryLine = delivering?.let { localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language))) }
     val tone = colors.resolve(ExperimentalPalette.lilac)
     val width = if (PeekTheme.dynamicTypeSize.isAccessibilitySize) 150.dp else if (opened) 250.dp else 220.dp
+    LinkShopCounted(source, parcel, shop)
+    val fromShop = shop?.let { localizer.text("parcel.fromShop", mapOf("shop" to it)) }
     Column(
         Modifier
             .fillMaxWidth()
@@ -1383,7 +1414,7 @@ private fun GiftParcelCard(parcel: Parcel, opened: Boolean, refreshing: Boolean,
     ) {
         CardHeader(
             marks = { CarrierFleetMark(identity) },
-            second = delivery?.let { { CarrierFleetMark(it) } },
+            second = if (delivery != null || shop != null) ({ UnderMarks(delivery, shop, fromShop) }) else null,
             buttons = {
                 // In the lilac, which reads on the lilac card (ContrastTest).
                 LinkRefreshButton(parcel, refreshing, tone, onRefresh)

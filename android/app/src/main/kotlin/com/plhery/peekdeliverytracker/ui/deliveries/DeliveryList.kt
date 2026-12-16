@@ -107,6 +107,7 @@ import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.archived
+import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.core.marksNewUpdate
@@ -115,7 +116,6 @@ import com.plhery.peekdeliverytracker.core.parcelPeekAiLikelyShown
 import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.settledLast
 import com.plhery.peekdeliverytracker.core.shopStopped
-import com.plhery.peekdeliverytracker.core.shownShop
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.writtenAheadFlag
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
@@ -1184,19 +1184,17 @@ private fun SwipeableCard(
             onDispose { state.places.dropPicture(parcel.id, menu.picture) }
         }
     }
-    // A card that says which shop its parcel came from ("From Amazon") is counted shown, once for each parcel while the
-    // app runs, and opened, by shop.
-    val shop = parcel.shownShop(parcel.label.ifEmpty { localizer.text("common.parcel") })?.reason
+    // A card whose pill names the shop its parcel came from is counted shown, once for each parcel while the app runs,
+    // and opened, by shop.
+    val shop = parcel.badgeShop?.reason
     val shopReason by rememberUpdatedState(shop)
-    LaunchedEffect(parcel.id, shop) {
-        if (shop != null && ShopShown.take(ShopShown.LINE_SHOWN, parcel.id)) state.source.action(ShopShown.LINE_SHOWN, reason = shop)
-    }
+    LaunchedEffect(parcel.id, shop) { if (shop != null) countBadgeShown(state.source, parcel.id, shop) }
     // One whose updates stopped as its shop's site paused says so ("Updates stopped"), counted once for each parcel.
     val stopped = parcel.shopStopped
     LaunchedEffect(parcel.id, stopped) { if (stopped != null) countStoppedShown(state.source, parcel.id, stopped, ShopShown.STOPPED_CARD) }
     val open = remember(state, parcel.id) {
         {
-            shopReason?.let { state.source.action(ShopShown.LINE_OPEN, reason = it) }
+            shopReason?.let { state.source.action(ShopShown.BADGE_OPEN, reason = it) }
             state.navigator.open(parcel.id)
         }
     }
@@ -1235,6 +1233,9 @@ private fun ArchiveItem(state: DeliveriesState, item: ListItem.Archive) {
     val menus = remember(state) { mutableMapOf<UUID, CardMenuSource>() }
     val paper = PeekTheme.colors.paper
     val rowModifier: @Composable (Parcel) -> Modifier = { parcel ->
+        // A row whose pill names its parcel's shop is counted shown as a card's is.
+        val shop = parcel.badgeShop?.reason
+        LaunchedEffect(parcel.id, shop) { if (shop != null) countBadgeShown(state.source, parcel.id, shop) }
         val menu = rememberCardMenu(state, parcel, ARCHIVE_RADIUS, fill = paper)
         DisposableEffect(menus, menu) {
             menus[parcel.id] = menu
@@ -1251,7 +1252,14 @@ private fun ArchiveItem(state: DeliveriesState, item: ListItem.Archive) {
         }
         Modifier.zoomSource(order.id, state.zoom, ARCHIVE_RADIUS, focus).accessibilityFocus(focus)
     }
-    val open = { id: UUID -> if (orders.any { it.id == id }) state.openAwaited(id, focuses[id]) else state.navigator.open(id) }
+    val open = { id: UUID ->
+        if (orders.any { it.id == id }) {
+            state.openAwaited(id, focuses[id])
+        } else {
+            parcels.firstOrNull { it.id == id }?.badgeShop?.let { state.source.action(ShopShown.BADGE_OPEN, reason = it.reason) }
+            state.navigator.open(id)
+        }
+    }
     if (item.grouped) {
         ArchivedParcelGroup(
             parcels, onOpen = open, selected = selected, onLongClick = { menus[it.id]?.open() }, rowModifier = rowModifier,

@@ -26,6 +26,7 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.getBoundsInRoot
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isHeading
@@ -57,6 +58,7 @@ import com.plhery.peekdeliverytracker.core.Parcel
 import com.plhery.peekdeliverytracker.core.ParcelLinkClaim
 import com.plhery.peekdeliverytracker.core.ParcelLinkRoute
 import com.plhery.peekdeliverytracker.core.ParcelLinkStopped
+import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
 import com.plhery.peekdeliverytracker.core.WrittenAheadShown
 import com.plhery.peekdeliverytracker.core.WrittenAheadStepShown
@@ -130,6 +132,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_LINK
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_CARRIER_STATUSES
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_COPY_NUMBER
 import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_NUMBER
+import com.plhery.peekdeliverytracker.ui.deliveries.PAGE_SHOP_BADGE
 import com.plhery.peekdeliverytracker.ui.deliveries.PEEK_AI_CARD
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import com.plhery.peekdeliverytracker.ui.deliveries.assertAnnounced
@@ -323,6 +326,73 @@ class ParcelLinkSheetTest {
         compose.onNodeWithTag(LINK_TRY_AGAIN).performClick()
         settle()
         assertTrue(exists(LINK_CARD))
+    }
+
+    // The shop
+
+    /** The pill naming a link's shop, and the actions counted about it, each with its shop. */
+    private fun pills(): Int = compose.onAllNodesWithTag(PAGE_SHOP_BADGE, useUnmergedTree = true).fetchSemanticsNodes().size
+
+    private fun shopActions(): List<Pair<String, String?>> =
+        links.actions.indices.filter { links.actions[it].startsWith("shop-") }.map { links.actions[it] to links.reasons[it] }
+
+    private fun openNamingShop(id: String = viewerId, shop: String = "Amazon") {
+        compose.runOnUiThread { links.links.open(ParcelLinkRoute(id = id, shop = shop)) }
+        settle()
+    }
+
+    @Test
+    fun aLinkNamingItsShopWearsItsPillUnderTheCarrierCountedOnceWhileTheAppRuns() {
+        ShopShown.reset()
+        show(FakeParcelLinks(answer = LinkFixtures.viewer()))
+        openNamingShop()
+        assertEquals(1, pills())
+        // TalkBack reads where it came from.
+        val from = text("parcel.fromShop", mapOf("shop" to "Amazon"))
+        assertEquals(1, compose.onAllNodes(hasTestTag(PAGE_SHOP_BADGE) and hasContentDescription(from)).fetchSemanticsNodes().size)
+        assertEquals(listOf("shop-badge-page-shown" to "amazon"), shopActions())
+
+        compose.onNodeWithTag(LINK_CLOSE).performClick()
+        settle()
+        openNamingShop()
+        assertEquals(1, pills())
+        assertEquals(1, shopActions().size)
+    }
+
+    @Test
+    fun aLinkWithoutAShopWearsNoPill() {
+        ShopShown.reset()
+        show(FakeParcelLinks(answer = LinkFixtures.viewer()))
+        open()
+        check(exists(LINK_CARD))
+        assertEquals(0, pills())
+        assertEquals(emptyList<Pair<String, String?>>(), shopActions())
+    }
+
+    @Test
+    fun aGiftKeepsItsShopInsideUntilItIsOpenedAndTheWordsNameIt() {
+        ShopShown.reset()
+        val opened = "o7Xr6bMh5YaQ"
+        val openedGift = LinkFixtures.openedGift().let { it.copy(link = it.link.copy(giftWords = it.link.giftWords?.copy(shop = "Corner Print Shop"))) }
+        show(FakeParcelLinks().apply { read = { id, _ -> if (id == opened) openedGift else LinkFixtures.wrappedGift() } })
+        openNamingShop(giftId)
+        check(exists(LINK_GIFT_CARD))
+        assertEquals(0, pills())
+        open(opened)
+        check(exists(LINK_GIFT_NOTE))
+        assertEquals(1, pills())
+        assertTrue(shows("Corner Print Shop"))
+        assertEquals("Corner Print Shop", links.links.route?.shop)
+        assertEquals(listOf("shop-badge-page-shown" to "other"), shopActions())
+    }
+
+    @Test
+    fun aKeptLinkKeepsItsShop() {
+        show(FakeParcelLinks(answer = LinkFixtures.keepable()), FakeParcelLinks.READER)
+        openNamingShop()
+        compose.onNodeWithTag(LINK_ADD).performClick()
+        settle()
+        assertEquals(listOf(ParcelLinkRoute(id = viewerId, shop = "Amazon")), links.kept)
     }
 
     // Signed in

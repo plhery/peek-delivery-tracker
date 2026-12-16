@@ -3,7 +3,9 @@ package com.plhery.peekdeliverytracker.ui.deliveries
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.ui.screenshot
 import org.junit.Rule
 import org.junit.Test
@@ -61,6 +63,17 @@ class ArchiveShelfScreenshotTest {
     @Test
     fun largeTextDark() = shot("shelf_open_dark_text2", expanded = true, dark = true, fontScale = 2f)
 
+    /** Parcels bought from a shop: the pill after the carrier and status, cut short where the row ends. */
+    @Test
+    fun fromShopsLight() = shot("shelf_open_shops_light", expanded = true, shops = true)
+
+    @Test
+    fun fromShopsDark() = shot("shelf_open_shops_dark", expanded = true, dark = true, shops = true)
+
+    /** At twice the text size the pill goes under the carrier and status. */
+    @Test
+    fun fromShopsLargeText() = shot("shelf_open_shops_light_text2", expanded = true, fontScale = 2f, shops = true)
+
     private fun shot(
         name: String,
         expanded: Boolean,
@@ -69,8 +82,17 @@ class ArchiveShelfScreenshotTest {
         fontScale: Float = 1f,
         selected: Int? = null,
         orders: List<ParcelOrder> = emptyList(),
+        shops: Boolean = false,
     ) {
-        val parcels = DemoCards.archived(language)
+        val archived = DemoCards.archived(language)
+        // The first from Amazon, the second from a shop with a long name.
+        val parcels = if (!shops) archived else archived.mapIndexed { index, parcel ->
+            when (index) {
+                0 -> parcel.copy(fromShop = FromShop(ShopId.Amazon, "Amazon"))
+                1 -> parcel.copy(fromShop = LONG_SHOP)
+                else -> parcel
+            }
+        }
         compose.setContent {
             CardHost(language, dark, fontScale) {
                 ArchiveShelf(

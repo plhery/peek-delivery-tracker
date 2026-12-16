@@ -21,7 +21,9 @@ import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.ParcelShareModel
 import com.plhery.peekdeliverytracker.core.ParcelShareWords
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.ParcelShare
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
@@ -106,6 +108,59 @@ class ParcelShareScreenshotTest {
             work.type(words)
         }
         settle()
+    }
+
+    /** [name]'s parcel bought from [shop], with its link. */
+    private fun fromShop(name: String = "Birthday gift", shop: FromShop = FromShop(ShopId.Amazon, "Amazon")): FakeDeliveries.() -> Unit = {
+        val id = DemoCards.parcel(name).id
+        shareLinks[id] = link
+        parcels.value = parcels.value.map { if (it.id == id) it.copy(fromShop = shop) else it }
+    }
+
+    /** The sheet's switches as the reader set them, without a tap. */
+    private fun typed(edit: (ParcelShareWords) -> ParcelShareWords) {
+        val work = source.shares.sheet(deliveries.sharing!!.id)!!
+        compose.runOnUiThread { work.type(edit(work.words)) }
+        settle()
+    }
+
+    /** A parcel from a shop: "Show the shop" under "Show its name", off. */
+    @Test
+    fun fromAShop() {
+        show(prepare = fromShop())
+        compose.screenshot("parcel_share_shop_off_light")
+    }
+
+    /** Turned on with the name: the preview's pill under the carrier. */
+    @Test
+    fun fromAShopShown() {
+        show(prepare = fromShop())
+        typed { it.copy(name = true, shop = true) }
+        compose.screenshot("parcel_share_shop_light")
+    }
+
+    /** A long shop's name, cut short beside its title, whole in the pill as far as the card goes. */
+    @Test
+    fun fromALongShopShownInDark() {
+        show(dark = true, prepare = fromShop(shop = LONG_SHOP))
+        typed { it.copy(shop = true) }
+        compose.screenshot("parcel_share_shop_dark")
+    }
+
+    /** A gift on its way keeps the shop inside its wrapping. */
+    @Test
+    fun aGiftFromAShop() {
+        show(prepare = fromShop())
+        wrapped(ParcelShareWords(note = "Happy birthday! Open it after dinner.", from = "Sam", shop = true))
+        compose.screenshot("parcel_share_gift_shop_light")
+    }
+
+    /** Delivered, a gift shows the shop with its words. */
+    @Test
+    fun aGiftThatHasArrivedFromAShop() {
+        show(name = "Coffee beans", reduceMotion = true, prepare = fromShop("Coffee beans"))
+        wrapped(ParcelShareWords(note = "Enjoy the beans!", from = "Sam", shop = true))
+        compose.screenshot("parcel_share_delivered_gift_shop")
     }
 
     @Test

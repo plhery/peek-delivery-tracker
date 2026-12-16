@@ -79,6 +79,12 @@ object RouteEngravingMetrics {
      * ceiling: beside the parcel's dot, he only keeps off the mark.
      */
     const val HANDOVER_ROOM: Double = 40.0
+
+    /**
+     * The pill naming a parcel's shop under the marks at the top of its page adds a line too: its 18 and the 7 above
+     * it, and a little more, as a second mark's room does.
+     */
+    const val SHOP_ROOM: Double = 30.0
 }
 
 /**

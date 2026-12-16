@@ -29,28 +29,25 @@ import java.util.UUID
 
 // A parcel only the phone follows from its shop, whose site the phone stopped reading (signed out, a check, or
 // disconnected: `Parcel.shopStopped`), as the web's and the iPhone's cards and pages say it: "Updates stopped" after
-// its card's shop line, and on its page why, with the way back that Settings' Import from shops offers for the site.
+// its card's name, and on its page why, with the way back that Settings' Import from shops offers for the site.
 
 /**
- * What a card says under its name of the shop: its shop line ("From Amazon", [shopLine]) and, for a parcel whose updates
- * stopped, "Updates stopped" after it ([stopped]) in the warning tint, or in its place where the card has no shop line.
+ * "Updates stopped" under a card's name, in the warning tint, for a parcel whose updates stopped ([stopped]); nothing
+ * for another. The shop itself is named by the pill beside the carrier ([ShopBadge]).
  */
 @Composable
-internal fun CardShopLine(shopLine: String?, stopped: String?) {
-    if (shopLine == null && stopped == null) return
+internal fun CardShopLine(stopped: String?) {
+    if (stopped == null) return
     val colors = PeekTheme.colors
-    val text = buildAnnotatedString {
-        if (shopLine != null) append(shopLine)
-        if (stopped != null) {
-            if (shopLine != null) append(" · ")
-            withStyle(SpanStyle(color = colors.warning, fontWeight = FontWeight.Medium)) { append(stopped) }
-        }
-    }
+    val text = buildAnnotatedString { withStyle(SpanStyle(color = colors.warning, fontWeight = FontWeight.Medium)) { append(stopped) } }
     Text(text, Modifier.testTag(CARD_SHOP_LINE), color = colors.secondaryText, style = PeekTheme.type.caption.sfLines())
 }
 
-/** What TalkBack reads of [CardShopLine]: the shop line, then "Updates stopped"; none where the card shows neither. */
-internal fun cardShopWords(shopLine: String?, stopped: String?): String? = listOfNotNull(shopLine, stopped).joinToString(" · ").ifEmpty { null }
+/**
+ * What TalkBack reads of a card's shop: where it came from ("From Amazon", [fromShop]), then "Updates stopped"; none
+ * where the card shows neither.
+ */
+internal fun cardShopWords(fromShop: String?, stopped: String?): String? = listOfNotNull(fromShop, stopped).joinToString(" · ").ifEmpty { null }
 
 /** "Updates stopped" for a card whose parcel's updates stopped ([shopStopped]); none for another. */
 internal fun Localizer.cardStopped(parcel: Parcel): String? = parcel.shopStopped?.let { text("parcel.shopStopped") }

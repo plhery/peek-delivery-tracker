@@ -2198,6 +2198,16 @@ insert into public.tracking_sync_attempts (
   now() - interval '92 days',
   now() - interval '91 days',
   1000
+), (
+  '45000000-0000-0000-0000-000000000005',
+  '40000000-0000-0000-0000-000000000004',
+  'scheduled',
+  'la-poste',
+  'waiting',
+  'complete',
+  now() - interval '91 days',
+  now() - interval '89 days',
+  1000
 );
 
 do $$
@@ -2224,6 +2234,14 @@ begin
     where id = '45000000-0000-0000-0000-000000000004'
   ) then
     raise exception 'expired tracking audit was not purged';
+  end if;
+  -- An attempt is kept 90 days from its completion, however long ago it started.
+  if not exists (
+    select 1
+    from public.tracking_sync_attempts
+    where id = '45000000-0000-0000-0000-000000000005'
+  ) then
+    raise exception 'tracking audit completed 89 days ago was purged';
   end if;
 end;
 $$;

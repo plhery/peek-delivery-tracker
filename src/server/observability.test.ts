@@ -69,6 +69,19 @@ describe('structured operational logs', () => {
       support_lookup_number: 'HAND7305', number_pattern: '4 letters + 4 digits', error_message: 'No parcel test9012, see hand7305' }));
     expect(JSON.parse(routing!)).not.toHaveProperty('number_pattern');
   });
+
+  it('carries a carrier\'s answer whole, as one JSON string, where a field keeps 500 characters', () => {
+    const output = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const events = Array.from({ length: 40 }, (_, index) => ({ time: `2026-01-0${1 + (index % 9)}T10:00:00Z`,
+      description: `Arrived at sorting facility ${index}` }));
+
+    logOperationalEvent('tracking_sync_anomaly', { anomaly_code: 'provider_clock_offset', note: 'x'.repeat(600) }, 'warning',
+      { carrier: 'example', events });
+
+    const payload = JSON.parse(String(output.mock.calls[0]?.[0])) as Record<string, unknown>;
+    expect(String(payload.note)).toHaveLength(500);
+    expect(JSON.parse(String(payload.answer))).toEqual({ carrier: 'example', events });
+  });
 });
 
 describe('the check a line belongs to', () => {

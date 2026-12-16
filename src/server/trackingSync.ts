@@ -424,6 +424,20 @@ function scanSource(event: JsonObject): string | null {
   return ['', 'app', 'unknown'].includes(prefix) ? null : prefix;
 }
 
+const REPLAYED_ANSWER = ['tracking_provider', 'discovered_carrier', 'original_carrier', 'status', 'current_stage',
+  'current_stage_source', 'last_status_text', 'provider_code', 'last_update', 'delivered_at', 'timezone', 'summary_only',
+  'history_truncated', 'written_ahead'] as const;
+const REPLAYED_SCAN = ['time', 'local_time', 'time_zone', 'time_zone_basis', 'location', 'description',
+  'original_description', 'stage', 'stage_source', 'provider_code', 'reporting_carrier', 'written_at', 'tie_order',
+  'timed_position'] as const;
+
+/** What a check needs of a carrier's answer to replay its clocks: its status and scans, without names or addresses. */
+function replayedAnswer(carrier: string, result: CarrierResult): JsonObject {
+  const pick = (source: object, keys: readonly string[]) => Object.fromEntries(keys
+    .map((key) => [key, (source as JsonObject)[key]]).filter(([, value]) => value !== undefined));
+  return { carrier, ...pick(result, REPLAYED_ANSWER), events: (result.events ?? []).map((event) => pick(event, REPLAYED_SCAN)) };
+}
+
 /**
  * FedEx's "Delivery option requested" (code RR): a choice the recipient made, which FedEx also writes after the
  * delivery, read in transit but no scan of the parcel moving.
@@ -4097,9 +4111,14 @@ export class TrackingSyncService {
         ...reannounced,
       });
       const anomalyScans: Partial<Record<SyncAnomalyCode, string>> = {};
+      const anomalyAnswers: Partial<Record<SyncAnomalyCode, JsonObject>> = {};
       if (offsetScan !== undefined) {
         anomalies = [...anomalies, 'provider_clock_offset'];
         anomalyScans.provider_clock_offset = offsetScan;
+        // The answers the clocks came on, to replay the case with: the stored rows are dated already.
+        anomalyAnswers.provider_clock_offset = { ...replayedAnswer(sourceCarrierId, result),
+          ...(fetched.earlierResult && fetched.earlierCarrierId
+            ? { earlier: replayedAnswer(fetched.earlierCarrierId, fetched.earlierResult) } : {}) };
       }
       await this.recordStatusObservations(eventsToPersist, sourceCarrierId, context, parcel, audit.attemptId, stored, new Map([...matches.reused, ...matches.skipped]), [
         ...(fetched.earlierResult && fetched.earlierCarrierId
@@ -4125,7 +4144,7 @@ export class TrackingSyncService {
         supportEvidence: trackingSupportEvidence(parcel, result, sourceCarrierId, outcome, preserveSummary),
       } as const;
       await audit.finish(completion);
-      audit.reportAnomalies(anomalies, completion, anomalyScans);
+      audit.reportAnomalies(anomalies, completion, anomalyScans, anomalyAnswers);
       return outcome === 'error' ? 'errors' : outcome;
     } catch (error) {
       context.signal?.throwIfAborted();

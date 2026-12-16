@@ -12200,7 +12200,8 @@ describe('scans a carrier and a universal provider both report', () => {
 
   it('stores once a scan a provider words its own way on a clock two hours early, and records the offset', async () => {
     vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
-    const offsets = anomalyLogs(vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined), 'provider_clock_offset');
+    const logged = vi.spyOn(observability, 'logOperationalEvent').mockImplementation(() => undefined);
+    const offsets = anomalyLogs(logged, 'provider_clock_offset');
     const store = eventStore();
     const client = { ...store.client,
       acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-01-05T12:01:30Z' }),
@@ -12212,7 +12213,7 @@ describe('scans a carrier and a universal provider both report', () => {
     const adapter = {
       fetch: vi.fn()
         .mockRejectedValueOnce(down)
-        .mockResolvedValueOnce(result([hub, label]))
+        .mockResolvedValueOnce({ ...result([hub, label]), receiver_name: 'Example Recipient' })
         .mockRejectedValueOnce(down),
       fetchUniversal: vi.fn().mockResolvedValue(result([reworded])),
     };
@@ -12238,8 +12239,12 @@ describe('scans a carrier and a universal provider both report', () => {
     // Down again: the copy stores nothing, and the offset the row showed is not shown again.
     expect(await sync('in_transit')).toEqual({ batch: [], anomalies: [] });
     expect(store.rows.size).toBe(2);
-    // The line names the row both readings share.
+    // The line names the row both readings share, and carries GOFO's answer to replay the case with, without names.
     expect(offsets().map((line) => (line as JsonObject).scan_id)).toEqual([copyId]);
+    const answers = logged.mock.calls.filter(([event, fields]) => event === 'tracking_sync_anomaly'
+      && fields?.anomaly_code === 'provider_clock_offset').map((call) => call[3]);
+    expect(answers).toEqual([{ carrier: 'gofo', status: 'in_transit', current_stage: 'in_transit', last_status_text: hub.description,
+      last_update: hub.time, events: [hub, label] }]);
   });
 
   it('sets aside a provider\'s copies of the carrier\'s scans hours off, and shows the offset once', async () => {

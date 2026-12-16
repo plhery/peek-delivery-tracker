@@ -475,15 +475,18 @@ export class TrackingSyncAudit {
   /**
    * Anomalies are review signals, not errors: the attempt keeps their codes, and each
    * is a log line and a count. None reaches Sentry. `scans` names the stored row an
-   * anomaly is about, by its `provider_event_id`, where one is.
+   * anomaly is about, by its `provider_event_id`, where one is, and `answers` gives the
+   * answers to replay the check with.
    */
   reportAnomalies(
     anomalies: SyncAnomalyCode[],
     completion: Omit<SyncAuditCompletion, 'outcome' | 'anomalyCodes' | 'error'>,
     scans: Partial<Record<SyncAnomalyCode, string>> = {},
+    answers: Partial<Record<SyncAnomalyCode, JsonObject>> = {},
   ): void {
     for (const anomalyCode of new Set(anomalies)) {
       try { recordSyncAnomaly(this.configuredCarrier, anomalyCode); } catch { /* metrics only */ }
+      const answer = answers[anomalyCode];
       logOperationalEvent('tracking_sync_anomaly', {
         ...this.logContext(),
         anomaly_code: anomalyCode,
@@ -494,7 +497,7 @@ export class TrackingSyncAudit {
         selected_stage: completion.selectedStage ?? null,
         events_received: completion.eventsReceived ?? null,
         events_normalized: completion.eventsNormalized ?? null,
-      }, 'warning');
+      }, 'warning', ...(answer ? [answer] : []));
     }
   }
 

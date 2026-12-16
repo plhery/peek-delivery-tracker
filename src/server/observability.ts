@@ -891,14 +891,20 @@ function boundedLogValue(value: unknown): string | number | boolean | null | und
   return undefined;
 }
 
+/** Long enough for a carrier's answer of a hundred scans. */
+const ANSWER_LOG_CHARS = 32_000;
+
 /**
  * Writes one JSON line. A line about a parcel holds its number (`tracking_number`) and the
- * number's shape (`number_pattern`) to group by.
+ * number's shape (`number_pattern`) to group by. `answer`, a carrier's answer to replay the
+ * check with, goes on it as one JSON string (`answer`), unlike the fields, which keep 500
+ * characters of a string and drop an object.
  */
 export function logOperationalEvent(
   event: string,
   fields: JsonObject = {},
   level: 'info' | 'warning' | 'error' = 'info',
+  answer?: JsonObject,
 ): void {
   const { tracking_number: trackingNumber } = fields;
   const safeFields = Object.fromEntries(
@@ -911,6 +917,7 @@ export function logOperationalEvent(
     level,
     event: event.slice(0, 100),
     ...safeFields,
+    ...(answer ? { answer: JSON.stringify(answer).slice(0, ANSWER_LOG_CHARS) } : {}),
   });
   if (level === 'error') console.error(payload);
   else if (level === 'warning') console.warn(payload);

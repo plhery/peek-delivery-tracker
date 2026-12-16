@@ -920,7 +920,9 @@ Key JSON events:
 - `tracking_sync_anomaly` (warning, by `attempt_id`): one per anomaly code of a check,
   with the previous, reported and selected stage, the provider status and the event counts.
   A `provider_clock_offset` line also has `scan_id`, the `provider_event_id` of the stored
-  row whose scan came on two clocks: the row a provider's copy repeats, or the copy's own;
+  row whose scan came on two clocks: the row a provider's copy repeats, or the copy's own,
+  and `answer`, the check's answer as JSON to replay the case with (its status and scans, and
+  the earlier source's answer under `earlier`, without names or addresses);
 - `tracking_health_incident`: a health incident opened, still fails six hours on (warning,
   info for a direct step's), recovered, or closed once it had no sample in 24 hours, its latest
   lookup or refresh answered with no failure for 6 hours and a day under the threshold (a provider asked

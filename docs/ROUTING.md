@@ -91,10 +91,12 @@ and as usual from then on.
 The server can route each tracking hostname through its country's egress using
 `TRACKING_PROXY_ROUTES`, a private JSON object mapping exact hostnames to proxy URLs. A
 provider that refuses the server's own address whatever it is sent (ParcelsApp's bare
-`NO_DATA`) goes through one of these egresses too. ParcelsApp's tracking page, which carries no
-shipment, goes through the datacenter proxies of `TRACKING_DATACENTER_PROXY_URLS` when it is set,
-in turn, and its API through the route; a page or ticket they fail falls back to the route. Only the
-universal providers get that pool.
+`NO_DATA`) goes through one of these egresses too. When `TRACKING_DATACENTER_PROXY_URLS` is set,
+ParcelsApp reads each lookup whole, page and API, through one of its datacenter proxies, the one
+that has waited longest. A proxy ParcelsApp refuses rests for 6 hours, one that fails for 5 minutes,
+and each takes at most 24 lookups without history in 30 minutes, under ParcelsApp's limit per
+address; a lookup no proxy can take, or one a proxy failed, reads on the route. Only the universal
+providers get that pool.
 `TRACKING_US_PROXY_URL` with `TRACKING_US_PROXY_HOSTS` remains supported; the two settings must
 name separate hosts. Configured destinations require HTTPS, except La Poste Tunisienne's tracker,
 whose certificate chain is incomplete and which its adapter reads over plain HTTP. Credentials stay in runtime

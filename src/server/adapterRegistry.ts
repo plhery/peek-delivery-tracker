@@ -72,8 +72,8 @@ function datacenterPool(env: Record<string, string | undefined>): EgressPool {
 }
 
 /**
- * The universal providers' environment: the host's, with the datacenter pool ParcelsApp fetches its page through,
- * which carries no shipment. The carriers' registry keeps the host's alone: Poste Italiane reads that pool too.
+ * The universal providers' environment: the host's, with the datacenter pool ParcelsApp reads whole lookups
+ * through. The carriers' registry keeps the host's alone: Poste Italiane reads that pool too.
  */
 export function universalAdapterEnvironment(env: Record<string, string | undefined> = process.env): AdapterEnvironment {
   const pool = datacenterPool(env);

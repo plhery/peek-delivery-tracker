@@ -74,6 +74,15 @@ describe('Import from shops', () => {
     expect(await paused('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)')).toEqual([]);
   });
 
+  it('serves no shop to an app build whose Continue opens no sign-in, so it hides Import from shops', async () => {
+    const shops = async (agent: string) => (await (await readRules(request('/api/account/shop-import?schema=1', 'GET', undefined, { 'User-Agent': agent }), none)).json()).shops.length;
+    expect(await shops('PeekDeliveryTracker/8868 CFNetwork/3860.100.1 Darwin/25.0.0')).toBe(0);
+    expect(await shops('PeekDeliveryTracker/34 okhttp/5.3.2 Android/16')).toBe(0);
+    expect(await shops('PeekDeliveryTracker/8891 CFNetwork/3860.100.1 Darwin/25.0.0')).toBe(5);
+    expect(await shops('PeekDeliveryTracker/35 okhttp/5.3.2 Android/16')).toBe(5);
+    expect(await shops('PeekDeliveryTracker/1 CFNetwork/3860.100.1 Darwin/25.0.0')).toBe(5);
+  });
+
   it('marks the site\'s parcels paused when the phone is signed out or meets a check, and clears it after a read', async () => {
     const pause = vi.spyOn(SupabaseServiceClient.prototype, 'pauseShopSite').mockResolvedValue(2);
     const report = (body: unknown) => reportRead(request('/api/account/shop-import/reads', 'POST', body), none);

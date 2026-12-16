@@ -20,7 +20,7 @@ const packageId = '5e000000-0000-4000-a000-000000000001';
 const LOGISTICS = 'TBA730194826553';
 const none = { params: Promise.resolve({}) };
 const ofLink = { params: Promise.resolve({ linkId }) };
-const iphone = { 'user-agent': 'PeekDeliveryTracker/7500 CFNetwork/3860.100.1 Darwin/25.0.0' };
+const iphone = { 'user-agent': 'PeekDeliveryTracker/9300 CFNetwork/3860.100.1 Darwin/25.0.0' };
 
 let address = 0;
 function request(path: string, method = 'GET', body?: unknown, headers: Record<string, string> = {}) {

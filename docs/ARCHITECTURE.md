@@ -930,7 +930,8 @@ Key server modules:
     the orders. A sign-in or check it answers keeps the frame waiting; an orders page it never
     understands connects after 30 seconds, so the read reports how the page is built. App
     builds whose sign-in connected at the orders' address alone are served Temu and AliExpress
-    paused (`pausedForOlderApps`).
+    paused, and those whose Continue opened no sign-in (iPhone 1.1.33, Android 1.1.40) no
+    shop, so they hide Import from shops (`forOlderApps`).
   - A read opens the orders page and the next ones (at most three: the page's next link, or
     on Amazon's phone page the next chunk its page state names, `read.orders.more`), then the
     Track pages of the newest packages whose number the orders page doesn't give (at most ten),

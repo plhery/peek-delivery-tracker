@@ -45,12 +45,14 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl chromium c
     && useradd --system --uid 10001 --gid delivery --create-home delivery \
     && install -d -o delivery -g delivery /app/static-archive
 # `migrate` applies the image's migrations to MIGRATION_DATABASE_URL (docs/SELF-HOSTING.md). Only someone who types it
-# runs it: neither the image's start nor the deployment calls it.
+# runs it: neither the image's start nor the deployment calls it. `keys` prints new keys for a server's settings.
 RUN printf '#!/bin/sh\nexec node /app/migrate.mjs "$@"\n' > /usr/local/bin/migrate \
-    && chmod 755 /usr/local/bin/migrate
+    && printf '#!/bin/sh\nexec node /app/keys.mjs "$@"\n' > /usr/local/bin/keys \
+    && chmod 755 /usr/local/bin/migrate /usr/local/bin/keys
 COPY --from=build --chown=delivery:delivery /app/.next/standalone ./
 COPY --from=build /app/migrate.mjs ./migrate.mjs
 COPY supabase/migrations ./supabase/migrations
+COPY scripts/keys.mjs ./keys.mjs
 # The commit the image was built from. It names the release in error reports; a platform
 # that sets IMAGE_COMMIT at runtime overrides it.
 ARG IMAGE_COMMIT

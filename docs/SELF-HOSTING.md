@@ -112,6 +112,11 @@ docker run -d --name peek --restart unless-stopped \
 
 With your own build, give its name in place of the published image's.
 
+For Web Push and the install counts, `docker run --rm ghcr.io/plhery/delivery-tracker:weekly keys`
+(`npm run keys` in a checkout) prints a new VAPID key pair and a `COUNTING_KEY` as `.env` lines.
+Set them once and keep them: new VAPID keys end the notification subscriptions made with the old
+ones, and a new `COUNTING_KEY` counts every install as new once.
+
 The first block sets the sign-in methods with `AUTH_*`, which replace those built into the image
 (`NEXT_PUBLIC_AUTH_*` build arguments; the image turns on email sign-in by default). Public Supabase
 values built in with `--build-arg` are defaults too: runtime variables of the same names replace

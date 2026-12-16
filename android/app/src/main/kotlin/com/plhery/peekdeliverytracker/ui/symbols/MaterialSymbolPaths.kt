@@ -13,7 +13,7 @@ internal const val LARGE_SCALE = 1.27f
 /** SF's cap height at 100 pt, the height of a symbol's alignment rectangle: an image scale keeps its middle in place. */
 internal const val CAP_HEIGHT = 70.00f
 
-/** The SF Symbols Android draws (101), each as its Material Symbols outlines (160). */
+/** The SF Symbols Android draws (102), each as its Material Symbols outlines (161). */
 internal val materialSymbols: Map<String, SymbolArt> = mapOf(
     "archivebox" to SymbolArt(
         "inventory_2", fill = false, sf = floatArrayOf(122.00f, 108.00f, 12.50f, 9.25f, 96.50f, 90.00f, 89.00f),
@@ -135,6 +135,12 @@ internal val materialSymbols: Map<String, SymbolArt> = mapOf(
         "book", fill = true, sf = floatArrayOf(107.00f, 123.00f, 12.50f, 9.75f, 81.25f, 104.50f, 97.00f),
         outlines = listOf(
             MaterialOutline(400, 24, floatArrayOf(160.00f, -880.00f, 640.00f, 800.00f), "M240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h480q33 0 56.5 23.5T800-800v640q0 33-23.5 56.5T720-80H240Zm200-720v245q0 12 9.5 17.5t20.5-.5l49-29q10-6 20.5-6t20.5 6l49 29q11 6 21 .5t10-17.5v-245H440Z"),
+        ),
+    ),
+    "bubble.left" to SymbolArt(
+        "chat_bubble", fill = false, sf = floatArrayOf(132.00f, 119.00f, 12.50f, 9.25f, 106.50f, 101.00f, 92.00f),
+        outlines = listOf(
+            MaterialOutline(400, 20, floatArrayOf(96.00f, -864.00f, 768.00f, 717.93f), "m240-240-82.88 82.88Q140-140 118-149.41q-22-9.4-22-33.59v-609q0-29.7 21.15-50.85Q138.3-864 168-864h624q29.7 0 50.85 21.15Q864-821.7 864-792v480q0 29.7-21.15 50.85Q821.7-240 792-240H240Zm-30-72h582v-480H168v522l42-42Zm-42 0v-480 480Z"),
         ),
     ),
     "building.columns" to SymbolArt(

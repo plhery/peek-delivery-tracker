@@ -175,6 +175,10 @@ fun DeliveriesTab(
             if (user != null) state.signedIn()
         }
     }
+    // The sign-in one of Add's other ways asked for, closed by a guest who didn't sign in ([DeliveriesState.openWay]).
+    LaunchedEffect(state) {
+        snapshotFlow { source.unlock.reason }.collect { if (it == null) state.unlockClosed() }
+    }
     ListPullEffects(state)
     val reduceMotion = PeekTheme.reduceMotion
     val largeText = PeekTheme.dynamicTypeSize.isAccessibilitySize

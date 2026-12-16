@@ -35,6 +35,7 @@ bolt	bolt	0	PassportView:267 22 ultraLight; FriendsStore:219 22 ultraLight	close
 book.closed.fill	book	1	ParcelListView:33 tab	close
 box.truck	-	0	ShortcutIntents:15 none	not drawn: the App Shortcut's icon, which Siri and Shortcuts draw
 box.truck.fill	local_shipping	1	MacMenuBar:205 mac	close
+bubble.left	chat_bubble	0	android:AddWays 15 regular	close
 building.columns	account_balance	0	ParcelLogic:59 15 regular	close
 camera	photo_camera	0	android:ParcelNote 17 regular; ParcelNoteViews:935 menu	close
 chart.bar	bar_chart	0	PeekAiViews:213 16 regular	close

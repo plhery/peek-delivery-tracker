@@ -146,6 +146,15 @@ internal interface AccountHost {
     /** Import from shops began what [shopAsk] asked, or Settings closed first. */
     fun tookShopAsk() {}
 
+    /**
+     * A page of Settings' rows Add asked for, Import from shops ([PAGE_SHOP_IMPORT]), Add by email ([PAGE_INBOX]) or
+     * Assistants ([PAGE_ASSISTANTS]), which Settings opens once its row shows ([tookPageAsk]).
+     */
+    val pageAsk: String? get() = null
+
+    /** Settings opened the page [pageAsk] asked for, or closed first. */
+    fun tookPageAsk() {}
+
     /** A row of a shop's screen asks for its parcel's or order's page ([id]): Settings closes, and the page opens. */
     fun openShopParcel(id: UUID) {}
 }
@@ -198,6 +207,7 @@ internal fun AccountSheetHost(state: AccountHost) {
         detents = listOf(SheetDetent.Large),
         onClosed = {
             state.tookShopAsk()
+            state.tookPageAsk()
             nav.pushed.value = null
             nav.shop.value = null
             nav.addSite.value = false
@@ -356,6 +366,24 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
         if (shopAsk == null || !shopImportOffered || nav.pushed.value == PAGE_SHOP_IMPORT) return@LaunchedEffect
         source.view("shop-import")
         nav.pushed.value = PAGE_SHOP_IMPORT
+    }
+    // Add asked for the page of one of these rows: it opens as the row opens it, once the row shows, as for an account
+    // just signed in. Where the server then answers 404, it goes with its row.
+    val pageAsk = state.pageAsk
+    LaunchedEffect(pageAsk, inboxShown, assistantsShown, shopImportOffered) {
+        val page = pageAsk ?: return@LaunchedEffect
+        val shown = when (page) {
+            PAGE_INBOX -> inboxShown
+            PAGE_ASSISTANTS -> assistantsShown
+            PAGE_SHOP_IMPORT -> shopImportOffered
+            else -> false
+        }
+        if (!shown) return@LaunchedEffect
+        state.tookPageAsk()
+        if (nav.pushed.value == page) return@LaunchedEffect
+        if (page == PAGE_SHOP_IMPORT) source.view("shop-import")
+        nav.shop.value = null
+        nav.pushed.value = page
     }
     PredictiveBackHandler(enabled = pushed != null && !busy && !shopPushed) { progress ->
         try {

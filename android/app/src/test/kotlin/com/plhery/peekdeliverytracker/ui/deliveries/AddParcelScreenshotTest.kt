@@ -28,6 +28,9 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
+import com.plhery.peekdeliverytracker.ui.settings.AddByEmailFixtures
+import com.plhery.peekdeliverytracker.ui.settings.AssistantsFixtures
+import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import java.util.UUID
 import kotlinx.coroutines.CompletableDeferred
@@ -43,8 +46,9 @@ import org.robolectric.annotation.GraphicsMode
  * claims with its name, light and dark; several numbers, and a guest's with the offer to sign in; Mondial Relay's
  * postcode with its country, in English and German; Amazon unable to answer; a check digit that doesn't add up; the
  * picker over Add; Add saving; a save that failed, and a number in the box already; at the largest Android text size;
- * and side by side on a tablet, light and dark, and with the keyboard up. On synthetic numbers, with the catalog pinned
- * ([pinnedIdentities]) where no Amazon is shown.
+ * side by side on a tablet, light and dark, and with the keyboard up; and its other ways under its button, with the
+ * keyboard up, light and dark. On synthetic numbers and offers, with the catalog pinned ([pinnedIdentities]) where no
+ * Amazon is shown.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -147,6 +151,29 @@ class AddParcelScreenshotTest {
     fun emptyInDark() {
         show(dark = true)
         compose.screenshot("add_parcel_empty_dark")
+    }
+
+    /** Import from shops, adding by email and assistants all offered: Add's other ways under its button. */
+    private fun FakeDeliveries.offerEveryWay() {
+        shopImportFake.offer = ShopImportFixtures.offer()
+        addByEmailClient.offer = AddByEmailFixtures.offer(inbox = null)
+        assistantsClient.offer = AssistantsFixtures.offer()
+    }
+
+    @Test
+    fun theOtherWaysUnderTheButtonWithTheKeyboardUp() {
+        show { offerEveryWay() }
+        bars(keyboard = KEYBOARD)
+        settle()
+        compose.screenshot("add_parcel_ways_light")
+    }
+
+    @Test
+    fun theOtherWaysInDark() {
+        show(dark = true) { offerEveryWay() }
+        bars(keyboard = KEYBOARD)
+        settle()
+        compose.screenshot("add_parcel_ways_dark")
     }
 
     @Test
@@ -286,3 +313,6 @@ class AddParcelScreenshotTest {
         compose.screenshot("add_parcel_tablet_dark")
     }
 }
+
+/** The iPhone's keyboard on a phone this wide, in points. */
+private const val KEYBOARD = 336

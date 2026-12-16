@@ -29,6 +29,7 @@ import androidx.compose.ui.graphics.GraphicsContext
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.LayoutDirection
 import com.plhery.peekdeliverytracker.core.AppLanguage
+import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.CarrierChange
 import com.plhery.peekdeliverytracker.core.DeliveredConfetti
@@ -76,6 +77,7 @@ import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.core.waits
 import com.plhery.peekdeliverytracker.platform.Device
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
+import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
 import com.plhery.peekdeliverytracker.ui.setTextIfChanged
 import com.plhery.peekdeliverytracker.ui.settings.AccountHost
 import com.plhery.peekdeliverytracker.ui.settings.DELIVERY_UPDATES_PAGE
@@ -938,12 +940,18 @@ internal class DeliveriesState(
 
     /**
      * Someone signed in over the deliveries: `navigation = DeliveriesNavigation(); addedParcelID = nil;
-     * revealParcelID = nil; parcelBurstID = nil`.
+     * revealParcelID = nil; parcelBurstID = nil`. Where a guest signed in from one of Add's other ways, Settings opens on
+     * its page ([openWay]).
      */
     fun signedIn() {
         navigator.reset()
         addedParcel = null
         endArrival()
+        pageAfterSignIn?.let {
+            pageAfterSignIn = null
+            pageAsk = it
+            account()
+        }
     }
 
     /**
@@ -1054,6 +1062,39 @@ internal class DeliveriesState(
         closeAdd()
         shopAsk = ShopOpenAsk(shop)
         account()
+    }
+
+    override var pageAsk by mutableStateOf<String?>(null)
+        private set
+
+    override fun tookPageAsk() {
+        pageAsk = null
+    }
+
+    /** The page of Add's other ways a guest signs in for, opened once signed in ([signedIn]). */
+    private var pageAfterSignIn: String? = null
+
+    /**
+     * One of Add's other ways pressed ([AddWaysRow]): Add closes, and Settings opens on the [way]'s page, as Add's offer
+     * of Import from shops opens it ([importFrom]). A guest's Emails and ChatGPT need an account: the sign-in comes first,
+     * over the list, and its page opens once signed in. Counted by way, and by what it did (`page` or `sign-in`).
+     */
+    fun openWay(way: AddWay) {
+        val signIn = way.needsAccount && source.session.value == AuthenticationState.Welcome
+        source.action("add-ways-open", reason = way.reason, spot = if (signIn) "sign-in" else "page")
+        closeAdd()
+        if (signIn) {
+            pageAfterSignIn = way.page
+            source.askToSignIn(UnlockReason.Account)
+        } else {
+            pageAsk = way.page
+            account()
+        }
+    }
+
+    /** The sign-in sheet went with nobody signed in: the page a guest signed in for won't open later on its own. */
+    fun unlockClosed() {
+        if (source.session.value !is AuthenticationState.SignedIn) pageAfterSignIn = null
     }
 
     /** `showingAccount = false`: Settings closes, its Close, a drag, the back or what it did; the list is counted again. */

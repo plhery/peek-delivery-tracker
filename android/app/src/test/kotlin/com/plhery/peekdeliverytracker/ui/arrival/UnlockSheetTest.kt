@@ -35,6 +35,8 @@ import com.plhery.peekdeliverytracker.ui.deliveries.ADD_ERROR_SIGN_IN
 import com.plhery.peekdeliverytracker.ui.deliveries.ADD_PARCEL
 import com.plhery.peekdeliverytracker.ui.deliveries.ADD_SAVE
 import com.plhery.peekdeliverytracker.ui.deliveries.ADD_TRACKING
+import com.plhery.peekdeliverytracker.ui.deliveries.ADD_WAYS_CHATGPT
+import com.plhery.peekdeliverytracker.ui.deliveries.ADD_WAYS_EMAILS
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
@@ -42,6 +44,11 @@ import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.PARCEL_LIST
 import com.plhery.peekdeliverytracker.ui.deliveries.ZurichTime
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
+import com.plhery.peekdeliverytracker.ui.settings.ADD_BY_EMAIL_START
+import com.plhery.peekdeliverytracker.ui.settings.ASSISTANTS_ADDRESS
+import com.plhery.peekdeliverytracker.ui.settings.AddByEmailFixtures
+import com.plhery.peekdeliverytracker.ui.settings.AssistantsFixtures
+import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_BACK
 import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_DELIVERY_EMAIL_SIGN_IN
 import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_DELIVERY_UPDATES
 import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_SHEET
@@ -305,5 +312,46 @@ class UnlockSheetTest {
             "1Z999AA10123456784",
             node(ADD_TRACKING).fetchSemanticsNode().config.getOrNull(SemanticsProperties.EditableText)?.text,
         )
+    }
+
+    /** Add's Emails, from a guest: Add closes, the sheet asks to sign in, and once signed in Settings opens on Add by email. */
+    @Test
+    fun signedInFromAddsEmailsSettingsOpensOnAddByEmail() {
+        show { addByEmailClient.offer = AddByEmailFixtures.offer(inbox = null) }
+        node(ADD_BUTTON).performClick()
+        compose.waitForIdle()
+        node(ADD_WAYS_EMAILS).performClick()
+        compose.waitForIdle()
+        assertFalse(exists(ADD_PARCEL))
+        assertEquals(UnlockReason.Account, source.unlock.reason)
+        assertFalse(deliveries.showingAccount)
+        signIn()
+        assertTrue(session.state is AuthenticationState.SignedIn)
+        assertFalse(exists(UNLOCK_SHEET))
+        assertTrue(deliveries.showingAccount)
+        assertNull(deliveries.pageAsk)
+        assertTrue(exists(ADD_BY_EMAIL_START))
+    }
+
+    /** "Not now" forgets the page: a sign-in later, from Settings, stays on Settings. */
+    @Test
+    fun notNowFromAddsChatGptOpensNoPageOnALaterSignIn() {
+        show { assistantsClient.offer = AssistantsFixtures.offer() }
+        node(ADD_BUTTON).performClick()
+        compose.waitForIdle()
+        node(ADD_WAYS_CHATGPT).performClick()
+        compose.waitForIdle()
+        node(UNLOCK_LATER).performClick()
+        compose.waitForIdle()
+        assertNull(source.unlock.reason)
+        node(ACCOUNT_BUTTON).performClick()
+        compose.waitForIdle()
+        node(SETTINGS_SIGN_IN).performScrollTo().performClick()
+        compose.waitForIdle()
+        signIn()
+        assertTrue(session.state is AuthenticationState.SignedIn)
+        assertTrue(exists(SETTINGS_SHEET))
+        assertFalse(exists(SETTINGS_BACK))
+        assertFalse(exists(ASSISTANTS_ADDRESS))
     }
 }

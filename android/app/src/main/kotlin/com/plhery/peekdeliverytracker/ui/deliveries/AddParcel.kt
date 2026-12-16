@@ -307,6 +307,7 @@ internal class AddForm(
     shopLink: ShopLinkRead? = null,
     unrecognizedShown: String? = null,
     shopImportShown: String? = null,
+    waysShown: Boolean = false,
 ) {
     var label by mutableStateOf(label)
     var trackingInput by mutableStateOf(trackingInput)
@@ -352,6 +353,9 @@ internal class AddForm(
 
     /** The spot and number whose offer of Import from shops was last counted as it showed (`shop-import-offer-shown`). */
     var shopImportShown = shopImportShown
+
+    /** Whether Add's other ways were counted as they showed in this opening (`add-ways-shown`). */
+    var waysShown = waysShown
 
     /**
      * The field's text as a paste, a scan, a share or a fill put it there, whose shop links are read at once; typed,
@@ -407,6 +411,7 @@ internal class AddForm(
                     it.shopLink?.takeIf { read -> read.query == ShopTrackingLinks.query(it.trackingInput) }?.let { read -> ShopLinkReading.kept(read.reading) } ?: NONE,
                     it.unrecognizedShown ?: NONE,
                     it.shopImportShown ?: NONE,
+                    it.waysShown,
                 )
             },
             restore = {
@@ -432,6 +437,7 @@ internal class AddForm(
                     },
                     if (it.size > 29) kept(29) else null,
                     if (it.size > 30) kept(30) else null,
+                    it.size > 31 && it[31] as Boolean,
                 )
             },
         )
@@ -665,6 +671,15 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     val shopNotice = shopLink?.notice(localizer, signedIn)
     val waitWords = shopLink.waitWords(localizer, signedIn)
     actions.shopWait = shopLinkQuery?.takeIf { waitWords != null }
+    // Add's other ways, under its button in a plain Add: not where it gives an order its number or waits for a shop.
+    // Counted once an opening as they show, through a window made again.
+    val ways = addWays(source, session).takeIf { request.order == null && waitWords == null }.orEmpty()
+    val waysShowing = ways.isNotEmpty()
+    LaunchedEffect(waysShowing) {
+        if (!waysShowing || form.waysShown) return@LaunchedEffect
+        form.waysShown = true
+        source.action("add-ways-shown")
+    }
     AddAnnouncements(error, form.pasteFailures, spokenNotice(addition, localizer, shopNotice), spokenCarrierLine(addition, localizer))
 
     // What the title and Add leave the form, which the number's field needs.
@@ -746,6 +761,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
             },
             Modifier.onSizeChanged { buttonHeight = it.height }, wait = waitWords, open = keepingOrder && form.label.isNotBlank(),
             title = if (request.order != null) localizer.text("order.addNumber") else null,
+            ways = ways, openWay = state::openWay,
         )
     }
     AddPicker(state, addition, form, actions, escape)
@@ -2220,7 +2236,8 @@ private fun ErrorBanner(message: String, existing: java.util.UUID?, open: (java.
  * try again after a failure, a failure coming back), as the form animates on `errorMessage` (`.contentTransition
  * (.opacity)`); at once under Reduce Motion. Its words are centred; at the accessibility sizes they keep to two lines,
  * and only a longer title than those hold is made smaller, down to 70 %. Where Add offers to wait for a shop ([wait]),
- * it says so ("Wait for H&M"), still while that saves beside the spinner, and is off only then.
+ * it says so ("Wait for H&M"), still while that saves beside the spinner, and is off only then. Under it, Add's other
+ * [ways] ([AddWaysRow]), fading in and out with the form's snappy 0.3 s and making room as they go.
  */
 @Composable
 private fun AddButton(
@@ -2233,6 +2250,8 @@ private fun AddButton(
     wait: String? = null,
     open: Boolean = false,
     title: String? = null,
+    ways: List<AddWay> = emptyList(),
+    openWay: (AddWay) -> Unit = {},
 ) {
     val colors = PeekTheme.colors
     val reduceMotion = PeekTheme.reduceMotion
@@ -2261,12 +2280,15 @@ private fun AddButton(
             }
             .padding(bottom = maxOf(lift, sheetBottomInset()))
     }
-    Box(
+    // The ways it last offered, which fade out with the row.
+    val shownWays = remember { Kept(ways) }
+    if (ways.isNotEmpty()) shownWays.value = ways
+    Column(
         modifier
             .fillMaxWidth()
             .background(colors.sheet)
             .then(keyboard),
-        contentAlignment = Alignment.TopCenter,
+        horizontalAlignment = Alignment.CenterHorizontally,
     ) {
         Box(
             Modifier
@@ -2299,6 +2321,9 @@ private fun AddButton(
                     Box(Modifier.graphicsLayer { alpha = now }) { label(saving) }
                 }
             }
+        }
+        AddRows(ways.isNotEmpty(), STATE_MOTION, reduceMotion, fadeOnly = true) {
+            AddWaysRow(shownWays.value, enabled = !saving, open = openWay, Modifier.widthIn(max = CONTENT_WIDTH).padding(bottom = 8.dp))
         }
     }
 }

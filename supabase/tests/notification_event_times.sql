@@ -145,5 +145,21 @@ begin
 end;
 $$;
 
+-- The app queue reads the scans stored in the last two days: one still waiting after that is past announcing.
+insert into public.tracking_events (package_id, stage, description, occurred_at, created_at, provider_event_id, raw_data)
+values ('97000000-0000-0000-0000-000000000002', 'out_for_delivery', 'stored-long-ago', '2026-09-07T12:32:00Z',
+  now() - interval '3 days', 'stored-long-ago', '{"time":"2026-09-07"}');
+do $$
+begin
+  if exists (select 1 from public.pending_native_push_notifications where description = 'stored-long-ago') then
+    raise exception 'The app queue lists a scan stored three days ago';
+  end if;
+  if (select count(*) from public.pending_native_push_notifications
+      where package_id = '97000000-0000-0000-0000-000000000002') <> 5 then
+    raise exception 'The app queue lost the scans stored today';
+  end if;
+end;
+$$;
+
 rollback;
 select 'notification event time assertions passed' as result;

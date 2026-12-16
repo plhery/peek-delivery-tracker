@@ -7,7 +7,7 @@ This page takes a server of your own from an empty host to running and upgrading
 
 ## What you need
 
-- A Supabase stack and a tested backup/restore path.
+- A Supabase stack and a tested backup/restore path (Backups, below).
 - SMTP with an authenticated sending domain, if email sign-in or the delivery email is on.
 - A host that keeps a container running. Serverless won't work: the worker must stay
   alive.
@@ -161,6 +161,41 @@ image built without them.
   browsers re-download everything.
 
 After deploying, run `scripts/smoke-url.sh https://your-hostname` from outside the origin.
+
+## Backups
+
+Everything a server keeps is in its database: the accounts and their sign-in in Supabase's `auth`
+schema, and the parcels with their notes and files, the notifications and the counts in `public`,
+`private` and `metrics`. The container keeps nothing else; its static archive holds copies of builds.
+
+A hosted Supabase project's backups cover it. On a stack of your own, dump it every day as
+[Supabase does](https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore),
+keep the copies off the host, and try a restore now and then. With `DATABASE_URL` set to a direct
+connection as `postgres` (the Supabase CLI runs `pg_dump` in Docker):
+
+```bash
+npx supabase db dump --remote="$DATABASE_URL" -f roles.sql --role-only
+npx supabase db dump --remote="$DATABASE_URL" -f schema.sql
+npx supabase db dump --remote="$DATABASE_URL" -f data.sql --use-copy --data-only
+```
+
+To restore, start a new stack of the same Supabase version and load the three files before
+anything else writes to it; `migrate status` with the image you run then exits with 0 or 3:
+
+```bash
+psql --single-transaction --variable ON_ERROR_STOP=1 \
+  --file roles.sql --file schema.sql \
+  --command 'SET session_replication_role = replica' \
+  --file data.sql --dbname "$DATABASE_URL"
+```
+
+Keep `.env` with the dumps, as safe as they are. Some of its values can't change without a cost:
+
+- `SUPABASE_SERVICE_ROLE_KEY` also signs the unsubscribe links of the emails already sent, and
+  keys the install counts where `COUNTING_KEY` is unset.
+- `VAPID_PUBLIC_KEY` and `VAPID_PRIVATE_KEY`: new ones end the notification subscriptions made
+  with the old ones, and readers turn notifications on again.
+- `COUNTING_KEY`: a new one counts every install as new once.
 
 ## Optional services
 

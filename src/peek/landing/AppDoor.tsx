@@ -5,7 +5,8 @@ import { ParcelStamp } from '../../components/ParcelStamp';
 import { localizedDeliveryEstimate, useI18n } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import { carrierBrand } from '../../lib/carrierBrand';
-import { listedDeliveryEstimate, parcelStatusLabel } from '../../lib/parcelStatus';
+import type { MessageKey } from '../../lib/messages';
+import { currentEvent } from '../../lib/stages';
 import type { ParcelWithEvents } from '../../types';
 import { SAMPLE_PATH } from '../sample';
 import { APP_JOURNEY_STEPS, APP_JOURNEY_STILL, appJourneyHold, appJourneyParcel, appJourneyPing } from './appJourney';
@@ -30,12 +31,17 @@ function useStep(playing: boolean): number {
   return still ? APP_JOURNEY_STILL : step;
 }
 
-/** What the parcel's card says at a step: its status, and the day it is expected while it is on its way. */
+/**
+ * What the parcel's card says at a step: its scan's stage, and the day it is expected while it is on its way. Its own
+ * carrier answers every scan, so it needs none of the status line's cases, nor the carrier catalog they read, which the
+ * landing fetches once it is live.
+ */
 function useStatus(parcel: ParcelWithEvents): string {
-  const { t, locale, languageTag, use24HourTime } = useI18n();
-  const estimate = listedDeliveryEstimate(parcel);
-  const expected = estimate && t('parcel.expectedDay', { date: localizedDeliveryEstimate(parcel.expectedDeliveryFrom, estimate, t, languageTag, undefined, use24HourTime) });
-  return [parcelStatusLabel(parcel, t, locale, languageTag), expected].filter(Boolean).join(' · ');
+  const { t, languageTag, use24HourTime } = useI18n();
+  const stage = currentEvent(parcel.events)?.stage ?? 'accepted';
+  const coming = (stage === 'accepted' || stage === 'in_transit') && parcel.expectedDelivery;
+  const expected = coming && t('parcel.expectedDay', { date: localizedDeliveryEstimate(undefined, coming, t, languageTag, undefined, use24HourTime) });
+  return [t(`stage.${stage}` as MessageKey), expected].filter(Boolean).join(' · ');
 }
 
 function Status({ parcel, on }: { parcel: ParcelWithEvents; on: boolean }) {

@@ -31,7 +31,7 @@ begin
       'public.add_parcel_link_alert(text,text,text,text,text,text,text,text)',
       'public.remove_parcel_link_alert(text,text)',
       'public.forget_expired_parcel_links()',
-      'public.followed_one_off_packages(timestamptz)',
+      'public.followed_one_off_packages(timestamptz,uuid,integer)',
       'public.link_package_tracking(uuid,uuid)'
     ] loop
       if has_function_privilege(role_name, service_function, 'EXECUTE') then

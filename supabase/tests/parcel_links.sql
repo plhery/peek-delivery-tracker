@@ -32,8 +32,8 @@ begin
       'private.write_shop_reading(uuid,timestamptz,jsonb,jsonb,jsonb)',
       'public.forget_parcel_link(text,text)',
       'public.forget_expired_parcel_links()',
-      'public.followed_one_off_packages(timestamptz)',
-      'public.unfiled_one_off_packages(timestamptz,text[])',
+      'public.followed_one_off_packages(timestamptz,uuid,integer)',
+      'public.unfiled_one_off_packages(timestamptz,text[],uuid,integer)',
       'public.link_package_tracking(uuid,uuid)',
       'private.new_parcel_link_id()',
       'private.lock_one_off_number(text)',
@@ -294,12 +294,12 @@ do $$
 declare
   key_a constant text := repeat('a', 64);
   followed text[];
+  ids uuid[];
 begin
   perform public.create_one_off_parcel('ONEOFFFOLLOW01', 'unknown', null, null, key_a);
   perform public.create_one_off_parcel('ONEOFFFOLLOW02', 'unknown', null, null, key_a);
   perform public.create_one_off_parcel('ONEOFFFOLLOW03', 'unknown', null, null, key_a);
   perform public.create_one_off_parcel('ONEOFFFOLLOW04', 'unknown', null, null, key_a);
-  update public.packages set last_synced_at = now() - interval '1 hour' where tracking_number = 'ONEOFFFOLLOW01';
   update public.parcel_links set last_opened_at = now() - interval '25 hours'
   where package_id = (select id from public.packages where tracking_number = 'ONEOFFFOLLOW03');
   update public.packages set current_stage = 'delivered' where tracking_number = 'ONEOFFFOLLOW04';
@@ -322,17 +322,24 @@ begin
   update public.packages set current_stage = 'returned', last_synced_at = now() - interval '3 hours'
   where tracking_number = 'ONEOFFFOLLOW09';
 
-  select array_agg(tracking_number) into followed
+  select array_agg(tracking_number order by tracking_number) into followed
   from public.followed_one_off_packages(now() - interval '24 hours');
-  if followed is distinct from array['ONEOFFFOLLOW02', 'ONEOFFFOLLOW08', 'ONEOFFFOLLOW06', 'ONEOFFFOLLOW01'] then
+  if followed is distinct from array['ONEOFFFOLLOW01', 'ONEOFFFOLLOW02', 'ONEOFFFOLLOW06', 'ONEOFFFOLLOW08'] then
     raise exception 'Scheduled sync would follow %', followed;
+  end if;
+  -- A page holds the parcels after the last id of the one before, by id, as many as it asks for.
+  select array_agg(id order by id) into ids from public.followed_one_off_packages(now() - interval '24 hours');
+  if (select array_agg(id) from public.followed_one_off_packages(now() - interval '24 hours', null, 3)) is distinct from ids[1:3]
+    or (select array_agg(id) from public.followed_one_off_packages(now() - interval '24 hours', ids[3], 3)) is distinct from ids[4:4]
+    or exists (select 1 from public.followed_one_off_packages(now() - interval '24 hours', ids[4], 3)) then
+    raise exception 'Scheduled sync reads the followed parcels in the wrong pages';
   end if;
   delete from public.packages where tracking_number like 'ONEOFFFOLLOW%';
 end;
 $$;
 
 -- Scheduled sync re-detects the open one-off parcels filed under the carriers it names, added
--- since the date it gives, the least recently checked first.
+-- since the date it gives.
 do $$
 declare
   key_a constant text := repeat('a', 64);
@@ -344,7 +351,6 @@ begin
   perform public.create_one_off_parcel('ONEOFFUNFILED04', 'unknown', null, null, key_a);
   perform public.create_one_off_parcel('ONEOFFUNFILED05', 'unknown', null, null, key_a);
   perform public.create_one_off_parcel('ONEOFFUNFILED06', 'unknown', null, null, key_a);
-  update public.packages set last_synced_at = now() - interval '1 hour' where tracking_number = 'ONEOFFUNFILED01';
   update public.packages set carrier = 'swiss-post' where tracking_number = 'ONEOFFUNFILED03';
   update public.packages set current_stage = 'delivered' where tracking_number = 'ONEOFFUNFILED04';
   update public.packages set archived_at = now() where tracking_number = 'ONEOFFUNFILED05';
@@ -352,10 +358,10 @@ begin
   insert into public.packages (user_id, tracking_number, carrier)
   values ('c1000000-0000-4000-8000-000000000001', 'ONEOFFUNFILED07', 'unknown');
 
-  select array_agg(tracking_number) into unfiled
+  select array_agg(tracking_number order by tracking_number) into unfiled
   from public.unfiled_one_off_packages(now() - interval '30 days', array['unknown', 'intl-post'])
   where tracking_number like 'ONEOFFUNFILED%';
-  if unfiled is distinct from array['ONEOFFUNFILED02', 'ONEOFFUNFILED01'] then
+  if unfiled is distinct from array['ONEOFFUNFILED01', 'ONEOFFUNFILED02'] then
     raise exception 'Scheduled sync would re-detect %', unfiled;
   end if;
   delete from public.packages where tracking_number like 'ONEOFFUNFILED%';

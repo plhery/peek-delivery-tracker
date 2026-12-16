@@ -726,17 +726,20 @@ export class SupabaseClient {
   /**
    * Every row a read of parcels answers, the least recently checked first. They come in pages
    * by id until one adds none: the database's API ends every answer at its row limit without
-   * saying so, and a parcel left past it would never be checked.
+   * saying so, and a parcel left past it would never be checked. A function read (`body`) is
+   * also given the page, `p_after` and `p_limit`, so that it answers only that page: the API
+   * would otherwise run it whole for each one.
    */
   protected async everyCandidate(
     path: string,
     params: ReadonlyArray<readonly [string, string]>,
-    options: { method?: string; body?: unknown } = {},
+    options: { method?: string; body?: JsonObject } = {},
   ): Promise<JsonObject[]> {
     const found = new Map<string, JsonObject>();
     for (let after: string | undefined; ;) {
       const page = rows(await this.request(`${path}?${query([...params, ['order', 'id.asc'], ['limit', String(CANDIDATE_PAGE)],
-        ...(after === undefined ? [] : [['id', `gt.${after}`] as const])])}`, options))
+        ...(after === undefined ? [] : [['id', `gt.${after}`] as const])])}`,
+      options.body ? { ...options, body: { ...options.body, p_after: after ?? null, p_limit: CANDIDATE_PAGE } } : options))
         .filter((row) => typeof row.id === 'string' && !found.has(row.id));
       if (page.length === 0) return leastRecentlyChecked([...found.values()]);
       for (const row of page) found.set(String(row.id), row);

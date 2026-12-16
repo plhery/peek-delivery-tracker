@@ -352,8 +352,10 @@ describe('one-off parcels and their links', () => {
     await expect(client.listFollowedOneOffPackages(new Date('2026-10-01T10:00:00Z'))).resolves.toEqual([{ id: 'one-off', one_off: true }]);
     const [path, options] = request.mock.calls[0];
     expect(path).toMatch(/^\/rest\/v1\/rpc\/followed_one_off_packages\?/);
-    expect(options).toEqual({ method: 'POST', body: { p_opened_since: '2026-10-01T10:00:00.000Z' } });
-    expect(request.mock.calls[1][1]).toEqual(options);
+    // The function answers only the page, after the last id of the one before.
+    expect(options).toEqual({ method: 'POST', body: { p_opened_since: '2026-10-01T10:00:00.000Z', p_after: null, p_limit: 1000 } });
+    expect(request.mock.calls[1][1]).toEqual({ method: 'POST',
+      body: { p_opened_since: '2026-10-01T10:00:00.000Z', p_after: 'one-off', p_limit: 1000 } });
     await client.listActivePackages();
     expect(params(path).get('select')).toBe(params(request.mock.calls[2][0]).get('select'));
     expect(params(path).get('order')).toBe('id.asc');
@@ -370,14 +372,18 @@ describe('one-off parcels and their links', () => {
       'rpc/followed_one_off_packages': stored, 'rpc/unfiled_one_off_packages': stored,
       packages: stored.map((row) => ({ ...row, user_id: 'owner-1', one_off: false })),
     }, 2));
-    for (const list of [() => client.listFollowedOneOffPackages(new Date('2026-10-01T10:00:00Z')),
-      () => client.listUnfiledOneOffPackages(new Date('2026-09-01T10:00:00Z'), ['unknown']), () => client.listActivePackages()]) {
+    const lists = [() => client.listFollowedOneOffPackages(new Date('2026-10-01T10:00:00Z')),
+      () => client.listUnfiledOneOffPackages(new Date('2026-09-01T10:00:00Z'), ['unknown']), () => client.listActivePackages()];
+    for (const list of lists) {
       request.mockClear();
       // Never checked first, then the first checked, and those checked at the same time by id.
       expect((await list()).map((row) => row.id)).toEqual(['a1', 'c1', 'b1', 'a2', 'a9', 'b5']);
       // Each page starts after the last id of the one before, until one adds none.
       expect(request.mock.calls.map(([path]) => [params(path).get('order'), params(path).get('limit'), params(path).get('id')]))
         .toEqual([['id.asc', '1000', null], ['id.asc', '1000', 'gt.a2'], ['id.asc', '1000', 'gt.b1'], ['id.asc', '1000', 'gt.c1']]);
+      // A function is given the same page, so that it answers only that page.
+      const bodies = request.mock.calls.map(([, options]) => (options as { body?: { p_after?: unknown } } | undefined)?.body?.p_after);
+      expect(bodies).toEqual(list === lists[2] ? [undefined, undefined, undefined, undefined] : [null, 'a2', 'b1', 'c1']);
     }
   });
 
@@ -435,7 +441,7 @@ describe('one-off parcels and their links', () => {
     const [path, options] = request.mock.calls[0];
     expect(path).toMatch(/^\/rest\/v1\/rpc\/unfiled_one_off_packages\?/);
     expect(options).toEqual({ method: 'POST',
-      body: { p_added_since: '2026-09-21T10:00:00.000Z', p_carriers: ['unknown', 'intl-post', 'z-leading'] } });
+      body: { p_added_since: '2026-09-21T10:00:00.000Z', p_carriers: ['unknown', 'intl-post', 'z-leading'], p_after: null, p_limit: 1000 } });
     // The other candidates' columns, without what the sync loaders read besides them.
     expect(params(request.mock.calls[2][0]).get('select')!.startsWith(
       `${params(path).get('select')},owner_locale,verify_until,verify_context,shop_number,${STORED_EVENT_IDENTITIES}:`))

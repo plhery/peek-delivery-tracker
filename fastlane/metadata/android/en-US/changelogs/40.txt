@@ -1,0 +1,4 @@
+Add a parcel no longer says “Peek couldn’t check Amazon Shipping” for a made-up Amazon number: it says the number doesn’t look real.
+Add a parcel now says first why Peek can’t follow a number only your Amazon account can track.
+Peek AI puts a “?” after a carrier’s date when parcels like yours often arrive later.
+A peektracker.com/track link with a number opens Add a parcel with the number filled in.

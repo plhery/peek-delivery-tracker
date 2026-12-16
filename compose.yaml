@@ -1,0 +1,48 @@
+# Peek with a Supabase project you already run (docs/SELF-HOSTING.md). Copy .env.example to .env, fill in its first
+# block and MIGRATION_DATABASE_URL, then `docker compose up -d`; to upgrade, back up, then
+# `docker compose pull && docker compose up -d`. `migrate` applies the image's migrations before the server starts and
+# `migrate-after-server` those that follow it once it is healthy; both then exit. PEEK_IMAGE names another tag or a
+# build of your own.
+name: peek
+
+x-image: &image ${PEEK_IMAGE:-ghcr.io/plhery/delivery-tracker:weekly}
+
+services:
+  migrate:
+    image: *image
+    # 3: only migrations that follow their server are left; 5: the database is newer than the image, which applies
+    # nothing. The server starts after either.
+    command: ["/bin/sh", "-c", "migrate; case $$? in 0 | 3 | 5) ;; *) exit 1 ;; esac"]
+    environment:
+      MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:?set MIGRATION_DATABASE_URL in .env}
+    restart: "no"
+
+  peek:
+    image: *image
+    env_file: .env
+    environment:
+      # The services around it migrate; the server's container never holds the owner's password.
+      MIGRATE_ON_START: "false"
+      MIGRATION_DATABASE_URL: ""
+    ports:
+      - "3000:3000"
+    volumes:
+      - static-archive:/app/static-archive
+    stop_grace_period: 30s
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  migrate-after-server:
+    image: *image
+    command: ["migrate", "--after-server"]
+    environment:
+      MIGRATION_DATABASE_URL: ${MIGRATION_DATABASE_URL:?set MIGRATION_DATABASE_URL in .env}
+    restart: "no"
+    depends_on:
+      peek:
+        condition: service_healthy
+
+volumes:
+  static-archive:

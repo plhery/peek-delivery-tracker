@@ -120,6 +120,13 @@ docker run -d --name peek --restart unless-stopped \
 
 With your own build, give its name in place of the published image's.
 
+Or with Docker Compose: [compose.yaml](../compose.yaml) runs the image with the volume and stop
+grace period below, `migrate` before the server starts and `migrate --after-server` once it is
+healthy, each in a container that then exits. Add `MIGRATION_DATABASE_URL` (step 2) to `.env`,
+which the server's own container gets blank, then `docker compose up -d`. To upgrade, back up,
+then `docker compose pull && docker compose up -d`. `PEEK_IMAGE` names a dated tag or your own
+build.
+
 For Web Push and the install counts, `docker run --rm ghcr.io/plhery/delivery-tracker:weekly keys`
 (`npm run keys` in a checkout) prints a new VAPID key pair and a `COUNTING_KEY` as `.env` lines.
 Set them once and keep them: new VAPID keys end the notification subscriptions made with the old

@@ -69,8 +69,8 @@ describe('.env.example', () => {
   it('lists nothing the server no longer reads', () => {
     const templates = [...code.matchAll(/`([A-Z][A-Z0-9_]*)\$\{[^}`]+\}([A-Z0-9_]*)`/g)]
       .map((match) => new RegExp(`^${match[1]}[A-Z0-9_]+${match[2]}$`));
-    // The image's start and its migrate command read some too.
-    const image = ['Dockerfile', 'scripts/start.sh', 'scripts/migrate/plan.ts']
+    // The image's start, its migrate command and compose.yaml read some too.
+    const image = ['Dockerfile', 'scripts/start.sh', 'scripts/migrate/plan.ts', 'compose.yaml']
       .map((file) => readFileSync(path.join(root, file), 'utf8')).join('\n');
     const unread = [...listed.keys()].filter((name) => {
       const word = new RegExp(`\\b${name}\\b`);

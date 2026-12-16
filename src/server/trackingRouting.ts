@@ -1,7 +1,7 @@
 import 'server-only';
 import { createHash } from 'node:crypto';
 import { setTimeout as sleep } from 'node:timers/promises';
-import { ABSTAINED_REASONS, carrierErrorReason, refusedNumberCode, selfPacedRefusal, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
+import { ABSTAINED_REASONS, carrierErrorReason, refusedNumberCode, selfPacedRefusal, SUMMARY_ONLY, trackingFailureCode, UNKNOWN_ITEM_REASONS, WITHHELD_REASON } from './trackingFailure';
 
 import { DateTime } from 'luxon';
 import { appAsksInput, appInputField, detectCarrierMatch, needsUnaskedInput, unrecognizedTrackingNumber } from '../lib/carriers';
@@ -1612,7 +1612,8 @@ export class TrackingRouter {
       const setAsideAs = (reason: SetAsideReason, value: RoutedResult, newest?: string) => {
         const again = setAside && (setAside.reason ?? 'older') === reason && setAside.newest === newest;
         const added = this.options.newScans?.(value);
-        markLookup(carrier, `set_aside_${reason}`);
+        // An answer that gave the carrier's status alone is counted as its own outcome.
+        markLookup(carrier, value.result.summary_only === true ? SUMMARY_ONLY : `set_aside_${reason}`);
         state.set_aside = { ...state.set_aside, [carrier]: { reason, checked_at: now().toISOString(),
           ...(newest ? { newest, watermark: iso(millis(state.last_event_at)) } : {}),
           count: again ? Math.min(20, setAside.count + 1) : 1, ...(added !== undefined ? { new_scans: added } : {}) } };

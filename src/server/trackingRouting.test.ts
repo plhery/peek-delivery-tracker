@@ -4654,6 +4654,20 @@ describe('persistent tracking routing', () => {
       expect((result.result.routing as JsonObject).set_aside).not.toHaveProperty([carrier, 'newest']);
     });
 
+    it('counts a carrier\'s status alone that it sets aside as its own outcome', async () => {
+      fixedPlan('Ship24', '17TRACK');
+      const { router, direct, universal } = setup();
+      // The carrier's status alone, with no scan, on its own clock.
+      direct.mockImplementation(async (_parcel, asked: string) => ({ ...local(asked), result: { status: 'in_transit', current_stage: 'in_transit',
+        last_update: null, last_update_local: '2026-09-10T09:00:00', last_status_text: 'In transit', summary_only: true, events: [] } }));
+      universal.mockResolvedValue(legs(history()));
+      const mark = vi.spyOn(stepRecorder, 'markLookup');
+      const result = await router.fetch(filed({ discovered_carrier: '17feia' }, { tracking_number: 'TEST1234' }), false);
+      expect(mark).toHaveBeenCalledExactlyOnceWith('17feia', 'summary_only');
+      expect(result.result).toMatchObject({ tracking_provider: 'Ship24', routing: { configured_carrier: 'unknown',
+        set_aside: { '17feia': { reason: 'local_clock' } } } });
+    });
+
     it.each([
       ['detection names', number, '17feia'],
       ['recognition found', '770000000000001', 'sto'],

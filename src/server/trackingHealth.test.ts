@@ -122,6 +122,16 @@ describe('tracking health evidence', () => {
     expect([...failed.values()]).toMatchObject([{ kind: 'direct', healthy: false, details: { category: 'indeterminate' } }]);
   });
 
+  it('counts a carrier\'s status alone that the check set aside as an answer of its own kind', async () => {
+    const samples = new Map<string, HealthSample>();
+    await observeTrackingHealth(samples, async () => {
+      healthStepRecorder.lookup({ carrier: 'gls-de', finalStep: 'direct', outcome: 'indeterminate', errorType: 'NoHistoryError', durationMs: 1,
+        attempts: 1, error: new NoHistoryError('gls-de', 'The carrier answered with its status alone', { reason: 'summary_only' }) });
+    });
+    expect([...samples.values()]).toEqual([expect.objectContaining({ subject: 'gls-de', healthy: true,
+      details: expect.objectContaining({ category: 'summary_only', reason: 'summary_only' }) })]);
+  });
+
   it('counts a provider with no history for a new parcel as an answer, and a capture failure as a failure', async () => {
     const samples = new Map<string, HealthSample>();
     const noHistory = new NoHistoryError('Postal Ninja', 'Postal Ninja has no available tracking history');

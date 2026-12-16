@@ -175,7 +175,7 @@ All tables and views here are service-role only.
   lookups ran a step has `lookup_trail`, the path they took: each carrier or provider asked, in
   order, with its steps and how each ended, such as `poste-italiane direct:challenge>browser:ok;
   17track api:ok` for a challenged lookup the browser answered, at most 24 steps. The step of an
-  answer recorded as one without history (below) ends `no_history`, not `ok`. A carrier
+  answer recorded as one without history (below) ends `no_history`, not `ok` (`summary_only` for a status alone). A carrier
   recognition asked whose lookup recorded no step of its own (DHL Express's recognition calls
   its mobile lookup directly) shows by its answer: `recognize:` and `known`, `unknown`,
   `failed` or `no_history`. It holds ids and outcome kinds, never a number.
@@ -900,7 +900,9 @@ Key JSON events:
   router's reason, such as `set_aside_local_clock`, `set_aside_refused_number` for a provider's parcel of a
   carrier that refuses the number, or `set_aside_elsewhere` for a carrier's parcel going to another country than the
   Add preflight's answer says), a reused number's earlier parcel (`older_parcel`), a provider's included, or a
-  recognition that knows the number only with no movement in 60 days (`older_answer`). A check holds its
+  recognition that knows the number only with no movement in 60 days (`older_answer`). One set aside that gave the
+  carrier's status alone (a `summary_only` result) is `summary_only` instead, reason `summary_only`, in health too,
+  which Postgres leaves out of the outage rate as it does `not_found`. A check holds its
   successful lookups until it ends, or until the same carrier's next step or lookup, so an answer set aside and taken
   in the end stays `success`. These three do not count as a source that showed the label answering without it
   (`scans_withdrawn`).
@@ -1420,10 +1422,11 @@ container.
 A step or lookup `outcome`, and a fallback's `reason`, is `ok` or the scraper's error kind
 (`not_found`, `rate_limited`, `transport`…). A provider with no history for the number yet,
 or a carrier's tracking that does not know the item or withholds its scans (`tracking_withheld`),
-is `no_history` rather than `indeterminate`, as routing and health monitoring count it. A step that hands the parcel to
+is `no_history` rather than `indeterminate`, as routing and health monitoring count it, and a carrier's status alone that
+the check set aside is `summary_only`. A step that hands the parcel to
 the group's unit abroad (DPD Germany placing it in France) is `handed_off`, and one our own pacing refused before any
 request (`reason` `self_paced`, Correios's seven reads in ten minutes) is `paced`, so `rate_limited` is the carrier's
-own refusal. The dashboard's failure panels leave both out.
+own refusal. The dashboard's failure panels leave these answers out.
 
 | Series | Answers |
 | --- | --- |

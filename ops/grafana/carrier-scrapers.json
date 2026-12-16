@@ -969,7 +969,7 @@
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
           "refId": "A",
-          "expr": "sum by (carrier) (increase(carrier_lookup_total{carrier=~\".*[A-Z].*\", outcome!~\"ok|not_found|no_history|input_required|invalid_input|handed_off|paced\"}[1h]))",
+          "expr": "sum by (carrier) (increase(carrier_lookup_total{carrier=~\".*[A-Z].*\", outcome!~\"ok|not_found|no_history|summary_only|input_required|invalid_input|handed_off|paced\"}[1h]))",
           "legendFormat": "{{carrier}}",
           "range": true
         }
@@ -1938,7 +1938,7 @@
         {
           "datasource": {"type": "prometheus", "uid": "${datasource}"},
           "refId": "A",
-          "expr": "(sum(increase(carrier_lookup_total{carrier=~\"$carrier\", outcome!~\"ok|not_found|no_history|input_required|invalid_input|handed_off|paced\"}[$__range])) or vector(0)) / sum(increase(carrier_lookup_total{carrier=~\"$carrier\"}[$__range]))",
+          "expr": "(sum(increase(carrier_lookup_total{carrier=~\"$carrier\", outcome!~\"ok|not_found|no_history|summary_only|input_required|invalid_input|handed_off|paced\"}[$__range])) or vector(0)) / sum(increase(carrier_lookup_total{carrier=~\"$carrier\"}[$__range]))",
           "instant": true,
           "range": false
         }
@@ -3071,6 +3071,10 @@
                 "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "light-blue"}}]
               },
               {
+                "matcher": {"id": "byName", "options": "summary_only"},
+                "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "super-light-blue"}}]
+              },
+              {
                 "matcher": {"id": "byName", "options": "input_required"},
                 "properties": [{"id": "color", "value": {"mode": "fixed", "fixedColor": "light-purple"}}]
               },
@@ -3141,7 +3145,7 @@
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
               "refId": "A",
-              "expr": "sum by (carrier, outcome) (increase(carrier_lookup_total{carrier=~\"$carrier\", outcome!~\"ok|not_found|no_history|input_required|invalid_input|handed_off|paced\"}[1h]))",
+              "expr": "sum by (carrier, outcome) (increase(carrier_lookup_total{carrier=~\"$carrier\", outcome!~\"ok|not_found|no_history|summary_only|input_required|invalid_input|handed_off|paced\"}[1h]))",
               "legendFormat": "{{carrier}} {{outcome}}",
               "range": true
             }
@@ -3230,7 +3234,7 @@
             {
               "datasource": {"type": "prometheus", "uid": "${datasource}"},
               "refId": "A",
-              "expr": "sum by (carrier, step, error_type, reason) (increase(carrier_step_total{carrier=~\"$carrier\", outcome!~\"ok|not_found|no_history|input_required|invalid_input|handed_off|paced\"}[1h]))",
+              "expr": "sum by (carrier, step, error_type, reason) (increase(carrier_step_total{carrier=~\"$carrier\", outcome!~\"ok|not_found|no_history|summary_only|input_required|invalid_input|handed_off|paced\"}[1h]))",
               "legendFormat": "{{carrier}} {{step}} {{error_type}} {{reason}}",
               "range": true
             }

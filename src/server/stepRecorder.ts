@@ -6,7 +6,7 @@ import { NoHistoryError } from 'universal-parcel-scraper';
 import type { LookupRecord, StepRecord, StepRecorder } from 'universal-parcel-scraper/node';
 import { combineRecorders, errorTypeOf, outcomeOf } from 'universal-parcel-scraper/node';
 import { healthStepRecorder } from './trackingHealth';
-import { selfPacedRefusal } from './trackingFailure';
+import { SUMMARY_ONLY, selfPacedRefusal } from './trackingFailure';
 import { currentLookupPurpose, prometheusStepRecorder, stepOutcome, type PurposedLookup } from './metrics';
 import {
   errorDetails, initObservability, logOperationalEvent, reportRoutingEvent, reportTrackingLookup, reportTrackingStep, trackingAttemptId,
@@ -29,7 +29,7 @@ function metric(operation: () => void): void {
 }
 
 /** Answers about the number rather than failures: the carrier or provider was reached and replied. */
-const ANSWERS = new Set(['not_found', 'no_history', 'input_required', 'invalid_input', 'handed_off']);
+const ANSWERS = new Set(['not_found', 'no_history', SUMMARY_ONLY, 'input_required', 'invalid_input', 'handed_off']);
 
 /**
  * Whether the step a recovery falls back from answered: China Post's prompt for phone digits, or DPD Germany placing
@@ -155,17 +155,20 @@ const heldLookups = new AsyncLocalStorage<{ carrier: string; records: { record: 
  * Why Peek recorded a successful lookup as one without history (`no_history`): the carrier's answer
  * held nothing (`empty_answer`), was set aside (`set_aside_` and the router's reason, such as
  * `set_aside_local_clock`), was an earlier parcel's under a reused number (`older_parcel`), or showed
- * no movement within recognition's 60 days (`older_answer`).
+ * no movement within recognition's 60 days (`older_answer`). A set-aside answer that gave the carrier's
+ * status alone (`summary_only`) is counted as its own outcome, `summary_only`.
  */
-export type LookupVerdict = 'empty_answer' | `set_aside_${string}` | 'older_parcel' | 'older_answer';
+export type LookupVerdict = 'empty_answer' | `set_aside_${string}` | typeof SUMMARY_ONLY | 'older_parcel' | 'older_answer';
 
 /** Whether a lookup's reason is one of Peek's verdicts on an answer, not the carrier's own. */
 export function lookupVerdict(reason: string | undefined): boolean {
-  return reason === 'empty_answer' || reason === 'older_parcel' || reason === 'older_answer' || Boolean(reason?.startsWith('set_aside_'));
+  return reason === 'empty_answer' || reason === 'older_parcel' || reason === 'older_answer' || reason === SUMMARY_ONLY
+    || Boolean(reason?.startsWith('set_aside_'));
 }
 
 const VERDICT_MESSAGES: Record<string, string> = {
   empty_answer: 'The carrier answered with an empty result',
+  summary_only: 'The carrier answered with its status alone, which Peek set aside',
   older_parcel: 'The carrier answered with an older parcel for this number',
   older_answer: 'The carrier answered with no movement in recognition\'s 60 days',
 };
@@ -200,7 +203,10 @@ export function hostStepRecorder(): StepRecorder {
   };
 }
 
-/** A successful lookup recorded as an answer without history, as every sink records an adapter's NoHistoryError. */
+/**
+ * A successful lookup recorded as an answer without history, as every sink records an adapter's NoHistoryError
+ * (`summary_only` for a status alone, metrics.ts).
+ */
 function withoutHistory(record: LookupRecord, verdict: LookupVerdict): LookupRecord {
   const error = new NoHistoryError(record.carrier, VERDICT_MESSAGES[verdict] ?? 'Peek set the carrier\'s answer aside', { reason: verdict });
   return { ...record, outcome: outcomeOf(error), errorType: errorTypeOf(error), error };

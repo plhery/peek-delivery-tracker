@@ -12,6 +12,7 @@ vi.mock('@sentry/node', () => ({ metrics }));
 vi.mock('./observability', () => observability);
 
 const { sentryStepRecorder, addStepRecorder, hostStepRecorder, lookupVerdict, markLookup, unmarkLookups, withHeldLookups, withLookupVerdicts } = await import('./stepRecorder');
+const { stepOutcome } = await import('./metrics');
 
 describe('sentryStepRecorder', () => {
   beforeEach(() => {
@@ -241,6 +242,24 @@ describe('sentryStepRecorder', () => {
     expect(observability.reportTrackingLookup).toHaveBeenLastCalledWith('usps', 'success', undefined);
   });
 
+  it('records a carrier\'s status alone that the check set aside as its own outcome, everywhere', async () => {
+    const extra = { step: vi.fn(), lookup: vi.fn() };
+    addStepRecorder(extra);
+    const recorder = hostStepRecorder();
+    await withLookupVerdicts(async () => {
+      recorder.lookup({ carrier: 'gls-de', finalStep: 'direct', outcome: 'ok', errorType: null, durationMs: 1, attempts: 1 });
+      markLookup('gls-de', 'summary_only');
+    });
+    const [record] = extra.lookup.mock.lastCall!;
+    expect(record).toMatchObject({ carrier: 'gls-de', outcome: 'indeterminate', errorType: 'NoHistoryError', error: { reason: 'summary_only' } });
+    expect(stepOutcome(record.outcome, record.error)).toBe('summary_only');
+    expect(observability.logOperationalEvent).toHaveBeenCalledWith('tracking_scrape',
+      expect.objectContaining({ carrier: 'gls-de', phase: 'total', outcome: 'summary_only' }));
+    expect(observability.reportTrackingLookup).toHaveBeenCalledWith('gls-de', 'summary_only', expect.any(String));
+    // A carrier's own NoHistoryError stays an answer without history.
+    expect(stepOutcome('indeterminate', new NoHistoryError('gls-de', 'No scans', { reason: 'no_history' }))).toBe('no_history');
+  });
+
   it('records an answer the check set aside, or an older shipment\'s, as one without history, everywhere', async () => {
     const extra = { step: vi.fn(), lookup: vi.fn() };
     addStepRecorder(extra);
@@ -275,7 +294,7 @@ describe('sentryStepRecorder', () => {
     markLookup('ups', 'older_parcel');
     recorder.lookup({ ...ok, carrier: 'ups' });
     expect(sent().at(-1)).toBe('ups:ok:');
-    expect(['empty_answer', 'older_parcel', 'older_answer', 'set_aside_undated'].every(lookupVerdict)).toBe(true);
+    expect(['empty_answer', 'older_parcel', 'older_answer', 'set_aside_undated', 'summary_only'].every(lookupVerdict)).toBe(true);
     expect([undefined, 'not_found', 'several_parcels'].some(lookupVerdict)).toBe(false);
   });
 });

@@ -194,6 +194,11 @@ describe('dedicated carrier dispatch', () => {
       lookups: { 'fan-courier': 'no_history', brt: 'success' }, trail: 'fan-courier direct:no_history; brt direct:ok',
       outcome: 'not_found', withdrawn: false,
     });
+    // One that gave the carrier's status alone is its own outcome.
+    expect(await check((carrier) => markLookup(carrier, 'summary_only'))).toEqual({
+      lookups: { 'fan-courier': 'summary_only', brt: 'success' }, trail: 'fan-courier direct:summary_only; brt direct:ok',
+      outcome: 'summary_only', withdrawn: false,
+    });
     // One the check took in the end answered.
     expect(await check((carrier) => { markLookup(carrier, 'set_aside_local_clock'); unmarkLookups(carrier); })).toEqual({
       lookups: { 'fan-courier': 'success', brt: 'success' }, trail: 'fan-courier direct:ok; brt direct:ok', outcome: 'ok', withdrawn: false,

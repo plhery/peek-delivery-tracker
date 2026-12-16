@@ -1,4 +1,4 @@
-import { CarrierError, carrierErrorKind, isPlaceholderNumber } from 'universal-parcel-scraper';
+import { CarrierError, NoHistoryError, carrierErrorKind, isPlaceholderNumber } from 'universal-parcel-scraper';
 import { PLACEHOLDER_NUMBER } from '../lib/messages';
 
 /**
@@ -30,6 +30,17 @@ export const WITHHELD_REASON = 'tracking_withheld';
  * parcel is no longer its own.
  */
 export const HANDED_OFF_REASONS: ReadonlySet<string> = new Set(['other_country']);
+
+/**
+ * Peek's verdict on a carrier's answer that gave its status alone (`summary_only`) and that the check set aside: the
+ * carrier answered, so it is counted as its own outcome, `summary_only`, not as one without history (stepRecorder.ts).
+ */
+export const SUMMARY_ONLY = 'summary_only' as const;
+
+/** Whether an error is Peek's record of a set-aside answer that gave the carrier's status alone. */
+export function summaryOnlyAnswer(error: unknown): boolean {
+  return error instanceof NoHistoryError && error.reason === SUMMARY_ONLY;
+}
 
 /**
  * A carrier's verification its adapter declines on purpose rather than guess at: JD's browser

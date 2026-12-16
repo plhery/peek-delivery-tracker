@@ -6,7 +6,7 @@ import { Counter, Gauge, Histogram, Registry, collectDefaultMetrics, type LabelV
 import { CarrierError, NoHistoryError } from 'universal-parcel-scraper';
 import { METRICS, type LookupRecord, type StepOutcome, type StepRecord, type StepRecorder } from 'universal-parcel-scraper/node';
 import { initObservability } from './observability';
-import { HANDED_OFF_REASONS, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal } from './trackingFailure';
+import { HANDED_OFF_REASONS, SUMMARY_ONLY, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, summaryOnlyAnswer } from './trackingFailure';
 
 /**
  * Prometheus sink for carrier telemetry. Labels are deliberately
@@ -580,13 +580,15 @@ function count<L extends string>(counter: Counter<L>, name: string, labels: Labe
  * that does not know the item, has answered (`no_history`), and so has one that
  * places the parcel with its group's unit abroad (`handed_off`), so they are
  * told apart from the indeterminate failures their kind files them under, as
- * routing and health do.
+ * routing and health do. So has a carrier whose answer gave its status alone,
+ * which the check set aside (`summary_only`).
  */
 export function stepOutcome(outcome: StepOutcome, error: unknown): string {
   if (outcome !== 'indeterminate') return outcome;
   let current = error;
   for (let depth = 0; current instanceof Error && depth < 8; depth++, current = current.cause) {
     if (current instanceof CarrierError) {
+      if (summaryOnlyAnswer(current)) return SUMMARY_ONLY;
       if (current instanceof NoHistoryError || UNKNOWN_ITEM_REASONS.has(current.reason ?? '')) return 'no_history';
       return HANDED_OFF_REASONS.has(current.reason ?? '') ? 'handed_off' : outcome;
     }

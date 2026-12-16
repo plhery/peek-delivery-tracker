@@ -17,7 +17,7 @@ import { healthMessage, healthReviewSignal, observeTrackingHealth, type HealthSa
 import { lookupVerdict, withLookupVerdicts } from './stepRecorder';
 import { SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient } from './supabase';
 import { isRecord, type JsonObject } from './types';
-import { ABSTAINED_REASONS, PLACEHOLDER_NUMBER, trackingFailureCode } from './trackingFailure';
+import { ABSTAINED_REASONS, PLACEHOLDER_NUMBER, SUMMARY_ONLY, trackingFailureCode } from './trackingFailure';
 import { trackingSupportGap, trackingSupportStart } from './trackingSupport';
 
 /**
@@ -294,12 +294,12 @@ export class TrackingSyncAudit {
     this.#lookups.set(key, outcome.slice(0, 40));
     if (reason && outcome !== 'success') this.#lookupReasons.set(key, reason.slice(0, 100));
     else this.#lookupReasons.delete(key);
-    // An answer Peek recorded as one without history shows so in the trail, not as the step's `ok`.
-    if (outcome === 'no_history' && lookupVerdict(reason)) {
+    // An answer Peek recorded as one without history, or as a status alone, shows so in the trail, not as the step's `ok`.
+    if ((outcome === 'no_history' || outcome === SUMMARY_ONLY) && lookupVerdict(reason)) {
       const name = carrier.slice(0, 40);
       const run = [...this.#trail].reverse().find((entry) => entry.carrier === name && entry.steps.some((step) => step.endsWith(':ok')));
       const index = run ? run.steps.map((step) => step.endsWith(':ok')).lastIndexOf(true) : -1;
-      if (run && index >= 0) run.steps[index] = `${run.steps[index]!.slice(0, -':ok'.length)}:no_history`;
+      if (run && index >= 0) run.steps[index] = `${run.steps[index]!.slice(0, -':ok'.length)}:${outcome}`;
     }
   };
 

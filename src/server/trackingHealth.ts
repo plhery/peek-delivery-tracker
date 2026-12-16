@@ -2,7 +2,7 @@ import 'server-only';
 import { AsyncLocalStorage } from 'node:async_hooks';
 import { CarrierError, IndeterminateError, NoHistoryError, TransportError, UpstreamHttpError } from 'universal-parcel-scraper';
 import type { LookupRecord, StepRecord } from 'universal-parcel-scraper/node';
-import { HANDED_OFF_REASONS, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, sharedQuotaRefusal } from './trackingFailure';
+import { HANDED_OFF_REASONS, SUMMARY_ONLY, UNKNOWN_ITEM_REASONS, carrierErrorReason, selfPacedRefusal, sharedQuotaRefusal, summaryOnlyAnswer } from './trackingFailure';
 import { proxyTunnelStatus } from './trackingProxy';
 import type { JsonObject } from './types';
 
@@ -24,11 +24,11 @@ const confirmations = new AsyncLocalStorage<true>();
 /** A browser capture that failed: the lookup's own fault, not the carrier's answer. */
 const CAPTURE_FAILURES = new Set(['capture_missing', 'capture_unreadable']);
 /**
- * A clean not-found or a missing input is a working transport that answered,
- * so it is recorded healthy and lets an incident recover. Postgres leaves
+ * A clean not-found, a carrier's status alone that the check set aside, or a missing input is a working transport
+ * that answered, so it is recorded healthy and lets an incident recover. Postgres leaves
  * these categories out of the outage rate so they cannot mask a real outage.
  */
-const answered = new Set(['ok', 'not_found', 'input_required']);
+const answered = new Set(['ok', 'not_found', SUMMARY_ONLY, 'input_required']);
 /** The reasons a carrier's own answer gives for its tracking being down, as carrier_outages() counts them. */
 const CARRIER_DOWN_REASONS: ReadonlySet<string> = new Set(['carrier_unavailable', 'maintenance_page']);
 
@@ -68,6 +68,8 @@ function category(record: StepRecord | LookupRecord): string {
   let current = record.error;
   for (let depth = 0; current instanceof Error && depth < 8; depth++, current = current.cause) {
     if (current instanceof CarrierError) {
+      // A carrier's status alone that the check set aside is an answer of its own kind, kept out of the outage rate too.
+      if (summaryOnlyAnswer(current)) return SUMMARY_ONLY;
       if (current instanceof NoHistoryError || UNKNOWN_ITEM_REASONS.has(current.reason ?? '') || notReady(current)) return 'not_found';
       if (HANDED_OFF_REASONS.has(current.reason ?? '')) return 'handed_off';
       // So is a number that names several parcels, such as an Australia Post consignment of

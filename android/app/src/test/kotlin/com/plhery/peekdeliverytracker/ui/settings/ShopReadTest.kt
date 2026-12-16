@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.test.SemanticsNodeInteraction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -19,6 +20,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.OrdersOwner
 import com.plhery.peekdeliverytracker.core.ShopConnections
+import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.SHOP_SHARED
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -48,6 +50,7 @@ import com.plhery.peekdeliverytracker.ui.settings.FakeShop.NOTEBOOK
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.ORDERS
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.key
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.track
+import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.amazon
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
 import java.io.IOException
 import java.time.Duration
@@ -67,13 +70,14 @@ import org.robolectric.annotation.GraphicsMode
 
 /**
  * A read of Amazon's site, against a local fake shop ([FakeShop]): Read now on Amazon's screen, once a site is connected
- * on this device, reads its orders and their Track pages in a page out of sight, then offers the packages to pick, those
- * on their way ticked; Add adds them as the shop's parcels, sends what the Track page said of one the phone follows, and
- * keeps an order not shipped yet. Each later read sends it again. Where the shop gives a share link for the package it
- * delivers itself, Add adds it by that link, for Peek's server to follow. A page the reader doesn't recognise fails; a
- * sign-in or check hands over to the sign-in frame. The server hears how each read ended, and the pick list and Add are
- * counted. The lines show as the parcel cards of the main screen; the parcels a read finds in Peek are given their shop
- * and items; and the site's row shows its last list again without reading.
+ * on this device, reads its orders and their Track pages in a page out of sight, adds by itself the packages on their way
+ * and keeps the orders not shipped yet that the reader was never shown, then lists them with the others to pick; Add
+ * adds those ticked alike. A parcel added sends what the Track page said of one the phone follows, and each later read
+ * sends it again. Where the shop gives a share link for the package it delivers itself, the parcel is added by that
+ * link, for Peek's server to follow. A page the reader doesn't recognise fails; a sign-in or check hands over to the
+ * sign-in frame. The server hears how each read ended, and the list, what a read adds and Add are counted. The lines
+ * show as the parcel cards of the main screen; the parcels a read finds in Peek are given their shop and items; and the
+ * site's row shows its last list again without reading.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -135,6 +139,11 @@ class ShopReadTest {
 
     private fun words(tag: String) = node(tag).fetchSemanticsNode().config.getOrNull(SemanticsProperties.Text)?.joinToString()
 
+    private fun shows(text: String) = compose.onAllNodes(hasText(text)).fetchSemanticsNodes().isNotEmpty()
+
+    /** The reader was shown the site's lines in an earlier list: a read adds none of them by itself. */
+    private fun shownBefore(owner: UUID = account) = ShopImports(defaults).saw(owner, "amazon.fr", lines)
+
     /** What TalkBack hears of a line: its card, then whether it is in Peek. */
     private fun heard(tag: String) = node(tag).fetchSemanticsNode().config.let { config ->
         (config.getOrNull(SemanticsProperties.ContentDescription).orEmpty() + listOfNotNull(config.getOrNull(SemanticsProperties.StateDescription)))
@@ -161,6 +170,7 @@ class ShopReadTest {
     private val notebook = shopReadPickTag("$NOTEBOOK/")
     private val giftCard = shopReadPickTag("$GIFT_CARD/")
     private val lamp = shopReadPickTag(key(LAMP, "S4"))
+    private val lines = setOf(key(KETTLE, "S1"), key(KETTLE, "S2"), "$NOTEBOOK/", key(LAMP, "S4"))
 
     private companion object {
         const val KETTLE_NAME = "Synthetic kettle, 1.7 litres, brushed steel with a blue light"
@@ -168,10 +178,14 @@ class ShopReadTest {
         const val SHARE_URL = "https://www.amazon.fr/progress-tracker/package/share/?shareToken=synth-tea&vt=SHARED_PACKAGE_TRACKING"
     }
 
+    /** Lines the reader was shown before: none is added by itself, and the list offers them, those on their way ticked. */
     @Test
-    fun aReadOffersThePackagesAndAddsThoseTicked() {
+    fun aReadOffersThePackagesShownBeforeAndAddsThoseTicked() {
+        shownBefore()
         read(FakeShop.pages()) { addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending } }
         assertTrue(exists(SHOP_READ_PICK))
+        assertTrue(counted("shop-import-auto-add").isEmpty())
+        assertTrue(shows(localizer.text("shopImport.pick.title")))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
 
@@ -209,6 +223,7 @@ class ShopReadTest {
 
         press(SHOP_READ_ADD)
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-add"))
+        assertTrue(counted("shop-import-auto-add").isEmpty())
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
         assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), source.shopSites)
         assertTrue(source.additions.first().label.startsWith("Synthetic kettle"))
@@ -226,14 +241,99 @@ class ShopReadTest {
     }
 
     /**
+     * Lines the reader was never shown: the read adds by itself those on their way and keeps the order not shipped yet,
+     * each counted, then stops on its list under "3 Amazon packages added", the lines added in Peek, and Done; the
+     * delivered lamp waits to be ticked, which brings back Not now and Add. The server hears the read found lines to add,
+     * and the next read adds nothing more.
+     */
+    @Test
+    fun aReadAddsByItselfWhatIsOnItsWayAndKeepsWhatIsntShipped() {
+        read(FakeShop.pages()) { addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending } }
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertTrue("keep Paperback notebook from Amazon 2026-12-09 ordered" in source.parcelOrdersClient.requests)
+        assertEquals(List<String?>(3) { "amazon.fr" }, counted("shop-import-auto-add"))
+        assertTrue(counted("shop-import-add").isEmpty())
+        assertEquals(setOf(key(KETTLE, "S1"), key(KETTLE, "S2"), "$NOTEBOOK/"), source.shopImports.of(account, "amazon.fr").keys)
+        // What the tea's Track page said goes with it, as with Add.
+        assertEquals(source.parcels.value.single { it.trackingNumber == AMAZON_NUMBER }.id, source.shopImportFake.readings.single().first)
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+
+        assertTrue(exists(SHOP_READ_PICK))
+        assertTrue(shows("3 Amazon packages added"))
+        assertTrue(shows(localizer.text("shopImport.added.line")))
+        assertFalse(shows(localizer.text("shopImport.pick.title")))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        for (line in listOf(kettle, tea, notebook)) {
+            assertNull(tick(line))
+            assertTrue(heard(line), heard(line).endsWith(localizer.text("shopImport.pick.inPeek")))
+        }
+        assertEquals(ToggleableState.Off, tick(lamp))
+        assertTrue(exists(SHOP_READ_ALL))
+        // Nothing ticked: Done alone.
+        assertEquals("Done", words(SHOP_READ_DONE))
+        assertFalse(exists(SHOP_READ_ADD))
+        assertFalse(exists(SHOP_READ_NOT_NOW))
+        // The lines shown are seen now: the next read adds none it left out.
+        assertEquals(lines, source.shopImports.seen(account, "amazon.fr"))
+
+        tap(lamp)
+        assertEquals("Add 1 parcel", words(SHOP_READ_ADD))
+        assertTrue(exists(SHOP_READ_NOT_NOW))
+        assertFalse(exists(SHOP_READ_DONE))
+        tap(lamp)
+        press(SHOP_READ_DONE)
+        assertFalse(exists(SHOP_READ))
+
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        assertEquals(3, counted("shop-import-auto-add").size)
+        assertEquals(2, source.additions.size)
+        assertTrue(shows(localizer.text("shopImport.pick.title")))
+        assertEquals(ToggleableState.Off, tick(lamp))
+    }
+
+    /**
+     * A read whose lines all went in by themselves stops on its list, where one whose lines were all in Peek already
+     * hands over to the shop's next site at once: "3 Amazon packages added" and Done, which goes on to the next site.
+     */
+    @Test
+    fun aReadThatAddedEverythingStopsOnItsListAndDoneGoesOn() {
+        val pages = FakeShop.pages()
+        read({ url -> if ("amazon.de" in url) FakeShop.nothing()[url.replace("amazon.de", "amazon.fr")] else pages[url] }) {
+            shopImportFake.offer = offer(amazon(open = listOf("amazon.fr", "amazon.de")))
+            shopConnections.connected(account, "amazon", "amazon.de", background = true)
+            // The delivered lamp is in Peek already.
+            parcels.value = parcels.value + DemoCards.parcels().first().copy(id = UUID(0, 99), trackingNumber = LAMP_NUMBER)
+        }
+        assertTrue(exists(SHOP_READ_ALL_IN_PEEK))
+        assertTrue(shows("3 Amazon packages added"))
+        assertTrue(shows(localizer.text("shopImport.added.line")))
+        assertFalse(shows(localizer.text("shopImport.allInPeek.title")))
+        assertFalse(exists(SHOP_READ_ALL))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        assertEquals(1, source.shopPages.made.size)
+
+        press(SHOP_READ_DONE)
+        repeat(10) { settle() }
+        assertEquals(
+            listOf("amazon.fr" to ShopReadResultRequestOutcome.Read, "amazon.de" to ShopReadResultRequestOutcome.Nothing),
+            source.shopImportFake.results,
+        )
+        assertTrue(exists(SHOP_READ_NOTHING))
+    }
+
+    /**
      * A guest reads as an account does, under this phone's guest owner: the parcels added are the shop's lookups, at the
      * pace the server takes a guest's (six a minute), the order not shipped is kept on this phone with its shop, day and
-     * stage, the Track page's reading goes through the guest's client, and nothing offers to send a page.
+     * stage, the Track page's reading goes through the guest's client, and nothing offers to send a page. The lines were
+     * shown before, so that Add adds them.
      */
     @Test
     fun aGuestReadsAddsAtTheGuestsPaceAndKeepsTheOrderOnThePhone() {
         // A week after the notebook was ordered, so the phone keeps its day.
         AppClock.source = { Instant.parse("2026-12-14T09:00:00Z") }
+        shownBefore(GUEST_SHOP_OWNER)
         read(FakeShop.pages(), guest = true) { addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending } }
         assertEquals(shopProfile(GUEST_SHOP_OWNER, "amazon.fr"), source.shopPages.made.single().profile)
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
@@ -273,7 +373,7 @@ class ShopReadTest {
     @Test
     fun aParcelThePhoneFollowsMovesOnAtEachRead() {
         read(FakeShop.pages()) { addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending } }
-        press(SHOP_READ_ADD)
+        press(SHOP_READ_DONE)
         assertFalse(exists(SHOP_READ))
         tap(SHOP_IMPORT_READ_NOW)
         repeat(10) { settle() }
@@ -286,8 +386,8 @@ class ShopReadTest {
     }
 
     /**
-     * Amazon delivers the tea itself: the shop is asked for its share link, as its Share button does, and Add adds it as
-     * a parcel Peek's server follows by that link, counted. Nothing is sent of its Track page.
+     * Amazon delivers the tea itself: the shop is asked for its share link, as its Share button does, and the read adds
+     * it as a parcel Peek's server follows by that link, counted. Nothing is sent of its Track page.
      */
     @Test
     fun aParcelTheShopDeliversIsAddedByItsShareLink() {
@@ -302,8 +402,7 @@ class ShopReadTest {
         }
         assertTrue(exists(SHOP_READ_PICK))
         assertEquals(1, source.shopPages.made.single().scripts.count { it == SHOP_SHARED })
-        assertEquals(ToggleableState.On, tick(tea))
-        press(SHOP_READ_ADD)
+        assertNull(tick(tea))
         assertEquals(listOf(CARRIER_NUMBER, "synth-tea"), source.additions.map { it.trackingNumber })
         val byLink = source.additions.last()
         assertEquals(CarrierId.AmazonOrder, byLink.carrier)
@@ -314,7 +413,7 @@ class ShopReadTest {
         assertTrue(source.shopImportFake.readings.isEmpty())
     }
 
-    /** The shop gives no link: counted, and the tea is added by its number as before, followed from the phone. */
+    /** The shop gives no link: counted, and the read adds the tea by its number, followed from the phone. */
     @Test
     fun aShareLinkTheShopDoesntGiveIsCountedAndTheParcelAddedByItsNumber() {
         ShopRead.links.clear()
@@ -324,7 +423,6 @@ class ShopReadTest {
             shopPages.shared = { """{"link":null}""" }
         }
         assertEquals(listOf<String?>("refused"), counted("shop-import-share-failed"))
-        press(SHOP_READ_ADD)
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
         assertEquals(1, source.shopImportFake.readings.size)
     }
@@ -338,7 +436,6 @@ class ShopReadTest {
             shopPages.shared = { """{"link":"https://amzn.eu/d/synthTea"}""" }
             shopLinkFailure = IOException("Offline")
         }
-        press(SHOP_READ_ADD)
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
         assertEquals(listOf<String?>("unresolved"), counted("shop-import-share-failed"))
         assertTrue(counted("shop-import-shared").isEmpty())
@@ -346,11 +443,12 @@ class ShopReadTest {
 
     /**
      * A number already in Peek shows that parcel's own card, held still, with the full name of what the shop says it holds
-     * under its name, and says it is in Peek; Not now closes, adding nothing.
+     * under its name, and says it is in Peek; Not now closes, adding nothing of the lines shown before.
      */
     @Test
     fun aNumberInPeekShowsItsParcelAndNotNowAddsNothing() {
         val parcel = DemoCards.parcels().first()
+        shownBefore()
         read(FakeShop.pages(carrierNumber = parcel.trackingNumber))
         assertNull(tick(kettle))
         val line = heard(kettle)
@@ -363,16 +461,27 @@ class ShopReadTest {
         assertTrue(counted("shop-import-add").isEmpty())
     }
 
-    /** A line that can't be added stays ticked, the others go in, and why shows under the list. */
+    /**
+     * A line the read can't add stays ticked, the others go in, and why shows under the list; Add tries it again. The
+     * server still hears the read found lines to add.
+     */
     @Test
     fun aLineThatCantBeAddedSaysWhy() {
         read(FakeShop.pages()) { parcelOrdersClient.keepFailure = IOException("Offline") }
-        press(SHOP_READ_ADD)
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(List<String?>(2) { "amazon.fr" }, counted("shop-import-auto-add"))
         assertTrue(exists(SHOP_READ_ERROR))
+        assertTrue(shows("2 Amazon packages added"))
         assertEquals(ToggleableState.On, tick(notebook))
         assertNull(tick(kettle))
         assertEquals("Add 1 parcel", words(SHOP_READ_ADD))
+        assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+
+        source.parcelOrdersClient.keepFailure = null
+        press(SHOP_READ_ADD)
+        assertTrue("keep Paperback notebook from Amazon 2026-12-09 ordered" in source.parcelOrdersClient.requests)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-add"))
+        assertFalse(exists(SHOP_READ))
     }
 
     @Test
@@ -386,14 +495,15 @@ class ShopReadTest {
     }
 
     /**
-     * Once every package found is in Peek, the next read still lists them, greyed, and says they are all in Peek rather
-     * than that no order is on its way; Done closes it.
+     * Once every package found is in Peek (the read added three, the reader the lamp), the next read still lists them,
+     * greyed, and says they are all in Peek rather than that no order is on its way; Done closes it.
      */
     @Test
     fun ordersAllInPeekAreListedAsSuch() {
         read(FakeShop.pages())
         tap(SHOP_READ_ALL)
         press(SHOP_READ_ADD)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER, LAMP_NUMBER), source.additions.map { it.trackingNumber })
         assertFalse(exists(SHOP_READ))
         tap(SHOP_IMPORT_READ_NOW)
         repeat(10) { settle() }
@@ -405,6 +515,7 @@ class ShopReadTest {
             assertNull(tick(line))
         }
         assertEquals(ShopReadResultRequestOutcome.Nothing, source.shopImportFake.results.last().second)
+        assertTrue(shows(localizer.text("shopImport.allInPeek.title")))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
         press(SHOP_READ_DONE)
         assertFalse(exists(SHOP_READ))
@@ -499,7 +610,7 @@ class ShopReadTest {
         val kept = source.shopImports.kept(account, "amazon.fr")
         assertNotNull(kept)
         assertEquals(3, kept!!.readings.size)
-        press(SHOP_READ_NOT_NOW)
+        press(SHOP_READ_DONE)
         assertFalse(exists(SHOP_READ))
 
         tap(shopImportSiteOpenTag("amazon.fr"))
@@ -510,8 +621,11 @@ class ShopReadTest {
         assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), counted("shop-import-pick-shown"))
         assertTrue(words(SHOP_READ_KEPT).orEmpty().startsWith("Read "))
         assertFalse(exists(SHOP_READ_SEND_OFFER))
-        assertEquals(ToggleableState.On, tick(kettle))
+        // The kettle the read added is in Peek; a list shown again adds nothing by itself.
+        assertNull(tick(kettle))
         assertEquals(ToggleableState.Off, tick(lamp))
+        assertTrue(shows(localizer.text("shopImport.pick.title")))
+        assertEquals(3, counted("shop-import-auto-add").size)
 
         tap(SHOP_READ_AGAIN_KEPT)
         repeat(10) { settle() }
@@ -529,7 +643,7 @@ class ShopReadTest {
     @Test
     fun aKeptListShowsWhatWasAddedSinceAndGoesWithTheSite() {
         read(FakeShop.pages())
-        press(SHOP_READ_ADD)
+        press(SHOP_READ_DONE)
         assertFalse(exists(SHOP_READ))
 
         tap(shopImportSiteOpenTag("amazon.fr"))
@@ -540,7 +654,7 @@ class ShopReadTest {
         // The notebook's card is its order's: the order's day and status, not the shop's line.
         assertEquals("Amazon, ordered Wed 9 Dec, Paperback notebook, Waiting for Amazon to ship, ${localizer.text("shopImport.pick.inPeek")}", heard(notebook))
         assertEquals(ToggleableState.Off, tick(lamp))
-        press(SHOP_READ_NOT_NOW)
+        press(SHOP_READ_DONE)
 
         tap(shopImportSiteMenuTag("amazon.fr"))
         press(SHOP_IMPORT_SITE_DISCONNECT)
@@ -555,6 +669,7 @@ class ShopReadTest {
     @Test
     fun aReadDescribesTheParcelsItFindsInPeekOnce() {
         val parcel = DemoCards.parcels().first()
+        shownBefore()
         read(FakeShop.pages(carrierNumber = parcel.trackingNumber)) { describeFailure = IOException("Offline") }
         assertTrue(source.descriptions.isEmpty())
         assertTrue(counted("shop-import-described").isEmpty())
@@ -574,13 +689,12 @@ class ShopReadTest {
     }
 
     /**
-     * A parcel added from the list is described as it goes in: the kettle's, whose name is its item cut short, has the
-     * full name in its note; the shop is named on each; an order kept without a number isn't a parcel to describe.
+     * A parcel a read adds is described as it goes in: the kettle's, whose name is its item cut short, has the full name
+     * in its note; the shop is named on each; an order kept without a number isn't a parcel to describe.
      */
     @Test
-    fun aParcelAddedFromTheListIsDescribedAsItGoesIn() {
+    fun aParcelAddedByAReadIsDescribedAsItGoesIn() {
         read(FakeShop.pages())
-        press(SHOP_READ_ADD)
         val kettleParcel = source.parcels.value.single { it.trackingNumber == CARRIER_NUMBER }
         val teaParcel = source.parcels.value.single { it.trackingNumber == AMAZON_NUMBER }
         assertEquals(

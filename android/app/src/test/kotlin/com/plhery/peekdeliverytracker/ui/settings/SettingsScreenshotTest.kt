@@ -72,7 +72,7 @@ import org.robolectric.Shadows.shadowOf
  * rows before the server answers and their pages waiting for the offer; Add parcels by email's row, its page in light
  * and dark, and Gmail's steps open on its confirmation; Server's sheet on Peek's server, with a server found, one that
  * couldn't be reached, and on another server, in light and dark; a read of a shop's orders, the packages to
- * pick from in light and dark, and a read with nothing to pick.
+ * pick from in light and dark, what a read added by itself in light and dark, and a read with nothing to pick.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -392,19 +392,26 @@ class SettingsScreenshotTest {
         compose.screenshot("settings_shop_sign_in_failed_dark")
     }
 
-    /** Amazon connected on amazon.fr, Read now on its screen: a read of the local fake shop's [pages]. */
-    private fun readShop(dark: Boolean = false, pages: Map<String, String> = FakeShop.pages()) {
+    /**
+     * Amazon connected on amazon.fr, Read now on its screen: a read of the local fake shop's [pages]. Unless [fresh],
+     * the reader was shown its lines before, so the read adds none of them by itself.
+     */
+    private fun readShop(dark: Boolean = false, pages: Map<String, String> = FakeShop.pages(), fresh: Boolean = false) {
         show(dark = dark) {
             shopImportFake.offer = ShopImportFixtures.offer()
             shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
             shopConnections.connected(UUID(0, 7), "amazon", "amazon.fr", background = true)
             shopPages.shop = { pages[it] }
+            if (!fresh) shopImports.saw(UUID(0, 7), "amazon.fr", shownBefore)
         }
         tap(SETTINGS_SHOP_IMPORT)
         tap(shopImportShopTag("amazon"))
         tap(SHOP_IMPORT_READ_NOW)
         repeat(10) { settle() }
     }
+
+    /** The fake shop's lines, as an earlier list showed them. */
+    private val shownBefore = with(FakeShop) { setOf(key(KETTLE, "S1"), key(KETTLE, "S2"), "$NOTEBOOK/", key(LAMP, "S4")) }
 
     /**
      * Amazon's screen with three sites open: amazon.fr connected, amazon.de signing the reader out, Sign in beside it,
@@ -443,6 +450,22 @@ class SettingsScreenshotTest {
     fun pickingFromAShopInDark() {
         readShop(dark = true)
         compose.screenshot("settings_shop_pick_dark")
+    }
+
+    /**
+     * A first read: the packages on their way and the order not shipped yet added by themselves, in Peek, under the
+     * title that counts them; the delivered lamp to tick, Done while it isn't.
+     */
+    @Test
+    fun aShopReadThatAddedByItself() {
+        readShop(fresh = true)
+        compose.screenshot("settings_shop_added_light")
+    }
+
+    @Test
+    fun aShopReadThatAddedByItselfInDark() {
+        readShop(dark = true, fresh = true)
+        compose.screenshot("settings_shop_added_dark")
     }
 
     /** A read with nothing to pick. */

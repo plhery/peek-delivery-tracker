@@ -210,7 +210,7 @@ class AppNotifications(
 
         /**
          * The push's keys the service sends, all strings: `push_kind` says what it is about ([com.plhery.peekdeliverytracker.core.PushKind]).
-         * `shop_site` is the app's own notification's, of packages a read found while it was closed ([NativeRoute.ShopFound]).
+         * `shop_site` is the app's own notification's, of packages a read added while it was closed ([NativeRoute.ShopFound]).
          */
         val KEYS = listOf("title", "body", "kind", "push_kind", "friend_id", "link_id", "parcel_id", "shop_site")
 
@@ -247,7 +247,7 @@ class AppNotifications(
             else -> null
         }
 
-        /** A site's notification of packages a read found while the app was closed: the next one replaces it. */
+        /** A site's notification of packages a read added while the app was closed: the next one replaces it. */
         private fun shopFoundTag(site: String): String = "shop-$site"
 
         private fun friendTag(friendId: UUID): String = "friend-$friendId"

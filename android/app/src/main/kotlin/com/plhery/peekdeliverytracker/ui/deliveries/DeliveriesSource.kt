@@ -1441,7 +1441,7 @@ class DeliveriesInbox(
     }
 
     /**
-     * The site whose notification of packages a read found while the app was closed was opened, whose pick list the
+     * The site whose notification of packages a read added while the app was closed was opened, whose list the
      * reads on opening show ([com.plhery.peekdeliverytracker.ui.settings.ShopOpeningReads]), and then take.
      */
     val notifiedShopFound: StateFlow<String?> = notifiedShopFoundState.asStateFlow()

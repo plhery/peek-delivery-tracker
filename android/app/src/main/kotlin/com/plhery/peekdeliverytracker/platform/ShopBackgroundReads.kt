@@ -18,6 +18,9 @@ import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NativeRoute
 import com.plhery.peekdeliverytracker.core.ShopConnection
 import com.plhery.peekdeliverytracker.core.ShopPick
+import com.plhery.peekdeliverytracker.core.ShopPickOrder
+import com.plhery.peekdeliverytracker.core.shopAddedNames
+import com.plhery.peekdeliverytracker.core.shopLabel
 import com.plhery.peekdeliverytracker.core.shopOwner
 import com.plhery.peekdeliverytracker.ui.deliveries.ContainerDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesSource
@@ -35,11 +38,12 @@ import kotlinx.coroutines.withContext
  * and with the battery not low, reads each site due ([ShopConnection.dueInBackground]): every 6 hours while an order of
  * it waits for its number or a parcel only the phone follows is on its way, else once a day, for new orders. A read runs
  * as one on opening does, in a page of its own out of sight ([com.plhery.peekdeliverytracker.ui.settings.ShopFinds.readInBackground]):
- * it gives the orders kept without a number theirs and moves on the parcels the phone follows. The packages it finds
- * that the reader wasn't shown wait in the parcel list's line, and a notification says how many ("2 new Amazon
- * packages"), which opens their pick list ([NativeRoute.ShopFound]), counted as it is posted
- * ("shop-import-bg-found-shown", by site). Nothing is added without the reader. The check is scheduled while a site of
- * whom Peek reads for (the account signed in, or this phone's guest) allows it ([sync]).
+ * it gives the orders kept without a number theirs, moves on the parcels the phone follows and adds by itself the new
+ * packages on their way the reader wasn't shown. What it added shows in the parcel list's line, and a notification
+ * says how many and names them ("3 Amazon packages added"), which opens the site's list ([NativeRoute.ShopFound]),
+ * counted as it is posted ("shop-import-bg-added-shown", by site); the lines it couldn't add wait in the parcel list's
+ * line alone, for the next read to try again. The check is scheduled while a site of whom Peek reads for (the account
+ * signed in, or this phone's guest) allows it ([sync]).
  *
  * A parcel's push also starts one ([nudge]), on a network: where the parcel came from a shop's share link and has just
  * shipped with a carrier the share link doesn't follow, its site is read for the carrier's number, which the server
@@ -59,7 +63,7 @@ class ShopBackgroundReads(context: Context, parameters: WorkerParameters) : Coro
             if (!source.shopConnections.anyBackground(account)) return@withContext sync(app, false)
             val news = inputData.getString(PARCEL)?.let { runCatching { UUID.fromString(it) }.getOrNull() }
                 ?: inputData.getString(LINK)?.let(stores.parcels::followedHere)
-            source.shopFinds.readInBackground(source, account, app, news) { read, found -> tell(app, source, stores.localizer, read, found) }
+            source.shopFinds.readInBackground(source, account, app, news) { read, added -> tell(app, source, stores.localizer, read, added) }
         }
         return Result.success()
     }
@@ -102,20 +106,20 @@ class ShopBackgroundReads(context: Context, parameters: WorkerParameters) : Coro
         }
 
         /**
-         * The notification of [found], the packages [read] found that the reader wasn't shown nor told of: "2 new Amazon
-         * packages", in the parcels' channel, opening their pick list. None where the phone doesn't allow notifications.
+         * The notification of [added], the lines [read] added by itself that no notification told of yet, with their
+         * orders: "3 Amazon packages added" over the names they were added with ([shopLabel], [shopAddedNames]), in the
+         * parcels' channel, opening the site's list.
          */
-        internal fun tell(context: PeekApplication, source: DeliveriesSource, localizer: Localizer, read: ShopRead, found: List<ShopPick>) {
-            val count = read.fresh(source.shopImports.seen(read.account, read.site.site)).size.coerceAtLeast(found.size)
-            val posted = context.posted.post(
-                mapOf(
-                    "title" to localizer.text("shopImport.found.many", mapOf("count" to count, "shop" to read.rules.name)),
-                    "body" to localizer.text("shopImport.bg.found"),
-                    "kind" to NativeRoute.SHOP_FOUND,
-                    "shop_site" to read.site.site,
-                ),
-            )
-            if (posted) source.action("shop-import-bg-found-shown", reason = read.site.site)
+        internal fun notification(localizer: Localizer, read: ShopRead, added: List<Pair<ShopPick, ShopPickOrder>>): Map<String, String> = mapOf(
+            "title" to localizer.text("shopImport.added.many", mapOf("count" to added.size, "shop" to read.rules.name)),
+            "body" to shopAddedNames(added.map { (pick, order) -> shopLabel(pick, order, read.rules.name) }, localizer),
+            "kind" to NativeRoute.SHOP_FOUND,
+            "shop_site" to read.site.site,
+        )
+
+        /** Posts [notification] of [added], counted as it is ("shop-import-bg-added-shown", by site): none where the phone doesn't allow notifications. */
+        internal fun tell(context: PeekApplication, source: DeliveriesSource, localizer: Localizer, read: ShopRead, added: List<Pair<ShopPick, ShopPickOrder>>) {
+            if (context.posted.post(notification(localizer, read, added))) source.action("shop-import-bg-added-shown", reason = read.site.site)
         }
     }
 }

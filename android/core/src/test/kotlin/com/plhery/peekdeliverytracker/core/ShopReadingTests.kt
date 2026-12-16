@@ -356,6 +356,33 @@ class ShopReadingTests {
         assertEquals(emptyList<Triple<ShopPick, ShopPickOrder, UUID>>(), shopNumbering(list, emptyMap()))
     }
 
+    @Test
+    fun aReadAddsByItselfWhatIsOnItsWayOrNotShippedYetThatTheReaderWasntShown() {
+        val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon")
+        val filters = "402-0000000-0000001/SynthShip02/0"
+        val lamp = "402-0000000-0000002/SynthShip03/0"
+        // On its way, and not shipped yet, with their orders: never the delivered kettle, nor the e-book with nothing to send.
+        val automatic = shopAutomatic(list, seen = emptySet())
+        assertEquals(listOf(filters, lamp), automatic.map { it.first.key })
+        assertEquals(listOf("402-0000000-0000001", "402-0000000-0000002"), automatic.map { it.second.order })
+        // Never a line in Peek already.
+        val inPeek = shopPickList(orders, read, inPeek = setOf(shopNumber("1Z999AA10123456784")), shop = "Amazon")
+        assertEquals(listOf(lamp), shopAutomatic(inPeek, emptySet()).map { it.first.key })
+        // Nor one the reader was shown and left out.
+        assertEquals(listOf(lamp), shopAutomatic(list, setOf(filters)).map { it.first.key })
+        // Nor the packages of an order whose own line the reader was shown before it shipped.
+        assertEquals(listOf(lamp), shopAutomatic(list, setOf(shopOrderKey("402-0000000-0000001"))).map { it.first.key })
+    }
+
+    @Test
+    fun aNotificationNamesThreeParcelsAddedAtMost() {
+        val english = Localizer(AppLanguage.En)
+        assertEquals("Kettle", shopAddedNames(listOf("Kettle"), english))
+        assertEquals("Kettle · Lamp · Tea", shopAddedNames(listOf("Kettle", "Lamp", "Tea"), english))
+        assertEquals("Kettle · Lamp · Tea + 2 more", shopAddedNames(listOf("Kettle", "Lamp", "Tea", "Mug", "Rug"), english))
+        assertEquals("Kettle · Lamp · Tea + 2 weitere", shopAddedNames(listOf("Kettle", "Lamp", "Tea", "Mug", "Rug"), Localizer(AppLanguage.De)))
+    }
+
     /**
      * A line added as a parcel Peek follows without the phone needs no Track page: it shows in Peek as the orders page
      * says. One the phone follows has its page opened, to move it on.

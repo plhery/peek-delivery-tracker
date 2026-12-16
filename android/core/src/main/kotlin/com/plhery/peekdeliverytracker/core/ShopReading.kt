@@ -27,7 +27,7 @@ import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 
 // Reading a shop's orders: what the shop reader (shared/shop-import/reader.js, ShopReader.js in the apps) answers on a
-// page of the reader's account, and the list of packages Peek makes of it for the reader to pick from.
+// page of the reader's account, the list of packages Peek makes of it, and which of them a read adds by itself.
 
 /** What the shop reader answers on a page. Every field is optional: a page it can't read answers little. */
 @Serializable
@@ -349,7 +349,7 @@ data class ShopPick(
     val items: List<String>,
     /** Its Track page, as read, for the parcels the phone follows. */
     val reading: ShopReaderParcel?,
-    /** The share link the shop gave for it (Amazon's own delivery): Add adds the parcel by it, and Peek's server follows it. */
+    /** The share link the shop gave for it (Amazon's own delivery): the parcel is added by it, and Peek's server follows it. */
     val share: String? = null,
 ) {
     enum class Kind {
@@ -372,7 +372,7 @@ data class ShopPick(
     /** Whether the reader can tick it. */
     val pickable: Boolean get() = kind == Kind.OnTheWay || kind == Kind.Delivered || kind == Kind.NotShipped
 
-    /** Whether it is ticked as the list opens. */
+    /** Whether it is ticked as the list opens: what a read adds by itself where the reader wasn't shown it ([shopAutomatic]). */
     val ticked: Boolean get() = kind == Kind.OnTheWay || kind == Kind.NotShipped
 }
 
@@ -466,6 +466,28 @@ fun shopPickList(
 fun shopOrderKey(order: String?): String = "${order.orEmpty()}/"
 
 /**
+ * The lines of [list] that a read adds by itself, with their orders: those ticked as the list opens (on their way, or an
+ * order not shipped yet) that this device never showed the reader ([seen], by key), nor their order's own line, so that
+ * an order the reader was shown before it shipped and left out stays out as its packages ship under keys of their own.
+ * Never a delivered package, nor a line in Peek already.
+ */
+fun shopAutomatic(list: ShopPickList, seen: Set<String>): List<Pair<ShopPick, ShopPickOrder>> =
+    list.orders.flatMap { order ->
+        if (shopOrderKey(order.order) in seen) return@flatMap emptyList()
+        order.picks.filter { it.pickable && it.ticked && it.key !in seen }.map { it to order }
+    }
+
+/**
+ * The names of the parcels a read added by itself ([shopLabel]), as a notification tells of them: joined by " · ", three
+ * at most, and past three how many more ("Kettle · Lamp · Tea + 2 more").
+ */
+fun shopAddedNames(names: List<String>, localizer: Localizer): String {
+    val shown = names.take(3).joinToString(" · ")
+    if (names.size <= 3) return shown
+    return localizer.text("shopImport.pick.more", mapOf("item" to shown, "n" to names.size - 3))
+}
+
+/**
  * The packages of [list] that give an order Peek keeps without a number ([kept], the order's id by the key of the line
  * it was kept from, for the orders still waiting) its number: in each order, the first package with a number or a share
  * link, on its way or delivered, whose own line was kept, or whose order's was. Each order is given one number.
@@ -487,7 +509,7 @@ fun shopNumbering(list: ShopPickList, kept: Map<String, UUID>): List<Triple<Shop
 fun shopNumber(number: String): String = number.uppercase(Locale.ROOT).filter { it.isLetterOrDigit() }
 
 /**
- * The name a parcel added from the pick list takes: its first item, else its order's, else the shop's name. A shop's
+ * The name a parcel added from a read's list takes: its first item, else its order's, else the shop's name. A shop's
  * names are long: it keeps their first words, up to [MOST_LABEL_LENGTH] characters.
  */
 fun shopLabel(pick: ShopPick, order: ShopPickOrder, shop: String): String {

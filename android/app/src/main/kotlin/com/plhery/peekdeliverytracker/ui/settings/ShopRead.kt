@@ -33,6 +33,7 @@ import com.plhery.peekdeliverytracker.core.ShopReadKept
 import com.plhery.peekdeliverytracker.core.ShopOrder
 import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
+import com.plhery.peekdeliverytracker.core.DeviceLookupsSpent
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.api.Parcel
@@ -45,6 +46,7 @@ import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.keeps
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.ordersUrl
+import com.plhery.peekdeliverytracker.core.shopAutomatic
 import com.plhery.peekdeliverytracker.core.shopCarrier
 import com.plhery.peekdeliverytracker.core.shopDescription
 import com.plhery.peekdeliverytracker.core.shopLabel
@@ -116,13 +118,16 @@ internal sealed interface ShopReadState {
     /** Reading the orders, then their Track pages: "Reading your {{shop}} orders…". */
     data object Reading : ShopReadState
 
-    /** The packages found, for the reader to pick from. */
+    /** The packages found, some of them still to add, for the reader to pick from. */
     data class Picking(val list: ShopPickList) : ShopReadState
 
     /** No package to offer: "No orders on their way". */
     data object Nothing : ShopReadState
 
-    /** The packages found, all in Peek already: the list, greyed, under "All in Peek already". */
+    /**
+     * The packages found, all in Peek: the list, greyed, under "3 Amazon packages added" where the read added some by
+     * itself, else "All in Peek already".
+     */
     data class AllInPeek(val list: ShopPickList) : ShopReadState
 
     /** The shop asked the reader to sign in again: the sign-in frame takes over. */
@@ -158,11 +163,13 @@ internal sealed interface ShopSendState {
  * rules say how, the shop is asked for the share link of a package still to come, shipped or not, that only the phone
  * could follow (at most five), which Peek's server follows once it is added. A parcel added by its share link that an
  * outside carrier has now has its Track page read again, and the server is given the carrier's number it shows. A
- * sign-in or check page stops it. It ends with the pick list, or why there is none ([state]), and what
- * the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone during a read but what
- * it moves on in Peek: an order kept without a number takes the first one its packages show, and the parcels it finds in
- * Peek are given their shop and items ([describe]). What each line added became is kept on this device ([imports], for
- * [account]), and so is what the read found, which shows the list again without reading ([show]).
+ * sign-in or check page stops it. A read adds by itself the packages on their way and the orders not shipped yet that
+ * this device never showed the reader ([automatic]). It ends with the list of what it found, or why there is none
+ * ([state]), and what the server is told ([outcome]). The page stays on the shop's site, and nothing leaves the phone
+ * during a read but what it moves on in Peek: what it adds, an order kept without a number takes the first one its
+ * packages show, and the parcels it finds in Peek are given their shop and items ([describe]). What each line added
+ * became is kept on this device ([imports], for [account]), and so is what the read found, which shows the list again
+ * without reading ([show]).
  *
  * Where the shop's signed rules take pages ([takesSamples]), the reader may send Peek the page a read couldn't make
  * sense of, or the orders page loaded again when the list misses something ([sendWhy]): the reader masks it in place,
@@ -217,7 +224,16 @@ internal class ShopRead(
     /** The lines added from this read, which show as Already in Peek. */
     val done = mutableStateListOf<String>()
 
-    /** Why a line ticked couldn't be added, under the list, until the next Add. */
+    /** The lines this read added by itself ([shopAutomatic]), in the order it added them: the list's title counts them. */
+    val automatic = mutableStateListOf<String>()
+
+    /**
+     * The lines that give an order kept without a number its number ([shopNumbering]): one that couldn't waits for the
+     * next read, and isn't added by itself in the order's place.
+     */
+    private val numbering = mutableSetOf<String>()
+
+    /** Why a line couldn't be added, by the read or from the reader's ticks, under the list, until the next Add. */
     var failure by mutableStateOf<String?>(null)
 
     /** The last answer the reader gave in this read, on any page: its census goes with a read that failed. */
@@ -283,7 +299,8 @@ internal class ShopRead(
 
     /**
      * Reads the site against what [source] holds: the numbers in Peek, the lines added from earlier lists and the
-     * orders still waiting for a number, which take theirs from the packages found; answers the outcome.
+     * orders still waiting for a number, which take theirs from the packages found; then adds the lines new to the
+     * reader on their way ([addAutomatic]). Answers the outcome.
      */
     suspend fun run(source: DeliveriesSource): ShopReadResultRequestOutcome {
         val page = withTimeoutOrNull(PAGE_TIMEOUT) { page.await() } ?: return end(ShopReadState.Failed, ShopReadResultRequestOutcome.Failed)
@@ -338,6 +355,7 @@ internal class ShopRead(
         val waiting = source.session.value.ordersOwner?.let { owner -> source.parcelOrders.orders(owner) }.orEmpty()
         val kept = added.mapNotNull { (key, line) -> line.orderId?.let { id -> waiting.firstOrNull { it.id == id } }?.let { key to it.id } }.toMap()
         for ((pick, order, id) in shopNumbering(list, kept)) {
+            numbering += pick.key
             try {
                 addOne(source, pick, order, waiting.firstOrNull { it.id == id }?.label, id)
                 done += pick.key
@@ -351,8 +369,51 @@ internal class ShopRead(
         refresh(source, list)
         giveNumbers(source, list, orders, numberWaits)
         describe(source, list, added)
-        val state = listed(list)
-        return end(state, if (state is ShopReadState.Picking) ShopReadResultRequestOutcome.Read else ShopReadResultRequestOutcome.Nothing)
+        // The server hears what the list was before the read added to it: a read that found lines to add has read.
+        val found = listed(list) is ShopReadState.Picking
+        addAutomatic(source, list)
+        return end(listed(list), if (found) ShopReadResultRequestOutcome.Read else ShopReadResultRequestOutcome.Nothing)
+    }
+
+    /** The list the read shows: to pick from, or all in Peek; null while it reads, or where it found none or stopped. */
+    val pickList: ShopPickList?
+        get() = when (val shown = state) {
+            is ShopReadState.Picking -> shown.list
+            is ShopReadState.AllInPeek -> shown.list
+            else -> null
+        }
+
+    /**
+     * The lines of [list] this read adds by itself ([shopAutomatic], against the lines this device showed the reader,
+     * [seen]) that aren't in Peek yet: none added from this read or an earlier one, nor one that numbers an order kept
+     * without a number, which waits for the next read where it couldn't. A line added already wasn't left out: the
+     * packages of an order kept before it shipped are added as they ship, though the reader was shown its line.
+     */
+    private fun pending(list: ShopPickList, seen: Set<String>): List<Pair<ShopPick, ShopPickOrder>> =
+        shopAutomatic(list, seen - became.keys).filter { (pick) -> pick.key !in done && pick.key !in became && pick.key !in numbering }
+
+    /**
+     * Adds by itself the lines of [list] the reader was never shown that are on their way or not shipped yet ([pending]),
+     * each as Add adds it ([addOne]), kept as added by itself ([automatic]) and counted ("shop-import-auto-add", by site).
+     * One that can't be added stays in the list, ticked, and the first failure shows under it ([failure]); the day's
+     * lookups spent stop the rest, which would fail alike.
+     */
+    private suspend fun addAutomatic(source: DeliveriesSource, list: ShopPickList) {
+        var failed: Exception? = null
+        for ((pick, order) in pending(list, imports.seen(account, site.site))) {
+            try {
+                addOne(source, pick, order)
+                done += pick.key
+                automatic += pick.key
+                source.action("shop-import-auto-add", reason = site.site)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                if (failed == null) failed = error
+                if (error is DeviceLookupsSpent) break
+            }
+        }
+        failed?.let { failure = source.errorMessage(it) }
     }
 
     /** Where a read whose list is [list] stands: to pick from, else all in Peek already, else nothing to add. */
@@ -364,7 +425,8 @@ internal class ShopRead(
 
     /**
      * Shows what the site's last read found ([kept]) against what [source] holds now, without a page or a read: its list,
-     * all in Peek already, or nothing to add. What its lines add is as a read's. It is never [run].
+     * all in Peek already, or nothing to add. It adds nothing by itself; what the reader's ticks add is as a read's. It
+     * is never [run].
      */
     fun show(kept: ShopReadKept, source: DeliveriesSource) {
         fromKept = true
@@ -452,9 +514,15 @@ internal class ShopRead(
         }
     }
 
-    /** The lines of this read's list the reader can add that they weren't shown before ([seen]): what a read on opening tells of. */
-    fun fresh(seen: Set<String>): List<ShopPick> =
-        (state as? ShopReadState.Picking)?.list?.picks.orEmpty().filter { it.pickable && it.key !in done && it.key !in seen }
+    /**
+     * The lines of this read's list it adds by itself, against the lines the reader was shown ([seen]), that it couldn't
+     * add: what a read on opening tells of where it added nothing.
+     */
+    fun fresh(seen: Set<String>): List<ShopPick> = pickList?.let { list -> pending(list, seen).map { it.first } }.orEmpty()
+
+    /** The lines this read added by itself ([automatic]), with their orders, as its list has them. */
+    fun added(): List<Pair<ShopPick, ShopPickOrder>> =
+        pickList?.orders.orEmpty().flatMap { order -> order.picks.filter { it.key in automatic }.map { it to order } }
 
     /** What the shop answered when asked for a package's share link. */
     private sealed interface Shared {
@@ -673,11 +741,11 @@ internal class ShopRead(
         list.orders.flatMap { order -> order.picks.filter(::ticked).map { it to order } }
 
     /**
-     * Adds what the reader ticked in [list] to their account: a package the shop gave a share link for as a parcel Peek's
-     * server follows by it; another with a number as a parcel of the shop's site, named after its items and filed under
-     * the carrier its number or the shop names; one Peek's server can't follow
-     * (the shop's own delivery) followed from the phone, with what its Track page said; and an order without a number as
-     * an order, which takes its number from a later read once it ships. A line that can't be added is left ticked; the
+     * Adds what the reader ticked in [list] to their account, as a read adds what it adds by itself: a package the shop
+     * gave a share link for as a parcel Peek's server follows by it; another with a number as a parcel of the shop's
+     * site, named after its items and filed under the carrier its number or the shop names; one Peek's server can't
+     * follow (the shop's own delivery) followed from the phone, with what its Track page said; and an order without a
+     * number as an order, which takes its number from a later read once it ships. A line that can't be added is left ticked; the
      * others leave the list as Already in Peek, and this device keeps what they became. Answers how many were added,
      * and the first failure.
      */

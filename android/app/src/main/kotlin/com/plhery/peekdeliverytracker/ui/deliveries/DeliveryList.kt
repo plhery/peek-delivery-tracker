@@ -251,11 +251,15 @@ internal fun DeliveryList(state: DeliveriesState) {
     val serverNotice = appNotice?.takeUnless { source.storeScreenshots }?.let { shown ->
         AppNotices.text(shown, language)?.let { ListItem.AppNotice(shown.id, it, AppNotices.button(shown)) }
     }
-    // What Import from shops' reads on opening found, in one line, counted each time the list shows it anew.
+    // What Import from shops' reads on opening did, in one line, counted each time the list shows it anew: the packages
+    // they added by themselves, named after the shop of the first find that added some, else those they couldn't add.
     val finds = source.shopFinds
-    val shopFound = finds.found.firstOrNull()?.read?.rules?.let { ListItem.ShopFound(it.shop, it.name, finds.count) }
+    val shopFound = finds.found.firstOrNull { it.added > 0 }?.read?.let { ListItem.ShopFound(it.rules.shop, it.rules.name, finds.added, it.site.site, added = true) }
+        ?: finds.found.firstOrNull()?.read?.let { ListItem.ShopFound(it.rules.shop, it.rules.name, finds.fresh, it.site.site, added = false) }
     val foundReads = finds.found.map { it.read }
-    LaunchedEffect(foundReads) { shopFound?.let { source.action("shop-import-found-shown", reason = it.shop) } }
+    LaunchedEffect(foundReads) {
+        shopFound?.let { source.action(if (it.added) "shop-import-added-shown" else "shop-import-found-shown", reason = it.shop) }
+    }
     val entries = listEntries(
         state, sideBySide, guest, loading, notice, serverNotice, maintenance, firstLoad, invitation = state.invitationShown && largeText, shopWaits,
         orders, shopFound,
@@ -640,9 +644,12 @@ private sealed interface ListItem {
     @Immutable
     data class Order(val order: com.plhery.peekdeliverytracker.core.api.ParcelOrder) : ListItem
 
-    /** The packages Import from shops' reads on opening found, [count] of them, from [shop] ([name]) ([ShopFoundRow]). */
+    /**
+     * The packages Import from shops' reads on opening [added] by themselves, else those they couldn't add, [count] of
+     * them, named after [shop] ([name]) of the find of [site] that Review opens ([ShopFoundRow]).
+     */
     @Immutable
-    data class ShopFound(val shop: String, val name: String, val count: Int) : ListItem
+    data class ShopFound(val shop: String, val name: String, val count: Int, val site: String, val added: Boolean) : ListItem
 }
 
 /**
@@ -770,8 +777,13 @@ private fun ListItemContent(state: DeliveriesState, item: ListItem) {
         is ListItem.Notice -> ListNotice(state, item)
         is ListItem.AppNotice -> AppNoticeRow(item) { state.source.appNotices.hide(item.id) }
         is ListItem.ShopFound -> ShopFoundRow(item) {
-            state.source.action("shop-import-found-review", reason = item.shop)
-            state.source.shopFinds.review()
+            if (item.added) {
+                state.source.action("shop-import-added-open", reason = item.shop)
+                state.source.shopFinds.review(item.site)
+            } else {
+                state.source.action("shop-import-found-review", reason = item.shop)
+                state.source.shopFinds.review()
+            }
         }
         ListItem.NoResults -> NoResults(state)
         is ListItem.Next -> NextCard(state, item)
@@ -889,16 +901,17 @@ private fun AppNoticeRow(item: ListItem.AppNotice, onHide: () -> Unit) {
 private val APP_NOTICE_HIDE_SIZE = 48.dp
 
 /**
- * What Import from shops' reads on opening found, under the notices: on Peek's soft yellow with corners of 14, as the
- * server's notice, the box in semibold subheadline 10 from "2 new Amazon packages" in subheadline in the ink, and Review
- * in footnote medium on a paper capsule 34 tall at its end. The whole line is one button, which opens their pick list.
+ * What Import from shops' reads on opening did, under the notices: on Peek's soft yellow with corners of 14, as the
+ * server's notice, the box in semibold subheadline 10 from "3 Amazon packages added" (or, where they added none, the
+ * packages they couldn't add, "2 new Amazon packages") in subheadline in the ink, and Review in footnote medium on a
+ * paper capsule 34 tall at its end. The whole line is one button, which opens the find's list.
  */
 @Composable
 private fun ShopFoundRow(item: ListItem.ShopFound, onReview: () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val localizer = LocalLocalizer.current
-    val text = localizer.text("shopImport.found.many", mapOf("count" to item.count, "shop" to item.name))
+    val text = localizer.text(if (item.added) "shopImport.added.many" else "shopImport.found.many", mapOf("count" to item.count, "shop" to item.name))
     Row(
         Modifier
             .fillMaxWidth()

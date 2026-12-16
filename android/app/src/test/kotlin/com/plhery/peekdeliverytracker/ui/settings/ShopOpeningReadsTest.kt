@@ -1,5 +1,9 @@
 package com.plhery.peekdeliverytracker.ui.settings
 
+import android.Manifest
+import android.app.Application
+import android.app.Notification
+import android.app.NotificationManager
 import android.os.Looper
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -10,14 +14,19 @@ import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.plhery.peekdeliverytracker.PeekApplication
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ShopConnections
+import com.plhery.peekdeliverytracker.core.ShopAddPace
 import com.plhery.peekdeliverytracker.core.ShopImports
+import com.plhery.peekdeliverytracker.core.ShopPick
+import com.plhery.peekdeliverytracker.core.ShopPickOrder
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
@@ -25,9 +34,14 @@ import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequestOutcome
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.isDelivered
+import com.plhery.peekdeliverytracker.core.openSites
 import com.plhery.peekdeliverytracker.core.shopProfile
+import com.plhery.peekdeliverytracker.platform.AppNotifications
+import com.plhery.peekdeliverytracker.platform.ShopBackgroundReads
+import com.plhery.peekdeliverytracker.platform.notificationTap
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
+import com.plhery.peekdeliverytracker.ui.deliveries.DeliveriesInbox
 import com.plhery.peekdeliverytracker.ui.deliveries.DemoCards
 import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.GUEST_SHOP_OWNER
@@ -38,11 +52,14 @@ import com.plhery.peekdeliverytracker.ui.settings.FakeShop.AMAZON_NUMBER
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.CARRIER_NUMBER
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.KETTLE
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.LAMP
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop.LAMP_NUMBER
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.NOTEBOOK
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.ORDERS
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.key
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.track
+import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.amazon
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
+import java.io.IOException
 import java.time.Duration
 import java.time.Instant
 import java.util.UUID
@@ -55,6 +72,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.junit.Assert.assertNull
 import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
@@ -62,9 +80,11 @@ import org.robolectric.annotation.GraphicsMode
 /**
  * Import from shops' read on opening, against a local fake shop ([FakeShop]): as Peek comes to the front, a site
  * connected on this device and not read for 30 minutes is read out of sight under the parcel list, and the server hears
- * how it went. The packages it found that the reader wasn't shown wait in one line at the top of the list, counted as
- * it shows; Review opens their pick list, counted, and the line goes. The lines shown are kept, so a later read doesn't
- * tell of them again. A site read lately isn't read.
+ * how it went. It adds by itself the packages on their way and the orders not shipped yet that the reader wasn't shown,
+ * which one line at the top of the list tells of, counted as it shows; Review opens the read's list, counted, and the
+ * line goes. Where it couldn't add them, the line tells of the packages waiting. The lines shown are kept, so a later
+ * read doesn't add them. A site read lately isn't read. While the app is closed, a read tells of what it added in a
+ * notification, which opens the site's list.
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -82,8 +102,22 @@ class ShopOpeningReadsTest {
     /** The kettle's two packages, the notebook not shipped yet and the lamp delivered: the gift card has nothing to send. */
     private val lines = setOf(key(KETTLE, "S1"), key(KETTLE, "S2"), "$NOTEBOOK/", key(LAMP, "S4"))
 
-    /** amazon.fr connected [ago] ago and not read since, its pages the fake shop's; then Peek opened on the parcel list. */
-    private fun open(ago: Duration = Duration.ofHours(1), guest: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+    /** The lines a read adds by itself: all but the delivered lamp. */
+    private val added = lines - key(LAMP, "S4")
+
+    /** The names the read adds the kettle, the tea and the notebook with. */
+    private val names = "Synthetic kettle, 1.7 litres, brushed · Loose-leaf tea, 100 g · Paperback notebook"
+
+    /**
+     * amazon.fr connected [ago] ago and not read since, its pages the fake shop's; then Peek opened on the parcel list,
+     * the notifications opened going to [inbox].
+     */
+    private fun open(
+        ago: Duration = Duration.ofHours(1),
+        guest: Boolean = false,
+        inbox: DeliveriesInbox? = null,
+        prepare: FakeDeliveries.() -> Unit = {},
+    ) {
         val state = if (guest) AuthenticationState.Welcome else reader
         ShopConnections(defaults) { AppClock.now().minus(ago) }.connected(if (guest) GUEST_SHOP_OWNER else account, "amazon", "amazon.fr", background = false)
         source = FakeDeliveries(DemoCards.parcels(), state, shopImportDefaults = defaults).apply {
@@ -95,10 +129,12 @@ class ShopOpeningReadsTest {
             prepare()
         }
         compose.waitsForMaps()
-        compose.setContent { RootHost(state = state, dark = false, source = source) }
+        compose.setContent { RootHost(state = state, dark = false, source = source, inbox = inbox) }
         // Each page loads and is read on the main thread's next turns.
         repeat(10) { settle() }
     }
+
+    private fun shows(text: String) = compose.onAllNodes(androidx.compose.ui.test.hasText(text)).fetchSemanticsNodes().isNotEmpty()
 
     private fun settle() {
         compose.mainClock.advanceTimeBy(1_000)
@@ -145,12 +181,25 @@ class ShopOpeningReadsTest {
         }
     }
 
-    /** The reads while the app is closed, run to their end: what each notification would tell, by site and lines. */
+    private val app get() = ApplicationProvider.getApplicationContext<PeekApplication>()
+
+    /** The notification posted for [site]'s reads while the app was closed, if any. */
+    private fun notification(site: String = "amazon.fr"): Notification? =
+        shadowOf(app.getSystemService(NotificationManager::class.java)).getNotification("shop-$site", AppNotifications.ID)
+
+    /**
+     * The reads while the app is closed, run to their end, each notification posted as the app posts it: what each told
+     * of, by site and lines.
+     */
     private fun readInBackground(news: UUID? = null): List<Pair<String, Set<String>>> {
         val told = mutableListOf<Pair<String, Set<String>>>()
         var done = false
+        shadowOf(app as Application).grantPermissions(Manifest.permission.POST_NOTIFICATIONS)
         source.scope.launch {
-            source.shopFinds.readInBackground(source, account, compose.activity, news) { read, picks -> told += read.site.site to picks.map { it.key }.toSet() }
+            source.shopFinds.readInBackground(source, account, compose.activity, news) { read, lines ->
+                told += read.site.site to lines.map { it.first.key }.toSet()
+                ShopBackgroundReads.tell(app, source, localizer, read, lines)
+            }
             done = true
         }
         repeat(60) { if (!done) shadowOf(Looper.getMainLooper()).idleFor(Duration.ofSeconds(1)) }
@@ -160,12 +209,14 @@ class ShopOpeningReadsTest {
 
     /**
      * A site allowed to is read while the app is closed, in a page of its own torn down after, as on opening; the read
-     * is counted by how it ended, and the packages it found are told once: a later read doesn't tell of them again.
+     * is counted by how it ended, adds by itself what is on its way and keeps what isn't shipped, and one notification
+     * tells of them once, by name, counted: a later read neither adds them nor tells of them again. The delivered lamp
+     * is told of by nothing.
      */
     @Test
-    fun aSiteAllowedToIsReadWhileTheAppIsClosedAndWhatItFoundIsToldOnce() {
+    fun aSiteAllowedToIsReadWhileTheAppIsClosedAndWhatItAddedIsToldOnce() {
         closed(ago = Duration.ofHours(25))
-        assertEquals(listOf("amazon.fr" to lines), readInBackground())
+        assertEquals(listOf("amazon.fr" to added), readInBackground())
         val page = source.shopPages.made.single()
         assertEquals(shopProfile(account, "amazon.fr"), page.profile)
         assertEquals(listOf(ORDERS, track(KETTLE, "S1"), track(KETTLE, "S2"), track(LAMP, "S4")), page.loads)
@@ -173,16 +224,62 @@ class ShopOpeningReadsTest {
         assertEquals(1, source.reloads)
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
         assertEquals(listOf<String?>("read"), counted("shop-import-bg-read"))
-        assertEquals(lines, ShopImports(defaults).told(account, "amazon.fr"))
-        // What it found waits in the list's line, for the app's next opening.
-        assertEquals(4, source.shopFinds.count)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertTrue("keep Paperback notebook from Amazon 2026-12-09 ordered" in source.parcelOrdersClient.requests)
+        assertEquals(List<String?>(3) { "amazon.fr" }, counted("shop-import-auto-add"))
+        assertEquals(added, ShopImports(defaults).told(account, "amazon.fr"))
+        // The notification: how many, and their names; counted as it is posted.
+        val posted = requireNotNull(notification()) { "Nothing posted" }
+        assertEquals("3 Amazon packages added", posted.extras.getString(Notification.EXTRA_TITLE))
+        assertEquals(names, posted.extras.getCharSequence(Notification.EXTRA_TEXT)?.toString())
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-added-shown"))
+        assertTrue(counted("shop-import-bg-found-shown").isEmpty())
+        // What it added waits in the list's line too, for the app's next opening.
+        assertEquals(3, source.shopFinds.added)
+        assertEquals(0, source.shopFinds.fresh)
 
-        // A day on, the site is read again and tells nothing new.
+        // A day on, the site is read again and adds and tells nothing new.
         val later = AppClock.now().plus(Duration.ofHours(25))
         AppClock.source = { later }
         assertTrue(readInBackground().isEmpty())
         assertEquals(2, source.shopImportFake.results.size)
         assertEquals(listOf<String?>("read", "read"), counted("shop-import-bg-read"))
+        assertEquals(3, counted("shop-import-auto-add").size)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-added-shown"))
+    }
+
+    /** Lines a read couldn't add make no notification: they wait in the list's line, and the next read tries them again. */
+    @Test
+    fun linesThatCouldntBeAddedMakeNoNotification() {
+        closed(ago = Duration.ofHours(25)) {
+            failure = IOException("Offline")
+            parcelOrdersClient.keepFailure = IOException("Offline")
+        }
+        assertTrue(readInBackground().isEmpty())
+        assertNull(notification())
+        assertTrue(ShopImports(defaults).told(account, "amazon.fr").isEmpty())
+        assertEquals(0, source.shopFinds.added)
+        assertEquals(3, source.shopFinds.fresh)
+    }
+
+    /**
+     * The notification names three parcels at most, then how many more: "3 Amazon packages added" over their names,
+     * opening the site's list.
+     */
+    @Test
+    fun theNotificationNamesThreeParcelsThenHowManyMore() {
+        val rules = amazon()
+        val read = ShopRead(rules, rules.openSites.first(), "profile", "", "", account, ShopImports(defaults), ShopAddPace())
+        fun line(item: String) = ShopPick(item, ShopPick.Kind.OnTheWay, 1, 1, null, false, null, null, null, listOf(item), null) to
+            ShopPickOrder(null, null, listOf(item), emptyList())
+        val five = listOf("Kettle", "Tea", "Notebook", "Lamp", "Rug").map(::line)
+        val told = ShopBackgroundReads.notification(localizer, read, five)
+        assertEquals("5 Amazon packages added", told["title"])
+        assertEquals("Kettle · Tea · Notebook + 2 more", told["body"])
+        assertEquals("shop_found", told["kind"])
+        assertEquals("amazon.fr", told["shop_site"])
+        assertEquals("1 Amazon package added", ShopBackgroundReads.notification(localizer, read, five.take(1))["title"])
+        assertEquals("Kettle", ShopBackgroundReads.notification(localizer, read, five.take(1))["body"])
     }
 
     /** Not allowed to, or read lately with nothing waiting, a site isn't read while the app is closed, nor are the parcels. */
@@ -251,8 +348,12 @@ class ShopOpeningReadsTest {
         assertTrue(source.shopPages.made.isEmpty())
     }
 
+    /**
+     * A site due is read on opening: it adds by itself what is on its way and keeps what isn't shipped, and one line says
+     * so, counted; Review opens the read's list, counted, which says what it added, and Done closes it with the line.
+     */
     @Test
-    fun aSiteDueIsReadOnOpeningAndWhatItFoundWaitsInOneLine() {
+    fun aSiteDueIsReadOnOpeningAndWhatItAddedShowsInOneLine() {
         open()
         // Its orders, then their Track pages, in a page of the reader's web data for amazon.fr, with nothing over the list.
         val page = source.shopPages.made.single()
@@ -263,18 +364,70 @@ class ShopOpeningReadsTest {
         assertNotNull(ShopConnections(defaults).connections(account).single().read)
         assertFalse(exists(SHOP_READ))
 
-        assertEquals("4 new Amazon packages, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(List<String?>(3) { "amazon.fr" }, counted("shop-import-auto-add"))
+
+        assertEquals("3 Amazon packages added, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-added-shown"))
+        assertTrue(counted("shop-import-found-shown").isEmpty())
+
+        tap(LIST_SHOP_FOUND)
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-added-open"))
+        assertTrue(counted("shop-import-found-review").isEmpty())
+        assertTrue(exists(SHOP_READ_PICK))
+        assertTrue(shows("3 Amazon packages added"))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        press(SHOP_READ_DONE)
+        assertFalse(exists(SHOP_READ))
+        assertFalse(exists(LIST_SHOP_FOUND))
+        assertEquals(2, source.additions.size)
+        assertEquals(lines, ShopImports(defaults).seen(account, "amazon.fr"))
+    }
+
+    /**
+     * A read that couldn't add what it would have tells of the packages waiting, as before: "3 new Amazon packages",
+     * whose Review opens the list with the lines ticked and why they couldn't go in.
+     */
+    @Test
+    fun whatAReadCouldntAddWaitsInOneLine() {
+        open {
+            failure = IOException("Offline")
+            parcelOrdersClient.keepFailure = IOException("Offline")
+        }
+        assertTrue(source.additions.isEmpty())
+        assertEquals("3 new Amazon packages, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
         assertEquals(listOf<String?>("amazon"), counted("shop-import-found-shown"))
+        assertTrue(counted("shop-import-added-shown").isEmpty())
 
         tap(LIST_SHOP_FOUND)
         assertEquals(listOf<String?>("amazon"), counted("shop-import-found-review"))
         assertTrue(exists(SHOP_READ_PICK))
-        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
+        assertTrue(shows(localizer.text("shopImport.pick.title")))
+        assertTrue(exists(SHOP_READ_ERROR))
+        assertEquals("Add 3 parcels", words(SHOP_READ_ADD))
         press(SHOP_READ_NOT_NOW)
-        assertFalse(exists(SHOP_READ))
         assertFalse(exists(LIST_SHOP_FOUND))
-        assertTrue(source.additions.isEmpty())
         assertEquals(lines, ShopImports(defaults).seen(account, "amazon.fr"))
+    }
+
+    /**
+     * The notification of what a read added while the app was closed opens that site's list, counted; where the app was
+     * closed since, the site is read again for it.
+     */
+    @Test
+    fun theNotificationOfWhatAReadAddedOpensTheSitesList() {
+        val inbox = DeliveriesInbox()
+        open(ago = Duration.ofMinutes(10), inbox = inbox)
+        assertTrue(source.shopPages.made.isEmpty())
+        compose.runOnUiThread {
+            inbox.follow(notificationTap(mapOf("title" to "3 Amazon packages added", "body" to names, "kind" to "shop_found", "shop_site" to "amazon.fr")))
+        }
+        repeat(10) { settle() }
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-bg-added-open"))
+        assertEquals(1, source.shopPages.made.size)
+        assertTrue(exists(SHOP_READ_PICK))
+        assertTrue(shows("3 Amazon packages added"))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
     }
 
     /** A guest's site due is read on opening as an account's is, in the guest owner's web data and under its lines. */
@@ -285,36 +438,40 @@ class ShopOpeningReadsTest {
         assertEquals(shopProfile(GUEST_SHOP_OWNER, "amazon.fr"), page.profile)
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
         assertNotNull(ShopConnections(defaults).connections(GUEST_SHOP_OWNER).single().read)
-        assertEquals("4 new Amazon packages, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
-        assertEquals(listOf<String?>("amazon"), counted("shop-import-found-shown"))
+        assertEquals("3 Amazon packages added, ${localizer.text("shopImport.review")}", words(LIST_SHOP_FOUND))
+        assertEquals(listOf<String?>("amazon"), counted("shop-import-added-shown"))
+        assertEquals(3, ShopImports(defaults).of(GUEST_SHOP_OWNER, "amazon.fr").size)
 
         tap(LIST_SHOP_FOUND)
-        press(SHOP_READ_NOT_NOW)
+        press(SHOP_READ_DONE)
         assertEquals(lines, ShopImports(defaults).seen(GUEST_SHOP_OWNER, "amazon.fr"))
         assertTrue(ShopImports(defaults).seen(account, "amazon.fr").isEmpty())
     }
 
-    /** Add on a find's pick list adds what is ticked, as from Settings, and the list closes. */
+    /** Add on a find's list adds what the reader ticks there, as from Settings (the delivered lamp), and the list closes. */
     @Test
-    fun addOnAFindsPickListAddsWhatIsTicked() {
+    fun addOnAFindsListAddsWhatIsTicked() {
         open()
         tap(LIST_SHOP_FOUND)
+        tap(shopReadPickTag(key(LAMP, "S4")))
         press(SHOP_READ_ADD)
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-add"))
-        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
-        assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), source.shopSites)
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER, LAMP_NUMBER), source.additions.map { it.trackingNumber })
+        assertEquals(listOf<String?>("amazon.fr", "amazon.fr", "amazon.fr"), source.shopSites)
         assertFalse(exists(SHOP_READ))
         assertFalse(exists(LIST_SHOP_FOUND))
     }
 
-    /** Packages the reader was shown before make no line, though the site is read. */
+    /** Packages the reader was shown before are neither added nor make a line, though the site is read. */
     @Test
     fun packagesShownBeforeMakeNoLine() {
         ShopImports(defaults).saw(account, "amazon.fr", lines)
         open()
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.Read), source.shopImportFake.results)
+        assertTrue(source.additions.isEmpty())
         assertFalse(exists(LIST_SHOP_FOUND))
         assertTrue(counted("shop-import-found-shown").isEmpty())
+        assertTrue(counted("shop-import-added-shown").isEmpty())
     }
 
     @Test

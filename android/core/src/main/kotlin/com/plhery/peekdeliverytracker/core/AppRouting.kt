@@ -311,7 +311,7 @@ sealed class NativeRoute {
     /** A notification about a parcel followed through its link on this phone, without an account. */
     data class Link(val id: String) : NativeRoute()
 
-    /** The notification of the packages a read of a shop's [site] found while the app was closed: their pick list. */
+    /** The notification of the packages a read of a shop's [site] added while the app was closed: the site's list. */
     data class ShopFound(val site: String) : NativeRoute()
 
     companion object {
@@ -345,7 +345,7 @@ sealed class NativeRoute {
             return Parcel(parcelId)
         }
 
-        /** The `kind` of the notification the app posts itself for packages a read found while it was closed ([ShopFound]). */
+        /** The `kind` of the notification the app posts itself for packages a read added while it was closed ([ShopFound]). */
         const val SHOP_FOUND = "shop_found"
     }
 }

@@ -60,6 +60,7 @@ import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures
+import java.io.IOException
 import java.time.Duration
 import java.util.UUID
 import org.junit.Assert.assertEquals
@@ -481,24 +482,46 @@ class DeliveryListScreenshotTest {
     }
 
     /**
-     * What a read of amazon.fr made as Peek opened found that the reader wasn't shown, from the local fake shop: one
-     * line at the top of the list, with Review.
+     * A read of amazon.fr as Peek opened, from the local fake shop: what it added by itself, the packages on their way
+     * and the order not shipped yet, in one line at the top of the list, with Review.
      */
     @Test
+    fun shopPackagesAddedByARead() {
+        readShopOnOpening()
+        compose.screenshot("list_shop_added_light")
+    }
+
+    @Test
+    fun shopPackagesAddedByAReadInDark() {
+        readShopOnOpening(dark = true)
+        compose.screenshot("list_shop_added_dark")
+    }
+
+    /** The same read where nothing could be added, the reader offline: the line counts the new packages waiting. */
+    @Test
     fun newShopPackages() {
-        show(session = reader) {
+        readShopOnOpening {
+            failure = IOException("Offline")
+            parcelOrdersClient.keepFailure = IOException("Offline")
+        }
+        compose.screenshot("list_shop_found_light")
+    }
+
+    /** The reader's list as a read of amazon.fr, due as Peek opens, leaves it; the stores as [prepare] leaves them. */
+    private fun readShopOnOpening(dark: Boolean = false, prepare: FakeDeliveries.() -> Unit = {}) {
+        show(dark = dark, session = reader) {
             ShopConnections(shopImportDefaults) { AppClock.now().minus(Duration.ofHours(1)) }.connected(reader.user.id, "amazon", "amazon.fr", background = false)
             shopImportFake.offer = ShopImportFixtures.offer()
             shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
             val pages = FakeShop.pages()
             shopPages.shop = { pages[it] }
+            prepare()
         }
         // Each page loads and is read on the main thread's next turns.
         repeat(10) {
             compose.mainClock.advanceTimeBy(1_000)
             compose.waitForIdle()
         }
-        compose.screenshot("list_shop_found_light")
     }
 
     /** An iPad's 1032 × 1376: the list beside the first card's parcel, its card ringed. */

@@ -124,7 +124,7 @@ private data class ShopPage(val rules: ShopImportRules, val sites: Boolean)
  * sites to add ([SettingsNav.addSite]), which also open by themselves once the read of a site connected for the first
  * time is over, while another open site isn't connected. Each comes in as a page does over Settings ([PagePush]), and
  * goes back where the server no longer offers the shop (to connect, a site of it). Read now reads the shop's sites one after another, a
- * read that finds nothing handing over to the next; a sign-in or check one stops at hands the rest back. The web data
+ * read that finds nothing to add or added handing over to the next; a sign-in or check one stops at hands the rest back. The web data
  * of sites disconnected in an earlier run is deleted as the pages open.
  */
 @Composable
@@ -419,8 +419,11 @@ private fun <T : Any> PagePush(pushed: T?, onPop: () -> Unit, under: @Composable
  * The read [read] under way, over the whole window: run as it starts, against what [account] holds, its outcome sent
  * to the server once it ends and kept for the site on this device; a sign-in or check page hands over to the sign-in
  * frame, which reads again once the reader is back in. A list shown again from the site's last read
- * ([ShopRead.fromKept]) runs nothing. The pick list counts each time it shows, a list shown again included ("shop-import-pick-shown", by site); Add adds what is ticked ("shop-import-add", by site), and the screen goes on to the next site Read now reads
- * ([onNext]) once all of it is in, or says why a line couldn't be. A read that finds nothing goes on to the next site
+ * ([ShopRead.fromKept]) runs nothing. The pick list counts each time it shows, a list shown again included
+ * ("shop-import-pick-shown", by site), and so does the list of a read that added lines by itself, which stops on it
+ * with a success haptic until its Done goes on to the next site Read now reads ([onNext]). Add adds what is ticked
+ * ("shop-import-add", by site), and the screen goes on to the next site once all of it is in, or says why a line
+ * couldn't be. A read that finds nothing to add, or whose lines were all in Peek already, goes on to the next site
  * where there is one ([hasNext]), and says so on the last.
  */
 @Composable
@@ -440,12 +443,15 @@ private fun ShopReading(
         LaunchedEffect(read) { if (!read.fromKept) source.shopReadEnded(account, read, read.run(source)) }
         val ended = read.state
         LaunchedEffect(read, ended) {
+            val shown = {
+                source.action("shop-import-pick-shown", reason = read.site.site)
+                source.shopFinds.shown(source, account, read)
+                if (read.automatic.isNotEmpty()) haptics.success()
+            }
             when (ended) {
-                is ShopReadState.Picking -> {
-                    source.action("shop-import-pick-shown", reason = read.site.site)
-                    source.shopFinds.shown(source, account, read)
-                }
-                ShopReadState.Nothing, is ShopReadState.AllInPeek -> if (hasNext()) onNext()
+                is ShopReadState.Picking -> shown()
+                is ShopReadState.AllInPeek -> if (read.automatic.isNotEmpty()) shown() else if (hasNext()) onNext()
+                ShopReadState.Nothing -> if (hasNext()) onNext()
                 ShopReadState.SignedOut, ShopReadState.Check -> {
                     onClose()
                     signInAgain(read, ended == ShopReadState.Check)
@@ -470,6 +476,8 @@ private fun ShopReading(
         },
         onAgain = { going -> again(going.rules, going.site) },
         onClose = onClose,
+        // A read that added lines goes on to the next site, as one whose lines were all in Peek does at once.
+        onDone = { going -> if (going.automatic.isNotEmpty()) onNext() else onClose() },
     )
 }
 

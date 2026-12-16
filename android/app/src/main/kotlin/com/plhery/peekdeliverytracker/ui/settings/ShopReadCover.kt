@@ -117,11 +117,12 @@ import kotlinx.coroutines.launch
 
 /**
  * A read of a shop's site over the whole window: "Reading your {{shop}} orders…" with its progress while the shop's pages
- * load out of sight, then the pick list (all of it greyed where it is in Peek already), or that there was nothing to add,
- * or that a page didn't load; a list shown again from the site's last read comes at once, with no page. Where the shop's
- * rules take pages, a page that didn't load or wasn't understood, or a list that misses something, can be sent to Peek
- * masked ([SendOffer]). It holds [read] while there is one and keeps it on its way down. [onAdd] adds what the reader
- * ticked; [onAgain] reads again; [onClose] from ‹, Not now, Done and the system's back.
+ * load out of sight, then the list of what it found, what it added by itself among it (all of it greyed where it is in
+ * Peek), or that there was nothing to add, or that a page didn't load; a list shown again from the site's last read
+ * comes at once, with no page. Where the shop's rules take pages, a page that didn't load or wasn't understood, or a
+ * list that misses something, can be sent to Peek masked ([SendOffer]). It holds [read] while there is one and keeps it
+ * on its way down. [onAdd] adds what the reader ticked; [onAgain] reads again; [onClose] from ‹, Not now and the
+ * system's back, and [onDone] from the list's Done (where nothing is ticked), [onClose] unless given.
  */
 @Composable
 internal fun ShopReadCover(
@@ -130,6 +131,7 @@ internal fun ShopReadCover(
     onAdd: (ShopRead, ShopPickList) -> Unit,
     onAgain: (ShopRead) -> Unit,
     onClose: () -> Unit,
+    onDone: (ShopRead) -> Unit = { onClose() },
 ) {
     var shown by remember { mutableStateOf(read) }
     if (read != null) shown = read
@@ -141,7 +143,7 @@ internal fun ShopReadCover(
         onClosed = { shown = null },
     ) {
         // Each read its own screen, as Read now goes from one site to the next.
-        shown?.let { key(it) { ShopReadScreen(it, source, onAdd, onAgain, onClose) } }
+        shown?.let { key(it) { ShopReadScreen(it, source, onAdd, onAgain, onClose, onDone) } }
     }
 }
 
@@ -152,6 +154,7 @@ private fun ShopReadScreen(
     onAdd: (ShopRead, ShopPickList) -> Unit,
     onAgain: (ShopRead) -> Unit,
     close: () -> Unit,
+    done: (ShopRead) -> Unit,
 ) {
     val colors = PeekTheme.colors
     val localizer = LocalLocalizer.current
@@ -177,8 +180,8 @@ private fun ShopReadScreen(
             Box(Modifier.fillMaxSize().background(colors.background)) {
                 when (val state = read.state) {
                     ShopReadState.Reading -> Reading(read)
-                    is ShopReadState.Picking -> PickList(read, state.list, allInPeek = false, onAdd, onAgain, source, close) { SendOffer(read, source) }
-                    is ShopReadState.AllInPeek -> PickList(read, state.list, allInPeek = true, onAdd, onAgain, source, close) { SendOffer(read, source) }
+                    is ShopReadState.Picking -> PickList(read, state.list, allInPeek = false, onAdd, onAgain, source, close, done) { SendOffer(read, source) }
+                    is ShopReadState.AllInPeek -> PickList(read, state.list, allInPeek = true, onAdd, onAgain, source, close, done) { SendOffer(read, source) }
                     ShopReadState.Nothing -> Message(localized("shopImport.nothing.title"), localized("shopImport.nothing.line"), SHOP_READ_NOTHING) {
                         ProminentButton(localized("shopImport.done"), MESSAGE_BUTTON, tag = SHOP_READ_DONE, wide = false, action = close)
                     }
@@ -387,10 +390,12 @@ private fun Reading(read: ShopRead) {
 /**
  * The pick list (the design's P1): "Pick what to follow" with Select all, the orders with something still to come,
  * then those delivered, newest first, a card for each of their lines as the parcel list draws a parcel's, with its tick
- * beside it, then [under] them; under it Not now and Add n parcels. Counted once as it shows
- * ("shop-import-pick-shown"). Where every line is in Peek already ([allInPeek]), "All in Peek already" and why head the
- * list, the cards stand without ticks, and Done closes it. A list shown again from the site's last read
- * ([ShopRead.fromKept]) says under its title when that was, with Read again ([onAgain]) in place of why.
+ * beside it, then [under] them; under it Not now and Add n parcels once a line is ticked, else Done ([done]). Counted
+ * once as it shows ("shop-import-pick-shown"). Where the read added lines by itself ([ShopRead.automatic]), "3 Amazon
+ * packages added" and that Peek follows them head the list, and those lines stand as in Peek. Where every line is in
+ * Peek ([allInPeek]), the cards stand without ticks, under "All in Peek already" and why where the read added none. A
+ * list shown again from the site's last read ([ShopRead.fromKept]) says under its title when that was, with Read again
+ * ([onAgain]) in place of why.
  */
 @Composable
 private fun PickList(
@@ -401,12 +406,14 @@ private fun PickList(
     onAgain: (ShopRead) -> Unit,
     source: DeliveriesSource,
     close: () -> Unit,
+    done: (ShopRead) -> Unit,
     under: @Composable () -> Unit,
 ) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val localizer = LocalLocalizer.current
     val count = read.picked(list).size
+    val added = read.automatic.size
     val parcels by source.parcels.collectAsState()
     val shownOrders by source.parcelOrders.shownFlow.collectAsState()
     val session by source.session.collectAsState()
@@ -417,8 +424,13 @@ private fun PickList(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                val title = when {
+                    added > 0 -> localizer.text("shopImport.added.many", mapOf("count" to added, "shop" to read.rules.name))
+                    allInPeek -> localized("shopImport.allInPeek.title")
+                    else -> localized("shopImport.pick.title")
+                }
                 Text(
-                    localized(if (allInPeek) "shopImport.allInPeek.title" else "shopImport.pick.title"), Modifier.weight(1f).semantics { heading() },
+                    title, Modifier.weight(1f).semantics { heading() },
                     color = colors.ink, style = type.style(IosTextStyle.Title2, FontWeight.Bold).sfLines(),
                 )
                 if (!allInPeek) {
@@ -432,10 +444,10 @@ private fun PickList(
                     )
                 }
             }
-            if (read.fromKept) {
-                KeptLine(read, source, onAgain)
-            } else if (allInPeek) {
-                Text(localized("shopImport.allInPeek.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
+            when {
+                read.fromKept -> KeptLine(read, source, onAgain)
+                added > 0 -> Text(localized("shopImport.added.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
+                allInPeek -> Text(localized("shopImport.allInPeek.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
             }
             if (list.onTheWay.isNotEmpty()) Section(localized("shopImport.pick.onTheWay"), list.onTheWay, read, ticks = !allInPeek, parcels, orders)
             if (list.delivered.isNotEmpty()) Section(localized("shopImport.pick.delivered"), list.delivered, read, ticks = !allInPeek, parcels, orders)
@@ -454,8 +466,8 @@ private fun PickList(
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            if (allInPeek) {
-                ProminentButton(localized("shopImport.done"), Modifier.weight(1f), tag = SHOP_READ_DONE, action = close)
+            if (allInPeek || count == 0 && !read.adding) {
+                ProminentButton(localized("shopImport.done"), Modifier.weight(1f), tag = SHOP_READ_DONE) { done(read) }
             } else {
                 TextAction(localized("shopImport.notNow"), SHOP_READ_NOT_NOW, close, enabled = !read.adding)
                 ProminentButton(

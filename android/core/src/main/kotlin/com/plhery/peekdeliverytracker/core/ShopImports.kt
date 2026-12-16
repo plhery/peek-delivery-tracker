@@ -14,10 +14,11 @@ import kotlinx.serialization.descriptors.SerialDescriptor
 import kotlinx.serialization.encoding.Decoder
 import kotlinx.serialization.encoding.Encoder
 
-// What became of a shop's packages and orders the reader added from a pick list, on this device alone: a later read
-// then knows an order kept without a number, and gives it its number once it ships. And the lines the reader was
-// offered, so that a read on opening tells only of packages they haven't seen, those whose parcel a read described, and
-// what each site's last read found, so that opening the site shows its list at once.
+// What became of a shop's packages and orders a read added, by itself or from the reader's ticks, on this device alone:
+// a later read then knows an order kept without a number, and gives it its number once it ships. And the lines the
+// reader was shown, so that a read adds by itself only packages they haven't seen and never one they left out
+// (shopAutomatic), those whose parcel a read described, and what each site's last read found, so that opening the site
+// shows its list at once.
 
 /** What a line of the pick list became in Peek: the parcel added, or the order kept until a number comes. */
 @Serializable
@@ -93,7 +94,7 @@ class ShopImports(private val defaults: UserDefaults) {
     /** [account] was shown [keys] in a pick list of [site]: kept, the latest [MOST_SEEN] of each site. */
     fun saw(account: UUID, site: String, keys: Collection<String>) = add(seenKey(account), site, keys)
 
-    /** The keys of the lines of [site] a notification told [account] of, found while the app was closed. */
+    /** The keys of the lines of [site] a notification told [account] of, added while the app was closed. */
     fun told(account: UUID, site: String): Set<String> = readSeen(toldKey(account))[site].orEmpty().toSet()
 
     /** A notification told [account] of [keys] of [site]: none of them is told again. */

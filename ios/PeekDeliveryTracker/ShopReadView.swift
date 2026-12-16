@@ -2,22 +2,23 @@ import SwiftUI
 import WebKit
 
 // The read of a shop's site in Settings › Import from shops, in a sheet: "Reading your Amazon orders…", the shop named,
-// while the shop's pages load out of sight, then the list to pick from, as the parcel list's cards (those in Peek
-// already as they stand there), or that there was nothing to add, or that a page didn't load. ShopRead.swift holds what it does; Android's is
-// ui/settings/ShopReadCover.kt.
+// while the shop's pages load out of sight, then the list of what it found, as the parcel list's cards (those in Peek,
+// added by the read or before, as they stand there), or that there was nothing to add, or that a page didn't load.
+// ShopRead.swift holds what it does; Android's is ui/settings/ShopReadCover.kt.
 
 /// A read in a sheet: its grabber over Peek's bar (‹ in a glass circle at its leading end, the shop's name in its
 /// middle), then where the read stands, over the read's page, full size and out of sight under the sheet's ground for
 /// as long as the sheet shows (a list shown again from the site's last read has none). `onAdd` adds what the reader
-/// ticked; `onAgain` reads again, from Try again or a kept list's Read again; `close` from ‹, Not now,
-/// Done, Cancel and the sheet pulled down, which waits while lines are being added. Where the shop's signed rules ask
-/// for pages, the failed screen offers to send the page the read ended on, and the pick list the orders page
-/// ("Something missing?"), each counted as it shows (`shop-import-send-shown`, by site); either opens the page masked
-/// in a sheet over this one (`shop-import-send-preview`).
+/// ticked; `onAgain` reads again, from Try again or a kept list's Read again; `onDone` from the list's Done; `close`
+/// from ‹, Not now, the other Dones, Cancel and the sheet pulled down, which waits while lines are being added. Where
+/// the shop's signed rules ask for pages, the failed screen offers to send the page the read ended on, and the pick
+/// list the orders page ("Something missing?"), each counted as it shows (`shop-import-send-shown`, by site); either
+/// opens the page masked in a sheet over this one (`shop-import-send-preview`).
 struct ShopReadSheet: View {
     @ObservedObject var read: ShopRead
     let onAdd: (ShopPickList) -> Void
     let onAgain: () -> Void
+    let onDone: () -> Void
     let close: () -> Void
 
     @EnvironmentObject private var localizer: Localizer
@@ -87,10 +88,10 @@ struct ShopReadSheet: View {
             ShopReadingView(read: read, cancel: close)
         case .picking(let list):
             ShopPickListView(read: read, list: list, allInPeek: false, onAdd: { onAdd(list) }, onMissing: { send(.missing) },
-                             onAgain: onAgain, close: close)
+                             onAgain: onAgain, onDone: onDone, close: close)
         case .allInPeek(let list):
             ShopPickListView(read: read, list: list, allInPeek: true, onAdd: {}, onMissing: { send(.missing) },
-                             onAgain: onAgain, close: close)
+                             onAgain: onAgain, onDone: onDone, close: close)
         case .nothing:
             ShopReadMessage(title: localizer.text("shopImport.nothing.title"), line: localizer.text("shopImport.nothing.line"),
                             pip: true) {
@@ -188,26 +189,42 @@ private struct ShopReadingView: View {
     }
 }
 
-/// The pick list: "Pick what to follow" with Select all, the packages with something still to come, then those
-/// delivered, newest first, each a card as the parcel list draws it, and "Something missing? Send the page to Peek"
-/// where the shop takes pages (`onMissing`); under it why a line couldn't be added, if one couldn't, then Not now and
-/// Add n parcels, which shows how far it is while it adds several. A line that can be ticked has its tick beside its card,
-/// and the whole row ticks it; one in Peek already has a soft check there. Where every line is in Peek already
-/// (`allInPeek`), "All in Peek already" and why head the cards, with no ticks, and Done closes it. A list shown again
-/// from the site's last read (`ShopRead.fromKept`) says when that was, with Read again (`onAgain`), counted as Read now
-/// (`shop-import-read-now`, by site).
+/// The list of what a read found: "3 Amazon packages added" and "Peek follows them now…" where the read added lines by
+/// itself, else "Pick what to follow"; Select all while a line can still be added; the packages with something still to
+/// come, then those delivered, newest first, each a card as the parcel list draws it, and "Something missing? Send the
+/// page to Peek" where the shop takes pages (`onMissing`); under it why a line couldn't be added, if one couldn't, then
+/// Done (`onDone`) while nothing is ticked, else Not now and Add n parcels, which shows how far it is while it adds
+/// several. A line that can be ticked has its tick beside its card, and the whole row ticks it; one in Peek, added now or
+/// before, has a soft check there. Where every line is in Peek (`allInPeek`), the cards have no ticks, under "All in
+/// Peek already" and why where the read added none. A list shown again from the site's last read (`ShopRead.fromKept`)
+/// says when that was, with Read again (`onAgain`), counted as Read now (`shop-import-read-now`, by site).
 private struct ShopPickListView: View {
     @ObservedObject var read: ShopRead
     let list: ShopPickList
-    /// Every line is in Peek already: "All in Peek already" over the cards, and Done in place of Select all, Not now and
-    /// Add.
+    /// Every line is in Peek: no ticks beside the cards.
     let allInPeek: Bool
     let onAdd: () -> Void
     let onMissing: () -> Void
     let onAgain: () -> Void
+    let onDone: () -> Void
     let close: () -> Void
 
     @EnvironmentObject private var localizer: Localizer
+
+    /// "3 Amazon packages added" where the read added lines by itself, else "All in Peek already" or "Pick what to
+    /// follow".
+    private var title: String {
+        if !read.automatic.isEmpty {
+            return localizer.text("shopImport.added.many", ["count": read.automatic.count, "shop": read.rules.name])
+        }
+        return localizer.text(allInPeek ? "shopImport.allInPeek.title" : "shopImport.pick.title")
+    }
+
+    /// The line under the title: what the read added, or why every line is in Peek.
+    private var line: String? {
+        if !read.automatic.isEmpty { return localizer.text("shopImport.added.line") }
+        return allInPeek ? localizer.text("shopImport.allInPeek.line") : nil
+    }
 
     var body: some View {
         let count = read.picked(list).count
@@ -215,12 +232,12 @@ private struct ShopPickListView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack(alignment: .firstTextBaseline, spacing: 12) {
-                        Text(localizer.text(allInPeek ? "shopImport.allInPeek.title" : "shopImport.pick.title"))
+                        Text(title)
                             .font(.title2.bold()).foregroundStyle(Brand.ink)
                             .fixedSize(horizontal: false, vertical: true)
                             .frame(maxWidth: .infinity, alignment: .leading)
                             .accessibilityAddTraits(.isHeader)
-                        if !allInPeek {
+                        if list.picks.contains(where: { $0.pickable && !read.done.contains($0.key) }) {
                             Button { read.tickAll(list) } label: {
                                 Text(localizer.text("shopImport.pick.all"))
                                     .font(.subheadline).foregroundStyle(Brand.ink)
@@ -235,8 +252,8 @@ private struct ShopPickListView: View {
                     }
                     if read.fromKept {
                         keptLine
-                    } else if allInPeek {
-                        Text(localizer.text("shopImport.allInPeek.line"))
+                    } else if let line {
+                        Text(line)
                             .font(.subheadline).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
                     }
@@ -263,8 +280,8 @@ private struct ShopPickListView: View {
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("shopRead.error")
                 }
-                if allInPeek {
-                    Button(action: close) {
+                if count == 0 && !read.adding {
+                    Button(action: onDone) {
                         FirstParcelPrimaryLabel(title: localizer.text("shopImport.done"), symbol: nil)
                     }
                     .buttonStyle(TactileButtonStyle())
@@ -291,8 +308,7 @@ private struct ShopPickListView: View {
                             .background(Brand.accent, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
                         }
                         .buttonStyle(TactileButtonStyle())
-                        .disabled(count == 0 || read.adding)
-                        .opacity(count == 0 ? 0.5 : 1)
+                        .disabled(read.adding)
                         .accessibilityIdentifier("shopRead.add")
                     }
                 }
@@ -805,10 +821,10 @@ struct ShopReadPageView: ShopReadPageRepresentable {
 }
 
 /// Import from shops' reads on opening, for the account signed in (`ShopFinds`), over the app's tabs: each time Peek
-/// comes to the front, its sites due are read in a page under them, full size and out of VoiceOver's and touch's reach;
-/// and a find's pick list, in a sheet, once the reader taps Review on the parcel list's line. The pick list counts as it
-/// shows (`shop-import-pick-shown`, by site), and Add as in Settings (`shop-import-add`); the list added goes on to the
-/// next find's.
+/// comes to the front, its sites due are read in a page under them, full size and out of VoiceOver's and touch's reach,
+/// each adding what it adds by itself; and a find's list, in a sheet, once the reader taps the parcel list's line. The
+/// list counts as it shows (`shop-import-pick-shown`, by site), and Add as in Settings (`shop-import-add`); the list
+/// added goes on to the next find's, and Done closes it.
 struct ShopOpeningReads: ViewModifier {
     @ObservedObject private var finds = ShopFinds.shared
     @EnvironmentObject private var session: SessionStore
@@ -834,7 +850,8 @@ struct ShopOpeningReads: ViewModifier {
                 await finds.readDue(account, parcels: parcels)
             }
             .sheet(item: Binding(get: { finds.reviewing }, set: { if $0 == nil { finds.close() } })) { read in
-                ShopReadSheet(read: read, onAdd: { add($0, read) }, onAgain: { finds.close() }, close: { finds.close() })
+                ShopReadSheet(read: read, onAdd: { add($0, read) }, onAgain: { finds.close() }, onDone: { finds.close() },
+                              close: { finds.close() })
                     .task {
                         DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: read.site.site)
                         finds.shown(read)
@@ -842,8 +859,8 @@ struct ShopOpeningReads: ViewModifier {
             }
     }
 
-    /// Add: what is ticked in `list` goes in; once all of it is, the next find's pick list, else the sheet says why a
-    /// line couldn't be.
+    /// Add: what is ticked in `list` goes in; once all of it is, the next find's list, else the sheet says why a line
+    /// couldn't be.
     private func add(_ list: ShopPickList, _ read: ShopRead) {
         DeliveryAnalytics.shared.action("shop-import-add", reason: read.site.site)
         let adder = ShopRead.adder(parcels, client: parcels.shopImportClient())
@@ -859,10 +876,10 @@ struct ShopOpeningReads: ViewModifier {
     }
 }
 
-/// What Import from shops' reads on opening found, at the top of the parcel list under the server's notice: on Peek's
-/// soft yellow with corners of 14, as the notice, the box in semibold subheadline 10 from "2 new Amazon packages" in
-/// subheadline in the ink, and Review in footnote medium on a paper capsule 34 tall at its end. The whole line is one
-/// button, which opens their pick list.
+/// What Import from shops' reads on opening added, or couldn't, at the top of the parcel list under the server's notice:
+/// on Peek's soft yellow with corners of 14, as the notice, the box in semibold subheadline 10 from "3 Amazon packages
+/// added" (or "2 new Amazon packages") in subheadline in the ink, and Review in footnote medium on a paper capsule 34
+/// tall at its end. The whole line is one button, which opens a read's list.
 struct ShopFoundLine: View {
     let text: String
     let review: String

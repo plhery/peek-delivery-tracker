@@ -5,9 +5,9 @@ import XCTest
 
 /// A read of Amazon's site: the orders page and the next ones, then the Track pages of the newest packages but those
 /// Peek follows without the phone, each read once it has loaded, and again while it builds itself, in a page the read's
-/// screen holds; the packages offered to pick, those on their way ticked; Add adds them as the shop's parcels, by the
-/// share link the shop gave for one only the phone could follow, sends what the Track page said of one the phone
-/// follows and keeps an order not shipped yet. A page the reader doesn't recognise in time fails; a sign-in or check stops the read. The
+/// screen holds; the packages offered to pick, those on their way ticked, and those the reader was never shown added by
+/// the read itself; Add adds the others as the shop's parcels, by the share link the shop gave for one only the phone
+/// could follow, sends what the Track page said of one the phone follows and keeps an order not shipped yet. A page the reader doesn't recognise in time fails; a sign-in or check stops the read. The
 /// pages are fakes answering what the reader would, and the shared fixtures (shared/shop-import/fixtures/amazon) under a
 /// made-up address for the reader itself. A read that fails reports the census of the last page it saw; where the
 /// shop's rules ask for pages, the page is sent masked, with its picture. Android's is ui/settings/ShopReadTest.kt.
@@ -152,6 +152,8 @@ final class ShopReadTests: XCTestCase {
         var descriptions: [(parcel: Parcel, change: ShopDescription)] = []
         var describedSites: [String] = []
         var describeFailure: Error?
+        /// The sites of the lines a read added by itself.
+        var automatic: [String] = []
 
         var adder: ShopRead.Adder {
             ShopRead.Adder(
@@ -184,7 +186,8 @@ final class ShopReadTests: XCTestCase {
                     if let describeFailure { throw describeFailure }
                     descriptions.append((parcel, change))
                 },
-                described: { [self] site in describedSites.append(site) }
+                described: { [self] site in describedSites.append(site) },
+                automatic: { [self] site in automatic.append(site) }
             )
         }
     }
@@ -546,6 +549,9 @@ final class ShopReadTests: XCTestCase {
                              createdAt: "2026-12-08T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
         filters.fromShop = FromShop(id: .amazon, name: "Amazon")
         let holding = ShopRead.Holding(inPeek: ["TBA312345678901", "1Z999AA10123456784"], parcels: [kettle, filters])
+        // The reader was shown the lamp and left it out: no read adds it by itself.
+        let lamp = ShopReading.trackPages(try XCTUnwrap(ShopReaderAnswer.of(ShopReadingTests.ordersJSON)?.orders))[2].key
+        imports.saw(account, site: "amazon.fr", keys: [lamp])
         let added = Added()
         added.describeFailure = URLError(.notConnectedToInternet)
         _ = await read(AnswerPage(Self.pages()), imports: imports).run(holding, with: added.adder)
@@ -573,7 +579,8 @@ final class ShopReadTests: XCTestCase {
         _ = await read.add(list, with: added.adder)
         XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
         XCTAssertEqual(added.descriptions.count, 2, "An order kept without a number isn't a parcel to describe")
-        XCTAssertEqual(read.became[list.onTheWay[1].picks[0].key], ShopImport(order: added.orders[0].id))
+        XCTAssertEqual(read.became[lamp], ShopImport(order: added.orders[0].id))
+        XCTAssertTrue(added.automatic.isEmpty)
     }
 
     func testAParcelAddedFromTheListIsDescribedAsItGoesIn() async throws {
@@ -601,7 +608,7 @@ final class ShopReadTests: XCTestCase {
         let added = Added()
         let outcome = await read.run(holding, with: added.adder)
         XCTAssertEqual(outcome, .read)
-        let list = try list(read)
+        let list = try XCTUnwrap(read.list)
         let (kettle, filters, lamp) = (list.onTheWay[0].picks[0], list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
 
         // The filters' package, the order's first with a number not in Peek, becomes the order's parcel, under its name.
@@ -609,17 +616,19 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(added.parcels.map(\.label), ["Filtres"])
         XCTAssertEqual(added.parcels.map(\.order), [waiting.id])
         XCTAssertEqual(added.numbered, ["amazon.fr"])
-        XCTAssertEqual(read.done, [filters.key])
         XCTAssertFalse(read.ticked(filters))
         XCTAssertEqual(imports.of(account, site: "amazon.fr")[filters.key], ShopImport(parcel: added.parcels[0].parcel.id))
         // The kettle's Track page goes to its parcel.
         XCTAssertEqual(kettle.kind, .inPeek)
         XCTAssertEqual(added.readings.map { $0.0 }, [followed])
         XCTAssertEqual(added.readings.first?.1.status?.stage, .delivered)
-        // Only the lamp is left, and it alone is new to the reader.
-        XCTAssertEqual(read.picked(list).map(\.pick.key), [lamp.key])
-        XCTAssertEqual(read.fresh([]).map(\.key), [lamp.key])
-        XCTAssertEqual(read.fresh([lamp.key]).map(\.key), [])
+        // The lamp, new to the reader, is kept as an order by the read itself: nothing is left to add.
+        XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
+        XCTAssertEqual(read.automatic, [lamp.key])
+        XCTAssertEqual(read.done, [filters.key, lamp.key])
+        XCTAssertEqual(read.state, .allInPeek(list))
+        XCTAssertTrue(read.picked(list).isEmpty)
+        XCTAssertTrue(read.fresh([]).isEmpty)
 
         // Once shown, its lines are seen.
         ShopFinds(now: { Date() }).shown(read, imports: imports)
@@ -661,15 +670,163 @@ final class ShopReadTests: XCTestCase {
             waiting: [waiting]
         ), with: added.adder)
         XCTAssertEqual(outcome, .read)
-        XCTAssertTrue(read.done.isEmpty)
+        // The filters' package isn't added by itself beside the order either: it stays in the list, and numbers the
+        // order at the next read. The lamp, new to the reader, is kept as an order.
+        let list = try list(read)
+        let (filters, lamp) = (list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+        XCTAssertEqual(read.done, [lamp.key])
+        XCTAssertTrue(read.ticked(filters))
+        XCTAssertTrue(added.parcels.isEmpty)
         XCTAssertTrue(added.numbered.isEmpty)
-        // An order no longer waiting (numbered elsewhere, or removed) takes nothing.
+        XCTAssertTrue(read.fresh([]).isEmpty)
+        // An order no longer waiting (numbered elsewhere, or removed) takes nothing: its package, new to the reader, is
+        // added as a parcel of its own.
         let gone = self.read(AnswerPage(Self.pages()))
         let none = Added()
         _ = await gone.run(ShopRead.Holding(
             added: [ShopReading.orderKey("402-0000000-0000001"): ShopImport(order: waiting.id)]
         ), with: none.adder)
-        XCTAssertTrue(none.parcels.isEmpty)
+        XCTAssertTrue(none.numbered.isEmpty)
+        XCTAssertEqual(none.parcels.map(\.number), ["1Z999AA10123456784"])
+        XCTAssertEqual(none.parcels.map(\.order), [nil])
+    }
+
+    // MARK: - What a read adds by itself
+
+    /// A read adds by itself the lines on their way or not shipped yet that the reader was never shown, as Add adds
+    /// them, kept on this device and counted by site; the server hears the list as it was read. The delivered kettle is
+    /// left to the reader, and once the lines were shown, no read adds them again.
+    func testAReadAddsTheLinesOnTheirWayNewToTheReaderByItself() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let read = read(AnswerPage(Self.pages()), imports: imports)
+        let added = Added()
+        let outcome = await read.run(ShopRead.Holding(), with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertEqual(read.outcome, .read)
+        let list = try list(read)
+        let (kettle, filters, lamp) = (list.onTheWay[0].picks[0], list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+        XCTAssertEqual(read.automatic, [filters.key, lamp.key])
+        XCTAssertEqual(read.done, [filters.key, lamp.key])
+        XCTAssertNil(read.automaticFailure)
+        XCTAssertEqual(added.parcels.map(\.number), ["1Z999AA10123456784"])
+        XCTAssertEqual(added.parcels.map(\.label), ["Filtres à eau, lot de 3"])
+        XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
+        XCTAssertEqual(added.automatic, ["amazon.fr", "amazon.fr"])
+        XCTAssertEqual(read.became, [filters.key: ShopImport(parcel: added.parcels[0].parcel.id),
+                                     lamp.key: ShopImport(order: added.orders[0].id)])
+        XCTAssertEqual(imports.of(account, site: "amazon.fr"), read.became)
+        // The kettle, delivered, waits for the reader, unticked; nothing is new.
+        XCTAssertTrue(kettle.pickable)
+        XCTAssertFalse(read.ticked(kettle))
+        XCTAssertTrue(read.picked(list).isEmpty)
+        XCTAssertTrue(read.fresh([]).isEmpty)
+
+        // Shown, its lines are seen: the next read adds nothing, nor one that finds them out of Peek.
+        ShopFinds().shown(read, imports: imports)
+        for holding in [ShopRead.Holding(added: imports.of(account, site: "amazon.fr")), ShopRead.Holding()] {
+            let next = self.read(AnswerPage(Self.pages()), imports: imports)
+            let again = Added()
+            _ = await next.run(holding, with: again.adder)
+            XCTAssertTrue(next.automatic.isEmpty)
+            XCTAssertTrue(again.parcels.isEmpty)
+            XCTAssertTrue(again.orders.isEmpty)
+            XCTAssertNil(ShopFind.of(next, seen: imports.seen(account, site: "amazon.fr")))
+        }
+    }
+
+    /// A line the read can't add by itself stays in its list, ticked, with why; the day's lookups spent stop the rest.
+    func testALineAReadCantAddByItselfStaysTickedInItsList() async throws {
+        let read = read(AnswerPage(Self.pages()))
+        let added = Added()
+        added.addFailure = URLError(.notConnectedToInternet)
+        let outcome = await read.run(ShopRead.Holding(), with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        let list = try list(read)
+        let (filters, lamp) = (list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+        // The lamp, kept as an order, goes in; the filters' parcel can't.
+        XCTAssertEqual(read.automatic, [lamp.key])
+        XCTAssertEqual(read.done, [lamp.key])
+        XCTAssertEqual(added.automatic, ["amazon.fr"])
+        XCTAssertEqual((read.automaticFailure as? URLError)?.code, .notConnectedToInternet)
+        XCTAssertTrue(read.ticked(filters))
+        XCTAssertEqual(read.picked(list).map(\.pick.key), [filters.key])
+        XCTAssertEqual(read.fresh([]).map(\.key), [filters.key])
+        XCTAssertTrue(read.fresh([filters.key]).isEmpty)
+
+        let spent = self.read(AnswerPage(Self.pages()))
+        let refused = Added()
+        refused.addFailure = DeviceLookupsSpent()
+        _ = await spent.run(ShopRead.Holding(), with: refused.adder)
+        let again = try self.list(spent)
+        XCTAssertTrue(spent.automaticFailure is DeviceLookupsSpent)
+        XCTAssertTrue(spent.automatic.isEmpty)
+        XCTAssertTrue(refused.orders.isEmpty, "Nothing more is tried")
+        XCTAssertEqual(spent.picked(again).count, 2, "Each stays ticked")
+    }
+
+    /// An order kept without a number, shown to the reader before it shipped, ships in two packages: the first takes
+    /// its place, and the other, new to the reader, is added by itself, as the order the reader kept wasn't left out.
+    func testTheOtherPackagesOfAnOrderKeptWithoutANumberAreAddedAsTheyShip() async throws {
+        let imports = ShopImports(defaults: defaults())
+        let kept = ShopReading.orderKey("402-0000000-0000001")
+        imports.saw(account, site: "amazon.fr", keys: [kept])
+        let waiting = ParcelOrder(id: UUID(), label: "Cuisine", createdAt: "2026-12-08T10:00:00Z")
+        let read = read(AnswerPage(Self.pages()), imports: imports)
+        let added = Added()
+        _ = await read.run(ShopRead.Holding(added: [kept: ShopImport(order: waiting.id)], waiting: [waiting]),
+                           with: added.adder)
+        let list = try XCTUnwrap(read.list)
+        let (kettle, filters, lamp) = (list.onTheWay[0].picks[0], list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+        XCTAssertEqual(added.parcels.map(\.number), ["TBA312345678901", "1Z999AA10123456784"])
+        XCTAssertEqual(added.parcels.map(\.order), [waiting.id, nil])
+        XCTAssertEqual(added.numbered, ["amazon.fr"])
+        XCTAssertEqual(read.automatic, [filters.key, lamp.key])
+        XCTAssertEqual(read.done, [kettle.key, filters.key, lamp.key])
+    }
+
+    /// What a read on opening found: the lines it added by itself and those it couldn't, none once the reader was shown
+    /// them, nor for a delivered line. The parcel list's line says what the reads added across their sites, named after
+    /// the first that added some; else, with failures only, what they couldn't add.
+    func testAFindSaysWhatItsReadAddedAndCouldntAndTheParcelListsLineSaysIt() async throws {
+        let adding = read(AnswerPage(Self.pages()))
+        _ = await adding.run(ShopRead.Holding(), with: Added().adder)
+        let added = try XCTUnwrap(ShopFind.of(adding, seen: []))
+        XCTAssertEqual([added.added, added.fresh], [2, 0])
+
+        let failing = Added()
+        failing.addFailure = URLError(.notConnectedToInternet)
+        failing.keepFailure = URLError(.notConnectedToInternet)
+        let unadded = read(AnswerPage(Self.pages()))
+        _ = await unadded.run(ShopRead.Holding(), with: failing.adder)
+        let couldnt = try XCTUnwrap(ShopFind.of(unadded, seen: []))
+        XCTAssertEqual([couldnt.added, couldnt.fresh], [0, 2])
+        let shown = try list(unadded).picks.map(\.key)
+        XCTAssertNil(ShopFind.of(unadded, seen: Set(shown)))
+
+        // The filters in Peek and the lamp kept before: the delivered kettle alone is left, which makes no find.
+        let lamp = ShopReading.trackPages(try XCTUnwrap(ShopReaderAnswer.of(ShopReadingTests.ordersJSON)?.orders))[2].key
+        let delivered = read(AnswerPage(Self.pages()))
+        _ = await delivered.run(ShopRead.Holding(inPeek: ["1Z999AA10123456784"], added: [lamp: ShopImport(order: UUID())]),
+                                with: Added().adder)
+        XCTAssertEqual(try list(delivered).picks.filter(\.pickable).map(\.kind), [.delivered])
+        XCTAssertNil(ShopFind.of(delivered, seen: []))
+
+        let localizer = Localizer()
+        let line = try XCTUnwrap(ShopFinds.line([couldnt, added, added]))
+        XCTAssertEqual(line.key, "shopImport.added.many")
+        XCTAssertEqual(line.count, 4)
+        XCTAssertTrue(line.find.read === adding)
+        XCTAssertEqual([line.shown, line.opened], ["shop-import-added-shown", "shop-import-added-open"])
+        XCTAssertEqual(localizer.text(line.key, ["count": line.count, "shop": "Amazon"]), "4 Amazon packages added")
+        XCTAssertEqual(localizer.text(line.key, ["count": 1, "shop": "Amazon"]), "1 Amazon package added")
+
+        let failed = try XCTUnwrap(ShopFinds.line([couldnt]))
+        XCTAssertEqual(failed.key, "shopImport.found.many")
+        XCTAssertEqual(failed.count, 2)
+        XCTAssertTrue(failed.find.read === unadded)
+        XCTAssertEqual([failed.shown, failed.opened], ["shop-import-found-shown", "shop-import-found-review"])
+        XCTAssertEqual(localizer.text(failed.key, ["count": failed.count, "shop": "Amazon"]), "2 new Amazon packages")
+        XCTAssertNil(ShopFinds.line([]))
     }
 
     // MARK: - More orders, and share links
@@ -719,8 +876,8 @@ final class ShopReadTests: XCTestCase {
     }
 
     /// Amazon delivers the kettle itself, and the lamp's page names no number: the shop is asked for their share links,
-    /// as its Share button does, and Add adds them as parcels Peek's server follows by those links. The UPS package is
-    /// added by its number. A link the shop gave is not asked for again.
+    /// as its Share button does, and the read adds them by itself as parcels Peek's server follows by those links. The
+    /// UPS package is added by its number. A link the shop gave is not asked for again.
     func testAReadAsksForTheShareLinksOfPackagesOnlyThePhoneCouldFollowAndAddsThemByThem() async throws {
         ShopRead.links = [:]
         let page = AnswerPage(Self.sharing)
@@ -729,16 +886,6 @@ final class ShopReadTests: XCTestCase {
                        "SynthShip03": [#"{"link":"https://amzn.eu/d/synthLamp"}"#]]
         let read = read(page)
         let added = Added()
-        let outcome = await read.run(ShopRead.Holding(), with: added.adder)
-        XCTAssertEqual(outcome, .read)
-        XCTAssertEqual(page.scripts.filter { $0.contains("{share:true}") }.count, 2)
-        XCTAssertTrue(added.shareFailed.isEmpty)
-        let list = try list(read)
-        let (kettle, filters, lamp) = (list.onTheWay[0].picks[0], list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
-        XCTAssertEqual([kettle.share, filters.share, lamp.share], ["https://amzn.eu/d/synthKettle", nil, "https://amzn.eu/d/synthLamp"])
-        XCTAssertEqual([kettle.kind, filters.kind, lamp.kind], [.onTheWay, .onTheWay, .onTheWay])
-        XCTAssertEqual(read.picked(list).count, 3)
-
         let shareURL = { (token: String) in "https://www.amazon.fr/progress-tracker/package/share/?shareToken=\(token)&vt=SHARED_PACKAGE_TRACKING" }
         added.links = [
             "https://amzn.eu/d/synthKettle": ShopLinkOutcome.Found(trackingNumber: "synth-kettle", carrier: .amazonOrder,
@@ -746,9 +893,18 @@ final class ShopReadTests: XCTestCase {
             "https://amzn.eu/d/synthLamp": ShopLinkOutcome.Found(trackingNumber: "synth-lamp", carrier: .amazonOrder,
                                                                   trackingURL: shareURL("synth-lamp"))
         ]
-        let (count, failure) = await read.add(list, with: added.adder)
-        XCTAssertNil(failure)
-        XCTAssertEqual(count, 3)
+        let outcome = await read.run(ShopRead.Holding(), with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertEqual(page.scripts.filter { $0.contains("{share:true}") }.count, 2)
+        XCTAssertTrue(added.shareFailed.isEmpty)
+        let list = try XCTUnwrap(read.list)
+        let (kettle, filters, lamp) = (list.onTheWay[0].picks[0], list.onTheWay[0].picks[1], list.onTheWay[1].picks[0])
+        XCTAssertEqual([kettle.share, filters.share, lamp.share], ["https://amzn.eu/d/synthKettle", nil, "https://amzn.eu/d/synthLamp"])
+        XCTAssertEqual([kettle.kind, filters.kind, lamp.kind], [.onTheWay, .onTheWay, .onTheWay])
+
+        // All three on their way and new to the reader, they are added by the read itself.
+        XCTAssertEqual(read.automatic, [kettle.key, filters.key, lamp.key])
+        XCTAssertTrue(read.picked(list).isEmpty)
         XCTAssertEqual(added.parcels.map(\.number), ["synth-kettle", "1Z999AA10123456784", "synth-lamp"])
         XCTAssertEqual(added.parcels.map(\.parcel.carrier), [.amazonOrder, .ups, .amazonOrder])
         XCTAssertEqual(added.parcels.map(\.url), [shareURL("synth-kettle"), nil, shareURL("synth-lamp")])
@@ -756,6 +912,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(added.shared, ["amazon.fr", "amazon.fr"])
         XCTAssertTrue(added.orders.isEmpty)
         XCTAssertTrue(added.readings.isEmpty, "Peek's server follows them")
+        XCTAssertEqual(added.automatic, ["amazon.fr", "amazon.fr", "amazon.fr"])
 
         // The next read takes the links it was given.
         let again = AnswerPage(Self.sharing)
@@ -777,7 +934,7 @@ final class ShopReadTests: XCTestCase {
         let added = Added()
         _ = await read.run(ShopRead.Holding(), with: added.adder)
         XCTAssertEqual(added.shareFailed, ["refused", "unasked"])
-        let list = try list(read)
+        let list = try XCTUnwrap(read.list)
         XCTAssertEqual(list.picks.map(\.share), [nil, nil, nil, nil])
         XCTAssertEqual(list.picks.map(\.kind), [.onTheWay, .onTheWay, .notShipped, .nothing])
 
@@ -786,16 +943,14 @@ final class ShopReadTests: XCTestCase {
         slow.shared = ["SynthShip03": [#"{"link":"https://amzn.eu/d/synthLamp"}"#]]
         let late = self.read(slow, timeout: .milliseconds(600))
         let lateAdded = Added()
+        lateAdded.unsupported = ["TBA312345678901"]
         _ = await late.run(ShopRead.Holding(), with: lateAdded.adder)
-        XCTAssertEqual(lateAdded.shareFailed, ["timeout"])
-        let lateList = try self.list(late)
+        let lateList = try XCTUnwrap(late.list)
         XCTAssertEqual(lateList.picks.map(\.share), [nil, nil, "https://amzn.eu/d/synthLamp", nil])
 
-        // A link Peek can't read: the kettle is added by its number, the lamp kept as an order.
-        lateAdded.unsupported = ["TBA312345678901"]
-        let (count, failure) = await late.add(lateList, with: lateAdded.adder)
-        XCTAssertNil(failure)
-        XCTAssertEqual(count, 3)
+        // A link Peek can't read: the read adds the kettle by its number and keeps the lamp as an order.
+        XCTAssertEqual(late.automatic, lateList.picks.prefix(3).map(\.key))
+        XCTAssertNil(late.automaticFailure)
         XCTAssertEqual(lateAdded.linksRead, ["https://amzn.eu/d/synthLamp"])
         XCTAssertEqual(lateAdded.shareFailed, ["timeout", "unresolved"])
         XCTAssertEqual(lateAdded.parcels.map(\.number), ["TBA312345678901", "1Z999AA10123456784"])

@@ -2,19 +2,20 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-// One read of a shop's site for Settings › Import from shops: its pages out of sight, then the list of packages to pick
-// from and what Add does with those ticked. ShopReading.swift holds what the reader answers and the list; the screen is
-// ShopReadView.swift. Android's is ui/settings/ShopRead.kt.
+// One read of a shop's site for Import from shops: its pages out of sight, the new packages on their way it adds by
+// itself, then the list of what it found and what Add does with the lines ticked. ShopReading.swift holds what the reader
+// answers and the list; the screen is ShopReadView.swift. Android's is ui/settings/ShopRead.kt.
 
 /// Where a read of a shop's site stands.
 enum ShopReadState: Equatable {
     /// Reading the orders, then their Track pages: "Reading your Amazon orders…", the shop named.
     case reading
-    /// The packages found, for the reader to pick from.
+    /// The packages found, some of them still to add, for the reader to pick from.
     case picking(ShopPickList)
     /// No package to offer: "No orders on their way".
     case nothing
-    /// The packages found, all in Peek already: the list, greyed, under "All in Peek already".
+    /// The packages found, all in Peek: the list, greyed, under "3 Amazon packages added" where the read added some by
+    /// itself, else "All in Peek already".
     case allInPeek(ShopPickList)
     /// The shop asked the reader to sign in again: the sign-in frame takes over.
     case signedOut
@@ -33,11 +34,13 @@ enum ShopReadState: Equatable {
 /// that an outside carrier has now has its Track page read again, and the server is given the carrier's number it shows.
 /// An orders or Track page the reader doesn't understand
 /// yet is read again every half second until it does or that time is up: some shops build those pages in the browser
-/// after they have loaded. A sign-in or check page stops it. It ends with the pick list, or why there is none (`state`), and what the server is told (`outcome`), with
-/// the census of the page it ended on where it failed or didn't understand it (`report`). The page stays on the shop's
-/// site, and nothing leaves the device during a read but what it moves on in Peek: an order kept without a number takes
-/// the first one its packages show, and the parcels the phone follows from the site hear what their Track pages say.
-/// What each line added became is kept on this device (`imports`, for `account`), and so is what the read found, which
+/// after they have loaded. A sign-in or check page stops it. A read that may add (`run(_:with:)`) adds by itself the
+/// packages on their way and the orders not shipped yet that this device never showed the reader (`automatic`). It ends
+/// with the list of what it found, or why there is none (`state`), and what the server is told (`outcome`), with the
+/// census of the page it ended on where it failed or didn't understand it (`report`). The page stays on the shop's site,
+/// and nothing leaves the device during a read but what it moves on in Peek: what it adds, an order kept without a
+/// number takes the first one its packages show, and the parcels the phone follows from the site hear what their Track
+/// pages say. What each line added became is kept on this device (`imports`, for `account`), and so is what the read found, which
 /// shows the list again without reading (`show`). Where the shop's signed rules ask for them (`samples`), the reader may
 /// then send Peek the page masked (`sample`).
 @MainActor
@@ -62,6 +65,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     @Published private(set) var addingOf = 0
     /// The lines added from this read, which show as Already in Peek.
     @Published private(set) var done: Set<String> = []
+    /// The lines this read added by itself (`ShopReading.automatic`), in the order it added them.
+    @Published private(set) var automatic: [String] = []
+    /// Why a line the read would have added by itself couldn't be, the first: it stays in the list, ticked.
+    private(set) var automaticFailure: Error?
     /// What the site's lines became in Peek, by key: those added from earlier lists, then from this one.
     @Published private(set) var became: [String: ShopImport] = [:]
     /// The list shows what the site's last read found, kept on this device, without a page (`show`).
@@ -114,6 +121,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private var waiting: CheckedContinuation<Event, Never>?
     private var timers = 0
     private var cancelled = false
+    /// The lines that give an order kept without a number its number (`number`): one that couldn't waits for the next
+    /// read, and isn't added by itself in the order's place.
+    private var numbering: Set<String> = []
 
     init(rules: ShopImportRules, site: ShopImportSite, account: UUID, served: String, reader: String,
          imports: ShopImports? = nil, pageTimeout: Duration = .seconds(30), sendsPages: Bool = true,
@@ -176,8 +186,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     }
 
     /// Reads the site against what `holding` says Peek holds; with `adder`, the orders still waiting for a number take
-    /// theirs from the packages found, and the parcels the phone follows hear what their Track pages said. Answers the
-    /// outcome, or nil where the read was given up (its screen closed) before it ended.
+    /// theirs from the packages found, the parcels the phone follows hear what their Track pages said, and the lines new
+    /// to the reader on their way are added (`ShopReading.automatic`). Answers the outcome, or nil where the read was
+    /// given up (its screen closed) before it ended.
     func run(_ holding: Holding, with adder: Adder?) async -> ShopReadResultRequestOutcome? {
         await withTaskCancellationHandler {
             await read(holding, adder)
@@ -251,8 +262,47 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             await giveNumbers(list, orders, holding.numberWaits, adder)
             await describe(list, holding, adder)
         }
-        let state = listed(list)
-        return end(state, state == .picking(list) ? .read : .nothing)
+        // The server hears what the list was before the read added to it: a read that found lines to add has read.
+        let found = listed(list) == .picking(list)
+        if let adder { await addAutomatic(list, adder) }
+        return end(listed(list), found ? .read : .nothing)
+    }
+
+    /// The list the read shows: to pick from, or all in Peek; nil while it reads, or where it found none or stopped.
+    var list: ShopPickList? {
+        switch state {
+        case .picking(let list), .allInPeek(let list): list
+        default: nil
+        }
+    }
+
+    /// The lines of `list` this read adds by itself (`ShopReading.automatic`, against the lines this device showed the
+    /// reader, `seen`, less those added: a line in Peek wasn't left out, so the packages of an order kept without a
+    /// number are added as they ship) that aren't in Peek yet: none added from this read or an earlier one, nor one that
+    /// numbers an order kept without a number, which waits for the next read where it couldn't.
+    private func pending(_ list: ShopPickList, seen: Set<String>) -> [(pick: ShopPick, order: ShopPickOrder)] {
+        ShopReading.automatic(list, seen: seen.subtracting(became.keys)).filter { line in
+            !done.contains(line.pick.key) && became[line.pick.key] == nil && !numbering.contains(line.pick.key)
+        }
+    }
+
+    /// Adds by itself the lines of `list` the reader was never shown that are on their way or not shipped yet
+    /// (`pending`), each as Add adds it, kept as added by itself (`automatic`) and counted (`shop-import-auto-add`, by
+    /// site). One that can't be added stays in the list, ticked, and the first failure is kept (`automaticFailure`);
+    /// the day's lookups spent, or the read given up, stop the rest, which would fail alike.
+    private func addAutomatic(_ list: ShopPickList, _ adder: Adder) async {
+        automaticFailure = nil
+        for (pick, order) in pending(list, seen: imports?.seen(account, site: site.site) ?? []) {
+            do {
+                try await addOne(pick, order, adder)
+                done.insert(pick.key)
+                automatic.append(pick.key)
+                adder.automatic(site.site)
+            } catch {
+                if automaticFailure == nil { automaticFailure = error }
+                if error is DeviceLookupsSpent || Task.isCancelled { break }
+            }
+        }
     }
 
     /// Where a read whose list is `list` stands: to pick from, else all in Peek already, else nothing to add.
@@ -318,6 +368,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             if let id = line.order, holding.waiting.contains(where: { $0.id == id }) { kept[key] = id }
         }
         for (pick, order, id) in ShopReading.numbering(list, kept: kept) {
+            numbering.insert(pick.key)
             do {
                 try await addOne(pick, order, adder, label: holding.waiting.first { $0.id == id }?.label, kept: id)
                 done.insert(pick.key)
@@ -347,11 +398,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
     }
 
-    /// The lines of this read's list the reader can add that they weren't shown before (`seen`): what a read on opening
-    /// tells of.
+    /// The lines of this read's list it would add by itself, against the lines the reader was shown (`seen`), that it
+    /// couldn't add: those a read on opening tells of as new packages where it added none.
     func fresh(_ seen: Set<String>) -> [ShopPick] {
-        guard case .picking(let list) = state else { return [] }
-        return list.picks.filter { $0.pickable && !done.contains($0.key) && !seen.contains($0.key) }
+        guard let list else { return [] }
+        return pending(list, seen: seen).map(\.pick)
     }
 
     /// What the shop answered when asked for a package's share link.
@@ -524,7 +575,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         list.orders.flatMap { order in order.picks.filter { ticked($0) }.map { (pick: $0, order: order) } }
     }
 
-    /// How a read adds what the reader ticked, and numbers the orders kept: `ParcelStore`'s, or a test's fake.
+    /// How a read adds what it adds by itself and what the reader ticked, and numbers the orders kept: `ParcelStore`'s,
+    /// or a test's fake.
     struct Adder {
         /// Adds a parcel of the shop's site: the number, its name, its carrier and the site, and the link the carrier
         /// tracks it by where it needs one; in place of the order kept without a number (`order`) where it is that
@@ -556,6 +608,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var describe: @MainActor (_ parcel: Parcel, _ change: ShopDescription) async throws -> Void = { _, _ in }
         /// A parcel in Peek was described, on a site.
         var described: @MainActor (_ site: String) -> Void = { DeliveryAnalytics.shared.action("shop-import-described", reason: $0) }
+        /// A read added a line by itself, on a site.
+        var automatic: @MainActor (_ site: String) -> Void = {
+            DeliveryAnalytics.shared.action("shop-import-auto-add", reason: $0)
+        }
     }
 
     /// `ParcelStore`'s: what is added goes to the account signed in, or to this iPhone for a guest, whose lookups go
@@ -616,11 +672,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
     }
 
-    /// Adds what the reader ticked in `list` to their account: a package the shop gave a share link for as a parcel
-    /// Peek's server follows by it; another with a number as a parcel of the shop's site, named after its items and
-    /// filed under the carrier its number or the shop names; one Peek's server can't follow (the shop's own delivery, as
-    /// Amazon's) followed from the phone, with what its Track page said; and an order without a number as an order,
-    /// which takes its number when it ships. A line that can't be added is left ticked;
+    /// Adds what the reader ticked in `list` to their account, as a read adds what it adds by itself: a package the shop
+    /// gave a share link for as a parcel Peek's server follows by it; another with a number as a parcel of the shop's
+    /// site, named after its items and filed under the carrier its number or the shop names; one Peek's server can't
+    /// follow (the shop's own delivery, as Amazon's) followed from the phone, with what its Track page said; and an order
+    /// without a number as an order, which takes its number when it ships. A line that can't be added is left ticked;
     /// the others leave the list as Already in Peek. Answers how many were added, and the first failure.
     func add(_ list: ShopPickList, with adder: Adder) async -> (added: Int, failure: Error?) {
         let picked = picked(list)
@@ -819,20 +875,40 @@ final class ShopLookupPace {
 
 // MARK: Reads on opening
 
-/// A read on opening that found packages the reader wasn't shown, and how many.
+/// A read on opening that added packages by itself, or couldn't add some it would have: how many of each.
 struct ShopFind {
     let read: ShopRead
+    /// The lines it added by itself (`ShopRead.automatic`).
+    let added: Int
+    /// The lines it would have added by itself that it couldn't (`ShopRead.fresh`).
     let fresh: Int
+
+    /// What `read` found, against the lines the reader was shown (`seen`): none where it added nothing and has nothing
+    /// left it would have added.
+    @MainActor static func of(_ read: ShopRead, seen: Set<String>) -> ShopFind? {
+        let find = ShopFind(read: read, added: read.automatic.count, fresh: read.fresh(seen).count)
+        return find.added > 0 || find.fresh > 0 ? find : nil
+    }
+}
+
+/// The parcel list's line of what the reads on opening found: its words (`key`, a plural for `count`, named after
+/// `find`'s shop), the find its button opens, and the events it counts as it shows and as it is tapped.
+struct ShopFindsLine {
+    let key: String
+    let count: Int
+    let find: ShopFind
+    let shown: String
+    let opened: String
 }
 
 /// Import from shops' reads as Peek comes to the front, for the account signed in or the guest
 /// (`ParcelStore.shopImportOwner`), kept for as long as the app runs: the one under way (`going`), whose page lies under
-/// the app's screen; those that found packages the reader wasn't shown (`found`), each site's latest; and the one whose
-/// pick list shows (`reviewing`). A connected site is read once its last read is 30 minutes old
+/// the app's screen; those that added packages by themselves, or couldn't add some they would have (`found`), each site's
+/// latest; and the one whose list shows (`reviewing`). A connected site is read once its last read is 30 minutes old
 /// (`ShopConnection.dueOnOpening`), and tried at most that often while Peek runs, so a site whose read fails waits too.
-/// A read updates what Peek holds (`ShopRead.run`); what it found shows as one line on the parcel list, and nothing
-/// opens by itself. On the Mac, Peek running in the menu bar reads the sites due the same way every hour
-/// (`readDueFromMenuBar`), in a page of its own out of sight.
+/// A read updates what Peek holds and adds the new packages on their way (`ShopRead.run`); what it added, or couldn't,
+/// shows as one line on the parcel list, and nothing opens by itself. On the Mac, Peek running in the menu bar reads the
+/// sites due the same way every hour (`readDueFromMenuBar`), in a page of its own out of sight.
 @MainActor
 final class ShopFinds: ObservableObject {
     static let shared = ShopFinds()
@@ -859,8 +935,22 @@ final class ShopFinds: ObservableObject {
         self.now = now
     }
 
-    /// How many packages `found` holds, across its sites.
-    var count: Int { found.reduce(0) { $0 + $1.fresh } }
+    /// The parcel list's line of `found`, if any (`line(_:)`).
+    var line: ShopFindsLine? { Self.line(found) }
+
+    /// The parcel list's line of `found`, if any: the packages their reads added by themselves across their sites, named
+    /// after the first find that added some ("3 Amazon packages added", `shop-import-added-shown`,
+    /// `shop-import-added-open`); else those they couldn't add, named after the first find ("1 new Amazon package",
+    /// `shop-import-found-shown`, `shop-import-found-review`). Its button opens that find's list.
+    static func line(_ found: [ShopFind]) -> ShopFindsLine? {
+        if let find = found.first(where: { $0.added > 0 }) {
+            return ShopFindsLine(key: "shopImport.added.many", count: found.reduce(0) { $0 + $1.added }, find: find,
+                                 shown: "shop-import-added-shown", opened: "shop-import-added-open")
+        }
+        guard let find = found.first else { return nil }
+        return ShopFindsLine(key: "shopImport.found.many", count: found.reduce(0) { $0 + $1.fresh }, find: find,
+                             shown: "shop-import-found-shown", opened: "shop-import-found-review")
+    }
 
     /// What was found for another account than `account` goes.
     func forAccount(_ account: UUID?) {
@@ -904,13 +994,12 @@ final class ShopFinds: ObservableObject {
                 return
             }
             read.ended(outcome, connections: connections, client: client)
-            let fresh = read.fresh(imports.seen(account, site: site.site)).count
             found.removeAll { $0.read.site.site == site.site }
-            if fresh > 0 { found.append(ShopFind(read: read, fresh: fresh)) }
+            if let find = ShopFind.of(read, seen: imports.seen(account, site: site.site)) { found.append(find) }
         }
     }
 
-    /// Whether the menu bar may read now: no read under way, and the reader in no read, sign-in or pick list.
+    /// Whether the menu bar may read now: no read under way, and the reader in no read, sign-in or read's list.
     var readsFromMenuBar: Bool { going == nil && !running && !importing && reviewing == nil }
 
     /// Peek runs in the Mac's menu bar: the sites due are read as on opening, each in a page `attach` gives it, unless a
@@ -935,16 +1024,16 @@ final class ShopFinds: ObservableObject {
         }
     }
 
-    /// The reader was shown `read`'s pick list, here or in Settings: its lines are seen, and its site's find goes.
+    /// The reader was shown `read`'s list, here or in Settings: its lines are seen, and its site's find goes.
     func shown(_ read: ShopRead, imports: ShopImports = ShopImports()) {
-        guard case .picking(let list) = read.state else { return }
+        guard let list = read.list else { return }
         imports.saw(read.account, site: read.site.site, keys: list.picks.filter(\.pickable).map(\.key))
         found.removeAll { $0.read.site.site == read.site.site }
     }
 
-    /// Review, or the list reviewed added: the next find's pick list, if any.
-    func review() {
-        reviewing = found.first?.read
+    /// The parcel list's line tapped, or the list reviewed added: `find`'s list, else the first find's, if any.
+    func review(_ find: ShopFind? = nil) {
+        reviewing = (find ?? found.first)?.read
     }
 
     func close() {

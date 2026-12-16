@@ -175,7 +175,8 @@ extension ParcelStore {
     /// notification brings an open window's list up to date too, behind other apps as well, where the list is read
     /// only every few minutes. Without an account, a parcel's link notification has that parcel read the same way
     /// (`readNotifiedLink`). Import from shops' sites due are read every hour as on opening (`ShopFinds`), in a page
-    /// of their own the size of an iPhone's, while Peek runs in the menu bar; what they find waits on the parcel list.
+    /// of their own the size of an iPhone's, while Peek runs in the menu bar; they add the new packages on their way, and
+    /// what they added or couldn't waits on the parcel list.
     func keepMenuBarCurrent() {
         Task { [weak self] in
             while !Task.isCancelled {

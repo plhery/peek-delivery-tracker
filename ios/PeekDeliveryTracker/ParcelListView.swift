@@ -1035,7 +1035,7 @@ private struct DeliveryListView: View {
                 LazyVStack(alignment: .leading, spacing: 24) {
                     VStack(alignment: .leading, spacing: 10) {
                         if let notice = store.appNotice { appNotice(notice) }
-                        if let find = finds.found.first { shopFound(find.read.rules) }
+                        if !finds.found.isEmpty { shopFound }
                         if !store.parcels.isEmpty { listOverview(layout) }
                         if showingSearch { searchControls }
                         if hasCustomView { filterChips }
@@ -1228,16 +1228,19 @@ private struct DeliveryListView: View {
             .environment(\.keyboardInFront, keyboardFree)
     }
 
-    /// What Import from shops' reads on opening found, in one line under the server's notice, named after the first
-    /// find's shop: counted each time the list shows it anew (`shop-import-found-shown`, by shop), and as Review is
-    /// tapped (`shop-import-found-review`), which opens their pick list.
-    private func shopFound(_ rules: ShopImportRules) -> some View {
-        ShopFoundLine(text: localizer.text("shopImport.found.many", ["count": finds.count, "shop": rules.name]),
-                      review: localizer.text("shopImport.review")) {
-            DeliveryAnalytics.shared.action("shop-import-found-review", reason: rules.shop)
-            finds.review()
+    /// What Import from shops' reads on opening did, in one line under the server's notice (`ShopFinds.line`): the
+    /// packages they added by themselves, else those they couldn't add, counted each time the list shows it anew and as
+    /// it is tapped (by shop), which opens that find's list.
+    @ViewBuilder private var shopFound: some View {
+        if let line = finds.line {
+            let rules = line.find.read.rules
+            ShopFoundLine(text: localizer.text(line.key, ["count": line.count, "shop": rules.name]),
+                          review: localizer.text("shopImport.review")) {
+                DeliveryAnalytics.shared.action(line.opened, reason: rules.shop)
+                finds.review(line.find)
+            }
+            .task(id: finds.found.map(\.read.id)) { DeliveryAnalytics.shared.action(line.shown, reason: rules.shop) }
         }
-        .task(id: finds.found.map(\.read.id)) { DeliveryAnalytics.shared.action("shop-import-found-shown", reason: rules.shop) }
     }
 
     /// The server's notice, above everything else in the list, the empty list's welcome included.

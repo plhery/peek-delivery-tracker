@@ -312,6 +312,22 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertTrue(ShopReading.numbering(all, kept: [:]).isEmpty)
     }
 
+    /// A read adds by itself the lines on their way or not shipped yet that the reader was never shown: not the
+    /// delivered kettle, a package in Peek already, nor the e-book with nothing to track; not a line the reader was
+    /// shown, nor the packages of an order whose own line was shown before it shipped.
+    func testAReadAddsByItselfTheLinesOnTheirWayTheReaderWasNeverShown() {
+        let all = list()
+        let (filters, lamp) = (all.onTheWay[0].picks[1], all.onTheWay[1].picks[0])
+        let automatic = ShopReading.automatic(all, seen: [])
+        XCTAssertEqual(automatic.map(\.pick.key), [filters.key, lamp.key])
+        XCTAssertEqual(automatic.map(\.order.order), ["402-0000000-0000001", "402-0000000-0000002"])
+        XCTAssertEqual(ShopReading.automatic(list(inPeek: ["1Z999AA10123456784"]), seen: []).map(\.pick.key), [lamp.key])
+        XCTAssertEqual(ShopReading.automatic(all, seen: [filters.key]).map(\.pick.key), [lamp.key])
+        XCTAssertEqual(ShopReading.automatic(all, seen: [ShopReading.orderKey("402-0000000-0000002")]).map(\.pick.key),
+                       [filters.key])
+        XCTAssertTrue(ShopReading.automatic(all, seen: [filters.key, lamp.key]).isEmpty)
+    }
+
     // MARK: - Parcels Peek follows, and share links
 
     /// A line added as a parcel Peek follows without the phone needs no Track page: it shows in Peek as the orders page

@@ -1,8 +1,8 @@
 import Foundation
 
 // Reading a shop's orders: what the shop reader (shared/shop-import/reader.js, ShopReader.js in the app) answers on a
-// page of the reader's account, and the list of packages Peek makes of it for the reader to pick from. Android's is
-// core/ShopReading.kt.
+// page of the reader's account, the list of packages Peek makes of it, and which of them a read adds by itself.
+// Android's is core/ShopReading.kt.
 
 /// What the shop reader answers on a page. Every field is optional: a page it can't read answers little.
 struct ShopReaderAnswer: Decodable, Equatable {
@@ -151,7 +151,7 @@ struct ShopPick: Equatable, Identifiable {
     let items: [String]
     /// Its Track page, as read, for the parcels the phone follows.
     let reading: ShopReaderParcel?
-    /// The share link the shop gave for it (Amazon's own delivery): Add adds the parcel by it, and Peek's server follows
+    /// The share link the shop gave for it (Amazon's own delivery): the parcel is added by it, and Peek's server follows
     /// it.
     var share: String? = nil
 
@@ -160,7 +160,8 @@ struct ShopPick: Equatable, Identifiable {
     /// Whether the reader can tick it.
     var pickable: Bool { kind == .onTheWay || kind == .delivered || kind == .notShipped }
 
-    /// Whether it is ticked as the list opens.
+    /// Whether it is ticked as the list opens: what a read adds by itself where the reader wasn't shown it
+    /// (`ShopReading.automatic`).
     var ticked: Bool { kind == .onTheWay || kind == .notShipped }
 }
 
@@ -372,6 +373,18 @@ enum ShopReading {
     /// The key of an order's own line, which stands for it while it has no package: its number and a slash.
     static func orderKey(_ order: String?) -> String { "\(order ?? "")/" }
 
+    /// The lines of `list` that a read adds by itself, with their orders: those ticked as the list opens (on their way,
+    /// or an order not shipped yet) that this device never showed the reader (`seen`, by key), nor their order's own
+    /// line, so that an order the reader was shown before it shipped and left out stays out as its packages ship under
+    /// keys of their own. Never a delivered package, nor a line in Peek already.
+    static func automatic(_ list: ShopPickList, seen: Set<String>) -> [(pick: ShopPick, order: ShopPickOrder)] {
+        list.orders.flatMap { order in
+            order.picks.filter { pick in
+                pick.pickable && pick.ticked && !seen.contains(pick.key) && !seen.contains(orderKey(order.order))
+            }.map { (pick: $0, order: order) }
+        }
+    }
+
     /// The packages of `list` that give an order Peek keeps without a number (`kept`, the order's id by the key of the
     /// line it was kept from, for the orders still waiting) its number: in each order, the first package with a number,
     /// on its way or delivered, whose own line was kept, or whose order's was. Each order is given one number.
@@ -391,7 +404,7 @@ enum ShopReading {
         String(number.uppercased(with: Locale(identifier: "en_US_POSIX")).filter { $0.isLetter || $0.isNumber })
     }
 
-    /// The name a parcel added from the pick list takes: its first item, else its order's, else the shop's name. A
+    /// The name a parcel added from a read's list takes: its first item, else its order's, else the shop's name. A
     /// shop's names are long: it keeps their first words, up to `mostLabelLength` characters.
     static func label(_ pick: ShopPick, in order: ShopPickOrder, shop: String) -> String {
         let first = (pick.items.first ?? order.items.first)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
@@ -536,7 +549,8 @@ struct ShopImport: Codable, Equatable {
 }
 
 /// What the lines of an account's pick lists became in Peek, by site and by the line's key (`ShopPick.key`), the lines
-/// it was shown, so that a read on opening tells only of packages it hasn't seen, and those whose parcel a read described
+/// it was shown, so that a read adds by itself only packages it hasn't shown (`ShopReading.automatic`) and never one
+/// the reader left out, and those whose parcel a read described
 /// (`ShopReading.description`), once each: kept on this device alone, never synced, and kept when a site is
 /// disconnected, for a later sign-in to it. What each site's last read found (`ShopReadKept`) is kept too, until the
 /// site is disconnected.

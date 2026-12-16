@@ -16,10 +16,12 @@ import WebKit
 /// page on top, with the rules the server serves; a read's outcome goes to the server once it ends, and to the site's
 /// connection on this device. A site signed in to is read at once. One just connected from the shop's page or the sites
 /// to add offers the shop's sites left to connect once its read ends, so that they are signed in to one after another;
-/// with none left, the sites to add go back. Read now reads the shop's sites one after another: a read that finds
-/// nothing, or whose lines are all added, hands over to the next; one that stops at a sign-in or a check hands over to
-/// the sign-in, and closing the sheet ends them. The pick list shows once a read (`shop-import-pick-shown`, by site); Add
-/// adds what is ticked (`shop-import-add`, by site) and goes on once all of it is in, or says why a line couldn't be.
+/// with none left, the sites to add go back. Each read adds by itself the new packages on their way
+/// (`ShopRead.automatic`). Read now reads the shop's sites one after another: a read that finds nothing, or whose lines
+/// were all in Peek already, hands over to the next; one that added lines stops on its list, whose Done goes on; one
+/// that stops at a sign-in or a check hands over to the sign-in, and closing the sheet ends them. The list shows once a
+/// read (`shop-import-pick-shown`, by site), with why a line the read would have added couldn't be; Add adds what is
+/// ticked (`shop-import-add`, by site) and goes on once all of it is in, or says why a line couldn't be.
 /// A site's row opens at once the list its last read found on this device, against what Peek holds now, counted
 /// (`shop-import-site-open`, by site): a site with none kept, or nothing in it, is read instead.
 ///
@@ -134,7 +136,7 @@ struct ShopImportPage: View {
         switch cover {
         case .read(let read):
             ShopReadSheet(read: read, onAdd: { add($0, read) }, onAgain: { startRead(read.rules, read.site) },
-                          close: { self.cover = nil })
+                          onDone: { readNext(after: read) }, close: { self.cover = nil })
                 .task { await run(read) }
         case .signIn(let frame):
             ShopSignInSheet(frame: frame) { self.cover = nil }
@@ -175,8 +177,8 @@ struct ShopImportPage: View {
     }
 
     /// A site's row tapped (`shop-import-site-open`, by site): the list its last read found on this device, shown again
-    /// against what Peek holds now; where some of it can be added, it counts as a pick list shown and its lines are seen.
-    /// A site with none kept, or nothing in it, is read.
+    /// against what Peek holds now, its lines seen; where some of it can be added, it counts as a pick list shown. A site
+    /// with none kept, or nothing in it, is read.
     private func openSite(_ rules: ShopImportRules, _ site: ShopImportSite) {
         DeliveryAnalytics.shared.action("shop-import-site-open", reason: site.site)
         queue = []
@@ -217,8 +219,9 @@ struct ShopImportPage: View {
         cover = nil
     }
 
-    /// Runs `read` against what Peek holds, then tells the server how it went, and the site's connection; a sign-in or
-    /// check page hands over to the sign-in frame. The pick list shown is seen: a read on opening no longer tells of it.
+    /// Runs `read` against what Peek holds, adding what it adds by itself, then tells the server how it went, and the
+    /// site's connection; a sign-in or check page hands over to the sign-in frame. The list shown, a read that added lines
+    /// included, is seen: no read adds what the reader left out of it.
     private func run(_ read: ShopRead) async {
         // A list shown again from the site's last read reads nothing.
         guard !read.fromKept else { return }
@@ -226,8 +229,14 @@ struct ShopImportPage: View {
         let holding = ShopRead.holding(parcels, account: account, site: read.site.site, imports: imports)
         guard let outcome = await read.run(holding, with: ShopRead.adder(parcels, client: client)) else { return }
         read.ended(outcome, connections: connections, client: client)
+        if let failure = read.automaticFailure { read.failure = localizer.errorMessage(failure) }
+        if !read.automatic.isEmpty { Haptics.success() }
         switch read.state {
         case .picking:
+            DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: read.site.site)
+            ShopFinds.shared.shown(read, imports: imports)
+        case .allInPeek where !read.automatic.isEmpty:
+            // What the read added stays in front of the reader, whose Done goes on.
             DeliveryAnalytics.shared.action("shop-import-pick-shown", reason: read.site.site)
             ShopFinds.shared.shown(read, imports: imports)
         case .nothing, .allInPeek:

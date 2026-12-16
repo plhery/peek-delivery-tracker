@@ -166,8 +166,10 @@ import com.plhery.peekdeliverytracker.core.ShopLinkNotice
 import com.plhery.peekdeliverytracker.core.ShopLinkReading
 import com.plhery.peekdeliverytracker.core.ShopTrackingLinks
 import com.plhery.peekdeliverytracker.core.notice
+import com.plhery.peekdeliverytracker.core.openSites
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.shopLinkQuery
+import com.plhery.peekdeliverytracker.core.shopOwner
 import com.plhery.peekdeliverytracker.core.waitWords
 import com.plhery.peekdeliverytracker.core.TrackingInputMatch
 import com.plhery.peekdeliverytracker.core.TrackingLocation
@@ -192,6 +194,8 @@ import com.plhery.peekdeliverytracker.ui.draw.experimentalSurface
 import com.plhery.peekdeliverytracker.ui.escapeBeforeKeyboard
 import com.plhery.peekdeliverytracker.ui.keptFocus
 import com.plhery.peekdeliverytracker.ui.setTextIfChanged
+import com.plhery.peekdeliverytracker.ui.settings.SettingsButtonRow
+import com.plhery.peekdeliverytracker.ui.settings.SettingsGroup
 import com.plhery.peekdeliverytracker.ui.sheet.BarCancel
 import com.plhery.peekdeliverytracker.ui.sheet.FullScreenCover
 import com.plhery.peekdeliverytracker.ui.sheet.KeyboardScrollColumn
@@ -302,6 +306,7 @@ internal class AddForm(
     pickedCountry: ParcelAddition.PickedCountry? = null,
     shopLink: ShopLinkRead? = null,
     unrecognizedShown: String? = null,
+    shopImportShown: String? = null,
 ) {
     var label by mutableStateOf(label)
     var trackingInput by mutableStateOf(trackingInput)
@@ -344,6 +349,9 @@ internal class AddForm(
 
     /** The ID no carrier recognises whose note was last counted as it showed (`add-unrecognized-shown`). */
     var unrecognizedShown = unrecognizedShown
+
+    /** The spot and number whose offer of Import from shops was last counted as it showed (`shop-import-offer-shown`). */
+    var shopImportShown = shopImportShown
 
     /**
      * The field's text as a paste, a scan, a share or a fill put it there, whose shop links are read at once; typed,
@@ -398,6 +406,7 @@ internal class AddForm(
                     it.pickedCountry?.country ?: NONE,
                     it.shopLink?.takeIf { read -> read.query == ShopTrackingLinks.query(it.trackingInput) }?.let { read -> ShopLinkReading.kept(read.reading) } ?: NONE,
                     it.unrecognizedShown ?: NONE,
+                    it.shopImportShown ?: NONE,
                 )
             },
             restore = {
@@ -422,6 +431,7 @@ internal class AddForm(
                         null
                     },
                     if (it.size > 29) kept(29) else null,
+                    if (it.size > 30) kept(30) else null,
                 )
             },
         )
@@ -697,7 +707,7 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        TrackingSection(addition, form, focus, actions, scannerAvailable, source.linkBaseUrl, shopNotice, optional = optionalNumber)
+                        TrackingSection(state, addition, form, focus, actions, scannerAvailable, shopNotice, optional = optionalNumber)
                         val found = addition.parsed.trackingNumber.isNotEmpty()
                         val shownFeedback = remember { Kept(addition) }
                         if (found) shownFeedback.value = addition
@@ -1078,18 +1088,18 @@ private fun AddHeading(title: String, saving: Boolean, close: () -> Unit, titleF
 /**
  * `trackingField`: its label with Paste and, where the device scans ([scanner]), the scan button beside it, under it
  * where they don't fit on one line; the field, two to four lines; and, once the number has settled, why it can't be
- * added as it stands: no number found, a pickup code, a placeholder, a shop's order number (Amazon's with its orders
- * and Peek's guide on the site at [linkBaseUrl]), or a check digit that doesn't add up, with the number it may be and
- * the way to add it as typed; a shop's link, what Add reads of it ([shopNotice]).
+ * added as it stands: no number found, a pickup code, a placeholder, a shop's order number (with Import from shops for
+ * the shop where it is offered, and Amazon's with its orders and Peek's guide), or a check digit that doesn't add up,
+ * with the number it may be and the way to add it as typed; a shop's link, what Add reads of it ([shopNotice]).
  */
 @Composable
 private fun TrackingSection(
+    state: DeliveriesState,
     addition: ParcelAddition,
     form: AddForm,
     focus: AddFocus,
     actions: AddActions,
     scanner: Boolean,
-    linkBaseUrl: String,
     shopNotice: ShopLinkNotice?,
     optional: Boolean = false,
 ) {
@@ -1141,9 +1151,10 @@ private fun TrackingSection(
         val order = addition.order
         if (order != null && settled) {
             HeldBackNote(localizer.text("door.order.${order.rawValue}.title"), localizer.text("door.order.${order.rawValue}.body"), ADD_ORDER)
+            ShopImportOffer(state, form, order.rawValue, addition.normalizedNumber, SHOP_IMPORT_OFFER_ORDER)
             if (order == OrderShop.Amazon) {
                 AmazonOrdersLink("")
-                AmazonGuideLink(linkBaseUrl)
+                AmazonGuideLink(state.source.linkBaseUrl)
             }
         }
         val typo = addition.typo
@@ -1349,6 +1360,44 @@ private fun HeldBackNote(title: String, body: String, tag: String) {
     }
 }
 
+/**
+ * Import from shops offered for the [shop] a number belongs to, where Add can't follow it: an Amazon number only the
+ * account tracks ([SHOP_IMPORT_OFFER_ACCOUNT]) or a shop's order number ([SHOP_IMPORT_OFFER_ORDER]). A row as Settings'
+ * Import from shops row is, "Import from Amazon" over what it does, read by TalkBack as one button, which closes Add
+ * and opens Settings on the shop's page ([DeliveriesState.importFrom]). It shows where Import from shops offers a site
+ * of the shop to connect to whoever uses the app, an account or this phone's guest, which Add asks the server as
+ * Settings does; never in the demo. Counted shown once for each number and spot while Add shows it, and opened.
+ */
+@Composable
+private fun ShopImportOffer(state: DeliveriesState, form: AddForm, shop: String, number: String, spot: String) {
+    val source = state.source
+    if (source.isDemo) return
+    val localizer = LocalLocalizer.current
+    val session by source.session.collectAsState()
+    val owner = remember(session) { session.shopOwner { source.shopGuest } }
+    val stored by source.shopImport.offerFlow.collectAsState()
+    // Settings reads the offer as it opens; Add opened first asks too (with the rules kept, so mostly a 304).
+    LaunchedEffect(owner) { owner?.let { source.shopImport.read(it) } }
+    val offer = stored?.takeIf { owner != null && it.account == owner }?.value
+    val rules = offer?.shops?.firstOrNull { it.shop == shop && it.openSites.isNotEmpty() } ?: return
+    val shown = "$spot:$number"
+    LaunchedEffect(shown) {
+        if (form.shopImportShown == shown) return@LaunchedEffect
+        form.shopImportShown = shown
+        source.action("shop-import-offer-shown", reason = shop, spot = spot)
+    }
+    SettingsGroup {
+        SettingsButtonRow(
+            localizer.text("add.shopImport.title", mapOf("shop" to rules.name)), ADD_SHOP_IMPORT,
+            {
+                source.action("shop-import-offer-open", reason = shop, spot = spot)
+                state.importFrom(shop)
+            },
+            symbol = "storefront", detail = localized("add.shopImport.line"), chevron = true, enabled = LocalFormEnabled.current,
+        )
+    }
+}
+
 /** "Open my Amazon orders", a link to the orders page of the store that sent the number. */
 @Composable
 private fun AmazonOrdersLink(number: String) {
@@ -1398,8 +1447,8 @@ private fun TintedButton(text: AnnotatedString, onClick: () -> Unit, tag: String
 /**
  * `carrierFeedback`: the carrier line, and the number found in a link or a text, or the choice between several numbers;
  * how the carrier tracks, or what Amazon said; a carrier that knows the number better than the one picked by hand, or
- * that may have it with the postcode when the one picked refuses it; Amazon's check to ask again; and Amazon's orders,
- * with Peek's guide to finding the number, where only an account follows the parcel.
+ * that may have it with the postcode when the one picked refuses it; Amazon's check to ask again; and, where only an
+ * account follows the parcel, Import from Amazon where it is offered, Amazon's orders and Peek's guide to finding the number.
  */
 @Composable
 private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, form: AddForm, actions: AddActions) {
@@ -1440,6 +1489,7 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
         // Amazon's app shares a parcel it delivers itself as a link Peek follows without the account.
         if (addition.accountRequired) {
             Text(localized("add.amazonShare"), Modifier.testTag(ADD_AMAZON_SHARE), color = colors.secondaryText, style = type.caption.sfLines())
+            ShopImportOffer(state, form, OrderShop.Amazon.rawValue, addition.parsed.trackingNumber, SHOP_IMPORT_OFFER_ACCOUNT)
         }
         // An ID no carrier's rule recognises is added all the same: under automatic detection the line says so once the
         // number settles, and the picker stays one tap away. TalkBack reads it with the notes under the field.
@@ -2418,6 +2468,11 @@ internal const val ADD_AS_TYPED = "addParcel.asTyped"
 internal const val ADD_AMAZON_ORDERS = "addParcel.amazonOrders"
 internal const val ADD_AMAZON_GUIDE = "addParcel.amazonGuide"
 internal const val ADD_AMAZON_SHARE = "addParcel.amazonShare"
+internal const val ADD_SHOP_IMPORT = "addParcel.shopImport"
+
+/** Where Add offers Import from shops: under an Amazon number only the account tracks, or a shop's order number. */
+internal const val SHOP_IMPORT_OFFER_ACCOUNT = "account"
+internal const val SHOP_IMPORT_OFFER_ORDER = "order"
 internal const val ADD_AMAZON_UNAVAILABLE = "addParcel.amazonUnavailable"
 internal const val ADD_AMAZON_RETRY = "addParcel.amazonRetry"
 internal const val ADD_USE_CARRIER = "addParcel.useCarrier"

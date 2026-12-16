@@ -4,10 +4,10 @@ description: Qual é a transportadora da tua encomenda da Amazon em Portugal (Am
 slug: seguimento-encomenda-amazon
 picture: Um telemóvel mostra o progresso de uma encomenda, duas carrinhas passam uma encomenda de uma para a outra e o Pip observa.
 published: 2026-10-16
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
-Em Portugal compras na Amazon.es: para saberes qual é a transportadora da tua encomenda Amazon (como a CTT Express ou a própria Amazon) e o número de seguimento, abre «Mis pedidos» («Os meus pedidos») e clica em «Localiza tu paquete» («Acompanhar embalagem»). Copia o número para o [Peek](/) e segues a encomenda ao lado de todas as outras — funciona da mesma maneira em todos os sites da Amazon.
+Em Portugal compras na Amazon.es: para saberes qual é a transportadora da tua encomenda Amazon (como a CTT Express ou a própria Amazon) e o número de seguimento, abre «Mis pedidos» («Os meus pedidos») e clica em «Localiza tu paquete» («Acompanhar embalagem»). Copia o número para o [Peek](/) e segues a encomenda ao lado de todas as outras — funciona da mesma maneira em todos os sites da Amazon. Nas apps do Peek para iPhone, Android e Mac também podes importar os teus pedidos Amazon: o Peek encontra cada encomenda por ti.
 
 ## Qual é a transportadora da Amazon em Portugal e onde está o número?
 
@@ -43,8 +43,20 @@ Os mesmos botões, na Amazon.es e noutros sites da Amazon:
 ### Sem número de seguimento?
 
 - **Um pedido recente.** O número costuma aparecer quando a transportadora já tem a encomenda.
-- **A própria Amazon entrega.** O pedido pode não mostrar número nenhum, ou um da Amazon: duas letras do país e 10 algarismos, como `PT1234567890`. Cola-o na mesma no Peek: o Peek segue-o se a Amazon o mostrar no seguimento público, e avisa-te se só a tua conta Amazon o mostra. Na app da Amazon também podes abrir o seguimento da encomenda, partilhá-lo e escolher o Peek, ou colar a ligação no Peek: o Peek segue-a então sem a tua conta.
+- **A própria Amazon entrega.** O pedido pode não mostrar número nenhum, ou um da Amazon: duas letras do país e 10 algarismos, como `PT1234567890`. Cola-o na mesma no Peek: o Peek segue-o se a Amazon o mostrar no seguimento público, e avisa-te se só a tua conta Amazon o mostra. Na app da Amazon também podes abrir o seguimento da encomenda, partilhá-lo e escolher o Peek, ou colar a ligação no Peek: o Peek segue-a então sem a tua conta. Ou [importa os teus pedidos na app](#importar-os-teus-pedidos-amazon-na-app), que também segue estas encomendas.
 - **O número de pedido,** três grupos de algarismos como `123-1234567-1234567`, nunca é um número de seguimento.
+
+## Importar os teus pedidos Amazon na app
+
+A app do Peek para iPhone, iPad, Mac e Android lê ela própria os teus pedidos na Amazon, por isso não copias nenhum número:
+
+:::steps
+- Abre Importar de lojas | Na app, abre Definições, depois Importar de lojas, e escolhe Amazon.
+- Inicia sessão na Amazon | A própria página da Amazon abre na app. A tua sessão fica no teu dispositivo e o Peek nunca vê a tua palavra-passe.
+- Escolhe o que seguir | O Peek mostra as encomendas dos teus pedidos, incluindo as que a própria Amazon entrega e as que ainda não foram enviadas, e junta as que escolheres.
+:::
+
+Depois, os pedidos novos aparecem quando abres o Peek. Compras em mais de um site da Amazon, como a amazon.es e a amazon.fr? Junta cada um: cada site tem o seu próprio início de sessão. Se escreveres no Peek um número de pedido da Amazon, ou um número que só a tua conta Amazon segue, o Peek também te propõe aí a importação.
 
 ## O Claude ou o ChatGPT podem fazê-lo por mim?
 
@@ -87,5 +99,6 @@ Encomenda atrasada, ou dada como entregue mas não está lá? Lê [entregue mas 
 - [Peek: Ligar o Peek ao Claude, ao ChatGPT ou ao Gemini](https://peektracker.com/pt/assistants) – os passos do Peek para o Claude e o ChatGPT
 - [Peek no GitHub: as ferramentas dos assistentes](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – o que o Peek diz a um assistente sobre a Amazon: Your Orders, Track package, «Delivery By», «Tracking ID», só ler
 - [Peek no GitHub: textos em português](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pt.json) – sem conta, algumas pesquisas por dia
+- [Peek no GitHub: Importar de lojas](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SHOPS.md) – as apps leem os pedidos de uma loja nas páginas dela, no dispositivo
 - [Universal Parcel Scraper: dados das transportadoras](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – as formas dos números da Amazon
 :::

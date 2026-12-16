@@ -412,6 +412,28 @@ describe('FrontDoor', () => {
     expect(mocks.detect).not.toHaveBeenCalled();
   });
 
+  it('offers the apps, which import the shop’s orders, under an order number of a shop they import from', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    const { user, field } = door({ ...PEEK_SITE, shopImport: ['amazon', 'temu'] });
+    await user.click(field);
+    await user.paste('PO-000-00000000000000000');
+    const note = screen.getByRole('note');
+    expect(note).toHaveTextContent('Import from Temu in the Peek app');
+    expect(note).toHaveTextContent('On iPhone, Android or Mac, Peek finds the parcels in your orders and follows them.');
+    // Each app on every device, as the landing lists them.
+    expect(within(note).getAllByRole('link').map((link) => link.textContent)).toEqual(['iPhone app', 'Android app', 'Mac app']);
+    expect(within(note).getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', expect.stringContaining('ct=web-shop-import&mt=8'));
+    expect(within(note).getByRole('link', { name: 'Mac app' })).toHaveAttribute('href', expect.stringContaining('ct=web-shop-import&mt=12'));
+    expect(counted).toHaveBeenCalledWith('shop-import-offer-shown', undefined, 'order', 'temu');
+    await user.click(within(note).getByRole('link', { name: 'Android app' }));
+    expect(counted).toHaveBeenCalledWith('shop-import-offer-open', undefined, 'order', 'temu');
+    // A shop the apps don't import from offers nothing.
+    await user.clear(field);
+    await user.paste('261025ABCD1234');
+    expect(await screen.findByText('That looks like a Shopee order number')).toBeVisible();
+    expect(screen.queryByText(/in the Peek app/)).not.toBeInTheDocument();
+  });
+
   it('takes six digits for a pickup code and asks for the parcel’s tracking number', async () => {
     const { user, field } = door();
     await user.click(field);
@@ -432,12 +454,25 @@ describe('FrontDoor', () => {
     expect(await screen.findByText('Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.')).toBeVisible();
     expect(screen.getByText('In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.')).toBeVisible();
     expect(screen.getByRole('link', { name: /Amazon parcels can be tracked/ })).toHaveAttribute('href', '/guides/amazon-order-tracking');
+    // A site whose apps don't import from Amazon doesn't offer them.
+    expect(screen.queryByText(/in the Peek app/)).not.toBeInTheDocument();
     expect(mocks.lookup).not.toHaveBeenCalled();
     // Amazon Shipping tracks this one publicly.
     mocks.detect.mockResolvedValueOnce({ trackingNumber: 'TBA123476789013', carrier: 'amazon-shipping', amazonShippingStatus: 'available' });
     await user.clear(field);
     await user.type(field, 'TBA123476789013{Enter}');
     await waitFor(() => expect(mocks.lookup).toHaveBeenCalledWith({ trackingNumber: 'TBA123476789013', carrier: 'amazon-shipping', carrierFrom: 'recognized' }, expect.any(AbortSignal)));
+  });
+
+  it('offers the apps’ import from Amazon under an Amazon number only Amazon tracks', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    mocks.detect.mockResolvedValueOnce({ trackingNumber: 'TBA123476789012', carrier: 'amazon-logistics', amazonShippingStatus: 'not-found' });
+    const { user, field } = door({ ...PEEK_SITE, shopImport: ['amazon'] });
+    await user.type(field, 'TBA123476789012{Enter}');
+    const note = (await screen.findByText('Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.')).closest('.door-note') as HTMLElement;
+    expect(note).toHaveTextContent('Import from Amazon in the Peek app');
+    expect(within(note).getByRole('link', { name: 'Android app' })).toHaveAttribute('href', '/android');
+    expect(counted.mock.calls.filter(([name]) => name === 'shop-import-offer-shown')).toEqual([['shop-import-offer-shown', undefined, 'account', 'amazon']]);
   });
 
   it('asks for the postcode a carrier needs before looking the parcel up', async () => {

@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { HttpError } from '../api';
 import { SettingError } from '../settingError';
 import { keptShopUpdates, MOST_SHOP_UPDATES, readShopReading, shopEventRows } from './readings';
-import { checkShopRules, SHOP_RULES, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop } from './rules';
+import { checkShopRules, offeredShops, SHOP_RULES, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop } from './rules';
 import { shopFollow, withShopReading } from './served';
 import { shopImportConfigured, shopImportSettings } from './settings';
 
@@ -157,6 +157,17 @@ describe('the rules', () => {
     expect(servedShopRules(shop)[0]).toMatchObject({ enabled: false, reason: 'paused' });
     expect(shopRulesTag(servedShopRules(open))).toBe(shopRulesTag(servedShopRules(open)));
     expect(shopRulesTag(servedShopRules(site))).not.toBe(shopRulesTag(servedShopRules(open)));
+  });
+
+  it('offer the apps for each shop an app may import from now', () => {
+    const shops = SHOP_RULES.filter((rules) => rules.enabled).map((rules) => rules.shop);
+    expect(offeredShops(env({}))).toEqual(shops);
+    expect(offeredShops(env({ SHOP_IMPORT_PAUSED: 'amazon.fr' }))).toEqual(shops);
+    expect(offeredShops(env({ SHOP_IMPORT_PAUSED: 'amazon' }))).toEqual(shops.filter((shop) => shop !== 'amazon'));
+    // Every site of a shop paused one by one leaves it nothing to import from.
+    const temu = SHOP_RULES.find((rules) => rules.shop === 'temu')!.sites.map((site) => site.site).join(',');
+    expect(offeredShops(env({ SHOP_IMPORT_PAUSED: temu }))).not.toContain('temu');
+    expect(offeredShops(env({ SHOP_IMPORT_PAUSED: 'not a site' }))).toEqual([]);
   });
 });
 

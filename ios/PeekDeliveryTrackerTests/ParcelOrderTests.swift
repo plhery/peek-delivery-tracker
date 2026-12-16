@@ -455,6 +455,24 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertNil(resumes.pending)
     }
 
+    /// Add's offer of Import from shops asks for the shop's page, which the page shown next takes once, apart from a
+    /// sign-in a parcel's page asked for; one asked for over a minute ago is let go.
+    func testAddsOfferAsksImportFromShopsForTheShopsPageOnce() throws {
+        let resumes = ShopResumes()
+        resumes.open(shop: "amazon")
+        XCTAssertNil(resumes.pending, "No sign-in asked")
+        XCTAssertNil(resumes.take())
+        XCTAssertEqual(resumes.takeShop()?.shop, "amazon")
+        XCTAssertNil(resumes.shop)
+        XCTAssertNil(resumes.takeShop(), "Taken once")
+        resumes.open(shop: "temu")
+        XCTAssertNil(resumes.takeShop(now: Date().addingTimeInterval(61)), "Too old")
+        XCTAssertNil(resumes.shop)
+
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["shop-import-offer-shown", "shop-import-offer-open"]))
+    }
+
     /// The server's order with its shop, day and stage; and what an import sends to keep one.
     func testAnOrdersShopDayAndStageAreReadAndAnImportSendsThem() throws {
         let json = #"{"id":"\#(Self.first.uuidString.lowercased())","label":"Desk lamp","note":null,"created_at":"2026-12-01T09:00:00.000Z","from_shop":{"id":"amazon","name":"Amazon"},"ordered_on":"2026-12-08","stage":"out_for_delivery","stage_at":"2026-12-13T08:00:00.000Z"}"#

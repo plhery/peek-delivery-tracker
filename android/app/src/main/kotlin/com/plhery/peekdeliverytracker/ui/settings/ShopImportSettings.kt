@@ -99,11 +99,20 @@ import kotlinx.coroutines.launch
 // Settings › Import from shops, which the server opens to some accounts only: the shops Peek reads orders from on this
 // phone, a shop's page before the reader signs in to it, and once they have, the shop's own screen of its sites.
 
+/** What Settings is asked to open Import from shops for, from outside it: a site's sign-in ([ShopSiteAsk]) or a shop's page ([ShopOpenAsk]). */
+internal sealed interface ShopAsk
+
 /**
  * What a parcel's page asks Import from shops for a site whose reading stopped: to sign in to it again, answer its check
  * ([checking]), or connect it again, as the site's own button in Settings does.
  */
-internal data class ShopSiteAsk(val site: String, val checking: Boolean)
+internal data class ShopSiteAsk(val site: String, val checking: Boolean) : ShopAsk
+
+/**
+ * What Add asks Import from shops for the [shop] a number belongs to: the shop's page, to connect it, or its screen of
+ * sites where one is connected here, as its row in the shops opens it.
+ */
+internal data class ShopOpenAsk(val shop: String) : ShopAsk
 
 /** The page pushed over the shops: [rules]' screen of its sites once one is connected here ([sites]), else its page to connect. */
 private data class ShopPage(val rules: ShopImportRules, val sites: Boolean)
@@ -171,15 +180,24 @@ internal fun ShopImportPages(
         signIn.open(rules.shop, site, background, checking)
     }
     // A parcel's page asked to sign in to its site again, answer its check or connect it: the shop's screen opens where
-    // the site is connected here, and the sign-in begins as the site's own button begins it.
+    // the site is connected here, and the sign-in begins as the site's own button begins it. Add asked for a shop: its
+    // page opens, or its screen where a site of it is connected here, once the offer holds it.
     val asked = state.shopAsk
     LaunchedEffect(asked, offer) {
-        val ask = asked ?: return@LaunchedEffect
-        val rules = offer?.shops?.firstOrNull { rules -> rules.sites.any { it.site == ask.site } } ?: return@LaunchedEffect
-        state.tookShopAsk()
-        val here = connections.firstOrNull { it.site == ask.site }
-        if (connections.any { it.shop == rules.shop }) nav.shop.value = rules.shop
-        signInTo(rules, ask.site, here?.let { it.state == ShopConnection.State.Check } ?: ask.checking)
+        when (val ask = asked ?: return@LaunchedEffect) {
+            is ShopSiteAsk -> {
+                val rules = offer?.shops?.firstOrNull { rules -> rules.sites.any { it.site == ask.site } } ?: return@LaunchedEffect
+                state.tookShopAsk()
+                val here = connections.firstOrNull { it.site == ask.site }
+                if (connections.any { it.shop == rules.shop }) nav.shop.value = rules.shop
+                signInTo(rules, ask.site, here?.let { it.state == ShopConnection.State.Check } ?: ask.checking)
+            }
+            is ShopOpenAsk -> {
+                val rules = offer?.shops?.firstOrNull { it.shop == ask.shop && it.offeredSites.isNotEmpty() } ?: return@LaunchedEffect
+                state.tookShopAsk()
+                nav.shop.value = rules.shop
+            }
+        }
     }
     // The shop whose site a sign-in just connected for the first time: once its read is over, its other open sites are
     // offered while one isn't connected, so several sites' sign-ins follow one another.

@@ -47,6 +47,7 @@ import { useNumberRefusal } from '../lib/numberRefusal';
 import type { ApiAuth } from '../lib/apiClient';
 import type { ApiCarrierDetectionResponse, ApiParcelOrder } from '../generated/apiContract';
 import { ShopLinkNotice } from './shopLink/ShopLinkNotice';
+import { ShopImportOffer } from './ShopImportOffer';
 import { useShopLinkReading } from './shopLink/useShopLinkReading';
 
 /** Scroll only the sheet's field list, never the page under the fixed sheet. */
@@ -643,6 +644,8 @@ export function AddParcelSheet({
                   )}
                   {/* Amazon's app shares a parcel it delivers itself as a link Peek follows without the account. */}
                   {accountRequired && <p className="add-parcel-carrier__hint">{t('add.amazonShare')}</p>}
+                  {/* The apps import the reader's Amazon orders, this parcel's among them. */}
+                  {accountRequired && <ShopImportOffer className="add-parcel-carrier__app" shop="amazon" spot="account" number={normalizedNumber} />}
                   {unrecognizedNotice && <p className="add-parcel-carrier__hint" role="status">{t('add.unrecognized')}</p>}
                   {knownElsewhere && (
                     <div>

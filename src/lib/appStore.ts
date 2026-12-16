@@ -19,9 +19,11 @@ export interface AppStoreApp {
  * the button of the deliveries' invitation to notifications in the same place. `web-check` is the app row under a
  * failed browser check on a phone or a tablet, through `/app`. On the landing, `web-rating` is the rating above the
  * title, `web-more-rating` the one under the apps' buttons and `web-reviews` the button under the reviews.
+ * `web-shop-import` is the iPhone and Mac apps' links under a note that a number is a shop's own, where the apps import
+ * the shop's orders.
  */
 export type AppStoreCampaign = 'web-banner' | 'web-more' | 'web-moves' | 'web-footer' | 'web-qr' | 'web-app' | 'web-notify' | 'web-settings' | 'web-settings-qr' | 'web-invite' | 'web-check'
-  | 'web-rating' | 'web-more-rating' | 'web-reviews';
+  | 'web-rating' | 'web-more-rating' | 'web-reviews' | 'web-shop-import';
 
 /**
  * The app's page on the App Store, counted under a campaign where the account is known; with `mac`, the Mac App

@@ -28,6 +28,9 @@ struct AddParcelView: View {
     private let scanning: Bool
     /// The order without a number this sheet adds the number of: the parcel takes its place, named as it is.
     private let orderForNumber: ParcelOrder?
+    /// Opens Import from shops on a shop's page, for a number only the reader's account with that shop tracks; none
+    /// where Add can't open it.
+    private let onImport: ((String) -> Void)?
 
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var session: SessionStore
@@ -72,11 +75,14 @@ struct AddParcelView: View {
     @State private var unrecognizedShown: String?
     /// The number chosen among several in one text.
     @State private var pick: String?
+    /// The number and spot Import from shops' offer was last counted for as it showed (`shop-import-offer-shown`).
+    @State private var shopImportShown: String?
     /// What the shop's tracking-page links in the field name (`ShopLinks.swift`).
     @State private var shopLink: ShopLinkField
     @FocusState private var focusedField: Field?
 
     @ObservedObject private var catalog = CarrierCatalog.shared
+    @ObservedObject private var shopImport = ShopImportStore.shared
 
     private enum Field: Hashable {
         case label
@@ -87,9 +93,11 @@ struct AddParcelView: View {
     }
 
     init(draft: SharedParcelDraft?, order: ParcelOrder? = nil, scanning: Bool = false,
-         onOpenParcel: @escaping (UUID) -> Void = { _ in }, onAdded: @escaping (UUID) -> Void = { _ in }) {
+         onOpenParcel: @escaping (UUID) -> Void = { _ in }, onAdded: @escaping (UUID) -> Void = { _ in },
+         onImport: ((String) -> Void)? = nil) {
         self.draft = draft
         self.orderForNumber = order
+        self.onImport = onImport
         self.scanning = scanning
         self.onOpenParcel = onOpenParcel
         self.onAdded = onAdded
@@ -276,6 +284,11 @@ struct AddParcelView: View {
                 guard !Task.isCancelled else { return }
                 if let found = shopLink.answer(outcome, for: question) { fillNamed(found) }
             }
+            // A note that names a shop offers Import from shops for it, where Settings hasn't asked what it offers yet.
+            .task(id: "\(shopImportAccount?.uuidString ?? "-") \(namesShop)") {
+                guard namesShop else { return }
+                await readShops()
+            }
             .task(id: refusalQuestion) {
                 guard let question = refusalQuestion else { return }
                 let refuses = await NumberRefusals.refuses(question)
@@ -429,6 +442,7 @@ struct AddParcelView: View {
             if let order, recognition.settledNumber == normalizedNumber {
                 heldBackNote(title: localizer.text("door.order.\(order.rawValue).title"),
                              body: localizer.text("door.order.\(order.rawValue).body"))
+                shopImportOffer(order.rawValue, spot: "order")
                 // Only Amazon has an orders page to link to: for Mercado Libre, Shein, Shopee and Temu the note says where to look instead.
                 if order == .amazon {
                     OutLink(url: CarrierCatalog.amazonOrdersURL(""), key: "add.openAmazonOrders")
@@ -637,6 +651,7 @@ struct AddParcelView: View {
                 }.font(.subheadline)
             }
             if accountRequired {
+                shopImportOffer("amazon", spot: "account")
                 OutLink(url: CarrierCatalog.amazonOrdersURL(parsed.trackingNumber), key: "add.openAmazonOrders")
                 amazonGuideLink
             }
@@ -652,6 +667,49 @@ struct AddParcelView: View {
             .foregroundStyle(Brand.secondaryText)
             .fixedSize(horizontal: false, vertical: true)
             .accessibilityIdentifier("add.amazonShare")
+    }
+
+    /// Whom Import from shops is kept for on this device, as Settings shows it.
+    private var shopImportAccount: UUID? { ShopImportStore.account(store.shopImportOwner) }
+
+    /// A note names the shop whose own account follows the number: Amazon's for a number only Amazon's account tracks,
+    /// or the shop of an order number once it has settled. Never in the demo, or where Add can't open Import from shops.
+    private var namesShop: Bool {
+        guard onImport != nil, !store.isDemo else { return false }
+        return (accountRequired && !parsed.trackingNumber.isEmpty) || (order != nil && recognition.settledNumber == normalizedNumber)
+    }
+
+    /// Which shops the server lets the account, or a guest, import from, where Settings hasn't asked yet.
+    private func readShops() async {
+        guard shopImport.offer(for: shopImportAccount) == nil, let owner = store.shopImportOwner,
+              let client = store.shopImportClient() else { return }
+        await shopImport.read(owner, client: client)
+    }
+
+    /// Under a note that names `shop`, where Import from shops offers a site of it to connect on this device: "Import
+    /// from Amazon" and what it does, as Settings' row looks. Counted as it shows, once for each number and `spot`
+    /// (`shop-import-offer-shown`), and tapped (`shop-import-offer-open`), by shop; the tap closes Add and opens
+    /// Settings on the shop's page.
+    @ViewBuilder private func shopImportOffer(_ shop: String, spot: String) -> some View {
+        if let onImport, !store.isDemo, let rules = shopImport.offer(for: shopImportAccount)?.connectable(shop) {
+            SettingsGroup {
+                Button {
+                    DeliveryAnalytics.shared.action("shop-import-offer-open", spot: spot, reason: shop)
+                    onImport(shop)
+                } label: {
+                    SettingsRow(title: localizer.text("add.shopImport.title", ["shop": rules.name]), symbol: "storefront",
+                                detail: localizer.text("add.shopImport.line"), chevron: true)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("add.shopImport")
+            }
+            .task(id: "\(spot) \(normalizedNumber)") {
+                let key = "\(spot) \(normalizedNumber)"
+                guard shopImportShown != key else { return }
+                shopImportShown = key
+                DeliveryAnalytics.shared.action("shop-import-offer-shown", spot: spot, reason: shop)
+            }
+        }
     }
 
     /// Amazon's parcels can be tracked: the guide shows where an order's carrier and tracking number are, in Safari,

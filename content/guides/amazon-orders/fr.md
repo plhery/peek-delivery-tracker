@@ -4,10 +4,10 @@ description: Suivi de commande Amazon : où trouver le transporteur et le numér
 slug: suivi-commande-amazon
 picture: Un téléphone affiche l'avancée d'une commande, deux camionnettes se passent un colis, et Pip regarde.
 published: 2026-10-16
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
-Pour le suivi d'une commande Amazon, ouvre **Vos commandes** puis **Suivre le colis** : Amazon y affiche le transporteur et le numéro de suivi de chaque colis, distinct du numéro de commande à 17 chiffres. Copie ce numéro dans [Peek](/) pour suivre ton colis Amazon avec tous les autres, sur tous les sites Amazon ; si Amazon livre lui-même (Amazon Logistics), le suivi reste parfois réservé à ton compte Amazon.
+Pour le suivi d'une commande Amazon, ouvre **Vos commandes** puis **Suivre le colis** : Amazon y affiche le transporteur et le numéro de suivi de chaque colis, distinct du numéro de commande à 17 chiffres. Copie ce numéro dans [Peek](/) pour suivre ton colis Amazon avec tous les autres, sur tous les sites Amazon ; si Amazon livre lui-même (Amazon Logistics), le suivi reste parfois réservé à ton compte Amazon. Dans les apps Peek pour iPhone, Android et Mac, tu peux aussi importer tes commandes Amazon : Peek trouve chaque colis pour toi.
 
 ## Où trouver le numéro de suivi sur Amazon ?
 
@@ -39,8 +39,20 @@ Sur les autres sites Amazon, les mêmes boutons s'appellent :
 ### Pas de numéro de suivi ?
 
 - **Une commande récente.** Le numéro apparaît en général quand le transporteur a le colis.
-- **Amazon le livre lui-même.** La commande peut n'afficher aucun numéro, ou un numéro d'Amazon : deux lettres pour le pays et 10 chiffres, comme `FR1234567890`. Colle-le quand même dans Peek : Peek le suit si le suivi public d'Amazon le connaît, et te dit si seul ton compte Amazon le montre. Dans l'app Amazon, tu peux aussi ouvrir le suivi du colis, le partager et choisir Peek, ou coller le lien dans Peek : Peek le suit alors sans ton compte.
+- **Amazon le livre lui-même.** La commande peut n'afficher aucun numéro, ou un numéro d'Amazon : deux lettres pour le pays et 10 chiffres, comme `FR1234567890`. Colle-le quand même dans Peek : Peek le suit si le suivi public d'Amazon le connaît, et te dit si seul ton compte Amazon le montre. Dans l'app Amazon, tu peux aussi ouvrir le suivi du colis, le partager et choisir Peek, ou coller le lien dans Peek : Peek le suit alors sans ton compte. Ou [importe tes commandes dans l'app](#importer-tes-commandes-amazon-dans-l-app), qui suit aussi ces colis.
 - **Le numéro de commande,** trois groupes de chiffres comme `123-1234567-1234567`, n'est jamais un numéro de suivi.
+
+## Importer tes commandes Amazon dans l'app
+
+L'app Peek sur iPhone, iPad, Mac et Android lit elle-même tes commandes sur Amazon : tu n'as aucun numéro à copier.
+
+:::steps
+- Ouvre Importer depuis les boutiques | Dans l'app, ouvre Réglages, puis Importer depuis les boutiques, et choisis Amazon.
+- Connecte-toi à Amazon | La page d'Amazon s'ouvre dans l'app. Ta connexion reste sur ton appareil, et Peek ne voit jamais ton mot de passe.
+- Choisis ce que tu veux suivre | Peek liste les colis de tes commandes, y compris ceux qu'Amazon livre lui-même et ceux pas encore expédiés, et ajoute ceux que tu choisis.
+:::
+
+Les nouvelles commandes apparaissent ensuite quand tu ouvres Peek. Tu commandes sur plusieurs sites Amazon, comme amazon.fr et amazon.de ? Ajoute chacun : chaque site a sa propre connexion. Si tu tapes dans Peek un numéro de commande Amazon, ou un numéro que seul ton compte Amazon suit, Peek te propose aussi l'import.
 
 ## Claude ou ChatGPT peuvent-ils le faire pour moi ?
 
@@ -83,5 +95,6 @@ Colis en retard, ou marqué livré mais introuvable ? Lis [livré mais pas reçu
 - [Peek : Connecter Peek à Claude, ChatGPT ou Gemini](https://peektracker.com/fr/assistants) – les étapes de Peek pour Claude et ChatGPT
 - [Peek sur GitHub : les outils des assistants](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – ce que Peek dit à un assistant sur Amazon : Your Orders, Track package, « Delivery By », « Tracking ID », lecture seule
 - [Peek sur GitHub : textes en français](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/fr.json) – sans compte, quelques recherches par jour
+- [Peek sur GitHub : Importer depuis les boutiques](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SHOPS.md) – les apps lisent les commandes d'une boutique sur ses propres pages, sur l'appareil
 - [Universal Parcel Scraper : données transporteurs](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – les formes des numéros d'Amazon
 :::

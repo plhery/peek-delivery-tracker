@@ -139,9 +139,9 @@ internal interface AccountHost {
 
     /**
      * A site of Import from shops a parcel's page asked to sign in to again, answer the check of, or connect, which
-     * Import from shops opens for and begins ([tookShopAsk]).
+     * Import from shops opens for and begins, or a shop Add asked for, whose page it opens ([tookShopAsk]).
      */
-    val shopAsk: ShopSiteAsk? get() = null
+    val shopAsk: ShopAsk? get() = null
 
     /** Import from shops began what [shopAsk] asked, or Settings closed first. */
     fun tookShopAsk() {}
@@ -347,7 +347,7 @@ private fun AccountView(state: AccountHost, nav: SettingsNav, scrolls: SettingsS
             nav.shop.value = null
         }
     }
-    // A parcel's page asked to sign in to a site again: Import from shops opens, and begins it.
+    // A parcel's page asked to sign in to a site again, or Add for a shop: Import from shops opens, and begins it.
     val shopAsk = state.shopAsk
     LaunchedEffect(shopAsk, shopImportOffered) {
         if (shopAsk == null || !shopImportOffered || nav.pushed.value == PAGE_SHOP_IMPORT) return@LaunchedEffect

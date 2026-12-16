@@ -295,6 +295,9 @@ private struct DeliveryListView: View {
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.keyboardInFront) private var inFront
     @Environment(\.openURL) private var openURL
+    #if os(macOS)
+    @Environment(\.openSettings) private var openSettings
+    #endif
     /// What swiping a card left does, as Settings has it on this device.
     @AppStorage(SwipeAction.storageKey) private var swipeAction = SwipeAction.defaultValue
 
@@ -343,6 +346,8 @@ private struct DeliveryListView: View {
     @State private var sharedDraft: SharedParcelDraft?
     /// The order Add gives its number to, when it was opened from the order's card.
     @State private var numberFor: ParcelOrder?
+    /// Add's offer of Import from shops was tapped: Settings opens on the shop's page once Add has gone.
+    @State private var shopsAfterAdd = false
     /// The pages of orders and shop waits opened from their cards, which the navigation knows only by their ids.
     @State private var pendingPages: [UUID: PendingPage] = [:]
     /// The order whose page opens with its number field ready to type in.
@@ -983,16 +988,32 @@ private struct DeliveryListView: View {
     private var addParcel: some View {
         AddParcelView(draft: sharedDraft, order: numberFor, scanning: scanning, onOpenParcel: show, onAdded: { id in
             if showingAdd && scenePhase == .active { addedParcelID = id }
-        })
+        }, onImport: importFromShop)
             .id(numberFor?.id)
             .environmentObject(store)
             .environmentObject(session)
             .environmentObject(localizer)
     }
 
+    /// Add's offer of Import from shops for `shop`: Add closes, and Settings opens on Import from shops, which pushes the
+    /// shop's page (`ShopResumes`): on a phone or iPad once Add has gone, on the Mac in Settings' window.
+    private func importFromShop(_ shop: String) {
+        ShopResumes.shared.open(shop: shop)
+        showingAdd = false
+        #if os(macOS)
+        openSettings()
+        #else
+        shopsAfterAdd = true
+        #endif
+    }
+
     private func addClosed() {
         scanning = false
         numberFor = nil
+        if shopsAfterAdd {
+            shopsAfterAdd = false
+            showingAccount = true
+        }
         if let id = addedParcelID, scenePhase == .active {
             // The card comes into view without a word, so VoiceOver says it was added once it has read where it is back to.
             AccessibilityNotification.Announcement.queued(localizer.text("link.added")).post()

@@ -26,6 +26,8 @@ import com.plhery.peekdeliverytracker.core.shopProfile
 import com.plhery.peekdeliverytracker.ui.PHONE
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop
+import com.plhery.peekdeliverytracker.ui.settings.SHOP_IMPORT_CONTINUE
+import com.plhery.peekdeliverytracker.ui.settings.SHOP_IMPORT_READ_NOW
 import com.plhery.peekdeliverytracker.ui.settings.SHOP_SIGN_IN
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.amazon
 import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures.offer
@@ -226,6 +228,40 @@ class ShopStoppedTest {
         source.parcels.value = parcels.map { it.copy(shop = it.shop?.copy(paused = null)) }
         settle()
         assertFalse(exists(PAGE_SHOP_STOPPED))
+    }
+
+    // Add's offer of Import from shops
+
+    @Test
+    fun addsAskOpensTheShopsPageToConnect() {
+        show(parcels(paused = null))
+        compose.runOnUiThread { deliveries.importFrom("amazon") }
+        settle()
+        assertTrue(deliveries.showingAccount)
+        assertNull(deliveries.shopAsk)
+        assertTrue(exists(SHOP_IMPORT_CONTINUE))
+        assertFalse(exists(SHOP_SIGN_IN))
+    }
+
+    @Test
+    fun addsAskOpensTheShopsSitesWhereOneIsConnectedHere() {
+        show(parcels(paused = null))
+        source.shopConnections.connected(account, "amazon", "amazon.fr", background = false)
+        compose.runOnUiThread { deliveries.importFrom("amazon") }
+        settle()
+        assertNull(deliveries.shopAsk)
+        assertTrue(exists(SHOP_IMPORT_READ_NOW))
+        assertFalse(exists(SHOP_SIGN_IN))
+    }
+
+    @Test
+    fun addsAskForAShopNotOfferedOpensNoPage() {
+        show(parcels(paused = null))
+        compose.runOnUiThread { deliveries.importFrom("temu") }
+        settle()
+        assertTrue(deliveries.showingAccount)
+        assertFalse(exists(SHOP_IMPORT_CONTINUE))
+        assertFalse(exists(SHOP_IMPORT_READ_NOW))
     }
 
     // A guest

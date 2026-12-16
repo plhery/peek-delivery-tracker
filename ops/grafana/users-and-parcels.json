@@ -8971,6 +8971,80 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 132,
+      "title": "Import from shops offered under a number: shown and opened, per week",
+      "description": "A number typed into Add that is a shop's own offers Import from shops for that shop, where the apps import from it: an Amazon tracking number only Amazon's account tracks (Tracked in the account), or an Amazon, AliExpress, Shein or Temu order number (Order number). The apps show a row that opens Import from shops on the shop's page; the web shows the iPhone, Android and Mac apps' links, in the landing's field and the signed-in Add sheet. Per week (from Monday, UTC), platform, note and shop: sessions shown counts each session once a week that was offered it there; sessions that opened, those that tapped the row or an app's link; opened of shown is the share of those offered that opened. Then connected a shop counts the sessions that opened it and connected a shop in Import from shops in the same session, in the apps only: the web's readers connect in an app, in another session. The apps count it from their release after this panel. From Umami's shop-import-offer-shown, shop-import-offer-open and shop-import-connected events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 510,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), notes(spot, note) as (values\n  ('account', '1 Tracked in the account'),\n  ('order', '2 Order number')\n), offers as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, n.note, coalesce(r.string_value, 'other') as shop, e.session_id,\n    bool_or(e.event_name = 'shop-import-offer-shown') as shown,\n    bool_or(e.event_name = 'shop-import-offer-open') as opened\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  join event_data p on p.website_event_id = e.event_id and p.data_key = 'spot'\n  join notes n on n.spot = p.string_value\n  left join event_data r on r.website_event_id = e.event_id and r.data_key = 'reason'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('shop-import-offer-shown', 'shop-import-offer-open')\n  group by 1, 2, 3, 4, 5\n), connected as (\n  select distinct e.session_id\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name = 'shop-import-connected'\n)\nselect o.week as \"Week\", substr(o.platform, 3) as \"Platform\", substr(o.note, 3) as \"Note\", o.shop as \"Shop\",\n  count(*) filter (where o.shown) as \"Sessions shown\",\n  count(*) filter (where o.opened) as \"Sessions that opened\",\n  round(100.0 * count(*) filter (where o.shown and o.opened) / nullif(count(*) filter (where o.shown), 0), 1) as \"Opened of shown\",\n  count(*) filter (where o.opened and c.session_id is not null) as \"Then connected a shop\"\nfrom offers o\nleft join connected c on c.session_id = o.session_id\ngroup by o.week, o.platform, o.note, o.shop\norder by o.week desc, o.platform, o.note, o.shop"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Opened of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

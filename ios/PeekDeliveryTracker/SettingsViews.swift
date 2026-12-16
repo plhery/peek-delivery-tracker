@@ -425,6 +425,8 @@ struct AccountView: View {
     /// The screen under Import from shops, which it goes back to.
     @State private var beneathShops: String?
     @Environment(\.scenePhase) private var scenePhase
+    /// Add's offer of Import from shops asks for a shop's page, which Import from shops pushes.
+    @ObservedObject private var resumes = ShopResumes.shared
     #endif
 
     var body: some View {
@@ -640,6 +642,10 @@ struct AccountView: View {
         // its page goes.
         .onChange(of: shopsOffered, initial: true) { _, shown in
             if shown { DeliveryAnalytics.shared.action("shop-import-row-shown") } else { showingShops = false }
+        }
+        // Add asked for a shop's page: Import from shops opens, once the server offers it, and pushes the page.
+        .onChange(of: resumes.shop != nil && shopsOffered, initial: true) { _, asked in
+            if asked { showingShops = true }
         }
         .onChange(of: showingShops) { _, open in
             if open {
@@ -1588,7 +1594,8 @@ struct SettingsWindow: View {
     @ObservedObject private var shopImport = ShopImportStore.shared
     /// The screen under Import from shops while its tab is open, which it goes back to.
     @State private var beneathShops: String?
-    /// The tab shown: Import from shops' as a parcel's page asks for a site's sign-in (`ShopResumes`).
+    /// The tab shown: Import from shops' as a parcel's page asks for a site's sign-in, or Add for a shop's page
+    /// (`ShopResumes`).
     @State private var tab = SettingsTab.general
     @ObservedObject private var resumes = ShopResumes.shared
 
@@ -1644,7 +1651,7 @@ struct SettingsWindow: View {
             }
         }
         .frame(width: 560)
-        .onChange(of: resumes.pending != nil && shopsOffered, initial: true) { _, asked in
+        .onChange(of: (resumes.pending != nil || resumes.shop != nil) && shopsOffered, initial: true) { _, asked in
             if asked { tab = .shops }
         }
         // The Account sheet's ground, under the window's toolbar rather than a sheet's edge.

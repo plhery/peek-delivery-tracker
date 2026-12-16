@@ -44,6 +44,7 @@
 @media (prefers-reduced-motion: reduce) { .add-parcel-carrier__detect.is-busy svg { animation: none; opacity: .6; } }
 .add-parcel-carrier__hint { font-size: 12px; color: var(--orange-text); margin: 4px 0 0; }
 .add-parcel-carrier--account .add-parcel-carrier__hint { color: var(--ink-soft); }
+.add-parcel-carrier__app { margin-top: 10px; }
 .add-parcel-carrier__account-link { display: inline-flex; align-items: center; min-height: 44px; font-size: 13px; font-weight: 550; text-underline-offset: 3px; }
 .add-parcel-sheet .sheet__actions { flex-shrink: 0; justify-content: flex-end; align-items: center; gap: 16px; padding-top: 24px; }
 .add-parcel-sheet .sheet__actions > * { flex: none; }

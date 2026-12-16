@@ -10,6 +10,7 @@ import { SiteProvider } from '../src/SiteContext';
 import { appStoreRating } from '../src/server/appStoreRating';
 import { appStoreHeldBack, bannerApp } from '../src/server/appStoreRelease';
 import { peekAiOffered } from '../src/server/peekAi';
+import { offeredShops } from '../src/server/shopImport/rules';
 import { browserErrorReporting } from '../src/server/browserErrors';
 import { requestLocale, requestPageLanguage } from '../src/server/requestLocale';
 import { requestOrigin } from '../src/server/requestOrigin';
@@ -63,6 +64,8 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   // A returning account refreshes its sign-in there first; open the connection while the page loads.
   const site = siteSettings();
   const authOrigin = site.auth?.url;
+  // Import from shops is the apps': a site with none offers it nowhere.
+  const shops = site.appStore || site.android ? offeredShops() : [];
   return (
     <html lang={documentLanguage(await requestPageLanguage())} suppressHydrationWarning>
       <head>
@@ -73,7 +76,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         {errorReports && <meta name={ERROR_REPORTS_META} content={JSON.stringify(errorReports)} />}
       </head>
       {/* What the server's settings say about the site, such as whether the pages link the guides, which only the server knows. */}
-      <body><SiteProvider site={{ ...site, appStoreHeldBack: appStoreHeldBack(), ...(rating === null ? {} : { appStoreRating: rating }), ...(peekAiOffered() ? { peekAi: true } : {}) }}>{children}</SiteProvider></body>
+      <body><SiteProvider site={{ ...site, appStoreHeldBack: appStoreHeldBack(), ...(rating === null ? {} : { appStoreRating: rating }), ...(peekAiOffered() ? { peekAi: true } : {}), ...(shops.length ? { shopImport: shops } : {}) }}>{children}</SiteProvider></body>
     </html>
   );
 }

@@ -25,6 +25,8 @@ import WebKit
 ///
 /// A parcel's page whose updates stopped asks for a site's sign-in again, its check or its connection (`ShopResumes`):
 /// the page opens it as Sign in on the site's row would, and `onResumed` hears once its sheets are closed.
+/// Add's offer of Import from shops, under a number Peek can't follow, asks for its shop's page (`ShopResumes`), which
+/// the page pushes as the shop's row would.
 struct ShopImportPage: View {
     @ObservedObject var store: ShopImportStore
     let account: UUID
@@ -79,6 +81,8 @@ struct ShopImportPage: View {
         .onAppear { reload() }
         // A parcel's page asked for a site's sign-in, once the server's rules are here.
         .task(id: "\(resumes.pending?.id.uuidString ?? "-") \(shops.count)") { await resume() }
+        // Add asked for a shop's page, once the server's rules offer it.
+        .task(id: "\(resumes.shop?.id.uuidString ?? "-") \(shops.count)") { await openAsked() }
         // A read or sign-in open here: the Mac's menu bar reads none meanwhile.
         .onChange(of: cover != nil, initial: true) { _, open in ShopFinds.shared.importing = open }
         .onDisappear { ShopFinds.shared.importing = false }
@@ -274,6 +278,18 @@ struct ShopImportPage: View {
         signIn(rules, site, checking: pending.pause == .check, adding: false)
     }
 
+    /// The shop's page Add asked for (`ShopResumes.open(shop:)`), pushed as its row pushes it, after the sheet or window
+    /// this page came in has settled. One the server doesn't offer yet waits.
+    private func openAsked() async {
+        guard resumes.shop != nil, (try? await Task.sleep(for: .milliseconds(400))) != nil,
+              cover == nil, let asked = resumes.takeShop() else { return }
+        guard page(asked.shop) != nil else {
+            resumes.shop = asked
+            return
+        }
+        opened = asked.shop
+    }
+
     /// Sign in or Open on a site in trouble: its sign-in again, counted (`shop-import-sign-in-again`, by site).
     private func signInAgain(_ rules: ShopImportRules, _ trouble: ShopConnection) {
         guard let site = rules.openSites.first(where: { $0.site == trouble.site }) else { return }
@@ -406,14 +422,24 @@ struct ShopResume: Equatable, Identifiable {
     var at = Date()
 }
 
+/// A shop's page Add asked for from its offer of Import from shops, under a number Peek can't follow.
+struct ShopOpening: Equatable, Identifiable {
+    let shop: String
+    var id = UUID()
+    var at = Date()
+}
+
 /// The sign-in a parcel's page asked for, which the Import from shops page shown next opens (`ShopImportPage`): in the
-/// sheet the page opens over itself, or on the Mac in Settings' window, which shows Import from shops for it. One asked
-/// for over a minute ago is let go.
+/// sheet the page opens over itself, or on the Mac in Settings' window, which shows Import from shops for it. Or the
+/// shop's page Add asked for, which that page pushes: Settings opens on Import from shops for it. One asked for over a
+/// minute ago is let go.
 @MainActor
 final class ShopResumes: ObservableObject {
     static let shared = ShopResumes()
 
     @Published var pending: ShopResume?
+    /// The shop's page Add asked for.
+    @Published var shop: ShopOpening?
 
     /// Asks for `site`'s sign-in, check or connection, as `pause` says.
     func ask(site: String, pause: ShopPause) {
@@ -425,6 +451,18 @@ final class ShopResumes: ObservableObject {
         defer { pending = nil }
         guard let pending, now.timeIntervalSince(pending.at) < 60 else { return nil }
         return pending
+    }
+
+    /// Asks for `shop`'s page: its page to connect a site, or its screen of sites where one is connected here.
+    func open(shop: String) {
+        self.shop = ShopOpening(shop: shop)
+    }
+
+    /// The shop's page asked for, which no other page opens then; nil where none was, or one over a minute ago.
+    func takeShop(now: Date = Date()) -> ShopOpening? {
+        defer { shop = nil }
+        guard let shop, now.timeIntervalSince(shop.at) < 60 else { return nil }
+        return shop
     }
 }
 

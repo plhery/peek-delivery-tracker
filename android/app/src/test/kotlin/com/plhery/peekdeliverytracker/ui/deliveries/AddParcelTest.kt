@@ -86,6 +86,7 @@ import com.plhery.peekdeliverytracker.core.TrackingLocation
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
+import com.plhery.peekdeliverytracker.core.api.ShopImportResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponseAmazonShippingStatus
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequestCarrierFrom
@@ -100,6 +101,9 @@ import com.plhery.peekdeliverytracker.ui.arrival.UNLOCK_LATER
 import com.plhery.peekdeliverytracker.ui.arrival.UNLOCK_SHEET
 import com.plhery.peekdeliverytracker.ui.arrival.UNLOCK_WHAT
 import com.plhery.peekdeliverytracker.ui.arrival.UnlockReason
+import com.plhery.peekdeliverytracker.ui.settings.FakeShop
+import com.plhery.peekdeliverytracker.ui.settings.SHOP_IMPORT_CONTINUE
+import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures
 import com.plhery.peekdeliverytracker.ui.sheet.COVER_PANEL
 import com.plhery.peekdeliverytracker.ui.sheet.SHEET_GRABBER
 import com.plhery.peekdeliverytracker.ui.sheet.SHEET_PANEL
@@ -1464,6 +1468,115 @@ class AddParcelTest {
         assertTrue(exists(ADD_AMAZON_SHARE))
         assertFalse(exists(ADD_AMAZON_GUIDE))
         node(ADD_SAVE).assertIsNotEnabled()
+    }
+
+    // Import from shops, offered for the shop a number belongs to
+
+    /** The offer's counts, each with its shop and spot. */
+    private fun offerCounted(): List<Triple<String, String?, String?>> =
+        source.actions.indices.filter { source.actions[it].startsWith("shop-import-offer") }.map { Triple(source.actions[it], source.reasons[it], source.spots[it]) }
+
+    /** Signed in where Import from shops offers [offer], Amazon's own [number] answered as one only the account tracks. */
+    private fun showOffering(offer: ShopImportResponse? = ShopImportFixtures.offer(), session: AuthenticationState = reader, number: String = AMAZON_OWN) =
+        show(session = session) {
+            isGuest = session == AuthenticationState.Welcome
+            shopImportFake.offer = offer
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+            detections[number] = CarrierDetectionResponse(number, carrier = CarrierId.AmazonLogistics)
+        }
+
+    @Test
+    fun anAmazonNumberOnlyAnAccountFollowsOffersImportFromAmazonAsOneButton() {
+        showOffering()
+        open()
+        type(AMAZON_OWN)
+        settle()
+        assertTrue(exists(ADD_SHOP_IMPORT))
+        val row = node(ADD_SHOP_IMPORT).fetchSemanticsNode().config
+        assertEquals(Role.Button, row.getOrNull(SemanticsProperties.Role))
+        assertEquals(
+            listOf(text("add.shopImport.title", mapOf("shop" to "Amazon")), text("add.shopImport.line")),
+            row.getOrNull(SemanticsProperties.Text)?.map { it.text },
+        )
+        // After the share line, before Amazon's orders.
+        assertTrue(bounds(ADD_AMAZON_SHARE).bottom <= bounds(ADD_SHOP_IMPORT).top)
+        assertTrue(bounds(ADD_SHOP_IMPORT).bottom <= bounds(ADD_AMAZON_ORDERS).top)
+        // Counted once for the number, however often Add draws it again.
+        type("$AMAZON_OWN ")
+        settle()
+        assertEquals(listOf(Triple("shop-import-offer-shown", "amazon", "account")), offerCounted())
+    }
+
+    @Test
+    fun theOfferClosesAddAndOpensTheShopsPageInSettings() {
+        showOffering()
+        open()
+        type(AMAZON_OWN)
+        settle()
+        node(ADD_SHOP_IMPORT).performScrollTo().performClick()
+        settle()
+        assertEquals(Triple("shop-import-offer-open", "amazon", "account"), offerCounted().last())
+        assertNull(deliveries.addition)
+        assertTrue(deliveries.showingAccount)
+        assertNull(deliveries.shopAsk)
+        assertTrue(exists(SHOP_IMPORT_CONTINUE))
+    }
+
+    @Test
+    fun anOrderNumberOffersImportFromItsShop() {
+        showOffering(session = AuthenticationState.Welcome)
+        open()
+        type("402-9182736-4554637")
+        leave()
+        assertTrue(exists(ADD_ORDER))
+        assertTrue(bounds(ADD_ORDER).bottom <= bounds(ADD_SHOP_IMPORT).top)
+        assertTrue(bounds(ADD_SHOP_IMPORT).bottom <= bounds(ADD_AMAZON_ORDERS).top)
+        assertEquals(listOf(Triple("shop-import-offer-shown", "amazon", "order")), offerCounted())
+        node(ADD_SHOP_IMPORT).performScrollTo().performClick()
+        settle()
+        assertEquals(Triple("shop-import-offer-open", "amazon", "order"), offerCounted().last())
+        assertTrue(exists(SHOP_IMPORT_CONTINUE))
+    }
+
+    @Test
+    fun aShopImportFromShopsDoesntOfferHasNoOffer() {
+        // Import from shops closed to the account.
+        showOffering(offer = null)
+        open()
+        type(AMAZON_OWN)
+        settle()
+        assertTrue(exists(ADD_AMAZON_SHARE))
+        assertFalse(exists(ADD_SHOP_IMPORT))
+        type("402-9182736-4554637")
+        leave()
+        assertTrue(exists(ADD_ORDER))
+        assertFalse(exists(ADD_SHOP_IMPORT))
+        assertEquals(emptyList<Triple<String, String?, String?>>(), offerCounted())
+    }
+
+    @Test
+    fun aShopWithNoSiteOpenOrAnotherShopHasNoOffer() {
+        // Amazon's sites all paused, AliExpress open: neither is the shop asked for.
+        showOffering(offer = ShopImportFixtures.offer(ShopImportFixtures.amazon(open = emptyList(), paused = listOf("amazon.fr")), ShopImportFixtures.aliExpress()))
+        open()
+        type(AMAZON_OWN)
+        settle()
+        assertTrue(exists(ADD_AMAZON_SHARE))
+        assertFalse(exists(ADD_SHOP_IMPORT))
+        type("402-9182736-4554637")
+        leave()
+        assertFalse(exists(ADD_SHOP_IMPORT))
+        assertEquals(emptyList<Triple<String, String?, String?>>(), offerCounted())
+    }
+
+    @Test
+    fun theDemoHasNoOffer() {
+        showOffering(session = AuthenticationState.Demo)
+        open()
+        type("402-9182736-4554637")
+        leave()
+        assertTrue(exists(ADD_ORDER))
+        assertFalse(exists(ADD_SHOP_IMPORT))
     }
 
     @Test
@@ -2886,6 +2999,9 @@ private class FeelingView(context: Context) : View(context) {
 }
 
 /** A synthetic 3S number: PostNL's, its postcode optional. */
+/** A synthetic Amazon number Amazon delivers itself, which only the account tracks. */
+private const val AMAZON_OWN = "FR4829173650"
+
 private const val POSTNL = "3SABCD826405193"
 
 /** A synthetic 8-digit number, the shape Mondial Relay can be asked about only with the delivery postcode. */

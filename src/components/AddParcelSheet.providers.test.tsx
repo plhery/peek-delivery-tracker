@@ -1,10 +1,13 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
+import type { ReactNode } from 'react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AddParcelSheet } from './AddParcelSheet';
 import { lookupCarrier } from '../lib/carrierDetection';
 import { carrierPicker, pickCarrier } from '../test/carrierPicker';
 import { servingGuides } from '../test/guidePages';
+import { PEEK_SITE } from '../test/site';
+import { SiteProvider } from '../SiteContext';
 
 vi.mock('../lib/carrierDetection', () => ({ lookupCarrier: vi.fn() }));
 afterEach(() => { vi.resetAllMocks(); vi.unstubAllGlobals(); });
@@ -311,6 +314,13 @@ describe('Amazon Logistics account-only tracking', () => {
       expect(screen.queryByRole('link', { name: 'Open my Amazon orders' })).not.toBeInTheDocument();
     },
   );
+
+  it('offers the apps, which import Amazon orders, where the site’s apps import from Amazon', () => {
+    const wrapper = ({ children }: { children: ReactNode }) => servingGuides({ children: <SiteProvider site={{ ...PEEK_SITE, shopImport: ['amazon'] }}>{children}</SiteProvider> });
+    render(<AddParcelSheet onAdd={vi.fn()} onClose={vi.fn()} initialTrackingInput="FR3000000001" />, { wrapper });
+    expect(screen.getByText('Import from Amazon in the Peek app')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', expect.stringContaining('ct=web-shop-import'));
+  });
 });
 
 describe('public Amazon Shipping discovery', () => {

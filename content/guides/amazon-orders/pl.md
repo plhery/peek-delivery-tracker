@@ -4,10 +4,10 @@ description: Gdzie znaleźć numer śledzenia paczki na Amazon.pl („Moje zamó
 slug: sledzenie-zamowienia-amazon
 picture: Telefon pokazuje postęp zamówienia, dwie furgonetki przekazują sobie paczkę, a Pip się przygląda.
 published: 2026-10-16
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
-Aby sprawdzić numer śledzenia i przewoźnika paczki z **Amazon.pl**, otwórz „Moje zamówienia” i kliknij „Śledź przesyłkę” obok konkretnej przesyłki — nazwa firmy kurierskiej i numer pojawiają się pod spodem (e-maile z Amazona zwykle go nie zawierają). Skopiuj numer do [Peek](/), aby śledzić paczkę razem z innymi zamówieniami z dowolnej wersji sklepu Amazon, albo pozwól Claude lub ChatGPT na komputerze zaimportować paczki za ciebie.
+Aby sprawdzić numer śledzenia i przewoźnika paczki z **Amazon.pl**, otwórz „Moje zamówienia” i kliknij „Śledź przesyłkę” obok konkretnej przesyłki — nazwa firmy kurierskiej i numer pojawiają się pod spodem (e-maile z Amazona zwykle go nie zawierają). Skopiuj numer do [Peek](/), aby śledzić paczkę razem z innymi zamówieniami z dowolnej wersji sklepu Amazon, albo pozwól Claude lub ChatGPT na komputerze zaimportować paczki za ciebie. W aplikacjach Peek na iPhone'a, Androida i Maca możesz też zaimportować zamówienia z Amazona: Peek sam znajdzie każdą paczkę.
 
 ## Gdzie na Amazon.pl znajdę numer śledzenia paczki?
 
@@ -39,8 +39,20 @@ Na innych stronach Amazona te same przyciski nazywają się tak:
 ### Dlaczego brakuje numeru śledzenia w zamówieniu Amazon?
 
 - **Nowe zamówienie.** Numer zwykle pojawia się, gdy przewoźnik ma już paczkę.
-- **Amazon dostarcza sam.** Zamówienie może nie pokazywać żadnego numeru albo numer Amazona: dwie litery kraju i 10 cyfr, np. `PL1234567890`. Mimo to wklej go do Peek: Peek będzie go śledzić, jeśli Amazon pokazuje go w publicznym śledzeniu, a jeśli widać go tylko na twoim koncie Amazon, Peek ci o tym powie. W aplikacji Amazon możesz też otworzyć śledzenie paczki, udostępnić je i wybrać Peek albo wkleić link do Peek: Peek śledzi wtedy paczkę bez twojego konta.
+- **Amazon dostarcza sam.** Zamówienie może nie pokazywać żadnego numeru albo numer Amazona: dwie litery kraju i 10 cyfr, np. `PL1234567890`. Mimo to wklej go do Peek: Peek będzie go śledzić, jeśli Amazon pokazuje go w publicznym śledzeniu, a jeśli widać go tylko na twoim koncie Amazon, Peek ci o tym powie. W aplikacji Amazon możesz też otworzyć śledzenie paczki, udostępnić je i wybrać Peek albo wkleić link do Peek: Peek śledzi wtedy paczkę bez twojego konta. Możesz też [zaimportować zamówienia w aplikacji](#import-zamowien-amazon-w-aplikacji), która śledzi również takie paczki.
 - **Numer zamówienia,** trzy grupy cyfr, np. `123-1234567-1234567`, nigdy nie jest numerem śledzenia.
+
+## Import zamówień Amazon w aplikacji
+
+Aplikacja Peek na iPhone'a, iPada, Maca i Androida sama czyta twoje zamówienia na Amazonie, więc nie kopiujesz żadnego numeru:
+
+:::steps
+- Otwórz Import ze sklepów | W aplikacji otwórz Ustawienia, potem Import ze sklepów, i wybierz Amazon.
+- Zaloguj się na Amazonie | Strona Amazona otwiera się w aplikacji. Logowanie zostaje na twoim urządzeniu, a Peek nigdy nie widzi twojego hasła.
+- Wybierz, co śledzić | Peek pokazuje paczki z twoich zamówień, także te, które Amazon dostarcza sam, i te jeszcze niewysłane, a potem dodaje te, które wybierzesz.
+:::
+
+Nowe zamówienia pojawiają się potem, gdy otwierasz Peek. Kupujesz w kilku wersjach Amazona, np. na amazon.pl i amazon.de? Dodaj każdą: każda strona ma własne logowanie. Jeśli wpiszesz w Peek numer zamówienia Amazon albo numer, który śledzi tylko twoje konto Amazon, Peek też zaproponuje tam import.
 
 ## Czy Claude albo ChatGPT mogą zaimportować moje paczki z Amazona?
 
@@ -83,5 +95,6 @@ Paczka się spóźnia albo jest oznaczona jako dostarczona, ale jej nie ma? Prze
 - [Peek: Połącz Peek z Claude, ChatGPT lub Gemini](https://peektracker.com/pl/assistants) – kroki Peek dla Claude i ChatGPT
 - [Peek na GitHubie: narzędzia asystentów](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – co Peek mówi asystentowi o Amazonie: Your Orders, Track package, „Delivery By”, „Tracking ID”, tylko czytanie
 - [Peek na GitHubie: teksty po polsku](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/pl.json) – bez konta kilka wyszukiwań dziennie
+- [Peek na GitHubie: Import ze sklepów](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SHOPS.md) – aplikacje czytają zamówienia sklepu na jego stronach, na urządzeniu
 - [Universal Parcel Scraper: dane przewoźników](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – kształty numerów Amazona
 :::

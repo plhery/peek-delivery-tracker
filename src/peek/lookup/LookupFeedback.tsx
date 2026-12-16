@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { CarrierMark, CarrierTruck } from '../../components/CarrierMark';
 import { PostcodeCountry } from '../../components/PostcodeCountry';
 import { AppOffer } from '../../components/AppOffer';
+import { ShopImportOffer } from '../../components/ShopImportOffer';
 import { Icon } from '../../components/Icon';
 import { useI18n, type MessageKey } from '../../i18n';
 import { useGuideHref } from '../../guides/GuideLinks';
@@ -219,6 +220,8 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
       <p>{t(found.account === 'required' ? 'add.amazonAccount' : 'add.amazonCheckUnavailable')}</p>
       {/* Amazon's app shares a parcel it delivers itself as a link Peek follows without the account. */}
       {found.account === 'required' && <p>{t('add.amazonShare')}</p>}
+      {/* The apps import the reader's Amazon orders, this parcel's among them. */}
+      {found.account === 'required' && <ShopImportOffer className="door-note__app" shop="amazon" spot="account" number={found.normalized} />}
       {found.account === 'unavailable' && <button type="button" className="door-note__action" onClick={() => send({ type: 'recheck' })}>{t('add.amazonRetry')}</button>}
       <a className="door-note__action" href={amazonOrdersUrl(found.normalized)} target="_blank" rel="noopener noreferrer">{t('add.openAmazonOrders')}<Icon name="arrow" /></a>
       {found.account === 'required' && <AmazonGuideLink />}
@@ -226,6 +229,8 @@ export function LookupFeedback({ lookup, pointer, onUnlock, onPickCarrier, onSug
 
     {found.order && <DoorNote icon="receipt" tone="warm" title={t(`door.order.${found.order}.title`)} urgent={state.raised}>
       <p>{t(`door.order.${found.order}.body`)}</p>
+      {/* Where the apps import the shop's orders, they find this one's parcels. */}
+      <ShopImportOffer className="door-note__app" shop={found.order} spot="order" number={state.text.trim()} />
       {/* Only Amazon has an orders page to link to: for Shein, Shopee and Temu the note says where to tap instead. */}
       {found.order === 'amazon'
         && <a className="door-note__action" href={amazonOrdersUrl('')} target="_blank" rel="noopener noreferrer">{t('add.openAmazonOrders')}<Icon name="arrow" /></a>}

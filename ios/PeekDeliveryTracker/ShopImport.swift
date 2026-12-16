@@ -272,6 +272,12 @@ extension ShopImportResponse {
     /// The shops with a site to offer, open or paused, in the order the server lists them: Settings shows its row only
     /// with one.
     var offeredShops: [ShopImportRules] { shops.filter { !$0.offeredSites.isEmpty } }
+
+    /// `shop`'s rules where the server offers a site of it to connect now: Add offers Import from shops for it under a
+    /// number Peek can't follow.
+    func connectable(_ shop: String) -> ShopImportRules? {
+        offeredShops.first { $0.shop == shop && !$0.openSites.isEmpty }
+    }
 }
 
 /// What the server offers the account `account`: the shops and their rules, the tag they came with, and each shop's

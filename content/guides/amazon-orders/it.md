@@ -4,10 +4,10 @@ description: Dove Amazon mostra il corriere e il numero di tracciamento del tuo 
 slug: tracciamento-ordine-amazon
 picture: Un telefono mostra l'avanzamento di un ordine, due furgoni si passano un pacco e Pip guarda.
 published: 2026-10-16
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
-Amazon mostra il corriere e il numero di tracciamento di ogni pacco in I miei ordini, poi Traccia il mio pacco. Copia il numero in [Peek](/) e segui il pacco insieme a tutti gli altri. Funziona allo stesso modo su ogni sito Amazon.
+Amazon mostra il corriere e il numero di tracciamento di ogni pacco in I miei ordini, poi Traccia il mio pacco. Copia il numero in [Peek](/) e segui il pacco insieme a tutti gli altri. Funziona allo stesso modo su ogni sito Amazon. Nelle app di Peek per iPhone, Android e Mac puoi anche importare i tuoi ordini Amazon: Peek trova ogni pacco per te.
 
 ## Dove trovo il numero di tracciamento su Amazon?
 
@@ -39,8 +39,20 @@ Sugli altri siti Amazon, gli stessi pulsanti si chiamano così:
 ### Nessun numero di tracciamento?
 
 - **Un ordine recente.** Di solito il numero compare quando il corriere ha il pacco.
-- **Lo consegna Amazon.** L'ordine può non mostrare alcun numero, oppure uno di Amazon: due lettere per il Paese e 10 cifre, come `IT1234567890`. Incollalo comunque in Peek: Peek lo segue se il tracciamento pubblico di Amazon lo conosce, e ti dice se lo mostra solo il tuo account Amazon. Nell'app Amazon puoi anche aprire il tracciamento del pacco, condividerlo e scegliere Peek, oppure incollare il link in Peek: Peek lo segue così senza il tuo account.
+- **Lo consegna Amazon.** L'ordine può non mostrare alcun numero, oppure uno di Amazon: due lettere per il Paese e 10 cifre, come `IT1234567890`. Incollalo comunque in Peek: Peek lo segue se il tracciamento pubblico di Amazon lo conosce, e ti dice se lo mostra solo il tuo account Amazon. Nell'app Amazon puoi anche aprire il tracciamento del pacco, condividerlo e scegliere Peek, oppure incollare il link in Peek: Peek lo segue così senza il tuo account. Oppure [importa i tuoi ordini nell'app](#importare-gli-ordini-amazon-nell-app), che segue anche questi pacchi.
 - **Il numero d'ordine,** tre gruppi di cifre come `123-1234567-1234567`, non è mai un numero di tracciamento.
+
+## Importare gli ordini Amazon nell'app
+
+L'app Peek su iPhone, iPad, Mac e Android legge da sola i tuoi ordini su Amazon, così non copi nessun numero:
+
+:::steps
+- Apri Importa dai negozi | Nell'app apri Impostazioni, poi Importa dai negozi, e scegli Amazon.
+- Accedi ad Amazon | La pagina di Amazon si apre nell'app. Il tuo accesso resta sul tuo dispositivo e Peek non vede mai la tua password.
+- Scegli cosa seguire | Peek elenca i pacchi dei tuoi ordini, compresi quelli che consegna Amazon e quelli non ancora spediti, e aggiunge quelli che scegli.
+:::
+
+I nuovi ordini compaiono poi quando apri Peek. Compri su più siti Amazon, come amazon.it e amazon.de? Aggiungili tutti: ogni sito ha il suo accesso. Se scrivi in Peek un numero d'ordine Amazon, o un numero che solo il tuo account Amazon traccia, Peek ti propone l'importazione anche lì.
 
 ## Claude o ChatGPT possono farlo al posto mio?
 
@@ -83,5 +95,6 @@ Pacco in ritardo o mai arrivato? Leggi [risulta consegnato ma non è arrivato](g
 - [Peek: Collegare Peek a Claude, ChatGPT o Gemini](https://peektracker.com/it/assistants) – i passaggi di Peek per Claude e ChatGPT
 - [Peek su GitHub: gli strumenti degli assistenti](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – cosa dice Peek a un assistente su Amazon: Your Orders, Track package, «Delivery By», «Tracking ID», solo lettura
 - [Peek su GitHub: testi in italiano](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/it.json) – senza account, poche ricerche al giorno
+- [Peek su GitHub: Importa dai negozi](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SHOPS.md) – le app leggono gli ordini di un negozio sulle sue pagine, sul dispositivo
 - [Universal Parcel Scraper: dati dei corrieri](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – le forme dei numeri di Amazon
 :::

@@ -841,6 +841,12 @@ Key server modules:
     from `shared/shop-import/`): data, never code, with a format number, a version and an
     ETag. Each site (every Amazon marketplace, amazon.fr to amazon.co.jp) has its own sign-in
     and its own switch; `SHOP_IMPORT_PAUSED` pauses a shop or site without a commit.
+  - Add offers it under a number that is a shop's own, for a shop the rules offer: an Amazon
+    tracking number only Amazon's account tracks, or an Amazon, AliExpress, Shein or Temu order
+    number. In the apps the row closes Add and opens Import from shops on the shop's page, or
+    its sites where one is connected. The web reads no shop: its field and Add sheet list the
+    apps instead, for the shops the server serves on (`offeredShops`, the page's
+    `site.shopImport`), on a site with an app.
   - Each rules file is signed with an ECDSA P-256 key the server never holds: an edit needs
     `npm run shop-rules:sign`, which reads the key from the maintainer's Keychain and writes
     `shared/shop-import/signatures.json`, and a test fails until it is run. The server serves

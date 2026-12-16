@@ -4,10 +4,10 @@ description: How to track your Amazon shipment: where to find Delivery By and yo
 slug: amazon-order-tracking
 picture: A phone showing an order's progress, two vans passing a parcel between them, and Pip watching.
 published: 2026-10-16
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
-To track your Amazon shipment, open **Returns & Orders** (in the app, **Your Orders**) and select **Track package**: Amazon shows the carrier after "Delivery By" and the Tracking ID beneath it, distinct from your 17-digit order number. Copy that Tracking ID into [Peek](/) to follow your Amazon parcel alongside all your other deliveries across every Amazon site; "Shipped with Amazon" orders (`TBA` and 12 digits in the US, or a country code and 10 digits) sometimes track only inside your Amazon account.
+To track your Amazon shipment, open **Returns & Orders** (in the app, **Your Orders**) and select **Track package**: Amazon shows the carrier after "Delivery By" and the Tracking ID beneath it, distinct from your 17-digit order number. Copy that Tracking ID into [Peek](/) to follow your Amazon parcel alongside all your other deliveries across every Amazon site; "Shipped with Amazon" orders (`TBA` and 12 digits in the US, or a country code and 10 digits) sometimes track only inside your Amazon account. In Peek's iPhone, Android and Mac apps, you can instead import your Amazon orders: Peek finds each parcel for you.
 
 ## Where's the tracking number on Amazon?
 
@@ -39,8 +39,20 @@ On other Amazon sites, the same buttons are called:
 ### No tracking number?
 
 - **A new order.** The number usually appears once the carrier has the parcel.
-- **Amazon delivers it itself.** The order may say "Shipped with Amazon" and show no number, or Amazon's own: two letters for the country and 10 digits, such as `UK1234567890`, or in the US `TBA` and 12 digits. Paste it into Peek anyway: Peek follows it if Amazon tracks it publicly, and tells you if only your Amazon account does. In Amazon's app, you can also open the parcel's tracking, tap Share tracking and pick Peek, or paste the link into Peek: Peek then follows it without your account.
+- **Amazon delivers it itself.** The order may say "Shipped with Amazon" and show no number, or Amazon's own: two letters for the country and 10 digits, such as `UK1234567890`, or in the US `TBA` and 12 digits. Paste it into Peek anyway: Peek follows it if Amazon tracks it publicly, and tells you if only your Amazon account does. In Amazon's app, you can also open the parcel's tracking, tap Share tracking and pick Peek, or paste the link into Peek: Peek then follows it without your account. Or [import your orders in the app](#import-your-amazon-orders-in-the-app), which follows these too.
 - **The order number,** three groups of digits such as `123-1234567-1234567`, is never a tracking number.
+
+## Import your Amazon orders in the app
+
+Peek's app on iPhone, iPad, Mac and Android reads your orders on Amazon itself, so you don't copy any number:
+
+:::steps
+- Open Import from shops | In the app, open Settings, then Import from shops, and pick Amazon.
+- Sign in to Amazon | Amazon's own page opens in the app. Your sign-in stays on your device, and Peek never sees your password.
+- Pick what to follow | Peek lists the parcels in your orders, including those Amazon delivers itself and those not shipped yet, and adds the ones you pick.
+:::
+
+New orders then appear when you open Peek. Shop on more than one Amazon site? Add each one: each has its own sign-in. If you type an Amazon order number into Peek, or a number only your Amazon account tracks, Peek offers the import there too.
 
 ## Can ChatGPT or Claude do it for me?
 
@@ -82,6 +94,7 @@ Parcel late, or marked delivered but not there? See [delivered but not received]
 - [Amazon.com: Conditions of Use](https://www.amazon.com/gp/help/customer/display.html?nodeId=GLSBYFE9MGKKQXXM) – Amazon may limit, by technical measures, how software acting for a customer uses its site
 - [Peek: Connect Peek to Claude, ChatGPT or Gemini](https://peektracker.com/assistants) – Peek's steps for Claude and ChatGPT
 - [Peek on GitHub: the assistants' tools](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – what Peek tells an assistant about Amazon: Your Orders, Track package, "Delivery By", "Tracking ID", only reading
-- [Peek on GitHub: English wording](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – a few lookups a day without an account
+- [Peek on GitHub: English wording](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/en.json) – a few lookups a day without an account; Import from shops, its steps and what stays on the device
+- [Peek on GitHub: Import from shops](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SHOPS.md) – the apps read a shop's orders on its own pages, on the device
 - [Universal Parcel Scraper: carrier data](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – the shapes of Amazon's own numbers
 :::

@@ -78,6 +78,8 @@ import com.plhery.peekdeliverytracker.ui.setTextIfChanged
 import com.plhery.peekdeliverytracker.ui.settings.AccountHost
 import com.plhery.peekdeliverytracker.ui.settings.DELIVERY_UPDATES_PAGE
 import com.plhery.peekdeliverytracker.ui.settings.SETTINGS_PAGE
+import com.plhery.peekdeliverytracker.ui.settings.ShopAsk
+import com.plhery.peekdeliverytracker.ui.settings.ShopOpenAsk
 import com.plhery.peekdeliverytracker.ui.settings.ShopSiteAsk
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.ui.theme.Motion
@@ -1025,7 +1027,7 @@ internal class DeliveriesState(
         source.view("account")
     }
 
-    override var shopAsk by mutableStateOf<ShopSiteAsk?>(null)
+    override var shopAsk by mutableStateOf<ShopAsk?>(null)
         private set
 
     override fun tookShopAsk() {
@@ -1039,6 +1041,16 @@ internal class DeliveriesState(
      */
     fun shopSignIn(site: String, checking: Boolean) {
         shopAsk = ShopSiteAsk(site, checking)
+        account()
+    }
+
+    /**
+     * Add's offer of Import from shops for the [shop] a number belongs to: Add closes, and Settings opens on Import from
+     * shops with the shop's page over it, to connect it, or its screen of sites where one is connected here.
+     */
+    fun importFrom(shop: String) {
+        closeAdd()
+        shopAsk = ShopOpenAsk(shop)
         account()
     }
 

@@ -123,6 +123,11 @@ are virtual names, never real URLs.
   once per parcel and place per page load or launch) and, in the apps, the notice's button pressed
   (`shop-stopped-open`, `spot` `page`), each by pause (`reason`: `signed_out`, `check` or `disconnected`). The web
   shows the notice without a button.
+- **Import from shops offered in Add**: a number that is a shop's own, an Amazon tracking number only Amazon's
+  account tracks (`spot` `account`) or a shop's order number (`spot` `order`), offers the import where the apps
+  import from that shop: the apps' row opens Import from shops on the shop's page, the web's field and Add sheet
+  link the apps. It counts `shop-import-offer-shown` once per number and note, and `shop-import-offer-open` as the
+  row or an app's link is followed, by shop (`reason`).
 - **Swipe left on a card**: the Settings row that chooses what a swipe does, Archive or Delete, counts once as
   it shows (`swipe-action-shown`) and as it changes (`swipe-action-archive`, `swipe-action-delete`); a swipe on a
   parcel's or an order's card counts what it did (`card-swipe-archive`, `card-swipe-delete` as it asks to delete).

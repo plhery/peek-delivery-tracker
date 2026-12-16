@@ -291,6 +291,18 @@ final class ShopImportTests: XCTestCase {
         XCTAssertEqual(several.openSites.map(\.site), ["amazon.fr", "amazon.de"], "Several open sites make a menu")
     }
 
+    /// Add offers Import from shops under a note only for a shop the server offers a site of to connect now: not a
+    /// paused one, nor another shop.
+    func testAddOffersAShopOnlyWithASiteToConnect() {
+        XCTAssertEqual(ShopImportResponse(schema: 1, shops: [rules(site("amazon.fr"))]).connectable("amazon")?.name, "Amazon")
+        XCTAssertNil(ShopImportResponse(schema: 1, shops: [rules(site("amazon.fr"))]).connectable("temu"))
+        XCTAssertNil(ShopImportResponse(schema: 1, shops: [rules(site("amazon.fr"), enabled: false)]).connectable("amazon"),
+                     "Paused")
+        XCTAssertNil(ShopImportResponse(schema: 1, shops: [rules(site("amazon.de", false, "unchecked"))]).connectable("amazon"),
+                     "Hidden")
+        XCTAssertEqual(OrderShop.amazon.rawValue, "amazon", "An order number's shop names its rules")
+    }
+
     // MARK: - The store
 
     private let reader = UUID(uuidString: "00000000-0000-0000-0000-000000000001")!

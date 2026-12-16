@@ -1,6 +1,7 @@
 import type { AuthConfig } from '../auth/AuthContext';
 import type { AndroidApp } from './androidTest';
 import type { AppStoreApp } from './appStore';
+import type { ShopId } from './shops';
 import { UPSTREAM_SOURCE } from './source';
 
 /**
@@ -37,6 +38,12 @@ export interface Site {
    * email to every account. Absent, nothing mentions it.
    */
   emailImport?: boolean;
+  /**
+   * The shops the apps import a reader's orders from now (Import from shops, src/server/shopImport/rules.ts), where the
+   * site has an app: a number only one of their accounts tracks, or one of their order numbers, offers the apps. Absent,
+   * nothing offers them.
+   */
+  shopImport?: readonly ShopId[];
   /** Whether a parcel's page asks if it got the parcel right, and the site keeps the answers (`PARCEL_FEEDBACK`). Absent, it asks nothing. */
   parcelFeedback?: boolean;
   /**

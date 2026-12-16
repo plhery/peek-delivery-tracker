@@ -4,10 +4,10 @@ description: Amazon-Sendungsnummer finden unter „Meine Bestellungen“ und „
 slug: amazon-sendungsverfolgung
 picture: Ein Handy zeigt den Fortschritt einer Bestellung, zwei Lieferwagen reichen sich ein Paket weiter, und Pip schaut zu.
 published: 2026-10-16
-updated: 2026-12-11
+updated: 2026-12-16
 ---
 
-Die Amazon-Sendungsnummer steht nicht in den E-Mails von Amazon, sondern in deinem Konto unter „Meine Bestellungen“ und dann „Sendung verfolgen“ – direkt unter dem Namen des Paketdiensts. Die 17-stellige Bestellnummer ist keine Sendungsnummer. Kopier die Sendungsnummer einfach in [Peek](/), um dein Paket neben allen anderen zu verfolgen; liefert Amazon selbst (Amazon Logistics), zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern.
+Die Amazon-Sendungsnummer steht nicht in den E-Mails von Amazon, sondern in deinem Konto unter „Meine Bestellungen“ und dann „Sendung verfolgen“ – direkt unter dem Namen des Paketdiensts. Die 17-stellige Bestellnummer ist keine Sendungsnummer. Kopier die Sendungsnummer einfach in [Peek](/), um dein Paket neben allen anderen zu verfolgen; liefert Amazon selbst (Amazon Logistics), zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern. In Peeks Apps für iPhone, Android und Mac kannst du deine Amazon-Bestellungen auch importieren: Peek findet jedes Paket für dich.
 
 ## Wo finde ich die Sendungsnummer bei Amazon?
 
@@ -39,8 +39,20 @@ Auf anderen Amazon-Seiten heißen dieselben Buttons so:
 ### Warum sehe ich keine Sendungsnummer bei Amazon?
 
 - **Eine neue Bestellung.** Die Nummer erscheint meist, sobald der Paketdienst das Paket hat.
-- **Amazon liefert selbst.** Dann zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern, etwa `DE1234567890`. Füg sie trotzdem in Peek ein: Peek verfolgt sie, wenn Amazons öffentliche Sendungsverfolgung sie kennt, und sagt dir, wenn nur dein Amazon-Konto sie zeigt. In der Amazon-App kannst du auch die Sendungsverfolgung öffnen, sie teilen und Peek wählen oder den Link in Peek einfügen: Peek verfolgt das Paket dann ohne dein Konto.
+- **Amazon liefert selbst.** Dann zeigt die Bestellung vielleicht gar keine Nummer oder Amazons eigene: zwei Buchstaben für das Land und zehn Ziffern, etwa `DE1234567890`. Füg sie trotzdem in Peek ein: Peek verfolgt sie, wenn Amazons öffentliche Sendungsverfolgung sie kennt, und sagt dir, wenn nur dein Amazon-Konto sie zeigt. In der Amazon-App kannst du auch die Sendungsverfolgung öffnen, sie teilen und Peek wählen oder den Link in Peek einfügen: Peek verfolgt das Paket dann ohne dein Konto. Oder [importier deine Bestellungen in der App](#amazon-bestellungen-in-der-app-importieren), die auch diese Pakete verfolgt.
 - **Die Bestellnummer,** drei Zifferngruppen wie `123-1234567-1234567`, ist nie eine Sendungsnummer.
+
+## Amazon-Bestellungen in der App importieren
+
+Peeks App für iPhone, iPad, Mac und Android liest deine Bestellungen bei Amazon selbst, du kopierst also keine Nummer:
+
+:::steps
+- Aus Shops importieren öffnen | Öffne in der App die Einstellungen, dann „Aus Shops importieren“, und wähle Amazon.
+- Bei Amazon anmelden | Amazons eigene Seite öffnet sich in der App. Deine Anmeldung bleibt auf deinem Gerät, und Peek sieht dein Passwort nie.
+- Auswählen, was du verfolgen willst | Peek zeigt die Pakete deiner Bestellungen, auch die, die Amazon selbst liefert, und die noch nicht versandten, und fügt die hinzu, die du auswählst.
+:::
+
+Neue Bestellungen erscheinen dann, wenn du Peek öffnest. Du bestellst auf mehreren Amazon-Seiten, etwa amazon.de und amazon.fr? Füg jede hinzu: Jede hat ihre eigene Anmeldung. Gibst du in Peek eine Amazon-Bestellnummer ein oder eine Nummer, die nur dein Amazon-Konto zeigt, bietet Peek dir den Import auch dort an.
 
 ## Können Claude oder ChatGPT meine Amazon-Sendungsnummern finden?
 
@@ -83,5 +95,6 @@ Paket zu spät oder als zugestellt markiert, aber nicht da? Lies [zugestellt, ab
 - [Peek: Peek mit Claude, ChatGPT oder Gemini verbinden](https://peektracker.com/de/assistants) – Peeks Schritte für Claude und ChatGPT
 - [Peek auf GitHub: die Tools für Assistenten](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/assistants/tools.ts) – was Peek einem Assistenten über Amazon sagt: Your Orders, Track package, „Delivery By“, „Tracking ID“, nur lesen
 - [Peek auf GitHub: deutsche Texte](https://github.com/plhery/peek-delivery-tracker/blob/main/shared/locales/de.json) – ohne Konto ein paar Abfragen am Tag
+- [Peek auf GitHub: Aus Shops importieren](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/SHOPS.md) – die Apps lesen die Bestellungen eines Shops auf seinen eigenen Seiten, auf dem Gerät
 - [Universal Parcel Scraper: Zustellerdaten](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers) – die Formen von Amazons eigenen Nummern
 :::

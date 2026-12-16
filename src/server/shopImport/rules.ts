@@ -8,7 +8,8 @@ import shein from '../../../shared/shop-import/shein.json';
 import signatures from '../../../shared/shop-import/signatures.json';
 import temu from '../../../shared/shop-import/temu.json';
 import type { ApiOrderStage, ApiStage } from '../../generated/apiContract';
-import type { ShopImportSettings } from './settings';
+import { shopId, type ShopId } from '../../lib/shops';
+import { shopImportConfigured, type ShopImportSettings } from './settings';
 
 /**
  * The rules the apps read a shop's pages with (`shared/shop-import/<shop>.json`): data only, never code. `schema` is
@@ -153,6 +154,18 @@ export function servedShopRules(settings: ShopImportSettings, all: readonly Shop
 export function shopSiteEnabled(settings: ShopImportSettings, shop: string, site: string, all: readonly ShopRules[] = SHOP_RULES): boolean {
   const rules = servedShopRules(settings, all).find((entry) => entry.shop === shop);
   return Boolean(rules?.enabled && rules.sites.some((entry) => entry.site === site && entry.enabled));
+}
+
+/**
+ * The shops an app may import from now, enabled and not paused with a site that is too, which the pages offer the apps
+ * for where a number is one of theirs. None while the pause setting is malformed, which startup reports.
+ */
+export function offeredShops(env: NodeJS.ProcessEnv = process.env, all: readonly ShopRules[] = SHOP_RULES): ShopId[] {
+  const settings = shopImportConfigured(env);
+  if (!settings) return [];
+  return all.filter((rules) => rules.enabled && !settings.paused.has(rules.shop)
+    && rules.sites.some((site) => site.enabled && !settings.paused.has(site.site)))
+    .flatMap((rules) => shopId(rules.shop) ?? []);
 }
 
 /** The shop a site belongs to, or null for a site no rules list. */

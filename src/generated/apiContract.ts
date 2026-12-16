@@ -44329,6 +44329,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^CK(?:54\\d{12,13}|512\\d{12}|598\\d{12})$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^CK012\\d{12}$",
         "confidence": "low"
       },
       {
@@ -155726,6 +155730,52 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.logixtrack123.com/"
+  },
+  "dealfy": {
+    "displayName": "Dealfy",
+    "aliases": [
+      "Dealfly"
+    ],
+    "countries": [
+      "SA",
+      "AE",
+      "KW",
+      "QA",
+      "BH",
+      "OM",
+      "ZA"
+    ],
+    "color": "#103792",
+    "selectable": true,
+    "timezone": "Asia/Riyadh",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "dealfy"
+    },
+    "trackingUrlTemplate": "https://track.dealfy.com/#/track-order?trackingStr={trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "track.dealfy.com"
+        ],
+        "pathPattern": "^/?$",
+        "fragment": "^/track-order\\?trackingStr=([A-Za-z0-9-]+)$"
+      },
+      {
+        "domains": [
+          "www.fordeal.com"
+        ],
+        "pathPattern": "^/track/dealfy\\.html$",
+        "fragment": "^/track-order\\?trackingStr=([A-Za-z0-9-]+)$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^DLY\\d{13}$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://track.dealfy.com/"
   }
 } as const;
 
@@ -161322,7 +161372,8 @@ export const CARRIER_IDS = [
   "yto-cargo-airlines",
   "zhonggu-shipping",
   "hipobuy",
-  "logixtrack"
+  "logixtrack",
+  "dealfy"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

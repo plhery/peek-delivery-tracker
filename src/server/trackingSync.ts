@@ -53,7 +53,7 @@ import { PushDispatchError, type CompositePushNotificationService, type PushChan
 import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_SYNC_PRIORITY, STORED_EVENT_IDENTITIES, SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient, type Waiting } from './supabase';
 import { providerAllowed } from './providerPolicy';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, filledPlaceholders, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -80,7 +80,7 @@ import { aheadOfCheck, datedAfterCheck, insteadOfAheadLine, scanKey, storedAhead
 import { directHistoryNumber, directLocalHistory, directLocalSnapshotIsOlder, hasUnresolvedDirectCurrent, localClockCarrier } from './directLocalHistory';
 import { carrierMovedAt, eventStage, keptNotices, RETURN_FOLLOWED_MS, scanStages, showsDelivery, UNCONFIRMED_DELIVERY_MS } from './disputedDelivery';
 import { DIRECT_HISTORY, directHistory, heldRows } from './providerCopies';
-import { earlierCarrier } from './relayCopies';
+import { currentCarrier, earlierCarrier } from './relayCopies';
 import { carrierBrand, carrierIdFromName, eventTimestamp, latestResultTime, resultTimezone, statusMapAnswer, SWISS_POST_GLOBAL_STATUSES, trackingPlace } from 'universal-parcel-scraper/app';
 import { trackingSupportEvidence } from './trackingSupport';
 import { noteTypoCandidate } from './typoCandidate';
@@ -4715,6 +4715,8 @@ function asStoredRow(row: JsonObject): JsonObject {
  * adapter's HTML left in, whatever the carrier, then a universal provider's row to the minute of a scan it now gives
  * to the second. `relays` are the earlier carrier's relays of a delivery scan, which stay its own rows; `retimeFor`
  * is the carrier whose own answer this is, whose scans moved a little later take over the rows it no longer lists.
+ * After the policies, a handed-over parcel's delivery carrier's scan takes over the earlier carrier's row that tells it
+ * to the letter (`handedOverTwins`).
  */
 function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonObject[], policyCarriers: readonly string[],
   relaying: string | null, relays: ReadonlySet<string>, retimeFor: string | null) {
@@ -4729,6 +4731,8 @@ function storedRowMatches(events: readonly JsonObject[], stored: readonly JsonOb
   adopt(restatedMinutes(events, stored));
   const held = new Map<string, string>();
   for (const policyCarrier of policyCarriers) adopt(sameInstantIdentities(events, stored, policyCarrier, held));
+  // Whatever the policy, the delivery carrier's scan takes over the earlier carrier's row that tells it to the letter.
+  adopt(handedOverTwins(events, stored, policyCarriers[0]!, relaying));
   // Whatever the policy, a carrier's scan a release reads on another clock takes over the row of its old offset.
   for (const policyCarrier of policyCarriers) adopt(rezonedScans(events, stored, policyCarrier, reworded, held));
   // Last, a scan its source reworded takes over the row of its old words once the source no longer lists them.
@@ -4755,9 +4759,12 @@ function earlierScansInOutage(parcel: JsonObject, earlier: EarlierInOutage): { e
   const known = new Set(stored.map((row) => String(row.provider_event_id)));
   const { shared, matches } = storedRowMatches(events, stored, [earlier.carrier], earlier.carrier, new Set(), earlier.carrier);
   const dated = datedObservations(events, stored, { ...matches, absorbed: shared.absorbed });
+  // Nor one a row of the carrier tracking the parcel now tells to the letter.
+  const twins = storedTwins(events, stored, currentCarrier(parcel));
   const added = events.filter((event) => {
     const id = String(event.provider_event_id);
-    return !known.has(id) && !matches.reused.has(id) && !matches.skipped.has(id) && !dated.reused.has(id) && !dated.skipped.has(id);
+    return !known.has(id) && !matches.reused.has(id) && !matches.skipped.has(id) && !dated.reused.has(id) && !dated.skipped.has(id)
+      && !twins.has(id);
   });
   return { events: added, absorbed: added.length ? [...new Set([...shared.absorbed, ...dated.absorbed])] : [] };
 }

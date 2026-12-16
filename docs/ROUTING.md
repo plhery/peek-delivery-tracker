@@ -1320,7 +1320,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   partner's answer every 3 h, for up to 14 days after the handoff. When the partner's identity
   policy reads the origin's rows as its own (Royal Mail's tracker answers for Parcelforce), the
   origin's scans that the partner lists at the same instant, matching by the policy, are left out
-  of the check, so each scan is stored once (`sharedNetworkCopies`). A partner whose lookup fails
+  of the check, so each scan is stored once (`sharedNetworkCopies`). Whatever the policies, an origin's
+  scan the partner gives to the letter (the same instant, stage, wording and place, as DPD Group and DPD
+  Germany give one parcel's scans) is one scan: it is left out of the check, and the partner's scan takes
+  over such a row the origin stored (`handedOverTwins`). A partner whose lookup fails
   stops none of this: the origin is asked as it would have been, the partner's stored rows and
   the parcel's stage judging whether the partner still only announces the parcel. Its scans new
   to the parcel are stored with the failure, which keeps the stage, summary and watermark, except for

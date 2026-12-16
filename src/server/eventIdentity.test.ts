@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { JsonObject } from './types';
-import { datedObservations, filledPlaceholders, heldPastFirstStored, misdatedCopies, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, sharedNetworkCopies, sharedScans, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, placesConflict, placeWords, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 
 // New events carry the sync's ISO spelling; stored rows come back from
 // PostgREST with an explicit +00:00 offset. Both name the same instant.
@@ -533,14 +533,66 @@ describe("the earlier carrier's copies of the scans a handover's answer lists", 
   });
 
   it("needs the same instant and code (Royal Mail's policy), one match each way, and carriers whose policy shares rows", () => {
+    // Worded otherwise, so that only the policy could pair them: a copy to the letter is one scan whatever its code.
+    const reworded = { description: 'Item received at the hub' };
     for (const different of [
-      { occurred_at: '2026-12-13T14:17:08Z' }, { raw_data: { provider_code: 'EVDAC' } }, { raw_data: {} },
+      { occurred_at: '2026-12-13T14:17:08Z' }, { raw_data: { provider_code: 'EVDAC' }, ...reworded }, { raw_data: {}, ...reworded },
     ]) expect(sharedNetworkCopies([{ ...parcelforce[0]!, ...different }], royal, 'royal-mail', 'parcelforce').size).toBe(0);
+    expect(sharedNetworkCopies([{ ...parcelforce[0]!, raw_data: { provider_code: 'EVDAC' } }], royal, 'royal-mail', 'parcelforce'))
+      .toEqual(new Set(['parcelforce:hub']));
     expect(sharedNetworkCopies(parcelforce, [...royal, { ...royal[0]!, provider_event_id: 'royal-mail:again' }], 'royal-mail', 'parcelforce'))
       .toEqual(new Set(['parcelforce:round']));
     const other = (row: JsonObject) => ({ ...row, provider_event_id: String(row.provider_event_id).replace('royal-mail:', 'dhl:') });
-    expect(sharedNetworkCopies(parcelforce, royal.map(other), 'dhl', 'parcelforce').size).toBe(0);
+    expect(sharedNetworkCopies(parcelforce.map((row) => ({ ...row, ...reworded })), royal.map(other), 'dhl', 'parcelforce').size).toBe(0);
+    expect(sharedNetworkCopies(parcelforce, royal.map(other), 'dhl', 'parcelforce')).toEqual(new Set(['parcelforce:hub', 'parcelforce:round']));
     expect(sharedNetworkCopies(royal, royal, 'royal-mail', 'royal-mail').size).toBe(0);
+  });
+});
+
+describe("a handed-over parcel's scans two carriers give to the letter", () => {
+  // DPD Group and DPD Germany read one system and give a scan at the same instant, stage, wording and place (synthetic).
+  const scan = (source: string, name: string, extra: JsonObject = {}) => ({
+    package_id: 'package-1', provider_event_id: `${source}:${name}`, occurred_at: '2026-12-14T18:11:02Z', stage: 'in_transit',
+    description: 'At parcel delivery centre.', location: 'Example Hub (DE)', raw_data: { provider_code: '05' }, ...extra });
+  const different: JsonObject[] = [{ occurred_at: '2026-12-14T18:11:03Z' }, { stage: 'out_for_delivery' },
+    { description: 'Left parcel delivery centre.' }, { location: 'Other Hub (DE)' }];
+
+  it("leaves out the earlier carrier's copy whatever the policy, apart from case and spacing", () => {
+    const copy = scan('dpd-group', 'hub', { description: ' at parcel  delivery centre. ', location: 'EXAMPLE HUB (DE)' });
+    expect([...sharedNetworkCopies([copy], [scan('dpd-de', 'hub')], 'dpd-de', 'dpd-group')]).toEqual(['dpd-group:hub']);
+  });
+
+  it('needs the same instant, stage, wording and place, and one twin each way', () => {
+    for (const change of different) {
+      expect(sharedNetworkCopies([scan('dpd-group', 'hub', change)], [scan('dpd-de', 'hub')], 'dpd-de', 'dpd-group').size).toBe(0);
+    }
+    expect(sharedNetworkCopies([scan('dpd-group', 'hub')], [scan('dpd-de', 'hub'), scan('dpd-de', 'again')], 'dpd-de', 'dpd-group').size)
+      .toBe(0);
+    expect(sharedNetworkCopies([scan('dpd-group', 'hub'), scan('dpd-group', 'again')], [scan('dpd-de', 'hub')], 'dpd-de', 'dpd-group').size)
+      .toBe(0);
+    expect(sharedNetworkCopies([scan('dpd-de', 'hub')], [scan('dpd-de', 'hub')], 'dpd-de', 'dpd-de').size).toBe(0);
+  });
+
+  it("lets the delivery carrier's scan take over the earlier carrier's row of it", () => {
+    expect([...handedOverTwins([scan('dpd-de', 'hub')], [scan('dpd-group', 'stored')], 'dpd-de', 'dpd-group')])
+      .toEqual([['dpd-de:hub', 'dpd-group:stored']]);
+    for (const change of different) {
+      expect(handedOverTwins([scan('dpd-de', 'hub', change)], [scan('dpd-group', 'stored')], 'dpd-de', 'dpd-group').size).toBe(0);
+    }
+    // Not a parcel of one carrier, a row the batch carries, a scan already stored, nor the earlier carrier's scan.
+    expect(handedOverTwins([scan('dpd-de', 'hub')], [scan('dpd-group', 'stored')], 'dpd-de', null).size).toBe(0);
+    expect(handedOverTwins([scan('dpd-de', 'hub'), scan('dpd-group', 'stored')], [scan('dpd-group', 'stored')], 'dpd-de', 'dpd-group').size)
+      .toBe(0);
+    expect(handedOverTwins([scan('dpd-de', 'hub')], [scan('dpd-group', 'stored'), scan('dpd-de', 'hub')], 'dpd-de', 'dpd-group').size)
+      .toBe(0);
+    expect(handedOverTwins([scan('dpd-group', 'hub')], [scan('dpd-de', 'stored')], 'dpd-de', 'dpd-group').size).toBe(0);
+  });
+
+  it("finds the earlier carrier's scans a row of the carrier tracking the parcel now tells to the letter", () => {
+    expect([...storedTwins([scan('dpd-group', 'hub'), scan('dpd-group', 'late', { occurred_at: '2026-12-15T06:00:00Z' })],
+      [scan('dpd-de', 'stored')], 'dpd-de')]).toEqual(['dpd-group:hub']);
+    expect(storedTwins([scan('dpd-group', 'hub', { observed_without_provider_timestamp: true })], [scan('dpd-de', 'stored')], 'dpd-de').size)
+      .toBe(0);
   });
 });
 

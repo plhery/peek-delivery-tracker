@@ -70,7 +70,10 @@
  * - A handoff's batch carries the earlier carrier's scans too, and that
  *   carrier may relay the delivery carrier's scans in its own words and stage.
  *   Both are stored (relayCopies.ts), but only the delivery carrier's scan
- *   takes over a universal copy (`relayedScans`).
+ *   takes over a universal copy (`relayedScans`). A copy to the letter (the
+ *   same instant, stage, wording and place) is one scan: the batch leaves it
+ *   out (`sharedNetworkCopies`), and the delivery carrier's scan takes over
+ *   such a row the earlier carrier stored (`handedOverTwins`).
  */
 import { createHash } from 'node:crypto';
 import { DateTime, FixedOffsetZone } from 'luxon';
@@ -223,11 +226,23 @@ export function sameInstantIdentities(
 }
 
 /**
- * The earlier carrier's scans a handover's answer carries that the answering carrier lists too, by the answering
- * carrier's policy when it shares rows with the earlier one (`storedSources`): Royal Mail and Parcelforce read one
- * network, and Royal Mail's answer for a Parcelforce parcel lists its scans at the same instant with the same code.
- * Each copy would claim its own stored row, so neither could take the other's over and both would be stored. The
- * earlier carrier's copy is left out; the answering carrier's stores the scan once.
+ * Whether two carriers' rows tell one scan to the letter: the same instant, stage, wording and place, apart from case
+ * and spacing. Carriers that read one system give a handed-over parcel's scans so (DPD Group and DPD Germany, Yanwen
+ * and the partner it hands its parcels to).
+ */
+function toTheLetter(scan: JsonObject, row: JsonObject): boolean {
+  const instant = instantOf(scan);
+  const place = (event: JsonObject) => String(event.location ?? '').replace(/\s+/g, ' ').trim().toLocaleLowerCase('en-US');
+  return Number.isFinite(instant) && instant === instantOf(row) && stageOf(scan) !== '' && stageOf(scan) === stageOf(row)
+    && wordingOf(scan) !== '' && wordingOf(scan) === wordingOf(row) && place(scan) === place(row);
+}
+
+/**
+ * The earlier carrier's scans a handover's answer carries that the answering carrier lists too: to the letter
+ * (`toTheLetter`), or by the answering carrier's policy when it shares rows with the earlier one (`storedSources`):
+ * Royal Mail and Parcelforce read one network, and Royal Mail's answer for a Parcelforce parcel lists its scans at the
+ * same instant with the same code. Each copy would claim its own stored row, so neither could take the other's over and
+ * both would be stored. The earlier carrier's copy is left out; the answering carrier's stores the scan once.
  */
 export function sharedNetworkCopies(
   earlier: readonly JsonObject[],
@@ -236,10 +251,17 @@ export function sharedNetworkCopies(
   earlierCarrierId: string,
 ): Set<string> {
   const copies = new Set<string>();
+  if (sourceCarrierId === earlierCarrierId) return copies;
+  const ownScans = events.filter((event) => identity(event).startsWith(`${sourceCarrierId}:`) && !observedOnly(event));
+  const theirScans = earlier.filter((event) => identity(event).startsWith(`${earlierCarrierId}:`) && !observedOnly(event));
+  for (const copy of theirScans) {
+    const twins = ownScans.filter((scan) => toTheLetter(scan, copy));
+    if (twins.length === 1 && theirScans.filter((other) => toTheLetter(twins[0]!, other)).length === 1) copies.add(identity(copy));
+  }
   const policy = sameInstantIdentityPolicy(sourceCarrierId, { supportsScanMatching: true });
-  if (!policy || sourceCarrierId === earlierCarrierId || !policy.storedSources.includes(earlierCarrierId)) return copies;
-  const own = byInstant(events.filter((event) => identity(event).startsWith(`${sourceCarrierId}:`) && !observedOnly(event)));
-  const theirs = byInstant(earlier.filter((event) => identity(event).startsWith(`${earlierCarrierId}:`) && !observedOnly(event)));
+  if (!policy || !policy.storedSources.includes(earlierCarrierId)) return copies;
+  const own = byInstant(ownScans);
+  const theirs = byInstant(theirScans);
   const matchEach = policy.requireProviderCode || (policy.matchEachScan === true && policy.matches !== undefined);
   const matches = (scan: JsonObject, copy: JsonObject) => {
     const code = providerCode(scan);
@@ -255,6 +277,30 @@ export function sharedNetworkCopies(
     }
   }
   return copies;
+}
+
+/**
+ * Maps the computed identity of each scan of a handed-over parcel's delivery carrier to the earlier carrier's stored
+ * row that tells it to the letter (`toTheLetter`): stored before the handover, or before `sharedNetworkCopies` left
+ * such copies out. The scan takes the row over, so the parcel keeps one row a scan. Matched one to one, never an
+ * observation, a scan whose own identity is not stored and a row no event of the batch carries.
+ */
+export function handedOverTwins(
+  events: readonly JsonObject[],
+  stored: readonly JsonObject[],
+  sourceCarrierId: string,
+  earlierCarrierId: string | null,
+): Map<string, string> {
+  if (!earlierCarrierId || earlierCarrierId === sourceCarrierId) return new Map();
+  return restatedRows(events, stored, (scan, row) => sourceOf(identity(scan)) === sourceCarrierId
+    && sourceOf(identity(row)) === earlierCarrierId && toTheLetter(scan, row));
+}
+
+/** The scans of the earlier carrier that a stored row of the carrier tracking the parcel now tells to the letter. */
+export function storedTwins(events: readonly JsonObject[], stored: readonly JsonObject[], carrierId: string): Set<string> {
+  const rows = stored.filter((row) => sourceOf(identity(row)) === carrierId && !observedOnly(row));
+  return new Set(events.filter((event) => sourceOf(identity(event)) !== carrierId && !observedOnly(event)
+    && rows.some((row) => toTheLetter(event, row))).map(identity));
 }
 
 /**

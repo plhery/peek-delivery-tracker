@@ -252,9 +252,10 @@ struct UnlockSheet: View {
 }
 
 extension View {
-    /// Asks a guest to sign in for `reason`, in a sheet over this view that closes once they have.
-    func unlockSheet(_ reason: Binding<UnlockReason?>) -> some View {
-        sheet(item: reason) { UnlockSheet(reason: $0).formOnPad() }
+    /// Asks a guest to sign in for `reason`, in a sheet over this view that closes once they have; `onDismiss` hears
+    /// once it has gone, signed in or not.
+    func unlockSheet(_ reason: Binding<UnlockReason?>, onDismiss: (() -> Void)? = nil) -> some View {
+        sheet(item: reason, onDismiss: onDismiss) { UnlockSheet(reason: $0).formOnPad() }
     }
 }
 

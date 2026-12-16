@@ -354,8 +354,9 @@ private struct DeliveryListView: View {
     @State private var sharedDraft: SharedParcelDraft?
     /// The order Add gives its number to, when it was opened from the order's card.
     @State private var numberFor: ParcelOrder?
-    /// Add's offer of Import from shops was tapped: Settings opens on the shop's page once Add has gone.
-    @State private var shopsAfterAdd = false
+    /// Add's offer of Import from shops, or one of its other ways, was tapped: Settings opens on its page once Add has
+    /// gone.
+    @State private var settingsAfterAdd = false
     #if !os(macOS)
     /// A stopped banner's button opened Import from shops on its site's sign-in, check or connection, over the list.
     @State private var stoppedResuming = false
@@ -1013,7 +1014,7 @@ private struct DeliveryListView: View {
     private var addParcel: some View {
         AddParcelView(draft: sharedDraft, order: numberFor, scanning: scanning, onOpenParcel: show, onAdded: { id in
             if showingAdd && scenePhase == .active { addedParcelID = id }
-        }, onImport: importFromShop)
+        }, onImport: importFromShop, onWay: openWay)
             .id(numberFor?.id)
             .environmentObject(store)
             .environmentObject(session)
@@ -1024,19 +1025,30 @@ private struct DeliveryListView: View {
     /// shop's page (`ShopResumes`): on a phone or iPad once Add has gone, on the Mac in Settings' window.
     private func importFromShop(_ shop: String) {
         ShopResumes.shared.open(shop: shop)
+        closeAddForSettings()
+    }
+
+    /// One of Add's other ways: Add closes, and Settings opens on its page (`AddWays`), as for a shop's page.
+    private func openWay(_ way: AddWay) {
+        AddWays.shared.ask(way)
+        closeAddForSettings()
+    }
+
+    /// Closes Add, and opens Settings: on a phone or iPad once Add has gone, on the Mac in Settings' window.
+    private func closeAddForSettings() {
         showingAdd = false
         #if os(macOS)
         openSettings()
         #else
-        shopsAfterAdd = true
+        settingsAfterAdd = true
         #endif
     }
 
     private func addClosed() {
         scanning = false
         numberFor = nil
-        if shopsAfterAdd {
-            shopsAfterAdd = false
+        if settingsAfterAdd {
+            settingsAfterAdd = false
             showingAccount = true
         }
         if let id = addedParcelID, scenePhase == .active {

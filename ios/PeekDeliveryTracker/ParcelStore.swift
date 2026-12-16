@@ -1404,12 +1404,14 @@ final class ParcelStore: ObservableObject {
     /// How Settings reaches the assistants connected to the account. Nil without an account: the demo and the parcels
     /// this iPhone follows itself have none.
     func assistantsClient() -> AssistantsModel.Client? {
-        guard offersAccountPages else { return nil }
+        guard offersAccountPages, let account = session.user?.id else { return nil }
         let generation = session.generation
         return AssistantsModel.Client(
             read: { [self] in
                 let offer = try await api.assistants()
                 try session.checkGeneration(generation)
+                // A 404 takes Add's ChatGPT chip away with the row (`AddWays`).
+                AddWays.shared.answered(.chatgpt, account: account, offered: offer != nil)
                 return offer
             },
             revoke: { [self] id in
@@ -1517,12 +1519,14 @@ final class ParcelStore: ObservableObject {
     /// How Settings reaches the account's forwarding address for adding parcels by email. Nil without an account: the
     /// demo and the parcels this iPhone follows itself have none.
     func addByEmailClient() -> AddByEmailModel.Client? {
-        guard offersAccountPages else { return nil }
+        guard offersAccountPages, let account = session.user?.id else { return nil }
         let generation = session.generation
         return AddByEmailModel.Client(
             read: { [self] in
                 let offer = try await api.addByEmail()
                 try session.checkGeneration(generation)
+                // A 404 takes Add's Emails chip away with the row (`AddWays`).
+                AddWays.shared.answered(.emails, account: account, offered: offer != nil)
                 return offer
             },
             open: { [self] renew in

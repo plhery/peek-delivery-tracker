@@ -422,11 +422,15 @@ struct AccountView: View {
     @StateObject private var assistants = AssistantsModel()
     @ObservedObject private var shopImport = ShopImportStore.shared
     @State private var showingShops = false
+    @State private var showingEmail = false
+    @State private var showingAssistants = false
     /// The screen under Import from shops, which it goes back to.
     @State private var beneathShops: String?
     @Environment(\.scenePhase) private var scenePhase
     /// Add's offer of Import from shops asks for a shop's page, which Import from shops pushes.
     @ObservedObject private var resumes = ShopResumes.shared
+    /// Add's other ways ask for their page, which Settings pushes.
+    @ObservedObject private var ways = AddWays.shared
     #endif
 
     var body: some View {
@@ -520,9 +524,7 @@ struct AccountView: View {
                             }
                             if addsByEmail {
                                 if hasNotifications { settingsDivider }
-                                NavigationLink {
-                                    AddByEmailPage(model: addByEmail, email: session.user?.email, linkBase: session.configuration.apiBaseURL)
-                                } label: {
+                                Button { showingEmail = true } label: {
                                     SettingsRow(title: localizer.text("inbox.row"), symbol: "envelope", chevron: true)
                                 }
                                 .buttonStyle(.plain)
@@ -530,9 +532,7 @@ struct AccountView: View {
                             }
                             if connectsAssistants {
                                 if hasNotifications || addsByEmail { settingsDivider }
-                                NavigationLink {
-                                    AssistantsPage(model: assistants)
-                                } label: {
+                                Button { showingAssistants = true } label: {
                                     SettingsRow(title: localizer.text("assistants.row"), symbol: "globe", chevron: true)
                                 }
                                 .buttonStyle(.plain)
@@ -614,6 +614,12 @@ struct AccountView: View {
             .navigationDestination(isPresented: $showingShops) {
                 if let account = ShopImportStore.account(store.shopImportOwner) { ShopImportPage(store: shopImport, account: account) }
             }
+            .navigationDestination(isPresented: $showingEmail) {
+                AddByEmailPage(model: addByEmail, email: session.user?.email, linkBase: session.configuration.apiBaseURL)
+            }
+            .navigationDestination(isPresented: $showingAssistants) {
+                AssistantsPage(model: assistants)
+            }
             .sheet(isPresented: $showingHomePage) {
                 SafariPage(url: session.configuration.homePageURL).ignoresSafeArea()
             }
@@ -647,6 +653,15 @@ struct AccountView: View {
         .onChange(of: resumes.shop != nil && shopsOffered, initial: true) { _, asked in
             if asked { showingShops = true }
         }
+        // One of Add's other ways asked for its page: it opens, once Settings shows its row.
+        .onChange(of: ways.waiting(offers), initial: true) { _, way in
+            guard way != nil, let way = ways.take() else { return }
+            switch way {
+            case .shops: showingShops = true
+            case .emails: showingEmail = true
+            case .chatgpt: showingAssistants = true
+            }
+        }
         .onChange(of: showingShops) { _, open in
             if open {
                 beneathShops = DeliveryAnalytics.shared.screen
@@ -669,6 +684,15 @@ struct AccountView: View {
     /// a preview.
     private var shopsOffered: Bool {
         shopImport.offersShops(to: ShopImportStore.account(store.shopImportOwner))
+    }
+
+    /// Whether Settings shows the row of one of Add's other ways.
+    private func offers(_ way: AddWay) -> Bool {
+        switch way {
+        case .shops: shopsOffered
+        case .emails: addsByEmail
+        case .chatgpt: connectsAssistants
+        }
     }
 
     /// Import from shops' second line: a site in trouble, or when a shop was last read (`shopImportLine`), read as
@@ -1595,9 +1619,10 @@ struct SettingsWindow: View {
     /// The screen under Import from shops while its tab is open, which it goes back to.
     @State private var beneathShops: String?
     /// The tab shown: Import from shops' as a parcel's page asks for a site's sign-in, or Add for a shop's page
-    /// (`ShopResumes`).
+    /// (`ShopResumes`); the page one of Add's other ways asks for (`AddWays`).
     @State private var tab = SettingsTab.general
     @ObservedObject private var resumes = ShopResumes.shared
+    @ObservedObject private var ways = AddWays.shared
 
     var body: some View {
         TabView(selection: $tab) {
@@ -1654,6 +1679,15 @@ struct SettingsWindow: View {
         .onChange(of: (resumes.pending != nil || resumes.shop != nil) && shopsOffered, initial: true) { _, asked in
             if asked { tab = .shops }
         }
+        // One of Add's other ways asked for its page: its tab opens, once the window shows it.
+        .onChange(of: ways.waiting(offers), initial: true) { _, way in
+            guard way != nil, let way = ways.take() else { return }
+            switch way {
+            case .shops: tab = .shops
+            case .emails: tab = .email
+            case .chatgpt: tab = .assistants
+            }
+        }
         // The Account sheet's ground, under the window's toolbar rather than a sheet's edge.
         .environment(\.sheetEdgeLit, false)
         .task(id: "\(session.user?.id.uuidString ?? "-") \(store.isGuest)") {
@@ -1685,6 +1719,15 @@ struct SettingsWindow: View {
     /// a preview.
     private var shopsOffered: Bool {
         shopImport.offersShops(to: ShopImportStore.account(store.shopImportOwner))
+    }
+
+    /// Whether the window shows the tab of one of Add's other ways.
+    private func offers(_ way: AddWay) -> Bool {
+        switch way {
+        case .shops: shopsOffered
+        case .emails: addsByEmail
+        case .chatgpt: connectsAssistants
+        }
     }
 
     /// Which shops the server lets the account, or a guest, import from, kept for the launch (`ShopImportStore`).

@@ -1215,6 +1215,123 @@ final class ParcelOrderTests: XCTestCase {
     }
 }
 
+/// Add's other ways under its button (docs/ARCHITECTURE.md): which chips show, on their rows' terms in Settings; what a
+/// press does and asks of Settings; and how the row and its presses are counted.
+@MainActor
+final class AddWaysTests: XCTestCase {
+    private static let account = UUID(uuidString: "5D1C8E3A-7B42-4F69-A0E5-92C6B1D74F38")!
+    private static let other = UUID(uuidString: "E48B2F16-C93A-4D07-B5E1-3A7F60D9C2B5")!
+
+    /// Shops where Import from shops is offered; Emails and ChatGPT for an account from the first frame, as Settings'
+    /// rows show, until the server answers 404 for that account, and for a guest who can sign in; none in the demo's
+    /// place, where nothing is offered.
+    func testTheChipsShowWhereSettingsShowsTheirRows() {
+        let ways = AddWays()
+        XCTAssertEqual(ways.shown(shops: true, account: Self.account, guest: false), [.shops, .emails, .chatgpt])
+        XCTAssertEqual(ways.shown(shops: false, account: Self.account, guest: false), [.emails, .chatgpt])
+
+        ways.answered(.emails, account: Self.account, offered: false)
+        XCTAssertEqual(ways.shown(shops: true, account: Self.account, guest: false), [.shops, .chatgpt], "404: the row goes, and the chip")
+        XCTAssertEqual(ways.shown(shops: false, account: Self.other, guest: false), [.emails, .chatgpt], "Only for that account")
+        ways.answered(.chatgpt, account: Self.account, offered: false)
+        XCTAssertEqual(ways.shown(shops: false, account: Self.account, guest: false), [], "No chip, no row")
+        XCTAssertEqual(ways.shown(shops: true, account: Self.account, guest: false), [.shops])
+        ways.answered(.emails, account: Self.account, offered: true)
+        ways.answered(.emails, account: Self.account, offered: true)
+        XCTAssertEqual(ways.shown(shops: false, account: Self.account, guest: false), [.emails], "An offer brings it back")
+
+        XCTAssertEqual(ways.shown(shops: true, account: nil, guest: true), [.shops, .emails, .chatgpt], "A guest who can sign in")
+        XCTAssertEqual(ways.shown(shops: true, account: nil, guest: false), [.shops], "Nobody to sign in")
+        XCTAssertEqual(ways.shown(shops: false, account: nil, guest: false), [])
+    }
+
+    /// A chip asks Settings for its page, which Settings opens once its row shows there, and only once; one asked for over
+    /// a minute ago is let go.
+    func testAChipAsksSettingsForItsPageWhichItOpensOnceItsRowShows() {
+        let ways = AddWays()
+        XCTAssertNil(ways.waiting { _ in true })
+        ways.ask(.emails)
+        XCTAssertNil(ways.waiting { $0 != .emails }, "Its row doesn't show yet: the ask waits")
+        XCTAssertEqual(ways.asked?.way, .emails)
+        XCTAssertEqual(ways.waiting { $0 == .emails }, .emails)
+        XCTAssertEqual(ways.take(), .emails)
+        XCTAssertNil(ways.asked)
+        XCTAssertNil(ways.take(), "Taken once")
+
+        for way in AddWay.allCases {
+            ways.ask(way)
+            XCTAssertEqual(ways.take(), way)
+        }
+        ways.ask(.chatgpt, now: Date().addingTimeInterval(-61))
+        XCTAssertNil(ways.take(), "Too old")
+        XCTAssertNil(ways.asked)
+    }
+
+    /// Each chip opens its page; a guest's Emails or ChatGPT opens sign-in first, Shops its page. Each press is counted
+    /// by what it did (`spot`) and by chip (`reason`).
+    func testAPressOpensItsPageOrSignInForAGuestAndIsCountedByChipAndSpot() throws {
+        var sent: [String] = []
+        let send = { (name: String, spot: String, reason: String) in sent.append("\(name) \(spot) \(reason)") }
+        XCTAssertEqual(AddWay.allCases.map { AddWays.press($0, signedIn: true, send: send) }, [.page, .page, .page])
+        XCTAssertEqual(AddWay.allCases.map { AddWays.press($0, signedIn: false, send: send) }, [.page, .signIn, .signIn])
+        XCTAssertEqual(sent, ["add-ways-open page shops", "add-ways-open page emails", "add-ways-open page chatgpt",
+                              "add-ways-open page shops", "add-ways-open sign-in emails", "add-ways-open sign-in chatgpt"])
+
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["add-ways-shown", "add-ways-open"]))
+    }
+
+    /// The row is counted once each time Add opens with it, not as it draws again or its chips change; not where none shows.
+    func testTheRowIsCountedOnceEachTimeAddOpensWithIt() {
+        var sent: [String] = []
+        let send = { (name: String) in sent.append(name) }
+        var already = false
+        AddWays.counted([], already: &already, send: send)
+        XCTAssertEqual(sent, [])
+        XCTAssertFalse(already)
+        AddWays.counted([.shops], already: &already, send: send)
+        AddWays.counted([.shops, .emails, .chatgpt], already: &already, send: send)
+        XCTAssertEqual(sent, ["add-ways-shown"])
+
+        var next = false
+        AddWays.counted([.emails], already: &next, send: send)
+        XCTAssertEqual(sent, ["add-ways-shown", "add-ways-shown"], "Add opened again")
+    }
+
+    /// In every language the three chips fit on one row under the button: with their symbols on the largest iPhone, and
+    /// at least as words alone on the narrowest, as does the line over them.
+    func testTheChipsFitOnOneRowUnderTheButtonInEveryLanguage() throws {
+        let suite = "add-ways-tests-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let localizer = Localizer(defaults: defaults, systemUses24HourTime: { true })
+        // The button's width, inside its margins, on the narrowest iPhone and on the largest.
+        let narrowest = 375 - 40, largest = 440 - 40
+        func width(_ view: some View, _ language: AppLanguage) throws -> Int {
+            let renderer = ImageRenderer(content: view.fixedSize().environmentObject(localizer))
+            renderer.scale = 1
+            let image = try XCTUnwrap(renderer.cgImage, language.rawValue)
+            XCTAssertLessThan(image.height, 40, "\(language.rawValue): one line")
+            return image.width
+        }
+        for language in AppLanguage.allCases {
+            localizer.language = language
+            let ways = AddWay.allCases
+            XCTAssertLessThanOrEqual(try width(AddWayChips(ways: ways) { _ in }, language), largest, language.rawValue)
+            XCTAssertLessThanOrEqual(try width(AddWayChips(ways: ways, symbols: false) { _ in }, language), narrowest, language.rawValue)
+            XCTAssertLessThanOrEqual(try width(Text(localizer.text("add.ways.title")).font(.footnote), language), narrowest, language.rawValue)
+        }
+        localizer.language = .en
+        XCTAssertLessThanOrEqual(try width(AddWayChips(ways: AddWay.allCases) { _ in }, .en), narrowest, "English keeps its symbols")
+
+        let renderer = ImageRenderer(content: AddWaysRow(ways: AddWay.allCases) { _ in }.frame(width: CGFloat(largest)).environmentObject(localizer))
+        renderer.scale = 2
+        let attachment = XCTAttachment(image: try XCTUnwrap(renderer.uiImage))
+        attachment.name = "add-ways"
+        add(attachment)
+    }
+}
+
 final class ParcelOrderTestURLProtocol: URLProtocol {
     nonisolated(unsafe) static var handler: ((URLRequest) -> (Int, Data))?
 

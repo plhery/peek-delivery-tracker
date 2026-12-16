@@ -598,12 +598,20 @@ final class AddByEmailModelTests: XCTestCase {
         XCTAssertEqual(requests.last?.method, "GET")
         XCTAssertEqual(requests.last?.authorization, "Bearer access")
         XCTAssertTrue(session.isAuthenticated, "A 404 signs nobody out")
+        let account = try XCTUnwrap(session.user?.id)
+        XCTAssertEqual(AddWays.shared.shown(shops: false, account: account, guest: false), [.chatgpt], "Add's Emails chip goes with the row")
+        let assistants = AssistantsModel()
+        assistants.configure(store.assistantsClient())
+        await assistants.load()
+        XCTAssertTrue(assistants.unavailable)
+        XCTAssertEqual(AddWays.shared.shown(shops: false, account: account, guest: false), [], "And its ChatGPT chip with Assistants' row")
 
         offered = true
         await model.load()
         XCTAssertFalse(model.unavailable)
         XCTAssertEqual(model.offer?.dailyLimit, 50)
         XCTAssertNil(model.offer?.inbox)
+        XCTAssertEqual(AddWays.shared.shown(shops: false, account: account, guest: false), [.emails], "An offer brings it back")
 
         await model.turnOn()
         XCTAssertEqual(requests.last?.method, "POST")

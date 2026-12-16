@@ -31,6 +31,8 @@ struct AddParcelView: View {
     /// Opens Import from shops on a shop's page, for a number only the reader's account with that shop tracks; none
     /// where Add can't open it.
     private let onImport: ((String) -> Void)?
+    /// Closes Add and opens the page of one of its other ways (`AddWays`); none where Add can't open them.
+    private let onWay: ((AddWay) -> Void)?
 
     @EnvironmentObject private var store: ParcelStore
     @EnvironmentObject private var session: SessionStore
@@ -79,10 +81,15 @@ struct AddParcelView: View {
     @State private var shopImportShown: String?
     /// What the shop's tracking-page links in the field name (`ShopLinks.swift`).
     @State private var shopLink: ShopLinkField
+    /// Whether the other ways under the button were counted as they showed (`add-ways-shown`): once each time Add opens.
+    @State private var waysCounted = false
+    /// The way a guest pressed that needs an account: it opens once they have signed in over Add.
+    @State private var wayAfterSignIn: AddWay?
     @FocusState private var focusedField: Field?
 
     @ObservedObject private var catalog = CarrierCatalog.shared
     @ObservedObject private var shopImport = ShopImportStore.shared
+    @ObservedObject private var ways = AddWays.shared
 
     private enum Field: Hashable {
         case label
@@ -94,10 +101,11 @@ struct AddParcelView: View {
 
     init(draft: SharedParcelDraft?, order: ParcelOrder? = nil, scanning: Bool = false,
          onOpenParcel: @escaping (UUID) -> Void = { _ in }, onAdded: @escaping (UUID) -> Void = { _ in },
-         onImport: ((String) -> Void)? = nil) {
+         onImport: ((String) -> Void)? = nil, onWay: ((AddWay) -> Void)? = nil) {
         self.draft = draft
         self.orderForNumber = order
         self.onImport = onImport
+        self.onWay = onWay
         self.scanning = scanning
         self.onOpenParcel = onOpenParcel
         self.onAdded = onAdded
@@ -140,6 +148,9 @@ struct AddParcelView: View {
                                 errorBanner(errorMessage)
                                     .transition(.opacity)
                             }
+
+                            // At the largest text sizes the other ways scroll with the form too, as the heading does.
+                            if dynamicTypeSize.isAccessibilitySize { waysRow }
                         }
                         .disabled(saving)
                         .padding(.horizontal, 20)
@@ -227,7 +238,7 @@ struct AddParcelView: View {
             .onChange(of: errorMessage) { _, message in
                 if let message { AccessibilityNotification.Announcement(message).post() }
             }
-            .unlockSheet($unlock)
+            .unlockSheet($unlock, onDismiss: openWayAfterSignIn)
             // Signed in over this sheet, what they typed is still here, and the guest's limit no longer is.
             .onChange(of: session.user?.id) { _, user in
                 if user != nil, lookupsSpent { errorMessage = nil; lookupsSpent = false }
@@ -284,10 +295,14 @@ struct AddParcelView: View {
                 guard !Task.isCancelled else { return }
                 if let found = shopLink.answer(outcome, for: question) { fillNamed(found) }
             }
-            // A note that names a shop offers Import from shops for it, where Settings hasn't asked what it offers yet.
+            // A note that names a shop offers Import from shops for it, and so does Shops under the button, where Settings
+            // hasn't asked what it offers yet.
             .task(id: "\(shopImportAccount?.uuidString ?? "-") \(namesShop)") {
-                guard namesShop else { return }
+                guard namesShop || offersWays else { return }
                 await readShops()
+            }
+            .onChange(of: !shownWays.isEmpty, initial: true) { _, shown in
+                if shown { AddWays.counted(shownWays, already: &waysCounted) }
             }
             .task(id: refusalQuestion) {
                 guard let question = refusalQuestion else { return }
@@ -677,6 +692,51 @@ struct AddParcelView: View {
     private var namesShop: Bool {
         guard onImport != nil, !store.isDemo else { return false }
         return (accountRequired && !parsed.trackingNumber.isEmpty) || (order != nil && recognition.settledNumber == normalizedNumber)
+    }
+
+    /// Whether this Add can offer its other ways: a plain Add, not one giving an order its number, where it can open
+    /// their pages, never in the demo.
+    private var offersWays: Bool { onWay != nil && orderForNumber == nil && !store.isDemo }
+
+    /// The other ways under the button, each where Settings shows its row (`AddWays`): none while a shop's link is
+    /// waited for, whose button stands in Add's.
+    private var shownWays: [AddWay] {
+        guard offersWays, !waitForShop else { return [] }
+        return ways.shown(
+            shops: shopImport.offersShops(to: shopImportAccount),
+            account: store.offersAccountPages ? session.user?.id : nil,
+            guest: store.isGuest && store.tracksWithoutAccount && session.configuration.authenticationConfigured
+        )
+    }
+
+    /// "or let Peek add them" and the chips, where there are any.
+    @ViewBuilder private var waysRow: some View {
+        let shown = shownWays
+        if !shown.isEmpty {
+            AddWaysRow(ways: shown, stacks: dynamicTypeSize.isAccessibilitySize, onPress: pressWay)
+                .disabled(saving)
+                .transition(.opacity)
+        }
+    }
+
+    /// A chip pressed: Add closes on its page, or a guest signs in first over Add for a page an account has, which
+    /// opens once they have. Counted (`add-ways-open`).
+    private func pressWay(_ way: AddWay) {
+        guard let onWay else { return }
+        switch AddWays.press(way, signedIn: session.user != nil) {
+        case .page:
+            onWay(way)
+        case .signIn:
+            wayAfterSignIn = way
+            unlock = .account
+        }
+    }
+
+    /// The sign-in a chip asked for has closed: signed in, Add closes on the page; Not now leaves Add as it was.
+    private func openWayAfterSignIn() {
+        guard let way = wayAfterSignIn else { return }
+        wayAfterSignIn = nil
+        if session.user != nil { onWay?(way) }
     }
 
     /// Which shops the server lets the account, or a guest, import from, where Settings hasn't asked yet.
@@ -1089,13 +1149,20 @@ struct AddParcelView: View {
         .experimentalSurface(fill: ExperimentalPalette.roseSurface, cornerRadius: 20, shadow: false)
     }
 
+    /// The button, with Add's other ways under it, pinned above the keyboard. At the largest text sizes the other ways
+    /// scroll with the form instead.
     private var primaryAction: some View {
-        addButton
-            .padding(.horizontal, 20)
-            .padding(.vertical, 16)
-            .frame(maxWidth: 560)
-            .frame(maxWidth: .infinity)
-            .background(Brand.sheet)
+        VStack(spacing: 14) {
+            addButton
+            if !dynamicTypeSize.isAccessibilitySize { waysRow }
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, 16)
+        .padding(.bottom, shownWays.isEmpty || dynamicTypeSize.isAccessibilitySize ? 16 : 12)
+        .frame(maxWidth: 560)
+        .frame(maxWidth: .infinity)
+        .background(Brand.sheet)
+        .animation(reduceMotion ? nil : .easeOut(duration: 0.2), value: shownWays)
     }
 
     private var addButton: some View {
@@ -2381,5 +2448,183 @@ extension AccessibilityNotification.Announcement {
         var words = AttributedString(text)
         words.accessibilitySpeechAnnouncementPriority = .low
         return Self(words)
+    }
+}
+
+/// One of Add's other ways under its button (`add.ways.*`): a page of Settings that adds parcels by itself. Its raw value
+/// is the `reason` its press is counted with (`add-ways-open`).
+enum AddWay: String, CaseIterable, Identifiable {
+    /// Import from shops.
+    case shops
+    /// Add parcels by email.
+    case emails
+    /// Assistants, ChatGPT among them.
+    case chatgpt
+
+    var id: String { rawValue }
+
+    var titleKey: String { "add.ways.\(rawValue)" }
+
+    var symbol: String {
+        switch self {
+        case .shops: "storefront"
+        case .emails: "envelope"
+        case .chatgpt: "bubble.left"
+        }
+    }
+
+    /// Add parcels by email and Assistants are an account's: a guest signs in first.
+    var needsAccount: Bool { self != .shops }
+}
+
+/// Add's other ways (docs/ARCHITECTURE.md): under Add's button, "or let Peek add them" and a chip for each way the server
+/// offers, on the terms of its row in Settings. Shops where Import from shops is offered to the account or the guest;
+/// Emails and ChatGPT for an account from Add's first frame, as Settings' rows show, until the server answers 404 for it
+/// (`answered`), and for a guest who can sign in, whose press opens sign-in first. A press closes Add and asks Settings
+/// for the page (`ask`), which Settings opens as it shows (`take`): in its sheet on the iPhone and iPad, as its window's
+/// tab on the Mac.
+@MainActor
+final class AddWays: ObservableObject {
+    static let shared = AddWays()
+
+    /// A page asked for, and when.
+    struct Ask: Equatable {
+        let way: AddWay
+        var at = Date()
+    }
+
+    /// What a press does: the page, or sign-in first. Its raw value is the `spot` it is counted with.
+    enum Press: String {
+        case page
+        case signIn = "sign-in"
+    }
+
+    /// The page a chip asked for, until Settings takes it.
+    @Published private(set) var asked: Ask?
+    /// The accounts the server answered 404 for since the app started, by way: Settings' row goes for them, and the chip.
+    @Published private(set) var closed: [AddWay: Set<UUID>] = [:]
+
+    /// The chips shown, in their order: Shops where `shops`, as Settings shows Import from shops; Emails and ChatGPT for
+    /// `account`, the account Settings shows its account pages to, unless the server closed them for it, or else for
+    /// `guest`, a guest who can sign in.
+    func shown(shops: Bool, account: UUID?, guest: Bool) -> [AddWay] {
+        AddWay.allCases.filter { way in
+            switch way {
+            case .shops: shops
+            case .emails, .chatgpt: account.map { !(closed[way]?.contains($0) ?? false) } ?? guest
+            }
+        }
+    }
+
+    /// What the server answered `account` as Settings read `way`'s page: a 404 (`offered` false) takes the chip away
+    /// until an answer offers it again.
+    func answered(_ way: AddWay, account: UUID, offered: Bool) {
+        guard closed[way, default: []].contains(account) == offered else { return }
+        if offered { closed[way]?.remove(account) } else { closed[way, default: []].insert(account) }
+    }
+
+    /// Asks Settings for `way`'s page.
+    func ask(_ way: AddWay, now: Date = Date()) {
+        asked = Ask(way: way, at: now)
+    }
+
+    /// The page asked for, once `offered` says Settings shows its row; until then none, and the ask waits.
+    func waiting(_ offered: (AddWay) -> Bool) -> AddWay? {
+        guard let way = asked?.way, offered(way) else { return nil }
+        return way
+    }
+
+    /// The page asked for, which no other Settings opens then; nil where none was, or one over a minute ago.
+    func take(now: Date = Date()) -> AddWay? {
+        defer { asked = nil }
+        guard let asked, now.timeIntervalSince(asked.at) < 60 else { return nil }
+        return asked.way
+    }
+
+    /// Counts the row as Add shows `ways` (`add-ways-shown`): once each time Add opens with it, which `already` keeps.
+    static func counted(_ ways: [AddWay], already: inout Bool, send: ((String) -> Void)? = nil) {
+        guard !ways.isEmpty, !already else { return }
+        already = true
+        (send ?? { DeliveryAnalytics.shared.action($0) })("add-ways-shown")
+    }
+
+    /// What pressing `way` does: its page, or sign-in first for a guest where it needs an account. Counted
+    /// (`add-ways-open`) by what it did (`spot`) and by way (`reason`).
+    static func press(_ way: AddWay, signedIn: Bool, send: ((_ name: String, _ spot: String, _ reason: String) -> Void)? = nil) -> Press {
+        let press: Press = way.needsAccount && !signedIn ? .signIn : .page
+        (send ?? { DeliveryAnalytics.shared.action($0, spot: $1, reason: $2) })("add-ways-open", press.rawValue, way.rawValue)
+        return press
+    }
+}
+
+/// "or let Peek add them", quiet and centred, over a row of small chips, each a symbol and a word. Where the symbols
+/// leave no room the words go alone; a row too wide even then scrolls sideways under the button, or `stacks` its chips
+/// where it scrolls with the form.
+struct AddWaysRow: View {
+    let ways: [AddWay]
+    var stacks = false
+    let onPress: (AddWay) -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        VStack(spacing: 8) {
+            Text(localizer.text("add.ways.title"))
+                .font(.footnote)
+                .foregroundStyle(Brand.secondaryText)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            ViewThatFits(in: .horizontal) {
+                AddWayChips(ways: ways, onPress: onPress)
+                AddWayChips(ways: ways, symbols: false, onPress: onPress)
+                if stacks {
+                    AddWayChips(ways: ways, symbols: false, stacked: true, onPress: onPress)
+                } else {
+                    ScrollView(.horizontal, showsIndicators: false) { AddWayChips(ways: ways, symbols: false, onPress: onPress) }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("add.ways")
+    }
+}
+
+/// Add's other ways as chips, side by side or `stacked`, each a word after its symbol or, without `symbols`, alone.
+struct AddWayChips: View {
+    let ways: [AddWay]
+    var symbols = true
+    var stacked = false
+    let onPress: (AddWay) -> Void
+
+    @EnvironmentObject private var localizer: Localizer
+
+    var body: some View {
+        let layout = stacked ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
+        layout {
+            ForEach(ways) { way in
+                Button { onPress(way) } label: {
+                    HStack(spacing: 5) {
+                        if symbols {
+                            Image(systemName: way.symbol)
+                                .font(.footnote)
+                                .accessibilityHidden(true)
+                        }
+                        Text(localizer.text(way.titleKey))
+                            .font(.subheadline.weight(.medium))
+                            .lineLimit(1)
+                    }
+                    .foregroundStyle(Brand.ink)
+                    .padding(.horizontal, 12)
+                    .frame(minHeight: 36)
+                    .background(Brand.raised, in: Capsule())
+                    .overlay(Capsule().strokeBorder(Brand.sheetLine(0.3)))
+                    .contentShape(Capsule())
+                }
+                .buttonStyle(.plain)
+                .fixedSize()
+                .accessibilityIdentifier("add.ways.\(way.rawValue)")
+            }
+        }
     }
 }

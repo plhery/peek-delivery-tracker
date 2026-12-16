@@ -909,9 +909,14 @@ Key server modules:
     The Mac's pages give the shop an iPhone web view's user agent and an iPhone's width, so
     the shop serves the phone pages the rules are written for (`ShopWebLook`).
     The sign-in page stays on the site's hosts over https (links off them that the reader
-    follows open in the browser), runs none of Peek's scripts, and the rules' orders page
-    reached means the reader is signed in, unless the shop answered it with an error (its
-    robot page) or it didn't load.
+    follows open in the browser) and runs none of Peek's scripts until it reaches the rules'
+    orders page without an error (the shop's robot page) or a failed load. Some shops serve
+    the orders page before the sign-in and only then send the reader to it (Temu, AliExpress),
+    so the reader reads it every half second there, and the site connects once it understands
+    the orders. A sign-in or check it answers keeps the frame waiting; an orders page it never
+    understands connects after 30 seconds, so the read reports how the page is built. App
+    builds whose sign-in connected at the orders' address alone are served Temu and AliExpress
+    paused (`pausedForOlderApps`).
   - A read opens the orders page and the next ones (at most three: the page's next link, or
     on Amazon's phone page the next chunk its page state names, `read.orders.more`), then the
     Track pages of the newest packages whose number the orders page doesn't give (at most ten),

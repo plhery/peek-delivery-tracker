@@ -113,12 +113,15 @@ object ShopImportFixtures {
  * a local fake shop: a page loads each address at once, and the shop reader answers there what [shop] gives for it
  * (null for a page that never loads), what [sampled] gives where it is asked to mask the page, whether a masked page
  * is still all masked as [masked] says, asked each time in turn, what [sharing] gives where it is asked for a share
- * link, and the shop's answer to it as [shared] gives it.
+ * link, and the shop's answer to it as [shared] gives it. Without [shop], the reader answers [reading] wherever it is
+ * asked, as on the sign-in frame's page: by default the orders of a reader signed in, so a frame told it is at the
+ * orders connects.
  */
 class FakeShopWebPages : ShopWebPages {
     val made = mutableListOf<FakeShopWebPage>()
     var failing = false
     var shop: ((String) -> String?)? = null
+    var reading: String? = FakeShop.NO_ORDERS
     var sampled: ((String) -> String?)? = null
     var masked: (Int) -> Boolean = { true }
     var sharing: ((String) -> String?)? = null
@@ -126,7 +129,7 @@ class FakeShopWebPages : ShopWebPages {
 
     override fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         if (failing) throw IllegalStateException("No WebView.")
-        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared).also { made += it }
+        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared) { reading }.also { made += it }
     }
 
     /** The profiles forgotten, in order. */
@@ -159,6 +162,7 @@ class FakeShopWebPage(
     private val masked: (Int) -> Boolean = { true },
     private val sharing: ((String) -> String?)? = null,
     private val shared: ((String) -> String?)? = null,
+    private val reading: () -> String? = { null },
 ) : ShopWebPage {
     val loads = mutableListOf<String>()
     var reloads = 0
@@ -194,7 +198,7 @@ class FakeShopWebPage(
             script == SHOP_SHARED -> shared
             script.contains(SAMPLE) -> sampled
             script.contains(SHARE) && sharing != null -> sharing
-            else -> shop
+            else -> shop ?: { _ -> reading() }
         }
         main.post { answer(if (torn > 0 || at == null) null else reader?.invoke(at)) }
     }
@@ -272,7 +276,10 @@ object FakeShop {
     /** An orders page with only the gift card: nothing to pick. */
     fun nothing(): Map<String, String> = mapOf(ORDERS to orders(order(GIFT_CARD, "2026-12-08", listOf("Gift card"), nothing = true)))
 
-    /** An orders page whatever reads it can't make sense of: the shop changed it. */
+    /** An orders page with no order on it, which the reader understands: the reader is signed in. */
+    const val NO_ORDERS = """{"schema":1,"rules":"2026-12-12.1","page":"orders","understood":true,"orders":[]}"""
+
+    /** An orders page whatever reads it can't make sense of: the shop changed it, or serves it before its sign-in. */
     const val NOT_UNDERSTOOD = """{"schema":1,"rules":"2026-12-12.1","page":"orders","understood":false,"orders":[]}"""
     const val SIGN_IN = """{"schema":1,"rules":"2026-12-12.1","page":"signIn","understood":true}"""
     const val CHECK = """{"schema":1,"rules":"2026-12-12.1","page":"check","understood":true}"""

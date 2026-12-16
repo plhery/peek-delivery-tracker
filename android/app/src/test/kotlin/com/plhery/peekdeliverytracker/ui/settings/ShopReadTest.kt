@@ -456,13 +456,22 @@ class ShopReadTest {
      */
     @Test
     fun aSignInPageHandsOverToTheSignInFrame() {
-        // The read's page is signed out; the frame's loads nothing until the test says where it is.
-        read({ url -> if (source.shopPages.made.size == 1 && url == ORDERS) FakeShop.SIGN_IN else null })
+        // The read's page is signed out; the frame's loads nothing until the test says where it is, and its orders are
+        // the reader's once the reader is back in.
+        var back = false
+        read({ url ->
+            when {
+                source.shopPages.made.size == 1 && url == ORDERS -> FakeShop.SIGN_IN
+                back && source.shopPages.made.size == 2 && url == ORDERS -> FakeShop.NO_ORDERS
+                else -> null
+            }
+        })
         assertEquals(listOf("amazon.fr" to ShopReadResultRequestOutcome.SignedOut), source.shopImportFake.results)
         assertTrue(exists(SHOP_SIGN_IN))
         assertFalse(exists(SHOP_READ_PICK))
         val frame = source.shopPages.made.last()
         assertEquals(listOf(ORDERS), frame.loads)
+        back = true
         compose.runOnUiThread { frame.events.at(ORDERS, error = false) }
         repeat(3) { settle() }
         assertFalse(exists(SHOP_SIGN_IN))

@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import com.plhery.peekdeliverytracker.core.ShopPage
+import com.plhery.peekdeliverytracker.core.ShopReaderAnswer
 import com.plhery.peekdeliverytracker.core.api.ShopImportRules
 import com.plhery.peekdeliverytracker.core.api.ShopImportSite
 import com.plhery.peekdeliverytracker.core.keeps
@@ -69,6 +71,12 @@ import com.plhery.peekdeliverytracker.ui.theme.PressStyle
 import com.plhery.peekdeliverytracker.ui.theme.button
 import com.plhery.peekdeliverytracker.ui.theme.sfLines
 import java.net.URI
+import kotlin.coroutines.resume
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 
 /** What a shop's page tells its frame. Each comes on the main thread. */
 interface ShopWebEvents {
@@ -142,6 +150,13 @@ interface ShopWebPages {
  * once ([count] "shop-import-check-shown"), and the orders reached mean the reader is signed in ([connected], once),
  * unless the shop answered them with an error (its robot page among them) or they didn't load.
  * [checking] where it opened for a check a read ran into, which its line says.
+ *
+ * Some shops (Temu, AliExpress) serve their orders page to a reader who isn't signed in, and only then do its scripts
+ * send them to the sign-in: the orders' address alone isn't a sign-in. So the shop reader ([script]) reads the orders
+ * page every half second while the frame is at it, in [scope], and the site connects once it understands them, as the
+ * read will. It reads the orders page alone, never the sign-in. An orders page it still doesn't understand after
+ * [patience] there, and that shows no sign-in, connects all the same: the read then says it couldn't, and reports how
+ * the page is built. Without a script, the orders' address connects.
  */
 @Stable
 internal class ShopFrame(
@@ -152,6 +167,9 @@ internal class ShopFrame(
     private val count: (String) -> Unit,
     private val open: (String) -> Unit,
     private val connected: () -> Unit,
+    private val script: String? = null,
+    private val scope: CoroutineScope? = null,
+    private val patience: Long = ShopRead.PAGE_TIMEOUT,
 ) : ShopWebEvents {
     /** Where the frame starts. */
     val start: String = rules.ordersUrl(site).orEmpty()
@@ -182,6 +200,12 @@ internal class ShopFrame(
     private var checkCounted = false
     private var signedIn = false
 
+    /** The orders page being read until the reader understands it, while the frame is at it. */
+    private var watch: Job? = null
+
+    /** The frame has gone: nothing connects any more. */
+    private var gone = false
+
     /** The site's host the page is at, which the bar shows. */
     val host: String
         get() = runCatching { URI(url).host }.getOrNull() ?: site.hosts.firstOrNull().orEmpty()
@@ -191,17 +215,57 @@ internal class ShopFrame(
     override fun at(url: String, error: Boolean) {
         this.url = url
         canGoBack = page?.canGoBack() == true
-        when (rules.page(site, url)) {
-            ShopPage.Check -> if (!checkCounted) {
-                checkCounted = true
-                count("shop-import-check-shown")
-            }
-            ShopPage.Orders -> if (!error && !signedIn) {
-                signedIn = true
-                connected()
-            }
-            else -> Unit
+        val here = rules.page(site, url)
+        if (here == ShopPage.Check && !checkCounted) {
+            checkCounted = true
+            count("shop-import-check-shown")
         }
+        if (here == ShopPage.Orders && !error) watchOrders() else stopWatching()
+    }
+
+    /** The frame is at the orders: they connect the site once the reader understands them ([script]), at once without one. */
+    private fun watchOrders() {
+        if (signedIn || gone || watch != null) return
+        val script = script
+        val scope = scope
+        if (script == null || scope == null) return connect()
+        watch = scope.launch {
+            var waited = 0L
+            while (true) {
+                delay(ShopRead.REREAD)
+                waited += ShopRead.REREAD
+                val answer = read(script)
+                when {
+                    answer?.page == ShopRead.ORDERS && answer.understood == true -> return@launch connect()
+                    // The shop asks on the orders' own address (a password field on them): the reader is answering it.
+                    answer?.page == ShopRead.SIGN_IN || answer?.page == ShopRead.CHECK -> waited = 0L
+                    waited >= patience -> return@launch connect()
+                }
+            }
+        }
+    }
+
+    private suspend fun read(script: String): ShopReaderAnswer? = suspendCancellableCoroutine { going ->
+        val page = page ?: return@suspendCancellableCoroutine going.resume(null)
+        page.evaluate(script) { json -> if (going.isActive) going.resume(ShopReaderAnswer.of(json)) }
+    }
+
+    private fun stopWatching() {
+        watch?.cancel()
+        watch = null
+    }
+
+    private fun connect() {
+        stopWatching()
+        if (signedIn || gone) return
+        signedIn = true
+        connected()
+    }
+
+    /** The frame has gone, closed: an orders page it was reading connects nothing. */
+    fun left() {
+        gone = true
+        stopWatching()
     }
 
     override fun progress(percent: Int) {
@@ -242,6 +306,7 @@ internal class ShopFrame(
 internal fun ShopSignInCover(frame: ShopFrame?, pages: ShopWebPages, onClose: () -> Unit) {
     var shown by remember { mutableStateOf(frame) }
     if (frame != null) shown = frame
+    DisposableEffect(frame) { onDispose { frame?.left() } }
     FullScreenCover(
         visible = frame != null,
         onDismiss = onClose,

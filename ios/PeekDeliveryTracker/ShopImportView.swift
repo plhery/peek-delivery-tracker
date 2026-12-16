@@ -298,13 +298,17 @@ struct ShopImportPage: View {
     }
 
     /// `site`'s sign-in in Peek's frame, where the shop asks a check only the reader can answer where `checking`. The
-    /// orders reached connect it on this device and count once (`shop-import-connected`, by site); VoiceOver hears
-    /// "Connected", and it is read. One `adding` offers the shop's sites left to connect once its read ends.
+    /// orders reached, once the shop reader understands them, connect it on this device and count once
+    /// (`shop-import-connected`, by site); VoiceOver hears "Connected", and it is read. One `adding` offers the shop's
+    /// sites left to connect once its read ends.
     private func signIn(_ rules: ShopImportRules, _ site: ShopImportSite, checking: Bool = false, adding: Bool) {
         let name = site.site
         queue = []
+        let script = store.served(for: account, shop: rules.shop).flatMap { served in
+            ShopReading.reader.map { ShopReading.script(source: $0, rules: served, site: name) }
+        }
         cover = .signIn(ShopFrame(
-            rules: rules, site: site, account: account, checking: checking,
+            rules: rules, site: site, account: account, checking: checking, script: script,
             count: { DeliveryAnalytics.shared.action($0, reason: name) },
             open: { openURL($0) },
             connected: { [connections, account, localizer] in

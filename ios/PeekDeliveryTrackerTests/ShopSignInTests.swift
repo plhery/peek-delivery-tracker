@@ -14,6 +14,12 @@ final class ShopSignInTests: XCTestCase {
         return ShopTestSigning.rules(rules)
     }()
     private var amazon: ShopImportRules { Self.amazon }
+    /// Temu's rules as the server serves them (shared/shop-import/temu.json): its orders page is served to a reader who
+    /// isn't signed in too, and its scripts then send them to the sign-in.
+    private static let temu: String = {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        return try! String(contentsOf: root.appendingPathComponent("shared/shop-import/temu.json"), encoding: .utf8)
+    }()
     private var fr: ShopImportSite { amazon.sites.first { $0.site == "amazon.fr" }! }
     private var de: ShopImportSite { amazon.sites.first { $0.site == "amazon.de" }! }
     private let one = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
@@ -230,9 +236,32 @@ final class ShopSignInTests: XCTestCase {
     private final class FakePage: ShopWebPage {
         var loads: [URL] = []
         var reloads = 0
+        /// What the shop reader answers, in turn, the last one again once they run out; how often it was asked.
+        var answers: [String?] = []
+        var reads = 0
         func load(_ url: URL) { loads.append(url) }
         func reload() { reloads += 1 }
-        func evaluate(_ script: String) async -> String? { nil }
+        func evaluate(_ script: String) async -> String? {
+            reads += 1
+            return answers.count > 1 ? answers.removeFirst() : answers.first ?? nil
+        }
+    }
+
+    private static let notUnderstood = #"{"page":"orders","understood":false}"#
+    private static let understood = #"{"page":"orders","understood":true,"orders":[]}"#
+    private static let signInAnswer = #"{"page":"signIn","understood":true}"#
+    private let orders = URL(string: "https://www.amazon.fr/your-orders/orders")!
+
+    private func readingFrame(patience: Duration = .seconds(30)) -> ShopFrame {
+        ShopFrame(rules: amazon, site: fr, account: one, script: "reader", patience: patience, count: { _ in },
+                  open: { _ in }, connected: { [unowned self] in connected += 1 })
+    }
+
+    private func waitUntil(_ done: () -> Bool, within: Duration = .seconds(10)) async throws {
+        let clock = ContinuousClock()
+        let end = clock.now + within
+        while !done() && clock.now < end { try await Task.sleep(for: .milliseconds(50)) }
+        XCTAssertTrue(done())
     }
 
     private var counted: [String] = []
@@ -280,6 +309,86 @@ final class ShopSignInTests: XCTestCase {
         frame.at(URL(string: "https://www.amazon.fr/-/en/your-orders/orders")!, error: false)
         XCTAssertEqual(connected, 1)
         XCTAssertTrue(frame.signedIn)
+    }
+
+    /// A shop that serves its orders page to a reader who isn't signed in too (Temu, AliExpress), and only then sends them
+    /// to its sign-in, connects nothing at its orders' address: the shop reader reads them every half second while the
+    /// frame is at them, and they connect once it understands them. The sign-in isn't read.
+    func testTheOrdersConnectOnceTheReaderUnderstandsThem() async throws {
+        let frame = readingFrame()
+        let page = FakePage()
+        frame.page = page
+        page.answers = [Self.notUnderstood]
+        frame.at(orders, error: false)
+        try await waitUntil { page.reads >= 2 }
+        XCTAssertEqual(connected, 0)
+        XCTAssertFalse(frame.signedIn)
+
+        frame.at(URL(string: "https://www.amazon.fr/ap/signin?openid.mode=checkid_setup")!, error: false)
+        let reads = page.reads
+        try await Task.sleep(for: .milliseconds(1200))
+        XCTAssertEqual(page.reads, reads, "The sign-in isn't read")
+        XCTAssertEqual(connected, 0)
+
+        page.answers = [Self.notUnderstood, Self.understood]
+        frame.at(URL(string: "https://www.amazon.fr/your-orders/orders?ref_=synthetic")!, error: false)
+        try await waitUntil { connected == 1 }
+        XCTAssertTrue(frame.signedIn)
+        frame.at(URL(string: "https://www.amazon.fr/your-orders/orders?page=2")!, error: false)
+        try await Task.sleep(for: .milliseconds(700))
+        XCTAssertEqual(connected, 1)
+    }
+
+    /// An orders page the reader never understands connects after the frame's patience, so the read reports how it is
+    /// built; one asking to sign in on the orders' own address (a password field) waits while the reader answers it. A
+    /// frame whose sheet has gone connects nothing.
+    func testOrdersTheReaderDoesntUnderstandConnectAfterAWhile() async throws {
+        let frame = readingFrame(patience: .seconds(1))
+        let page = FakePage()
+        frame.page = page
+        page.answers = [Self.signInAnswer]
+        frame.at(orders, error: false)
+        try await Task.sleep(for: .seconds(2))
+        XCTAssertEqual(connected, 0)
+        page.answers = [Self.notUnderstood]
+        try await waitUntil { connected == 1 }
+
+        let gone = readingFrame(patience: .milliseconds(300))
+        let other = FakePage()
+        gone.page = other
+        other.answers = [Self.understood]
+        gone.at(orders, error: false)
+        gone.left()
+        try await Task.sleep(for: .seconds(1))
+        XCTAssertEqual(connected, 1)
+        XCTAssertFalse(gone.signedIn)
+    }
+
+    /// In WebKit, with the app's shop reader and Temu's rules as served: Temu's orders page as a reader who isn't signed
+    /// in gets it, before its scripts send them to the sign-in, connects nothing; the orders of one who is, none in them,
+    /// connect.
+    func testTemusOrdersPageConnectsOnlyOnceItHoldsTheReadersOrders() async throws {
+        let rules = ShopTestSigning.rules(Self.temu)
+        let site = try XCTUnwrap(rules.sites.first { $0.site == "temu.com" })
+        let script = ShopReading.script(source: try XCTUnwrap(ShopReading.reader), rules: Self.temu, site: site.site)
+        let frame = ShopFrame(rules: rules, site: site, account: two, script: script, count: { _ in }, open: { _ in },
+                              connected: { [unowned self] in connected += 1 })
+        let page = WebKitShopPage(owner: frame)
+        frame.page = page
+        let start = try XCTUnwrap(frame.start)
+        XCTAssertEqual(start.absoluteString, "https://www.temu.com/bgt_orders.html")
+        page.web.loadHTMLString("<!doctype html><html><body><div id=\"main\"></div></body></html>", baseURL: start)
+        try await waitUntil { frame.url == start && !page.web.isLoading }
+        try await Task.sleep(for: .milliseconds(1500))
+        XCTAssertEqual(connected, 0)
+
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let empty = try String(contentsOf: root.appendingPathComponent("shared/shop-import/fixtures/temu/orders-empty-mobile.html"),
+                               encoding: .utf8)
+        page.web.loadHTMLString(empty, baseURL: start)
+        try await waitUntil { connected == 1 }
+        XCTAssertTrue(frame.signedIn)
+        page.web.stopLoading()
     }
 
     /// A link off the site opens in the browser; reload reloads the page; a page that didn't load says so until Try again

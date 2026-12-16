@@ -59,6 +59,21 @@ describe('Import from shops', () => {
     expect((await (await readRules(request('/api/account/shop-import?schema=2'), none)).json()).shops).toEqual([]);
   });
 
+  it('serves Temu and AliExpress paused to an app build whose sign-in loops on their orders page', async () => {
+    const paused = async (agent: string) => {
+      const body = await (await readRules(request('/api/account/shop-import?schema=1', 'GET', undefined, { 'User-Agent': agent }), none)).json();
+      return body.shops.filter((shop: { enabled: boolean; reason?: string }) => !shop.enabled && shop.reason === 'paused')
+        .map((shop: { shop: string }) => shop.shop);
+    };
+    expect(await paused('PeekDeliveryTracker/9131 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual(['aliexpress', 'temu']);
+    expect(await paused('PeekDeliveryTracker/36 okhttp/5.3.2 Android/16')).toEqual(['aliexpress', 'temu']);
+    expect(await paused('PeekDeliveryTracker/37 okhttp/5.3.2 Android/16')).toEqual([]);
+    expect(await paused('PeekDeliveryTracker/99999 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual([]);
+    // A build from Xcode, and anything that isn't an app.
+    expect(await paused('PeekDeliveryTracker/1 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual([]);
+    expect(await paused('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)')).toEqual([]);
+  });
+
   it('marks the site\'s parcels paused when the phone is signed out or meets a check, and clears it after a read', async () => {
     const pause = vi.spyOn(SupabaseServiceClient.prototype, 'pauseShopSite').mockResolvedValue(2);
     const report = (body: unknown) => reportRead(request('/api/account/shop-import/reads', 'POST', body), none);

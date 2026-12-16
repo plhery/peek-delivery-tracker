@@ -4,7 +4,7 @@ import type { NextRequest } from 'next/server';
 import { HttpError, json, noContent } from '../api';
 import { wakeSyncWorker } from '../background';
 import { recordShopImportRead, recordShopImportReading, recordShopImportSettings } from '../metrics';
-import { appPlatform, type NativePlatform } from '../nativeVerification';
+import { appBuild, appPlatform, type NativePlatform } from '../nativeVerification';
 import type { JsonObject } from '../types';
 import type { ShopImportWho } from './access';
 import { keptShopUpdates, readShopReading, shopEventRows } from './readings';
@@ -25,13 +25,32 @@ import { SupabaseError, type SupabaseServiceClient } from '../supabase';
  */
 export function shopRulesAnswer(request: NextRequest, settings: ShopImportSettings, who: ShopImportWho): Response {
   const asked = request.nextUrl.searchParams.get('schema');
-  const shops = asked === null || asked === String(SHOP_RULES_SCHEMA) ? servedShopRules(settings) : [];
+  const shops = asked === null || asked === String(SHOP_RULES_SCHEMA) ? pausedForOlderApps(request, servedShopRules(settings)) : [];
   const tag = shopRulesTag(shops);
   // The apps keep the last answer themselves and send its tag back.
   const headers = { ETag: tag };
   recordShopImportSettings(appPlatform(request) ?? 'web', who);
   if (request.headers.get('if-none-match') === tag) return noContent(304, headers);
   return json({ schema: SHOP_RULES_SCHEMA, shops }, 200, headers);
+}
+
+/**
+ * Shops that serve their orders page to a visitor who isn't signed in and only then send them to the sign-in (Temu,
+ * AliExpress), and the first build of each app whose sign-in waits for the shop reader to understand the orders page.
+ * An older one counts the site connected at the orders' address, reads the sign-in, opens it again and loops: it is
+ * served those shops paused. iPhone and Mac builds are numbered by the commit they are built from
+ * (scripts/upload-ios-app.sh), so a local build (1) isn't held back; Android's is its versionCode.
+ */
+const ORDERS_BEFORE_SIGN_IN = new Set(['temu', 'aliexpress']);
+const READER_WAITS_FROM: Readonly<Record<NativePlatform, number>> = { apple: 9199, android: 37 };
+
+function pausedForOlderApps(request: NextRequest, shops: ShopRules[]): ShopRules[] {
+  const platform = appPlatform(request);
+  if (!platform) return shops;
+  const build = Number(appBuild(request, platform === 'apple' ? 'ios' : 'android') ?? Number.NaN);
+  const older = Number.isInteger(build) && build < READER_WAITS_FROM[platform] && !(platform === 'apple' && build === 1);
+  if (!older) return shops;
+  return shops.map((rules) => ORDERS_BEFORE_SIGN_IN.has(rules.shop) && rules.enabled ? { ...rules, enabled: false, reason: 'paused' } : rules);
 }
 
 /** How a read of a shop's site can end on the phone. */

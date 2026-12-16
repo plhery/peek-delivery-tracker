@@ -72,6 +72,7 @@ import com.plhery.peekdeliverytracker.core.likelySite
 import com.plhery.peekdeliverytracker.core.offeredSites
 import com.plhery.peekdeliverytracker.core.openSites
 import com.plhery.peekdeliverytracker.core.paused
+import com.plhery.peekdeliverytracker.core.shopReaderScript
 import com.plhery.peekdeliverytracker.core.shopSiteCountryName
 import com.plhery.peekdeliverytracker.core.shopSitePickOrder
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
@@ -496,10 +497,13 @@ private fun shopFrame(
     val rules = ask?.let { offer?.shops?.firstOrNull { shop -> shop.shop == it.shop } }
     val site = ask?.let { rules?.openSites?.firstOrNull { open -> open.site == it.site } }
     LaunchedEffect(ask, offer, site) { if (ask != null && offer != null && site == null) signIn.close() }
+    val scope = rememberCoroutineScope()
     if (ask == null || rules == null || site == null) return null
     return remember(account, ask) {
         ShopFrame(
             rules, site, source.shopConnections.profile(account, site.site), checking = ask.checking,
+            script = source.shopImport.served(account, rules.shop)?.let { shopReaderScript(source.shopReader, it, site.site) },
+            scope = scope,
             count = { source.action(it, reason = site.site) },
             open = { links.openUri(it) },
             connected = {

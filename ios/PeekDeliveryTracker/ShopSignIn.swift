@@ -370,6 +370,13 @@ extension ShopImportRules {
 /// frame's line says). The frame follows where the page is by the shop's rules:
 /// a check counts once (`count` "shop-import-check-shown"), and the orders reached mean the reader is signed in
 /// (`connected`, once), unless the shop answered them with an error (its robot page among them).
+///
+/// Some shops (Temu, AliExpress) serve their orders page to a reader who isn't signed in, and only then do its scripts
+/// send them to the sign-in: the orders' address alone isn't a sign-in. So the shop reader (`script`) reads the orders
+/// page every half second while the frame is at it, and the site connects once it understands them, as the read will.
+/// It reads the orders page alone, never the sign-in. An orders page it still doesn't understand after `patience`
+/// there, and that shows no sign-in, connects all the same: the read then says it couldn't, and reports how the page
+/// is built. Without a script, the orders' address connects.
 @MainActor
 final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     let rules: ShopImportRules
@@ -395,21 +402,31 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
     /// The page the frame shows, while it shows one.
     var page: ShopWebPage?
 
+    private let script: String?
+    private let patience: Duration
     private let count: (String) -> Void
     private let open: (URL) -> Void
     private let connected: () -> Void
     private var checkCounted = false
+    /// The orders page being read until the reader understands it, while the frame is at it.
+    private var watch: Task<Void, Never>?
+    /// The frame has gone: nothing connects any more.
+    private var gone = false
 
     nonisolated var id: UUID { store }
 
-    init(rules: ShopImportRules, site: ShopImportSite, account: UUID, checking: Bool = false,
-         count: @escaping (String) -> Void, open: @escaping (URL) -> Void, connected: @escaping () -> Void) {
+    /// `script`: the shop reader on the site (`ShopReading.script`), which tells whether the orders are the reader's.
+    init(rules: ShopImportRules, site: ShopImportSite, account: UUID, checking: Bool = false, script: String? = nil,
+         patience: Duration = .seconds(30), count: @escaping (String) -> Void, open: @escaping (URL) -> Void,
+         connected: @escaping () -> Void) {
         self.rules = rules
         self.site = site
         self.checking = checking
         store = shopDataStore(account: account, site: site.site)
         start = rules.ordersURL(site)
         url = start
+        self.script = script
+        self.patience = patience
         self.count = count
         self.open = open
         self.connected = connected
@@ -424,16 +441,59 @@ final class ShopFrame: ObservableObject, Identifiable, ShopPageOwner {
 
     func at(_ url: URL, error: Bool) {
         self.url = url
-        switch rules.page(site, url: url) {
-        case .check where !checkCounted:
+        let here = rules.page(site, url: url)
+        if here == .check && !checkCounted {
             checkCounted = true
             count("shop-import-check-shown")
-        case .orders where !error && !signedIn:
-            signedIn = true
-            connected()
-        default:
-            break
         }
+        if here == .orders && !error { watchOrders() } else { stopWatching() }
+    }
+
+    /// The frame is at the orders: they connect the site once the reader understands them (`script`), at once without
+    /// one.
+    private func watchOrders() {
+        guard !signedIn, !gone, watch == nil else { return }
+        guard let script else { return connect() }
+        watch = Task { [weak self, patience = self.patience] in
+            let clock = ContinuousClock()
+            var until = clock.now + patience
+            while !Task.isCancelled {
+                try? await Task.sleep(for: Self.readAgain)
+                guard !Task.isCancelled, let self else { return }
+                let answer = ShopReaderAnswer.of(await self.page?.evaluate(script))
+                guard !Task.isCancelled else { return }
+                switch answer?.page {
+                case "orders" where answer?.understood == true:
+                    return self.connect()
+                case "signIn", "check":
+                    // The shop asks on the orders' own address (a password field on them): the reader is answering it.
+                    until = clock.now + patience
+                default:
+                    if clock.now >= until { return self.connect() }
+                }
+            }
+        }
+    }
+
+    private func stopWatching() {
+        watch?.cancel()
+        watch = nil
+    }
+
+    private func connect() {
+        stopWatching()
+        guard !signedIn, !gone else { return }
+        signedIn = true
+        connected()
+    }
+
+    /// How long an orders page the reader doesn't understand yet waits before it is read again.
+    private static let readAgain: Duration = .milliseconds(500)
+
+    /// The frame has gone, its sheet closed: an orders page it was reading connects nothing.
+    func left() {
+        gone = true
+        stopWatching()
     }
 
     func loading(_ fraction: Double) { progress = fraction }

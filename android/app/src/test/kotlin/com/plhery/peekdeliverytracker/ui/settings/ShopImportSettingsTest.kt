@@ -96,6 +96,12 @@ class ShopImportSettingsTest {
         compose.waitForIdle()
     }
 
+    /** Lets [ms] pass on the frame's clock half a second at a time, so each of the reader's reads of the orders runs. */
+    private fun pass(ms: Long) = repeat((ms / ShopRead.REREAD).toInt()) {
+        compose.mainClock.advanceTimeBy(ShopRead.REREAD)
+        compose.waitForIdle()
+    }
+
     private fun text(key: String) = localizer.text(key)
 
     /** Copy that names the shop: Amazon's, as these tests connect it. */
@@ -379,6 +385,64 @@ class ShopImportSettingsTest {
         assertTrue(exists(SHOP_READ_READING))
         assertEquals(2, source.shopPages.made.size)
         assertEquals(shopProfile(UUID(0, 7), "amazon.fr"), source.shopPages.made.last().profile)
+    }
+
+    /**
+     * A shop that serves its orders page to a reader who isn't signed in too (Temu, AliExpress), and only then sends them
+     * to its sign-in, connects nothing at its orders' address: the shop reader reads them every half second while the
+     * frame is at them, and they connect once it understands them. The sign-in isn't read.
+     */
+    @Test
+    fun theOrdersConnectOnceTheReaderUnderstandsThem() {
+        val page = signIn()
+        source.shopPages.reading = FakeShop.NOT_UNDERSTOOD
+        page.at("https://www.amazon.fr/your-orders/orders")
+        repeat(3) { settle() }
+        assertTrue(counted("shop-import-connected").isEmpty())
+        assertTrue(exists(SHOP_SIGN_IN))
+        val reads = page.scripts.size
+        assertTrue(reads >= 2)
+
+        page.at("https://www.amazon.fr/ap/signin?openid.mode=checkid_setup")
+        repeat(3) { settle() }
+        assertEquals(reads, page.scripts.size)
+        assertTrue(counted("shop-import-connected").isEmpty())
+
+        source.shopPages.reading = FakeShop.NO_ORDERS
+        page.at("https://www.amazon.fr/your-orders/orders?ref_=synthetic")
+        settle()
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-connected"))
+        assertFalse(exists(SHOP_SIGN_IN))
+    }
+
+    /**
+     * An orders page the reader never understands connects after the 30 seconds a page has, so the read reports how it
+     * is built; one asking to sign in on the orders' own address (a password field) waits while the reader answers it.
+     */
+    @Test
+    fun ordersTheReaderDoesntUnderstandConnectAfterAWhile() {
+        val page = signIn()
+        source.shopPages.reading = FakeShop.SIGN_IN
+        page.at("https://www.amazon.fr/your-orders/orders")
+        pass(40_000)
+        assertTrue(counted("shop-import-connected").isEmpty())
+        source.shopPages.reading = FakeShop.NOT_UNDERSTOOD
+        pass(28_000)
+        assertTrue(counted("shop-import-connected").isEmpty())
+        pass(3_000)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-connected"))
+    }
+
+    /** A frame closed while it reads the orders connects nothing. */
+    @Test
+    fun aFrameClosedWhileItReadsTheOrdersConnectsNothing() {
+        val page = signIn()
+        compose.runOnUiThread { page.events.at("https://www.amazon.fr/your-orders/orders", error = false) }
+        press(SHOP_SIGN_IN_CLOSE)
+        // Past the 30 seconds an orders page the reader doesn't understand has.
+        pass(35_000)
+        assertFalse(exists(SHOP_SIGN_IN))
+        assertTrue(counted("shop-import-connected").isEmpty())
     }
 
     /**

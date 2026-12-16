@@ -69,7 +69,9 @@ the same rules.
    and the orders, packages or parcel it found. An answer that didn't understand its page
    carries a census of how the page is built.
 4. **Change the rules until the answer is right**, for each kind of order the shop shows
-   (not shipped yet, on its way, delivered, cancelled) and in another display language.
+   (not shipped yet, on its way, delivered, cancelled) and in another display language, and
+   for an account with no order: the apps' sign-in connects a site once the reader
+   understands its orders page, and waits 30 seconds for one it doesn't.
 5. **Write a fixture.** `--sample ~/shop-pages/sample.html` writes the page masked: every
    letter turned into x and every digit into 0, pictures and plain scripts left out, the
    state the rules read from a script kept with its values masked. Keep only what the rules

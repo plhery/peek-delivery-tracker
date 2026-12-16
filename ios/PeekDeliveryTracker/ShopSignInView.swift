@@ -46,6 +46,7 @@ struct ShopSignInSheet: View {
         }
         .background(Brand.sheet)
         .presentationDragIndicator(.visible)
+        .onDisappear(perform: frame.left)
         .onChange(of: frame.failed) { _, failed in
             if failed {
                 AccessibilityNotification.Announcement(localizer.text("shopImport.loadFailed", ["shop": frame.rules.name])).post()

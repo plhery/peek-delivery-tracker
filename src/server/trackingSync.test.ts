@@ -2677,6 +2677,43 @@ describe('TrackingSyncService', () => {
     });
   });
 
+  describe('a delivery the carrier gives by its day alone', () => {
+    // DHL dates a German parcel's scans by their day alone, stored in its order from that day's start; 17TRACK relays
+    // the delivery at that day's midnight. The number and wording are invented.
+    const hub = { local_time: '2026-12-14', description: 'Processed at the hub', stage: 'in_transit' };
+    const centre = { local_time: '2026-12-15', description: 'Processed at the delivery centre', stage: 'in_transit' };
+    const round = { local_time: '2026-12-15', description: 'Out for delivery', stage: 'out_for_delivery' };
+    const delivered = { local_time: '2026-12-15', description: 'Delivered', stage: 'delivered' };
+    const dhl = (...events: JsonObject[]): CarrierResult => ({ status: events[0]!.stage as CarrierResult['status'], current_stage: String(events[0]!.stage),
+      last_status_text: String(events[0]!.description), last_update: null, last_update_local: String(events[0]!.local_time), events });
+    const relayed: CarrierResult = { status: 'delivered', current_stage: 'delivered', tracking_provider: '17TRACK', discovered_carrier: 'dhl',
+      last_status_text: 'Delivered', last_update: '2026-12-14T23:00:00.000Z', events: [
+        { time: '2026-12-14T23:00:00.000Z', description: 'Delivered', stage: 'delivered' },
+        { time: '2026-12-13T23:00:00.000Z', description: 'Processed at the hub', stage: 'in_transit' }] };
+
+    it('takes the delivery the carrier shows too', async () => {
+      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+      const store = eventStore();
+      const client = Object.assign(store.client, {
+        acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
+      let saved: JsonObject = { id: 'day-alone', carrier: 'dhl', tracking_number: 'TEST48201937', current_stage: 'pending',
+        created_at: '2026-12-14T19:00:00Z' };
+      const check = async (at: string, own: CarrierResult, universal: () => Promise<CarrierResult>) => {
+        const adapter = { fetch: vi.fn().mockResolvedValue(own), fetchUniversal: vi.fn(universal) };
+        await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+          .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+        saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
+        return saved;
+      };
+      // No provider knows the parcel yet: DHL's own answer serves it.
+      expect(await check('2026-12-15T08:00:00Z', dhl(round, centre, hub), async () => { throw new Error('down'); }))
+        .toMatchObject({ current_stage: 'out_for_delivery' });
+      expect(await check('2026-12-15T15:00:00Z', dhl(delivered, round, centre, hub), async () => relayed))
+        .toMatchObject({ current_stage: 'delivered' });
+    });
+  });
+
   describe('a label round whose provider the parcel does not keep', () => {
     // A carrier's label alone, two providers following the parcel. Postal Ninja shows a scan later than any of
     // ParcelsApp's, so the parcel keeps its history while a round ParcelsApp serves is set aside as older. The number,

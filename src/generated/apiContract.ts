@@ -12999,7 +12999,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "fukuyama",
       "recognitionRank": 939
     },
-    "trackingUrlTemplate": "https://seikyu.fukuyama-tsuun.com/corp/tracking_no_hunt/{trackingNumber}",
+    "trackingUrlTemplate": "https://corp.fukutsu.co.jp/online/tracking_no_hunt/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -13011,12 +13011,12 @@ export const CARRIER_CAPABILITIES = {
         "domains": [
           "corp.fukutsu.co.jp"
         ],
-        "path": "^/(?:corp/recieve|situation)/tracking_no_hunt/([^/?#]+)/?$"
+        "path": "^/(?:corp/recieve|situation|online)/tracking_no_hunt/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://seikyu.fukuyama-tsuun.com/corp/tracking_no_hunt",
-    "helpUrl": "https://seikyu.fukuyama-tsuun.com/corp/inquiry/entry/"
+    "trackingSearchUrl": "https://corp.fukutsu.co.jp/online/tracking_no_hunt",
+    "helpUrl": "https://corp.fukutsu.co.jp/online/inquiry/entry/"
   },
   "gati": {
     "displayName": "AllcargoGATI",
@@ -13616,13 +13616,13 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "jersey-post",
       "recognitionRank": 832
     },
-    "trackingUrlTemplate": "https://www.jerseypost.com/tools/track-trace/?tq={trackingNumber}",
+    "trackingUrlTemplate": "https://www.jerseypost.com/tools/outbound-tracking/?tq={trackingNumber}",
     "linkRules": [
       {
         "domains": [
           "jerseypost.com"
         ],
-        "pathPattern": "^/tools/track-trace/?$",
+        "pathPattern": "^/tools/(?:track-trace|outbound-tracking|inbound-tracking)/?$",
         "params": [
           "tq"
         ]
@@ -13636,7 +13636,7 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       }
     ],
-    "trackingSearchUrl": "https://www.jerseypost.com/tools/track-trace/",
+    "trackingSearchUrl": "https://www.jerseypost.com/tools/outbound-tracking/",
     "helpUrl": "https://www.jerseypost.com/help/"
   },
   "jne": {
@@ -32811,10 +32811,12 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "am-home-delivery",
       "recognitionRank": 626
     },
-    "trackingUrlTemplate": "https://www.amtrucking.com/track-number.php?cnumber={trackingNumber}",
+    "trackingUrlTemplate": "https://www.amhd.com/track-number.php?cnumber={trackingNumber}",
     "linkRules": [
       {
         "domains": [
+          "www.amhd.com",
+          "amhd.com",
           "www.amtrucking.com",
           "amtrucking.com"
         ],
@@ -32834,8 +32836,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.amtrucking.com/tracking.php",
-    "helpUrl": "https://www.amtrucking.com/contact.php"
+    "trackingSearchUrl": "https://www.amhd.com/resources/tools/tracking/",
+    "helpUrl": "https://www.amhd.com/contact-us/"
   },
   "american-west-express": {
     "displayName": "American West",
@@ -52104,7 +52106,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "carrybee"
     },
-    "trackingUrlTemplate": "https://carrybee.com/track?consignmentId={trackingNumber}",
+    "trackingUrlTemplate": "https://carrybee.com/track/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -52115,6 +52117,13 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "consignmentId"
         ]
+      },
+      {
+        "domains": [
+          "carrybee.com",
+          "www.carrybee.com"
+        ],
+        "path": "^/track/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [],
@@ -86955,7 +86964,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "universal"
     },
-    "trackingUrlTemplate": "https://aifolaexpress.co.tz/track?ref={trackingNumber}",
+    "trackingUrlTemplate": "https://aifolaexpress.co.tz/track/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -86965,6 +86974,12 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "ref"
         ]
+      },
+      {
+        "domains": [
+          "aifolaexpress.co.tz"
+        ],
+        "path": "^/track/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [],
@@ -87235,7 +87250,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "universal"
     },
-    "trackingUrlTemplate": "https://satcoexpress.co.tz/track?ref={trackingNumber}",
+    "trackingUrlTemplate": "https://satcoexpress.co.tz/track/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -87245,6 +87260,12 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "ref"
         ]
+      },
+      {
+        "domains": [
+          "satcoexpress.co.tz"
+        ],
+        "path": "^/track/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [],
@@ -87265,7 +87286,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "tinikaa"
     },
-    "trackingUrlTemplate": "https://tinikaa.com/track?ref={trackingNumber}",
+    "trackingUrlTemplate": "https://tinikaa.com/track/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -87275,6 +87296,12 @@ export const CARRIER_CAPABILITIES = {
         "params": [
           "ref"
         ]
+      },
+      {
+        "domains": [
+          "tinikaa.com"
+        ],
+        "path": "^/track/([^/?#]+)/?$"
       }
     ],
     "detectionRules": [],
@@ -97155,8 +97182,18 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "delicate-courier"
     },
-    "trackingUrlTemplate": "https://portal.delicatecourier.co.za/track?ref={trackingNumber}",
+    "trackingUrlTemplate": "https://delicatecourier.co.za/track?waybill={trackingNumber}",
     "linkRules": [
+      {
+        "domains": [
+          "delicatecourier.co.za",
+          "www.delicatecourier.co.za"
+        ],
+        "pathPattern": "^/track/?$",
+        "params": [
+          "waybill"
+        ]
+      },
       {
         "domains": [
           "portal.delicatecourier.co.za"
@@ -106481,10 +106518,11 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "aranova-couriers"
     },
-    "trackingUrlTemplate": "https://aranovacouriers.shiplogic.com/track?ref={trackingNumber}",
+    "trackingUrlTemplate": "https://portal.aranovacouriers.co.za/track?ref={trackingNumber}",
     "linkRules": [
       {
         "domains": [
+          "portal.aranovacouriers.co.za",
           "aranovacouriers.shiplogic.com"
         ],
         "pathPattern": "^/track/?$",
@@ -106494,7 +106532,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://aranovacouriers.shiplogic.com/track",
+    "trackingSearchUrl": "https://portal.aranovacouriers.co.za/track",
     "helpUrl": "https://aranovacouriers.co.za/contact-us/"
   },
   "bandrui-international": {

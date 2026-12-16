@@ -2945,6 +2945,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^00\\d(?:57|73|70|64)\\d{15}$",
         "confidence": "low",
         "checksum": "sscc"
+      },
+      {
+        "pattern": "^(?:57|64|70|73)\\d{15}$",
+        "confidence": "low",
+        "checksum": "gs1"
       }
     ],
     "trackingUrlTemplate": "https://tracking.postnord.com/en/?id={trackingNumber}",
@@ -155674,6 +155679,28 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "helpUrl": "https://hipobuy.com/"
+  },
+  "logixtrack": {
+    "displayName": "LogixTrack",
+    "countries": [
+      "CN"
+    ],
+    "color": "#005bac",
+    "selectable": true,
+    "timezone": "Asia/Shanghai",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "logixtrack",
+      "recognitionRank": 294
+    },
+    "linkRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^LT\\d{16}$",
+        "confidence": "low"
+      }
+    ],
+    "trackingSearchUrl": "https://www.logixtrack123.com/"
   }
 } as const;
 
@@ -161269,7 +161296,8 @@ export const CARRIER_IDS = [
   "wideroe-cargo",
   "yto-cargo-airlines",
   "zhonggu-shipping",
-  "hipobuy"
+  "hipobuy",
+  "logixtrack"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

@@ -74715,13 +74715,15 @@
     "candidates": [
       "bring-posten",
       "dhl-ecommerce",
-      "colis-prive"
+      "colis-prive",
+      "postnord"
     ],
     "preferred": [
       "bring-posten"
     ],
     "asked": [
       "bring-posten",
+      "postnord",
       "colis-prive",
       "dhl-ecommerce"
     ]
@@ -74733,13 +74735,15 @@
     "candidates": [
       "bring-posten",
       "dhl-ecommerce",
-      "colis-prive"
+      "colis-prive",
+      "postnord"
     ],
     "preferred": [
       "bring-posten"
     ],
     "asked": [
       "bring-posten",
+      "postnord",
       "colis-prive",
       "dhl-ecommerce"
     ]
@@ -74751,13 +74755,15 @@
     "candidates": [
       "bring-posten",
       "dhl-ecommerce",
-      "colis-prive"
+      "colis-prive",
+      "postnord"
     ],
     "preferred": [
       "bring-posten"
     ],
     "asked": [
       "bring-posten",
+      "postnord",
       "colis-prive",
       "dhl-ecommerce"
     ]
@@ -74769,13 +74775,15 @@
     "candidates": [
       "bring-posten",
       "dhl-ecommerce",
-      "colis-prive"
+      "colis-prive",
+      "postnord"
     ],
     "preferred": [
       "bring-posten"
     ],
     "asked": [
       "bring-posten",
+      "postnord",
       "colis-prive",
       "dhl-ecommerce"
     ]
@@ -115329,6 +115337,17 @@
     "confidence": "high",
     "candidates": [
       "spring-gds"
+    ]
+  },
+  {
+    "input": "LT9999999999999991",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "logixtrack"
+    ],
+    "asked": [
+      "logixtrack"
     ]
   },
   {

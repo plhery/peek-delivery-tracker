@@ -61,8 +61,8 @@ const pip = (stage: Stage | undefined, floor?: number): PipPlacing | null => {
 export const HANDOVER_ROOM = 40;
 
 /**
- * The shop's badge stands under the carrier's mark as a second carrier's does, and takes the same room. Under both
- * marks, it adds a line to them.
+ * The shop's pill, where it goes under the carrier's mark for want of room beside it, takes the room a second carrier's
+ * mark does. Under both marks, it adds a line to them.
  */
 export const SHOP_ROOM = 24;
 

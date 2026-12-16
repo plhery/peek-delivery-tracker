@@ -75,7 +75,7 @@ import { ChangeCarrierSheet } from './ChangeCarrierSheet';
 import { DeleteDialog } from './DeleteDialog';
 import { TrackingJournal } from './TrackingJournal';
 import { CarrierMark } from './CarrierMark';
-import { ShopBadge } from './ShopBadge';
+import { ShopBadge, useShopUnder } from './ShopBadge';
 import { useShopShown } from '../lib/shopShown';
 import { carrierBrand } from '../lib/carrierBrand';
 import { Icon } from './Icon';
@@ -403,6 +403,10 @@ export function ParcelDetail({
   const shop = parcel.fromShop ?? null;
   useShopShown('shop-badge-page-shown', parcel.id, shop);
   const [shopMark, shopMarkBox] = useCoveredBox<HTMLSpanElement>(hero, placed && !!shop);
+  // The pill stands beside the carrier where it has room, and only under it does it add a line to the card.
+  const marks = useRef<HTMLSpanElement>(null);
+  const shopUnder = useShopUnder(marks, !!shop);
+  const shopRow = !!shop && shopUnder;
   // The page opens out of its card and goes back into it: the hero is the card's counterpart.
   // The page itself takes the focus: a back button focused on a cold start, as from a notification, would wear its focus ring.
   const [dialog, onBack] = useCardDialog<HTMLDivElement>(onDismissed, undefined, {
@@ -730,11 +734,11 @@ export function ParcelDetail({
       </header>
 
       {onExitDemo && <div className="demo-banner demo-banner--detail"><span>{t('app.demo')}</span><button type="button" onClick={onExitDemo}>{t('native.exitDemo')}<Icon name="close" /></button></div>}
-      <section ref={hero} className={`detail__hero${placed ? ' detail__hero--map' : ''}${deliveryLabel || shop ? ' detail__hero--stacked' : ''}${deliveryLabel && shop ? ' detail__hero--stacked-twice' : ''}`}>
+      <section ref={hero} className={`detail__hero${placed ? ' detail__hero--map' : ''}${deliveryLabel || shopRow ? ' detail__hero--stacked' : ''}${deliveryLabel && shopRow ? ' detail__hero--stacked-twice' : ''}`}>
         {placed && <RouteEngraving route={route} stage={current?.stage} onOpen={openMap} covered={coveredBoth(deliveryMarkBox, shopMarkBox)}
-          room={(deliveryLabel || shop ? HANDOVER_ROOM : 0) + (deliveryLabel && shop ? SHOP_ROOM : 0)} />}
+          room={(deliveryLabel || shopRow ? HANDOVER_ROOM : 0) + (deliveryLabel && shopRow ? SHOP_ROOM : 0)} />}
         <div className="detail__hero-meta">
-          <span className="detail__marks">
+          <span ref={marks} className={`detail__marks${shop && !shopRow ? ' detail__marks--beside' : ''}`}>
           <button
             type="button"
             className="detail__carrier detail__carrier--editable"

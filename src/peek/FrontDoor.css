@@ -311,7 +311,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-parcel:active { scale: .988; }
 .door-parcel__top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .door-parcel__when, .door-parcel__state { color: var(--tone); }
-.door-parcel__when { font-size: 11px; text-align: end; }
+.door-parcel__when { font-size: 11px; text-align: end; text-wrap: balance; }
 .door-parcel__when::first-letter { text-transform: uppercase; }
 .door-parcel strong { font-size: 16px; font-weight: 650; letter-spacing: -.4px; overflow-wrap: anywhere; }
 .door-parcel__state { font-size: 12px; }

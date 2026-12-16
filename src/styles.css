@@ -117,12 +117,15 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .parcel-card-swipe[data-swipe] .parcel-card { transition: none; }
 .parcel-card__top, .parcel-card__hero-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .parcel-card__top { margin-bottom: 5px; }
-/* The shop a parcel came from, in a neutral pill beside its carrier. The pill gives way first, to a few letters, before
-   the dates beside it do. */
-.parcel-card__marks { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 0 1000 auto; }
+/* The shop a parcel came from, in a neutral pill after its carrier's mark. It stays on the mark's line while the room
+   there shows its whole name, or 6em of a long one, and goes on a line of its own under the mark otherwise: a short
+   name is never cut to its first letters. On a card's top row the marks give way before the dates beside them, but
+   never narrower than the carrier's mark, or than the pill under it, which a card holds to 11em of a long name. */
+.parcel-card__marks { display: flex; flex: 0 1000 auto; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-width: min-content; }
+.parcel-card__marks .shop-badge__name { max-width: 11em; }
 .parcel-card__marks > .carrier-mark { flex: none; }
 .parcel-card__marks > .carrier-mark .carrier-mark__name { white-space: nowrap; }
-.shop-badge { display: inline-flex; flex: 0 1 auto; align-items: center; min-width: 3.6em; max-width: 100%; height: 18px; padding: 0 7px; border-radius: 999px;
+.shop-badge { display: inline-flex; flex: 1 1 calc(6em + 14px); align-items: center; min-width: 0; max-width: max-content; height: 18px; padding: 0 7px; border-radius: 999px;
   background: color-mix(in srgb, var(--ink) 7%, transparent); color: var(--ink-soft); font-size: 10.5px; font-weight: 600; line-height: 1; letter-spacing: .1px; white-space: nowrap; }
 .shop-badge__name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .parcel-card__label { font-size: 18px; font-weight: 650; letter-spacing: -.4px; line-height: 1.3; overflow-wrap: anywhere; }
@@ -134,7 +137,7 @@ fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
 .parcel-card__new[data-on] { width: 5px; margin-right: 5px; opacity: .8; }
 @media (prefers-reduced-motion: no-preference) { .parcel-card__new { transition: opacity .3s ease, width .3s ease, margin-right .3s ease; } }
 .parcel-card__place { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.parcel-card__top > .parcel-card__eta, .parcel-card__top > .parcel-card__completion { font-size: 11px; text-align: right; flex: 0 1 auto; max-width: 52%; }
+.parcel-card__top > .parcel-card__eta, .parcel-card__top > .parcel-card__completion { font-size: 11px; text-align: right; flex: 0 1 auto; max-width: 52%; text-wrap: balance; }
 /* A parcel being checked with its carrier right now (useParcelCheck): a light sweeps across its status words, and no
    word is added. Every sweep runs on one clock (useSweepInStep), so a list of them moves as one. With reduced motion the
    words hold still, a shade lighter; in forced colours they stay as they are. */

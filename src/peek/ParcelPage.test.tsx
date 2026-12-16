@@ -185,6 +185,7 @@ describe('ParcelPage', () => {
     await screen.findByText('Boots');
     const badge = card().querySelector('.peekp-card__marks .shop-badge');
     expect(badge).toHaveTextContent(/^Corner ShopFrom Corner Shop$/);
+    expect(card()).toHaveClass('peekp-card--rows1');
     expect(tracked).toHaveBeenCalledWith('shop-badge-page-shown', undefined, undefined, 'other');
     cleanup();
     forgetAllRecents();

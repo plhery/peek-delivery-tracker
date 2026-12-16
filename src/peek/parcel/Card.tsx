@@ -4,7 +4,7 @@ import { CarrierMark } from '../../components/CarrierMark';
 import { Icon, PARCEL, ParcelIllustration } from '../../components/Icon';
 import type { Rect } from '../../components/map/WorldMap';
 import { coveredBoth, useCoveredBox } from '../../components/ParcelMap';
-import { ShopBadge } from '../../components/ShopBadge';
+import { ShopBadge, useShopUnder } from '../../components/ShopBadge';
 import { ProgressTrack } from '../../components/ProgressTrack';
 import { useI18n } from '../../i18n';
 import { carrierBrand } from '../../lib/carrierBrand';
@@ -105,7 +105,7 @@ export function LinkCard({ parcel, stage, written, carrier, likely, delivery, he
   delivery: CarrierInfo | null;
   headline: string;
   name: string | null;
-  /** The shop it came from: its badge stands under the carrier's marks. */
+  /** The shop it came from: its pill stands beside the carrier's mark where it has room, else under the marks. */
   shop?: FromShop | null;
   detail: string | null;
   /** The detail is a day that passed ("Was expected Tue 17 Nov"), said quietly. */
@@ -144,13 +144,18 @@ export function LinkCard({ parcel, stage, written, carrier, likely, delivery, he
   // The second mark, and the shop's badge under the marks, stand over the map, which keeps clear of them.
   const [deliveryMark, deliveryMarkBox] = useCoveredBox<HTMLSpanElement>(card, figure === 'map' && !!handedOver);
   const [shopMark, shopMarkBox] = useCoveredBox<HTMLSpanElement>(card, figure === 'map' && !!shopped);
-  const rows = (handedOver ? 1 : 0) + (shopped ? 1 : 0);
-  return <section ref={card} className={`peekp-card peekp-card--${figure}${carrier ? '' : ' peekp-card--neutral'}${present ? ` peekp-card--gift peekp-card--${gift}` : ''}`} aria-label={headline} data-settled={settled || undefined}>
+  // Beside the carrier's mark, the pill adds no line to the top row; under the marks it adds one, as a second mark does.
+  const marks = useRef<HTMLSpanElement>(null);
+  const shopUnder = useShopUnder(marks, !!shopped);
+  const rows = (handedOver ? 1 : 0) + (shopped && shopUnder ? 1 : 0);
+  return <section ref={card} className={`peekp-card peekp-card--${figure}${carrier ? '' : ' peekp-card--neutral'}${rows ? ` peekp-card--rows${rows}` : ''}${present ? ` peekp-card--gift peekp-card--${gift}` : ''}`} aria-label={headline} data-settled={settled || undefined}>
     {figure === 'map' && map?.(coveredBoth(deliveryMarkBox, shopMarkBox), rows * HANDOVER_ROOM)}
     <div className="peekp-card__top">
-      {carrier && rows ? <span className="peekp-card__marks">
-        <CarrierMark carrier={carrier} />
-        {handedOver && <span ref={deliveryMark} className="peekp-card__delivery" style={carrierBrand(delivery).style}><CarrierMark carrier={delivery} /></span>}
+      {carrier && (handedOver || shopped) ? <span ref={marks} className="peekp-card__marks">
+        <span className="peekp-card__carriers">
+          <CarrierMark carrier={carrier} />
+          {handedOver && <span ref={deliveryMark} className="peekp-card__delivery" style={carrierBrand(delivery).style}><CarrierMark carrier={delivery} /></span>}
+        </span>
         <ShopBadge ref={shopMark} shop={shopped || null} />
       </span>
         : carrier ? <CarrierMark carrier={carrier} />

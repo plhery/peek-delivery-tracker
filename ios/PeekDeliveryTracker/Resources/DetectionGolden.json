@@ -96663,6 +96663,30 @@
     ]
   },
   {
+    "input": "BUFZA5100657419YQ",
+    "carrier": "buffalo-ex",
+    "confidence": "high",
+    "candidates": [
+      "buffalo-ex"
+    ]
+  },
+  {
+    "input": "BUFZA5101141619YQ",
+    "carrier": "buffalo-ex",
+    "confidence": "high",
+    "candidates": [
+      "buffalo-ex"
+    ]
+  },
+  {
+    "input": "BUFZA5101370901YQ",
+    "carrier": "buffalo-ex",
+    "confidence": "high",
+    "candidates": [
+      "buffalo-ex"
+    ]
+  },
+  {
     "input": "BUFZA6031146119YQ",
     "carrier": "buffalo-ex",
     "confidence": "high",

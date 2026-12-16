@@ -145433,7 +145433,9 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "HuanTong",
     "aliases": [
       "YFHT",
-      "htkjwl"
+      "htkjwl",
+      "环通跨境电商物流",
+      "深圳市环通跨境电商物流有限公司"
     ],
     "countries": [
       "CN"

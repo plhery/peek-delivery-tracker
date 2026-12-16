@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import webpush from 'web-push';
 import { check, type CheckOptions, exitCode, type Finding, line } from './check';
 
 const SERVICE_KEY = 'service-role-key-for-tests';
@@ -71,7 +72,7 @@ describe('check', () => {
   it('passes a server whose Supabase, database and settings take what it is given', async () => {
     const findings = await run();
     expect(texts(findings)).toEqual([
-      'ok    The Supabase, address, email and assistant settings read as the server reads them',
+      'ok    The Supabase, address, email, assistant and push settings read as the server reads them',
       'off   SMTP_HOST is not set: the server sends no email',
       "ok    Supabase Auth at https://db.example.com (browsers' address) takes the publishable key",
       'ok    Supabase at https://db.example.com takes the service role key',
@@ -95,6 +96,24 @@ describe('check', () => {
     ]);
     expect(texts(findings).join('\n')).not.toMatch(/peek\b(?!\.)|not a url/);
     expect(exitCode(findings)).toBe(1);
+  });
+
+  it('reads the Web Push settings as the server does, naming what it refuses and never a key', async () => {
+    const { publicKey, privateKey } = webpush.generateVAPIDKeys();
+    expect(exitCode(await run({ VAPID_PUBLIC_KEY: publicKey, VAPID_PRIVATE_KEY: privateKey }))).toBe(0);
+    const local = await run({ VAPID_PUBLIC_KEY: publicKey, VAPID_PRIVATE_KEY: privateKey, CANONICAL_ORIGIN: 'http://localhost:3000' });
+    expect(texts(local)).toContain(
+      'fail  VAPID_SUBJECT, or CANONICAL_ORIGIN when it is unset, must be a mailto: address or an https: URL other than localhost',
+    );
+    expect(exitCode(await run({
+      VAPID_PUBLIC_KEY: publicKey,
+      VAPID_PRIVATE_KEY: privateKey,
+      CANONICAL_ORIGIN: 'http://localhost:3000',
+      VAPID_SUBJECT: 'mailto:push@peek.example.com',
+    }))).toBe(0);
+    const broken = await run({ VAPID_PUBLIC_KEY: publicKey, VAPID_PRIVATE_KEY: 'not-a-key' });
+    expect(texts(broken)).toContain('fail  VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be a VAPID key pair in URL-safe base64');
+    expect([...texts(local), ...texts(broken)].join('\n')).not.toMatch(new RegExp(`${publicKey}|${privateKey}|not-a-key`));
   });
 
   it('fails when Supabase refuses a key or does not answer', async () => {

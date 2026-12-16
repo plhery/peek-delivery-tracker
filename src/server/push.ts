@@ -27,13 +27,13 @@ import { servedPlannedSteps, servedWrittenSteps } from './plannedSteps';
 import { recordAccountPushSent, recordParcelAlertRemoved, recordParcelAlertSent } from './metrics';
 import { errorType, logOperationalEvent } from './observability';
 import { providerCopies, providerCopyScans } from './providerCopies';
+import { checkVapidKeys, pushSettings } from './pushSettings';
 import { copyTellsProblem, lateScans, providerTwins, relayRepeats } from './relayCopies';
 import { repeatedScans } from './scanRepeats';
 import { stageNotices } from './stageNotices';
 import { messagesFor } from './requestLocale';
 import { siteName } from './siteSettings';
 import { beforeParcelNotification, buggyDevices, sweepAppNotices, withoutParcel, type AppSend } from './appBugNotices';
-import { SettingError } from './settingError';
 import { EXPIRED_PUSH_ENDPOINT, type AppDeviceBuild, type NativePushRetry, type RecentScan, type SupabaseServiceClient } from './supabase';
 import { errorMessage, isRecord, type JsonObject } from './types';
 import { WorkerLease } from './workerLease';
@@ -2362,53 +2362,8 @@ const globalPush = globalThis as typeof globalThis & {
   __deliveryPushRuntime?: PushRuntime;
 };
 
-/**
- * Whether push services accept this subject: a mailto: address, or an https: URL other than localhost, which web-push
- * only warns about and Apple refuses.
- */
-function sendsAs(subject: string): boolean {
-  try {
-    const url = new URL(subject);
-    return url.protocol === 'mailto:' || (url.protocol === 'https:' && !/(?:^|\.)localhost$/i.test(url.hostname));
-  } catch {
-    return false;
-  }
-}
-
 export function pushServices(client: SupabaseServiceClient): CompositePushNotificationService {
-  const webValues = {
-    publicKey: process.env.VAPID_PUBLIC_KEY?.trim() ?? '',
-    privateKey: process.env.VAPID_PRIVATE_KEY?.trim() ?? '',
-    // Push services ask who sends: the site itself, unless a contact is set.
-    subject: process.env.VAPID_SUBJECT?.trim() || process.env.CANONICAL_ORIGIN?.trim() || '',
-  };
-  const nativeValues = {
-    teamId: process.env.APNS_TEAM_ID?.trim() ?? '',
-    keyId: process.env.APNS_KEY_ID?.trim() ?? '',
-    privateKey: process.env.APNS_PRIVATE_KEY?.trim() ?? '',
-    bundleId: process.env.APNS_BUNDLE_ID?.trim() ?? '',
-  };
-  const fcmValues = {
-    projectId: process.env.FCM_PROJECT_ID?.trim() ?? '',
-    clientEmail: process.env.FCM_CLIENT_EMAIL?.trim() ?? '',
-    privateKey: process.env.FCM_PRIVATE_KEY?.trim() ?? '',
-  };
-  if (Boolean(webValues.publicKey) !== Boolean(webValues.privateKey)) {
-    throw new SettingError('VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be configured together');
-  }
-  if (webValues.publicKey && !webValues.subject) {
-    throw new SettingError('VAPID_SUBJECT or CANONICAL_ORIGIN must name who sends Web Push');
-  }
-  // A site served over HTTP or on localhost names a contact instead.
-  if (webValues.publicKey && !sendsAs(webValues.subject)) {
-    throw new SettingError('VAPID_SUBJECT, or CANONICAL_ORIGIN when it is unset, must be a mailto: address or an https: URL other than localhost');
-  }
-  if (Object.values(nativeValues).some(Boolean) && !Object.values(nativeValues).every(Boolean)) {
-    throw new SettingError('APNS_TEAM_ID, APNS_KEY_ID, APNS_PRIVATE_KEY and APNS_BUNDLE_ID are all required');
-  }
-  if (Object.values(fcmValues).some(Boolean) && !Object.values(fcmValues).every(Boolean)) {
-    throw new SettingError('FCM_PROJECT_ID, FCM_CLIENT_EMAIL and FCM_PRIVATE_KEY are all required');
-  }
+  const { web: webValues, apns: nativeValues, fcm: fcmValues } = pushSettings();
   const signature = JSON.stringify([webValues, nativeValues, fcmValues]);
   if (
     globalPush.__deliveryPushRuntime?.signature !== signature
@@ -2416,17 +2371,7 @@ export function pushServices(client: SupabaseServiceClient): CompositePushNotifi
   ) {
     let web: WebPushNotificationService | null = null;
     if (webValues.publicKey && webValues.privateKey) {
-      try {
-        webpush.getVapidHeaders(
-          'https://push.example.test',
-          webValues.subject,
-          webValues.publicKey,
-          webValues.privateKey,
-          'aes128gcm',
-        );
-      } catch (error) {
-        throw new SettingError('VAPID_PUBLIC_KEY and VAPID_PRIVATE_KEY must be a VAPID key pair in URL-safe base64', { cause: error });
-      }
+      checkVapidKeys(webValues);
       web = new WebPushNotificationService(
         client,
         webValues.publicKey,

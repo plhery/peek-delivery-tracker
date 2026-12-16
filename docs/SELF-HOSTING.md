@@ -152,7 +152,7 @@ ones, and a new `COUNTING_KEY` counts every install as new once.
 
 Before starting the server, and after changing `.env`, `docker run --rm --env-file .env
 ghcr.io/plhery/delivery-tracker:weekly check` (`docker compose run --rm --no-deps peek check`) reads the
-Supabase, address, email and assistant settings as the server does, then asks Supabase Auth at the
+Supabase, address, email, assistant and push settings as the server does, then asks Supabase Auth at the
 public and the server's address whether it takes the publishable key, Supabase whether it takes the
 service role key, the database which of the image's migrations it lacks, and the SMTP server, when
 set, whether it takes the connection and login. It changes nothing, sends no email and prints no

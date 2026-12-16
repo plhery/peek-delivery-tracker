@@ -6,6 +6,7 @@ import path from 'node:path';
 import { assistantSettings } from '../../src/server/assistants/settings';
 import { emailSettings, type EmailSettings } from '../../src/server/email/config';
 import { inboundEmailSettings } from '../../src/server/inboundEmail/settings';
+import { checkVapidKeys, pushSettings } from '../../src/server/pushSettings';
 import { settingReason } from '../../src/server/settingError';
 import { siteHosts } from '../../src/server/siteHosts';
 import { siteAuth } from '../../src/server/siteSettings';
@@ -187,8 +188,9 @@ export async function check(options: CheckOptions): Promise<Finding[]> {
   const email = readSetting(findings, () => emailSettings(env));
   readSetting(findings, () => inboundEmailSettings(env));
   readSetting(findings, () => assistantSettings(env));
+  readSetting(findings, () => checkVapidKeys(pushSettings(env).web));
   if (!findings.some((finding) => finding.outcome === 'fail')) {
-    findings.push({ outcome: 'ok', text: 'The Supabase, address, email and assistant settings read as the server reads them' });
+    findings.push({ outcome: 'ok', text: 'The Supabase, address, email, assistant and push settings read as the server reads them' });
   }
 
   const network: Promise<Finding | Finding[]>[] = [];

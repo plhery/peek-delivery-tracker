@@ -1,6 +1,7 @@
 import { amazonOrdersUrl, isAmazonTrackingNumber, requiresAmazonAccount } from '../lib/amazon';
 import { useGuidePages } from '../guides/GuidePagesContext';
 import { guideHref } from '../guides/guideLookup';
+import type { AddWay } from '../lib/addWays';
 import { trackAction } from '../lib/analytics';
 import { isDemoBuild } from '../lib/buildMode';
 import { userErrorMessage } from '../lib/userMessages';
@@ -48,6 +49,7 @@ import type { ApiAuth } from '../lib/apiClient';
 import type { ApiCarrierDetectionResponse, ApiParcelOrder } from '../generated/apiContract';
 import { ShopLinkNotice } from './shopLink/ShopLinkNotice';
 import { ShopImportOffer } from './ShopImportOffer';
+import { AddWays } from './AddWays';
 import { useShopLinkReading } from './shopLink/useShopLinkReading';
 
 /** Scroll only the sheet's field list, never the page under the fixed sheet. */
@@ -79,6 +81,7 @@ export function AddParcelSheet({
   order,
   onKeepOrder,
   pasteOnOpen = false,
+  onWay,
 }: {
   onAdd: (input: NewParcelInput) => Promise<{ id: string } | void>;
   onClose: () => void;
@@ -99,6 +102,8 @@ export function AddParcelSheet({
   onKeepOrder?: (label: string) => Promise<void>;
   /** Opened from the app icon's "Paste tracking number": the clipboard comes in at once, as Paste brings it. */
   pasteOnOpen?: boolean;
+  /** Add's other ways, under its button: Emails or ChatGPT pressed closes Add and opens their page. Absent, none show. */
+  onWay?: (way: Exclude<AddWay, 'shops'>) => void;
 }) {
   const { locale, languageTag, t } = useI18n();
   const [label, setLabel] = useState(order?.label ?? initialLabel);
@@ -814,6 +819,7 @@ export function AddParcelSheet({
                 : saving ? t('add.adding') : order ? t('order.addNumber') : t('app.addParcel')}
             </button>
           </div>
+          {onWay && !order && !waitForShop && <AddWays signedIn onOpen={onWay} />}
         </form>
       </div>
     </div>,

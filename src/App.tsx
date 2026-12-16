@@ -187,6 +187,14 @@ export default function App({
   const [adding, setAdding] = useState(false);
   // The add sheet opened from the app icon's "Paste tracking number" pastes as it opens.
   const [pasteOnOpen, setPasteOnOpen] = useState(false);
+  const closeAdd = () => {
+    setAdding(false);
+    setShared(null);
+    setNumberFor(null);
+    setPasteOnOpen(false);
+  };
+  // Settings asked to open on a page: Add's Emails or ChatGPT.
+  const [settingsAt, setSettingsAt] = useState<{ page: 'inbox' | 'assistants'; at: number }>();
   const appShortcut = useRef<AppShortcut | null>(null);
   const [parcelBurst, setParcelBurst] = useState<string | null>(null);
   const finishParcelBurst = useCallback(() => setParcelBurst(null), []);
@@ -664,7 +672,7 @@ export default function App({
           <h1 className="app__title">{t(tab === 'deliveries' ? 'native.deliveries' : tab === 'passport' ? 'passport.title' : 'friends.title')}</h1>
           <div className="app__actions">
             <button type="button" className="app__add-button" aria-label={t('app.addParcelAria')} onClick={() => setAdding(true)}><Icon name="plus" /><span>{t('app.addParcel')}</span></button>
-            <AccountMenu email={accountEmail} onExport={onExportAccount} onDelete={onDeleteAccount} onSignOut={onSignOut} onExitDemo={onExitDemo} onResetDemo={mode === 'demo' ? resetDemo : undefined} onOpenLanding={openLanding} apiAuth={apiAuth} signIn={signIn} />
+            <AccountMenu email={accountEmail} onExport={onExportAccount} onDelete={onDeleteAccount} onSignOut={onSignOut} onExitDemo={onExitDemo} onResetDemo={mode === 'demo' ? resetDemo : undefined} onOpenLanding={openLanding} apiAuth={apiAuth} signIn={signIn} openAt={settingsAt} />
           </div>
           <AppNavigation selected={tab} onSelect={switchTab} dotted={passportNews.unseen.length && tab !== 'passport' ? 'passport' : null} />
         </div>
@@ -912,12 +920,7 @@ export default function App({
         <screens.AddParcelSheet
           apiAuth={apiAuth}
           onAdd={addParcel}
-          onClose={() => {
-            setAdding(false);
-            setShared(null);
-            setNumberFor(null);
-            setPasteOnOpen(false);
-          }}
+          onClose={closeAdd}
           onAdded={(id) => {
             // The order whose number this was is the parcel now: its card and its page go.
             if (numberFor) {
@@ -935,6 +938,7 @@ export default function App({
           shareError={shared && 'failure' in shared ? t(SHARE_FAILURE_MESSAGES[shared.failure]) : undefined}
           order={numberFor?.order}
           onKeepOrder={mode === 'api' && apiAuth && !shared ? async (label) => { await keepOrder(label, apiAuth); } : undefined}
+          onWay={mode === 'api' && apiAuth ? (way) => { closeAdd(); setSettingsAt({ page: way === 'emails' ? 'inbox' : 'assistants', at: Date.now() }); } : undefined}
         />
       )}
 

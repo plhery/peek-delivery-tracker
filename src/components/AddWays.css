@@ -1,0 +1,11 @@
+/* Add's other ways: a muted line and a centred row of chips under Add's button, or a guest's front door field. */
+.add-ways { display: grid; justify-items: center; gap: 8px; margin-top: 14px; }
+.add-ways__title { margin: 0; color: var(--ink-soft); font-size: 13px; }
+.add-ways__chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.add-ways__chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.add-ways__chip svg { width: 17px; height: 17px; flex: 0 0 auto; }
+.add-ways__chip[aria-expanded="true"] { border-color: var(--ink-soft); }
+.add-ways__tag { padding: 1px 7px; border-radius: 999px; background: var(--control); color: var(--ink-soft); font-size: 11.5px; font-weight: 600; }
+.add-ways__apps { justify-self: stretch; flex-wrap: wrap; text-align: left; }
+.add-ways__links { display: flex; flex-wrap: wrap; flex-basis: 100%; column-gap: 16px; padding-left: 42px; }
+.add-ways__links a { min-height: 40px; }

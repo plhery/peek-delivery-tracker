@@ -6,6 +6,7 @@ import type { PushKind } from './pushKinds';
 import type { ShopId } from './shops';
 import type { ShopPause } from '../types';
 import type { StoreApp } from './storeApps';
+import type { AddWay } from './addWays';
 import { webStore } from './webStore';
 
 export type AnalyticsOutcome = 'success' | 'error' | 'started' | 'accepted';
@@ -20,7 +21,7 @@ export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 're
  * about, the kind of notification opened, whether a parcel's card or its page showed it (`card`, `page`), or the note
  * Import from shops is offered under: a number only the shop's account tracks (`account`), or its order number (`order`).
  */
-export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order'
+export type AnalyticsSpot = 'parcel' | 'alerts' | 'home' | 'landing' | 'footer' | 'get-app' | 'android' | 'settings' | 'card' | 'page' | 'banner' | 'account' | 'order' | 'sign-in' | 'app'
   | LandingPart | PushKind;
 /** Why a browser's alerts for a parcel link didn't turn on, as one fixed word ([ANALYTICS.md](../../docs/ANALYTICS.md)). */
 export type AlertsReason = 'blocked' | 'dismissed' | 'unsupported' | 'worker' | 'subscription' | 'offline' | 'refused' | 'server' | 'other';
@@ -40,7 +41,7 @@ export type ShopReason = ShopId | 'other';
  * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
 export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unverified' | 'provider';
-export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp;
+export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

@@ -26,7 +26,7 @@ type Page = 'home' | 'account' | 'inbox' | 'assistants';
  * go on, and after a provider's round trip they open again where the person was. Another account signing in instead
  * finds Settings open there with a word that nothing was done.
  */
-export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, onResetDemo, onOpenLanding, apiAuth, signIn }: {
+export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, onResetDemo, onOpenLanding, apiAuth, signIn, openAt }: {
   email?: string;
   onExport?: () => Promise<void>;
   onDelete?: (confirmation: string) => Promise<void>;
@@ -37,6 +37,8 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
   onOpenLanding?: () => void;
   apiAuth?: ApiAuth;
   signIn?: SignInMethods;
+  /** Opens Settings on a page, each time `at` changes: Add's Emails and ChatGPT ask for theirs. */
+  openAt?: { page: 'inbox' | 'assistants'; at: number };
 }) {
   const { t } = useI18n();
   const site = useSite();
@@ -92,6 +94,16 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
     if (!same) setOtherAccount(true);
     else if (email) { setConfirmingDelete(true); setConfirmation(email); }
   }, [apiAuth, email]);
+
+  // Asked from outside, Settings open on that page.
+  const openedAt = useRef(openAt?.at);
+  useEffect(() => {
+    if (!openAt || openAt.at === openedAt.current) return;
+    openedAt.current = openAt.at;
+    setOpen(true);
+    setPage(openAt.page);
+    requestAnimationFrame(() => heading.current?.focus());
+  }, [openAt]);
 
   function navigate(next: Page) {
     const from = page;

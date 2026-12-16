@@ -1,5 +1,6 @@
 // What the front door reads the field and draws its answers with, the carrier catalog among it (`doorCode`): nothing but
 // that fetch imports this file.
+export { AddWays } from '../../components/AddWays';
 export { CarrierPickerSheet } from '../../components/CarrierPickerSheet';
 export { shopLinkReader } from '../../components/shopLink/useShopLinkReading';
 export { carrierChoiceSections, carrierChoiceTags, shapeCarrier, usedCarrierIds } from '../../lib/carrierPicker';

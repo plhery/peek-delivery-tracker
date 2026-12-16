@@ -1734,6 +1734,24 @@ describe('FrontDoor: on this device', () => {
   });
 });
 
+describe('FrontDoor: Add’s other ways for a guest', () => {
+  const site: Site = { ...PEEK_SITE, emailImport: true, assistants: true };
+
+  it('offers them under the field once the device holds parcels, and sends Emails and ChatGPT to sign in', async () => {
+    rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView(), now: Date.now() });
+    const { user } = door(site);
+    expect(await screen.findByText('or let Peek add them')).toBeVisible();
+    await user.click(screen.getByRole('button', { name: 'ChatGPT' }));
+    expect(onSignIn).toHaveBeenCalledOnce();
+  });
+
+  it('leaves them to the landing on a first visit', async () => {
+    const { field } = door(site);
+    await waitFor(() => expect(field).toBeEnabled());
+    expect(screen.queryByText('or let Peek add them')).not.toBeInTheDocument();
+  });
+});
+
 describe('FrontDoor: the landing', () => {
   const hero = () => document.querySelector<HTMLElement>('.door-hero')!;
   const sample = () => document.querySelector('.door-sample[data-on] .door-sample__text')?.textContent ?? null;

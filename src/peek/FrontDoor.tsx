@@ -495,6 +495,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
             </div>
           </form>
           <p className="sr-only" role="status">{opening ? t('door.opening') : ''}</p>
+          {/* A guest's Add: the other ways, once Peek holds their parcels or runs installed; a first visit has the landing's. */}
+          {works && account !== 'signed-in' && (!firstVisit || app) && !opening && <works.AddWays className="door-ways" signedIn={false} onOpen={onSignIn} />}
           {pip && !poster && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written} happy={beat.phase === 'found'}
             hop={answered} named={!covered} onOpening={() => { setUnboxing(true); sample.current = startSample(locale); }}
             onOpen={() => void sample.current?.then(onSample)} />}

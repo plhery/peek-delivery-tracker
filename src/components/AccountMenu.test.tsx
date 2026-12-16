@@ -1,5 +1,6 @@
-import { screen } from '@testing-library/react';
-import { renderOnPeek } from '../test/site';
+import { render, screen, waitFor } from '@testing-library/react';
+import { PEEK_SITE, renderOnPeek } from '../test/site';
+import { SiteProvider } from '../SiteContext';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { StrictMode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
@@ -264,5 +265,25 @@ describe('AccountMenu', () => {
     expect(screen.getByRole('button', { name: 'Delete account' })).toBeInTheDocument();
     expect(onDelete).not.toHaveBeenCalled();
     expect(note()).toBeNull();
+  });
+  it('opens on Add parcels by email or Assistants each time Add asks for it', async () => {
+    const { readAddByEmail } = await import('../lib/addByEmail');
+    const { readAssistants } = await import('../lib/assistants');
+    vi.mocked(readAddByEmail).mockReturnValue(new Promise(() => {}));
+    vi.mocked(readAssistants).mockReturnValue(new Promise(() => {}));
+    const user = userEvent.setup();
+    const site = { ...PEEK_SITE, emailImport: true, assistants: true };
+    const menu = (openAt?: { page: 'inbox' | 'assistants'; at: number }) =>
+      <SiteProvider site={site}><AccountMenu email="owner@example.test" apiAuth={apiAuth} openAt={openAt} /></SiteProvider>;
+    const view = render(menu());
+    expect(screen.queryByRole('heading', { name: 'Add parcels by email' })).not.toBeInTheDocument();
+    view.rerender(menu({ page: 'inbox', at: 1 }));
+    const heading = await screen.findByRole('heading', { name: 'Add parcels by email' });
+    await waitFor(() => expect(heading).toHaveFocus());
+    await user.click(screen.getByRole('button', { name: 'Close' }));
+    view.rerender(menu({ page: 'inbox', at: 1 }));
+    expect(screen.queryByRole('heading', { name: 'Add parcels by email' })).not.toBeInTheDocument();
+    view.rerender(menu({ page: 'assistants', at: 2 }));
+    expect(await screen.findByRole('heading', { name: 'Assistants' })).toBeInTheDocument();
   });
 });

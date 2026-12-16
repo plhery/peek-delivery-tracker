@@ -2,13 +2,14 @@
   "shop": "temu",
   "name": "Temu",
   "schema": 1,
-  "version": "2026-12-14.2",
+  "version": "2026-12-16.1",
   "enabled": true,
   "paths": {
     "signIn": ["/login.html"],
     "checks": [],
     "orders": "/bgt_orders.html",
     "track": "/bgst_express.html",
+    "share": "/bgst_express.html",
     "language": "^/[a-z]{2}(?:-[a-z]{2})?(?=/)"
   },
   "codes": {},

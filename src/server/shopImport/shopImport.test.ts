@@ -53,6 +53,16 @@ describe('the rules', () => {
     expect(() => checkShopRules({ ...amazon, codes: { SHIPPED: 'flying' } })).toThrow('codes');
     expect(() => checkShopRules({ ...amazon, sites: [{ site: 'amazon.fr', hosts: ['www.amazon.fr'], enabled: false }] })).toThrow('says why');
     expect(() => checkShopRules({ ...amazon, sites: [...amazon.sites, amazon.sites[0]] })).toThrow('twice');
+    // Each page path the apps' contract requires, without which they drop the shop.
+    const contract = JSON.parse(readFileSync(join(__dirname, '../../../contracts/openapi.json'), 'utf8')) as {
+      components: { schemas: { ShopImportRules: { properties: { paths: { required: string[] } } } } };
+    };
+    const required = contract.components.schemas.ShopImportRules.properties.paths.required;
+    for (const name of files) expect(Object.keys((json(name) as { paths: object }).paths), name).toEqual(expect.arrayContaining(required));
+    const withoutShare = { ...amazon.paths as Record<string, unknown> };
+    delete withoutShare.share;
+    expect(() => checkShopRules({ ...amazon, paths: withoutShare })).toThrow('paths needs');
+    expect(() => checkShopRules({ ...amazon, paths: undefined })).toThrow('paths needs');
     const temu = SHOP_RULES.find((rules) => rules.shop === 'temu')!;
     const orders = (temu.read as { orders: { state: Record<string, unknown> } }).orders;
     const withState = (changed: Record<string, unknown>) => ({ ...temu, read: { ...temu.read as object, orders: { ...orders, state: { ...orders.state, ...changed } } } });

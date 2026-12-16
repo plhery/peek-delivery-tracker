@@ -97,6 +97,14 @@ export function checkShopRules(rules: unknown): ShopRules {
     if (typeof entry!.enabled !== 'boolean') fail(`${name}: enabled must be true or false`);
     if (entry!.enabled === false && typeof entry!.reason !== 'string') fail(`${name}: a disabled site says why`);
   }
+  // Every path the apps' contract requires (contracts/openapi.json, ShopImportRules.paths): an app drops a shop that
+  // lacks one. A shop with no page of its own to share a parcel from gives its Track pages' path as `share`.
+  const paths = value.paths as Record<string, unknown> | undefined;
+  const pathList = (entry: unknown) => Array.isArray(entry) && entry.every((path) => typeof path === 'string');
+  if (!paths || typeof paths !== 'object' || !pathList(paths.signIn) || !pathList(paths.checks)
+    || ['orders', 'track', 'share'].some((key) => typeof paths[key] !== 'string')) {
+    fail('paths needs signIn and checks, each a list, and orders, track and share, each a path');
+  }
   // The stages an orders page's own JSON gives: an order's (`state.stage`) and a package's (`state.package.stage`).
   const state = (value.read as { orders?: { state?: Record<string, unknown> } } | undefined)?.orders?.state;
   const stageCodes = (rule: unknown): unknown[] => Object.values((rule as { codes?: object } | undefined)?.codes ?? {});

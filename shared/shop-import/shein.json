@@ -2,7 +2,7 @@
   "shop": "shein",
   "name": "Shein",
   "schema": 1,
-  "version": "2026-12-14.2",
+  "version": "2026-12-16.1",
   "enabled": true,
   "paths": {
     "signIn": [
@@ -12,6 +12,7 @@
     "checks": [],
     "orders": "/user/orders/list",
     "track": "/orders/track",
+    "share": "/orders/track",
     "language": "^/(?!user/|orders/)[a-z]{2,4}(?=/)"
   },
   "codes": {},

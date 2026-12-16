@@ -13,7 +13,9 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
 ## What a shop is made of
 
 - `shared/shop-import/<shop>.json`, its **rules**: data, never code. `paths` say which page
-  is the sign-in, a check, the orders and a Track page; `sites` list each country's site and
+  is the sign-in, a check, the orders, a Track page and the page a parcel is shared from
+  (`share`; the Track page's path where the shop has none), each of which the apps need to
+  list the shop; `sites` list each country's site and
   hosts; `read` says where an order's number, day, items, stage and packages are, and on a
   Track page the tracking number, carrier and updates. A page built from JSON one of its
   scripts assigns is read from that JSON (`read.orders.state`, `read.track.state`), by JSON

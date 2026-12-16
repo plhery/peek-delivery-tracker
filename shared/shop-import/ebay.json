@@ -2,7 +2,7 @@
   "shop": "ebay",
   "name": "eBay",
   "schema": 1,
-  "version": "2026-12-14.2",
+  "version": "2026-12-16.1",
   "enabled": true,
   "paths": {
     "signIn": [
@@ -14,7 +14,8 @@
       "/splashui/challenge"
     ],
     "orders": "/mye/myebay/purchase",
-    "track": "/ord/show"
+    "track": "/ord/show",
+    "share": "/ord/show"
   },
   "codes": {
     "COMPLETED": "delivered"

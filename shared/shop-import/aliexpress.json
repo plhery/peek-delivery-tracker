@@ -2,7 +2,7 @@
   "shop": "aliexpress",
   "name": "AliExpress",
   "schema": 1,
-  "version": "2026-12-13.1",
+  "version": "2026-12-16.1",
   "enabled": true,
   "samples": true,
   "paths": {
@@ -14,7 +14,8 @@
       "/_____tmd_____/punish"
     ],
     "orders": "/p/order/index.html",
-    "track": "/s/ae-tracking/index"
+    "track": "/s/ae-tracking/index",
+    "share": "/s/ae-tracking/index"
   },
   "codes": {},
   "sites": [

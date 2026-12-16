@@ -1,5 +1,5 @@
 // What the image's `migrate` command does, without a database: its arguments and settings, which migrations are pending,
-// where `migrate` stops and how it exits (docs/DEPLOYMENT.md). run.ts carries it out.
+// where `migrate` stops and how it exits (docs/SELF-HOSTING.md). run.ts carries it out.
 
 export const AFTER_SERVER_LINE = '-- After its server.';
 

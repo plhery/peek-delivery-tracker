@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Upgrades a database from one server image to another as a self-hosted instance does (docs/DEPLOYMENT.md): builds the
+# Upgrades a database from one server image to another as a self-hosted instance does (docs/SELF-HOSTING.md): builds the
 # old image's database, then runs the new image's `migrate`, `migrate --after-server` and `migrate status`.
 #
 #   TEST_DATABASE_URL=postgresql://… scripts/test-image-upgrade.sh <old image> <new image>

@@ -1,7 +1,7 @@
 // Keeps the static files of earlier builds, so that a page of one build gets its scripts from a server of another.
 //
 // While a deployment starts, the old container and the new one answer in turn, and afterwards only the new one: a page
-// of either build may ask either server for its files, and a server has only its own build's (docs/DEPLOYMENT.md).
+// of either build may ask either server for its files, and a server has only its own build's (docs/SELF-HOSTING.md).
 // With `STATIC_ARCHIVE_DIR` naming a folder every container of the site mounts (a volume), each server adds its
 // build's files there as it starts, before it listens, and `precompressed-static.mjs` serves from there a file of
 // another build that its own lacks. A server started later adds its files there too, so the one still answering

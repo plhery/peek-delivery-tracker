@@ -1,0 +1,166 @@
+# Self-hosting
+
+Peek is one long-running container: the web app, the API and the worker that keeps checking
+carriers. Next to it, it needs a Supabase stack (Auth, PostgREST, Postgres 16 or newer) and HTTPS.
+This page takes a server of your own from an empty host to running and upgrading it.
+[Deployment](DEPLOYMENT.md) has the optional services and how a server shuts down and moves.
+
+## What you need
+
+- A Supabase stack and a tested backup/restore path.
+- SMTP with an authenticated sending domain, if email sign-in or the delivery email is on.
+- A host that keeps a container running. Serverless won't work: the worker must stay
+  alive.
+- Optional: stable VAPID keys (Web Push), an APNs key with an Apple team (iPhone
+  notifications and Live Activities), and a Firebase service account (Android notifications).
+
+Never pass the service-role, VAPID private, SMTP, APNs, FCM or carrier credentials as build
+arguments.
+
+## 1. The image
+
+Peek's published image, `ghcr.io/plhery/delivery-tracker`, saves building your own. It is built
+for amd64 (x86-64) only, with peektracker.com's public Supabase values and sign-in methods as
+defaults, which the first block of your settings replaces (step 4). Besides a tag per commit, it
+has two slower channels. Every night the newest `main` commit that passed CI is also tagged `nightly` and `<YYYY.MM.DD>-nightly`, and every Monday
+`weekly` and `<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that lists the
+week's commits; a channel stays where it is while `main`'s latest CI run failed
+([server-channels.yml](../.github/workflows/server-channels.yml)). Before a channel moves,
+[server-upgrade.yml](../.github/workflows/server-upgrade.yml) builds the `weekly` image's database
+and upgrades it with the new image's `migrate` ([test-image-upgrade.sh](../scripts/test-image-upgrade.sh));
+when that fails, the channel stays too. Pull the channel's tag to
+follow it, or pin a dated tag: Renovate updates a dated tag only to newer ones with the same suffix.
+
+**Your own build.** Public Supabase values can be passed as build arguments, or omitted at build
+time (`docker build -t delivery-tracker .`) and supplied at runtime (step 4):
+
+```bash
+docker build \
+  --build-arg NEXT_PUBLIC_SUPABASE_URL=https://supabase.example.com \
+  --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_example \
+  -t delivery-tracker .
+```
+
+The build fails early unless API mode is on and, when public build values are passed, both
+Supabase values are present and at least one sign-in method is enabled. Keep public values passed
+at build time aligned with the server's runtime Supabase project.
+
+`IMAGE_COMMIT` is an optional build argument too: the full commit the image is built from.
+It names the Sentry release, unless the platform sets `IMAGE_COMMIT` at runtime, and
+`GET /health/live` gives it as `commit`.
+
+Next.js compresses what it sends with gzip, as it answers. The build also writes a Brotli copy
+(`.br`) of every script and stylesheet into the self-contained server, at Brotli's highest level,
+which is too slow to run per request. The image starts the server with
+`node --import ./precompressed-static.mjs server.js`, and `npm start` does the same: the preload
+([scripts/precompressed-static.mjs](../scripts/precompressed-static.mjs)) sends those copies, with
+the headers Next.js gives the files, to browsers that take Brotli, and leaves every other request
+to Next.js. Cloudflare passes them on as they are. A server started without it sends gzip
+throughout.
+
+## 2. The database
+
+Back up, then apply every `supabase/migrations/*.sql` in filename order, each in its own
+transaction, stopping at the first error. The image does it for you: it carries its migrations and
+a `migrate` command, which nothing runs by itself, neither the image's start nor a deployment.
+Back up, then run the image you are about to start, with `MIGRATION_DATABASE_URL` set in your shell to a direct or
+session-mode connection (the command holds a session advisory lock, which a transaction-mode
+pooler loses); add `--network host` to reach a database on the same host. With Peek's published
+image, or your own build in its place:
+
+```bash
+docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/plhery/delivery-tracker:<tag> migrate status
+docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/plhery/delivery-tracker:<tag> migrate
+```
+
+`migrate` applies the migrations `public.applied_migrations` lacks, in filename order, each in
+a transaction of its own with a lock timeout of 4 s and a statement timeout of 10 minutes
+(`MIGRATION_STATEMENT_TIMEOUT_SECONDS`). One that cannot have its locks is rolled back and tried
+again, up to five times 10 s apart (`MIGRATION_LOCK_TRIES`, `MIGRATION_LOCK_RETRY_SECONDS`); any
+other error rolls it back and stops. A second `migrate` waits up to 60 s for the first
+(`MIGRATION_LOCK_WAIT_SECONDS`). It stops before the first migration that follows its server:
+start the new server, and once it serves, run `migrate --after-server`. `migrate status` changes
+nothing. Both exit with 0 when nothing is left, 3 when only migrations that follow their server
+are, 4 (`status` only) when `migrate` has some to apply, 2 on a usage error and 1 on any failure,
+including a database that records migrations the image lacks: an older image applies nothing.
+
+A running server checks too: at start, and every 10 minutes while some are missing, it logs which of
+its image's migrations the database lacks, and `/health` counts them (step 4).
+
+## 3. Sign-in
+
+Follow [AUTHENTICATION.md](AUTHENTICATION.md). In short:
+
+1. Set the Auth Site URL to the public origin and restrict redirect URLs.
+2. Enable email OTP and point the magic-link and confirmation templates at
+   `/auth-emails/magic-link.html`.
+3. Configure Google (and optionally Apple). Turn off a frontend method whose provider isn't
+   ready.
+4. For email: SPF, DKIM, DMARC, and the limits per client network.
+5. Leave session time-box and inactivity limits off, or set both to 30 days or more.
+
+## 4. Run it
+
+[`.env.example`](../.env.example) lists everything. Copy it to `.env`, fill in its first block,
+which every server needs, set the optional services you use (each is commented out, and off until
+set), and start the container:
+
+```bash
+docker run -d --name peek --restart unless-stopped \
+  --env-file .env -p 3000:3000 ghcr.io/plhery/delivery-tracker:weekly
+```
+
+With your own build, give its name in place of the published image's.
+
+The first block sets the sign-in methods with `AUTH_*`, which replace those built into the image
+(`NEXT_PUBLIC_AUTH_*` build arguments; the image turns on email sign-in by default). Public Supabase
+values built in with `--build-arg` are defaults too: runtime variables of the same names replace
+them. `SUPABASE_PUBLIC_URL` and `SUPABASE_PUBLISHABLE_KEY` give the pages their Supabase only in an
+image built without them.
+
+- Expose port `3000` behind HTTPS.
+- `GET /health` returns `{"ok": true}` when the database answers within 2.5 s and the
+  worker has polled or renewed a job in the last 120 s. Otherwise it returns 503, with
+  `{"ok": false, "starting": true}` until a server's worker first polls, in its first 120 s,
+  and `{"ok": false, "draining": true}` once the server is shutting down. Those two log at
+  info, any other 503 at error. While the database lacks migrations of the server's image, the answer
+  adds `migrations`: how many `migrate` applies (`missing`) and how many `migrate --after-server` does
+  (`afterServer`). They never fail the check; the server logs them at start and asks again every 10 minutes.
+  `GET /health/live` checks the process only, and names the image's commit.
+- Set `TRUST_PROXY_HEADERS=true` only if a trusted proxy overwrites `CF-Connecting-IP`,
+  `X-Real-IP` and `X-Forwarded-For`. Without it, every visitor without an account shares
+  one client allowance. With Cloudflare, keep IP geolocation enabled and overwrite
+  `CF-IPCountry` too: new parcel lookups use it as a weak country hint for carrier recognition.
+- Optional: `PUBLIC_LOOKUPS_PER_DAY` (default 15), `PUBLIC_LOOKUPS_NETWORK_PER_DAY`
+  (default 50) and `PUBLIC_LOOKUPS_GLOBAL_PER_DAY` (default 900) set how many parcels can be
+  looked up without an account per UTC day, per client, per IPv6 /48 and overall. `0` turns
+  lookups off.
+  Scrapers rotate through residential addresses, so only the overall allowances bound
+  them: keep them a small multiple of real use.
+- Optional: `COUNTING_KEY` keys the hash under which the server keeps each install's
+  counting id ([ANALYTICS.md](ANALYTICS.md)). Without it, a key made from the service key does,
+  and every install counts as new once that key changes. Setting it does so once too.
+- Optional: `PUBLIC_DETECTIONS_PER_DAY` (default 30) and
+  `PUBLIC_DETECTIONS_GLOBAL_PER_DAY` (default 300) set how many numbers carriers are
+  asked about before a lookup, without an account, per UTC day, per client and overall.
+  Past them, and with `0`, a carrier is detected from the number's shape only.
+- Set the platform's stop grace period to **30 s** (Coolify: *Stop Grace Period*).
+- Mount a volume at `/app/static-archive` that every container of the site shares (Coolify:
+  *Persistent Storage*, a volume). Each server copies its build's static files there as it
+  starts, before it listens, and answers a request for a file of another build from there
+  ([scripts/static-archive.mjs](../scripts/static-archive.mjs)). The folder keeps the files of
+  the last five builds and of every build replaced in the last 14 days. An empty volume takes
+  the folder's owner. `STATIC_ARCHIVE_DIR` names another folder. Without a shared volume,
+  each server has only its own build's files.
+- Don't set `NEXT_DEPLOYMENT_ID`: it changes every asset URL on each deploy, so returning
+  browsers re-download everything.
+
+After deploying, run `scripts/smoke-url.sh https://your-hostname` from outside the origin.
+
+## Optional services
+
+Each one is off until its settings are there, and [`.env.example`](../.env.example) lists them.
+[Deployment](DEPLOYMENT.md) has notifications (Web Push, APNs, Firebase) and the apps on your
+server, the delivery email, adding parcels by email, assistants (MCP), the site's name, apps and
+documents, browser verification, and moving to another host. Logs, Sentry and metrics are in
+[Observability](OBSERVABILITY.md), usage counts in [Analytics](ANALYTICS.md).

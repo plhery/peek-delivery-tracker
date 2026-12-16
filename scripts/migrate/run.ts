@@ -1,4 +1,4 @@
-// Carries out the image's `migrate` command against Postgres (docs/DEPLOYMENT.md); plan.ts decides what it applies.
+// Carries out the image's `migrate` command against Postgres (docs/SELF-HOSTING.md); plan.ts decides what it applies.
 import { readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { setTimeout as sleep } from 'node:timers/promises';

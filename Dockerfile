@@ -27,7 +27,7 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run validate:production-config \
     && npm run build
-# The `migrate` command, one script with its Postgres client (docs/DEPLOYMENT.md).
+# The `migrate` command, one script with its Postgres client (docs/SELF-HOSTING.md).
 RUN node scripts/migrate/bundle.mjs /app/migrate.mjs
 
 FROM node:26-trixie-slim@sha256:36793bcbb160a6a16cede1e62b93f84e26b78a972a8a4c0b879c1c12f22761ec AS runtime
@@ -44,7 +44,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl chromium c
     && groupadd --system --gid 10001 delivery \
     && useradd --system --uid 10001 --gid delivery --create-home delivery \
     && install -d -o delivery -g delivery /app/static-archive
-# `migrate` applies the image's migrations to MIGRATION_DATABASE_URL (docs/DEPLOYMENT.md). Only someone who types it
+# `migrate` applies the image's migrations to MIGRATION_DATABASE_URL (docs/SELF-HOSTING.md). Only someone who types it
 # runs it: neither the image's start nor the deployment calls it.
 RUN printf '#!/bin/sh\nexec node /app/migrate.mjs "$@"\n' > /usr/local/bin/migrate \
     && chmod 755 /usr/local/bin/migrate
@@ -56,7 +56,7 @@ COPY supabase/migrations ./supabase/migrations
 ARG IMAGE_COMMIT
 ENV IMAGE_COMMIT=$IMAGE_COMMIT
 # Mount a volume here that every container of the site shares: while a deployment starts, the old and the new
-# container then serve each other's scripts (docs/DEPLOYMENT.md). An empty volume takes the folder's owner.
+# container then serve each other's scripts (docs/SELF-HOSTING.md). An empty volume takes the folder's owner.
 ENV STATIC_ARCHIVE_DIR=/app/static-archive
 USER delivery
 EXPOSE 3000
@@ -65,5 +65,5 @@ HEALTHCHECK --interval=15s --timeout=5s --start-period=20s --retries=5 \
 # Reap the helper processes left by browser lookups.
 ENTRYPOINT ["/usr/bin/tini", "--"]
 # The preload serves the scripts and stylesheets compressed with Brotli at build time, and the static files of
-# earlier builds (docs/DEPLOYMENT.md).
+# earlier builds (docs/SELF-HOSTING.md).
 CMD ["node", "--import", "./precompressed-static.mjs", "server.js"]

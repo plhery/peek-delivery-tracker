@@ -1,28 +1,18 @@
 # Deployment
 
 The app is one long-running Next.js container: web, API and background worker. It needs
-Supabase (Auth, PostgREST, Postgres 16+) and HTTPS. The Docker image uses Debian across
+Supabase (Auth, PostgREST, Postgres 16+) and HTTPS. To run one of your own, start with
+[Self-hosting](SELF-HOSTING.md); this page has the optional services, how a server shuts down and
+moves, and how Peek's own site is built, deployed and run. The Docker image uses Debian across
 its build and runtime stages, installs Chromium for tracking, and reaps browser helper
 processes with Tini. Update the image and deploy it to change the browser runtime.
 The official instance runs at
 `https://peektracker.com`, behind Cloudflare.
 
-## Requirements
+## Database migrations
 
-- A Supabase stack and a tested backup/restore path.
-- SMTP with an authenticated sending domain, if email sign-in or the delivery email is on.
-- A host that can build the `Dockerfile` and keep the container running. Serverless
-  won't work: the worker must stay alive.
-- Optional: stable VAPID keys (Web Push), an APNs key with an Apple team (iPhone
-  notifications and Live Activities), and a Firebase service account (Android notifications).
-
-Never pass the service-role, VAPID private, SMTP, APNs, FCM or carrier credentials as build
-arguments.
-
-## 1. Database
-
-Back up, then apply every `supabase/migrations/*.sql` in filename order, stopping at the
-first error; the server image's `migrate` command does this for you (below). CI applies the
+A server's database takes every `supabase/migrations/*.sql` in filename order
+([Self-hosting](SELF-HOSTING.md) has how). CI applies the
 full history to a clean Postgres 16 and runs the RLS assertions, then applies it again with
 `migrate`. To do the same locally, point `TEST_DATABASE_URL` at a disposable database and
 run `scripts/test-migrations.sh`. It first refuses two migrations with the same number
@@ -57,29 +47,6 @@ as the dry run and the apply do. A query left running holds its locks too,
 and killing the local `psql` or `ssh` does not stop it on the server, so a query run by hand
 on production sets `statement_timeout`.
 
-**From the image.** The server image carries its migrations and a `migrate` command. Nothing
-runs it by itself, neither the image's start nor the deployment. Back up, then run the image
-you are about to start, with `MIGRATION_DATABASE_URL` set in your shell to a direct or
-session-mode connection (the command holds a session advisory lock, which a transaction-mode
-pooler loses); add `--network host` to reach a database on the same host. With Peek's published
-image (its tags are under Deploying from CI below), or your own build in its place:
-
-```bash
-docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/plhery/delivery-tracker:<tag> migrate status
-docker run --rm -e MIGRATION_DATABASE_URL ghcr.io/plhery/delivery-tracker:<tag> migrate
-```
-
-`migrate` applies the migrations `public.applied_migrations` lacks, in filename order, each in
-a transaction of its own with the lock timeout above and a statement timeout of 10 minutes
-(`MIGRATION_STATEMENT_TIMEOUT_SECONDS`). One that cannot have its locks is rolled back and tried
-again, up to five times 10 s apart (`MIGRATION_LOCK_TRIES`, `MIGRATION_LOCK_RETRY_SECONDS`); any
-other error rolls it back and stops. A second `migrate` waits up to 60 s for the first
-(`MIGRATION_LOCK_WAIT_SECONDS`). It stops before the first migration that follows its server:
-start the new server, and once it serves, run `migrate --after-server`. `migrate status` changes
-nothing. Both exit with 0 when nothing is left, 3 when only migrations that follow their server
-are, 4 (`status` only) when `migrate` has some to apply, 2 on a usage error and 1 on any failure,
-including a database that records migrations the image lacks: an older image applies nothing.
-
 Supabase grants every table, sequence and function a migration creates in `public` to
 `anon`, `authenticated` and `service_role`. A migration revokes what it does not mean to
 give, and [`client_access.sql`](../supabase/tests/client_access.sql) lists what a client
@@ -90,46 +57,9 @@ migration, then server, then app. Until an updated iPhone app first reaches
 `/api/carriers` it uses its bundled catalog, so an older server can still reject what the
 new app sends.
 
-## 2. Auth and email
+## Notifications and the apps
 
-Follow [AUTHENTICATION.md](AUTHENTICATION.md). In short:
-
-1. Set the Auth Site URL to the public origin and restrict redirect URLs.
-2. Enable email OTP and point the magic-link and confirmation templates at
-   `/auth-emails/magic-link.html`.
-3. Configure Google (and optionally Apple). Turn off a frontend method whose provider isn't
-   ready.
-4. For email: SPF, DKIM, DMARC, and the limits per client network.
-5. Leave session time-box and inactivity limits off, or set both to 30 days or more.
-
-## 3. Build and run
-
-Public Supabase values can be passed as build arguments, or omitted at build time (`docker build -t delivery-tracker .`) and supplied at runtime through `SUPABASE_PUBLIC_URL` (or runtime `NEXT_PUBLIC_SUPABASE_URL`), `SUPABASE_PUBLISHABLE_KEY` and `AUTH_*`:
-
-```bash
-docker build \
-  --build-arg NEXT_PUBLIC_SUPABASE_URL=https://supabase.example.com \
-  --build-arg NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_example \
-  -t delivery-tracker .
-```
-
-The build fails early unless API mode is on and, when public build values are passed, both Supabase values are present and at least one sign-in method is enabled.
-
-`IMAGE_COMMIT` is an optional build argument too: the full commit the image is built from.
-It names the Sentry release, unless the platform sets `IMAGE_COMMIT` at runtime, and
-`GET /health/live` gives it as `commit`.
-
-Next.js compresses what it sends with gzip, as it answers. The build also writes a Brotli copy
-(`.br`) of every script and stylesheet into the self-contained server, at Brotli's highest level,
-which is too slow to run per request. The image starts the server with
-`node --import ./precompressed-static.mjs server.js`, and `npm start` does the same: the preload
-([scripts/precompressed-static.mjs](../scripts/precompressed-static.mjs)) sends those copies, with
-the headers Next.js gives the files, to browsers that take Brotli, and leaves every other request
-to Next.js. Cloudflare passes them on as they are. A server started without it sends gzip
-throughout.
-
-At runtime, set the server Supabase values and `SUPABASE_SERVICE_ROLE_KEY`. Push is
-optional:
+Push is optional:
 
 - Web Push: `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (the canonical origin
   when unset; the keys need one of the two). Push services take a `mailto:` address or an
@@ -201,17 +131,6 @@ relay stays on.
 
 Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
 `server_startup_failed` line names the setting in `reason`.
-[`.env.example`](../.env.example) lists everything. Copy it to `.env`, fill in its first block,
-which every server needs, set the optional services you use (each is commented out, and off until
-set), and start the container:
-
-```bash
-docker run -d --name delivery-tracker --restart unless-stopped \
-  --env-file .env -p 3000:3000 delivery-tracker
-```
-
-When public Supabase values are passed at build time, keep them aligned with the server's runtime
-Supabase project.
 
 **Links that open in the iPhone app.** `/.well-known/apple-app-site-association` lets iOS
 open parcel links and invitations (`/p/…`, `/i/…`, `/invite`) in the app. It names the app
@@ -233,45 +152,6 @@ parcel links and invitations (`/p/…`, `/i/…`, `/invite`) in the Microsoft St
 package family name `WINDOWS_APP_PACKAGE_FAMILY_NAME` gives, as Partner Center's Product
 identity shows it. The package claims the host ([docs/microsoft-store](microsoft-store/README.md));
 the file says which links. Without it the file answers 404.
-
-- Expose port `3000` behind HTTPS.
-- `GET /health` returns `{"ok": true}` when the database answers within 2.5 s and the
-  worker has polled or renewed a job in the last 120 s. Otherwise it returns 503, with
-  `{"ok": false, "starting": true}` until a server's worker first polls, in its first 120 s,
-  and `{"ok": false, "draining": true}` once the server is shutting down. Those two log at
-  info, any other 503 at error. While the database lacks migrations of the server's image, the answer
-  adds `migrations`: how many `migrate` applies (`missing`) and how many `migrate --after-server` does
-  (`afterServer`). They never fail the check; the server logs them at start and asks again every 10 minutes.
-  `GET /health/live` checks the process only, and names the image's commit.
-- Set `TRUST_PROXY_HEADERS=true` only if a trusted proxy overwrites `CF-Connecting-IP`,
-  `X-Real-IP` and `X-Forwarded-For`. Without it, every visitor without an account shares
-  one client allowance. With Cloudflare, keep IP geolocation enabled and overwrite
-  `CF-IPCountry` too: new parcel lookups use it as a weak country hint for carrier recognition.
-- Optional: `PUBLIC_LOOKUPS_PER_DAY` (default 15), `PUBLIC_LOOKUPS_NETWORK_PER_DAY`
-  (default 50) and `PUBLIC_LOOKUPS_GLOBAL_PER_DAY` (default 900) set how many parcels can be
-  looked up without an account per UTC day, per client, per IPv6 /48 and overall. `0` turns
-  lookups off.
-  Scrapers rotate through residential addresses, so only the overall allowances bound
-  them: keep them a small multiple of real use.
-- Optional: `COUNTING_KEY` keys the hash under which the server keeps each install's
-  counting id ([ANALYTICS.md](ANALYTICS.md)). Without it, a key made from the service key does,
-  and every install counts as new once that key changes. Setting it does so once too.
-- Optional: `PUBLIC_DETECTIONS_PER_DAY` (default 30) and
-  `PUBLIC_DETECTIONS_GLOBAL_PER_DAY` (default 300) set how many numbers carriers are
-  asked about before a lookup, without an account, per UTC day, per client and overall.
-  Past them, and with `0`, a carrier is detected from the number's shape only.
-- Set the platform's stop grace period to **30 s** (Coolify: *Stop Grace Period*).
-- Mount a volume at `/app/static-archive` that every container of the site shares (Coolify:
-  *Persistent Storage*, a volume). Each server copies its build's static files there as it
-  starts, before it listens, and answers a request for a file of another build from there
-  ([scripts/static-archive.mjs](../scripts/static-archive.mjs)). The folder keeps the files of
-  the last five builds and of every build replaced in the last 14 days. An empty volume takes
-  the folder's owner. `STATIC_ARCHIVE_DIR` names another folder. Without a shared volume,
-  each server has only its own build's files.
-- Don't set `NEXT_DEPLOYMENT_ID`: it changes every asset URL on each deploy, so returning
-  browsers re-download everything.
-
-After deploying, run `scripts/smoke-url.sh https://your-hostname` from outside the origin.
 
 ## Deploying from CI
 
@@ -299,21 +179,11 @@ in the repository:
   and a `production` deploy. Without a repository integration in Sentry the commits are
   read from git. A failure there is shown but never fails the deploy.
 
-Self-hosted instances can run Peek's published image, `ghcr.io/plhery/delivery-tracker`, instead
-of building their own. It is built with peektracker.com's public Supabase values and sign-in methods
-as defaults, so set `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and the
-`AUTH_*` methods at runtime: an image built with public values ignores `SUPABASE_PUBLIC_URL` and
-`SUPABASE_PUBLISHABLE_KEY`. It can follow a slower channel than the per-commit tags. Every night the newest
-`main` commit that passed CI is also tagged `nightly` and `<YYYY.MM.DD>-nightly`, and every Monday
-`weekly` and `<YYYY.MM.DD>-weekly`, with a `server-<YYYY.MM.DD>-weekly` release that lists the
-week's commits; a channel stays where it is while `main`'s latest CI run failed
-([server-channels.yml](../.github/workflows/server-channels.yml)). Before a channel moves,
-[server-upgrade.yml](../.github/workflows/server-upgrade.yml) builds the `weekly` image's database
-and upgrades it with the new image's `migrate` ([test-image-upgrade.sh](../scripts/test-image-upgrade.sh));
-when that fails, the channel stays too. Run it by hand with
-`gh workflow run server-upgrade.yml -f from=<tag> -f to=<tag>`. Pull the channel's tag to
-follow it, or pin a dated tag: Renovate updates a dated tag only to newer ones with the same suffix.
-GitHub runs that schedule late or not at all, so two timers on the netcup server,
+The nightly and weekly channels of the published image ([Self-hosting](SELF-HOSTING.md)) move
+by [server-channels.yml](../.github/workflows/server-channels.yml), once
+[server-upgrade.yml](../.github/workflows/server-upgrade.yml) has upgraded a `weekly` database with
+the new image. Run that by hand with `gh workflow run server-upgrade.yml -f from=<tag> -f to=<tag>`.
+GitHub runs the channels' schedule late or not at all, so two timers on the netcup server,
 `peek-channel-dispatch-nightly.timer` and `peek-channel-dispatch-weekly.timer`, also start the workflow
 at its scheduled times, 02:17 UTC every day and 02:47 UTC on Mondays. The schedule stays as a backup: a
 second run for a channel that has already moved ends at once.
@@ -657,7 +527,7 @@ something is open or being typed. It comes back to the same tab, parcel and scro
 position.
 
 While the new container takes over, the two builds answer in turn for some seconds. Each
-serves the other's scripts from the volume they share (section 3), and the old build's stay
+serves the other's scripts from the volume they share ([Self-hosting](SELF-HOSTING.md)), and the old build's stay
 there afterwards. Where a script is missing all the same, on a server without that volume
 or in a tab open longer than the volume keeps its build, the worker and the page cope. The
 worker precaches every script and stylesheet, whatever its size, and keeps a page only when

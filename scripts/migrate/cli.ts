@@ -1,4 +1,4 @@
-// The server image's `migrate` command (docs/DEPLOYMENT.md). It runs only when someone types it: nothing in the
+// The server image's `migrate` command (docs/SELF-HOSTING.md). It runs only when someone types it: nothing in the
 // image's start or the deployment calls it. bundle.mjs builds it into one script, pg included.
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

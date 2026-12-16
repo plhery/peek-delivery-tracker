@@ -165,7 +165,7 @@ the package and the listing.
 
 Peek is one long-running container: the web app, the API and the worker that keeps
 checking carriers. Next to it, it needs Supabase for sign-in and Postgres. This is the
-short path; [Deployment](docs/DEPLOYMENT.md) has every step in full.
+short path; [Self-hosting](docs/SELF-HOSTING.md) has every step in full.
 
 **You need**
 
@@ -185,7 +185,7 @@ bundle (`CarrierCatalog.json` and `Reading.json`), are licensed under
 
 **The database.** Apply every file in [`supabase/migrations`](supabase/migrations) in
 filename order, each in its own transaction, stopping at the first error, or let the server
-image's `migrate` command do it ([Deployment](docs/DEPLOYMENT.md)). To try them
+image's `migrate` command do it ([Self-hosting](docs/SELF-HOSTING.md)). To try them
 first, point `TEST_DATABASE_URL` at a throwaway Postgres 16 and run
 `scripts/test-migrations.sh`: it applies them all and runs the access tests.
 
@@ -207,17 +207,10 @@ docker run -d --name peek --restart unless-stopped --env-file .env -p 3000:3000 
 ```
 
 Or skip the build and run Peek's published image, `ghcr.io/plhery/delivery-tracker`, at
-`weekly`, `nightly` or a dated tag ([Deployment](docs/DEPLOYMENT.md)), with the same `.env`:
+`weekly`, `nightly` or a dated tag ([Self-hosting](docs/SELF-HOSTING.md)), with the same `.env`:
 its first block replaces the peektracker.com Supabase values and sign-in methods the image
 is built with.
-
-The image turns on the API and email sign-in by default; `AUTH_*` runtime variables (or
-`NEXT_PUBLIC_AUTH_*` build arguments) change the sign-in methods. Public Supabase values
-built in with `--build-arg NEXT_PUBLIC_SUPABASE_URL=…` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=…`
-are defaults: runtime variables of the same names replace them, and `SUPABASE_PUBLIC_URL` /
-`SUPABASE_PUBLISHABLE_KEY` are read only by an image built without them. `GET /health`
-answers 200 once the database answers and the worker runs, and `scripts/smoke-url.sh
-https://your-host` checks the site from outside.
+Once it answers, `scripts/smoke-url.sh https://your-host` checks the site from outside.
 
 **Optional.** Notifications (Web Push, APNs, Firebase), the delivery email, adding
 parcels by email, assistants (MCP), usage analytics (Umami), Sentry, Turnstile, and
@@ -258,7 +251,8 @@ the carrier checks and the notifications.
 - [Architecture](docs/ARCHITECTURE.md): how the pieces fit, and who can see what
 - [Scraper package](docs/SCRAPER.md): what Peek takes from the scraper, and how it updates
 - [Routing](docs/ROUTING.md): where a refresh looks for a parcel's history
-- [Deployment](docs/DEPLOYMENT.md): hosting, upgrades, operations
+- [Self-hosting](docs/SELF-HOSTING.md): a server of your own, from the image to upgrades
+- [Deployment](docs/DEPLOYMENT.md): optional services, Peek's own deploys, operations
 - [Authentication](docs/AUTHENTICATION.md): Google, Apple, email and custom OIDC sign-in
 - [Observability](docs/OBSERVABILITY.md): logs, audit tables, Sentry, metrics
 - [Passport](docs/PASSPORT.md): how deliveries become stamps and countries

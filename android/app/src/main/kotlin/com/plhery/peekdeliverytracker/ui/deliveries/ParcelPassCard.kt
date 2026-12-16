@@ -436,10 +436,11 @@ private fun androidx.compose.ui.layout.MeasureScope.trailingRoute(
  * over Peek AI's 2 points apart, and all on top, when they fit at their own widths with 12 points either side of the
  * space between; else the dates under the carrier, 6 points down.
  *
- * A [badge], the pill naming the parcel's shop, goes 8 points after the carrier, centred on it, in the room the
- * carrier and the dates leave it, 12 points clear of the dates: it never moves them, and its name ends in an ellipsis
- * where the room is short. With less room than [badgeLeast] it goes on a line of its own under the carrier, 6 points
- * down, over the dates where they are under it too.
+ * A [badge], the pill naming the parcel's shop, goes 8 points after the carrier, centred on it, 12 points clear of the
+ * dates, where the room the two leave it holds [badgeLeast]: its whole name, or a good part of a long one. The carrier
+ * keeps its whole width; the dates wrap onto two lines each, never more, as wide as their longer line, where that
+ * leaves the pill its least. With less room still, the pill goes on a line of its own under the carrier, 4 points
+ * down, over the dates where they are under it too, as wide as its name and the card allow.
  */
 @Composable
 internal fun CardHeader(
@@ -448,6 +449,7 @@ internal fun CardHeader(
     modifier: Modifier = Modifier,
     badge: (@Composable () -> Unit)? = null,
 ) {
+    val part = shopBadgePart()
     Layout(
         contents = listOf<@Composable () -> Unit>(mark, { dates.forEach { it() } }, badge ?: {}),
         modifier = modifier,
@@ -460,14 +462,23 @@ internal fun CardHeader(
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val inRow = row <= constraints.maxWidth
         val markPlaced = marks[0].measure(if (inRow) loose.copy(maxWidth = markIdeal) else loose)
-        val datesPlaced = if (inRow) dated.mapIndexed { index, it -> it.measure(loose.copy(maxWidth = datesIdeal[index])) } else dated.map { it.measure(loose) }
-        val datesHeight = datesPlaced.sumOf { it.height } + between * (datesPlaced.size - 1).coerceAtLeast(0)
-        // The pill takes what the carrier and, on its row, the dates leave.
+        // The pill takes what the carrier and, on its row, the dates leave, the dates on two lines where it needs to.
+        val badge = badges.firstOrNull()
         val badgeStart = markPlaced.width + SHOP_BADGE_GAP.roundToPx()
+        val least = badge?.let { badgeLeast(it, part) }
+        val ideal = if (inRow) datesIdeal.maxOrNull()?.let { it + spacing } ?: 0 else 0
+        val narrow = if (least == null || !inRow) null else (constraints.maxWidth - badgeStart - least - spacing).takeIf { narrow ->
+            constraints.maxWidth - badgeStart - ideal < least && narrow > 0 && dated.all { it.inTwoLines(narrow) }
+        }
+        val datesPlaced = when {
+            narrow != null -> dated.map { it.measure(loose.copy(maxWidth = it.hugged(narrow))) }
+            inRow -> dated.mapIndexed { index, it -> it.measure(loose.copy(maxWidth = datesIdeal[index])) }
+            else -> dated.map { it.measure(loose) }
+        }
+        val datesHeight = datesPlaced.sumOf { it.height } + between * (datesPlaced.size - 1).coerceAtLeast(0)
         val datesRoom = if (inRow) datesPlaced.maxOfOrNull { it.width + spacing } ?: 0 else 0
         val badgeRoom = constraints.maxWidth - badgeStart - datesRoom
-        val badge = badges.firstOrNull()
-        val beside = badge != null && badgeRoom >= badgeLeast(badge)
+        val beside = least != null && badgeRoom >= least
         val badgePlaced = badge?.measure(loose.copy(maxWidth = if (beside) badgeRoom else constraints.maxWidth))
         // A pill on a line of its own goes under the carrier's row, or between the carrier and the dates under it.
         val under = SHOP_BADGE_UNDER.roundToPx()
@@ -491,6 +502,25 @@ internal fun CardHeader(
         }
     }
 }
+
+/** The narrowest these words take, [width] wide at most, on no more lines: as wide as their longest line. */
+private fun androidx.compose.ui.layout.Measurable.hugged(width: Int): Int {
+    val height = maxIntrinsicHeight(width)
+    var low = minOf(minIntrinsicWidth(Constraints.Infinity), width)
+    var high = width
+    while (low < high) {
+        val middle = (low + high) / 2
+        if (maxIntrinsicHeight(middle) <= height) high = middle else low = middle + 1
+    }
+    return high
+}
+
+/**
+ * Whether these words, [width] wide at most, take two lines at most, without breaking a word: less than two and a half
+ * times the height of their one line, which a second line's leading keeps them over twice.
+ */
+private fun androidx.compose.ui.layout.Measurable.inTwoLines(width: Int): Boolean =
+    minIntrinsicWidth(Constraints.Infinity) <= width && maxIntrinsicHeight(width) * 2 < maxIntrinsicHeight(Constraints.Infinity) * 5
 
 /**
  * `ExperimentalDeliveredParcelCard`: a past delivery's card, which has no notice. It swells as its delivery lands only

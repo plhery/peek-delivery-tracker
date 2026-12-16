@@ -292,12 +292,14 @@ fun NextDeliveryPass(
 
 /**
  * The card's top row: the carrier, and "Next up" at the trailing end, both on top, at least 24 points apart. The
- * [badge] naming the parcel's shop goes 8 points after the carrier, centred on it, in the room the two leave it, 12
- * points clear of "Next up": it never moves them, and its name ends in an ellipsis where the room is short. With less
- * room than [badgeLeast] it goes on a line of its own under the two, 6 points down.
+ * [badge] naming the parcel's shop goes 8 points after the carrier, centred on it, 12 points clear of "Next up", where
+ * the room the two leave it holds [badgeLeast]: its whole name, or a good part of a long one. It never moves them, and
+ * a long name ends in an ellipsis where the room is short. With less room it goes on a line of its own under the two,
+ * 4 points down, as wide as its name and the card allow.
  */
 @Composable
 private fun NextUpHeader(mark: @Composable () -> Unit, badge: (@Composable () -> Unit)?, nextUp: @Composable () -> Unit) {
+    val part = shopBadgePart()
     Layout(contents = listOf<@Composable () -> Unit>(mark, nextUp, badge ?: {})) { (marks, words, badges), constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val spacing = 12.dp.roundToPx()
@@ -307,7 +309,7 @@ private fun NextUpHeader(mark: @Composable () -> Unit, badge: (@Composable () ->
         val badgeStart = markPlaced.width + SHOP_BADGE_GAP.roundToPx()
         val badgeRoom = constraints.maxWidth - badgeStart - wordsPlaced.width - spacing
         val badge = badges.firstOrNull()
-        val beside = badge != null && badgeRoom >= badgeLeast(badge)
+        val beside = badge != null && badgeRoom >= badgeLeast(badge, part)
         val badgePlaced = badge?.measure(loose.copy(maxWidth = if (beside) badgeRoom else constraints.maxWidth))
         val rowHeight = maxOf(markPlaced.height, wordsPlaced.height)
         val under = SHOP_BADGE_UNDER.roundToPx()

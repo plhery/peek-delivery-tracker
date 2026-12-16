@@ -63,7 +63,7 @@ class ArchiveShelfScreenshotTest {
     @Test
     fun largeTextDark() = shot("shelf_open_dark_text2", expanded = true, dark = true, fontScale = 2f)
 
-    /** Parcels bought from a shop: the pill after the carrier and status, cut short where the row ends. */
+    /** Parcels bought from a shop: the pill after the carrier and status with its whole name or a good part of a long one, else under them. */
     @Test
     fun fromShopsLight() = shot("shelf_open_shops_light", expanded = true, shops = true)
 

@@ -913,7 +913,8 @@ private fun ShareWarning(text: String) {
  * at the accessibility sizes ([ShareFigure]). 16 and 14 in, on lilac's surface for a gift or the carrier's, with
  * 18-point continuous corners. A gift on its way is the wrapped parcel, with no number and no name; its note and who
  * it is from show 6 under the rest, in footnote, where the sender shows them before delivery (`early`). The pill naming
- * the [shop] the link names goes 7 under the marks, as on the link's page; a gift on its way keeps it inside. TalkBack
+ * the [shop] the link names stands beside the first mark where the room allows it, else 7 under the marks, as on the
+ * link's page ([WithShopBadge]); a gift on its way keeps it inside. TalkBack
  * reads it as one, the shop as "parcel.fromShop".
  */
 @Composable
@@ -956,13 +957,15 @@ private fun SharePreviewCard(parcel: Parcel, name: String?, showNumber: Boolean,
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
-                Column(Modifier.padding(bottom = 4.dp), verticalArrangement = Arrangement.spacedBy(7.dp)) {
-                    CarrierFleetMark(identity)
-                    if (delivery != null) CarrierFleetMark(delivery)
-                    if (shop != null && !wrapped) {
-                        ShopBadge(shop, tag = PARCEL_SHARE_SHOP_BADGE, spoken = localizer.text("parcel.fromShop", mapOf("shop" to shop)))
-                    }
-                }
+                // The pill beside the first mark where the room allows it, else under the marks, as on the link.
+                WithShopBadge(
+                    badge = shop?.takeIf { !wrapped }?.let {
+                        { ShopBadge(it, tag = PARCEL_SHARE_SHOP_BADGE, spoken = localizer.text("parcel.fromShop", mapOf("shop" to it))) }
+                    },
+                    modifier = Modifier.padding(bottom = 4.dp),
+                    second = delivery?.let { { CarrierFleetMark(it) } },
+                    spacing = 7.dp,
+                ) { CarrierFleetMark(identity) }
                 if (name != null && !wrapped) {
                     Text(
                         if (gift) localizer.text("share.gift.inside") + " " + name else name,

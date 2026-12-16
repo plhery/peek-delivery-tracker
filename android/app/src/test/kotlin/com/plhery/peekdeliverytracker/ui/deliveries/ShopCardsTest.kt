@@ -250,7 +250,7 @@ class ShopCardsTest {
     }
 
     @Test
-    fun theParcelsPageWearsThePillUnderTheCarrierAndCountsItOnceWhileTheAppRuns() {
+    fun theParcelsPageWearsThePillByTheCarrierAndCountsItOnceWhileTheAppRuns() {
         val parcels = parcels(FromShop(ShopId.Amazon, "Amazon"))
         show(parcels = parcels, orders = emptyList())
         compose.runOnUiThread { deliveries.navigator.open(parcels[1].id) }

@@ -132,19 +132,26 @@ class ParcelPassCardScreenshotTest {
     @Test
     fun updateFailedDark() = shot("card_update_failed_dark", dark = true, noticed = true) { failed() }
 
-    /** Bought from a shop: its pill 8 after the carrier's mark. */
+    /** Bought from a shop: its pill 8 after the carrier's mark, its name whole. */
     @Test
     fun fromShopLight() = shot("card_from_shop_light") { DemoCards.parcel("Moon lamp").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 
     @Test
     fun fromShopDark() = shot("card_from_shop_dark", dark = true) { DemoCards.parcel("Moon lamp").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 
-    /** A long shop's name on a narrow phone: the mark whole, the date in its place, the pill cut short. */
+    /** A long shop's name on a narrow phone: the mark whole, the date on two lines, the pill beside cut to a good part. */
     @Test
     @Config(qualifiers = "w320dp-h700dp-xhdpi")
     fun fromALongShopOnANarrowPhone() = shot("card_from_long_shop_narrow_light") { DemoCards.parcel("Moon lamp").copy(fromShop = LONG_SHOP) }
 
-    /** At twice the text size the date goes under the mark, and the pill keeps beside it. */
+    /** A long carrier's name on a narrow phone leaves a short shop's name no room beside it: the pill whole under the mark. */
+    @Test
+    @Config(qualifiers = "w320dp-h700dp-xhdpi")
+    fun fromAShopOnATightRow() = shot("card_from_shop_tight_narrow_light") {
+        DemoCards.parcel("Moon lamp").copy(carrier = CarrierId("hongbang-cross-border"), fromShop = FromShop(ShopId.Amazon, "Amazon"))
+    }
+
+    /** At twice the text size the date wraps onto two lines, which leaves the pill its room beside the mark. */
     @Test
     fun fromShopLargeText() = shot("card_from_shop_light_text2", fontScale = 2f) { DemoCards.parcel("Moon lamp").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 

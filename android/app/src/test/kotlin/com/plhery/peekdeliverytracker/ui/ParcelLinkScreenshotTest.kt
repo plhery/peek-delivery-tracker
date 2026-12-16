@@ -132,11 +132,19 @@ class ParcelLinkScreenshotTest {
         compose.screenshot("link_route_phone_text_largest")
     }
 
-    /** A link naming its shop: the pill under the carrier's mark, the route that much lower. */
+    /** A link naming its shop with no room for it before the buttons: the pill under the carrier's mark, the route that much lower. */
     @Test
     fun withARouteFromAShop() {
         show({ LinkFixtures.routed() }, shop = "Amazon")
         compose.screenshot("link_route_shop_phone_light")
+    }
+
+    /** A tablet's dialog naming its shop: the pill beside the carrier's mark, before "Updated" and the buttons. */
+    @Test
+    @Config(qualifiers = TABLET)
+    fun withARouteFromAShopInARegularWindow() {
+        show({ LinkFixtures.routed() }, iPad = true, shop = "Amazon")
+        compose.screenshot("link_route_shop_tablet_light")
     }
 
     @Test
@@ -151,7 +159,7 @@ class ParcelLinkScreenshotTest {
         compose.screenshot("link_route_shop_phone_text_largest")
     }
 
-    /** Without a route the pill takes its room under the mark. */
+    /** Without a route, and no room before the buttons, the pill takes its room under the mark. */
     @Test
     fun withNeitherRouteNorArrivalFromAShop() {
         show({ LinkFixtures.keepable() }, shop = "Amazon")

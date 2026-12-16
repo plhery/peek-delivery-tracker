@@ -50,7 +50,9 @@ import com.plhery.peekdeliverytracker.core.ParcelStatusFilter
 import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.api.AppNotice
 import com.plhery.peekdeliverytracker.core.api.AppNoticeText
+import com.plhery.peekdeliverytracker.core.api.FromShop
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.isDelivered
 import com.plhery.peekdeliverytracker.ui.LocalStatusBarHidden
 import com.plhery.peekdeliverytracker.ui.RootHost
@@ -516,6 +518,33 @@ class DeliveryListScreenshotTest {
         fold.overrideWindowLayoutInfo(TestWindowLayoutInfo(listOf(hinge)))
         compose.waitForIdle()
         compose.screenshot("list_foldable_light")
+    }
+
+    /** The demo's parcels, three on their way bought from a shop: Next up's a short name, two more a long one and a short one. */
+    private fun fromShops(): List<Parcel> {
+        val shops = mapOf("New trainers" to FromShop(ShopId.Amazon, "Amazon"), "Birthday gift" to LONG_SHOP, "Belgian chocolate" to FromShop(null, "Corner Print Shop"))
+        return DemoCards.parcels().map { parcel ->
+            shops.entries.firstOrNull { parcel.label.startsWith(it.key) }?.let { parcel.copy(fromShop = it.value) } ?: parcel
+        }
+    }
+
+    /** A tablet's list beside the first parcel's page, each bought from a shop: on the wide page the pill stands beside the carrier. */
+    @Test
+    @Config(qualifiers = "w1032dp-h1376dp-xhdpi")
+    fun aTabletShowsAShopsParcelBesideTheList() {
+        show(parcels = fromShops(), bars = Bars(top = 24, bottom = 24))
+        compose.screenshot("list_shop_tablet_light")
+    }
+
+    /** An unfolded foldable in book posture with shops' parcels: each pill beside its carrier where the half leaves it room, else under. */
+    @Test
+    @Config(qualifiers = "w673dp-h841dp-xxhdpi")
+    fun anUnfoldedFoldableShowsShopsParcels() {
+        show(parcels = fromShops(), bars = Bars(top = 32, bottom = 24))
+        val hinge = FoldingFeature(activity, center = view.width / 2, size = 0, state = State.HALF_OPENED, orientation = Orientation.VERTICAL)
+        fold.overrideWindowLayoutInfo(TestWindowLayoutInfo(listOf(hinge)))
+        compose.waitForIdle()
+        compose.screenshot("list_shop_foldable_light")
     }
 
     /** A phone turned sideways, its camera's cutout at the start, its status bar hidden: the bar's row stands 10 down. */

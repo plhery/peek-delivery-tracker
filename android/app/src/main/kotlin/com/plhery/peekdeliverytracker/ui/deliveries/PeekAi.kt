@@ -254,9 +254,10 @@ private class PhraseLayout(private val wraps: Boolean, private val stacked: Bool
         return pill.maxIntrinsicWidth(height) + GAP.roundToPx() + words.maxIntrinsicWidth(height)
     }
 
+    // The pill keeps its one line whole: the narrowest the phrase goes is the pill's width, or the longest word's.
     override fun IntrinsicMeasureScope.minIntrinsicWidth(measurables: List<List<IntrinsicMeasurable>>, height: Int): Int {
         val (pill, words) = measurables.map { it.single() }
-        return maxOf(pill.minIntrinsicWidth(height), words.minIntrinsicWidth(height))
+        return maxOf(pill.maxIntrinsicWidth(height), words.minIntrinsicWidth(height))
     }
 
     override fun IntrinsicMeasureScope.minIntrinsicHeight(measurables: List<List<IntrinsicMeasurable>>, width: Int): Int =

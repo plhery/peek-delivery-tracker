@@ -342,7 +342,7 @@ class ParcelLinkSheetTest {
     }
 
     @Test
-    fun aLinkNamingItsShopWearsItsPillUnderTheCarrierCountedOnceWhileTheAppRuns() {
+    fun aLinkNamingItsShopWearsItsPillByTheCarrierCountedOnceWhileTheAppRuns() {
         ShopShown.reset()
         show(FakeParcelLinks(answer = LinkFixtures.viewer()))
         openNamingShop()

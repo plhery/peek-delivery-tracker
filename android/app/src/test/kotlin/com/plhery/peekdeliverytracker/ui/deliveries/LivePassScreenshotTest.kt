@@ -123,22 +123,22 @@ class LivePassScreenshotTest {
     @Test
     fun aHandover() = pass("pass_handover_light") { DemoCards.handover() }
 
-    /** Bought from a shop: its pill under the carrier's mark, and the map that much lower. */
+    /** Bought from a shop: its pill beside the carrier's mark, and the map where it is without one. */
     @Test
     fun aShop() = pass("pass_from_shop_light") { DemoCards.parcel("Birthday gift").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 
     @Test
     fun aShopInDark() = pass("pass_from_shop_dark", dark = true) { DemoCards.parcel("Birthday gift").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 
-    /** Handed over to Swiss Post and bought from a shop: the pill under both marks, cut short at the card's width. */
+    /** Handed over to Swiss Post and bought from a long-named shop: the pill beside Chronopost's mark, cut to a good part before the buttons. */
     @Test
     fun aHandoverAndAShop() = pass("pass_handover_from_shop_light") { DemoCards.handover().copy(fromShop = LONG_SHOP) }
 
-    /** Without a place to draw: the pill under the mark, with room of its own over what follows. */
+    /** Without a place to draw: the pill beside the mark, taking no room of its own. */
     @Test
     fun aShopWithoutAMap() = pass("pass_from_shop_unplaced_light") { DemoCards.parcel("35mm film rolls").copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 
-    /** At twice the text size the marks and the pill take their room, and the map starts under them. */
+    /** At twice the text size the marks take the line, the pill beside the first, and the map starts under them. */
     @Test
     fun largeTextAndAShop() = pass("pass_from_shop_light_text2", fontScale = 2f) { DemoCards.handover().copy(fromShop = FromShop(ShopId.Amazon, "Amazon")) }
 

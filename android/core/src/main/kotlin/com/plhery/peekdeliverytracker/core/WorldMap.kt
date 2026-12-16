@@ -339,7 +339,7 @@ data class GlobeCamera(
             val usual = framed(insets)
             val clear = covered?.let { clearOf(route, insets, framed, usual, it, shown) } ?: usual
             if (clear != usual || !pip || shown == null) return clear
-            return roomForPip(route, size, insets, framed, usual) { shown(it, covered) }
+            return roomForPip(route, size, insets, framed, usual, covered) { shown(it, covered) }
         }
 
         /** The frame of a route the card writes over, below the box or beside it when the usual one loses something to it. */
@@ -391,7 +391,8 @@ data class GlobeCamera(
         /**
          * Pip stands beside the parcel's dot, and a route that ends at the frame's edge can leave him no room there. It
          * is framed again with more room on the dot's side, across and along, a step at a time, and takes the largest
-         * frame where he stands and every place keeps its name. A route he already stands beside keeps its frame.
+         * frame where he stands and every place keeps its name, and that draws nothing of the route under the box the
+         * card writes over the map (`covered`). A route he already stands beside keeps its frame.
          */
         private fun roomForPip(
             route: ParcelRoute,
@@ -399,6 +400,7 @@ data class GlobeCamera(
             insets: EdgeInsets,
             framed: (EdgeInsets) -> GlobeCamera,
             usual: GlobeCamera,
+            covered: Rect?,
             shown: (GlobeCamera) -> Double,
         ): GlobeCamera {
             val kept = shown(usual)
@@ -430,7 +432,7 @@ data class GlobeCamera(
                         else -> 0
                     }
                 }
-                .firstOrNull { shown(it.value) > kept }?.value ?: usual
+                .firstOrNull { shown(it.value) > kept && (covered == null || !passesUnder(route, it.value, covered)) }?.value ?: usual
         }
 
         /** Whether a place of the route, or one of its legs, would be drawn under a box of the frame. */

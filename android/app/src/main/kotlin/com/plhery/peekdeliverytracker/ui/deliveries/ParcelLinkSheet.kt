@@ -984,8 +984,9 @@ private fun Modifier.washedOut(): Modifier = drawWithCache {
  * neither at the accessibility sizes. Then a gift's marker for its sender, the name, the status in title (large title
  * once arrived) as a heading, where and when, the sender, the pickup point, who delivers and, but for a gift, that the
  * sender still has it; the journey rail at its foot. 18 in on the carrier's surface, with 24-point corners. The pill
- * naming the [shop] its sender showed goes under the marks, the map keeping clear of it as of a second mark, counted
- * shown once for each parcel while the app runs.
+ * naming the [shop] its sender showed goes beside the first mark where the room before the buttons allows it, else
+ * under the marks, where it adds 30 to the route as a second mark adds 40; the map keeps clear of it wherever it
+ * stands. It is counted shown once for each parcel while the app runs.
  */
 @Composable
 private fun SharedParcelCard(
@@ -1032,8 +1033,10 @@ private fun SharedParcelCard(
     val delivering = parcel.deliveringCarrier
     val delivery = remember(identities, delivering, language) { delivering?.let { identities.of(it, language) } }
     val deliveryLine = delivering?.let { localizer.text(parcel.deliveryLineKey, mapOf("carrier" to identities.displayName(it, language))) }
-    val metrics = PassRouteMetrics.of(handover = delivery != null, largeText = false, headerHeight = 0.0, shop = shop != null)
     val frames = remember { PassFrames() }
+    val hang = remember { PassHang() }
+    // The pill takes room of the map's only where it goes under the marks.
+    val metrics = PassRouteMetrics.of(handover = delivery != null, largeText = false, headerHeight = 0.0, shop = shop != null && !frames.badgeBeside)
     val fromShop = shop?.let { localizer.text("parcel.fromShop", mapOf("shop" to it)) }
     var showingMap by rememberSaveable { mutableStateOf(false) }
     val openMap = {
@@ -1080,9 +1083,12 @@ private fun SharedParcelCard(
             CardHeader(
                 marks = {
                     // Over the route the second mark and the shop's pill take no room, and the map keeps clear of them.
-                    if (placed) PassMarks(identity, delivery, frames, change = null, Modifier, shop = shop, spoken = fromShop) else CarrierFleetMark(identity)
+                    if (placed) PassMarks(identity, delivery, frames, change = null, Modifier, hang = hang) else CarrierFleetMark(identity)
                 },
-                second = if (!placed && (delivery != null || shop != null)) ({ UnderMarks(delivery, shop, fromShop) }) else null,
+                second = if (!placed && delivery != null) ({ CarrierFleetMark(delivery) }) else null,
+                badge = shop?.let { { PageShopBadge(it, fromShop, frames) } },
+                hang = hang.takeIf { placed },
+                frames = frames,
                 buttons = {
                     Row(
                         Modifier.onGloballyPositioned {
@@ -1238,41 +1244,66 @@ private fun SharedParcelCard(
  * The card's top row, 44 tall at least: the marks, which take their room first, then 8 at least, then the buttons at
  * its trailing end with what is left, lined up with the middle of the first mark (`.firstMark`). A second mark not
  * over a route stands 7 under the first, taking room of its own. `reserved` buttons of 44 are kept clear of the marks.
+ *
+ * The [badge] naming the parcel's shop goes 8 after the first mark, centred on it, in the room left before the buttons,
+ * where that holds [badgeLeast]: its whole name, or a good part of a long one. Else it goes 7 under the marks, as wide
+ * as its name and the card allow: hanging over the route where the marks [hang] (the route that much lower), taking
+ * room of its own where they don't. [frames], where a route keeps clear of it, are told which ([PassFrames.badgeBeside]).
  */
 @Composable
-private fun CardHeader(marks: @Composable () -> Unit, second: (@Composable () -> Unit)?, buttons: @Composable () -> Unit, reserved: Int) {
+private fun CardHeader(
+    marks: @Composable () -> Unit,
+    second: (@Composable () -> Unit)?,
+    badge: (@Composable () -> Unit)?,
+    hang: PassHang?,
+    frames: PassFrames?,
+    buttons: @Composable () -> Unit,
+    reserved: Int,
+) {
+    val part = shopBadgePart()
     Layout(
-        content = {
-            Box { marks() }
-            if (second != null) Box { second() }
-            Box { buttons() }
-        },
-    ) { measurables, constraints ->
+        contents = listOf<@Composable () -> Unit>({ Box { marks() } }, { if (second != null) Box { second() } }, badge ?: {}, { Box { buttons() } }),
+    ) { (firsts, seconds, badges, rows), constraints ->
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
         val gap = 8.dp.roundToPx()
         val markMax = max(0, constraints.maxWidth - gap - reserved * 44.dp.roundToPx())
-        val first = measurables[0].measure(loose.copy(maxWidth = markMax))
-        val under = if (second != null) measurables[1].measure(loose.copy(maxWidth = markMax)) else null
+        val first = firsts[0].measure(loose.copy(maxWidth = markMax))
+        val under = seconds.firstOrNull()?.measure(loose.copy(maxWidth = markMax))
         val markWidth = max(first.width, under?.width ?: 0)
-        val row = measurables.last().measure(loose.copy(maxWidth = max(0, constraints.maxWidth - markWidth - gap)))
+        val row = rows[0].measure(loose.copy(maxWidth = max(0, constraints.maxWidth - markWidth - gap)))
         val line = maxOf(first.height, row.height, 44.dp.roundToPx())
         val markY = (line - first.height) / 2
-        val spacing = 7.dp.roundToPx()
-        val height = max(line, if (under != null) markY + first.height + spacing + under.height else 0)
+        val spacing = MARKS_SPACING.roundToPx()
+        // The pill beside the first mark in the room before the buttons, else under the marks.
+        val badgeStart = first.width + SHOP_BADGE_GAP.roundToPx()
+        val badgeRoom = constraints.maxWidth - badgeStart - row.width - gap
+        val badge = badges.firstOrNull()
+        val beside = badge != null && badgeRoom >= badgeLeast(badge, part)
+        if (badge != null && frames != null && frames.badgeBeside != beside) frames.badgeBeside = beside
+        val badgePlaced = badge?.measure(loose.copy(maxWidth = if (beside) badgeRoom else constraints.maxWidth))
+        val secondY = markY + first.height + spacing
+        val marksBottom = when {
+            under != null -> secondY + under.height
+            hang != null -> markY + hang.first + hang.below
+            else -> markY + first.height
+        }
+        val badgeY = if (badgePlaced == null || beside) 0 else marksBottom + spacing
+        // Over a route what hangs under the first mark takes no room; else it does.
+        val bottom = when {
+            under == null && hang != null -> 0
+            badgePlaced != null && !beside -> badgeY + badgePlaced.height
+            under != null -> secondY + under.height
+            else -> 0
+        }
+        val height = max(line, bottom)
         layout(constraints.maxWidth, height) {
             first.place(0, markY)
-            under?.place(0, markY + first.height + spacing)
+            under?.place(0, secondY)
+            if (badgePlaced != null) {
+                if (beside) badgePlaced.place(badgeStart, markY + (first.height - badgePlaced.height) / 2) else badgePlaced.place(0, badgeY)
+            }
             row.place(constraints.maxWidth - row.width, (line - row.height) / 2)
         }
-    }
-}
-
-/** Under a link card's first mark, taking room of their own where no route is drawn: the [delivery] carrier's mark and the pill naming the [shop], 7 apart. */
-@Composable
-private fun UnderMarks(delivery: CarrierVisualIdentity?, shop: String?, spoken: String?) {
-    Column(verticalArrangement = Arrangement.spacedBy(MARKS_SPACING)) {
-        if (delivery != null) CarrierFleetMark(delivery)
-        if (shop != null) ShopBadge(shop, tag = PAGE_SHOP_BADGE, spoken = spoken)
     }
 }
 
@@ -1384,7 +1415,7 @@ private fun LinkRefreshButton(parcel: Parcel, refreshing: Boolean, shade: Color,
  * the ribboned box (150 wide at the accessibility sizes, 250 open, 220 wrapped), "share.gift.here" in large title or
  * "share.gift.headline" in title as a heading, when it arrives or arrived, who delivers, and the journey rail until it
  * is there. 18 in, 10 at the top and 20 at the foot, on the lilac surface with 24-point corners. Once it is there, the
- * pill naming the [shop] its sender showed goes under the marks, counted as on [SharedParcelCard].
+ * pill naming the [shop] its sender showed goes by the marks as on [SharedParcelCard], and is counted as there.
  */
 @Composable
 private fun GiftParcelCard(source: ParcelLinkSource, parcel: Parcel, opened: Boolean, refreshing: Boolean, shop: String?, onRefresh: () -> Unit) {
@@ -1414,7 +1445,10 @@ private fun GiftParcelCard(source: ParcelLinkSource, parcel: Parcel, opened: Boo
     ) {
         CardHeader(
             marks = { CarrierFleetMark(identity) },
-            second = if (delivery != null || shop != null) ({ UnderMarks(delivery, shop, fromShop) }) else null,
+            second = delivery?.let { { CarrierFleetMark(it) } },
+            badge = shop?.let { { ShopBadge(it, tag = PAGE_SHOP_BADGE, spoken = fromShop) } },
+            hang = null,
+            frames = null,
             buttons = {
                 // In the lilac, which reads on the lilac card (ContrastTest).
                 LinkRefreshButton(parcel, refreshing, tone, onRefresh)

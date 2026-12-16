@@ -433,7 +433,7 @@ describe('FrontDoor', () => {
     await user.clear(field);
     await user.paste('261025ABCD1234');
     expect(await screen.findByText('That looks like a Shopee order number')).toBeVisible();
-    expect(screen.queryByText(/in the Peek app/)).not.toBeInTheDocument();
+    expect(screen.queryByText(/^Import from \w+ in the Peek app$/)).not.toBeInTheDocument();
   });
 
   it('takes six digits for a pickup code and asks for the parcel’s tracking number', async () => {

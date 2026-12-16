@@ -118,18 +118,31 @@ test('asks its questions in order, with the field first and the name, the code a
   await expect(reviews.locator('figcaption')).toHaveText(['b1ob · United Kingdom', 'andersonozin · Brazil', 'rk7410 · Norway']);
   await expect(reviews.getByRole('link', { name: 'More reviews on the App Store' })).toHaveAttribute('href', /[?&]ct=web-reviews(&|$)/);
 
-  // The ways a parcel reaches the list by itself, with their pictures where there is room for them.
+  // The ways a parcel reaches the list by itself, with their pictures where there is room for them: an email and an
+  // assistant side by side, and the shops across the section under them.
   const auto = page.getByRole('region', { name: 'Do I have to paste every number?' });
-  await expect(auto.getByRole('heading', { level: 3 })).toHaveText(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini']);
+  await expect(auto.getByRole('heading', { level: 3 })).toHaveText(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini', 'Import from your shops']);
+  const shops = auto.locator('.landing-auto__card[data-wide]');
+  await expect(shops.getByRole('link')).toHaveText(['iPhone app', 'Android app', 'Mac app']);
+  await expect(shops.getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', /[?&]ct=web-auto-shops&mt=8$/);
+  await expect(shops.locator('.landing-shops__list li b')).toHaveText(['Amazon', 'AliExpress', 'Temu', 'eBay', 'Shein']);
   await expect(auto.getByRole('link', { name: 'How it works' })).toHaveAttribute('href', /^\/guides\/[a-z-]+$/);
   await expect(auto.getByRole('link', { name: 'Connect an assistant' })).toHaveAttribute('href', '/assistants');
-  await expect(auto.locator('.landing-auto__picture:visible')).toHaveCount(wide ? 2 : 0);
+  await expect(auto.locator('.landing-auto__picture:visible')).toHaveCount(wide ? 3 : 0);
   if (wide) {
+    // The shops' words stand beside their phone, which shows its notification whole inside its picture.
+    await shops.scrollIntoViewIfNeeded();
+    const across = await shops.evaluate((card) => {
+      const [words, picture, note] = ['p', '.landing-auto__picture', '.landing-note'].map((selector) => card.querySelector(selector)!.getBoundingClientRect());
+      return { beside: picture.left - words.right, inside: Math.min(picture.right - note.right, picture.bottom - note.bottom) };
+    });
+    expect(across.beside).toBeGreaterThan(0);
+    expect(across.inside).toBeGreaterThanOrEqual(8);
     // The words come first, on the same lines in both cards; the pictures under them are as tall, and each shows a
     // browser's window whole: no tab is cut short, and the notification stays inside its picture. Where each stands is
     // read from the layout, which a card still rising into place does not change.
-    const cards = await auto.locator('.landing-auto__card').evaluateAll((all) => all.map((card) => {
-      const [link, picture] = [card.querySelector<HTMLElement>(':scope > a')!, card.querySelector<HTMLElement>('.landing-auto__picture')!];
+    const cards = await auto.locator('.landing-auto__cards > .landing-auto__card').evaluateAll((all) => all.map((card) => {
+      const [link, picture] = [card.querySelector<HTMLElement>(':scope > .landing-auto__links')!, card.querySelector<HTMLElement>('.landing-auto__picture')!];
       const [frame, last] = [picture.getBoundingClientRect(), card.querySelector('.landing-note, .landing-chat__it')!.getBoundingClientRect()];
       return {
         link: link.offsetTop, top: picture.offsetTop, height: picture.offsetHeight, under: picture.offsetTop - link.offsetTop - link.offsetHeight,

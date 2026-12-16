@@ -41,11 +41,12 @@ hour, a likelier day, or that today won't happen. Right at least 7 times in 10, 
 nothing. [About Peek AI](https://peektracker.com/guides/when-will-my-parcel-arrive)
 
 **Do I have to paste every number?**<br>
-Not with an account.
-[Forward the shipping email](https://peektracker.com/guides/add-parcels-by-email) to your own
+No. With an account,
+[forward the shipping email](https://peektracker.com/guides/add-parcels-by-email) to your own
 Peek address and Peek adds the parcel, or
 [connect Claude, ChatGPT or Gemini](https://peektracker.com/assistants) and leave it to your
-assistant.
+assistant. With or without one, connect your shops in the iPhone, Android or Mac app: it finds
+the parcels in your orders and adds each new one by itself.
 
 **Following more than one?**<br>
 Sign in and they share one list, on the web and in the apps. Every delivery counts in your

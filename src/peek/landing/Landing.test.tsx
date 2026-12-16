@@ -149,6 +149,62 @@ describe('Landing', () => {
     expect(screen.getByRole('link', { name: '4.6 on the App Store' })).toHaveAttribute('href', expect.stringContaining('id1234567890'));
   });
 
+  it('says how parcels reach the list without pasting each number, where the site offers it: a forwarded email, an assistant, the shops', async () => {
+    const auto = () => screen.getByRole('region', { name: 'Do I have to paste every number?' });
+    const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
+    const all = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, emailImport: true, shopImport: ['amazon', 'temu', 'shein'] }) });
+    expect(auto()).toHaveTextContent('No: forward the shipping email, leave it to your assistant, or connect your shops in the Peek app.');
+    // The two others side by side; Import from shops last, across the section under them.
+    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent))
+      .toEqual(['Forward the shipping email', 'Ask Claude, ChatGPT or Gemini', 'Import from your shops']);
+    const shops = auto().querySelector<HTMLElement>('.landing-auto__card[data-wide]')!;
+    // The shops in the reader's language, with the engine's own commas.
+    expect(shops.querySelector('p')).toHaveTextContent(/^Connect Amazon, Temu,? or Shein in the Peek app: it finds the parcels in your orders and adds each new one by itself\. Peek never sees your password\.$/);
+    expect(shops.parentElement).not.toHaveClass('landing-auto__cards');
+    expect(shops.previousElementSibling).toHaveClass('landing-auto__cards');
+    // The web reads no shop: the apps' links, the same on every device, each counted by its app.
+    expect(within(shops).getAllByRole('link').map((link) => [link.textContent, link.getAttribute('href')])).toEqual([
+      ['iPhone app', expect.stringMatching(/^https:\/\/apps\.apple\.com\/.*[?&]ct=web-auto-shops&mt=8$/)],
+      ['Android app', expect.stringMatching(/^(https:\/\/play\.google\.com\/|\/android$)/)],
+      ['Mac app', expect.stringMatching(/[?&]ct=web-auto-shops&mt=12$/)],
+    ]);
+    counted.mockClear();
+    const stay = (event: Event) => event.preventDefault();
+    document.addEventListener('click', stay);
+    for (const link of within(shops).getAllByRole('link')) fireEvent.click(link);
+    document.removeEventListener('click', stay);
+    expect(counted.mock.calls).toEqual(['iphone', 'android', 'mac'].map((app) => ['landing-open', undefined, 'auto-shops', app]));
+    // Its picture is the app's Import from shops on a phone: the first shop connected, the others to connect, and between
+    // them the notification that Peek added the first one's parcels.
+    const phone = shops.querySelector<HTMLElement>('.landing-auto__picture')!;
+    expect(phone).toHaveAttribute('aria-hidden', 'true');
+    expect(phone.querySelector('.landing-shops__title')).toHaveTextContent('Import from shops');
+    expect([...phone.querySelectorAll('.landing-shops__list li')].map((row) => row.textContent))
+      .toEqual(['Amazon2 in Peek · read just now', 'TemuConnect', 'SheinConnect']);
+    expect(phone.querySelector('.landing-note')).toHaveTextContent('Import from shopsnowPeek added 2 parcels from Amazon');
+    all.unmount();
+
+    // A site with no app offers no shop, and one whose apps import from none neither.
+    const noApp = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStore: null, android: null, assistants: true, emailImport: true, shopImport: ['amazon'] }) });
+    expect(within(auto()).queryByRole('heading', { name: 'Import from your shops' })).not.toBeInTheDocument();
+    expect(auto()).toHaveTextContent('Not with an account: forward the shipping email, or leave it to your assistant.');
+    noApp.unmount();
+    // The shops alone, or with one other way, in words of their own.
+    const alone = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ shopImport: ['amazon'] }) });
+    expect(auto()).toHaveTextContent('No: connect your shops in the Peek app, and it adds your parcels by itself.');
+    expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Import from your shops']);
+    expect(auto().querySelector('.landing-auto__cards')).toBeNull();
+    // One shop has nothing more to connect.
+    expect(auto().querySelectorAll('.landing-shops__list li')).toHaveLength(1);
+    alone.unmount();
+    const withEmail = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ emailImport: true, shopImport: ['amazon'] }) });
+    expect(auto()).toHaveTextContent('No: forward the shipping email, or connect your shops in the Peek app.');
+    expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-alone');
+    withEmail.unmount();
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, shopImport: ['amazon'] }) });
+    expect(auto()).toHaveTextContent('No: leave it to your assistant, or connect your shops in the Peek app.');
+  });
+
   it('says how parcels reach the list without pasting each number, where the server offers it: a forwarded email, an assistant', () => {
     const auto = () => screen.getByRole('region', { name: 'Do I have to paste every number?' });
     const both = render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ assistants: true, emailImport: true }) });
@@ -188,19 +244,19 @@ describe('Landing', () => {
     expect(within(auto()).getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(['Ask Claude, ChatGPT or Gemini']);
   });
 
-  it('says nothing of an email or an assistant that the server does not offer', () => {
+  it('says nothing of a shop, an email or an assistant that the site does not offer', () => {
     render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({}) });
     expect(questions()).not.toContain('Do I have to paste every number?');
     expect(document.querySelector('.landing-auto')).toBeNull();
   });
 
   it('lets what starts below the screen rise as it is scrolled to, each card by itself', () => {
-    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8, assistants: true, emailImport: true }) });
+    render(<Landing onSignIn={onSignIn} />, { wrapper: peekWith({ appStoreRating: 4.8, assistants: true, emailImport: true, shopImport: ['amazon'] }) });
     const rising = [...document.querySelectorAll<HTMLElement>('.landing-rise')];
-    // Three sheets, three reviews, two ways to add a parcel, three more reviews.
+    // Three sheets, three reviews, three ways to add a parcel, three more reviews.
     expect(rising.map((element) => element.className.split(' ').find((name) => /^landing-(?!rise)/.test(name)))).toEqual([
       'landing-ai__sheet', 'landing-ai__sheet', 'landing-ai__sheet', 'landing-review', 'landing-review', 'landing-review',
-      'landing-auto__card', 'landing-auto__card', 'landing-review', 'landing-review', 'landing-review',
+      'landing-auto__card', 'landing-auto__card', 'landing-auto__card', 'landing-review', 'landing-review', 'landing-review',
     ]);
     for (const element of rising) expect(element).not.toHaveAttribute('data-rise');
     // Below the screen it waits, and goes when it comes into view; its neighbour still waits.
@@ -223,7 +279,7 @@ describe('Landing', () => {
   it('counts each part once it has stayed on screen for a second, once a page load, and each new link as it is followed', async () => {
     const counted = vi.spyOn(await import('../../lib/analytics'), 'trackAction');
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const everything = peekWith({ appStoreRating: 4.8, assistants: true, emailImport: true });
+    const everything = peekWith({ appStoreRating: 4.8, assistants: true, emailImport: true, shopImport: ['amazon'] });
     const view = render(<Landing onSignIn={onSignIn} />, { wrapper: everything });
     const title = (name: string) => screen.getByRole('heading', { level: 2, name });
     // A section counts by its title, after a second on screen.
@@ -240,19 +296,19 @@ describe('Landing', () => {
     scroll(title('Is it any good?'), .3);
     pass(SHOWN_AFTER_MS);
     expect(counted).toHaveBeenCalledOnce();
-    // Each part under its own name: the sections, the two ways to add a parcel, the rating under the apps' buttons.
+    // Each part under its own name: the sections, the three ways to add a parcel, the rating under the apps' buttons.
     const cards = [...document.querySelectorAll('.landing-auto__card')];
     const parts = [
-      title('Will I know when it moves?'), title('Is it any good?'), cards[0], cards[1], title('Following more than one?'),
+      title('Will I know when it moves?'), title('Is it any good?'), cards[2], cards[0], cards[1], title('Following more than one?'),
       screen.getByRole('link', { name: '4.8 on the App Store' }), title('Who’s behind Peek?'),
     ];
     for (const part of parts) scroll(part, 1);
     pass(SHOWN_AFTER_MS);
-    expect(counted.mock.calls.slice(1)).toEqual(['moves', 'reviews', 'auto-email', 'auto-assistant', 'more', 'more-rating', 'who'].map((part) => ['landing-view', undefined, part]));
+    expect(counted.mock.calls.slice(1)).toEqual(['moves', 'reviews', 'auto-shops', 'auto-email', 'auto-assistant', 'more', 'more-rating', 'who'].map((part) => ['landing-view', undefined, part]));
     // Shown is counted once: nothing watches a part any more.
     for (const part of parts) scroll(part, 1);
     pass(SHOWN_AFTER_MS);
-    expect(counted).toHaveBeenCalledTimes(8);
+    expect(counted).toHaveBeenCalledTimes(9);
 
     // The links the parts lead out by; the test stays on its page.
     counted.mockClear();

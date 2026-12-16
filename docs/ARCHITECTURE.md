@@ -1346,7 +1346,8 @@ Below the field the landing answers a visitor's next questions, a section each
 the iPhone app's rating shows where the site states one, its reviews
 ([`appReviews.ts`](../src/peek/landing/appReviews.ts)) where the app is the one they were
 written about, and the section on adding parcels by email or through an assistant where
-every account may. Peek AI's sheets are the app's own, drawn on the server on a fixed day
+every account may, and from shops, with the apps' links, where the apps import from one and
+the site has an app. Peek AI's sheets are the app's own, drawn on the server on a fixed day
 so the page is the same for every reader, and again in the browser on its own today. A
 picture that starts below the screen rises into place when it is scrolled to, except for a
 reader who asked for less motion.

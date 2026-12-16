@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { trackAction, type LandingPart } from '../../lib/analytics';
+import type { StoreApp } from '../../lib/storeApps';
 
 /** The parts, and the other things, already counted as shown on this page load. */
 const shown = new Set<string>();
@@ -52,9 +53,10 @@ export function seen(part: string, report: () => void): void {
   report();
 }
 
-/** Counts a part's link as followed (`landing-open`). */
-export function followed(part: LandingPart): void {
-  trackAction('landing-open', undefined, part);
+/** Counts a part's link as followed (`landing-open`), with the app it leads to where it leads to one. */
+export function followed(part: LandingPart, app?: StoreApp): void {
+  if (app) trackAction('landing-open', undefined, part, app);
+  else trackAction('landing-open', undefined, part);
 }
 
 /** Forgets what was counted as shown. Tests only. */

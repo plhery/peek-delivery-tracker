@@ -20,10 +20,11 @@ export interface AppStoreApp {
  * failed browser check on a phone or a tablet, through `/app`. On the landing, `web-rating` is the rating above the
  * title, `web-more-rating` the one under the apps' buttons and `web-reviews` the button under the reviews.
  * `web-shop-import` is the iPhone and Mac apps' links under a note that a number is a shop's own, where the apps import
- * the shop's orders, and `web-add-ways` the same links under the Shops chip of Add's other ways.
+ * the shop's orders, `web-add-ways` the same links under the Shops chip of Add's other ways, and `web-auto-shops` those
+ * of the landing's card on importing from shops.
  */
 export type AppStoreCampaign = 'web-banner' | 'web-more' | 'web-moves' | 'web-footer' | 'web-qr' | 'web-app' | 'web-notify' | 'web-settings' | 'web-settings-qr' | 'web-invite' | 'web-check'
-  | 'web-rating' | 'web-more-rating' | 'web-reviews' | 'web-shop-import' | 'web-add-ways';
+  | 'web-rating' | 'web-more-rating' | 'web-reviews' | 'web-shop-import' | 'web-add-ways' | 'web-auto-shops';
 
 /**
  * The app's page on the App Store, counted under a campaign where the account is known; with `mac`, the Mac App

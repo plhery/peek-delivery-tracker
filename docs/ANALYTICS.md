@@ -176,8 +176,10 @@ are virtual names, never real URLs.
   followed (`landing-open`). `spot` names the part: above the title, the iPhone app's rating
   and "AI-ready" (`pill-rating`, `pill-ai`); the sections, each by its title, on a parcel's
   moves, Peek AI, the reviews, the list an account keeps and who is behind Peek (`moves`,
-  `estimate`, `reviews`, `more`, `who`); the cards on forwarding an email and on assistants
-  (`auto-email`, `auto-assistant`); and the rating under the apps' buttons (`more-rating`).
+  `estimate`, `reviews`, `more`, `who`); the cards on forwarding an email, on assistants and
+  on importing from shops (`auto-email`, `auto-assistant`, `auto-shops`), the last one's links
+  naming the app they lead to as `reason` (`iphone`, `android`, `mac`); and the rating under
+  the apps' buttons (`more-rating`).
   `moves`, `more` and `who` count as shown only: their links are counted elsewhere or not at all.
 - **Parcel links**: lookup without an account, share or copy the link, change what the
   link shows, stop sharing, open "Notify me", turn a browser's alerts on or off, get the

@@ -117,6 +117,12 @@ export function CarrierTruck({ carrier, shared }: { carrier: Pick<CarrierInfo, '
   return <span className="carrier-truck" style={style} aria-hidden="true"><Truck decal={decal} shared={shared} /></span>;
 }
 
+/** A shop's truck alone, in its own colours, beside its name written elsewhere. */
+export function PlatformTruck({ platform }: { platform: string }) {
+  const { decal, style } = shopPlatformBrand(platform);
+  return <span className="carrier-truck" style={style} aria-hidden="true"><Truck decal={decal} /></span>;
+}
+
 /** A shop platform where a carrier's mark stands: its truck and its name, for a parcel its shop has yet to ship. */
 export function PlatformMark({ platform, name }: { platform: string; name: string }) {
   return <span className="carrier-mark" title={name} aria-label={name}>

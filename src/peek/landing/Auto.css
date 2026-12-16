@@ -1,9 +1,11 @@
-/* "Do I have to paste every number?": the two ways a parcel reaches the list by itself, side by side. */
+/* "Do I have to paste every number?": the ways a parcel reaches the list by itself. A forwarded email and an assistant
+   side by side, and Import from shops across the section under them, the words beside its picture. */
 .landing-auto { display: grid; justify-items: center; gap: 36px; }
 /* The hero's pill leads here and hands it the focus: the section is not a control, so it shows no ring. */
 .landing-auto:focus { outline: none; }
 .landing-auto__intro { display: grid; justify-items: center; gap: 14px; text-align: center; }
 .landing-auto__intro p { max-width: 620px; }
+.landing-auto__ways { display: grid; gap: 18px; width: 100%; }
 .landing-auto__cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; width: 100%; }
 .landing-auto__cards[data-alone] { grid-template-columns: minmax(0, 541px); justify-content: center; }
 /* The words first, then the picture. Both cards share their rows, so the names, the words, the links and the pictures
@@ -12,12 +14,21 @@
 .landing-auto__card > :not(.landing-auto__picture) { margin-inline: 12px; }
 .landing-auto__card > h3 { grid-row: 1; }
 .landing-auto__card > p { grid-row: 2; }
-.landing-auto__card > a { grid-row: 3; }
+.landing-auto__card > .landing-auto__links { grid-row: 3; }
 .landing-auto__icon { display: none; margin-bottom: 4px; }
 .landing-auto__icon .peek-ai-sparkle { width: 18px; height: 18px; }
 .landing-auto__card h3 { margin-block: 0; font-size: 19px; font-weight: 650; letter-spacing: -.3px; line-height: 1.3; overflow-wrap: anywhere; }
 .landing-auto__card > p { margin-block: 0; color: var(--ink-soft); font-size: 14px; line-height: 1.55; }
-.landing-auto__card > a { color: var(--ink); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+.landing-auto__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.landing-auto__links a { color: var(--ink); font-size: 14px; font-weight: 600; text-underline-offset: 3px; }
+/* Across the section: the words on the left, on the picture's middle, and the picture on the right. It rises alone,
+   without waiting for the cards above it. */
+.landing-auto__ways > .landing-auto__card[data-wide] { --rise-after: 0s; }
+.landing-auto__card[data-wide] { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: 1fr auto auto 1fr; grid-row: auto; column-gap: 30px; padding: 14px; }
+.landing-auto__card[data-wide] > h3 { grid-row: 1; align-self: end; margin-top: 12px; }
+.landing-auto__card[data-wide] > p { grid-row: 2; max-width: 420px; }
+.landing-auto__card[data-wide] > .landing-auto__links { grid-row: 3; margin-bottom: 12px; padding-top: 4px; }
+.landing-auto__card[data-wide] > .landing-auto__picture { grid-column: 2; grid-row: 1 / -1; height: 384px; margin-top: 0; }
 /* A browser's window stands in each picture, so it reads as a screen: it reaches past the picture's foot, which cuts
    it. `--side` is the room beside the window, `--over` how far the notification reaches into it. */
 .landing-auto__picture { --side: 28px; --over: 36px; grid-row: 4; justify-self: stretch; display: grid; justify-items: center; margin-top: 14px; padding: 28px var(--side) 0; overflow: hidden; border-radius: 18px; background: var(--yellow-soft); }
@@ -56,6 +67,26 @@
 .landing-note small { flex-shrink: 0; color: var(--ink-soft); font-size: 11px; }
 .landing-note > span > span:last-child { color: var(--ink-soft); font-size: 12.5px; line-height: 1.4; }
 
+/* Import from shops in the app, on a phone the picture's foot cuts: the shops, the first connected and the others to
+   connect, and the notification that Peek added the first one's parcels. */
+.landing-device { width: min(100%, 300px); min-width: 0; padding: 9px 9px 0; border-radius: 46px 46px 0 0; background: #20251e; box-shadow: 0 0 0 1px light-dark(transparent, #433f38), 0 10px 34px rgb(32 37 30 / 16%); text-align: start; }
+.landing-device__screen { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 46px 14px 18px; border-radius: 37px 37px 0 0; background: var(--canvas); }
+/* The phone's island, over its status bar. */
+.landing-device__screen::before { content: ''; position: absolute; justify-self: center; width: 78px; height: 22px; margin-top: -34px; border-radius: 999px; background: #20251e; }
+.landing-shops__title { margin: 0 4px 4px; font-size: 19px; font-weight: 650; letter-spacing: -.4px; }
+.landing-shops__group { margin: 4px 4px 0; color: var(--ink-soft); font-size: 11.5px; font-weight: 600; }
+.landing-shops__list { display: grid; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 16px; background: var(--paper); list-style: none; }
+.landing-shops__list li { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 46px; padding: 8px 12px; }
+.landing-shops__list li + li { border-top: 1px solid var(--line); }
+.landing-shops__list .carrier-truck svg { width: 27px; height: 18px; }
+.landing-shops__list li > span:not(.carrier-truck):not(.landing-shops__connect) { display: grid; flex: 1; min-width: 0; }
+.landing-shops__list b { color: var(--carrier-brand); font-size: 13px; font-weight: 650; }
+.landing-shops__list small { overflow: hidden; color: var(--ink-soft); font-size: 11px; white-space: nowrap; text-overflow: ellipsis; }
+.landing-shops__list li > svg { flex: none; width: 12px; height: 12px; color: var(--ink-soft); }
+.landing-shops__connect { flex: none; padding: 4px 11px; border-radius: 999px; background: var(--control); font-size: 11.5px; font-weight: 600; }
+/* The notification comes between the shops, over the phone's edge. */
+.landing-device .landing-note { margin: 4px calc(-1 * var(--over)) 4px 0; }
+
 /* A question to an assistant, and its answer. */
 .landing-chat { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 .landing-chat__you { justify-self: end; max-width: 88%; padding: 9px 14px; border-radius: 18px 18px 6px 18px; background: var(--ink); color: var(--paper); font-size: 13.5px; line-height: 1.4; }
@@ -83,7 +114,10 @@
   .landing-auto { gap: 22px; }
   .landing-auto__intro { gap: 10px; }
   .landing-auto__cards, .landing-auto__cards[data-alone] { grid-template-columns: minmax(0, 620px); justify-content: center; gap: 12px; }
-  .landing-auto__card { display: flex; flex-direction: column; align-items: flex-start; grid-row: auto; padding: 24px 14px; border-radius: 24px; }
+  .landing-auto__ways > .landing-auto__card { justify-self: center; width: min(100%, 620px); }
+  .landing-auto__card, .landing-auto__card[data-wide] { display: flex; flex-direction: column; align-items: flex-start; grid-row: auto; padding: 24px 14px; border-radius: 24px; }
+  .landing-auto__card[data-wide] > :is(h3, .landing-auto__links) { align-self: auto; margin-block: 0; padding-top: 0; }
+  .landing-auto__ways { gap: 12px; }
   .landing-auto__picture { display: none; }
   .landing-auto__icon { display: grid; }
   .landing-auto__card h3 { font-size: 17px; }

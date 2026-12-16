@@ -108,4 +108,18 @@ describe('a DPD Group parcel handed over to DPD Germany', () => {
     expect(rows.size).toBe(3);
     expect([...rows.values()].map((row) => row.id)).toEqual(ids);
   });
+
+  it("stores no copy of DPD Germany's stored scans when its lookup fails and a universal provider answers instead", async () => {
+    const { sync, rows, adapter } = checks();
+    await sync('2026-12-15T09:06:00Z', handover);
+    expect(sources(rows)).toEqual(['dpd-de', 'dpd-de', 'dpd-de']);
+    adapter.fetch.mockImplementation(async (carrier) => {
+      if (carrier === 'dpd-de') throw new Error('socket hang up');
+      return answer(scans);
+    });
+    adapter.fetchUniversal.mockResolvedValue({ ...answer([scans[2]!]), tracking_provider: 'ParcelsApp' });
+    await sync('2026-12-15T15:05:00Z');
+    expect(adapter.fetchUniversal).toHaveBeenCalled();
+    expect(sources(rows).filter((source) => source === 'dpd-group')).toEqual([]);
+  });
 });

@@ -828,6 +828,13 @@ class ParcelLogicTests {
         assertNull(CarrierCatalog.nonTrackingShape("57612345678901234"))
         assertEquals(localizer.text("link.notTracking.tiktok"), NonTrackingShape.orderNote("tiktok", localizer, AppLanguage.En))
         assertTrue(NonTrackingShape.orderNote("tiktok", localizer, AppLanguage.En).contains("TikTok app"))
+        // Douglas's order numbers (synthetic): DGL, a country's two letters and 10 digits, or SWECN and 11 digits.
+        assertEquals(NonTrackingShape.Order(shop = "douglas"), CarrierCatalog.nonTrackingShape("DGLDE0123456789"))
+        assertEquals(NonTrackingShape.Order(shop = "douglas"), CarrierCatalog.nonTrackingShape("SWECN01234567890"))
+        assertNull(CarrierCatalog.nonTrackingShape("SWECN0123456789"))
+        assertEquals(
+            localizer.text("link.notTracking.order", mapOf("shop" to "Douglas")), NonTrackingShape.orderNote("douglas", localizer, AppLanguage.En),
+        )
         assertEquals(NonTrackingShape.Order(shop = "temu"), CarrierCatalog.nonTrackingShape("PO00012345678901234567"))
         // Synthetic Shein package numbers: C2, a date and 8 digits; a month that is no date's isn't one.
         assertEquals(NonTrackingShape.SheinPackage, CarrierCatalog.nonTrackingShape("C25120374019286"))

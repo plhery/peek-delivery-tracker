@@ -308,7 +308,7 @@ enum NonTrackingShape: Equatable, Sendable {
     /// The shop by the name the app writes.
     static let shopNames = [
         "amazon": "Amazon", "aliexpress": "AliExpress", "mercadolibre": "Mercado Libre", "shein": "Shein", "shopee": "Shopee",
-        "temu": "Temu", "tiktok": "TikTok Shop",
+        "temu": "Temu", "tiktok": "TikTok Shop", "douglas": "Douglas",
     ]
 
     /// The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil.

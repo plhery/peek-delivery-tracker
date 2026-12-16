@@ -221,6 +221,14 @@ describe('a looked-up number no carrier answered for', () => {
     ['578123456789012345', null],
     ['57612345678901234', null],
     ['5761234567890123456', null],
+    // Douglas's order numbers (synthetic): DGL, a country's two letters and 10 digits, or SWECN and 11 digits.
+    ['DGLDE0123456789', { kind: 'order', shop: 'douglas' }],
+    ['DGLIT0000000001', { kind: 'order', shop: 'douglas' }],
+    ['SWECN01234567890', { kind: 'order', shop: 'douglas' }],
+    ['DGLD0123456789', null],
+    ['DGLDE012345678', null],
+    ['SWECN0123456789', null],
+    ['SWECN012345678901', null],
     // The door's own shops, as a lookup stores their numbers.
     ['PO00012345678901234567', { kind: 'order', shop: 'temu' }],
     ['GSH0A1B2C3D4E5F', { kind: 'order', shop: 'shein' }],
@@ -301,6 +309,7 @@ describe('a looked-up number no carrier answered for', () => {
     // TikTok Shop's says where in the TikTok app its buyers find the number.
     expect(nonTrackingNote({ kind: 'order', shop: 'tiktok' }, t)).toBe('link.notTracking.tiktok');
     expect(shopName('tiktok', 'de')).toBe('TikTok Shop');
+    expect(nonTrackingNote({ kind: 'order', shop: 'douglas' }, t)).toBe('link.notTracking.order:Douglas');
     expect(nonTrackingNote({ kind: 'order', shop: 'amazon' }, t, 'pt-br')).toBe('link.notTracking.order:Amazon');
     expect(nonTrackingNote({ kind: 'sheinPackage' }, t)).toBe('link.notTracking.sheinPackage');
     expect(nonTrackingNote({ kind: 'orderReference' }, t)).toBe('link.notTracking.orderReference');

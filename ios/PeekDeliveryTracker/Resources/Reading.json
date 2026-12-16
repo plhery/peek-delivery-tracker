@@ -46,6 +46,11 @@
       "shop": "tiktok",
       "shape": "TikTok Shop's order ids: 18 digits that start 576 or 577, as AfterShip's TikTok Shipping API guide describes them (support.aftership.com/en/shipping/articles/15380822-tiktok-shipping-api-integration-guide-for-merchants). No carrier's numbers have this shape: only generic, low guesses at any 18 digits take it.",
       "pattern": "^57[67][0-9]{15}$"
+    },
+    {
+      "shop": "douglas",
+      "shape": "Douglas's order numbers: DGL, the two letters of the shop's country and 10 digits (DGLDE0000000000), or SWECN and 11 digits. No carrier answered for any such number a reader looked up, and no carrier's numbers have either shape.",
+      "pattern": "^DGL[A-Z]{2}[0-9]{10}$|^SWECN[0-9]{11}$"
     }
   ],
   "sheinPackage": {

@@ -941,6 +941,12 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(CarrierCatalog.nonTrackingShape("57612345678901234"))
         XCTAssertEqual(NonTrackingShape.orderNote("tiktok", localizer: localizer), localizer.text("link.notTracking.tiktok"))
         XCTAssertTrue(NonTrackingShape.orderNote("tiktok", localizer: localizer).contains("TikTok app"))
+        // Douglas's order numbers (synthetic): DGL, a country's two letters and 10 digits, or SWECN and 11 digits.
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("DGLDE0123456789"), .order(shop: "douglas"))
+        XCTAssertEqual(CarrierCatalog.nonTrackingShape("SWECN01234567890"), .order(shop: "douglas"))
+        XCTAssertNil(CarrierCatalog.nonTrackingShape("SWECN0123456789"))
+        XCTAssertEqual(NonTrackingShape.orderNote("douglas", localizer: localizer),
+                       localizer.text("link.notTracking.order", ["shop": "Douglas"]))
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("PO00012345678901234567"), .order(shop: "temu"))
         // Synthetic Shein package numbers: C2, a date and 8 digits; a month that is no date's isn't one.
         XCTAssertEqual(CarrierCatalog.nonTrackingShape("C25120374019286"), .sheinPackage)

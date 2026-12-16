@@ -283,7 +283,7 @@ sealed interface NonTrackingShape {
     /** A character missing from a number, or one too many. */
     enum class Change { Missing, Extra }
 
-    /** The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee, temu or tiktok. */
+    /** The shop by its id in `shared/reading.json`: amazon, aliexpress, mercadolibre, shein, shopee, temu, tiktok or douglas. */
     data class Order(val shop: String) : NonTrackingShape
 
     /** Shein's package number: the carrier's tracking number is on the order in Shein's app. */
@@ -318,7 +318,7 @@ sealed interface NonTrackingShape {
         /** The shop by the name the app writes. */
         val shopNames = mapOf(
             "amazon" to "Amazon", "aliexpress" to "AliExpress", "mercadolibre" to "Mercado Libre", "shein" to "Shein",
-            "shopee" to "Shopee", "temu" to "Temu", "tiktok" to "TikTok Shop",
+            "shopee" to "Shopee", "temu" to "Temu", "tiktok" to "TikTok Shop", "douglas" to "Douglas",
         )
 
         /** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil. */

@@ -170,12 +170,12 @@ const isOrderReference = (normalized: string) => ORDER_REFERENCE.test(normalized
   && !(rules.orderReference.unlessCheckDigit === 'gs1' && gs1CheckDigitHolds(normalized));
 
 /** A shop whose order numbers a parcel page tells from tracking numbers once no carrier answered for one. */
-export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre' | 'tiktok';
+export type StoredOrderShop = OrderShop | 'aliexpress' | 'mercadolibre' | 'tiktok' | 'douglas';
 
 /** Shops by the name a page writes. */
 export const SHOP_NAMES: Record<StoredOrderShop, string> = {
   amazon: 'Amazon', aliexpress: 'AliExpress', mercadolibre: 'Mercado Libre', shein: 'Shein', shopee: 'Shopee', temu: 'Temu',
-  tiktok: 'TikTok Shop',
+  tiktok: 'TikTok Shop', douglas: 'Douglas',
 };
 
 /** The names a shop goes by in one language: Mercado Libre is Mercado Livre in Brazil. */

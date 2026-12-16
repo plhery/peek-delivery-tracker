@@ -137,6 +137,15 @@ For Web Push and the install counts, `docker run --rm ghcr.io/plhery/delivery-tr
 Set them once and keep them: new VAPID keys end the notification subscriptions made with the old
 ones, and a new `COUNTING_KEY` counts every install as new once.
 
+Before starting the server, and after changing `.env`, `docker run --rm --env-file .env
+ghcr.io/plhery/delivery-tracker:weekly check` (`docker compose run --rm --no-deps peek check`) reads the
+Supabase, address, email and assistant settings as the server does, then asks Supabase Auth at the
+public and the server's address whether it takes the publishable key, Supabase whether it takes the
+service role key, the database which of the image's migrations it lacks, and the SMTP server, when
+set, whether it takes the connection and login. It changes nothing, sends no email and prints no
+secret: one line per check, `ok`, `warn`, `fail` or `off`, and exit code 1 when one fails. The server
+checks its other settings when it starts: one it cannot use stops it, and its log names the setting.
+
 The first block's `SUPABASE_PUBLIC_URL`, `SUPABASE_PUBLISHABLE_KEY` and `AUTH_*` replace the public
 Supabase values and sign-in methods built into an image (`NEXT_PUBLIC_*` build arguments; an image
 turns on email sign-in by default), and so do runtime `NEXT_PUBLIC_SUPABASE_URL` and

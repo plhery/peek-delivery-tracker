@@ -118,7 +118,7 @@ it('tests the migrate command on every migration change, and never runs it in a 
   assert.match(steps, /npx vitest run --config vitest\.server\.config\.ts scripts\/migrate/);
   assert.match(steps, /bootstrap\.sql\n[^]*node scripts\/migrate\/bundle\.mjs "\$RUNNER_TEMP\/migrate\.mjs"\n[^]*--after-server[^]*status/);
   const dockerfile = read('Dockerfile');
-  assert.match(dockerfile, /\nRUN node scripts\/migrate\/bundle\.mjs \/app\/migrate\.mjs\n/);
+  assert.match(dockerfile, /\nRUN node scripts\/migrate\/bundle\.mjs \/app\/migrate\.mjs\b/);
   assert.match(dockerfile, /\nCOPY supabase\/migrations \.\/supabase\/migrations\n/);
   for (const line of dockerfile.split('\n').filter((entry) => /^(?:CMD|ENTRYPOINT|HEALTHCHECK|\s+CMD)\b/.test(entry))) {
     assert.doesNotMatch(line, /migrate/, line);

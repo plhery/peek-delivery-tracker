@@ -27,8 +27,9 @@ COPY --from=dependencies /app/node_modules ./node_modules
 COPY . .
 RUN npm run validate:production-config \
     && npm run build
-# The `migrate` command, one script with its Postgres client (docs/SELF-HOSTING.md).
-RUN node scripts/migrate/bundle.mjs /app/migrate.mjs
+# The `migrate` and `check` commands, each one script with its Postgres or mail client (docs/SELF-HOSTING.md).
+RUN node scripts/migrate/bundle.mjs /app/migrate.mjs \
+    && node scripts/check/bundle.mjs /app/check.mjs
 
 FROM node:26-trixie-slim@sha256:36793bcbb160a6a16cede1e62b93f84e26b78a972a8a4c0b879c1c12f22761ec AS runtime
 WORKDIR /app
@@ -46,12 +47,13 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl chromium c
     && install -d -o delivery -g delivery /app/static-archive
 # `migrate` applies the image's migrations to MIGRATION_DATABASE_URL (docs/SELF-HOSTING.md). It runs when someone types
 # it, or at the image's start with MIGRATE_ON_START=true, which Peek's own deployment never sets. `keys` prints new keys
-# for a server's settings.
+# for a server's settings, and `check` asks Supabase, the database and the SMTP server whether they take them.
 RUN printf '#!/bin/sh\nexec node /app/migrate.mjs "$@"\n' > /usr/local/bin/migrate \
     && printf '#!/bin/sh\nexec node /app/keys.mjs "$@"\n' > /usr/local/bin/keys \
-    && chmod 755 /usr/local/bin/migrate /usr/local/bin/keys
+    && printf '#!/bin/sh\nexec node /app/check.mjs "$@"\n' > /usr/local/bin/check \
+    && chmod 755 /usr/local/bin/migrate /usr/local/bin/keys /usr/local/bin/check
 COPY --from=build --chown=delivery:delivery /app/.next/standalone ./
-COPY --from=build /app/migrate.mjs ./migrate.mjs
+COPY --from=build /app/migrate.mjs /app/check.mjs ./
 COPY supabase/migrations ./supabase/migrations
 COPY scripts/keys.mjs ./keys.mjs
 COPY scripts/start.sh ./start.sh

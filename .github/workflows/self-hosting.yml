@@ -1,0 +1,68 @@
+name: Self-hosting
+
+# Runs a main commit's published server image as docs/SELF-HOSTING.md tells a server of one's own to: compose.yaml with
+# the Supabase of compose.supabase.yaml, `check` and the smoke test, then a backup restored into a new Supabase
+# (scripts/self-hosting-test.sh). Peek's own deploy waits for none of this. A dispatch runs the dispatched branch's
+# files with the given commit's image.
+
+run-name: Self-hosting with ${{ inputs.commit || github.event.workflow_run.head_sha }}
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: A main commit whose image CI published (the whole commit hash).
+        required: true
+        type: string
+
+permissions: {}
+
+concurrency:
+  group: self-hosting-${{ inputs.commit || github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
+
+jobs:
+  compose:
+    name: Compose with Supabase
+    # Only where CI publishes the image (docs/DEPLOYMENT.md), for a push to main that passed CI.
+    if: >-
+      ${{ vars.NEXT_PUBLIC_SUPABASE_URL != '' && (github.event_name == 'workflow_dispatch'
+        || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+          && github.event.workflow_run.head_repository.full_name == github.repository)) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    env:
+      COMMIT: ${{ inputs.commit || github.event.workflow_run.head_sha }}
+      IMAGE_REPOSITORY: ${{ vars.CONTAINER_IMAGE_REPOSITORY || github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7
+        with:
+          node-version: 26
+      - name: Set image reference
+        id: ref
+        run: |
+          set -euo pipefail
+          [[ "$COMMIT" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::Give the whole commit hash."; exit 1; }
+          image="ghcr.io/$(printf '%s' "$IMAGE_REPOSITORY" | tr '[:upper:]' '[:lower:]'):$COMMIT"
+          echo "IMAGE=$image" >> "$GITHUB_ENV"
+          # Documentation, native and SQL commits publish no image.
+          if docker buildx imagetools inspect "$image" > /dev/null 2>&1; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::CI published no image for $COMMIT: nothing to run."
+          fi
+      - name: Run it with Compose, back it up and restore it
+        if: steps.ref.outputs.run == 'true'
+        run: |
+          docker pull --quiet "$IMAGE"
+          scripts/self-hosting-test.sh "$IMAGE"

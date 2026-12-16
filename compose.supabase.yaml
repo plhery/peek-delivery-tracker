@@ -1,0 +1,180 @@
+# Peek with a Supabase of its own, beside compose.yaml (docs/SELF-HOSTING.md): Postgres, Auth, PostgREST and a gateway
+# that answers browsers and the server at one address, the parts Peek uses. `docker run --rm
+# ghcr.io/plhery/delivery-tracker:weekly keys --supabase >> .env` makes its secrets; then
+# `docker compose -f compose.yaml -f compose.supabase.yaml up -d`. The images are those Supabase's own self-hosting runs.
+
+services:
+  migrate:
+    depends_on:
+      # Auth makes its tables first: Peek's refer to its users.
+      supabase-auth:
+        condition: service_healthy
+
+  peek:
+    environment:
+      SUPABASE_URL: http://supabase-gateway:8000
+      # The server's container holds neither the database's password nor the secret the keys are signed with.
+      POSTGRES_PASSWORD: ""
+      JWT_SECRET: ""
+    depends_on:
+      supabase-gateway:
+        condition: service_healthy
+      supabase-rest:
+        condition: service_started
+
+  supabase-db:
+    image: supabase/postgres:17.11.0.004
+    command: ["postgres", "-c", "config_file=/etc/postgresql/postgresql.conf", "-c", "log_min_messages=fatal"]
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      POSTGRES_PORT: "5432"
+      PGPORT: "5432"
+      POSTGRES_DB: postgres
+      PGDATABASE: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env (keys --supabase)}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in .env (keys --supabase)}
+    configs:
+      - source: supabase-roles
+        target: /docker-entrypoint-initdb.d/init-scripts/99-roles.sql
+    volumes:
+      - supabase-db:/var/lib/postgresql/data
+    healthcheck:
+      # Over TCP: the server the first start sets the database up with listens on its socket alone.
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+
+  supabase-auth:
+    image: supabase/gotrue:v2.197.0
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: ${SUPABASE_PUBLIC_URL:?set SUPABASE_PUBLIC_URL in .env}
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${POSTGRES_PASSWORD}@supabase-db:5432/postgres
+      GOTRUE_SITE_URL: ${CANONICAL_ORIGIN:?set CANONICAL_ORIGIN in .env}
+      GOTRUE_URI_ALLOW_LIST: ${CANONICAL_ORIGIN}/**
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_SECRET: ${JWT_SECRET}
+      # Email codes, sent through the server's own SMTP settings from AUTH_EMAIL_FROM, with Peek's templates.
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_MAILER_AUTOCONFIRM: "false"
+      GOTRUE_SMTP_HOST: ${SMTP_HOST:-}
+      GOTRUE_SMTP_PORT: ${SMTP_PORT:-587}
+      GOTRUE_SMTP_USER: ${SMTP_USER:-}
+      GOTRUE_SMTP_PASS: ${SMTP_PASSWORD:-}
+      GOTRUE_SMTP_ADMIN_EMAIL: ${AUTH_EMAIL_FROM:-}
+      GOTRUE_MAILER_URLPATHS_CONFIRMATION: /auth/v1/verify
+      GOTRUE_MAILER_URLPATHS_RECOVERY: /auth/v1/verify
+      GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE: /auth/v1/verify
+      GOTRUE_MAILER_TEMPLATES_MAGIC_LINK: ${CANONICAL_ORIGIN}/auth-emails/magic-link.html
+      GOTRUE_MAILER_TEMPLATES_CONFIRMATION: ${CANONICAL_ORIGIN}/auth-emails/magic-link.html
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9999/health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+
+  supabase-rest:
+    image: postgrest/postgrest:v14.18
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${POSTGRES_PASSWORD}@supabase-db:5432/postgres
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_JWT_SECRET: ${JWT_SECRET}
+    restart: unless-stopped
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+
+  supabase-gateway:
+    image: kong/kong:3.9.3
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /usr/local/kong/declarative/kong.yml
+      KONG_DNS_ORDER: LAST,A,CNAME
+      KONG_PLUGINS: cors,key-auth,acl
+      KONG_NGINX_PROXY_PROXY_BUFFER_SIZE: 160k
+      KONG_NGINX_PROXY_PROXY_BUFFERS: 64 160k
+    configs:
+      - source: supabase-gateway
+        target: /usr/local/kong/declarative/kong.yml
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "kong", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+    restart: unless-stopped
+    depends_on:
+      supabase-auth:
+        condition: service_healthy
+      supabase-rest:
+        condition: service_started
+
+volumes:
+  supabase-db:
+
+configs:
+  # The passwords of the roles Auth and PostgREST sign in as, set when the database is first made.
+  supabase-roles:
+    content: |
+      \set pgpass `echo "$$POSTGRES_PASSWORD"`
+      alter user authenticator with password :'pgpass';
+      alter user supabase_auth_admin with password :'pgpass';
+  # Each request names its key in `apikey`; the publishable and service role keys are the two it lets through.
+  supabase-gateway:
+    content: |
+      _format_version: "3.0"
+      consumers:
+        - username: anon
+          keyauth_credentials:
+            - key: ${SUPABASE_PUBLISHABLE_KEY:?set SUPABASE_PUBLISHABLE_KEY in .env (keys --supabase)}
+        - username: service_role
+          keyauth_credentials:
+            - key: ${SUPABASE_SERVICE_ROLE_KEY:?set SUPABASE_SERVICE_ROLE_KEY in .env (keys --supabase)}
+      acls:
+        - consumer: anon
+          group: anon
+        - consumer: service_role
+          group: admin
+      services:
+        # The links in Auth's emails and the sign-in providers' returns carry no key.
+        - name: auth-verify
+          url: http://supabase-auth:9999/verify
+          routes: [{name: auth-verify, strip_path: true, paths: [/auth/v1/verify]}]
+          plugins: [{name: cors}]
+        - name: auth-callback
+          url: http://supabase-auth:9999/callback
+          routes: [{name: auth-callback, strip_path: true, paths: [/auth/v1/callback]}]
+          plugins: [{name: cors}]
+        - name: auth-authorize
+          url: http://supabase-auth:9999/authorize
+          routes: [{name: auth-authorize, strip_path: true, paths: [/auth/v1/authorize]}]
+          plugins: [{name: cors}]
+        - name: auth
+          url: http://supabase-auth:9999/
+          routes: [{name: auth, strip_path: true, paths: [/auth/v1/]}]
+          plugins:
+            - {name: cors}
+            - {name: key-auth, config: {hide_credentials: false}}
+            - {name: acl, config: {hide_groups_header: true, allow: [admin, anon]}}
+        - name: rest
+          url: http://supabase-rest:3000/
+          routes: [{name: rest, strip_path: true, paths: [/rest/v1/]}]
+          plugins:
+            - {name: cors}
+            - {name: key-auth, config: {hide_credentials: true}}
+            - {name: acl, config: {hide_groups_header: true, allow: [admin, anon]}}

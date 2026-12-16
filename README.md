@@ -209,7 +209,8 @@ docker run -d --name peek --restart unless-stopped --env-file .env -p 3000:3000 
 Or skip the build and run Peek's published image, `ghcr.io/plhery/delivery-tracker`, at
 `weekly`, `nightly` or a dated tag, for amd64 and arm64 ([Self-hosting](docs/SELF-HOSTING.md)), with the same `.env`:
 its first block replaces the peektracker.com Supabase values and sign-in methods the image
-is built with. [compose.yaml](compose.yaml) runs it with its migrations: `docker compose up -d`.
+is built with. [compose.yaml](compose.yaml) runs it with its migrations: `docker compose up -d`, and
+[compose.supabase.yaml](compose.supabase.yaml) adds a Supabase of its own.
 Once it answers, `scripts/smoke-url.sh https://your-host` checks the site from outside.
 
 **Optional.** Notifications (Web Push, APNs, Firebase), the delivery email, adding

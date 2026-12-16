@@ -62,3 +62,60 @@ describe('compose.yaml', () => {
     });
   });
 });
+
+// compose.supabase.yaml: the Supabase a server of one's own runs beside it, which self-hosting.yml boots and checks.
+describe('compose.supabase.yaml', () => {
+  const text = readFileSync(path.join(root, 'compose.supabase.yaml'), 'utf8');
+  const supabase = load(text);
+  const services = supabase.services;
+
+  it('adds Postgres, Auth, PostgREST and their gateway, with the images pinned', () => {
+    assert.deepEqual(Object.keys(services), ['migrate', 'peek', 'supabase-db', 'supabase-auth', 'supabase-rest',
+      'supabase-gateway']);
+    for (const name of ['supabase-db', 'supabase-auth', 'supabase-rest', 'supabase-gateway']) {
+      assert.match(services[name].image, /^[a-z/-]+:v?\d+(\.\d+){1,3}$/, name);
+      assert.equal(services[name].restart, 'unless-stopped', name);
+    }
+  });
+
+  it('starts each part once those it needs are ready, and Auth\'s tables before the migrations', () => {
+    assert.deepEqual(services.migrate.depends_on, { 'supabase-auth': { condition: 'service_healthy' } });
+    assert.deepEqual(services['supabase-auth'].depends_on, { 'supabase-db': { condition: 'service_healthy' } });
+    assert.deepEqual(services['supabase-rest'].depends_on, { 'supabase-db': { condition: 'service_healthy' } });
+    assert.deepEqual(services.peek.depends_on, {
+      'supabase-gateway': { condition: 'service_healthy' }, 'supabase-rest': { condition: 'service_started' },
+    });
+  });
+
+  it('reaches Supabase through the gateway, publishes nothing else, and keeps the database\'s secrets out of the server', () => {
+    assert.deepEqual(services.peek.environment, { SUPABASE_URL: 'http://supabase-gateway:8000', POSTGRES_PASSWORD: '', JWT_SECRET: '' });
+    assert.deepEqual(services['supabase-gateway'].ports, ['8000:8000']);
+    for (const name of ['supabase-db', 'supabase-auth', 'supabase-rest']) assert.equal(services[name].ports, undefined, name);
+    const gateway = load(supabase.configs['supabase-gateway'].content);
+    assert.deepEqual(gateway.consumers.map((consumer) => consumer.keyauth_credentials[0].key), [
+      '${SUPABASE_PUBLISHABLE_KEY:?set SUPABASE_PUBLISHABLE_KEY in .env (keys --supabase)}',
+      '${SUPABASE_SERVICE_ROLE_KEY:?set SUPABASE_SERVICE_ROLE_KEY in .env (keys --supabase)}',
+    ]);
+    // Every route but the links in Auth's emails and the providers' returns asks for one of the two keys.
+    for (const service of gateway.services) {
+      const keyed = service.plugins.some((plugin) => plugin.name === 'key-auth');
+      assert.equal(keyed, !/^auth-(verify|callback|authorize)$/.test(service.name), service.name);
+    }
+  });
+
+  it('signs in as the roles and with the secret keys --supabase makes', () => {
+    assert.match(services['supabase-auth'].environment.GOTRUE_DB_DATABASE_URL, /^postgres:\/\/supabase_auth_admin:\$\{POSTGRES_PASSWORD\}@supabase-db:5432\/postgres$/);
+    assert.match(services['supabase-rest'].environment.PGRST_DB_URI, /^postgres:\/\/authenticator:\$\{POSTGRES_PASSWORD\}@supabase-db:5432\/postgres$/);
+    assert.equal(services['supabase-auth'].environment.GOTRUE_JWT_SECRET, '${JWT_SECRET}');
+    assert.equal(services['supabase-rest'].environment.PGRST_JWT_SECRET, '${JWT_SECRET}');
+    assert.match(supabase.configs['supabase-roles'].content, /alter user authenticator with password :'pgpass';\nalter user supabase_auth_admin with password :'pgpass';/);
+    assert.match(readFileSync(path.join(root, 'scripts/keys.mjs'), 'utf8'), /postgresql:\/\/postgres:\$\{password\}@supabase-db:5432\/postgres/);
+  });
+
+  it('reads only settings .env.example lists', () => {
+    const example = readFileSync(path.join(root, '.env.example'), 'utf8');
+    const names = [...new Set([...text.matchAll(/\$\{([A-Z][A-Z0-9_]*)/g)].map((match) => match[1]))];
+    assert.deepEqual(names.filter((name) => !new RegExp(`^(# )?${name}=`, 'm').test(example)), []);
+  });
+});
+

@@ -84,6 +84,34 @@ it('builds the arm64 image as CI builds the amd64 one, once CI passes, apart fro
   assert.doesNotMatch(read('.github/workflows/deploy.yml'), /arm64|multiarch/);
 });
 
+// Self-hosting as docs/SELF-HOSTING.md says, with compose.supabase.yaml: on the image CI published, apart from the deploy.
+it('runs the published image with Compose and its own Supabase once CI passes, apart from the deploy', () => {
+  const ci = load(read('.github/workflows/ci.yml'));
+  const workflow = load(read('.github/workflows/self-hosting.yml'));
+  assert.deepEqual(workflow.on.workflow_run, { workflows: ['CI'], types: ['completed'], branches: ['main'] });
+  assert.deepEqual(workflow.permissions, {});
+  const job = workflow.jobs.compose;
+  assert.deepEqual(job.permissions, { contents: 'read' });
+  assert.match(job.if, /github\.event\.workflow_run\.conclusion == 'success' && github\.event\.workflow_run\.event == 'push'/);
+  assert.match(job.steps.find((entry) => entry.id === 'ref').run, /echo "IMAGE=\$image" >> "\$GITHUB_ENV"/);
+  assert.match(job.steps.at(-1).run, /\nscripts\/self-hosting-test\.sh "\$IMAGE"\n/);
+  assert.ok(!ci.jobs.deploy.needs.includes('self-hosting'));
+  assert.doesNotMatch(read('.github/workflows/deploy.yml'), /self-hosting|compose/);
+  // The test follows the guide's own commands: its backups, `migrate status`, `check` and the smoke test.
+  const test = read('scripts/self-hosting-test.sh');
+  const guide = read('docs/SELF-HOSTING.md');
+  for (const command of [
+    'npx supabase db dump --remote="$DATABASE_URL" -f roles.sql --role-only',
+    'npx supabase db dump --remote="$DATABASE_URL" -f schema.sql',
+    'npx supabase db dump --remote="$DATABASE_URL" -f data.sql --use-copy --data-only',
+  ]) {
+    assert.ok(guide.includes(command), command);
+    assert.ok(test.includes(command.replace('npx supabase', 'npx --yes supabase').replace('$DATABASE_URL', '$database')), command);
+  }
+  assert.ok(guide.includes("psql --single-transaction --variable ON_ERROR_STOP=1 \\\n  --file roles.sql --file schema.sql \\\n  --command 'SET session_replication_role = replica' \\\n  --file data.sql --dbname \"$DATABASE_URL\""));
+  assert.ok(test.includes("psql --single-transaction --variable ON_ERROR_STOP=1 \\\n    --file roles.sql --file schema.sql \\\n    --command 'SET session_replication_role = replica' \\\n    --file data.sql --dbname \"$database\""));
+});
+
 // A channel moves only once a database upgrades from the weekly image to the new one (server-upgrade.yml).
 it('moves a server channel only once a database upgrades from the weekly image to the new one', () => {
   const workflow = load(read('.github/workflows/server-channels.yml'));

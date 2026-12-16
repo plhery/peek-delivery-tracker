@@ -7,7 +7,8 @@ This page takes a server of your own from an empty host to running and upgrading
 
 ## What you need
 
-- A Supabase stack and a tested backup/restore path (Backups, below).
+- A Supabase stack and a tested backup/restore path (Backups, below): a hosted project, one you
+  run, or the one [compose.supabase.yaml](../compose.supabase.yaml) runs beside the server (step 4).
 - SMTP with an authenticated sending domain, if email sign-in or the delivery email is on.
 - A host that keeps a container running. Serverless won't work: the worker must stay
   alive.
@@ -131,6 +132,18 @@ healthy, each in a container that then exits. Add `MIGRATION_DATABASE_URL` (step
 which the server's own container gets blank, then `docker compose up -d`. To upgrade, back up,
 then `docker compose pull && docker compose up -d`. `PEEK_IMAGE` names a dated tag or your own
 build.
+
+With no Supabase yet, [compose.supabase.yaml](../compose.supabase.yaml) runs one beside it: Postgres,
+Auth, PostgREST and a gateway, the parts Peek uses, on the images Supabase's own self-hosting runs.
+`docker run --rm ghcr.io/plhery/delivery-tracker:weekly keys --supabase` prints its secrets as `.env`
+lines: its database password and signing secret, the publishable and service role keys in place of
+the first block's, and `MIGRATION_DATABASE_URL`. Set `SUPABASE_PUBLIC_URL` to the gateway's public
+address (port `8000` behind HTTPS), and `AUTH_EMAIL_FROM` with the SMTP settings for the sign-in
+emails, then `docker compose -f compose.yaml -f compose.supabase.yaml up -d`, and give `check` and
+`run` the same two files. It turns on email codes; Google, Apple and other providers need their
+settings on its Auth service. Back its database up as below.
+[self-hosting.yml](../.github/workflows/self-hosting.yml) starts it with each published image, runs
+`check` and the smoke test, then restores a backup into a new one and checks it again.
 
 For Web Push and the install counts, `docker run --rm ghcr.io/plhery/delivery-tracker:weekly keys`
 (`npm run keys` in a checkout) prints a new VAPID key pair and a `COUNTING_KEY` as `.env` lines.

@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 13 December 2026
+Effective: 16 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -290,6 +290,18 @@ rest of the way there, marked as an estimate. It is worked out from your own
 parcels each time, kept on your account only and never taken from your network
 address or your device's clock; shared links, friends, emails and assistants
 never get it.
+
+Peek AI, the service's own estimate of when a parcel arrives, comes from a
+statistical model. It learns from the parcels the service has followed: their
+carrier, service and weight, the countries they travel between, the times,
+statuses and places of their scans, the days the carrier named and the day they
+arrived, never their tracking numbers, the names and notes you gave them or
+your postcode. This rests on a legitimate interest in telling better when a
+parcel arrives. A version of the model is published with Peek's source code,
+for those who run the software themselves. It holds figures on how long
+carriers' parcels took, by carrier, status and place, and it keeps a status's
+wording or a place only when at least ten parcels of at least three different
+accounts or devices had it, so it says nothing about one person's parcels.
 
 The Android app from Google Play has a barcode scanner, which uses the camera
 only while it is open. Google's ML Kit model, built into the app, reads the

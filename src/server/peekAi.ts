@@ -43,7 +43,8 @@ import { isRecord, type JsonObject } from './types';
  * afternoons alone is read at the latest 08:00 or 14:00.
  *
  * The model and its tables are trained in private on production data and stored in the database (`peek_ai_models`);
- * the server loads the newest at start and every hour (`keepPeekAiModel`). With none loaded, Peek AI says nothing.
+ * the server loads the newest at start and every hour (`keepPeekAiModel`). A server whose database stores none reads the
+ * one that comes with the code (`models/peek-ai.json`, `shippedPeekAiModel`). With none loaded, Peek AI says nothing.
  * Each call carries about how many parcels it was measured on (`parcels_about`), which its "Why" names in words.
  *
  * Every estimate served is stored once a day for each parcel and call (`peek_ai_estimates`), with what it stood on and
@@ -229,8 +230,8 @@ export function peekAiBlob(): PeekAiBlob | null {
 
 /**
  * Whether the server offers Peek AI: a model is loaded, or the server keeps one and its database hasn't answered yet,
- * so Peek's own site keeps its switches through a start. A server with no model, such as a self-hosted one that
- * trained none, hides them (`peekAi` in the page's settings and in `/api/public/instance`).
+ * so Peek's own site keeps its switches through a start. A server with no model, such as a copy that took the file
+ * out and stored none, hides them (`peekAi` in the page's settings and in `/api/public/instance`).
  */
 export function peekAiOffered(): boolean {
   return state.blob !== null || state.awaitingModel === true;
@@ -294,12 +295,29 @@ async function storeEstimates(store: NonNullable<PeekAiState['store']>): Promise
 }
 let estimatesReported = false;
 
+/** The model that comes with the code, as Peek AI reads it; null with none, or one it cannot read, which it reports. */
+async function shippedBlob(read: (() => Promise<unknown>) | undefined): Promise<PeekAiBlob | null> {
+  try {
+    const document = read ? await read() : null;
+    if (document === null || document === undefined) return null;
+    const blob = peekAiBlobFrom(document);
+    if (!blob) throw new Error('Shipped Peek AI model is malformed');
+    return blob;
+  } catch (error) {
+    captureOperationalError(error, { component: 'api', operation: 'load_peek_ai_model' });
+    return null;
+  }
+}
+
 /**
  * Loads the newest stored model now and every hour after, with how the calls the server proves on its own cases turned
- * out; a model or record that fails to load leaves the one in place. Stores the estimates served each minute
- * (`storeEvery`), and adds their parcels' arrivals each hour.
+ * out; a model or record that fails to load leaves the one in place. A database that stores none leaves the model that
+ * comes with the code (`shipped`), read once. Stores the estimates served each minute (`storeEvery`), and adds their
+ * parcels' arrivals each hour.
  */
-export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000, storeEvery = 60_000): () => void {
+export function keepPeekAiModel(source: PeekAiModelSource, { every = 3_600_000, storeEvery = 60_000, shipped }: {
+  every?: number; storeEvery?: number; shipped?: () => Promise<unknown>;
+} = {}): () => void {
   const note = source.notePeekAiCase ? (found: PeekAiCase) => source.notePeekAiCase!(found) : undefined;
   if (note) state.note = note;
   const store = source.notePeekAiEstimates ? (estimates: PeekAiEstimate[]) => source.notePeekAiEstimates!(estimates) : undefined;
@@ -307,6 +325,11 @@ export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000, st
   const storing = store ? setInterval(() => void storeEstimates(store), storeEvery) : null;
   storing?.unref?.();
   state.awaitingModel = true;
+  let own: PeekAiBlob | null | undefined;
+  const put = (blob: PeekAiBlob, from: 'database' | 'code') => {
+    setPeekAiBlob(blob);
+    logOperationalEvent('peek_ai_model_loaded', { version: blob.version, from });
+  };
   const load = async () => {
     if (source.settlePeekAiEstimates) {
       try {
@@ -328,10 +351,14 @@ export function keepPeekAiModel(source: PeekAiModelSource, every = 3_600_000, st
     }
     try {
       const version = await source.latestPeekAiModelVersion();
-      if (version === null) setPeekAiBlob(null);
-      else if (state.blob?.version !== version) {
+      if (version === null) {
+        // None stored: the one that comes with the code, read once.
+        if (own === undefined) own = await shippedBlob(shipped);
+        if (own === null) setPeekAiBlob(null);
+        else if (state.blob !== own) put(own, 'code');
+      } else if (state.blob?.version !== version) {
         const blob = peekAiBlobFrom(await source.peekAiModel(version));
-        if (blob) setPeekAiBlob(blob);
+        if (blob) put(blob, 'database');
         else captureOperationalError(new Error('Stored Peek AI model is malformed'), { component: 'api', operation: 'load_peek_ai_model' });
       }
       // Only an answer settles it: while the database fails to give one, the switches stay.

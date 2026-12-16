@@ -451,9 +451,13 @@ comes from. Peek's own site sets each of them.
 - `ACCOUNT_REMINDERS=on` keeps a guest's invitation to an account for five visits before it
   can be closed and brings it back a month after, on the web and in the apps. Off, it can be
   closed at once and stays closed.
-- Peek AI needs a model in `peek_ai_models`, which Peek trains in private on its own data and
-  doesn't publish. Without one, the web and the apps show no Peek AI switch; a model the site
-  stores itself brings them back within the hour.
+- Peek AI reads the newest model in `peek_ai_models`. With none stored, it reads the public
+  one that comes with the code (`models/peek-ai.json`). Peek trains it in private on the
+  parcels its own server has followed, as it does the one its site reads, and publishes it
+  less often; it knows a status code, a wording or a place only when at least ten parcels
+  of at least three different accounts or devices had it. A model the site stores itself takes its place within
+  the hour. A copy that takes the file out and stores none shows no Peek AI switch on the web
+  and in the apps.
 - `LEGAL_PAGES=on` serves the privacy notice, the terms of use, the help page and the
   accessibility page (`public/*.html`). They name Peek's operator, so only Peek's own site
   turns them on. Off, their addresses are the 404 page, the sitemap leaves them out, no page

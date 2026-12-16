@@ -519,7 +519,7 @@ describe('estimates stored', () => {
     const settlePeekAiEstimates = vi.fn().mockRejectedValueOnce(new Error('down')).mockResolvedValue(2);
     const stop = keepPeekAiModel({
       latestPeekAiModelVersion: vi.fn().mockResolvedValue(stored.version), peekAiModel: vi.fn(), notePeekAiEstimates, settlePeekAiEstimates,
-    }, 10_000, 1000);
+    }, { every: 10_000, storeEvery: 1000 });
     await vi.advanceTimersByTimeAsync(0);
     expect(captureOperationalError).toHaveBeenCalledWith(expect.any(Error), { component: 'api', operation: 'settle_peek_ai_estimates' });
     const id = '00000000-0000-4000-8000-000000000201';
@@ -564,7 +564,7 @@ describe('the stored model', () => {
     const stored = blob();
     const source = { latestPeekAiModelVersion: vi.fn().mockResolvedValue(stored.version), peekAiModel: vi.fn().mockResolvedValue(stored) };
     vi.useFakeTimers();
-    const stop = keepPeekAiModel(source, 1000);
+    const stop = keepPeekAiModel(source, { every: 1000 });
     await vi.advanceTimersByTimeAsync(0);
     expect(peekAiBlob()?.version).toBe(stored.version);
     await vi.advanceTimersByTimeAsync(1000);
@@ -580,7 +580,7 @@ describe('the stored model', () => {
     const stored = blob();
     const source = { latestPeekAiModelVersion: vi.fn().mockRejectedValue(new Error('down')), peekAiModel: vi.fn().mockResolvedValue(stored) };
     vi.useFakeTimers();
-    const stop = keepPeekAiModel(source, 1000);
+    const stop = keepPeekAiModel(source, { every: 1000 });
     expect(peekAiOffered()).toBe(true);
     await vi.advanceTimersByTimeAsync(0);
     // No answer yet: the switches stay.
@@ -600,10 +600,47 @@ describe('the stored model', () => {
 
   it('offers no Peek AI on a server whose database says no model is stored', async () => {
     vi.useFakeTimers();
-    const stop = keepPeekAiModel({ latestPeekAiModelVersion: vi.fn().mockResolvedValue(null), peekAiModel: vi.fn() }, 1000);
+    const stop = keepPeekAiModel({ latestPeekAiModelVersion: vi.fn().mockResolvedValue(null), peekAiModel: vi.fn() }, { every: 1000 });
     await vi.advanceTimersByTimeAsync(0);
     expect(peekAiOffered()).toBe(false);
     stop();
+  });
+
+  it('reads the model that comes with the code when the database stores none, once, and gives way to a stored one', async () => {
+    const own = { ...blob(), version: 'own.public' };
+    const stored = blob();
+    const shipped = vi.fn().mockResolvedValue(own);
+    const source = { latestPeekAiModelVersion: vi.fn().mockResolvedValue(null), peekAiModel: vi.fn().mockResolvedValue(stored) };
+    vi.useFakeTimers();
+    const stop = keepPeekAiModel(source, { every: 1000, shipped });
+    await vi.advanceTimersByTimeAsync(0);
+    expect(peekAiBlob()?.version).toBe('own.public');
+    expect(peekAiOffered()).toBe(true);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(shipped).toHaveBeenCalledTimes(1);
+    // A model the site stores takes its place, and leaves it again when it goes.
+    source.latestPeekAiModelVersion.mockResolvedValue(stored.version);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(peekAiBlob()?.version).toBe(stored.version);
+    source.latestPeekAiModelVersion.mockResolvedValue(null);
+    await vi.advanceTimersByTimeAsync(1000);
+    expect(peekAiBlob()?.version).toBe('own.public');
+    expect(shipped).toHaveBeenCalledTimes(1);
+    stop();
+  });
+
+  it('offers no Peek AI when the model that comes with the code is missing or cannot be read, and reports the latter', async () => {
+    vi.useFakeTimers();
+    const cases = [[vi.fn().mockResolvedValue(null), 0], [vi.fn().mockResolvedValue({ version: 'broken' }), 1], [vi.fn().mockRejectedValue(new Error('unreadable')), 1]] as const;
+    for (const [shipped, reported] of cases) {
+      const stop = keepPeekAiModel({ latestPeekAiModelVersion: vi.fn().mockResolvedValue(null), peekAiModel: vi.fn() }, { every: 1000, shipped });
+      await vi.advanceTimersByTimeAsync(2000);
+      expect(peekAiOffered()).toBe(false);
+      expect(shipped).toHaveBeenCalledTimes(1);
+      expect(captureOperationalError).toHaveBeenCalledTimes(reported);
+      vi.mocked(captureOperationalError).mockClear();
+      stop();
+    }
   });
 
   it("loads how the calls it proves on its own cases turned out, keeping the last when that fails", async () => {
@@ -613,7 +650,7 @@ describe('the stored model', () => {
     };
     const parcel = row({ expected_delivery: '2026-11-19' }, [ACCEPTED, scan('in_transit', '2026-11-20T06:00:00Z')]);
     vi.useFakeTimers();
-    const stop = keepPeekAiModel(source, 1000);
+    const stop = keepPeekAiModel(source, { every: 1000 });
     await vi.advanceTimersByTimeAsync(0);
     expect(source.peekAiCallRecord).toHaveBeenCalledWith('missed_date', 30, 365);
     expect(ai(parcel, '2026-11-20T14:30:00Z')).toMatchObject({ why: 'missed_date', sure: 0.83 });
@@ -632,7 +669,7 @@ describe('the stored model', () => {
     setPeekAiBlob(kept);
     const source = { latestPeekAiModelVersion: vi.fn().mockResolvedValue('next'), peekAiModel: vi.fn().mockResolvedValue({ version: 'next' }) };
     vi.useFakeTimers();
-    const stop = keepPeekAiModel(source, 1000);
+    const stop = keepPeekAiModel(source, { every: 1000 });
     await vi.advanceTimersByTimeAsync(0);
     expect(peekAiBlob()).toBe(kept);
     expect(captureOperationalError).toHaveBeenCalledWith(expect.any(Error), { component: 'api', operation: 'load_peek_ai_model' });

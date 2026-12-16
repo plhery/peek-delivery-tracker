@@ -6,11 +6,12 @@ import 'server-only';
  * arrived within h delivery days?" for h = 0 to the model's horizon; the answers, made non-decreasing in h, are the
  * parcel's chance of arriving by each delivery day (`predictArrival`).
  *
- * The model is trained in private, on production data, and lives in the database (`peek_ai_models`), never in this
- * repository. Its features are computed here exactly as they were for training: from the stored scans of a parcel
- * (Peek's own rows, scans with no time of their own, scans stamped with when the carrier's system wrote them and
- * scans dated more than a day after they were stored left out), placed as `placesForEvents` places them, at a moment
- * on the parcel's clock (`snapshotFeatures`).
+ * The model is trained in private, on production data, and lives in the database (`peek_ai_models`). This repository
+ * holds a public one (`models/peek-ai.json`), for servers that store none: it knows a status code, a wording or a place
+ * only when at least ten parcels of at least three different accounts or devices had it. Its features are computed
+ * here exactly as they were for training: from the stored scans of a parcel (Peek's own rows, scans with no time of
+ * their own, scans stamped with when the carrier's system wrote them and scans dated more than a day after they were
+ * stored left out), placed as `placesForEvents` places them, at a moment on the parcel's clock (`snapshotFeatures`).
  */
 
 export type PeekAiTree =

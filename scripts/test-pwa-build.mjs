@@ -18,6 +18,8 @@ const [worker, workerSource, pushWorker, privacy, offline, ogImage, staticEntrie
 ]);
 
 await stat(resolve(next, 'standalone/server.js'));
+// Peek AI's public model, which the standalone server reads from its own folder when its database stores none.
+await stat(resolve(next, 'standalone/models/peek-ai.json'));
 const javascriptFiles = staticEntries
   .filter((entry) => entry.isFile() && entry.name.endsWith('.js'))
   .map((entry) => resolve(entry.parentPath, entry.name));

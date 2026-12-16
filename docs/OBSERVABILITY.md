@@ -1045,6 +1045,8 @@ Key JSON events:
   pass forgot, how many stopped links from accounts it purged and how many alerts of
   finished journeys it ended. `parcel_link_maintenance_failed` when it could not run.
 - `parcel_link_alerts_failed`: how many alerts of parcel links a dispatch could not send.
+- `peek_ai_model_loaded`: the Peek AI model the server put in place, by `version`, read
+  `from` its `database` or, with none stored, from the `code` (`models/peek-ai.json`);
 - `peek_ai_call_record`: hourly, how a Peek AI call the server proves on its own parcels
   turned out (`why`, `missed_date`): the latest `cases` it can score, of the last year and
   at most 30, those it was `right` on, and whether it is `made` (30 cases, right at least 8

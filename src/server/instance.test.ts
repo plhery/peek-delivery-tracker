@@ -96,7 +96,7 @@ it('tells an app whether the server offers Peek AI: only while a model is loaded
   expect(instanceDescription(null, null, env({})).peekAi).toBe(false);
   vi.useFakeTimers();
   const latestPeekAiModelVersion = vi.fn(() => new Promise<string | null>(() => undefined));
-  const stop = keepPeekAiModel({ latestPeekAiModelVersion, peekAiModel: vi.fn() }, 1000);
+  const stop = keepPeekAiModel({ latestPeekAiModelVersion, peekAiModel: vi.fn() }, { every: 1000 });
   // Its database hasn't answered yet: the switches stay through a start.
   expect(instanceDescription(null, null, env({})).peekAi).toBe(true);
   latestPeekAiModelVersion.mockImplementation(() => Promise.resolve(null));

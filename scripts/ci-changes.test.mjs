@@ -68,7 +68,7 @@ describe('test suite boundaries', () => {
     for (const file of ['src/components/ParcelMap.tsx', 'src/server/trackingSync.ts', 'app/layout.tsx',
       'app/api/packages/route.ts', 'public/privacy.html', 'e2e/parcel-journeys.spec.ts', 'Dockerfile', 'compose.yaml',
       'compose.supabase.yaml', 'next.config.ts', 'instrumentation-client.ts', 'playwright.config.ts', 'scripts/test-pwa-build.mjs', 'PRIVACY.md',
-      'TERMS.md', 'SUPPORT.md', 'content/guides/index.json']) {
+      'TERMS.md', 'SUPPORT.md', 'content/guides/index.json', 'models/peek-ai.json']) {
       assert.deepEqual(selectSuites([file]), web, file);
     }
   });

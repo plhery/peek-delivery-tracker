@@ -231,8 +231,9 @@ about every 15 minutes.
 **Off by default.** A copy starts with no App Store or Android app, no author links and
 none of Peek's own pages, and where the code names the site it says "Parcel Tracker".
 Name yours with `SITE_NAME`, add your apps with `APP_STORE_ID` and `ANDROID_APP_PACKAGE`,
-and link your own privacy notice with `PRIVACY_URL`. Peek AI says nothing on a copy: its
-model is trained on the parcels Peek's own server has followed and is not in this repository.
+and link your own privacy notice with `PRIVACY_URL`. Peek AI works on a copy, with the public
+model that comes with the code (`models/peek-ai.json`): trained on the parcels Peek's own server
+has followed, and refreshed less often than the one Peek's site reads.
 Peek's privacy notice, terms, help
 and accessibility pages (`LEGAL_PAGES`) name Peek's operator, and its guides and carrier
 pages (`GUIDE_PAGES`) are not licensed with the code, so a copy keeps both off and nothing

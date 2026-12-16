@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
       // The guides' and the carriers' pages' text, which those pages and the sitemap read when asked for.
       './content/guides/**/*.md',
       './content/carriers/**/*.md',
+      // Peek AI's public model, which a server whose database stores none reads at start.
+      './models/peek-ai.json',
     ],
   },
   poweredByHeader: false,

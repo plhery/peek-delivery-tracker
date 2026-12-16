@@ -1552,7 +1552,9 @@ number, which no carrier tracks.
   also names the day Peek finds likeliest when one stands out (`likely_day`, and how often such a
   day was the day, `likely_sure`): "By the end of next week, most likely Thursday". The call
   holds whenever that day does, so where that day was right as often as the call or more, the
-  sheet gives that day's record alone. The days it counts are those the carrier
+  sheet gives that day's record alone. "Maybe sooner" says how often it held for parcels as
+  likely as this one to come before the carrier's day (`hourly.sooner`), never less than for
+  every parcel it is said of. The days it counts are those the carrier
   delivers on, without the holidays of the country the parcel goes to as the carrier keeps
   them (`closedDays`). Each kind of call was right at least 7 times
   in 10 on the parcels Peek has followed, measured apart, with no carrier date, for parcels that

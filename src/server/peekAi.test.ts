@@ -755,6 +755,19 @@ describe('a model trained on the hour', () => {
     expect(spread).not.toHaveProperty('likely_day');
   });
 
+  it("says maybe sooner as sure as parcels as likely as this one to come before the carrier's day were, never less than the call", () => {
+    const dated = row({ expected_delivery: '2026-11-24' });
+    const F = [0.02, 0.85, 0.95, 0.99];
+    // Monday, the delivery day before the carrier's Tuesday, holds 0.95.
+    expect(ai(dated, at, hourly(F, { sooner: [[0.8, 0.84], [0.9, 0.92]] }))).toMatchObject({ says: 'sooner', sure: 0.92 });
+    // A step under the call's own record says the record; a chance under every step, too.
+    expect(ai(dated, at, hourly(F, { sooner: [[0.8, 0.84], [0.96, 0.97]] }))).toMatchObject({ says: 'sooner', sure: 0.88 });
+    expect(ai(dated, at, hourly(F, { sooner: [[0.97, 0.97]] }))).toMatchObject({ says: 'sooner', sure: 0.88 });
+    // Never more than Peek's word, and the call's own record with no table.
+    expect(ai(dated, at, hourly(F, { sooner: [[0.9, 0.99]] }))).toMatchObject({ says: 'sooner', sure: 0.95 });
+    expect(ai(dated, at, hourly(F))).toMatchObject({ says: 'sooner', sure: 0.88 });
+  });
+
   it('keeps the likeliest day with the estimate it stores', () => {
     const parcel = row({ id: '00000000-0000-4000-8000-000000000204' });
     const made = peekAiCall(parcel, parcel, new Date(at), hourly())!;
@@ -880,6 +893,8 @@ describe('a model trained on the hour', () => {
     expect(peekAiBlobFrom(hourly(undefined, { claims: { domestic: hourly().hourly!.claims.domestic! } }))).toBeNull();
     expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, claims: { default: { soon: [0.85], day: [0.9, 0.86], week: [0.9, 0.87] } } } })).toBeNull();
     expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, likely: [[0.3]] } })).toBeNull();
+    expect(peekAiBlobFrom(hourly(undefined, { sooner: [[0.8, 0.85]] }))).not.toBeNull();
+    expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, sooner: [[0.8]] } })).toBeNull();
     expect(peekAiBlobFrom({ ...hourly(), hourly: { ...hourly().hourly, quiet: { noDate: [] } } })).toBeNull();
     // Its encodings, in place of the one a model of mornings and afternoons brings.
     expect(peekAiBlobFrom({ ...hourly(), model: blob().model })).toBeNull();

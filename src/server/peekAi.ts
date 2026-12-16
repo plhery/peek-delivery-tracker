@@ -26,7 +26,8 @@ import { isRecord, type JsonObject } from './types';
  *   late in the day, not today;
  * - the carrier's day passed yesterday and a scan came since: today or tomorrow, once the server has seen it right on
  *   its own cases (`PROVEN`);
- * - a carrier's day two days ahead or more that parcels like it usually beat: maybe sooner;
+ * - a carrier's day two days ahead or more that parcels like it usually beat: maybe sooner, as sure as parcels as
+ *   likely as this one to beat it did (`hourly.sooner`);
  * - no carrier date: a day, today or tomorrow, this week or the end of next week, where the model is sure enough, with
  *   the day the model finds likeliest when one stands out (`likely_day`).
  *
@@ -101,6 +102,11 @@ export interface PeekAiHourly {
   farAhead?: number;
   /** The likeliest day is named from its chance on: [chance from, how often it was the day], ascending. */
   likely: Array<[number, number]>;
+  /**
+   * How sure "maybe sooner" is, from the parcel's chance of coming before the carrier's day on: [chance from, how often
+   * sooner held], ascending. A call says the step its chance reaches, and never less than `sure.sooner`.
+   */
+  sooner?: Array<[number, number]>;
   /** Carriers the calls did not hold for: with no carrier date (`noDate`), and sooner than their date (`sooner`). */
   quiet: { noDate: string[]; sooner: string[] };
   /** The carrier's day doubted (`later`); a model without it doubts none. */
@@ -423,6 +429,7 @@ function hourlyFrom(value: unknown): PeekAiHourly | null {
   const strings = (list: unknown) => Array.isArray(list) && list.every((item) => typeof item === 'string');
   return tables && claims && value.likely.every(pair) && strings(value.quiet.noDate) && strings(value.quiet.sooner)
     && (value.farAhead === undefined || typeof value.farAhead === 'number')
+    && (value.sooner === undefined || (Array.isArray(value.sooner) && value.sooner.every(pair)))
     && (value.doubt === undefined || doubtFrom(value.doubt, pair, strings)) ? value as unknown as PeekAiHourly : null;
 }
 
@@ -843,6 +850,15 @@ function likelyDay(F: readonly number[], steps: PeekAiHourly['likely']): { days:
   return step ? { days, sure: round2(step[1]) } : null;
 }
 
+/**
+ * How sure "maybe sooner" is at this chance of coming before the carrier's day: the step of the model's table it reaches,
+ * and never less than the call's own record (`sure`), measured on every parcel it is made for.
+ */
+function soonerSure(chance: number, sure: number, steps: PeekAiHourly['sooner']): number {
+  const step = steps ? [...steps].reverse().find(([from]) => chance >= from) : undefined;
+  return Math.max(sure, step ? step[1] : 0);
+}
+
 /** Whether the carrier's estimate names an hour or a slot, not only a day. */
 function namesHour(value: unknown): boolean {
   const time = /\d{2}:\d{2}/.exec(typeof value === 'string' ? value.slice(10) : '');
@@ -1017,11 +1033,14 @@ function call(row: JsonObject, c: string, placed: Placed, local: DateTime, blob:
     // Sooner than a window of days the carrier gives would only repeat its first day.
     const from = /^\d{4}-\d{2}-\d{2}/.exec(text(isRecord(row.carrier_data) ? row.carrier_data.expected_delivery_from : null) ?? '')?.[0];
     const before = daysBetween(delivers, snapDay, carrierDay);
+    // The chance of coming by the delivery day before the carrier's.
+    const early = before >= 1 ? F[Math.min(before - 1, H)]! : 0;
     if (!(from && dayOf(from) < carrierDay) && !hourly?.quiet.sooner.includes(c) && carrierDay - snapDay >= soonerLead && before >= 1
-      && F[Math.min(before - 1, H)]! >= soonerTau) {
+      && early >= soonerTau) {
       const first = range && range.a >= 1 ? endDay(delivers, snapDay, range.a) : null;
       const most = likely ? endDay(delivers, snapDay, likely.days) : null;
-      return { says: 'sooner', why: 'ahead', carrier_day: isoDay(carrierDay), sure: capped(blob.sure.sooner!), ...counted(blob.parcels), days: strip,
+      return { says: 'sooner', why: 'ahead', carrier_day: isoDay(carrierDay), sure: capped(soonerSure(early, blob.sure.sooner!, hourly?.sooner)),
+        ...counted(blob.parcels), days: strip,
         ...first !== null && first > today && first < carrierDay ? { day: isoDay(first) } : {},
         ...likely && most !== null && most < carrierDay ? { likely_day: isoDay(most), likely_sure: likely.sure } : {} };
     }

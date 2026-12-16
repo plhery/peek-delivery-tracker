@@ -428,7 +428,10 @@
         "Cainiao",
         "AliExpress",
         "Cainiao Heavy Parcel Line",
-        "Cainiao Super Economy"
+        "Cainiao Super Economy",
+        "Cainiao Logistics",
+        "菜鸟",
+        "菜鸟物流"
       ],
       "countries": [
         "CN"
@@ -4888,7 +4891,8 @@
       "trackingSearchUrl": "https://www.zto.com/check",
       "helpUrl": "https://www.zto.com/introduce/about/contact",
       "aliases": [
-        "中通快递"
+        "中通快递",
+        "中通"
       ]
     },
     "jd-logistics": {
@@ -5214,7 +5218,8 @@
       "trackingSearchUrl": "https://auspost.com.au/mypost/track/details/",
       "aliases": [
         "StarTrack",
-        "Star Track Express"
+        "Star Track Express",
+        "AusPost"
       ],
       "helpUrl": "https://auspost.com.au/help/parcel-tracking/taking-longer-than-expected"
     },
@@ -14951,6 +14956,10 @@
         },
         {
           "pattern": "^94\\d{13}$",
+          "confidence": "low"
+        },
+        {
+          "pattern": "^61\\d{13}$",
           "confidence": "low"
         }
       ],
@@ -30621,7 +30630,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^POST\\d{12}$",
+          "confidence": "high"
+        }
+      ],
       "trackingSearchUrl": "https://post.plus/track",
       "helpUrl": "https://post.plus/contact"
     },
@@ -47330,6 +47344,7 @@
       "aliases": [
         "ShipGlobal US Inc.",
         "ShipGlobal.us",
+        "ShipGlobal USA",
         "First Flight USA"
       ],
       "countries": [
@@ -140719,14 +140734,20 @@
       "displayName": "Albatros Logistics",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Madrid",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "aliases": [
+        "Albatros Logistic"
+      ],
+      "countries": [
+        "ES"
+      ]
     },
     "alf-mensajeria": {
       "displayName": "ALF Mensajería",
@@ -145392,14 +145413,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Europe/Madrid",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "ES"
+      ]
     },
     "iqs": {
       "displayName": "IQS",
@@ -148386,14 +148410,20 @@
       "displayName": "PSE",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "aliases": [
+        "派送翼"
+      ],
+      "countries": [
+        "CN"
+      ]
     },
     "ptyt": {
       "displayName": "PTYT",
@@ -148895,14 +148925,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "runcheng": {
       "displayName": "Runcheng",
@@ -150258,14 +150291,20 @@
       "displayName": "SYYGJ",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "aliases": [
+        "晟云游国际"
+      ],
+      "countries": [
+        "CN"
+      ]
     },
     "szlhk": {
       "displayName": "SZLHK",
@@ -151085,14 +151124,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "vgl": {
       "displayName": "VGL",
@@ -151460,14 +151502,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Seoul",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "KR"
+      ]
     },
     "world2fly-cargo": {
       "displayName": "World2Fly Cargo",
@@ -151626,14 +151671,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "countries": [
+        "CN"
+      ]
     },
     "xiaoya": {
       "displayName": "Xiaoya",
@@ -152561,14 +152609,20 @@
       "displayName": "Yuanda",
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "unknown"
+      "noOfficialPage": "unknown",
+      "aliases": [
+        "北京远大捷通"
+      ],
+      "countries": [
+        "CN"
+      ]
     },
     "yuchi-international": {
       "displayName": "Yuchi International",
@@ -152930,14 +152984,17 @@
       ],
       "color": "#333333",
       "selectable": true,
-      "timezone": "UTC",
+      "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
         "adapter": "universal"
       },
       "linkRules": [],
       "detectionRules": [],
-      "noOfficialPage": "down"
+      "noOfficialPage": "down",
+      "countries": [
+        "CN"
+      ]
     },
     "zhmy": {
       "displayName": "ZHMY",

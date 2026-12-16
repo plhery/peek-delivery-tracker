@@ -423,7 +423,10 @@ export const CARRIER_CAPABILITIES = {
       "Cainiao",
       "AliExpress",
       "Cainiao Heavy Parcel Line",
-      "Cainiao Super Economy"
+      "Cainiao Super Economy",
+      "Cainiao Logistics",
+      "菜鸟",
+      "菜鸟物流"
     ],
     "countries": [
       "CN"
@@ -4883,7 +4886,8 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://www.zto.com/check",
     "helpUrl": "https://www.zto.com/introduce/about/contact",
     "aliases": [
-      "中通快递"
+      "中通快递",
+      "中通"
     ]
   },
   "jd-logistics": {
@@ -5209,7 +5213,8 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://auspost.com.au/mypost/track/details/",
     "aliases": [
       "StarTrack",
-      "Star Track Express"
+      "Star Track Express",
+      "AusPost"
     ],
     "helpUrl": "https://auspost.com.au/help/parcel-tracking/taking-longer-than-expected"
   },
@@ -14946,6 +14951,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^94\\d{13}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^61\\d{13}$",
         "confidence": "low"
       }
     ],
@@ -30616,7 +30625,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^POST\\d{12}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://post.plus/track",
     "helpUrl": "https://post.plus/contact"
   },
@@ -47325,6 +47339,7 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "ShipGlobal US Inc.",
       "ShipGlobal.us",
+      "ShipGlobal USA",
       "First Flight USA"
     ],
     "countries": [
@@ -140714,14 +140729,20 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Albatros Logistics",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "aliases": [
+      "Albatros Logistic"
+    ],
+    "countries": [
+      "ES"
+    ]
   },
   "alf-mensajeria": {
     "displayName": "ALF Mensajería",
@@ -145387,14 +145408,17 @@ export const CARRIER_CAPABILITIES = {
     ],
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Europe/Madrid",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "ES"
+    ]
   },
   "iqs": {
     "displayName": "IQS",
@@ -148381,14 +148405,20 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "PSE",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "aliases": [
+      "派送翼"
+    ],
+    "countries": [
+      "CN"
+    ]
   },
   "ptyt": {
     "displayName": "PTYT",
@@ -148890,14 +148920,17 @@ export const CARRIER_CAPABILITIES = {
     ],
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "CN"
+    ]
   },
   "runcheng": {
     "displayName": "Runcheng",
@@ -150253,14 +150286,20 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "SYYGJ",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "aliases": [
+      "晟云游国际"
+    ],
+    "countries": [
+      "CN"
+    ]
   },
   "szlhk": {
     "displayName": "SZLHK",
@@ -151080,14 +151119,17 @@ export const CARRIER_CAPABILITIES = {
     ],
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "noOfficialPage": "down",
+    "countries": [
+      "CN"
+    ]
   },
   "vgl": {
     "displayName": "VGL",
@@ -151455,14 +151497,17 @@ export const CARRIER_CAPABILITIES = {
     ],
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Seoul",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "KR"
+    ]
   },
   "world2fly-cargo": {
     "displayName": "World2Fly Cargo",
@@ -151621,14 +151666,17 @@ export const CARRIER_CAPABILITIES = {
     ],
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "CN"
+    ]
   },
   "xiaoya": {
     "displayName": "Xiaoya",
@@ -152556,14 +152604,20 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Yuanda",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "aliases": [
+      "北京远大捷通"
+    ],
+    "countries": [
+      "CN"
+    ]
   },
   "yuchi-international": {
     "displayName": "Yuchi International",
@@ -152925,14 +152979,17 @@ export const CARRIER_CAPABILITIES = {
     ],
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "noOfficialPage": "down",
+    "countries": [
+      "CN"
+    ]
   },
   "zhmy": {
     "displayName": "ZHMY",

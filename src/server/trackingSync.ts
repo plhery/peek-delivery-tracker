@@ -2527,8 +2527,10 @@ export class TrackingSyncService {
       this.#unmerged.delete(checked);
       release();
     }
-    // An account parcel another check has stored and not merged yet: that check sends the news once merged.
-    if (this.#unmerged.size === 0) await this.dispatchNotifications(summary, context.signal);
+    // An account parcel another check has stored and not merged yet: that check sends the news once merged. A check
+    // that stored no news, as most readers' checks, has none to send: what waits, such as a notice held for quiet
+    // hours, goes with the next dispatch, as a scheduled run's check without news leaves it.
+    if (this.#unmerged.size === 0 && summary.updated > 0) await this.dispatchNotifications(summary, context.signal);
     return summary;
   }
 

@@ -159,6 +159,8 @@ Key server modules:
   stored before it (`providerTwins`). None of
   these moves a Live Activity either. A scheduled run sends a
   parcel's notifications right after its check, without waiting for the parcels after it.
+  A check that stored no news, the run's or a reader's, sends none: what waits, such as a
+  notice held for quiet hours, goes with the next check that did, or at the run's end.
   One server dispatches at a time, under a lease ([DEPLOYMENT.md](DEPLOYMENT.md)).
   A check that stores news first merges the parcel with another leg of its shipment, or
   with the same parcel under another number, in the same account ([ROUTING.md](ROUTING.md)),

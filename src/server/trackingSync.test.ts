@@ -4395,6 +4395,22 @@ describe('TrackingSyncService', () => {
     expect(notifier.dispatch).toHaveBeenCalledOnce();
   });
 
+  it('sends notifications after a reader\'s check that stored news, not after one that stored none', async () => {
+    const parcel: JsonObject = { id: 'parcel', user_id: 'owner', carrier: 'swiss-post', tracking_number: 'TEST1234', current_stage: 'in_transit' };
+    const client = fakeClient();
+    client.updatePackage.mockImplementation(async (_id, values) => { Object.assign(parcel, values); });
+    const notifier = { dispatch: vi.fn().mockResolvedValue({ sent: 0, failed: 0, expired: 0 }) };
+    const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) };
+    let now = new Date('2026-09-09T10:00:00Z');
+    const service = () => new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, notifier as never, () => now);
+    await expect(service().syncPackage(parcel, { trigger: 'refresh' })).resolves.toMatchObject({ checked: 1, unchanged: 1 });
+    expect(notifier.dispatch).not.toHaveBeenCalled();
+    now = new Date('2026-09-09T12:00:00Z');
+    adapter.fetch.mockResolvedValue({ status: 'out_for_delivery' });
+    await expect(service().syncPackage(parcel, { trigger: 'refresh' })).resolves.toMatchObject({ checked: 1, updated: 1 });
+    expect(notifier.dispatch).toHaveBeenCalledOnce();
+  });
+
   it('sends the delivery emails after the notifications of every job, and counts them', async () => {
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) };
     const notifier = { dispatch: vi.fn().mockResolvedValue({ sent: 2, failed: 0, expired: 1 }) };

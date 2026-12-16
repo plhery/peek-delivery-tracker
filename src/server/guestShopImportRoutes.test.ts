@@ -79,9 +79,9 @@ describe('Import from shops for guests', () => {
     const body = await answer.json();
     expect(Object.keys(body).sort()).toEqual(Object.keys(contract.components.schemas.ShopImportResponse.properties).sort());
     expect(body.shops.map((shop: { shop: string }) => shop.shop)).toContain('amazon');
-    expect((await readRules(request('/api/public/shop-import', 'GET', undefined, { 'If-None-Match': tag }), none)).status).toBe(304);
+    expect((await readRules(request('/api/public/shop-import', 'GET', undefined, { ...iphone, 'If-None-Match': tag }), none)).status).toBe(304);
     vi.stubEnv('SHOP_IMPORT_PAUSED', 'amazon');
-    expect((await readRules(request('/api/public/shop-import', 'GET', undefined, { 'If-None-Match': tag }), none)).status).toBe(200);
+    expect((await readRules(request('/api/public/shop-import', 'GET', undefined, { ...iphone, 'If-None-Match': tag }), none)).status).toBe(200);
     expect(counted).toHaveBeenCalledWith('apple', 'guest');
   });
 

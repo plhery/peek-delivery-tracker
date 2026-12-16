@@ -289,12 +289,16 @@ function timesInTen(share: number): number {
  * How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often
  * its likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10." A doubt
  * says how often such parcels came after their carrier's date, which is all it claims.
+ *
+ * The call holds whenever its likeliest day does, so where that day was right at least as often, it says that alone:
+ * the call's own record, measured on every parcel it is made for, would read as less sure than one day within it.
  */
 export function peekAiRecord(ai: PeekAi, wording: PeekAiWording): string {
   const { t, languageTag } = wording;
   const record = t(ai.says === 'later' ? 'peekAi.sure.later' : ai.says === 'not_today' ? 'peekAi.sure.hour' : 'peekAi.sure.parcels', { n: timesInTen(ai.sure) });
   if (ai.likely_sure === undefined || !peekAiLikely(ai, wording)) return record;
   const likely = t('peekAi.sure.likely', { n: timesInTen(ai.likely_sure) });
+  if (timesInTen(ai.likely_sure) >= timesInTen(ai.sure)) return likely;
   return new Intl.Locale(languageTag).language === 'zh' ? `${record}${likely}` : `${record} ${likely}`;
 }
 

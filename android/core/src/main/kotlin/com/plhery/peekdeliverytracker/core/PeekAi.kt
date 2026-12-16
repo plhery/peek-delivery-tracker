@@ -416,6 +416,9 @@ private fun timesInTen(share: Double): Int = floor(share * 10 + 1e-9).toInt().co
  * How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often its
  * likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10." A doubt says how
  * often such parcels came after their carrier's date, which is all it claims.
+ *
+ * The call holds whenever its likeliest day does, so where that day was right at least as often, it says that alone:
+ * the call's own record, measured on every parcel it is made for, would read as less sure than one day within it.
  */
 fun Localizer.peekAiRecord(ai: PeekAi, now: Instant = AppClock.now()): String {
     val key = when (ai.says) {
@@ -427,6 +430,7 @@ fun Localizer.peekAiRecord(ai: PeekAi, now: Instant = AppClock.now()): String {
     val sure = ai.likelySure ?: return record
     if (peekAiLikely(ai, now) == null) return record
     val likely = text("peekAi.sure.likely", mapOf("n" to timesInTen(sure)))
+    if (timesInTen(sure) >= timesInTen(ai.sure)) return likely
     return if (language == AppLanguage.Zh) "$record$likely" else "$record $likely"
 }
 

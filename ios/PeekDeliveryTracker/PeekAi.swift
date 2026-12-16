@@ -407,11 +407,16 @@ extension Localizer {
     /// How often Peek AI was right on parcels like this one: "Right 8 times in 10 at this hour.", and after it how often
     /// its likeliest day was the day, while the sheet names one: "Its most likely day is right 5 times in 10." A doubt
     /// says how often such parcels came after their carrier's date, which is all it claims.
+    ///
+    /// The call holds whenever its likeliest day does, so where that day was right at least as often, it says that
+    /// alone: the call's own record, measured on every parcel it is made for, would read as less sure than one day
+    /// within it.
     func peekAiRecord(_ ai: PeekAi, now: Date = Date()) -> String {
         let key = ai.says == .later ? "peekAi.sure.later" : ai.says == .notToday ? "peekAi.sure.hour" : "peekAi.sure.parcels"
         let record = text(key, ["n": Self.timesInTen(ai.sure)])
         guard let sure = ai.likelySure, peekAiLikely(ai, now: now) != nil else { return record }
         let likely = text("peekAi.sure.likely", ["n": Self.timesInTen(sure)])
+        if Self.timesInTen(sure) >= Self.timesInTen(ai.sure) { return likely }
         // Chinese joins its sentences without a space.
         return language == .zh ? record + likely : "\(record) \(likely)"
     }

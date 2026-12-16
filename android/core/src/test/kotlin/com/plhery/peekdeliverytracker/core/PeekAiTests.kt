@@ -369,6 +369,9 @@ class PeekAiTests {
         assertEquals("likely by the end of next week, most likely Thu 3 Dec", english.peekAiClaim(week, now))
         assertEquals("Likely by the end of next week, most likely Thu 3 Dec", english.peekAiHeading(week, now))
         assertEquals("Right 8 times in 10 on parcels like this one. Its most likely day is right 5 times in 10.", english.peekAiRecord(week, now))
+        // A likeliest day right as often as the call or more says so alone: the call holds whenever it does.
+        assertEquals("Its most likely day is right 8 times in 10.", english.peekAiRecord(week.copy(sure = 0.75, likelySure = 0.82), now))
+        assertEquals("Its most likely day is right 8 times in 10.", english.peekAiRecord(week.copy(likelySure = 0.8), now))
         // Today and tomorrow in words.
         assertEquals(
             "likely today or tomorrow, most likely today",

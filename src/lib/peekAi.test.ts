@@ -194,6 +194,9 @@ describe('Peek AI’s words', () => {
     expect(peekAiClaim(week, words())).toBe('likely by the end of next week, most likely Thu 3 Dec');
     expect(peekAiHeading(week, words())).toBe('Likely by the end of next week, most likely Thu 3 Dec');
     expect(peekAiRecord(week, words())).toBe('Right 8 times in 10 on parcels like this one. Its most likely day is right 5 times in 10.');
+    // A likeliest day right as often as the call or more says so alone: the call holds whenever it does.
+    expect(peekAiRecord({ ...week, sure: 0.75, likely_sure: 0.82 }, words())).toBe('Its most likely day is right 8 times in 10.');
+    expect(peekAiRecord({ ...week, likely_sure: 0.8 }, words())).toBe('Its most likely day is right 8 times in 10.');
     // Today and tomorrow in words.
     expect(peekAiClaim({ ...week, says: 'today_or_tomorrow', day: '2026-11-25', likely_day: '2026-11-24' }, words())).toBe('likely today or tomorrow, most likely today');
     expect(peekAiClaim({ ...week, likely_day: '2026-11-25' }, words())).toBe('likely by the end of next week, most likely tomorrow');

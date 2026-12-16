@@ -856,6 +856,10 @@ Key server modules:
     its sites where one is connected. The web reads no shop: its field and Add sheet list the
     apps instead, for the shops the server serves on (`offeredShops`, the page's
     `site.shopImport`), on a site with an app.
+  - Settings lists the shops connected on the device first, each drawn as a card draws its
+    shop, with how many of its parcels are in Peek and when it was read, then the other shops
+    with Connect. A shop's page signs in to the site of the device's country, else its first;
+    a site row lets the reader pick another only where the shop has several.
   - Each rules file is signed with an ECDSA P-256 key the server never holds: an edit needs
     `npm run shop-rules:sign`, which reads the key from the maintainer's Keychain and writes
     `shared/shop-import/signatures.json`, and a test fails until it is run. The server serves
@@ -940,18 +944,27 @@ Key server modules:
     orders not shipped yet that this device never showed the reader, nor their order's own
     line (`ShopReading.automatic`), counted one by one (`shop-import-auto-add`, by site). A
     line the reader was shown and left out, as before this rule, is never added by a read,
-    nor is a delivered package: those wait in the list for the reader. The list shows what
-    the read found, by order, drawn as the parcel list's cards, under "3 Amazon packages
-    added" where it added some: a package in Peek, added now or before, as its parcel's own
-    card, its name in Peek over the items as the shop names them; a delivered one not in Peek
-    unticked, for Add; and one the read couldn't add ticked, with why, for Add to try again.
-    Where all it found is in Peek already and it added nothing, it says so over the list, and
-    with nothing to follow, that no order is on its way. Nothing leaves the phone during a
+    nor is a delivered package: those wait in the list for the reader. A read in Settings
+    fills its list in as it reads each Track page, saying how many parcels it found so far.
+    The list shows what the read found, drawn as the parcel list's cards, under "3 Amazon
+    packages added" where it added some, on their way first, then not shipped yet: a package
+    in Peek, added now or before, as its parcel's own card, its name in Peek over the items as
+    the shop names them; and one the read couldn't add ticked, with why, for Add to try again.
+    Delivered ones not in Peek fold into one row ("12 delivered orders · not added") that
+    shows them unticked, for Add (`shop-import-delivered-open`, by site). Where all it found
+    is in Peek already and it added nothing, it says so over the list; with nothing to follow,
+    that the shop is connected and adds new orders by itself; and a read that failed, that
+    the page didn't load and parcels keep updating with their carriers, with Try again and
+    Send this page. Nothing leaves the phone during a
     read but what moves on in Peek: what it adds, an order kept without a number takes its
     number, a parcel the phone follows gets what its Track page said, and a parcel in Peek, or
     one added, is given the shop's name where it names none and, in its note, the items the
     note doesn't hold yet (`shop` and `note` on `PATCH /api/packages/{id}`), once a package on
-    each device; its name stays the reader's. A package goes in as a parcel of the site, an
+    each device; its name stays the reader's. A package added is named after its first item,
+    cut short by one rule in both apps (`ShopReading.label`, tested on
+    [labels.json](../shared/shop-import/labels.json)): before the first separator (" – ",
+    ", ", "(", "|", "【"…), before a word like "for", "pour" or "für" once 16 characters are
+    kept, and at most 36 characters, on a word. A package goes in as a parcel of the site, an
     order not shipped yet as an order with its shop, the day it was placed and its stage (the
     orders page's, else what its Track page said, else ordered), with what a Track page said
     only for a parcel the server can't follow; the server hears how each read ended.
@@ -962,15 +975,18 @@ Key server modules:
     kept is read instead); a line added is never offered again, and an order kept without a number takes the first number its
     packages show at a later read, in place of the order. Once a site connects, the shop's
     other open sites are offered next, so they are signed in to one after another. The shop's
-    screen reads its sites one after another (a read that finds nothing new hands over to the
-    next at once; one that added lines, or left some to pick, stops on its list, whose Done goes
-    on) and disconnects one or all of them: a site
+    screen shows the shop as its cards draw it, whether it is connected or why not, when it
+    was read with Read now, then its parcels in Peek still on their way, each opening its page
+    (`shop-import-shop-parcel-open`), then its sites. It reads its sites one after another (a
+    read that finds nothing new hands over to the next at once; one that added lines, or left
+    some to pick, stops on its list, whose Done goes on) and disconnects one or all of them: a site
     disconnected loses its web data and its last list at once, and the server hears it.
   - As Peek comes to the front, each site connected on the device whose last read is 30
     minutes old or more is read the same way, one after another, in a page under the app's
-    screen. What a read added shows in one line at the top of the parcel list ("2 Amazon
-    packages added"), whose Review opens its list; where it couldn't add a package, the line
-    says "1 new Amazon package" instead. Nothing opens by itself. On the Mac the same sites due
+    screen. What a read added shows in one line at the top of the parcel list ("Peek added 2
+    parcels from Amazon"), which opens its list and whose × puts it away
+    (`shop-import-added-close`); where it couldn't add a package, the line says "1 new Amazon
+    package" with Review instead. Nothing opens by itself. On the Mac the same sites due
     are read every hour while Peek runs in the menu bar, unless a read is under way or the
     reader is in an import sheet.
   - On Android a shop's sites are also read while Peek is closed, once the reader allows it:
@@ -980,8 +996,10 @@ Key server modules:
     parcels can't be read), then reads a site every 6 hours while an order kept for its
     number is 14 days old at most, a parcel only the phone follows is on its way or a parcel
     added by its share link waits for its carrier's number, and once a day otherwise, for new orders. None runs while the app is in front. What
-    a read adds shows in the list's line and makes a notification ("2 Amazon packages added",
-    the parcels' names under it) that opens its list. The iPhone reads only in front.
+    a read adds shows in the list's line, and the packages on their way it added make a
+    notification that opens its list: one names its parcel ("Loop ear plugs is on its way",
+    "From Amazon, with DPD."), several say how many ("2 new parcels from Amazon") with their
+    names under it. An order not shipped yet notifies nothing. The iPhone reads only in front.
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
     carrier when it has a carrier's number, by the server when it is Amazon's share link
     (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own
@@ -1006,7 +1024,10 @@ Key server modules:
     server keeps following what it can. The next read clears it. A parcel only the phone
     follows (`shopFollow` is `phone`), not delivered or archived, says so on its card, and its
     page says why; on the iPhone, iPad and Mac the page's button opens Import from shops'
-    own sign-in, check or connection for the site (`ShopResumes`), which reads it again.
+    own sign-in, check or connection for the site (`ShopResumes`), which reads it again. Above
+    the cards, the parcel list says it once for each site and why, with how many parcels
+    stopped ("amazon.fr signed you out. 2 parcels stopped updating."): in the apps with the
+    same button, on the web with the device to open Peek on.
   - A page the reader didn't understand tells how it is built, never what it says: the
     reader's answer then carries a census (the page kind, the path with every segment the
     rules don't name as `*`, the language, the width, the number of elements, a fingerprint

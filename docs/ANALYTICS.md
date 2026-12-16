@@ -124,9 +124,10 @@ are virtual names, never real URLs.
   account's. `shop-line-shown` and `shop-line-open` come from apps older than the badge.
   A parcel added from a shop that only the phone's reads of the shop follow, while reading that site is paused,
   counts its card's "Updates stopped" and its page's notice shown (`shop-stopped-shown`, `spot` `card` or `page`,
-  once per parcel and place per page load or launch) and, in the apps, the notice's button pressed
-  (`shop-stopped-open`, `spot` `page`), each by pause (`reason`: `signed_out`, `check` or `disconnected`). The web
-  shows the notice without a button.
+  once per parcel and place per page load or launch), the parcel list's banner for its site (`spot` `banner`, once
+  per site and pause) and, in the apps, the notice's or the banner's button pressed (`shop-stopped-open`, `spot`
+  `page` or `banner`), each by pause (`reason`: `signed_out`, `check` or `disconnected`). The web shows the notice
+  and the banner without a button.
 - **Import from shops offered in Add**: a number that is a shop's own, an Amazon tracking number only Amazon's
   account tracks (`spot` `account`) or a shop's order number (`spot` `order`), offers the import where the apps
   import from that shop: the apps' row opens Import from shops on the shop's page, the web's field and Add sheet

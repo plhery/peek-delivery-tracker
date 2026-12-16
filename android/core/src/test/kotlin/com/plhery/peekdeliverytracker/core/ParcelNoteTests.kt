@@ -381,7 +381,7 @@ class ParcelNoteTests {
         assertTrue(words.copy(early = true).limited.early)
         val request = ParcelShareModel.Settings(gift = true, giftWords = GiftWords(note = "Enjoy", early = true)).request
         assertEquals(
-            """{"gift":true,"giftWords":{"early":true,"from":null,"name":null,"note":"Enjoy"},"showNumber":false}""",
+            """{"gift":true,"giftWords":{"early":true,"from":null,"name":null,"note":"Enjoy","shop":null},"showNumber":false}""",
             JsonEncoder.deliveryTracker.encode(ShareParcelRequest.serializer(), request).decodeToString(),
         )
     }

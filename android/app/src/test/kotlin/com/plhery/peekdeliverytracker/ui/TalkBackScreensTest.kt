@@ -283,8 +283,8 @@ class TalkBackScreensTest {
                 "Time format [dropdownlist, Automatic (24-hour)]",
                 "Distance [dropdownlist, Automatic (km)]",
                 "Weight [dropdownlist, Automatic (kg)]",
-                "Dot on updated parcels, A dot appears on a parcel with a new update since you last opened it. [switch, on]",
                 "Swipe left on a card [dropdownlist, Archive]",
+                "Dot on updated parcels, A dot appears on a parcel with a new update since you last opened it. [switch, on]",
             ),
         )
     }

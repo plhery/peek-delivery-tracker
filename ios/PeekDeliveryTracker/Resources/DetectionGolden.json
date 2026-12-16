@@ -116477,33 +116477,43 @@
   },
   {
     "input": "MEDURN080417",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "msc",
+    "confidence": "high",
+    "candidates": [
+      "msc"
+    ]
   },
   {
     "input": "MEDUSA672436",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "msc",
+    "confidence": "high",
+    "candidates": [
+      "msc"
+    ]
   },
   {
     "input": "MEDUSA673152",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "msc",
+    "confidence": "high",
+    "candidates": [
+      "msc"
+    ]
   },
   {
     "input": "MEDUXG247851",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "msc",
+    "confidence": "high",
+    "candidates": [
+      "msc"
+    ]
   },
   {
     "input": "MEDUXG306947",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "msc",
+    "confidence": "high",
+    "candidates": [
+      "msc"
+    ]
   },
   {
     "input": "MES003170038166",
@@ -117279,6 +117289,22 @@
     ],
     "asked": [
       "muser"
+    ]
+  },
+  {
+    "input": "MSCU9999994",
+    "carrier": "msc",
+    "confidence": "high",
+    "candidates": [
+      "msc"
+    ]
+  },
+  {
+    "input": "MSMU9999994",
+    "carrier": "msc",
+    "confidence": "high",
+    "candidates": [
+      "msc"
     ]
   },
   {

@@ -21998,7 +21998,7 @@ export const CARRIER_CAPABILITIES = {
       "TH"
     ],
     "color": "#ed1c24",
-    "selectable": true,
+    "selectable": false,
     "timezone": "Asia/Bangkok",
     "tracking": {
       "mode": "automatic",
@@ -25890,7 +25890,8 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "s10",
         "preferred": true
       }
-    ]
+    ],
+    "helpUrl": "https://laposte.bf/faq/"
   },
   "lao-post": {
     "displayName": "Lao Post",
@@ -33884,7 +33885,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^ZL[A-Z]{2}\\d{9}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "helpUrl": "https://www.z-leading.com/contact-us/"
   },
   "correos-costa-rica": {
     "displayName": "Correos de Costa Rica",
@@ -34204,7 +34206,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^MYH\\d{9}CN$",
         "confidence": "high"
       }
-    ]
+    ],
+    "helpUrl": "https://jecship.com/contact/"
   },
   "yypost": {
     "displayName": "YYpost",
@@ -40669,7 +40672,7 @@ export const CARRIER_CAPABILITIES = {
       "VN"
     ],
     "color": "#1076ff",
-    "selectable": true,
+    "selectable": false,
     "timezone": "Asia/Ho_Chi_Minh",
     "tracking": {
       "mode": "automatic",
@@ -43821,7 +43824,8 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(?:(?:ru|en|tr|cn)/)?parcels/([^/?#]+)/?$"
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://hecny-cis.com/contacts"
   },
   "hongsuda": {
     "displayName": "HSD Express",
@@ -68938,7 +68942,16 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "msc"
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^MEDU[A-Z0-9]{8}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^MS[CDMN]U\\d{7}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.msc.com/en/track-a-shipment",
     "helpUrl": "https://www.msc.com/en/contact-us"
   },
@@ -70280,7 +70293,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "lindao-express"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.ldxpress.com/home/profile/contact.html"
   },
   "riyu-logistics": {
     "displayName": "Riyu Logistics",
@@ -72830,7 +72844,10 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^ZY\\d{16}$",
         "confidence": "low"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.z1express.com/index.php?m=home&c=Search&a=track&trackNumber={trackingNumber}",
+    "trackingSearchUrl": "http://www.z1express.com/index.php?m=home&c=Lists&a=index&tid=33",
+    "helpUrl": "http://www.z1express.com/index.php?m=home&c=Lists&a=index&tid=17"
   },
   "austway": {
     "displayName": "Austway",
@@ -82654,7 +82671,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "lion-queen"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://lionquexpress.com/contact/"
   },
   "rongding": {
     "displayName": "Rongding Supply Chain",
@@ -124965,7 +124983,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.aircorsica.com/la-compagnie/nous-contacter.html"
   },
   "air-niugini-cargo": {
     "displayName": "Air Niugini Cargo",
@@ -125096,7 +125115,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.amazonaircargo.com/faq"
   },
   "american-airlines-cargo": {
     "displayName": "American Airlines Cargo",
@@ -125621,7 +125641,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://bert.fr/contact/"
   },
   "bh-worldwide": {
     "displayName": "B&H Worldwide",
@@ -126195,7 +126216,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://clevylinks.com/contact-us/"
   },
   "clicoh": {
     "displayName": "clicOH",
@@ -126240,7 +126262,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://www.cma-cgm.com/ebusiness/tracking"
   },
   "cnor": {
     "displayName": "CNOR",
@@ -126259,7 +126282,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.tflcn.com/lxwm/"
   },
   "cnw": {
     "displayName": "CNW",
@@ -126285,7 +126309,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://cnwglobal.com/contact-us/"
   },
   "comboyne-group": {
     "displayName": "Comboyne Group",
@@ -127819,7 +127844,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.guanscargo.com/?m=home&c=Lists&a=index&tid=12"
   },
   "guanghe-international": {
     "displayName": "GHL",
@@ -128007,7 +128033,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://hbtexp.co.jp/faqs.html"
   },
   "henan-fangyuan": {
     "displayName": "Henan Fangyuan Logistics",
@@ -128051,7 +128078,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.hha56.com/contact-us/"
   },
   "hhx-logistics": {
     "displayName": "HHX Logistics",
@@ -128656,7 +128684,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://jefiy.com/contact.html"
   },
   "jetblue-cargo": {
     "displayName": "JetBlue Cargo",
@@ -128987,7 +129016,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.jiyunlog.com/contact/"
   },
   "jiyun-logistics": {
     "displayName": "Jiyun Logistics",
@@ -129317,7 +129347,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.kokusaiexpress.com/jpn/contact/"
   },
   "kolibri360": {
     "displayName": "Kolibri360",
@@ -130224,7 +130255,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.mm-tl.de/kontakt/"
   },
   "mto-express": {
     "displayName": "MTO Express",
@@ -131124,7 +131156,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://quiver.co.uk/contact"
   },
   "raes-pharmaceutical-logistics": {
     "displayName": "Raes Pharmaceutical Logistics",
@@ -131690,7 +131723,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "shenshijie"
     },
     "linkRules": [],
     "detectionRules": [
@@ -131698,7 +131731,10 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^SSJ\\d{10}YQ$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://134.175.243.207:8082/trackIndex.htm?documentCode={trackingNumber}",
+    "trackingSearchUrl": "http://134.175.243.207:8082/trackIndex.htm",
+    "helpUrl": "http://www.shenjieshi56.cn/contact.html"
   },
   "shenzhen-airlines-cargo": {
     "displayName": "Shenzhen Airlines Cargo",
@@ -131924,7 +131960,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://siweyexpress.com/contact"
   },
   "siyunda": {
     "displayName": "Siyunda",
@@ -131944,7 +131981,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.siyunda.com/contact/"
   },
   "sjtsz-express": {
     "displayName": "SJTSZ Express",
@@ -132078,7 +132116,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.sl56.com/Contact"
   },
   "sls-express": {
     "displayName": "SLS Express",
@@ -132135,7 +132174,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.sntglobal.com/contact"
   },
   "soarmall": {
     "displayName": "SoarMall",
@@ -132443,7 +132483,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.yzr.com.cn/micro/main/contactus/63ca0e02b5240a7602621d75"
   },
   "supreme-express": {
     "displayName": "Supreme Express",
@@ -132768,7 +132809,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://tianjiesudi.com/lianxiwomen.html"
   },
   "tiansheng-cross-border": {
     "displayName": "Tiansheng Cross-border",
@@ -133012,7 +133054,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.transpak.com/contact/"
   },
   "trend-transport": {
     "displayName": "Trend Transport",
@@ -133331,7 +133374,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.uzairways.com/ru/svyazatsya-s-nami"
   },
   "v-trans": {
     "displayName": "V-Trans",
@@ -133409,7 +133453,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.viaeurope.com/contact"
   },
   "virgin-atlantic-cargo": {
     "displayName": "Virgin Atlantic Cargo",
@@ -133447,7 +133492,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.virginaustralia.com/au/en/help/contact-us/"
   },
   "vl-cargo": {
     "displayName": "VL Cargo",
@@ -134207,7 +134253,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.xydfreight.com/contact-us-freight-forwarder-china/"
   },
   "yangbaoguo": {
     "displayName": "Yangbaoguo",
@@ -134642,7 +134689,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.yjztu.com/join-us"
   },
   "yueto": {
     "displayName": "YUETO",
@@ -134720,7 +134768,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.yunfeng-express.com/index.php?m=home&c=Lists&a=index&tid=17"
   },
   "yuns-express": {
     "displayName": "YunS Express",
@@ -134740,7 +134789,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.yunsexpress.com/index/contact.html"
   },
   "yunteng-daotong": {
     "displayName": "Yunteng Daotong",
@@ -134780,7 +134830,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://yunxishipping.com/contact/"
   },
   "ywycgj": {
     "displayName": "Yicheng International",
@@ -135012,7 +135063,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.ztwlexpress.com/index/contact.html"
   },
   "zhongtai-jiayun": {
     "displayName": "Zhongtai Jiayun",
@@ -135153,7 +135205,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.zuexpress.cn/contact.asp?nid=3"
   },
   "zyl-express": {
     "displayName": "ZYL Express International",
@@ -135203,7 +135256,8 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^JMWL\\d{10}YQ$",
         "confidence": "high"
       }
-    ]
+    ],
+    "noOfficialPage": "down"
   },
   "turkish-cargo": {
     "displayName": "Turkish Cargo",
@@ -135278,7 +135332,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.acsnets.com/contact.asp"
   },
   "aegean-air-cargo": {
     "displayName": "Aegean Air Cargo",
@@ -135316,7 +135371,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.aercaribe.com/contacto"
   },
   "afl-logistics": {
     "displayName": "AFL Logistics",
@@ -135334,7 +135390,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.afllog.com/contact-us.php"
   },
   "aflow": {
     "displayName": "AFLOW",
@@ -135408,7 +135465,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://air-burkina.com/contactez-nous"
   },
   "air-caledonie": {
     "displayName": "Air Calédonie",
@@ -135426,7 +135484,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.air-caledonie.nc/restez-informes/restons-en-contact/"
   },
   "air-class": {
     "displayName": "Air Class",
@@ -135444,7 +135503,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://airclass.com.uy/contactus"
   },
   "air-cote-divoire": {
     "displayName": "Air Côte d'Ivoire",
@@ -135462,7 +135522,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.aircotedivoire.com/en/smiles-en/contact-us/"
   },
   "air-macau-cargo": {
     "displayName": "Air Macau Cargo",
@@ -135500,7 +135561,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.airmauritius.com/en/help/contact-us"
   },
   "air-menzies": {
     "displayName": "Air Menzies International",
@@ -135522,7 +135584,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://airmenzies.com/global-contacts"
   },
   "air-moldova": {
     "displayName": "Air Moldova",
@@ -135540,7 +135603,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.airmoldova.md/headofice-ro/"
   },
   "air-premia-cargo": {
     "displayName": "Air Premia Cargo",
@@ -135614,7 +135678,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.airvanuatu.com/contact"
   },
   "airlink-cargo": {
     "displayName": "Airlink Cargo",
@@ -135633,7 +135698,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.flyairlink.com/need-help"
   },
   "ana-cargo": {
     "displayName": "ANA Cargo",
@@ -135746,7 +135812,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.bangkokair.com/customer-service"
   },
   "barbados-post": {
     "displayName": "Barbados Postal Service",
@@ -135764,7 +135831,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://bps.gov.bb/contact-us/"
   },
   "barsan": {
     "displayName": "Barsan Global Logistics",
@@ -135782,7 +135850,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.barsan.com/contact-us"
   },
   "bird-system": {
     "displayName": "Bird System",
@@ -135857,7 +135926,8 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [],
     "aliases": [
       "Brouwer Transport en Logistiek B.V."
-    ]
+    ],
+    "helpUrl": "https://brouwerlogistics.com/contact/"
   },
   "buge-logistics": {
     "displayName": "BUGE Logistics",
@@ -135894,7 +135964,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.bulkgroup.com.au/contact"
   },
   "canadian-north": {
     "displayName": "Canadian North",
@@ -135927,7 +135998,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.capitalexpress.biz/contact/"
   },
   "cargogate": {
     "displayName": "Cargogate",
@@ -135980,7 +136052,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.caymanairways.com/contact-us"
   },
   "chht": {
     "displayName": "CHHT",
@@ -136071,7 +136144,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.congoairways.com/?contenu=contact"
   },
   "connected-logistics": {
     "displayName": "Connected Logistics",
@@ -136224,7 +136298,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://els-post.mk/contact/"
   },
   "eteen": {
     "displayName": "ETEEN Logistics",
@@ -136261,7 +136336,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://excellence-global-logistics.com/kontakt/"
   },
   "finnair-cargo": {
     "displayName": "Finnair Cargo",
@@ -136298,7 +136374,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://gbtec722.co.jp/contact/"
   },
   "guangliyuan-logistics": {
     "displayName": "Guangliyuan International Logistics",
@@ -136377,7 +136454,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.hos-exp.com/contact.html"
   },
   "hotsin-cargo": {
     "displayName": "Hotsin Cargo",
@@ -136435,7 +136513,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://ibcairways.com/index.php/contact-us/"
   },
   "j-plus-global-express": {
     "displayName": "J+ Global Express",
@@ -136496,7 +136575,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.japotransport.cz/kontakt"
   },
   "kaigen-logistics": {
     "displayName": "Kaigen Logistics",
@@ -136578,7 +136658,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.masair.com/contacts/"
   },
   "mx-56": {
     "displayName": "M&X Cargo",
@@ -136762,7 +136843,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.royalairmaroc.com/ch-en/information/contact-us"
   },
   "rsa-global": {
     "displayName": "RSA Global",
@@ -136892,7 +136974,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.flysaa.com/web/south-african-airways/help/customer-support/contact-us"
   },
   "sprintpack": {
     "displayName": "SprintPack",
@@ -136956,7 +137039,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.isunnyway.com/lianxiwomen/"
   },
   "suyitong": {
     "displayName": "SUYITONG",
@@ -137014,7 +137098,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.th99.com/about/3"
   },
   "vietjet-air-cargo": {
     "displayName": "VietJet Air Cargo",
@@ -137107,10 +137192,13 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "yibai-supply-chain"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingUrlTemplate": "http://183.134.79.152:8282/track.html?track_number={trackingNumber}",
+    "trackingSearchUrl": "http://183.134.79.152:8282/track.html",
+    "helpUrl": "http://www.100-ex.com/pages/concat.php"
   },
   "yusen-logistics": {
     "displayName": "Yusen Logistics",
@@ -137226,7 +137314,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.flyasky.com/tg/fr/explore/support/contact"
   },
   "blazesoar": {
     "displayName": "BLAZESOAR",
@@ -137289,7 +137378,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.flycorsair.com/fr/contact"
   },
   "dainifei": {
     "displayName": "Dainifei",
@@ -137587,7 +137677,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://georgian-airways.com/ka/information/contact"
   },
   "gexin-international": {
     "displayName": "Gexin International Logistics",
@@ -137636,7 +137727,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.gwlogis.co.kr/customer/inquiry"
   },
   "gosend": {
     "displayName": "GoSend",
@@ -137655,7 +137747,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.gojek.com/en-id/help"
   },
   "greatsell": {
     "displayName": "GreatSell",
@@ -139187,7 +139280,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://shopfans.ru/faq/"
   },
   "sichuan-airlines-cargo": {
     "displayName": "Sichuan Airlines Cargo",
@@ -139355,7 +139449,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.somonair.com/ru/contacts?data=29"
   },
   "sparqle": {
     "displayName": "Sparqle",
@@ -139440,7 +139535,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.starlux-airlines.com/en-Global/support/contact-us/contact-information"
   },
   "start-today": {
     "displayName": "Start Today",
@@ -139702,7 +139798,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.tunisair.com/en/contact"
   },
   "tvs-supply-chain": {
     "displayName": "TVS Supply Chain Solutions",
@@ -139807,7 +139904,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://uniserve.co.uk/contact/"
   },
   "unitedfly": {
     "displayName": "UnitedFly",
@@ -140130,7 +140228,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.ysf-cargo.com/?contact/"
   },
   "zeyu-supply-chain": {
     "displayName": "Zeyu Supply Chain",
@@ -142198,14 +142297,17 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "CN Logistics",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Hong_Kong",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "HK"
+    ]
   },
   "cn-wang-tong": {
     "displayName": "CN Wang Tong",
@@ -143307,14 +143409,17 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "eFEX",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Tokyo",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "JP"
+    ]
   },
   "egoint": {
     "displayName": "Egoint",
@@ -144132,7 +144237,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "RU"
+    ]
   },
   "genka-express": {
     "displayName": "Genka Express",
@@ -145280,14 +145388,17 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "IDS Logistics",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Dubai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "noOfficialPage": "down",
+    "countries": [
+      "AE"
+    ]
   },
   "igca-express": {
     "displayName": "IGCA Express",
@@ -145755,14 +145866,17 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Jinsung",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Kuala_Lumpur",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "MY"
+    ]
   },
   "jiuye-supply-chain": {
     "displayName": "Jiuye Supply Chain",
@@ -146562,14 +146676,17 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Lbex",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "down"
+    "noOfficialPage": "down",
+    "countries": [
+      "CN"
+    ]
   },
   "lct-do-brasil": {
     "displayName": "LCT do Brasil",
@@ -146821,14 +146938,17 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Livrapide",
     "color": "#333333",
     "selectable": true,
-    "timezone": "UTC",
+    "timezone": "America/Toronto",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "CA"
+    ]
   },
   "lmsy": {
     "displayName": "LMSY",
@@ -147200,7 +147320,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "AU"
+    ]
   },
   "mei-tai": {
     "displayName": "Mei Tai",
@@ -147679,7 +147802,10 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "noOfficialPage": "unknown"
+    "noOfficialPage": "unknown",
+    "countries": [
+      "AU"
+    ]
   },
   "new-asia": {
     "displayName": "New Asia",
@@ -149241,8 +149367,8 @@ export const CARRIER_CAPABILITIES = {
   "sealead": {
     "displayName": "SeaLead",
     "color": "#333333",
-    "selectable": true,
-    "timezone": "UTC",
+    "selectable": false,
+    "timezone": "Asia/Singapore",
     "tracking": {
       "mode": "automatic",
       "adapter": "universal"
@@ -149253,6 +149379,9 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "SeaLead Shipping",
       "海领航运(SLS)"
+    ],
+    "countries": [
+      "SG"
     ]
   },
   "sendit": {
@@ -153593,7 +153722,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.airnostrum.es/es/contacto"
   },
   "air-seychelles-cargo": {
     "displayName": "Air Seychelles Cargo",
@@ -154086,7 +154216,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.croatiaairlines.com/contact"
   },
   "cubana-cargo": {
     "displayName": "Cubana Cargo",
@@ -154215,7 +154346,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://flyone.eu/en/Contact/Contact-us"
   },
   "grimaldi-lines": {
     "displayName": "Grimaldi Group",
@@ -154487,7 +154619,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.laoairlines.com/contact-us/"
   },
   "lion-air-cargo": {
     "displayName": "Lion Air Cargo",
@@ -155204,7 +155337,8 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [],
+    "helpUrl": "https://www.volga-dnepr.com/en/faq/"
   },
   "wideroe-cargo": {
     "displayName": "Widerøe Cargo",

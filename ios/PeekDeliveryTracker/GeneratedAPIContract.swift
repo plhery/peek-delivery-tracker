@@ -11986,6 +11986,13 @@ struct SyncSummary: Codable, Equatable, Hashable, Sendable {
 struct HealthResponse: Codable, Equatable, Hashable, Sendable {
     var ok: Bool
     var draining: Bool? = nil
+    var starting: Bool? = nil
+    var migrations: HealthMigrations? = nil
+}
+
+struct HealthMigrations: Codable, Equatable, Hashable, Sendable {
+    var missing: Int
+    var afterServer: Int
 }
 
 struct UpdatePushSubscriptionLocaleRequest: Codable, Equatable, Hashable, Sendable {

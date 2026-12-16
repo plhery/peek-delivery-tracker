@@ -1,4 +1,5 @@
 import { apiRoute, expectedFailure, json, noContent } from '../../src/server/api';
+import { migrationGap } from '../../src/server/migrationCheck';
 import { deliveryServiceReadiness } from '../../src/server/readiness';
 
 export const dynamic = 'force-dynamic';
@@ -11,7 +12,9 @@ export const GET = apiRoute(async () => {
   if (readiness === 'draining') return expectedFailure(json({ ok: false, draining: true }, 503));
   if (readiness === 'starting') return expectedFailure(json({ ok: false, starting: true }, 503));
   const ok = readiness === 'ready';
-  return json({ ok }, ok ? 200 : 503);
+  // Migrations the database lacks are said, and never fail the check (docs/SELF-HOSTING.md).
+  const migrations = migrationGap();
+  return json(migrations ? { ok, migrations } : { ok }, ok ? 200 : 503);
 }, { authenticated: false, loadService: false, quiet: true });
 
 export const HEAD = apiRoute(async () => {

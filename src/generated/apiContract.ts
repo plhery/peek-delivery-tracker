@@ -161444,6 +161444,13 @@ export interface ApiSyncSummary {
 export interface ApiHealthResponse {
   "ok": boolean;
   "draining"?: boolean;
+  "starting"?: boolean;
+  "migrations"?: ApiHealthMigrations;
+}
+
+export interface ApiHealthMigrations {
+  "missing": number;
+  "afterServer": number;
 }
 
 export interface ApiUpdatePushSubscriptionLocaleRequest {

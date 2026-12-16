@@ -3333,6 +3333,17 @@ export class SupabaseServiceClient extends SupabaseClient {
     return Array.isArray(result);
   }
 
+  /** Which of the named migrations the database has not recorded in `public.applied_migrations`. */
+  async missingMigrations(names: string[]): Promise<string[]> {
+    const result = await this.request('/rest/v1/rpc/missing_migrations', {
+      method: 'POST', body: { p_names: names }, timeoutMs: 10_000,
+    });
+    if (!Array.isArray(result) || result.some((name) => typeof name !== 'string')) {
+      throw new TypeError('Invalid missing migrations response');
+    }
+    return result as string[];
+  }
+
   async getSyncJob(jobId: string, userId: string): Promise<JsonObject | null> {
     const params = query({
       select: 'id,user_id,package_id,state,requested_at,started_at,completed_at,result,last_error',

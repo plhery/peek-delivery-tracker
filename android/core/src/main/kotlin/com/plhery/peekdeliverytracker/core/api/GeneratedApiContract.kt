@@ -11908,6 +11908,14 @@ data class SyncSummary(
 data class HealthResponse(
     val ok: Boolean,
     val draining: Boolean? = null,
+    val starting: Boolean? = null,
+    val migrations: HealthMigrations? = null,
+)
+
+@Serializable
+data class HealthMigrations(
+    val missing: Int,
+    val afterServer: Int,
 )
 
 @Serializable

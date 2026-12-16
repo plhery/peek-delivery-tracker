@@ -168975,6 +168975,34 @@
           "draining": {
             "type": "boolean",
             "description": "True when the server is shutting down; left out otherwise."
+          },
+          "starting": {
+            "type": "boolean",
+            "description": "True while a server that started in the last 120 s waits for its job worker's first poll; left out otherwise."
+          },
+          "migrations": {
+            "$ref": "#/components/schemas/HealthMigrations"
+          }
+        }
+      },
+      "HealthMigrations": {
+        "type": "object",
+        "additionalProperties": false,
+        "description": "Migrations of the server's image that the database has not recorded; left out when it has them all. They never fail the check.",
+        "required": [
+          "missing",
+          "afterServer"
+        ],
+        "properties": {
+          "missing": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Migrations that `migrate` applies."
+          },
+          "afterServer": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "Migrations that follow their server, applied by `migrate --after-server` once it serves."
           }
         }
       },

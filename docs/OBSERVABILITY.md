@@ -870,6 +870,12 @@ with every puzzle's solver score or OCR confidence and whether Dingxiang accepte
 
 Key JSON events:
 
+- `database_migrations_missing`: at start, and every 10 minutes until they are applied, the server's own
+  migrations the database has not recorded, as `missing` (an error: run `migrate`) and `after_server` (info:
+  `migrate --after-server` once the server serves), with the command to `run`. `database_migrations_complete`
+  follows once they are all applied, and `database_migrations_unchecked` says why it could not tell (`reason`
+  `database`, a warning, asked again in 10 minutes, or `no_migrations` beside the server). `/health` gives the
+  same counts as `migrations` and never fails for them ([DEPLOYMENT.md](DEPLOYMENT.md));
 - `tracking_sync_started`, `tracking_sync_step`, `tracking_sync_completed` (by `attempt_id`,
   with the parcel's `package_id`).
   The completed line has the `outcome` and `events_new`, at the error level only for an

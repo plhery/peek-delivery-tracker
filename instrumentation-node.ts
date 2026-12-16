@@ -7,6 +7,7 @@ import { adapterHoldStore, logAdapterHoldsTakenUp } from './src/server/adapterHo
 import { keepPeekAiModel } from './src/server/peekAi';
 import { dpdSessionStore, logDpdSession } from './src/server/dpdSessions';
 import { serviceClient } from './src/server/runtime';
+import { startMigrationCheck } from './src/server/migrationCheck';
 import { installShutdownHandlers } from './src/server/shutdown';
 import { canonicalOrigin, siteHosts } from './src/server/siteHosts';
 import { turnstileSettings } from './src/server/lookupVerification';
@@ -34,6 +35,12 @@ reportProviderSetting();
 // fail so an orchestrator cannot mark a process healthy while tracking and
 // notification work is silently disabled.
 startBackgroundServices();
+// A database that lacks the image's migrations is said in the log and in /health, and never stops the server
+// (docs/SELF-HOSTING.md).
+if (process.env.NODE_ENV === 'production') {
+  const ledger = serviceClient();
+  if (ledger) startMigrationCheck(ledger);
+}
 // Next installs its signal handlers before calling instrumentation. Coordinate
 // durable work first, then delegate to those handlers for the HTTP drain.
 const globalRuntime = globalThis as typeof globalThis & { __deliveryShutdownInstalled?: boolean };

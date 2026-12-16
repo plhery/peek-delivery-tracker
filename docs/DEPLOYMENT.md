@@ -239,7 +239,9 @@ the file says which links. Without it the file answers 404.
   worker has polled or renewed a job in the last 120 s. Otherwise it returns 503, with
   `{"ok": false, "starting": true}` until a server's worker first polls, in its first 120 s,
   and `{"ok": false, "draining": true}` once the server is shutting down. Those two log at
-  info, any other 503 at error.
+  info, any other 503 at error. While the database lacks migrations of the server's image, the answer
+  adds `migrations`: how many `migrate` applies (`missing`) and how many `migrate --after-server` does
+  (`afterServer`). They never fail the check; the server logs them at start and asks again every 10 minutes.
   `GET /health/live` checks the process only, and names the image's commit.
 - Set `TRUST_PROXY_HEADERS=true` only if a trusted proxy overwrites `CF-Connecting-IP`,
   `X-Real-IP` and `X-Forwarded-For`. Without it, every visitor without an account shares

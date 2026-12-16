@@ -139,8 +139,8 @@ Auth, PostgREST and a gateway, the parts Peek uses, on the images Supabase's own
 lines: its database password and signing secret, the publishable and service role keys in place of
 the first block's, and `MIGRATION_DATABASE_URL`. Set `SUPABASE_PUBLIC_URL` to the gateway's public
 address (port `8000` behind HTTPS), and `AUTH_EMAIL_FROM` with the SMTP settings for the sign-in
-emails, then `docker compose -f compose.yaml -f compose.supabase.yaml up -d`, and give `check` and
-`run` the same two files. It turns on email codes; Google, Apple and other providers need their
+emails, then `docker compose -f compose.yaml -f compose.supabase.yaml up -d`; `docker compose run`
+takes the same two files for `check`. It turns on email codes; Google, Apple and other providers need their
 settings on its Auth service. Back its database up as below.
 [self-hosting.yml](../.github/workflows/self-hosting.yml) starts it with each published image, runs
 `check` and the smoke test, then restores a backup into a new one and checks it again.

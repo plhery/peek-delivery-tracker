@@ -38,7 +38,7 @@ trap finish EXIT
 # shellcheck disable=SC1091
 source "$work/.env"
 # The test alone reaches the database from the host, for the dumps, and keeps the server off the carriers' sessions a
-# public site opens at start.
+# public site opens at start; Web Push then needs a sender of its own.
 cat > "$work/test.yaml" << 'YAML'
 services:
   supabase-db:
@@ -46,6 +46,7 @@ services:
   peek:
     environment:
       CANONICAL_ORIGIN: ""
+      VAPID_SUBJECT: mailto:self-hosting-test@example.com
 YAML
 database="postgresql://postgres:$POSTGRES_PASSWORD@127.0.0.1:54322/postgres"
 gateway=http://127.0.0.1:8000

@@ -298,15 +298,64 @@ enum ShopStoppedWords {
     }
 }
 
-/// Counts a card's "Updates stopped" or a parcel's page's notice (`shop-stopped-shown`): once for each parcel and spot,
-/// `card` or `page`, while the app runs, by why; and the page's button (`shop-stopped-open`).
+/// The parcel list's banner for a site whose parcels' updates stopped (`Parcel.shopStopped`), for one reason: "amazon.fr
+/// signed you out. 2 parcels stopped updating."
+struct ShopStoppedBanner: Equatable, Identifiable {
+    let site: String
+    let pause: ShopPause
+    /// How many of the list's parcels stopped, of that site for that reason.
+    let count: Int
+
+    var id: String { "\(site) \(pause.rawValue)" }
+
+    /// The banners of `parcels`: one for each site and reason among those whose updates stopped, in the order of their
+    /// first parcels.
+    static func of(_ parcels: [Parcel]) -> [ShopStoppedBanner] {
+        var banners: [ShopStoppedBanner] = []
+        for parcel in parcels {
+            guard let pause = parcel.shopStopped, let site = parcel.shop?.site else { continue }
+            if let index = banners.firstIndex(where: { $0.site == site && $0.pause == pause }) {
+                banners[index] = ShopStoppedBanner(site: site, pause: pause, count: banners[index].count + 1)
+            } else {
+                banners.append(ShopStoppedBanner(site: site, pause: pause, count: 1))
+            }
+        }
+        return banners
+    }
+
+    /// The banner's button, which does what the parcel's page's does: Sign in, Open (the check) or Connect.
+    static func button(_ pause: ShopPause) -> String {
+        switch pause {
+        case .signedOut: "shopImport.signIn"
+        case .check: "shopImport.open"
+        case .disconnected: "shopImport.connect"
+        }
+    }
+
+    /// Its words: why, then how many stopped.
+    static func line(_ pause: ShopPause) -> String {
+        switch pause {
+        case .signedOut: "shopImport.stopped.signedOut"
+        case .check: "shopImport.stopped.check"
+        case .disconnected: "shopImport.stopped.disconnected"
+        }
+    }
+}
+
+/// Counts a card's "Updates stopped", a parcel's page's notice or the list's banner (`shop-stopped-shown`): once for each
+/// parcel and spot, `card` or `page`, or each site and reason for the `banner`, while the app runs, by why; and the
+/// page's or banner's button (`shop-stopped-open`).
 @MainActor
 enum ShopStopped {
     private static var counted = Set<String>()
 
     /// Whether `id`'s `spot` counts as shown: the first time while the app runs.
     static func take(_ spot: String, _ id: UUID) -> Bool {
-        counted.insert("\(spot):\(id)").inserted
+        take(spot, id.uuidString)
+    }
+
+    static func take(_ spot: String, _ key: String) -> Bool {
+        counted.insert("\(spot):\(key)").inserted
     }
 
     /// `send` takes the action, spot and reason; the app's analytics where none is given.
@@ -315,8 +364,14 @@ enum ShopStopped {
         (send ?? count)("shop-stopped-shown", spot, reason.rawValue)
     }
 
-    static func opened(_ reason: ShopPause, send: ((String, String, String) -> Void)? = nil) {
-        (send ?? count)("shop-stopped-open", "page", reason.rawValue)
+    /// The list's `banner` shown: once for its site and reason while the app runs.
+    static func shown(_ banner: ShopStoppedBanner, send: ((String, String, String) -> Void)? = nil) {
+        guard take("banner", banner.id) else { return }
+        (send ?? count)("shop-stopped-shown", "banner", banner.pause.rawValue)
+    }
+
+    static func opened(_ reason: ShopPause, spot: String = "page", send: ((String, String, String) -> Void)? = nil) {
+        (send ?? count)("shop-stopped-open", spot, reason.rawValue)
     }
 
     private static func count(_ action: String, _ spot: String, _ reason: String) {

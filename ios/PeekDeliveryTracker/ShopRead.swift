@@ -55,6 +55,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     @Published private(set) var state: ShopReadState = .reading
     /// How far the read is, 0 to 1: the orders page, then each Track page.
     @Published private(set) var progress: Double = 0
+    /// The list as far as the read has come: the lines its orders pages give, each line of a Track page as it is read;
+    /// nil before the orders pages are read. The list the read ends with takes its place.
+    @Published private(set) var partial: ShopPickList?
     /// The ticks of the pick list, by line: what the reader changed, over what the list opens with.
     @Published private var ticks: [String: Bool] = [:]
     /// The ticked lines are being added.
@@ -230,6 +233,12 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var asked = 0
         var sharing = true
         readAt = now()
+        // The list as far as the read has come, once the orders pages are read, then as each Track page is.
+        func fill() {
+            partial = ShopReading.pickList(orders, readings: readings, inPeek: holding.inPeek, shop: rules.name,
+                                           added: holding.added, shares: shares)
+        }
+        fill()
         for (index, box) in tracks.enumerated() {
             progress = Double(pages + index) / Double(pages + tracks.count)
             guard let track = box.track.flatMap(URL.init(string:)) else { continue }
@@ -240,6 +249,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             if let stop = stopped(answer) { return stop }
             guard answer.page == Self.track, answer.understood == true, let parcel = answer.parcel else { continue }
             readings[box.key] = parcel
+            defer { fill() }
             guard sharing, asked < ShopReading.mostShares,
                   ShopReading.shares(parcel, key: box.key, shop: rules.name, inPeek: holding.inPeek, added: holding.added)
             else { continue }
@@ -460,6 +470,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     private func end(_ state: ShopReadState, _ outcome: ShopReadResultRequestOutcome) -> ShopReadResultRequestOutcome {
         self.state = state
         self.outcome = outcome
+        partial = nil
         return outcome
     }
 
@@ -566,8 +577,13 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
 
     /// Ticks every line that can be.
     func tickAll(_ list: ShopPickList) {
+        tickAll(list.picks)
+    }
+
+    /// Ticks every line of `picks` that can be: those the list shows.
+    func tickAll(_ picks: [ShopPick]) {
         guard !adding else { return }
-        for pick in list.picks where pick.pickable && !done.contains(pick.key) { ticks[pick.key] = true }
+        for pick in picks where pick.pickable && !done.contains(pick.key) { ticks[pick.key] = true }
     }
 
     /// The lines ticked, with their orders.
@@ -892,13 +908,19 @@ struct ShopFind {
 }
 
 /// The parcel list's line of what the reads on opening found: its words (`key`, a plural for `count`, named after
-/// `find`'s shop), the find its button opens, and the events it counts as it shows and as it is tapped.
+/// `find`'s shop), the find its button opens, and the events it counts as it shows and as it is tapped; and where it
+/// says what they added, the event its × counts (`closed`), in place of Review.
 struct ShopFindsLine {
     let key: String
     let count: Int
     let find: ShopFind
     let shown: String
     let opened: String
+    var closed: String? = nil
+
+    /// It says what the reads added: a check on the success tone, the whole line opening the list, and a × that puts it
+    /// away; else Review.
+    var added: Bool { closed != nil }
 }
 
 /// Import from shops' reads as Peek comes to the front, for the account signed in or the guest
@@ -939,13 +961,14 @@ final class ShopFinds: ObservableObject {
     var line: ShopFindsLine? { Self.line(found) }
 
     /// The parcel list's line of `found`, if any: the packages their reads added by themselves across their sites, named
-    /// after the first find that added some ("3 Amazon packages added", `shop-import-added-shown`,
-    /// `shop-import-added-open`); else those they couldn't add, named after the first find ("1 new Amazon package",
-    /// `shop-import-found-shown`, `shop-import-found-review`). Its button opens that find's list.
+    /// after the first find that added some ("Peek added 3 parcels from Amazon", `shop-import-added-shown`,
+    /// `shop-import-added-open`, its × `shop-import-added-close`); else those they couldn't add, named after the first
+    /// find ("1 new Amazon package", `shop-import-found-shown`, `shop-import-found-review`). It opens that find's list.
     static func line(_ found: [ShopFind]) -> ShopFindsLine? {
         if let find = found.first(where: { $0.added > 0 }) {
-            return ShopFindsLine(key: "shopImport.added.many", count: found.reduce(0) { $0 + $1.added }, find: find,
-                                 shown: "shop-import-added-shown", opened: "shop-import-added-open")
+            return ShopFindsLine(key: "shopImport.addedLine.many", count: found.reduce(0) { $0 + $1.added }, find: find,
+                                 shown: "shop-import-added-shown", opened: "shop-import-added-open",
+                                 closed: "shop-import-added-close")
         }
         guard let find = found.first else { return nil }
         return ShopFindsLine(key: "shopImport.found.many", count: found.reduce(0) { $0 + $1.fresh }, find: find,
@@ -1029,6 +1052,12 @@ final class ShopFinds: ObservableObject {
         guard let list = read.list else { return }
         imports.saw(read.account, site: read.site.site, keys: list.picks.filter(\.pickable).map(\.key))
         found.removeAll { $0.read.site.site == read.site.site }
+    }
+
+    /// The line's × (`ShopFindsLine.closed`): every find's list is seen, as if it had been shown, and the line goes.
+    func putAway(imports: ShopImports = ShopImports()) {
+        for find in found { shown(find.read, imports: imports) }
+        found = []
     }
 
     /// The parcel list's line tapped, or the list reviewed added: `find`'s list, else the first find's, if any.

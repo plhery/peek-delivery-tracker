@@ -241,7 +241,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertNil(failure)
         XCTAssertEqual(added.parcels.map(\.number), ["TBA312345678901", "1Z999AA10123456784"])
         XCTAssertEqual(added.parcels.map(\.site), ["amazon.fr", "amazon.fr"])
-        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "Filtres à eau, lot de 3"])
+        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "Filtres à eau"])
         XCTAssertEqual(added.parcels.map(\.parcel.carrier)[1], .ups)
         // Only the parcel the server can't follow gets what its Track page said.
         XCTAssertEqual(added.readings.count, 1)
@@ -259,6 +259,34 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(read.done, [kettle.key, filters.key, lamp.key])
         XCTAssertTrue(read.picked(list).isEmpty)
         XCTAssertFalse(read.adding)
+    }
+
+    /// While it reads, a read's list fills in: the orders pages' lines, then each Track page's as it is read, counted
+    /// found once on their way or not shipped yet; the list it ends with takes its place.
+    func testAReadsListFillsInAsItReads() async throws {
+        final class Seen {
+            weak var read: ShopRead?
+            var tracks: Set<URL> = []
+            var found: [Int] = []
+        }
+        let seen = Seen()
+        let pages = Self.pages()
+        // As each Track page loads (the first ask of its address), what the read shows so far.
+        let page = AnswerPage { url in
+            if url.query?.contains("SynthShip0") == true, seen.tracks.insert(url).inserted, let read = seen.read {
+                seen.found.append(read.partial.map { ShopReading.sections($0, added: read.became).found } ?? -1)
+            }
+            return pages(url)
+        }
+        let read = read(page)
+        seen.read = read
+        XCTAssertNil(read.partial)
+        let outcome = await read.run(inPeek: [])
+        XCTAssertEqual(outcome, .read)
+        // Nothing before a Track page is read; the delivered kettle counts none; the filters on their way one.
+        XCTAssertEqual(seen.found, [0, 0, 1])
+        XCTAssertNil(read.partial)
+        XCTAssertEqual(ShopReading.sections(try list(read), added: read.became).found, 2)
     }
 
     /// An Add says how far it is, line by line; the day's lookups spent stop it, as the rest would fail alike.
@@ -589,9 +617,10 @@ final class ShopReadTests: XCTestCase {
         let list = try list(read)
         let added = Added()
         _ = await read.add(list, with: added.adder)
-        // The filters' parcel is named after its first item: the other goes in its note, with the shop.
+        // The filters' parcel is named after its first item's first words: its items go in its note, with the shop.
         XCTAssertEqual(added.descriptions.map(\.parcel.id), [added.parcels[0].parcel.id])
-        XCTAssertEqual(added.descriptions.map(\.change), [ShopDescription(shop: "Amazon", note: "Détartrant 500 ml")])
+        XCTAssertEqual(added.descriptions.map(\.change),
+                       [ShopDescription(shop: "Amazon", note: "Filtres à eau, lot de 3\nDétartrant 500 ml")])
         XCTAssertEqual(read.became[list.onTheWay[0].picks[1].key], ShopImport(parcel: added.parcels[0].parcel.id))
     }
 
@@ -709,7 +738,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(read.done, [filters.key, lamp.key])
         XCTAssertNil(read.automaticFailure)
         XCTAssertEqual(added.parcels.map(\.number), ["1Z999AA10123456784"])
-        XCTAssertEqual(added.parcels.map(\.label), ["Filtres à eau, lot de 3"])
+        XCTAssertEqual(added.parcels.map(\.label), ["Filtres à eau"])
         XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
         XCTAssertEqual(added.automatic, ["amazon.fr", "amazon.fr"])
         XCTAssertEqual(read.became, [filters.key: ShopImport(parcel: added.parcels[0].parcel.id),
@@ -813,18 +842,21 @@ final class ShopReadTests: XCTestCase {
 
         let localizer = Localizer()
         let line = try XCTUnwrap(ShopFinds.line([couldnt, added, added]))
-        XCTAssertEqual(line.key, "shopImport.added.many")
+        XCTAssertEqual(line.key, "shopImport.addedLine.many")
         XCTAssertEqual(line.count, 4)
         XCTAssertTrue(line.find.read === adding)
-        XCTAssertEqual([line.shown, line.opened], ["shop-import-added-shown", "shop-import-added-open"])
-        XCTAssertEqual(localizer.text(line.key, ["count": line.count, "shop": "Amazon"]), "4 Amazon packages added")
-        XCTAssertEqual(localizer.text(line.key, ["count": 1, "shop": "Amazon"]), "1 Amazon package added")
+        XCTAssertEqual([line.shown, line.opened, line.closed], ["shop-import-added-shown", "shop-import-added-open", "shop-import-added-close"])
+        XCTAssertTrue(line.added)
+        XCTAssertEqual(localizer.text(line.key, ["count": line.count, "shop": "Amazon"]), "Peek added 4 parcels from Amazon")
+        XCTAssertEqual(localizer.text(line.key, ["count": 1, "shop": "Amazon"]), "Peek added 1 parcel from Amazon")
 
         let failed = try XCTUnwrap(ShopFinds.line([couldnt]))
         XCTAssertEqual(failed.key, "shopImport.found.many")
         XCTAssertEqual(failed.count, 2)
         XCTAssertTrue(failed.find.read === unadded)
         XCTAssertEqual([failed.shown, failed.opened], ["shop-import-found-shown", "shop-import-found-review"])
+        XCTAssertNil(failed.closed, "Reviewed, not put away")
+        XCTAssertFalse(failed.added)
         XCTAssertEqual(localizer.text(failed.key, ["count": failed.count, "shop": "Amazon"]), "2 new Amazon packages")
         XCTAssertNil(ShopFinds.line([]))
     }
@@ -908,7 +940,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(added.parcels.map(\.number), ["synth-kettle", "1Z999AA10123456784", "synth-lamp"])
         XCTAssertEqual(added.parcels.map(\.parcel.carrier), [.amazonOrder, .ups, .amazonOrder])
         XCTAssertEqual(added.parcels.map(\.url), [shareURL("synth-kettle"), nil, shareURL("synth-lamp")])
-        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "Filtres à eau, lot de 3", "Lampe de bureau LED"])
+        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "Filtres à eau", "Lampe de bureau LED"])
         XCTAssertEqual(added.shared, ["amazon.fr", "amazon.fr"])
         XCTAssertTrue(added.orders.isEmpty)
         XCTAssertTrue(added.readings.isEmpty, "Peek's server follows them")

@@ -458,6 +458,48 @@ final class ParcelOrderTests: XCTestCase {
         XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["shop-stopped-shown", "shop-stopped-open"]))
     }
 
+    /// The list's banners: one for each site and reason among the parcels whose updates stopped, in the order of their
+    /// first parcels, with how many; their words and button by why; each counted shown once while the app runs, and its
+    /// button each press, at the spot `banner`.
+    func testTheListsStoppedBannersGroupTheParcelsBySiteAndWhyAndAreCountedOnce() {
+        ShopStopped.reset()
+        defer { ShopStopped.reset() }
+        func parcel(_ number: String, site: String = "amazon.fr", paused: ShopPause?) -> Parcel {
+            var parcel = Parcel(id: UUID(), trackingNumber: number, label: "Desk lamp", carrier: .amazonLogistics,
+                                createdAt: "2026-12-01T09:00:00Z", syncStatus: .unsupported, notificationsMuted: false)
+            parcel.shop = ParcelShop(site: site, readAt: "2026-12-10T09:00:00Z", paused: paused)
+            parcel.fromShop = Self.amazon
+            return parcel
+        }
+        let banners = ShopStoppedBanner.of([
+            parcel("TBA312345678901", paused: .signedOut), parcel("TBA305918274631", site: "amazon.de", paused: .check),
+            parcel("TBA318273645509", paused: .signedOut), parcel("TBA309182736455", paused: nil),
+            parcel("TBA316450927381", paused: .check),
+        ])
+        XCTAssertEqual(banners, [
+            ShopStoppedBanner(site: "amazon.fr", pause: .signedOut, count: 2),
+            ShopStoppedBanner(site: "amazon.de", pause: .check, count: 1),
+            ShopStoppedBanner(site: "amazon.fr", pause: .check, count: 1),
+        ])
+        XCTAssertEqual(ShopStoppedBanner.of([parcel("TBA312345678901", paused: nil)]), [])
+
+        let words = ShopPause.allCases.map { pause in
+            (english.text(ShopStoppedBanner.line(pause), ["site": "amazon.fr"]), english.text(ShopStoppedBanner.button(pause)))
+        }
+        XCTAssertEqual(words.map { $0.0 }, ["amazon.fr signed you out.", "amazon.fr wants to confirm it’s you.",
+                                            "You disconnected amazon.fr."])
+        XCTAssertEqual(words.map { $0.1 }, ["Sign in", "Open", "Connect"])
+        XCTAssertEqual(english.text("shopImport.stopped.count.many", ["count": 2]), "2 parcels stopped updating.")
+        XCTAssertEqual(english.text("shopImport.stopped.count.many", ["count": 1]), "1 parcel stopped updating.")
+
+        var sent: [String] = []
+        let send: (String, String, String) -> Void = { sent.append("\($0) \($1) \($2)") }
+        for banner in banners + banners { ShopStopped.shown(banner, send: send) }
+        ShopStopped.opened(.signedOut, spot: "banner", send: send)
+        XCTAssertEqual(sent, ["shop-stopped-shown banner signed_out", "shop-stopped-shown banner check",
+                              "shop-stopped-shown banner check", "shop-stopped-open banner signed_out"])
+    }
+
     /// The page's button asks Import from shops for the site's sign-in, which the page shown next takes once; one asked
     /// for over a minute ago is let go.
     func testTheStoppedNoticesButtonAsksImportFromShopsOnce() {

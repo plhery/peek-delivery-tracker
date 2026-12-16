@@ -290,6 +290,39 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon", added: parcel).onTheWay[1].picks[0].kind, .notShipped)
     }
 
+    /// A read's screen shows the packages on their way, in Peek or not, then the orders not shipped yet, those kept
+    /// without a number too, and folds the delivered packages not in Peek into one row; a delivered package in Peek and
+    /// a line with nothing to track aren't shown. The lines on their way or not shipped yet count as found.
+    func testAReadsScreenShowsWhatIsToComeAndFoldsTheDelivered() {
+        let all = list()
+        let (kettle, filters) = (all.onTheWay[0].picks[0], all.onTheWay[0].picks[1])
+        let lamp = all.onTheWay[1].picks[0]
+        let first = ShopReading.sections(all, added: [:])
+        XCTAssertEqual(first.onTheWay.map(\.id), [filters.key])
+        XCTAssertEqual(first.notShipped.map(\.id), [lamp.key])
+        XCTAssertEqual(first.notShipped.map(\.order.order), ["402-0000000-0000002"])
+        XCTAssertEqual(first.delivered.map(\.id), [kettle.key])
+        XCTAssertEqual(first.found, 2)
+        XCTAssertEqual(first.shown(delivered: false).map(\.id), [filters.key, lamp.key])
+        XCTAssertEqual(first.shown(delivered: true).map(\.id), [filters.key, lamp.key, kettle.key])
+
+        // The kettle and the filters added as parcels, the lamp kept as an order without a number: the kettle, delivered,
+        // goes; the filters stay on their way, the lamp not shipped yet.
+        let added = [kettle.key: ShopImport(parcel: UUID()), filters.key: ShopImport(parcel: UUID()), lamp.key: ShopImport(order: UUID())]
+        let later = ShopReading.sections(ShopReading.pickList(orders, readings: read, inPeek: [], shop: "Amazon", added: added),
+                                         added: added)
+        XCTAssertEqual([later.onTheWay.map(\.id), later.notShipped.map(\.id), later.delivered.map(\.id)],
+                       [[filters.key], [lamp.key], []])
+        XCTAssertEqual(later.found, 2)
+
+        // Numbers in Peek from elsewhere: the same, the lamp not shipped as nothing kept it.
+        let inPeek = ShopReading.sections(list(inPeek: ["TBA312345678901", "1Z999AA10123456784"]), added: [:])
+        XCTAssertEqual([inPeek.onTheWay.map(\.id), inPeek.notShipped.map(\.id), inPeek.delivered.map(\.id)],
+                       [[filters.key], [lamp.key], []])
+        XCTAssertEqual(ShopReading.sections(ShopReading.pickList([], readings: [:], inPeek: [], shop: "Amazon"), added: [:]),
+                       ShopPickSections())
+    }
+
     /// An order kept without a number takes the first number of its packages on their way or delivered, whose line or
     /// whose order's line was kept as it: one number for each order.
     func testAnOrderKeptWithoutANumberTakesItsFirstPackagesNumber() {
@@ -587,7 +620,7 @@ final class ShopReadingTests: XCTestCase {
 
     func testAParcelIsNamedAfterItsFirstItemsFirstWords() throws {
         let order = list().onTheWay[0]
-        XCTAssertEqual(ShopReading.label(order.picks[1], in: order, shop: "Amazon"), "Filtres à eau, lot de 3")
+        XCTAssertEqual(ShopReading.label(order.picks[1], in: order, shop: "Amazon"), "Filtres à eau")
 
         let items = ["Casque audio sans fil à réduction de bruit active, noir, 40 heures d’autonomie"]
         let long = try XCTUnwrap(ShopReading.pickList([ShopReaderOrder(order: "o", items: items)], readings: [:], inPeek: [], shop: "Amazon").orders.first)
@@ -595,6 +628,19 @@ final class ShopReadingTests: XCTestCase {
 
         let bare = try XCTUnwrap(ShopReading.pickList([ShopReaderOrder(order: "o", items: [])], readings: [:], inPeek: [], shop: "Amazon").orders.first)
         XCTAssertEqual(ShopReading.label(bare.picks[0], in: bare, shop: "Amazon"), "Amazon")
+        let blank = try XCTUnwrap(ShopReading.pickList([ShopReaderOrder(order: "o", items: [" \n "])], readings: [:], inPeek: [], shop: "Amazon").orders.first)
+        XCTAssertEqual(ShopReading.label(blank.picks[0], in: blank, shop: "Amazon"), "Amazon")
+    }
+
+    /// The name rule both apps share gives each title of shared/shop-import/labels.json its label.
+    func testANameFollowsTheSharedRuleOnEveryCase() throws {
+        struct Case: Decodable { let title: String; let label: String }
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let cases = try JSONDecoder().decode([Case].self, from: Data(contentsOf: root.appendingPathComponent("shared/shop-import/labels.json")))
+        XCTAssertFalse(cases.isEmpty)
+        for item in cases {
+            XCTAssertEqual(ShopReading.label(item.title), item.label, item.title)
+        }
     }
 
     func testTheCarrierIsTheOneTheNumberNamesElseTheOneTheShopNames() {

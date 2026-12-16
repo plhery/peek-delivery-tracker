@@ -292,6 +292,8 @@ private struct DeliveryListView: View {
     @EnvironmentObject private var news: PassportNews
     /// What Import from shops' reads on opening found.
     @ObservedObject private var finds = ShopFinds.shared
+    /// Which shops the server lets the account, or a guest, import from, which the stopped banners' buttons need.
+    @ObservedObject private var shopImport = ShopImportStore.shared
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityVoiceOverEnabled) private var voiceOverEnabled
     @Environment(\.accessibilitySwitchControlEnabled) private var switchControlEnabled
@@ -354,6 +356,10 @@ private struct DeliveryListView: View {
     @State private var numberFor: ParcelOrder?
     /// Add's offer of Import from shops was tapped: Settings opens on the shop's page once Add has gone.
     @State private var shopsAfterAdd = false
+    #if !os(macOS)
+    /// A stopped banner's button opened Import from shops on its site's sign-in, check or connection, over the list.
+    @State private var stoppedResuming = false
+    #endif
     /// The pages of orders and shop waits opened from their cards, which the navigation knows only by their ids.
     @State private var pendingPages: [UUID: PendingPage] = [:]
     /// The order whose page opens with its number field ready to type in.
@@ -754,6 +760,16 @@ private struct DeliveryListView: View {
             still.disablesAnimations = true
             withTransaction(still) { restoring = !navigation.restore(parcelID, among: parcels.map(\.id)) }
         }
+        #if !os(macOS)
+        .sheet(isPresented: $stoppedResuming) { stoppedResume }
+        #endif
+        // The stopped banners' buttons need the shops the server offers, where nothing asked for them yet.
+        .task(id: "\(shopAccount?.uuidString ?? "-") \(ShopStoppedBanner.of(store.parcels).map(\.id))") {
+            await readShopRules()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .didOpenShopParcel)) { notification in
+            openShopParcel(notification.object as? UUID, order: notification.userInfo?["order"] as? Bool == true)
+        }
     }
 
     private var largeText: Bool { typeSize.isAccessibilitySize }
@@ -882,6 +898,9 @@ private struct DeliveryListView: View {
         showingAccount = false
         showingFilters = false
         sitePage = nil
+        #if !os(macOS)
+        stoppedResuming = false
+        #endif
         prompts = CardPrompts()
     }
 
@@ -1036,6 +1055,7 @@ private struct DeliveryListView: View {
                     VStack(alignment: .leading, spacing: 10) {
                         if let notice = store.appNotice { appNotice(notice) }
                         if !finds.found.isEmpty { shopFound }
+                        shopStopped
                         if !store.parcels.isEmpty { listOverview(layout) }
                         if showingSearch { searchControls }
                         if hasCustomView { filterChips }
@@ -1230,17 +1250,85 @@ private struct DeliveryListView: View {
 
     /// What Import from shops' reads on opening did, in one line under the server's notice (`ShopFinds.line`): the
     /// packages they added by themselves, else those they couldn't add, counted each time the list shows it anew and as
-    /// it is tapped (by shop), which opens that find's list.
+    /// it is tapped (by shop), which opens that find's list. Where it says what they added, its × puts it away, the
+    /// finds seen, counted (by shop).
     @ViewBuilder private var shopFound: some View {
         if let line = finds.line {
             let rules = line.find.read.rules
             ShopFoundLine(text: localizer.text(line.key, ["count": line.count, "shop": rules.name]),
-                          review: localizer.text("shopImport.review")) {
-                DeliveryAnalytics.shared.action(line.opened, reason: rules.shop)
-                finds.review(line.find)
-            }
+                          review: localizer.text("shopImport.review"), closeLabel: localizer.text("common.close"),
+                          action: {
+                              DeliveryAnalytics.shared.action(line.opened, reason: rules.shop)
+                              finds.review(line.find)
+                          },
+                          close: line.closed.map { event in
+                              {
+                                  DeliveryAnalytics.shared.action(event, reason: rules.shop)
+                                  finds.putAway()
+                              }
+                          })
             .task(id: finds.found.map(\.read.id)) { DeliveryAnalytics.shared.action(line.shown, reason: rules.shop) }
         }
+    }
+
+    /// A banner for each site and reason among the list's parcels whose updates stopped (`ShopStoppedBanner`), under the
+    /// line of what the reads on opening did, with the button the parcel's page shows where Import from shops opens the
+    /// site on this device.
+    @ViewBuilder private var shopStopped: some View {
+        ForEach(ShopStoppedBanner.of(store.parcels)) { banner in
+            ShopStoppedBannerView(banner: banner, action: shopRules(opening: banner.site) == nil ? nil : {
+                resumeShop(banner)
+            })
+        }
+    }
+
+    /// Whom Import from shops is kept for on this device, as Settings shows it.
+    private var shopAccount: UUID? { ShopImportStore.account(store.shopImportOwner) }
+
+    /// The rules of the shop the server opens `site` of on this device; nil where it opens it to none.
+    private func shopRules(opening site: String) -> ShopImportRules? {
+        guard let account = shopAccount else { return nil }
+        return shopImport.offer(for: account)?.offeredShops.first { $0.openSites.contains { $0.site == site } }
+    }
+
+    /// A stopped banner's button, counted (`shop-stopped-open`, spot `banner`): Import from shops' sign-in to its site
+    /// again, its check or its connection, as the parcel's page opens it (`ShopResumes`): in a sheet over the list that
+    /// closes once it is done, or on the Mac in Settings' window.
+    private func resumeShop(_ banner: ShopStoppedBanner) {
+        ShopStopped.opened(banner.pause, spot: "banner")
+        ShopResumes.shared.ask(site: banner.site, pause: banner.pause)
+        #if os(macOS)
+        openSettings()
+        #else
+        stoppedResuming = true
+        #endif
+    }
+
+    #if !os(macOS)
+    /// Import from shops over the list, for a stopped banner's site, with Close.
+    @ViewBuilder private var stoppedResume: some View {
+        if let account = shopAccount {
+            NavigationStack {
+                ShopImportPage(store: shopImport, account: account, onResumed: { stoppedResuming = false })
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            Button(localizer.text("common.close")) { stoppedResuming = false }
+                        }
+                    }
+            }
+            .environmentObject(store)
+            .environmentObject(session)
+            .environmentObject(localizer)
+        }
+    }
+    #endif
+
+    /// Which shops the server lets the account, or a guest, import from, where a stopped banner needs them and nothing
+    /// asked for them yet.
+    private func readShopRules() async {
+        guard !ShopStoppedBanner.of(store.parcels).isEmpty, shopImport.offer(for: shopAccount) == nil,
+              let owner = store.shopImportOwner, let client = store.shopImportClient() else { return }
+        await shopImport.read(owner, client: client)
     }
 
     /// The server's notice, above everything else in the list, the empty list's welcome included.
@@ -2086,6 +2174,15 @@ private struct DeliveryListView: View {
     private func openParcelNotification(_ parcelID: UUID?) {
         guard let parcelID else { return }
         show(parcelID)
+    }
+
+    /// A parcel or order a shop's screen in Import from shops asked for (`didOpenShopParcel`): on the deliveries, with
+    /// nothing left over them, as from a notification.
+    private func openShopParcel(_ id: UUID?, order: Bool) {
+        guard let id else { return }
+        guard order else { return show(id) }
+        closeSheets()
+        open(id, as: .order)
     }
 
     #if os(macOS)

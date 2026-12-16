@@ -193,6 +193,28 @@ struct ShopPickList: Equatable {
     var isEmpty: Bool { orders.isEmpty }
 }
 
+/// A read's list as its screen shows it: the packages on their way, in Peek or not (`onTheWay`); the orders not shipped
+/// yet, kept or not (`notShipped`); and the delivered packages not in Peek, folded into one row (`delivered`). A
+/// delivered package in Peek, and a line with nothing to track, aren't shown.
+struct ShopPickSections: Equatable {
+    struct Line: Equatable, Identifiable {
+        let pick: ShopPick
+        let order: ShopPickOrder
+
+        var id: String { pick.key }
+    }
+
+    var onTheWay: [Line] = []
+    var notShipped: [Line] = []
+    var delivered: [Line] = []
+
+    /// The lines shown, with the delivered ones where the reader opened their row.
+    func shown(delivered open: Bool) -> [Line] { onTheWay + notShipped + (open ? delivered : []) }
+
+    /// How many lines a read found so far that it adds or that are in Peek: on their way or not shipped yet.
+    var found: Int { onTheWay.count + notShipped.count }
+}
+
 enum ShopReading {
     /// The most Track pages one read opens, newest orders first (TECH.md, "What a read costs Amazon").
     static let mostTrackPages = 10
@@ -203,8 +225,10 @@ enum ShopReading {
     static let shareTimeout: Duration = .seconds(10)
     /// How many of a Track page's updates the server takes.
     static let mostReadingUpdates = 50
-    /// How long the name of a parcel added from the pick list may be.
-    static let mostLabelLength = 40
+    /// How long the name of a parcel added from a read's list may be, in characters, and how much of it comes before a
+    /// joining word ends it.
+    static let mostLabelLength = 36
+    static let labelLead = 16
 
     /// The shop reader the app carries (ShopReader.js, written from shared/shop-import/reader.js).
     static let reader: String? = Bundle.main.url(forResource: "ShopReader", withExtension: "js")
@@ -370,6 +394,34 @@ enum ShopReading {
         return ShopPickList(onTheWay: made.filter { !$0.delivered }, delivered: made.filter(\.delivered))
     }
 
+    /// `list` in the sections its screen shows (`ShopPickSections`), each in the list's order. A line in Peek is not
+    /// shipped yet where it has no number and was kept as an order (`added`, by key: its own, or its order's line),
+    /// else on its way, unless delivered; a delivered line added from the list stays in the delivered row.
+    static func sections(_ list: ShopPickList, added: [String: ShopImport]) -> ShopPickSections {
+        var sections = ShopPickSections()
+        for order in list.orders {
+            for pick in order.picks {
+                let line = ShopPickSections.Line(pick: pick, order: order)
+                switch pick.kind {
+                case .onTheWay: sections.onTheWay.append(line)
+                case .notShipped: sections.notShipped.append(line)
+                case .delivered: sections.delivered.append(line)
+                case .nothing: break
+                case .inPeek:
+                    guard pick.stage != .delivered else { break }
+                    let kept = added[pick.key]?.parcel == nil
+                        && (added[pick.key]?.order != nil || added[orderKey(order.order)]?.order != nil)
+                    if kept && pick.number == nil && pick.share == nil {
+                        sections.notShipped.append(line)
+                    } else {
+                        sections.onTheWay.append(line)
+                    }
+                }
+            }
+        }
+        return sections
+    }
+
     /// The key of an order's own line, which stands for it while it has no package: its number and a slash.
     static func orderKey(_ order: String?) -> String { "\(order ?? "")/" }
 
@@ -404,16 +456,65 @@ enum ShopReading {
         String(number.uppercased(with: Locale(identifier: "en_US_POSIX")).filter { $0.isLetter || $0.isNumber })
     }
 
-    /// The name a parcel added from a read's list takes: its first item, else its order's, else the shop's name. A
-    /// shop's names are long: it keeps their first words, up to `mostLabelLength` characters.
+    /// The name a parcel added from a read's list takes: its first item's, by `label(_:)`, else its order's first item's,
+    /// else the shop's name.
     static func label(_ pick: ShopPick, in order: ShopPickOrder, shop: String) -> String {
-        let first = (pick.items.first ?? order.items.first)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        guard !first.isEmpty else { return shop }
-        guard first.count > mostLabelLength else { return first }
-        let cut = first.prefix(mostLabelLength + 1)
-        let before = cut.lastIndex(of: " ").map { String(cut[..<$0]) } ?? ""
-        let words = String(before.reversed().drop { !$0.isLetter && !$0.isNumber }.reversed())
-        return words.isEmpty ? String(first.prefix(mostLabelLength)) : words
+        let name = label((pick.items.first ?? order.items.first) ?? "")
+        return name.isEmpty ? shop : name
+    }
+
+    /// A shop's long item title made a parcel's name, by the rule both apps share (shared/shop-import/labels.json's
+    /// cases): without the bracketed groups it starts with, cut before its first separator (a dash, a bar, a comma, an
+    /// opening bracket, a colon), and before a joining word ("for", "pour", …) once `labelLead` characters are kept, then
+    /// at most `mostLabelLength` characters, on a word. A title that leaves nothing keeps its whole.
+    static func label(_ title: String) -> String {
+        let whole = labelSpaces.stringByReplacingMatches(in: title, range: NSRange(location: 0, length: (title as NSString).length),
+                                                         withTemplate: " ").trimmingCharacters(in: CharacterSet(charactersIn: " "))
+        var name = whole
+        while let lead = labelLeadingGroup.firstMatch(in: name, range: NSRange(location: 0, length: (name as NSString).length)) {
+            name = (name as NSString).replacingCharacters(in: lead.range, with: "")
+        }
+        let at = labelSeparators.compactMap { separator -> Int? in
+            let found = (name as NSString).range(of: separator, options: .literal)
+            return found.location == NSNotFound ? nil : found.location
+        }.min()
+        if let at { name = (name as NSString).substring(to: at) }
+        var kept = ""
+        for (index, word) in name.components(separatedBy: " ").enumerated() {
+            if index > 0, kept.utf16.count >= labelLead, labelJoins.contains(word.lowercased()) { break }
+            kept = index > 0 ? "\(kept) \(word)" : word
+        }
+        name = labelEdges(kept)
+        if name.isEmpty { name = whole }
+        let characters = Array(name.unicodeScalars)
+        if characters.count > mostLabelLength {
+            let most = String(String.UnicodeScalarView(characters.prefix(mostLabelLength)))
+            let cut = Array(characters.prefix(mostLabelLength + 1))
+            let space = cut.lastIndex(of: " ") ?? 0
+            name = space > 0 ? String(String.UnicodeScalarView(cut[..<space])) : most
+            name = labelEdges(name)
+            if name.isEmpty { name = most }
+        }
+        return name
+    }
+
+    private static let labelJoins: Set<String> = ["for", "with", "pour", "avec", "für", "mit", "para", "con", "per", "com",
+                                                  "voor", "met", "dla", "для"]
+    private static let labelSeparators = [" - ", " – ", " — ", " | ", "|", ", ", "，", "、", "(", "（", "[", "【", ": ", "：", "; "]
+    /// JavaScript's white space, which the rule's `\s` is.
+    private static let labelSpace = "\t\n\u{0B}\u{0C}\r \u{A0}\u{1680}\u{2000}-\u{200A}\u{2028}\u{2029}\u{202F}\u{205F}\u{3000}\u{FEFF}"
+    private static let labelSpaces = try! NSRegularExpression(pattern: "[\(labelSpace)]+")
+    private static let labelLeadingGroup = try! NSRegularExpression(
+        pattern: #"^ *(?:\([^)]*\)|\[[^\]]*\]|【[^】]*】|（[^）]*）) *"#)
+    private static let labelEdge = Set("\t\n\u{0B}\u{0C}\r \u{A0}\u{1680}\u{2028}\u{2029}\u{202F}\u{205F}\u{3000}\u{FEFF}-–—|,;:/&+·•.".unicodeScalars)
+        .union((UInt32(0x2000)...UInt32(0x200A)).compactMap { Unicode.Scalar($0) })
+
+    /// `text` without the punctuation and spaces at its ends.
+    private static func labelEdges(_ text: String) -> String {
+        let scalars = text.unicodeScalars
+        guard let first = scalars.firstIndex(where: { !labelEdge.contains($0) }),
+              let last = scalars.lastIndex(where: { !labelEdge.contains($0) }) else { return "" }
+        return String(scalars[first...last])
     }
 
     /// What an order kept without a number tells Peek, from `pick` of `order` on `shop`'s site: the shop's name, the day

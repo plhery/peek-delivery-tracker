@@ -263,6 +263,13 @@ extension ShopImportRules {
         openSites.filter { site in !connections.contains { $0.site == site.site } }
     }
 
+    /// `shops` as Settings lists them: those with a site in `connections` first, then the others, each in their order.
+    static func listed(_ shops: [ShopImportRules], _ connections: [ShopConnection]) -> (connected: [ShopImportRules],
+                                                                                       more: [ShopImportRules]) {
+        let connected = shops.filter { !$0.connected(connections).isEmpty }
+        return (connected, shops.filter { !connected.contains($0) })
+    }
+
     /// How this shop's sites in `connections` stand, where one is.
     func standing(_ connections: [ShopConnection]) -> ShopStanding? {
         let sites = connected(connections)

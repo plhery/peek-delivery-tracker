@@ -231,6 +231,56 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(localizer.text("shopImport.inPeek.many", ["count": 5]), "5 parcels in Peek")
     }
 
+    /// Settings lists the shops with a site on this device first, whatever they stand at, then the others, each in the
+    /// server's order. A shop's row counts its parcels in Peek; its screen lists under In Peek those still to come, the
+    /// one expected soonest first and those with no day after, then its orders still open.
+    func testSettingsListsConnectedShopsFirstAndAShopsScreenWhatItHoldsInPeek() throws {
+        let temu = ShopTestSigning.rules(Self.temu)
+        let signedOut = ShopConnection(shop: "amazon", site: "amazon.fr", state: .signedOut, since: 1)
+        let listed = ShopImportRules.listed([temu, amazon], [signedOut])
+        XCTAssertEqual([listed.connected.map(\.shop), listed.more.map(\.shop)], [["amazon"], ["temu"]])
+        let none = ShopImportRules.listed([temu, amazon], [])
+        XCTAssertEqual([none.connected.map(\.shop), none.more.map(\.shop)], [[], ["temu", "amazon"]])
+
+        func parcel(_ number: String, site: String? = "amazon.fr", expected: String? = nil) -> Parcel {
+            var parcel = Parcel(id: UUID(), trackingNumber: number, label: number, carrier: .amazonLogistics,
+                                createdAt: "2026-12-01T09:00:00Z", syncStatus: .unsupported, notificationsMuted: false)
+            parcel.shop = site.map { ParcelShop(site: $0, readAt: "2026-12-10T09:00:00Z") }
+            parcel.expectedDelivery = expected
+            return parcel
+        }
+        var delivered = parcel("TBA309182736455")
+        delivered.trackingEvents = [TrackingEvent(id: UUID(), packageID: delivered.id, stage: .delivered, description: "Delivered",
+                                                  occurredAt: "2026-12-12T09:00:00Z")]
+        var archived = parcel("TBA316450927381", expected: "2026-12-17")
+        archived.archivedAt = "2026-12-12T09:00:00Z"
+        let parcels = [
+            parcel("TBA312345678901"), parcel("TBA305918274631", site: "amazon.de", expected: "2026-12-20"),
+            parcel("TBA318273645509", expected: "2026-12-18"), delivered, archived,
+            parcel("TESTPARCEL123789", site: "temu.com", expected: "2026-12-17"), parcel("TBA301928374655", site: nil),
+            parcel("TBA314263748590"),
+        ]
+        XCTAssertEqual(amazon.inPeek(parcels).map(\.trackingNumber), [
+            "TBA312345678901", "TBA305918274631", "TBA318273645509", "TBA309182736455", "TBA316450927381", "TBA314263748590",
+        ])
+
+        func order(_ label: String, _ shop: FromShop?, stage: OrderStage? = .shipped, archived: Bool = false) -> ParcelOrder {
+            ParcelOrder(id: UUID(), label: label, createdAt: "2026-12-01T09:00:00.000Z", fromShop: shop, stage: stage,
+                        archivedAt: archived ? "2026-12-12T09:00:00Z" : nil)
+        }
+        let orders = [
+            order("Kettle", FromShop(id: .amazon, name: "Amazon")), order("Lamp", FromShop(name: "amazon"), stage: nil),
+            order("Desk", FromShop(id: .amazon, name: "Amazon"), stage: .delivered),
+            order("Chair", FromShop(id: .amazon, name: "Amazon"), stage: .cancelled),
+            order("Rug", FromShop(id: .amazon, name: "Amazon"), archived: true),
+            order("Mug", FromShop(id: .temu, name: "Amazon")), order("Pen", nil),
+        ]
+        let held = amazon.held(parcels, orders: orders)
+        XCTAssertEqual(held.parcels.map(\.trackingNumber), ["TBA318273645509", "TBA305918274631", "TBA312345678901", "TBA314263748590"])
+        XCTAssertEqual(held.orders.map(\.label), ["Kettle", "Lamp"])
+        XCTAssertTrue(amazon.held([delivered, archived], orders: []).isEmpty)
+    }
+
     // MARK: - The frame
 
     private final class FakePage: ShopWebPage {

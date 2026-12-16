@@ -201,9 +201,9 @@ relay stays on.
 
 Partial VAPID, APNs, FCM or Sign in with Apple configuration is rejected at startup. The log's
 `server_startup_failed` line names the setting in `reason`.
-[`.env.example`](../.env.example) lists everything. Copy it to `.env`, set the Supabase values
-(and `NEXT_PUBLIC_USE_API=true` when running `npm run build` outside Docker), remove the optional
-services you don't use, and start the container:
+[`.env.example`](../.env.example) lists everything. Copy it to `.env`, fill in its first block,
+which every server needs, set the optional services you use (each is commented out, and off until
+set), and start the container:
 
 ```bash
 docker run -d --name delivery-tracker --restart unless-stopped \

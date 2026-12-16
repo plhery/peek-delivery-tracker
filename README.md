@@ -194,16 +194,10 @@ sign-in method and point the magic-link and confirmation emails at
 `/auth-emails/magic-link.html`. [Authentication](docs/AUTHENTICATION.md) has Google, Apple,
 email and OpenID Connect.
 
-**The env.** Copy [`.env.example`](.env.example) to `.env` and delete the services you
-don't use. What every server needs:
-
-- `SUPABASE_URL`, `SUPABASE_PUBLIC_URL` (or runtime `NEXT_PUBLIC_SUPABASE_URL`),
-  `SUPABASE_PUBLISHABLE_KEY` and `SUPABASE_SERVICE_ROLE_KEY`, at runtime;
-- `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, when baking public
-  Supabase values into the image at build time rather than supplying them at runtime;
-- `CANONICAL_ORIGIN`, the address people reach the site at;
-- `TRUST_PROXY_HEADERS=true`, but only behind a proxy that overwrites the client's address
-  headers.
+**The env.** Copy [`.env.example`](.env.example) to `.env` and fill in its first block,
+which every server needs: the Supabase project, the sign-in methods and the address people
+reach the site at. Everything after it is commented out. Behind a proxy that overwrites the
+client's address headers, set `TRUST_PROXY_HEADERS=true` too.
 
 **First run.**
 
@@ -213,9 +207,9 @@ docker run -d --name peek --restart unless-stopped --env-file .env -p 3000:3000 
 ```
 
 Or skip the build and run Peek's published image, `ghcr.io/plhery/delivery-tracker`, at
-`weekly`, `nightly` or a dated tag ([Deployment](docs/DEPLOYMENT.md)). It is built with
-peektracker.com's public Supabase values and sign-in methods, so give it your own
-`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` and `AUTH_*` at runtime.
+`weekly`, `nightly` or a dated tag ([Deployment](docs/DEPLOYMENT.md)), with the same `.env`:
+its first block replaces the peektracker.com Supabase values and sign-in methods the image
+is built with.
 
 The image turns on the API and email sign-in by default; `AUTH_*` runtime variables (or
 `NEXT_PUBLIC_AUTH_*` build arguments) change the sign-in methods. Public Supabase values

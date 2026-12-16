@@ -348,7 +348,8 @@ mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
   `PERSONAL_TOKENS=on` turns on personal tokens for scripts, which Settings doesn't make.
 - **Directories**: `OPENAI_APPS_CHALLENGE` holds the token OpenAI's dashboard gives to
   verify the domain; `/.well-known/openai-apps-challenge` serves it as text, and answers
-  404 without it. `REVIEW_ACCOUNT_EMAIL` names the one account that may sign in with a
+  404 without it. Claude's directory proves the domain by an `anthropic-directory-verification`
+  TXT record on peektracker.com, which its checks read again: keep it. `REVIEW_ACCOUNT_EMAIL` names the one account that may sign in with a
   password on the sign-in page `/oauth/authorize` shows, for a directory's reviewers;
   `npm run review-password -- <email>` sets that password, and `REVIEW_DEMO_ACCOUNTS` lists
   by id the accounts whose `TEST…` numbers are demo parcels

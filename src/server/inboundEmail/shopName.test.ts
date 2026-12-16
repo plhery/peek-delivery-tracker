@@ -265,6 +265,18 @@ describe('a shop known only by its address', () => {
     expect(shopNameOf('example.org', 'no-reply@example-shop.com', 'Thank you for shopping at Other Shop.')).toBe('example.org');
   });
 
+  it('gives no name to an address of a mail service\'s, a person\'s', () => {
+    const text = 'Hello,\nI am looking for my Gmail parcel.\nThank you for shopping at Example Shop.';
+    for (const [sender, origin] of [['gmail.com', 'alex.example@gmail.com'], ['hotmail.co.uk', 'alex@hotmail.co.uk'], ['gmx.ch', 'alex@gmx.ch'],
+      ['web.de', 'alex@web.de'], ['me.com', 'alex@me.com'], ['laposte.net', 'alex@laposte.net']])
+      for (const body of [text, '']) expect(shopNameOf(sender, origin, body)).toBe('');
+    // A name its sender gave stays, and a shop's or a carrier's own domain is its name.
+    expect(shopNameOf('Example Shop', 'example.shop@gmail.com', text)).toBe('Example Shop');
+    expect(shopNameOf('gmail.com', 'orders@example-shop.com')).toBe('gmail.com');
+    expect(shopNameOf('example-mail.com', 'orders@example-mail.com')).toBe('example-mail.com');
+    expect(shopNameOf('laposte.fr', 'noreply@laposte.fr')).toBe('laposte.fr');
+  });
+
   it('writes the domain\'s name as its text does', () => {
     const named = (text: string, sender = 'examplo.co', origin = 'orders@examplo.co') => shopNameOf(sender, origin, text);
     expect(named('Your Examplo order has partially shipped!\nVisit https://www.examplo.co/account')).toBe('Examplo');

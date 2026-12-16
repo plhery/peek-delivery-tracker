@@ -160,6 +160,22 @@ describe('reading a forwarded shipping email', () => {
       const unknown = await readInboundMail(mime({ From: 'info@example-design.test', To: 'add+abcdefghijklmnop@in.example.com', 'X-Mailer': 'iPhone Mail (22A100)' }, UPS));
       expect(unknown.byReader).toBe(false);
     });
+
+    it('is the reader\'s when the mailbox that forwards to Peek by a rule wrote it, and only then', async () => {
+      const ruled = (headers: Record<string, string>, body = `Here it is: ${UPS}`) => readInboundMail(mime({
+        From: '"Alex Example" <Alex@example.com>', To: 'sam@example.org, kim@example.net', Subject: 'Re: Your order',
+        'X-Forwarded-To': 'add+abcdefghijklmnop@in.example.com', 'X-Forwarded-For': 'alex@example.com add+abcdefghijklmnop@in.example.com', ...headers,
+      }, body), inbox);
+      expect(await ruled({})).toMatchObject({ byReader: true, sender: 'Alex Example' });
+      expect((await ruled({ From: '"Sam Example" <sam@example.org>' })).byReader).toBe(false);
+      expect((await ruled({ From: '"Example Shop" <orders@example-shop.com>' })).byReader).toBe(false);
+      expect((await ruled({ 'X-Forwarded-For': 'kim@example.net add+abcdefghijklmnop@in.example.com' })).byReader).toBe(false);
+      const forwarded = await ruled(
+        { Subject: 'Fwd: Shipped' },
+        `---------- Forwarded message ---------\nFrom: Example Shop <orders@example-shop.com>\nSubject: Shipped\n\nTracking: ${UPS}`,
+      );
+      expect([forwarded.byReader, forwarded.sender]).toEqual([false, 'Example Shop']);
+    });
   });
 
   it('names the sender, not who passed it on, in a display name "<sender> via <them>" or "<sender> (via <them>)"', async () => {

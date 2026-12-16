@@ -353,6 +353,17 @@ function recipients(email: Email): string[] {
     .filter(Boolean);
 }
 
+/**
+ * The mailboxes that forwarded it by a rule, as Gmail names each first in an X-Forwarded-For header
+ * ("alex@example.com add+…@in.example.com"), in lower case. One that wrote it, as a reply its owner copies to
+ * themselves, is the reader's.
+ */
+function forwardingMailboxes(email: Email): string[] {
+  return email.headers
+    .filter(({ key }) => key === 'x-forwarded-for')
+    .flatMap(({ value }) => /^\s*<?([^\s<>@]+@[^\s<>@]+?)>?(?:\s|$)/.exec(value.slice(0, MOST_LINE_LENGTH))?.[1]?.toLowerCase() ?? []);
+}
+
 /** Whether a mail app wrote it by hand (`MAIL_APP`), or Gmail's web or app did (`GMAIL_WRITTEN`). */
 function writtenInMailApp(email: Email): boolean {
   return GMAIL_WRITTEN.test(email.messageId?.trim().slice(0, MOST_LINE_LENGTH) ?? '')
@@ -370,7 +381,8 @@ function airmeeShortLink(link: string): boolean {
 
 /**
  * Reads an email. `inbox` says whether an address is a Peek address: an email written to one by hand, or forwarded to
- * it with no other sender found, is the reader's own (`byReader`). `onAirmeeShortLink` hears of each Airmee short link
+ * it with no other sender found, is the reader's own (`byReader`), as is one the mailbox that forwards to Peek by a rule
+ * wrote itself. `onAirmeeShortLink` hears of each Airmee short link
  * it holds, `read` when the scraper reads the parcel page it opens and `unread` when it reads none, as Airmee changing
  * its links' format would make them; never of the link itself, whose last characters open the delivery.
  */
@@ -412,8 +424,8 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   const text = [subject, body.slice(0, BODY_SHARE), ...read].join('\n');
   const sender = senderOf(email, body);
   const from = mailbox(email.from)?.address.trim().toLowerCase() ?? '';
-  const byReader = Boolean(from) && sender.address === from && recipients(email).some(inbox)
-    && (writtenInMailApp(email) || FORWARDED_SUBJECT.test(subject));
+  const byReader = Boolean(from) && sender.address === from
+    && ((recipients(email).some(inbox) && (writtenInMailApp(email) || FORWARDED_SUBJECT.test(subject))) || forwardingMailboxes(email).includes(from));
   return {
     sender: sender.name,
     from,

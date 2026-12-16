@@ -621,11 +621,11 @@ Key server modules:
     parcel limit, labelled with the sender's name (not who passed it on: "Example Shop (via Alex)" is "Example Shop"), without trademark signs or legal form and in
     the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop", "E X A M P L E" is "Example"), and without the team, customer-service or service-desk words a shop signs with
     when its domain holds the rest ("Team Example" from example.com is "Example"; "example.ch Customer Service" from example.com is "example.ch"). A sender without a name, or with its
-    address for one, is called by its domain, unless the shop's thanks for the order name it ("Thank you for shopping
+    address for one, is called by its domain (one of a mail service's, as a person writes from Gmail or GMX, names no shop), unless the shop's thanks for the order name it ("Thank you for shopping
     at Example Shop", in the eight languages it reads) or, for an address without a name, its text writes the domain's
     name as a word with capitals ("Your Example order" from example.co is "Example"). The reader's own message to a Peek address, written in a mail
     app (its X-Mailer or User-Agent, or Gmail's Message-ID host, which its web page and apps give) or marked as a forward with no other sender found in it, names no shop: its
-    sender is the reader. One the account follows already costs nothing, and takes that name when it has none. A name
+    sender is the reader. So does a message the mailbox that forwards to Peek by a rule wrote itself (first in Gmail's X-Forwarded-For), as a reply its owner copies to themselves. One the account follows already costs nothing, and takes that name when it has none. A name
     it has is never changed. One whose parcel the reader deleted for good in the last 90 days is not added again, nor
     the other number of its twin pair, and an email that did nothing else is logged `deleted`, which the account's log
     serves as `none` with `deleted`: the apps show "Not added again: you deleted this parcel" on its row, and apps

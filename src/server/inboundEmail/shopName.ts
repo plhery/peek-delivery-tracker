@@ -263,6 +263,8 @@ function withoutWarehouse(name: string): string {
  * it was. `origin` is the address that wrote the email.
  */
 export function shopNameOf(sender: string, origin = '', text = ''): string {
+  // An address of a mail service's without a name is a person's, who is no shop.
+  if (domainOnly(sender, origin) && MAIL_SERVICE_DOMAIN.test(sender.trim())) return '';
   // An address without a name gives only its domain: the shop's thanks in its text say how it calls itself, or else,
   // for a domain the shop didn't write itself ("Example.de" is its own), the domain's name as the text writes it.
   if (text && domainOnly(sender, origin)) {
@@ -290,6 +292,16 @@ function writtenName(domain: string, text: string): string {
   const [best] = [...spellings].sort(([a, many], [b, more]) => capitals(a) - capitals(b) || more - many);
   return best ? tidy(best[0]) : '';
 }
+
+/**
+ * The domains of the mail services people have their own addresses at, whatever the country ending ("hotmail.fr",
+ * "gmx.ch"). Those that are also a shop's or a carrier's own domain ("orange.fr", "laposte.fr") are not among them.
+ */
+const MAIL_SERVICE_DOMAIN = new RegExp(String.raw`^(?:(?:gmail|googlemail|hotmail|outlook|live|msn|windowslive|yahoo|ymail|rocketmail|aol|gmx|`
+  + String.raw`proton|protonmail|yandex|libero|virgilio|tiscali|alice|seznam|bluewin|hispeed|bigpond|rediffmail)(?:\.[a-z]{2,3}){1,2}`
+  + String.raw`|(?:icloud|me|mac|mail|inbox|zoho|fastmail|hey|qq|163|126|naver|daum|hanmail)\.com|pm\.me|mail\.ru|web\.de|t-online\.de|posteo\.(?:de|net)`
+  + String.raw`|freenet\.de|arcor\.de|laposte\.net|wanadoo\.fr|neuf\.fr|club-internet\.fr|wp\.pl|o2\.pl|onet\.pl|interia\.pl|op\.pl|kpnmail\.nl|ziggo\.nl`
+  + String.raw`|telenet\.be|skynet\.be|sapo\.pt|terra\.com\.br|uol\.com\.br|bol\.com\.br)$`, 'i');
 
 /** Whether the sender's name is only the domain of its address, as an address without a name is called. */
 function domainOnly(sender: string, origin: string): boolean {

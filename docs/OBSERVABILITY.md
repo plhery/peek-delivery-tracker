@@ -276,6 +276,8 @@ Six digits filed under no carrier are a pickup code, the one that opens a parcel
 collects a parcel at a pickup point, not a tracking number: neither their checks nor their
 detection opens a case, and the apps ask for the parcel's tracking number instead. Under a
 carrier picked by hand, six digits are that carrier's number and count like any other.
+Nor does a Spanish DNI or NIE no carrier's rule claims, a person's id rather than a
+tracking number ([ROUTING.md](ROUTING.md)).
 
 Unresolved detection requests also retain their normalized number in this backlog,
 including cached answers and choices between carriers, before any parcel is saved.

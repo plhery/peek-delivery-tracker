@@ -5,6 +5,7 @@ import { CARRIER_DEFINITIONS, recognitionCandidates, type CarrierId, type Carrie
 import { latestResultTime } from 'universal-parcel-scraper/app';
 import type { ApiCarrierDetectionResponse, ApiCarrierId } from '../generated/apiContract';
 import { detectCarrierMatch, isPickupCode, normalizeTrackingNumber } from '../lib/carriers';
+import { spanishPersonalId } from './cpfNumbers';
 import { directHistoryNumber } from './directLocalHistory';
 import { captureOperationalError, errorType, logOperationalEvent } from './observability';
 import type { SupabaseServiceClient } from './supabase';
@@ -31,10 +32,11 @@ export function trackingSupportContext(trackingNumber: string, configuredCarrier
     // to learn.
     // Six digits filed under no carrier are a pickup code, not a shape detection misses: the apps ask for the
     // parcel's tracking number instead. Nor is the token of the link that opens a parcel, an Amazon order's, which
-    // its carrier takes from that link rather than from a label.
+    // its carrier takes from that link rather than from a label. Nor is a Spanish DNI or NIE, a person's id that no
+    // carrier issues (spanishPersonalId).
     if (!detection.candidates.length) {
       const linkToken = CARRIER_DEFINITIONS[configuredCarrier as CarrierId]?.tracking.linkToken === true;
-      if (!linkToken && (configuredCarrier !== 'unknown' || !isPickupCode(number))) reasons.push('unknown_shape');
+      if (!linkToken && (configuredCarrier !== 'unknown' || !isPickupCode(number)) && !spanishPersonalId(number)) reasons.push('unknown_shape');
     } else if (answeredBy !== configuredCarrier || !offered(configuredCarrier)) reasons.push('ambiguous_shape');
   } else if (detection.carrier === 'intl-post' && answeredBy !== configuredCarrier) {
     // An S10 number detection leaves to international post is where it belongs once the carrier it is filed under
@@ -121,7 +123,7 @@ export async function retainDetectionSupport(
   answer: ApiCarrierDetectionResponse,
   userId?: string,
 ): Promise<void> {
-  if (answer.carrier !== 'unknown' || isPickupCode(answer.trackingNumber)) return;
+  if (answer.carrier !== 'unknown' || isPickupCode(answer.trackingNumber) || spanishPersonalId(answer.trackingNumber)) return;
   // The start of a number the account saved is that number still being typed, not a case.
   // When the check fails, the case opens as before.
   if (userId && await client.savedLongerTrackingNumber(userId, answer.trackingNumber).catch(() => false)) return;

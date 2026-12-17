@@ -6,6 +6,8 @@ import { SupabaseServiceClient } from './supabase';
 // A UPS number its check digit confirms.
 const number = '1Z0000000012345670';
 const parcel = { tracking_number: number, carrier: 'ups' };
+// Eight digits and the letter they give, found here and never written down: a made-up valid DNI could be a real person's.
+const spanishDni = '27182818' + 'TRWAGMYFPDXBNJZSQVHLCKE'[27182818 % 23];
 const progress: CarrierResult = {
   status: 'in_transit', current_stage: 'in_transit', last_update: '2026-09-10T11:00:00Z',
   events: [{ time: '2026-09-10T11:00:00Z', description: 'Departed facility', stage: 'in_transit' }],
@@ -50,6 +52,17 @@ describe('detection support retention', () => {
     const retain = vi.spyOn(client, 'recordTrackingSupportObservation').mockResolvedValue(undefined);
     await retainDetectionSupport(client, { trackingNumber: '204617', carrier: 'unknown' });
     expect(retain).not.toHaveBeenCalled();
+  });
+
+  it('skips a Spanish DNI, a person\'s id no carrier issues', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const retain = vi.spyOn(client, 'recordTrackingSupportObservation').mockResolvedValue(undefined);
+    await retainDetectionSupport(client, { trackingNumber: spanishDni, carrier: 'unknown' });
+    expect(retain).not.toHaveBeenCalled();
+    // Its checks open no case either, while the same digits with another letter do.
+    expect(trackingSupportContext(spanishDni, 'unknown').reasons).not.toContain('unknown_shape');
+    const other = spanishDni.slice(0, 8) + (spanishDni.endsWith('A') ? 'B' : 'A');
+    expect(trackingSupportContext(other, 'unknown').reasons).toContain('unknown_shape');
   });
 
   it('logs the shape of the submitted number and the actual recognition candidates', async () => {

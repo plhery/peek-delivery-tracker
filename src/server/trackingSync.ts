@@ -3924,13 +3924,16 @@ export class TrackingSyncService {
         // An answer without a date says nothing of the day an earlier one gave: a carrier may name it once, or only on
         // some of its pages, and a provider relaying its scans names none. The day stays while the parcel is on its way
         // and the day has not passed. It goes once the parcel is delivered or waiting to be collected, once a new scan
-        // tells of a failed attempt or a hold, and with a carrier the router swapped to, as another shipment's, unless its
-        // answer repeats the filed carrier's scans. A held parcel keeps a day its carrier named after every scan of a
-        // failed attempt or hold it has: the day of the hold, which a carrier may name on only some of its answers. A
-        // handover keeps it: the parcel is the same, and the delivery carrier's day stays while it or a provider relaying
-        // it answers without one.
+        // tells of a failed attempt or a hold, once the carrier withdraws it, and with a carrier the router swapped to, as
+        // another shipment's, unless its answer repeats the filed carrier's scans. A held parcel keeps a day its carrier
+        // named after every scan of a failed attempt or hold it has: the day of the hold, which a carrier may name on only
+        // some of its answers. A handover keeps it: the parcel is the same, and the delivery carrier's day stays while it
+        // or a provider relaying it answers without one.
         // The day dates from the check that first gave it: an answer repeating it is no newer estimate, so a failed
         // attempt published hours late, after a check that still gave the day, drops it.
+        // An answer that withdraws the day (`expected_delivery_withdrawn`: the carrier states it no longer holds and names
+        // none, as DPD Germany's changed date without a new one) keeps neither it nor, once it has passed, its passed day.
+        const withdrawn = result.expected_delivery_withdrawn === true && !result.expected_delivery;
         const supplied = Date.parse(String(previousData.expected_delivery_supplied_at));
         if (result.expected_delivery) {
           carrierData.expected_delivery_supplied_at = Number.isFinite(supplied) && values.expected_delivery != null
@@ -3949,7 +3952,7 @@ export class TrackingSyncService {
         const anotherShipment = Boolean(fetched.correction) && !persistedEvents.some((event) => event.stage !== 'pending'
           && stored.some((row) => String(row.provider_event_id).startsWith(`${filed}:`) && row.stage === event.stage
             && Date.parse(String(row.occurred_at)) === Date.parse(String(event.occurred_at))));
-        if (!result.expected_delivery && !held && !anotherShipment && expectedDayAhead(parcel, now)
+        if (!result.expected_delivery && !withdrawn && !held && !anotherShipment && expectedDayAhead(parcel, now)
           && (ON_THE_WAY.has(stageNow) || namedInHold)) {
           values.expected_delivery = parcel.expected_delivery;
           if (Number.isFinite(supplied)) carrierData.expected_delivery_supplied_at = previousData.expected_delivery_supplied_at;
@@ -3958,12 +3961,12 @@ export class TrackingSyncService {
           }
         }
         // A day that passed goes with an answer that names none, but the parcel's page still says when it was expected
-        // (`expected_delivery_passed`, passedEstimate.ts): the day is kept apart until the carrier names a day again, the
-        // parcel arrives or goes back, or the router swaps to a carrier whose answer is another shipment's.
+        // (`expected_delivery_passed`, passedEstimate.ts): the day is kept apart until the carrier names a day again or
+        // withdraws it, the parcel arrives or goes back, or the router swaps to a carrier whose answer is another shipment's.
         const lapsed = typeof parcel.expected_delivery === 'string' && parcel.expected_delivery.trim()
           ? expectedDayAhead(parcel, now) ? null : parcel.expected_delivery
           : previousData.last_expected_delivery;
-        if (typeof lapsed === 'string' && !result.expected_delivery && !anotherShipment && values.expected_delivery == null
+        if (typeof lapsed === 'string' && !result.expected_delivery && !withdrawn && !anotherShipment && values.expected_delivery == null
           && !['delivered', 'returned'].includes(String(values.current_stage ?? previousStage))) {
           carrierData.last_expected_delivery = lapsed;
         }

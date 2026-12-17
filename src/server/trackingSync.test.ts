@@ -2124,7 +2124,7 @@ describe('TrackingSyncService', () => {
       { time: '2026-10-26T18:00:00Z', description: 'Departed facility', stage: 'in_transit' },
       { time: '2026-10-26T10:00:00Z', description: 'Picked up', stage: 'accepted' }];
     const answer = (status: CarrierResult['status'], dates: { expected_delivery?: string; expected_delivery_from?: string; unread_estimates?: string[];
-      unread_estimate_values?: Record<string, string> },
+      unread_estimate_values?: Record<string, string>; expected_delivery_withdrawn?: true },
       ...newer: Array<{ time: string; description: string; stage: string }>): CarrierResult => {
       const events = [...newer, ...scans];
       return { status, current_stage: events[0]!.stage, last_status_text: events[0]!.description, last_update: events[0]!.time, events, ...dates };
@@ -2215,6 +2215,28 @@ describe('TrackingSyncService', () => {
       const failed = await check('2026-10-27T13:00:00Z', answer('exception', {}, attempt, hub));
       expect(failed.expected_delivery).toBeNull();
       expect(failed.carrier_data).not.toHaveProperty('last_expected_delivery');
+    });
+
+    it('goes, and leaves no passed day, once the carrier withdraws it', async () => {
+      const ahead = parcel();
+      await ahead('2026-10-26T20:00:00Z', answer('in_transit', dated));
+      // The carrier states its day, still ahead, no longer holds and names none (`expected_delivery_withdrawn`).
+      const withdrawn = await ahead('2026-10-27T07:00:00Z', answer('in_transit', { expected_delivery_withdrawn: true }, hub));
+      expect(withdrawn.expected_delivery).toBeNull();
+      expect(withdrawn.carrier_data).not.toHaveProperty('expected_delivery_from');
+      expect(withdrawn.carrier_data).not.toHaveProperty('expected_delivery_supplied_at');
+      // Nothing is kept for the page to say once the day would have passed.
+      const after = await ahead('2026-10-30T08:00:00Z', answer('in_transit', {}, hub));
+      expect(after.expected_delivery).toBeNull();
+      expect(after.carrier_data).not.toHaveProperty('last_expected_delivery');
+      // A day kept apart once it passed goes with a withdrawal too.
+      const passed = parcel();
+      await passed('2026-10-26T20:00:00Z', answer('in_transit', dated));
+      const missed = await passed('2026-10-30T08:00:00Z', answer('in_transit', {}, hub));
+      expect(missed.carrier_data).toMatchObject({ last_expected_delivery: '2026-10-29' });
+      const taken = await passed('2026-10-30T14:00:00Z', answer('in_transit', { expected_delivery_withdrawn: true }, hub));
+      expect(taken.expected_delivery).toBeNull();
+      expect(taken.carrier_data).not.toHaveProperty('last_expected_delivery');
     });
 
     it('stays through a handover, while the delivery carrier or a provider relaying it answers without one', async () => {

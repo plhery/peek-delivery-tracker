@@ -1796,6 +1796,8 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   A day that passed and goes this way is kept apart (`last_expected_delivery`) until the
   carrier names a day again, the parcel arrives or goes back, or the router changes the carrier
   the same way.
+- An answer that withdraws the estimate (`expected_delivery_withdrawn`: the carrier states its
+  day no longer holds and names none) keeps neither the stored day nor a passed one.
 - A parcel's page says when the parcel was expected once that day has passed, muted ("Was
   expected Tue 17 Nov"), for up to seven days, while it is not delivered, returned, archived
   or waiting at a pickup point. The server keeps the rule and serves the day

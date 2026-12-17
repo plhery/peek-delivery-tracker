@@ -68,6 +68,7 @@ interface PrometheusRuntime {
   publicParcelReadTotal: Counter<'outcome'>;
   peekAiServedTotal: Counter<'says'>;
   placeCountryImplausibleTotal: Counter<'carrier'>;
+  restDeferredTotal: Counter<'carrier'>;
   handoverOriginFinalTotal: Counter<'carrier' | 'partner' | 'stage' | 'outcome'>;
   parcelClaimTotal: Counter<'outcome'>;
   parcelForgottenTotal: Counter<'kind' | 'reason'>;
@@ -253,6 +254,12 @@ function createRuntime(): PrometheusRuntime {
     placeCountryImplausibleTotal: new Counter({
       name: 'place_country_implausible_total',
       help: 'Scans served whose words name a country the parcel could not have reached between its neighbours, by carrier.',
+      labelNames: ['carrier'] as const,
+      registers: [registry],
+    }),
+    restDeferredTotal: new Counter({
+      name: 'rest_deferred_checks_total',
+      help: 'Scheduled checks of a parcel whose own carrier was resting from a spell of refusals, deferred to the rest\'s end without asking the universal providers, by carrier.',
       labelNames: ['carrier'] as const,
       registers: [registry],
     }),
@@ -783,6 +790,11 @@ export function recordPeekAiServed(says: string): void {
 /** A served scan whose words name a country the parcel could not have reached (`trackingLocationCountries`' implausible). */
 export function recordPlaceCountryImplausible(carrier: string): void {
   count(runtime.placeCountryImplausibleTotal, 'place_country_implausible_total', { carrier });
+}
+
+/** A scheduled check deferred to the end of its carrier's rest, with no universal provider asked (carrierRests.ts). */
+export function recordRestDeferred(carrier: string): void {
+  count(runtime.restDeferredTotal, 'rest_deferred_checks_total', { carrier });
 }
 
 /**

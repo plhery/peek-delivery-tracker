@@ -551,13 +551,17 @@ USPS turns every route away in spells, TRAWL's sessions and the browser alike. E
 the USPS lookups in a row that end without its answer: a challenge, a page it could not read, or a
 rate limit, our own `self_paced` included. An answer ends the count, `not_found` and no history
 included; a transport error or a timeout neither counts nor ends it. After 5 in a row, scheduled
-checks rest USPS for 3 minutes (`carrier_rested`). As while a carrier's failure waits for its retry,
-they ask the providers and count no failure; one they leave unanswered counts apart in the refresh rate, as a wait
-for rate limits (`rate_limit_wait`). The parcel's own carrier is asked again at the first
-scheduled check after the rest, not 6 h after a provider's answer. A check someone asked for
-(opened, added, refreshed), a release's re-check and a handoff to USPS read it all the same, and
-count. The first lookup after the rest reads it again: a refusal rests it again, and an answer ends
-the spell. A server starts with no count (`src/server/carrierRests.ts`).
+checks rest USPS for 3 minutes (`carrier_rested`). A scheduled check of a USPS parcel then asks
+nobody: it is deferred to the rest's end, at a turn of its own as a check our own pacing deferred,
+and asks no provider meanwhile, so the parcel's news waits for USPS's own reads. It counts no failure
+and takes no health sample (`rest_deferred_checks_total`). USPS asked as a candidate, as a probe or
+after a provider's answer named it stays unanswered, and the provider's answer serves the check:
+the parcel's own carrier is asked again at the first scheduled check after the rest, not 6 h
+later; one the providers leave unanswered counts apart in the refresh rate, as a wait for rate
+limits (`rate_limit_wait`). A check someone asked for (opened, added, refreshed), a release's
+re-check and a handoff to USPS read it all the same, and count. The first lookup after the rest
+reads it again: a refusal rests it again, and an answer ends the spell. A server starts with no
+count (`src/server/carrierRests.ts`).
 
 Correios reads seven lookups in any ten minutes through its browser, and our pacing refuses the
 ones past them. A scheduled run that took every Correios parcel due would see all but the first
@@ -1754,7 +1758,7 @@ hourly review in [OBSERVABILITY.md](OBSERVABILITY.md).
 | `provider_reading` | Ordertracker was left while it read the carriers for the number: the check asked the next providers and came back, or the next check does |
 | `paced_deferred` | Our own pacing refused the parcel's carrier (`self_paced`) and the check waits for its next search |
 | `paced_fallback` | Our own pacing refused the carrier of an account's parcel nothing has answered for an hour, and the check asks the providers meanwhile |
-| `carrier_rested` | A scheduled check left USPS resting after a spell of refusals and asked the providers (Rate limits, under When a source fails) |
+| `carrier_rested` | A scheduled check left USPS resting after a spell of refusals: the parcel's own check waits for the rest's end, asking no provider (Rate limits, under When a source fails) |
 | `carrier_retry_awaited` | The carrier that answers for the parcel failed in passing and the scheduled check waits for its retry, asking no provider |
 | `all_providers_unavailable` | Uncovered parcel or broad outage |
 | `naming_spaced` | A check nobody asked for left the providers to the next third day of a number nothing has answered for since 3 days after it was added |

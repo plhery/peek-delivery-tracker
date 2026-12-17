@@ -1,10 +1,11 @@
 // USPS refuses every route in spells (TRAWL's sessions and the browser alike): scheduled checks rest it for a moment
-// after five lookups in a row end without its answer, and ask the universal providers meanwhile.
+// after five lookups in a row end without its answer, and wait for the rest's end without asking the universal providers.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChallengeError, IndeterminateError, NoHistoryError, NotFoundError, RateLimitedError, TransportError, type CarrierResult } from 'universal-parcel-scraper';
 import { CarrierRests, carrierRests, REST_AFTER, REST_MS } from './carrierRests';
+import * as metrics from './metrics';
 import * as monitoring from './observability';
-import { TrackingRouter } from './trackingRouting';
+import { RoutingDeferred, TrackingRouter } from './trackingRouting';
 import { TrackingSyncService } from './trackingSync';
 import type { SupabaseServiceClient } from './supabase';
 import type { JsonObject } from './types';
@@ -85,7 +86,7 @@ const providerAnswer: CarrierResult = { status: 'in_transit', current_stage: 'in
   events: [{ time: '2026-09-10T11:30:00Z', description: 'Arrived at USPS Regional Facility', stage: 'in_transit' }] };
 
 describe('the router during a rest', () => {
-  function router(restsUntil?: (carrier: string) => number, at = start) {
+  function router(restsUntil?: (carrier: string) => number, at = start, pacedTurn?: (carrier: string, free: number) => number) {
     const direct = vi.fn();
     const universal = vi.fn().mockResolvedValue(providerAnswer);
     const health = {
@@ -94,30 +95,44 @@ describe('the router during a rest', () => {
     };
     return { direct, universal,
       router: new TrackingRouter({ direct, universal, health, now: () => new Date(at), wait: vi.fn().mockResolvedValue(undefined),
-        ...(restsUntil ? { restsUntil } : {}) }) };
+        ...(restsUntil ? { restsUntil } : {}), ...(pacedTurn ? { pacedTurn } : {}) }) };
   }
+  async function deferred(run: ReturnType<typeof router>, parcel: JsonObject): Promise<RoutingDeferred> {
+    try { await run.router.fetch(parcel, true); }
+    catch (error) { if (error instanceof RoutingDeferred) return error; throw error; }
+    throw new Error('Expected the check to be deferred');
+  }
+  beforeEach(() => { vi.spyOn(metrics, 'recordRestDeferred').mockImplementation(() => undefined); });
 
-  it('leaves the resting carrier to the providers, counting no failure of its own', async () => {
+  it('defers the check to the rest\'s end, asking neither USPS nor a provider and counting no failure', async () => {
     const run = router((carrier) => carrier === 'usps' ? start + REST_MS : 0);
-    const served = await run.router.fetch(usps(), true);
+    // An account's parcel nothing has answered for over an hour waits all the same.
+    const rested = await deferred(run, usps({ consecutive_failures: 1 }));
     expect(run.direct).not.toHaveBeenCalled();
-    expect(run.universal).toHaveBeenCalled();
-    expect(served.result.tracking_provider).toBe(run.universal.mock.calls[0]![0]);
-    const routing = served.result.routing as { failures: JsonObject; direct_retry_at?: string };
-    expect(routing.failures.usps).toBeUndefined();
-    // The next scheduled check after the rest asks USPS, not one 6 h after the provider's answer.
-    expect(routing.direct_retry_at).toBe(new Date(start + REST_MS).toISOString());
+    expect(run.universal).not.toHaveBeenCalled();
+    expect(rested).toMatchObject({ attempted: 0, routing: { consecutive_failures: 1, next_check_at: new Date(start + REST_MS).toISOString(),
+      slot_minute: 3, paced_turn: true } });
+    expect(rested.routing.failures.usps).toBeUndefined();
+    expect(rested.routing.direct_retry_at).toBeUndefined();
     expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('carrier_rested', expect.objectContaining({ provider: 'usps' }));
+    expect(metrics.recordRestDeferred).toHaveBeenCalledWith('usps');
   });
 
-  it('asks the carrier at the first scheduled check after the rest, though a provider served the parcel meanwhile', async () => {
-    const rested = await router((carrier) => carrier === 'usps' ? start + REST_MS : 0).router.fetch(usps(), true);
-    const routing = rested.result.routing as JsonObject;
-    expect(routing.preferred_provider).toBeTruthy();
+  it('brings the check back at the turn it is given, a run apart from the others the carrier deferred', async () => {
+    const pacedTurn = vi.fn().mockReturnValue(start + REST_MS + 4 * 60_000);
+    const rested = await deferred(router(() => start + REST_MS, start, pacedTurn), usps());
+    expect(pacedTurn).toHaveBeenCalledWith('usps', start + REST_MS);
+    expect(rested.routing).toMatchObject({ next_check_at: new Date(start + REST_MS + 4 * 60_000).toISOString(), slot_minute: 7,
+      paced_turn: true });
+  });
+
+  it('asks the carrier at the check its rest deferred', async () => {
+    const rested = await deferred(router((carrier) => carrier === 'usps' ? start + REST_MS : 0), usps());
     const run = router(() => 0, start + REST_MS);
     run.direct.mockResolvedValue({ result: providerAnswer, sourceCarrierId: 'usps', swissPostReady: null, handoffFallbackErrorType: null });
-    await run.router.fetch(usps(routing), true);
+    await run.router.fetch(usps(rested.routing as unknown as JsonObject), true);
     expect(run.direct).toHaveBeenCalled();
+    expect(run.universal).not.toHaveBeenCalled();
   });
 
   it('asks the carrier when the check is given no rest', async () => {
@@ -168,7 +183,7 @@ describe('checks during a spell of USPS refusals', () => {
 
     await service.syncPackage(usps(), { trigger: 'scheduled' });
     expect(adapter.fetch).not.toHaveBeenCalled();
-    expect(adapter.fetchUniversal).toHaveBeenCalled();
+    expect(adapter.fetchUniversal).not.toHaveBeenCalled();
     // A release's re-check and a reader's still read USPS.
     await service.syncPackage(usps(), { trigger: 'release' });
     expect(adapter.fetch, 'release').toHaveBeenCalledTimes(1);
@@ -182,7 +197,7 @@ describe('checks during a spell of USPS refusals', () => {
     carrierRests.noteLookup('usps', undefined, now);
   });
 
-  it('counts a rested check the providers leave unanswered apart, as a wait for rate limits', async () => {
+  it('records a rested check as one that asked nobody: skipped, with no failure and no health sample', async () => {
     const now = start;
     carrierRests.noteLookup('usps', undefined, now);
     const client = fakeClient();
@@ -191,13 +206,14 @@ describe('checks during a spell of USPS refusals', () => {
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(now));
     for (let index = 0; index < REST_AFTER; index++) await service.syncPackage(usps(), { trigger: 'refresh' });
     adapter.fetch.mockClear();
+    adapter.fetchUniversal.mockClear();
     client.recordTrackingHealth.mockClear();
 
     await service.syncPackage(usps(), { trigger: 'scheduled' });
     expect(adapter.fetch).not.toHaveBeenCalled();
-    const samples = client.recordTrackingHealth.mock.calls.flatMap((call: unknown[]) => call[2] as JsonObject[]);
-    expect(samples.find((sample) => sample.kind === 'refresh')).toMatchObject({
-      subject: 'usps', healthy: true, details: { category: 'rate_limit_wait' } });
+    expect(adapter.fetchUniversal).not.toHaveBeenCalled();
+    expect(client.recordTrackingHealth).not.toHaveBeenCalled();
+    expect(client.completeSyncAttempt.mock.calls.at(-1)?.[1]).toMatchObject({ outcome: 'skipped', lookups: {} });
     carrierRests.noteLookup('usps', undefined, now);
   });
 });

@@ -18,10 +18,11 @@ const ANSWERS: ReadonlySet<string> = new Set(['not_found', 'invalid_input']);
 
 /**
  * Each lookup of a rested carrier counts toward its streak of lookups without an answer, whoever asked for the check;
- * an answer ends the streak. After REST_AFTER in a row, scheduled checks leave the carrier for REST_MS and ask the
- * universal providers, as while its failure's wait runs (tryDirect in trackingRouting.ts). A check someone asked for
- * (opened, added, refreshed) reads it all the same. The first lookup after the rest reads the carrier again: a refusal
- * rests it again, an answer ends the streak. Other failures (a transport error, a timeout) neither count nor end it.
+ * an answer ends the streak. After REST_AFTER in a row, scheduled checks leave the carrier for REST_MS: a check of one
+ * of its parcels waits for the rest's end and asks no universal provider meanwhile (tryDirect in trackingRouting.ts).
+ * A check someone asked for (opened, added, refreshed) reads it all the same. The first lookup after the rest reads the
+ * carrier again: a refusal rests it again, an answer ends the streak. Other failures (a transport error, a timeout)
+ * neither count nor end it.
  * Kept in memory by each server, which starts with none.
  */
 export class CarrierRests {

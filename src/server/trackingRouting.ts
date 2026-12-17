@@ -16,7 +16,7 @@ import { isCarrierFeedName, isKnownCarrierName, statusMapAnswer } from 'universa
 import { brandCarrierIds, carrierBrand, carrierIdFromName, universalCarrierHints } from 'universal-parcel-scraper/app';
 import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition, type UnreadEstimateValue } from './observability';
 import { markLookup, unmarkLookups } from './stepRecorder';
-import { recordChecksumRejection, recordProviderBudgetSpent, recordProviderInput } from './metrics';
+import { recordChecksumRejection, recordProviderBudgetSpent, recordProviderInput, recordRestDeferred } from './metrics';
 import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
 import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
 import type { ProviderMisses } from './providerMisses';
@@ -1613,13 +1613,25 @@ export class TrackingRouter {
         report('carrier_input_required', carrier); return null;
       }
       if (millis(state.failures[carrier]?.retry_at) > now().getTime()) return null;
-      // A carrier resting from a spell of refusals (carrierRests.ts) is left to the providers, as while its failure's wait
-      // runs. The parcel's own carrier is asked again once the rest ends, not after the 6 h a provider's answer sets.
+      // A carrier resting from a spell of refusals (carrierRests.ts) is not asked. The check's first ask of the parcel's
+      // own carrier defers the check to the rest's end with no provider asked meanwhile: its news waits for the carrier's
+      // own reads, and it comes back at a turn of its own, as a check our own pacing deferred. A candidate stays
+      // unanswered, and so does the parcel's own carrier asked as a probe or after a provider's answer, which then serves
+      // the check: that carrier is asked again once the rest ends, not after the 6 h a provider's answer sets.
       const restEnd = this.options.restsUntil?.(carrier) ?? 0;
       if (restEnd > now().getTime()) {
-        if (!candidate || ownInputs) state.direct_retry_at = iso(restEnd);
         report('carrier_rested', carrier);
-        return null;
+        const own = !candidate || ownInputs;
+        if (!own || probe || provider) {
+          if (own) state.direct_retry_at = iso(restEnd);
+          return null;
+        }
+        const turn = this.options.pacedTurn?.(carrier, restEnd) ?? restEnd;
+        state.next_check_at = iso(turn);
+        state.slot_minute = new Date(turn).getUTCMinutes();
+        state.paced_turn = true;
+        recordRestDeferred(carrier);
+        defer();
       }
       // A carrier the parcel is not filed under waits out its minimum interval since this number last asked it
       // (Poste Italiane's searches an hour): no failure, and it is asked once the interval has passed.

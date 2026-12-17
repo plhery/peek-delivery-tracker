@@ -242,7 +242,8 @@ carrier, or the carrier it handed the parcel to, tracked that number directly. N
 shape several carriers issue ambiguous once the parcel's carrier, one of them, confirmed
 the number directly, or said it holds the parcel and shows it only with an input the parcel
 lacks or not with the postcode it has (`parcel_found`, `postcode_mismatch`): the owner's
-input is wrong, not the shape. While detection offers only other carriers, the shape stays
+input is wrong, not the shape. Nor is it once that carrier lists the number without a scan
+yet (`listed`), such as a label its sender registered. While detection offers only other carriers, the shape stays
 ambiguous even once the parcel's carrier tracked the number: detection has that shape to
 learn. Nor is an S10 number generic postal once the carrier the parcel
 is filed under confirmed it, whether the post its suffix names or a courier that carries such

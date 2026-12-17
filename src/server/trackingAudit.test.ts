@@ -96,8 +96,8 @@ describe('tracking support audit persistence', () => {
     expect([step.step, (step.details as JsonObject).support_gap_reason]).toEqual(['complete', ...gap.length ? gap : [undefined]]);
   });
 
-  it('opens no case for a shape several carriers issue once the filed carrier says it holds the parcel', async () => {
-    const gap = async (error?: Error) => {
+  it('opens no case for a shape several carriers issue once the filed carrier says it holds the parcel or lists its number', async () => {
+    const gap = async (error?: Error, noHistory?: string) => {
       const client = new SupabaseServiceClient('https://database.example', 'service-key');
       const request = vi.spyOn(client, 'request').mockResolvedValue(true);
       // A synthetic 11-digit number, a shape several GLS countries issue, filed under GLS Germany.
@@ -106,6 +106,7 @@ describe('tracking support audit persistence', () => {
       await audit.observeFetch(async () => {
         if (error) healthStepRecorder.lookup({ carrier: 'gls-de', finalStep: 'direct', outcome: 'input_required',
           errorType: error.name, durationMs: 1, attempts: 1, error });
+        if (noHistory) reportTrackingLookup('gls-de', 'no_history', noHistory);
         reportTrackingLookup('Ship24', 'success');
       });
       audit.filed('gls-de', null);
@@ -116,8 +117,12 @@ describe('tracking support audit persistence', () => {
     // GLS holds it for another postcode, or shows it only with one: the postcode is the owner's to correct.
     expect(await gap(new InputRequiredError('GLS', 'postcode', 'Synthetic', { reason: 'postcode_mismatch' }))).toBeUndefined();
     expect(await gap(new InputRequiredError('GLS', 'postcode', 'Synthetic', { reason: 'parcel_found' }))).toBeUndefined();
-    // A postcode asked for without saying it holds the parcel confirms nothing, nor does no answer.
+    // It lists the number, a label its sender registered, before its first scan.
+    expect(await gap(undefined, 'listed')).toBeUndefined();
+    // A postcode asked for without saying it holds the parcel confirms nothing, nor does an answer without history
+    // that does not say it lists the number, nor no answer.
     expect(await gap(new InputRequiredError('GLS', 'postcode', 'Synthetic'))).toBe('ambiguous_shape');
+    expect(await gap(undefined, 'empty_answer')).toBe('ambiguous_shape');
     expect(await gap()).toBe('ambiguous_shape');
   });
 

@@ -527,8 +527,12 @@ export class TrackingSyncAudit {
       const filedCarrier = this.#filed?.carrier ?? this.configuredCarrier;
       // A carrier that holds the parcel and shows it only with an input the parcel lacks, or not with the
       // postcode it has (GLS), knows the number: what is left is the owner's input, not the number's shape.
+      // So does one that lists the number without a scan yet (`listed`), such as a label its sender
+      // registered: what is left is the parcel's first scan.
       const held = this.#healthSamples.get(`provider:${filedCarrier}`)?.details;
-      const holds = held?.category === 'input_required' && PARCEL_HELD_REASONS.has(String(held.reason));
+      const key = filedCarrier.slice(0, 100);
+      const holds = (held?.category === 'input_required' && PARCEL_HELD_REASONS.has(String(held.reason)))
+        || (this.#lookups.get(key) === 'no_history' && this.#lookupReasons.get(key) === 'listed');
       this.record('complete', 'succeeded', elapsedMilliseconds(this.#startedAt), {
         outcome,
         ...completion.supportEvidence,

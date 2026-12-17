@@ -253,14 +253,21 @@ function senderName(name: string, address: string): string {
 
 /**
  * A display name an alias service writes the sender's address into, sending from an address of its own: "Example Shop -
- * orders(a)example-shop.com", or the address alone.
+ * orders(a)example-shop.com" or "Example Shop 'orders at example-shop.com'", or the address alone.
  */
-const ALIASED_NAME = /^\s*["“]?(?:(.*?)\s+-\s+)?([^\s@()<>"]+)\(a\)([a-z0-9-]+(?:\.[a-z0-9-]+)+)["”]?\s*$/i;
+const ALIASED_NAMES = [
+  /^\s*["“]?(?:(.*?)\s+-\s+)?([^\s@()<>"]+)\(a\)([a-z0-9-]+(?:\.[a-z0-9-]+)+)["”]?\s*$/i,
+  /^\s*["“]?(?:(.*?)\s+)?['‘]([^\s@'‘’()<>"]+) at ([a-z0-9-]+(?:\.[a-z0-9-]+)+)['’]["”]?\s*$/i,
+];
 
-/** The sender an alias service passed the email on for (`ALIASED_NAME`), else the name and address as they are. */
+/** The sender an alias service passed the email on for (`ALIASED_NAMES`), else the name and address as they are. */
 function unaliased(name: string, address: string): { name: string; address: string } {
-  const found = ALIASED_NAME.exec(name.slice(0, MOST_LINE_LENGTH));
-  return found ? { name: found[1] ?? '', address: `${found[2]}@${found[3]}` } : { name, address };
+  const line = name.slice(0, MOST_LINE_LENGTH);
+  for (const pattern of ALIASED_NAMES) {
+    const found = pattern.exec(line);
+    if (found) return { name: found[1] ?? '', address: `${found[2]}@${found[3]}` };
+  }
+  return { name, address };
 }
 
 /** "Name <address>" or a bare address, as a forwarded message's From line writes it. */

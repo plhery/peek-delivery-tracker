@@ -197,12 +197,16 @@ describe('reading a forwarded shipping email', () => {
       .toEqual(['Example Shop', 'orders@example-shop.com']);
     expect(await read('"EXAMPLE STORE - support(a)mail.example-shop.co" <r7x2@alias.example>')).toEqual(['EXAMPLE STORE', 'support@mail.example-shop.co']);
     expect(await read('"noreply(a)example-shop.com" <r7x2@alias.example>')).toEqual(['example-shop.com', 'noreply@example-shop.com']);
+    expect(await read(`"Example Shop 'deals at news.example-shop.com'" <alias+deals=news.example-shop.com@relay.example>`))
+      .toEqual(['Example Shop', 'deals@news.example-shop.com']);
+    expect(await read(`"'orders at example-shop.com'" <r7x2@relay.example>`)).toEqual(['example-shop.com', 'orders@example-shop.com']);
     expect(await read('"Alex Example" <alex@example.net>', 'Fwd: Shipped',
       `---------- Forwarded message ---------\nFrom: Example Shop - orders(a)example-shop.com <r7x2@alias.example>\nSubject: Shipped\n\n${UPS}`))
       .toEqual(['Example Shop', 'orders@example-shop.com']);
     // A name with a dash, or an address written another way, is the name as it is.
     expect(await read('"Example - Shop" <orders@example-shop.com>')).toEqual(['Example - Shop', 'orders@example-shop.com']);
     expect(await read('"Example Shop - orders(a)example" <orders@example-shop.com>')).toEqual(['Example Shop - orders(a)example', 'orders@example-shop.com']);
+    expect(await read(`"Meet us at example-shop.com" <orders@example-shop.com>`)).toEqual(['Meet us at example-shop.com', 'orders@example-shop.com']);
   });
 
   it('keeps a long sender name within a parcel name\'s 80 characters', async () => {

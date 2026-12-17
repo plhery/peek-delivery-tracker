@@ -117168,6 +117168,14 @@
     ]
   },
   {
+    "input": "MLBB999999990XX",
+    "carrier": "mailamericas",
+    "confidence": "high",
+    "candidates": [
+      "mailamericas"
+    ]
+  },
+  {
     "input": "MLC6ZG",
     "carrier": "unknown",
     "confidence": "none",

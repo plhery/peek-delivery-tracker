@@ -17731,7 +17731,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^ML[A-Z]{2}\\d{9}(?:R|EX)$",
+        "pattern": "^ML[A-Z]{2}\\d{9}(?:R|EX|XX)$",
         "confidence": "high"
       },
       {

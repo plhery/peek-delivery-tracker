@@ -23,7 +23,7 @@ Peek también puede mostrarte una pequeña tarjeta, «Recibir novedades de entre
 
 ## ¿Cómo recibo una notificación cuando llega mi paquete?
 
-Activa las notificaciones como se explica arriba: las tres opciones incluyen la entrega, que aparece como «Ha llegado». «Solo la entrega» envía solo dos pasos: en reparto y entregado. Bajo el título, la notificación nombra el paquete y, si el transportista la da, su fecha prevista. Varios escaneos nuevos a la vez dan una sola notificación, la del paso más reciente que cubre tu elección.
+Activa las notificaciones como se explica arriba: las tres opciones incluyen la entrega, que aparece como «Ha llegado», o como «Recogido» si el paquete se recogió en un punto de recogida. «Solo la entrega» envía solo dos pasos: en reparto y entregado. Bajo el título, la notificación nombra el paquete y, si el transportista la da, su fecha prevista. Varios escaneos nuevos a la vez dan una sola notificación, la del paso más reciente que cubre tu elección.
 
 Cuándo te enteras depende de cuándo vuelva a consultar Peek. En sus propias palabras: «Con las notificaciones activadas, los paquetes se consultan cada hora, de día y de noche, y hasta cada 10 minutos el día de la entrega. Si no, cada pocas horas. Al abrir Peek se vuelven a consultar, y luego hasta cada 10 minutos mientras los miras». [A qué hora se entregan los paquetes](guide:delivery-times) y [por qué el seguimiento deja de actualizarse](guide:tracking-not-updating) lo explican con más detalle.
 

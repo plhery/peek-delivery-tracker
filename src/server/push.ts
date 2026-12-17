@@ -1,5 +1,5 @@
 import { generatedScans } from '../lib/generatedTrack';
-import { carriesBack, laterAtOneInstant, returnUnderWay } from '../lib/stages';
+import { carriesBack, collectedFromPickupPoint, laterAtOneInstant, returnUnderWay } from '../lib/stages';
 import 'server-only';
 
 import { connect, constants as http2Constants } from 'node:http2';
@@ -59,6 +59,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'On its way',
     title_ready_for_pickup: 'Ready for pickup',
     title_delivered: 'It’s arrived',
+    title_collected: 'Picked up',
     title_failed_attempt: 'Delivery missed',
     title_returned: 'On its way back',
     body_update: 'tap to see what’s new',
@@ -71,10 +72,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'almost there',
     body_ready_for_pickup: 'waiting at the pickup point',
     body_delivered: 'delivered',
+    body_collected: 'picked up',
     body_failed_attempt: 'the carrier couldn’t deliver it. Tap to see what happens next.',
     body_returned: 'returning to the sender',
     delivered_time: 'delivered at {{time}}',
     delivered_date: 'delivered on {{date}} at {{time}}',
+    collected_time: 'picked up at {{time}}',
+    collected_date: 'picked up on {{date}} at {{time}}',
     eta_day: 'arriving {{date}}',
     eta_date: 'arriving {{date}}',
     eta_changed_day: 'now arriving {{date}}',
@@ -98,6 +102,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'Unterwegs',
     title_ready_for_pickup: 'Abholbereit',
     title_delivered: 'Angekommen',
+    title_collected: 'Abgeholt',
     title_failed_attempt: 'Zustellung verpasst',
     title_returned: 'Auf dem Rückweg',
     body_update: 'tippe, um zu sehen, was sich getan hat',
@@ -110,10 +115,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'fast da',
     body_ready_for_pickup: 'wartet an der Abholstelle',
     body_delivered: 'zugestellt',
+    body_collected: 'abgeholt',
     body_failed_attempt: 'der Paketdienst konnte es nicht zustellen. Tippe, um zu sehen, wie es weitergeht.',
     body_returned: 'geht zurück an den Absender',
     delivered_time: 'um {{time}} Uhr zugestellt',
     delivered_date: 'am {{date}} um {{time}} Uhr zugestellt',
+    collected_time: 'um {{time}} Uhr abgeholt',
+    collected_date: 'am {{date}} um {{time}} Uhr abgeholt',
     eta_day: 'kommt {{date}}',
     eta_date: 'kommt am {{date}}',
     eta_changed_day: 'neuer Liefertermin: {{date}}',
@@ -137,6 +145,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'En route',
     title_ready_for_pickup: 'Prêt à être retiré',
     title_delivered: 'Bien arrivé',
+    title_collected: 'Colis retiré',
     title_failed_attempt: 'Livraison manquée',
     title_returned: 'Sur le chemin du retour',
     body_update: 'touche pour voir ce qui a changé',
@@ -149,10 +158,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'presque arrivé',
     body_ready_for_pickup: 'il attend au point de retrait',
     body_delivered: 'livré',
+    body_collected: 'retiré',
     body_failed_attempt: 'le transporteur n’a pas pu le livrer. Touche pour voir la suite.',
     body_returned: 'il repart chez l’expéditeur',
     delivered_time: 'livré à {{time}}',
     delivered_date: 'livré le {{date}} à {{time}}',
+    collected_time: 'retiré à {{time}}',
+    collected_date: 'retiré le {{date}} à {{time}}',
     eta_day: 'arrive {{date}}',
     eta_date: 'arrive le {{date}}',
     eta_changed_day: 'arrive désormais {{date}}',
@@ -176,6 +188,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'In viaggio',
     title_ready_for_pickup: 'Pronto per il ritiro',
     title_delivered: 'È arrivato',
+    title_collected: 'Ritirato',
     title_failed_attempt: 'Consegna mancata',
     title_returned: 'Sulla via del ritorno',
     body_update: 'tocca per vedere cos’è cambiato',
@@ -188,10 +201,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'manca poco',
     body_ready_for_pickup: 'in attesa al punto di ritiro',
     body_delivered: 'consegnato',
+    body_collected: 'ritirato',
     body_failed_attempt: 'il corriere non è riuscito a consegnarlo. Tocca per vedere cosa succede ora.',
     body_returned: 'sta tornando al mittente',
     delivered_time: 'consegnato alle {{time}}',
     delivered_date: 'consegnato il giorno {{date}} alle {{time}}',
+    collected_time: 'ritirato alle {{time}}',
+    collected_date: 'ritirato il giorno {{date}} alle {{time}}',
     eta_day: 'arriva {{date}}',
     eta_date: 'arrivo previsto: {{date}}',
     eta_changed_day: 'ora arriva {{date}}',
@@ -215,6 +231,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'En camino',
     title_ready_for_pickup: 'Listo para recoger',
     title_delivered: 'Ha llegado',
+    title_collected: 'Recogido',
     title_failed_attempt: 'Entrega fallida',
     title_returned: 'Camino de vuelta',
     body_update: 'toca para ver qué hay de nuevo',
@@ -227,10 +244,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'ya casi llega',
     body_ready_for_pickup: 'esperando en el punto de recogida',
     body_delivered: 'entregado',
+    body_collected: 'recogido',
     body_failed_attempt: 'el transportista no ha podido entregarlo. Toca para ver qué pasa ahora.',
     body_returned: 'se devuelve al remitente',
     delivered_time: 'entregado a las {{time}}',
     delivered_date: 'entregado el {{date}} a las {{time}}',
+    collected_time: 'recogido a las {{time}}',
+    collected_date: 'recogido el {{date}} a las {{time}}',
     eta_day: 'llega {{date}}',
     eta_date: 'llega el {{date}}',
     eta_changed_day: 'ahora llega {{date}}',
@@ -254,6 +274,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'A caminho',
     title_ready_for_pickup: 'Pronta para levantamento',
     title_delivered: 'Chegou',
+    title_collected: 'Levantada',
     title_failed_attempt: 'Entrega falhada',
     title_returned: 'De regresso',
     body_update: 'toca para ver as novidades',
@@ -266,10 +287,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'quase a chegar',
     body_ready_for_pickup: 'à espera no ponto de levantamento',
     body_delivered: 'entregue',
+    body_collected: 'levantada',
     body_failed_attempt: 'a transportadora não conseguiu entregá-la. Toca para ver o que se segue.',
     body_returned: 'a ser devolvida ao remetente',
     delivered_time: 'entregue às {{time}}',
     delivered_date: 'entregue a {{date}} às {{time}}',
+    collected_time: 'levantada às {{time}}',
+    collected_date: 'levantada a {{date}} às {{time}}',
     eta_day: 'chega {{date}}',
     eta_date: 'chega a {{date}}',
     eta_changed_day: 'afinal chega {{date}}',
@@ -293,6 +317,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'W drodze',
     title_ready_for_pickup: 'Do odbioru',
     title_delivered: 'Dotarła',
+    title_collected: 'Paczka odebrana',
     title_failed_attempt: 'Nieudane doręczenie',
     title_returned: 'W drodze powrotnej',
     body_update: 'stuknij, aby zobaczyć szczegóły',
@@ -305,10 +330,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'już prawie na miejscu',
     body_ready_for_pickup: 'czeka w punkcie odbioru',
     body_delivered: 'dostarczono',
+    body_collected: 'odebrano',
     body_failed_attempt: 'przewoźnikowi nie udało się doręczyć przesyłki. Stuknij, aby zobaczyć, co dalej.',
     body_returned: 'wraca do nadawcy',
     delivered_time: 'dostarczono o {{time}}',
     delivered_date: 'dostarczono {{date}} o {{time}}',
+    collected_time: 'odebrano o {{time}}',
+    collected_date: 'odebrano {{date}} o {{time}}',
     eta_day: 'dotrze {{date}}',
     eta_date: 'dotrze {{date}}',
     eta_changed_day: 'nowy termin: {{date}}',
@@ -332,6 +360,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'A caminho',
     title_ready_for_pickup: 'Pronta para retirada',
     title_delivered: 'Chegou',
+    title_collected: 'Retirada',
     title_failed_attempt: 'Entrega não realizada',
     title_returned: 'Em devolução',
     body_update: 'toque para ver as novidades',
@@ -344,10 +373,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'quase chegando',
     body_ready_for_pickup: 'esperando no ponto de retirada',
     body_delivered: 'entregue',
+    body_collected: 'retirada',
     body_failed_attempt: 'a transportadora não conseguiu entregar. Toque para ver o que acontece agora.',
     body_returned: 'voltando para o remetente',
     delivered_time: 'entregue às {{time}}',
     delivered_date: 'entregue em {{date}} às {{time}}',
+    collected_time: 'retirada às {{time}}',
+    collected_date: 'retirada em {{date}} às {{time}}',
     eta_day: 'chega {{date}}',
     eta_date: 'chega em {{date}}',
     eta_changed_day: 'agora chega {{date}}',
@@ -371,6 +403,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'Уже в пути',
     title_ready_for_pickup: 'Готова к выдаче',
     title_delivered: 'Посылка прибыла',
+    title_collected: 'Посылка получена',
     title_failed_attempt: 'Не удалось вручить',
     title_returned: 'Едет обратно',
     body_update: 'нажмите, чтобы узнать, что нового',
@@ -383,10 +416,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'почти на месте',
     body_ready_for_pickup: 'ждёт в пункте выдачи',
     body_delivered: 'доставлено',
+    body_collected: 'получено',
     body_failed_attempt: 'служба доставки не смогла вручить посылку. Нажмите, чтобы узнать, что дальше.',
     body_returned: 'возвращается отправителю',
     delivered_time: 'доставлено в {{time}}',
     delivered_date: 'доставлено {{date}} в {{time}}',
+    collected_time: 'получено в {{time}}',
+    collected_date: 'получено {{date}} в {{time}}',
     eta_day: 'прибудет {{date}}',
     eta_date: 'прибудет {{date}}',
     eta_changed_day: 'теперь прибудет {{date}}',
@@ -410,6 +446,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: 'Уже в дорозі',
     title_ready_for_pickup: 'Готова до видачі',
     title_delivered: 'Посилка прибула',
+    title_collected: 'Посилку отримано',
     title_failed_attempt: 'Не вдалося вручити',
     title_returned: 'Повертається',
     body_update: 'натисніть, щоб побачити, що нового',
@@ -422,10 +459,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: 'майже на місці',
     body_ready_for_pickup: 'чекає в пункті видачі',
     body_delivered: 'доставлено',
+    body_collected: 'отримано',
     body_failed_attempt: 'служба доставки не змогла вручити посилку. Натисніть, щоб дізнатися, що далі.',
     body_returned: 'повертається відправнику',
     delivered_time: 'доставлено о {{time}}',
     delivered_date: 'доставлено {{date}} о {{time}}',
+    collected_time: 'отримано о {{time}}',
+    collected_date: 'отримано {{date}} о {{time}}',
     eta_day: 'прибуде {{date}}',
     eta_date: 'прибуде {{date}}',
     eta_changed_day: 'тепер прибуде {{date}}',
@@ -449,6 +489,7 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     title_in_transit: '在路上了',
     title_ready_for_pickup: '可以取件了',
     title_delivered: '包裹到了',
+    title_collected: '已取件',
     title_failed_attempt: '派送未成功',
     title_returned: '正在退回',
     body_update: '轻点查看最新动态',
@@ -461,10 +502,13 @@ const PUSH_COPY: Record<Locale, Record<string, string>> = {
     body_out_for_delivery: '马上就到',
     body_ready_for_pickup: '正在取件点等你',
     body_delivered: '已送达',
+    body_collected: '已取件',
     body_failed_attempt: '快递公司没能送达。轻点查看后续安排。',
     body_returned: '正在退回寄件人',
     delivered_time: '已于 {{time}} 送达',
     delivered_date: '已于 {{date}} {{time}} 送达',
+    collected_time: '已于 {{time}} 取件',
+    collected_date: '已于 {{date}} {{time}} 取件',
     eta_day: '预计送达：{{date}}',
     eta_date: '预计送达：{{date}}',
     eta_changed_day: '预计送达改为：{{date}}',
@@ -717,17 +761,27 @@ function deliveredInstant(row: JsonObject, now: number): DateTime | null {
   return delivered.isValid && delivered.toMillis() <= now ? delivered : null;
 }
 
-function deliveredMessage(row: JsonObject, locale: Locale, now: number, use24HourTime: boolean): string {
+/**
+ * A delivery's sentences, without a time, with today's and with another day's: "picked up" for a parcel collected
+ * from its pickup point (`collected`, `toldScan`), "delivered" otherwise.
+ */
+function deliverySentences(row: JsonObject, locale: Locale): { plain: string; time: string; date: string } {
   const copy = pushCopy(locale);
+  const told = row.collected === true ? 'collected' : 'delivered';
+  return { plain: copy[`body_${told}`]!, time: copy[`${told}_time`]!, date: copy[`${told}_date`]! };
+}
+
+function deliveredMessage(row: JsonObject, locale: Locale, now: number, use24HourTime: boolean): string {
+  const sentences = deliverySentences(row, locale);
   const instant = deliveredInstant(row, now);
   const zone = deliveryClock(row);
   const delivered = instant?.setZone(zone);
   const current = DateTime.fromMillis(now, { zone });
-  if (!delivered?.isValid || !current.isValid) return copy.body_delivered!;
+  if (!delivered?.isValid || !current.isValid) return sentences.plain;
 
   const sameDay = delivered.toISODate() === current.toISODate();
-  const template = sameDay ? copy.delivered_time : copy.delivered_date;
-  return template!
+  const template = sameDay ? sentences.time : sentences.date;
+  return template
     .replace('{{time}}', deliveryWallClock(delivered.toFormat('HH:mm'), languageTags[locale], use24HourTime))
     .replace('{{date}}', notificationDay(delivered, locale));
 }
@@ -736,11 +790,15 @@ const ETA_NOTIFICATION_STAGES = new Set([
   'registered', 'accepted', 'in_transit', 'customs', 'out_for_delivery',
 ]);
 
-/** The news a notification leads with: a title of its own, or the app's word for the stage. */
+/**
+ * The news a notification leads with: a title of its own, or the app's word for the stage. A parcel collected from its
+ * pickup point was picked up (`collected`, `toldScan`).
+ */
 function notificationTitle(row: JsonObject, locale: Locale): string {
   const stage = stringField(row, 'stage');
   const copy = pushCopy(locale);
-  return notificationText(copy[`title_${stage}`] ?? appWord(locale, `stage.${stage}`) ?? copy.update, 80);
+  const news = stage === 'delivered' && row.collected === true ? 'collected' : stage;
+  return notificationText(copy[`title_${news}`] ?? appWord(locale, `stage.${stage}`) ?? copy.update, 80);
 }
 
 /** What the step means: when the parcel arrives if that is known, the stage's own sentence otherwise. */
@@ -809,11 +867,11 @@ const DEVICE_CLOCK_KEYS = ['scan_at', 'body_same_day', 'body_other_day', 'date_l
 export function deviceClockFields(row: JsonObject, locale: Locale, now: number, lead = row.label): Record<string, string> {
   const instant = deliveredInstant(row, now);
   if (!instant) return {};
-  const copy = pushCopy(locale);
+  const sentences = deliverySentences(row, locale);
   return {
     scan_at: instant.toISO()!,
-    body_same_day: notificationBody(row, locale, now, lead, copy.delivered_time!),
-    body_other_day: notificationBody(row, locale, now, lead, copy.delivered_date!),
+    body_same_day: notificationBody(row, locale, now, lead, sentences.time),
+    body_other_day: notificationBody(row, locale, now, lead, sentences.date),
     date_locale: languageTags[locale],
   };
 }
@@ -856,6 +914,8 @@ interface ParcelTimes {
   joined: ReadonlyMap<string, string>;
   /** The scans of one device's batch for a parcel (`scanNews`). */
   known: KnownScans;
+  /** Each parcel's recent scans, which tell whether its delivery was a collection (`toldScan`). */
+  recent: RecentScans;
   archived: ReadonlySet<string>;
 }
 
@@ -977,10 +1037,6 @@ async function shownCarriers(client: SupabaseServiceClient, batches: readonly Js
   return new Map(rows.map((row) => [stringField(row, 'id'), displayedCarrierId(toParcel(row as unknown as ApiPackageRow))]));
 }
 
-async function knownScans(client: SupabaseServiceClient, batches: readonly JsonObject[][]): Promise<KnownScans> {
-  return (await scanNews(client, batches)).known;
-}
-
 /**
  * Each parcel's newest scan, a notice in the stage of the scan before it aside: the scan's news is
  * not older than the notice. Read from the parcel's recent scans when it has such a notice, as
@@ -1015,7 +1071,7 @@ async function parcelTimes(
     scanNews(client, all),
     archivable.length ? client.archivedPackageIds(archivable) : new Set<string>(),
   ]);
-  return { latest: newestNews(latest, recent, notices, now), joined, known, archived };
+  return { latest: newestNews(latest, recent, notices, now), joined, known, recent, archived };
 }
 
 /**
@@ -1036,15 +1092,22 @@ function announcedScan(
  * The scan a batch tells of: its newest (`announcedScan`), or the return before it when the batch's scans after the
  * return only carry the parcel back (`returnUnderWay`), as the sync stores the parcel's stage. A later batch of a
  * return held on the schedule, stored as returned, carries the parcel back further: its newest scan is told as the
- * return's trip back. Whether the batch is news is still judged on its newest scan.
+ * return's trip back. Whether the batch is news is still judged on its newest scan. A delivery is told as a
+ * collection (`collected`) when the parcel's last movement up to it, among its recent scans, made it ready for pickup
+ * (`collectedFromPickupPoint`), as its email and its page say; taken back out for delivery, it was brought to the door.
  */
 function toldScan(
-  newest: JsonObject, events: readonly JsonObject[], { known }: Pick<ParcelTimes, 'known'>, batch: readonly JsonObject[] = events,
+  newest: JsonObject, events: readonly JsonObject[], { known, recent }: Pick<ParcelTimes, 'known' | 'recent'>,
+  batch: readonly JsonObject[] = events,
 ): JsonObject {
   const told = known(batch);
   const returned = returnUnderWay(events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents));
   if (returned) return returned;
-  return stringField(newest, 'package_stage') === 'returned' && carriesBack(newest.stage) ? { ...newest, stage: 'returned' } : newest;
+  if (stringField(newest, 'package_stage') === 'returned' && carriesBack(newest.stage)) return { ...newest, stage: 'returned' };
+  if (stringField(newest, 'stage') !== 'delivered') return newest;
+  const at = Date.parse(stringField(newest, 'occurred_at'));
+  const before = (recent.get(stringField(newest, 'package_id')) ?? []).filter((scan) => Date.parse(scan.occurredAt) <= at);
+  return collectedFromPickupPoint(before) ? { ...newest, collected: true } : newest;
 }
 
 const BACKFILL_TOLERANCE_MS = 60 * 60 * 1_000;
@@ -2089,7 +2152,7 @@ export class DeliveryLiveActivityNotificationService {
       grouped.set(key, [...(grouped.get(key) ?? []), row]);
     }
     const summary = emptySummary();
-    const [known, shown] = await Promise.all([knownScans(this.client, [...grouped.values()]), shownCarriers(this.client, [...grouped.values()])]);
+    const [news, shown] = await Promise.all([scanNews(this.client, [...grouped.values()]), shownCarriers(this.client, [...grouped.values()])]);
     const record = (events: readonly JsonObject[], kind: LiveActivityDeliveryKind) => this.client.recordLiveActivityDeliveries(
       events.map((event) => ({
         deviceId: stringField(event, 'device_id'),
@@ -2102,7 +2165,7 @@ export class DeliveryLiveActivityNotificationService {
     for (const events of grouped.values()) {
       signal?.throwIfAborted();
       // A copy or repeat of a scan the parcel had moves no activity: one in another stage would end it.
-      const newest = announcedScan(events, { known });
+      const newest = announcedScan(events, news);
       if (!newest) {
         // Recorded as updates, the batch holds back no later start.
         await record(events, 'update');
@@ -2120,7 +2183,7 @@ export class DeliveryLiveActivityNotificationService {
       const updateTokenId = stringField(newest, 'update_token_id');
       summary.attempted += 1;
       try {
-        const told = toldScan(newest, events, { known });
+        const told = toldScan(newest, events, news);
         const carrier = shown.get(stringField(newest, 'package_id'));
         await this.send(carrier ? { ...told, shown_carrier: carrier } : told, kind);
         // Sent is recorded, even while the server stops: the scan must not go out twice.

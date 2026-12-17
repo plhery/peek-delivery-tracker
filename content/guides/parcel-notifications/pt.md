@@ -23,7 +23,7 @@ Bloqueadas? As apps mostram um botão que leva às definições do sistema, como
 
 ## Como recebo uma notificação quando a minha encomenda chega?
 
-Ativa as notificações como acima: as três opções incluem a entrega, que aparece como «Chegou». «Só a entrega» envia apenas dois passos: em distribuição e entregue. Por baixo do título, a notificação indica a encomenda e, se a transportadora a der, a data prevista. Várias leituras novas ao mesmo tempo dão uma só notificação, a do passo mais recente que a tua escolha cobre.
+Ativa as notificações como acima: as três opções incluem a entrega, que aparece como «Chegou», ou como «Levantada» se a encomenda foi levantada num ponto de levantamento. «Só a entrega» envia apenas dois passos: em distribuição e entregue. Por baixo do título, a notificação indica a encomenda e, se a transportadora a der, a data prevista. Várias leituras novas ao mesmo tempo dão uma só notificação, a do passo mais recente que a tua escolha cobre.
 
 Quando ficas a saber depende de quando o Peek voltar a verificar. Nas suas próprias palavras: «Com as notificações ativadas, as encomendas são verificadas de hora a hora, de dia e de noite, e até de 10 em 10 minutos no dia da entrega. Caso contrário, de poucas em poucas horas. Ao abrires o Peek, são verificadas de novo, e depois até de 10 em 10 minutos enquanto as acompanhas». [A que horas são entregues as encomendas](guide:delivery-times) e [porque é que o seguimento deixa de atualizar](guide:tracking-not-updating) explicam com mais pormenor.
 

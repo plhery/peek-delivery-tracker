@@ -23,7 +23,7 @@ Blocked? The apps show a button to the system's settings, such as "Open iPhone S
 
 ## How do I get a notification when my parcel arrives?
 
-Turn notifications on as above: all three choices include the delivery, which comes as "It’s arrived". "Delivery only" sends just two steps: out for delivery, and delivered. Under the title, a notification names the parcel and, if the carrier gives one, its estimate. Several new scans at once give one notification, for the newest step your choice covers.
+Turn notifications on as above: all three choices include the delivery, which comes as "It’s arrived", or "Picked up" for a parcel collected from a pickup point. "Delivery only" sends just two steps: out for delivery, and delivered. Under the title, a notification names the parcel and, if the carrier gives one, its estimate. Several new scans at once give one notification, for the newest step your choice covers.
 
 How soon you hear depends on when Peek next checks. In its own words: "With notifications on, parcels are checked hourly, day and night, and up to every 10 minutes on their delivery day. Otherwise, every few hours. Opening Peek checks them again, then up to every 10 minutes while you look at them." [What time parcels get delivered](guide:delivery-times) and [why tracking stops updating](guide:tracking-not-updating) go into more detail.
 

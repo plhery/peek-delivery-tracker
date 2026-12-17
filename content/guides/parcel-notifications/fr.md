@@ -23,7 +23,7 @@ Bloquées ? Les apps affichent un bouton vers les réglages du système, comme �
 
 ## Comment être prévenu quand mon colis arrive ?
 
-Active les notifications comme ci-dessus : les trois choix incluent la livraison, annoncée par « Bien arrivé ». « Livraison seulement » n'envoie que deux étapes : en livraison, et livré. Sous le titre, une notification nomme le colis et, si le transporteur en donne une, son estimation de livraison. Plusieurs nouveaux scans à la fois donnent une seule notification, pour l'étape la plus récente que couvre ton choix.
+Active les notifications comme ci-dessus : les trois choix incluent la livraison, annoncée par « Bien arrivé », ou par « Colis retiré » pour un colis retiré en point de retrait. « Livraison seulement » n'envoie que deux étapes : en livraison, et livré. Sous le titre, une notification nomme le colis et, si le transporteur en donne une, son estimation de livraison. Plusieurs nouveaux scans à la fois donnent une seule notification, pour l'étape la plus récente que couvre ton choix.
 
 Le délai dépend du moment où Peek vérifie à nouveau. Selon ses propres mots : « Avec les notifications activées, les colis sont vérifiés toutes les heures, de jour comme de nuit, et jusqu’à toutes les 10 minutes le jour de la livraison. Sinon, plusieurs fois par jour. Quand tu ouvres Peek, ils sont vérifiés à nouveau, puis jusqu’à toutes les 10 minutes tant que tu les regardes. » [À quelle heure les colis sont livrés](guide:delivery-times) et [pourquoi le suivi ne bouge plus](guide:tracking-not-updating) donnent plus de détails.
 

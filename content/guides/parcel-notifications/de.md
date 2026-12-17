@@ -23,7 +23,7 @@ Blockiert? Die Apps zeigen einen Knopf zu den Systemeinstellungen, etwa „iPhon
 
 ## Wie bekomme ich eine Benachrichtigung, wenn mein Paket ankommt?
 
-Schalte die Benachrichtigungen wie oben ein: Alle drei Optionen enthalten die Zustellung, die als „Angekommen“ gemeldet wird. „Nur die Zustellung“ meldet nur zwei Schritte: in Zustellung und zugestellt. Unter dem Titel nennt eine Benachrichtigung das Paket und, falls der Paketdienst eine angibt, die voraussichtliche Ankunft. Mehrere neue Scans auf einmal ergeben eine einzige Benachrichtigung, für den neuesten Schritt, den deine Wahl abdeckt.
+Schalte die Benachrichtigungen wie oben ein: Alle drei Optionen enthalten die Zustellung, die als „Angekommen“ gemeldet wird, oder als „Abgeholt“, wenn das Paket an einer Abholstelle abgeholt wurde. „Nur die Zustellung“ meldet nur zwei Schritte: in Zustellung und zugestellt. Unter dem Titel nennt eine Benachrichtigung das Paket und, falls der Paketdienst eine angibt, die voraussichtliche Ankunft. Mehrere neue Scans auf einmal ergeben eine einzige Benachrichtigung, für den neuesten Schritt, den deine Wahl abdeckt.
 
 Wie schnell du davon erfährst, hängt davon ab, wann Peek das nächste Mal nachsieht. In Peeks eigenen Worten: „Mit aktivierten Benachrichtigungen werden Pakete Tag und Nacht stündlich geprüft, am Zustelltag bis zu alle 10 Minuten. Sonst alle paar Stunden. Wenn du Peek öffnest, werden sie erneut geprüft, dann bis zu alle 10 Minuten, solange du sie ansiehst.“ [Uhrzeit der Paketzustellung](guide:delivery-times) und [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating) erklären das genauer.
 

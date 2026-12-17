@@ -57,6 +57,22 @@ describe('friendly parcel notifications', () => {
     expect(native.eventPayload(delivered).push_kind).toBe('delivery');
   });
 
+  it('says a parcel collected from its pickup point was picked up, on every channel and on the device\'s clock', () => {
+    const collected = { ...delivered, collected: true };
+    for (const payload of [web.payload(collected), alert(native.eventPayload(collected)), alert(live.payload(collected, 'end'))]) {
+      expect(payload).toMatchObject({ title: 'Picked up', body: 'Coffee beans · picked up at 14:32' });
+    }
+    expect(web.payload(collected)).toMatchObject({
+      body_same_day: 'Coffee beans · picked up at {{time}}',
+      body_other_day: 'Coffee beans · picked up on {{date}} at {{time}}',
+      body_12_hour: 'Coffee beans · picked up at 2:32 PM',
+    });
+    expect(web.payload({ ...collected, label: '', event_has_time: false }).body).toBe('Picked up');
+    expect(web.payload({ ...collected, locale: 'fr' })).toMatchObject({ title: 'Colis retiré', body: 'Coffee beans · retiré à 14:32' });
+    // Only a delivery is a collection.
+    expect(web.payload({ ...collected, stage: 'ready_for_pickup' }).title).toBe('Ready for pickup');
+  });
+
   it.each([
     ['registered', 'Label created'],
     ['accepted', 'Received by carrier'],
@@ -323,14 +339,14 @@ describe('friendly parcel notifications', () => {
 
 describe('useful, localized tracking updates', () => {
   it.each(SUPPORTED_LOCALES)('uses the same %s copy on web, iOS and Live Activities', (locale) => {
-    for (const stage of ['pending', 'registered', 'accepted', 'in_transit', 'customs', 'exception', 'out_for_delivery', 'ready_for_pickup', 'delivered', 'failed_attempt', 'returned']) {
+    for (const stage of ['pending', 'registered', 'accepted', 'in_transit', 'customs', 'exception', 'out_for_delivery', 'ready_for_pickup', 'delivered', 'collected', 'failed_attempt', 'returned']) {
       for (const expected_delivery of ['2026-09-07', '2026-09-11', null]) {
-        const row = { ...delivered, locale, stage, expected_delivery };
+        const row = { ...delivered, locale, expected_delivery, ...stage === 'collected' ? { stage: 'delivered', collected: true } : { stage } };
         const browser = web.payload(row);
         expect(browser.lang).toBe(locale);
         expect(browser.title).toBe(alert(native.eventPayload(row)).title);
         expect(browser.body).toBe(alert(native.eventPayload(row)).body);
-        if (['out_for_delivery', 'delivered', 'ready_for_pickup', 'failed_attempt', 'returned', 'exception'].includes(stage)) {
+        if (['out_for_delivery', 'delivered', 'collected', 'ready_for_pickup', 'failed_attempt', 'returned', 'exception'].includes(stage)) {
           expect(alert(live.payload(row, stage === 'out_for_delivery' ? 'start' : 'end'))).toEqual({ title: browser.title, body: browser.body });
         }
         expect(`${String(browser.title)} ${String(browser.body)}`).not.toMatch(/\{\{|undefined|ETA/);

@@ -23,7 +23,7 @@ Zablokowane? Aplikacje pokazują przycisk prowadzący do ustawień systemu, np. 
 
 ## Jak dostać powiadomienie, gdy przesyłka dotrze?
 
-Włącz powiadomienia jak wyżej: wszystkie trzy opcje obejmują doręczenie, które przychodzi jako „Dotarła”. „Tylko doręczenie” wysyła tylko dwa etapy: w doręczeniu i dostarczona. Pod tytułem powiadomienie podaje nazwę przesyłki oraz przewidywany termin, jeśli przewoźnik go udostępnia. Kilka nowych skanów naraz daje jedno powiadomienie, o najnowszym etapie, który obejmuje twój wybór.
+Włącz powiadomienia jak wyżej: wszystkie trzy opcje obejmują doręczenie, które przychodzi jako „Dotarła”, albo jako „Paczka odebrana”, gdy przesyłkę odebrano w punkcie odbioru. „Tylko doręczenie” wysyła tylko dwa etapy: w doręczeniu i dostarczona. Pod tytułem powiadomienie podaje nazwę przesyłki oraz przewidywany termin, jeśli przewoźnik go udostępnia. Kilka nowych skanów naraz daje jedno powiadomienie, o najnowszym etapie, który obejmuje twój wybór.
 
 To, jak szybko się dowiesz, zależy od tego, kiedy Peek znów sprawdzi przesyłkę. Jak mówi sam Peek: „Przy włączonych powiadomieniach przesyłki są sprawdzane co godzinę, w dzień i w nocy, a w dniu doręczenia — nawet co 10 minut. W przeciwnym razie co kilka godzin. Gdy otworzysz Peek, są sprawdzane ponownie, a potem nawet co 10 minut, gdy je przeglądasz”. Poradniki [o której godzinie doręczane są przesyłki](guide:delivery-times) i [dlaczego śledzenie przestaje się aktualizować](guide:tracking-not-updating) wyjaśniają to dokładniej.
 

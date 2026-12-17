@@ -359,6 +359,33 @@ describe('what an alert says', () => {
     expect(JSON.stringify(payload)).not.toMatch(/Sneakers|TESTPARCEL|package-1|alert-1|synthetic/);
   });
 
+  it('says a parcel collected from its pickup point was picked up, and one taken back out for delivery arrived', async () => {
+    const scan = (id: string, stage: 'in_transit' | 'ready_for_pickup' | 'out_for_delivery' | 'delivered', occurredAt: string) => ({
+      id, stage, occurredAt, description: 'Fixture scan', source: 'example-post' });
+    const delivered = row({ stage: 'delivered', package_stage: 'delivered', location: null });
+    const told = async (scans: ReturnType<typeof scan>[]) => {
+      send.mockClear();
+      pending([delivered]);
+      vi.mocked(client.recentScans).mockResolvedValue(new Map([['package-1', scans]]));
+      await alerts.dispatch();
+      return send.mock.calls[0]![1] as JsonObject;
+    };
+    const waited = [scan('event-1', 'delivered', '2026-10-02T12:30:00Z'), scan('ready', 'ready_for_pickup', '2026-10-01T09:00:00Z'),
+      scan('moved', 'in_transit', '2026-09-30T09:00:00Z')];
+    expect(await told(waited)).toMatchObject({ title: 'Picked up', body: 'Picked up at 14:30', body_same_day: 'Picked up at {{time}}' });
+    // A move the carrier dates after the delivery is not what came before it.
+    expect(await told([scan('later', 'in_transit', '2026-10-02T13:00:00Z'), ...waited])).toMatchObject({ title: 'Picked up' });
+    // Out for delivery after it waited: it was brought to the door.
+    expect(await told([waited[0]!, scan('round', 'out_for_delivery', '2026-10-02T08:00:00Z'), ...waited.slice(1)]))
+      .toMatchObject({ title: 'It’s arrived', body: 'Delivered at 14:30' });
+    // Without its scans, a delivery is told as one.
+    vi.mocked(client.recentScans).mockRejectedValueOnce(new Error('down'));
+    send.mockClear();
+    pending([delivered]);
+    await alerts.dispatch();
+    expect(send.mock.calls[0]![1]).toMatchObject({ title: 'It’s arrived' });
+  });
+
   it('lets a device that keeps the parcel under a name lead the line with it, as an account\'s notification does', () => {
     // "Birthday gift · one step closer": the sentence is capitalised only to lead the line.
     expect(alerts.payload(row())).toMatchObject({ body: 'One step closer\nExample Town', after_name: 'lowercase' });

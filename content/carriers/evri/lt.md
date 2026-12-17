@@ -6,7 +6,7 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri yra Jungtinės Karalystės siuntų vežėjas, anksčiau žinomas kaip Hermes UK (pervadintas 2022 m. kovą), o dabar priklausantis grupei Evri Group po 2025 m. spalio susijungimo su DHL eCommerce UK (išlikusiu atskiru tinklu, kuris pervadinamas į Evri Premium). Sekite pristatymą į namus, į Locker paštomatą ar į ParcelShop puslapyje [evri.com](https://www.evri.com/track-a-parcel) pagal 16 simbolių sekimo numerį arba 8 skaitmenų pranešimo kortelės (calling card) numerį, arba įklijuokite brūkšninį kodą ar nuorodą aukščiau. Jei klientų aptarnavimas neišsprendė problemos (0330 808 5456 arba 24/7 pokalbis), Evri mygtukas „Tell us straight“ išsiunčia el. laišką vadovų komandai adresu noreply.priority@evri.com.
+Evri yra Jungtinės Karalystės siuntų vežėjas, anksčiau žinomas kaip Hermes UK (pervadintas 2022 m. kovą), o dabar priklausantis grupei Evri Group po 2025 m. spalio susijungimo su DHL eCommerce UK (išlikusiu atskiru tinklu, kuris pervadinamas į Evri Premium). Sekite pristatymą į namus, į Locker paštomatą ar į ParcelShop puslapyje [evri.com](https://www.evri.com/track-a-parcel) pagal 16 simbolių sekimo numerį arba 8 skaitmenų pranešimo kortelės (calling card) numerį, arba įklijuokite brūkšninį kodą ar nuorodą aukščiau. Jei klientų aptarnavimas neišsprendė problemos (0330 808 5456, el. paštas arba pokalbis Evri programėlėje), Evri mygtukas „Tell us straight“ išsiunčia el. laišką vadovų komandai adresu noreply.priority@evri.com.
 
 ## Evri sekimo numeris: kur jį rasti
 
@@ -20,7 +20,7 @@ Evri vadina jį 16 simbolių kodu arba 16 skaitmenų numeriu, nors paties vežė
 
 Raidė `H`, po kurios eina vien skaitmenys (`H123456789012349`), tinka ir [Hermes Vokietijoje](carrier:hermes-de): vadovaukitės tuo vežėju, kurį nurodo parduotuvė. Tarptautinėms siuntoms reikia [Evri tarptautinio sekimo įrankio](https://globaleco.app/track/). Neturite numerio? Žr. [kaip rasti sekimo numerį](guide:find-tracking-number).
 
-**Siuntėte patys?** Evri nurodo, kad sekama kiekviena siunta jos tinkle, įskaitant Standard pristatymą. Jūsų 16 skaitmenų numeris yra Evri el. laiške ir užsakymų istorijoje svetainėje evri.com. ParcelShop punkte nurodykite savo el. paštą, kad gautumėte skaitmeninį kvitą su sekimu: be jo negausite nei kvito, nei numerio, todėl nufotografuokite etiketę arba užsirašykite brūkšninį kodą. Užsakydami įveskite gavėjo kontaktinius duomenis ir Evri informuos taip pat jį. Jei sekimas nepajudėjo 24 valandas siunčiant Next Day arba 5 dienas siunčiant Standard, Evri prašo siuntėjų pradėti pokalbį.
+**Siuntėte patys?** Evri nurodo, kad sekama kiekviena siunta jos tinkle, įskaitant Standard pristatymą. Jūsų 16 skaitmenų numeris yra Evri el. laiške ir užsakymų istorijoje svetainėje evri.com. ParcelShop punkte nurodykite savo el. paštą, kad gautumėte skaitmeninį kvitą su sekimu: be jo negausite nei kvito, nei numerio, todėl nufotografuokite etiketę arba užsirašykite brūkšninį kodą. Užsakydami įveskite gavėjo kontaktinius duomenis ir Evri informuos taip pat jį. Jei sekimas nepajudėjo 24 valandas siunčiant Next Day arba 5 dienas siunčiant Standard, Evri prašo siuntėjų kreiptis į klientų aptarnavimą.
 
 ## Ką reiškia Evri sekimo būsenos
 
@@ -32,7 +32,7 @@ Evri sekimas rodo kiekvieną siuntos kelionės etapą nuo paėmimo iki pristatym
 | `on its way` (pristatymas į ParcelShop) | Siunta juda per Evri sandėlius į jūsų ParcelShop. Kai ją bus galima atsiimti, gausite SMS arba el. laišką. |
 | `On its way back to the retailer` | Paskutinis grąžinamos siuntos atnaujinimas: Evri perdavė ją atgal parduotuvei ir daugiau pranešimų nebesiųs. |
 
-Jei sekime minima `Evri gateway`, siunta atvyko iš užsienio: Evri laiko ją ten, kol atliekama muitinės patikra, o paskui išsiunčia į skirstymo centrą (žr. [muitinėje sulaikytos siuntos](guide:customs)). Jei Evri prašo su ja susisiekti, jai reikia daugiau informacijos pristatymui užbaigti: pradėkite pokalbį svetainėje evri.com.
+Jei sekime minima `Evri gateway`, siunta atvyko iš užsienio: Evri laiko ją ten, kol atliekama muitinės patikra, o paskui išsiunčia į skirstymo centrą (žr. [muitinėje sulaikytos siuntos](guide:customs)). Jei Evri prašo su ja susisiekti, jai reikia daugiau informacijos pristatymui užbaigti: parašykite pokalbyje Evri programėlėje, el. paštu arba paskambinkite (žr. kontaktų sąrašą žemiau).
 
 ## Praleistas Evri pristatymas: kortelės, ParcelShop ir paštomatai
 
@@ -50,20 +50,21 @@ Jei sekime minima `Evri gateway`, siunta atvyko iš užsienio: Evri laiko ją te
 
 ## Evri siunta vėluoja, dingo arba buvo pažeista
 
-**Sekimo dar nėra** reiškia tik tai, kad Evri dar negavo siuntos. Jei `We're expecting it` nejuda, paklauskite siuntėjo; jei bet kuri kita būsena nesikeičia 24 valandas, pradėkite pokalbį. Žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
+**Sekimo dar nėra** reiškia tik tai, kad Evri dar negavo siuntos. Jei `We're expecting it` nejuda, paklauskite siuntėjo; jei bet kuri kita būsena nesikeičia 24 valandas, kreipkitės į Evri. Žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating).
 
 **Vis dar laukiate**, kai siunta jau 7 dienas yra pas Evri? Praneškite siuntėjui, kuris turi sutartį ir kreipiasi į Evri. Jei pirkote iš įmonės, Citizens Advice nurodo, kad už pristatymą atsako pardavėjas: vežėją turi raginti pardavėjas, o ne jūs.
 
-**Pažymėta kaip pristatyta, bet siuntos nėra.** Pasiteiraukite namų ūkio narių ir kaimynų, tada pradėkite pokalbį, kad vietinis sandėlis galėtų atlikti tyrimą. Jei siunta buvo palikta vietoje, dėl kurios nesutikote, Citizens Advice nurodo, kad tai išspręsti yra teisinė pardavėjo pareiga. Daugiau straipsnyje [pristatyta, bet negauta](guide:delivered-not-received).
+**Pažymėta kaip pristatyta, bet siuntos nėra.** Pasiteiraukite namų ūkio narių ir kaimynų, tada kreipkitės į Evri, kad vietinis sandėlis galėtų atlikti tyrimą. Jei siunta buvo palikta vietoje, dėl kurios nesutikote, Citizens Advice nurodo, kad tai išspręsti yra teisinė pardavėjo pareiga. Daugiau straipsnyje [pristatyta, bet negauta](guide:delivered-not-received).
 
 **Pažeista arba dingusi.** Paprašykite siuntėjo grąžinti pinigus arba išsiųsti pakaitinę prekę: Evri negali suteikti nei vieno, nei kito, o [pretenziją gali pateikti tik siuntėjas](guide:damaged-parcel). Evri rekomenduoja siuntėjams pateikti pretenziją per 28 dienas nuo užsakymo JK paslaugoms ir per 45 dienas tarptautinėms.
 
 ## Evri kontaktinis numeris ir klientų aptarnavimas
 
-Evri nurodo šiuos Jungtinės Karalystės kanalus (perskaityta 2026 m. lapkričio 10 d.), ir nė vieno Airijai ar kitoms šalims:
+Evri nurodo šiuos Jungtinės Karalystės kanalus (perskaityta 2026 m. gruodžio 17 d.), ir nė vieno Airijai ar kitoms šalims:
 
-- **Pokalbis (Chat)** 24/7 puslapyje [evri.com/contact-us](https://www.evri.com/contact-us), atsakymas per 24 valandas ar greičiau.
-- **Telefonas** 0330 808 5456, veikia 24/7, konsultantai dirba pirmadieniais–penktadieniais 8–16 val. ir šeštadieniais 8–14 val. (kiti Evri puslapiai skiriasi). Skambinkite iš su siunta susieto numerio arba suveskite paskutinius 8 sekimo numerio skaitmenis, 7 skaitmenis po raidės P ParcelShop kvite arba pranešimo kortelės numerį. GOV.UK nurodo, kad 03 numeriai kainuoja maždaug tiek pat kiek 01 ir 02 numeriai.
+- **Pokalbis (Chat)** su gyvu konsultantu Evri programėlėje, prisijungus (More, tada Get help & support).
+- **El. paštas** 24/7 mygtuku „Email us“ puslapyje [evri.com/contact-us](https://www.evri.com/contact-us), atsakymas per 4 darbo valandas.
+- **Telefonas** 0330 808 5456, veikia 24/7, konsultantai dirba pirmadieniais–penktadieniais 8–16 val. ir šeštadieniais 8–14 val. (JK laiku; kiti Evri puslapiai skiriasi). Turėkite po ranka sekimo numerį, ParcelShop kvito numerį (`P` ir septyni skaitmenys) arba pranešimo kortelės numerį: be jo, pasak Evri, galite negauti pagalbos. Pirmiausia atsiliepia balso asistentas, o Evri atsako per 24 valandas. GOV.UK nurodo, kad 03 numeriai kainuoja maždaug tiek pat kiek 01 ir 02 numeriai.
 - **Tell us straight:** jei klientų aptarnavimas negalėjo padėti, parašykite el. laišką adresu noreply.priority@evri.com su šia tema, kad pasiektumėte Evri vadovų komandą.
 
 > Evri el. laiškai paprastai ateina iš @evri.com, @hermes-europe.co.uk arba @myhermes.co.uk; visas sąrašas prideda @custhelp.com, @globalco.uk, @globaleco.app ir visų šešių padomenius. Jos SMS žinutės ateina tik nuo siuntėjo „Evri“, niekada iš mobiliojo numerio, niekada neprašo pakeisti pristatymo laiko, už tai mokėti ar įsidiegti programėlės ir veda tik į `evri.link` sekimą, kurį, pasak Evri, vis tiek galima suklastoti. Įtartiną SMS nemokamai persiųskite numeriu 7726. Daugiau straipsnyje [sukčiavimo SMS apie siuntas](guide:delivery-scam-texts).
@@ -108,7 +109,7 @@ Ne. Evri reikalauja sekimo arba pranešimo kortelės numerio; pašto kodas įved
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – kiekviena siunta sekama
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – etapai nuo paėmimo iki pristatymo, pranešimai gavėjui
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – skaitmeniniai kvitai
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri reikia daugiau informacijos, pradėti pokalbį
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri reikia daugiau informacijos pristatymui
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – kitas bandymas
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – nustatomas tą rytą, parašai
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – adresas, diena
@@ -118,7 +119,7 @@ Ne. Evri reikalauja sekimo arba pranešimo kortelės numerio; pašto kodas įved
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – el. pašto domenai, klaidingi adresai, neatsakyti
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – paskutinė eilutė
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – siuntėjo pretenzijos
-- [Evri: Contact us](https://www.evri.com/contact-us) – pokalbis, telefonas, ParcelShop kvito numeris, Tell us straight adresas ir atsakymai
+- [Evri: Contact us](https://www.evri.com/contact-us) – pokalbis programėlėje, el. paštas, telefonas, Evri reikalingi numeriai, Tell us straight adresas ir atsakymai
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – veikia siuntėjas
 - [Evri: Home](https://www.evri.com/) – 1 valandos intervalas, bandymai
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – saugi vieta, bandymai

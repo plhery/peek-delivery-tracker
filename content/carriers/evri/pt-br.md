@@ -20,7 +20,7 @@ A Evri chama o código de 16 caracteres ou 16 dígitos, embora seu próprio exem
 
 Um `H` seguido apenas de dígitos (`H482910573648293`) também corresponde à [Hermes na Alemanha](carrier:hermes-de): siga a transportadora informada pela loja. Encomendas internacionais usam o [rastreador internacional da Evri](https://globaleco.app/track/). Não encontrou o código? Veja [como encontrar um código de rastreamento](guide:find-tracking-number).
 
-**Enviou por conta própria?** A Evri afirma que toda encomenda na rede é rastreada, inclusive no serviço Standard. O código de 16 caracteres está no e-mail da Evri e no histórico de pedidos em evri.com. Em um ParcelShop, informe seu e-mail para receber o recibo digital com rastreamento — sem ele, você não recebe recibo nem código, então fotografe a etiqueta ou anote o código de barras. Inclua o contato do destinatário ao contratar para que a Evri também o avise. Se não houver movimentação em 24 horas no Next Day ou 5 dias no Standard, a Evri orienta remetentes a iniciar um chat.
+**Enviou por conta própria?** A Evri afirma que toda encomenda na rede é rastreada, inclusive no serviço Standard. O código de 16 caracteres está no e-mail da Evri e no histórico de pedidos em evri.com. Em um ParcelShop, informe seu e-mail para receber o recibo digital com rastreamento — sem ele, você não recebe recibo nem código, então fotografe a etiqueta ou anote o código de barras. Inclua o contato do destinatário ao contratar para que a Evri também o avise. Se não houver movimentação em 24 horas no Next Day ou 5 dias no Standard, a Evri orienta remetentes a contatar o atendimento.
 
 ## O que significam os status da Evri
 
@@ -32,7 +32,7 @@ O rastreamento da Evri exibe cada etapa do trajeto, da coleta à entrega. O que 
 | `on its way` (entrega em ParcelShop) | Seguindo pelos depósitos da Evri até seu ParcelShop. Você recebe SMS ou e-mail quando ficar pronto para retirada. |
 | `On its way back to the retailer` | Última atualização de uma devolução: a Evri entregou de volta à loja e não envia mais atualizações. |
 
-Se o rastreamento mencionar `Evri gateway`, o pacote veio do exterior: a Evri o mantém ali durante o desembaraço aduaneiro e depois o envia a um hub (veja [encomendas retidas na alfândega](guide:customs)). Se a Evri pedir para você entrar em contato, precisa de mais dados para concluir a entrega: abra o chat em evri.com.
+Se o rastreamento mencionar `Evri gateway`, o pacote veio do exterior: a Evri o mantém ali durante o desembaraço aduaneiro e depois o envia a um hub (veja [encomendas retidas na alfândega](guide:customs)). Se a Evri pedir para você entrar em contato, precisa de mais dados para concluir a entrega: converse pelo chat no app da Evri, envie e-mail ou ligue (veja os canais abaixo).
 
 ## Entrega não realizada na Evri: cartões de aviso, ParcelShops e armários
 
@@ -50,11 +50,11 @@ Se o rastreamento mencionar `Evri gateway`, o pacote veio do exterior: a Evri o 
 
 ## Encomenda Evri atrasada, perdida ou danificada
 
-**Ainda sem rastreamento** significa apenas que a Evri não recebeu o pacote. Se `We're expecting it` não avançar, pergunte ao remetente; para qualquer outro status parado há 24 horas, abra um chat. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
+**Ainda sem rastreamento** significa apenas que a Evri não recebeu o pacote. Se `We're expecting it` não avançar, pergunte ao remetente; para qualquer outro status parado há 24 horas, entre em contato com a Evri. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating).
 
 **Esperando há mais de 7 dias** com a Evri? Avise o remetente, que detém o contrato e aciona a Evri. Em compras feitas de uma empresa, a Citizens Advice lembra que a entrega é responsabilidade do vendedor: o vendedor, não você, deve cobrar a transportadora.
 
-**Entregue, mas não chegou.** Pergunte aos moradores da casa e vizinhos e depois abra um chat para o depósito local investigar. Se o pacote foi deixado em local que você não autorizou, a Citizens Advice afirma que a responsabilidade legal de resolver é do vendedor. Veja mais em [encomenda entregue mas não recebida](guide:delivered-not-received).
+**Entregue, mas não chegou.** Pergunte aos moradores da casa e vizinhos e depois entre em contato com a Evri para o depósito local investigar. Se o pacote foi deixado em local que você não autorizou, a Citizens Advice afirma que a responsabilidade legal de resolver é do vendedor. Veja mais em [encomenda entregue mas não recebida](guide:delivered-not-received).
 
 **Danificada ou perdida.** Peça reembolso ou reenvio ao remetente: a Evri não oferece nenhum dos dois, e [somente o remetente pode reclamar](guide:damaged-parcel). A Evri recomenda que o remetente abra reclamação em até 28 dias do pedido em serviços do Reino Unido, ou 45 em internacionais.
 
@@ -62,8 +62,9 @@ Se o rastreamento mencionar `Evri gateway`, o pacote veio do exterior: a Evri o 
 
 Canais divulgados pela Evri para o Reino Unido (sem canais listados para a Irlanda ou outros países):
 
-- **Chat:** 24 horas por dia em [evri.com/contact-us](https://www.evri.com/contact-us), com retorno em até 24 horas.
-- **Telefone:** 0330 808 5456, aberto 24 horas, com atendentes de segunda a sexta das 8h às 16h e sábado das 8h às 14h (outras páginas da Evri divergem). Ligue do número vinculado ao envio ou digite os últimos 8 dígitos do código de rastreamento, os 7 dígitos após o P no recibo de ParcelShop ou o número do cartão de aviso. Segundo o GOV.UK, números 03 custam aproximadamente o mesmo que linhas 01 e 02.
+- **Chat:** com um atendente ao vivo no app da Evri, depois de fazer login (More, depois Get help & support).
+- **E-mail:** 24 horas por dia pelo botão "Email us" em [evri.com/contact-us](https://www.evri.com/contact-us), com resposta em até 4 horas úteis.
+- **Telefone:** 0330 808 5456, aberto 24 horas, com atendentes de segunda a sexta das 8h às 16h e sábado das 8h às 14h (horário do Reino Unido; outras páginas da Evri divergem). Tenha em mãos o código de rastreamento, o número do recibo de ParcelShop (`P` e sete dígitos) ou o número do cartão de aviso: sem um deles, a Evri diz que talvez você não consiga atendimento. Um assistente de voz atende primeiro, e a Evri responde em até 24 horas. Segundo o GOV.UK, números 03 custam aproximadamente o mesmo que linhas 01 e 02.
 - **Tell us straight:** se o atendimento padrão não resolveu, envie e-mail para noreply.priority@evri.com com esse assunto para falar com a equipe sênior da Evri.
 
 > Os e-mails da Evri costumam vir de @evri.com, @hermes-europe.co.uk ou @myhermes.co.uk; a lista completa acrescenta @custhelp.com, @globalco.uk, @globaleco.app e subdomínios dos seis. Seus SMS vêm somente de "Evri", nunca de número de celular, nunca pedem para reagendar entrega, pagar por isso ou instalar aplicativo, e trazem links apenas para `evri.link` — que a própria Evri alerta poderem ser falsificados. Encaminhe SMS suspeitos gratuitamente para 7726. Veja mais em [golpes de SMS de entrega](guide:delivery-scam-texts).
@@ -108,7 +109,7 @@ Não. A Evri exige o código de rastreamento ou o número do cartão de aviso; o
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – toda encomenda rastreada
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – etapas da coleta à entrega e notificações ao destinatário
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – recibos digitais
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri precisa de mais informações e chat
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri precisa de mais informações para entregar
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – próxima tentativa
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – definido na manhã da entrega e exigência de assinatura
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – endereço e dia
@@ -118,7 +119,7 @@ Não. A Evri exige o código de rastreamento ou o número do cartão de aviso; o
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – domínios de e-mail, grafias falsificadas e não responder
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – última atualização de devolução
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – reclamação pelo remetente
-- [Evri: Contact us](https://www.evri.com/contact-us) – chat, telefone, recibo ParcelShop e endereço e prazo de Tell us straight
+- [Evri: Contact us](https://www.evri.com/contact-us) – chat no app, e-mail, telefone, números que a Evri pede e endereço e prazo de Tell us straight
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – ação do remetente
 - [Evri: Home](https://www.evri.com/) – janela de 1 hora e tentativas
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – local seguro e tentativas

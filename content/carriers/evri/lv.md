@@ -6,7 +6,7 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri ir Apvienotās Karalistes sūtījumu pārvadātājs, agrāk pazīstams kā Hermes UK (pārdēvēts 2022. gada martā) un tagad daļa no Evri Group pēc 2025. gada oktobra apvienošanās ar DHL eCommerce UK (saglabāts kā atsevišķs tīkls, ko pārdēvē par Evri Premium). Izseko piegādi uz mājām, Locker pakomātu vai ParcelShop vietnē [evri.com](https://www.evri.com/track-a-parcel) ar 16 rakstzīmju izsekošanas numuru vai 8 ciparu paziņojuma kartītes (calling card) numuru, vai ielīmē svītrkodu vai saiti augstāk. Jautājumos, kurus Klientu apkalpošana nav atrisinājusi (0330 808 5456 vai 24/7 tērzēšana), Evri poga „Tell us straight“ nosūta e-pastu tā vadības komandai uz noreply.priority@evri.com.
+Evri ir Apvienotās Karalistes sūtījumu pārvadātājs, agrāk pazīstams kā Hermes UK (pārdēvēts 2022. gada martā) un tagad daļa no Evri Group pēc 2025. gada oktobra apvienošanās ar DHL eCommerce UK (saglabāts kā atsevišķs tīkls, ko pārdēvē par Evri Premium). Izseko piegādi uz mājām, Locker pakomātu vai ParcelShop vietnē [evri.com](https://www.evri.com/track-a-parcel) ar 16 rakstzīmju izsekošanas numuru vai 8 ciparu paziņojuma kartītes (calling card) numuru, vai ielīmē svītrkodu vai saiti augstāk. Jautājumos, kurus Klientu apkalpošana nav atrisinājusi (0330 808 5456, e-pasts vai tērzēšana Evri lietotnē), Evri poga „Tell us straight“ nosūta e-pastu tā vadības komandai uz noreply.priority@evri.com.
 
 ## Evri izsekošanas numurs: kur to atrast
 
@@ -20,7 +20,7 @@ Evri to sauc par 16 rakstzīmju kodu vai 16 ciparu numuru, lai gan paša piemēr
 
 Burts `H`, kam seko tikai cipari (`H123456789012349`), atbilst arī [Hermes Vācijā](carrier:hermes-de): vadies pēc pārvadātāja, ko norāda veikals. Starptautiskiem sūtījumiem vajadzīgs Evri [starptautiskais izsekotājs](https://globaleco.app/track/). Nav numura? Skati, [kā atrast izsekošanas numuru](guide:find-tracking-number).
 
-**Nosūtīji pats?** Evri norāda, ka katrs sūtījums tā tīklā ir izsekojams, ieskaitot Standard piegādi. Tavs 16 ciparu numurs ir Evri e-pastā un pasūtījumu vēsturē vietnē evri.com. ParcelShop punktā norādi savu e-pasta adresi, lai saņemtu digitālo čeku ar izsekošanu: bez tā nesaņemsi ne vienu, ne otru, tāpēc nofotografē uzlīmi vai pieraksti svītrkodu. Noformējot sūtījumu, pievieno saņēmēja kontaktinformāciju, un Evri informēs arī viņu. Ja izsekošana nav kustējusies 24 stundas Next Day sūtījumam vai 5 dienas Standard sūtījumam, Evri lūdz sūtītājus sākt tērzēšanu.
+**Nosūtīji pats?** Evri norāda, ka katrs sūtījums tā tīklā ir izsekojams, ieskaitot Standard piegādi. Tavs 16 ciparu numurs ir Evri e-pastā un pasūtījumu vēsturē vietnē evri.com. ParcelShop punktā norādi savu e-pasta adresi, lai saņemtu digitālo čeku ar izsekošanu: bez tā nesaņemsi ne vienu, ne otru, tāpēc nofotografē uzlīmi vai pieraksti svītrkodu. Noformējot sūtījumu, pievieno saņēmēja kontaktinformāciju, un Evri informēs arī viņu. Ja izsekošana nav kustējusies 24 stundas Next Day sūtījumam vai 5 dienas Standard sūtījumam, Evri lūdz sūtītājus sazināties ar Klientu apkalpošanu.
 
 ## Ko nozīmē Evri izsekošanas statusi
 
@@ -32,7 +32,7 @@ Evri izsekošana parāda katru sūtījuma ceļa posmu no paņemšanas līdz pieg
 | `on its way` (ParcelShop piegāde) | Sūtījums virzās caur Evri noliktavām uz tavu ParcelShop. Kad to varēs izņemt, saņemsi SMS vai e-pastu. |
 | `On its way back to the retailer` | Atgriešanas pēdējais atjauninājums: Evri to nodevis atpakaļ veikalam un vairāk ziņu nesūtīs. |
 
-Ja izsekošanā minēts `Evri gateway`, sūtījums nācis no ārzemēm: Evri to tur patur muitas noformēšanas laikā un pēc tam nosūta uz šķirošanas centru (skati [muitā aizturētie sūtījumi](guide:customs)). Ja Evri lūdz ar to sazināties, tam vajadzīga papildu informācija piegādes pabeigšanai: sāc tērzēšanu vietnē evri.com.
+Ja izsekošanā minēts `Evri gateway`, sūtījums nācis no ārzemēm: Evri to tur patur muitas noformēšanas laikā un pēc tam nosūta uz šķirošanas centru (skati [muitā aizturētie sūtījumi](guide:customs)). Ja Evri lūdz ar to sazināties, tam vajadzīga papildu informācija piegādes pabeigšanai: raksti tērzēšanā Evri lietotnē, sūti e-pastu vai zvani (skati kontaktu sarakstu zemāk).
 
 ## Nokavēta Evri piegāde: kartītes, ParcelShop un pakomāti
 
@@ -50,20 +50,21 @@ Ja izsekošanā minēts `Evri gateway`, sūtījums nācis no ārzemēm: Evri to 
 
 ## Evri sūtījums kavējas, pazudis vai bojāts
 
-**Vēl nav izsekošanas** vienkārši nozīmē, ka Evri vēl nav saņēmis sūtījumu. Ja `We're expecting it` nekustas, pajautā sūtītājam; jebkuram citam statusam, kas nemainās 24 stundas, sāc tērzēšanu. Skati, [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating).
+**Vēl nav izsekošanas** vienkārši nozīmē, ka Evri vēl nav saņēmis sūtījumu. Ja `We're expecting it` nekustas, pajautā sūtītājam; jebkuram citam statusam, kas nemainās 24 stundas, sazinies ar Evri. Skati, [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating).
 
 **Joprojām gaidi** pēc 7 dienām pie Evri? Pasaki sūtītājam, kuram ir līgums un kurš sazinās ar Evri. Ja pirki no uzņēmuma, Citizens Advice norāda, ka piegāde ir pārdevēja atbildība: ar pārvadātāju jāsazinās pārdevējam, nevis tev.
 
-**Piegādāts, bet tā nav.** Pajautā mājiniekiem un kaimiņiem, tad sāc tērzēšanu, lai vietējā noliktava varētu veikt pārbaudi. Ja sūtījums tika atstāts vietā, par kuru nebiji vienojies, Citizens Advice norāda, ka jautājuma atrisināšana ir pārdevēja juridiskā atbildība. Vairāk rakstā [piegādāts, bet nav saņemts](guide:delivered-not-received).
+**Piegādāts, bet tā nav.** Pajautā mājiniekiem un kaimiņiem, tad sazinies ar Evri, lai vietējā noliktava varētu veikt pārbaudi. Ja sūtījums tika atstāts vietā, par kuru nebiji vienojies, Citizens Advice norāda, ka jautājuma atrisināšana ir pārdevēja juridiskā atbildība. Vairāk rakstā [piegādāts, bet nav saņemts](guide:delivered-not-received).
 
 **Bojāts vai pazudis.** Lūdz sūtītājam naudas atmaksu vai aizvietojumu: Evri nevar sniegt ne vienu, ne otru, un [prasību var iesniegt tikai sūtītājs](guide:damaged-parcel). Evri iesaka sūtītājiem iesniegt prasību 28 dienu laikā no pasūtījuma Apvienotās Karalistes pakalpojumiem un 45 dienu laikā starptautiskajiem.
 
 ## Evri kontakttālrunis un klientu apkalpošana
 
-Evri norāda šos Apvienotās Karalistes kanālus (lasīts 2026. gada 10. novembrī) un nevienu Īrijai vai citām valstīm:
+Evri norāda šos Apvienotās Karalistes kanālus (lasīts 2026. gada 17. decembrī) un nevienu Īrijai vai citām valstīm:
 
-- **Tērzēšana (Chat)** 24/7 vietnē [evri.com/contact-us](https://www.evri.com/contact-us), ar atbildi 24 stundās vai ātrāk.
-- **Tālrunis** 0330 808 5456, atvērts 24/7, ar konsultantiem no pirmdienas līdz piektdienai plkst. 8.00–16.00 un sestdienās plkst. 8.00–14.00 (citās Evri lapās laiki atšķiras). Zvani no sūtījumam piesaistītā numura vai ievadi izsekošanas numura pēdējos 8 ciparus, 7 ciparus aiz burta P uz ParcelShop čeka vai paziņojuma kartītes numuru. GOV.UK norāda, ka 03 numuri maksā aptuveni tikpat cik 01 un 02 numuri.
+- **Tērzēšana (Chat)** ar dzīvu konsultantu Evri lietotnē pēc pieteikšanās (More, tad Get help & support).
+- **E-pasts** 24/7 ar pogu „Email us“ vietnē [evri.com/contact-us](https://www.evri.com/contact-us), ar atbildi 4 darba stundu laikā.
+- **Tālrunis** 0330 808 5456, atvērts 24/7, ar konsultantiem no pirmdienas līdz piektdienai plkst. 8.00–16.00 un sestdienās plkst. 8.00–14.00 (pēc Apvienotās Karalistes laika; citās Evri lapās laiki atšķiras). Sagatavo izsekošanas numuru, ParcelShop čeka numuru (`P` un septiņi cipari) vai paziņojuma kartītes numuru: bez tā, kā norāda Evri, tu vari nesaņemt palīdzību. Vispirms atbild balss asistents, un Evri atbild 24 stundu laikā. GOV.UK norāda, ka 03 numuri maksā aptuveni tikpat cik 01 un 02 numuri.
 - **Tell us straight:** ja Klientu apkalpošana nevarēja palīdzēt, raksti uz noreply.priority@evri.com ar šādu tematu, lai sasniegtu Evri vadības komandu.
 
 > Evri e-pasti parasti nāk no @evri.com, @hermes-europe.co.uk vai @myhermes.co.uk; pilnajā sarakstā pievienoti @custhelp.com, @globalco.uk, @globaleco.app un visu sešu apakšdomēni. Tā īsziņas nāk tikai no „Evri“, nekad no mobilā numura, nekad nelūdz pārcelt piegādi, maksāt par to vai instalēt lietotni un ved tikai uz `evri.link` izsekošanu, kuru, kā norāda Evri, tik un tā var viltot. Aizdomīgu īsziņu bez maksas pārsūti uz 7726. Vairāk rakstā [krāpnieciskas īsziņas par sūtījumiem](guide:delivery-scam-texts).
@@ -108,7 +109,7 @@ Nē. Evri pieprasa izsekošanas vai paziņojuma kartītes numuru; pasta indekss 
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – katrs sūtījums izsekojams
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – posmi no paņemšanas līdz piegādei, paziņojumi saņēmējam
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – digitālie čeki
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri vajadzīga papildu informācija, sākt tērzēšanu
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri vajadzīga papildu informācija piegādei
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – nākamais mēģinājums
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – nosaka tajā rītā, paraksti
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – adrese, diena
@@ -118,7 +119,7 @@ Nē. Evri pieprasa izsekošanas vai paziņojuma kartītes numuru; pasta indekss 
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – e-pasta domēni, kļūdaini uzrakstītas adreses, neatbildēt
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – pēdējā rinda
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – sūtītāja prasības
-- [Evri: Contact us](https://www.evri.com/contact-us) – tērzēšana, tālrunis, ParcelShop čeka numurs, Tell us straight adrese un atbildes
+- [Evri: Contact us](https://www.evri.com/contact-us) – tērzēšana lietotnē, e-pasts, tālrunis, Evri vajadzīgie numuri, Tell us straight adrese un atbildes
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – rīkojas sūtītājs
 - [Evri: Home](https://www.evri.com/) – 1 stundas logs, mēģinājumi
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – droša vieta, mēģinājumi

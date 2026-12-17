@@ -6,7 +6,7 @@ published: 2026-10-11
 updated: 2026-12-15
 ---
 
-Evri is the UK parcel carrier formerly known as Hermes UK (renamed March 2022) and now part of the Evri Group following its October 2025 merger with DHL eCommerce UK (kept as a separate network being renamed Evri Premium). Track a home, Locker or ParcelShop parcel on [evri.com](https://www.evri.com/track-a-parcel) with its 16-character tracking number or an 8-digit calling card number, or paste the barcode or link above. For issues unresolved by Customer Services (0330 808 5456 or 24/7 chat), Evri's "Tell us straight" button emails its senior team at noreply.priority@evri.com.
+Evri is the UK parcel carrier formerly known as Hermes UK (renamed March 2022) and now part of the Evri Group following its October 2025 merger with DHL eCommerce UK (kept as a separate network being renamed Evri Premium). Track a home, Locker or ParcelShop parcel on [evri.com](https://www.evri.com/track-a-parcel) with its 16-character tracking number or an 8-digit calling card number, or paste the barcode or link above. For issues unresolved by Customer Services (0330 808 5456, email, or chat in the Evri app), Evri's "Tell us straight" button emails its senior team at noreply.priority@evri.com.
 
 ## Evri tracking number: where to find it
 
@@ -20,7 +20,7 @@ Evri calls it a 16-character code or a 16-digit number, though its own example h
 
 An `H` followed only by digits (`H123456789012349`) also fits [Hermes in Germany](carrier:hermes-de): go by the carrier the shop names. International parcels need Evri's [international tracker](https://globaleco.app/track/). No number? See [how to find a tracking number](guide:find-tracking-number).
 
-**Sent it yourself?** Evri says every parcel in its network is tracked, Standard delivery included. Your 16-digit number is in Evri's email and in your order history on evri.com. At a ParcelShop, give your email to get the digital receipt with tracking: without it you get neither, so photograph the label or note the barcode. Add your recipient's contact details when booking and Evri notifies them too. If tracking hasn't moved in 24 hours on Next Day, or 5 days on Standard, Evri asks senders to start a chat.
+**Sent it yourself?** Evri says every parcel in its network is tracked, Standard delivery included. Your 16-digit number is in Evri's email and in your order history on evri.com. At a ParcelShop, give your email to get the digital receipt with tracking: without it you get neither, so photograph the label or note the barcode. Add your recipient's contact details when booking and Evri notifies them too. If tracking hasn't moved in 24 hours on Next Day, or 5 days on Standard, Evri asks senders to contact Customer Services.
 
 ## What Evri's tracking statuses mean
 
@@ -32,7 +32,7 @@ Evri's tracking shows each stage of a parcel's journey, from collection to deliv
 | `on its way` (ParcelShop delivery) | It's moving through Evri's depots to your ParcelShop. You get a text or email when it's ready to collect. |
 | `On its way back to the retailer` | A return's last update: Evri has handed it back to the shop and sends no more. |
 
-If your tracking mentions an `Evri gateway`, the parcel came from abroad: Evri holds it there while it clears customs, then sends it on to a hub (see [parcels held at customs](guide:customs)). If Evri asks you to contact it, it needs more information to complete the delivery: start a chat on evri.com.
+If your tracking mentions an `Evri gateway`, the parcel came from abroad: Evri holds it there while it clears customs, then sends it on to a hub (see [parcels held at customs](guide:customs)). If Evri asks you to contact it, it needs more information to complete the delivery: chat in the Evri app, email or call (see the contact list below).
 
 ## Missed Evri delivery: calling cards, ParcelShops and lockers
 
@@ -50,17 +50,17 @@ If your tracking mentions an `Evri gateway`, the parcel came from abroad: Evri h
 
 ## Evri parcel late, lost or damaged
 
-**No tracking yet** just means Evri hasn't received the parcel. If `We're expecting it` doesn't move, ask the sender; for any other status unchanged for 24 hours, start a chat. See [why tracking stops updating](guide:tracking-not-updating).
+**No tracking yet** just means Evri hasn't received the parcel. If `We're expecting it` doesn't move, ask the sender; for any other status unchanged for 24 hours, contact Evri. See [why tracking stops updating](guide:tracking-not-updating).
 
 **Still waiting** after 7 days with Evri? Tell the sender, who holds the contract and contacts Evri. If you bought from a business, Citizens Advice says delivery is the seller's responsibility: the seller, not you, should chase the courier.
 
-**Delivered but not there.** Ask your household and neighbours, then start a chat so your local depot can investigate. If the parcel was left somewhere you hadn't agreed to, Citizens Advice says sorting it out is the seller's legal responsibility. More in [delivered but not received](guide:delivered-not-received).
+**Delivered but not there.** Ask your household and neighbours, then contact Evri so your local depot can investigate. If the parcel was left somewhere you hadn't agreed to, Citizens Advice says sorting it out is the seller's legal responsibility. More in [delivered but not received](guide:delivered-not-received).
 
 **Damaged or lost.** Ask the sender for a refund or replacement: Evri can't give either, and [only the sender can claim](guide:damaged-parcel). Evri recommends senders claim within 28 days of the order for UK services, 45 for international.
 
 ## Evri contact number and customer service
 
-As read on evri.com on 15 December 2026, Evri's UK contact pages list these channels (and none for Ireland or elsewhere):
+As read on evri.com on 17 December 2026, Evri's UK contact pages list these channels (and none for Ireland or elsewhere):
 
 - **Chat** with a live advisor in the Evri app once you log in (More, then Get help & support).
 - **Email** 24/7 with the "Email us" button on [evri.com/contact-us](https://www.evri.com/contact-us), with a reply within 4 working hours.
@@ -112,7 +112,7 @@ No. Evri asks for the tracking or calling card number; the postcode comes on top
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – every parcel tracked
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – stages from collection to delivery, recipient notifications
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – digital receipts
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri needs more information, start a chat
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri needs more information to deliver
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – next attempt
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – set that morning, signatures
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – address, day

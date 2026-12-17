@@ -69,7 +69,7 @@ Se l’autista ritiene servano due persone (scala a chiocciola, assenza di ascen
 
 ## Consegna C Chez Vous in ritardo, danneggiata o mancante
 
-Il tuo contratto è con il negozio. C Chez Vous non pubblica moduli né scadenze per i reclami, quindi per qualsiasi problema legato al prodotto parti dal negozio.
+Il tuo contratto è con il negozio. Per un danno durante la consegna, il [modulo di contatto](https://www.cchezvous.fr/contact) di C Chez Vous offre ai privati la scelta «Déclarer un sinistre» (denunciare un danno), con spazio per le foto; né il modulo né le FAQ indicano un termine per il reclamo. Per il prodotto in sé, parti dal negozio.
 
 **Non consegnato nel giorno previsto.** Attendi la fine della fascia oraria e poi chiama il servizio clienti, che aspetta il resoconto dell’autista a fine giro. Se la pagina non cambia da giorni, consulta [tracciamento fermo](guide:tracking-not-updating).
 
@@ -87,7 +87,7 @@ Come riportato sulle pagine di C Chez Vous:
 - **Persone sorde o ipoudenti:** tramite Acceo, con link nelle FAQ.
 - **Pagina di tracciamento:** «Modifier la livraison» per cambiare la consegna e un pulsante per chiamare.
 
-Non risultano pubblicati e-mail, chat né indirizzi postali per i destinatari. Il [modulo di contatto](https://www.cchezvous.fr/contact) è riservato ai team commerciali, non alle consegne. Le domande sul prodotto vanno al negozio.
+Le FAQ e la pagina dei contatti di C Chez Vous non indicano e-mail, chat né indirizzi postali per i destinatari. Il [modulo di contatto](https://www.cchezvous.fr/contact) ha una scelta «Particulier» (privato): «Contacter le service client» per un ordine in consegna, con il numero d’ordine e il nome del negozio, oppure «Déclarer un sinistre» per segnalare un danno. Le domande sul prodotto vanno al negozio.
 
 C Chez Vous non fa parte di GEODIS. Geopost, del gruppo La Poste, ne detiene l’80 % e Rhenus il 15 %.
 
@@ -123,7 +123,7 @@ Può farlo. C Chez Vous effettua consegne dal lunedì alla domenica a seconda de
 - [C Chez Vous: home page](https://www.cchezvous.fr/) – colli voluminosi oltre 30 kg, negozi online, punti di ritiro
 - [C Chez Vous: À propos](https://www.cchezvous.fr/a-propos) – Francia e diversi paesi europei
 - [C Chez Vous: Mentions légales](https://www.cchezvous.fr/mentions-legales) – azienda, numero di telefono
-- [C Chez Vous: Contact](https://www.cchezvous.fr/contact) – modulo per i team commerciali
+- [C Chez Vous: Contact](https://www.cchezvous.fr/contact) – modulo di contatto: servizio clienti e denuncia di danni per i privati
 - [Geopost: Rhenus Group acquires a 15 per cent stake of C Chez Vous](https://www.geopost.com/en/news/rhenus-group-acquires-a-15-per-cent-stake-of-c-chez-vous-from-geopost/) – quote societarie, 80 % e 15 %
 - [Geopost: About us](https://www.geopost.com/en/about-us/) – Geopost appartiene a La Poste Groupe
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – cosa legge, riconosce e mostra Peek

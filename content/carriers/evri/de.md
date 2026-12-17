@@ -54,7 +54,7 @@ Verfolgst du eine innerbritische Sendung direkt auf `evri.com`, verwendet Evri e
 | `We're sorry we haven't been able to deliver today. We'll update your tracking when it's on the way on the next working day` | Tour verzögert ohne heutigen Zustellversuch; das Paket geht am nächsten Werktag wieder raus. |
 | `On its way back to the retailer` | Letzter Scan einer Retoure: Evri hat die Rücksendung an den Händler übergeben und schickt keine weiteren Updates. |
 
-Bittet dich `evri.com` um Kontaktaufnahme, fehlen Angaben für die Zustellung – starte dort einen Chat.
+Bittet dich `evri.com` um Kontaktaufnahme, fehlen Angaben für die Zustellung – chatte in der Evri-App, schreib eine E-Mail oder ruf an (siehe die Kontaktliste unten).
 
 ## Lieferung nach Deutschland, Österreich und in die Schweiz, Zoll und UK-Abholung
 
@@ -69,17 +69,18 @@ Bittet dich `evri.com` um Kontaktaufnahme, fehlen Angaben für die Zustellung �
 
 ## Evri-Paket hängt fest, verspätet, verloren oder beschädigt
 
-- **Kein Fortschritt im Tracking:** Bleibt `We're expecting it` oder `Created` stehen, hat Evri das Paket noch nicht vom Absender erhalten – wende dich an den Händler. Ändert sich ein anderer UK-Status 24 Stunden lang nicht (oder bei Standardversand aus Absendersicht 5 Tage lang), rät Evri zum Chat. Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+- **Kein Fortschritt im Tracking:** Bleibt `We're expecting it` oder `Created` stehen, hat Evri das Paket noch nicht vom Absender erhalten – wende dich an den Händler. Ändert sich ein anderer UK-Status 24 Stunden lang nicht (oder bei Standardversand aus Absendersicht 5 Tage lang), rät Evri, den Kundendienst zu kontaktieren. Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 - **Nach 7 Tagen noch nicht da:** Informiere den Verkäufer, der den Beförderungsvertrag mit Evri hält. Bei Käufen in der EU muss der Händler binnen 30 Tagen liefern, sofern nichts anderes vereinbart wurde, und trägt das Transportrisiko bis zur Übergabe an dich.
-- **Als zugestellt gemeldet, aber unauffindbar:** Frage im Haushalt und bei direkten Nachbarn nach. In Großbritannien stößt ein Chat die Nachforschung im lokalen Depot an; bei Auslandssendungen prüfe zusätzlich das Partner-Tracking und melde den Fall dem Shop. Siehe [Paket laut Tracking zugestellt, aber nicht erhalten](guide:delivered-not-received).
+- **Als zugestellt gemeldet, aber unauffindbar:** Frage im Haushalt und bei direkten Nachbarn nach. In Großbritannien stößt eine Kontaktaufnahme mit Evri die Nachforschung im lokalen Depot an; bei Auslandssendungen prüfe zusätzlich das Partner-Tracking und melde den Fall dem Shop. Siehe [Paket laut Tracking zugestellt, aber nicht erhalten](guide:delivered-not-received).
 - **Verloren oder beschädigt:** Evri erstattet Empfängern keinen Kaufpreis; [nur der Absender kann Schadensersatz beantragen](guide:damaged-parcel) – Evri empfiehlt dafür eine Frist von 28 Tagen ab Bestellung bei UK-Diensten und 45 Tagen bei internationalen Sendungen.
 
 ## Evri-Kontakt und Schutz vor gefälschten Nachrichten
 
-Evri nennt ausschließlich englischsprachige Kanäle für Großbritannien (geprüft am 17. November 2026) und keine eigene Hotline für Deutschland, Österreich oder die Schweiz:
+Evri nennt ausschließlich englischsprachige Kanäle für Großbritannien (geprüft am 17. Dezember 2026) und keine eigene Hotline für Deutschland, Österreich oder die Schweiz:
 
-- **Chat rund um die Uhr (24/7)** auf [evri.com/contact-us](https://www.evri.com/contact-us) über den digitalen Assistenten Ezra, mit Rückmeldung binnen höchstens 24 Stunden. Halte die Sendungsnummer, die ParcelShop-Quittung (`P` plus 7 Ziffern) oder die 8-stellige *calling card* bereit. Für internationale Ziele ohne Postleitzahl bittet Evri darum, bei Ezras Postleitzahl-Abfrage `0` einzugeben.
-- **Britische Telefonnummer:** `0330 808 5456`, Sprachassistent 24/7, Mitarbeitende Montag bis Freitag 8 bis 16 Uhr sowie Samstag 8 bis 14 Uhr britischer Zeit. Über die Telefontastatur werden die letzten 8 Ziffern der Sendungsnummer, die 7 Ziffern nach dem `P` des ParcelShop-Belegs oder die 8-stellige *calling card* abgefragt. Innerhalb Großbritanniens kosten `03`-Rufnummern laut GOV.UK so viel wie normale Festnetznummern (`01`/`02`); aus DACH gilt der Auslandstarif deines Anbieters nach Großbritannien.
+- **Chat** mit Mitarbeitenden in der Evri-App, nachdem du dich eingeloggt hast (More, dann Get help & support).
+- **E-Mail** rund um die Uhr über die Schaltfläche „Email us“ auf [evri.com/contact-us](https://www.evri.com/contact-us), mit Antwort binnen 4 Arbeitsstunden.
+- **Britische Telefonnummer:** `0330 808 5456`, Sprachassistent 24/7, Mitarbeitende Montag bis Freitag 8 bis 16 Uhr sowie Samstag 8 bis 14 Uhr britischer Zeit. Halte für Chat und Telefon die Sendungsnummer, die ParcelShop-Quittung (`P` plus 7 Ziffern) oder die 8-stellige *calling card* bereit: Ohne eine davon kommst du laut Evri womöglich nicht durch. Zuerst meldet sich der Sprachassistent, und Evri antwortet binnen höchstens 24 Stunden. Innerhalb Großbritanniens kosten `03`-Rufnummern laut GOV.UK so viel wie normale Festnetznummern (`01`/`02`); aus DACH gilt der Auslandstarif deines Anbieters nach Großbritannien.
 - **Tell us straight:** Konnte der Kundendienst das Problem nicht lösen, öffnet die Schaltfläche „Email us“ auf der Kontaktseite eine E-Mail an `noreply.priority@evri.com` für das Senior-Team (Eingangsbestätigung innerhalb einer Stunde zu üblichen britischen Bürozeiten und tägliches Update bei laufender Prüfung).
 
 > Echte Evri-E-Mails kommen üblicherweise von `@evri.com`, `@hermes-europe.co.uk` oder `@myhermes.co.uk`, ergänzend von `@custhelp.com`, `@globalco.uk`, `@globaleco.app` sowie Subdomains dieser sechs Domains (etwa `@international.evri.com`). Britische Evri-SMS tragen stets den Absendernamen „Evri“ statt einer Handynummer, fordern dich nie auf, eine Zustellung neu zu planen, dafür zu zahlen oder eine App zu installieren, und verlinken nur auf `evri.com` oder `evri.link` (was Betrüger laut Evri dennoch fälschen können). Antworte im Zweifel nicht, sondern prüfe die Nummer direkt auf GlobalEco oder `evri.com`; in Großbritannien lassen sich verdächtige SMS kostenlos an `7726` weiterleiten. Mehr dazu unter [Paket-Phishing per SMS erkennen](guide:delivery-scam-texts).
@@ -110,7 +111,7 @@ Evris Länderseiten nennen ab Großbritannien 5 bis 8 Tage nach Deutschland und 
 
 ### Wie erreiche ich den Evri Kundenservice (Chat, Telefon, E-Mail)?
 
-Auf evri.com/contact-us steht rund um die Uhr der Chat-Assistent Ezra bereit (ohne britische Postleitzahl `0` eingeben), telefonisch gilt 0330 808 5456 (Mo–Fr 8–16 Uhr, Sa 8–14 Uhr UK-Zeit), und konnte der Kundendienst nicht helfen, erreichst du über „Tell us straight“ das Senior-Team unter `noreply.priority@evri.com`.
+Den Chat findest du nach dem Einloggen in der Evri-App (More, dann Get help & support), per E-Mail erreichst du Evri rund um die Uhr über „Email us“ auf evri.com/contact-us, telefonisch gilt 0330 808 5456 (rund um die Uhr, Mitarbeitende Mo–Fr 8–16 Uhr, Sa 8–14 Uhr UK-Zeit), und konnte der Kundendienst nicht helfen, erreichst du über „Tell us straight“ das Senior-Team unter `noreply.priority@evri.com`.
 
 ### Kann ich ein Evri-Paket nur mit meiner Postleitzahl verfolgen?
 
@@ -126,13 +127,13 @@ Nein. Sowohl auf GlobalEco als auch auf `evri.com` und in Peek brauchst du zuers
 - [Evri: Sending a parcel to Switzerland](https://www.evri.com/our-services/international-courier-services/switzerland) – durchschnittlich 7 bis 10 Tage und Zahlungslink für den Zoll
 - [Evri: EU Customs Update November 2026](https://www.evri.com/news/eu-customs-update-november-2026) – 3 € Zoll und 2 € Bearbeitungsgebühr je Zollgruppe (6-stelliger HS-Code)
 - [Evri: International deliveries FAQ](https://www.evri.com/faqs/sending-a-parcel/international-deliveries) – 3 bis 7 Werktage Richtwert und eBay Global Shipping Programme
-- [Evri: How to contact customer services for international parcels](https://www.evri.com/faqs/sending-a-parcel/how-to-contact-customer-services-for-international-parcels) – Präfixe `H04G0C` und `H0595C`, Assistent Ezra und Eingabe `0` ohne Postleitzahl
+- [Evri: How to contact customer services for international parcels](https://www.evri.com/faqs/sending-a-parcel/how-to-contact-customer-services-for-international-parcels) – Präfixe `H04G0C` und `H0595C`
 - [Evri: What is an Evri gateway?](https://www.evri.com/faqs/receiving-a-parcel/what-is-an-evri-gateway) – britische Zollabfertigung im Evri Gateway
 - [Evri: How do I track my parcel?](https://www.evri.com/faqs/receiving-a-parcel/how-do-i-track-my-parcel) – ParcelShop-Status „on its way“, Calling Card und Lockers
 - [Evri: Tracking status hasn't changed](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/tracking-status) – „We're expecting it“ und 24-Stunden-Regel
 - [Evri: Tracking status hasn't changed (senders)](https://www.evri.com/help-and-support/help-centre/sending/delivery-problem/status-has-not-changed) – 24 Stunden bei Next Day, 5 Tage bei Standard
 - [Evri: Update on my delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/update-delivery) – 1 bis 2 / 3 bis 5 Tage und 2-Stunden-Zeitfenster
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Rückfrage per Chat bei fehlenden Zustellangaben
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri braucht weitere Angaben für die Zustellung
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – Adressänderung nur durch Absender und Umleitungsoptionen
 - [Evri: Can't find my parcel](https://www.evri.com/help-and-support/help-centre/receiving/not-find-parcel/all-correct) – zugestellt gemeldet, aber nicht auffindbar
 - [Evri: Haven't received my parcel](https://www.evri.com/faqs/receiving-a-parcel/what-can-i-do-if-i-havent-received-my-parcel) – Meldung an den Verkäufer nach 7 Tagen
@@ -147,7 +148,7 @@ Nein. Sowohl auf GlobalEco als auch auf `evri.com` und in Peek brauchst du zuers
 - [Evri: Lockers](https://www.evri.com/parcelshops/lockers) – 24/7-Zugang, 3 Tage Abholfrist und „help“-Taste
 - [Evri: Terms and conditions](https://www.evri.com/terms-and-conditions) – Zustellversuche im In- und Ausland sowie 28/45 Tage Reklamationsfrist
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – Reklamation durch den Absender
-- [Evri: Contact us](https://www.evri.com/contact-us) – 24/7-Chat, Rufnummer 0330 808 5456 und Tell us straight
+- [Evri: Contact us](https://www.evri.com/contact-us) – App-Chat, E-Mail, Rufnummer 0330 808 5456 und Tell us straight
 - [GOV.UK: Call charges](https://www.gov.uk/call-charges) – Kosten britischer 03-Rufnummern
 - [Evri: Cyber security](https://www.evri.com/cyber-security) – offizielle E-Mail-Domains, SMS-Absender „Evri“ und Meldung an 7726
 - [Evri: How will Evri contact you?](https://www.evri.com/faqs/receiving-a-parcel/how-will-evri-contact-me) – `evri.link`-Nachrichten

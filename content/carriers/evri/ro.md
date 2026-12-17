@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Evri este curierul britanic cunoscut anterior ca Hermes UK (redenumit în martie 2022) și face acum parte din Evri Group în urma fuziunii sale din octombrie 2025 cu DHL eCommerce UK (păstrat ca rețea separată, în curs de redenumire în Evri Premium). Urmărește un colet la domiciliu, la Locker sau la ParcelShop pe [evri.com](https://www.evri.com/track-a-parcel) cu numărul de urmărire de 16 caractere sau numărul de 8 cifre de pe avizul de livrare, ori lipește codul de bare sau linkul de mai sus. Pentru probleme nerezolvate de Customer Services (0330 808 5456 sau chat 24/7), butonul „Tell us straight” al Evri trimite un e-mail echipei sale de conducere la noreply.priority@evri.com.
+Evri este curierul britanic cunoscut anterior ca Hermes UK (redenumit în martie 2022) și face acum parte din Evri Group în urma fuziunii sale din octombrie 2025 cu DHL eCommerce UK (păstrat ca rețea separată, în curs de redenumire în Evri Premium). Urmărește un colet la domiciliu, la Locker sau la ParcelShop pe [evri.com](https://www.evri.com/track-a-parcel) cu numărul de urmărire de 16 caractere sau numărul de 8 cifre de pe avizul de livrare, ori lipește codul de bare sau linkul de mai sus. Pentru probleme nerezolvate de Customer Services (0330 808 5456, e-mail sau chat în aplicația Evri), butonul „Tell us straight” al Evri trimite un e-mail echipei sale de conducere la noreply.priority@evri.com.
 
 ## Numărul de urmărire Evri: unde îl găsești
 
@@ -20,7 +20,7 @@ Evri îl numește cod de 16 caractere sau număr de 16 cifre, deși propriul să
 
 Un `H` urmat doar de cifre (`H123456789012349`) se potrivește și cu [Hermes în Germania](carrier:hermes-de): orientează-te după curierul indicat de magazin. Coletele internaționale au nevoie de [trackerul internațional al Evri](https://globaleco.app/track/). Nu ai numărul? Vezi [cum găsești numărul de urmărire](guide:find-tracking-number) (în engleză).
 
-**L-ai trimis tu?** Evri spune că fiecare colet din rețeaua sa este urmărit, inclusiv la livrarea Standard. Numărul tău de 16 cifre se află în e-mailul Evri și în istoricul comenzilor de pe evri.com. La un ParcelShop, oferă-ți adresa de e-mail pentru a primi chitanța digitală cu urmărire: fără ea nu primești niciuna, așa că fotografiază eticheta sau notează codul de bare. Adaugă datele de contact ale destinatarului la rezervare și Evri îl notifică și pe acesta. Dacă urmărirea nu s-a mișcat în 24 de ore la Next Day sau în 5 zile la Standard, Evri le cere expeditorilor să deschidă un chat.
+**L-ai trimis tu?** Evri spune că fiecare colet din rețeaua sa este urmărit, inclusiv la livrarea Standard. Numărul tău de 16 cifre se află în e-mailul Evri și în istoricul comenzilor de pe evri.com. La un ParcelShop, oferă-ți adresa de e-mail pentru a primi chitanța digitală cu urmărire: fără ea nu primești niciuna, așa că fotografiază eticheta sau notează codul de bare. Adaugă datele de contact ale destinatarului la rezervare și Evri îl notifică și pe acesta. Dacă urmărirea nu s-a mișcat în 24 de ore la Next Day sau în 5 zile la Standard, Evri le cere expeditorilor să contacteze Customer Services.
 
 ## Ce înseamnă statusurile de urmărire Evri
 
@@ -32,7 +32,7 @@ Urmărirea Evri afișează fiecare etapă a traseului unui colet, de la ridicare
 | `on its way` (livrare la ParcelShop) | Se deplasează prin depozitele Evri către ParcelShop-ul tău. Primești un SMS sau e-mail când este gata de ridicare. |
 | `On its way back to the retailer` | Ultima actualizare a unui retur: Evri l-a predat înapoi magazinului și nu mai trimite altele. |
 
-Dacă urmărirea menționează un `Evri gateway`, coletul a venit din străinătate: Evri îl păstrează acolo în timp ce trece prin vamă, apoi îl trimite mai departe la un hub (vezi [colete reținute la vamă](guide:customs), în engleză). Dacă Evri îți cere să îl contactezi, are nevoie de informații suplimentare pentru a finaliza livrarea: deschide un chat pe evri.com.
+Dacă urmărirea menționează un `Evri gateway`, coletul a venit din străinătate: Evri îl păstrează acolo în timp ce trece prin vamă, apoi îl trimite mai departe la un hub (vezi [colete reținute la vamă](guide:customs), în engleză). Dacă Evri îți cere să îl contactezi, are nevoie de informații suplimentare pentru a finaliza livrarea: folosește chatul din aplicația Evri, e-mailul sau telefonul (vezi lista de contacte de mai jos).
 
 ## Livrare Evri ratată: avize, ParcelShop și lockere
 
@@ -50,20 +50,21 @@ Dacă urmărirea menționează un `Evri gateway`, coletul a venit din străinăt
 
 ## Colet Evri întârziat, pierdut sau deteriorat
 
-**Nu există încă urmărire** înseamnă pur și simplu că Evri nu a primit coletul. Dacă `We're expecting it` nu se mișcă, întreabă expeditorul; pentru orice alt status neschimbat de 24 de ore, deschide un chat. Vezi [de ce urmărirea nu se mai actualizează](guide:tracking-not-updating) (în engleză).
+**Nu există încă urmărire** înseamnă pur și simplu că Evri nu a primit coletul. Dacă `We're expecting it` nu se mișcă, întreabă expeditorul; pentru orice alt status neschimbat de 24 de ore, contactează Evri. Vezi [de ce urmărirea nu se mai actualizează](guide:tracking-not-updating) (în engleză).
 
 **Încă aștepți** după 7 zile la Evri? Anunță expeditorul, care deține contractul și contactează Evri. Dacă ai cumpărat de la o firmă, Citizens Advice spune că livrarea este responsabilitatea vânzătorului: vânzătorul, nu tu, ar trebui să contacteze curierul.
 
-**Livrat, dar nu este acolo.** Întreabă persoanele din casă și vecinii, apoi deschide un chat pentru ca depozitul local să investigheze. Dacă coletul a fost lăsat într-un loc cu care nu ai fost de acord, Citizens Advice spune că rezolvarea situației este responsabilitatea legală a vânzătorului. Mai multe în [livrat, dar neprimit](guide:delivered-not-received) (în engleză).
+**Livrat, dar nu este acolo.** Întreabă persoanele din casă și vecinii, apoi contactează Evri pentru ca depozitul local să investigheze. Dacă coletul a fost lăsat într-un loc cu care nu ai fost de acord, Citizens Advice spune că rezolvarea situației este responsabilitatea legală a vânzătorului. Mai multe în [livrat, dar neprimit](guide:delivered-not-received) (în engleză).
 
 **Deteriorat sau pierdut.** Cere expeditorului rambursare sau înlocuire: Evri nu poate oferi niciuna dintre ele și [doar expeditorul poate depune reclamație](guide:damaged-parcel) (în engleză). Evri recomandă expeditorilor să depună reclamație în 28 de zile de la comandă pentru serviciile din Marea Britanie și 45 de zile pentru cele internaționale.
 
 ## Telefon și serviciul clienți Evri
 
-Evri afișează aceste canale pentru Marea Britanie (citite la 10 noiembrie 2026) și niciunul pentru Irlanda sau alte țări:
+Evri afișează aceste canale pentru Marea Britanie (citite la 17 decembrie 2026) și niciunul pentru Irlanda sau alte țări:
 
-- **Chat** 24/7 pe [evri.com/contact-us](https://www.evri.com/contact-us), cu răspuns în 24 de ore sau mai puțin.
-- **Telefon** 0330 808 5456, deschis 24/7, cu consultanți de luni până vineri 8:00–16:00 și sâmbătă 8:00–14:00 (alte pagini Evri indică alt program). Sună de pe numărul asociat coletului sau tastează ultimele 8 cifre ale numărului de urmărire, cele 7 cifre de după P de pe o chitanță ParcelShop ori numărul de pe aviz. GOV.UK arată că numerele 03 costă aproximativ la fel ca numerele 01 și 02.
+- **Chat** cu un consultant în aplicația Evri, după ce te autentifici (More, apoi Get help & support).
+- **E-mail** 24/7 cu butonul „Email us” de pe [evri.com/contact-us](https://www.evri.com/contact-us), cu răspuns în cel mult 4 ore lucrătoare.
+- **Telefon** 0330 808 5456, deschis 24/7, cu consultanți de luni până vineri 8:00–16:00 și sâmbătă 8:00–14:00 (alte pagini Evri indică alt program). Ține la îndemână numărul de urmărire, numărul chitanței ParcelShop (`P` și șapte cifre) sau numărul de pe aviz: fără niciunul dintre ele, Evri spune că s-ar putea să nu reușești să iei legătura. Mai întâi răspunde un asistent vocal, iar Evri revine cu un răspuns în 24 de ore sau mai puțin. GOV.UK arată că numerele 03 costă aproximativ la fel ca numerele 01 și 02.
 - **Tell us straight:** dacă Customer Services nu te-a putut ajuta, trimite un e-mail la noreply.priority@evri.com cu acest subiect pentru a ajunge la echipa de conducere a Evri.
 
 > E-mailurile Evri vin de obicei de la @evri.com, @hermes-europe.co.uk sau @myhermes.co.uk; lista sa completă adaugă @custhelp.com, @globalco.uk, @globaleco.app și subdomeniile tuturor celor șase. SMS-urile sale vin doar de la „Evri”, niciodată de la un număr de mobil, nu îți cer niciodată să reprogramezi o livrare, să plătești pentru asta sau să instalezi o aplicație și trimit doar către linkuri de urmărire `evri.link`, despre care Evri spune că pot fi totuși falsificate. Redirecționează gratuit un SMS suspect la 7726. Mai multe în [SMS-uri frauduloase despre colete](guide:delivery-scam-texts) (în engleză).
@@ -108,7 +109,7 @@ Nu. Evri cere numărul de urmărire sau de pe aviz; codul poștal se adaugă sup
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – fiecare colet urmărit
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – etape de la ridicare la livrare, notificări pentru destinatar
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – chitanțe digitale
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri are nevoie de mai multe informații, deschide un chat
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri are nevoie de mai multe informații pentru a livra
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – următoarea încercare
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – stabilit în acea dimineață, semnături
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – adresă, zi
@@ -118,7 +119,7 @@ Nu. Evri cere numărul de urmărire sau de pe aviz; codul poștal se adaugă sup
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – domenii de e-mail, adrese scrise greșit, nu răspunde
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – ultima linie
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – expeditorul depune reclamația
-- [Evri: Contact us](https://www.evri.com/contact-us) – chat, telefon, număr de chitanță ParcelShop, adresa Tell us straight și răspunsuri
+- [Evri: Contact us](https://www.evri.com/contact-us) – chat în aplicație, e-mail, telefon, număr de chitanță ParcelShop, adresa Tell us straight și răspunsuri
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – expeditorul acționează
 - [Evri: Home](https://www.evri.com/) – interval de 1 oră, încercări
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – loc sigur, încercări

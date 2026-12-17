@@ -6,7 +6,7 @@ published: 2026-11-29
 updated: 2026-11-29
 ---
 
-Evri er det britiske pakkefirma tidligere kendt som Hermes UK (omdøbt i marts 2022) og nu en del af Evri Group efter fusionen med DHL eCommerce UK i oktober 2025 (beholdt som et særskilt netværk, der omdøbes til Evri Premium). Spor en hjemme-, Locker- eller ParcelShop-pakke på [evri.com](https://www.evri.com/track-a-parcel) med dens 16-tegns sporingsnummer eller et 8-cifret beskedkortnummer, eller indsæt stregkoden eller linket ovenfor. For sager, som Customer Services (0330 808 5456 eller 24/7-chat) ikke kunne løse, sender Evris "Tell us straight"-knap en e-mail til det overordnede team på noreply.priority@evri.com.
+Evri er det britiske pakkefirma tidligere kendt som Hermes UK (omdøbt i marts 2022) og nu en del af Evri Group efter fusionen med DHL eCommerce UK i oktober 2025 (beholdt som et særskilt netværk, der omdøbes til Evri Premium). Spor en hjemme-, Locker- eller ParcelShop-pakke på [evri.com](https://www.evri.com/track-a-parcel) med dens 16-tegns sporingsnummer eller et 8-cifret beskedkortnummer, eller indsæt stregkoden eller linket ovenfor. For sager, som Customer Services (0330 808 5456, e-mail eller chat i Evri-appen) ikke kunne løse, sender Evris "Tell us straight"-knap en e-mail til det overordnede team på noreply.priority@evri.com.
 
 ## Evri sporingsnummer: hvor du finder det
 
@@ -20,7 +20,7 @@ Evri kalder det en 16-tegns kode eller et 16-cifret nummer, selvom dets eget eks
 
 Et `H` efterfulgt udelukkende af cifre (`H123456789012349`) passer også til [Hermes i Tyskland](carrier:hermes-de): gå efter det fragtfirma, butikken nævner. Internationale pakker kræver Evris [internationale sporing](https://globaleco.app/track/). Intet nummer? Se [hvordan du finder et sporingsnummer](guide:find-tracking-number) (på engelsk).
 
-**Sendte du den selv?** Evri siger, at hver eneste pakke i dets netværk spores, inklusive Standard-levering. Dit 16-cifrede nummer står i Evris e-mail og i din ordrehistorik på evri.com. I en ParcelShop skal du oplyse din e-mail for at få den digitale kvittering med sporing: uden den får du ingen af delene, så tag et billede af etiketten eller noter stregkoden. Tilføj modtagerens kontaktoplysninger ved booking, så giver Evri også modtageren besked. Hvis sporingen ikke har flyttet sig i 24 timer på Next Day, eller 5 dage på Standard, beder Evri afsendere om at starte en chat.
+**Sendte du den selv?** Evri siger, at hver eneste pakke i dets netværk spores, inklusive Standard-levering. Dit 16-cifrede nummer står i Evris e-mail og i din ordrehistorik på evri.com. I en ParcelShop skal du oplyse din e-mail for at få den digitale kvittering med sporing: uden den får du ingen af delene, så tag et billede af etiketten eller noter stregkoden. Tilføj modtagerens kontaktoplysninger ved booking, så giver Evri også modtageren besked. Hvis sporingen ikke har flyttet sig i 24 timer på Next Day, eller 5 dage på Standard, beder Evri afsendere om at kontakte Customer Services.
 
 ## Hvad Evris sporingsstatuser betyder
 
@@ -32,7 +32,7 @@ Evris sporing viser hver fase af en pakkes rejse, fra afhentning til levering. H
 | `on its way` (ParcelShop-levering) | Den bevæger sig gennem Evris depoter mod din ParcelShop. Du får en sms eller e-mail, når den er klar til afhentning. |
 | `On its way back to the retailer` | En returforsendelses sidste opdatering: Evri har afleveret den tilbage til butikken og sender ikke flere. |
 
-Hvis din sporing nævner en `Evri gateway`, kom pakken fra udlandet: Evri opbevarer den dér, mens den toldbehandles, og sender den derefter videre til en hub (se [pakker tilbageholdt i tolden](guide:customs) (på engelsk)). Hvis Evri beder dig om at kontakte dem, mangler de flere oplysninger for at fuldføre leveringen: start en chat på evri.com.
+Hvis din sporing nævner en `Evri gateway`, kom pakken fra udlandet: Evri opbevarer den dér, mens den toldbehandles, og sender den derefter videre til en hub (se [pakker tilbageholdt i tolden](guide:customs) (på engelsk)). Hvis Evri beder dig om at kontakte dem, mangler de flere oplysninger for at fuldføre leveringen: chat i Evri-appen, send en e-mail eller ring (se kontaktlisten nedenfor).
 
 ## Mislykket Evri-levering: beskedkort, ParcelShops og pakkebokse
 
@@ -50,20 +50,21 @@ Hvis din sporing nævner en `Evri gateway`, kom pakken fra udlandet: Evri opbeva
 
 ## Evri-pakke forsinket, bortkommet eller beskadiget
 
-**Ingen sporing endnu** betyder blot, at Evri ikke har modtaget pakken. Hvis `We're expecting it` ikke rykker sig, spørg afsenderen; ved enhver anden status uændret i 24 timer, start en chat. Se [hvorfor sporingen stopper med at opdatere](guide:tracking-not-updating) (på engelsk).
+**Ingen sporing endnu** betyder blot, at Evri ikke har modtaget pakken. Hvis `We're expecting it` ikke rykker sig, spørg afsenderen; ved enhver anden status uændret i 24 timer, kontakt Evri. Se [hvorfor sporingen stopper med at opdatere](guide:tracking-not-updating) (på engelsk).
 
 **Venter stadig** efter 7 dage hos Evri? Giv afsenderen besked, da denne har aftalen og kontakter Evri. Hvis du købte hos en erhvervsdrivende, siger Citizens Advice, at leveringen er sælgerens ansvar: sælgeren, ikke dig, bør rykke kureren.
 
-**Leveret, men ikke der.** Spørg din husstand og naboer, og start derefter en chat, så dit lokale depot kan undersøge sagen. Hvis pakken blev efterladt et sted, du ikke havde aftalt, siger Citizens Advice, at det er sælgerens juridiske ansvar at løse det. Mere i [leveret, men ikke modtaget](guide:delivered-not-received) (på engelsk).
+**Leveret, men ikke der.** Spørg din husstand og naboer, og kontakt derefter Evri, så dit lokale depot kan undersøge sagen. Hvis pakken blev efterladt et sted, du ikke havde aftalt, siger Citizens Advice, at det er sælgerens juridiske ansvar at løse det. Mere i [leveret, men ikke modtaget](guide:delivered-not-received) (på engelsk).
 
 **Beskadiget eller bortkommet.** Bed afsenderen om refusion eller erstatningsvare: Evri kan ikke give nogen af delene, og [kun afsenderen kan indgive erstatningskrav](guide:damaged-parcel) (på engelsk). Evri anbefaler, at afsendere indgiver krav inden for 28 dage efter ordren for britiske tjenester og 45 dage for internationale.
 
 ## Evri kontaktnummer og kundeservice
 
-Evri lister disse britiske kanaler (læst 10. november 2026) og ingen for Irland eller andre lande:
+Evri lister disse britiske kanaler (læst 17. december 2026) og ingen for Irland eller andre lande:
 
-- **Chat** 24/7 på [evri.com/contact-us](https://www.evri.com/contact-us) med svar inden for højst 24 timer.
-- **Telefon** 0330 808 5456, åben 24/7, med rådgivere mandag til fredag kl. 8 til 16 og lørdag kl. 8 til 14 (andre Evri-sider opgiver andre tider). Ring fra nummeret knyttet til pakken, eller indtast de sidste 8 cifre i sporingsnummeret, de 7 cifre efter P'et på en ParcelShop-kvittering eller beskedkortnummeret. GOV.UK siger, at 03-numre koster omtrent det samme som 01- og 02-numre.
+- **Chat** med en rådgiver i Evri-appen, når du er logget ind (More, derefter Get help & support).
+- **E-mail** 24/7 med knappen "Email us" på [evri.com/contact-us](https://www.evri.com/contact-us), med svar inden for 4 arbejdstimer.
+- **Telefon** 0330 808 5456, åben 24/7, med rådgivere mandag til fredag kl. 8 til 16 og lørdag kl. 8 til 14 (andre Evri-sider opgiver andre tider). Hav sporingsnummeret, ParcelShop-kvitteringsnummeret (`P` og syv cifre) eller beskedkortnummeret klar: uden et af dem kommer du ifølge Evri måske ikke igennem. En stemmeassistent tager imod opkaldet først, og Evri svarer inden for højst 24 timer. GOV.UK siger, at 03-numre koster omtrent det samme som 01- og 02-numre.
 - **Tell us straight:** hvis Customer Services ikke kunne hjælpe, send en e-mail til noreply.priority@evri.com med det emne for at nå Evris overordnede team.
 
 > Evris e-mails kommer typisk fra @evri.com, @hermes-europe.co.uk eller @myhermes.co.uk; den fulde liste tilføjer @custhelp.com, @globalco.uk, @globaleco.app og underdomæner til alle seks. Dets sms'er kommer kun fra "Evri", aldrig fra et mobilnummer, beder dig aldrig om at ombooke en levering, betale for det eller installere en app, og linker kun til `evri.link`-sporing, som Evri siger alligevel kan forfalskes. Videresend en mistænkelig sms gratis til 7726. Mere i [svindel-sms'er om pakker](guide:delivery-scam-texts) (på engelsk).
@@ -108,7 +109,7 @@ Nej. Evri beder om sporings- eller beskedkortnummeret; postnummeret tilføjes ov
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – hver pakke spores
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – faser fra afhentning til levering, modtagerbeskeder
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – digitale kvitteringer
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri har brug for flere oplysninger, start en chat
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri har brug for flere oplysninger for at levere
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – næste forsøg
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – fastsættes den morgen, underskrifter
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – adresse, dag
@@ -118,7 +119,7 @@ Nej. Evri beder om sporings- eller beskedkortnummeret; postnummeret tilføjes ov
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – e-maildomæner, forkert stavede adresser, svar ikke
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – sidste linje
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – afsenderkrav
-- [Evri: Contact us](https://www.evri.com/contact-us) – chat, telefon, ParcelShop-kvitteringsnummer, Tell us straight-adresse og svar
+- [Evri: Contact us](https://www.evri.com/contact-us) – chat i appen, e-mail, telefon, ParcelShop-kvitteringsnummer, Tell us straight-adresse og svar
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – afsenderen handler
 - [Evri: Home](https://www.evri.com/) – 1-times tidsrum, forsøg
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – sikkert sted, forsøg

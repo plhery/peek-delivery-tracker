@@ -69,7 +69,7 @@ Si le livreur juge qu'il faut être deux (escalier en colimaçon, pas d'ascenseu
 
 ## Problème de livraison C Chez Vous : retard, casse, colis manquant
 
-Ton contrat est avec le magasin. C Chez Vous ne publie ni formulaire de réclamation ni délai : pour le produit, commence par le magasin.
+Ton contrat est avec le magasin. Pour un dommage à la livraison, le [formulaire de contact](https://www.cchezvous.fr/contact) de C Chez Vous propose aux particuliers un choix « Déclarer un sinistre », où tu peux joindre des photos ; ni le formulaire ni la FAQ ne donnent de délai de réclamation. Pour le produit lui-même, commence par le magasin.
 
 **Pas livré le jour prévu.** Attends la fin de ton créneau, puis appelle le service client, qui attend le compte rendu du livreur en fin de tournée. Si la page ne bouge plus depuis des jours, lis [pourquoi un suivi ne bouge plus](guide:tracking-not-updating).
 
@@ -87,7 +87,7 @@ Relevé sur les pages de C Chez Vous :
 - **Personnes sourdes ou malentendantes :** via Acceo, depuis la FAQ.
 - **Page de suivi :** « Modifier la livraison » pour changer la livraison et un bouton pour appeler.
 
-Pas d'e-mail, de chat ni d'adresse postale pour les destinataires. Le [formulaire de contact](https://www.cchezvous.fr/contact) s'adresse aux équipes commerciales, pas aux livraisons. Les questions sur le produit vont au magasin.
+La FAQ et la page contact de C Chez Vous ne donnent ni e-mail, ni chat, ni adresse postale pour les destinataires. Son [formulaire de contact](https://www.cchezvous.fr/contact) a un choix « Particulier » : « Contacter le service client » pour un colis en cours de livraison, avec ton numéro de commande et le site d'achat, ou « Déclarer un sinistre » pour un dommage. Les questions sur le produit vont au magasin.
 
 C Chez Vous ne fait pas partie de GEODIS. Geopost, du groupe La Poste, en détient 80 % et Rhenus 15 %.
 
@@ -127,7 +127,7 @@ Le retour d'un produit défectueux se fait avec le magasin, qui en prend les fra
 - [C Chez Vous : accueil](https://www.cchezvous.fr/) – colis volumineux de plus de 30 kg, e-commerçants, points de retrait
 - [C Chez Vous : À propos](https://www.cchezvous.fr/a-propos) – France et plusieurs pays d'Europe
 - [C Chez Vous : Mentions légales](https://www.cchezvous.fr/mentions-legales) – société, téléphone
-- [C Chez Vous : Contact](https://www.cchezvous.fr/contact) – formulaire pour les équipes commerciales
+- [C Chez Vous : Contact](https://www.cchezvous.fr/contact) – formulaire de contact : service client et déclaration de sinistre pour les particuliers
 - [Geopost : Rhenus Group acquires a 15 per cent stake of C Chez Vous](https://www.geopost.com/en/news/rhenus-group-acquires-a-15-per-cent-stake-of-c-chez-vous-from-geopost/) – actionnaires, 80 % et 15 %
 - [Geopost : About us](https://www.geopost.com/en/about-us/) – Geopost appartient au groupe La Poste
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ce que Peek lit et affiche

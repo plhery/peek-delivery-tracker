@@ -6,7 +6,7 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri on Ühendkuningriigi pakivedaja, varem tuntud kui Hermes UK (nimetati ümber 2022. aasta märtsis) ja nüüd osa Evri Groupist pärast 2025. aasta oktoobri ühinemist DHL eCommerce UK-ga (mis jäeti eraldi võrgustikuks ja nimetatakse ümber Evri Premiumiks). Jälgi koju, Locker-pakiautomaati või ParcelShopi suunduvat pakki lehel [evri.com](https://www.evri.com/track-a-parcel) selle 16-märgilise jälgimisnumbri või 8-kohalise teatisekaardi (calling card) numbriga, või kleebi vöötkood või link ülalolevale väljale. Probleemide puhul, mida klienditeenindus ei suutnud lahendada (0330 808 5456 või 24/7 vestlus), saadab Evri nupp „Tell us straight“ e-kirja ettevõtte kõrgemale juhtkonnale aadressile noreply.priority@evri.com.
+Evri on Ühendkuningriigi pakivedaja, varem tuntud kui Hermes UK (nimetati ümber 2022. aasta märtsis) ja nüüd osa Evri Groupist pärast 2025. aasta oktoobri ühinemist DHL eCommerce UK-ga (mis jäeti eraldi võrgustikuks ja nimetatakse ümber Evri Premiumiks). Jälgi koju, Locker-pakiautomaati või ParcelShopi suunduvat pakki lehel [evri.com](https://www.evri.com/track-a-parcel) selle 16-märgilise jälgimisnumbri või 8-kohalise teatisekaardi (calling card) numbriga, või kleebi vöötkood või link ülalolevale väljale. Probleemide puhul, mida klienditeenindus ei suutnud lahendada (0330 808 5456, e-post või vestlus Evri äpis), saadab Evri nupp „Tell us straight“ e-kirja ettevõtte kõrgemale juhtkonnale aadressile noreply.priority@evri.com.
 
 ## Evri jälgimisnumber: kust seda leida
 
@@ -20,7 +20,7 @@ Evri nimetab seda 16-märgiliseks koodiks või 16-kohaliseks numbriks, kuigi sel
 
 Täht `H`, millele järgnevad ainult numbrid (`H123456789012349`), sobib ka vedajale [Hermes Saksamaal](carrier:hermes-de): lähtu poe nimetatud vedajast. Rahvusvaheliste pakkide jaoks on vaja Evri [rahvusvahelist jälgijat](https://globaleco.app/track/). Pole numbrit? Vaata, [kuidas jälgimisnumbrit leida](guide:find-tracking-number).
 
-**Saatsid paki ise?** Evri väidab, et iga pakk selle võrgustikus on jälgitav, kaasa arvatud Standard-tarne. Sinu 16-kohaline number on Evri e-kirjas ja sinu tellimuste ajaloos lehel evri.com. ParcelShopis anna oma e-posti aadress, et saada jälgimisega digitaalne kviitung: ilma selleta ei saa sa kumbagi, seega pildista etiketti või kirjuta vöötkood üles. Lisa vormistamisel saaja kontaktandmed ja Evri teavitab ka teda. Kui jälgimine pole liikunud 24 tunni jooksul Next Day puhul või 5 päeva jooksul Standardi puhul, palub Evri saatjatel alustada vestlust.
+**Saatsid paki ise?** Evri väidab, et iga pakk selle võrgustikus on jälgitav, kaasa arvatud Standard-tarne. Sinu 16-kohaline number on Evri e-kirjas ja sinu tellimuste ajaloos lehel evri.com. ParcelShopis anna oma e-posti aadress, et saada jälgimisega digitaalne kviitung: ilma selleta ei saa sa kumbagi, seega pildista etiketti või kirjuta vöötkood üles. Lisa vormistamisel saaja kontaktandmed ja Evri teavitab ka teda. Kui jälgimine pole liikunud 24 tunni jooksul Next Day puhul või 5 päeva jooksul Standardi puhul, palub Evri saatjatel võtta ühendust klienditeenindusega.
 
 ## Mida Evri jälgimisstaatused tähendavad
 
@@ -32,7 +32,7 @@ Evri jälgimine näitab iga etappi paki teekonnal alates pealekorjest kuni kohal
 | `on its way` (ParcelShopi tarne) | Pakk liigub läbi Evri ladude sinu ParcelShopi poole. Kui see on järeletulemiseks valmis, saad SMS-i või e-kirja. |
 | `On its way back to the retailer` | Tagastuse viimane uuendus: Evri on selle poele tagasi andnud ega saada rohkem teateid. |
 
-Kui jälgimises mainitakse `Evri gateway`, tuli pakk välismaalt: Evri hoiab seda seal tollivormistuse ajal ja saadab seejärel edasi jaotuskeskusesse (vaata [tollis kinni peetud pakid](guide:customs)). Kui Evri palub sul ühendust võtta, vajab ta tarne lõpuleviimiseks lisateavet: alusta vestlust lehel evri.com.
+Kui jälgimises mainitakse `Evri gateway`, tuli pakk välismaalt: Evri hoiab seda seal tollivormistuse ajal ja saadab seejärel edasi jaotuskeskusesse (vaata [tollis kinni peetud pakid](guide:customs)). Kui Evri palub sul ühendust võtta, vajab ta tarne lõpuleviimiseks lisateavet: kirjuta vestluses Evri äpis, saada e-kiri või helista (vaata allolevat kontaktide loendit).
 
 ## Luhtunud Evri tarne: teatisekaardid, ParcelShopid ja pakiautomaadid
 
@@ -50,20 +50,21 @@ Kui jälgimises mainitakse `Evri gateway`, tuli pakk välismaalt: Evri hoiab sed
 
 ## Evri pakk hilineb, on kadunud või kahjustatud
 
-**Jälgimist veel pole** tähendab lihtsalt, et Evri pole pakki veel kätte saanud. Kui `We're expecting it` ei muutu, küsi saatjalt; iga muu staatuse puhul, mis pole 24 tundi muutunud, alusta vestlust. Vaata, [miks jälgimine lakkab uuenemast](guide:tracking-not-updating).
+**Jälgimist veel pole** tähendab lihtsalt, et Evri pole pakki veel kätte saanud. Kui `We're expecting it` ei muutu, küsi saatjalt; iga muu staatuse puhul, mis pole 24 tundi muutunud, võta Evriga ühendust. Vaata, [miks jälgimine lakkab uuenemast](guide:tracking-not-updating).
 
 **Ootad endiselt** pärast 7 päeva Evri käes? Anna teada saatjale, kellel on leping ja kes võtab Evriga ühendust. Kui ostsid ettevõttelt, ütleb Citizens Advice, et kohaletoimetamine on müüja vastutus: vedajaga peab asju ajama müüja, mitte sina.
 
-**Märgitud kohaletoimetatuks, aga pakki pole.** Küsi pereliikmetelt ja naabritelt, seejärel alusta vestlust, et kohalik ladu saaks asja uurida. Kui pakk jäeti kohta, millega sa ei olnud nõustunud, ütleb Citizens Advice, et probleemi lahendamine on müüja seadusjärgne kohustus. Lähemalt artiklis [kohale toimetatud, kuid kätte saamata](guide:delivered-not-received).
+**Märgitud kohaletoimetatuks, aga pakki pole.** Küsi pereliikmetelt ja naabritelt, seejärel võta Evriga ühendust, et kohalik ladu saaks asja uurida. Kui pakk jäeti kohta, millega sa ei olnud nõustunud, ütleb Citizens Advice, et probleemi lahendamine on müüja seadusjärgne kohustus. Lähemalt artiklis [kohale toimetatud, kuid kätte saamata](guide:delivered-not-received).
 
 **Kahjustatud või kadunud.** Küsi saatjalt raha tagasi või asendustoodet: Evri ei saa pakkuda kumbagi ja [nõude saab esitada ainult saatja](guide:damaged-parcel). Evri soovitab saatjatel esitada nõue 28 päeva jooksul alates tellimusest Ühendkuningriigi teenuste puhul ja 45 päeva jooksul rahvusvaheliste puhul.
 
 ## Evri kontaktnumber ja klienditeenindus
 
-Evri loetleb need Ühendkuningriigi kanalid (loetud 2026. aasta 10. novembril), ja mitte ühtegi Iirimaale ega teistele riikidele:
+Evri loetleb need Ühendkuningriigi kanalid (loetud 2026. aasta 17. detsembril), ja mitte ühtegi Iirimaale ega teistele riikidele:
 
-- **Vestlus (Chat)** 24/7 lehel [evri.com/contact-us](https://www.evri.com/contact-us), vastusega 24 tunni jooksul või kiiremini.
-- **Telefon** 0330 808 5456, avatud 24/7, nõustajatega esmaspäevast reedeni 8–16 ja laupäeval 8–14 (teised Evri lehed erinevad). Helista pakiga seotud numbrilt või sisesta jälgimisnumbri viimased 8 numbrit, 7 numbrit pärast P-tähte ParcelShopi kviitungil või teatisekaardi number. GOV.UK andmetel maksavad 03-numbrid umbes sama palju kui 01- ja 02-numbrid.
+- **Vestlus (Chat)** nõustajaga Evri äpis pärast sisselogimist (More, seejärel Get help & support).
+- **E-post** 24/7 nupuga „Email us“ lehel [evri.com/contact-us](https://www.evri.com/contact-us), vastusega 4 töötunni jooksul.
+- **Telefon** 0330 808 5456, avatud 24/7, nõustajatega esmaspäevast reedeni 8–16 ja laupäeval 8–14 (teised Evri lehed erinevad). Hoia jälgimisnumber, ParcelShopi kviitungi number (`P` ja seitse numbrit) või teatisekaardi number valmis: ilma nendeta ei pruugi sa Evri sõnul läbi pääseda. Kõigepealt võtab kõne vastu häälassistent ja Evri vastab 24 tunni jooksul või kiiremini. GOV.UK andmetel maksavad 03-numbrid umbes sama palju kui 01- ja 02-numbrid.
 - **Tell us straight:** kui klienditeenindus ei saanud aidata, saada e-kiri aadressile noreply.priority@evri.com selle teemareaga, et võtta ühendust Evri kõrgema juhtkonnaga.
 
 > Evri e-kirjad tulevad tavaliselt domeenidelt @evri.com, @hermes-europe.co.uk või @myhermes.co.uk; täielik loend lisab @custhelp.com, @globalco.uk, @globaleco.app ja kõigi kuue alamdomeenid. Selle SMS-id tulevad ainult saatjalt „Evri“, mitte kunagi mobiilinumbrilt, ei palu sul kunagi tarnet ümber ajastada, selle eest maksta ega äppi paigaldada ning viivad ainult `evri.link` jälgimisele, mida Evri sõnul saab siiski võltsida. Edasta kahtlane SMS tasuta numbrile 7726. Lähemalt artiklis [petu-SMS-id pakkide kohta](guide:delivery-scam-texts).
@@ -108,7 +109,7 @@ Ei. Evri küsib jälgimis- või teatisekaardi numbrit; postiindeks lisatakse sel
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – iga pakk on jälgitav
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – etapid pealekorjest kohaletoimetamiseni, saaja teavitused
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – digitaalsed kviitungid
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri vajab lisateavet, alusta vestlust
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri vajab tarneks lisateavet
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – järgmine katse
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – määratakse samal hommikul, allkirjad
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – aadress, päev
@@ -118,7 +119,7 @@ Ei. Evri küsib jälgimis- või teatisekaardi numbrit; postiindeks lisatakse sel
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – e-posti domeenid, valesti kirjutatud aadressid, ära vasta
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – viimane rida
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – saatja nõuded
-- [Evri: Contact us](https://www.evri.com/contact-us) – vestlus, telefon, ParcelShopi kviitungi number, Tell us straight aadress ja vastused
+- [Evri: Contact us](https://www.evri.com/contact-us) – vestlus äpis, e-post, telefon, ParcelShopi kviitungi number, Tell us straight aadress ja vastused
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – tegutseb saatja
 - [Evri: Home](https://www.evri.com/) – 1-tunnine ajavahemik, katsed
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – turvaline koht, katsed

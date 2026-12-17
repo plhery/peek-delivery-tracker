@@ -69,7 +69,7 @@ Si el repartidor considera que hacen falta dos personas (escalera de caracol, si
 
 ## Pedido de C Chez Vous retrasado, dañado o incompleto
 
-Tu contrato es con la tienda. C Chez Vous no publica formulario ni plazo de reclamación, así que para todo lo relativo al producto empieza por la tienda.
+Tu contrato es con la tienda. Para un daño en la entrega, el [formulario de contacto](https://www.cchezvous.fr/contact) de C Chez Vous ofrece a los particulares la opción «Déclarer un sinistre» (declarar un daño), con espacio para fotos; ni el formulario ni las preguntas frecuentes dan un plazo de reclamación. Para el producto en sí, empieza por la tienda.
 
 **No entregado el día previsto.** Espera al final de tu franja horaria y luego llama a atención al cliente, que aguarda el informe del conductor al terminar la ruta. Si la página lleva días sin cambiar, consulta [seguimiento que no se actualiza](guide:tracking-not-updating).
 
@@ -87,7 +87,7 @@ Según consta en las páginas de C Chez Vous:
 - **Personas sordas o con dificultad auditiva:** mediante Acceo, enlazado desde las preguntas frecuentes.
 - **Página de seguimiento:** «Modifier la livraison» para cambiar la entrega y un botón para llamar.
 
-No se publica correo electrónico, chat ni dirección postal para destinatarios. El [formulario de contacto](https://www.cchezvous.fr/contact) es para los equipos comerciales, no para entregas. Las consultas sobre el producto van a la tienda.
+Las preguntas frecuentes y la página de contacto de C Chez Vous no dan correo electrónico, chat ni dirección postal para destinatarios. Su [formulario de contacto](https://www.cchezvous.fr/contact) tiene la opción «Particulier» (particular): «Contacter le service client» para un pedido en camino, con tu número de pedido y el nombre de la tienda, o «Déclarer un sinistre» para declarar un daño. Las consultas sobre el producto van a la tienda.
 
 C Chez Vous no forma parte de GEODIS. Geopost, del grupo La Poste, posee el 80 % y Rhenus el 15 %.
 
@@ -123,7 +123,7 @@ Puede hacerlo. C Chez Vous entrega de lunes a domingo según tu zona y el servic
 - [C Chez Vous: página principal](https://www.cchezvous.fr/) – envíos voluminosos de más de 30 kg, tiendas online, puntos de recogida
 - [C Chez Vous: À propos](https://www.cchezvous.fr/a-propos) – Francia y varios países europeos
 - [C Chez Vous: Mentions légales](https://www.cchezvous.fr/mentions-legales) – empresa, número de teléfono
-- [C Chez Vous: Contact](https://www.cchezvous.fr/contact) – formulario para equipos comerciales
+- [C Chez Vous: Contact](https://www.cchezvous.fr/contact) – formulario de contacto: atención al cliente y declaración de daños para particulares
 - [Geopost: Rhenus Group acquires a 15 per cent stake of C Chez Vous](https://www.geopost.com/en/news/rhenus-group-acquires-a-15-per-cent-stake-of-c-chez-vous-from-geopost/) – accionariado, 80 % y 15 %
 - [Geopost: About us](https://www.geopost.com/en/about-us/) – Geopost pertenece a La Poste Groupe
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – lo que Peek lee, reconoce y muestra

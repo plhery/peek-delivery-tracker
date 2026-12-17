@@ -20,7 +20,7 @@ Evri 称其为 16 位字符代码或 16 位数字，不过它自己的示例里�
 
 以 `H` 开头后接纯数字的单号（如 `H482910573648293`）也符合[德国 Hermes](carrier:hermes-de) 的格式，请以商家邮件中写明的承运商为准。国际包裹需在 Evri 的[国际查件页面](https://globaleco.app/track/)查询。找不到单号？参考[如何查找快递单号](guide:find-tracking-number)（英文）。
 
-**自己寄出的包裹？** Evri 表示其网络内每票包裹均带追踪，包括标准件（Standard）。16 位单号位于 Evri 确认邮件及 evri.com 订单记录中。在 ParcelShop 寄件时请留下邮箱以获取含单号的数字回执——不留邮箱则没有回执也没有单号，请务必拍下面单或记下条码。下单时填写收件人联系方式，Evri 也会同步通知对方。如果次日达（Next Day）满 24 小时或标准件满 5 天没有更新，Evri 建议寄件人发起在线聊天。
+**自己寄出的包裹？** Evri 表示其网络内每票包裹均带追踪，包括标准件（Standard）。16 位单号位于 Evri 确认邮件及 evri.com 订单记录中。在 ParcelShop 寄件时请留下邮箱以获取含单号的数字回执——不留邮箱则没有回执也没有单号，请务必拍下面单或记下条码。下单时填写收件人联系方式，Evri 也会同步通知对方。如果次日达（Next Day）满 24 小时或标准件满 5 天没有更新，Evri 建议寄件人联系客服。
 
 ## Evri 英文物流状态含义
 
@@ -32,7 +32,7 @@ Evri 查件页面展示包裹从揽收到签收的每个阶段。以下为 Evri 
 | `on its way`（ParcelShop 派送） | 正在 Evri 各网点中转运往你的 ParcelShop，到店可取时会收到短信或邮件通知。 |
 | `On its way back to the retailer` | 退货包裹的最后一条动态：Evri 已将包裹交还商家，后续不再更新。 |
 
-如果轨迹提到 `Evri gateway`，说明包裹来自境外：Evri 会在该口岸暂存直至清关完成，随后转往分拣枢纽（见[包裹卡在海关怎么办](guide:customs)（英文））。若 Evri 提示要求你联系它，说明需要补充信息才能完成派送，请在 evri.com 发起在线聊天。
+如果轨迹提到 `Evri gateway`，说明包裹来自境外：Evri 会在该口岸暂存直至清关完成，随后转往分拣枢纽（见[包裹卡在海关怎么办](guide:customs)（英文））。若 Evri 提示要求你联系它，说明需要补充信息才能完成派送，请通过 Evri 应用内聊天、邮件或电话联系（见下方联系方式）。
 
 ## Evri 派送未成功：通知卡、ParcelShop 自提点与自提柜
 
@@ -50,11 +50,11 @@ Evri 查件页面展示包裹从揽收到签收的每个阶段。以下为 Evri 
 
 ## Evri 包裹延误、丢失或破损
 
-**暂无追踪记录**只说明 Evri 尚未收到包裹。如果 `We're expecting it` 迟迟不动，请询问寄件人；其他状态超过 24 小时无变化，请在其网站发起在线聊天。详见[物流长时间不更新怎么办](guide:tracking-not-updating)（英文）。
+**暂无追踪记录**只说明 Evri 尚未收到包裹。如果 `We're expecting it` 迟迟不动，请询问寄件人；其他状态超过 24 小时无变化，请联系 Evri。详见[物流长时间不更新怎么办](guide:tracking-not-updating)（英文）。
 
 **等待超过 7 天**仍未送达？请通知寄件人，由持有承运合同的寄件人联系 Evri。Citizens Advice 指出，如果是向商家网购，交货是卖家的责任，应由卖家而非买家追查快递。
 
-**显示已签收但未收到。** 先询问家人与邻居，随后发起在线聊天让当地网点调查。若包裹被放在你从未同意的位置，Citizens Advice 指出依法应由卖家负责解决。更多见[显示已签收但未收到包裹](guide:delivered-not-received)（英文）。
+**显示已签收但未收到。** 先询问家人与邻居，随后联系 Evri，让当地网点调查。若包裹被放在你从未同意的位置，Citizens Advice 指出依法应由卖家负责解决。更多见[显示已签收但未收到包裹](guide:delivered-not-received)（英文）。
 
 **破损或丢失。** 直接向寄件人申请退款或补发：Evri 既不直接退款也不补发，且[仅寄件人可发起理赔](guide:damaged-parcel)（英文）。Evri 建议寄件人在下单后 28 天内（英国境内）或 45 天内（国际件）提出索赔。
 
@@ -62,8 +62,9 @@ Evri 查件页面展示包裹从揽收到签收的每个阶段。以下为 Evri 
 
 以下为 Evri 公布的英国客服渠道（未列出爱尔兰或其他地区渠道）：
 
-- **在线聊天：** 全天候 24/7 开放于 [evri.com/contact-us](https://www.evri.com/contact-us)，24 小时内回复。
-- **电话：** 0330 808 5456，全天 24 小时接通，人工客服时间为周一至周五 8:00 至 16:00、周六 8:00 至 14:00（Evri 其他页面说法不同）。请用绑定包裹的号码拨打，或按键输入运单号后 8 位、ParcelShop 回执上 P 字母后的 7 位数字或 8 位通知卡号。GOV.UK 说明 03 开头号码资费与 01/02 普通固话大致相同。
+- **应用内聊天：** 登录 Evri 应用后与人工客服聊天（依次点 More、Get help & support）。
+- **邮件：** 全天 24 小时可通过 [evri.com/contact-us](https://www.evri.com/contact-us) 上的 “Email us” 按钮发送，4 个工作小时内回复。
+- **电话：** 0330 808 5456，全天 24 小时接通，人工客服时间为周一至周五 8:00 至 16:00、周六 8:00 至 14:00（Evri 其他页面说法不同）。请备好运单号、ParcelShop 回执号（`P` 加 7 位数字）或通知卡号：Evri 表示，没有这些号码可能无法接通。来电先由语音助手接听，Evri 会在 24 小时内回复。GOV.UK 说明 03 开头号码资费与 01/02 普通固话大致相同。
 - **高级团队反馈（Tell us straight）：** 若普通客服未能解决，可发邮件至 noreply.priority@evri.com，邮件主题写明 “Tell us straight” 以直达 Evri 高级处理团队。
 
 > Evri 官方邮件通常来自 @evri.com、@hermes-europe.co.uk 或 @myhermes.co.uk；完整清单还包括 @custhelp.com、@globalco.uk、@globaleco.app 及这六个域名的子域名。官方短信发件人仅为 “Evri”，绝不来自手机号，绝不要求改期、付改派费或安装应用，且链接仅指向 `evri.link`（但 Evri 也提醒该链接可能被仿冒）。可疑短信可免费转发至 7726 举报。详见[防范快递诈骗短信](guide:delivery-scam-texts)（英文）。
@@ -108,7 +109,7 @@ Evri 表示收到包裹后通常 1 至 3 天送达，取决于寄件人所选服
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – 全网包裹可追踪
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – 揽收到签收各阶段与收件人通知
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – 数字回执说明
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – 需要补充信息时发起在线聊天
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri 需要补充信息才能派送
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – 次日重派说明
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – 当天早晨确定时间窗及签收件限制
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – 改址与改期限制
@@ -118,7 +119,7 @@ Evri 表示收到包裹后通常 1 至 3 天送达，取决于寄件人所选服
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – 邮箱域名、拼写仿冒与切勿回复
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – 退货最后更新文案
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – 寄件人理赔流程
-- [Evri: Contact us](https://www.evri.com/contact-us) – 聊天、电话、ParcelShop 回执号及 Tell us straight 邮箱与回复时限
+- [Evri: Contact us](https://www.evri.com/contact-us) – 应用内聊天、邮件、电话、ParcelShop 回执号及 Tell us straight 邮箱与回复时限
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – 寄件人发起处理
 - [Evri: Home](https://www.evri.com/) – 1 小时时间窗与派送次数
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – 安全放置点与三次尝试

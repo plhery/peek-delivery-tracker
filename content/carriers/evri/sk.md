@@ -6,7 +6,7 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri je britský balíkový dopravca predtým známy ako Hermes UK (premenovaný v marci 2022) a dnes súčasť skupiny Evri Group po zlúčení s DHL eCommerce UK v októbri 2025 (tá zostáva samostatnou sieťou, ktorá sa premenúva na Evri Premium). Zásielku domov, do boxu Locker alebo do ParcelShopu sledujte na [evri.com](https://www.evri.com/track-a-parcel) pomocou jej 16-znakového sledovacieho čísla alebo 8-miestneho čísla z oznámenia o pokuse o doručenie (calling card), prípadne vložte čiarový kód alebo odkaz vyššie. Pri problémoch, ktoré nevyriešil zákaznícky servis (0330 808 5456 alebo chat 24/7), tlačidlo „Tell us straight“ na stránke Evri odošle e-mail nadriadenému tímu na adresu noreply.priority@evri.com.
+Evri je britský balíkový dopravca predtým známy ako Hermes UK (premenovaný v marci 2022) a dnes súčasť skupiny Evri Group po zlúčení s DHL eCommerce UK v októbri 2025 (tá zostáva samostatnou sieťou, ktorá sa premenúva na Evri Premium). Zásielku domov, do boxu Locker alebo do ParcelShopu sledujte na [evri.com](https://www.evri.com/track-a-parcel) pomocou jej 16-znakového sledovacieho čísla alebo 8-miestneho čísla z oznámenia o pokuse o doručenie (calling card), prípadne vložte čiarový kód alebo odkaz vyššie. Pri problémoch, ktoré nevyriešil zákaznícky servis (0330 808 5456, e-mail alebo chat v aplikácii Evri), tlačidlo „Tell us straight“ na stránke Evri odošle e-mail nadriadenému tímu na adresu noreply.priority@evri.com.
 
 ## Sledovacie číslo Evri: kde ho nájsť
 
@@ -20,7 +20,7 @@ Evri ho nazýva 16-znakovým kódom aj 16-miestnym číslom, hoci jeho vlastný 
 
 Písmeno `H` nasledované len číslicami (`H123456789012349`) zodpovedá aj spoločnosti [Hermes v Nemecku](carrier:hermes-de): riaďte sa dopravcom, ktorého uvádza obchod. Medzinárodné zásielky potrebujú [medzinárodné sledovanie Evri](https://globaleco.app/track/). Nemáte číslo? Pozrite si, [ako nájsť sledovacie číslo](guide:find-tracking-number).
 
-**Posielali ste zásielku sami?** Evri uvádza, že každá zásielka v jeho sieti je sledovaná vrátane doručenia Standard. Vaše 16-miestne číslo je v e-maile od Evri a v histórii objednávok na evri.com. V ParcelShope uveďte svoju e-mailovú adresu, aby ste dostali digitálny doklad so sledovaním: bez nej nedostanete ani jedno, preto si štítok odfoťte alebo si čiarový kód opíšte. Pri objednávaní pridajte kontakty príjemcu a Evri upozorní aj jeho. Ak sa sledovanie nepohlo 24 hodín pri službe Next Day alebo 5 dní pri službe Standard, Evri žiada odosielateľov, aby spustili chat.
+**Posielali ste zásielku sami?** Evri uvádza, že každá zásielka v jeho sieti je sledovaná vrátane doručenia Standard. Vaše 16-miestne číslo je v e-maile od Evri a v histórii objednávok na evri.com. V ParcelShope uveďte svoju e-mailovú adresu, aby ste dostali digitálny doklad so sledovaním: bez nej nedostanete ani jedno, preto si štítok odfoťte alebo si čiarový kód opíšte. Pri objednávaní pridajte kontakty príjemcu a Evri upozorní aj jeho. Ak sa sledovanie nepohlo 24 hodín pri službe Next Day alebo 5 dní pri službe Standard, Evri žiada odosielateľov, aby kontaktovali zákaznícky servis.
 
 ## Čo znamenajú stavy sledovania Evri
 
@@ -32,7 +32,7 @@ Sledovanie Evri ukazuje každú fázu cesty balíka od vyzdvihnutia po doručeni
 | `on its way` (doručenie do ParcelShopu) | Zásielka sa presúva cez depá Evri do vášho ParcelShopu. Keď bude pripravená na vyzdvihnutie, dostanete SMS alebo e-mail. |
 | `On its way back to the retailer` | Posledná aktualizácia pri vratke: Evri ju odovzdalo späť obchodu a ďalšie správy už neposiela. |
 
-Ak sledovanie spomína `Evri gateway`, zásielka prišla zo zahraničia: Evri ju tam drží počas colného konania a potom ju pošle do triediaceho centra (pozrite [zásielky zadržané na colnici](guide:customs)). Ak vás Evri žiada o kontaktovanie, potrebuje na dokončenie doručenia ďalšie údaje: spustite chat na evri.com.
+Ak sledovanie spomína `Evri gateway`, zásielka prišla zo zahraničia: Evri ju tam drží počas colného konania a potom ju pošle do triediaceho centra (pozrite [zásielky zadržané na colnici](guide:customs)). Ak vás Evri žiada o kontaktovanie, potrebuje na dokončenie doručenia ďalšie údaje: použite chat v aplikácii Evri, e-mail alebo telefón (pozrite zoznam kontaktov nižšie).
 
 ## Zmeškané doručenie Evri: oznámenia, ParcelShopy a boxy
 
@@ -50,20 +50,21 @@ Ak sledovanie spomína `Evri gateway`, zásielka prišla zo zahraničia: Evri ju
 
 ## Meškajúca, stratená alebo poškodená zásielka Evri
 
-**Zatiaľ žiadne sledovanie** znamená len to, že Evri zásielku ešte nedostalo. Ak sa stav `We're expecting it` nemení, opýtajte sa odosielateľa; pri akomkoľvek inom stave bez zmeny po 24 hodinách spustite chat. Pozrite [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating).
+**Zatiaľ žiadne sledovanie** znamená len to, že Evri zásielku ešte nedostalo. Ak sa stav `We're expecting it` nemení, opýtajte sa odosielateľa; pri akomkoľvek inom stave bez zmeny po 24 hodinách kontaktujte Evri. Pozrite [prečo sa sledovanie prestane aktualizovať](guide:tracking-not-updating).
 
 **Stále čakáte** po 7 dňoch u Evri? Informujte odosielateľa, ktorý má zmluvu a kontaktuje Evri. Ak ste nakupovali od firmy, Citizens Advice uvádza, že za doručenie zodpovedá predajca: dopravcu má urgovať predajca, nie vy.
 
-**Doručené, ale balík chýba.** Opýtajte sa v domácnosti a u susedov, potom spustite chat, aby to miestne depo mohlo preveriť. Ak bola zásielka zanechaná na mieste, s ktorým ste nesúhlasili, Citizens Advice uvádza, že vyriešenie je zákonnou povinnosťou predajcu. Viac nájdete v článku [doručené, ale nedostané](guide:delivered-not-received).
+**Doručené, ale balík chýba.** Opýtajte sa v domácnosti a u susedov, potom kontaktujte Evri, aby to miestne depo mohlo preveriť. Ak bola zásielka zanechaná na mieste, s ktorým ste nesúhlasili, Citizens Advice uvádza, že vyriešenie je zákonnou povinnosťou predajcu. Viac nájdete v článku [doručené, ale nedostané](guide:delivered-not-received).
 
 **Poškodená alebo stratená.** Požiadajte odosielateľa o vrátenie peňazí alebo náhradu: Evri nemôže poskytnúť ani jedno a [reklamáciu môže podať iba odosielateľ](guide:damaged-parcel). Evri odporúča odosielateľom uplatniť reklamáciu do 28 dní od objednávky pre britské služby a do 45 dní pre medzinárodné.
 
 ## Kontaktné číslo a zákaznícky servis Evri
 
-Evri uvádza tieto britské kanály (overené 10. novembra 2026) a žiadne pre Írsko ani iné krajiny:
+Evri uvádza tieto britské kanály (overené 17. decembra 2026) a žiadne pre Írsko ani iné krajiny:
 
-- **Chat** 24/7 na [evri.com/contact-us](https://www.evri.com/contact-us) s odpoveďou do 24 hodín alebo skôr.
-- **Telefón** 0330 808 5456, v prevádzke 24/7, s operátormi od pondelka do piatka 8:00–16:00 a v sobotu 8:00–14:00 (iné stránky Evri sa líšia). Volajte z čísla priradeného k zásielke alebo zadajte posledných 8 číslic sledovacieho čísla, 7 číslic za písmenom P na doklade z ParcelShopu alebo číslo z oznámenia o pokuse o doručenie. GOV.UK uvádza, že čísla 03 stoja približne rovnako ako čísla 01 a 02.
+- **Chat** s operátorom v aplikácii Evri po prihlásení (More, potom Get help & support).
+- **E-mail** 24/7 cez tlačidlo „Email us“ na [evri.com/contact-us](https://www.evri.com/contact-us) s odpoveďou do 4 pracovných hodín alebo skôr.
+- **Telefón** 0330 808 5456, v prevádzke 24/7, s operátormi od pondelka do piatka 8:00–16:00 a v sobotu 8:00–14:00 (iné stránky Evri sa líšia). Majte pripravené sledovacie číslo, číslo dokladu z ParcelShopu (`P` a sedem číslic) alebo číslo z oznámenia o pokuse o doručenie: ak nemáte ani jedno z nich, podľa Evri sa nemusíte dovolať. Najprv odpovedá hlasový asistent a Evri odpovie do 24 hodín alebo skôr. GOV.UK uvádza, že čísla 03 stoja približne rovnako ako čísla 01 a 02.
 - **Tell us straight:** ak zákaznícky servis nedokázal pomôcť, napíšte na noreply.priority@evri.com s týmto predmetom, aby ste sa spojili s nadriadeným tímom Evri.
 
 > E-maily od Evri zvyčajne prichádzajú z domén @evri.com, @hermes-europe.co.uk alebo @myhermes.co.uk; úplný zoznam pridáva @custhelp.com, @globalco.uk, @globaleco.app a subdomény všetkých šiestich. Jeho SMS prichádzajú iba od odosielateľa „Evri“, nikdy z mobilného čísla, nikdy vás nežiadajú o preplánovanie doručenia, zaplatenie zaň ani inštaláciu aplikácie a odkazujú len na sledovanie `evri.link`, o ktorom Evri upozorňuje, že sa aj tak dá sfalšovať. Podozrivú SMS prepošlite bezplatne na číslo 7726. Viac nájdete v článku [podvodné SMS o zásielkach](guide:delivery-scam-texts).
@@ -108,7 +109,7 @@ Nie. Evri vyžaduje sledovacie číslo alebo číslo z oznámenia o pokuse o dor
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – každá zásielka sledovaná
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – fázy od vyzdvihnutia po doručenie, upozornenia príjemcovi
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – digitálne doklady
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri potrebuje ďalšie údaje, spustiť chat
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri potrebuje na doručenie ďalšie údaje
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – ďalší pokus
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – stanovuje sa v to ráno, podpisy
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – adresa, deň
@@ -118,7 +119,7 @@ Nie. Evri vyžaduje sledovacie číslo alebo číslo z oznámenia o pokuse o dor
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – e-mailové domény, skomolené adresy, neodpovedať
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – posledný riadok
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – reklamácie odosielateľa
-- [Evri: Contact us](https://www.evri.com/contact-us) – chat, telefón, číslo dokladu z ParcelShopu, adresa Tell us straight a odpovede
+- [Evri: Contact us](https://www.evri.com/contact-us) – chat v aplikácii, e-mail, telefón, číslo dokladu z ParcelShopu, adresa Tell us straight a odpovede
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – koná odosielateľ
 - [Evri: Home](https://www.evri.com/) – 1-hodinové okno, pokusy
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – bezpečné miesto, pokusy

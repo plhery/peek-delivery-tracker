@@ -6,7 +6,7 @@ published: 2026-11-28
 updated: 2026-11-28
 ---
 
-Evri is de Britse pakketvervoerder die voorheen bekendstond als Hermes UK (hernoemd in maart 2022) en nu deel uitmaakt van de Evri Group na de fusie in oktober 2025 met DHL eCommerce UK (dat als afzonderlijk netwerk behouden blijft en wordt hernoemd naar Evri Premium). Volg een thuis-, Locker- of ParcelShop-pakket op [evri.com](https://www.evri.com/track-a-parcel) met het 16-teken trackingnummer of een 8-cijferig niet-thuisbriefjenummer, of plak de barcode of link hierboven. Voor problemen die de klantenservice (0330 808 5456 of 24/7-chat) niet oplost, stuurt de knop "Tell us straight" van Evri een e-mail naar het hogere team via noreply.priority@evri.com.
+Evri is de Britse pakketvervoerder die voorheen bekendstond als Hermes UK (hernoemd in maart 2022) en nu deel uitmaakt van de Evri Group na de fusie in oktober 2025 met DHL eCommerce UK (dat als afzonderlijk netwerk behouden blijft en wordt hernoemd naar Evri Premium). Volg een thuis-, Locker- of ParcelShop-pakket op [evri.com](https://www.evri.com/track-a-parcel) met het 16-teken trackingnummer of een 8-cijferig niet-thuisbriefjenummer, of plak de barcode of link hierboven. Voor problemen die de klantenservice (0330 808 5456, e-mail of chat in de Evri-app) niet oplost, stuurt de knop "Tell us straight" van Evri een e-mail naar het hogere team via noreply.priority@evri.com.
 
 ## Evri-trackingnummer: waar je het vindt
 
@@ -20,7 +20,7 @@ Evri noemt het een 16-tekencode of een 16-cijferig nummer, hoewel het eigen voor
 
 Een `H` gevolgd door uitsluitend cijfers (`H482917364058293`) past ook bij [Hermes in Duitsland](carrier:hermes-de): ga af op de vervoerder die de webshop noemt. Voor internationale pakketten heb je de [internationale tracker van Evri](https://globaleco.app/track/) nodig. Geen nummer? Zie [hoe je een trackingnummer vindt](guide:find-tracking-number) (in het Engels).
 
-**Zelf verstuurd?** Volgens Evri wordt elk pakket in het netwerk gevolgd, inclusief Standard-bezorging. Je 16-cijferige nummer staat in de e-mail van Evri en in je bestelgeschiedenis op evri.com. Geef bij een ParcelShop je e-mailadres op om de digitale bon met tracking te ontvangen: zonder dat adres krijg je geen van beide, dus fotografeer het label of noteer de barcode. Voeg bij het boeken de contactgegevens van de ontvanger toe, dan stuurt Evri ook die persoon meldingen. Beweegt de tracking al 24 uur niet bij Next Day, of 5 dagen bij Standard, dan vraagt Evri afzenders een chat te starten.
+**Zelf verstuurd?** Volgens Evri wordt elk pakket in het netwerk gevolgd, inclusief Standard-bezorging. Je 16-cijferige nummer staat in de e-mail van Evri en in je bestelgeschiedenis op evri.com. Geef bij een ParcelShop je e-mailadres op om de digitale bon met tracking te ontvangen: zonder dat adres krijg je geen van beide, dus fotografeer het label of noteer de barcode. Voeg bij het boeken de contactgegevens van de ontvanger toe, dan stuurt Evri ook die persoon meldingen. Beweegt de tracking al 24 uur niet bij Next Day, of 5 dagen bij Standard, dan vraagt Evri afzenders contact op te nemen met de klantenservice.
 
 ## Wat de trackingstatussen van Evri betekenen
 
@@ -32,7 +32,7 @@ De tracking van Evri toont elke fase van de reis van een pakket, van ophalen tot
 | `on its way` (ParcelShop-bezorging) | Het gaat via de depots van Evri richting jouw ParcelShop. Je krijgt een sms of e-mail zodra het klaarligt om af te halen. |
 | `On its way back to the retailer` | De laatste update van een retour: Evri heeft het pakket weer overgedragen aan de webshop en stuurt daarna geen updates meer. |
 
-Als je tracking een `Evri gateway` noemt, komt het pakket uit het buitenland: Evri houdt het daar vast tijdens de douaneafhandeling en stuurt het daarna door naar een hub (zie [pakketten vast bij de douane](guide:customs), in het Engels). Als Evri vraagt om contact op te nemen, heeft het meer informatie nodig om de bezorging af te ronden: start een chat op evri.com.
+Als je tracking een `Evri gateway` noemt, komt het pakket uit het buitenland: Evri houdt het daar vast tijdens de douaneafhandeling en stuurt het daarna door naar een hub (zie [pakketten vast bij de douane](guide:customs), in het Engels). Als Evri vraagt om contact op te nemen, heeft het meer informatie nodig om de bezorging af te ronden: chat in de Evri-app, mail of bel (zie de contactlijst hieronder).
 
 ## Gemiste bezorging van Evri: kaartjes, ParcelShops en kluizen
 
@@ -50,20 +50,21 @@ Als je tracking een `Evri gateway` noemt, komt het pakket uit het buitenland: Ev
 
 ## Evri-pakket te laat, kwijt of beschadigd
 
-**Nog geen tracking** betekent simpelweg dat Evri het pakket nog niet heeft ontvangen. Als `We're expecting it` niet verandert, vraag het aan de afzender; start bij elke andere status die 24 uur onveranderd blijft een chat. Zie [waarom tracking stopt met updaten](guide:tracking-not-updating) (in het Engels).
+**Nog geen tracking** betekent simpelweg dat Evri het pakket nog niet heeft ontvangen. Als `We're expecting it` niet verandert, vraag het aan de afzender; neem bij elke andere status die 24 uur onveranderd blijft contact op met Evri. Zie [waarom tracking stopt met updaten](guide:tracking-not-updating) (in het Engels).
 
 **Nog steeds aan het wachten** na 7 dagen bij Evri? Meld het aan de afzender, die het contract heeft en contact opneemt met Evri. Als je bij een bedrijf hebt gekocht, stelt Citizens Advice dat de levering de verantwoordelijkheid van de verkoper is: de verkoper, niet jij, moet achter de koerier aan gaan.
 
-**Bezorgd maar niets ontvangen.** Vraag huisgenoten en buren en start daarna een chat zodat het lokale depot onderzoek kan doen. Als het pakket is achtergelaten op een plek waarmee je niet had ingestemd, stelt Citizens Advice dat het oplossen daarvan de wettelijke verantwoordelijkheid van de verkoper is. Meer lees je in [bezorgd maar niet ontvangen](guide:delivered-not-received) (in het Engels).
+**Bezorgd maar niets ontvangen.** Vraag huisgenoten en buren en neem daarna contact op met Evri zodat het lokale depot onderzoek kan doen. Als het pakket is achtergelaten op een plek waarmee je niet had ingestemd, stelt Citizens Advice dat het oplossen daarvan de wettelijke verantwoordelijkheid van de verkoper is. Meer lees je in [bezorgd maar niet ontvangen](guide:delivered-not-received) (in het Engels).
 
 **Beschadigd of kwijt.** Vraag de afzender om terugbetaling of vervanging: Evri kan geen van beide geven, en [alleen de afzender kan een claim indienen](guide:damaged-parcel) (in het Engels). Evri raadt afzenders aan om binnen 28 dagen na de bestelling te claimen voor Britse diensten en binnen 45 dagen voor internationale.
 
 ## Evri-telefoonnummer en klantenservice
 
-De Britse contactkanalen van Evri (gelezen op 10 november 2026), zonder kanalen voor Ierland of elders:
+De Britse contactkanalen van Evri (gelezen op 17 december 2026), zonder kanalen voor Ierland of elders:
 
-- **Chat** 24/7 op [evri.com/contact-us](https://www.evri.com/contact-us), met antwoord binnen 24 uur of sneller.
-- **Telefoon** 0330 808 5456, 24/7 bereikbaar, met medewerkers van maandag tot en met vrijdag van 8:00 tot 16:00 uur en op zaterdag van 8:00 tot 14:00 uur (andere pagina's van Evri wijken hiervan af). Bel vanaf het nummer dat aan het pakket is gekoppeld, of toets de laatste 8 cijfers van het trackingnummer in, de 7 cijfers na de P op een ParcelShop-bon of het kaartnummer. Volgens GOV.UK kosten 03-nummers ongeveer hetzelfde als 01- en 02-nummers.
+- **Chat** met een medewerker in de Evri-app nadat je bent ingelogd (More, daarna Get help & support).
+- **E-mail** 24/7 via de knop "Email us" op [evri.com/contact-us](https://www.evri.com/contact-us), met antwoord binnen 4 werkuren.
+- **Telefoon** 0330 808 5456, 24/7 bereikbaar, met medewerkers van maandag tot en met vrijdag van 8:00 tot 16:00 uur en op zaterdag van 8:00 tot 14:00 uur (Britse tijd; andere pagina's van Evri wijken hiervan af). Houd het trackingnummer, het ParcelShop-bonnummer (`P` en zeven cijfers) of het kaartnummer bij de hand: zonder een van die nummers kom je volgens Evri mogelijk niet verder. Eerst neemt een spraakassistent op, en Evri antwoordt binnen 24 uur. Volgens GOV.UK kosten 03-nummers ongeveer hetzelfde als 01- en 02-nummers.
 - **Tell us straight:** als de klantenservice niet kon helpen, mail dan met dat onderwerp naar noreply.priority@evri.com om het hogere team van Evri te bereiken.
 
 > E-mails van Evri komen doorgaans van @evri.com, @hermes-europe.co.uk of @myhermes.co.uk; de volledige lijst voegt daar @custhelp.com, @globalco.uk, @globaleco.app en subdomeinen van alle zes aan toe. Sms'jes komen uitsluitend van "Evri", nooit van een mobiel nummer, vragen nooit om een bezorging opnieuw in te plannen, daarvoor te betalen of een app te installeren, en linken alleen naar `evri.link`-tracking, al geeft Evri aan dat ook die nagemaakt kan worden. Stuur een verdachte sms gratis door naar 7726. Meer in [nep-sms'jes over pakketten](guide:delivery-scam-texts) (in het Engels).
@@ -108,7 +109,7 @@ Nee. Evri vraagt om het tracking- of kaartnummer; de postcode komt daar bovenop 
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – elk pakket gevolgd
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – fasen van ophalen tot bezorging, meldingen voor ontvangers
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – digitale bonnen
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri heeft meer informatie nodig, start een chat
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri heeft meer informatie nodig om te bezorgen
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – volgende poging
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – die ochtend vastgesteld, handtekeningen
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – adres, dag
@@ -118,7 +119,7 @@ Nee. Evri vraagt om het tracking- of kaartnummer; de postcode komt daar bovenop 
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – e-maildomeinen, verkeerd gespelde adressen, niet antwoorden
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – laatste regel
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – claims door afzender
-- [Evri: Contact us](https://www.evri.com/contact-us) – chat, telefoon, ParcelShop-bonnummer, Tell us straight-adres en antwoorden
+- [Evri: Contact us](https://www.evri.com/contact-us) – chat in de app, e-mail, telefoon, de nummers die Evri nodig heeft, Tell us straight-adres en antwoorden
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – afzender onderneemt actie
 - [Evri: Home](https://www.evri.com/) – tijdvak van 1 uur, pogingen
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – veilige plek, pogingen

@@ -69,7 +69,7 @@ Jeśli kierowca uzna, że potrzebne są dwie osoby (kręcone schody, brak windy)
 
 ## Opóźniona, uszkodzona lub niekompletna dostawa C Chez Vous
 
-Umowę masz ze sklepem. C Chez Vous nie publikuje formularza ani terminu reklamacji, więc w sprawach dotyczących samego produktu zacznij od sklepu.
+Umowę masz ze sklepem. W sprawie szkody przy doręczeniu [formularz kontaktowy](https://www.cchezvous.fr/contact) C Chez Vous ma dla klientów indywidualnych opcję „Déclarer un sinistre” (zgłoszenie szkody), z miejscem na zdjęcia; ani formularz, ani FAQ nie podają terminu reklamacji. W sprawach samego produktu zacznij od sklepu.
 
 **Brak dostawy w umówionym dniu.** Poczekaj do końca okna czasowego, a potem zadzwoń do obsługi klienta, która czeka na raport kierowcy po zakończeniu trasy. Jeśli strona nie zmienia się od dni, przeczytaj [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating).
 
@@ -87,7 +87,7 @@ Według stron C Chez Vous:
 - **Osoby głuche i niedosłyszące:** przez Acceo, z linkiem w FAQ.
 - **Strona śledzenia:** „Modifier la livraison” do zmiany dostawy oraz przycisk do wykonania połączenia.
 
-Dla odbiorców nie opublikowano adresu e-mail, czatu ani adresu pocztowego. [Formularz kontaktowy](https://www.cchezvous.fr/contact) służy do kontaktu z działem sprzedaży, a nie w sprawie dostaw. Pytania o produkt kieruj do sklepu.
+W FAQ i na stronie kontaktowej C Chez Vous nie ma adresu e-mail, czatu ani adresu pocztowego dla odbiorców. [Formularz kontaktowy](https://www.cchezvous.fr/contact) ma opcję „Particulier” (klient indywidualny): „Contacter le service client” w sprawie paczki w drodze, z numerem zamówienia i nazwą sklepu, albo „Déclarer un sinistre”, aby zgłosić szkodę. Pytania o produkt kieruj do sklepu.
 
 C Chez Vous nie jest częścią GEODIS. Geopost z grupy La Poste ma w niej 80 % udziałów, a Rhenus 15 %.
 
@@ -123,7 +123,7 @@ Tak, to możliwe. C Chez Vous doręcza od poniedziałku do niedzieli w zależno�
 - [C Chez Vous: strona główna](https://www.cchezvous.fr/) – gabaryty powyżej 30 kg, sklepy internetowe, punkty odbioru
 - [C Chez Vous: À propos](https://www.cchezvous.fr/a-propos) – Francja i kilka krajów Europy
 - [C Chez Vous: Mentions légales](https://www.cchezvous.fr/mentions-legales) – spółka, numer telefonu
-- [C Chez Vous: Contact](https://www.cchezvous.fr/contact) – formularz dla zespołów sprzedaży
+- [C Chez Vous: Contact](https://www.cchezvous.fr/contact) – formularz kontaktowy: obsługa klienta i zgłaszanie szkód dla klientów indywidualnych
 - [Geopost: Rhenus Group acquires a 15 per cent stake of C Chez Vous](https://www.geopost.com/en/news/rhenus-group-acquires-a-15-per-cent-stake-of-c-chez-vous-from-geopost/) – udziały, 80 % i 15 %
 - [Geopost: About us](https://www.geopost.com/en/about-us/) – Geopost należy do La Poste Groupe
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – co Peek odczytuje, rozpoznaje i pokazuje

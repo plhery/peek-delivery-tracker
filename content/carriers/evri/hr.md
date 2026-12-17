@@ -6,7 +6,7 @@ published: 2026-12-01
 updated: 2026-12-01
 ---
 
-Evri je britanski dostavljač paketa ranije poznat kao Hermes UK (preimenovan u ožujku 2022.), a danas dio grupe Evri Group nakon spajanja s DHL eCommerce UK u listopadu 2025. (koji je zadržan kao zasebna mreža koja mijenja naziv u Evri Premium). Pratite kućnu dostavu ili pošiljku za Locker odnosno ParcelShop na [evri.com](https://www.evri.com/track-a-parcel) pomoću 16-znakovnog broja za praćenje ili 8-znamenkastog broja s obavijesti o pokušaju dostave (calling card), ili zalijepite crtični kod odnosno poveznicu iznad. Za probleme koje Služba za korisnike nije riješila (0330 808 5456 ili 24/7 chat), gumb „Tell us straight“ na stranici Evri šalje e-poruku višem timu na noreply.priority@evri.com.
+Evri je britanski dostavljač paketa ranije poznat kao Hermes UK (preimenovan u ožujku 2022.), a danas dio grupe Evri Group nakon spajanja s DHL eCommerce UK u listopadu 2025. (koji je zadržan kao zasebna mreža koja mijenja naziv u Evri Premium). Pratite kućnu dostavu ili pošiljku za Locker odnosno ParcelShop na [evri.com](https://www.evri.com/track-a-parcel) pomoću 16-znakovnog broja za praćenje ili 8-znamenkastog broja s obavijesti o pokušaju dostave (calling card), ili zalijepite crtični kod odnosno poveznicu iznad. Za probleme koje Služba za korisnike nije riješila (0330 808 5456, e-pošta ili chat u aplikaciji Evri), gumb „Tell us straight“ na stranici Evri šalje e-poruku višem timu na noreply.priority@evri.com.
 
 ## Broj za praćenje Evri: gdje ga pronaći
 
@@ -20,7 +20,7 @@ Evri ga naziva 16-znakovnim kodom ili 16-znamenkastim brojem, iako njegov vlasti
 
 Slovo `H` iza kojeg slijede samo znamenke (`H123456789012349`) odgovara i dostavljaču [Hermes u Njemačkoj](carrier:hermes-de): vodite se dostavljačem kojega navodi trgovina. Za međunarodne pakete potreban je [međunarodni alat za praćenje Evri](https://globaleco.app/track/). Nemate broj? Pogledajte [kako pronaći broj za praćenje](guide:find-tracking-number).
 
-**Poslali ste sami?** Evri navodi da se svaki paket u njegovoj mreži prati, uključujući Standard dostavu. Vaš 16-znamenkasti broj nalazi se u e-poruci od Evrija i u povijesti narudžbi na evri.com. U ParcelShopu navedite svoju e-adresu kako biste dobili digitalnu potvrdu s praćenjem: bez nje ne dobivate ni jedno ni drugo, stoga fotografirajte naljepnicu ili zapišite crtični kod. Pri naručivanju dodajte kontaktne podatke primatelja pa će Evri obavještavati i njega. Ako se praćenje nije ažuriralo 24 sata kod usluge Next Day, ili 5 dana kod usluge Standard, Evri moli pošiljatelje da pokrenu chat.
+**Poslali ste sami?** Evri navodi da se svaki paket u njegovoj mreži prati, uključujući Standard dostavu. Vaš 16-znamenkasti broj nalazi se u e-poruci od Evrija i u povijesti narudžbi na evri.com. U ParcelShopu navedite svoju e-adresu kako biste dobili digitalnu potvrdu s praćenjem: bez nje ne dobivate ni jedno ni drugo, stoga fotografirajte naljepnicu ili zapišite crtični kod. Pri naručivanju dodajte kontaktne podatke primatelja pa će Evri obavještavati i njega. Ako se praćenje nije ažuriralo 24 sata kod usluge Next Day, ili 5 dana kod usluge Standard, Evri moli pošiljatelje da se obrate Službi za korisnike.
 
 ## Što znače statusi praćenja Evri
 
@@ -32,7 +32,7 @@ Praćenje Evri prikazuje svaku fazu putovanja paketa, od preuzimanja do dostave.
 | `on its way` (dostava u ParcelShop) | Kreće se kroz Evrijeva skladišta prema vašem ParcelShopu. Dobit ćete SMS ili e-poruku kada bude spreman za preuzimanje. |
 | `On its way back to the retailer` | Posljednje ažuriranje za povrat: Evri ga je vratio trgovini i više ne šalje obavijesti. |
 
-Ako praćenje spominje `Evri gateway`, paket je stigao iz inozemstva: Evri ga tamo drži dok prolazi carinu, a zatim ga šalje u sortirno čvorište (pogledajte [pakete zadržane na carini](guide:customs)). Ako vas Evri zamoli da mu se javite, treba mu više podataka za dovršetak dostave: pokrenite chat na evri.com.
+Ako praćenje spominje `Evri gateway`, paket je stigao iz inozemstva: Evri ga tamo drži dok prolazi carinu, a zatim ga šalje u sortirno čvorište (pogledajte [pakete zadržane na carini](guide:customs)). Ako vas Evri zamoli da mu se javite, treba mu više podataka za dovršetak dostave: javite se chatom u aplikaciji Evri, e-poštom ili telefonom (pogledajte popis kontakata u nastavku).
 
 ## Propuštena dostava Evri: obavijesti, ParcelShopovi i paketomati
 
@@ -50,20 +50,21 @@ Ako praćenje spominje `Evri gateway`, paket je stigao iz inozemstva: Evri ga ta
 
 ## Paket Evri kasni, izgubljen je ili oštećen
 
-**Još nema praćenja** samo znači da Evri još nije primio paket. Ako se `We're expecting it` ne mijenja, pitajte pošiljatelja; za bilo koji drugi status nepromijenjen 24 sata pokrenite chat. Pogledajte [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating).
+**Još nema praćenja** samo znači da Evri još nije primio paket. Ako se `We're expecting it` ne mijenja, pitajte pošiljatelja; za bilo koji drugi status nepromijenjen 24 sata obratite se Evriju. Pogledajte [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating).
 
 **Još čekate** nakon 7 dana kod Evrija? Javite pošiljatelju, koji ima ugovor i kontaktira Evri. Ako ste kupili od tvrtke, Citizens Advice navodi da je dostava odgovornost prodavača: prodavač, a ne vi, treba požurivati dostavljača.
 
-**Dostavljeno, ali paketa nema.** Pitajte ukućane i susjede, zatim pokrenite chat kako bi lokalno skladište moglo istražiti slučaj. Ako je paket ostavljen na mjestu na koje niste pristali, Citizens Advice navodi da je zakonska odgovornost prodavača riješiti problem. Više u članku [dostavljeno, ali nije primljeno](guide:delivered-not-received).
+**Dostavljeno, ali paketa nema.** Pitajte ukućane i susjede, zatim se obratite Evriju kako bi lokalno skladište moglo istražiti slučaj. Ako je paket ostavljen na mjestu na koje niste pristali, Citizens Advice navodi da je zakonska odgovornost prodavača riješiti problem. Više u članku [dostavljeno, ali nije primljeno](guide:delivered-not-received).
 
 **Oštećeno ili izgubljeno.** Zatražite od pošiljatelja povrat novca ili zamjenu: Evri ne može dati ni jedno ni drugo, a [zahtjev za naknadu može podnijeti samo pošiljatelj](guide:damaged-parcel). Evri preporučuje pošiljateljima da podnesu zahtjev u roku od 28 dana od narudžbe za usluge u Ujedinjenom Kraljevstvu, odnosno 45 dana za međunarodne.
 
 ## Kontaktni broj i korisnička služba Evri
 
-Evri navodi ove kanale za Ujedinjeno Kraljevstvo (pročitano 10. studenoga 2026.), i nijedan za Irsku ni druge zemlje:
+Evri navodi ove kanale za Ujedinjeno Kraljevstvo (pročitano 17. prosinca 2026.), i nijedan za Irsku ni druge zemlje:
 
-- **Chat** 24/7 na [evri.com/contact-us](https://www.evri.com/contact-us), s odgovorom unutar 24 sata ili brže.
-- **Telefon** 0330 808 5456, otvoren 24/7, sa savjetnicima od ponedjeljka do petka od 8 do 16 sati i subotom od 8 do 14 sati (druge Evrijeve stranice navode drukčije). Nazovite s broja povezanog s paketom ili utipkajte posljednjih 8 znamenki broja za praćenje, 7 znamenki iza slova P na potvrdi ParcelShopa ili broj s obavijesti o pokušaju dostave. GOV.UK navodi da brojevi 03 stoje otprilike jednako kao brojevi 01 i 02.
+- **Chat** sa savjetnikom uživo u aplikaciji Evri nakon prijave (More, zatim Get help & support).
+- **E-pošta** 24/7 putem gumba „Email us“ na [evri.com/contact-us](https://www.evri.com/contact-us), s odgovorom unutar 4 radna sata.
+- **Telefon** 0330 808 5456, otvoren 24/7, sa savjetnicima od ponedjeljka do petka od 8 do 16 sati i subotom od 8 do 14 sati (po britanskom vremenu; druge Evrijeve stranice navode drukčije). Pripremite broj za praćenje, broj potvrde ParcelShopa (`P` i sedam znamenki) ili broj s obavijesti o pokušaju dostave: bez njega, navodi Evri, možda nećete dobiti pomoć. Najprije se javlja glasovni asistent, a Evri odgovara unutar 24 sata. GOV.UK navodi da brojevi 03 stoje otprilike jednako kao brojevi 01 i 02.
 - **Tell us straight:** ako Služba za korisnike nije mogla pomoći, pošaljite e-poruku na noreply.priority@evri.com s tim predmetom kako biste došli do Evrijeva višeg tima.
 
 > E-poruke od Evrija obično stižu s domena @evri.com, @hermes-europe.co.uk ili @myhermes.co.uk; njegov puni popis dodaje @custhelp.com, @globalco.uk, @globaleco.app te poddomene svih šest. Njegovi SMS-ovi dolaze samo od pošiljatelja „Evri“, nikad s broja mobitela, nikad ne traže da promijenite termin dostave, platite za to ili instalirate aplikaciju, i vode samo na praćenje `evri.link`, za koje Evri upozorava da se svejedno može krivotvoriti. Sumnjivi SMS besplatno proslijedite na 7726. Više u članku [lažni SMS-ovi o paketima](guide:delivery-scam-texts).
@@ -108,7 +109,7 @@ Ne. Evri traži broj za praćenje ili broj s obavijesti o pokušaju dostave; po�
 - [Evri: Evri vs Royal Mail](https://www.evri.com/guides/evri-vs-royal-mail) – svaki se paket prati
 - [Evri: How will I know when my parcel has been delivered?](https://www.evri.com/faqs/sending-a-parcel/how-will-i-know-when-my-parcel-has-been-delivered) – faze od preuzimanja do dostave, obavijesti primatelju
 - [Evri: ParcelShops](https://www.evri.com/parcelshops) – digitalne potvrde
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri treba više podataka, pokrenuti chat
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri treba više podataka za dostavu
 - [Evri: Missed delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/missed-delivery) – sljedeći pokušaj
 - [Evri: Expected delivery time](https://www.evri.com/faqs/receiving-a-parcel/expected-delivery-time) – određuje se tog jutra, potpisi
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – adresa, dan
@@ -118,7 +119,7 @@ Ne. Evri traži broj za praćenje ili broj s obavijesti o pokušaju dostave; po�
 - [Evri: Is this Evri text/email genuine?](https://www.evri.com/faqs/receiving-a-parcel/is-this-evri-text-email-genuine) – domene e-pošte, pogrešno napisane adrese, ne odgovarati
 - [Evri: Has the retailer received my return?](https://www.evri.com/faqs/returning-a-parcel/how-will-i-know-the-retailer-has-received-my-return) – zadnji redak
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – zahtjevi pošiljatelja
-- [Evri: Contact us](https://www.evri.com/contact-us) – chat, telefon, broj potvrde ParcelShopa, adresa Tell us straight i odgovori
+- [Evri: Contact us](https://www.evri.com/contact-us) – chat u aplikaciji, e-pošta, telefon, brojevi koje Evri treba, adresa Tell us straight i odgovori
 - [Evri: Complaints process](https://www.evri.com/complaints-procedure) – postupa pošiljatelj
 - [Evri: Home](https://www.evri.com/) – termin od 1 sata, pokušaji
 - [Evri: Safe place guide](https://www.evri.com/guides/safe-place) – sigurno mjesto, pokušaji

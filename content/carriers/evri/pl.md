@@ -54,7 +54,7 @@ Dla przesyłek krajowych w Wielkiej Brytanii sprawdzanych na `evri.com` przewoź
 | `We're sorry we haven't been able to deliver today. We'll update your tracking when it's on the way on the next working day` | Opóźniona trasa bez próby doręczenia tego dnia; paczka wyjedzie ponownie w następnym dniu roboczym. |
 | `On its way back to the retailer` | Ostatni wpis przy zwrocie: Evri przekazało paczkę z powrotem sprzedawcy i nie wysyła już kolejnych powiadomień. |
 
-Jeśli śledzenie na `evri.com` prosi o kontakt z Evri, przewoźnik potrzebuje dodatkowych wskazówek do doręczenia — uruchom czat na `evri.com`.
+Jeśli śledzenie na `evri.com` prosi o kontakt z Evri, przewoźnik potrzebuje dodatkowych wskazówek do doręczenia — napisz na czacie w aplikacji Evri, wyślij e-mail lub zadzwoń (zobacz kontakty poniżej).
 
 ## Dostawa do Polski, odprawa celna z Wielkiej Brytanii i odbiór w UK
 
@@ -69,17 +69,18 @@ Jeśli śledzenie na `evri.com` prosi o kontakt z Evri, przewoźnik potrzebuje d
 
 ## Paczka Evri utknęła, spóźnia się, zaginęła lub dotarła uszkodzona
 
-- **Brak ruchu w śledzeniu:** jeśli status nie wychodzi poza `We're expecting it` albo `Created`, nadawca nie przekazał jeszcze paczki do Evri — napisz do sklepu. Gdy inny brytyjski status nie zmienia się przez 24 godziny (lub przez 5 dni w usłudze Standard po stronie nadawcy), Evri prosi o rozpoczęcie czatu. Zobacz [dlaczego status przesyłki się nie zmienia](guide:tracking-not-updating).
+- **Brak ruchu w śledzeniu:** jeśli status nie wychodzi poza `We're expecting it` albo `Created`, nadawca nie przekazał jeszcze paczki do Evri — napisz do sklepu. Gdy inny brytyjski status nie zmienia się przez 24 godziny (lub przez 5 dni w usłudze Standard po stronie nadawcy), Evri prosi o kontakt z obsługą klienta. Zobacz [dlaczego status przesyłki się nie zmienia](guide:tracking-not-updating).
 - **Ponad 7 dni oczekiwania:** zgłoś sprawę sprzedawcy, który ma umowę z Evri. Przy zakupach w UE przedsiębiorca powinien dostarczyć towar w ciągu 30 dni (chyba że uzgodniliście inny termin) i odpowiada za wszelkie uszkodzenia towaru od chwili wysyłki aż do odebrania go przez ciebie.
-- **Status „doręczono”, ale paczki nie ma:** zapytaj domowników i bezpośrednich sąsiadów. W Wielkiej Brytanii czat uruchamia wyjaśnienie w lokalnym oddziale; w Polsce sprawdź również numer partnera krajowego i powiadom sklep. Więcej w poradniku [przesyłka oznaczona jako doręczona, ale nieodebrana](guide:delivered-not-received).
+- **Status „doręczono”, ale paczki nie ma:** zapytaj domowników i bezpośrednich sąsiadów. W Wielkiej Brytanii skontaktuj się z Evri, aby lokalny oddział wyjaśnił sprawę; w Polsce sprawdź również numer partnera krajowego i powiadom sklep. Więcej w poradniku [przesyłka oznaczona jako doręczona, ale nieodebrana](guide:delivered-not-received).
 - **Zaginiona lub uszkodzona:** Evri nie wypłaca zwrotu bezpośrednio odbiorcy; [reklamację może złożyć wyłącznie nadawca](guide:damaged-parcel) — Evri zaleca zrobienie tego w ciągu 28 dni od zamówienia dla usług krajowych w UK oraz 45 dni dla usług międzynarodowych.
 
 ## Kontakt z Evri i jak rozpoznać fałszywe SMS-y
 
-Evri udostępnia wyłącznie brytyjskie kanały obsługi po angielsku (sprawdzone 17 listopada 2026 r.), bez polskiej infolinii:
+Evri udostępnia wyłącznie brytyjskie kanały obsługi po angielsku (sprawdzone 17 grudnia 2026 r.), bez polskiej infolinii:
 
-- **Czat 24/7** na stronie [evri.com/contact-us](https://www.evri.com/contact-us) przez wirtualnego asystenta Ezra, z odpowiedzią w ciągu maksymalnie 24 godzin. Przygotuj numer śledzenia, potwierdzenie nadania z ParcelShopu (`P` i 7 cyfr) lub 8 cyfr z *calling card*. W przypadku przesyłek międzynarodowych do krajów i terytoriów bez kodów pocztowych Evri zaleca wpisać `0`, gdy Ezra poprosi o kod pocztowy.
-- **Telefon w Wielkiej Brytanii:** `0330 808 5456`, automat głosowy 24/7 oraz konsultanci od poniedziałku do piątku w godz. 8:00–16:00 i w soboty w godz. 8:00–14:00 (czasu brytyjskiego). Na klawiaturze telefonu trzeba wybrać ostatnie 8 cyfr numeru śledzenia, 7 cyfr po literze `P` z paragonu ParcelShop albo 8 cyfr z *calling card*. W Wielkiej Brytanii numery `03` kosztują tyle co zwykłe połączenia stacjonarne `01`/`02`; z Polski obowiązuje stawka twojego operatora za połączenie międzynarodowe do Wielkiej Brytanii.
+- **Czat** z konsultantem na żywo w aplikacji Evri po zalogowaniu (More, następnie Get help & support). Przygotuj numer śledzenia, potwierdzenie nadania z ParcelShopu (`P` i 7 cyfr) lub 8 cyfr z *calling card*: bez nich, jak uprzedza Evri, możesz nie uzyskać pomocy ani na czacie, ani przez telefon.
+- **E-mail** 24/7 przyciskiem „Email us” na stronie [evri.com/contact-us](https://www.evri.com/contact-us), z odpowiedzią w ciągu 4 godzin roboczych.
+- **Telefon w Wielkiej Brytanii:** `0330 808 5456`, automat głosowy 24/7 oraz konsultanci od poniedziałku do piątku w godz. 8:00–16:00 i w soboty w godz. 8:00–14:00 (czasu brytyjskiego). Potrzebne są te same numery co na czacie, a Evri odpowiada w ciągu 24 godzin. W Wielkiej Brytanii numery `03` kosztują tyle co zwykłe połączenia stacjonarne `01`/`02`; z Polski obowiązuje stawka twojego operatora za połączenie międzynarodowe do Wielkiej Brytanii.
 - **Tell us straight:** jeśli dział obsługi klienta próbował już pomóc, ale problem pozostał nierozwiązany, przycisk „Email us” na stronie kontaktowej otwiera wiadomość na adres `noreply.priority@evri.com` do zespołu wyższego szczebla (potwierdzenie wpływu w ciągu godziny w brytyjskich godzinach biurowych i codzienna informacja w trakcie wyjaśniania sprawy).
 
 > Prawdziwe e-maile od Evri przychodzą zazwyczaj z domen `@evri.com`, `@hermes-europe.co.uk` lub `@myhermes.co.uk`, a pełna lista obejmuje także `@custhelp.com`, `@globalco.uk`, `@globaleco.app` oraz ich subdomeny (np. `@international.evri.com`). Brytyjskie SMS-y mają zawsze nadawcę „Evri” (nigdy zwykły numer komórkowy), nigdy nie proszą o zmianę terminu doręczenia, zapłatę za nią ani instalację aplikacji i prowadzą wyłącznie do `evri.com` lub `evri.link` (pod które oszuści mimo wszystko potrafią się podszyć). W razie wątpliwości nie odpowiadaj i sprawdź numer samodzielnie w GlobalEco lub na `evri.com`; w Wielkiej Brytanii podejrzane SMS-y zgłasza się bezpłatnie pod numer `7726`. Więcej w poradniku o [fałszywych SMS-ach o paczce](guide:delivery-scam-texts).
@@ -124,13 +125,13 @@ Nie. Zarówno w GlobalEco, na `evri.com`, jak i w Peek najpierw potrzebujesz 16-
 - [Evri: Sending a parcel to Poland](https://www.evri.com/our-services/international-courier-services/poland) – średni czas dostawy do Polski 8–11 dni oraz zasady naliczania podatków i ceł
 - [Evri: EU Customs Update November 2026](https://www.evri.com/news/eu-customs-update-november-2026) – cło 3 € i opłata manipulacyjna 2 € liczone za grupę celną (6 cyfr kodu HS)
 - [Evri: International deliveries FAQ](https://www.evri.com/faqs/sending-a-parcel/international-deliveries) – ogólny czas 3–7 dni roboczych oraz eBay Global Shipping Programme
-- [Evri: How to contact customer services for international parcels](https://www.evri.com/faqs/sending-a-parcel/how-to-contact-customer-services-for-international-parcels) – prefiksy `H04G0C` i `H0595C`, asystent Ezra i wpisywanie `0` bez kodu pocztowego
+- [Evri: How to contact customer services for international parcels](https://www.evri.com/faqs/sending-a-parcel/how-to-contact-customer-services-for-international-parcels) – prefiksy `H04G0C` i `H0595C`
 - [Evri: What is an Evri gateway?](https://www.evri.com/faqs/receiving-a-parcel/what-is-an-evri-gateway) – odprawa celna po dotarciu paczki do Wielkiej Brytanii
 - [Evri: How do I track my parcel?](https://www.evri.com/faqs/receiving-a-parcel/how-do-i-track-my-parcel) – status „on its way” do ParcelShopu, calling card i automaty Locker
 - [Evri: Tracking status hasn't changed](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/tracking-status) – „We're expecting it” oraz próg 24 godzin
 - [Evri: Tracking status hasn't changed (senders)](https://www.evri.com/help-and-support/help-centre/sending/delivery-problem/status-has-not-changed) – 24 godziny w Next Day i 5 dni w Standard
 - [Evri: Update on my delivery](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/update-delivery) – 1–2 / 3–5 dni oraz 2-godzinne okno doręczenia
-- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – prośba o dodatkowe informacje na czacie
+- [Evri: You asked me to contact you](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/contact-you) – Evri potrzebuje dodatkowych informacji do doręczenia
 - [Evri: Change my delivery place or date](https://www.evri.com/help-and-support/help-centre/receiving/awaiting-delivery/change-delivery) – zmiana adresu przez nadawcę i opcje przekierowania
 - [Evri: Can't find my parcel](https://www.evri.com/help-and-support/help-centre/receiving/not-find-parcel/all-correct) – status doręczenia przy braku paczki
 - [Evri: Haven't received my parcel](https://www.evri.com/faqs/receiving-a-parcel/what-can-i-do-if-i-havent-received-my-parcel) – kontakt ze sprzedawcą po 7 dniach
@@ -145,7 +146,7 @@ Nie. Zarówno w GlobalEco, na `evri.com`, jak i w Peek najpierw potrzebujesz 16-
 - [Evri: Lockers](https://www.evri.com/parcelshops/lockers) – dostęp 24/7, 3 dni na odbiór i przycisk „help”
 - [Evri: Terms and conditions](https://www.evri.com/terms-and-conditions) – liczba prób w UK i za granicą oraz terminy reklamacji 28 i 45 dni
 - [Evri: Claims](https://www.evri.com/faqs/account/how-do-i-submit-a-claim-for-a-lost-or-damaged-parcel) – reklamacja składana przez nadawcę
-- [Evri: Contact us](https://www.evri.com/contact-us) – czat 24/7, numer 0330 808 5456 i adres Tell us straight
+- [Evri: Contact us](https://www.evri.com/contact-us) – czat w aplikacji, e-mail, numer 0330 808 5456, wymagane numery i adres Tell us straight
 - [GOV.UK: Call charges](https://www.gov.uk/call-charges) – opłaty za brytyjskie numery 03
 - [Evri: Cyber security](https://www.evri.com/cyber-security) – oficjalne domeny e-mail, nadawca SMS „Evri” i zgłoszenia na 7726
 - [Evri: How will Evri contact you?](https://www.evri.com/faqs/receiving-a-parcel/how-will-evri-contact-me) – linki `evri.link`

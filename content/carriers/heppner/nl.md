@@ -94,7 +94,7 @@ Zo staat het op de Nederlandstalige pagina's van Heppner:
 
 - **Heppner BRUSSELS:** Industrielaan 11, 1740 Ternat. De pagina vermeldt geen telefoonnummer of openingsuren.
 - **Uw vestiging:** de trackingpagina toont ze onder "Your branch", met de openingsuren. Is uw bestelling onderweg of vindt u geen tijdvak, dan geeft de pagina een telefoonnummer. Alle vestigingen vindt u in [het netwerk van Heppner](https://www.heppner-group.com/nl/our-network/).
-- **Contactformulier:** op [Your request](https://www.heppner-group.com/nl/your-request/) kiest u bij "Betreft" de optie "Volgen", vult u uw trackingnummer in en kiest u België als land. Het formulier markeert ook "Bedrijf", e-mail, telefoon, adres en postcode als verplicht.
+- **Contactformulier:** op [Your request](https://www.heppner-group.com/nl/your-request/) kiest u bij "Betreft" de optie "Volgen", vult u uw trackingnummer in en kiest u België als land. Met dat onderwerp vraagt het formulier ook uw adres en postcode, en zijn e-mail en telefoon verplicht; het veld "Bedrijf" verschijnt alleen bij het onderwerp "Onderzoek / Tarief".
 - **Telefoon en e-mail:** een algemeen nummer of e-mailadres voor ontvangers staat er niet. Het adres indemnisations.internationales@heppner-group.com is voor schade in het buitenland en richt zich tot de verzender.
 
 ## Een Heppner-levering volgen met Peek

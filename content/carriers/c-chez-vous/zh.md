@@ -69,7 +69,7 @@ C Chez Vous 按订单号而非单个包裹号追踪。其追踪页面要求输�
 
 ## C Chez Vous 配送延误、破损或缺少包裹
 
-你的购物合同是与商家签订的。C Chez Vous 没有公布面向收件人的理赔表单或索赔期限，因此商品本身的问题应先联系商家。
+你的购物合同是与商家签订的。如果包裹在派送中受损，C Chez Vous 的[联系表单](https://www.cchezvous.fr/contact)为个人客户提供“Déclarer un sinistre”（申报损坏）选项，可附上照片；表单和常见问题都没有给出索赔期限。商品本身的问题请先联系商家。
 
 **当天未送达。** 请先等到预约时段结束，再致电客服；客服需要等待司机完成当天路线汇报。如果页面连续多天没有变化，请参阅 [物流停止更新怎么办](guide:tracking-not-updating)（英文）。
 
@@ -87,7 +87,7 @@ C Chez Vous 按订单号而非单个包裹号追踪。其追踪页面要求输�
 - **听障人士服务：** 可通过常见问题页面中的 Acceo 入口接入。
 - **追踪页面：** 可点击 “Modifier la livraison” 修改配送，页内也提供致电按钮。
 
-C Chez Vous 未对收件人公布电子邮箱、在线客服聊天或邮寄地址。C Chez Vous 的 [联系表单](https://www.cchezvous.fr/contact) 面向商业销售团队，不受理包裹派送咨询。商品相关问题请联系商家。
+C Chez Vous 的常见问题和联系页面没有为收件人公布电子邮箱、在线客服聊天或邮寄地址。其[联系表单](https://www.cchezvous.fr/contact)有“Particulier”（个人客户）选项：包裹正在派送时选“Contacter le service client”（联系客服），需填写订单号和购物网站；包裹受损时选“Déclarer un sinistre”（申报损坏）。商品相关问题请联系商家。
 
 C Chez Vous 不属于 GEODIS。它由法国邮政集团（La Poste Groupe）旗下的 Geopost 持股 80%，Rhenus 持股 15%。
 
@@ -123,7 +123,7 @@ C Chez Vous 不公开司机电话。司机可能会在到达前约 20 分钟联�
 - [C Chez Vous: home page](https://www.cchezvous.fr/) – 30 公斤以上大件商品、网店、自提点
 - [C Chez Vous: À propos](https://www.cchezvous.fr/a-propos) – 法国及多个欧洲国家
 - [C Chez Vous: Mentions légales](https://www.cchezvous.fr/mentions-legales) – 公司信息与电话号码
-- [C Chez Vous: Contact](https://www.cchezvous.fr/contact) – 面向销售团队的联系表单
+- [C Chez Vous: Contact](https://www.cchezvous.fr/contact) – 联系表单：个人客户的客服咨询与损坏申报
 - [Geopost: Rhenus Group acquires a 15 per cent stake of C Chez Vous](https://www.geopost.com/en/news/rhenus-group-acquires-a-15-per-cent-stake-of-c-chez-vous-from-geopost/) – 股权结构（80% 与 15%）
 - [Geopost: About us](https://www.geopost.com/en/about-us/) – Geopost 隶属法国邮政集团
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取与展示的数据

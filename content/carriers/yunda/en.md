@@ -3,21 +3,21 @@ title: Yunda Express tracking: waybill codes, statuses & 95546
 description: Track a Yunda Express (韵达快递) domestic China parcel: 13- and 15-digit waybills, Chinese scan stages, return-leg tracking and Shanghai 95546 customer support.
 slug: yunda-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-17
 ---
 
 **Yunda Express** (*Shanghai Yunda Freight Co., Ltd.*, Chinese *韵达快递* / *韵达速递* / *上海韵达货运有限公司*) is one of China's largest nationwide express parcel networks, headquartered in Qingpu District, Shanghai ([yundaex.com](https://www.yundaex.com/cn/index.php)). Yunda runs express delivery, including e-commerce and international express, alongside warehousing, freight (*韵达快运*), cold chain and supply-chain services. You can check a domestic waybill on [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry) or paste your 13- or 15-digit Yunda waybill number into the box above.
 
 ## Yunda Express tracking numbers (13- and 15-digit domestic waybills)
 
-Yunda Express domestic China waybills are pure numeric strings of **13 or 15 digits**:
+Yunda Express domestic China waybills are **13 or 15 digits** not starting with `76` or `77` (Yunda routes `76` and `77` numbers to its international service):
 
 | Format (invented) | What it is |
 | --- | --- |
 | `3148291736054` | 13-digit Yunda Express domestic parcel waybill. |
 | `437391846205819` | 15-digit Yunda Express domestic parcel waybill (common on modern e-commerce orders). |
 
-Pure 13- and 15-digit numbers overlap with other carriers' numbers, so Peek asks Yunda only when you paste a `web.yundaex.com/infoInquiry?...&homeWaybill=` link or pick Yunda Express yourself. See [tracking number formats](guide:tracking-number-formats).
+Pure 13- and 15-digit numbers overlap with other carriers' numbers, so check which carrier the seller named, paste a web.yundaex.com tracking link carrying the waybill number, or pick Yunda Express yourself. See [tracking number formats](guide:tracking-number-formats).
 
 ## What Yunda Express tracking statuses mean
 
@@ -46,7 +46,7 @@ Yunda's consumer tracker assigns five standard Chinese status labels to domestic
 
 ## Yunda Express customer service and Shanghai contacts
 
-Official contact details published on [Yunda Contact Us](https://www.yundaex.com/cn/about_contact.php) and [yundaex.com](https://www.yundaex.com/cn/index.php):
+As read on yundaex.com on 17 December 2026, official contact details published on [Yunda Contact Us](https://www.yundaex.com/cn/about_contact.php) and [yundaex.com](https://www.yundaex.com/cn/index.php):
 
 - **National customer service hotline (China):** **`95546`**.
 - **Online complaints & tracking:** [yundaex.com/cn/about_contact.php](https://www.yundaex.com/cn/about_contact.php) and [web.yundaex.com/infoInquiry](https://web.yundaex.com/infoInquiry).
@@ -57,13 +57,15 @@ Official contact details published on [Yunda Contact Us](https://www.yundaex.com
 
 ## Track a Yunda Express parcel with Peek
 
-Peek doesn't ask Yunda from a 13- or 15-digit number alone (`3148291736054` or `437391846205819`, invented): for 13 digits it asks [iMile](carrier:imile) and [FAN Courier](carrier:fan-courier), among others, and for 15 digits [BRT](carrier:brt). Tap "Change" while adding or "Change carrier" on the parcel screen, where Yunda Express is under "Fits this number" (searching "Yunda" or "uda International" finds it too), or paste a `web.yundaex.com/infoInquiry?...&homeWaybill=` link into [Peek](/), which recognises it as Yunda's.
+Typed anywhere but the box on this page, a 13-digit number (`3148291736054`, invented) doesn't lead [Peek](/) to Yunda Express by its shape alone: Peek asks other carriers whose rules fit (such as [iMile](carrier:imile) or [Econt](carrier:econt), depending on the starting digits and country) and the tracking services, and asks Yunda Express only if a tracking service names it. For most 15-digit numbers not starting `76` or `77` (`437391846205819`, invented), Peek asks Yunda Express straight away alongside [BRT](carrier:brt) when you look it up from China, and as a last resort outside China (or if a tracking service names it).
 
-Peek reads Yunda's tracker and shows the stage ("Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Returned to sender", "Delivered"), the scan's wording in English, the city or district named at the start of the scan text, and the delivery time. Yunda gives its scans on Beijing time, and Peek shows them on your device's clock. On a return, the scans say they are on the way back to the sender. While the parcel is on its way, your own map can end its route at the recipient's town; the address itself isn't shown, and shared links show neither. Peek leaves out courier names and phone numbers, pickup-station addresses, signature images and unlabelled weights. Yunda's tracker gives no estimated delivery day.
+Typed in the box on this page, 13- and 15-digit domestic numbers (not starting `76` or `77`) are asked of Yunda Express straight away, together with any other carriers that fit; the box doesn't make Peek favour Yunda Express when several carriers know the number. If Yunda Express alone knows it, Peek names Yunda Express; if another carrier knows it too, you choose yours. Picked by hand with "Change" ("Change carrier" on a parcel already added; searching "Yunda" or "uda International" finds it too), Peek accepts only 13- or 15-digit numbers not starting `76` or `77`. A web.yundaex.com tracking link carrying the waybill number names Yunda Express straight away.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Yunda shows `派送中`, every 2 minutes from 6 a.m. Beijing time, while Yunda's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Yunda's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek reads Yunda's tracker and shows the stage ("Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Returned to sender", "Delivered"), the scan's wording in English, the city or district named at the start of the scan text, and the delivery time. Yunda gives its scans on Beijing time, and Peek shows them on your device's clock. On a return, the scans say they are on the way back to the sender. While the parcel is on its way, your own map (with or without a Peek account) can end its route at the recipient's town; the address itself isn't shown, and shared links show neither. Peek leaves out courier names and phone numbers, pickup-station addresses, signature images and unlabelled weights. Yunda's tracker gives no estimated delivery day.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Yunda Express" link to Yunda's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+While Yunda's tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Yunda scans the parcel out for delivery (`派送中`), from 6 a.m. Beijing time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Received by carrier"), Peek checks hourly. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a new scan while the parcel still shows "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", the note "Parcels often go quiet on long flights, at customs or over a weekend.", and a "Get help from Yunda Express" link (to Yunda's Chinese contact page). After three weeks with no new scan, the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot request redelivery, retrieve locker pickup codes or contact Yunda Express for you.
 
@@ -71,7 +73,7 @@ You can pick alert presets for "Every scan", "Important steps" or "Delivery only
 
 ### What does a Yunda Express tracking number look like?
 
-Domestic Yunda Express waybills are 13 or 15 numeric digits (for example `3148291736054` or `437391846205819`, invented).
+Domestic Yunda Express waybills are 13 or 15 numeric digits not starting with `76` or `77` (for example `3148291736054` or `437391846205819`, invented).
 
 ### What do `已揽件`, `派送中`, `待取件` and `已签收` mean?
 
@@ -89,5 +91,5 @@ Call Yunda's national China hotline at **`95546`** or use the official contact a
 - [Yunda Express: Official Website](https://www.yundaex.com/cn/index.php) – *Shanghai Yunda Freight Co., Ltd.* (*上海韵达货运有限公司*) domestic express, freight, cold-chain and warehousing services
 - [Yunda Express: Contact Us](https://www.yundaex.com/cn/about_contact.php) – hotline `95546`, fax `021-39297127`, online complaints system and Qingpu Shanghai HQ (help URL linked by Peek)
 - [Yunda Express: Waybill Inquiry](https://web.yundaex.com/infoInquiry) – official domestic tracking lookup
-- [Universal Parcel Scraper: yunda](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/yunda) – 13/15-digit waybill rule, `web.yundaex.com` link rule, 5-label Chinese status map, return-leg detection, city extraction and Beijing-time scans
+- [Universal Parcel Scraper: yunda](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/yunda) – 13/15-digit waybill shapes, `web.yundaex.com` tracking links, 5-label Chinese status map, return-leg detection, city extraction and Beijing-time scans
 :::

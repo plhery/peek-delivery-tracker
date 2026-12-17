@@ -3,7 +3,7 @@ title: BRT tracking: numbers, statuses and missed deliveries
 description: Track a BRT parcel in or from Italy: where to find the BRTcode or shipment number, what BRT's English statuses mean, missed deliveries, lockers and contacts.
 slug: brt-tracking
 published: 2026-10-10
-updated: 2026-11-20
+updated: 2026-12-17
 ---
 
 BRT is an Italian express courier, part of the Geopost group like DPD. Track a parcel with the link in BRT's SMS or email, with "Where is my shipment?" on [brt.it](https://www.brt.it/en/) or by pasting the number in the box above. BRT sends that number, the BRTcode, when it takes charge of the parcel, if the sender gave it your contact details.
@@ -76,7 +76,7 @@ Recipients can complain too: attach BRT's complaint form, a PDF on its [Carta de
 
 ## BRT contact number and customer service
 
-BRT's channels for recipients, as read on 5 November 2026:
+As read on brt.it and services.brt.it on 17 December 2026, BRT's channels for recipients:
 
 - **Forms** via BRT's [Support](https://services.brt.it/en/support) page, which replaced Contact us: pick your case (late, damaged, delivered but not received, and so on) to reach a report form. It shows no phone number.
 - **Freephone** 800 278 708, Monday to Friday, 8.30am to 6.30pm, per BRT's Italian service charter. BRT doesn't say it works from abroad.
@@ -89,11 +89,17 @@ The Bologna number on BRT's documents is its office, not customer service.
 
 ## Tracking BRT parcels with Peek
 
-[Peek](/) recognises BRT's 12-, 14- and 15-digit numbers and its parcel IDs starting `EOB`. For an `EOB` ID and most 15-digit numbers, BRT is the only carrier it asks, whatever your country; for 12 digits, it asks BRT along with other carriers that use the shape. For 14 digits, it asks BRT straight away, alongside DPD's networks, if your country is Italy (in the iPhone and Android apps, the region your phone is set to; in a browser, the country you add the parcel from); elsewhere it usually asks DPD's networks and other carriers first, and BRT only if none of them knows the number. Links from vas.brt.it with `brtCode=` work too; 19-digit BRTcodes and mybrt.it links don't.
+[Peek](/) recognises BRT's 12-, 14- and 15-digit numbers, its 12-digit shipment number prefixed with `BRT`, and its customer parcel IDs starting `EOB` (`EOB` and 17 digits). For an `EOB` ID or a `BRT`-prefixed 12-digit number, BRT is the only carrier Peek asks. For most 15-digit numbers, Peek asks BRT straight away (with [Yunda Express](carrier:yunda) as a last resort outside China, or alongside in China; numbers starting `089` favour BRT). For 12 digits, Peek asks BRT straight away when you look it up from Italy or when Peek knows no country, and as a last resort outside Italy. For 14 digits, Peek asks BRT straight away alongside DPD's networks when you look it up from Italy; elsewhere it asks DPD's networks and other carriers first, and asks BRT if none of them knows the number (or if a tracking service names it).
 
-Peek shows BRT's English statuses, except that a locker or fermopoint pickup appears as "Delivered". With Peek set to Italian, you see BRT's Italian wordings instead, and "Consegnata" for a delivery; a parcel with a scan Peek knows only in English, such as a locker's, stays in English. It puts each scan's place on a map, shows the weight and can notify you when the status changes. It drops the sender, recipient, merchant reference, parcel count and volume. It shows no pickup-point details. BRT gives no expected day, but for a 14-digit number Peek can show the delivery estimate from DPD's tracking, which also reads BRT's numbers, or from Chronopost's if Chronopost brought the parcel to Italy. The estimate disappears once its day has passed, or sooner if BRT delivers or returns the parcel, leaves it at a pickup point, makes a failed delivery attempt or reports a problem. BRT's scan times carry no time zone: Peek reads them on Italian time, or on a depot's local time abroad, and lists BRT's own history in BRT's order.
+Typed in the box on this page, 12- and 14-digit numbers are asked of BRT straight away too, though the box doesn't make Peek favour BRT when several carriers know the number. If BRT alone knows it, Peek names BRT; if another carrier knows it too, you choose yours (for a 15-digit number starting `089`, BRT wins). Tracking links from vas.brt.it carrying the BRTcode work too; 19-digit BRTcodes and mybrt.it links don't.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes on the day the parcel goes out for delivery, from 6 a.m. local time or, when DPD's or Chronopost's estimate gives a time window, from half an hour before it opens, while BRT's or DPD's own tracker answers (every 5 minutes when DPD's tracking needs a browser; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek shows BRT's English statuses, except that a locker or fermopoint pickup appears as "Delivered". With Peek set to Italian, you see BRT's Italian wordings instead, and "Consegnata" for a delivery; a parcel with a scan Peek knows only in English, such as a locker's, stays in English. It puts each scan's place on a map, shows the weight and can notify you when the status changes. It drops the sender, recipient, merchant reference, parcel count and volume. It shows no pickup-point details.
+
+BRT gives no expected day, but for a 14-digit number Peek can show the delivery estimate from DPD's tracking, which also reads BRT's numbers, or from Chronopost's if Chronopost brought the parcel to Italy. For a single-parcel shipment BRT sends abroad on DPD's network, Peek can also name that DPD network as the delivering carrier and read its onward scans. The estimate disappears once its day has passed, or sooner if BRT delivers or returns the parcel, leaves it at a pickup point, makes a failed delivery attempt or reports a problem. BRT's scan times carry no time zone: Peek reads them on Italian time, or on a depot's local time abroad, and lists BRT's own history in BRT's order.
+
+While BRT's or DPD's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day the parcel goes out for delivery, from 6 a.m. Italian time — or from half an hour before a delivery window opens when DPD's or Chronopost's estimate gives one — those 10-minute checks step up to every 2 minutes (every 5 minutes when DPD's tracking opens a browser); without a delivery window, those 2-minute checks slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from BRT" (to BRT's Italian support page; once Peek follows a DPD network abroad, the label and link switch to that carrier when it has a help page).
 
 ## Questions about BRT tracking
 
@@ -124,6 +130,7 @@ BRT's [fermopoint search](https://www.brt.it/en/brt-fermopoint/) finds the BRT-f
 - [BRT: Locker](https://www.brt.it/en/network/locker/) – QR code, PIN, limits
 - [BRT: Branch pickup FAQ](https://www.brt.it/en/faq/can-i-pick-up-my-shipment-at-a-brt-branch/) – delegates
 - [BRT: Support](https://services.brt.it/en/support) – report forms, delays, delivered but not received
+- [BRT: Assistenza](https://services.brt.it/it/assistenza) – Italian support page linked from Peek
 - [BRT: Carta dei servizi PDF](https://www.brt.it/wp-content/uploads/sites/275/2026/11/261105-Carta-dei-Servizi.pdf) – attempts, holds, damage, contacts, 45 days
 - [BRT: Carta dei servizi](https://www.brt.it/it/carta-dei-servizi/) – complaints, conciliation, AGCOM
 - [BRT: Modulo di Reclamo](https://www.brt.it/wp-content/uploads/sites/275/2026/02/2.-Modulo-Reclamo.pdf) – recipients may file

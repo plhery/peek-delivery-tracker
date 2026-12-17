@@ -3,7 +3,7 @@ title: J&T Express Brazil tracking: status, pickup and contact
 description: Track a J&T Express Brazil parcel: 15-digit waybill numbers, Portuguese tracking statuses, Pontos J&T, Remessa Conforme customs rules and customer service.
 slug: jt-express-brazil-tracking
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-17
 ---
 
 J&T Express Brazil is the Brazilian operation of J&T Express, an express logistics network founded in 2015 that works in many countries, 13 of them named on its history page. In Brazil it delivers e-commerce orders, personal parcels and cross-border shipments to all 5,571 municipalities through more than 50 transfer centres, over 1,600 regional routes and more than 6,000 Pontos J&T, partner shops where senders drop off parcels. You can check a parcel on [J&T Express Brazil's tracking page](https://www.jtexpress.com.br/trajectoryQuery), or paste the waybill number into the box above.
@@ -64,26 +64,29 @@ When you bought from an online store or marketplace, the seller holds the transp
 
 ## J&T Express Brazil customer service and security warning
 
-Contact the seller first for order refunds or address changes. To reach J&T Express Brazil directly about a parcel in transit:
+Contact the seller first for order refunds or address changes. As read on jtexpress.com.br on 17 December 2026, to reach J&T Express Brazil directly about a parcel in transit:
 
 - **Toll-free phone (SAC):** `0800-055-0050` (listed across [jtexpress.com.br](https://www.jtexpress.com.br/)).
 - **Customer service email:** `meajuda@jtexpress.com.br`.
 - **Order feedback form:** [J&T Express Brazil order feedback](https://www.jtexpress.com.br/contactus/orderFeedback).
 - **Escalations email:** `escalations@jtexpress.com.br`.
 - **Ombudsman (*Ouvidoria*):** J&T's [Ouvidoria page](https://www.jtexpress.com.br/contactus/supervise) notes that ethics and internal conduct reports belong there, while delivery and order questions should go through the customer service channels above.
-- **Consumer mediation:** if a dispute with a participating store or carrier goes unresolved, Brazilian consumers with a silver or gold gov.br account can file a free complaint on [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1), where registered companies commit to reply within 10 days.
+
+If a dispute with a participating store or carrier goes unresolved, Brazilian consumers with a silver or gold gov.br account can file a free complaint on [Consumidor.gov.br](https://www.consumidor.gov.br/pages/conteudo/publico/1), where registered companies commit to reply within 10 days.
 
 > **Security alert on J&T's tracking page:** J&T Express Brazil states that it does **not** ask recipients to pay customs fees via WhatsApp, SMS or third-party links to release or deliver a parcel. For any charge or delivery update, use only J&T Express's official channels. See [delivery scam texts](guide:delivery-scam-texts).
 
 ## Track a J&T Express Brazil parcel with Peek
 
-[Peek](/) recognises a 15-digit `8880`, `8881` or `99988` waybill number as J&T Express Brazil automatically, with high confidence, and also recognises pasted `jtexpress.com.br/trajectoryQuery` or `/mobile/expressTracking` links containing `waybillNo=`. Peek can ask J&T Express Brazil only about a 15-digit number starting `888` or `99988`. If it guesses a different carrier for one of those, tap "Change" while adding or "Change carrier" on the parcel screen and choose J&T Express Brazil (searching for "J&T Express Brasil" or "J&T Brazil" finds it too); for a code of any other shape, choosing J&T Express Brazil doesn't help.
+[Peek](/) names J&T Express Brazil straight away for a 15-digit waybill number starting `8880`, `8881` or `99988`, and also recognises pasted tracking links from jtexpress.com.br carrying the waybill number. Picked by hand, Peek accepts only a 15-digit number starting `888` or `99988`. If it guesses a different carrier for one of those, tap "Change" while adding or "Change carrier" on the parcel screen and choose J&T Express Brazil (searching for "J&T Express Brasil" or "J&T Brazil" finds it too); for a code of any other shape, choosing J&T Express Brazil doesn't help.
 
-Peek queries J&T Express Brazil's guest tracking directly and displays the current stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), J&T's Portuguese scan descriptions and timestamps read in Brazilian local time (`America/Sao_Paulo`, displayed in your device's time zone). Peek shows no expected date, pickup point or delivery photo. When J&T's line names the courier, Peek leaves out the name and the contact note that follows it.
+Peek queries J&T Express Brazil's guest tracking directly and displays the current stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), J&T's Portuguese scan descriptions and timestamps read on Brasília time and displayed in your device's time zone. J&T Express Brazil gives no expected date, pickup point or delivery photo. When J&T's line names the courier, Peek leaves out the name and the contact note that follows it.
 
-Peek checks J&T Express Brazil at most every 30 minutes, also while you have the parcel open in Peek or on its delivery day with notifications on, and refreshing by hand doesn't check sooner; after a failed check it waits an hour. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek asks no tracking services for J&T Express Brazil: every update comes from J&T's own tracker.
+While J&T Express Brazil's own tracker answers, Peek checks at most every 30 minutes while you have the parcel open in Peek or on its delivery day with notifications on (including when it is out for delivery), and refreshing by hand doesn't check sooner; after a failed check it waits an hour, and otherwise checks hourly. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 30 minutes on the day it is out for delivery while you have it open or its notifications on.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from J&T Express Brazil" link to J&T's order feedback form. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and the note "Parcels often go quiet on long flights, at customs or over a weekend.", and past "Label created" it also offers "Get help from J&T Express Brazil" (to J&T's Portuguese order feedback form). After three weeks with no new scan, the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can choose notification alerts for "Every scan", "Important steps" or "Delivery only". Peek only monitors tracking updates and cannot redirect a parcel or contact J&T Express Brazil on your behalf.
 

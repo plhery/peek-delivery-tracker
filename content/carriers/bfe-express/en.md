@@ -3,7 +3,7 @@ title: BFE Express tracking — numbers, statuses, and delivery
 description: Track BFE Express parcels to Argentina, Peru, Uruguay, and the US. Check CK and WYB tracking numbers, customs handoffs, statuses, and regional support emails.
 slug: bfe-express-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-17
 ---
 
 BFE Express (*BFEexpress*, operated by Hongkong Bfe Info Tech Co Limited and established in 2005) is a cross-border e-commerce logistics and final-mile delivery network connecting international sellers — including Temu Argentina merchants — with recipients in Argentina, Peru, Uruguay, and the United States. The company provides international freight, customs clearance, local warehousing, and hyper-local last-mile delivery tracked through [bfeexpress.com/tracking](https://www.bfeexpress.com/tracking).
@@ -16,13 +16,14 @@ Peek takes BFE Express numbers of 6 to 50 letters and digits. BFE Express's cont
 
 | Format (invented) | Destination & details |
 | --- | --- |
-| `CK54829173604518` | `CK54` + 12 digits (16 characters) — Argentina; no other carrier in Peek has this shape. |
-| `CK548291736045182` | `CK54` + 13 digits (17 characters) — alternate Argentina format (overlaps in length with [Colis Privé](carrier:colis-prive)). |
-| `CK512829173604518` | `CK512` + 12 digits (17 characters) — Peru format (overlaps in length with [Colis Privé](carrier:colis-prive)). |
-| `CK598829173604518` | `CK598` + 12 digits (17 characters) — Uruguay format (overlaps in length with [Colis Privé](carrier:colis-prive)). |
+| `CK54829173604518` | `CK54` + 12 digits (16 characters) — Argentina; Peek names BFE Express straight away. |
+| `CK548291736045182` | `CK54` + 13 digits (17 characters) — alternate Argentina format; Peek names BFE Express straight away. |
+| `CK512829173604518` | `CK512` + 12 digits (17 characters) — Peru format; Peek names BFE Express straight away. |
+| `CK598829173604518` | `CK598` + 12 digits (17 characters) — Uruguay format; Peek names BFE Express straight away. |
+| `CK012829173604518` | `CK012` + 12 digits (17 characters) — overlaps with [Colis Privé](carrier:colis-prive). |
 | `WYB482917360` | `WYB` + 9 digits (12 characters) — Peru waybill format (overlaps with [Purolator](carrier:purolator) and [TNT Australia](carrier:tnt-au)). |
 
-The digits after `CK` follow the destination: `54` for Argentina, `512` for Peru and `598` for Uruguay. If you paste a direct link formatted as `bfeexpress.com/track?track_number=...`, Peek extracts the code and selects BFE Express immediately. For other cross-border number patterns, see the [tracking number formats guide](guide:tracking-number-formats).
+The digits after `CK` follow the destination: `54` for Argentina, `512` for Peru and `598` for Uruguay. If you paste a direct bfeexpress.com tracking link carrying the number, Peek extracts the code and selects BFE Express immediately. For other cross-border number patterns, see the [tracking number formats guide](guide:tracking-number-formats).
 
 ## What BFE Express tracking statuses mean
 
@@ -56,21 +57,25 @@ For domestic parcels in Argentina handled directly by local carriers, compare wi
 
 ## Tracking BFE Express with Peek
 
-Paste your `CK...` or `WYB...` code into Peek, which follows more than 5,500 carriers. Its shape alone doesn't tell Peek it's BFE Express's, so while you add it, Peek asks BFE Express ("Checking tracking services…") and shows "BFE Express has this parcel." when BFE Express knows the number. For a 16-character `CK54` code it asks BFE Express alone. For a 17-character `CK` code it also asks [Colis Privé](carrier:colis-prive): first in France, Belgium and Luxembourg, and elsewhere only once BFE Express and tracking services have missed the number. For a `WYB` code it asks BFE Express, [TNT Australia](carrier:tnt-au) and [Purolator](carrier:purolator): BFE Express first in Argentina, Peru, Uruguay and the US, Purolator first in Canada, and TNT Australia first elsewhere. To follow a parcel with BFE Express from the start, press "Change" and pick BFE Express under "Fits this number", or use "Change carrier" on a parcel you've already added. A `bfeexpress.com/track?track_number=...` link goes to BFE Express at once.
+Paste your `CK...` or `WYB...` code into Peek, which follows more than 5,500 carriers. For a `CK54` (16 or 17 characters), `CK512` (17 characters) or `CK598` (17 characters) code, Peek names BFE Express straight away. For a 17-character `CK012` code, Peek asks BFE Express and [Colis Privé](carrier:colis-prive) together in France, Belgium, Luxembourg or when Peek knows no country, and asks BFE Express first with Colis Privé as a last resort elsewhere. For a `WYB` code, Peek asks BFE Express, [TNT Australia](carrier:tnt-au) and [Purolator](carrier:purolator).
 
-Peek queries BFE Express's tracking API directly through the open-source [universal-parcel-scraper BFE Express adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/bfe-express). It reads both groups of rows in time order, takes the city, branch or country as the place, and keeps the planned delivery day and the destination country. A time with its GMT offset keeps that instant. A time without one is dated on its place's zone (Buenos Aires time for Ezeiza, Lima time for Lima, Montevideo time for Montevideo), a scan without a place on its neighbour's, else on Buenos Aires time, and every scan shows on your device's clock. Street addresses and proof-of-delivery photos shown on BFE's portal are left out.
+If BFE Express alone knows the number, Peek names BFE Express; if another carrier knows it too, you choose yours (the box on this page doesn't make Peek favour BFE Express when several carriers know the number). If nobody knows it yet, Peek shows "not found yet · Peek keeps checking" under the number. To follow a parcel with BFE Express from the start, press "Change" and pick BFE Express, or use "Change carrier" on a parcel you've already added. A bfeexpress.com tracking link carrying the number goes to BFE Express at once.
 
-Peek shows BFE Express's rows as **In transit**, except `Reparto en curso` and `En reparto`, which are **Out for delivery**, `NO ENTREGADO`, `Local comercial cerrado` and `Fallo en la entrega`, which are **Delivery attempted**, and `Entregado`, which is **Delivered**. It also marks the parcel **Delivered** when BFE's own status for it says `Delivered`.
+Peek queries BFE Express's tracking directly. It reads both groups of rows in time order, takes the city, branch or country as the place, and keeps the planned delivery day and the destination country. A time with its GMT offset keeps that instant. A time without one is dated on its place's zone (Buenos Aires time for Ezeiza, Lima time for Lima, Montevideo time for Montevideo), a scan without a place on its neighbour's, else on Buenos Aires time, and every scan shows on your device's clock. Street addresses and proof-of-delivery photos shown on BFE's portal are left out.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day BFE Express shows `Reparto en curso` or `En reparto`, every 2 minutes from 6 a.m. on the newest scan's clock, while BFE Express's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When BFE Express doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek shows `EN POSESION DEL REMITENTE` as **Label created** and BFE Express's other transit rows as **In transit**, except `Reparto en curso` and `En reparto`, which are **Out for delivery**, `NO ENTREGADO`, `Local comercial cerrado` and `Fallo en la entrega`, which are **Delivery attempted**, and `Entregado`, which is **Delivered**. It also marks the parcel **Delivered** when BFE's own status for it says `Delivered`.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from BFE Express" link to BFE Express's Contact Us page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+While BFE Express's tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day BFE Express scans the parcel out for delivery (`Reparto en curso` or `En reparto`), from 6 a.m. on the newest scan's clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and the note "Parcels often go quiet on long flights, at customs or over a weekend.", and past "Label created" it also offers "Get help from BFE Express" (to BFE Express's Contact Us page). After three weeks with no new scan, the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Use Peek's alert presets — **Every scan**, **Important steps**, or **Delivery only** — to decide which events send notifications.
 
 ## Contacting BFE Express
 
-BFE Express lists regional customer support emails on its [Contact Us page](https://www.bfeexpress.com/contactUS), all staffed **Monday to Friday, 9:00 AM – 6:00 PM** (excluding public holidays):
+As read on bfeexpress.com on 17 December 2026, BFE Express lists regional customer support emails on its [Contact Us page](https://www.bfeexpress.com/contactUS), with working hours **Monday to Friday, 9:00 AM – 6:00 PM** (excluding public holidays; no time zone stated):
 
 - **Argentina:** `info@ar.bfeexpress.com`
 - **Peru:** `info@pe.bfeexpress.com`
@@ -105,5 +110,5 @@ Check for missing characters in your `CK` or `WYB` code, and ask the seller whet
 - [BFE Express](https://www.bfeexpress.com/)
 - [BFE Express Tracking](https://www.bfeexpress.com/tracking)
 - [BFE Express Customer Support](https://www.bfeexpress.com/contactUS)
-- [universal-parcel-scraper BFE Express adapter](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/bfe-express)
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/bfe-express) – number detection, status mapping, clock handling and what Peek shows
 :::

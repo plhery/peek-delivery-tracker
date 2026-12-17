@@ -3,7 +3,7 @@ title: SPX Express Brazil tracking: Shopee orders and statuses
 description: Track an SPX Express (Shopee Xpress) parcel in Brazil: BR numbers, Portuguese status meanings, 3 delivery attempts, Agência Shopee pickup and Shopee refunds.
 slug: spx-express-brazil-tracking
 published: 2026-10-26
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 *Leia em português:* [rastreio da SPX Express, status, prazos e reembolso](https://peektracker.com/pt-br/carriers/rastreio-spx-express). SPX Express (Shopee Xpress) is Shopee's own logistics network in Brazil, delivering Entrega Padrão orders to your door (up to 3 attempts) or to an Agência Shopee pickup point (held for 7 working days). Track your `BR` tracking number in the Shopee app ("Eu" > "Minhas Compras" > "Status de Envio"), on spx.com.br, or by pasting it in the box above.
@@ -86,7 +86,7 @@ Shopee says an irregular CPF (taxpayer number) can block an international purcha
 
 ## SPX Express contact: go through Shopee
 
-Shopee says you can't contact the carrier directly about tracking or delivery: Shopee handles it, under its Garantia Shopee (Shopee guarantee). Ways to reach Shopee:
+As read on help.shopee.com.br on 17 December 2026, Shopee says you can't contact the carrier directly about tracking or delivery: Shopee handles it, under its Garantia Shopee (Shopee guarantee). Ways to reach Shopee:
 
 - **Chat Shopee**: in the app, "Eu" > "Central de Ajuda" (Help Centre), scroll to "Atendimento ao Cliente" (Customer Service) and pick "Chat Shopee". Monday to Friday 8:00 to 22:00, weekends 8:00 to 20:00, Brasília time.
 - **Request form**: any time, from the [Customer Service hours page](https://help.shopee.com.br/portal/4/article/141507). Have the order ID ready.
@@ -97,13 +97,17 @@ Shopee says you can't contact the carrier directly about tracking or delivery: S
 
 ## Track an SPX Express parcel with Peek
 
-[Peek](/) names SPX Express Brazil straight away for a `BR` number with 12 digits and a final digit or letter. A tracking link from spx.com.br (`/track?` or `/detail/` with the number) names SPX too, even when a text message prints it without `https://`. Peek's SPX lookup takes only `BR` numbers, not Shopee order IDs.
+[Peek](/) names SPX Express Brazil straight away for a `BR` number with 12 digits and a final digit or letter (with or without its `SPXLM` and 8-digit label tail). If you paste only the `SPXLM` and 8-digit tail, Peek tells you to use the `BR` number printed before it. A tracking link from spx.com.br carrying the number names SPX too, even when a text message prints it without `https://`. Peek's SPX lookup takes only `BR` numbers, not Shopee order IDs.
 
-Peek reads the same tracking spx.com.br does and shows the status, SPX's own lines (in Portuguese, a few in English), the place SPX gives for scans at its centres, hubs and ports, and the delivery time. It also shows some lines SPX's page hides, such as `Seu pedido chegou ao último centro logístico` (it reached the last logistics centre) or a failed pickup at the seller's ("Label created"). When the failed pickup comes after `Pedido postado …`, it was at the drop-off point: the parcel stays there and Peek shows "Received by carrier", unless SPX says the seller hadn't prepared the order ("Label created"). There's no expected delivery date, weight, pickup point or delivering partner. On a shared link, the delivery line shows only "Delivered", without the name of whoever took the parcel. The order, its keyword, the Agência PIN and refunds stay in the Shopee app.
+Peek reads the same tracking spx.com.br does and shows the status, SPX's own lines (in Portuguese, a few in English), the place SPX gives for scans at its centres, hubs and ports, and the delivery time. It also shows some lines SPX's page hides, such as `Seu pedido chegou ao último centro logístico` (it reached the last logistics centre) or a failed pickup at the seller's ("Label created"). When a failed pickup comes after `Pedido postado …`, it was at the drop-off point and the parcel stays "Received by carrier".
 
-While SPX doesn't know the number yet, Peek shows "Waiting for SPX Express Brazil" and keeps checking. If SPX still doesn't know it two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and Peek from then on checks it daily, and weekly once a week has passed since you added it. If the parcel is still on its way and 4 days pass without a new scan, Peek shows "Get help from SPX Express Brazil", which opens Shopee's Customer Service hours page.
+SPX gives no expected delivery date, weight, pickup point or delivering partner. If you're signed in to a Peek account, Peek can show the recipient's name under "Recipient" when SPX provides it; on a shared link, neither the recipient's name nor the name of whoever took the parcel is shown. The order, its keyword, the Agência PIN and refunds stay in the Shopee app.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day SPX scans the parcel out for delivery, while SPX's own tracker answers; otherwise hourly. Through tracking services alone, hourly, every 3 hours after a quiet day, and up to every 15 minutes on that day while you have it open or notifications are on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact SPX or Shopee for you.
+While SPX doesn't know the number yet, Peek shows "Waiting for SPX Express Brazil" and keeps checking. If SPX still doesn't know it two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from SPX Express Brazil" (to Shopee's Portuguese Customer Service hours page).
+
+While SPX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day SPX scans the parcel out for delivery, from 6 a.m. Brasília time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you with "Every scan", "Important steps" or "Delivery only". It can't contact SPX or Shopee for you.
 
 ## Questions about SPX Express Brazil tracking
 

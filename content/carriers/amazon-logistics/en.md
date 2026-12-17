@@ -3,7 +3,7 @@ title: Amazon Logistics tracking: where to look and what to do
 description: Track an Amazon Logistics order in Your Orders: TBA and UK/DE/FR numbers, Amazon Map Tracking, Amazon Lockers (3 days) and Counters, A-to-z Guarantee and contact.
 slug: amazon-logistics-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Amazon Logistics is Amazon's own last-mile delivery network, using Delivery Service Partners and Amazon Flex drivers to bring Amazon orders to your door. Track your Amazon order in Your Orders (via Returns & Orders on the website or the person icon in the Amazon app) and choose Track Package—where Amazon Map Tracking also activates once the driver is 10 stops away.
@@ -18,13 +18,14 @@ These are the shapes Peek recognises as Amazon Logistics:
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `TBA000000000000` | `TBA` and 12 digits. |
-| `TBC000000000000` | `TBC` and 12 digits. |
-| `TBM000000000000` | `TBM` and 12 digits. |
-| `TBAU000000000` | `TBAU` and 9 digits: a number from Amazon in Australia. |
-| `UK0000000000` | A European country code and 10 digits (`UK`, `IE`, `FR`, `DE` and others). |
+| `TBA482917364058` | `TBA` and 12 digits. |
+| `TBC482917364058` | `TBC` and 12 digits. |
+| `TBM482917364058` | `TBM` and 12 digits. |
+| `TBAU482917364` | `TBAU` and 9 digits: a number from Amazon in Australia. |
+| `TBR482917364` | `TBR` and 9 digits: a number from Amazon in Brazil. |
+| `UK4829173640` | A European country code and 10 digits (`UK`, `IE`, `FR`, `DE` and others). |
 
-Two lookalikes. An order number such as `000-0000000-0000000` is not a tracking number. And two other letters followed by 10 digits, such as `US0000000000`, aren't an Amazon Logistics shape. No number at all? See [how to find your tracking number](guide:find-tracking-number).
+Two lookalikes. An order number such as `482-9173640-5829173` is not a tracking number. And two other letters followed by 10 digits, such as `US4829173640`, aren't an Amazon Logistics shape. No number at all? See [how to find your tracking number](guide:find-tracking-number).
 
 ## Amazon Logistics delivery to Lockers and Counters
 
@@ -42,7 +43,7 @@ In the UK, you can have an Amazon order sent to an Amazon Locker or an Amazon Co
 
 ## Amazon Logistics contact number and customer service
 
-Amazon Customer Service handles questions about your orders. On Amazon.co.uk:
+As read on aboutamazon.co.uk on 17 December 2026, Amazon Customer Service handles questions about your orders. On Amazon.co.uk:
 
 - **Help pages.** The Customer Service page answers common questions, from tracking an order to replacing a damaged item.
 - **Live chat.** On the Customer Service page, choose Something else, then Contact Us (in the app: I need more help). Type "Chat with an associate now".
@@ -56,7 +57,7 @@ Amazon Customer Service handles questions about your orders. On Amazon.co.uk:
 
 [Peek](/) can't track or save an Amazon Logistics parcel: Amazon shows its status, history and photo only in your account. Paste one of these numbers, or a track.amazon link, and Peek first checks Amazon's public Amazon Shipping tracker. If Amazon answers, it's an [Amazon Shipping](carrier:amazon-shipping) parcel, or a sale made away from Amazon that Amazon ships for the seller, and Peek tracks it: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." If Amazon no longer gives its history, it can stay as a reference.
 
-Otherwise Peek says "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." and offers "Open my Amazon orders", which opens the order history on the site the number points to: amazon.co.uk for `UK`, amazon.ie for `IE`, amazon.com for `TBA`, amazon.com.au for `TBAU`. If the check can't run, tap "Check again". An order number gets "That looks like an Amazon order number".
+Otherwise Peek says "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." and offers "Open my Amazon orders", which opens the order history on the site the number points to: amazon.co.uk for `UK`, amazon.ie for `IE`, amazon.com for `TBA`, amazon.ca for `TBC`, amazon.com.mx for `TBM`, amazon.com.au for `TBAU` and amazon.com.br for `TBR`. If the check can't run, tap "Check again". An order number gets "That looks like an Amazon order number".
 
 ## Questions about Amazon Logistics
 

@@ -3,7 +3,7 @@ title: Parcelforce Worldwide tracking: statuses and customs
 description: Track a Parcelforce Worldwide parcel via Royal Mail: …GB and PB numbers, status meanings, 3-week customs hold and 03457 740 740.
 slug: parcelforce-worldwide-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Parcelforce Worldwide is part of [Royal Mail](carrier:royal-mail) Group, so track your parcel number (13 characters ending `GB`, such as `EA482917367GB`, or 14 starting `PB`) on Royal Mail's Track your item page, or paste it in the box above. Below are status meanings, delivery options in the Royal Mail app, UK customs bills (held for about 3 weeks) and Royal Mail Customer Services (03457 740 740).
@@ -59,7 +59,7 @@ On parcels sent abroad, the history goes on with lines such as `Item Leaving the
 
 ## Parcelforce contact number and customer service
 
-Citizens Advice sends Parcelforce customers to Royal Mail for delivery needs and safe places:
+As read on citizensadvice.org.uk on 17 December 2026, Citizens Advice sends Parcelforce customers to Royal Mail for delivery needs and safe places:
 
 - **Royal Mail Customer Services:** 03457 740 740, Monday to Friday 8am to 6.30pm, Saturday 8am to 3pm and Sunday 9am to 2pm (UK time). **Relay UK:** 18001 then 0345 266 0075.
 - **Royal Mail app:** delivery date, neighbour, safe place and delivery needs for Parcelforce parcels too.
@@ -68,11 +68,17 @@ For a claim or a complaint, go through Parcelforce's own website.
 
 ## Tracking Parcelforce parcels with Peek
 
-[Peek](/) names Parcelforce at once for `EA482917367GB`-style numbers with a valid check digit and for 14-character `PB` numbers. A consignment number on its own isn't tracked. A Parcelforce tracking link with `trackNumber=` works, and so does a Royal Mail link ending `#/tracking-results/` and a Parcelforce number.
+[Peek](/) names Parcelforce Worldwide straight away for `EA482917367GB`-style numbers with a valid check digit and for 14-character `PB` numbers. A consignment number on its own isn't tracked. A parcelforce.com tracking link with `trackNumber`, and a royalmail.com tracking link with `trackNumber` or `#/tracking-results/` carrying a Parcelforce number, work too.
 
 Peek reads Parcelforce on Royal Mail's tracking site by opening it in a real browser on its server, so a check takes longer and can fail when the site blocks automated visits. Peek then tries universal tracking services, which hold little for Parcelforce.
 
-Peek shows the status, each scan with its place (no postcodes), the expected delivery day, the delivery time and the destination country. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes (up to every 5 minutes from 6 a.m. UK time or, when Parcelforce gives a time window, from half an hour before it opens, on the day Parcelforce scans the parcel out for delivery, while Parcelforce's own tracker answers; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It puts each scan on a map and can notify you when the status changes. Statuses keep Royal Mail's English wording. A scan from abroad that comes without a time zone isn't dated. For an export with an `EA482917367GB`-style number, Peek can also ask the national post of the destination Parcelforce reports (if it reports none, that of the country Peek places you in, other than the UK) and follow it once it shows a scan no older than Parcelforce's newest, then following that post's pace.
+Peek shows the status, each scan with its place (no postcodes), the expected delivery day (and time window when Royal Mail gives one), the delivery time and the destination country, and puts each scan on a map. Statuses keep Royal Mail's English wording, and signer and recipient details are left out. A scan from abroad that comes without a time zone isn't dated. For an export with an `EA482917367GB`-style number, Peek can also ask the national post of the destination Parcelforce reports (if it reports none, that of the country Peek places you in, other than the UK) and follow it once it shows a scan no older than Parcelforce's newest.
+
+While Parcelforce's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Parcelforce scans the parcel out for delivery, from 6 a.m. UK time (or from half an hour before a delivery time window Royal Mail gives opens), those checks step up to every 5 minutes (and, where no time window is given, return to the regular pace once Peek has stored no new scan for 8 hours). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once a destination post abroad takes over, that post's pace applies.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Parcelforce Worldwide yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Parcelforce Worldwide" (to Parcelforce's contact page; once Peek follows a destination post abroad, the label and link switch to that post when it has a help page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact Parcelforce or Royal Mail for you.
 
 ## Questions about Parcelforce tracking
 

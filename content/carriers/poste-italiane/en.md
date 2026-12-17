@@ -3,7 +3,7 @@ title: Poste Italiane tracking: numbers, statuses and pickup
 description: Track a Poste Italiane parcel in English: tracking code formats, Italian status translations, missed delivery and Punto Poste pickup, customs fees and phone.
 slug: poste-italiane-tracking
 published: 2026-10-11
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 
 Poste Italiane is Italy's national post, headquartered in Rome, delivering domestic parcels from Italian shops as well as international shipments arriving in Italy. Paste your tracking code ("codice spedizione") in the box above, enter it in "Cerca Spedizioni" on poste.it or check it in the Poste Italiane app — the code appears on the sender's receipt or in the shop's shipping email.
@@ -16,12 +16,12 @@ Codes come in several shapes. These are invented:
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `RA12345678901` | `RA` and 11 digits. |
-| `3UW0000000000` | `1UW` or `3UW` and 10 letters or digits. |
-| `2IMA1234567890` | `2IMA` and 10 digits. |
-| `5PA1234567890` | `5P` and 11 letters or digits. |
-| `123456A123456` | Digits with a letter inside: SDA-style codes. |
-| `RR000000005IT` | An international postal number. |
+| `RA48291736542` | `RA` and 11 digits. |
+| `3UW4829173654` | `1UW`, `3UW` or `8UW` and 10 letters or digits. |
+| `2IMA4829173654` | `2IMA` and 10 digits. |
+| `5PA4829173654` | `5P` and 11 letters or digits. |
+| `482917A365428` | Digits with a letter inside: SDA-style codes. |
+| `RR482917367IT` | An international postal number. |
 
 Many shapes are shared. A `5P` code made only of digits can also be a [La Poste (Colissimo)](carrier:la-poste) number, and plain 12- or 13-digit codes fit many carriers, so check which carrier the shop's email names. For a parcel posted abroad, poste.it shows tracking only once Poste Italiane handles it in Italy.
 
@@ -71,20 +71,30 @@ Deadlines depend on the sender's service: for Crono and Poste Delivery Business,
 
 ## Poste Italiane contact number and customer service in English
 
-Poste's channels, as listed on poste.it on 11 October 2026:
+As read on poste.it on 17 December 2026, Poste Italiane's channels are:
 
-- **From abroad or a mobile:** +39 06 4526 3160, Monday to Saturday except holidays, 8am to 8pm, charged by your operator.
+- **From abroad or a mobile:** +39 06 4526 3160, Monday to Saturday except holidays, 8am to 8pm Italian time, charged by your operator.
 - **From an Italian landline:** 803 160, free, same hours.
 - **Email:** assistenza.spedizioni@posteitaliane.it, or the form on the English [Contact us](https://www.poste.it/assistenza/scrivici-en) page.
-- **Chat:** Poste's digital assistant on poste.it, 24 hours a day.
+- **Chat:** Poste's digital assistant (*Assistente Digitale*) on poste.it, 24 hours a day, 7 days a week.
 
 > Poste warns that fake SMS can appear inside its real message threads. Don't click their links: type www.poste.it yourself. Poste never asks for card details, codes or passwords.
 
 ## Tracking Poste Italiane parcels with Peek
 
-[Peek](/) names Poste Italiane at once for `RA`, `1UW`, `3UW`, `2IMA`, `2IVC` and `5P` codes, and for Poste Delivery codes starting `EF`, `EG`, `GF`, `JG` or `LF`. A digits-only `5P` code that also fits La Poste is asked of both, Poste Italiane first for readers in Italy; SDA-style codes are asked of Poste Italiane alone. Other codes, such as 12 digits, fit several carriers: Peek checks with those that use the shape, Poste Italiane included, and "Change" lets you pick the carrier yourself. A poste.it link ending in `#/risultati-spedizioni/` and the code works too. Peek asks Poste Italiane itself about international postal numbers ending in `IT` as well, and names it at once for those starting with `C`, `E`, `L` or `R`.
+[Peek](/) names Poste Italiane straight away for `RA`, `1UW`, `3UW`, `8UW`, `2IMA`, `2IVC`, `5P`, `1P` (2 digits, a letter and 8 digits), `JJITA`, `JF`, `EF`, `EG`, `GF`, `JG` and `LF` codes, as well as 13-character postal numbers ending in `IT` that start with `C`, `E`, `L` or `R` (with a valid check digit) or `ZA`/`ZC`. A digits-only `5P` code that passes [La Poste](carrier:la-poste)'s check digit is asked of both carriers, Poste Italiane first when you look it up from Italy. Other valid `IT` postal numbers and `X`-prefix `IT` numbers (outside Chronopost's `XR`/`XT`/`XU`/`XW`/`XY` prefixes) are asked of Poste Italiane first, and Poste Italiane wins if it knows them. SDA-style codes (such as `482917A365428`), `F` + 3 digits + `D` + 8 digits and `D` + 5 digits + letter + 6 digits are asked of Poste Italiane alone.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 30 minutes, and up to every 10 minutes once it's out for delivery; otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and an hour after a failed check; refreshing by hand waits the same, and after seven days without news at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you when it moves. It shows the status, the newest 20 scans with their post office or town on a map, and the expected delivery day, in Poste's Italian wording with exact times. It doesn't show the sender, weight, size or pickup office. An unknown code and one too old to track both show as not found. When Poste's scans show a valid postal number ending in `IT` (such as `RR…IT`, `CW…IT` or `ZC…IT`) going abroad, Peek also checks it with the carrier delivering it there, such as Royal Mail, USPS or DHL, and switches to that carrier when it has newer scans.
+Twelve-digit codes passing Poste Italiane's check digit are asked of Poste Italiane alongside [BRT](carrier:brt) and other carriers; if Poste Italiane alone knows it, Peek names it, and if another carrier knows it too, you choose yours. Typing a shared shape in the box on this page asks Poste Italiane straight away too, or you can choose Poste Italiane with "Change" or "Change carrier". Tracking result links from poste.it (`risultati-spedizioni`) and sda.it (`tracing.letteraVettura`) work too.
+
+Peek reads Poste Italiane directly (and falls back to a browser when needed), showing the status, the newest 20 scans with their post office or town on a map, the expected delivery day when Poste gives one, and import charges when Poste lists them. Wordings stay in Poste's Italian with exact times (Italian time, shown in your device's time zone).
+
+When Poste gives a recipient address, its town ends the route on the map for the parcel's owner (hidden on shared links); "Recipient" shows only when signed in to a Peek account, never on shared links or without an account. Peek leaves out the sender, weight, pickup office and who signed. An unknown code and one too old to track both show as not found. When Poste's scans show a valid 13-character postal number ending in `IT` (such as `RR…IT`, `CW…IT` or `ZC…IT`) going abroad, Peek also checks it with the carrier delivering it there, such as Royal Mail, USPS or DHL, and switches to that carrier when it has newer scans.
+
+While Poste Italiane's own tracker answers, Peek checks up to every 30 minutes while you have the parcel open in Peek or on its delivery day with notifications on, up to every 10 minutes from 6 a.m. Italian time on the day it is out for delivery, and hourly otherwise — waiting an hour after a failed check (refreshing by hand waits the same). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once a carrier abroad takes over, its pace applies.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Poste Italiane yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Poste Italiane" (to Poste Italiane's Italian help centre; once Peek follows a delivering carrier abroad, the label and link switch to that carrier when it has a help page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact Poste Italiane for you.
 
 ## Questions about Poste Italiane tracking
 
@@ -118,6 +128,7 @@ From abroad or a mobile phone, call +39 06 4526 3160 (Monday to Saturday, 8am to
 - [Poste Italiane: Aggiornamenti operativi posta e pacchi (Italian)](https://www.poste.it/aggiornamenti-operativi) – customs clearance delays
 - [Poste Italiane: Reclami e conciliazione](https://www.poste.it/assistenza/reclami) – complaint channels
 - [Poste Italiane: Chiamaci](https://www.poste.it/assistenza/chiamaci/) – phone numbers, hours, chat
+- [Poste Italiane: Assistenza](https://www.poste.it/assistenza/) – Italian help centre (help page linked from Peek)
 - [Poste Italiane: Contact us](https://www.poste.it/assistenza/scrivici-en) – email, form
 - [Poste Italiane: Come difendersi dalle truffe](https://www.poste.it/sicurezza-online/guide-per-operare-in-sicurezza/come-difendersi-dalle-truffe) – fake SMS
 - [Poste Italiane: Poste Delivery Express](https://www.poste.it/pacchi/poste-delivery-express/) – delivery time

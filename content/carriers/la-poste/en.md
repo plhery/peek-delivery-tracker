@@ -3,7 +3,7 @@ title: La Poste / Colissimo tracking: numbers and statuses
 description: Track a Colissimo or La Poste parcel: what the tracking number looks like, what the French statuses mean, missed deliveries, pickup points and contacts.
 slug: la-poste-colissimo-tracking
 published: 2026-10-13
-updated: 2026-11-28
+updated: 2026-12-17
 ---
 
 Colissimo is the parcel service of La Poste, France's national post. Paste a Colissimo or La Poste tracking number, or a laposte.fr tracking link, in the box above to follow the parcel. La Poste's own tracking is on laposte.fr. The number comes from the sender, usually in the shop's shipping email.
@@ -12,9 +12,9 @@ Colissimo is the parcel service of La Poste, France's national post. Paste a Col
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `6A12345678905` | 1 digit, 1 letter and 11 digits: a Colissimo parcel, or a tracked or registered letter. The last digit is a check digit. |
-| `LA000000005FR` | 2 letters, 9 digits and FR: an international postal number from France, used for Colissimo parcels and for tracked and registered letters. The digit before FR is a check digit. |
-| `87000000000000P` | 15 characters starting 863 to 866, 870, 875, 880 or 885: a Smart Data number, which La Poste uses for tracked and registered letters. The last character is a check character; La Poste's tracking also finds the number without it. |
+| `6A48291736543` | 1 digit, 1 letter and 11 digits: a Colissimo parcel, or a tracked or registered letter. The last digit is a check digit. |
+| `LA482917367FR` | 2 letters, 9 digits and FR: an international postal number from France, used for Colissimo parcels and for tracked and registered letters. The digit before FR is a check digit. |
+| `87048291736542M` | 15 characters starting 863 to 866, 870, 875, 880 or 885: a Smart Data number, which La Poste uses for tracked and registered letters. The last character is a check character; La Poste's tracking also finds the number without it. |
 
 Postal numbers starting XU, XR, XT, XW, XY or PZ and ending FR belong to [Chronopost](carrier:chronopost). Twelve characters suggest [Colis Privé](carrier:colis-prive). Plain 14-digit numbers also fit DPD and others, so check the shop's email. Lost the number? See [where to find a tracking number](guide:find-tracking-number).
 
@@ -55,22 +55,28 @@ After a missed delivery, the tracking can say what comes next: another delivery 
 
 ## Colissimo contact number and customer service
 
-La Poste's channels, as listed by ARCEP and France's official public-service directory:
+As read on arcep.fr, lannuaire.service-public.gouv.fr and aide.laposte.fr on 17 December 2026, La Poste's channels are:
 
 - **From abroad:** +33 810 821 821, the international customer service, Monday to Friday, 8am to 7pm French time.
 - **From France:** 3631, Monday to Friday 8:30am to 7pm and Saturday 8:30am to 1pm. The service is free; you pay the cost of a call to a landline.
-- **Online:** through La Poste's website, laposte.fr.
+- **Online:** through [La Poste's French contact and claims page](https://aide.laposte.fr/kb/fr/page/nous-contacter/) (choose your topic, such as *"L'envoi ou la réception d'un courrier colis"*, to reach support or open a claim).
 - **By post:** Service consommateurs, 99 999 La Poste. Or ask at a post office.
 
 > Cybermalveillance.gouv.fr, the French government's cybercrime help service, quotes La Poste: it "will never ask you to pay to collect a parcel by SMS or email". In doubt, don't tap the link: check the real tracking on laposte.fr or in Peek. Report La Poste or Colissimo phishing to phishing@laposte.fr and, in France, scam texts to 33700 for free. More in [delivery scam texts](guide:delivery-scam-texts).
 
 ## Tracking Colissimo parcels with Peek
 
-[Peek](/) names La Poste / Colissimo at once for 13-character Colissimo numbers with a valid key, 14-digit `870` numbers, and 15-character Smart Data numbers and postal numbers ending FR, each with a valid check character. Other codes or a failed key: it asks La Poste alone; 14 digits shared with DPD and others: it asks the likely carriers. Pick La Poste for a number it rejects, such as one with a failed key, and Peek says at the first check: "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier." laposte.fr links with `code=` or `idShip=` work; colissimo.fr links only when the number inside is one Peek names at once.
+[Peek](/) names La Poste / Colissimo straight away for 13-character Colissimo numbers with a valid key (except digits-only `5P` numbers, which also fit [Poste Italiane](carrier:poste-italiane) and are asked of both), 14-digit `870` numbers, and 15-character Smart Data numbers and 13-character postal numbers ending `FR` (outside Chronopost's prefixes), each with a valid check character. For other supported La Poste codes or a failed key, Peek asks La Poste alone; for 14-digit Smart Data numbers shared with DPD and others, it asks the matching carriers. Choosing La Poste for a number it rejects, such as one with a failed key, makes Peek say at the first check: "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier." laposte.fr links with `code` or `idShip` work; colissimo.fr links work only when the number inside is one Peek names straight away.
 
-Peek reads La Poste in French, so statuses stay French in every language. It shows each scan on a map with its exact time, the expected delivery, the shop's name, the delivered time and, while the parcel waits, the post office, relay or locker with its address. Times show in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It drops your name and address. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day La Poste scans the parcel out for delivery, while La Poste's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). It can notify you at every scan, at important steps only or on delivery day only. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel: hourly for Royal Mail, up to every 30 minutes for PostNL and USPS (out for delivery too), and up to every 30 minutes for Poste Italiane (up to every 10 minutes out for delivery). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek reads La Poste in French, so statuses stay French in every language. It shows each scan on a map with its exact time, the expected delivery, the shop's name, the delivered time and, while the parcel waits, the post office, relay or locker with its address. On peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It drops your name and address. Chronopost services are followed on Chronopost, a partner La Poste names is followed there, and a 13-character postal number bound abroad can be followed to that country's post, such as [Royal Mail](carrier:royal-mail), once it shows progress.
 
-Chronopost services are followed on Chronopost, a partner La Poste names is followed there, and a postal number bound abroad can be followed to that country's post, such as [Royal Mail](carrier:royal-mail), once it shows progress. Peek can't change a delivery or pay customs.
+While La Poste's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day La Poste scans the parcel out for delivery, from 6 a.m. French time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours.
+
+Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. When another carrier takes over the delivery, Peek follows that carrier's pace: hourly for Royal Mail, up to every 30 minutes for PostNL and USPS (USPS hourly after a failed check), and up to every 30 minutes for Poste Italiane (up to every 10 minutes out for delivery).
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to La Poste / Colissimo yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from La Poste / Colissimo" (to La Poste's French contact page; once Peek follows a delivering carrier abroad, the label and link switch to that carrier when it has a help page). It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't change a delivery or pay customs.
 
 ## Questions about Colissimo tracking
 
@@ -95,6 +101,7 @@ Check the number against the shapes above: one ending FR that starts XU, XR, XT,
 - [ARCEP: Comment résoudre un litige avec un opérateur postal ?](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – free complaints by sender or recipient, phone numbers and hours, website, postal address, post office, appeals service, Médiateur
 - [Le Médiateur du Groupe La Poste: Foire aux questions](https://mediateur.groupelaposte.com/pages/foire-aux-questions) – free, two-level complaint first, two months, one year
 - [Service-Public.fr: Service consommateur de La Poste](https://lannuaire.service-public.gouv.fr/centres-contact/R11647) – 3631 hours and cost, international customer service, postal address
+- [La Poste: Contacter La Poste ou déposer une réclamation](https://aide.laposte.fr/kb/fr/page/nous-contacter/) – French contact and claims page by topic (help page linked from Peek)
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 30 days, extra time, refund, trader responsible for damage, €3 duty collected by the seller or carrier
 - [Douane: Petits colis : ce qui change pour vos achats en ligne](https://www.douane.gouv.fr/petits-colis-ce-qui-change-pour-vos-achats-en-ligne) – €3 per kind of product up to €150, since 1 July 2026
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €2 Union handling fee since 1 November 2026

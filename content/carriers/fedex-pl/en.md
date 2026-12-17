@@ -3,7 +3,7 @@ title: FedEx Poland tracking: 13-digit numbers and statuses
 description: Track a FedEx Poland domestic parcel: 13-digit numbers starting with 6, Polish scans like Przesyłka awizowana, 7-day damage rules and UKE 12-month complaints.
 slug: fedex-poland-tracking
 published: 2026-10-22
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 To track a **FedEx Poland** domestic parcel, paste your 13-digit number starting with `6` (or a FedEx Poland domestic tracking link) into the box above, or use FedEx's Polish domestic tracking page on `fedex.com`. FedEx's worldwide tracker does not accept 13-digit FedEx Poland numbers, and Peek reads FedEx's Polish branch scans and delivery-day time windows directly.
@@ -14,7 +14,7 @@ The number is in the shop's shipping email or on your order page. A FedEx Poland
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `6123456789016` | 13 digits starting with 6: a FedEx Poland domestic parcel. |
+| `6234829173650` | 13 digits starting with 6: a FedEx Poland domestic parcel. |
 | `784291736480` | 12 digits: a number for FedEx's worldwide tracking page, not FedEx Poland. See the [FedEx](carrier:fedex) page. |
 
 No number? Ask the shop. More in [where to find a tracking number](guide:find-tracking-number).
@@ -56,11 +56,17 @@ On delivery day, FedEx may add a planned slot under the out-for-delivery scan: `
 
 ## Track a FedEx Poland parcel with Peek
 
-[Peek](/) can't tell a FedEx Poland number by its shape: 13 digits starting with 6 also fit Correos Chile, Delhivery, Yunda and Korea Post. Paste it all the same: Peek follows more than 5,500 carriers. When you add it and the last digit passes the number's check, Peek asks FedEx Poland first and shows "FedEx Poland has this parcel." once it knows the number. If none knows it yet or several do, pick FedEx Poland with "Change"; typing "Opek" or "FedEx Polska" in the search finds it too. Peek suggests FedEx Poland only when the last digit passes the number's check, but you can pick it by hand.
+[Peek](/) can't tell a FedEx Poland number from its shape alone: 13 digits starting with `6` also fit [Korea Post](carrier:korea-post), [Econt](carrier:econt) and other carriers. Paste it all the same: Peek follows more than 5,500 carriers. When the last digit passes the check digit, Peek asks FedEx Poland first (alongside Korea Post in South Korea or Econt in Bulgaria, and those two as last resorts elsewhere). If the number starts `623` and FedEx Poland knows it, FedEx Poland wins; for other `6` numbers, if FedEx Poland alone knows it, Peek names it, and if another carrier knows it too, you choose yours.
 
-A link from FedEx's domestic tracking page, on fds2tracking.emea.fedex.com or fedex.com, or a poland.fedex.com link with `packageId=`, opens as FedEx Poland straight away.
+If the check digit fails, Peek does not ask FedEx Poland on a bare number unless a tracking service names it or you type it in the box on this page. You can also choose FedEx Poland with "Change" or "Change carrier" (typing "Opek" or "FedEx Polska" finds it too); Peek can track only 13-digit numbers at FedEx Poland, and for any other number it says "FedEx Poland doesn’t issue numbers like this one". Tracking links from fds2tracking.emea.fedex.com, fedex.com (`domestic-tracking.html` or `fedextrack` / `wtrk/track`) and poland.fedex.com (`packageId`) carrying the 13-digit number open as FedEx Poland straight away.
 
-Peek reads FedEx's domestic tracking service directly. It shows the status, each scan in FedEx's Polish words with its branch and exact time, the courier's time slot on delivery day, the delivered time and the weight. It drops the number of pieces, the sending and delivering branches, the dispatch date, the return number and the proof of delivery; FedEx shows no sender, name or address there anyway. While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. Polish time on the day FedEx scans the parcel out for delivery, while FedEx's own tracking answers; when FedEx gives a slot, from half an hour before it opens (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps or delivery day only. Peek can't change a delivery or complain for you: that's done with FedEx or the sender.
+Peek reads FedEx's domestic tracking service directly. It shows the status, each scan in FedEx's Polish words with its branch and exact time, the courier's time slot on delivery day, the delivered time and the weight. It drops the number of pieces, the sending and delivering branches, the dispatch date, the return number and the proof of delivery; Peek shows no sender, recipient name or address.
+
+While FedEx Poland's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day FedEx scans the parcel out for delivery, from 6 a.m. Polish time (or from half an hour before a delivery slot FedEx gives opens), those 10-minute checks step up to every 2 minutes; where no slot is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to FedEx Poland yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from FedEx Poland" (to FedEx's Polish customer support page). It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't change a delivery or complain for you: that's done with FedEx or the sender.
 
 ## Questions about FedEx Poland tracking
 

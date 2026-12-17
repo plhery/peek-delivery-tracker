@@ -760,7 +760,10 @@ export interface CheckDigitTrouble {
  */
 export function checkDigitTrouble(number: string): CheckDigitTrouble | null {
   const value = normalizeTrackingNumber(number);
-  if (!/^[A-Z0-9]{13}$/.test(value) || isValidS10TrackingNumber(value) || detectCarrierMatch(value).confidence === 'high') return null;
+  if (!/^[A-Z0-9]{13}$/.test(value) || isValidS10TrackingNumber(value)) return null;
+  // A shape a carrier's rule claims without the postal check digit, as Chronopost's MK…FR, is that carrier's number.
+  const detection = detectCarrierMatch(value);
+  if (detection.confidence === 'high' || detection.candidates.length > 0) return null;
   const postal = [...value].map((character, index) => {
     const digit = index >= 2 && index <= 10;
     if (digit) return /\d/.test(character) ? character : DIGIT_FOR[character];

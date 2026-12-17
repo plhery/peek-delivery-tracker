@@ -198,6 +198,12 @@ describe('check digits', () => {
   it.each(rules.checkDigits)('questions a postal number whose check digit does not add up: $number', (example) => {
     expect(checkDigitTrouble(example.number)).toEqual(example.trouble ? { suggestion: example.suggestion ?? null } : null);
   });
+
+  it('leaves alone a shape a carrier’s rule claims without the postal check digit', () => {
+    expect(checkDigitTrouble('MK123456784FR')).toBeNull();
+    expect(checkDigitTrouble('XW123456789FR')).toBeNull();
+    expect(checkDigitTrouble('LX123456789DE')).toEqual({ suggestion: null });
+  });
 });
 
 describe('a looked-up number no carrier answered for', () => {

@@ -666,7 +666,7 @@ provider, with `why` they stay with it, followed parcels not checked for 24 h (a
 account's parcel with a scan, or a lookup with an alert or a link opened in 24 h; one whose check was queued in the last
 hour, as reopening a dormant lookup's link queues one, waits unlisted for it, and so does a delivered one that a hand fix
 reopened in the last hour with its old check, as the stored-scan replay does when it reads a delivery as a shop arrival,
-until the schedule checks it), lookups behind schedule (every scheduled run of the last 30 minutes found a followed
+until the schedule checks it; one its owner marked as delivered has left the schedule and is not listed), lookups behind schedule (every scheduled run of the last 30 minutes found a followed
 lookup due for over an hour: the worker can't keep up), such lookups not checked for 8 h, two hours past the 6 h of one
 nobody waits for (many carriers at once while the lookups are behind schedule: the worker's capacity, not those
 carriers), and readers' answers that something is off. It

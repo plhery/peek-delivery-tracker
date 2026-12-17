@@ -23,6 +23,7 @@ Voici les formes que Peek reconnaît comme Amazon Logistics, avec des chiffres i
 | `TBA000000000000` | TBA et 12 chiffres. |
 | `TBC000000000000` | TBC ou TBM et 12 chiffres. |
 | `TBAU000000000` | TBAU et 9 chiffres : un numéro d'Amazon en Australie. |
+| `TBR482917364` | TBR et 9 chiffres : un numéro d'Amazon au Brésil. |
 
 Majuscules, minuscules, espaces et tirets sont acceptés.
 
@@ -61,7 +62,7 @@ Pour une question de livraison, Amazon renvoie vers son service client. Voici ce
 
 [Peek](/) ne peut ni suivre ni enregistrer un colis Amazon Logistics : Amazon n'affiche son statut, son historique et sa photo que dans ton compte. Colle l'un de ces numéros, ou un lien track.amazon, et Peek vérifie d'abord le suivi public d'Amazon Shipping (track.amazon.fr pour un numéro FR ou BE). Si Amazon répond, Peek suit le colis comme un colis [Amazon Shipping](carrier:amazon-shipping) et affiche « Le suivi public est disponible avec Amazon Shipping. Peek te tiendra au courant de cette livraison. » Si Amazon ne donne plus son historique, Peek le dit et tu peux garder le colis comme référence.
 
-Sinon, tu lis « Les livraisons Amazon Logistics se suivent généralement dans Vos commandes sur Amazon. », avec le bouton « Voir mes commandes Amazon », qui ouvre l'historique de commandes du site que désigne le numéro : amazon.fr pour FR, amazon.com.be pour BE, amazon.de pour CH, amazon.com pour TBA, amazon.com.au pour TBAU. Si la vérification échoue, touche « Réessayer ». Un numéro de commande donne « On dirait un numéro de commande Amazon ».
+Sinon, tu lis « Les livraisons Amazon Logistics se suivent généralement dans Vos commandes sur Amazon. », avec le bouton « Voir mes commandes Amazon », qui ouvre l'historique de commandes du site que désigne le numéro : amazon.fr pour FR, amazon.com.be pour BE, amazon.de pour CH, amazon.com pour TBA, amazon.com.au pour TBAU et amazon.com.br pour TBR (les applis iPhone et Android ouvrent amazon.com pour ces deux-là). Si la vérification échoue, touche « Réessayer ». Un numéro de commande donne « On dirait un numéro de commande Amazon ».
 
 ## Questions sur le suivi Amazon Logistics
 

@@ -19,6 +19,7 @@ Estas son las formas que Peek reconoce como Amazon Logistics (todos los números
 | `TBC000000000000` | `TBC` y 12 cifras. |
 | `TBM000000000000` | `TBM` y 12 cifras. |
 | `TBAU000000000` | `TBAU` y 9 cifras: un número de Amazon en Australia. |
+| `TBR482917364` | `TBR` y 9 cifras: un número de Amazon en Brasil. |
 
 Hay dos números que se parecen, pero no lo son. Un número de pedido como `000-0000000-0000000` no es un número de seguimiento. Y otras dos letras seguidas de 10 cifras, como `US0000000000`, no tienen la forma de Amazon Logistics. ¿No tienes ningún número? Mira [cómo localizar un paquete sin número de seguimiento](guide:find-tracking-number).
 
@@ -46,7 +47,7 @@ Según Amazon, su Servicio de Atención al Cliente está disponible 24/7 para cu
 
 [Peek](/) no puede seguir ni guardar un paquete de Amazon Logistics: Amazon solo muestra su estado, su historial y su foto dentro de tu cuenta. Si pegas un número con una de las formas de arriba o un enlace de track.amazon, Peek consulta primero el seguimiento público de Amazon Shipping. Si Amazon responde, es un paquete de [Amazon Shipping](carrier:amazon-shipping) o un pedido hecho fuera de Amazon que Amazon envía en nombre del vendedor, y Peek lo sigue: «Amazon Shipping ofrece seguimiento público para este paquete. Peek mantendrá esta entrega al día.» Si Amazon ya no da su historial, verás un aviso y puedes conservarlo como referencia.
 
-Si no, verás «Las entregas de Amazon Logistics suelen seguirse desde Mis pedidos en Amazon.» y el botón «Abrir mis pedidos de Amazon», que abre el historial de pedidos de la web que indica el número: Amazon.es para `ES` y `PT`, Amazon.com para `TBA`, Amazon.com.au para `TBAU`. Si la consulta falla, pulsa «Volver a comprobar». Con un número de pedido verás «Parece un número de pedido de Amazon».
+Si no, verás «Las entregas de Amazon Logistics suelen seguirse desde Mis pedidos en Amazon.» y el botón «Abrir mis pedidos de Amazon», que abre el historial de pedidos de la web que indica el número: Amazon.es para `ES` y `PT`, Amazon.com para `TBA`, Amazon.com.au para `TBAU` y Amazon.com.br para `TBR` (las apps de iPhone y Android abren amazon.com para esos dos). Si la consulta falla, pulsa «Volver a comprobar». Con un número de pedido verás «Parece un número de pedido de Amazon».
 
 ## Preguntas sobre el seguimiento de Amazon Logistics
 

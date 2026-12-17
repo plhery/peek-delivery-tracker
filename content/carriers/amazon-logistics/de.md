@@ -23,6 +23,7 @@ Diese Formen erkennt Peek als Amazon Logistics (Ziffern erfunden):
 | `TBC000000000000` | `TBC` und 12 Ziffern. |
 | `TBM000000000000` | `TBM` und 12 Ziffern. |
 | `TBAU000000000` | `TBAU` und 9 Ziffern: eine Nummer von Amazon in Australien. |
+| `TBR482917364` | `TBR` und 9 Ziffern: eine Nummer von Amazon in Brasilien. |
 
 Auch klein geschrieben, mit Leerzeichen oder mit Bindestrichen wird die Nummer erkannt.
 
@@ -60,7 +61,7 @@ Für Fragen zu deiner Lieferung ist der Amazon-Kundenservice da. Für Chat und R
 
 [Peek](/) kann ein Amazon-Logistics-Paket weder verfolgen noch speichern: Status, Verlauf und Zustellungsfoto zeigt Amazon nur in deinem Konto. Fügst du eine der Nummern oben oder einen track.amazon-Link ein, prüft Peek zuerst Amazons öffentliche Sendungsverfolgung von Amazon Shipping. Antwortet Amazon dort, ist es ein Paket von [Amazon Shipping](carrier:amazon-shipping) oder eine Bestellung aus einem anderen Onlineshop, die Amazon für den Händler verschickt, und Peek verfolgt es: „Amazon Shipping bietet eine öffentliche Sendungsverfolgung an. Peek hält diese Lieferung für dich aktuell.“ Stellt Amazon den Verlauf nicht mehr bereit, kannst du das Paket als Referenz behalten.
 
-Sonst schreibt Peek „Lieferungen von Amazon Logistics lassen sich meist unter „Meine Bestellungen“ bei Amazon verfolgen.“ und bietet „Meine Amazon-Bestellungen öffnen“ an. Der Knopf öffnet die Bestellübersicht der Amazon-Seite, auf die das Kürzel zeigt: amazon.de für `DE`, `AT` und `CH`, amazon.com für `TBA`, amazon.com.au für `TBAU`. Klappt die Prüfung gerade nicht, tippst du auf „Erneut prüfen“. Eine Bestellnummer erkennt Peek: „Das sieht nach einer Amazon-Bestellnummer aus“.
+Sonst schreibt Peek „Lieferungen von Amazon Logistics lassen sich meist unter „Meine Bestellungen“ bei Amazon verfolgen.“ und bietet „Meine Amazon-Bestellungen öffnen“ an. Der Knopf öffnet die Bestellübersicht der Amazon-Seite, auf die das Kürzel zeigt: amazon.de für `DE`, `AT` und `CH`, amazon.com für `TBA`, amazon.com.au für `TBAU` und amazon.com.br für `TBR` (die iPhone- und Android-App öffnen bei diesen beiden amazon.com). Klappt die Prüfung gerade nicht, tippst du auf „Erneut prüfen“. Eine Bestellnummer erkennt Peek: „Das sieht nach einer Amazon-Bestellnummer aus“.
 
 ## Fragen zu Amazon Logistics
 

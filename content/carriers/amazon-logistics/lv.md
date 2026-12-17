@@ -22,6 +22,7 @@ Tiklīdz jūsu paka ir 10 pieturu attālumā, Amazon nosūta push paziņojumu, j
 | `TBC000000000000` | `TBC` un 12 cipari. |
 | `TBM000000000000` | `TBM` un 12 cipari. |
 | `TBAU000000000` | `TBAU` un 9 cipari: numurs no Amazon Austrālijā. |
+| `TBR482917364` | `TBR` un 9 cipari: numurs no Amazon Brazīlijā. |
 | `UK0000000000` | Eiropas valsts kods un 10 cipari (`UK`, `IE`, `FR`, `DE` un citi). |
 
 Divas līdzīgas formas. Pasūtījuma numurs, piemēram, `000-0000000-0000000`, nav izsekošanas numurs. Un divi citi burti, kam seko 10 cipari, piemēram, `US0000000000`, nav Amazon Logistics forma. Nav nekāda numura? Skatiet, [kā atrast savu izsekošanas numuru](guide:find-tracking-number).
@@ -56,7 +57,7 @@ Amazon klientu apkalpošana risina jautājumus par jūsu pasūtījumiem. Vietnē
 
 [Peek](/) nevar izsekot vai saglabāt Amazon Logistics paku: Amazon parāda tās statusu, vēsturi un fotoattēlu tikai jūsu kontā. Ielīmējiet kādu no šiem numuriem vai track.amazon saiti, un Peek vispirms pārbauda Amazon publisko Amazon Shipping izsekotāju. Ja Amazon atbild, tā ir [Amazon Shipping](carrier:amazon-shipping) paka vai ārpus Amazon veikts pirkums, ko Amazon pārvadā pārdevējam, un Peek to izseko: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Ja Amazon vairs nedod tās vēsturi, tā var palikt kā atsauce.
 
-Pretējā gadījumā Peek saka „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ un piedāvā „Open my Amazon orders“, kas atver pasūtījumu vēsturi vietnē, uz kuru norāda numurs: amazon.co.uk kodam `UK`, amazon.ie kodam `IE`, amazon.com kodam `TBA`, amazon.com.au kodam `TBAU`. Ja pārbaudi nevar palaist, pieskarieties „Check again“. Pasūtījuma numurs saņem „That looks like an Amazon order number“.
+Pretējā gadījumā Peek saka „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ un piedāvā „Open my Amazon orders“, kas atver pasūtījumu vēsturi vietnē, uz kuru norāda numurs: amazon.co.uk kodam `UK`, amazon.ie kodam `IE`, amazon.com kodam `TBA`, amazon.com.au kodam `TBAU` un amazon.com.br kodam `TBR` (iPhone un Android lietotnes šiem abiem atver amazon.com). Ja pārbaudi nevar palaist, pieskarieties „Check again“. Pasūtījuma numurs saņem „That looks like an Amazon order number“.
 
 ## Jautājumi par Amazon Logistics
 

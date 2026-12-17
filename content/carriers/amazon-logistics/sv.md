@@ -22,6 +22,7 @@ Det här är formaten som Peek känner igen som Amazon Logistics:
 | `TBC000000000000` | `TBC` och 12 siffror. |
 | `TBM000000000000` | `TBM` och 12 siffror. |
 | `TBAU000000000` | `TBAU` och 9 siffror: ett nummer från Amazon i Australien. |
+| `TBR482917364` | `TBR` och 9 siffror: ett nummer från Amazon i Brasilien. |
 | `UK0000000000` | En europeisk landskod och 10 siffror (`UK`, `IE`, `FR`, `DE` med flera). |
 
 Två förväxlingsbara format. Ett ordernummer som `000-0000000-0000000` är inget spårningsnummer. Och två andra bokstäver följda av 10 siffror, som `US0000000000`, är inte ett Amazon Logistics-format. Saknar du nummer helt? Se [hur du hittar ditt spårningsnummer](guide:find-tracking-number).
@@ -56,7 +57,7 @@ Amazons kundtjänst hanterar frågor om dina beställningar. På Amazon.co.uk:
 
 [Peek](/) kan inte spåra eller spara ett Amazon Logistics-paket: Amazon visar dess status, historik och foto endast i ditt konto. Klistra in ett av de här numren eller en track.amazon-länk så kollar Peek först Amazons offentliga Amazon Shipping-spårning. Om Amazon svarar är det ett [Amazon Shipping](carrier:amazon-shipping)-paket, eller ett köp utanför Amazon som Amazon skickar åt säljaren, och Peek spårar det: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Om Amazon inte längre lämnar ut dess historik kan det ligga kvar som referens.
 
-Annars säger Peek "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." och erbjuder "Open my Amazon orders", som öppnar orderhistoriken på den webbplats numret pekar mot: amazon.co.uk för `UK`, amazon.ie för `IE`, amazon.com för `TBA`, amazon.com.au för `TBAU`. Om kontrollen inte kan köras trycker du på "Check again". Ett ordernummer ger "That looks like an Amazon order number".
+Annars säger Peek "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." och erbjuder "Open my Amazon orders", som öppnar orderhistoriken på den webbplats numret pekar mot: amazon.co.uk för `UK`, amazon.ie för `IE`, amazon.com för `TBA`, amazon.com.au för `TBAU` och amazon.com.br för `TBR` (iPhone- och Android-apparna öppnar amazon.com för dessa två). Om kontrollen inte kan köras trycker du på "Check again". Ett ordernummer ger "That looks like an Amazon order number".
 
 ## Frågor om Amazon Logistics
 

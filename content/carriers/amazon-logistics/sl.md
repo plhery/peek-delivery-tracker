@@ -22,6 +22,7 @@ To so oblike, ki jih Peek prepozna kot Amazon Logistics:
 | `TBC000000000000` | `TBC` in 12 števk. |
 | `TBM000000000000` | `TBM` in 12 števk. |
 | `TBAU000000000` | `TBAU` in 9 števk: številka Amazona v Avstraliji. |
+| `TBR482917364` | `TBR` in 9 števk: številka Amazona v Braziliji. |
 | `UK0000000000` | Evropska koda države in 10 števk (`UK`, `IE`, `FR`, `DE` in druge). |
 
 Dve podobni obliki. Številka naročila, kot je `000-0000000-0000000`, ni številka za sledenje. Tudi dve drugi črki, ki jima sledi 10 števk, na primer `US0000000000`, nista oblika Amazon Logisticsa. Nimate nobene številke? Oglejte si, [kako najti svojo številko za sledenje](guide:find-tracking-number).
@@ -56,7 +57,7 @@ Amazonova podpora strankam rešuje vprašanja o vaših naročilih. Na Amazon.co.
 
 [Peek](/) ne more slediti ali shraniti paketa Amazon Logistics: Amazon prikaže njegov status, zgodovino in fotografijo samo v vašem računu. Prilepite eno od teh številk ali povezavo track.amazon in Peek najprej preveri Amazonov javni sledilnik Amazon Shipping. Če Amazon odgovori, gre za paket [Amazon Shipping](carrier:amazon-shipping) ali prodajo zunaj Amazona, ki jo Amazon dostavi za prodajalca, in Peek mu sledi: »Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.« Če Amazon ne daje več njegove zgodovine, lahko ostane kot referenca.
 
-Sicer Peek sporoči »Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.« in ponudi »Open my Amazon orders«, kar odpre zgodovino naročil na strani, na katero kaže številka: amazon.co.uk za `UK`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU`. Če preverjanja ni mogoče zagnati, tapnite »Check again«. Številka naročila dobi »That looks like an Amazon order number«.
+Sicer Peek sporoči »Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.« in ponudi »Open my Amazon orders«, kar odpre zgodovino naročil na strani, na katero kaže številka: amazon.co.uk za `UK`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU` in amazon.com.br za `TBR` (aplikaciji za iPhone in Android za ti dve odpreta amazon.com). Če preverjanja ni mogoče zagnati, tapnite »Check again«. Številka naročila dobi »That looks like an Amazon order number«.
 
 ## Vprašanja o Amazon Logistics
 

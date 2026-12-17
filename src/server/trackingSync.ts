@@ -2333,26 +2333,37 @@ export class TrackingSyncService {
       // the parcels left stay due and take no lookup's place in the run. The one goes to the carrier's parcel the run
       // would check first (urgentFirst), accounts' and lookups' alike, in the run's order: the longest due first, an
       // account's as if it had come due thirty minutes earlier, and a recheck only when nothing else of the carrier is
-      // due. A lookup waits behind no stream of the accounts' parcels.
-      const admits = carrierLimits.forRun(now.getTime());
+      // due. A lookup waits behind no stream of the accounts' parcels. A lookup past the run's share of lookups, or a
+      // recheck past its few, passes the one on to the next: the run does not check it.
       const accounts = fairSyncPackages([...latestFirst(owned.filter((parcel) => !rechecks.has(parcel)), late),
         ...latestFirst(rechecks, late)], MAX_PACKAGES_PER_OWNER_PER_SYNC);
       let shares = accounts;
       let limitLeft = 0;
       let admitted = false;
-      // Called once the lookups due are known, for both lists at once.
-      const admit = (lookups: JsonObject[]) => {
+      // Called once the lookups due are known, for both lists at once, with how many lookups the run takes.
+      const admit = (lookups: JsonObject[], limit: number) => {
         admitted = true;
-        const order = [...latestFirst([...accounts.filter((parcel) => !rechecks.has(parcel)), ...lookups], late),
-          ...accounts.filter((parcel) => rechecks.has(parcel))];
-        const kept = new Set(urgentFirst(order, now).filter((parcel) => admits(pacedBy(parcel))));
-        limitLeft = order.length - kept.size;
-        shares = accounts.filter((parcel) => kept.has(parcel));
-        return lookups.filter((parcel) => kept.has(parcel));
+        const order = urgentFirst([...latestFirst([...accounts.filter((parcel) => !rechecks.has(parcel)), ...lookups], late),
+          ...accounts.filter((parcel) => rechecks.has(parcel))], now);
+        const passed = new Set<JsonObject>();
+        for (;;) {
+          const admits = carrierLimits.forRun(now.getTime());
+          const kept = new Set(order.filter((parcel) => !passed.has(parcel) && admits(pacedBy(parcel))));
+          const keptLookups = lookups.filter((parcel) => kept.has(parcel));
+          const past = [...keptLookups.slice(limit), ...accounts.filter((parcel) => rechecks.has(parcel) && kept.has(parcel))
+            .slice(MAX_UNSEEN_RECHECKS_PER_SYNC)].filter((parcel) => carrierLimits.oneARun(pacedBy(parcel), now.getTime()));
+          if (past.length) {
+            for (const parcel of past) passed.add(parcel);
+            continue;
+          }
+          limitLeft = order.length - kept.size;
+          shares = accounts.filter((parcel) => kept.has(parcel));
+          return keptLookups;
+        }
       };
       const oneOff = await this.oneOffPackages(lookupLists, due(true), due(true, true), now, MAX_ONE_OFF_PACKAGES_PER_SYNC,
         late, context.signal, admit);
-      if (!admitted) admit([]);
+      if (!admitted) admit([], MAX_ONE_OFF_PACKAGES_PER_SYNC);
       if (limitLeft) summary.limit_left = limitLeft;
       if (oneOff.backlog) {
         summary.lookups_due = oneOff.backlog.due;
@@ -2744,7 +2755,7 @@ export class TrackingSyncService {
     limit: number,
     late: Map<string, number>,
     signal?: AbortSignal,
-    admit: (parcels: JsonObject[]) => JsonObject[] = (parcels) => parcels,
+    admit: (parcels: JsonObject[], limit: number) => JsonObject[] = (parcels) => parcels,
   ): Promise<{ parcels: JsonObject[]; more: boolean; backlog?: { due: number; overdueMs: number } }> {
     const list = (operation: string, read: () => Promise<JsonObject[]>) => this.readList(operation, read, failed, signal);
     const listed = new Set(followed.map((parcel) => String(parcel.id)));
@@ -2760,7 +2771,7 @@ export class TrackingSyncService {
     recordScheduledBacklog('unfollowed', followedRead && !failed.has('list_unfiled_one_off_packages') ? unfollowed.size : null,
       measureOverdue(unfollowed, unfollowedDue, now, this.#startedAt, late));
     // The backlog counts the parcels a carrier's rate limit leaves (carrierLimits.ts); the run's share does not.
-    const due = admit(latestFirst([...followedNow, ...unfollowed], late));
+    const due = admit(latestFirst([...followedNow, ...unfollowed], late), limit);
     const taken = due.slice(0, limit);
     // The unfiled list comes without the stored rows, which the cadence of a lookup nobody follows
     // does not read: the ones taken are read again with them, and checked if still due.

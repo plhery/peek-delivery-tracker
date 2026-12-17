@@ -40,12 +40,15 @@ describe('a carrier\'s rest after a refusal', () => {
     limits.noteLookup('correios-br', new RateLimitedError('Correios'), start);
     expect(LIMIT_REST_MS).toBe(minutes(1));
     expect(taken(limits, start + LIMIT_REST_MS - 1)).toBe(0);
+    expect(limits.oneARun('correios-br', start + LIMIT_REST_MS - 1)).toBe(false);
     expect(taken(limits, start + LIMIT_REST_MS)).toBe(1);
+    expect(limits.oneARun('correios-br', start + LIMIT_REST_MS)).toBe(true);
     // Neither an answer nor our own pacing's refusal moves the spell: the run's one is what the carrier reads.
     limits.noteLookup('correios-br', undefined, start + minutes(5));
     limits.noteLookup('correios-br', paced(1_000), start + minutes(30));
     expect(taken(limits, start + LIMIT_SPELL_MS - 1)).toBe(1);
     expect(taken(limits, start + LIMIT_SPELL_MS)).toBe(3);
+    expect(limits.oneARun('correios-br', start + LIMIT_SPELL_MS)).toBe(false);
     // A challenge is the carrier's refusal too, and a longer wait counts.
     const later = start + minutes(120);
     limits.noteLookup('correios-br', new ChallengeError('Correios', 'Turnstile'), later);
@@ -64,6 +67,7 @@ describe('a carrier\'s rest after a refusal', () => {
     limits.noteLookup('usps', new RateLimitedError('USPS', minutes(5)), start);
     expect(taken(limits, start)).toBe(3);
     expect(taken(limits, start, 3, 'usps')).toBe(3);
+    expect(limits.oneARun('usps', start)).toBe(false);
     // A parcel no limited carrier paces is always taken.
     expect(limits.forRun(start)(undefined)).toBe(true);
   });

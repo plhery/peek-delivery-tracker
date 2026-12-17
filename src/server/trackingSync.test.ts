@@ -4756,6 +4756,44 @@ describe('TrackingSyncService', () => {
     expect((await run('10:07:00')).checked).toEqual(['account']);
   });
 
+  it('passes the one a run of a resting carrier on from a lookup past the run\'s share, which the run would not check', async () => {
+    // A day of its own: the rest and the spell are the server's, kept across runs.
+    const day = '2025-03-06';
+    const now = new Date(`${day}T10:00:00Z`);
+    const lookup = (id: string, number: string, last: string, carrier = 'correios-br', extra: JsonObject = {}): JsonObject => ({
+      id, user_id: null, one_off: true, carrier, current_stage: 'in_transit', tracking_number: number,
+      last_synced_at: `${day}T${last}Z`, sync_status: 'ok', ...extra });
+    const client = fakeClient();
+    client.listFollowedOneOffPackages.mockResolvedValue([
+      lookup('waiting', 'QB473182659BR', '01:00:00'),
+      // A run's share of other lookups, each due longer than the one expected today.
+      ...Array.from({ length: LOOKUPS }, (_, index) => lookup(`swiss-${index + 1}`, `TEST${9173 - index * 7}`, '09:30:00', 'swiss-post')),
+      lookup('expected-today', 'QB582039171BR', '09:00:00', 'correios-br', { expected_delivery: day }),
+    ]);
+    let refuse = true;
+    const fetch = vi.fn(async (carrier: string): Promise<CarrierResult> => {
+      if (carrier === 'correios-br' && refuse) throw new RateLimitedError('Correios', 5 * 60_000);
+      return { status: 'in_transit' };
+    });
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, { fetch }, null, () => now);
+    const run = async (time: string) => {
+      now.setTime(Date.parse(`${day}T${time}Z`));
+      client.startSyncAttempt.mockClear();
+      const summary = await service.sync();
+      return { summary, checked: client.startSyncAttempt.mock.calls.map(([, values]) => String(values.package_id)) };
+    };
+    // Correios refuses the lookup due longest, rests, then takes one a run for an hour.
+    expect((await run('10:00:00')).checked).toContain('waiting');
+    refuse = false;
+    // The one expected today comes first among Correios's places, but past the run's share of lookups: the run would
+    // check no Correios parcel, so the one goes to the lookup due longest.
+    const spell = await run('10:05:00');
+    expect(spell.checked).toHaveLength(LOOKUPS);
+    expect(spell.checked).toContain('waiting');
+    expect(spell.checked).not.toContain('expected-today');
+    expect(spell.summary).toMatchObject({ limit_left: 1, lookups_left: true });
+  });
+
   it('checks the longest due first, an account\'s parcel as if it had come due thirty minutes earlier', async () => {
     const parcel = (id: string, number: string, last: string, user: string | null): JsonObject => ({ id, user_id: user,
       one_off: user === null, carrier: 'swiss-post', current_stage: 'in_transit', tracking_number: number,

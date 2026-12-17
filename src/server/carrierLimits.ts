@@ -55,12 +55,18 @@ export class CarrierLimits {
     return (carrier) => {
       if (carrier === undefined || !LIMITED_CARRIERS.has(carrier)) return true;
       if (this.rests(carrier, now)) return false;
-      const refused = this.#refusedAt.get(carrier);
-      if (refused === undefined || now - refused >= LIMIT_SPELL_MS) return true;
+      if (!this.oneARun(carrier, now)) return true;
       if (taken.has(carrier)) return false;
       taken.add(carrier);
       return true;
     };
+  }
+
+  /** Whether a scheduled run at `now` takes one parcel of the carrier: it refused a lookup within LIMIT_SPELL_MS, and rests no more. */
+  oneARun(carrier: string | undefined, now: number): boolean {
+    if (carrier === undefined || !LIMITED_CARRIERS.has(carrier) || this.rests(carrier, now)) return false;
+    const refused = this.#refusedAt.get(carrier);
+    return refused !== undefined && now - refused < LIMIT_SPELL_MS;
   }
 }
 

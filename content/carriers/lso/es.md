@@ -50,7 +50,7 @@ La línea de estado de texto libre puede ofrecer más detalle que los cinco paso
 
 ## Paquete de LSO no entregado, retrasado o dañado
 
-**Retrasado.** La página de seguimiento de LSO señala que, si tu paquete lleva más de 4 días de retraso, un agente de LSO puede enviarte una actualización por SMS en horario laboral: usa «Text with a live agent!» en esa página. Para seguimientos parados en general, consulta [seguimiento que no se actualiza](guide:tracking-not-updating).
+**Retrasado.** Si tu paquete va con retraso, usa el formulario para destinatarios de LSO (más abajo) con tu número airbill. Para seguimientos parados en general, consulta [seguimiento que no se actualiza](guide:tracking-not-updating).
 
 **Fuera de la zona de LSO.** LSO colabora con otros transportistas en el resto del país.
 
@@ -67,7 +67,6 @@ Datos publicados en lso.com:
 - **Teléfono:** (888) 688-6909, en el pie de todas las páginas. LSO no publica horario de atención.
 - **Correo electrónico:** customerservice@lso.com.
 - **Formulario para destinatarios:** en la [página de contacto](https://www.lso.com/contact-us), elige el formulario de destinatario. LSO indica que responde en un plazo de 24 horas.
-- **SMS con un agente:** para paquetes con más de 4 días de retraso, desde la [página de seguimiento](https://www.lso.com/tracking), en horario laboral habitual.
 
 Ten preparado el número airbill. La página de festivos de LSO incluye otro teléfono, 866.215.8009, pero es para suministros y recogidas.
 
@@ -101,7 +100,7 @@ No en los envíos Early Overnight de las 8:30: LSO no pide firma en ese servicio
 
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – quién es LSO, cobertura, transportistas asociados, servicios
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – rastreador, hasta 10 números, SMS con un agente tras 4 días, teléfono y correo
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – rastreador, hasta 10 números, teléfono y correo
 - [LSO: Contact Us](https://www.lso.com/contact-us) – formulario para destinatarios, respuesta en 24 horas, teléfono, correo
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – un número de seguimiento único por etiqueta
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – plazos de 30 y 15 días, embalaje guardado para inspección, solo titulares de cuenta, destinatarios al vendedor

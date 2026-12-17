@@ -50,7 +50,7 @@ Die Freitext-Statuszeile kann mehr Details enthalten als die fünf Schritte. LSO
 
 ## LSO-Paket nicht zugestellt, verspätet oder beschädigt
 
-**Verspätet.** Auf der Tracking-Seite nennt LSO die Möglichkeit, bei mehr als 4 Tagen Verspätung während der Geschäftszeiten ein Update per SMS von einem LSO-Mitarbeiter zu erhalten: Nutze dort „Text with a live agent!“. Bei allgemein stehen gebliebener Sendungsverfolgung siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
+**Verspätet.** Ist dein Paket verspätet, nutze das Empfängerformular von LSO (unten) mit deiner Airbill-Nummer. Bei allgemein stehen gebliebener Sendungsverfolgung siehe [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating).
 
 **Außerhalb des LSO-Gebiets.** Für den Rest des Landes arbeitet LSO mit anderen Paketdiensten zusammen.
 
@@ -67,7 +67,6 @@ Kontaktdaten laut lso.com:
 - **Telefon:** (888) 688-6909, in der Fußzeile jeder Seite. Öffnungszeiten nennt LSO nicht.
 - **E-Mail:** customerservice@lso.com.
 - **Empfängerformular:** Wähle auf der [Kontaktseite](https://www.lso.com/contact-us) das Formular für Empfänger. LSO gibt an, innerhalb von 24 Stunden zu antworten.
-- **SMS mit einem Mitarbeiter:** Für Pakete mit mehr als 4 Tagen Verspätung direkt über die [Tracking-Seite](https://www.lso.com/tracking) während der regulären Geschäftszeiten.
 
 Halte die Airbill-Nummer bereit. Auf der Feiertagsseite nennt LSO noch die Nummer 866.215.8009, diese ist jedoch für Versandmaterial und Abholungen gedacht.
 
@@ -101,7 +100,7 @@ Nicht bei Early-Overnight-Zustellungen bis 8:30 Uhr: Dafür holt LSO keine Unter
 
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – Profil von LSO, Liefergebiet, Partnerdienste, Tarife
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – Tracking, bis zu 10 Nummern, SMS mit Mitarbeiter nach 4 Tagen, Telefon und E-Mail
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – Tracking, bis zu 10 Nummern, Telefon und E-Mail
 - [LSO: Contact Us](https://www.lso.com/contact-us) – Empfängerformular, Antwort innerhalb von 24 Stunden, Telefon, E-Mail
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – eine eindeutige Sendungsnummer pro Etikett
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – Fristen von 30 und 15 Tagen, Verpackung zur Prüfung aufbewahren, nur Kontoinhaber, Empfänger an den Verkäufer

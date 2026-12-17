@@ -56,7 +56,7 @@ Você escolhe entrega em casa ou ponto de retirada no checkout da loja: um Parce
 
 ## Encomenda PPL atrasada, danificada ou não entregue
 
-As páginas da PPL não dizem nada sobre rastreamento parado ou encomendas extraviadas e não fixam prazo para isso. O remetente detém o contrato com a PPL, e a PPL trata reclamações "principalmente" com o remetente, então comece pela loja. Veja [rastreamento que não atualiza](guide:tracking-not-updating) para saber quanto esperar.
+O regulamento de reclamações da PPL dá 30 dias, a partir do dia em que o remetente entregou a encomenda à PPL, para comunicar o extravio, na [página de reclamações da PPL](https://www.ppl.cz/en?form=claim), e o formulário de contato tem a categoria "Loss of a shipment". O remetente detém o contrato com a PPL, e a PPL trata reclamações "principalmente" com o remetente, então comece pela loja. Veja [rastreamento que não atualiza](guide:tracking-not-updating) para saber quanto esperar.
 
 **Caixa danificada:** você pode aceitar, mas peça para registrar o dano no coletor do motorista. **Conteúdo danificado em caixa intacta:** informe no [formulário de pedidos de indenização da PPL](https://www.ppl.cz/en?form=claim) em até 7 dias corridos da entrega, com fotos da encomenda, conteúdo, preenchimento e embalagem (incluindo todas as etiquetas) e nota fiscal quando aplicável. A PPL conclui reclamações completas em até 30 dias.
 
@@ -120,5 +120,6 @@ Não exatamente: a PPL é uma transportadora tcheca que faz parte do DHL Group d
 - [PPL CZ: Claims](https://www.ppl.cz/en?form=claim) – formulário de danos
 - [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – redução de guarda entre outubro e janeiro, quem pode receber no endereço (em tcheco)
 - [PPL CZ: Produktové podmínky](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_produktove_podminky_platne_od_1_11_2026_ef69a1cd30.pdf) – uma tentativa de entrega para clientes particulares (em tcheco)
+- [PPL CZ: Reklamační řád](https://www.ppl.cz/reklamacni-rad) – 30 dias a partir do envio para comunicar o extravio de uma encomenda; remetente e destinatário podem reclamar (em tcheco)
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê
 :::

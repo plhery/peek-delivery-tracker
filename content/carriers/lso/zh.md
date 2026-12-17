@@ -50,7 +50,7 @@ LSO 网站仅提供英文版。查询页上方是一条包含五个阶段的进�
 
 ## LSO 包裹未送达、延误或破损怎么办
 
-**派送延误。** LSO 查询页写明，如果包裹延误超过 4 天，可在工作时间点击该页的“Text with a live agent!”请人工客服发短信告知进展。物流停滞的一般情况见[物流长期不更新](guide:tracking-not-updating)（英文）。
+**派送延误。** 如果包裹延误，请使用下方的 LSO 收件人表单，并填写空运单号。物流停滞的一般情况见[物流长期不更新](guide:tracking-not-updating)（英文）。
 
 **超出 LSO 派送区域。** 美国其余地区由 LSO 与其他快递公司合作派送。
 
@@ -67,7 +67,6 @@ LSO 网站仅提供英文版。查询页上方是一条包含五个阶段的进�
 - **客服电话：** (888) 688-6909（列于 lso.com 各页页脚，未公布接听时间）。
 - **电子邮箱：** customerservice@lso.com。
 - **收件人表单：** 前往[联系页面](https://www.lso.com/contact-us)选择收件人表单，LSO 表示会在 24 小时内回复。
-- **短信人工客服：** 包裹延误超过 4 天时，可在常规工作时间通过[查询页面](https://www.lso.com/tracking)发起短信咨询。
 
 联系前请准备好空运单号。LSO 节假日页面上的另一号码 866.215.8009 仅用于物料申领和上门取件预约。
 
@@ -103,7 +102,7 @@ lso.com 公布的客服电话为 (888) 688-6909。你也可以发邮件至 custo
 
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – LSO 简介、覆盖范围、合作快递公司、服务
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – 查询页、最多 10 个单号、4 天后可通过短信联系人工客服、电话与邮箱
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – 查询页、最多 10 个单号、电话与邮箱
 - [LSO: Contact Us](https://www.lso.com/contact-us) – 收件人表单、24 小时内回复、电话、邮箱
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – 每张面单一个唯一单号
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – 30 天与 15 天、保留包装以备查验、仅限账号持有人、收件人须联系供货方

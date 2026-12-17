@@ -50,9 +50,9 @@ Sulle proprie linee DDP via aereo, mare, treno o strada, Z-Leading dichiara di o
 
 Secondo z-leading.com (in inglese):
 
-- **Post-vendita:** l’indirizzo e-mail su un altro dominio indicato nella pagina contatti per il servizio post-vendita.
+- **Post-vendita:** info@z-leading.com (il modulo di contatto riporta, in inglese, «For after-sales service, contact info@z-leading.com»).
 - **Modulo:** il modulo della pagina contatti è solo per richieste commerciali e preventivi di trasporto.
-- **Telefono e WhatsApp:** un numero di cellulare cinese indicato nella pagina contatti insieme a un indirizzo e-mail. Non vengono indicati orari.
+- **Telefono, WhatsApp e WeChat:** +8613714923499. Non vengono indicati orari.
 - **Indirizzo:** First Floor, Building B2, Fumin Industrial Zone, Tangwei Community, Fuhai Street, Bao'an District, Shenzhen.
 
 Z-Leading non indica sedi né contatti per destinatari fuori dalla Cina. Se hai prenotato tu la spedizione rivolgiti al tuo referente Z-Leading; se ha spedito un negozio, rivolgiti al negozio.
@@ -83,7 +83,7 @@ Z-Leading non lo specifica per ogni servizio. Una spedizione con codice DHL, UPS
 
 ### Come contatto Z-Leading?
 
-La pagina contatti indica un indirizzo e-mail per il post-vendita, un cellulare cinese per telefono e WhatsApp e un modulo per richieste commerciali. Se il pacco viene da un negozio, chiedi al negozio.
+Se un negozio ha spedito il tuo ordine, chiedi prima al negozio. Se hai prenotato tu la spedizione con Z-Leading, la pagina contatti indica info@z-leading.com per il post-vendita e +8613714923499 per telefono, WhatsApp e WeChat (senza orari); il modulo serve solo per richieste commerciali e preventivi di trasporto.
 
 :::sources
 - [Z-Leading: Professional Logistic Solutions Provider (home)](https://www.z-leading.com/) – fondata nel 2013, Shenzhen, agente DHL, UPS e FedEx con stampa autonoma di lettere di vettura, magazzini in Cina, USA ed Europa, tratte
@@ -94,7 +94,7 @@ La pagina contatti indica un indirizzo e-mail per il post-vendita, un cellulare 
 - [Z-Leading: Rail Freight DDP](https://www.z-leading.com/services/rail-freight-ddp/) – sdoganamento, dazi, tasse e ultimo miglio
 - [Z-Leading: Road Freight DDP](https://www.z-leading.com/services/road-freight-ddp/) – sdoganamento, dazi, tasse e consegna finale
 - [Z-Leading: Sea Freight DDP](https://www.z-leading.com/services/sea-freight-ddp/) – dal ritiro alla consegna finale, dazi inclusi
-- [Z-Leading: Contact Us](https://www.z-leading.com/contact-us/) – e-mail post-vendita, modulo, telefono e WhatsApp, sede
+- [Z-Leading: Contact Us](https://www.z-leading.com/contact-us/) – info@z-leading.com per il post-vendita, modulo per richieste commerciali, telefono, WhatsApp e WeChat, sede
 - [Z-Leading: Why Global Businesses Choose Z-Leading for International Logistics](https://www.z-leading.com/why-global-businesses-choose-z-leading-for-international-logistics/) – blog per marchi Amazon, eBay e DTC, agente DHL, UPS e FedEx
 - [17TRACK: ZHONGLING Tracking](https://www.17track.net/en/carriers/zhongling) – nome ZHONGLING su 17TRACK con link a z-leading.com
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – formato ZL (corrispondenza debole), nessun tracker Z-Leading, nomi Zhongling e 中领国际, interrogazione tramite servizi di tracciamento, formati UPS, DHL Express e FedEx

@@ -50,9 +50,9 @@ Z-Leading 未说明每条渠道由谁派送。带有 DHL、UPS 或 FedEx 单号�
 
 z-leading.com 以英文列出以下联系方式：
 
-- **售后**：联系页面给出的售后服务邮箱，使用非 z-leading.com 域名。
+- **售后**：info@z-leading.com（联系表单注明：“For after-sales service, contact info@z-leading.com”）。
 - **表单**：联系页面的表单，仅供商务咨询和运费报价使用。
-- **电话与 WhatsApp**：联系页面上显示的一个中国手机号码及一个电子邮箱，未标注工作时间。
+- **电话、WhatsApp 与微信**：+8613714923499。未标注工作时间。
 - **地址**：First Floor, Building B2, Fumin Industrial Zone, Tangwei Community, Fuhai Street, Bao'an District, Shenzhen（深圳市宝安区福海街道塘尾社区富民工业区 B2 栋一楼）。
 
 Z-Leading 未列出中国境外的办事处或收件人联系方式。如果是你本人订运，请联系你的 Z-Leading 业务对接人；如果是网店发货，请联系商家。
@@ -91,7 +91,7 @@ Peek 支持按“每次扫描”、“重要环节”或“仅派送当天”发
 
 ### 包裹遗失、破损或延误时如何联系 Z-Leading？
 
-如果是商家寄出的订单，请先联系商家。对于直接订运的发货人，Z-Leading 联系页面提供了售后邮箱、中国手机号及 WhatsApp（未写明服务时间）以及商务询盘表单。
+如果是商家寄出的订单，请先联系商家。如果是你本人订运，Z-Leading 联系页面给出售后邮箱 info@z-leading.com，电话、WhatsApp 与微信均为 +8613714923499（未标注工作时间）；联系表单仅供商务咨询和运费报价使用。
 
 :::sources
 - [Z-Leading: Professional Logistic Solutions Provider (home)](https://www.z-leading.com/) – 2013 年成立、深圳、DHL/UPS/FedEx 代理并自行打单、中美欧仓库、运输路线
@@ -102,7 +102,7 @@ Peek 支持按“每次扫描”、“重要环节”或“仅派送当天”发
 - [Z-Leading: Rail Freight DDP](https://www.z-leading.com/services/rail-freight-ddp/) – 清关、关税、税费与最后一公里派送
 - [Z-Leading: Road Freight DDP](https://www.z-leading.com/services/road-freight-ddp/) – 清关、关税、税费与末端派送
 - [Z-Leading: Sea Freight DDP](https://www.z-leading.com/services/sea-freight-ddp/) – 从提货到末端派送、包税
-- [Z-Leading: Contact Us](https://www.z-leading.com/contact-us/) – 售后邮箱、表单、电话与 WhatsApp、办公地址
+- [Z-Leading: Contact Us](https://www.z-leading.com/contact-us/) – 售后邮箱 info@z-leading.com、商务询盘表单、电话、WhatsApp 与微信、办公地址
 - [Z-Leading: Why Global Businesses Choose Z-Leading for International Logistics](https://www.z-leading.com/why-global-businesses-choose-z-leading-for-international-logistics/) – 面向 Amazon、eBay 和 DTC 品牌的文章、DHL/UPS/FedEx 代理
 - [17TRACK: ZHONGLING Tracking](https://www.17track.net/en/carriers/zhongling) – 17TRACK 对 Z-Leading 的命名及 z-leading.com 链接
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ZL 单号格式（弱匹配，源自归类为 Zhongling 的包裹）、Z-Leading 无自有查询页、Zhongling 和中领国际别名、Peek 如何通过物流查询服务追踪 Z-Leading 包裹、UPS/DHL Express/FedEx 单号格式

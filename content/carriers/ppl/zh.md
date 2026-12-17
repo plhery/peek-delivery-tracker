@@ -56,7 +56,7 @@ PPL 查询页仅提供捷克语或英语文案；以下是将网站切换为英�
 
 ## PPL 包裹延误、破损或未送达
 
-PPL 网页未说明物流停更或丢件的处理规则，也未为此设定时限。与 PPL 签约的是寄件人，PPL“主要”与寄件人处理投诉，因此请先联系商家。等待时间参见[物流不更新怎么办](guide:tracking-not-updating)（英文）。
+PPL 的投诉条款规定，自寄件人把包裹交给 PPL 之日起 30 天内，可通过[PPL 理赔页面](https://www.ppl.cz/en?form=claim)申报丢件，其联系表单也有“Loss of a shipment”类别。与 PPL 签约的是寄件人，PPL“主要”与寄件人处理投诉，因此请先联系商家。等待时间参见[物流不更新怎么办](guide:tracking-not-updating)（英文）。
 
 **外箱破损：** 你可以签收，但须让司机在扫描枪中记录破损情况。**外箱完好但内件破损：** 须在签收后 7 个自然日内通过 [PPL 理赔表单](https://www.ppl.cz/en?form=claim) 申报，并附包裹、内件、填充物、包装（含所有标签）的照片及适用时的发票。材料齐全的投诉 PPL 在 30 天内处理完毕。
 
@@ -120,5 +120,6 @@ Parcelshop 是在营业时间内提供包裹自提的门店；Parcelbox 是全�
 - [PPL CZ: Claims](https://www.ppl.cz/en?form=claim) – 破损理赔表单
 - [PPL CZ: Všeobecné podmínky doručování zásilek](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_obchodni_podminky_platne_od_1_11_2026_fin_c59b291a29.pdf) – 10 月至 1 月缩短保管期、地址代收资格（捷克语）
 - [PPL CZ: Produktové podmínky](https://webcontent.ppl.cz/ppl-rtm-documents/assets/PPL_CZ_produktove_podminky_platne_od_1_11_2026_ef69a1cd30.pdf) – 个人客户一次派送尝试（捷克语）
+- [PPL CZ: Reklamační řád](https://www.ppl.cz/reklamacni-rad) – 自寄件人交件起 30 天内申报丢件；寄件人和收件人都可以索赔（捷克语）
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取范围
 :::

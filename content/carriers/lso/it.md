@@ -50,7 +50,7 @@ La riga di stato in testo libero può dire più dei cinque passaggi. LSO non pub
 
 ## Pacco LSO non consegnato, in ritardo o danneggiato
 
-**In ritardo.** La pagina di tracciamento LSO indica che, se il pacco ha più di 4 giorni di ritardo, un operatore LSO può inviarti un aggiornamento via SMS in orario lavorativo: usa «Text with a live agent!» su quella pagina. Per tracciamenti bloccati in generale, leggi [tracciamento che non si aggiorna](guide:tracking-not-updating).
+**In ritardo.** Se il pacco è in ritardo, usa il modulo destinatari di LSO (qui sotto) con il tuo numero airbill. Per tracciamenti bloccati in generale, leggi [tracciamento che non si aggiorna](guide:tracking-not-updating).
 
 **Fuori dall’area LSO.** Per il resto del paese LSO collabora con altri corrieri.
 
@@ -67,7 +67,6 @@ Recapiti indicati su lso.com:
 - **Telefono:** (888) 688-6909, nel piè di pagina di ogni pagina. LSO non pubblica orari di apertura.
 - **E-mail:** customerservice@lso.com.
 - **Modulo destinatari:** sulla [pagina contatti](https://www.lso.com/contact-us) scegli il modulo per destinatari. LSO dichiara una risposta entro 24 ore.
-- **SMS con un operatore:** per pacchi con più di 4 giorni di ritardo, dalla [pagina di tracciamento](https://www.lso.com/tracking), durante i normali orari d’ufficio.
 
 Tieni a portata di mano il numero airbill. La pagina festività di LSO riporta un altro numero, 866.215.8009, riservato però a forniture e ritiri.
 
@@ -101,7 +100,7 @@ Non per le consegne Early Overnight delle 8:30: per quel servizio LSO non richie
 
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – chi è LSO, copertura, corrieri partner, servizi
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – tracker, fino a 10 numeri, SMS con operatore dopo 4 giorni, telefono ed e-mail
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – tracker, fino a 10 numeri, telefono ed e-mail
 - [LSO: Contact Us](https://www.lso.com/contact-us) – modulo destinatari, risposta entro 24 ore, telefono, e-mail
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – un numero di tracciamento univoco per etichetta
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – termini di 30 e 15 giorni, imballaggio conservato per ispezione, solo titolari di account, destinatari al venditore

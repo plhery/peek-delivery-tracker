@@ -65,7 +65,7 @@ Při objednávce si vyberete doručení na adresu, nebo na výdejní místo PPL:
 
 ## Zásilka se zdržela, je poškozená nebo se ztratila
 
-PPL nepíše, co dělat, když se stav dlouho nemění. Smlouvu s PPL má odesílatel a PPL o reklamacích píše: „Reklamaci převážně řešíme s příkazcem zásilky“, tedy s odesílatelem. Začněte proto u e-shopu. Jak dlouho čekat, radí návod [co dělat, když se sledování neaktualizuje](guide:tracking-not-updating) (v angličtině).
+Reklamační řád PPL dává 30 dní od dne, kdy odesílatel předal zásilku PPL, na nahlášení ztráty; nahlásit ji lze na [reklamační stránce PPL](https://www.ppl.cz/?form=claim) a kontaktní formulář má kategorii „Ztráta zásilky“. Smlouvu s PPL má odesílatel a PPL o reklamacích píše: „Reklamaci převážně řešíme s příkazcem zásilky“, tedy s odesílatelem. Začněte proto u e-shopu. Jak dlouho čekat, radí návod [co dělat, když se sledování neaktualizuje](guide:tracking-not-updating) (v angličtině).
 
 **Poškozený obal.** Zásilku můžete od řidiče převzít, ale poškození musí být zapsané v jeho skeneru (převzetí s výhradou). **Poškozený obsah v neporušeném obalu** nahlaste přes [reklamační formulář](https://www.ppl.cz/?form=claim) do 7 kalendářních dnů od doručení. Přiložte fotky zásilky, obsahu, výplně a obalu se všemi etiketami a prodejní fakturu. Kompletně doloženou reklamaci PPL vyřídí do 30 dnů.
 
@@ -136,5 +136,6 @@ Ne úplně. PPL je český přepravce, který od března 2006 patří do skupiny
 - [ČTÚ: Jaké spory ČTÚ řeší](https://ctu.gov.cz/resene-spory-ctu) – poplatek 100 Kč
 - [Celní správa ČR: Clo 3 EUR a další chystané změny v e-commerce](https://celnisprava.gov.cz/cz/Stranky/Clo-3-EUR-a-dal%C5%A1%C3%AD-chystan%C3%A9-zm%C4%9Bny-v-e-commerce.aspx) – clo 3 EUR, manipulační poplatek
 - [Evropská komise: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – poplatek 2 EUR od 1. listopadu 2026
+- [PPL: Reklamační řád](https://www.ppl.cz/reklamacni-rad) – 30 dní od odeslání k nahlášení ztráty zásilky, reklamovat může odesílatel i příjemce
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – co Peek čte
 :::

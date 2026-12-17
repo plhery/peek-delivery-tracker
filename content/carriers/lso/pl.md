@@ -50,7 +50,7 @@ Wiersz statusu w tekście otwartym może mówić więcej niż pięć kroków. LS
 
 ## Paczka LSO niedoręczona, opóźniona lub uszkodzona
 
-**Opóźniona.** Strona śledzenia LSO podaje, że jeśli paczka spóźnia się ponad 4 dni, konsultant LSO może wysłać ci aktualizację SMS-em w godzinach pracy: użyj opcji „Text with a live agent!” na tej stronie. Ogólne wskazówki przy zastoju w skanach znajdziesz w artykule [śledzenie się nie aktualizuje](guide:tracking-not-updating).
+**Opóźniona.** Jeśli paczka się spóźnia, użyj formularza LSO dla odbiorców (poniżej), podając numer airbill. Ogólne wskazówki przy zastoju w skanach znajdziesz w artykule [śledzenie się nie aktualizuje](guide:tracking-not-updating).
 
 **Poza obszarem LSO.** W pozostałej części kraju LSO współpracuje z innymi przewoźnikami.
 
@@ -67,7 +67,6 @@ Dane podane na lso.com:
 - **Telefon:** (888) 688-6909, w stopce każdej strony. LSO nie podaje godzin otwarcia infolinii.
 - **E-mail:** customerservice@lso.com.
 - **Formularz dla odbiorców:** na [stronie kontaktowej](https://www.lso.com/contact-us) wybierz formularz dla odbiorcy. LSO deklaruje odpowiedź w ciągu 24 godzin.
-- **SMS z konsultantem:** dla paczek spóźnionych o ponad 4 dni, ze [strony śledzenia](https://www.lso.com/tracking), w standardowych godzinach pracy.
 
 Przygotuj numer airbill. Strona ze świętami LSO podaje jeszcze numer 866.215.8009, ale dotyczy on materiałów wysyłkowych i odbiorów.
 
@@ -101,7 +100,7 @@ Nie przy doręczeniach Early Overnight do 8:30: LSO nie pobiera tam podpisu. W L
 
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – kim jest LSO, zasięg, przewoźnicy partnerscy, usługi
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – śledzenie, do 10 numerów, SMS z konsultantem po 4 dniach, telefon i e-mail
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – śledzenie, do 10 numerów, telefon i e-mail
 - [LSO: Contact Us](https://www.lso.com/contact-us) – formularz dla odbiorców, odpowiedź w 24 godziny, telefon, e-mail
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – jeden unikalny numer śledzenia na etykietę
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – terminy 30 i 15 dni, zachowanie opakowania do inspekcji, tylko posiadacze konta, odbiorcy odsyłani do sprzedawcy

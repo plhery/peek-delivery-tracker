@@ -50,7 +50,7 @@ La ligne de statut en texte libre peut en dire plus que les cinq étapes. LSO ne
 
 ## Colis LSO non livré, en retard ou endommagé
 
-**Retard.** La page de suivi de LSO indique que si ton colis a plus de 4 jours de retard, un agent LSO peut t’envoyer une mise à jour par SMS pendant les heures ouvrées : clique sur « Text with a live agent! » sur cette page. Pour un suivi bloqué en général, consulte [un suivi qui ne se met pas à jour](guide:tracking-not-updating).
+**Retard.** Si ton colis est en retard, utilise le formulaire destinataire de LSO (ci-dessous) avec ton numéro d’envoi. Pour un suivi bloqué en général, consulte [un suivi qui ne se met pas à jour](guide:tracking-not-updating).
 
 **Hors de la zone LSO.** LSO travaille avec d’autres transporteurs pour le reste des États-Unis.
 
@@ -67,7 +67,6 @@ Les coordonnées publiées sur lso.com :
 - **Téléphone :** (888) 688-6909, dans le pied de page de chaque page. LSO ne publie pas d’horaires d’ouverture.
 - **E-mail :** customerservice@lso.com.
 - **Formulaire destinataire :** sur la [page de contact](https://www.lso.com/contact-us), sélectionne le formulaire destinataire. LSO indique répondre sous 24 heures.
-- **SMS avec un agent :** pour les colis ayant plus de 4 jours de retard, depuis la [page de suivi](https://www.lso.com/tracking), pendant les heures ouvrées normales.
 
 Garde le numéro d’envoi sous la main. La page des jours fériés de LSO indique un autre numéro, le 866.215.8009, mais il concerne les fournitures et les collectes.
 
@@ -101,7 +100,7 @@ Pas pour les livraisons Early Overnight avant 8 h 30 : LSO ne demande pas de sig
 
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – présentation de LSO, zone de couverture, transporteurs partenaires, services
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – suivi, jusqu’à 10 numéros, SMS avec un agent après 4 jours, téléphone et e-mail
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – suivi, jusqu’à 10 numéros, téléphone et e-mail
 - [LSO: Contact Us](https://www.lso.com/contact-us) – formulaire destinataire, réponse sous 24 heures, téléphone, e-mail
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – un numéro de suivi unique par étiquette
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – délais de 30 et 15 jours, conservation de l’emballage pour inspection, titulaires de compte uniquement, renvoi des destinataires vers le vendeur

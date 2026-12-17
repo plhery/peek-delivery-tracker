@@ -36,7 +36,7 @@ The recipient space opens in French and switches to English, Spanish or Italian.
 
 `Delivery in progress` is GEODIS's out-for-delivery step: the parcel is with the driver, not yet delivered. Until the shop hands the parcel over, it stays `In preparation at the shipper's`: ask the shop, not GEODIS. A parcel waiting for you at a GEODIS agency shows "Disponible pour retrait en agence" in French.
 
-On delivery day the page can add a live driver map with messages such as "The driver is on the way" and "The driver is coming !". It can also say you haven't booked your appointment yet. When a parcel waits for pickup, a countdown says how many days you have left; another warns that in a given number of days the shipment goes back to the sender. GEODIS's tracking pages list no fixed number of days for either. More on stages in [tracking statuses](guide:tracking-statuses).
+On delivery day the page can add a live driver map with messages such as "The driver is on the way" and "The driver is coming !". It can also say you haven't booked your appointment yet. When a parcel waits for pickup, a countdown says how many days you have left; another warns that in a given number of days the shipment goes back to the sender. More on stages in [tracking statuses](guide:tracking-statuses).
 
 ## GEODIS delivery: change the date, agency pickup and neighbour relays
 
@@ -54,7 +54,7 @@ A narrower time slot or delivery upstairs is possible only if the sender activat
 
 On delivery morning, if the sender chose notifications, GEODIS sends an SMS or email with the driver's arrival time. Wrong address or phone number? Send your details through the contact form, or ask the shop to pass them on.
 
-After a failed delivery, GEODIS keeps the parcel at its local agency for 8 calendar days; if you don't get in touch, it returns it to the sender. GEODIS's recipient pages do not state how many attempts it makes.
+After a failed delivery, GEODIS keeps the parcel at its local agency for 8 calendar days; if you don't get in touch, it returns it to the sender. Its FAQ answer on agency holds doesn't say how many attempts it makes.
 
 ## GEODIS parcel late, damaged or not delivered
 
@@ -77,13 +77,13 @@ GEODIS's channels for recipients in France, as read on geodis.com on 15 December
 - **Email** dpm@geodis.com for consumer complaints about a delivery, per its terms.
 - **Agencies:** the [agency list](https://geodis.com/fr/liste-des-agences?territory=FR) gives names and addresses.
 
-GEODIS's French contact and FAQ pages list no phone line for recipients. The shop holds the contract and can chase GEODIS too.
+GEODIS's contact pages and its FAQ answer on recipient customer service list no phone line for recipients. The shop holds the contract and can chase GEODIS too.
 
 ## Tracking GEODIS parcels with Peek
 
-Paste a `1G` number (12 characters: `1G` followed by 10 letters or digits) and [Peek](/) names GEODIS at once; no other carrier uses that shape. Tracking links from GEODIS's Espace destinataire or France Express's tracking portal name GEODIS too, provided they hold a `1G` number. Picked by hand, Peek accepts at GEODIS only a 12-character `1G` number—not the 14-digit shipment number, so use the `1G` number instead.
+Paste a `1G` number (12 characters: `1G` followed by 10 letters or digits) and [Peek](/) names GEODIS at once; no other carrier uses that shape. Tracking links from GEODIS's Espace destinataire or France Express's tracking portal name GEODIS too, but Peek can track only a `1G` number inside one. Peek doesn't read the 14-digit shipment number as GEODIS's, and picked by hand it accepts at GEODIS only a 12-character `1G` number, so use the `1G` number instead.
 
-Peek reads GEODIS's tracking in French and shows the steps in GEODIS's French wording (the first column above; `Livraison effectuée` shows as Delivered), with the GEODIS site of each scan on a map; times are read on Paris time and shown in your device's time zone. It also shows the expected delivery day, the sender, the service and the weight. A missed delivery, a problem, a return or a parcel held for pickup takes priority over the timeline step. When GEODIS gives steps without dated scans, Peek dates the status when it first saw it. "Open the GEODIS website" opens the parcel's page in GEODIS's Espace destinataire (or the tracking service's site while only a tracking service has answered).
+Peek reads GEODIS's tracking in French and shows the steps in GEODIS's French wording (the first column above; `Livraison effectuée` shows as Delivered), with the GEODIS site of each scan on a map; times are read on Paris time and shown in your device's time zone. It also shows the expected delivery day, the sender and the weight. A missed delivery, a problem, a return or a parcel held for pickup takes priority over the timeline step. When GEODIS gives steps without dated scans, Peek dates the status when it first saw it. "Open the GEODIS website" opens the parcel's page in GEODIS's Espace destinataire, or the GEODIS or France Express link you added it from (the tracking service's site while only a tracking service has answered).
 
 It leaves out the parcel count, your name and address, delivery instructions and delivery documents. Shipments older than 12 months read as not found. While GEODIS's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day GEODIS scans the parcel out for delivery, from 6 a.m. Paris time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. It can notify you of every scan, important steps or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". For a parcel filed under GEODIS, if GEODIS still hasn't listed it two days after its first not-found answer, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
@@ -101,7 +101,7 @@ Often, yes. Open the recipient space with your `1G` number and choose a new date
 
 ### Does GEODIS have a customer service number?
 
-GEODIS's French contact and FAQ pages list no phone number for recipients. Use the contact form on geodis.com, the help in the recipient space or the shop.
+GEODIS's contact pages and its FAQ answer on recipient customer service list no phone number for recipients. Use the contact form on geodis.com, the help in the recipient space or the shop.
 
 ### How long does GEODIS take to deliver?
 

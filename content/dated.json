@@ -568,5 +568,11 @@
     "line": "until 1 July 2028",
     "until": "2028-07-01",
     "then": "Drop the temporary €3 duty from the customs paragraph and its source line, or give what the European Commission's customs pages say applies from then."
+  },
+  {
+    "page": "carriers/dpd-ch/en.md",
+    "line": "On 24 and 31 December 2026, 8 am to noon (Swiss time).",
+    "until": "2026-12-31",
+    "then": "Drop the sentence, or give the holiday hours DPD's Swiss home page lists for the next season."
   }
 ]

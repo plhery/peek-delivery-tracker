@@ -191,8 +191,17 @@ function fromCarrierLine(number: NumberInText, carriers: readonly CarrierId[]): 
   return named.length === 1 ? { ...number, match: { ...number.match, carrier: named[0]! } } : number;
 }
 
-/** The part of a text that is read, with a number glued to the next cell's words set on its own line (GLUED_CELL). */
-const readPart = (text: string) => text.slice(0, MOST_TEXT_LENGTH).replace(GLUED_CELL, '$1\n');
+/**
+ * The quoting marks a line opens with, as a plain-text part quotes the email it carries: "> Tracking Number", "> >" and
+ * the number on a quoted line below. They are read as the lines they quote.
+ */
+const QUOTE_MARKS = /^[ \t]*(?:>[ \t]?)+/gm;
+
+/**
+ * The part of a text that is read, without quoting marks (QUOTE_MARKS) and with a number glued to the next cell's words
+ * set on its own line (GLUED_CELL).
+ */
+const readPart = (text: string) => text.slice(0, MOST_TEXT_LENGTH).replace(QUOTE_MARKS, '').replace(GLUED_CELL, '$1\n');
 
 /** A text as the label reader reads it: without bold marks, and with a label that ends its line joined to its number. */
 const labelsJoined = (read: string) => read.replace(EMPHASIS, '$2').replace(LABEL_ENDING_ITS_LINE, ': ').replace(LABEL_LINE_ABOVE_NUMBER, '$1: ');

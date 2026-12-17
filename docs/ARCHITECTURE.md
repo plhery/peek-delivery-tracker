@@ -615,8 +615,8 @@ Key server modules:
     it, names that parcel and adds none (Planzer prints `reference.shipment` and links the shipment): the printed
     number is read, with the link's carrier when the text named none. A line that opens with a long run of
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells
-    run together, holds that run as its own number. Invisible padding is dropped before the
-    reading. It reads at most 16,000 characters, with patterns that stay linear on any
+    run together, holds that run as its own number. Invisible padding and the "> " marks a quoted plain-text part opens
+    its lines with are dropped before the reading. It reads at most 16,000 characters, with patterns that stay linear on any
     input, so no email holds the server up, and adds at most 20 numbers, a business's pasted status table's day. Each is added as the Add sheet adds it, with the same daily allowance and
     parcel limit, labelled with the sender's name (not who passed it on: "Example Shop (via Alex)" is "Example Shop", and an alias service's "Example Shop - orders(a)example-shop.com" or "Example Shop 'orders at example-shop.com'" is "Example Shop" writing from example-shop.com), without trademark signs or legal form and in
     the capitals it is said with ("EXAMPLE® SHOP AG" is "Example Shop", "E X A M P L E" is "Example"), and without the team, customer-service or service-desk words a shop signs with

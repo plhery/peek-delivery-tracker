@@ -57,10 +57,13 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     // GLS Germany prints its parcel number, an empty "( )" of a copy button, then its TrackID in brackets.
     expect(read('Sendungsnummer\n52817394603 ( ) (Z7KQRT48)\nVersender', ['gls-de'])).toEqual(['52817394603 gls-de']);
     expect(read('Sendungsnummer\n52817394603 (Z7KQRT48)')).toEqual(['52817394603 unknown']);
+    // A plain-text part that quotes its lines, a blank quoted line between the label and its number.
+    expect(read('> Order ID\n>\n> #482917\n> > > >\n> Tracking Number\n>\n> 52817394603\n> > > >\n> Help')).toEqual(['52817394603 unknown']);
+    expect(read('>> Tracking number\n>> 1234567899')).toEqual(['1234567899 unknown']);
     for (const text of [
       // Words that label no tracking number, a sentence, and a number that shares its line with words stay unread.
       'Numéro de commande\n\n1234567899', 'Service client\n\n0800 123 456', 'Merci pour votre commande !\n\n1234567899',
-      'Tracking number\n\nPlease allow a day for 1234567899', 'Livraison\n\nExpress',
+      'Tracking number\n\nPlease allow a day for 1234567899', 'Livraison\n\nExpress', '> Numéro de commande\n>\n> 1234567899',
     ]) expect(read(text), text).toEqual([]);
   });
 

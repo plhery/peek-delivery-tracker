@@ -13,6 +13,10 @@
  * tells a problem beside the scan's routine step (Chronopost's parcel held as
  * damaged beside DPD's "on its way") heads its pair, and announces.
  *
+ * A copy that tells the scan's own words, within a minute of it, is its copy in
+ * any stage (4PX's "Picked up", in transit after 4PX's own pickup, beside Post
+ * Haste's acceptance in those words 22 seconds before it).
+ *
  * Both carriers may also tell a hand-over, each in its own stage, at the same
  * second (4PX's "Parcel handed to dpd" and DPD's acceptance, Chronopost's
  * departure sort and DPD's): a second the two share, from places that do not
@@ -165,6 +169,12 @@ function told(text: string): string {
   return text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
+/** Whether a copy tells a scan's own words within a minute of it, from a place that does not conflict, in any stage. */
+function sameWords(copy: Scan, scan: Scan): boolean {
+  return told(copy.text) !== '' && told(copy.text) === told(scan.text) && Math.abs(scan.at - copy.at) <= RELAY_WINDOW_MS
+    && !placesConflict(copy.words, scan.words);
+}
+
 /** What the pairing reads of a row. */
 type Scan = {
   id: string; stage: unknown; source: string; at: number; text: string; country: string | null; words: string[]; placed: boolean;
@@ -208,7 +218,8 @@ function sameSecond(copy: Scan, scan: Scan): boolean {
 
 /**
  * The relay pairs of a handed-over parcel, each copy with the id of the scan it repeats. The earlier carrier's scans
- * repeat a scan of another source at the same stage within a minute, or in any stage at the same second, the closest
+ * repeat a scan of another source at the same stage within a minute, or in its words within a minute from a place that
+ * does not conflict, or in any stage at the same second, the closest
  * pairs first (`relayGap`: a row on a minute's first second is as close as can be to a scan within that minute) and, of
  * pairs as close, the nearer to the second, then the new carrier's scan before a third carrier's (that row then goes under
  * the new carrier's scan of its second), then those telling the same words, then the same stage. Then, in any stage, a row on
@@ -248,7 +259,7 @@ export function relayCopies(row: JsonObject): Map<string, string> {
   const scans = rows.filter((scan) => !same.has(scan.id));
   const candidates = scans.filter((copy) => copy.source === earlier).flatMap((copy) => scans
     .filter((scan) => scan.source !== earlier
-      && ((scan.stage === copy.stage && Math.abs(scan.at - copy.at) <= RELAY_WINDOW_MS) || sameSecond(copy, scan)))
+      && ((scan.stage === copy.stage && Math.abs(scan.at - copy.at) <= RELAY_WINDOW_MS) || sameWords(copy, scan) || sameSecond(copy, scan)))
     .map((scan) => ({ copy, scan, gap: relayGap(copy.at, scan.at) })));
   const minutes = scans.filter((copy) => copy.source === earlier).flatMap((copy) => scans
     .filter((scan) => scan.source !== earlier && sameMinuteScan(copy.at, copy.words, scan.at, scan.words))

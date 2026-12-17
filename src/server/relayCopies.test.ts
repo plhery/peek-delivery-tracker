@@ -38,6 +38,27 @@ describe('relayCopies', () => {
     ]))).toEqual(new Map());
   });
 
+  it('pairs a copy in the scan\'s own words within a minute, in another stage, when the places do not conflict', () => {
+    const told = (id: string, source: string, stage: string, occurred_at: string, description: string, location?: string) =>
+      ({ ...scan(id, source, stage, occurred_at), description, location });
+    const parcel = (tracking_events: object[]) => ({
+      carrier: 'four-px', carrier_data: { original_carrier: 'four-px', active_tracking_carrier: 'post-haste' }, tracking_events,
+    });
+    // 4PX tells Post Haste's pickup on the next minute, in transit after its own pickup.
+    expect(relayCopies(parcel([
+      told('picked', 'post-haste', 'accepted', '2026-12-01T22:42:38Z', 'Picked Up'),
+      told('picked-copy', 'four-px', 'in_transit', '2026-12-01T22:43:00Z', 'Picked up', 'Airport (MKC)'),
+    ]))).toEqual(new Map([['picked-copy', 'picked']]));
+    // In other words, more than a minute away, or from a place that conflicts, the rows stay two.
+    for (const [at, words, place] of [['2026-12-01T22:43:00Z', 'Picked up by courier', 'Airport (MKC)'],
+      ['2026-12-01T22:44:00Z', 'Picked up', 'Airport (MKC)'], ['2026-12-01T22:43:00Z', 'Picked up', 'Wellington, NZ']]) {
+      expect(relayCopies(parcel([
+        told('picked', 'post-haste', 'accepted', '2026-12-01T22:42:38Z', 'Picked Up', 'Auckland, NZ'),
+        told('picked-copy', 'four-px', 'in_transit', at!, words!, place),
+      ]))).toEqual(new Map());
+    }
+  });
+
   it('pairs a hand-over both carriers tell at the same second, each in its own stage', () => {
     const placed = (id: string, source: string, stage: string, at: string, location?: string) => ({ ...scan(id, source, stage, at), location });
     const parcel = (tracking_events: object[]) => ({

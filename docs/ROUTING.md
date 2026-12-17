@@ -1375,7 +1375,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
 - After the handoff the origin often goes on telling the partner's scans in its own
   words, within a minute of them. Both rows are stored, since the same rule now and then
   pairs two scans of their own. A row of the earlier carrier at the same stage as another
-  source's, within 60 s either way, or in any stage at the same second, is served with
+  source's, within 60 s either way, in that row's own words (case and punctuation aside) within
+  60 s in any stage, from places that do not conflict (4PX's "Picked up" in transit beside Post
+  Haste's acceptance), or in any stage at the same second, is served with
   `relay_of`, that row's id (closest pairs first, then the new carrier's row before a third
   carrier's at the same distance, then those in the same words, then in the
   same stage, one pair per row; a row on a minute's first second is closest to a row with

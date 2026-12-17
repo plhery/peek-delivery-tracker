@@ -38,6 +38,8 @@ const DELIVERED: Record<string, string[]> = {
     'TR: Livraison effectuée - Commande 123456',
     'Distribution effectuée: Colis de Example Shop SA',
     'Distribution effectuee : colis de Example Shop SA',
+    'Retrait effectué: Colis de Example Shop SA',
+    'Retrait effectue : colis de Example Shop SA',
   ],
   it: [
     'Il tuo pacco è stato consegnato',
@@ -149,6 +151,7 @@ const ON_ITS_WAY: Record<string, string[]> = {
     'Votre commande de livres a été expédiée',
     "Chronopost vous livre aujourd'hui",
     "La Poste distribue votre colis aujourd'hui",
+    'Retrait non effectué : colis de Example Shop SA',
     "Votre colis est en cours de livraison - livré aujourd'hui",
     'Votre commande expédiée, livrée par Colissimo',
     'Votre colis a été livré au point Mondial Relay',

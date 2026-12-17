@@ -11,7 +11,8 @@ import 'server-only';
  * "Arriving today – delivered by DPD"). A subject that
  * says less than that is read as on its way: adding a delivered parcel costs less than missing one. A post's notice
  * may name the delivery as done rather than the parcel as delivered ("Distribution effectuée: colis de …"), and a
- * carrier may thank the reader for collecting it ("Thanks for collecting your parcel").
+ * carrier may thank the reader for collecting it ("Thanks for collecting your parcel") or name the collection as done
+ * ("Retrait effectué: colis de …").
  *
  * Those other words are read in the language the subject says "delivered" in, and the pickup networks' names in any: a
  * shop called "Oficina" or "Collection" in a German subject is no pickup point.
@@ -47,7 +48,7 @@ const WORDINGS: Record<string, Wording> = {
     transit: String.raw`unterwegs|versandt|verschickt|versendet|in\s+zustellung|auf\s+dem\s+weg|bestellbestätigung|bestellung\s+bestätigt|kommt\s+(?:heute|morgen)`,
   },
   fr: {
-    done: String.raw`livrée?s?|distribuée?s?|(?:livraison|distribution)\s+(?:effectu[ée]e|r[ée]ussie)`,
+    done: String.raw`livrée?s?|distribuée?s?|(?:livraison|distribution)\s+(?:effectu[ée]e|r[ée]ussie)|retrait\s+effectu[ée]e?`,
     before: String.raw`sera|seront|serait|va|vont|être|pas|jamais|doit|doivent|devrait|peut|pourra|bientôt|prochainement`,
     after: String.raw`en\s+\d+\p{L}*|sous\s+\d+\p{L}*|demain|entre|d['’]ici|gratuitement|offerte?`,
     pickup: String.raw`relais|point\s+(?:de\s+)?retrait|consigne|bureau\s+de\s+poste|casier|point\s+colis`,

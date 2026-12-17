@@ -3,7 +3,7 @@ title: Mondial Relay tracking: statuses in English and pickup
 description: Track a Mondial Relay parcel in English: 8-digit shipment number and postcode, French status meanings, 5-day Point Relais and locker pickup, and contacts.
 slug: mondial-relay-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Mondial Relay (part of the InPost group) delivers parcels to Points Relais, lockers and homes in France, Belgium, the Netherlands and Luxembourg, while Spain and Portugal operate as InPost. Track a parcel on [Mondial Relay's Belgian tracking page](https://www.mondialrelay.be/fr-be/suivi-de-colis/) with your 8-digit shipment number and delivery postcode, or paste the number in the box above; below are English translations of its French statuses, 5-day pickup deadlines and customer service contacts.
@@ -14,11 +14,11 @@ Mondial Relay calls it the "numéro d'expédition": 8 digits, in the tracking em
 
 | Number (invented) | What it is |
 | --- | --- |
-| `12345678` | The shipment number. Also fits [Colisweb](carrier:colisweb) and Heppner. |
-| `0012345678` | 10 digits: a brand code, then the shipment number. Also fits [DHL](carrier:dhl-express), Relais Colis and others. |
-| `001234567802` | 12 digits: the same plus the parcel's sequence. Also fits [DPD France](carrier:dpd-fr), [Colis Privé](carrier:colis-prive), [BRT](carrier:brt) and others. |
-| `00123456780101` | 14 digits: the start of the barcode, with the brand code, the shipment number, the parcel's sequence and the parcel count. Also fits DPD, [Chronopost](carrier:chronopost) and others. |
-| `00123456780101700000000000` | 26 digits: the label's barcode, Mondial Relay's alone, with the shipment number in digits 3 to 10. |
+| `48291736` | The shipment number. Also fits [Colisweb](carrier:colisweb) and Heppner. |
+| `0048291736` | 10 digits: a brand code, then the shipment number. Also fits [DHL](carrier:dhl-express), Relais Colis and others. |
+| `004829173602` | 12 digits: the same plus the parcel's sequence. Also fits [DPD France](carrier:dpd-fr), [Colis Privé](carrier:colis-prive), [BRT](carrier:brt) and others. |
+| `00482917360101` | 14 digits: the start of the barcode, with the brand code, the shipment number, the parcel's sequence and the parcel count. Also fits DPD, [Chronopost](carrier:chronopost) and others. |
+| `00482917360101700000000000` | 26 digits: the label's barcode, Mondial Relay's alone, with the shipment number in digits 3 to 10. |
 
 If the shop's email names another carrier, [the number may be theirs](guide:tracking-number-formats).
 
@@ -61,21 +61,28 @@ In Belgium, Mondial Relay compensates the sender, shop or private seller, so los
 
 ## Mondial Relay customer service and contact number
 
-As listed on 10 October 2026.
+As read on mondialrelay.be, inpost.es and inpost.pt on 17 December 2026:
 
 - **France:** see the contact page on Mondial Relay's French site.
-- **Belgium:** +32 2 340 06 10 at local-call rates, Monday to Friday 8:00–19:00, Saturday 8:00–18:00, or customerservice@mondialrelay.be.
-- **Spain and Portugal:** now InPost, on 900 900 137 (Spain, free) and 211 245 624 (Portugal).
+- **Belgium:** +32 2 340 06 10 (written `+00 32 23 40 06 10` on mondialrelay.be) at local-call rates, Monday to Friday 8:00–19:00 and Saturday 8:00–18:00, a web form on mondialrelay.be, or customerservice@mondialrelay.be.
+- **Spain (now InPost):** 900 900 137 (free, from Spain only) or +34 938 16 62 34 (from any country), Monday to Friday 8:30–20:30 and Saturday 9:00–13:00, plus a 24/7 virtual assistant.
+- **Portugal (now InPost):** 211 245 624, Monday to Friday 9:00–18:00, plus a 24/7 virtual assistant and contact form.
 
 > Mondial Relay never asks you to call a premium number, pay extra fees or make a bank transfer, says its Belgian site. Its own emails come from noreply@mondialrelay.fr or noreply@mondialrelay.com. Report fakes to abuse@mondialrelay.fr.
 
 ## Tracking a Mondial Relay parcel with Peek
 
-[Peek](/) recognises the 26-digit barcode at once. With 8, 10, 12 or 14 digits it may not name Mondial Relay on its own: other carriers share those lengths, and Peek asks Mondial Relay whether it knows a number only for InPost Spain's `FV` numbers (FV and 8 digits). If no carrier or tracking service knows an 8-digit number, Peek offers Mondial Relay itself, with a field for the delivery postcode, when you're in France, Belgium, Luxembourg, Spain, Portugal or the Netherlands. Otherwise press "Change" and pick Mondial Relay, or paste a tracking link from mondialrelay.fr, .be, .nl or .com (links from its Spanish and Portuguese sites aren't read).
+[Peek](/) recognises the 26-digit barcode at once. With 8, 10, 12 or 14 digits it doesn't name Mondial Relay on its own: other carriers share those lengths, and Peek asks Mondial Relay automatically only for InPost Spain's `FV` numbers (FV and 8 digits), unless a tracking service names it. For an `FV` number, Peek asks Mondial Relay alongside [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it); if Mondial Relay alone knows it, Peek names Mondial Relay, and if another carrier knows it too, you choose yours. If no carrier or tracking service knows an 8-digit number, Peek offers Mondial Relay itself, with a field for the delivery postcode, when you look it up from France, Belgium, Luxembourg, Spain, Portugal or the Netherlands. Otherwise press "Change" and pick Mondial Relay, or paste a tracking link from mondialrelay.fr, .be, .nl or .com (links from its Spanish and Portuguese sites aren't read).
 
 An 8-digit number also needs the "Delivery postcode": type the number alone, then the postcode in its field. Peek compares it with the recipient's as typed, in any country's format, but a Portuguese one needs all seven digits (1234-567, hyphen optional). A wrong one reads as not found. It's sent to Mondial Relay and, when needed, to tracking services.
 
-Peek shows Mondial Relay's French wordings as written, except the common ones, which it shows in English (`Colis en préparation chez l'expéditeur` as "The sender is preparing the parcel", `En cours de livraison` as "Out for delivery", `Disponible dans votre Point Relais` as "Ready for pickup", `Retiré par le destinataire` as "Collected by the recipient" and `Colis livré au destinataire` as "Delivered"), and each scan's logistics site on a map, plus the expected day, delivery time and destination country when given. While the parcel waits, it shows the Point Relais or locker's name and address, never your pickup code or name. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every few minutes on the day Mondial Relay scans the parcel out for delivery, from 6 a.m. Paris time, while Mondial Relay's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you of each change. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek doesn't follow parcels to other carriers. It reads InPost Spain's `FV` numbers on inpost.es, but can't promise to find InPost's other Spanish or Portuguese parcels.
+Peek shows Mondial Relay's French wordings as written, except the common ones, which it shows in English (`Colis en préparation chez l'expéditeur` as "The sender is preparing the parcel", `En cours de livraison` as "Out for delivery", `Disponible dans votre Point Relais` as "Ready for pickup", `Retiré par le destinataire` as "Collected by the recipient" and `Colis livré au destinataire` as "Delivered"), and each scan's logistics site on a map, plus the expected day, delivery time and destination country when given. While the parcel waits, it shows the Point Relais or locker's name and address; it shows the recipient's name under "Recipient" only if you're signed in to a Peek account (never on a shared link), and never shows your pickup code.
+
+While Mondial Relay's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Mondial Relay scans the parcel out for delivery, from 6 a.m. Paris time (Madrid time for InPost Spain `FV` numbers), those 10-minute checks step up to every 2 minutes when Mondial Relay's app or InPost Spain answers directly — slowing to every 5 minutes once Peek has stored no new scan for 4 hours — or every 5 minutes when Peek has to open Mondial Relay's website in a browser, and return to the regular pace after 8 hours without a new scan. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Mondial Relay" (to Mondial Relay's French contact page). Peek can notify you of each change. Peek doesn't hand the parcel over to another carrier, though for a 12-digit shipment going outside Mondial Relay's six countries it can also read later last-mile scans from InPost's hub. It reads InPost Spain's `FV` numbers on inpost.es, but can't promise to find InPost's other Spanish or Portuguese parcels.
 
 ## Questions about Mondial Relay tracking
 
@@ -97,7 +104,7 @@ It's part of the InPost group. In Spain and Portugal, InPost took over Mondial R
 
 ### Is Mondial Relay legit, and how do I contact customer service?
 
-Yes: Mondial Relay SASU is a French company based in Villeneuve-d'Ascq. In Belgium, call +32 2 340 06 10 (Monday to Friday 8:00–19:00, Saturday 8:00–18:00) or email customerservice@mondialrelay.be; in Spain and Portugal, contact InPost on 900 900 137 or 211 245 624. Report fake payment messages to abuse@mondialrelay.fr.
+Yes: Mondial Relay SASU is a French company based in Villeneuve-d'Ascq. In Belgium, call +32 2 340 06 10 (Monday to Friday 8:00–19:00, Saturday 8:00–18:00) or email customerservice@mondialrelay.be; in Spain, contact InPost on 900 900 137 (from Spain) or +34 938 16 62 34 (from any country); in Portugal, call 211 245 624. Report fake payment messages to abuse@mondialrelay.fr.
 
 :::sources
 - [Mondial Relay Belgique: Suivi](https://www.mondialrelay.be/fr-be/suivi-de-colis/) – 8, 10, 12 digits, destination postcode, email or SMS, ask the sender
@@ -119,7 +126,7 @@ Yes: Mondial Relay SASU is a French company based in Villeneuve-d'Ascq. In Belgi
 - [Mondial Relay Belgique: Colis perdu](https://www.mondialrelay.be/fr-be/faq/recevoir-un-colis/que-faire-si-mon-colis-est-perdu/) – the sender, 10 days, insurance
 - [Mondial Relay Belgique: Site partenaire](https://www.mondialrelay.be/fr-be/faq/envoyer-un-colis/un-colis-envoye-via-un-site-partenaire-vinted-est-d%C3%A9clare-perdu-que-faire/) – Vinted and other platforms
 - [Mondial Relay Belgique: Colis abîmé](https://www.mondialrelay.be/fr-be/faq/recevoir-un-colis/mon-colis-est-abime-que-faire/) – refusal
-- [Mondial Relay Belgique: Contact](https://www.mondialrelay.be/fr-be/nous-contacter/) – phone, rates, hours
+- [Mondial Relay Belgique: Contact](https://www.mondialrelay.be/fr-be/nous-contacter/) – phone, local-call rate, hours, web form
 - [Mondial Relay Belgique: Information fraude](https://www.mondialrelay.be/fr-be/informations-fraude/) – scams, sender addresses
 - [Mondial Relay: Fraude-informatie](https://www.mondialrelay.nl/fraude-informatie/) – reporting address
 - [Mondial Relay Belgique: Mentions légales](https://www.mondialrelay.be/fr-be/mentions-legales/) – company
@@ -128,8 +135,8 @@ Yes: Mondial Relay SASU is a French company based in Villeneuve-d'Ascq. In Belgi
 - [InPost: Quem somos](https://www.inpost.pt/quem-somos) – takeover in Portugal
 - [InPost: Empresa de Paquetería Europea](https://www.mondialrelay.es/) – redirect
 - [InPost: Empresa de Encomendas](https://www.mondialrelay.pt/) – redirect
-- [InPost: Contacto](https://www.inpost.es/contacta-con-nosotros) – Spanish line, 5 days
-- [InPost: Fala connosco](https://www.inpost.pt/fala-connosco) – Portuguese line, 5 days
+- [InPost: Contacto](https://www.inpost.es/contacta-con-nosotros) – Spanish lines, hours, 24/7 assistant, 5 days
+- [InPost: Fala connosco](https://www.inpost.pt/fala-connosco) – Portuguese line, hours, 24/7 assistant, contact form, 5 days
 - [InPost: Como recolher](https://www.inpost.pt/recebe-a-tua-encomenda/como-recolher) – 5 or 8 days
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, 14-digit numbers, labels and stages, Mondial Relay asked only about `FV` numbers
 :::

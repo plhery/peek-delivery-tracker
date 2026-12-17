@@ -3,7 +3,7 @@ title: Z-Leading (Zhongling) tracking: numbers, delivery and help
 description: Track a Z-Leading (Zhongling) shipment from China: why there is no Z-Leading tracker, which carrier number to use (DHL, UPS, FedEx, ZL), DDP customs and help.
 slug: z-leading-tracking
 published: 2026-10-22
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Z-Leading (Shenzhen Z-leading International Logistics, listed as ZHONGLING on 17TRACK) is a Shenzhen freight forwarder shipping goods from China by express, air, sea, rail and road. Because Z-Leading has no tracking page of its own, it gives customers the underlying carrier's tracking number (such as DHL, UPS or FedEx) and that carrier's website once dispatched. Paste that number in the box above, or read below to see how DDP/DDU customs and claims work.
@@ -48,12 +48,12 @@ On its DDP lines by air, sea, rail or road, Z-Leading says it handles everything
 
 ## Z-Leading contact and customer service
 
-z-leading.com lists, in English:
+As read on z-leading.com on 17 December 2026, in English:
 
-- **After-sales**: the email address its contact page gives for after-sales service, on a domain other than z-leading.com.
-- **Form**: the contact page's form, which is for business inquiries and freight quotes only.
-- **Phone and WhatsApp**: one Chinese mobile number, shown on the contact page with an email address. No hours are given.
-- **Address**: First Floor, Building B2, Fumin Industrial Zone, Tangwei Community, Fuhai Street, Bao'an District, Shenzhen.
+- **Email (including after-sales)**: info@z-leading.com (the contact form notes "For after-sales service, contact info@z-leading.com").
+- **Form**: the contact page's form, which notes it is "for business inquiries and freight quote requests only".
+- **Phone, WhatsApp and WeChat**: +8613714923499. No hours are given.
+- **Address**: The First Floor, Building B2, Fumin Industrial Zone, Tangwei Community, Fuhai Street, Bao'an District, Shenzhen, GD, China.
 
 Z-Leading lists no office or contact for recipients outside China. If you booked the shipment, your Z-Leading agent is the one to ask; if a shop sent it, ask the shop.
 
@@ -61,13 +61,13 @@ Z-Leading lists no office or contact for recipients outside China. If you booked
 
 [Peek](/) can't tell a Z-Leading shipment by its number alone: the `ZL` shape above is only a weak match, so Peek doesn't name Z-Leading from it, though "Change" lists Z-Leading under "Fits this number". Paste it all the same: Peek follows more than 5,500 carriers. Peek recognises a valid UPS number at once; for ten or twelve digits, it asks the carriers whose numbers look like that, DHL Express and FedEx among them, and follows the one that has the parcel with its own tracking.
 
-For any other number, Peek asks tracking services while you add it ("Checking tracking services…"). When they name Zhongling or Z-Leading as the carrier and show the parcel moving, Peek names Z-Leading. Otherwise pick Z-Leading with "Change": typing "Zhongling" or "中领国际" finds it too. If no service knows the number yet, the carrier list says "Not found by tracking services yet. Peek will keep checking after you add it."
+For any other number, Peek asks tracking services while you add it ("Checking tracking services…"). When they name Zhongling or Z-Leading as the carrier and show the parcel moving, Peek names Z-Leading. Otherwise pick Z-Leading with "Change": typing "Zhongling" or "中领国际" finds it too. If no service knows the number yet, Peek shows "not found yet · Peek keeps checking" under the number.
 
 Z-Leading has no tracker for Peek to read. So for a parcel filed under Z-Leading, Peek asks ParcelsApp, Ship24 and 17TRACK in turn and keeps the first one that has the parcel. It shows the status and history that service holds, in its wording. That history can lag behind the carrier's own, and for some shipments there's nothing at all. The parcel's tracking link opens that service's page for the number. When the service names a carrier Peek reads directly, Peek asks that carrier for the same number and switches to it once it shows progress as recent. Peek doesn't pass your IP address or country on to the services.
 
-Peek checks hourly, every 3 hours once a day passes without a new scan, and every 6 hours after seven days without news at "Label created". On the day the parcel is out for delivery, it checks up to every 15 minutes while you have it open in Peek or with notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. A service that didn't know the number is asked again a day later.
+Peek checks hourly, every 3 hours once a day passes without a new scan, and every 6 hours after seven days without news at "Label created". On the day the parcel is out for delivery, it checks up to every 15 minutes while you have it open in Peek or with notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-When a parcel at "Label created", "Received by carrier" or "In transit" has had no new scan for four days, Peek flags it with the newest scan's day, such as "No tracking update since Mon 12 Oct", and the parcel's page says "Parcels often go quiet on long flights, at customs or over a weekend." Z-Leading has no help page in Peek, so a "Get help from …" link appears only once Peek follows the delivering company, and only if that company has one. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with the newest scan's day, such as "No tracking update since Mon 12 Oct", and the note "Parcels often go quiet on long flights, at customs or over a weekend.", and past "Label created" it also offers "Get help from Z-Leading" (to z-leading.com's contact page; once Peek follows the delivering carrier, the label and link switch to that carrier when it has a help page). After three weeks with no new scan, the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Z-Leading or the shop for you.
 
@@ -91,7 +91,7 @@ Express shipments with a DHL, UPS or FedEx number are delivered by that carrier 
 
 ### How do I contact Z-Leading about a lost, damaged or delayed shipment?
 
-If a shop sent your order, ask the shop first. Z-Leading's contact page lists an after-sales email address, a Chinese mobile number on phone and WhatsApp (no hours listed) and a business inquiry form for shippers who booked directly.
+If a shop sent your order, ask the shop first. Z-Leading's contact page lists info@z-leading.com (including for after-sales service), +8613714923499 on phone, WhatsApp and WeChat (no hours listed), and a business inquiry and freight quote form for shippers who booked directly.
 
 :::sources
 - [Z-Leading: Professional Logistic Solutions Provider (home)](https://www.z-leading.com/) – founded 2013, Shenzhen, DHL, UPS and FedEx agent with self-print waybills, warehouses in China, the US and Europe, transport routes
@@ -102,7 +102,7 @@ If a shop sent your order, ask the shop first. Z-Leading's contact page lists an
 - [Z-Leading: Rail Freight DDP](https://www.z-leading.com/services/rail-freight-ddp/) – customs clearance, duties, taxes and last-mile delivery
 - [Z-Leading: Road Freight DDP](https://www.z-leading.com/services/road-freight-ddp/) – customs clearance, duties, taxes and final delivery
 - [Z-Leading: Sea Freight DDP](https://www.z-leading.com/services/sea-freight-ddp/) – pickup to final delivery, duties included
-- [Z-Leading: Contact Us](https://www.z-leading.com/contact-us/) – after-sales address, form, phone and WhatsApp, office address
+- [Z-Leading: Contact Us](https://www.z-leading.com/contact-us/) – info@z-leading.com for after-sales, business inquiry form, phone, WhatsApp and WeChat, office address
 - [Z-Leading: Why Global Businesses Choose Z-Leading for International Logistics](https://www.z-leading.com/why-global-businesses-choose-z-leading-for-international-logistics/) – blog for Amazon, eBay and DTC brands, DHL, UPS and FedEx agent
 - [17TRACK: ZHONGLING Tracking](https://www.17track.net/en/carriers/zhongling) – how 17TRACK names Z-Leading, with links to z-leading.com
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the ZL number shape (a weak match, from a parcel filed under Zhongling), no Z-Leading tracker, Zhongling and 中领国际 as names for Z-Leading, how Peek follows Z-Leading parcels through tracking services, UPS, DHL Express and FedEx shapes

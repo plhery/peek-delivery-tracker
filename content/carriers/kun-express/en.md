@@ -3,7 +3,7 @@ title: Kun Express tracking: KUN numbers, statuses and USPS
 description: Track a Kun Express parcel from China: KUN + 10-digit numbers, what every status means, USPS and Canada Post handoff, delivery times and how to get help.
 slug: kun-express-tracking
 published: 2026-10-21
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Kun Express (鲲辰, Hangzhou Kunchen Cross-border Supply Chain Management Co., Ltd.) is a Hangzhou-based forwarder that ships e-commerce parcels from China to the United States, Canada and Europe, handing US orders to USPS and Canadian orders to Canada Post for final delivery. Paste your `KUN` tracking number in the box above or search it on [kun-express.com](https://www.kun-express.com/en) to see its flight, customs and local scans; the seller provides the number in your shipping email or order page.
@@ -63,7 +63,7 @@ Kun Express publishes no rules for recipients on delivery attempts, notice cards
 
 **Nothing found.** Kun Express's tracker says when it doesn't know a number. Peek then shows "Waiting for Kun Express" and keeps asking: a new label can take a while to show up. If Kun Express still doesn't know the number two days later, with nothing else answering for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and from then on checks it daily, and weekly once a week has passed since you added it. Compare the number with the seller's message: KUN and 10 digits.
 
-**No update.** Kun Express's record shows USPS's scans only once it has copied them, so the latest USPS step can be missing. After four days without a new line on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, "No tracking update since …", and the note "Parcels often go quiet on long flights, at customs or over a weekend."; after three weeks the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." If the shop gave you a USPS number, check USPS's tracking too. More in [why tracking stops updating](guide:tracking-not-updating).
+**No update.** Kun Express's record shows USPS's scans only once it has copied them, so the latest USPS step can be missing. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new line on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that line's day, "No tracking update since …", and the note "Parcels often go quiet on long flights, at customs or over a weekend." (Kun Express has no help page in Peek, so no "Get help from Kun Express" link appears); after three weeks the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." If the shop gave you a USPS number, check USPS's tracking too. More in [why tracking stops updating](guide:tracking-not-updating).
 
 **Delivered but not there.** If the record ends in a USPS delivered line, read [delivered but not received](guide:delivered-not-received) and tell the seller.
 
@@ -71,11 +71,11 @@ Kun Express publishes no rules for recipients on delivery attempts, notice cards
 
 ## Kun Express contact number and email
 
-kun-express.com lists one set of channels, written for sellers:
+As read on kun-express.com on 17 December 2026, the site lists one set of channels, written for sellers:
 
 - **Phone**: +86 19106772411, a Chinese mobile number, Monday to Sunday from 09:00 to 18:00. The site gives no time zone.
 - **Email**: kunexpress2022@gmail.com.
-- **Form**: name, email and a message, on its [contact page](https://www.kun-express.com/contact_en).
+- **Form**: Name, Email and Remarks (all required), on its [contact page](https://www.kun-express.com/contact_en).
 - **WeChat and WhatsApp**: QR codes at the foot of each page.
 
 Kun Express publishes no help for recipients and no warning about fake delivery messages. For anything that needs action, the seller is the one to ask.
@@ -84,7 +84,13 @@ Kun Express publishes no help for recipients and no warning about fake delivery 
 
 [Peek](/) names Kun Express at once from a KUN number with 10 digits, which no other carrier in its catalog shares. Type or paste the number, or the address of the tracking page kun-express.com's search box opens: Peek reads the KUN number from it.
 
-While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks it up to every 10 minutes, and every 2 minutes from 6 a.m. local time on the day it goes out for delivery, while Kun Express's own tracking answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It shows the status, the history with each scan's place where Kun Express gives one, and the destination country. Each scan is read on the clock Kun Express gives it and shown in your device's time zone; a USPS scan without a time shows only its day. Where Kun Express's page repeats a USPS scan, Peek shows it once, without USPS's explanation or ZIP codes. Kun Express's record can also carry its `KUN Warehouse` departure again, weeks after USPS delivered the parcel: Peek leaves out a `KUN Warehouse` line dated a day or more after a delivery. A line Kun Express's record shows was written more than twelve hours before the time it carries, or more than six hours before it in the same second as such a line, is held back as written in advance: it is no scan and sets no status. Until the parcel is delivered or returned, Peek opens its tracking history with "Kun Express’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." and lists those lines under "Show them", greyed: "Predicted for" and its day while that day is ahead, "Written in advance for" once it has passed. If one of them is a delivery whose time has come and no scan says the parcel was delivered or returned, Peek adds under the status: "Kun Express shows estimates rather than real scans. If you have any questions, contact the seller." Peek leaves out the recipient's name, which Kun Express's page shows, and gives no expected delivery date.
+While Kun Express's own tracking answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Kun Express scans the parcel out for delivery, from 6 a.m. on the delivery place's clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+Peek shows the status, the history with each scan's place where Kun Express gives one, and the destination country. Each scan is read on the clock Kun Express gives it and shown in your device's time zone; a USPS scan without a time shows only its day. Where Kun Express's page repeats a USPS scan, Peek shows it once, without USPS's explanation or ZIP codes. Kun Express's record can also carry its `KUN Warehouse` departure again, weeks after USPS delivered the parcel: Peek leaves out a `KUN Warehouse` line dated a day or more after a delivery. Peek leaves out the recipient's name, which Kun Express's page shows, and Kun Express gives no expected delivery date.
+
+A line Kun Express's record shows was written more than twelve hours before the time it carries, or more than six hours before it in the same second as such a line, is held back as written in advance: it is no scan and sets no status. Until the parcel is delivered or returned, Peek opens its tracking history with "Kun Express’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." and lists those lines under "Show them", greyed: "Predicted for" and its day while that day is ahead, "Written in advance for" once it has passed. If one of them is a delivery whose time has come and no scan says the parcel was delivered or returned, Peek adds under the status: "Kun Express shows estimates rather than real scans. If you have any questions, contact the seller."
 
 `Shipment information received` appears in Peek's own words. The other lines, USPS's included, show as written, except exact matches such as `Delivered`.
 

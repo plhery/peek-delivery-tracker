@@ -162036,32 +162036,6 @@ export interface ApiPushRelayResponse {
   "endpoint": string;
 }
 
-export interface ApiLiveActivityDeviceRequest {
-  "installationId": string;
-  "token": string;
-  "environment": ApiNativePushEnvironment;
-  "locale": ApiNativePushLocale;
-  "revocationToken"?: string;
-}
-
-export interface ApiDeleteLiveActivityDeviceRequest {
-  "installationId": string;
-}
-
-export interface ApiLiveActivityUpdateTokenRequest {
-  "installationId": string;
-  "activityId": string;
-  "parcelId": string;
-  "token": string;
-  "environment": ApiNativePushEnvironment;
-  "locale": ApiNativePushLocale;
-}
-
-export interface ApiDeleteLiveActivityUpdateTokenRequest {
-  "installationId": string;
-  "activityId": string;
-}
-
 export type ApiSyncJobStatus = "queued" | "running" | "succeeded" | "failed";
 
 export interface ApiSyncJobListResponse {
@@ -162090,7 +162064,6 @@ export interface ApiSyncSummary {
   "notifications_sent"?: number;
   "notifications_sent_web"?: number;
   "notifications_sent_native"?: number;
-  "notifications_sent_live_activity"?: number;
   "notifications_sent_link_alert"?: number;
   "notification_errors"?: number;
   "subscriptions_expired"?: number;

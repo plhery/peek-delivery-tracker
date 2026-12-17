@@ -157218,146 +157218,6 @@
         }
       }
     },
-    "/api/live-activities/devices": {
-      "post": {
-        "operationId": "upsertLiveActivityDevice",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LiveActivityDeviceRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Live Activity push-to-start device stored",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OkResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "502": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "503": {
-            "$ref": "#/components/responses/ApiError"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "deleteLiveActivityDevice",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DeleteLiveActivityDeviceRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Live Activity device removed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OkResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "502": {
-            "$ref": "#/components/responses/ApiError"
-          }
-        }
-      }
-    },
-    "/api/live-activities/activities": {
-      "post": {
-        "operationId": "upsertLiveActivityUpdateToken",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LiveActivityUpdateTokenRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "Live Activity update token stored",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OkResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "404": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "409": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "502": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "503": {
-            "$ref": "#/components/responses/ApiError"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "deleteLiveActivityUpdateToken",
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/DeleteLiveActivityUpdateTokenRequest"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Live Activity update token removed",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OkResponse"
-                }
-              }
-            }
-          },
-          "400": {
-            "$ref": "#/components/responses/ApiError"
-          },
-          "502": {
-            "$ref": "#/components/responses/ApiError"
-          }
-        }
-      }
-    },
     "/health": {
       "get": {
         "operationId": "getHealth",
@@ -157523,7 +157383,7 @@
       "post": {
         "operationId": "revokeLiveActivityDevice",
         "security": [],
-        "summary": "Revoke only the installation binding proved by a secret saved before registration; usable after sign-out.",
+        "summary": "Accepted and ignored: Peek no longer registers Live Activities. An app that once registered an installation may still withdraw it here.",
         "requestBody": {
           "required": true,
           "content": {
@@ -157536,7 +157396,7 @@
         },
         "responses": {
           "200": {
-            "description": "Revocation recorded, including when the registration is already absent",
+            "description": "Nothing is registered, so there is nothing left to revoke",
             "content": {
               "application/json": {
                 "schema": {
@@ -157544,9 +157404,6 @@
                 }
               }
             }
-          },
-          "400": {
-            "description": "Invalid revocation proof"
           },
           "429": {
             "description": "Rate limited"
@@ -167553,7 +167410,7 @@
           "delivery_round_over_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When the day of the delivery round the parcel went out on is over: the end of the day of its newest scan, out for delivery, on the clock of the carrier delivering it, as a moment with that clock's offset. Present with `delivery_round_ends_at`, which it equals except where that falls days later (China Post). Once this moment has passed, whatever the device's clock, the apps no longer show the parcel as out for delivery on their widgets and start no Live Activity for it, while the flag for no tracking update still waits for `delivery_round_ends_at`."
+            "description": "When the day of the delivery round the parcel went out on is over: the end of the day of its newest scan, out for delivery, on the clock of the carrier delivering it, as a moment with that clock's offset. Present with `delivery_round_ends_at`, which it equals except where that falls days later (China Post). Once this moment has passed, whatever the device's clock, the apps no longer show the parcel as out for delivery on their widgets, while the flag for no tracking update still waits for `delivery_round_ends_at`."
           },
           "peek_ai": {
             "description": "Set when Peek AI has a strong hint of when the parcel will come (see PeekAi); absent otherwise, and on a wrapped gift.",
@@ -168760,7 +168617,7 @@
                   "string",
                   "null"
                 ],
-                "description": "The app the server's APNs key sends alerts and Live Activity pushes to; null without APNs."
+                "description": "The app the server's APNs key sends alerts to; null without APNs."
               },
               "fcmProjectId": {
                 "type": [
@@ -169365,113 +169222,6 @@
           }
         }
       },
-      "LiveActivityDeviceRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "installationId",
-          "token",
-          "environment",
-          "locale"
-        ],
-        "properties": {
-          "installationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "token": {
-            "type": "string",
-            "minLength": 32,
-            "maxLength": 512,
-            "pattern": "^[0-9A-Fa-f]+$"
-          },
-          "environment": {
-            "$ref": "#/components/schemas/NativePushEnvironment"
-          },
-          "locale": {
-            "$ref": "#/components/schemas/NativePushLocale"
-          },
-          "revocationToken": {
-            "type": "string",
-            "pattern": "^[0-9a-f]{64}$",
-            "minLength": 64,
-            "maxLength": 64
-          }
-        }
-      },
-      "DeleteLiveActivityDeviceRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "installationId"
-        ],
-        "properties": {
-          "installationId": {
-            "type": "string",
-            "format": "uuid"
-          }
-        }
-      },
-      "LiveActivityUpdateTokenRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "installationId",
-          "activityId",
-          "parcelId",
-          "token",
-          "environment",
-          "locale"
-        ],
-        "properties": {
-          "installationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "activityId": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 128,
-            "pattern": "^[A-Za-z0-9-]+$"
-          },
-          "parcelId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "token": {
-            "type": "string",
-            "minLength": 32,
-            "maxLength": 512,
-            "pattern": "^[0-9A-Fa-f]+$"
-          },
-          "environment": {
-            "$ref": "#/components/schemas/NativePushEnvironment"
-          },
-          "locale": {
-            "$ref": "#/components/schemas/NativePushLocale"
-          }
-        }
-      },
-      "DeleteLiveActivityUpdateTokenRequest": {
-        "type": "object",
-        "additionalProperties": false,
-        "required": [
-          "installationId",
-          "activityId"
-        ],
-        "properties": {
-          "installationId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "activityId": {
-            "type": "string",
-            "minLength": 1,
-            "maxLength": 128,
-            "pattern": "^[A-Za-z0-9-]+$"
-          }
-        }
-      },
       "SyncJobStatus": {
         "type": "string",
         "enum": [
@@ -169597,10 +169347,6 @@
           "notifications_sent_native": {
             "type": "integer",
             "description": "Of notifications_sent, those sent to accounts' iPhones."
-          },
-          "notifications_sent_live_activity": {
-            "type": "integer",
-            "description": "Of notifications_sent, the Live Activity updates."
           },
           "notifications_sent_link_alert": {
             "type": "integer",
@@ -170314,7 +170060,7 @@
           "delivery_round_over_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When the day of the delivery round the parcel went out on is over: the end of the day of its newest scan, out for delivery, on the clock of the carrier delivering it, as a moment with that clock's offset. Present with `delivery_round_ends_at`, which it equals except where that falls days later (China Post). Once this moment has passed, whatever the device's clock, the apps no longer show the parcel as out for delivery on their widgets and start no Live Activity for it, while the flag for no tracking update still waits for `delivery_round_ends_at`."
+            "description": "When the day of the delivery round the parcel went out on is over: the end of the day of its newest scan, out for delivery, on the clock of the carrier delivering it, as a moment with that clock's offset. Present with `delivery_round_ends_at`, which it equals except where that falls days later (China Post). Once this moment has passed, whatever the device's clock, the apps no longer show the parcel as out for delivery on their widgets, while the flag for no tracking update still waits for `delivery_round_ends_at`."
           },
           "peek_ai": {
             "description": "Set when Peek AI has a strong hint of when the parcel will come (see PeekAi); absent otherwise, and on a wrapped gift.",

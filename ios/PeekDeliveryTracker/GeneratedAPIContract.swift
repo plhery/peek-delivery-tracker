@@ -11886,58 +11886,6 @@ struct PushRelayResponse: Codable, Equatable, Hashable, Sendable {
     var endpoint: String
 }
 
-struct LiveActivityDeviceRequest: Codable, Equatable, Hashable, Sendable {
-    var installationID: UUID
-    var token: String
-    var environment: NativePushEnvironment
-    var locale: NativePushLocale
-    var revocationToken: String? = nil
-
-    private enum CodingKeys: String, CodingKey {
-        case installationID = "installationId"
-        case token
-        case environment
-        case locale
-        case revocationToken
-    }
-}
-
-struct DeleteLiveActivityDeviceRequest: Codable, Equatable, Hashable, Sendable {
-    var installationID: UUID
-
-    private enum CodingKeys: String, CodingKey {
-        case installationID = "installationId"
-    }
-}
-
-struct LiveActivityUpdateTokenRequest: Codable, Equatable, Hashable, Sendable {
-    var installationID: UUID
-    var activityID: String
-    var parcelID: UUID
-    var token: String
-    var environment: NativePushEnvironment
-    var locale: NativePushLocale
-
-    private enum CodingKeys: String, CodingKey {
-        case installationID = "installationId"
-        case activityID = "activityId"
-        case parcelID = "parcelId"
-        case token
-        case environment
-        case locale
-    }
-}
-
-struct DeleteLiveActivityUpdateTokenRequest: Codable, Equatable, Hashable, Sendable {
-    var installationID: UUID
-    var activityID: String
-
-    private enum CodingKeys: String, CodingKey {
-        case installationID = "installationId"
-        case activityID = "activityId"
-    }
-}
-
 enum SyncJobStatus: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
     case queued
     case running
@@ -11984,7 +11932,6 @@ struct SyncSummary: Codable, Equatable, Hashable, Sendable {
     var notificationsSent: Int? = nil
     var notificationsSentWeb: Int? = nil
     var notificationsSentNative: Int? = nil
-    var notificationsSentLiveActivity: Int? = nil
     var notificationsSentLinkAlert: Int? = nil
     var notificationErrors: Int? = nil
     var subscriptionsExpired: Int? = nil

@@ -11834,36 +11834,6 @@ data class PushRelayResponse(
 )
 
 @Serializable
-data class LiveActivityDeviceRequest(
-    val installationId: UUID,
-    val token: String,
-    val environment: NativePushEnvironment,
-    val locale: NativePushLocale,
-    val revocationToken: String? = null,
-)
-
-@Serializable
-data class DeleteLiveActivityDeviceRequest(
-    val installationId: UUID,
-)
-
-@Serializable
-data class LiveActivityUpdateTokenRequest(
-    val installationId: UUID,
-    val activityId: String,
-    val parcelId: UUID,
-    val token: String,
-    val environment: NativePushEnvironment,
-    val locale: NativePushLocale,
-)
-
-@Serializable
-data class DeleteLiveActivityUpdateTokenRequest(
-    val installationId: UUID,
-    val activityId: String,
-)
-
-@Serializable
 enum class SyncJobStatus(val rawValue: String) {
     @SerialName("queued") Queued("queued"),
     @SerialName("running") Running("running"),
@@ -11905,7 +11875,6 @@ data class SyncSummary(
     @SerialName("notifications_sent") val notificationsSent: Int? = null,
     @SerialName("notifications_sent_web") val notificationsSentWeb: Int? = null,
     @SerialName("notifications_sent_native") val notificationsSentNative: Int? = null,
-    @SerialName("notifications_sent_live_activity") val notificationsSentLiveActivity: Int? = null,
     @SerialName("notifications_sent_link_alert") val notificationsSentLinkAlert: Int? = null,
     @SerialName("notification_errors") val notificationErrors: Int? = null,
     @SerialName("subscriptions_expired") val subscriptionsExpired: Int? = null,

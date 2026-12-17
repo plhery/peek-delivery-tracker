@@ -347,6 +347,6 @@ class ShopGuestTests {
         return testParcelStore(
             configuration, session, transport, backgroundScope, device = device,
             deviceNotifications = DeviceNotificationAccess(status = { NotificationAuthorizationStatus.Denied }, request = {}, register = {}, token = { null }),
-        ).also { it.setDeliveryLiveActivitiesEnabled(false) }
+        )
     }
 }

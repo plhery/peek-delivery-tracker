@@ -50,7 +50,6 @@ import com.plhery.peekdeliverytracker.core.FriendsClient
 import com.plhery.peekdeliverytracker.core.FriendsStore
 import com.plhery.peekdeliverytracker.core.friends
 import com.plhery.peekdeliverytracker.core.DeliveryEmail
-import com.plhery.peekdeliverytracker.core.DeliveryLiveActivities
 import com.plhery.peekdeliverytracker.core.DeliveryWidgetSharedStore
 import com.plhery.peekdeliverytracker.core.DemoRepository
 import com.plhery.peekdeliverytracker.core.DeviceNoteFiles
@@ -59,7 +58,6 @@ import com.plhery.peekdeliverytracker.core.DeviceParcelClient
 import com.plhery.peekdeliverytracker.core.DeviceParcelFiles
 import com.plhery.peekdeliverytracker.core.DeviceParcels
 import com.plhery.peekdeliverytracker.core.HttpTransport
-import com.plhery.peekdeliverytracker.core.LiveActivityRevocations
 import com.plhery.peekdeliverytracker.core.DistancePreference
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NativeVerification
@@ -292,9 +290,6 @@ class AppContainer(
         server = suffix,
     )
 
-    /** `DeliveryLiveActivities`: none on Android. */
-    val liveActivities: DeliveryLiveActivities = DeliveryLiveActivities.None
-
     private val pushes = AndroidPushNotifications(
         context, notificationPermission, pushTokens, received = { forwardPushToken(it) }, failed = { parcels.nativePushTokenFailed() },
     )
@@ -346,7 +341,7 @@ class AppContainer(
 
     /** The account's service, which the parcels and the friends ask (`DeliveryAPIClient`). */
     private val api = DeliveryApiClient(
-        configuration, session, transport, verification, deviceName = Device.name, region = Device::region, debug = debug,
+        configuration, session, transport, verification, deviceName = Device.name, region = Device::region,
         analytics = analytics::action, notices = appNotices,
     )
 
@@ -390,9 +385,6 @@ class AppContainer(
             localizer = localizer,
             api = api,
             device = deviceParcels,
-            liveActivityRevocations = LiveActivityRevocations(
-                configuration, transport, KeystoreSecretStore.of(context, "com.plhery.PeekDeliveryTracker.liveActivityRevocations" + suffix),
-            ),
             defaults = defaults,
             deliveryWidgetStore = deliveryWidgetStore,
             cacheFiles = ParcelCacheFolder.of(context, suffix),
@@ -401,7 +393,6 @@ class AppContainer(
             exportFiles = CacheExportFiles.of(context),
             region = region,
             scope = scope,
-            liveActivities = liveActivities,
             widgetPictures = WidgetCardPictures(context),
             analytics = analytics::action,
             importCharges = importCharges,

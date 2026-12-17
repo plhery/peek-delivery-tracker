@@ -91,7 +91,6 @@ class ParcelCheckStoreTests {
             configuration, session, transport, backgroundScope, cacheFiles = files, now = clock,
             analytics = { event, _ -> if (event.startsWith("parcel-checking")) counted += event },
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         return Signed(store, server, counted, files)
     }
 

@@ -4,7 +4,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.event
 import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.ImportCharges
-import com.plhery.peekdeliverytracker.core.api.LiveActivityUpdateTokenRequest
+import com.plhery.peekdeliverytracker.core.api.NativePushDeviceRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushEnvironment
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
@@ -654,15 +654,14 @@ class CoreParityTests {
 
     @Test
     fun requestsAreWrittenAsTheIphoneAppWritesThem() {
-        val request = LiveActivityUpdateTokenRequest(
-            installationId = UUID.fromString("4600000a-0000-4000-8000-00000000abcd"), activityId = "a/b",
-            parcelId = UUID.fromString("46000000-0000-0000-0000-0000000000ef"), token = "a1b2c3d4",
-            environment = NativePushEnvironment.Production, locale = NativePushLocale.Fr,
+        val request = NativePushDeviceRequest(
+            token = "a1b2/c3d4", installationId = UUID.fromString("4600000a-0000-4000-8000-00000000abcd"),
+            environment = NativePushEnvironment.Production, locale = NativePushLocale.Fr, sendTest = false,
         )
         assertEquals(
-            "{\"activityId\":\"a\\/b\",\"environment\":\"production\",\"installationId\":\"4600000A-0000-4000-8000-00000000ABCD\"," +
-                "\"locale\":\"fr\",\"parcelId\":\"46000000-0000-0000-0000-0000000000EF\",\"token\":\"a1b2c3d4\"}",
-            JsonEncoder.deliveryTracker.encode(LiveActivityUpdateTokenRequest.serializer(), request).decodeToString(),
+            "{\"environment\":\"production\",\"installationId\":\"4600000A-0000-4000-8000-00000000ABCD\"," +
+                "\"locale\":\"fr\",\"sendTest\":false,\"token\":\"a1b2\\/c3d4\"}",
+            JsonEncoder.deliveryTracker.encode(NativePushDeviceRequest.serializer(), request).decodeToString(),
         )
         val keys = mapOf("\uFFFF" to 0, "\uD800\uDC00" to 1, "Z" to 2, "a" to 3)
         assertEquals(

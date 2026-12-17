@@ -13,11 +13,7 @@ import org.junit.Test
  */
 class DeviceWordsTest {
     private val catalogs = ExtensionLocalizer.bundledDictionaries
-    private val apple = Regex("""iPhon|iPad|\bMac(?:u|a)?\b|App Store|Safari|iCloud|Home Screen|Lock Screen|Dynamic Island|Live Activit""")
-
-    // Copy the store keeps for what only an iPhone has, which Android never shows: Settings shows Live Activities'
-    // message only where it offers them (`ParcelStore.offersLiveActivities`), and Android has none.
-    private val iPhoneOnlyKeys = setOf("liveActivity.systemDisabled")
+    private val apple = Regex("""iPhon|iPad|\bMac(?:u|a)?\b|App Store|Safari|iCloud|Home Screen|Lock Screen|Dynamic Island""")
 
     // Copy about iCloud Mail, the mail service, which an Android reader may use too: its link opens it on the web, and
     // the setting it lacks there is in iCloud's settings on an Apple device, whichever phone reads the steps.
@@ -57,7 +53,7 @@ class DeviceWordsTest {
 
     @Test
     fun copyNamingTheIPhoneHasAnAndroidVariantInEveryLanguage() {
-        val keys = referencedKeys().filter { !it.endsWith(".android") && it !in iPhoneOnlyKeys && it !in mailServiceKeys }
+        val keys = referencedKeys().filter { !it.endsWith(".android") && it !in mailServiceKeys }
         assertTrue(keys.contains("native.notificationsDenied"))
         val withoutVariant = keys
             .filter { key -> catalogs.values.any { catalog -> catalog[key]?.let(apple::containsMatchIn) == true } }

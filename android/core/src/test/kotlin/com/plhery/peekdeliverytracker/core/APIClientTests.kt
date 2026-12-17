@@ -13,19 +13,10 @@ import java.security.MessageDigest
 import java.time.Instant
 import java.util.Locale
 import java.util.UUID
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.test.currentTime
-import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.withContext
 import kotlinx.serialization.SerializationException
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -613,10 +604,6 @@ class APIClientTests {
                 assertFalse(error.stackTraceToString().contains(secret))
             }
         }
-        val token = "f".repeat(64)
-        val registration = LiveActivityRevocations.Registration(ownerId = parcelId, installationId = parcelId, revocationToken = token, pending = true)
-        assertFalse(registration.toString().contains(token))
-        assertTrue(registration.toString().contains("pending=true"))
     }
 
     /** UTF-16LE of every unit as it is, lone surrogates included, which the JDK's encoder would replace. */
@@ -921,80 +908,5 @@ class APIClientTests {
         assertFalse(NativeVerification.needsVerification(HttpResponse(403, mapOf("X-Lookup-Verification" to "Required"))))
         assertFalse(NativeVerification.needsVerification(HttpResponse(429, mapOf("X-Lookup-Verification" to "required"))))
         assertFalse(NativeVerification.needsVerification(HttpResponse(403)))
-    }
-
-    // Live Activity revocations
-
-    private val revocationFormat = ListSerializer(LiveActivityRevocations.Registration.serializer())
-
-    /** Android-only: a retry in a scope already cancelled starts nothing, and leaves the next one free to. */
-    @OptIn(ExperimentalCoroutinesApi::class)
-    @Test
-    fun aRetryInAScopeAlreadyCancelledLeavesTheNextOneFree() = runTest {
-        val persistence = MemorySessionPersistence()
-        val transport = RecordingTransport { jsonResponse(200, """{"ok":true}""") }
-        val revocations = LiveActivityRevocations(configuration, transport, persistence)
-        revocations.registration(ownerId = UUID.randomUUID(), installationId = UUID.randomUUID())
-        revocations.queue()
-
-        revocations.retry(CoroutineScope(Job().apply { cancel() }))
-        runCurrent()
-        assertEquals(0, transport.requests.size)
-
-        // So does one whose scope ends while it waits to try again.
-        transport.handler = { throw IOException("offline") }
-        val ending = CoroutineScope(coroutineContext + Job())
-        revocations.retry(ending)
-        runCurrent()
-        assertEquals(1, transport.requests.size)
-        ending.cancel()
-        runCurrent()
-
-        transport.handler = { jsonResponse(200, """{"ok":true}""") }
-        revocations.retry(backgroundScope)
-        runCurrent()
-        assertEquals(listOf("/api/live-activities/revoke", "/api/live-activities/revoke"), transport.requests.map { it.path })
-        assertEquals(emptyList<LiveActivityRevocations.Registration>(), decodeSwiftKeys(revocationFormat, persistence.data!!))
-    }
-
-    /** Android-only: registrations made on other threads while a drain sends are all kept. */
-    @Test
-    fun registrationsMadeWhileADrainRunsAreAllKept() = runBlocking {
-        val persistence = MemorySessionPersistence()
-        val transport = RecordingTransport { jsonResponse(200, """{"ok":true}""") }
-        val revocations = LiveActivityRevocations(configuration, transport, persistence)
-        val installation = UUID.randomUUID()
-        repeat(100) { revocations.registration(ownerId = UUID.randomUUID(), installationId = installation) }
-        revocations.queue()
-        val owners = List(200) { UUID.randomUUID() }
-
-        withContext(Dispatchers.Default) {
-            launch { revocations.drain() }
-            for (chunk in owners.chunked(10)) launch { for (owner in chunk) revocations.registration(ownerId = owner, installationId = installation) }
-        }
-
-        assertEquals(100, transport.requests.size)
-        val saved = decodeSwiftKeys(revocationFormat, persistence.data!!)
-        assertEquals(owners.toSet(), saved.map { it.ownerId }.toSet())
-        assertTrue(saved.none { it.pending })
-    }
-
-    /** The saved revocations are read as KeychainStore reads them, with JSONDecoder.deliveryTracker. */
-    @Test
-    fun savedRevocationsAreReadAsTheKeychainStoreReadsThem() = runTest {
-        val owner = "40000000-0000-0000-0000-000000000006"
-        val installation = "40000000-0000-0000-0000-000000000008"
-        val token = "a".repeat(64)
-        val cases = listOf(
-            """[{"ownerID":"$owner","installationID":"$installation","revocation_token":"$token","pending":true}]""" to 1,
-            """[{"owner_id":"$owner","installation_id":"$installation","revocation_token":"$token","pending":true}]""" to 0,
-            """[{"ownerID":"$owner","installationID":"$installation","revocationToken":"$token","pending":"true"}]""" to 0,
-        )
-        for ((saved, sent) in cases) {
-            val persistence = MemorySessionPersistence().apply { data = saved.toByteArray() }
-            val transport = RecordingTransport { jsonResponse(500) }
-            LiveActivityRevocations(configuration, transport, persistence).drain()
-            assertEquals(saved, sent, transport.requests.size)
-        }
     }
 }

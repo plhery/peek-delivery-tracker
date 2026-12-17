@@ -258,16 +258,6 @@ object DeliveryWidgetSample {
     }
 }
 
-enum class DeliveryActivityPhase(val rawValue: String) {
-    OutForDelivery("out_for_delivery"),
-    Delivered("delivered"),
-    FailedAttempt("failed_attempt"),
-    ReadyForPickup("ready_for_pickup"),
-    Returned("returned"),
-    Exception("exception"),
-    Ended("ended"),
-}
-
 object DeliveryWidgetSelection {
     /**
      * How many of the first parcels the app draws cards for and gives their last steps: more than any widget shows as
@@ -335,13 +325,6 @@ class DeliveryWidgetSharedStore(private val defaults: UserDefaults) {
     val languageCode: String?
         get() = defaults.string(forKey = languageKey)
 
-    val liveActivitiesEnabled: Boolean
-        get() = when {
-            defaults.hasObject(forKey = liveActivitiesEnabledKey) -> defaults.bool(forKey = liveActivitiesEnabledKey)
-            defaults.hasObject(forKey = retiredWidgetSwitchKey) -> defaults.bool(forKey = retiredWidgetSwitchKey)
-            else -> true
-        }
-
     val snapshot: DeliveryWidgetSnapshot?
         get() {
             val data = defaults.data(forKey = snapshotKey) ?: return null
@@ -351,12 +334,6 @@ class DeliveryWidgetSharedStore(private val defaults: UserDefaults) {
                 null
             }
         }
-
-    /** Keeps the Live Activities' choice, which no longer needs the widgets' old switch. */
-    fun setLiveActivitiesEnabled(enabled: Boolean) {
-        defaults.set(enabled, forKey = liveActivitiesEnabledKey)
-        defaults.removeObject(forKey = retiredWidgetSwitchKey)
-    }
 
     fun setLanguageCode(languageCode: String) {
         defaults.set(languageCode, forKey = languageKey)
@@ -384,9 +361,6 @@ class DeliveryWidgetSharedStore(private val defaults: UserDefaults) {
          */
         const val kind = "NextDeliveryWidget"
 
-        /** Where the widgets' switch, now gone, kept its choice. Live Activities followed it until they had their own. */
-        private const val retiredWidgetSwitchKey = "sdt.deliveryWidget.enabled.v1"
-        private const val liveActivitiesEnabledKey = "sdt.deliveryLiveActivities.enabled.v1"
         private const val languageKey = "sdt.deliveryWidget.language.v1"
         private const val snapshotKey = "sdt.deliveryWidget.snapshot.v1"
     }

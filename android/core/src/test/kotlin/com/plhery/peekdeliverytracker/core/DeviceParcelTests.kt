@@ -1351,7 +1351,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         assertEquals(ParcelStore.RefreshStart.Completed(ParcelStore.RefreshResult.Updated), store.refreshAll())
         assertEquals(listOf("check 22222222222A k", "read 22222222222A k"), calls.all)
@@ -1724,7 +1723,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         store.load()
         assertEquals(storage.parcels.map { it.parcel.id }, store.parcels.map { it.id })
 
@@ -1824,7 +1822,6 @@ class DeviceParcelTests {
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications(), now = { now },
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         store.load()
         assertEquals(emptyList<String>(), calls.all)
 
@@ -1873,7 +1870,6 @@ class DeviceParcelTests {
             postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications(), now = clock,
             analytics = { event, _ -> if (event.startsWith("parcel-checking")) counted += event },
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         store.readNotifiedLink("22222222222A", opened = true)
         assertEquals("2026-12-12T09:00:00Z", store.parcels.single().checkingSince)
@@ -1934,7 +1930,6 @@ class DeviceParcelTests {
                 orders = ParcelOrdersStore(AccountOrders(), DeviceOrders(defaults)),
                 exportFiles = ExportFiles { name, data -> written = data; java.io.File(folder, name) },
             )
-            store.setDeliveryLiveActivitiesEnabled(false)
             store.readNotifiedLink("22222222222A", opened = true)
             assertEquals("2026-12-05T10:00:00Z", store.parcels.single { it.id == shoes }.checkingSince)
 
@@ -2276,7 +2271,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         store.add(trackingNumber = " QvRmTzLpKw ", label = "", carrier = CarrierId.Unknown, trackingUrl = null, dpdPostcode = null, asTyped = true)
         assertEquals(listOf("lookup QvRmTzLpKw unknown"), calls.all.filter { it.startsWith("lookup") })
@@ -2325,7 +2319,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, lookupCountry = "FR")
         assertEquals(listOf<String?>("FR"), calls.lookupCountries)
@@ -2372,7 +2365,6 @@ class DeviceParcelTests {
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, defaults, device = device, deviceNotifications = quietNotifications(),
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dpd, trackingUrl = null, dpdPostcode = " 75001 ")
         assertEquals(listOf(given(CarrierId.Dpd, "75001")), memory.entries)
@@ -2424,7 +2416,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         assertTrue(store.isGuest)
 
         val ended = try {
@@ -2592,9 +2583,7 @@ class DeviceParcelTests {
 
     private fun SigningIn.store(session: SessionStore, scope: CoroutineScope, orders: ParcelOrdersStore? = null) = testParcelStore(
         postcodeConfiguration, session, transport, scope, defaults, device = device, deviceNotifications = quietNotifications(), orders = orders,
-    ).apply {
-        setDeliveryLiveActivitiesEnabled(false)
-    }
+    )
 
     /** An account's orders as the service keeps them, and the orders a guest's phone brings into it. */
     private class AccountOrders : ParcelOrdersClient {
@@ -2645,7 +2634,6 @@ class DeviceParcelTests {
             postcodeConfiguration, session, transport, backgroundScope, device = device(client(calls, lookup = found), Memory(), backgroundScope),
             deviceNotifications = quietNotifications(), orders = orders,
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         val added = store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = shoesOrder.id)
         assertEquals("Running shoes", added.label)
@@ -2698,7 +2686,6 @@ class DeviceParcelTests {
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications(), orders = orders,
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         val added = store.add(trackingNumber = "TESTPARCEL123789", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null, order = from.id)
         assertEquals(FromShop(ShopId.Amazon, "Amazon"), added.fromShop)
@@ -3440,7 +3427,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         store.refreshAll()
         store.load()
@@ -3478,7 +3464,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         store.refreshAll()
         store.load()
@@ -3497,7 +3482,6 @@ class DeviceParcelTests {
         storage.keys = mapOf("22222222222B" to key)
         val again = device(client(calls, read = { throw ServerDown() }), storage, backgroundScope)
         val other = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = again, deviceNotifications = quietNotifications())
-        other.setDeliveryLiveActivitiesEnabled(false)
         other.refreshAll()
         assertEquals(MaintenanceNotice.Unannounced, other.serverDown)
         other.forgetDeviceParcels()
@@ -3524,7 +3508,6 @@ class DeviceParcelTests {
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, defaults = defaults, device = device, deviceNotifications = quietNotifications(),
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         store.load()
 
         assertEquals("The list keeps the copy", listOf(gone, moving).toSet(), store.parcels.map { it.id }.toSet())
@@ -3550,7 +3533,6 @@ class DeviceParcelTests {
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, defaults = defaults, device = device, deviceNotifications = quietNotifications(),
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         store.load()
         fun widget() = DeliveryWidgetSharedStore(defaults).snapshot?.parcels?.map { it.id }
         assertEquals(listOf(id), widget())
@@ -3597,7 +3579,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         store.load()
         val before = store.parcels
         assertEquals(listOf(id), before.map { it.id })
@@ -3625,7 +3606,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         store.load()
         val before = store.parcels
         assertEquals(listOf(id), before.map { it.id })
@@ -4509,7 +4489,6 @@ class DeviceParcelTests {
             postcodeConfiguration, session, transport, backgroundScope, localizer = Localizer(AppLanguage.En), device = device,
             deviceNotifications = notifications,
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         store.follow(ParcelLinkRoute(id = "33333333333A", name = "Books"), shown)
         runCurrent()
@@ -4545,7 +4524,6 @@ class DeviceParcelTests {
             postcodeConfiguration, session, transport, backgroundScope, localizer = Localizer(AppLanguage.En), device = device,
             deviceNotifications = notifications,
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         assertTrue(store.isGuest)
 
         store.changeCarrier(device.list().single(), CarrierId.Dpd, trackingUrl = null, dpdPostcode = null, dpdPostcodeCountry = null)
@@ -4583,7 +4561,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         assertTrue(store.isGuest)
 
         val first = async { store.refreshAll() }
@@ -4614,7 +4591,6 @@ class DeviceParcelTests {
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, localizer = localizer, device = device, deviceNotifications = quietNotifications(),
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         assertTrue(store.isGuest)
         assertTrue(store.parcels.isEmpty())
 
@@ -4640,7 +4616,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         // Opening the app loads the list, its copies unreadable offline.
         store.load()
         assertTrue(store.parcels.isEmpty())
@@ -4666,7 +4641,6 @@ class DeviceParcelTests {
             postcodeConfiguration, session, transport, backgroundScope, localizer = Localizer(AppLanguage.En), device = device,
             notifications = StubPushNotifications(),
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         // The link's sheet offers to follow it, rather than opening the copy no longer updated.
         assertNull(store.followedHere(shown))
@@ -4689,7 +4663,6 @@ class DeviceParcelTests {
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, localizer = localizer, device = device, notifications = push,
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         assertNull(store.followedHere(shown))
 
         val claim = store.follow(ParcelLinkRoute(id = "33333333333A", name = "Books"), shown)
@@ -4728,7 +4701,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         fun store() = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, defaults = defaults, device = device, notifications = push)
         val first = store()
-        first.setDeliveryLiveActivitiesEnabled(false)
         first.follow(ParcelLinkRoute(id = "33333333333A"), shown)
         first.refreshNotificationState()
         assertTrue(first.shouldInviteNotifications)
@@ -4768,7 +4740,6 @@ class DeviceParcelTests {
             postcodeConfiguration, session, transport, backgroundScope, defaults = defaults,
             device = device(client(calls), storage, backgroundScope), notifications = push,
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         assertNull("Until one is saved, each parcel keeps its own", store.deviceAlertPresetFlow.value)
         assertEquals(NotificationPreset.Important, NotificationPreset.withoutAccount(store.deviceAlertPresetFlow.value))
         store.registerDeviceAlerts("token1", AppLanguage.En)
@@ -4815,7 +4786,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, defaults = defaults, device = device, notifications = push)
-        store.setDeliveryLiveActivitiesEnabled(false)
         store.refreshNotificationState()
         assertTrue("Allowed and never turned off, a guest's notifications are on", store.notificationsEnabledOnDevice)
         store.registerDeviceAlerts("token1", AppLanguage.En)
@@ -4841,7 +4811,6 @@ class DeviceParcelTests {
         store.askForDeviceAlerts(AppLanguage.En)
         push.status = NotificationAuthorizationStatus.NotDetermined
         val relaunched = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, defaults = defaults, device = device, notifications = push)
-        relaunched.setDeliveryLiveActivitiesEnabled(false)
         relaunched.refreshNotificationState()
         assertFalse(relaunched.shouldInviteNotifications)
         push.status = NotificationAuthorizationStatus.Authorized
@@ -4879,7 +4848,6 @@ class DeviceParcelTests {
             postcodeConfiguration, session, transport, backgroundScope, defaults = defaults, device = device(client(calls), storage, backgroundScope),
             notifications = push,
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         store.refreshNotificationState()
         assertTrue(store.notificationsEnabledOnDevice)
         store.registerDeviceAlerts("token1", AppLanguage.En)
@@ -4905,7 +4873,6 @@ class DeviceParcelTests {
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, device = device(client(calls), storage, backgroundScope), notifications = push,
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         // The app hands over each token it is given, as AppContainer does.
         push.registered = {
             push.currentDeviceToken = "token1"
@@ -4996,7 +4963,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, notifications = notifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         store.start()
         store.add(trackingNumber = "TESTPARCEL456", label = "", carrier = CarrierId.Dhl, trackingUrl = null, dpdPostcode = null)
@@ -5188,7 +5154,6 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val store = testParcelStore(postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         assertTrue(store.isGuest)
         store.start()
         runCurrent()

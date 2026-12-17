@@ -6,8 +6,8 @@
 # `File:line size weight`: the
 # symbol's point size (text styles at the default size: caption2 11, caption 12, footnote 13, subheadline 15, callout
 # 16, body and headline 17, title3 20, title2 22, title 28) and SF weight; `inherited` takes the surrounding font (body,
-# regular unless noted), `menu`, `tab` and `toolbar` the system's (24 dp on Android), `phase` the widget's three phase
-# sites (20 bold, 12 bold and the Live Activity's own), `mac` the Mac app only. `small` is `.imageScale(.small)`, and
+# regular unless noted), `menu`, `tab` and `toolbar` the system's (24 dp on Android), `phase` the widget's phase sites
+# (20 bold and 12 bold), `mac` the Mac app only. `small` is `.imageScale(.small)`, and
 # `hierarchical` `.symbolRenderingMode(.hierarchical)`: the filled icon's shape at the opacity SF gives that layer, with
 # its holes filled at full over it.
 # MaterialSymbols.swift reads this file: it fetches each icon at the weights and optical sizes its uses need and writes

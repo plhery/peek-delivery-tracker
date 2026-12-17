@@ -1246,7 +1246,6 @@ class ParcelFeedbackTests {
         }
         val session = testSessionStore(configuration, backgroundScope, transport = transport)
         val store = testParcelStore(configuration, session, transport, backgroundScope)
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.verifyCode(email = "test@example.com", code = "123456")
         val answer = ParcelFeedbackRequest.right(asked = ParcelFeedbackRequestAsked.Page, language = AppLanguage.En, app = android)
         val bytes = """{"answer":"right","app":"android","asked":"page","id":"${answer.id.uuidString}","locale":"en"}"""
@@ -1279,7 +1278,6 @@ class ParcelFeedbackTests {
         )
         val demoSession = testSessionStore(demo, backgroundScope, transport = transport, defaults = preferences)
         val demoStore = testParcelStore(demo, demoSession, transport, backgroundScope, preferences)
-        demoStore.setDeliveryLiveActivitiesEnabled(false)
         demoSession.enterDemo()
         assertTrue(demoStore.isDemo)
         demoStore.feedbackClient(parcel).send(answer)
@@ -1303,7 +1301,6 @@ class ParcelFeedbackTests {
         val transport = RecordingTransport { jsonResponse(204) }
         val session = testSessionStore(configuration, backgroundScope, transport = transport)
         val store = testParcelStore(configuration, session, transport, backgroundScope)
-        store.setDeliveryLiveActivitiesEnabled(false)
         val answer = ParcelFeedbackRequest.right(asked = ParcelFeedbackRequestAsked.Page, language = AppLanguage.En, app = android)
 
         store.feedbackClient(parcel()).send(answer)
@@ -1325,7 +1322,6 @@ class ParcelFeedbackTests {
             mapOf(linkId to key),
         )
         val store = testParcelStore(serviceConfiguration, session, transport, backgroundScope, device = device)
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.bootstrap()
         assertTrue(store.isGuest)
         val answer = ParcelFeedbackRequest.right(asked = ParcelFeedbackRequestAsked.Page, language = AppLanguage.En, app = android)

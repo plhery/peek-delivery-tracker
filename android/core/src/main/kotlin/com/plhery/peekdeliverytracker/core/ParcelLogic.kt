@@ -98,17 +98,6 @@ val TrackingStage.eventOrder: Int
 val TrackingStage.localizationKey: String get() = "stage.$rawValue"
 val TrackingStage.isFinal: Boolean get() = this == TrackingStage.Delivered || this == TrackingStage.Returned
 
-val TrackingStage.deliveryActivityPhase: DeliveryActivityPhase?
-    get() = when (this) {
-        TrackingStage.OutForDelivery -> DeliveryActivityPhase.OutForDelivery
-        TrackingStage.Delivered -> DeliveryActivityPhase.Delivered
-        TrackingStage.FailedAttempt -> DeliveryActivityPhase.FailedAttempt
-        TrackingStage.ReadyForPickup -> DeliveryActivityPhase.ReadyForPickup
-        TrackingStage.Returned -> DeliveryActivityPhase.Returned
-        TrackingStage.Exception -> DeliveryActivityPhase.Exception
-        else -> null
-    }
-
 /** Swift's `Dictionary(_:uniquingKeysWith: { first, _ in first })` keyed by id. */
 private fun <T> List<T>.firstById(id: (T) -> UUID): Map<UUID, T> {
     val map = HashMap<UUID, T>(size)

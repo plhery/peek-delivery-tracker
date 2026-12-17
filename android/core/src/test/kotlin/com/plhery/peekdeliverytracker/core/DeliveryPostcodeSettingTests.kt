@@ -171,7 +171,6 @@ class DeliveryPostcodeSettingTests {
         session.verifyCode(email = "reader@example.com", code = "123456")
         transport.handler = { server.answer(it) }
         val store = testParcelStore(configuration, session, transport, backgroundScope, now = { now })
-        store.setDeliveryLiveActivitiesEnabled(false)
         return store
     }
 

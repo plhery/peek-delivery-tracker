@@ -22,7 +22,6 @@ import com.plhery.peekdeliverytracker.core.api.EventPlacePrecision
 import com.plhery.peekdeliverytracker.core.api.FriendStamp
 import com.plhery.peekdeliverytracker.core.api.FriendsSnapshot
 import com.plhery.peekdeliverytracker.core.api.LikelyCarrier
-import com.plhery.peekdeliverytracker.core.api.LiveActivityUpdateTokenRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushDeviceRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushEnvironment
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
@@ -1056,8 +1055,10 @@ class ParcelLogicTests {
         assertEquals("mondial-relay", carrierJson["carrier"]?.jsonPrimitive?.content)
         assertEquals("59650", carrierJson["dpdPostcode"]?.jsonPrimitive?.content)
 
+        val installationId = UUID.randomUUID()
         val pushRequest = NativePushDeviceRequest(
             token = "device-token",
+            installationId = installationId,
             environment = NativePushEnvironment.Production,
             locale = NativePushLocale.Fr,
             deviceName = "iPhone",
@@ -1068,22 +1069,8 @@ class ParcelLogicTests {
         assertEquals("production", pushJson["environment"]?.jsonPrimitive?.content)
         assertEquals("fr", pushJson["locale"]?.jsonPrimitive?.content)
         assertEquals(true, pushJson["sendTest"]?.jsonPrimitive?.boolean)
-
-        val installationId = UUID.randomUUID()
-        val parcelId = UUID.randomUUID()
-        val liveRequest = LiveActivityUpdateTokenRequest(
-            installationId = installationId,
-            activityId = "activity-1",
-            parcelId = parcelId,
-            token = "ab".repeat(32),
-            environment = NativePushEnvironment.Development,
-            locale = NativePushLocale.De,
-        )
-        val liveJson = encode(ApiJson.encodeToString(LiveActivityUpdateTokenRequest.serializer(), liveRequest))
         // The contract writes UUIDs in lower case, where Foundation writes them in upper case.
-        assertEquals(installationId.uuidString, liveJson["installationId"]?.jsonPrimitive?.content?.uppercase())
-        assertEquals(parcelId.uuidString, liveJson["parcelId"]?.jsonPrimitive?.content?.uppercase())
-        assertEquals("activity-1", liveJson["activityId"]?.jsonPrimitive?.content)
+        assertEquals(installationId.uuidString, pushJson["installationId"]?.jsonPrimitive?.content?.uppercase())
     }
 
     private fun encode(json: String): JsonObject = ApiJson.parseToJsonElement(json).jsonObject
@@ -1471,37 +1458,6 @@ class ParcelLogicTests {
 
         assertNull(store.snapshot)
         assertEquals("fr", store.languageCode)
-    }
-
-    /** Live Activities followed the widgets' switch, now gone, until they had their own: its choice stands until then. */
-    @Test
-    fun theWidgetsRetiredSwitchStandsForLiveActivitiesUntilTheyHaveTheirOwn() {
-        val defaults = MemoryDefaults()
-        val store = DeliveryWidgetSharedStore(defaults)
-        assertTrue(store.liveActivitiesEnabled)
-
-        defaults.set(false, forKey = "sdt.deliveryWidget.enabled.v1")
-        assertFalse(store.liveActivitiesEnabled)
-
-        store.setLiveActivitiesEnabled(true)
-        assertTrue(store.liveActivitiesEnabled)
-        assertFalse(defaults.hasObject(forKey = "sdt.deliveryWidget.enabled.v1"))
-    }
-
-    @Test
-    fun deliveryLiveActivityOnlyStartsForDeliveryDay() {
-        assertNull(TrackingStage.Pending.deliveryActivityPhase)
-        assertNull(TrackingStage.Registered.deliveryActivityPhase)
-        assertNull(TrackingStage.Accepted.deliveryActivityPhase)
-        assertNull(TrackingStage.InTransit.deliveryActivityPhase)
-        assertNull(TrackingStage.Customs.deliveryActivityPhase)
-        assertEquals(DeliveryActivityPhase.OutForDelivery, TrackingStage.OutForDelivery.deliveryActivityPhase)
-        assertEquals(DeliveryActivityPhase.Delivered, TrackingStage.Delivered.deliveryActivityPhase)
-        assertEquals(DeliveryActivityPhase.FailedAttempt, TrackingStage.FailedAttempt.deliveryActivityPhase)
-        assertEquals(DeliveryActivityPhase.ReadyForPickup, TrackingStage.ReadyForPickup.deliveryActivityPhase)
-        assertEquals(DeliveryActivityPhase.Returned, TrackingStage.Returned.deliveryActivityPhase)
-        // A reported problem ends a running activity, like a failed attempt.
-        assertEquals(DeliveryActivityPhase.Exception, TrackingStage.Exception.deliveryActivityPhase)
     }
 
     @Test

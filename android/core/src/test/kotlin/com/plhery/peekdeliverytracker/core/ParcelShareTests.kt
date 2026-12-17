@@ -915,7 +915,6 @@ class ParcelShareTests {
         val defaults = MemoryDefaults()
         val session = testSessionStore(configuration, backgroundScope, transport = transport)
         val store = testParcelStore(configuration, session, transport, backgroundScope, defaults)
-        store.setDeliveryLiveActivitiesEnabled(false)
         val client = store.shareClient(parcel)
 
         try {

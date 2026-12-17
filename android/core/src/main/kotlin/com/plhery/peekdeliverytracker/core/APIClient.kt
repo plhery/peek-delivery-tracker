@@ -14,8 +14,6 @@ import com.plhery.peekdeliverytracker.core.api.CreateParcelOrderRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreatePackageResponse
 import com.plhery.peekdeliverytracker.core.api.DeleteAccountRequest
-import com.plhery.peekdeliverytracker.core.api.DeleteLiveActivityDeviceRequest
-import com.plhery.peekdeliverytracker.core.api.DeleteLiveActivityUpdateTokenRequest
 import com.plhery.peekdeliverytracker.core.api.DeleteNativePushDeviceRequest
 import com.plhery.peekdeliverytracker.core.api.DeliveryPostcode
 import com.plhery.peekdeliverytracker.core.api.ErrorResponse
@@ -25,8 +23,6 @@ import com.plhery.peekdeliverytracker.core.api.FriendsActionRequest
 import com.plhery.peekdeliverytracker.core.api.FriendsActionResponse
 import com.plhery.peekdeliverytracker.core.api.FriendsActivity
 import com.plhery.peekdeliverytracker.core.api.FriendsSnapshot
-import com.plhery.peekdeliverytracker.core.api.LiveActivityDeviceRequest
-import com.plhery.peekdeliverytracker.core.api.LiveActivityUpdateTokenRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushDeviceRequest
 import com.plhery.peekdeliverytracker.core.api.NativePushEnvironment
 import com.plhery.peekdeliverytracker.core.api.NativePushLocale
@@ -51,7 +47,6 @@ import com.plhery.peekdeliverytracker.core.api.PublicParcelResponse
 import com.plhery.peekdeliverytracker.core.api.PushSubscriptionResponse
 import com.plhery.peekdeliverytracker.core.api.QueueResponse
 import com.plhery.peekdeliverytracker.core.api.RenamePackageRequest
-import com.plhery.peekdeliverytracker.core.api.RevokeLiveActivityDeviceRequest
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequest
 import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
@@ -66,7 +61,6 @@ import com.plhery.peekdeliverytracker.core.api.ShopWaitRequest
 import com.plhery.peekdeliverytracker.core.api.SyncJobListResponse
 import com.plhery.peekdeliverytracker.core.api.SyncJobStatus
 import com.plhery.peekdeliverytracker.core.api.UpdateParcelOrderRequest
-import com.plhery.peekdeliverytracker.core.api.UuidSerializer
 import java.io.IOException
 import java.time.Instant
 import java.util.Locale
@@ -75,22 +69,14 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlin.math.pow
 import kotlin.time.Duration.Companion.seconds
 import kotlinx.coroutines.CoroutineDispatcher
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.job
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.DeserializationStrategy
-import kotlinx.serialization.SerialName
-import kotlinx.serialization.Serializable
 import kotlinx.serialization.SerializationStrategy
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
@@ -169,7 +155,7 @@ class HttpResponse(val statusCode: Int, headers: Map<String, String> = emptyMap(
  *   counted as an analytics error, where the iPhone counts `URLError.timedOut`.
  * - Redact `Authorization`, `X-Parcel-Key`, `X-App-Attest-Key-Id`, `X-App-Attest-Challenge`, `X-App-Attest-Assertion`
  *   and `X-Lookup-Proof` in any logging (`HttpLoggingInterceptor.redactHeader`), and log no body: the browser check's
- *   token and the push and revocation tokens go in bodies.
+ *   token and the push tokens go in bodies.
  */
 fun interface HttpTransport {
     suspend fun data(request: HttpRequest): HttpResponse
@@ -387,9 +373,8 @@ object Maintenance {
  * The account's requests. Used from the main thread, as the iPhone's client is `@MainActor`; a large answer is read
  * off it. `deviceName` is the name the account's device list shows for this one (`UIDevice.current.name`); `region`
  * the device's region at the moment, whose country a detection sends (`ParcelLookupCountry.hint` says which locale);
- * `debug` says the build's push tokens are development ones (`#if DEBUG`); `analytics` counts the catalog's
- * operations (`DeliveryAnalytics.shared.action`). `verification` is the app's one NativeVerification. A large answer is
- * read on `decoding`.
+ * `analytics` counts the catalog's operations (`DeliveryAnalytics.shared.action`). `verification` is the app's one
+ * NativeVerification. A large answer is read on `decoding`.
  */
 class DeliveryApiClient(
     private val configuration: AppConfiguration,
@@ -398,7 +383,6 @@ class DeliveryApiClient(
     private val verification: NativeVerification,
     private val deviceName: String,
     private val region: () -> Locale,
-    private val debug: Boolean = false,
     private val analytics: (event: String, outcome: DeliveryAnalytics.Outcome) -> Unit = { _, _ -> },
     private val now: () -> Instant = AppClock::now,
     private val decoding: CoroutineDispatcher = Dispatchers.Default,
@@ -807,49 +791,6 @@ class DeliveryApiClient(
         )
     }
 
-    suspend fun registerLiveActivityDevice(token: String, installationId: UUID, language: AppLanguage, revocationToken: String) {
-        request(
-            "/api/live-activities/devices", OkResponse.serializer(), "POST",
-            encode(
-                LiveActivityDeviceRequest.serializer(),
-                LiveActivityDeviceRequest(
-                    installationId = installationId, token = token, environment = NativePushEnvironment.current(debug),
-                    locale = NativePushLocale(language), revocationToken = revocationToken,
-                ),
-            ),
-        )
-    }
-
-    suspend fun unregisterLiveActivityDevice(installationId: UUID) {
-        request(
-            "/api/live-activities/devices", OkResponse.serializer(), "DELETE",
-            encode(DeleteLiveActivityDeviceRequest.serializer(), DeleteLiveActivityDeviceRequest(installationId = installationId)),
-        )
-    }
-
-    suspend fun registerLiveActivityUpdateToken(activityId: String, parcelId: UUID, token: String, installationId: UUID, language: AppLanguage) {
-        request(
-            "/api/live-activities/activities", OkResponse.serializer(), "POST",
-            encode(
-                LiveActivityUpdateTokenRequest.serializer(),
-                LiveActivityUpdateTokenRequest(
-                    installationId = installationId, activityId = activityId, parcelId = parcelId, token = token,
-                    environment = NativePushEnvironment.current(debug), locale = NativePushLocale(language),
-                ),
-            ),
-        )
-    }
-
-    suspend fun unregisterLiveActivityUpdateToken(activityId: String, installationId: UUID) {
-        request(
-            "/api/live-activities/activities", OkResponse.serializer(), "DELETE",
-            encode(
-                DeleteLiveActivityUpdateTokenRequest.serializer(),
-                DeleteLiveActivityUpdateTokenRequest(installationId = installationId, activityId = activityId),
-            ),
-        )
-    }
-
     suspend fun exportAccount(): ByteArray = rawRequest("/api/account/export").body
 
     suspend fun deleteAccount(confirmation: String, appleAuthorizationCode: String? = null) {
@@ -1238,118 +1179,6 @@ suspend fun DeliveryApiClient.Session.checkGeneration(expected: UUID) {
     currentCoroutineContext().ensureActive()
     if (generation != expected) throw CancellationException("The signed-in account changed.")
 }
-
-/**
- * Contains only a capability to DELETE one registration, never login credentials. Persist before sending
- * registration so even an interrupted response is recoverable. Used from the main thread, as on the iPhone, where an
- * actor keeps it to one thread; here each change of the registrations is made under a lock, which no request is sent
- * under, so a drain or retry on another thread loses none.
- */
-class LiveActivityRevocations(
-    private val configuration: AppConfiguration,
-    private val transport: HttpTransport,
-    private val persistence: SessionPersistence,
-) {
-    @Serializable
-    data class Registration(
-        @SerialName("ownerID") @Serializable(with = UuidSerializer::class) val ownerId: UUID,
-        @SerialName("installationID") @Serializable(with = UuidSerializer::class) val installationId: UUID,
-        val revocationToken: String,
-        val pending: Boolean,
-    ) {
-        /** The token is a capability: it never goes in a log. */
-        override fun toString(): String =
-            "Registration(ownerId=$ownerId, installationId=$installationId, revocationToken=<redacted>, pending=$pending)"
-    }
-
-    private val format = ListSerializer(Registration.serializer())
-    private val lock = Any()
-
-    // Read as KeychainStore reads it, with JSONDecoder.deliveryTracker.
-    private var registrations: List<Registration> =
-        persistence.load()?.let { data -> runCatching { decodeSwiftKeys(format, data) }.getOrNull() } ?: emptyList()
-    private var retryTask: Job? = null
-
-    fun registration(ownerId: UUID, installationId: UUID): Registration {
-        synchronized(lock) {
-            registrations.firstOrNull { !it.pending && it.ownerId == ownerId && it.installationId == installationId }?.let { return it }
-            val token = (UUID.randomUUID().uuidString + UUID.randomUUID().uuidString).replace("-", "").lowercase(Locale.ROOT)
-            val value = Registration(ownerId = ownerId, installationId = installationId, revocationToken = token, pending = false)
-            persist(registrations + value)
-            return value
-        }
-    }
-
-    fun queue(except: UUID? = null) {
-        synchronized(lock) {
-            val queued = registrations.map { if (it.ownerId != except) it.copy(pending = true) else it }
-            // Polls with Live Activities off ask again every time; skip the Keychain write.
-            if (queued == registrations) return
-            persist(queued)
-        }
-    }
-
-    /** Under the lock. */
-    private fun persist(values: List<Registration>) {
-        persistence.save(JsonEncoder.deliveryTracker.encode(format, values))
-        registrations = values
-    }
-
-    suspend fun drain() {
-        for (value in synchronized(lock) { registrations.filter { it.pending } }) {
-            if (!currentCoroutineContext().isActive) return
-            try {
-                val request = HttpRequest(
-                    url = configuration.apiBaseUrl.appendingPath("api/live-activities/revoke"),
-                    method = "POST",
-                    headers = mapOf("Content-Type" to "application/json"),
-                    body = JsonEncoder.deliveryTracker.encode(
-                        RevokeLiveActivityDeviceRequest.serializer(),
-                        RevokeLiveActivityDeviceRequest(installationId = value.installationId, revocationToken = value.revocationToken),
-                    ),
-                    timeout = 10.0,
-                )
-                val response = transport.data(request)
-                if (response.statusCode !in 200..299) continue
-                synchronized(lock) { persist(registrations.filter { it.revocationToken != value.revocationToken }) }
-            } catch (_: Exception) {
-                // Keep the durable revocation for a later network opportunity.
-            }
-        }
-    }
-
-    /**
-     * Drains now and every 30 seconds while anything is pending, in `scope` (Swift's `Task`, on the main actor): the
-     * app's own, on the main thread, which nothing cancels while the app runs (the `MainScope()` the application keeps
-     * and gives every store). However the loop ends, a scope cancelled before it
-     * began included, the next call may start another.
-     */
-    fun retry(scope: CoroutineScope) {
-        val task = synchronized(lock) {
-            if (retryTask != null || registrations.none { it.pending }) return
-            scope.launch(start = CoroutineStart.LAZY) {
-                while (isActive) {
-                    drain()
-                    // Seen and let go at once, so a revocation queued meanwhile never finds a loop about to end.
-                    val done = synchronized(lock) {
-                        registrations.none { it.pending }.also { done -> if (done && retryTask === coroutineContext.job) retryTask = null }
-                    }
-                    if (done) break
-                    delay(30.seconds)
-                }
-            }.also { task ->
-                retryTask = task
-                task.invokeOnCompletion { synchronized(lock) { if (retryTask === task) retryTask = null } }
-            }
-        }
-        // Started outside the lock: a dispatcher that runs it at once would otherwise send under it.
-        task.start()
-    }
-}
-
-/** The APNs environment this build's Live Activity tokens belong to: development in a debug build. */
-fun NativePushEnvironment.Companion.current(debug: Boolean): NativePushEnvironment =
-    if (debug) NativePushEnvironment.Development else NativePushEnvironment.Production
 
 /** The language notifications are written in: the app's own. */
 fun NativePushLocale(language: AppLanguage): NativePushLocale = NativePushLocale.fromRawValue(language.rawValue) ?: NativePushLocale.En

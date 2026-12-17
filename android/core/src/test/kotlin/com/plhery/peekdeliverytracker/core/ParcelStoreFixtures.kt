@@ -100,7 +100,7 @@ internal fun verificationWithoutAppAttest(): NativeVerification {
 
 /**
  * `ParcelStore(configuration:session:localizer:transport:device:deviceNotifications:)` as the Swift tests make it: the
- * account's client, the Live Activity revocations and the device's parcels all on `transport`, and `scope` a test's
+ * account's client and the device's parcels both on `transport`, and `scope` a test's
  * `backgroundScope`, where what the store leaves to a `Task` runs. A relaunch passes the first store's `defaults` and
  * `cacheFiles` again, as the iPhone's tests share UserDefaults.standard and the cache's folder.
  */
@@ -119,7 +119,6 @@ internal fun testParcelStore(
     ),
     notifications: PushNotifications = StubPushNotifications(),
     deviceNotifications: DeviceNotificationAccess = DeviceNotificationAccess.system(notifications),
-    revocations: SessionPersistence = MemorySessionPersistence(),
     widgetCenter: WidgetCenter = WidgetCenter {},
     widgetPictures: DeliveryWidgetArtist? = null,
     exportFiles: ExportFiles = ExportFiles { name, _ -> throw AssertionError("Unexpected export $name") },
@@ -138,7 +137,6 @@ internal fun testParcelStore(
         decoding = scope.coroutineContext[ContinuationInterceptor] as? CoroutineDispatcher ?: Dispatchers.Default,
     ),
     device = device,
-    liveActivityRevocations = LiveActivityRevocations(configuration, transport, revocations),
     defaults = defaults,
     deliveryWidgetStore = DeliveryWidgetSharedStore(defaults),
     cacheFiles = cacheFiles,

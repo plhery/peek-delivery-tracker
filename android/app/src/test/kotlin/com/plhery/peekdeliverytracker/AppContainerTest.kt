@@ -225,7 +225,7 @@ class AppContainerTest {
     @Test
     fun theStoresReadTheirSecretsOffTheMainThread() {
         Security.addProvider(FakeAndroidKeyStore())
-        val services = listOf("auth", "appAttest", "deviceParcels", "liveActivityRevocations").map { "com.plhery.PeekDeliveryTracker.$it" }
+        val services = listOf("auth", "appAttest", "deviceParcels").map { "com.plhery.PeekDeliveryTracker.$it" }
         try {
             // Something under each that the stores cannot decode: they read it, then start as with nothing saved.
             for (service in services) KeystoreSecretStore.of(context, service).save("[]".toByteArray())

@@ -112,7 +112,6 @@ class PushTokenRevocationTests {
     /** A signed in with notifications on: the token the service holds for A, as the service names it. */
     private suspend fun TestScope.registered(phone: Phone): String {
         signIn(phone, alice)
-        phone.store.setDeliveryLiveActivitiesEnabled(false)
         foreground(phone)
         val token = PushAddress.of(phone.push.currentDeviceToken!!).token
         assertEquals(alice, rows[token])

@@ -148,7 +148,6 @@ class NewUpdateTests {
         val store = testParcelStore(
             configuration, session, transport, backgroundScope, defaults, localizer = localizer, widgetCenter = widgetCenter, now = { now },
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         return store
     }
 

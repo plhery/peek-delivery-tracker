@@ -316,7 +316,6 @@ class ParcelNoteTests {
         val transport = RecordingTransport()
         val session = testSessionStore(demo, backgroundScope, transport = transport, defaults = defaults)
         val store = testParcelStore(demo, session, transport, backgroundScope, defaults)
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.enterDemo()
         runCurrent()
         // Words, not digits alone: a snapshot's times hold any run of digits by chance.

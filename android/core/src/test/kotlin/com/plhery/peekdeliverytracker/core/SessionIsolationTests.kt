@@ -38,7 +38,6 @@ import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.serialization.SerializationStrategy
-import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.JsonObject
@@ -143,7 +142,6 @@ class SessionIsolationTests {
 
     private fun TestScope.store(session: SessionStore, transport: HttpTransport): ParcelStore {
         val store = testParcelStore(configuration, session, transport, backgroundScope, defaults, cacheFiles, now = { now })
-        store.setDeliveryLiveActivitiesEnabled(false)
         return store
     }
 
@@ -284,7 +282,6 @@ class SessionIsolationTests {
                 configuration, session, transport, backgroundScope, MemoryDefaults(), now = { now },
                 notifications = StubPushNotifications(available = available),
             )
-            store.setDeliveryLiveActivitiesEnabled(false)
             transport.respond(packageList(parcel()))
             store.load()
             store.refreshNotificationState()
@@ -306,7 +303,6 @@ class SessionIsolationTests {
                 configuration, session, transport, backgroundScope, MemoryDefaults(), now = { now },
                 notifications = StubPushNotifications(status = NotificationAuthorizationStatus.Authorized),
             )
-            store.setDeliveryLiveActivitiesEnabled(false)
             transport.respond(packageList(parcel()))
             store.load()
             store.refreshNotificationState()
@@ -629,19 +625,6 @@ class SessionIsolationTests {
     }
 
     @Test
-    fun liveActivitiesStayOffWhenTheyWereSwitchedOnBefore() = runTest {
-        val transport = RecordingTransport()
-        val shared = DeliveryWidgetSharedStore(defaults)
-        shared.setLiveActivitiesEnabled(true)
-        val session = sessionStore(transport)
-
-        val store = testParcelStore(configuration, session, transport, backgroundScope, defaults, cacheFiles)
-
-        assertFalse(store.deliveryLiveActivitiesEnabled)
-        assertFalse(shared.liveActivitiesEnabled)
-    }
-
-    @Test
     fun authOutageDoesNotForceSignOut() = runTest {
         val transport = RecordingTransport()
         val session = sessionStore(transport)
@@ -838,32 +821,6 @@ class SessionIsolationTests {
         assertTrue(transport.requests.any { it.path.orEmpty().endsWith("/token") })
         assertFalse(store.authenticationRequired)
         assertNull(store.errorMessage)
-    }
-
-    @Test
-    fun liveActivityRevocationSurvivesOfflineSignOutAndRestart() = runTest {
-        val persistence = MemorySessionPersistence()
-        val transport = RecordingTransport { throw IOException("The Internet connection appears to be offline.") }
-        val format = ListSerializer(LiveActivityRevocations.Registration.serializer())
-        val original = LiveActivityRevocations(configuration, transport, persistence)
-        val installationId = UUID.randomUUID()
-        val old = original.registration(ownerId = UUID.randomUUID(), installationId = installationId)
-        original.queue()
-        original.drain()
-        val saved = persistence.load()?.let { decodeJson(format, it) }
-        assertEquals(true, saved?.firstOrNull()?.pending)
-
-        val restarted = LiveActivityRevocations(configuration, transport, persistence)
-        val new = restarted.registration(ownerId = UUID.randomUUID(), installationId = installationId)
-        assertNotEquals(old.revocationToken, new.revocationToken)
-        transport.handler = { request ->
-            assertEquals("/api/live-activities/revoke", request.path)
-            assertNull(request.header("Authorization"))
-            jsonResponse(200, """{"ok":true}""")
-        }
-        restarted.drain()
-        val remaining = persistence.load()?.let { decodeJson(format, it) }
-        assertEquals(listOf(new), remaining)
     }
 
     /** Adapted: StateFlow drops an equal value, so the list being the same instance shows it was not set again. */

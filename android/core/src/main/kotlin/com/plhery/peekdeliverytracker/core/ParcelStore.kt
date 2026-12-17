@@ -144,25 +144,6 @@ fun interface ExportFiles {
 }
 
 /**
- * The Live Activities of the parcels out for delivery, which the iPhone keeps on its Lock Screen. Android has none
- * (`None`): the store keeps their setting and withdraws this phone's registration for them, so the service starts
- * none, as the iPhone does while they are switched off.
- */
-interface DeliveryLiveActivities {
-    /** `ActivityAuthorizationInfo().areActivitiesEnabled`. */
-    val areActivitiesEnabled: Boolean
-
-    /** Ends at once every one still showing. */
-    suspend fun endAll()
-
-    object None : DeliveryLiveActivities {
-        override val areActivitiesEnabled: Boolean = false
-
-        override suspend fun endAll() {}
-    }
-}
-
-/**
  * How the store reaches the phone for the notifications of the parcels it follows itself: the permission, the
  * question for it, the registration and the token. Tests answer for the phone.
  */
@@ -201,9 +182,9 @@ class DeviceNotificationAccess(
  * the open parcel kept on screen: ParcelListView's `onReceive(store.$parcels)`) keeps the last list it received and
  * compares the new one with that, never with `parcels`, which already holds the new one.
  *
- * The app makes one, as the iPhone's app makes its ParcelStore, from the session, the account's client, the device's
- * parcels and the Live Activity revocations it gives everything else. `defaults` is the standard UserDefaults
- * stand-in, which also keeps the demo's parcels; `deliveryWidgetStore` the preferences the widget reads;
+ * The app makes one, as the iPhone's app makes its ParcelStore, from the session, the account's client and the
+ * device's parcels it gives everything else. `defaults` is the standard UserDefaults stand-in, which also keeps the
+ * demo's parcels; `deliveryWidgetStore` the preferences the widget reads;
  * `cacheFiles` the offline lists. `region` is the device's region, whose country an added parcel's lookup is hinted
  * with (`Resources.getSystem().configuration.locales[0]`, never `Locale.getDefault()`, which follows the app's
  * language); `analytics` counts the catalog's actions (`DeliveryAnalytics.shared.action`); `importCharges` is the
@@ -218,7 +199,6 @@ class ParcelStore(
     private val localizer: Localizer,
     private val api: DeliveryApiClient,
     private val device: DeviceParcels,
-    private val liveActivityRevocations: LiveActivityRevocations,
     private val defaults: UserDefaults,
     private val deliveryWidgetStore: DeliveryWidgetSharedStore,
     cacheFiles: ParcelCacheFiles,
@@ -228,7 +208,6 @@ class ParcelStore(
     private val region: () -> Locale,
     private val scope: CoroutineScope,
     private val deviceNotifications: DeviceNotificationAccess = DeviceNotificationAccess.system(notifications),
-    private val liveActivities: DeliveryLiveActivities = DeliveryLiveActivities.None,
     private val widgetPictures: DeliveryWidgetArtist? = null,
     private val analytics: (event: String, outcome: DeliveryAnalytics.Outcome?) -> Unit = { _, _ -> },
     private val now: () -> Instant = AppClock::now,
@@ -307,8 +286,6 @@ class ParcelStore(
     )
     private val notificationErrorState = MutableStateFlow<String?>(null)
     private val nativePushRegistrationFailedState = MutableStateFlow(false)
-    private val deliveryLiveActivitiesEnabledState = MutableStateFlow(offersLiveActivities && deliveryWidgetStore.liveActivitiesEnabled)
-    private val deliveryLiveActivityErrorState = MutableStateFlow<String?>(null)
     private val undoParcelState = MutableStateFlow<Parcel?>(null)
     private val leftOnDeviceState = MutableStateFlow<LeftOnDevice?>(null)
     private val unlistedDeviceParcelsState = MutableStateFlow(0)
@@ -351,8 +328,6 @@ class ParcelStore(
 
     /** The last try to register this phone's token, with Firebase or with the server, failed: the invitation offers it again. */
     val nativePushRegistrationFailedFlow: StateFlow<Boolean> = nativePushRegistrationFailedState.asStateFlow()
-    val deliveryLiveActivitiesEnabledFlow: StateFlow<Boolean> = deliveryLiveActivitiesEnabledState.asStateFlow()
-    val deliveryLiveActivityErrorFlow: StateFlow<String?> = deliveryLiveActivityErrorState.asStateFlow()
     val undoParcelFlow: StateFlow<Parcel?> = undoParcelState.asStateFlow()
     val leftOnDeviceFlow: StateFlow<LeftOnDevice?> = leftOnDeviceState.asStateFlow()
 
@@ -508,16 +483,6 @@ class ParcelStore(
             nativePushRegistrationFailedState.value = value
         }
 
-    // Set through its state alone: `setDeliveryLiveActivitiesEnabled` is the switch's own function.
-    val deliveryLiveActivitiesEnabled: Boolean
-        get() = deliveryLiveActivitiesEnabledState.value
-
-    var deliveryLiveActivityError: String?
-        get() = deliveryLiveActivityErrorState.value
-        private set(value) {
-            deliveryLiveActivityErrorState.value = value
-        }
-
     var undoParcel: Parcel?
         get() = undoParcelState.value
         set(value) {
@@ -558,8 +523,8 @@ class ParcelStore(
     private val pendingMutations = mutableSetOf<UUID>()
 
     /**
-     * A reopened account shows its saved list at once. Until the service confirms it, the widget and Live Activities
-     * keep what they last showed.
+     * A reopened account shows its saved list at once. Until the service confirms it, the widget keeps what it last
+     * showed.
      */
     private var holdingDeliverySurfaces = false
     private var showingSavedParcels = false
@@ -569,7 +534,6 @@ class ParcelStore(
     /** The cards whose pictures could not be drawn, by the name of their pictures, and the drawing under way. */
     private val widgetPicturesFailed = mutableSetOf<String>()
     private var widgetPicturesTask: Job? = null
-    private var deliveryActivityTask: Job? = null
 
     // A Set in Swift, whose order is its own each launch; here the order the jobs were queued in.
     private val pendingJobIds = LinkedHashSet<UUID>()
@@ -600,9 +564,6 @@ class ParcelStore(
      */
     private var unitsSent: String? = null
 
-    // The iPhone's Live Activity generation and pending removal guard the registration of their tokens, which Android,
-    // without Live Activities, never makes.
-    private var deliveryLiveActivitySystemDisabled = false
     /** Each server knows this device by its own id ([AppConfiguration.storageSuffix]). */
     private val installationId: UUID = installationIdentifier(defaults, installationIdKey + configuration.storageSuffix)
     private val notificationOptOutKey = NotificationDeviceKeys.OPT_OUT
@@ -615,7 +576,6 @@ class ParcelStore(
     init {
         NotificationDevicePolicy.repairAccountChangeOptOut(defaults)
         NotificationDevicePolicy.carryDeviceAlertsOff(defaults)
-        deliveryWidgetStore.setLiveActivitiesEnabled(deliveryLiveActivitiesEnabled)
         cacheOwnerId = session.user?.id
         listReadAt = if (session.isGuest) device.lastCheckedAt else null
         notificationInvitationDismissed = invitationDismissed()
@@ -654,10 +614,7 @@ class ParcelStore(
         showPeekAi.saving = 0
         unitsSent = null
         nativePushGeneration += 1
-        stopDeliveryLiveActivityObservers()
         cacheOwnerId?.let { owner ->
-            quietly { liveActivityRevocations.queue() }
-            liveActivityRevocations.retry(scope)
             cache.delete(owner)
             // The words its links carried leave the device with the account.
             shareNotes.forgetAll()
@@ -695,7 +652,6 @@ class ParcelStore(
         nativePushRegistrationFailed = false
         notificationStateLoaded = false
         notificationStatus = NotificationAuthorizationStatus.NotDetermined
-        deliveryLiveActivityError = null
         if (!reopening && !sameList) clearDeliverySurfaces()
     }
 
@@ -784,24 +740,7 @@ class ParcelStore(
     val isSynchronizing: Boolean
         get() = parcels.any { it.syncStatus == SyncStatus.Pending || it.syncStatus == SyncStatus.Syncing }
 
-    fun setDeliveryLiveActivitiesEnabled(enabled: Boolean) {
-        analytics("live-activities-change", null)
-        if (deliveryLiveActivitiesEnabled == enabled) return
-        deliveryLiveActivitiesEnabledState.value = enabled
-        deliveryWidgetStore.setLiveActivitiesEnabled(enabled)
-        deliveryLiveActivitySystemDisabled = false
-        deliveryLiveActivityError = null
-        if (enabled) {
-            startDeliveryLiveActivityObservers()
-        } else {
-            quietly { liveActivityRevocations.queue() }
-            liveActivityRevocations.retry(scope)
-            stopDeliveryLiveActivityObservers()
-        }
-        scheduleDeliveryLiveActivities()
-    }
-
-    /** The widget and Live Activities again, as after a change of language. */
+    /** The widget again, as after a change of language. */
     fun refreshDeliverySurfaces() {
         publishDeliverySurfaces()
     }
@@ -816,21 +755,14 @@ class ParcelStore(
     }
 
     fun clearDeliverySurfaces() {
-        if (!session.isAuthenticated) {
-            quietly { liveActivityRevocations.queue() }
-            liveActivityRevocations.retry(scope)
-        }
         deliveryWidgetStore.setLanguageCode(localizer.language.rawValue)
         deliveryWidgetStore.clearSnapshot()
         publishedWidgetState = null
         widgetPictures?.let { DeliveryWidgetPictures.sweep(keeping = emptyList(), it.folder) }
         widgetCenter.reloadTimelines(DeliveryWidgetSharedStore.kind)
-        scheduleDeliveryLiveActivities(forceEnd = true)
     }
 
     suspend fun start() {
-        quietly { liveActivityRevocations.queue(except = session.user?.id) }
-        liveActivityRevocations.retry(scope)
         pollingTask?.cancel()
         jobMonitoringTask?.cancel()
         jobMonitoringTask = null
@@ -871,7 +803,6 @@ class ParcelStore(
         if (!stillCurrent(generation)) return
         refreshNotificationState()
         if (!stillCurrent(generation)) return
-        startDeliveryLiveActivityObservers()
         if (!isDemo) {
             loadNotificationPreferences()
             if (!stillCurrent(generation)) return
@@ -884,7 +815,6 @@ class ParcelStore(
         appActive = active
         // A request left without an answer as the app went away is asked again on its return, as a new one.
         if (returning && serverDown == null) recheck = Recheck.Idle
-        if (active) liveActivityRevocations.retry(scope)
         if (active && session.isAuthenticated) {
             scope.launch {
                 refreshNotificationState()
@@ -950,8 +880,8 @@ class ParcelStore(
             if (changed) {
                 parcels = next
             } else {
-                // An unchanged poll re-renders nothing; the widget and Live Activities still update if their wording
-                // changed, such as "tomorrow" becoming "today".
+                // An unchanged poll re-renders nothing; the widget still updates if its wording changed, such as
+                // "tomorrow" becoming "today".
                 publishDeliverySurfaces()
             }
             if ((changed || !cacheCurrent) && ownerId != null) {
@@ -1894,7 +1824,6 @@ class ParcelStore(
         demoShares.reset()
         shareNotes.forgetAll()
         undoParcel = null
-        endAllDeliveryLiveActivities()
         parcels = demo.list()
     }
 
@@ -1925,13 +1854,10 @@ class ParcelStore(
         val appleAuthorizationCode = session.reauthenticateWithAppleBeforeDeletion()
         session.checkGeneration(generation)
         nativePushGeneration += 1
-        stopDeliveryLiveActivityObservers()
         jobMonitoringTask?.cancel()
         jobMonitoringTask = null
         pendingJobIds.clear()
         api.deleteAccount(confirmation, appleAuthorizationCode)
-        session.checkGeneration(generation)
-        endAllDeliveryLiveActivities()
         session.checkGeneration(generation)
         releaseDeviceNotifications(from = session.user?.id)
         notificationsEnabledOnDevice = false
@@ -1960,9 +1886,6 @@ class ParcelStore(
     }
 
     suspend fun signOut() {
-        // Save cleanup intent before discarding the account session.
-        liveActivityRevocations.queue()
-        liveActivityRevocations.retry(scope)
         val generation = session.generation
         nativePushGeneration += 1
         jobMonitoringTask?.cancel()
@@ -1970,11 +1893,6 @@ class ParcelStore(
         pendingJobIds.clear()
         val token = notifications.savedDeviceToken
         if (token != null && !isDemo) revokeNativePushToken(token)
-        session.checkGeneration(generation)
-        if (!isDemo) liveActivityRevocations.drain()
-        stopDeliveryLiveActivityObservers()
-        session.checkGeneration(generation)
-        endAllDeliveryLiveActivities()
         session.checkGeneration(generation)
         releaseDeviceNotifications(from = session.user?.id)
         notificationsEnabledOnDevice = false
@@ -2569,7 +2487,6 @@ class ParcelStore(
 
     private fun publishDeliverySurfaces() {
         publishDeliveryWidget()
-        scheduleDeliveryLiveActivities()
     }
 
     /** The parcels on their way, the most pressing first, as the widget picks from them. */
@@ -2641,62 +2558,6 @@ class ParcelStore(
             }
         }
         return carded
-    }
-
-    // Live Activities. Android has none to start, update or end: what is left is their setting, the message when the
-    // system turns them off, and the withdrawal of this phone's registration while they are off.
-
-    private fun scheduleDeliveryLiveActivities(forceEnd: Boolean = false) {
-        deliveryActivityTask?.cancel()
-        deliveryActivityTask = scope.launch {
-            if (forceEnd) endAllDeliveryLiveActivities() else updateDeliveryLiveActivities()
-        }
-    }
-
-    private suspend fun updateDeliveryLiveActivities() {
-        if (!currentCoroutineContext().isActive) return
-        // A Live Activity is kept up to date by pushes, which need an account.
-        if (isGuest) return
-        if (!deliveryLiveActivitiesEnabled) {
-            endAllDeliveryLiveActivities()
-            if (!currentCoroutineContext().isActive || deliveryLiveActivitiesEnabled) return
-            unregisterDeliveryLiveActivityDevice()
-            return
-        }
-        if (!liveActivities.areActivitiesEnabled) {
-            deliveryLiveActivitySystemDisabled = true
-            val message = localizer.text("liveActivity.systemDisabled")
-            if (deliveryLiveActivityError != message) deliveryLiveActivityError = message
-            return
-        }
-        if (deliveryLiveActivitySystemDisabled) {
-            deliveryLiveActivitySystemDisabled = false
-            deliveryLiveActivityError = null
-        }
-    }
-
-    private suspend fun endAllDeliveryLiveActivities() {
-        liveActivities.endAll()
-    }
-
-    // The iPhone observes its Live Activities and their push tokens here, and registers them with the service.
-    private fun startDeliveryLiveActivityObservers() {
-        stopDeliveryLiveActivityObservers()
-    }
-
-    private fun stopDeliveryLiveActivityObservers() {}
-
-    private suspend fun unregisterDeliveryLiveActivityDevice() {
-        if (!currentCoroutineContext().isActive || deliveryLiveActivitiesEnabled) return
-        try {
-            liveActivityRevocations.queue()
-            liveActivityRevocations.drain()
-            liveActivityRevocations.retry(scope)
-            if (deliveryLiveActivityError != null) deliveryLiveActivityError = null
-        } catch (error: Exception) {
-            if (error is CancellationException) currentCoroutineContext().ensureActive()
-            deliveryLiveActivityError = localizer.errorMessage(error)
-        }
     }
 
     private fun beginPolling() {
@@ -2936,12 +2797,6 @@ class ParcelStore(
 
     companion object {
         /**
-         * Live Activities are switched off: the store ends any still showing and withdraws this phone's registration,
-         * so the server starts no more. The iPhone's Info.plist has them off with it.
-         */
-        const val offersLiveActivities = false
-
-        /**
          * Two notifications about one link this close together, in seconds, have its parcel read once: one that came in
          * and was then opened, say.
          */
@@ -3151,11 +3006,4 @@ private suspend inline fun tryQuietly(block: () -> Unit) {
         currentCoroutineContext().ensureActive()
     } catch (_: Exception) {
     }
-}
-
-/** Swift's `try?` on a platform store, which never stops the caller. */
-private inline fun <T> quietly(block: () -> T): T? = try {
-    block()
-} catch (_: Exception) {
-    null
 }

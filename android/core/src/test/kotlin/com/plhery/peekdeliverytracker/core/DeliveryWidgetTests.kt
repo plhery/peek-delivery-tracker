@@ -215,7 +215,6 @@ class DeliveryWidgetTests {
                 demo, session, transport, backgroundScope, defaults, widgetCenter = { reloads += it }, widgetPictures = artist,
             )
             val shared = DeliveryWidgetSharedStore(defaults)
-            store.setDeliveryLiveActivitiesEnabled(false)
             assertEquals(emptyList<String>(), reloads)
             // Into the demo: what the widget showed goes, a reload.
             session.enterDemo()
@@ -284,7 +283,6 @@ class DeliveryWidgetTests {
             val session = testSessionStore(demo, backgroundScope, transport = transport, defaults = defaults)
             val store = testParcelStore(demo, session, transport, backgroundScope, defaults, widgetCenter = { reloads += it })
             val shared = DeliveryWidgetSharedStore(defaults)
-            store.setDeliveryLiveActivitiesEnabled(false)
             session.enterDemo()
             store.load()
             runCurrent()
@@ -336,7 +334,6 @@ class DeliveryWidgetTests {
             val session = testSessionStore(demo, backgroundScope, transport = transport, defaults = defaults)
             val store = testParcelStore(demo, session, transport, backgroundScope, defaults, localizer = localizer, now = { clock })
             val shared = DeliveryWidgetSharedStore(defaults)
-            store.setDeliveryLiveActivitiesEnabled(false)
             session.enterDemo()
             store.load()
             runCurrent()
@@ -372,7 +369,6 @@ class DeliveryWidgetTests {
         val session = testSessionStore(demo, backgroundScope, transport = transport, defaults = defaults)
         val store = testParcelStore(demo, session, transport, backgroundScope, defaults, localizer = localizer, widgetCenter = { reloads += it })
         val shared = DeliveryWidgetSharedStore(defaults)
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.enterDemo()
         runCurrent()
         fun order() = ParcelStore.widgetOrder(store.parcels, localizer).map { it.id }

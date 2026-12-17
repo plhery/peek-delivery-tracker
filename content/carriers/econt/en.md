@@ -3,7 +3,7 @@ title: Econt tracking: shipment number, statuses and offices
 description: Track an Econt parcel in Bulgaria: where to find the shipment number, what Econt's English statuses mean, offices, Econtomats, claims and contacts.
 slug: econt-tracking
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
 Econt Express is a Bulgarian courier, founded in 1993, that delivers to your door, to its offices and to Econtomat parcel lockers. Track a parcel with "Track a shipment" on [econt.com](https://www.econt.com/en/services/track-shipment), with the link in Econt's email or SMS, or by pasting the shipment number in the box above. The number comes from Econt's notification or the shop's shipping email.
@@ -58,7 +58,7 @@ Econt gives the next working day for places with an Econt office, up to three wo
 
 ## Econt contact number and customer service
 
-Econt's channels, on its [customer service page](https://www.econt.com/en/client-center):
+As read on econt.com on 17 December 2026, Econt's channels on its [customer service page](https://www.econt.com/en/client-center):
 
 - **From Bulgaria or Greece:** 0 7001 7300, at the price of a local call or as your phone plan charges.
 - **From other countries:** +359 88 565 43 21, as your phone plan charges.
@@ -67,11 +67,17 @@ Econt's channels, on its [customer service page](https://www.econt.com/en/client
 
 ## Tracking an Econt parcel with Peek
 
-[Peek](/) can't tell an Econt parcel from its 13 digits: it offers them to other carriers, such as Delhivery, and asks Econt first when you add the number on the website from Bulgaria, or in the app on a phone whose region is Bulgaria. From anywhere else, Peek asks Econt last, once the other carriers and tracking services have missed the number. Type the number in the box on this page and Peek asks Econt first, wherever you are. If none knows it, you'll see "not found yet · Peek keeps checking": pick "Econt" with "Change". Or paste an econt.com link with `/services/track-shipment/`, `/tracking/` or `/tracking/?num=` and the number, which names Econt straight away.
+[Peek](/) can't tell an Econt parcel from its 13 digits alone: it offers them to other carriers whose rules fit (depending on the starting digits and country), and asks Econt straight away when you look the number up from Bulgaria (in the iPhone and Android apps, when your phone's region is Bulgaria; in a browser, when you add it from Bulgaria). From anywhere else, or when Peek knows no country, Peek asks Econt as a last resort, once the other carriers and tracking services have missed the number (or if a tracking service names it).
 
-It then shows its own status, set from Econt's summary when that settles one, the history with the office of each office scan on a map (an office Econt names in Bulgarian shows as its town where Peek can place it), and the delivery time. While the parcel waits, it shows the name of the Econt office storing it. Econt gives no expected delivery day or weight. The parcel count, the courier's name, sender and order references are left out; the recipient's name shows to whoever added the parcel, as "Recipient", and a shared parcel link hides it.
+Typed in the box on this page, Peek asks Econt straight away wherever you are, though the box doesn't make Peek favour Econt when several carriers know the number. If Econt alone knows it, Peek names Econt; if another carrier knows it too, you choose yours. If nobody knows it yet, you'll see "not found yet · Peek keeps checking" under the number: picked by hand with "Change" ("Change carrier" on a parcel already added), Peek accepts only 13 digits not starting with `0`. Or paste an econt.com tracking link carrying the number, which names Econt straight away.
 
-Scans keep the English labels above; a delivery Econt signs with a name shows as `Delivered: <name>` to whoever added the parcel, and in Peek's own words without a name or on a shared link; `Return receipt: …` lines change nothing. Times are read as Sofia time. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, or every 2 minutes from 6 a.m. Sofia time on the day Econt scans the parcel out for delivery, while Econt's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you of every scan, important steps or on delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek shows its own status, set from Econt's summary when that settles one, the history with the office of each office scan on a map (an office Econt names in Bulgarian shows as its town where Peek can place it), and the delivery time. While the parcel waits, it shows the name of the Econt office storing it. Econt gives no expected delivery day or weight. The parcel count, the courier's name, sender and order references are left out. If you're signed in to a Peek account, Peek can show the recipient's name under "Recipient"; without an account or on a shared link, it is hidden.
+
+Scans keep the English labels above; a delivery Econt signs with a name shows as `Delivered: <name>` to whoever added the parcel, and in Peek's own words without a name or on a shared link; `Return receipt: …` lines change nothing. Times are read as Sofia time.
+
+While Econt's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Econt scans the parcel out for delivery, from 6 a.m. Sofia time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Econt" (to Econt's Bulgarian customer service page). It can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Econt tracking
 
@@ -92,6 +98,7 @@ Paste the number in the box above and pick "Econt" with "Change": Peek can't tel
 - [Econt: Проследяване на пратка](https://www.econt.com/services/track-shipment) – Bulgarian site and labels
 - [Econt: About Econt Express](https://www.econt.com/en/econt-express) – founded 1993, Bulgaria
 - [Econt: Customer service center](https://www.econt.com/en/client-center) – phones and call cost, Ask Ena, offices, "I want to file a claim"
+- [Econt: Клиентски център](https://www.econt.com/client-center) – Bulgarian customer service page linked from Peek
 - [Econt: Courier services](https://www.econt.com/en/services/courier-services) – next working day, delivery times, time slots, Saturday, storage fee, changes, notifications, review options
 - [Econt: Econtomat](https://www.econt.com/en/services/econtomat) – 24/7, sizes, how to receive
 - [Econt: Имейл или SMS известяване](https://www.econt.com/developers/29-sms-izvestyavane.html) – tracking link in notifications

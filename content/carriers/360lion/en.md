@@ -3,7 +3,7 @@ title: 360Lion tracking: WSH and AR codes, statuses and contacts
 description: Track a 360Lion Express parcel from China to Latin America or the US: WSH and AR numbers, scan codes, last-mile handoff, quiet transit gaps and support.
 slug: 360lion-tracking
 published: 2026-11-23
-updated: 2026-11-29
+updated: 2026-12-17
 ---
 
 360Lion (*360Lion Express*, Chinese *纬狮物流 / 纬狮物联网*) is a Chinese cross-border e-commerce logistics provider founded in 2015 and headquartered in Shenzhen, with branches and operating centres in Shanghai, Guangzhou, Dongguan, Yiwu and Hong Kong. It specialises in dedicated small-parcel air lines, FBA/FBM freight forwarding and overseas warehousing from China to Latin America and the United States (covering Mexico, Chile, Peru, Brazil, Colombia, Ecuador, Argentina, Uruguay, Bolivia, Paraguay, El Salvador, Costa Rica, Guatemala, Venezuela, Panama and the US) for merchants on platforms such as Mercado Libre, Amazon, AliExpress, Shopee, SHEIN, Temu, TikTok Shop, Walmart and Falabella. You can look up shipments on [360Lion's tracking portal](https://toms.360lion.com/track) or [360lion.com/en/](https://www.360lion.com/en/) (up to 50 numbers at once), or paste your tracking number into the box above.
@@ -50,30 +50,33 @@ Because 360Lion contracts with the online store or marketplace rather than the b
 
 **No updates between China and destination.** Long-haul flights from China to Latin America and destination customs queues can leave gaps of several days between `departed from airport` (`WSO04`) and `arrived at airport` (`WSD00`). See [why tracking stops updating](guide:tracking-not-updating).
 
-**Local handoff without a second number.** Peek follows the last-mile carrier's lines through 360Lion's tracker under your `WSH` or `AR` number and shows no separate local tracking number. If delivery fails and you need the local partner's contact or reference, ask the seller or email 360Lion's parcel-inquiry desk.
+**Local handoff without a second number.** Peek follows the last-mile carrier's lines through 360Lion's tracker under your `WSH` or `AR` number and shows no separate local tracking number. If delivery fails and you need the local partner's contact or reference, ask the seller or email 360Lion at `info@360lion.com`.
 
 **Delivered, damaged or lost.** Check with household members, neighbours and building reception first if a parcel shows `Delivered`; if it is missing or damaged, document everything and open a dispute with the seller or marketplace before buyer protection expires. See [delivered but not received](guide:delivered-not-received), [damaged parcel](guide:damaged-parcel), [lost parcel](guide:lost-parcel) and [returned to sender](guide:returned-to-sender).
 
 ## 360Lion customer service and contacts
 
-Contacts published on [360Lion's Contact Us page](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) and [360lion.com/en/](https://www.360lion.com/en/):
+As read on 360lion.com on 17 December 2026, contacts published on [360Lion's Contact Us page](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) and [360lion.com/en/](https://www.360lion.com/en/):
 
-- **Parcel inquiry email (*查件业务*):** `customerservice@360lion.com`.
-- **General / business email:** `info@360lion.com`.
-- **Shenzhen headquarters phone:** `+86 755 2360 1325` (Shanghai `+86 21 6142 1360`, Guangzhou `+86 20 8653 4133`).
+- **Customer service & general email:** `info@360lion.com`.
+- **Shenzhen headquarters phone:** `+86 755 2360 1325` (listed as `0755-2360-1325` on the Chinese page; Shanghai `+86 21 6142 1360`, Guangzhou `+86 20 8653 4133`).
 - **Headquarters address:** 7/F, Block A, Star River World, No. 1 Yabao Road, Bantian Street, Longgang District, Shenzhen, Guangdong, China.
 
 > Watch out for fake SMS or WhatsApp messages demanding an urgent payment link to "release" a cross-border parcel at customs. Verify any genuine duty request through your marketplace order page or your country's official postal/customs portal first. See [delivery scam texts](guide:delivery-scam-texts).
 
 ## Track a 360Lion parcel with Peek
 
-[Peek](/) checks 360Lion automatically when you enter a `WSH...YQ` code (such as `WSHMX4829173640YQ`, digits invented) or a `JTC` + 12-digit code (`JTC482917364058`) — where 360Lion is the sole candidate — or an `AR` + 10-digit code (such as `AR4829173640`), where Peek checks 360Lion alongside [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz) and shows "360Lion has this parcel." when 360Lion answers. Pasting a `toms.360lion.com/track?trackNumber=` link selects 360Lion directly; otherwise tap "Change" while adding or "Change carrier" on the parcel screen and select 360Lion (searching "360Lion Express", "WSH" or "纬狮物流" finds it too).
+[Peek](/) asks 360Lion straight away when you enter a `WSH...YQ` code (such as `WSHMX4829173640YQ`, digits invented) or a `JTC` + 12-digit code (`JTC482917364058`), where 360Lion is the only carrier Peek asks. For an `AR` + 10-digit code (such as `AR4829173640`), Peek asks 360Lion straight away — paired with [Colis Privé](carrier:colis-prive) in France, [Aramex Australia](carrier:aramex-au) in Australia, [Aramex New Zealand](carrier:aramex-nz) in New Zealand, or all three when Peek knows no country, and with those carriers as last resorts elsewhere. If 360Lion alone knows the number, Peek names 360Lion; if another carrier knows it too, you choose yours (the box on this page doesn't make Peek favour 360Lion when several carriers know the number). A `JMX` + 12-digit code names [J&T Express Mexico](carrier:j-and-t-mx) straight away unless you pick 360Lion by hand.
 
-Peek reads 360Lion's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Returned to sender" or "Delivered"), each scan's wording (the last-mile carrier's own where 360Lion relays it, otherwise 360Lion's English), the place as a country name or a three-letter airport code, the destination country and the delivery time. Each scan comes with its place's offset, such as `+8` in China and `-3` in Argentina, and shows on your device's clock. Peek leaves out the site's progress rail, the origin country, the transit-day counter and the proof of delivery; 360Lion's tracker gives no expected delivery date, service name or weight.
+Pasting a toms.360lion.com tracking link carrying the number names 360Lion directly; otherwise tap "Change" while adding or "Change carrier" on the parcel screen and select 360Lion (searching "360Lion Express", "WSH" or "纬狮物流" finds it too).
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day 360Lion shows `out for delivery`, every 2 minutes from 6 a.m. local time at the newest scan's place, while 360Lion's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When 360Lion's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek reads 360Lion's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender" or "Delivered"), each scan's wording (the last-mile carrier's own where 360Lion relays it, otherwise 360Lion's English), the place as a town, country name or three-letter airport code, the destination country and the delivery time. Each scan comes with its place's offset, such as `+8` in China and `-3` in Argentina, and shows on your device's clock. Peek leaves out the site's progress rail, the origin country, the transit-day counter and the proof of delivery; 360Lion's tracker gives no expected delivery date, service name or weight.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from 360Lion" link to 360Lion's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+While 360Lion's tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day 360Lion scans the parcel out for delivery, from 6 a.m. on the newest scan's clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and the note "Parcels often go quiet on long flights, at customs or over a weekend.", and past "Label created" it also offers "Get help from 360Lion" (to 360Lion's Chinese Contact Us page). After three weeks with no new scan, the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can choose notification presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs or contact 360Lion or your local delivery partner for you.
 
@@ -93,15 +96,15 @@ You can choose notification presets for "Every scan", "Important steps" or "Deli
 
 ### How can I contact 360Lion about a missing parcel?
 
-Ask the seller or marketplace first for buyer protection and refunds. You can also email 360Lion's parcel inquiry desk at `customerservice@360lion.com` or call its Shenzhen office at `+86 755 2360 1325`.
+Ask the seller or marketplace first for buyer protection and refunds. You can also email 360Lion at `info@360lion.com` or call its Shenzhen office at `+86 755 2360 1325`.
 
 :::sources
 - [360Lion Express: English Home](https://www.360lion.com/en/) – founded 2015, Shenzhen/Shanghai/Guangzhou/Yiwu/Dongguan/Hong Kong branches, 50-number tracker, marketplace partners and headquarters address
 - [360Lion: Chinese Home](https://www.360lion.com/) – dedicated small-parcel routes across 15 Latin American countries and the US, charter air capacity and overseas warehouses
-- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `customerservice@360lion.com`, `info@360lion.com`, Shenzhen/Guangzhou/Shanghai phones and office addresses (help URL linked by Peek)
+- [360Lion: Contact Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=79) – `info@360lion.com`, Shenzhen/Guangzhou/Shanghai phones and office addresses (Chinese help page linked from Peek)
 - [360Lion: About Us](https://www.360lion.com/?m=home&c=Lists&a=index&tid=78) – company overview
 - [360Lion: Dedicated Small Parcels](https://www.360lion.com/?m=home&c=Lists&a=index&tid=90) – cross-border B2C parcel service
 - [360Lion: FAQ & Terms](https://www.360lion.com/?m=home&c=Lists&a=index&tid=82) – seller transport terms, prohibited items and 30-day seller claim process
 - [360Lion: Tracking Portal](https://toms.360lion.com/track) – public tracking portal
-- [Universal Parcel Scraper: 360lion](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/360lion) – `WSH`, `AR` and `JTC` format detection, `toms.360lion.com` link rules, `WSO`/`WSD` scan codes, explicit time-zone offsets, dropped fields and help URL
+- [Universal Parcel Scraper: 360lion](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/360lion) – `WSH`, `AR`, `JTC` and `JMX` number shapes, `toms.360lion.com` tracking links, `WSO`/`WSD` scan codes, explicit time-zone offsets, dropped fields and help URL
 :::

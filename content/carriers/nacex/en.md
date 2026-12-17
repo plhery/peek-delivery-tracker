@@ -3,7 +3,7 @@ title: NACEX tracking: number, statuses in English and contact
 description: Track a NACEX parcel in Spain, Portugal or Andorra: agency/delivery-note format, Spanish statuses in English, NACEX.shop points, delivery times and 900 100 000.
 slug: nacex-tracking
 published: 2026-10-10
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Track a NACEX parcel across Spain, Portugal, Andorra and the Netherlands by entering its shipment number (4-digit franchise office, a slash, and 8-digit delivery note) on [nacex.es](https://www.nacex.es/) or in the box above. Founded in 1995 and part of the Logista group, NACEX operates over 4,000 NACEX.shop points and lockers and cannot search by order number or postcode; for Spain customer support, call 900 100 000 or email atencion.cliente@nacex.com.
@@ -76,21 +76,23 @@ Tracking says `Entregado` but you have nothing? See [delivered but not received]
 
 ## NACEX contact number and customer service
 
-NACEX's sites list these, with no opening hours for phone, email or chat:
+As read on nacex.es and nacex.pt on 17 December 2026, NACEX's contact pages list these, with no opening hours for phone, email or chat:
 
-- **Spain:** 900 100 000, free (+34 on the English pages, which don't say if it works from abroad), atencion.cliente@nacex.com and the live chat on the [contact page](https://www.nacex.es/irContactenosContacto.do).
+- **Spain:** `+34 919 34 10 05`, `900 100 000` (free, per NACEX's FAQ; `+34 900 100 000` on the English pages, which don't say if it works from abroad), `atencion.cliente@nacex.com` and the live chat on the [contact page](https://www.nacex.es/irContactenosContacto.do) (where `+34 919 34 10 05` is also listed).
 - **Andorra:** no phone or email of its own; use the Spanish channels and the Finder's Andorra tab.
-- **Portugal:** 800 200 077, free, atencao.cliente@nacex.com and the chat on [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
+- **Portugal:** `800 200 077` (free), `atencao.cliente@nacex.com` and the chat on [nacex.pt](https://www.nacex.pt/irContactenosContacto.do).
 - **Your local office:** in the NACEX Finder above.
 - **Claims:** NACEX's [claims page](https://www.nacex.es/irReclamaciones.do).
 
-NACEX's contact pages list no WhatsApp number.
-
 ## Tracking NACEX parcels with Peek
 
-[Peek](/) recognises a NACEX number from its shape: exactly four digits, a slash and eight digits. A nacex.es tracking link (with `intcli=`) or the whole shipping email works too.
+[Peek](/) recognises a NACEX number from its shape: exactly four digits, a slash and eight digits. A nacex.es tracking link carrying the number or the whole shipping email works too.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. UTC on the day NACEX scans the parcel out for delivery, while NACEX's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you of every scan, important steps or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It shows the status and history, and where the parcel was scanned on a map. NACEX's tracking gives a time only for the delivery; for the other steps you see just the day. It leaves out the recipient's details, proof of delivery, delivery comments, contact details and the shop's reference, and can't speed a parcel up or contact NACEX for you.
+Peek shows the status, history, expected delivery day (when NACEX's summary gives one before delivery and no incident holds the parcel) and where the parcel was scanned on a map. NACEX's tracking gives a time only for the delivery; for the other steps you see just the day. Peek leaves out the recipient's details, proof of delivery, delivery comments, contact details and the shop's reference, and can't speed a parcel up or contact NACEX for you.
+
+While NACEX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day NACEX scans the parcel out for delivery, from 6 a.m. on the depot's local time (or UTC when no place is named), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from NACEX" (to NACEX's Spanish contact page). It can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about NACEX tracking
 
@@ -121,7 +123,7 @@ Yes, with the authorisation of the paying sender (usually the shop): free within
 - [NACEX: FAQs](https://www.nacex.es/irFaqs.do) – contact, absence, 15 days, address, refusal
 - [NACEX: FAQ by category](https://www.nacex.es/visualizarfaq.do?category=900) – office call, pickup at the office
 - [NACEX: FAQ by category](https://www.nacex.es/visualizarfaq.do?category=901) – Saturday extra cost
-- [NACEX: Contact](https://www.nacex.es/irContactenosContacto.do) – phone, email, chat
+- [NACEX: Contact](https://www.nacex.es/irContactenosContacto.do) – phones (`+34 919 34 10 05`, `900 100 000`), email, chat (Spanish help page linked from Peek)
 - [NACEX Portugal: Contacto](https://www.nacex.pt/irContactenosContacto.do) – 800 200 077
 - [NACEX: Claims](https://www.nacex.es/irReclamaciones.do) – who claims, deadlines
 - [NACEX: NACEX.shop](https://www.nacex.es/irEnvioSostenible.do) – pickup from 09:00

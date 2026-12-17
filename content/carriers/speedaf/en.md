@@ -3,7 +3,7 @@ title: Speedaf Express tracking: numbers, statuses and contacts
 description: Track a Speedaf Express (速达非) parcel from China to Nigeria, Kenya, Ghana, Pakistan or the UAE: NG/KE/PK numbers, pending Tax status, 3 attempts and hotlines.
 slug: speedaf-tracking
 published: 2026-10-28
-updated: 2026-11-29
+updated: 2026-12-17
 ---
 
 Speedaf Express (速达非, founded in 2019 with ZTO among its original shareholders) flies e-commerce parcels from China to Africa, the Middle East, Pakistan and parts of Europe, delivering them through its own couriers (5–10 working days reference time on eParcel). Track your country-coded waybill (`NG…`, `KE…`, `PK…`, `AE…`) in capitals on [speedaf.com](https://www.speedaf.com/cn-en/send-parcel), in Speedaf's app or in the box above.
@@ -83,7 +83,7 @@ Speedaf's tracking page names who signed for the parcel: check it first. More in
 
 ## Speedaf contact number and customer service
 
-As read on 28 October 2026 (Egypt and Morocco on 8 November, Nigeria and China on 14 November 2026), each Speedaf country site lists its own contacts at the foot of the page (Ireland's and Zambia's open from the country chooser: pick the country, then English):
+As read on speedaf.com on 17 December 2026, each Speedaf country site lists its own contacts at the foot of the page (Ireland's and Zambia's open from the country chooser: pick the country, then English):
 
 | Country | Phone | Email | Hours |
 | --- | --- | --- | --- |
@@ -105,13 +105,17 @@ Speedaf's Help Center adds a hotline for the other countries on its list: Kazakh
 
 ## Track a Speedaf parcel with Peek
 
-[Peek](/) recognises a Speedaf number by its shape when it starts with NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV or TR, then 9 digits and R or E, or with one of those codes, CV or IE, then 12 digits and a T. With 12 digits and no T, the shape isn't enough on its own: Peek asks Speedaf, and you'll see "Checking tracking services…", then "Speedaf has this parcel." if Speedaf knows the number. Peek knows no number shape for Switzerland, Albania, Montenegro or Serbia: for those, and any number that fits neither shape, pick "Speedaf" with "Change". A speedaf.com tracking link with `tradeNo=` is read as Speedaf whatever number it holds. Peek sends the number in capitals, so lower case is fine.
+[Peek](/) recognises a Speedaf number by its shape when it starts with NG, GH, KE, UG, RW, ZM, ZA, EG, MA, SA, AE, PK, KZ, MU, RE, MV or TR, then 9 digits and R or E, or with one of those codes, CH, CV, GP or IE, then 12 digits and a T. With 12 digits and no T, the shape isn't enough on its own: Peek asks Speedaf, and you'll see "Checking tracking services…", then "Speedaf has this parcel." if Speedaf knows the number. Peek knows no number shape for Albania, Montenegro or Serbia: for those, and any number that fits neither shape, pick "Speedaf" with "Change". A speedaf.com tracking link carrying the number is read as Speedaf whatever number it holds. Peek sends the number in capitals, so lower case is fine.
 
-Peek reads Speedaf's own tracking: the status, the history, the destination country and the delivery time. Each scan carries its site's clock, China's in the warehouses, then your country's, and Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Speedaf names its sites only inside the lines, so there's no map, and it gives no expected delivery date. If Speedaf knows the number but shows no scans, as with some older parcels, Peek shows "Waiting for Speedaf" and keeps checking; a 12-digit number that isn't filed under Speedaf shows "Waiting for Speedaf’s first scan" while Speedaf doesn't know it yet. If Speedaf still doesn't know the number of a parcel filed under Speedaf two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and Peek from then on checks it daily, and weekly once a week has passed since you added it.
+Peek reads Speedaf's own tracking: the status, the history, the destination country and the delivery time. Each scan carries its site's clock, China's in the warehouses, then your country's, and Peek shows it in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Speedaf names its sites only inside the lines, so there's no map, and it gives no expected delivery date.
+
+If Speedaf knows the number but shows no scans, as with some older parcels, Peek shows "Waiting for Speedaf" and keeps checking; a 12-digit number that isn't filed under Speedaf shows "Waiting for Speedaf’s first scan" while Speedaf doesn't know it yet. If Speedaf still doesn't know the number of a parcel filed under Speedaf two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and slows to daily checks, then weekly after seven days.
 
 Speedaf's lines appear as written, in English or else Chinese, minus the courier's and clerk's names and the courier's phone. The name of whoever signed for the parcel stays in the delivery scan for you; a shared link hides it and shows that scan as `Delivered`. Peek also leaves out the proof of delivery, the duty payment link and the box count, and follows only the number you added, not a waybill's other boxes. Speedaf delivers itself, so there's no second carrier.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day Speedaf scans the parcel out for delivery, while Speedaf's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps only or "Delivery only". It can't pay duty, rebook a delivery or contact Speedaf or the shop for you.
+While Speedaf's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Speedaf scans the parcel out for delivery, from 6 a.m. on the newest scan's clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Speedaf" (to Speedaf's Customer Support page). It can notify you of "Every scan", "Important steps" or "Delivery only". It can't pay duty, rebook a delivery or contact Speedaf or the shop for you.
 
 ## Questions about Speedaf tracking
 
@@ -137,15 +141,15 @@ Use your country's local hotline or email from the table above — e.g. Nigeria 
 
 :::sources
 - [Speedaf: Enterprise Introduction](https://www.speedaf.com/ng-en/business/about-us) – founded 2019, ZTO
-- [Speedaf: Select your location and language](https://www.speedaf.com/cn-en/user-opt/locale-select) – countries; Ireland's and Zambia's contacts (pick the country, then English); China's contacts (read 14 November 2026)
+- [Speedaf: Select your location and language](https://www.speedaf.com/cn-en/user-opt/locale-select) – countries; Ireland's, Zambia's and China's contacts (pick the country, then English)
 - [Speedaf: Speedaf eParcel](https://www.speedaf.com/ke-en/product/intl-straight-small) – parcels from China for online sellers, 5-10 working days
 - [Speedaf: Warehouse & Fulfillment](https://www.speedaf.com/ke-en/product/warehouse-promise) – own last-mile couriers, COD
 - [Speedaf: Last-mile delivery](https://www.speedaf.com/ke-en/product/warehouse-delivery) – COD, door-to-door
-- [Speedaf: Help Center](https://www.speedaf.com/ng-en/help) – transit time; tracking on the website or the customer app, hotlines by country (read 14 November 2026)
+- [Speedaf: Help Center](https://www.speedaf.com/ng-en/help) – transit time; tracking on the website or the customer app, hotlines by country
 - [Speedaf: Track](https://www.speedaf.com/ng-en/send-parcel) – up to 20 numbers; duty link for South Africa
 - [Speedaf: Look for Service Site](https://www.speedaf.com/ke-en/location-map) – map of sites
-- [Speedaf: Customer Support](https://www.speedaf.com/ng-en/service/support) – contact form
-- [Speedaf Nigeria: Home](https://www.speedaf.com/ng-en) – phones, emails, hours, WhatsApp (read 14 November 2026)
+- [Speedaf: Customer Support](https://www.speedaf.com/ng-en/service/support) – contact form (help page linked from Peek)
+- [Speedaf Nigeria: Home](https://www.speedaf.com/ng-en) – phones, emails, hours, WhatsApp
 - [Speedaf Ghana: Home](https://www.speedaf.com/gh-en) – phone, email, hours
 - [Speedaf Kenya: Home](https://www.speedaf.com/ke-en) – phones, email, hours, WhatsApp
 - [Speedaf Uganda: Home](https://www.speedaf.com/ug-en) – phone, email, hours
@@ -153,13 +157,13 @@ Use your country's local hotline or email from the table above — e.g. Nigeria 
 - [Speedaf Pakistan: Home](https://www.speedaf.com/pk-en) – phone, email, hours, WhatsApp
 - [Speedaf UAE: Home](https://www.speedaf.com/ae-en) – phone, email, hours
 - [Speedaf Saudi Arabia: Home](https://www.speedaf.com/sa-en) – email
-- [Speedaf Egypt: Home](https://www.speedaf.com/eg-en) – phones, email, hours (read 8 November 2026)
-- [Speedaf Morocco: Home](https://www.speedaf.com/ma-en) – phone, email, hours (read 8 November 2026)
+- [Speedaf Egypt: Home](https://www.speedaf.com/eg-en) – phones, email, hours
+- [Speedaf Morocco: Home](https://www.speedaf.com/ma-en) – phone, email, hours
 - [Speedaf Kenya: Terms and Conditions](https://www.speedaf.com/ke-en/service-rule) – attempts, refusal, receiver, claims, delivery times
 - [Speedaf Uganda: Terms and Conditions](https://www.speedaf.com/ug-en/service-rule) – the same for Uganda
 - [Speedaf Pakistan: Terms and Conditions](https://www.speedaf.com/pk-en/service-rule) – attempts, receiver, claims, disputed delivery
 - [Speedaf UAE: Terms & Conditions](https://www.speedaf.com/ae-en/service-rule) – domestic delivery: attempts, undeliverable parcels, claim windows, claims with the shipper
 - [Speedaf Nigeria: Service Agreement](https://www.speedaf.com/ng-en/service-rule) – domestic delivery: undeliverable parcels, claim windows, claims with the shipper
 - [Speedaf Saudi Arabia: Express Shipping Terms](https://www.speedaf.com/sa-en/service-rule) – damage within 48 hours
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – network, number shapes (RE, RW and TR checked 8 November 2026), scan wordings and meanings, what Speedaf's page and Peek show
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – network, number shapes (including CH, GP, RE, RW and TR), scan wordings and meanings, what Speedaf's page and Peek show
 :::

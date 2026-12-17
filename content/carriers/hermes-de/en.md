@@ -3,7 +3,7 @@ title: Hermes tracking: German statuses explained in English
 description: Track a Hermes parcel in Germany: where the number is, what Hermes's German statuses mean in English, ParcelShops, missed deliveries and how to reach Hermes.
 slug: hermes-tracking
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
 Hermes Germany is the Otto Group's Hamburg-based parcel carrier, focused on deliveries within Germany. Track a parcel with its Sendungsnummer (tracking number) on [myhermes.de](https://www.myhermes.de/empfangen/sendungsverfolgung/), in German only, or paste the number in the box above. The sender has the number; Hermes's own emails reach you if the sender passed on your email address.
@@ -14,9 +14,9 @@ Hermes's form asks for "Deine Sendungsnummer" (your tracking number), 14 to 20 l
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `H1234567890123456` | H and 16 to 19 digits: Hermes's alone. |
+| `H4829173640582917` | H and 16 to 19 digits: Hermes's alone. |
 | `74829105736493` | 14 digits: Hermes, [DPD](carrier:dpd-de), BRT, SEUR and others use them. |
-| `H123456789012349` | H and 15 digits: Hermes's, or an [Evri](carrier:evri) barcode from the UK. |
+| `H482917364058293` | H and 15 digits: Hermes's, or an [Evri](carrier:evri) barcode from the UK. |
 
 The 4-digit TAN Hermes emails for some parcels is a handover code, not a tracking number.
 
@@ -63,7 +63,7 @@ If the first line doesn't change within 2 to 3 days, Hermes says to ask the send
 
 ## Hermes customer service and contact number
 
-As read on 10 October 2026:
+As read on myhermes.de on 17 December 2026:
 
 - **Contact form** on [myhermes.de](https://www.myhermes.de/service/kontakt/), in German: under "Empfangen", pick "Wo ist meine Sendung?" or another topic. Replies come by email.
 - **Damage form:** [Schaden melden](https://www.myhermes.de/service/kontakt/schadenmeldung/).
@@ -75,11 +75,17 @@ Hermes lists no customer-service phone line, hours or chat; the head-office numb
 
 ## Tracking a Hermes parcel with Peek
 
-[Peek](/) recognises `H` and 16 to 19 digits at once. For 14 digits it asks Hermes among the likely carriers when the last digit fits Hermes's check digit; otherwise press "Change" and pick Hermes Germany. For `H` and 15 digits it asks Hermes Germany, and Evri too when the number also fits Evri's check digit. If a 14-digit number that starts with 0 has an extra zero in front, Peek asks Hermes the same way; otherwise, drop the zero. Other numbers Hermes accepts (14 to 20 letters or digits) need "Change" too. myhermes.de links can be pasted; no postcode is needed.
+[Peek](/) names Hermes Germany straight away for `H` and 16 to 19 digits. For 14 digits, Peek asks Hermes Germany among the first carriers when the last digit fits Hermes's check digit (and for a 14-digit number starting `022`, such as `02248291736408` invented, Hermes Germany wins if several carriers know it); otherwise press "Change" and pick Hermes Germany. For `H` and 15 digits, Peek asks Hermes Germany, and [Evri](carrier:evri) too when the number fits Evri's check digit. For a 15-digit number starting `00` that passes the 15-digit barcode check digit (`004829173640587`, invented), Peek asks Hermes Germany too (alongside [BRT](carrier:brt), and FedEx in a browser when its check passes).
 
-It shows the status, history, expected day (with Hermes's time window when it gives one), sending shop and delivery time. At a ParcelShop it shows "Ready for pickup" with the shop's name and address. It drops your name, address and booked preferences. Each scan keeps Hermes's own sentence, which Peek asks for in English, though some lines stay German and `Die Sendung wurde erfolgreich zugestellt.` shows as "Delivered"; delivery to a neighbour, or pickup at a ParcelShop, counts as delivered. A parcel in a Hermes Box shows "Ready for pickup" until you take it out with its pickup TAN. Hermes names places only inside its sentences: Peek reads the depot, destination region or country, or the ParcelShop's town from them and shows it on the map.
+Typed in the box on this page, Peek asks Hermes Germany straight away too, though the box doesn't make Peek favour Hermes Germany when several carriers know the number. If Hermes Germany alone knows it, Peek names Hermes Germany; if another carrier knows it too, you choose yours (except on a `022` 14-digit number passing Hermes's check, where Hermes Germany wins). Picked by hand with "Change", Peek accepts 8 to 20 letters and digits (with at least one digit); Hermes's own web form asks for 14 to 20. myhermes.de links can be pasted; no postcode is needed.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 on the day Hermes scans the parcel out for delivery, from 6 a.m. local time or, when Hermes gives a time window, from half an hour before it opens, while Hermes's own tracker answers (through tracking services, hourly, every 3 hours after a day without a scan and up to every 15 minutes on the delivery day). Peek can notify you of every scan, important steps only or delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. When Hermes links a delivery partner abroad that Peek knows, Peek shows "Delivery with …" and the partner's number, and follows the parcel there once the partner has fresh scans. While the partner has only the announcement of the parcel, with no scan of its own, it shows "Announced to …, not received yet" instead. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. Old numbers show as not found once Hermes deletes them after 30 days. Hermes Einrichtungs-Service (furniture) is a separate carrier: depending on the number, Peek asks it too, and if Peek shows another carrier or none, you pick it by hand.
+Peek shows the status, history, expected day (with Hermes's time window when it gives one), sending shop and delivery time. At a ParcelShop it shows "Ready for pickup" with the shop's name and address, and "Picked up at" once collected. It drops your name, address and booked preferences. Each scan keeps Hermes's own sentence, which Peek asks for in English, though some lines stay German and `Die Sendung wurde erfolgreich zugestellt.` shows as "Delivered"; delivery to a neighbour, or pickup at a ParcelShop, counts as delivered. A parcel in a Hermes Box shows "Ready for pickup" until you take it out with its pickup TAN. Hermes names places only inside its sentences: Peek reads the depot, destination region or country, or the ParcelShop's town from them and shows it on the map.
+
+While Hermes's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Hermes scans the parcel out for delivery, from 6 a.m. German time — or from half an hour before Hermes's time window opens — those 10-minute checks step up to every 2 minutes; without a delivery window, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Hermes Germany" (to Hermes's German FAQ page; once Peek follows a delivery partner abroad, the label and link switch to that carrier when it has a help page).
+
+When Hermes links a delivery partner abroad that Peek knows, Peek shows "Delivery with …" and the partner's number, and follows the parcel there once the partner has fresh scans. While the partner has only the announcement of the parcel, with no scan of its own, it shows "Announced to …, not received yet" instead. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. Old numbers show as not found once Hermes deletes them after 30 days. Hermes Einrichtungs-Service (furniture) is a separate carrier: depending on the number, Peek asks it too, and if Peek shows another carrier or none, you pick it by hand. Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Hermes tracking
 

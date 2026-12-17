@@ -3,7 +3,7 @@ title: R+L Carriers tracking: PRO numbers, statuses and claims
 description: Track an R+L Carriers freight shipment by PRO number: format and check digit, Shipment Delayed and Not Found errors, 800-543-5589 contact and US freight claims.
 slug: rl-carriers-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Track an R+L Carriers (R&L Carriers) US freight shipment with its PRO number: nine digits, or two letters and seven digits, ending in a check digit (sometimes written with a dash or a leading `I`). Paste the PRO in the box above, or enter up to 25 PRO numbers or pickup request IDs on the shipment tracing page at rlcarriers.com. If your freight is delayed, missing or damaged, start with the shop or shipper that booked it, or call R+L Carriers on 800-543-5589.
@@ -69,27 +69,32 @@ If tracking says `Delivered` and nothing came, see [delivered but not received](
 
 ## R+L Carriers customer service and contact
 
-As read on R+L Carriers' website on 17 November 2026:
+As read on rlcarriers.com on 17 December 2026:
 
 - **Phone:** 800-543-5589, the number R+L gives at the top of its pages.
-- **R+L Cares:** a form on R+L's site for an outstanding issue, a question or feedback; R+L says it goes straight to its executive leadership.
+- **Contact Us form:** a department form on [rlcarriers.com](https://www.rlcarriers.com/contact/contact-form) (including Customer Service, Billing/Rates and Sales).
+- **R+L Cares:** a [form on R+L's site](https://www.rlcarriers.com/contact/rl-cares) for an outstanding issue, a question or feedback; R+L says it goes straight to its executive leadership.
 - **Claims:** R+L's site links to Cargo Claims, its instructions on filing a cargo claim.
 
 R+L carries the freight for whoever booked it, so ask them first: the shop for an online order, the sending business for freight between businesses. They hold the booking and can take it up with R+L.
 
 ## Track an R+L Carriers shipment with Peek
 
-A nine-digit PRO's shape doesn't tell Peek it's R+L's: nine digits fit other carriers too. Paste it all the same: Peek follows more than 5,500 carriers. For two letters and seven digits, Peek asks R+L at once and shows "R+L Carriers has this parcel." when R+L knows the PRO. For nine digits typed with the dash before the check digit, Peek lists R+L among the carriers that fit and asks it along with TNT, TForce Freight and XPO. Peek drops the dash as you add the number, and for nine digits without the dash it asks TNT, TForce Freight and XPO when the number passes their check, but not R+L: press "Change" and search for R+L Carriers by name. On a shipment you've already added, use "Change carrier". If a tracking service then shows the freight moving and names R+L Carriers, Peek files the shipment under R+L and asks R+L's tracer on later checks.
+A nine-digit PRO's shape doesn't tell Peek it's R+L's: nine digits fit other carriers too. Paste it all the same: Peek follows more than 5,500 carriers. For two letters and seven digits, Peek asks R+L Carriers straight away and shows "R+L Carriers has this parcel." when R+L knows the PRO. For nine digits typed with the dash before the check digit, Peek asks R+L Carriers alongside TNT, TForce Freight and XPO (with Jadlog as a last resort).
 
-With the `I` in front, the number fits R+L Carriers and Australia Post: Peek asks R+L, not Australia Post, and files the shipment under R+L when R+L knows the PRO. A link to R+L's shipment tracing page with the PRO in it (`pro=`) works too: Peek names R+L at once ("Detected carrier").
+For nine digits without the dash, typed anywhere outside this page, Peek asks TNT, TForce Freight and XPO when the number passes their check, not R+L Carriers (unless a tracking service names it): press "Change" ("Change carrier" on a shipment you've already added) and search for R+L Carriers by name. Typed in the box on this page, nine digits without a dash are asked of R+L Carriers straight away too, though the box doesn't make Peek favour R+L Carriers when several carriers know the number. If R+L Carriers alone knows it, Peek names R+L Carriers; if another carrier knows it too, you choose yours (when TNT passes its check and also knows it, TNT wins).
 
-Peek asks R+L's tracer by the PRO alone: no account or postcode. It shows the status, each line (with the terminal's town and state when the line names them), the expected delivery day and the weight in your own units (R+L gives pounds). It shows you the recipient's name and, while the shipment is on its way, the recipient's town on the map (a shared link leaves both out). It leaves out the piece count, references, the shipper, the rest of the consignee's address, the bill of lading number and documents. R+L's tracer gives Peek no proof of delivery. "Open the R+L Carriers website", on the shipment's page, opens the PRO on R+L's tracer.
+With the `I` in front, Peek asks R+L Carriers first, and asks Australia Post in a browser if R+L Carriers and tracking services miss the number. A tracking link to R+L's shipment tracing page carrying the PRO works too: Peek names R+L Carriers straight away.
+
+Peek asks R+L's tracer by the PRO alone: no account or postcode. It shows the status, each line (with the terminal's town and state when the line names them), the expected delivery day and the weight in your own units (R+L gives pounds). If you're signed in to a Peek account, Peek can show the recipient's name under "Recipient"; while the shipment is on its way, your own map (with or without a Peek account) can show the recipient's town. Shared links leave both out. Peek leaves out the piece count, references, the shipper, the rest of the consignee's address, the bill of lading number and documents. R+L's tracer gives Peek no proof of delivery. "Open the R+L Carriers website", on the shipment's page, opens the PRO on R+L's tracer.
 
 When R+L's tracer can't be reached or can't read the shipment, Peek asks [tracking services](guide:universal-tracker) and shows their history, in their own words.
 
 R+L's lines have a date and a time but no time zone. Peek reads each one on the clock of its terminal's town, else of the terminal's state (the main one where a state has more than one), else of the line before or after it, else on Eastern time, and shows every time in your device's time zone.
 
-Peek checks up to every 10 minutes while you have the shipment open, or on its delivery day with notifications on, while R+L's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day); otherwise, and once a shipment has had no new line for two days (12 hours while it still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact R+L, the shop or the shipper for you, book a delivery or file a claim.
+While R+L's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise (if an unmapped line puts the shipment out for delivery, from 6 a.m. on the newest scan's clock, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the shipment still shows "Received by carrier"), Peek checks hourly. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a new scan while the shipment still shows "Received by carrier" or "In transit", Peek flags it and offers "Get help from R+L Carriers" (to R+L's Contact Us form). It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact R+L, the shop or the shipper for you, book a delivery or file a claim.
 
 ## Questions about R+L Carriers tracking
 
@@ -116,8 +121,9 @@ For interstate US freight, federal law (49 U.S.C. 14706 and 49 CFR Part 370) doe
 :::sources
 - [Universal Parcel Scraper: R+L Carriers](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/rl-carriers) – names, PRO shapes and the `I` in front, tracing links, the tracer's wordings and their stages, the summary, not-found and check-digit answers, expected delivery day, weight, clocks, what Peek leaves out
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – carriers sharing the shapes, no hand-off, tracking services as a fallback
-- [R+L Carriers: Shipment Tracing](https://www.rlcarriers.com/freight/shipping/shipment-tracing) – PRO number or pickup request ID, up to 25 numbers, other references with MyRLC (read 17 November 2026)
-- [R+L Carriers: R+L Cares](https://www.rlcarriers.com/contact/rl-cares) – the form for issues, questions and feedback, sent to R+L's executive leadership; 800-543-5589 at the top of the page; the Cargo Claims link to instructions on filing a cargo claim (read 17 November 2026)
+- [R+L Carriers: Shipment Tracing](https://www.rlcarriers.com/freight/shipping/shipment-tracing) – PRO number or pickup request ID, up to 25 numbers, other references with MyRLC
+- [R+L Carriers: Contact Us](https://www.rlcarriers.com/contact/contact-form) – department contact form linked from Peek
+- [R+L Carriers: R+L Cares](https://www.rlcarriers.com/contact/rl-cares) – the form for issues, questions and feedback, sent to R+L's executive leadership; 800-543-5589 at the top of the page; the Cargo Claims link to instructions on filing a cargo claim
 - [GovInfo: 49 U.S.C. 14706, Liability of carriers under receipts and bills of lading](https://www.govinfo.gov/content/pkg/USCODE-2024-title49/html/USCODE-2024-title49-subtitleIV-partB-chap147-sec14706.htm) – liability to the person entitled under the bill of lading, limited value, 9 months to claim and 2 years to sue
 - [GovInfo: 49 CFR Part 370, Investigation and voluntary disposition of loss and damage claims and processing salvage](https://www.govinfo.gov/content/pkg/CFR-2025-title49-vol5/xml/CFR-2025-title49-vol5-part370.xml) – what a claim contains, notes on delivery receipts, supporting documents, 30, 120 and 60 days
 :::

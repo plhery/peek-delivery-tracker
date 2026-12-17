@@ -584,16 +584,6 @@ function installationId(value: unknown): string {
   return parseUuid(value, 'installation id');
 }
 
-function liveActivityId(value: unknown): string {
-  if (
-    typeof value !== 'string'
-    || value.length < 1
-    || value.length > 128
-    || !/^[A-Za-z0-9-]+$/.test(value)
-  ) throw new HttpError(400, 'Send a valid Live Activity id');
-  return value;
-}
-
 export function nativePushDevice(
   payload: JsonObject,
   registration = true,
@@ -636,52 +626,6 @@ export function nativePushDevice(
     locale,
     deviceName: deviceName || null,
     sendTest: payload.sendTest,
-  };
-}
-
-export interface LiveActivityDeviceValues {
-  revocationToken?: string;
-  installationId: string;
-  token: string;
-  environment: NativePushEnvironment;
-  locale: NativePushLocale;
-}
-
-export function liveActivityDevice(payload: JsonObject): LiveActivityDeviceValues {
-  return {
-    ...(payload.revocationToken === undefined ? {} : { revocationToken: liveActivityRevocationToken(payload.revocationToken) }),
-    installationId: installationId(payload.installationId),
-    token: apnsToken(payload.token, 'Live Activity push-to-start token'),
-    environment: nativePushEnvironment(payload.environment),
-    locale: nativePushLocale(payload.locale),
-  };
-}
-
-export function deleteLiveActivityDevice(payload: JsonObject): { installationId: string } {
-  return { installationId: installationId(payload.installationId) };
-}
-
-export interface LiveActivityUpdateTokenValues extends LiveActivityDeviceValues {
-  activityId: string;
-  parcelId: string;
-}
-
-export function liveActivityUpdateToken(payload: JsonObject): LiveActivityUpdateTokenValues {
-  if (typeof payload.parcelId !== 'string') throw new HttpError(400, 'Invalid parcel id');
-  return {
-    ...liveActivityDevice(payload),
-    activityId: liveActivityId(payload.activityId),
-    parcelId: parseUuid(payload.parcelId, 'parcel id'),
-  };
-}
-
-export function deleteLiveActivityUpdateToken(payload: JsonObject): {
-  installationId: string;
-  activityId: string;
-} {
-  return {
-    installationId: installationId(payload.installationId),
-    activityId: liveActivityId(payload.activityId),
   };
 }
 
@@ -949,9 +893,3 @@ export function syncJobResponse(row: JsonObject): JsonObject {
   };
 }
 
-export function liveActivityRevocationToken(value: unknown): string {
-  if (typeof value !== 'string' || !/^[0-9a-f]{64}$/.test(value)) {
-    throw new HttpError(400, 'Invalid Live Activity revocation proof');
-  }
-  return value;
-}

@@ -1,16 +1,14 @@
-import { createHash } from 'node:crypto';
-import { apiRoute, json, readJsonObject, requireService } from '../../../../src/server/api';
-import { deleteLiveActivityDevice, liveActivityRevocationToken } from '../../../../src/server/validation';
+import { apiRoute, json } from '../../../../src/server/api';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
 
-export const POST = apiRoute(async (context) => {
-  const payload = await readJsonObject(context.request);
-  const { installationId } = deleteLiveActivityDevice(payload);
-  const proof = liveActivityRevocationToken(payload.revocationToken);
-  await requireService(context).revokeLiveActivityDevice(
-    installationId, createHash('sha256').update(proof).digest('hex'),
-  );
-  return json({ ok: true });
-}, { authenticated: false, serviceRequired: true, publicRateLimit: { limit: 60, window: 60 } });
+/**
+ * Peek no longer registers Live Activities. An iPhone app from before keeps the registrations it once made and
+ * withdraws them here until it is told they are gone, so this answers that they are, whatever it sends.
+ */
+export const POST = apiRoute(async () => json({ ok: true }), {
+  authenticated: false,
+  loadService: false,
+  publicRateLimit: { limit: 60, window: 60 },
+});

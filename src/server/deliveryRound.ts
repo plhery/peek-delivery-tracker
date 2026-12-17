@@ -21,7 +21,7 @@ const RELAYED_ROUND_DAYS: Readonly<Partial<Record<string, number>>> = { 'china-p
  * for delivery, on the clock where that scan was (`roundZone`), or for a carrier that relays the destination post's
  * round (`RELAYED_ROUND_DAYS`) some days later; and when that day is over (`delivery_round_over_at`).
  * The apps say the parcel has had no tracking update since that scan once the round's end has passed, whatever the
- * device's clock, and stop showing it out for delivery (widgets, Live Activities) once its day has. None unless the
+ * device's clock, and stop showing it out for delivery (widgets) once its day has. None unless the
  * newest scan the apps show (`served`, the row as withEventPlaces serves it, read by the apps' own `currentEvent`) is
  * out for delivery, nor for an archived parcel.
  */

@@ -3,8 +3,6 @@ begin;
 
 insert into auth.users (id, email)
 values ('97000000-0000-0000-0000-000000000001', 'notification-times@example.invalid');
-
-insert into auth.sessions(id, user_id) values ('97000000-0000-0000-0000-000000000001', '97000000-0000-0000-0000-000000000001');
 set local role service_role;
 insert into public.packages (id, user_id, tracking_number, carrier, current_stage)
 values ('97000000-0000-0000-0000-000000000002',
@@ -15,9 +13,6 @@ values ('97000000-0000-0000-0000-000000000001',
   'https://fcm.googleapis.com/fcm/send/notification-times', 'test-key', 'test-auth', '2000-01-01');
 insert into public.native_push_devices (user_id, token, environment, subscribed_at)
 values ('97000000-0000-0000-0000-000000000001', repeat('97', 32), 'development', '2000-01-01');
-insert into public.live_activity_devices (session_id, user_id, installation_id, token, environment, subscribed_at)
-values ('97000000-0000-0000-0000-000000000001', '97000000-0000-0000-0000-000000000001', '97000000-0000-0000-0000-000000000003',
-  repeat('98', 32), 'development', '2000-01-01');
 
 insert into public.tracking_events (package_id, stage, description, occurred_at, provider_event_id, raw_data)
 select '97000000-0000-0000-0000-000000000002', 'out_for_delivery', source.name,
@@ -37,9 +32,7 @@ declare
   precise integer;
   mismatches integer;
 begin
-  foreach queue in array array[
-    'pending_push_notifications', 'pending_native_push_notifications', 'pending_live_activity_events'
-  ] loop
+  foreach queue in array array['pending_push_notifications', 'pending_native_push_notifications'] loop
     execute format('select count(*), count(*) filter (where event_has_time),
       count(*) filter (where event_has_time is distinct from (description in (''timed'', ''local-time''))) from public.%I
       where package_id = %L', queue, '97000000-0000-0000-0000-000000000002')
@@ -62,7 +55,7 @@ declare
   queue text;
   written integer;
 begin
-  foreach queue in array array['pending_push_notifications', 'pending_native_push_notifications', 'pending_live_activity_events'] loop
+  foreach queue in array array['pending_push_notifications', 'pending_native_push_notifications'] loop
     execute format('select count(*) from public.%I as pending
       where package_id = %L and timezone_chosen is false and event_time is not distinct from
         (select raw_data ->> ''time'' from public.tracking_events where id = pending.event_id)',
@@ -87,8 +80,6 @@ begin
       where package_id = '97000000-0000-0000-0000-000000000002' and timezone_chosen
         and timezone = 'America/Los_Angeles') <> 5
      or (select count(*) from public.pending_native_push_notifications
-      where package_id = '97000000-0000-0000-0000-000000000002' and timezone_chosen) <> 5
-     or (select count(*) from public.pending_live_activity_events
       where package_id = '97000000-0000-0000-0000-000000000002' and timezone_chosen) <> 5 then
     raise exception 'The queues missed the time zone the account chose';
   end if;
@@ -107,7 +98,6 @@ begin
   select count(*) filter (where timezone_chosen) into chosen from (
     select timezone_chosen from public.pending_push_notifications where package_id = '97000000-0000-0000-0000-000000000002'
     union all select timezone_chosen from public.pending_native_push_notifications where package_id = '97000000-0000-0000-0000-000000000002'
-    union all select timezone_chosen from public.pending_live_activity_events where package_id = '97000000-0000-0000-0000-000000000002'
   ) as queued;
   if chosen <> 0 or (select timezone_chosen from public.notification_preferences where user_id = auth.uid()) then
     raise exception 'A save without a time zone chose Zurich''s';

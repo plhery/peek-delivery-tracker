@@ -97,7 +97,7 @@ const SYNC_EVENT_IDENTITIES = `${STORED_EVENT_IDENTITIES}:tracking_events(provid
 const SYNC_EXTRAS = `owner_locale,verify_until,verify_context,shop_number,${SYNC_EVENT_IDENTITIES}`;
 
 /** Where each channel records that a scan was announced, or handled without an alert. */
-const SCAN_RECEIPT_TABLES = ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries', 'live_activity_event_deliveries'];
+const SCAN_RECEIPT_TABLES = ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries'];
 
 /**
  * A parcel merged into another still answers to its old id and number: the kept parcel names them as the earlier leg
@@ -924,138 +924,6 @@ export class SupabaseClient {
     });
   }
 
-  async upsertLiveActivityDevice(
-    userId: string,
-    installationId: string,
-    token: string,
-    environment: string,
-    locale: string,
-    sessionId: string,
-    revocationHash: string | null,
-  ): Promise<JsonObject> {
-    const now = new Date().toISOString();
-    const result = rows(await this.request(`/rest/v1/live_activity_devices?${query({
-      on_conflict: 'installation_id',
-    })}`, {
-      method: 'POST',
-      body: {
-        user_id: userId,
-        installation_id: installationId,
-        session_id: sessionId,
-        revocation_hash: revocationHash,
-        token,
-        environment,
-        locale,
-        disabled_at: null,
-        last_error: null,
-        updated_at: now,
-      },
-      prefer: 'resolution=merge-duplicates,return=representation',
-    }));
-    if (!result[0]) throw new SupabaseError('Supabase did not return the Live Activity device');
-    return result[0];
-  }
-
-  async revokeLiveActivityDevice(installationId: string, revocationHash: string): Promise<void> {
-    await this.request('/rest/v1/rpc/revoke_live_activity_device', {
-      method: 'POST',
-      body: { p_installation_id: installationId, p_revocation_hash: revocationHash },
-    });
-  }
-
-  async getLiveActivityDevice(
-    userId: string,
-    installationId: string,
-  ): Promise<JsonObject | null> {
-    const params = query({
-      user_id: `eq.${userId}`,
-      installation_id: `eq.${installationId}`,
-      disabled_at: 'is.null',
-      limit: '1',
-    });
-    return rows(await this.request(`/rest/v1/live_activity_devices?${params}`))[0] ?? null;
-  }
-
-  async deleteLiveActivityDevice(userId: string, installationId: string): Promise<void> {
-    const params = query({
-      user_id: `eq.${userId}`,
-      installation_id: `eq.${installationId}`,
-    });
-    await this.request(`/rest/v1/live_activity_devices?${params}`, {
-      method: 'DELETE',
-      prefer: 'return=minimal',
-    });
-  }
-
-  async upsertLiveActivityUpdateToken(values: {
-    deviceId: string;
-    packageId: string;
-    activityId: string;
-    token: string;
-    environment: string;
-    locale: string;
-  }): Promise<JsonObject> {
-    const starts = rows(await this.request(`/rest/v1/live_activity_event_deliveries?${query({
-      device_id: `eq.${values.deviceId}`,
-      package_id: `eq.${values.packageId}`,
-      delivery_kind: 'eq.start',
-      select: 'event_created_at',
-      order: 'event_created_at.desc',
-      limit: '1',
-    })}`));
-    let startedAt = typeof starts[0]?.event_created_at === 'string'
-      ? starts[0].event_created_at
-      : null;
-    if (!startedAt) {
-      const events = rows(await this.request(`/rest/v1/tracking_events?${query({
-        package_id: `eq.${values.packageId}`,
-        stage: 'eq.out_for_delivery',
-        select: 'created_at',
-        order: 'created_at.desc',
-        limit: '1',
-      })}`));
-      startedAt = typeof events[0]?.created_at === 'string'
-        ? events[0].created_at
-        : new Date().toISOString();
-    }
-    const result = rows(await this.request(`/rest/v1/live_activity_update_tokens?${query({
-      on_conflict: 'device_id,package_id',
-    })}`, {
-      method: 'POST',
-      body: {
-        device_id: values.deviceId,
-        package_id: values.packageId,
-        activity_id: values.activityId,
-        token: values.token,
-        environment: values.environment,
-        locale: values.locale,
-        started_at: startedAt,
-        last_error: null,
-        updated_at: new Date().toISOString(),
-      },
-      prefer: 'resolution=merge-duplicates,return=representation',
-    }));
-    if (!result[0]) throw new SupabaseError('Supabase did not return the Live Activity update token');
-    return result[0];
-  }
-
-  async deleteLiveActivityUpdateToken(
-    userId: string,
-    installationId: string,
-    activityId: string,
-  ): Promise<void> {
-    const device = await this.getLiveActivityDevice(userId, installationId);
-    if (typeof device?.id !== 'string') return;
-    const params = query({
-      device_id: `eq.${device.id}`,
-      activity_id: `eq.${activityId}`,
-    });
-    await this.request(`/rest/v1/live_activity_update_tokens?${params}`, {
-      method: 'DELETE',
-      prefer: 'return=minimal',
-    });
-  }
-
   /**
    * Each package's newest scans, enough to tell a generated track by (`generatedScans`), a carrier's
    * repeats of a scan (`repeatedScans`), its notices in the stage of the scan before them (`stageNotices`)
@@ -1232,30 +1100,6 @@ export class SupabaseClient {
     return rows(await this.request(`/rest/v1/pending_native_push_notifications?${params}`));
   }
 
-  /** What the apps read to show the parcels under a carrier (`displayedCarrierId`), as parcel rows (`toParcel`). */
-  async shownCarrierRows(packageIds: string[]): Promise<JsonObject[]> {
-    const ids = [...new Set(packageIds)];
-    // A hundred ids a request keeps the address short.
-    const chunks = Array.from({ length: Math.ceil(ids.length / 100) }, (_, index) => ids.slice(index * 100, index * 100 + 100));
-    const found = (await Promise.all(chunks.map(async (chunk) => rows(await this.request(`/rest/v1/packages?${query([
-      ['id', `in.(${chunk.join(',')})`],
-      ['select', 'id,carrier,tracking_number,active_tracking_carrier:carrier_data->>active_tracking_carrier,original_carrier:carrier_data->>original_carrier,served_elsewhere:carrier_data->routing->served_elsewhere'],
-    ])}`))))).flat();
-    return found.map(({ active_tracking_carrier, original_carrier, served_elsewhere, ...row }) => ({
-      ...row,
-      carrier_data: {
-        ...typeof active_tracking_carrier === 'string' ? { active_tracking_carrier } : {},
-        ...typeof original_carrier === 'string' ? { original_carrier } : {},
-        ...isRecord(served_elsewhere) ? { routing: { served_elsewhere } } : {},
-      },
-    }));
-  }
-
-  async listPendingLiveActivityEvents(): Promise<JsonObject[]> {
-    const params = query({ select: '*', order: 'event_created_at.asc', limit: '1000' });
-    return rows(await this.request(`/rest/v1/pending_live_activity_events?${params}`));
-  }
-
   async recordPushDeliveries(subscriptionId: string, eventIds: string[]): Promise<void> {
     if (eventIds.length === 0) return;
     await this.request(`/rest/v1/push_deliveries?${query({
@@ -1269,8 +1113,8 @@ export class SupabaseClient {
 
   /**
    * Lets the notifications announce these stored scans of a package once more:
-   * forgets every push, link alert and Live Activity receipt for them. Returns how
-   * many scans it found.
+   * forgets every push and link alert receipt for them. Returns how many scans it
+   * found.
    */
   async reopenScanAnnouncements(packageId: string, providerEventIds: string[]): Promise<number> {
     if (providerEventIds.length === 0) return 0;
@@ -1297,29 +1141,6 @@ export class SupabaseClient {
     })}`, {
       method: 'POST',
       body: eventIds.map((eventId) => ({ device_id: deviceId, event_id: eventId })),
-      prefer: 'resolution=ignore-duplicates,return=minimal',
-    });
-  }
-
-  async recordLiveActivityDeliveries(values: Array<{
-    deviceId: string;
-    eventId: string;
-    packageId: string;
-    deliveryKind: string;
-    eventCreatedAt: string;
-  }>): Promise<void> {
-    if (values.length === 0) return;
-    await this.request(`/rest/v1/live_activity_event_deliveries?${query({
-      on_conflict: 'device_id,event_id',
-    })}`, {
-      method: 'POST',
-      body: values.map((value) => ({
-        device_id: value.deviceId,
-        event_id: value.eventId,
-        package_id: value.packageId,
-        delivery_kind: value.deliveryKind,
-        event_created_at: value.eventCreatedAt,
-      })),
       prefer: 'resolution=ignore-duplicates,return=minimal',
     });
   }
@@ -1416,29 +1237,6 @@ export class SupabaseClient {
     await this.request(`/rest/v1/native_push_devices?${query({ id: `eq.${deviceId}` })}`, {
       method: 'PATCH',
       body: { ...values, updated_at: new Date().toISOString() },
-      prefer: 'return=minimal',
-    });
-  }
-
-  async updateLiveActivityDevice(deviceId: string, values: JsonObject): Promise<void> {
-    await this.request(`/rest/v1/live_activity_devices?${query({ id: `eq.${deviceId}` })}`, {
-      method: 'PATCH',
-      body: { ...values, updated_at: new Date().toISOString() },
-      prefer: 'return=minimal',
-    });
-  }
-
-  async updateLiveActivityToken(tokenId: string, values: JsonObject): Promise<void> {
-    await this.request(`/rest/v1/live_activity_update_tokens?${query({ id: `eq.${tokenId}` })}`, {
-      method: 'PATCH',
-      body: { ...values, updated_at: new Date().toISOString() },
-      prefer: 'return=minimal',
-    });
-  }
-
-  async deleteLiveActivityTokenById(tokenId: string): Promise<void> {
-    await this.request(`/rest/v1/live_activity_update_tokens?${query({ id: `eq.${tokenId}` })}`, {
-      method: 'DELETE',
       prefer: 'return=minimal',
     });
   }

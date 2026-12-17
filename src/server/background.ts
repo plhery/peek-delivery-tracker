@@ -826,7 +826,6 @@ export function startBackgroundServices(): BackgroundRuntime | null {
     native_push_enabled: Boolean(notifier.native),
     fcm_push_enabled: Boolean(notifier.fcm),
     unifiedpush_push_enabled: Boolean(notifier.unifiedpush),
-    live_activity_push_enabled: Boolean(notifier.liveActivities),
     delivery_email_enabled: Boolean(emails),
   });
   return runtime;

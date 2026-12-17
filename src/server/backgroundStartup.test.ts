@@ -45,13 +45,13 @@ it('sends delivery emails on a deployment without push, and says so at startup',
   vi.stubEnv('CANONICAL_ORIGIN', 'https://peek.example.com');
   const { service } = start().worker;
   // Only the Android app's inbox, which needs nothing but the database.
-  expect(service.notifier).toMatchObject({ web: null, native: null, fcm: null, unifiedpush: null, liveActivities: null });
+  expect(service.notifier).toMatchObject({ web: null, native: null, fcm: null, unifiedpush: null });
   expect(service.notifier!.inbox).not.toBeNull();
   expect(service.emails).toBeInstanceOf(DeliveryEmailService);
   expect(service.emails!.settings).toMatchObject({ host: 'smtp.example.com', origin: 'https://peek.example.com' });
   expect(logged).toHaveBeenCalledExactlyOnceWith('background_services_started', {
     sync_enabled: true, reader_lane: true, web_push_enabled: false, native_push_enabled: false, fcm_push_enabled: false,
-    unifiedpush_push_enabled: false, live_activity_push_enabled: false, delivery_email_enabled: true,
+    unifiedpush_push_enabled: false, delivery_email_enabled: true,
   });
 });
 

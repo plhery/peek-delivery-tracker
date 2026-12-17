@@ -155,16 +155,16 @@ describe('Copy a Mac shows instead of the iPad\'s', () => {
   const catalogs = {
     en: {
       'native.openSettings': 'Open iPhone Settings', 'native.openSettings.ipad': 'Open iPad Settings',
-      'native.openSettings.mac': 'Open System Settings', 'liveActivity.systemDisabled.ipad': 'Off on this iPad',
+      'native.openSettings.mac': 'Open System Settings',
     },
     it: {
       'native.openSettings': 'Apri Impostazioni', 'native.openSettings.ipad': 'Apri Impostazioni',
-      'native.openSettings.mac': 'Apri Impostazioni di Sistema', 'liveActivity.systemDisabled.ipad': 'Disattivate su iPad',
+      'native.openSettings.mac': 'Apri Impostazioni di Sistema',
     },
   };
-  const keys = new Set(['native.openSettings', 'liveActivity.systemDisabled']);
+  const keys = new Set(['native.openSettings']);
 
-  it('passes a key with a Mac variant in every language, and copy only an iPhone or an iPad shows', () => {
+  it('passes a key with a Mac variant in every language', () => {
     assert.deepEqual(keysWithoutAMacVariant(keys, catalogs), []);
   });
 

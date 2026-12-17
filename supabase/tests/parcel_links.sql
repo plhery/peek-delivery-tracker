@@ -719,8 +719,7 @@ begin
   if not exists (select 1 from public.pending_push_notifications where package_id = copy_package)
       or not exists (select 1 from public.pending_native_push_notifications where package_id = copy_package)
       or exists (select 1 from public.pending_push_notifications where package_id = copy_source)
-      or exists (select 1 from public.pending_native_push_notifications where package_id = copy_source)
-      or exists (select 1 from public.pending_live_activity_events where package_id = copy_source) then
+      or exists (select 1 from public.pending_native_push_notifications where package_id = copy_source) then
     raise exception 'A one-off parcel reached a push queue, or a kept one did not';
   end if;
 

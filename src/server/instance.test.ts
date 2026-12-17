@@ -53,7 +53,6 @@ it('tells an app the sign-in the page offers and the apps the server sends alert
     new WebPushNotificationService({} as never, vapid.publicKey, vapid.privateKey, 'mailto:peek@example.com'),
     new NativePushNotificationService({} as never, 'TEAM', 'KEY', apns, 'com.example.parcels'),
     null,
-    null,
     new FcmPushNotificationService({} as never, 'parcels-example', 'sender@parcels-example.iam.gserviceaccount.com', fcm),
   );
   expect(instanceDescription(auth, push, env({ SITE_NAME: 'Parcels' }))).toEqual({

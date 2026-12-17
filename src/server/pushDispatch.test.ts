@@ -3,7 +3,6 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as observability from './observability';
 import {
   CompositePushNotificationService,
-  DeliveryLiveActivityNotificationService,
   FcmPushNotificationService,
   NativePushNotificationService,
   WebPushNotificationService,
@@ -56,7 +55,7 @@ function database(rows: JsonObject[]) {
 function server(client: ReturnType<typeof database>['client'], sending?: Promise<void>, lease = true) {
   const web = new WebPushNotificationService(client as never, 'public-key', 'private-key', 'https://delivery.example', () => now);
   const send = vi.spyOn(web, 'send').mockImplementation(async () => { await sending; });
-  const push = new CompositePushNotificationService(web, null, null, null, null, lease ? new WorkerLease(client, 'push_dispatch') : null);
+  const push = new CompositePushNotificationService(web, null, null, null, lease ? new WorkerLease(client, 'push_dispatch') : null);
   return { push, send };
 }
 
@@ -219,23 +218,5 @@ describe('a send that ends as the server stops', () => {
     await expect(service.dispatch(signal)).rejects.toBe(draining);
     expect(send).toHaveBeenCalledOnce();
     expect(client.recordNativePushDeliveries).toHaveBeenCalledExactlyOnceWith('device-1', ['event-1']);
-  });
-
-  it('is recorded for a Live Activity, and the next scan waits', async () => {
-    const activity = (eventId: string, packageId: string) => ({ ...scan(eventId, packageId), stage: 'out_for_delivery', push_to_start_token: 'ab'.repeat(32) });
-    const client = {
-      listPendingLiveActivityEvents: vi.fn().mockResolvedValue([activity('event-1', 'package-1'), activity('event-2', 'package-2')]),
-      recordLiveActivityDeliveries: vi.fn().mockResolvedValue(undefined),
-      updateLiveActivityDevice: vi.fn().mockResolvedValue(undefined),
-    };
-    const native = new NativePushNotificationService(client as never, 'TEAM', 'KEY', apnsKey, 'com.example.delivery', () => now / 1_000);
-    const live = new DeliveryLiveActivityNotificationService(client as never, native);
-    const { signal, stop } = stopping();
-    const send = vi.spyOn(live, 'send').mockImplementation(stop);
-    await expect(live.dispatch(signal)).rejects.toBe(draining);
-    expect(send).toHaveBeenCalledOnce();
-    expect(client.recordLiveActivityDeliveries).toHaveBeenCalledExactlyOnceWith([
-      expect.objectContaining({ eventId: 'event-1', deliveryKind: 'start' }),
-    ]);
   });
 });

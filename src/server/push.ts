@@ -9,15 +9,13 @@ import { DateTime, FixedOffsetZone, IANAZone, type Zone } from 'luxon';
 import webpush from 'web-push';
 import { countryName, trackingPlace } from 'universal-parcel-scraper/app';
 import { locatePlace } from 'universal-parcel-scraper/places';
-import { CARRIER_CAPABILITIES, type ApiPackageRow, type ApiParcelAlertPreset } from '../generated/apiContract';
-import { displayedCarrierId } from '../lib/carriers';
+import { CARRIER_CAPABILITIES, type ApiParcelAlertPreset } from '../generated/apiContract';
 import { dayAndTime } from '../lib/format';
 import { catalogLanguage, tagLocale, type Locale } from '../lib/locale';
 import { deliveryWallClock, languageTags } from '../lib/messages';
 import { ALERT_PRESET_STAGES } from '../lib/notificationPresets';
 import type { PushKind } from '../lib/pushKinds';
 import { romanisesPlace } from '../lib/scanPlace';
-import { toParcel } from '../store/apiRepo';
 import { capitalized } from '../peek/parcel/summary';
 import { namesRecipient, PRIVATE_CARRIER_DATA, privateValues } from './privateDetails';
 import { FCMAuthError, FcmClient, FCMError, fcmTokenGone } from './fcm';
@@ -565,8 +563,8 @@ export interface PushSummary {
   distributorFailed?: number;
 }
 
-/** An account's browsers, its iPhones, its Live Activities, and the alerts of parcel links over either push. */
-export type PushChannel = 'web' | 'native' | 'live_activity' | 'link_alert';
+/** An account's browsers, its phones, and the alerts of parcel links over either push. */
+export type PushChannel = 'web' | 'native' | 'link_alert';
 
 function emptySummary(): PushSummary {
   return { attempted: 0, sent: 0, failed: 0, expired: 0 };
@@ -584,8 +582,8 @@ function stringField(row: JsonObject, name: string): string {
 }
 
 /**
- * The carrier's name as the app writes it on the activities it starts, in the reader's language: the catalog's, and for
- * an id the catalog does not hold, the unknown carrier's, as the apps name it, never the bare id.
+ * The carrier's name as the apps write it, in the reader's language: the catalog's, and for an id the catalog does not
+ * hold, the unknown carrier's, as the apps name it, never the bare id.
  */
 function carrierDisplayName(value: unknown, locale: Locale): string {
   const carrier = typeof value === 'string' ? value : '';
@@ -719,24 +717,6 @@ function expectedDelivery(
   // The last day of a window is its whole day: the time it ends by says nothing of when the parcel comes.
   const shown = start && start.day.toISODate()! < end.day.toISODate()! ? '' : time;
   return { date: shown ? dayAndTime(day.text, shown, tag) : day.text, form: day.relative ? 'day' : 'date' };
-}
-
-/**
- * When a parcel is expected, as a notification writes it: "tomorrow, 09:00–12:00". Empty for a day that has passed,
- * and for a parcel out for delivery that the carrier gives no hours today for.
- */
-export function notificationExpectedDelivery(
-  value: unknown,
-  locale = 'en',
-  timezone = 'Europe/Zurich',
-  now = Date.now(),
-  from: unknown = null,
-  stage = '',
-  ownClock = false,
-): string {
-  const expected = expectedDelivery(value, from, stage, notificationLocale(locale), timezone, now, ownClock);
-  if (!expected) return '';
-  return expected.to ? `${expected.date} – ${expected.to}` : expected.date;
 }
 
 /**
@@ -1025,16 +1005,6 @@ async function scanNews(client: SupabaseServiceClient, batches: readonly JsonObj
       ...repeatedScans(scans.map((scan) => ({ ...scan, at: Date.parse(scan.occurredAt), location: scan.location?.trim() ?? '' })), waiting)]);
   };
   return { known, recent, notices };
-}
-
-/**
- * The carrier each parcel's cards and widgets show it under (`displayedCarrierId`), which its Live Activity names too: the
- * one a handoff tracks it with, or the first of linked numbers. None when the parcels cannot be read.
- */
-async function shownCarriers(client: SupabaseServiceClient, batches: readonly JsonObject[][]): Promise<Map<string, string>> {
-  const parcels = batchParcels(batches);
-  const rows = parcels.length ? await orNone(() => client.shownCarrierRows(parcels), []) : [];
-  return new Map(rows.map((row) => [stringField(row, 'id'), displayedCarrierId(toParcel(row as unknown as ApiPackageRow))]));
 }
 
 /**
@@ -1757,7 +1727,7 @@ abstract class AppPushNotificationService {
       signal?.throwIfAborted();
       const newest = announcedScan(events, times);
       const deviceId = stringField(events[0]!, 'device_id');
-      if (!newest || newest.live_activity_delivered === true || putAway(newest, times)
+      if (!newest || putAway(newest, times)
         || isOldNews(newest, times, this.now() * 1_000)) {
         await this.client.recordNativePushDeliveries(
           deviceId,
@@ -1959,7 +1929,7 @@ export class NativePushNotificationService extends AppPushNotificationService {
 /**
  * The Android app's notifications, through Firebase Cloud Messaging. Each is a data message
  * the app writes itself (`fcmData`), sent at high priority and kept a day. Parcel and link alerts
- * queue independently while the device is offline. Live Activities stay the iPhone's.
+ * queue independently while the device is offline.
  */
 export class FcmPushNotificationService extends AppPushNotificationService {
   readonly transport = 'fcm';
@@ -2112,223 +2082,8 @@ export class InboxPushNotificationService extends AppPushNotificationService {
   }
 }
 
-type LiveActivityDeliveryKind = 'start' | 'update' | 'end';
-
-/**
- * Whether a scan out for delivery is from a round that is over, too old to start a Live Activity: its day has ended
- * on the clock its time states (`event_time`, "…T17:00:00+01:00"; a "Z" or "-00:00" states none), as the round's day
- * the apps go by (`delivery_round_over_at`), or else it is more than a day old, as for the other notifications
- * (`isOldNews`), or two days for a scan without a clock. The app would end such an activity as soon as it ran
- * (`isOnDeliveryRound`).
- */
-export function pastRound(row: JsonObject, now: number): boolean {
-  const time = typeof row.event_time === 'string' ? row.event_time.trim() : '';
-  const stated = row.event_has_time !== false && /T[\d:.]+(?:\+\d{2}:?\d{2}|-(?!00:?00$)\d{2}:?\d{2})$/.test(time)
-    ? DateTime.fromISO(time, { setZone: true }) : null;
-  if (stated?.isValid && now >= stated.startOf('day').plus({ days: 1 }).toMillis()) return true;
-  return Date.parse(stringField(row, 'occurred_at')) < now - (row.event_has_time === false ? 2 : 1) * DAY_MS;
-}
-
-const LIVE_ACTIVITY_PHASES = new Set([
-  'out_for_delivery',
-  'exception',
-  'delivered',
-  'failed_attempt',
-  'ready_for_pickup',
-  'returned',
-]);
-
-export class DeliveryLiveActivityNotificationService {
-  constructor(
-    readonly client: SupabaseServiceClient,
-    readonly apns: NativePushNotificationService,
-  ) {}
-
-  async dispatch(signal?: AbortSignal): Promise<PushSummary> {
-    signal?.throwIfAborted();
-    const grouped = new Map<string, JsonObject[]>();
-    for (const row of await this.client.listPendingLiveActivityEvents()) {
-      const key = JSON.stringify([stringField(row, 'device_id'), stringField(row, 'package_id')]);
-      grouped.set(key, [...(grouped.get(key) ?? []), row]);
-    }
-    const summary = emptySummary();
-    const [news, shown] = await Promise.all([scanNews(this.client, [...grouped.values()]), shownCarriers(this.client, [...grouped.values()])]);
-    const record = (events: readonly JsonObject[], kind: LiveActivityDeliveryKind) => this.client.recordLiveActivityDeliveries(
-      events.map((event) => ({
-        deviceId: stringField(event, 'device_id'),
-        eventId: stringField(event, 'event_id'),
-        packageId: stringField(event, 'package_id'),
-        deliveryKind: kind,
-        eventCreatedAt: stringField(event, 'event_created_at'),
-      })),
-    );
-    for (const events of grouped.values()) {
-      signal?.throwIfAborted();
-      // A copy or repeat of a scan the parcel had moves no activity: one in another stage would end it.
-      const newest = announcedScan(events, news);
-      if (!newest) {
-        // Recorded as updates, the batch holds back no later start.
-        await record(events, 'update');
-        continue;
-      }
-      const kind = this.deliveryKind(newest);
-      if (!kind) continue;
-      // A scan out for delivery on a round that is over, such as the history of a parcel just added, starts nothing.
-      // Recorded as updates, as a start sent would be, the batch leaves the parcel's native alerts as they were.
-      if (kind === 'start' && pastRound(newest, this.apns.now() * 1_000)) {
-        await record(events, 'update');
-        continue;
-      }
-      const deviceId = stringField(newest, 'device_id');
-      const updateTokenId = stringField(newest, 'update_token_id');
-      summary.attempted += 1;
-      try {
-        const told = toldScan(newest, events, news);
-        const carrier = shown.get(stringField(newest, 'package_id'));
-        await this.send(carrier ? { ...told, shown_carrier: carrier } : told, kind);
-        // Sent is recorded, even while the server stops: the scan must not go out twice.
-        await record(events, kind);
-        if (kind === 'end' && updateTokenId) {
-          await this.client.deleteLiveActivityTokenById(updateTokenId);
-        } else if (updateTokenId) {
-          await this.client.updateLiveActivityToken(updateTokenId, {
-            last_success_at: new Date().toISOString(),
-            last_error: null,
-          });
-        } else {
-          await this.client.updateLiveActivityDevice(deviceId, {
-            last_success_at: new Date().toISOString(),
-            last_error: null,
-          });
-        }
-        summary.sent += 1;
-      } catch (error) {
-        signal?.throwIfAborted();
-        if (this.apns.isExpired(error)) {
-          if (updateTokenId) await this.client.deleteLiveActivityTokenById(updateTokenId);
-          else {
-            await this.client.updateLiveActivityDevice(deviceId, {
-              disabled_at: new Date().toISOString(),
-              last_error: 'ActivityKit token expired',
-            });
-          }
-          summary.expired += 1;
-        } else {
-          logDeliveryFailure('live_activity', error);
-          if (updateTokenId) {
-            await this.client.updateLiveActivityToken(updateTokenId, {
-              last_error: 'Live Activity delivery failed',
-            });
-          } else {
-            await this.client.updateLiveActivityDevice(deviceId, {
-              last_error: 'Live Activity delivery failed',
-            });
-          }
-          summary.failed += 1;
-        }
-      }
-    }
-    return summary;
-  }
-
-  deliveryKind(row: JsonObject): LiveActivityDeliveryKind | null {
-    const hasUpdateToken = Boolean(stringField(row, 'update_token'));
-    if (stringField(row, 'stage') === 'out_for_delivery') {
-      return hasUpdateToken ? 'update' : 'start';
-    }
-    return hasUpdateToken ? 'end' : null;
-  }
-
-  async send(row: JsonObject, kind = this.deliveryKind(row)): Promise<void> {
-    if (!kind) return;
-    const environment = stringField(row, 'environment') || 'production';
-    const host = environment === 'development'
-      ? 'api.sandbox.push.apple.com'
-      : 'api.push.apple.com';
-    const token = kind === 'start'
-      ? stringField(row, 'push_to_start_token')
-      : stringField(row, 'update_token');
-    const response = await postApns(
-      host,
-      `/3/device/${token}`,
-      {
-        authorization: `bearer ${await this.apns.providerToken()}`,
-        'apns-topic': `${this.apns.bundleId}.push-type.liveactivity`,
-        'apns-push-type': 'liveactivity',
-        'apns-priority': '10',
-        'apns-expiration': String(Math.floor(this.apns.now()) + 3_600),
-        'content-type': 'application/json',
-      },
-      this.payload(row, kind),
-      15_000,
-    );
-    if (response.status !== 200) throw new APNsError(response.status, response.reason);
-  }
-
-  payload(row: JsonObject, kind: LiveActivityDeliveryKind): JsonObject {
-    const timestamp = Math.floor(this.apns.now());
-    const parcelId = stringField(row, 'package_id');
-    const locale = this.apns.locale(row);
-    const stage = stringField(row, 'stage');
-    // The words the app writes on the activities it starts itself.
-    const status = appWord(locale, `stage.${stage}`) ?? pushCopy(locale).update!;
-    // Out for delivery, only the hours the carrier gives for today.
-    const expected = notificationExpectedDelivery(
-      row.expected_delivery,
-      locale,
-      stringField(row, 'timezone') || 'Europe/Zurich',
-      timestamp * 1_000,
-      row.expected_delivery_from,
-      stage,
-      row.timezone_chosen === false,
-    );
-    const phase = LIVE_ACTIVITY_PHASES.has(stage) ? stage : 'ended';
-    const contentState: JsonObject = {
-      parcel: {
-        id: parcelId,
-        label: notificationText(row.label || appWord(locale, 'common.parcel'), 80),
-        // The carrier its cards and widgets show it under (`shownCarriers`), else the one it is filed under.
-        carrier: notificationText(carrierDisplayName(row.shown_carrier ?? row.carrier, locale), 80),
-        status: notificationText(status, 80),
-        // Older app versions already suppress a detail equal to the status.
-        detail: notificationText(stage === 'out_for_delivery' && expected ? expected : status, 100),
-        phase,
-      },
-      languageCode: locale,
-    };
-    const aps: JsonObject = {
-      timestamp,
-      event: kind,
-      'content-state': contentState,
-      'relevance-score': stage === 'out_for_delivery' ? 0.8 : 1,
-    };
-    if (kind === 'start') {
-      aps['attributes-type'] = 'DeliveryActivityAttributes';
-      aps.attributes = { parcelID: parcelId };
-      aps['input-push-token'] = 1;
-      aps['stale-date'] = timestamp + 30 * 60;
-      aps.alert = {
-        title: notificationTitle(row, locale),
-        body: notificationBody(row, locale, timestamp * 1_000),
-      };
-    } else if (kind === 'update') {
-      aps['stale-date'] = timestamp + 30 * 60;
-    } else {
-      const graceSeconds = stage === 'failed_attempt' || stage === 'ready_for_pickup' || stage === 'exception'
-        ? 60 * 60
-        : LIVE_ACTIVITY_PHASES.has(stage) ? 30 * 60 : -1;
-      aps['dismissal-date'] = timestamp + graceSeconds;
-      aps.alert = {
-        title: notificationTitle(row, locale),
-        body: notificationBody(row, locale, timestamp * 1_000),
-      };
-    }
-    return { aps };
-  }
-}
-
 /** Logs what the push service said about a send that failed, without its endpoint or token. */
-function logDeliveryFailure(channel: 'web' | 'native' | 'live_activity', error: unknown, transport?: NativeTransport): void {
+function logDeliveryFailure(channel: 'web' | 'native', error: unknown, transport?: NativeTransport): void {
   const status = typeof error === 'object' && error !== null && 'statusCode' in error ? Number(error.statusCode) : null;
   logOperationalEvent('push_delivery_failed', {
     channel,
@@ -2352,7 +2107,6 @@ export class CompositePushNotificationService {
   constructor(
     readonly web: WebPushNotificationService | null,
     readonly native: NativePushNotificationService | null,
-    readonly liveActivities: DeliveryLiveActivityNotificationService | null,
     readonly linkAlerts: ParcelLinkAlertService | null = null,
     readonly fcm: FcmPushNotificationService | null = null,
     /** Taken for each dispatch, so that two servers never send the same scans. */
@@ -2385,8 +2139,8 @@ export class CompositePushNotificationService {
     // Accounts first: a parcel link's alerts come on top of its owner's notifications. The iPhone's
     // and Android's sends all count as native.
     const channels = [
-      ['live_activity', this.liveActivities], ['web', this.web], ['native', this.native], ['native', this.fcm],
-      ['native', this.unifiedpush], ['native', this.inbox], ['link_alert', this.linkAlerts],
+      ['web', this.web], ['native', this.native], ['native', this.fcm], ['native', this.unifiedpush], ['native', this.inbox],
+      ['link_alert', this.linkAlerts],
     ] as const;
     const add = (channel: PushChannel, summary: PushSummary) => {
       combined.attempted += summary.attempted;
@@ -2465,7 +2219,6 @@ export function pushServices(client: SupabaseServiceClient): CompositePushNotifi
       service: new CompositePushNotificationService(
         web,
         native,
-        native ? new DeliveryLiveActivityNotificationService(client, native) : null,
         new ParcelLinkAlertService(web, native, fcm, unifiedpush, inbox),
         fcm,
         new WorkerLease(client, 'push_dispatch'),

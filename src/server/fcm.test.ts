@@ -324,7 +324,6 @@ describe('FCM on this server', () => {
     expect(push.fcm).toBeInstanceOf(FcmPushNotificationService);
     expect(push.fcm!.fcm.projectId).toBe(projectId);
     expect(push.native).toBeNull();
-    expect(push.liveActivities).toBeNull();
     expect(push.linkAlerts).toMatchObject({ web: null, native: null, fcm: push.fcm });
   });
 
@@ -339,7 +338,7 @@ describe('FCM on this server', () => {
 
   it('counts Android\'s sends as native, beside the iPhone\'s', async () => {
     const channel = (sent: number) => ({ dispatch: async () => ({ attempted: sent, sent, failed: 0, expired: 0 }) }) as never;
-    const composite = new CompositePushNotificationService(null, channel(1), null, null, channel(2));
+    const composite = new CompositePushNotificationService(null, channel(1), null, channel(2));
     expect(await composite.dispatch()).toEqual({ attempted: 3, sent: 3, failed: 0, expired: 0, sentByChannel: { native: 3 } });
   });
 });

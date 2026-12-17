@@ -1,6 +1,5 @@
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { POST as watchLiveActivity } from '../../app/api/live-activities/activities/route';
 import { DELETE as archive, PATCH as rename } from '../../app/api/packages/[id]/route';
 import { PATCH as changeCarrier } from '../../app/api/packages/[id]/carrier/route';
 import { DELETE as unmarkDelivered, PUT as markDelivered } from '../../app/api/packages/[id]/delivered/route';
@@ -14,10 +13,6 @@ import * as metrics from './metrics';
 import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
 
 vi.mock('./background', () => ({ wakeSyncWorker: vi.fn() }));
-vi.mock('./push', async (original) => ({
-  ...await original<typeof import('./push')>(),
-  pushServices: () => ({ liveActivities: {} }),
-}));
 
 // Synthetic identifiers only. The stale id is the parcel's own before it was merged into the kept one.
 const userId = '5e000000-0000-4000-a000-000000000001';
@@ -128,25 +123,6 @@ it('shares, reads and stops sharing the parcel a stale id was merged into', asyn
   shared.mockClear();
   expect((await call(share, 'PUT', { gift: false }, '5e000000-0000-4000-a000-000000000009', '/share')).status).toBe(404);
   expect(shared).not.toHaveBeenCalled();
-});
-
-it('follows a Live Activity started under a stale id on the parcel it was merged into', async () => {
-  vi.spyOn(SupabaseServiceClient.prototype, 'getLiveActivityDevice').mockResolvedValue({ id: '5e000000-0000-4000-a000-000000000005', environment: 'production' });
-  const stored = vi.spyOn(SupabaseServiceClient.prototype, 'upsertLiveActivityUpdateToken').mockResolvedValue({});
-  const response = await watchLiveActivity(new NextRequest('https://delivery.example/api/live-activities/activities', {
-    method: 'POST',
-    headers: { Authorization: 'Bearer synthetic-token', 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      installationId: '5e000000-0000-4000-a000-000000000006',
-      token: 'ab'.repeat(32),
-      environment: 'production',
-      locale: 'en',
-      activityId: 'activity-1',
-      parcelId: staleId,
-    }),
-  }), { params: Promise.resolve({}) });
-  expect(response.status).toBe(201);
-  expect(stored).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ packageId: keptId, activityId: 'activity-1' }));
 });
 
 it('answers 404 when the database finds no such parcel, and 502 when a function or route is missing', async () => {

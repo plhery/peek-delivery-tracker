@@ -4166,7 +4166,7 @@ describe('TrackingSyncService', () => {
     answer({ status: 'in_transit' });
     // The run's own dispatch follows the reconciliation, and the counts add up, each channel's too.
     await expect(running).resolves.toMatchObject({ checked: 2, updated: 2, notifications_sent: 2, emails_sent: 2,
-      notifications_sent_web: 2, notifications_sent_native: 0, notifications_sent_live_activity: 0, notifications_sent_link_alert: 0 });
+      notifications_sent_web: 2, notifications_sent_native: 0, notifications_sent_link_alert: 0 });
     expect(notifier.dispatch).toHaveBeenCalledTimes(2);
     expect(notifier.dispatch.mock.invocationCallOrder[1]).toBeGreaterThan(client.autoLinkPackages.mock.invocationCallOrder.at(-1)!);
   });

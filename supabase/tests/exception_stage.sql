@@ -3,8 +3,6 @@ begin;
 
 insert into auth.users (id, email)
 values ('97000000-0000-0000-0000-000000000001', 'exception-stage@example.invalid');
-insert into auth.sessions (id, user_id)
-values ('97000000-0000-0000-0000-000000000001', '97000000-0000-0000-0000-000000000001');
 set local role service_role;
 
 insert into public.packages (id, user_id, tracking_number, carrier, current_stage, sync_status)
@@ -23,17 +21,6 @@ insert into public.push_subscriptions (id, user_id, endpoint, p256dh, auth, subs
 values ('97000000-0000-0000-0000-000000000004', '97000000-0000-0000-0000-000000000001',
   'https://fcm.googleapis.com/fcm/send/exception-stage', 'test-key', 'test-auth',
   now() - interval '1 day');
-
-insert into public.live_activity_devices (
-  id, session_id, user_id, installation_id, token, environment, subscribed_at
-) values ('97000000-0000-0000-0000-000000000005', '97000000-0000-0000-0000-000000000001',
-  '97000000-0000-0000-0000-000000000001', '97000000-0000-0000-0000-000000000007',
-  repeat('93', 32), 'development', now() - interval '1 day');
-insert into public.live_activity_update_tokens (
-  id, device_id, package_id, activity_id, token, environment, started_at
-) values ('97000000-0000-0000-0000-000000000006', '97000000-0000-0000-0000-000000000005',
-  '97000000-0000-0000-0000-000000000002', 'exception-test', repeat('92', 32),
-  'development', now() - interval '1 day');
 
 do $$
 declare
@@ -95,17 +82,6 @@ begin
       and stage = 'exception'
   ) then
     raise exception 'An exception update was not queued for a default subscriber';
-  end if;
-
-  -- A running Live Activity learns about the problem and is then ended,
-  -- exactly as it is for a failed delivery attempt.
-  if not exists (
-    select 1 from public.pending_live_activity_events
-    where event_id = '97000000-0000-0000-0000-000000000003'
-      and update_token_id = '97000000-0000-0000-0000-000000000006'
-      and stage = 'exception'
-  ) then
-    raise exception 'An exception update was not queued to end a Live Activity';
   end if;
 end;
 $$;

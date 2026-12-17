@@ -817,15 +817,15 @@ describe('alerts beside the account notifications', () => {
   it('sends link alerts on top of the account channels, after them', async () => {
     const order: string[] = [];
     const channel = (name: string, sent: number) => ({ dispatch: async () => { order.push(name); return summary(sent); } }) as never;
-    const composite = new CompositePushNotificationService(channel('web', 2), channel('native', 1), channel('live', 0), channel('links', 3));
-    expect(await composite.dispatch()).toEqual({ ...summary(6), sentByChannel: { live_activity: 0, web: 2, native: 1, link_alert: 3 } });
-    expect(order).toEqual(['live', 'web', 'native', 'links']);
+    const composite = new CompositePushNotificationService(channel('web', 2), channel('native', 1), channel('links', 3));
+    expect(await composite.dispatch()).toEqual({ ...summary(6), sentByChannel: { web: 2, native: 1, link_alert: 3 } });
+    expect(order).toEqual(['web', 'native', 'links']);
   });
 
   it('still sends account notifications when the alert queue fails', async () => {
     const outage = new Error('relation "pending_parcel_link_alerts" does not exist');
     const composite = new CompositePushNotificationService(
-      { dispatch: async () => summary(2) } as never, null, null, { dispatch: async () => { throw outage; } } as never,
+      { dispatch: async () => summary(2) } as never, null, { dispatch: async () => { throw outage; } } as never,
     );
     await expect(composite.dispatch()).rejects.toMatchObject({ errors: [outage], summary: { ...summary(2), sentByChannel: { web: 2 } } });
   });
@@ -833,7 +833,7 @@ describe('alerts beside the account notifications', () => {
   it('counts the alerts a dispatch sent before part of it failed', async () => {
     const partial = new PushDispatchError([new Error('The delivery database is unreachable')], summary(1));
     const composite = new CompositePushNotificationService(
-      { dispatch: async () => summary(2) } as never, null, null, { dispatch: async () => { throw partial; } } as never,
+      { dispatch: async () => summary(2) } as never, null, { dispatch: async () => { throw partial; } } as never,
     );
     await expect(composite.dispatch()).rejects.toMatchObject({
       errors: [partial], summary: { ...summary(3), sentByChannel: { web: 2, link_alert: 1 } },

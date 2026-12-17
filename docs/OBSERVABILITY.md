@@ -988,7 +988,7 @@ Key JSON events:
   review's lookups behind schedule;
 - `sync_job_completed` (by `job_id`): the job's `SyncSummary` counts
   ([contracts/openapi.json](../contracts/openapi.json)), with what each push channel sent
-  (`web`, `native` for the iPhone and Android apps, `live_activity`, `link_alert`) beside the
+  (`web`, `native` for the iPhone and Android apps, `link_alert`) beside the
   `notifications_sent` total, and `lane` `readers` when the readers' lane ran it;
 - `sync_job_failed`, `sync_job_finish_failed` (by `job_id`), the first with `lane` too. Alert on these. A scheduled
   run whose worker died three times is logged as failed by the next run, with
@@ -1073,8 +1073,8 @@ Key JSON events:
   tried again. `app_build_record_failed`, `app_notice_switches_failed`,
   `app_notice_sweep_failed` and `app_build_retention_failed` (warnings) when the database
   did not answer.
-- `push_delivery_failed`: a notification the push service did not take, by `channel` (`web`,
-  `native` or `live_activity`) and, for `native`, its `transport` (`apns`, `fcm`,
+- `push_delivery_failed`: a notification the push service did not take, by `channel` (`web`
+  or `native`) and, for `native`, its `transport` (`apns`, `fcm`,
   `unifiedpush` or `inbox`), with its HTTP `status`, the `reason` APNs or FCM gave (FCM's
   error code, or Google's OAuth error when the service account was refused), or
   `payload_too_large` when a UnifiedPush distributor answered 413 and `non_public_address`
@@ -1484,7 +1484,7 @@ own refusal. The dashboard's failure panels leave these answers out.
 | `parcel_share_total` (kind, change) | Sharing `started`, `changed` (what the link shows) or `stopped`, through a `lookup`'s link or an `account`'s |
 | `parcel_alert_set_total` (outcome, app) | Requests to turn on an alert for a link, from a browser (`web`), the iPhone app (`ios`) or the Android app (`android`): `added`, `updated`, `full` (ten already), `finished` (journey over), `stopped`, `unavailable` |
 | `parcel_alert_sent_total` (outcome, app) | Batches of new scans per alert, to a browser (`web`), the iPhone app (`ios`) or the Android app (`android`): `sent`, `skipped` (not in its preset, backfilled, known when the parcel was added, more than a day old, a generated track's move, or a browser or phone an account with the parcel already notifies), `failed`, `expired` (the push service, APNs, FCM or a UnifiedPush distributor says the subscription, token or endpoint is gone) |
-| `account_push_sent_total` (outcome, app, transport) | Batches of an account's new scans per browser (`web`), iPhone (`ios`) or Android phone (`android`) it gets notifications on, by the transport they went by (`webpush`, `apns`, `fcm`, `unifiedpush`, or `inbox`, which the Android app reads itself): `sent`, `skipped` (repeats or copies of scans it had, backfilled, known when the parcel was added, more than a day old, a generated track's move, the parcel put away, or already shown by the iPhone's Live Activity), `failed` (tried again by the next check), `expired` (the push service, APNs, FCM or a UnifiedPush distributor says the subscription, token or endpoint is gone, or a UnifiedPush distributor refused every send for half a day) |
+| `account_push_sent_total` (outcome, app, transport) | Batches of an account's new scans per browser (`web`), iPhone (`ios`) or Android phone (`android`) it gets notifications on, by the transport they went by (`webpush`, `apns`, `fcm`, `unifiedpush`, or `inbox`, which the Android app reads itself): `sent`, `skipped` (repeats or copies of scans it had, backfilled, known when the parcel was added, more than a day old, a generated track's move, or the parcel put away), `failed` (tried again by the next check), `expired` (the push service, APNs, FCM or a UnifiedPush distributor says the subscription, token or endpoint is gone, or a UnifiedPush distributor refused every send for half a day) |
 | `parcel_alert_removed_total` (reason) | Alerts ended: `asked`, `delivered` (journey over), `expired`, `failed` (three failed sends in a row) |
 | `parcel_feedback_total` (answer, via, app, outcome) | What readers say of a parcel: `right`, `wrong`, `found_elsewhere` or `not_received`, through an `account` or a `link`, from `web`, `ios`, `android` or `assistant` (a connected assistant reporting that the carrier's own website shows otherwise, always `wrong`). `stored`, `replaced` (a note followed its reason), `full` (twenty answers for the number that day) or `closed` (too late to add to) |
 | `provider_input_total` (provider, step) | Whether relaying a provider's postcode request pays off: a parcel starts asking its owner for a postcode, or to check the one it holds (`asked`), the owner gives one (`supplied`, at the next check when given in the carrier's field), then each lookup made with it, or with one given in the carrier's field that check's lookups: `history`, `still_required`, `no_history` or `failed`. Every provider receives the postcode; supported sources can submit it |

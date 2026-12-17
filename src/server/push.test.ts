@@ -6,7 +6,6 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { stubPeekEnv } from '../test/peekEnv';
 import {
   CompositePushNotificationService,
-  DeliveryLiveActivityNotificationService,
   NativePushNotificationService,
   PushDispatchError,
   WebPushNotificationService,
@@ -26,7 +25,6 @@ const native = new NativePushNotificationService(
 const web = new WebPushNotificationService(
   {} as never, 'public-key', 'private-key', 'https://delivery.example', () => now,
 );
-const live = new DeliveryLiveActivityNotificationService({} as never, native);
 const delivered: JsonObject = {
   label: 'Coffee beans',
   package_id: 'package-1',
@@ -44,9 +42,8 @@ function alert(payload: JsonObject): JsonObject {
 }
 
 describe('friendly parcel notifications', () => {
-  it.each(['web', 'native', 'live'])('leads with the news, then names the parcel and when it arrived, for %s alerts', (channel) => {
-    const payload = channel === 'web' ? web.payload(delivered)
-      : alert(channel === 'native' ? native.eventPayload(delivered) : live.payload(delivered, 'end'));
+  it.each(['web', 'native'])('leads with the news, then names the parcel and when it arrived, for %s alerts', (channel) => {
+    const payload = channel === 'web' ? web.payload(delivered) : alert(native.eventPayload(delivered));
     expect(payload).toMatchObject({
       title: 'It’s arrived', body: 'Coffee beans · delivered at 14:32',
     });
@@ -59,7 +56,7 @@ describe('friendly parcel notifications', () => {
 
   it('says a parcel collected from its pickup point was picked up, on every channel and on the device\'s clock', () => {
     const collected = { ...delivered, collected: true };
-    for (const payload of [web.payload(collected), alert(native.eventPayload(collected)), alert(live.payload(collected, 'end'))]) {
+    for (const payload of [web.payload(collected), alert(native.eventPayload(collected))]) {
       expect(payload).toMatchObject({ title: 'Picked up', body: 'Coffee beans · picked up at 14:32' });
     }
     expect(web.payload(collected)).toMatchObject({
@@ -197,20 +194,11 @@ describe('friendly parcel notifications', () => {
     expect(web.payload({ ...delivered, stage }).body).toBe(body);
   });
 
-  it('ends a Live Activity on a reported problem, with the missed-attempt grace period', () => {
-    const row = { ...delivered, stage: 'exception', update_token: 'a'.repeat(64) };
-    expect(live.deliveryKind(row)).toBe('end');
-    const aps = live.payload(row, 'end').aps as JsonObject;
-    expect(((aps['content-state'] as JsonObject).parcel as JsonObject).phase).toBe('exception');
-    expect(aps['dismissal-date'])
-      .toBe((live.payload({ ...row, stage: 'failed_attempt' }, 'end').aps as JsonObject)['dismissal-date']);
-  });
-
   it('gives a parcel out for delivery only the hours the carrier gives for today', () => {
     const row = { ...delivered, stage: 'out_for_delivery', expected_delivery_changed: false };
     const slot = { ...row, expected_delivery: '2026-09-07 14:00–16:00' };
     expect(web.payload(slot).body).toBe('Coffee beans · arriving today, 14:00–16:00');
-    expect(alert(live.payload(slot, 'start')).body).toBe(web.payload(slot).body);
+    expect(alert(native.eventPayload(slot)).body).toBe(web.payload(slot).body);
     expect(web.payload({ ...row, expected_delivery_from: '2026-09-07T14:00:00+02:00', expected_delivery: '2026-09-07T16:00:00+02:00' }).body)
       .toBe('Coffee beans · arriving today, 14:00–16:00');
     // Out for delivery says today already; a day, or the last day of a window, would contradict it.
@@ -338,7 +326,7 @@ describe('friendly parcel notifications', () => {
 });
 
 describe('useful, localized tracking updates', () => {
-  it.each(SUPPORTED_LOCALES)('uses the same %s copy on web, iOS and Live Activities', (locale) => {
+  it.each(SUPPORTED_LOCALES)('uses the same %s copy on web and iOS', (locale) => {
     for (const stage of ['pending', 'registered', 'accepted', 'in_transit', 'customs', 'exception', 'out_for_delivery', 'ready_for_pickup', 'delivered', 'collected', 'failed_attempt', 'returned']) {
       for (const expected_delivery of ['2026-09-07', '2026-09-11', null]) {
         const row = { ...delivered, locale, expected_delivery, ...stage === 'collected' ? { stage: 'delivered', collected: true } : { stage } };
@@ -346,9 +334,6 @@ describe('useful, localized tracking updates', () => {
         expect(browser.lang).toBe(locale);
         expect(browser.title).toBe(alert(native.eventPayload(row)).title);
         expect(browser.body).toBe(alert(native.eventPayload(row)).body);
-        if (['out_for_delivery', 'delivered', 'collected', 'ready_for_pickup', 'failed_attempt', 'returned', 'exception'].includes(stage)) {
-          expect(alert(live.payload(row, stage === 'out_for_delivery' ? 'start' : 'end'))).toEqual({ title: browser.title, body: browser.body });
-        }
         expect(`${String(browser.title)} ${String(browser.body)}`).not.toMatch(/\{\{|undefined|ETA/);
         expect(String(browser.body)).toMatch(/^Coffee beans · \S/);
         if (locale !== 'en') expect(browser.body).not.toBe(web.payload({ ...row, locale: 'en' }).body);
@@ -366,43 +351,6 @@ describe('useful, localized tracking updates', () => {
     expect(web.payload({ ...row, expected_delivery: '2026-09-07' }).body).toBe('Coffee beans · presque arrivé');
     // Chinese runs the day on into its window after a space.
     expect(web.payload({ ...row, locale: 'zh', expected_delivery: '2026-09-07 14:00–16:00' }).body).toMatch(/今天 14:00–16:00$/);
-  });
-
-  it('writes a Live Activity in the app\'s own words', () => {
-    const row = { ...delivered, stage: 'out_for_delivery', locale: 'fr', expected_delivery_changed: false };
-    const parcel = (changes: JsonObject) => ((live.payload({ ...row, ...changes }, 'start').aps as JsonObject)['content-state'] as JsonObject).parcel;
-    expect(parcel({})).toMatchObject({ label: 'Coffee beans', detail: 'En livraison', status: 'En livraison' });
-    expect(parcel({ expected_delivery: '2026-09-07 15:00–18:00' })).toMatchObject({ detail: 'aujourd’hui, 15:00–18:00', status: 'En livraison' });
-    expect(parcel({ expected_delivery_from: '2026-09-06', expected_delivery: '2026-09-08' })).toMatchObject({ detail: 'En livraison' });
-    expect(parcel({ label: '', stage: 'failed_attempt' })).toMatchObject({ label: 'Colis', status: 'Tentative de livraison' });
-  });
-
-  it('names the carrier a Live Activity shows as the cards do, and one the catalog does not hold as an unknown carrier', () => {
-    const row = { ...delivered, stage: 'out_for_delivery', locale: 'fr', carrier: 'yanwen' };
-    const carrier = (changes: JsonObject) => (((live.payload({ ...row, ...changes }, 'update').aps as JsonObject)['content-state'] as JsonObject).parcel as JsonObject).carrier;
-    expect(carrier({})).toBe('Yanwen');
-    expect(carrier({ shown_carrier: 'swiss-post' })).toBe('Swiss Post');
-    expect(carrier({ carrier: 'retired-carrier' })).toBe('Transporteur inconnu');
-  });
-
-  it('sends a Live Activity under the carrier its cards show, and under its own when the parcels cannot be read', async () => {
-    const row = { ...delivered, device_id: 'device-1', event_id: 'event-1', update_token_id: 'token-1', update_token: 'ab'.repeat(32),
-      stage: 'in_transit', carrier: 'yanwen' };
-    const client = {
-      listPendingLiveActivityEvents: vi.fn().mockResolvedValue([row]),
-      recordLiveActivityDeliveries: vi.fn().mockResolvedValue(undefined),
-      updateLiveActivityToken: vi.fn().mockResolvedValue(undefined),
-      shownCarrierRows: vi.fn().mockResolvedValue([{ id: 'package-1', carrier: 'yanwen', tracking_number: 'EXAMPLE0001',
-        carrier_data: { active_tracking_carrier: 'swiss-post' } }]),
-    };
-    const service = new DeliveryLiveActivityNotificationService(client as never, native);
-    const send = vi.spyOn(service, 'send').mockResolvedValue(undefined);
-    await service.dispatch();
-    expect(client.shownCarrierRows).toHaveBeenCalledWith(['package-1']);
-    expect(send.mock.calls[0]![0]).toMatchObject({ carrier: 'yanwen', shown_carrier: 'swiss-post' });
-    client.shownCarrierRows.mockRejectedValue(new Error('down'));
-    await service.dispatch();
-    expect(send.mock.calls[1]![0]).not.toHaveProperty('shown_carrier');
   });
 
   it.each(SUPPORTED_LOCALES)('confirms that notifications are on in %s', async (locale) => {
@@ -579,18 +527,18 @@ describe('service worker fallback copy', () => {
 });
 
 describe('push channel isolation', () => {
-  it('still sends browser and iPhone alerts when the Live Activity queue fails', async () => {
+  it('still sends browser alerts and link alerts when the iPhone queue fails', async () => {
     const summary = (sent: number) => ({ attempted: sent, sent, failed: 0, expired: 0 });
-    const outage = new Error('relation "pending_live_activity_events" does not exist');
+    const outage = new Error('relation "pending_native_push_notifications" does not exist');
     const composite = new CompositePushNotificationService(
       { dispatch: async () => summary(2) } as never,
-      { dispatch: async () => summary(1) } as never,
       { dispatch: async () => { throw outage; } } as never,
+      { dispatch: async () => summary(1) } as never,
     );
 
     const error = await composite.dispatch().catch((reason: unknown) => reason);
     expect(error).toBeInstanceOf(PushDispatchError);
     expect((error as PushDispatchError).errors).toEqual([outage]);
-    expect((error as PushDispatchError).summary).toEqual({ ...summary(3), sentByChannel: { web: 2, native: 1 } });
+    expect((error as PushDispatchError).summary).toEqual({ ...summary(3), sentByChannel: { web: 2, link_alert: 1 } });
   });
 });

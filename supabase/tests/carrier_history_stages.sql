@@ -49,8 +49,7 @@ create temporary table history_events_before as select * from public.tracking_ev
 create temporary table history_packages_before as select * from public.packages;
 create temporary view history_notification_rows as
 select 'web' as channel, to_jsonb(n) as value from public.push_deliveries n
-union all select 'native', to_jsonb(n) from public.native_push_deliveries n
-union all select 'live', to_jsonb(n) from public.live_activity_event_deliveries n;
+union all select 'native', to_jsonb(n) from public.native_push_deliveries n;
 create temporary table history_notifications_before as select * from history_notification_rows;
 
 \ir ../migrations/20260912090000_repair_carrier_history_stages.sql

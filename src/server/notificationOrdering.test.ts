@@ -2,7 +2,7 @@ import { generateKeyPairSync } from 'node:crypto';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import * as metrics from './metrics';
 import * as observability from './observability';
-import { APNsError, compareNotificationEvents, DeliveryLiveActivityNotificationService, NativePushNotificationService, WebPushNotificationService } from './push';
+import { APNsError, compareNotificationEvents, NativePushNotificationService, WebPushNotificationService } from './push';
 import { SupabaseServiceClient } from './supabase';
 import type { JsonObject } from './types';
 
@@ -18,9 +18,9 @@ afterEach(() => vi.restoreAllMocks());
 /** Web Push counts milliseconds and APNs seconds. */
 const clocks = (at: string) => ({ web: () => Date.parse(at), apns: () => Date.parse(at) / 1_000 });
 
-it.each(['web', 'native', 'live'] as const)('sends the latest milestone and acknowledges the batch for %s notifications', async (channel) => {
+it.each(['web', 'native'] as const)('sends the latest milestone and acknowledges the batch for %s notifications', async (channel) => {
   const client = new SupabaseServiceClient('https://example.test', 'test');
-  const base = { subscription_id: 'sub', device_id: 'device', package_id: 'pkg', update_token: 'token', update_token_id: 'update', event_created_at: '2026-09-08T12:00:00Z' };
+  const base = { subscription_id: 'sub', device_id: 'device', package_id: 'pkg', event_created_at: '2026-09-08T12:00:00Z' };
   const events = [
     { ...base, event_id: 'old', stage: 'accepted', occurred_at: '2026-09-07T09:00:00Z' },
     { ...base, event_id: 'latest', stage: 'delivered', occurred_at: '2026-09-08T11:00:00Z' },
@@ -38,7 +38,7 @@ it.each(['web', 'native', 'live'] as const)('sends the latest milestone and ackn
     await service.dispatch();
     expect(send).toHaveBeenCalledWith(events[1]);
     expect(ack).toHaveBeenCalledWith('sub', ['old', 'latest']);
-  } else if (channel === 'native') {
+  } else {
     vi.spyOn(client, 'listPendingNativePushNotifications').mockResolvedValue(events);
     const ack = vi.spyOn(client, 'recordNativePushDeliveries').mockResolvedValue();
     vi.spyOn(client, 'updateNativePushDevice').mockResolvedValue();
@@ -46,21 +46,12 @@ it.each(['web', 'native', 'live'] as const)('sends the latest milestone and ackn
     await apns.dispatch();
     expect(send).toHaveBeenCalledWith(events[1]);
     expect(ack).toHaveBeenCalledWith('device', ['old', 'latest']);
-  } else {
-    vi.spyOn(client, 'listPendingLiveActivityEvents').mockResolvedValue(events);
-    const ack = vi.spyOn(client, 'recordLiveActivityDeliveries').mockResolvedValue();
-    vi.spyOn(client, 'deleteLiveActivityTokenById').mockResolvedValue();
-    const service = new DeliveryLiveActivityNotificationService(client, apns);
-    const send = vi.spyOn(service, 'send').mockResolvedValue();
-    await service.dispatch();
-    expect(send).toHaveBeenCalledWith(events[1], 'end');
-    expect(ack.mock.calls[0][0].map(event => event.eventId)).toEqual(['old', 'latest']);
   }
 });
 
-it.each(['web', 'native', 'live'] as const)('tells the return a batch\'s later scans only carry back, for %s notifications', async (channel) => {
+it.each(['web', 'native'] as const)('tells the return a batch\'s later scans only carry back, for %s notifications', async (channel) => {
   const client = new SupabaseServiceClient('https://example.test', 'test');
-  const base = { subscription_id: 'sub', device_id: 'device', package_id: 'pkg', update_token: 'token', update_token_id: 'update', event_created_at: '2026-11-04T19:00:00Z' };
+  const base = { subscription_id: 'sub', device_id: 'device', package_id: 'pkg', event_created_at: '2026-11-04T19:00:00Z' };
   const events = [
     { ...base, event_id: 'return', stage: 'returned', occurred_at: '2026-11-04T09:00:00Z' },
     { ...base, event_id: 'back', stage: 'in_transit', occurred_at: '2026-11-04T18:00:00Z' },
@@ -76,7 +67,7 @@ it.each(['web', 'native', 'live'] as const)('tells the return a batch\'s later s
     const send = vi.spyOn(service, 'send').mockResolvedValue();
     await service.dispatch();
     expect(send).toHaveBeenCalledWith(events[0]);
-  } else if (channel === 'native') {
+  } else {
     vi.spyOn(client, 'listPendingNativePushNotifications').mockResolvedValue(events);
     vi.spyOn(client, 'recordNativePushDeliveries').mockResolvedValue();
     vi.spyOn(client, 'updateNativePushDevice').mockResolvedValue();
@@ -84,16 +75,6 @@ it.each(['web', 'native', 'live'] as const)('tells the return a batch\'s later s
     const send = vi.spyOn(apns, 'send').mockResolvedValue();
     await apns.dispatch();
     expect(send).toHaveBeenCalledWith(events[0]);
-  } else {
-    // The activity ends on the return, not on the scan carrying the parcel back.
-    vi.spyOn(client, 'listPendingLiveActivityEvents').mockResolvedValue(events);
-    vi.spyOn(client, 'recordLiveActivityDeliveries').mockResolvedValue();
-    vi.spyOn(client, 'deleteLiveActivityTokenById').mockResolvedValue();
-    const apns = new NativePushNotificationService(client, 'team', 'key', privateKey, 'app', clock.apns);
-    const service = new DeliveryLiveActivityNotificationService(client, apns);
-    const send = vi.spyOn(service, 'send').mockResolvedValue();
-    await service.dispatch();
-    expect(send).toHaveBeenCalledWith(events[0], 'end');
   }
 });
 
@@ -467,46 +448,6 @@ it.each(['web', 'native'] as const)('records the carrier\'s row of a scan a prov
   expect(await dispatched('out')).toEqual(['out']);
   copies.mockRejectedValueOnce(new Error('down'));
   expect(await dispatched('sorted')).toEqual(['sorted']);
-});
-
-it('moves no Live Activity for a provider\'s copy the timeline leaves out', async () => {
-  const client = new SupabaseServiceClient('https://example.test', 'test');
-  const apns = new NativePushNotificationService(client, 'team', 'key', privateKey, 'app', clocks('2026-10-08T09:06:00Z').apns);
-  const service = new DeliveryLiveActivityNotificationService(client, apns);
-  const send = vi.spyOn(service, 'send').mockResolvedValue();
-  const ack = vi.spyOn(client, 'recordLiveActivityDeliveries').mockResolvedValue();
-  vi.spyOn(client, 'updateLiveActivityToken').mockResolvedValue();
-  vi.spyOn(client, 'deleteLiveActivityTokenById').mockResolvedValue();
-  const pending = vi.spyOn(client, 'listPendingLiveActivityEvents');
-  // The activity runs on the carrier's out for delivery; a provider stores the scan again, read as in transit.
-  const stored = (id: string, source: string, stage: string, occurred_at: string, extra = {}) => ({
-    id, stage, occurred_at, created_at: '2026-10-08T09:05:00Z', provider_event_id: `${source}:${id}`, ...extra,
-  });
-  const scans = [
-    stored('out', 'posti', 'out_for_delivery', '2026-10-08T08:40:00Z'),
-    stored('copy', 'unknown', 'in_transit', '2026-10-08T08:40:21Z', { universal_provider: '17TRACK' }),
-    stored('delivered', 'posti', 'delivered', '2026-10-08T09:02:00Z'),
-  ];
-  const copies = vi.mocked(client.providerCopyScans).mockResolvedValue([{
-    id: 'pkg', carrier_data: { routing: { confirmed_carrier: 'posti' } }, tracking_events: scans,
-  }]);
-  const dispatched = async (...ids: string[]) => {
-    pending.mockResolvedValueOnce(ids.map((id) => {
-      const { stage, occurred_at, created_at } = scans.find((scan) => scan.id === id)!;
-      return { device_id: 'device', package_id: 'pkg', update_token: 'token', update_token_id: 'update',
-        event_id: id, stage, occurred_at, event_created_at: created_at };
-    }));
-    send.mockClear(); ack.mockClear();
-    await service.dispatch();
-    expect(ack.mock.calls.flatMap(([rows]) => rows.map((row) => row.eventId))).toEqual(ids);
-    return [send.mock.calls.map(([event, kind]) => [event.event_id, kind]), ack.mock.calls[0]![0][0]!.deliveryKind];
-  };
-  expect(await dispatched('copy')).toEqual([[], 'update']);
-  // The carrier's own news in the same batch moves it as ever.
-  expect(await dispatched('copy', 'delivered')).toEqual([[['delivered', 'end']], 'end']);
-  // A failed lookup moves it as before.
-  copies.mockRejectedValueOnce(new Error('down'));
-  expect(await dispatched('copy')).toEqual([[['copy', 'end']], 'end']);
 });
 
 it.each(['web', 'native'] as const)('records an earlier carrier\'s scan told after a later one as handled without announcing it, for %s', async (channel) => {

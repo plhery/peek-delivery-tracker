@@ -13,7 +13,7 @@ This page takes a server of your own from an empty host to running and upgrading
 - A host that keeps a container running. Serverless won't work: the worker must stay
   alive.
 - Optional: stable VAPID keys (Web Push), an APNs key with an Apple team (iPhone
-  notifications and Live Activities), and a Firebase service account (Android notifications).
+  notifications), and a Firebase service account (Android notifications).
 
 Never pass the service-role, VAPID private, SMTP, APNs, FCM or carrier credentials as build
 arguments.

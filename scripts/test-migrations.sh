@@ -134,6 +134,14 @@ while IFS= read -r migration; do
     psql "$database_url" -X -v ON_ERROR_STOP=1 \
       -f "$repo_root/supabase/tests/pre_review_queue_replays.sql"
   fi
+  # These replay repairs that also moved Live Activity rows, so they run while those tables are still there.
+  if [[ "$(basename "$migration")" == "20261217160000_remove_live_activities.sql" ]]; then
+    for replay in india_post_flights changed_scan_details retimed_scans dhl_express_facility_clocks \
+      seventeentrack_india_post_copies universal_clock_copies remaining_scan_copies dhl_express_wall_clock_copies \
+      dated_stage_sightings whole_hour_provider_copies misread_clock_provider_copies universal_provider_notices; do
+      psql "$database_url" -X -v ON_ERROR_STOP=1 -f "$repo_root/supabase/tests/$replay.sql"
+    done
+  fi
   name=$(basename "$migration" .sql)
   checked=0
   if [[ "$(head -n 1 "$migration")" != '-- After its server.' && "$calls_changed_before" != *" $name "* ]] \
@@ -189,19 +197,7 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/tracking_sync.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/india_post_flights.sql"
-
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/changed_scan_details.sql"
-
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/retimed_scans.sql"
-
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/settle_repaired_parcels.sql"
-
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/dhl_express_facility_clocks.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/planzer_event_stages.sql"
@@ -234,15 +230,6 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/worker_leases.sql"
-
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/live_activity_revocation.sql"
-
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/live_activity_provider_copies.sql"
-
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/live_activity_pending_resets.sql"
 
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/multiple_invitations.sql"
@@ -426,12 +413,6 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/international_mondial_relay_gls_postcode.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/seventeentrack_india_post_copies.sql"
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/universal_clock_copies.sql"
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/remaining_scan_copies.sql"
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/delivery_notice_and_relay_hub_stages.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/la_poste_round_sort_stage.sql"
@@ -557,16 +538,6 @@ psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/account_provider_postcode.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/restaged_scan_copies.sql"
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/dhl_express_wall_clock_copies.sql"
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/dated_stage_sightings.sql"
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/whole_hour_provider_copies.sql"
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/misread_clock_provider_copies.sql"
-psql "$database_url" -X -v ON_ERROR_STOP=1 \
-  -f "$repo_root/supabase/tests/universal_provider_notices.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/dropped_row_watermarks.sql"
 psql "$database_url" -X -v ON_ERROR_STOP=1 \

@@ -17,9 +17,7 @@ import { fetchBounded, parseJsonBytes } from 'universal-parcel-scraper/node';
 import { RateLimiter } from './rateLimit';
 import {
   APNsError,
-  DeliveryLiveActivityNotificationService,
   NativePushNotificationService,
-  notificationExpectedDelivery,
   notificationText,
   pushServices,
   WebPushNotificationService,
@@ -35,10 +33,6 @@ import { databaseUnavailable } from './observability';
 import { SettingError } from './settingError';
 import { SupabaseClient, type SupabaseError } from './supabase';
 import {
-  deleteLiveActivityDevice,
-  deleteLiveActivityUpdateToken,
-  liveActivityDevice,
-  liveActivityUpdateToken,
   nativePushDevice,
   newPackageValues,
   notificationPreferences,
@@ -929,45 +923,6 @@ describe('input validation', () => {
       deviceName: 'iPhone',
     });
     expect(() => nativePushDevice({ token: 'xyz' }, false)).toThrow('APNs');
-
-    expect(liveActivityDevice({
-      installationId: 'AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA',
-      token: 'CD'.repeat(32),
-      environment: 'production',
-      locale: 'fr',
-    })).toEqual({
-      installationId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-      token: 'cd'.repeat(32),
-      environment: 'production',
-      locale: 'fr',
-    });
-    expect(liveActivityUpdateToken({
-      installationId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-      activityId: 'activity-123',
-      parcelId: 'BBBBBBBB-BBBB-4BBB-8BBB-BBBBBBBBBBBB',
-      token: 'EF'.repeat(32),
-      environment: 'development',
-      locale: 'it',
-    })).toMatchObject({
-      activityId: 'activity-123',
-      parcelId: 'bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb',
-      token: 'ef'.repeat(32),
-    });
-    expect(deleteLiveActivityDevice({
-      installationId: 'AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA',
-    })).toEqual({ installationId: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' });
-    expect(deleteLiveActivityUpdateToken({
-      installationId: 'AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA',
-      activityId: 'activity-123',
-    })).toMatchObject({ activityId: 'activity-123' });
-    expect(() => liveActivityUpdateToken({
-      installationId: 'nope',
-      activityId: '../activity',
-      parcelId: 'nope',
-      token: '00',
-      environment: 'development',
-      locale: 'en',
-    })).toThrow(HttpError);
   });
 
   it('rejects incomplete quiet hours, duplicates, and invalid timezones', () => {
@@ -1094,17 +1049,27 @@ describe('native notification boundaries', () => {
     expect(web.payload({ ...row, expected_delivery_changed: false })).toMatchObject({
       body: 'Coffee grinder · arriving tomorrow\nZürich',
     });
-    expect(notificationExpectedDelivery(
-      '2026-08-26 09:00–12:00',
-      'fr',
-      'Europe/Zurich',
-      now,
-    )).toBe('demain, 09:00–12:00');
+    expect(web.payload({ ...row, locale: 'fr', expected_delivery: '2026-08-26 09:00–12:00' }).body)
+      .toContain('demain, 09:00–12:00');
   });
 
   it('keeps the hours of a same-day slot across the autumn clock change', () => {
-    expect(notificationExpectedDelivery('2026-10-25T03:30:00+01:00', 'en', 'Europe/Zurich',
-      Date.UTC(2026, 9, 24, 12), '2026-10-25T01:30:00+02:00', '', true)).toContain('01:30–03:30');
+    const web = new WebPushNotificationService(
+      {} as never,
+      'public-key',
+      'private-key',
+      'https://delivery.example',
+      () => Date.UTC(2026, 9, 24, 12),
+    );
+    expect(web.payload({
+      label: 'Coffee grinder',
+      package_id: 'package-1',
+      stage: 'in_transit',
+      expected_delivery: '2026-10-25T03:30:00+01:00',
+      expected_delivery_from: '2026-10-25T01:30:00+02:00',
+      timezone: 'Europe/Zurich',
+      timezone_chosen: false,
+    }).body).toContain('01:30–03:30');
   });
 
   it('localizes native estimates and preserves them before a long location', () => {
@@ -1132,240 +1097,6 @@ describe('native notification boundaries', () => {
 
     expect(body).toMatch(/^Paket · neuer Liefertermin: morgen\nZ+…$/);
     expect([...body].length).toBeLessThanOrEqual(220);
-  });
-
-  it('builds parcel-stable ActivityKit start, update, and graceful end payloads', () => {
-    const now = Date.UTC(2026, 7, 25, 12) / 1_000;
-    const native = new NativePushNotificationService(
-      {} as never,
-      'TEAM',
-      'KEY',
-      privateKey('prime256v1'),
-      'com.example.delivery',
-      () => now,
-    );
-    const live = new DeliveryLiveActivityNotificationService({} as never, native);
-    const row = {
-      locale: 'de',
-      label: 'Laufschuhe',
-      package_id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-      carrier: 'swiss-post',
-      stage: 'out_for_delivery',
-      location: 'Zürich',
-      expected_delivery: '2026-08-25 14:00–16:00',
-      timezone: 'Europe/Zurich',
-    };
-
-    expect(live.deliveryKind({ ...row, update_token: '' })).toBe('start');
-    expect(live.deliveryKind({ ...row, update_token: 'ab'.repeat(32) })).toBe('update');
-    expect(live.deliveryKind({ ...row, stage: 'delivered', update_token: 'ab'.repeat(32) }))
-      .toBe('end');
-
-    const start = live.payload(row, 'start');
-    expect(start).toMatchObject({
-      aps: {
-        timestamp: now,
-        event: 'start',
-        'relevance-score': 0.8,
-        'attributes-type': 'DeliveryActivityAttributes',
-        attributes: { parcelID: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa' },
-        'input-push-token': 1,
-        'stale-date': now + 1_800,
-        'content-state': {
-          languageCode: 'de',
-          parcel: {
-            id: 'aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa',
-            label: 'Laufschuhe',
-            carrier: 'Swiss Post',
-            status: 'In Zustellung',
-            detail: 'heute, 14:00–16:00',
-            phase: 'out_for_delivery',
-          },
-        },
-      },
-    });
-    expect(JSON.stringify(start)).not.toContain('trackingNumber');
-
-    const delivered = live.payload({ ...row, stage: 'delivered' }, 'end');
-    expect(delivered).toMatchObject({
-      aps: {
-        event: 'end',
-        'relevance-score': 1,
-        'dismissal-date': now + 1_800,
-        alert: { title: 'Angekommen', body: 'Laufschuhe · zugestellt\nZürich' },
-        'content-state': {
-          parcel: { status: 'Zugestellt', detail: 'Zugestellt', phase: 'delivered' },
-        },
-      },
-    });
-  });
-
-  it('collapses superseded ActivityKit events into the newest state and acknowledges all', async () => {
-    const rows = [
-      {
-        device_id: 'device-1',
-        package_id: 'package-1',
-        event_id: 'event-1',
-        event_created_at: '2026-08-25T12:00:00.000Z',
-        update_token_id: 'token-1',
-        update_token: 'ab'.repeat(32),
-        stage: 'out_for_delivery',
-      },
-      {
-        device_id: 'device-1',
-        package_id: 'package-1',
-        event_id: 'event-2',
-        event_created_at: '2026-08-25T12:05:00.000Z',
-        update_token_id: 'token-1',
-        update_token: 'ab'.repeat(32),
-        stage: 'out_for_delivery',
-      },
-    ];
-    const client = {
-      listPendingLiveActivityEvents: vi.fn().mockResolvedValue(rows),
-      recordLiveActivityDeliveries: vi.fn().mockResolvedValue(undefined),
-      updateLiveActivityToken: vi.fn().mockResolvedValue(undefined),
-    };
-    const native = new NativePushNotificationService(
-      client as never,
-      'TEAM',
-      'KEY',
-      privateKey('prime256v1'),
-      'com.example.delivery',
-    );
-    const live = new DeliveryLiveActivityNotificationService(client as never, native);
-    const send = vi.spyOn(live, 'send').mockResolvedValue(undefined);
-
-    await expect(live.dispatch()).resolves.toEqual({
-      attempted: 1,
-      sent: 1,
-      failed: 0,
-      expired: 0,
-    });
-    expect(send).toHaveBeenCalledOnce();
-    expect(send).toHaveBeenCalledWith(rows[1], 'update');
-    expect(client.recordLiveActivityDeliveries).toHaveBeenCalledWith([
-      {
-        deviceId: 'device-1',
-        eventId: 'event-1',
-        packageId: 'package-1',
-        deliveryKind: 'update',
-        eventCreatedAt: '2026-08-25T12:00:00.000Z',
-      },
-      {
-        deviceId: 'device-1',
-        eventId: 'event-2',
-        packageId: 'package-1',
-        deliveryKind: 'update',
-        eventCreatedAt: '2026-08-25T12:05:00.000Z',
-      },
-    ]);
-  });
-
-  it('starts no Live Activity for a scan out for delivery on a round that is over', async () => {
-    const now = Date.parse('2026-11-24T12:00:00Z');
-    const start = (packageId: string, occurredAt: string, eventHasTime = true, eventTime?: string) => ({
-      device_id: 'device-1',
-      package_id: packageId,
-      event_id: `${packageId}-scan`,
-      event_created_at: '2026-11-24T11:59:00.000Z',
-      push_to_start_token: 'cd'.repeat(32),
-      stage: 'out_for_delivery',
-      occurred_at: occurredAt,
-      event_has_time: eventHasTime,
-      ...eventTime ? { event_time: eventTime } : {},
-    });
-    // A parcel just added whose newest scan went out three days ago, one out this morning, one dated by its day alone
-    // yesterday, one out yesterday evening in Paris, its day over at midnight there, and one out this morning in Tokyo,
-    // yesterday in UTC.
-    const rows = [
-      start('added', '2026-11-21T08:10:00Z'),
-      start('today', '2026-11-24T07:30:00Z'),
-      start('dated', '2026-11-23T00:00:00Z', false),
-      start('evening', '2026-11-23T16:00:00Z', true, '2026-11-23T17:00:00+01:00'),
-      start('tokyo', '2026-11-23T23:00:00Z', true, '2026-11-24T08:00:00+09:00'),
-    ];
-    const client = {
-      listPendingLiveActivityEvents: vi.fn().mockResolvedValue(rows),
-      recordLiveActivityDeliveries: vi.fn().mockResolvedValue(undefined),
-      updateLiveActivityDevice: vi.fn().mockResolvedValue(undefined),
-    };
-    const native = new NativePushNotificationService(
-      client as never,
-      'TEAM',
-      'KEY',
-      privateKey('prime256v1'),
-      'com.example.delivery',
-      () => now / 1_000,
-    );
-    const live = new DeliveryLiveActivityNotificationService(client as never, native);
-    const send = vi.spyOn(live, 'send').mockResolvedValue(undefined);
-
-    await expect(live.dispatch()).resolves.toMatchObject({ attempted: 3, sent: 3 });
-    expect(send.mock.calls.map(([row, kind]) => [row.package_id, kind]))
-      .toEqual([['today', 'start'], ['dated', 'start'], ['tokyo', 'start']]);
-    // Recorded as handled, the old scan is not read again, and blocks no start for a later round.
-    expect(client.recordLiveActivityDeliveries).toHaveBeenCalledWith([
-      expect.objectContaining({ packageId: 'added', deliveryKind: 'update' }),
-    ]);
-    expect(client.recordLiveActivityDeliveries).toHaveBeenCalledWith([
-      expect.objectContaining({ packageId: 'evening', deliveryKind: 'update' }),
-    ]);
-  });
-
-  it('suppresses only the native alert that a Live Activity successfully replaced', async () => {
-    const liveRow = {
-      device_id: 'device-1',
-      package_id: 'package-1',
-      event_id: 'event-1',
-      event_created_at: '2026-08-25T12:00:00.000Z',
-      stage: 'out_for_delivery',
-      live_activity_delivered: true,
-    };
-    const suppressedClient = {
-      listPendingNativePushNotifications: vi.fn().mockResolvedValue([liveRow]),
-      recordNativePushDeliveries: vi.fn().mockResolvedValue(undefined),
-      archivedPackageIds: vi.fn().mockResolvedValue(new Set()),
-    };
-    const suppressed = new NativePushNotificationService(
-      suppressedClient as never,
-      'TEAM',
-      'KEY',
-      privateKey('prime256v1'),
-      'com.example.delivery',
-    );
-    const suppressedSend = vi.spyOn(suppressed, 'send').mockResolvedValue(undefined);
-
-    await expect(suppressed.dispatch()).resolves.toEqual({
-      attempted: 0,
-      sent: 0,
-      failed: 0,
-      expired: 0,
-    });
-    expect(suppressedSend).not.toHaveBeenCalled();
-    expect(suppressedClient.recordNativePushDeliveries)
-      .toHaveBeenCalledWith('device-1', ['event-1']);
-
-    const fallbackClient = {
-      listPendingNativePushNotifications: vi.fn().mockResolvedValue([{
-        ...liveRow,
-        live_activity_delivered: false,
-      }]),
-      recordNativePushDeliveries: vi.fn().mockResolvedValue(undefined),
-      updateNativePushDevice: vi.fn().mockResolvedValue(undefined),
-      archivedPackageIds: vi.fn().mockResolvedValue(new Set()),
-    };
-    const fallback = new NativePushNotificationService(
-      fallbackClient as never,
-      'TEAM',
-      'KEY',
-      privateKey('prime256v1'),
-      'com.example.delivery',
-    );
-    const fallbackSend = vi.spyOn(fallback, 'send').mockResolvedValue(undefined);
-
-    await expect(fallback.dispatch()).resolves.toMatchObject({ attempted: 1, sent: 1 });
-    expect(fallbackSend).toHaveBeenCalledOnce();
   });
 
   it('logs what the push service said about a send that failed, and leaves the scan to the next dispatch', async () => {

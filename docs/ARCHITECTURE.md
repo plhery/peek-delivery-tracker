@@ -132,8 +132,8 @@ Key server modules:
   and towns, from tiles the site serves itself (`public/atlas`, built by
   [`build-detail.mjs`](../src/components/map/build-detail.mjs)). The iPhone app ships the
   same tiles in one file, so no map service is asked on either.
-- `push.ts` sends Web Push, APNs and FCM alerts, UnifiedPush messages and Live Activity
-  updates to the parcel owner's devices, or leaves them in the Android app's inbox, and the
+- `push.ts` sends Web Push, APNs and FCM alerts and UnifiedPush messages to the parcel
+  owner's devices, or leaves them in the Android app's inbox, and the
   same to the alerts of the parcel's links. Each batch of new scans
   announces its newest one in a stage, and only when it is the parcel's newest scan in a
   stage: history a carrier change backfills, or a scan reported late, is recorded as
@@ -156,8 +156,7 @@ Key server modules:
   its rows are read once to find them (`src/server/providerCopies.ts`), nor the carrier's
   row of a scan such a copy told before in its stage, nor
   a provider's row the timeline shows as one step with another provider's row of the scan
-  stored before it (`providerTwins`). None of
-  these moves a Live Activity either. A scheduled run sends a
+  stored before it (`providerTwins`). A scheduled run sends a
   parcel's notifications right after its check, without waiting for the parcels after it.
   A check that stored no news, the run's or a reader's, sends none: what waits, such as a
   notice held for quiet hours, goes with the next check that did, or at the run's end.
@@ -251,7 +250,7 @@ Key server modules:
     a town there; for one with no place, the destination's clock when the carrier delivering it doesn't serve that
     country), else on the clock of the carrier delivering it (the server serves that
     day's end as `delivery_round_ends_at`, `src/server/deliveryRound.ts`; three days later for a China Post round,
-    whose relay leaves out the destination post's attempts, while the apps' widgets and Live Activities stop treating
+    whose relay leaves out the destination post's attempts, while the apps' widgets stop treating
     it as out for delivery at the day's own end, `delivery_round_over_at`), is flagged with the day of its latest scan ("No tracking update since Mon 12 Oct"),
     or, still out for delivery, as "No delivery recorded yet", links
     the help page of the carrier that has it, else of the one it is filed under (the catalog's
@@ -338,7 +337,7 @@ Key server modules:
     session, kept as `packages.added_session`) at most 10 minutes earlier, while it has no
     scan, no name and no archive date, before it answers. The app that added reads the list
     after the first check and the account's other devices at their next read, and drop it
-    there, with its widget rows; a parcel with no scan has no Live Activity or alert. A token
+    there, with its widget rows; a parcel with no scan has no alert. A token
     without a session and parcels added another way replace nothing.
   - The web's list of the device's parcels has the deliveries' sections: the parcel the deliveries would call Next
     up leads on a card of its own (else one delivered within the day), then those that need attention, each card
@@ -1712,7 +1711,7 @@ number, which no carrier tracks.
   from what the parcel carries when it is first listed and at its first answer (in the browser,
   `src/peek/recents.ts`).
 - **Deleting an account** removes the Auth user. Foreign-key cascades remove parcels,
-  jobs, events, notes and their files, push registrations, Live Activity tokens, delivery
+  jobs, events, notes and their files, push registrations, delivery
   email rows, the forwarding address, connected assistants and audit rows. Other audit rows expire after 90 days.
 - **Share target**: the PWA receives shared text via `POST`. The service worker keeps each
   share in a cache entry of its own, under a random id that is read once and expires after
@@ -1757,20 +1756,17 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   the device is online. The assistants' sign-in (`/oauth/authorize`) says so when its
   database does not answer.
 
-## Notifications and Live Activities
+## Notifications
 
-- Web Push, APNs and Live Activities use the same status sentences. A Live Activity names
-  the carrier its parcel's cards and widgets show it under (`displayedCarrierId`), whether the
-  app or the server writes it, and a carrier the catalog does not hold as an unknown one,
-  never by its id. Delivered alerts show
+- Web Push, APNs and FCM use the same status sentences. Delivered alerts show
   the carrier's event time when the carrier gave a clock time. The push carries the scan's
   instant and the sentence with the time left out (`deviceClockFields` in
   [`push.ts`](../src/server/push.ts)), so the device that shows it writes the time on its own
   clock as it arrives: the browser's push worker, the iPhone and Mac app's notification
   service extension and the Android app do, on the 12- or 24-hour clock chosen in Settings
   or else on the device's own. An estimate's sentence comes written for both clocks (`body_12_hour`
-  beside `body`) and the device shows the one for its clock. A Live Activity's alert, and a device without
-  that code, show the server's sentence, in the timezone the account saved with its
+  beside `body`) and the device shows the one for its clock. A device without
+  that code shows the server's sentence, in the timezone the account saved with its
   notification settings, or else on the scan's own clock when the carrier gave its UTC
   offset, or else in Zurich's. A link's alert is worded in the time zone its browser or phone sent when it was turned
   on or asked for again, which each request replaces (the web sends its zone again at each start once it differs
@@ -1821,17 +1817,10 @@ Android app's [`APIClient.kt`](../android/core/src/main/kotlin/com/plhery/peekde
   nor a return. The parcel keeps its place and keeps refreshing.
 - An archived parcel is never announced to its owner. Its new scans are recorded as
   handled without a browser or phone notification, or an alert the owner turned on for a
-  lookup, so bringing it back does not announce them either. No Live Activity starts for
-  it, and the delivery email leaves it out. Someone it was shared with still gets their
+  lookup, so bringing it back does not announce them either. The delivery
+  email leaves it out. Someone it was shared with still gets their
   link's alerts. While the server cannot read which parcels are archived, the owner's
   notifications and alerts wait for the next dispatch.
-- A Live Activity starts only at `out_for_delivery`, once until a scan in another stage,
-  not counting a provider copy the timeline leaves out or a scan in no stage (`pending`).
-  A scan out for delivery on a round that is over, such as the history of a parcel just
-  added, starts none: its day has ended on the clock its time states, or else it is more
-  than a day old (two without a clock). It ends on delivery, failed attempt, problem, pickup, return, archive, sign-out or
-  opt-out. At most two run at once. Live Activity pushes go first, so a successful one
-  replaces the matching banner; if it fails, the banner is sent.
 - The choice of updates is the account's, for every device it notifies. In Safari on an
   iPhone or iPad outside the Home Screen, Settings and the deliveries' invitation to
   notifications offer the Peek app first, signed in to the same account, and the Home

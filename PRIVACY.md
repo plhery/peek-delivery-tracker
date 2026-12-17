@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 16 December 2026
+Effective: 17 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -41,9 +41,8 @@ using Peek involves.
   token, or, in the Android app without Google's services, its random
   installation token with the UnifiedPush endpoint and encryption keys of the
   distributor app you chose, optional device name (on Android, the phone's model) and locale, a
-  random local installation identifier, ActivityKit push-to-start and
-  per-activity update tokens, delivery acknowledgements, and delivery errors
-  when you enable the corresponding notification or Live Activity setting.
+  random local installation identifier, delivery acknowledgements, and delivery
+  errors when you enable notifications.
   With the token, the build of the app it last came from, whether the device
   is an iPhone, an iPad, a Mac or an Android device, and when; it lets the
   service tell the devices of an app version with a bug, once, and is deleted
@@ -240,7 +239,7 @@ them. They are deleted when you clear the field, choose another
 carrier for the parcel, delete or forget the parcel, or delete your account.
 
 Browser push services receive encrypted Web Push messages; Apple processes the
-iPhone app's notification and Live Activity payloads through APNs, and Google
+iPhone app's notification payloads through APNs, and Google
 processes the Android app's notifications through Firebase Cloud Messaging.
 Without Google's services, the Android app's notifications go as encrypted Web
 Push messages to the UnifiedPush distributor you chose, or, without one, wait
@@ -597,10 +596,8 @@ forwarded to your address does not add the parcel again; deleting the account
 deletes them at once. A parcel's
 note and its files are deleted with the parcel, or when you remove them. The time
 your apps last loaded your parcels is overwritten at each visit and deleted
-with the account. Turning off
-Live Activities or signing out removes that installation's ActivityKit tokens;
-notifications waiting in the Android app's inbox are deleted when the app
-fetches them, and after a day at most;
+with the account. Notifications waiting in the Android app's inbox are deleted
+when the app fetches them, and after a day at most;
 disabled browser endpoints, ordinary native device registrations, and delivery
 acknowledgements may remain until account deletion or operational cleanup.
 Infrastructure backups and security logs may persist for the limited retention
@@ -649,16 +646,15 @@ shape in your browser, without sending the number anywhere. The
 iPhone app stores its session
 in Keychain and a protected account-scoped parcel snapshot; it requests a
 current APNs token from Apple instead of persisting that token locally. It
-stores a random installation identifier and the independent Home Screen widget
-and Live Activity preferences on the device. The Android app keeps its
+stores a random installation identifier and the Home Screen widget preferences
+on the device. The Android app keeps its
 session and an account-scoped parcel snapshot in the app's private storage; its
 home-screen widgets and its place in Android's share menu read only what is
 already on the phone. Each snapshot can include tracking history, a private
 tracking link, a supplied delivery postcode, a reference that contains the
 delivery postcode, and phone digits you gave. Signing out clears
-account-scoped local state and ends Live Activities. Browser or
-operating-system controls can clear app data, Live Activities, and notification
-permissions.
+account-scoped local state. Browser or operating-system controls can clear app
+data and notification permissions.
 
 ## Security and contact
 

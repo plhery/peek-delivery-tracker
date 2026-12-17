@@ -16,10 +16,9 @@ begin
   if (select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)
       from pg_constraint where confrelid = 'public.packages'::regclass and contype = 'f')
     <> array['assistant_added_push_deliveries', 'delivery_emails', 'email_added_push_deliveries', 'handoff_rechecks',
-      'live_activity_event_deliveries', 'live_activity_update_tokens', 'package_email_notes', 'package_files',
-      'package_notes', 'package_twin_numbers', 'parcel_links', 'peek_ai_call_cases', 'peek_ai_estimates', 'private.hand_stage_changes',
-      'private.package_merges', 'private.parcels_kept_apart', 'sync_jobs', 'tracking_events',
-      'tracking_routing_signals', 'tracking_sync_attempts'] then
+      'package_email_notes', 'package_files', 'package_notes', 'package_twin_numbers', 'parcel_links', 'peek_ai_call_cases',
+      'peek_ai_estimates', 'private.hand_stage_changes', 'private.package_merges', 'private.parcels_kept_apart', 'sync_jobs',
+      'tracking_events', 'tracking_routing_signals', 'tracking_sync_attempts'] then
     raise exception 'A table holds parcel rows the same-parcel merge does not know: %', (
       select array_agg(distinct conrelid::regclass::text order by conrelid::regclass::text)
       from pg_constraint where confrelid = 'public.packages'::regclass and contype = 'f');
@@ -77,13 +76,6 @@ insert into public.package_twin_numbers (package_id, user_id, earlier, later) va
   ('5a000000-0000-4000-8000-000000000012', '5a000000-0000-4000-8000-000000000001', 'EARLIER0001', 'LATER00001');
 insert into private.parcels_kept_apart (first_id, second_id) values
   ('5a000000-0000-4000-8000-000000000012', '5a000000-0000-4000-8000-000000000031');
-insert into auth.sessions (id, user_id) values ('5a000000-0000-4000-8000-0000000000c1', '5a000000-0000-4000-8000-000000000001');
-insert into public.live_activity_devices (id, session_id, user_id, installation_id, token, environment) values
-  ('5a000000-0000-4000-8000-0000000000d1', '5a000000-0000-4000-8000-0000000000c1', '5a000000-0000-4000-8000-000000000001',
-    '5a000000-0000-4000-8000-0000000000e1', repeat('ab', 32), 'development');
-insert into public.live_activity_update_tokens (id, device_id, package_id, activity_id, token, environment) values
-  ('5a000000-0000-4000-8000-0000000000b1', '5a000000-0000-4000-8000-0000000000d1', '5a000000-0000-4000-8000-000000000012',
-    'same-parcel', repeat('cd', 32), 'development');
 
 do $$
 declare
@@ -123,9 +115,8 @@ begin
   if (select package_id from public.package_files where id = '5a000000-0000-4000-8000-0000000000f1') <> kept.id then
     raise exception 'The file did not follow';
   end if;
-  if (select package_id from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b1') <> kept.id
-      or not exists (select 1 from public.package_twin_numbers where package_id = kept.id and earlier = 'EARLIER0001') then
-    raise exception 'The Live Activity or the twin numbers did not follow';
+  if not exists (select 1 from public.package_twin_numbers where package_id = kept.id and earlier = 'EARLIER0001') then
+    raise exception 'The twin numbers did not follow';
   end if;
   -- An email naming the other number finds the kept parcel, rather than add it again.
   if (select package_id from public.account_tracking_numbers('5a000000-0000-4000-8000-000000000001', array['427307300000001']))
@@ -189,9 +180,8 @@ begin
   end if;
   if (select package_id from public.package_files where id = '5a000000-0000-4000-8000-0000000000f1') <> back.id
       or not exists (select 1 from public.package_twin_numbers where package_id = back.id)
-      or exists (select 1 from public.package_twin_numbers where package_id = kept.id)
-      or (select package_id from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b1') <> back.id then
-    raise exception 'The file, the twin numbers or the Live Activity did not come back';
+      or exists (select 1 from public.package_twin_numbers where package_id = kept.id) then
+    raise exception 'The file or the twin numbers did not come back';
   end if;
   if not private.parcels_are_kept_apart(back.id, '5a000000-0000-4000-8000-000000000031') then
     raise exception 'A pair the owner kept apart did not come back';
@@ -288,8 +278,7 @@ end;
 $$;
 
 -- The other parcel's "delivered" email joins a kept parcel told only that it was ready to collect, so it is not sent
--- again. Its Live Activity's phone signed out since the merge: Undo still brings the parcel back, without the
--- Live Activity.
+-- again, and Undo gives each parcel its own emails back.
 insert into public.packages (id, user_id, tracking_number, carrier, label, created_at, carrier_data) values
   ('5a000000-0000-4000-8000-000000000131', '5a000000-0000-4000-8000-000000000001', '1000000000000000000131', 'planzer', '',
     now() - interval '2 days', '{"shipment_number":"7300000131","piece_numbers":["1000000000000000000131"]}'),
@@ -299,13 +288,6 @@ insert into public.delivery_emails (user_id, package_id, stage, status, sent_at)
   ('5a000000-0000-4000-8000-000000000001', '5a000000-0000-4000-8000-000000000131', 'ready_for_pickup', 'sent', now()),
   ('5a000000-0000-4000-8000-000000000001', '5a000000-0000-4000-8000-000000000132', 'ready_for_pickup', 'sent', now()),
   ('5a000000-0000-4000-8000-000000000001', '5a000000-0000-4000-8000-000000000132', 'delivered', 'sent', now());
-insert into auth.sessions (id, user_id) values ('5a000000-0000-4000-8000-0000000000c2', '5a000000-0000-4000-8000-000000000001');
-insert into public.live_activity_devices (id, session_id, user_id, installation_id, token, environment) values
-  ('5a000000-0000-4000-8000-0000000000d2', '5a000000-0000-4000-8000-0000000000c2', '5a000000-0000-4000-8000-000000000001',
-    '5a000000-0000-4000-8000-0000000000e2', repeat('ef', 32), 'development');
-insert into public.live_activity_update_tokens (id, device_id, package_id, activity_id, token, environment) values
-  ('5a000000-0000-4000-8000-0000000000b2', '5a000000-0000-4000-8000-0000000000d2', '5a000000-0000-4000-8000-000000000132',
-    'signed-out', repeat('12', 32), 'development');
 do $$
 begin
   if public.merge_same_parcels('5a000000-0000-4000-8000-000000000001') <> 1 then
@@ -318,14 +300,12 @@ begin
       where package_id = '5a000000-0000-4000-8000-000000000131') <> array['delivered', 'ready_for_pickup'] then
     raise exception 'The other parcel''s delivered email did not join the kept one';
   end if;
-  delete from public.live_activity_devices where id = '5a000000-0000-4000-8000-0000000000d2';
   if private.undo_same_parcel_merge('5a000000-0000-4000-8000-000000000131') is distinct from '5a000000-0000-4000-8000-000000000132' then
-    raise exception 'Undo failed once the Live Activity''s phone signed out';
+    raise exception 'Undo failed';
   end if;
-  if exists (select 1 from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b2')
-      or (select count(*) from public.delivery_emails where package_id = '5a000000-0000-4000-8000-000000000132') <> 2
+  if (select count(*) from public.delivery_emails where package_id = '5a000000-0000-4000-8000-000000000132') <> 2
       or (select count(*) from public.delivery_emails where package_id = '5a000000-0000-4000-8000-000000000131') <> 1 then
-    raise exception 'Undo did not give each parcel its own emails, or brought back a signed-out Live Activity';
+    raise exception 'Undo did not give each parcel its own emails';
   end if;
 end;
 $$;
@@ -476,7 +456,7 @@ $$;
 
 
 -- After a leg link, Undo of the delivery leg's merge gives the other parcel its email note back and keeps the earlier
--- leg's on the linked parcel. A Live Activity that went on with the merge and ended since stays ended.
+-- leg's on the linked parcel.
 insert into public.packages (id, user_id, tracking_number, carrier, label, created_at) values
   ('5a000000-0000-4000-8000-000000000141', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL141', 'planzer', '', now() - interval '2 days'),
   ('5a000000-0000-4000-8000-000000000142', '5a000000-0000-4000-8000-000000000001', 'SAMEPARCEL142', 'planzer', '', now() - interval '1 day'),
@@ -484,23 +464,14 @@ insert into public.packages (id, user_id, tracking_number, carrier, label, creat
 insert into public.package_email_notes (package_id, user_id, note) values
   ('5a000000-0000-4000-8000-000000000142', '5a000000-0000-4000-8000-000000000001', '{"item":"Lamp"}'),
   ('5a000000-0000-4000-8000-000000000143', '5a000000-0000-4000-8000-000000000001', '{"item":"Desk"}');
-insert into auth.sessions (id, user_id) values ('5a000000-0000-4000-8000-0000000000c3', '5a000000-0000-4000-8000-000000000001');
-insert into public.live_activity_devices (id, session_id, user_id, installation_id, token, environment) values
-  ('5a000000-0000-4000-8000-0000000000d3', '5a000000-0000-4000-8000-0000000000c3', '5a000000-0000-4000-8000-000000000001',
-    '5a000000-0000-4000-8000-0000000000e3', repeat('ab', 32), 'development');
-insert into public.live_activity_update_tokens (id, device_id, package_id, activity_id, token, environment) values
-  ('5a000000-0000-4000-8000-0000000000b3', '5a000000-0000-4000-8000-0000000000d3', '5a000000-0000-4000-8000-000000000142',
-    'ended', repeat('34', 32), 'development');
 do $$
 begin
   if not private.merge_same_parcel('5a000000-0000-4000-8000-000000000141', '5a000000-0000-4000-8000-000000000142', 'carrier') then
     raise exception 'The two did not merge';
   end if;
   if (select note ->> 'item' from public.package_email_notes where package_id = '5a000000-0000-4000-8000-000000000141')
-        is distinct from 'Lamp'
-      or (select package_id from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b3')
-        is distinct from '5a000000-0000-4000-8000-000000000141' then
-    raise exception 'The merge did not take the other parcel''s email note and Live Activity';
+        is distinct from 'Lamp' then
+    raise exception 'The merge did not take the other parcel''s email note';
   end if;
 end;
 $$;
@@ -509,8 +480,6 @@ do $$ begin perform public.link_package_tracking('5a000000-0000-4000-8000-000000
 reset role;
 do $$
 begin
-  -- The Live Activity ended: the server deleted its token.
-  delete from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b3';
   if private.undo_same_parcel_merge('5a000000-0000-4000-8000-000000000141') is distinct from '5a000000-0000-4000-8000-000000000142' then
     raise exception 'The merge could not be undone after the link';
   end if;
@@ -519,9 +488,6 @@ begin
       or (select note ->> 'item' from public.package_email_notes where package_id = '5a000000-0000-4000-8000-000000000141')
         is distinct from 'Desk' then
     raise exception 'Undo after the link did not give each parcel its email note';
-  end if;
-  if exists (select 1 from public.live_activity_update_tokens where id = '5a000000-0000-4000-8000-0000000000b3') then
-    raise exception 'Undo brought back a Live Activity that ended';
   end if;
 end;
 $$;

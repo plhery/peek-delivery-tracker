@@ -1388,7 +1388,7 @@ describe('notification reads', () => {
     expect(found.get('provider_event_id')).toBe('in.("ups:a,b","ups:say \\"hi\\"")');
     expect(found.get('select')).toBe('id');
     expect(request.mock.calls.slice(1).map(([path, init]) => [decodeURIComponent(String(path)), init])).toEqual(
-      ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries', 'live_activity_event_deliveries']
+      ['push_deliveries', 'native_push_deliveries', 'parcel_link_alert_deliveries']
         .map((table) => [`/rest/v1/${table}?event_id=in.(row-1,row-2)`, { method: 'DELETE', prefer: 'return=minimal' }]),
     );
     // Nothing to forget: no request, or no delete when the scans are gone.

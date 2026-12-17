@@ -8,7 +8,6 @@ import { deliveryEmailContent } from './email/content';
 import { withSharedPassports } from './friends';
 import { publicParcelResponse, viewerParcel } from './publicParcels';
 import {
-  DeliveryLiveActivityNotificationService,
   NativePushNotificationService,
   ParcelLinkAlertService,
   WebPushNotificationService,
@@ -141,14 +140,13 @@ describe('a parcel\'s private note', () => {
     const key = generateKeyPairSync('ec', { namedCurve: 'prime256v1' }).privateKey.export({ type: 'pkcs8', format: 'pem' }).toString();
     const native = new NativePushNotificationService({} as never, 'TEAM', 'KEY', key, 'com.example.delivery', () => now / 1_000);
     const web = new WebPushNotificationService({} as never, 'public-key', 'private-key', 'https://delivery.example', () => now);
-    const live = new DeliveryLiveActivityNotificationService({} as never, native);
     const link = new ParcelLinkAlertService(web);
     // A notification's row, should it ever carry the note.
     const row: JsonObject = {
       ...noted, label: 'Boots', package_id: parcelId, link_id: 'k7Qm2xHd9RtW', stage: 'delivered', occurred_at: '2026-11-25T09:12:00Z',
       event_created_at: '2026-11-25T09:20:00Z', event_has_time: true, timezone: 'Europe/Zurich', description: 'Delivered',
     };
-    const payloads = [web.payload(row), native.eventPayload(row), live.payload(row, 'end'), link.payload(row)];
+    const payloads = [web.payload(row), native.eventPayload(row), link.payload(row)];
     expect(JSON.stringify(payloads[0])).toContain('Boots');
     for (const payload of payloads) expect(JSON.stringify(payload)).not.toMatch(PRIVATE);
   });

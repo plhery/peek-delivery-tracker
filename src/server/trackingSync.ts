@@ -212,9 +212,9 @@ const NOT_YET_MOVING = new Set(['registered', 'accepted']);
 const ON_THE_WAY: ReadonlySet<string> = new Set(['registered', 'accepted', 'in_transit', 'customs', 'out_for_delivery']);
 const HELD_STAGES: ReadonlySet<string> = new Set(['failed_attempt', 'exception']);
 /**
- * A parcel nobody waits for is checked this often until it is delivered: no notification, Live Activity or delivery
- * email reaches anyone for it, and nobody opened its account's apps or one of its links in the last hour. Opening them
- * puts it back on its cadence at the next run, and turning its notifications on at once.
+ * A parcel nobody waits for is checked this often until it is delivered: no notification or delivery email reaches
+ * anyone for it, and nobody opened its account's apps or one of its links in the last hour. Opening them puts it back
+ * on its cadence at the next run, and turning its notifications on at once.
  */
 const UNWATCHED_HOURS = 6;
 /**
@@ -1422,7 +1422,6 @@ export interface SyncSummary extends JsonObject {
   notifications_sent: number;
   notifications_sent_web: number;
   notifications_sent_native: number;
-  notifications_sent_live_activity: number;
   notifications_sent_link_alert: number;
   notification_errors: number;
   subscriptions_expired: number;
@@ -1468,7 +1467,6 @@ export function emptySyncSummary(): SyncSummary {
     notifications_sent: 0,
     notifications_sent_web: 0,
     notifications_sent_native: 0,
-    notifications_sent_live_activity: 0,
     notifications_sent_link_alert: 0,
     notification_errors: 0,
     subscriptions_expired: 0,

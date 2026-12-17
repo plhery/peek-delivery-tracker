@@ -69,8 +69,8 @@ Push is optional:
   Google's services; without it, UnifiedPush registrations are refused. That app's inbox
   needs nothing but the database, so every deployment serves it.
 - APNs: `APNS_TEAM_ID`, `APNS_KEY_ID`, `APNS_PRIVATE_KEY` (the whole `.p8`) and
-  `APNS_BUNDLE_ID`. The same key sends alerts, Live Activity pushes and the alerts of
-  parcel links followed in the app. With it and `APP_STORE_ID`, the server asks the App
+  `APNS_BUNDLE_ID`. The same key sends alerts and the alerts of parcel links followed in
+  the app. With it and `APP_STORE_ID`, the server asks the App
   Store once an hour which version is out, to offer the app on a link's "Notify me" once
   that version follows links.
 - Firebase Cloud Messaging: `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL` and `FCM_PRIVATE_KEY`, the
@@ -119,7 +119,7 @@ and the apps register again. A message too large to pass on goes as the line the
 can't open one. The relay passes about a hundred messages a day to each phone and a few thousand an
 hour from each server and each address, under a ceiling for all; an address's first 200 of the hour pass
 even when the ceiling is reached. `PUSH_RELAY_REFUSED_KEYS` (VAPID public keys, comma-separated) refuses
-those servers. Live Activities don't go through the relay.
+those servers.
 
 The Apple apps keep the keys each server encrypts to in their App Group, and their notification
 service opens each alert there. The server knows the device by a token derived from its APNs token

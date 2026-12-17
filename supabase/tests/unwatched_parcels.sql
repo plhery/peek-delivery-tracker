@@ -5,11 +5,8 @@ insert into auth.users (id, email, is_anonymous) values
   ('f2000000-0000-4000-8000-000000000001', 'quiet@example.com', false),
   ('f2000000-0000-4000-8000-000000000002', 'browser@example.com', false),
   ('f2000000-0000-4000-8000-000000000003', 'phone@example.com', false),
-  ('f2000000-0000-4000-8000-000000000004', 'activity@example.com', false),
   ('f2000000-0000-4000-8000-000000000005', 'email@example.com', false),
   ('f2000000-0000-4000-8000-000000000006', 'reader@example.com', false);
-insert into auth.sessions (id, user_id)
-values ('f2000000-0000-4000-8000-000000000004', 'f2000000-0000-4000-8000-000000000004');
 
 -- Only the server asks which parcels nobody is waiting for, and only an account records its own read.
 do $$
@@ -110,7 +107,6 @@ declare
   quiet constant uuid := 'f2000000-0000-4000-8000-000000000001';
   browser constant uuid := 'f2000000-0000-4000-8000-000000000002';
   phone constant uuid := 'f2000000-0000-4000-8000-000000000003';
-  activity constant uuid := 'f2000000-0000-4000-8000-000000000004';
   email constant uuid := 'f2000000-0000-4000-8000-000000000005';
   reader constant uuid := 'f2000000-0000-4000-8000-000000000006';
 begin
@@ -137,12 +133,6 @@ begin
   perform pg_temp.parcel(phone, 'UNWATCHED21');
   update public.packages set notifications_muted = true where tracking_number = 'UNWATCHED21';
 
-  -- A Live Activity follows a muted parcel too.
-  insert into public.live_activity_devices (session_id, user_id, installation_id, token, environment, locale)
-  values (activity, activity, 'f2000000-0000-4000-8000-0000000000a4', repeat('cd', 32), 'production', 'en');
-  perform pg_temp.parcel(activity, 'UNWATCHED30');
-  update public.packages set notifications_muted = true where tracking_number = 'UNWATCHED30';
-
   insert into public.notification_preferences (user_id, email_on_delivery, email_enabled_at) values (email, true, now());
   perform pg_temp.parcel(email, 'UNWATCHED40');
   perform pg_temp.parcel(email, 'UNWATCHED41');
@@ -155,19 +145,18 @@ begin
   if pg_temp.unwatched() <> array['UNWATCHED01', 'UNWATCHED04', 'UNWATCHED05', 'UNWATCHED11', 'UNWATCHED21', 'UNWATCHED41'] then
     raise exception 'Nobody would be waiting for %', pg_temp.unwatched();
   end if;
-  if pg_temp.waiting() <> array['UNWATCHED10 alerted', 'UNWATCHED20 alerted', 'UNWATCHED30 alerted', 'UNWATCHED40 alerted',
+  if pg_temp.waiting() <> array['UNWATCHED10 alerted', 'UNWATCHED20 alerted', 'UNWATCHED40 alerted',
       'UNWATCHED50 on screen'] then
     raise exception 'Someone would be waiting for %', pg_temp.waiting();
   end if;
   perform pg_temp.check_lists();
 
-  -- A subscription, a phone or a Live Activity that was switched off reaches nobody, nor does an email that was declined.
+  -- A subscription or a phone that was switched off reaches nobody, nor does an email that was declined.
   update public.push_subscriptions set disabled_at = now() where user_id = browser;
   update public.native_push_devices set disabled_at = now() where user_id = phone;
-  update public.live_activity_devices set disabled_at = now() where user_id = activity;
   update public.notification_preferences set email_on_delivery = false where user_id = email;
   if pg_temp.unwatched() <> array['UNWATCHED01', 'UNWATCHED04', 'UNWATCHED05', 'UNWATCHED10', 'UNWATCHED11', 'UNWATCHED20',
-      'UNWATCHED21', 'UNWATCHED30', 'UNWATCHED40', 'UNWATCHED41'] then
+      'UNWATCHED21', 'UNWATCHED40', 'UNWATCHED41'] then
     raise exception 'With everything switched off, nobody would be waiting for %', pg_temp.unwatched();
   end if;
   perform pg_temp.check_lists();

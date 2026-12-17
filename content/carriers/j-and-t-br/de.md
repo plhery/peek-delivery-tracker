@@ -21,13 +21,14 @@ Enthält deine Versandmitteilung einen 15-stelligen `BR`-Code (`BR`, 12 Ziffern 
 
 ## Bedeutung der J&T Express Brazil Tracking-Status
 
-J&T Express Brazil veröffentlicht seine Scan-Texte auf Portugiesisch. `Em transferencia` steht dabei für zwei verschiedene Phasen: Vor dem Abholscan von J&T hat der Absender das Paket lediglich angemeldet; nach der Abholung bewegt es sich zwischen den Zentren. Peek unterscheidet beide Phasen anhand des internen Statuscodes von J&T.
+J&T Express Brazil veröffentlicht seine Scan-Texte auf Portugiesisch. `Em transferencia` deckt je nach Statuscode von J&T drei Phasen ab: die Anmeldung vor der Abholung („Etikett erstellt“), den Transport zwischen Zentren („Unterwegs“ – was J&T teils auch meldet, wenn davor kein Abholscan steht) oder eine Störungsmeldung im Umschlag („Handlungsbedarf“). Peek unterscheidet sie anhand von J&Ts Statuscode.
 
 | J&T Express Brazil meldet | Was das für dich bedeutet | Peek zeigt |
 | --- | --- | --- |
-| `Em transferencia` (vor Abholung) | Der Absender hat den Frachtbrief elektronisch angelegt oder das Paket wartet noch auf die physische Abholung. | „Etikett erstellt“ |
+| `Em transferencia` (Anmeldung vor Abholung) | Der Absender hat den Frachtbrief elektronisch angelegt, bevor das Paket abgeholt wurde; andere `Em transferencia`-Scans ohne vorherigen Abholscan erscheinen dennoch als „Unterwegs“. | „Etikett erstellt“ |
 | `Coletado`, `... retirou a encomenda` | Ein Fahrer oder eine J&T-Einheit hat das Paket beim Absender oder an der Abgabestelle übernommen. | „Beim Paketdienst eingegangen“ |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | Das Paket ist in einem Umschlag- oder Sortierzentrum eingetroffen oder hat es in Richtung deines Bundesstaats verlassen. | „Unterwegs“ |
+| `Em transferencia`, `Pedidos problemáticos na transferência` | J&T hat ein Problem während des Umschlags vermerkt. | „Handlungsbedarf“ |
 | `Em Rota de Entrega`, `... enviando a encomenda` | Ein lokaler Zusteller hat das Paket für die Auslieferung an deine Adresse geladen. | „In Zustellung“ |
 | `Pedido Entregue` | J&T hat das Paket als zugestellt verbucht. | „Zugestellt“ |
 
@@ -83,7 +84,7 @@ Peek ruft das öffentliche Tracking von J&T Express Brazil direkt ab und zeigt d
 
 Peek fragt J&T Express Brazil höchstens alle 30 Minuten ab — auch wenn das Paket in Peek geöffnet ist oder am Zustelltag Benachrichtigungen aktiv sind; manuelles Aktualisieren prüft nicht früher, und nach einer fehlgeschlagenen Abfrage wartet Peek eine Stunde. Sonst prüft Peek stündlich. Nach 12 Stunden nur bei „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ oder nach zwei Tagen ohne Neuigkeiten prüft Peek unabhängig von der Nutzung stündlich, und nach sieben Tagen bei „Etikett erstellt“ alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Peek fragt für J&T Express Brazil keine externen Tracking-Dienste ab: Jede Aktualisierung kommt direkt aus dem J&T-Tracker.
 
-Ist der neueste Scan vier Tage alt und das Paket steht noch auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, markiert Peek dies mit dem Tag jenes Scans (zum Beispiel „Keine Aktualisierung seit Mo 12. Okt“). Auf der Paketseite stehen dann „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ sowie der Link „Hol dir Hilfe bei J&T Express Brazil“ zum Feedback-Formular von J&T. Nach drei Wochen ohne neuen Scan erscheint „Seit über drei Wochen nichts Neues. Ist das Paket noch nicht angekommen, frag beim Verkäufer nach.“
+Ist der neueste Scan vier Tage alt und das Paket steht noch auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“, markiert Peek dies mit dem Tag jenes Scans (zum Beispiel „Keine Aktualisierung seit Mo 12. Okt“). Über „Etikett erstellt“ hinaus stehen auf der Paketseite auch „Auf langen Flügen, beim Zoll oder übers Wochenende wird es oft still um ein Paket.“ sowie der Link „Hol dir Hilfe bei J&T Express Brazil“ zum Feedback-Formular von J&T. Nach drei Wochen ohne neuen Scan erscheint „Seit über drei Wochen nichts Neues. Ist das Paket noch nicht angekommen, frag beim Verkäufer nach.“
 
 Du kannst Benachrichtigungen für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“ wählen. Peek überwacht lediglich den Sendungsverlauf und kann weder Pakete umleiten noch J&T Express Brazil in deinem Namen kontaktieren.
 

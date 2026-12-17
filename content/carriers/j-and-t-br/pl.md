@@ -21,13 +21,14 @@ Jeśli w powiadomieniu ze sklepu widnieje 15-znakowy kod zaczynający się od `B
 
 ## Co oznaczają statusy J&T Express Brazil
 
-J&T Express Brazil publikuje opisy skanów po portugalsku. Komunikat `Em transferencia` oznacza dwa różne etapy: przed skanem odbioru przez J&T oznacza jedynie rejestrację przesyłki przez nadawcę, a po odbiorze — transport między centrami. Peek rozróżnia je na podstawie wewnętrznego kodu statusu J&T.
+J&T Express Brazil publikuje opisy skanów po portugalsku. Komunikat `Em transferencia` obejmuje trzy etapy zależnie od kodu statusu J&T: rejestrację przed odbiorem („Zarejestrowana”), transport między centrami („W transporcie”, co J&T publikuje czasem również bez wcześniejszego skanu odbioru) albo zgłoszony problem w przeładunku („Wymaga uwagi”). Peek rozróżnia je na podstawie kodu statusu J&T.
 
 | J&T Express Brazil podaje | Co to oznacza dla ciebie | Peek pokazuje |
 | --- | --- | --- |
-| `Em transferencia` (przed odbiorem) | Nadawca zarejestrował list przewozowy elektronicznie lub paczka czeka na fizyczny odbiór. | „Zarejestrowana” |
+| `Em transferencia` (rejestracja przed odbiorem) | Nadawca zarejestrował list przewozowy elektronicznie przed fizycznym odbiorem; inne skany `Em transferencia` bez wcześniejszego odbioru nadal wyświetlają się jako „W transporcie”. | „Zarejestrowana” |
 | `Coletado`, `... retirou a encomenda` | Kierowca lub oddział J&T odebrał przesyłkę od nadawcy albo z punktu nadania. | „Przyjęta przez przewoźnika” |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | Przesyłka dotarła do centrum przeładunkowego lub sortowni albo opuściła je w drodze do twojego stanu. | „W transporcie” |
+| `Em transferencia`, `Pedidos problemáticos na transferência` | J&T zgłosiło problem podczas przeładunku. | „Wymaga uwagi” |
 | `Em Rota de Entrega`, `... enviando a encomenda` | Lokalny kurier załadował paczkę do doręczenia pod twój adres. | „W doręczeniu” |
 | `Pedido Entregue` | J&T odnotowało doręczenie przesyłki. | „Dostarczona” |
 
@@ -83,7 +84,7 @@ Peek odpytuje bezpośrednio publiczne śledzenie J&T Express Brazil i wyświetla
 
 Peek sprawdza J&T Express Brazil nie częściej niż co 30 minut — również gdy masz paczkę otwartą w Peek albo w dniu doręczenia z włączonymi powiadomieniami, a ręczne odświeżenie nie przyspiesza kolejnego zapytania; po nieudanym sprawdzeniu czeka godzinę. W pozostałych przypadkach sprawdza co godzinę. Po 12 godzinach z samym statusem „Zarejestrowana” lub „Przyjęta przez przewoźnika” albo po dwóch dniach bez nowych zdarzeń sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Peek nie korzysta z zewnętrznych usług śledzących dla J&T Express Brazil: każda aktualizacja pochodzi bezpośrednio z systemu J&T.
 
-Gdy najnowszy skan ma cztery dni, a paczka nadal ma status „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją datą tego skanu (na przykład „Brak aktualizacji od pon 12 paź”). Na stronie przesyłki pojawia się wtedy komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” wraz z linkiem „Poproś przewoźnika J&T Express Brazil o pomoc” do formularza zgłoszeniowego J&T. Po trzech tygodniach bez nowego skanu wyświetla się „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
+Gdy najnowszy skan ma cztery dni, a paczka nadal ma status „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie”, Peek oznacza ją datą tego skanu (na przykład „Brak aktualizacji od pon 12 paź”). Po etapie „Zarejestrowana” na stronie przesyłki pojawia się także komunikat „Przesyłki często milkną podczas długich lotów, w urzędzie celnym albo w weekend.” wraz z linkiem „Poproś przewoźnika J&T Express Brazil o pomoc” do formularza zgłoszeniowego J&T. Po trzech tygodniach bez nowego skanu wyświetla się „Od ponad trzech tygodni nic nowego. Jeśli przesyłka wciąż nie dotarła, zapytaj sprzedawcę.”
 
 Możesz wybrać powiadomienia dla „Każdy skan”, „Ważne etapy” lub „Tylko doręczenie”. Peek jedynie monitoruje śledzenie i nie może przekierować paczki ani skontaktować się z J&T Express Brazil w twoim imieniu.
 

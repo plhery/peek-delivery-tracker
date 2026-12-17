@@ -21,13 +21,14 @@ If your dispatch message carries a 15-character `BR` code (`BR`, 12 digits and a
 
 ## What J&T Express Brazil tracking statuses mean
 
-J&T Express Brazil publishes its scan descriptions in Portuguese. `Em transferencia` stands for two stages: before J&T's collection scan, the sender has only registered the parcel; after it, the parcel is moving between centres. Peek tells them apart by J&T's status code.
+J&T Express Brazil publishes its scan descriptions in Portuguese. `Em transferencia` covers three stages depending on J&T's status code: a pre-collection registration ("Label created"), movement between centres ("In transit", which J&T sometimes posts even when no collection scan is listed before it), or a problem scan during transfer ("Needs attention"). Peek tells them apart by J&T's status code.
 
 | J&T Express Brazil says | What it means for you | Peek shows |
 | --- | --- | --- |
-| `Em transferencia` (before collection) | The sender registered the waybill electronically, or the parcel is queued before physical collection. | "Label created" |
+| `Em transferencia` (registration before collection) | The sender registered the waybill electronically before physical collection; other `Em transferencia` scans without an earlier collection scan still show "In transit". | "Label created" |
 | `Coletado`, `... retirou a encomenda` | A J&T driver or unit collected the parcel from the sender or drop-off point. | "Received by carrier" |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | The parcel arrived at or left a transfer centre or sorting unit on its way toward your state. | "In transit" |
+| `Em transferencia`, `Pedidos problemáticos na transferência` | J&T flagged a problem during transfer. | "Needs attention" |
 | `Em Rota de Entrega`, `... enviando a encomenda` | A local courier has loaded the parcel for delivery to your address. | "Out for delivery" |
 | `Pedido Entregue` | J&T recorded the parcel as delivered. | "Delivered" |
 

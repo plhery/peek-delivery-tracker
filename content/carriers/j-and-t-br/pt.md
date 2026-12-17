@@ -21,13 +21,14 @@ Se a mensagem de envio indicar um código de 15 caracteres iniciado por `BR` (`B
 
 ## Significado dos estados da J&T Express Brazil
 
-A J&T Express Brazil apresenta os registos de leitura em português. `Em transferencia` representa duas etapas distintas: antes da leitura de recolha pela J&T, o remetente apenas registou o envio; depois da recolha, a encomenda segue entre centros. O Peek distingue ambas através do código de estado interno da J&T.
+A J&T Express Brazil apresenta os registos de leitura em português. `Em transferencia` abrange três etapas consoante o código de estado da J&T: o registo antes da recolha («Etiqueta criada»), a circulação entre centros («Em trânsito», que a J&T por vezes regista mesmo sem leitura de recolha anterior) ou um problema na transferência («Precisa de atenção»). O Peek distingue-as através do código de estado da J&T.
 
 | A J&T Express Brazil mostra | O que significa para ti | O Peek mostra |
 | --- | --- | --- |
-| `Em transferencia` (antes da recolha) | O remetente registou a carta de porte eletronicamente ou a encomenda aguarda recolha física. | «Etiqueta criada» |
+| `Em transferencia` (registo antes da recolha) | O remetente registou a carta de porte eletronicamente antes da recolha física; outras leituras `Em transferencia` sem recolha anterior continuam a aparecer como «Em trânsito». | «Etiqueta criada» |
 | `Coletado`, `... retirou a encomenda` | Um estafeta ou unidade da J&T recolheu a encomenda junto do remetente ou ponto de entrega. | «Aceite pela transportadora» |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | A encomenda chegou a um centro de transferência ou triagem, ou saiu dele rumo ao teu estado. | «Em trânsito» |
+| `Em transferencia`, `Pedidos problemáticos na transferência` | A J&T assinalou um problema durante a transferência. | «Precisa de atenção» |
 | `Em Rota de Entrega`, `... enviando a encomenda` | Um distribuidor local carregou a encomenda para entrega na tua morada. | «Em distribuição» |
 | `Pedido Entregue` | A J&T registou a encomenda como entregue. | «Entregue» |
 
@@ -83,7 +84,7 @@ O Peek consulta diretamente o seguimento público da J&T Express Brazil e mostra
 
 O Peek consulta a J&T Express Brazil no máximo de 30 em 30 minutos, mesmo enquanto tens a encomenda aberta no Peek ou no dia de entrega com notificações ativas, e atualizar manualmente não consulta mais cedo; após uma tentativa falhada aguarda uma hora. Nos restantes casos verifica de hora a hora. Após 12 horas apenas em «Etiqueta criada» ou «Aceite pela transportadora», ou dois dias sem novidades, verifica de hora a hora, e de 6 em 6 horas após sete dias em «Etiqueta criada». Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem a respetiva ligação na última hora, o Peek verifica-a de 6 em 6 horas, mesmo em distribuição. O Peek não consulta serviços de seguimento externos para a J&T Express Brazil: todas as atualizações chegam diretamente do rastreio da J&T.
 
-Quando o registo mais recente tem quatro dias e a encomenda continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek assinala-o com o dia desse registo (por exemplo, «Sem atualizações desde seg 12 out»). A página da encomenda mostra então «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», juntamente com a ligação «Pede ajuda a J&T Express Brazil» para o formulário de pedidos da J&T. Após três semanas sem novos registos, mostra «Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, contacta o vendedor.»
+Quando o registo mais recente tem quatro dias e a encomenda continua em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito», o Peek assinala-o com o dia desse registo (por exemplo, «Sem atualizações desde seg 12 out»). Depois de «Etiqueta criada», a página da encomenda mostra também «É habitual uma encomenda ficar sem novidades em voos longos, na alfândega ou ao fim de semana.», juntamente com a ligação «Pede ajuda a J&T Express Brazil» para o formulário de pedidos da J&T. Após três semanas sem novos registos, mostra «Nada de novo há mais de três semanas. Se a encomenda ainda não chegou, contacta o vendedor.»
 
 Podes escolher alertas para «Todos os registos», «Passos importantes» ou «Só a entrega». O Peek apenas acompanha o seguimento e não pode redirecionar uma encomenda nem contactar a J&T Express Brazil por ti.
 

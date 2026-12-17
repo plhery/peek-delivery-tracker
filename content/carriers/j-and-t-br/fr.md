@@ -21,13 +21,14 @@ Si ton avis d'expédition comporte un code de 15 caractères commençant par `BR
 
 ## Signification des statuts J&T Express Brazil
 
-J&T Express Brazil publie ses étapes de suivi en portugais. `Em transferencia` correspond à deux étapes différentes : avant le scan de collecte par J&T, l'expéditeur a seulement enregistré l'envoi ; après la collecte, le colis circule entre les centres. Peek les distingue grâce au code de statut interne de J&T.
+J&T Express Brazil publie ses étapes de suivi en portugais. `Em transferencia` recouvre trois étapes selon le code de statut de J&T : un enregistrement avant la collecte (« Étiquette créée »), la circulation entre les centres (« En transit », que J&T publie parfois même sans scan de collecte préalable) ou un incident en transfert (« À vérifier »). Peek les distingue grâce au code de statut de J&T.
 
 | J&T Express Brazil affiche | Ce que cela signifie pour toi | Peek affiche |
 | --- | --- | --- |
-| `Em transferencia` (avant collecte) | L'expéditeur a enregistré le bordereau électroniquement ou le colis attend la prise en charge physique. | « Étiquette créée » |
+| `Em transferencia` (enregistrement avant collecte) | L'expéditeur a enregistré le bordereau électroniquement avant la prise en charge physique ; d'autres scans `Em transferencia` sans collecte préalable apparaissent tout de même comme « En transit ». | « Étiquette créée » |
 | `Coletado`, `... retirou a encomenda` | Un chauffeur ou une unité J&T a pris en charge le colis chez l'expéditeur ou au point de dépôt. | « Pris en charge » |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | Le colis est arrivé dans un centre de transfert ou de tri, ou l'a quitté, en direction de ton État. | « En transit » |
+| `Em transferencia`, `Pedidos problemáticos na transferência` | J&T a signalé un problème lors du transfert. | « À vérifier » |
 | `Em Rota de Entrega`, `... enviando a encomenda` | Un livreur local a chargé le colis pour la tournée de livraison à ton adresse. | « En livraison » |
 | `Pedido Entregue` | J&T a enregistré le colis comme livré. | « Livré » |
 
@@ -83,7 +84,7 @@ Peek interroge directement le suivi public de J&T Express Brazil et affiche l'é
 
 Peek interroge J&T Express Brazil au maximum toutes les 30 minutes, y compris lorsque tu gardes le colis ouvert dans Peek ou le jour de la livraison avec les notifications activées, et une actualisation manuelle ne vérifie pas plus tôt ; après un échec, Peek attend une heure. Sinon, Peek vérifie toutes les heures. Après 12 heures en « Étiquette créée » ou « Pris en charge », ou deux jours sans nouvelles, la vérification passe à une fois par heure, puis toutes les 6 heures après sept jours en « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Peek n'interroge aucun service de suivi tiers pour J&T Express Brazil : chaque mise à jour provient directement du suivi de J&T.
 
-Lorsque le dernier scan a quatre jours et que le colis est encore à « Étiquette créée », « Pris en charge » ou « En transit », Peek l'indique avec la date de ce scan (par exemple « Aucune mise à jour depuis lun 12 oct »). La page du colis affiche alors « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », accompagnée du lien « Demande de l’aide à J&T Express Brazil » vers le formulaire de retour commande de J&T. Après trois semaines sans nouveau scan, elle affiche « Rien de nouveau depuis plus de trois semaines. Si le colis n’est toujours pas arrivé, contacte le vendeur. »
+Lorsque le dernier scan a quatre jours et que le colis est encore à « Étiquette créée », « Pris en charge » ou « En transit », Peek l'indique avec la date de ce scan (par exemple « Aucune mise à jour depuis lun 12 oct »). Une fois passé « Étiquette créée », la page du colis affiche aussi « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. », accompagnée du lien « Demande de l’aide à J&T Express Brazil » vers le formulaire de retour commande de J&T. Après trois semaines sans nouveau scan, elle affiche « Rien de nouveau depuis plus de trois semaines. Si le colis n’est toujours pas arrivé, contacte le vendeur. »
 
 Tu peux choisir des alertes pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Peek surveille uniquement le suivi et ne peut pas rediriger un colis ni contacter J&T Express Brazil à ta place.
 

@@ -5,6 +5,10 @@ do $$
 begin
   assert (select reloptions from pg_class where oid = 'public.tracking_health_samples'::regclass)
     @> array['autovacuum_vacuum_scale_factor=0.02'], 'Health samples wait for the default vacuum';
+  -- A check's steps go after 90 days as new ones come: vacuumed and analyzed twice a day, not every five days.
+  assert (select reloptions from pg_class where oid = 'public.tracking_sync_steps'::regclass)
+    @> array['autovacuum_vacuum_scale_factor=0.02', 'autovacuum_vacuum_insert_scale_factor=0.02',
+      'autovacuum_analyze_scale_factor=0.02'], 'Sync steps wait for the default vacuum';
 end;
 $$;
 truncate public.tracking_health_samples, public.tracking_health_incidents;

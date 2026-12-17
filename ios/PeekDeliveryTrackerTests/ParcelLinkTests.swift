@@ -649,7 +649,6 @@ final class ParcelLinkTests: XCTestCase {
         let session = SessionStore(configuration: configuration, persistence: LinkTestSessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport)
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         do {
             _ = try await store.keep(ParcelLinkRoute(id: linkID))

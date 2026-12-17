@@ -1014,7 +1014,6 @@ final class ParcelFeedbackTests: XCTestCase {
         let session = SessionStore(configuration: configuration, defaults: preferences, persistence: FeedbackTestSessionPersistence(), transport: transport)
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: FeedbackTestStorage()))
-        store.setDeliveryLiveActivitiesEnabled(false)
         let answer = ParcelFeedbackRequest.right(asked: .page, language: .en)
 
         try await store.feedbackClient(for: parcel()).send(answer)
@@ -1045,7 +1044,6 @@ final class ParcelFeedbackTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: FeedbackTestStorage()))
-        store.setDeliveryLiveActivitiesEnabled(false)
         try await session.verifyCode(email: "test@example.com", code: "123456")
         let answer = ParcelFeedbackRequest.right(asked: .page, language: .en)
 
@@ -1072,7 +1070,6 @@ final class ParcelFeedbackTests: XCTestCase {
         let demoSession = SessionStore(configuration: demo, defaults: preferences, persistence: FeedbackTestSessionPersistence(), transport: transport)
         let demoStore = ParcelStore(configuration: demo, session: demoSession, localizer: Localizer(), transport: transport,
                                     device: DeviceParcels(client: nil, storage: FeedbackTestStorage()))
-        demoStore.setDeliveryLiveActivitiesEnabled(false)
         demoSession.enterDemo()
         XCTAssertTrue(demoStore.isDemo)
         try await demoStore.feedbackClient(for: parcel).send(answer)

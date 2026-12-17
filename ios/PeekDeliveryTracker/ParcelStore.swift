@@ -1,6 +1,3 @@
-#if os(iOS)
-import ActivityKit
-#endif
 import Foundation
 import Combine
 #if os(iOS)
@@ -44,13 +41,8 @@ final class ParcelStore: ObservableObject {
     /// because a change was made meanwhile, a newer read began or the account changed.
     private enum LoadOutcome { case loaded, failed(String), skipped }
 
-    /// Live Activities are switched off: the store ends any still showing and withdraws this
-    /// iPhone's registration, so the server starts no more. `NSSupportsLiveActivities` in
-    /// Info.plist is off with it, so iOS shows no switch for them either: turn both on together.
-    static let offersLiveActivities = false
-
     @Published private(set) var parcels: [Parcel] = [] {
-        didSet { if !holdingDeliverySurfaces { publishDeliverySurfaces() } }
+        didSet { if !holdingDeliverySurfaces { publishDeliveryWidget() } }
     }
     /// The account's waits for shops to ship, under the parcels on their way (`ShopWaits.swift`).
     @Published private(set) var shopWaits = ShopWaitList()
@@ -152,8 +144,6 @@ final class ParcelStore: ObservableObject {
     @Published private(set) var notificationError: String?
     /// The last try to register this device's token, with Apple or with the server, failed: the invitation offers it again.
     @Published private var nativePushRegistrationFailed = false
-    @Published private(set) var deliveryLiveActivitiesEnabled = true
-    @Published private(set) var deliveryLiveActivityError: String?
     /// The parcel or the order last archived, whose Undo the list offers: one at a time.
     @Published var undoParcel: Parcel? { didSet { if undoParcel != nil { undoOrder = nil } } }
     @Published var undoOrder: ParcelOrder? { didSet { if undoOrder != nil { undoParcel = nil } } }
@@ -165,7 +155,6 @@ final class ParcelStore: ObservableObject {
     private let session: SessionStore
     private let localizer: Localizer
     private let api: DeliveryAPIClient
-    private let liveActivityRevocations: LiveActivityRevocations
     private let demo: DemoRepository
     private let device: DeviceParcels
     /// A guest's orders without a number, kept on this iPhone for this server.
@@ -198,7 +187,7 @@ final class ParcelStore: ObservableObject {
     private var pendingMutations = Set<UUID>()
     private var sendingKeptNoteFiles = false
     /// A reopened account shows its saved list at once. Until the service confirms
-    /// it, the widget and Live Activities keep what they last showed.
+    /// it, the widget keeps what it last showed.
     private var holdingDeliverySurfaces = false
     private var showingSavedParcels = false
     private var cacheCurrent = false
@@ -210,11 +199,6 @@ final class ParcelStore: ObservableObject {
     /// Where the carriers' trucks are drawn for the Parcels widget, and those drawn since the app opened.
     private let widgetTrucks: URL?
     private var widgetTrucksDrawn = Set<CarrierID>()
-    private var deliveryActivityTask: Task<Void, Never>?
-    private var deliveryPushToStartTask: Task<Void, Never>?
-    private var deliveryActivityUpdatesTask: Task<Void, Never>?
-    private var deliveryActivityPushTokenTasks: [String: Task<Void, Never>] = [:]
-    private var deliveryActivityStateTasks: [String: Task<Void, Never>] = [:]
     private var pendingJobIDs = Set<UUID>()
     private var isActive = true
     /// Set once the app left this store's server (`leaveServer`): nothing starts on it again.
@@ -249,9 +233,6 @@ final class ParcelStore: ObservableObject {
     /// is not asked again and again.
     private var unitsSent: String?
     private var unitsObservation: AnyCancellable?
-    private var deliveryLiveActivityGeneration = 0
-    private var deliveryLiveActivitySystemDisabled = false
-    private var deliveryLiveActivityRegistrationRemovalPending = false
     private let installationID: UUID
     private let notificationOptOutKey = NotificationDeviceKeys.optOut
     private let nativePushRegisteredKey = "sdt.notificationsNativePushRegistered.v1"
@@ -285,15 +266,11 @@ final class ParcelStore: ObservableObject {
         )
         widgetPictures = DeliveryWidgetPicture.folder(appGroupIdentifier: configuration.appGroupIdentifier)
         widgetTrucks = DeliveryWidgetTruck.folder(appGroupIdentifier: configuration.appGroupIdentifier)
-        liveActivityRevocations = LiveActivityRevocations(configuration: configuration, transport: transport)
         api = DeliveryAPIClient(configuration: configuration, session: session, transport: transport)
         demo = DemoRepository()
         self.device = device ?? DeviceParcels(client: configuration.mode == .api ? .api(configuration: configuration, transport: transport) : nil,
                                               storage: DeviceParcelFiles(suffix: configuration.storageSuffix))
         self.deviceOrders = deviceOrders ?? DeviceOrders(suffix: configuration.storageSuffix)
-        deliveryLiveActivitiesEnabled = Self.offersLiveActivities && (deliveryWidgetStore?.liveActivitiesEnabled ?? true)
-        deliveryLiveActivityRegistrationRemovalPending = !deliveryLiveActivitiesEnabled
-        deliveryWidgetStore?.setLiveActivitiesEnabled(deliveryLiveActivitiesEnabled)
         deliveryWidgetStore?.setShowsPeekAi(showPeekAi)
         cacheOwnerID = session.user?.id
         listReadAt = session.isGuest ? self.device.lastCheckedAt : nil
@@ -342,7 +319,7 @@ final class ParcelStore: ObservableObject {
     private func timeZoneChanged() {
         publishedWidgetState = nil
         guard !holdingDeliverySurfaces else { return }
-        publishDeliverySurfaces()
+        publishDeliveryWidget()
     }
 
     private func resetForSessionChange() {
@@ -369,11 +346,7 @@ final class ParcelStore: ObservableObject {
         for choice in DisplayChoice.allCases { displayChoiceSaves[choice]?.saving = 0 }
         unitsSent = nil
         nativePushGeneration += 1
-        deliveryLiveActivityGeneration += 1
-        stopDeliveryLiveActivityObservers()
         if let cacheOwnerID {
-            try? liveActivityRevocations.queue()
-            liveActivityRevocations.retry()
             cache.delete(userID: cacheOwnerID)
             // The words its links carried leave the device with the account.
             shareNotes.forgetAll()
@@ -414,7 +387,6 @@ final class ParcelStore: ObservableObject {
         nativePushRegistrationFailed = false
         notificationStateLoaded = false
         notificationStatus = .notDetermined
-        deliveryLiveActivityError = nil
         if !reopening { clearDeliverySurfaces() }
     }
 
@@ -665,48 +637,21 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    func setDeliveryLiveActivitiesEnabled(_ enabled: Bool) {
-        DeliveryAnalytics.shared.action("live-activities-change")
-        guard deliveryLiveActivitiesEnabled != enabled else { return }
-        deliveryLiveActivitiesEnabled = enabled
-        deliveryWidgetStore?.setLiveActivitiesEnabled(enabled)
-        deliveryLiveActivitySystemDisabled = false
-        deliveryLiveActivityRegistrationRemovalPending = !enabled
-        deliveryLiveActivityError = nil
-        if enabled {
-            startDeliveryLiveActivityObservers()
-        } else {
-            try? liveActivityRevocations.queue()
-            liveActivityRevocations.retry()
-            stopDeliveryLiveActivityObservers()
-        }
-        scheduleDeliveryLiveActivities()
-    }
-
     func refreshDeliverySurfaces() {
-        publishDeliverySurfaces()
-        registerCurrentDeliveryPushToStartToken()
-        registerCurrentDeliveryActivityUpdateTokens()
+        publishDeliveryWidget()
     }
 
     func clearDeliverySurfaces() {
-        if !session.isAuthenticated {
-            try? liveActivityRevocations.queue()
-            liveActivityRevocations.retry()
-        }
         deliveryWidgetStore?.setLanguageCode(localizer.language.rawValue)
         deliveryWidgetStore?.clearSnapshot()
         publishedWidgetState = nil
         if let widgetPictures { DeliveryWidgetPictures.sweep(keeping: [], in: widgetPictures) }
         if let widgetTrucks { DeliveryWidgetPictures.drawTrucks([], drawn: &widgetTrucksDrawn, localizer: localizer, in: widgetTrucks) }
         for kind in DeliveryWidgetSharedStore.kinds { WidgetCenter.shared.reloadTimelines(ofKind: kind) }
-        scheduleDeliveryLiveActivities(forceEnd: true)
     }
 
     func start() async {
         guard !retired else { return }
-        try? liveActivityRevocations.queue(except: session.user?.id)
-        liveActivityRevocations.retry()
         pollingTask?.cancel()
         jobMonitoringTask?.cancel()
         jobMonitoringTask = nil
@@ -743,7 +688,6 @@ final class ParcelStore: ObservableObject {
         guard (try? session.checkGeneration(generation)) != nil else { return }
         await refreshNotificationState()
         guard (try? session.checkGeneration(generation)) != nil else { return }
-        startDeliveryLiveActivityObservers()
         if !isDemo {
             await loadNotificationPreferences()
             guard (try? session.checkGeneration(generation)) != nil else { return }
@@ -756,7 +700,6 @@ final class ParcelStore: ObservableObject {
         isActive = active
         // A request left without an answer as the app went away is asked again on its return, as a new one.
         if returning, serverDown == nil { unansweredSince = nil }
-        if active { liveActivityRevocations.retry() }
         #if DEBUG
         // `-sdt.debug.demoRefreshOnReturn YES`: the demo moves its parcels on a stage a moment after the app comes back,
         // as an account's list read at the return does, so that a parcel turning delivered as the app opens can be watched.
@@ -768,8 +711,6 @@ final class ParcelStore: ObservableObject {
         }
         #endif
         if active && session.isAuthenticated {
-            registerCurrentDeliveryPushToStartToken()
-            registerCurrentDeliveryActivityUpdateTokens()
             Task {
                 await refreshNotificationState()
                 await load(showSpinner: false)
@@ -1069,9 +1010,9 @@ final class ParcelStore: ObservableObject {
             if changed {
                 parcels = next
             } else {
-                // An unchanged poll re-renders nothing; the widget and Live Activities
-                // still update if their wording changed, such as "tomorrow" becoming "today".
-                publishDeliverySurfaces()
+                // An unchanged poll re-renders nothing; the widget still updates if its
+                // wording changed, such as "tomorrow" becoming "today".
+                publishDeliveryWidget()
             }
             if changed || !cacheCurrent, let ownerID {
                 cache.save(next, userID: ownerID)
@@ -2059,7 +2000,6 @@ final class ParcelStore: ObservableObject {
         shareNotes.forgetAll()
         undoParcel = nil
         undoOrder = nil
-        await endAllDeliveryLiveActivities()
         parcels = demo.list()
         shopWaits = .opening(demo: true)
         orders = []
@@ -2099,15 +2039,10 @@ final class ParcelStore: ObservableObject {
         let appleAuthorizationCode = try await session.reauthenticateWithAppleBeforeDeletion()
         try session.checkGeneration(generation)
         nativePushGeneration += 1
-        deliveryLiveActivityGeneration += 1
-        deliveryLiveActivityRegistrationRemovalPending = true
-        stopDeliveryLiveActivityObservers()
         jobMonitoringTask?.cancel()
         jobMonitoringTask = nil
         pendingJobIDs.removeAll()
         try await api.deleteAccount(confirmation: confirmation, appleAuthorizationCode: appleAuthorizationCode)
-        try session.checkGeneration(generation)
-        await endAllDeliveryLiveActivities()
         try session.checkGeneration(generation)
         releaseDeviceNotifications(from: session.user?.id)
         notificationsEnabledOnDevice = false
@@ -2120,7 +2055,7 @@ final class ParcelStore: ObservableObject {
 
     /// Before the app switches servers (`AppStores.switchServer`). The parcels followed here without an account stop
     /// their notifications from this server and stay on its list, for a switch back; an account signs out, with its
-    /// notifications and Live Activities; the widgets clear, and the store stops. When this server can't be told to
+    /// notifications; the widgets clear, and the store stops. When this server can't be told to
     /// send the device nothing more, or the sign-out fails, this throws and the app stays.
     func leaveServer() async throws {
         if !isDemo {
@@ -2148,24 +2083,14 @@ final class ParcelStore: ObservableObject {
     }
 
     func signOut() async throws {
-        // Save cleanup intent before discarding the account session.
-        try liveActivityRevocations.queue()
-        liveActivityRevocations.retry()
         let generation = session.generation
         nativePushGeneration += 1
-        deliveryLiveActivityGeneration += 1
-        deliveryLiveActivityRegistrationRemovalPending = true
         jobMonitoringTask?.cancel()
         jobMonitoringTask = nil
         pendingJobIDs.removeAll()
         if let token = AppDelegate.currentDeviceToken ?? UserDefaults.standard.string(forKey: forwardedTokenKey), !isDemo {
             await revokeNativePushToken(token)
         }
-        try session.checkGeneration(generation)
-        if !isDemo { await liveActivityRevocations.drain() }
-        stopDeliveryLiveActivityObservers()
-        try session.checkGeneration(generation)
-        await endAllDeliveryLiveActivities()
         try session.checkGeneration(generation)
         releaseDeviceNotifications(from: session.user?.id)
         notificationsEnabledOnDevice = false
@@ -2606,11 +2531,6 @@ final class ParcelStore: ObservableObject {
         cache.save(parcels, userID: userID)
     }
 
-    private func publishDeliverySurfaces() {
-        publishDeliveryWidget()
-        scheduleDeliveryLiveActivities()
-    }
-
     /// The parcels on their way, the most pressing first, as the widget picks from them and a Mac's menu bar lists them.
     /// A copy no longer updated is none (`frozenOnTheirWay`).
     var nextDeliveries: [DeliveryWidgetParcel] {
@@ -2763,7 +2683,7 @@ final class ParcelStore: ObservableObject {
             carrier: CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: localizer.language).displayName,
             trackingNumber: CarrierCatalog.format(parcel.trackingNumber, carrier: parcel.carrier),
             detail: first,
-            // Out for delivery on a round that is over, it waits among the others, as on a Live Activity.
+            // Out for delivery on a round that is over, it waits among the others.
             isOutForDelivery: parcel.isOnDeliveryRound(now: now),
             roundEndsAt: roundEnd,
             // As the list's rows mark it, in transit again once its round's day is over.
@@ -2855,408 +2775,6 @@ final class ParcelStore: ObservableObject {
         return carded + shown.dropFirst(DeliveryWidgetSelection.limit)
     }
 
-    #if os(iOS)
-    private func scheduleDeliveryLiveActivities(forceEnd: Bool = false) {
-        deliveryActivityTask?.cancel()
-        deliveryActivityTask = Task { [weak self] in
-            guard let self, !Task.isCancelled else { return }
-            if forceEnd {
-                await self.endAllDeliveryLiveActivities()
-            } else {
-                await self.updateDeliveryLiveActivities(parcels: self.parcels)
-            }
-        }
-    }
-
-    private func updateDeliveryLiveActivities(parcels: [Parcel]) async {
-        guard !Task.isCancelled else { return }
-        // A Live Activity is kept up to date by pushes, which need an account.
-        guard !isGuest else { return }
-        let activities = Activity<DeliveryActivityAttributes>.activities
-        guard deliveryLiveActivitiesEnabled else {
-            await endAllDeliveryLiveActivities()
-            guard !Task.isCancelled, !deliveryLiveActivitiesEnabled else { return }
-            await unregisterDeliveryLiveActivityDevice()
-            return
-        }
-        guard ActivityAuthorizationInfo().areActivitiesEnabled else {
-            deliveryLiveActivitySystemDisabled = true
-            let message = localizer.text("liveActivity.systemDisabled")
-            if deliveryLiveActivityError != message { deliveryLiveActivityError = message }
-            return
-        }
-        if deliveryLiveActivitySystemDisabled {
-            deliveryLiveActivitySystemDisabled = false
-            deliveryLiveActivityError = nil
-        }
-
-        let parcelsByID = Dictionary(uniqueKeysWithValues: parcels.map { ($0.id, $0) })
-        var primaryActivityByParcel: [UUID: Activity<DeliveryActivityAttributes>] = [:]
-        var duplicateActivityIDs = Set<String>()
-        for activity in activities {
-            let parcelID = activity.attributes.parcelID
-            if primaryActivityByParcel[parcelID] == nil {
-                primaryActivityByParcel[parcelID] = activity
-            } else {
-                duplicateActivityIDs.insert(activity.id)
-            }
-        }
-
-        // A parcel left out for delivery on a day gone by, with no scan since, gets no activity: its round is over.
-        let now = Date()
-        let orderedOutForDelivery = ParcelOrganizer.visible(
-            parcels,
-            query: "",
-            status: .active,
-            carrier: nil,
-            sort: .standard
-        ).filter { $0.isOnDeliveryRound(now: now) }
-        var desiredParcelIDs: [UUID] = []
-        for activity in activities where !duplicateActivityIDs.contains(activity.id) {
-            let parcelID = activity.attributes.parcelID
-            guard parcelsByID[parcelID]?.isOnDeliveryRound(now: now) == true else { continue }
-            if !desiredParcelIDs.contains(parcelID) && desiredParcelIDs.count < 2 {
-                desiredParcelIDs.append(parcelID)
-            }
-        }
-        for parcel in orderedOutForDelivery
-        where desiredParcelIDs.count < 2 && !desiredParcelIDs.contains(parcel.id) {
-            desiredParcelIDs.append(parcel.id)
-        }
-        let desired = Set(desiredParcelIDs)
-
-        for activity in activities {
-            if duplicateActivityIDs.contains(activity.id) {
-                await endDeliveryLiveActivity(activity)
-                continue
-            }
-            guard let parcel = parcelsByID[activity.attributes.parcelID], !parcel.isArchived else {
-                await endDeliveryLiveActivity(activity)
-                continue
-            }
-            if parcel.currentStage == .outForDelivery && desired.contains(parcel.id) {
-                let relevance = desiredParcelIDs.firstIndex(of: parcel.id) == 0 ? 1.0 : 0.8
-                let content = deliveryActivityContent(
-                    for: parcel,
-                    phase: .outForDelivery,
-                    relevanceScore: relevance
-                )
-                if activity.content.state != content.state || activity.content.relevanceScore != relevance {
-                    await activity.update(content)
-                }
-                observeDeliveryLiveActivity(activity)
-            } else if let phase = parcel.currentStage?.deliveryActivityPhase,
-                      phase != .outForDelivery {
-                let content = deliveryActivityContent(
-                    for: parcel,
-                    phase: phase,
-                    staleDate: nil,
-                    relevanceScore: 1
-                )
-                let grace: TimeInterval = phase == .failedAttempt || phase == .readyForPickup
-                    || phase == .exception
-                    ? 60 * 60
-                    : 30 * 60
-                await activity.end(
-                    content,
-                    dismissalPolicy: .after(Date().addingTimeInterval(grace))
-                )
-                await unregisterDeliveryLiveActivity(activityID: activity.id)
-            } else {
-                await endDeliveryLiveActivity(activity)
-            }
-        }
-
-        let existingParcelIDs = Set(
-            Activity<DeliveryActivityAttributes>.activities.map(\.attributes.parcelID)
-        )
-        for parcelID in desiredParcelIDs where !existingParcelIDs.contains(parcelID) {
-            guard let parcel = parcelsByID[parcelID] else { continue }
-            let relevance = desiredParcelIDs.firstIndex(of: parcelID) == 0 ? 1.0 : 0.8
-            startDeliveryLiveActivity(for: parcel, relevanceScore: relevance)
-        }
-    }
-
-    private func startDeliveryLiveActivity(for parcel: Parcel, relevanceScore: Double) {
-        let attributes = DeliveryActivityAttributes(parcelID: parcel.id)
-        let content = deliveryActivityContent(
-            for: parcel,
-            phase: .outForDelivery,
-            relevanceScore: relevanceScore
-        )
-        let activity: Activity<DeliveryActivityAttributes>?
-        do {
-            activity = try Activity.request(
-                attributes: attributes,
-                content: content,
-                pushType: .token
-            )
-        } catch {
-            activity = try? Activity.request(
-                attributes: attributes,
-                content: content,
-                pushType: nil
-            )
-        }
-        if let activity { observeDeliveryLiveActivity(activity) }
-    }
-
-    private func deliveryActivityContent(
-        for parcel: Parcel,
-        phase: DeliveryActivityPhase,
-        staleDate: Date? = Date().addingTimeInterval(30 * 60),
-        relevanceScore: Double = 0
-    ) -> ActivityContent<DeliveryActivityAttributes.ContentState> {
-        let status = localizer.parcelStatus(parcel)
-        let detail = phase == .outForDelivery
-            ? localizer.parcelDeliveryEstimate(parcel) ?? status
-            : status
-        let activityParcel = DeliveryActivityParcel(
-            id: parcel.id,
-            label: parcel.label.nonEmpty ?? localizer.text("common.parcel"),
-            // As the widgets and cards name it, and the server's updates (`shown_carrier`).
-            carrier: CarrierCatalog.shared.info(for: parcel.displayedCarrier, language: localizer.language).displayName,
-            status: status,
-            detail: detail,
-            phase: phase
-        )
-        return ActivityContent(
-            state: DeliveryActivityAttributes.ContentState(
-                parcel: activityParcel,
-                languageCode: localizer.language.rawValue
-            ),
-            staleDate: staleDate,
-            relevanceScore: relevanceScore
-        )
-    }
-
-    private func endDeliveryLiveActivity(
-        _ activity: Activity<DeliveryActivityAttributes>
-    ) async {
-        await activity.end(nil, dismissalPolicy: .immediate)
-        await unregisterDeliveryLiveActivity(activityID: activity.id)
-    }
-
-    private func endAllDeliveryLiveActivities() async {
-        for activity in Activity<DeliveryActivityAttributes>.activities {
-            await endDeliveryLiveActivity(activity)
-        }
-    }
-
-    private func startDeliveryLiveActivityObservers() {
-        stopDeliveryLiveActivityObservers()
-        guard deliveryLiveActivitiesEnabled, !isDemo, session.isAuthenticated else { return }
-        deliveryLiveActivityRegistrationRemovalPending = false
-        let generation = deliveryLiveActivityGeneration
-
-        for activity in Activity<DeliveryActivityAttributes>.activities {
-            observeDeliveryLiveActivity(activity)
-        }
-        deliveryPushToStartTask = Task { [weak self] in
-            guard let self else { return }
-            if let token = Activity<DeliveryActivityAttributes>.pushToStartToken {
-                await self.registerDeliveryPushToStartToken(token, generation: generation)
-            }
-            for await token in Activity<DeliveryActivityAttributes>.pushToStartTokenUpdates {
-                if Task.isCancelled { return }
-                await self.registerDeliveryPushToStartToken(token, generation: generation)
-            }
-        }
-        deliveryActivityUpdatesTask = Task { [weak self] in
-            guard let self else { return }
-            for await activity in Activity<DeliveryActivityAttributes>.activityUpdates {
-                if Task.isCancelled { return }
-                self.observeDeliveryLiveActivity(activity)
-                await self.trimExcessDeliveryLiveActivities()
-            }
-        }
-    }
-
-    private func stopDeliveryLiveActivityObservers() {
-        deliveryLiveActivityGeneration += 1
-        deliveryPushToStartTask?.cancel()
-        deliveryPushToStartTask = nil
-        deliveryActivityUpdatesTask?.cancel()
-        deliveryActivityUpdatesTask = nil
-        deliveryActivityPushTokenTasks.values.forEach { $0.cancel() }
-        deliveryActivityPushTokenTasks.removeAll()
-        deliveryActivityStateTasks.values.forEach { $0.cancel() }
-        deliveryActivityStateTasks.removeAll()
-    }
-
-    private func observeDeliveryLiveActivity(
-        _ activity: Activity<DeliveryActivityAttributes>
-    ) {
-        guard deliveryLiveActivitiesEnabled,
-              !deliveryLiveActivityRegistrationRemovalPending,
-              !isDemo,
-              session.isAuthenticated else { return }
-        let activityID = activity.id
-        let generation = deliveryLiveActivityGeneration
-        if deliveryActivityPushTokenTasks[activityID] == nil {
-            deliveryActivityPushTokenTasks[activityID] = Task { [weak self] in
-                guard let self else { return }
-                if let token = activity.pushToken {
-                    await self.registerDeliveryActivityUpdateToken(
-                        token,
-                        activity: activity,
-                        generation: generation
-                    )
-                }
-                for await token in activity.pushTokenUpdates {
-                    if Task.isCancelled { return }
-                    await self.registerDeliveryActivityUpdateToken(
-                        token,
-                        activity: activity,
-                        generation: generation
-                    )
-                }
-            }
-        }
-        if deliveryActivityStateTasks[activityID] == nil {
-            deliveryActivityStateTasks[activityID] = Task { [weak self] in
-                guard let self else { return }
-                for await state in activity.activityStateUpdates {
-                    if Task.isCancelled { return }
-                    guard state == .ended || state == .dismissed else { continue }
-                    await self.unregisterDeliveryLiveActivity(activityID: activityID)
-                    self.deliveryActivityPushTokenTasks[activityID]?.cancel()
-                    self.deliveryActivityPushTokenTasks[activityID] = nil
-                    self.deliveryActivityStateTasks[activityID] = nil
-                    return
-                }
-            }
-        }
-    }
-
-    private func registerCurrentDeliveryPushToStartToken() {
-        guard let token = Activity<DeliveryActivityAttributes>.pushToStartToken else { return }
-        let generation = deliveryLiveActivityGeneration
-        Task { [weak self] in
-            await self?.registerDeliveryPushToStartToken(token, generation: generation)
-        }
-    }
-
-    private func registerCurrentDeliveryActivityUpdateTokens() {
-        let generation = deliveryLiveActivityGeneration
-        for activity in Activity<DeliveryActivityAttributes>.activities {
-            guard let token = activity.pushToken else { continue }
-            Task { [weak self] in
-                await self?.registerDeliveryActivityUpdateToken(
-                    token,
-                    activity: activity,
-                    generation: generation
-                )
-            }
-        }
-    }
-
-    private func registerDeliveryPushToStartToken(
-        _ token: Data,
-        generation: Int
-    ) async {
-        guard generation == deliveryLiveActivityGeneration,
-              deliveryLiveActivitiesEnabled,
-              !deliveryLiveActivityRegistrationRemovalPending,
-              !isDemo,
-              session.isAuthenticated else { return }
-        do {
-            guard let ownerID = session.user?.id else { return }
-            let registration = try liveActivityRevocations.registration(ownerID: ownerID, installationID: installationID)
-            try await api.registerLiveActivityDevice(
-                token: token.hexadecimalString,
-                installationID: installationID,
-                language: localizer.language,
-                revocationToken: registration.revocationToken
-            )
-            guard generation == deliveryLiveActivityGeneration else {
-                if deliveryLiveActivityRegistrationRemovalPending {
-                    liveActivityRevocations.retry()
-                } else {
-                    registerCurrentDeliveryPushToStartToken()
-                }
-                return
-            }
-            deliveryLiveActivityError = nil
-        } catch {
-            if generation == deliveryLiveActivityGeneration, !error.isCancellation {
-                deliveryLiveActivityError = localizer.errorMessage(error)
-            }
-        }
-    }
-
-    private func registerDeliveryActivityUpdateToken(
-        _ token: Data,
-        activity: Activity<DeliveryActivityAttributes>,
-        generation: Int
-    ) async {
-        guard generation == deliveryLiveActivityGeneration,
-              deliveryLiveActivitiesEnabled,
-              !deliveryLiveActivityRegistrationRemovalPending,
-              !isDemo,
-              session.isAuthenticated else { return }
-        do {
-            try await api.registerLiveActivityUpdateToken(
-                activityID: activity.id,
-                parcelID: activity.attributes.parcelID,
-                token: token.hexadecimalString,
-                installationID: installationID,
-                language: localizer.language
-            )
-            if generation == deliveryLiveActivityGeneration {
-                deliveryLiveActivityError = nil
-            }
-        } catch {
-            if generation == deliveryLiveActivityGeneration, !error.isCancellation {
-                deliveryLiveActivityError = localizer.errorMessage(error)
-            }
-        }
-    }
-
-    private func unregisterDeliveryLiveActivity(activityID: String) async {
-        guard !isDemo, session.isAuthenticated else { return }
-        try? await api.unregisterLiveActivityUpdateToken(
-            activityID: activityID,
-            installationID: installationID
-        )
-    }
-
-    private func unregisterDeliveryLiveActivityDevice() async {
-        guard !Task.isCancelled, !deliveryLiveActivitiesEnabled else { return }
-        do {
-            try liveActivityRevocations.queue()
-            await liveActivityRevocations.drain()
-            liveActivityRevocations.retry()
-            if deliveryLiveActivityError != nil { deliveryLiveActivityError = nil }
-        } catch {
-            deliveryLiveActivityError = localizer.errorMessage(error)
-        }
-    }
-
-    private func trimExcessDeliveryLiveActivities() async {
-        var seen = Set<UUID>()
-        var retained = 0
-        for activity in Activity<DeliveryActivityAttributes>.activities {
-            let parcelID = activity.attributes.parcelID
-            guard activity.content.state.parcel.phase == .outForDelivery else { continue }
-            if seen.contains(parcelID) || retained >= 2 {
-                await endDeliveryLiveActivity(activity)
-            } else {
-                seen.insert(parcelID)
-                retained += 1
-            }
-        }
-    }
-    #else
-    // The Mac has no Live Activities.
-    private func scheduleDeliveryLiveActivities(forceEnd: Bool = false) {}
-    private func endAllDeliveryLiveActivities() async {}
-    private func startDeliveryLiveActivityObservers() {}
-    private func stopDeliveryLiveActivityObservers() {}
-    private func registerCurrentDeliveryPushToStartToken() {}
-    private func registerCurrentDeliveryActivityUpdateTokens() {}
-    #endif
-
     static func installationIdentifier(
         key: String = installationIDKey,
         defaults: UserDefaults = .standard
@@ -3296,7 +2814,7 @@ final class ParcelStore: ObservableObject {
         listReadAt = device.lastCheckedAt
         if pendingMutations.isEmpty {
             let next = deviceList()
-            if next != parcels { parcels = next } else { publishDeliverySurfaces() }
+            if next != parcels { parcels = next } else { publishDeliveryWidget() }
         }
         await retryDeviceAlerts()
     }

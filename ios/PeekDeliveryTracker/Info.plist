@@ -72,8 +72,6 @@
 			</array>
 		</dict>
 	</array>
-	<key>NSSupportsLiveActivities</key>
-	<false/>
 	<key>SDTAPIBaseURL</key>
 	<string>$(SDT_API_BASE_URL)</string>
 	<key>SDTAppAttestEnabled</key>

@@ -139,7 +139,6 @@ final class ShopWaitTests: XCTestCase {
         let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence(), transport: transport)
         let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
                                 device: DeviceParcels(client: nil, storage: ShopWaitTestStorage()), deviceNotifications: Self.quietNotifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.enterDemo()
         let shown = try XCTUnwrap(store.shopWaits.waits.first)
         XCTAssertEqual(store.shopWaits.waits.count, 1)
@@ -238,7 +237,6 @@ final class ShopWaitTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
                                 deviceNotifications: Self.quietNotifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         // Signed out, there are none to ask for.
         await store.loadShopWaits()
         XCTAssertTrue(requests.isEmpty)

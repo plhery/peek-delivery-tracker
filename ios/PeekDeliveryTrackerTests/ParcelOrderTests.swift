@@ -685,7 +685,6 @@ final class ParcelOrderTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
                                 deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
-        store.setDeliveryLiveActivitiesEnabled(false)
         for pause in ShopPause.allCases {
             let notice = try render(ShopStoppedNotice(parcel: stopped, pause: pause, site: "amazon.fr", tint: Brand.ink)
                 .padding(16).background(Color.white).environmentObject(store), name: "page-notice-\(pause.rawValue)")
@@ -908,7 +907,6 @@ final class ParcelOrderTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: english,
                                 device: DeviceParcels(client: nil, storage: storage),
                                 deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
-        store.setDeliveryLiveActivitiesEnabled(false)
         // A guest: the store lists the parcels this device follows.
         session.showWelcome()
         for _ in 0..<20 where store.parcels.isEmpty { try await Task.sleep(for: .milliseconds(100)) }
@@ -1048,7 +1046,6 @@ final class ParcelOrderTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
                                 deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         // Signed out, there are none to ask for or keep.
         XCTAssertFalse(store.keepsOrders)
@@ -1163,7 +1160,6 @@ final class ParcelOrderTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
                                 deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
-        store.setDeliveryLiveActivitiesEnabled(false)
         try await session.verifyCode(email: "test@example.test", code: "123456")
         await store.loadOrders()
 

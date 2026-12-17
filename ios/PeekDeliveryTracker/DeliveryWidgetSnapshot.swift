@@ -1,7 +1,4 @@
 import Foundation
-#if os(iOS)
-import ActivityKit
-#endif
 
 struct DeliveryWidgetParcel: Codable, Equatable, Hashable, Identifiable, Sendable {
     let id: UUID
@@ -249,41 +246,6 @@ enum DeliveryWidgetSample {
     }
 }
 
-enum DeliveryActivityPhase: String, Codable, Hashable, Sendable {
-    case outForDelivery = "out_for_delivery"
-    case delivered
-    case failedAttempt = "failed_attempt"
-    case readyForPickup = "ready_for_pickup"
-    case returned
-    case exception
-    case ended
-}
-
-struct DeliveryActivityParcel: Codable, Equatable, Hashable, Identifiable, Sendable {
-    let id: UUID
-    let label: String
-    let carrier: String
-    let status: String
-    let detail: String
-    let phase: DeliveryActivityPhase
-
-    var deepLink: URL {
-        URL(string: "peekdeliverytracker://parcel/\(id.uuidString)")!
-    }
-}
-
-// Live Activities are the iPhone's and iPad's: ActivityKit imports on macOS but has none.
-#if os(iOS)
-struct DeliveryActivityAttributes: ActivityAttributes {
-    struct ContentState: Codable, Hashable {
-        let parcel: DeliveryActivityParcel
-        let languageCode: String
-    }
-
-    let parcelID: UUID
-}
-#endif
-
 enum DeliveryWidgetSelection {
     /// How many of the first parcels the app draws cards for and gives their last steps: more than any widget shows as
     /// cards or passes.
@@ -528,9 +490,6 @@ struct DeliveryWidgetSharedStore {
     static let kinds = [kind, earlierKind]
     static let defaultAppGroupIdentifier = "group.com.plhery.PeekDeliveryTracker"
 
-    /// Where the widgets' switch, now gone, kept its choice. Live Activities followed it until they had their own.
-    private static let retiredWidgetSwitchKey = "sdt.deliveryWidget.enabled.v1"
-    private static let liveActivitiesEnabledKey = "sdt.deliveryLiveActivities.enabled.v1"
     private static let languageKey = "sdt.deliveryWidget.language.v1"
     /// Set while Settings has Peek AI off, which the widget gallery's sample follows.
     private static let peekAiOffKey = "sdt.deliveryWidget.peekAiOff.v1"
@@ -544,8 +503,8 @@ struct DeliveryWidgetSharedStore {
            let defaults = UserDefaults(suiteName: appGroupIdentifier) {
             self.defaults = defaults
         } else if fallbackToStandard {
-            // Personal Team builds cannot carry App Group entitlements. Keeping the
-            // preference local still lets their Live Activity opt-out work.
+            // Personal Team builds cannot carry App Group entitlements: the app then
+            // keeps the widgets' data in its own defaults.
             defaults = .standard
         } else {
             return nil
@@ -567,21 +526,9 @@ struct DeliveryWidgetSharedStore {
         defaults.set(!shown, forKey: Self.peekAiOffKey)
     }
 
-    var liveActivitiesEnabled: Bool {
-        defaults.object(forKey: Self.liveActivitiesEnabledKey) == nil
-            ? defaults.object(forKey: Self.retiredWidgetSwitchKey) as? Bool ?? true
-            : defaults.bool(forKey: Self.liveActivitiesEnabledKey)
-    }
-
     var snapshot: DeliveryWidgetSnapshot? {
         guard let data = defaults.data(forKey: Self.snapshotKey) else { return nil }
         return try? JSONDecoder().decode(DeliveryWidgetSnapshot.self, from: data)
-    }
-
-    /// Keeps the Live Activities' choice, which no longer needs the widgets' old switch.
-    func setLiveActivitiesEnabled(_ enabled: Bool) {
-        defaults.set(enabled, forKey: Self.liveActivitiesEnabledKey)
-        defaults.removeObject(forKey: Self.retiredWidgetSwitchKey)
     }
 
     func setLanguageCode(_ languageCode: String) {

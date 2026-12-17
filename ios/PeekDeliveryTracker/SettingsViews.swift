@@ -510,8 +510,8 @@ struct AccountView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
                     profile
-                    // Live Activities are kept up to date by pushes to an account. Notifications reach the parcels
-                    // followed without one too, where there is a service to send them.
+                    // Notifications reach the parcels followed without an account too, where there is a service to
+                    // send them.
                     if hasNotifications || addsByEmail || connectsAssistants || shopsOffered {
                         SettingsGroup(title: localizer.text("native.deliveries")) {
                             if hasNotifications {
@@ -550,15 +550,6 @@ struct AccountView: View {
                                 .buttonStyle(.plain)
                                 .accessibilityIdentifier("settings.shopImport")
                             }
-                            if !store.isGuest && ParcelStore.offersLiveActivities {
-                                settingsDivider
-                                Toggle(isOn: Binding(get: { store.deliveryLiveActivitiesEnabled }, set: { store.setDeliveryLiveActivitiesEnabled($0) })) {
-                                    SettingsRow(title: localizer.text("liveActivity.settingTitle"), symbol: "wave.3.right", detail: localizer.text("liveActivity.settingDescription"), padded: false)
-                                }
-                                .rowToggle()
-                                .padding(15)
-                                .accessibilityIdentifier("settings.liveActivities")
-                            }
                         }
                         .tint(settingsGreen)
                     }
@@ -566,9 +557,6 @@ struct AccountView: View {
                     else if !session.configuration.appNotifications {
                         Text(localizer.text("server.noAlerts")).font(.footnote).foregroundStyle(Brand.secondaryText)
                             .fixedSize(horizontal: false, vertical: true)
-                    }
-                    if ParcelStore.offersLiveActivities, let error = store.deliveryLiveActivityError {
-                        Text(error).font(.caption).foregroundStyle(.red)
                     }
                     SettingsGroup(title: localizer.text("settings.preferences")) {
                         SettingsAppearancePicker(appearance: $appearance)

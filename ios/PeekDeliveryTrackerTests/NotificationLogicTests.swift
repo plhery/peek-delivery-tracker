@@ -895,7 +895,6 @@ final class DeliveryPostcodeTests: XCTestCase {
         let guest = ParcelStore(configuration: configuration, session: guestSession, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: PostcodeTestStorage(),
                                                       postcodes: PostcodeMemory(defaults: guestDefaults)))
-        guest.setDeliveryLiveActivitiesEnabled(false)
         guestSession.showWelcome()
         XCTAssertTrue(guest.isGuest)
         await guest.loadNotificationPreferences()
@@ -909,7 +908,6 @@ final class DeliveryPostcodeTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: PostcodeTestStorage()))
-        store.setDeliveryLiveActivitiesEnabled(false)
         try await session.verifyCode(email: "test@example.com", code: "123456")
         await store.loadNotificationPreferences()
         XCTAssertTrue(store.offersSettingsPostcode)

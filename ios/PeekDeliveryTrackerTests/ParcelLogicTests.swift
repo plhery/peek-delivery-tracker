@@ -1322,25 +1322,6 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(pushJSON["environment"] as? String, "production")
         XCTAssertEqual(pushJSON["locale"] as? String, "fr")
         XCTAssertEqual(pushJSON["sendTest"] as? Bool, true)
-
-        let installationID = UUID()
-        let parcelID = UUID()
-        let liveRequest = LiveActivityUpdateTokenRequest(
-            installationID: installationID,
-            activityID: "activity-1",
-            parcelID: parcelID,
-            token: "ab".repeated(32),
-            environment: .development,
-            locale: .de
-        )
-        let liveJSON = try XCTUnwrap(
-            JSONSerialization.jsonObject(
-                with: JSONEncoder.deliveryTracker.encode(liveRequest)
-            ) as? [String: Any]
-        )
-        XCTAssertEqual(liveJSON["installationId"] as? String, installationID.uuidString)
-        XCTAssertEqual(liveJSON["parcelId"] as? String, parcelID.uuidString)
-        XCTAssertEqual(liveJSON["activityId"] as? String, "activity-1")
     }
 
     func testDuplicateErrorDecodesItsExistingParcelLink() throws {
@@ -1673,77 +1654,6 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual([1, 21, 3, 11].map { text("ru", $0) }, ["one 1", "one 21", "few 3", "many 11"])
         // A language without the copy reads English.
         XCTAssertEqual(text("it", 4), "+4 more")
-    }
-
-    /// The widgets' switch is gone: a snapshot kept under it stays, and Live Activities, which followed it until they had
-    /// their own choice, take it as theirs once, after which the old key goes.
-    func testTheRetiredWidgetSwitchOnlyLeavesLiveActivitiesItsChoice() throws {
-        let suiteName = "DeliveryWidgetSharedStoreTests.\(UUID().uuidString)"
-        let defaults = try XCTUnwrap(UserDefaults(suiteName: suiteName))
-        defer { defaults.removePersistentDomain(forName: suiteName) }
-        let store = DeliveryWidgetSharedStore(defaults: defaults)
-        let snapshot = DeliveryWidgetSnapshot(
-            generatedAt: Date(timeIntervalSince1970: 1_700_000_000),
-            languageCode: "fr",
-            parcels: [widgetParcel(label: "Private parcel", outForDelivery: true)]
-        )
-        XCTAssertTrue(store.liveActivitiesEnabled)
-
-        defaults.set(false, forKey: "sdt.deliveryWidget.enabled.v1")
-        XCTAssertTrue(store.save(snapshot))
-        XCTAssertEqual(store.snapshot, snapshot)
-        XCTAssertFalse(store.liveActivitiesEnabled)
-
-        store.setLiveActivitiesEnabled(store.liveActivitiesEnabled)
-        XCTAssertNil(defaults.object(forKey: "sdt.deliveryWidget.enabled.v1"))
-        XCTAssertFalse(store.liveActivitiesEnabled)
-        store.setLiveActivitiesEnabled(true)
-        XCTAssertTrue(store.liveActivitiesEnabled)
-        XCTAssertEqual(store.snapshot, snapshot)
-    }
-
-    func testDeliveryLiveActivityOnlyStartsForDeliveryDay() {
-        XCTAssertNil(TrackingStage.pending.deliveryActivityPhase)
-        XCTAssertNil(TrackingStage.registered.deliveryActivityPhase)
-        XCTAssertNil(TrackingStage.accepted.deliveryActivityPhase)
-        XCTAssertNil(TrackingStage.inTransit.deliveryActivityPhase)
-        XCTAssertNil(TrackingStage.customs.deliveryActivityPhase)
-        XCTAssertEqual(TrackingStage.outForDelivery.deliveryActivityPhase, .outForDelivery)
-        XCTAssertEqual(TrackingStage.delivered.deliveryActivityPhase, .delivered)
-        XCTAssertEqual(TrackingStage.failedAttempt.deliveryActivityPhase, .failedAttempt)
-        XCTAssertEqual(TrackingStage.readyForPickup.deliveryActivityPhase, .readyForPickup)
-        XCTAssertEqual(TrackingStage.returned.deliveryActivityPhase, .returned)
-        // A reported problem ends a running activity, like a failed attempt.
-        XCTAssertEqual(TrackingStage.exception.deliveryActivityPhase, .exception)
-    }
-
-    func testLiveActivityPayloadUsesParcelAsStableIdentity() throws {
-        let parcelID = UUID()
-        let attributes = DeliveryActivityAttributes(parcelID: parcelID)
-        let state = DeliveryActivityAttributes.ContentState(
-            parcel: DeliveryActivityParcel(
-                id: parcelID,
-                label: "Running shoes",
-                carrier: "Swiss Post",
-                status: "Out for delivery",
-                detail: "Today, 14:00–16:00",
-                phase: .outForDelivery
-            ),
-            languageCode: "en"
-        )
-        let attributesJSON = try XCTUnwrap(
-            JSONSerialization.jsonObject(with: JSONEncoder().encode(attributes)) as? [String: Any]
-        )
-        let stateJSON = try XCTUnwrap(
-            JSONSerialization.jsonObject(with: JSONEncoder().encode(state)) as? [String: Any]
-        )
-        let parcelJSON = try XCTUnwrap(stateJSON["parcel"] as? [String: Any])
-
-        XCTAssertEqual(attributesJSON["parcelID"] as? String, parcelID.uuidString)
-        XCTAssertEqual(parcelJSON["id"] as? String, parcelID.uuidString)
-        XCTAssertEqual(parcelJSON["phase"] as? String, "out_for_delivery")
-        XCTAssertEqual(stateJSON["languageCode"] as? String, "en")
-        XCTAssertNil(parcelJSON["trackingNumber"])
     }
 
     func testPendingEventDoesNotOverrideCarrierProgress() {
@@ -3109,9 +3019,9 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(line.noteKey(writtenAhead: false), "timeline.predicted.note")
     }
 
-    /// A Live Activity follows a parcel out for delivery only while its round lasts: until `delivery_round_ends_at`, or
-    /// without it until the end of the scan's day. One left out for delivery days ago gets none.
-    func testALiveActivityFollowsAParcelOutForDeliveryOnlyUntilItsRoundIsOver() throws {
+    /// A parcel out for delivery is on its round only while the round lasts: until `delivery_round_ends_at`, or without it
+    /// until the end of the scan's day. One left out for delivery days ago is on none.
+    func testAParcelIsOnItsDeliveryRoundOnlyUntilTheRoundIsOver() throws {
         let id = UUID()
         // The server's moment: Sydney's midnight after a scan at 07:10 there.
         var out = makeParcel(id: id, events: [event(id, .inTransit, "2026-08-05T08:00:00Z"), event(id, .outForDelivery, "2026-08-05T21:10:00Z")])
@@ -3158,8 +3068,8 @@ final class ParcelLogicTests: XCTestCase {
     }
 
     /// A round the server lets last days after its own (China Post's, `delivery_round_over_at` before
-    /// `delivery_round_ends_at`): the widgets stop putting the parcel first and a Live Activity stops following it once
-    /// its day is over, while the flag for no update waits for the round's end.
+    /// `delivery_round_ends_at`): the widgets stop putting the parcel first once its day is over, while the flag for no
+    /// update waits for the round's end.
     @MainActor
     func testARoundThatLastsDaysStopsLeadingTheWidgetsWhenItsDayEnds() throws {
         let localizer = Localizer()
@@ -4332,12 +4242,6 @@ final class ParcelLogicTests: XCTestCase {
     }
 }
 
-private extension String {
-    func repeated(_ count: Int) -> String {
-        String(repeating: self, count: count)
-    }
-}
-
 @MainActor
 private final class StubArchivePanGestureRecognizer: UIPanGestureRecognizer {
     var testTranslation: CGPoint = .zero
@@ -4422,9 +4326,7 @@ final class SessionIsolationTests: XCTestCase {
         try await session.verifyCode(email: email, code: "123456")
     }
     @MainActor private func store(_ session: SessionStore, _ transport: URLSession) -> ParcelStore {
-        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport)
-        store.setDeliveryLiveActivitiesEnabled(false)
-        return store
+        ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport)
     }
     private func parcel() -> Parcel {
         Parcel(id: UUID(), trackingNumber: "12345678", label: "Private account A parcel", carrier: .unknown, createdAt: "2026-09-08T00:00:00Z", syncStatus: .ok, notificationsMuted: false)
@@ -4636,7 +4538,7 @@ final class SessionIsolationTests: XCTestCase {
         defer { retainedSession?.forceSignOut() }
         let store = store(session!, transport)
         session = nil
-        // Disabling Live Activities queues cleanup that reads the session later.
+        // Work the store finishes in the background reads the session later.
         guard retainedSession != nil else { XCTFail("Delivery cleanup lost its session"); return }
         let parcel = parcel()
         respond(try JSONEncoder.deliveryTracker.encode(PackageListResponse(packages: [parcel])))
@@ -4786,7 +4688,6 @@ final class SessionIsolationTests: XCTestCase {
         defer { session.forceSignOut() }
         session.enterDemo()
         let store = ParcelStore(configuration: demo, session: session, localizer: Localizer())
-        store.setDeliveryLiveActivitiesEnabled(false)
         await store.load()
         XCTAssertFalse(store.parcels.isEmpty)
         XCTAssertNil(store.appNotice)
@@ -5051,46 +4952,6 @@ final class SessionIsolationTests: XCTestCase {
 }
 
 extension SessionIsolationTests {
-    @MainActor func testLiveActivityRevocationSurvivesOfflineSignOutAndRestart() async throws {
-        let persistence = MemorySessionPersistence()
-        let transport = transport()
-        defer { transport.invalidateAndCancel() }
-        let original = LiveActivityRevocations(configuration: configuration, transport: transport, persistence: persistence)
-        let installationID = UUID()
-        let old = try original.registration(ownerID: UUID(), installationID: installationID)
-        try original.queue()
-        offline()
-        await original.drain()
-        let saved: [LiveActivityRevocations.Registration]? = persistence.load()
-        XCTAssertEqual(saved?.first?.pending, true)
-
-        let restarted = LiveActivityRevocations(configuration: configuration, transport: transport, persistence: persistence)
-        let new = try restarted.registration(ownerID: UUID(), installationID: installationID)
-        XCTAssertNotEqual(new.revocationToken, old.revocationToken)
-        SessionTestURLProtocol.handler = { request, complete in
-            XCTAssertEqual(request.url?.path, "/api/live-activities/revoke")
-            XCTAssertNil(request.value(forHTTPHeaderField: "Authorization"))
-            complete(.success((200, Data("{\"ok\":true}".utf8))))
-        }
-        await restarted.drain()
-        let remaining: [LiveActivityRevocations.Registration]? = persistence.load()
-        XCTAssertEqual(remaining, [new])
-    }
-
-    @MainActor func testLiveActivitiesStayOffWhenTheyWereSwitchedOnBefore() throws {
-        let transport = transport()
-        defer { transport.invalidateAndCancel() }
-        let shared = try XCTUnwrap(DeliveryWidgetSharedStore(appGroupIdentifier: configuration.appGroupIdentifier, fallbackToStandard: true))
-        shared.setLiveActivitiesEnabled(true)
-        let session = SessionStore(configuration: configuration, persistence: MemorySessionPersistence(), transport: transport)
-        defer { session.forceSignOut() }
-
-        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport)
-
-        XCTAssertFalse(store.deliveryLiveActivitiesEnabled)
-        XCTAssertFalse(shared.liveActivitiesEnabled)
-    }
-
     /// The app back from the background: its first read goes out on a connection iOS closed while it was suspended
     /// and gets no answer. It is asked again a second later, and the list never says Peek is down.
     @MainActor func testARequestLostOnAClosedConnectionIsAskedAgainWithoutSayingPeekIsDown() async throws {
@@ -5995,7 +5856,6 @@ extension SessionIsolationTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         let localizer = Localizer(defaults: defaults, systemUses24HourTime: { true }, systemDistanceUnit: { .kilometres })
         let store = ParcelStore(configuration: configuration, session: session, localizer: localizer, transport: transport)
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         // Read without any: this device's go to the account, the rest as stored and the email choice left out.
         var none = emailPreferences
@@ -6686,7 +6546,6 @@ extension SessionIsolationTests {
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: nil, storage: DeviceParcelFiles(suffix: "-none.session.test")),
                                 deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
-        store.setDeliveryLiveActivitiesEnabled(false)
         return store
     }
 

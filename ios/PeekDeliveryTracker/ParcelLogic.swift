@@ -84,18 +84,6 @@ extension TrackingStage {
 
     var localizationKey: String { "stage.\(rawValue)" }
     var isFinal: Bool { self == .delivered || self == .returned }
-
-    var deliveryActivityPhase: DeliveryActivityPhase? {
-        switch self {
-        case .outForDelivery: .outForDelivery
-        case .delivered: .delivered
-        case .failedAttempt: .failedAttempt
-        case .readyForPickup: .readyForPickup
-        case .returned: .returned
-        case .exception: .exception
-        default: nil
-        }
-    }
 }
 
 extension Parcel {
@@ -547,8 +535,8 @@ extension Parcel {
     }
 
     /// Whether the parcel is out for delivery on a round whose day has not ended (`deliveryRoundDayEnd`): the widgets put
-    /// only such a parcel first, and a Live Activity follows only such a parcel. One out for delivery on a day gone by,
-    /// with no scan since, is not on its way any more, though it is flagged for no update only once its round has ended.
+    /// only such a parcel first. One out for delivery on a day gone by, with no scan since, is not on its way any more,
+    /// though it is flagged for no update only once its round has ended.
     func isOnDeliveryRound(now: Date = Date()) -> Bool {
         guard currentStage == .outForDelivery else { return false }
         guard let ends = deliveryRoundDayEnd else { return true }

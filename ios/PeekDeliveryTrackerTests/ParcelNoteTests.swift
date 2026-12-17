@@ -757,8 +757,8 @@ final class ParcelNoteTests: XCTestCase {
     }
 
     /// The note, its files and what the shop's email said stay on the parcel's page: the widgets' snapshot, Siri's and
-    /// Shortcuts' answers, a Live Activity and a shared link carry none of them.
-    @MainActor func testTheNoteNeverReachesTheWidgetsSiriALiveActivityOrASharedLink() async throws {
+    /// Shortcuts' answers and a shared link carry none of them.
+    @MainActor func testTheNoteNeverReachesTheWidgetsSiriOrASharedLink() async throws {
         let localizer = Localizer()
         let previous = localizer.language
         defer { localizer.language = previous }
@@ -786,14 +786,10 @@ final class ParcelNoteTests: XCTestCase {
         XCTAssertTrue(answer.contains("Records"), answer)
         carriesNone(answer, "Siri")
 
-        // Neither a widget's parcel nor a Live Activity's has a place for a note or a file.
-        let activity = DeliveryActivityParcel(id: noted.id, label: "Records", carrier: "DHL", status: "Out for delivery",
-                                              detail: "Today", phase: .outForDelivery)
-        for value in [published[0] as Any, activity] {
-            let fields = Mirror(reflecting: value).children.compactMap(\.label)
-            XCTAssertFalse(fields.contains { $0.localizedCaseInsensitiveContains("note") || $0.localizedCaseInsensitiveContains("file") },
-                           "\(fields)")
-        }
+        // A widget's parcel has no place for a note or a file.
+        let fields = Mirror(reflecting: published[0]).children.compactMap(\.label)
+        XCTAssertFalse(fields.contains { $0.localizedCaseInsensitiveContains("note") || $0.localizedCaseInsensitiveContains("file") },
+                       "\(fields)")
 
         // A shared link and a gift: the address and what goes to the service hold the name and the gift's own words alone.
         var sent: [ParcelShareModel.Settings] = []

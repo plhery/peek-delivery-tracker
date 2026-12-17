@@ -92,8 +92,8 @@ its few words on one line under the name. What a shop's email listed about an ac
 (`emailNote`) shows read-only at the top of its note card under "From your email", with Keep in
 my note (the note and `remove_email_note` in one `PATCH`) and Remove; Settings › Add parcels by
 email switches it. Above it, a parcel an email added from a code no carrier has confirmed yet
-(`toVerify`) says so in one line until the mark goes. No share, gift, widget, Live Activity,
-notification, Siri answer or menu bar item carries the note or what the email said.
+(`toVerify`) says so in one line until the mark goes. No share, gift, widget, notification,
+Siri answer or menu bar item carries the note or what the email said.
 
 Text or a link dropped on the deliveries or on + opens Add with it, as a paste or the Share
 extension does. A drop with neither a tracking number nor a shop's order number in it is refused.
@@ -230,10 +230,6 @@ former. Server settings are in [DEPLOYMENT.md](../docs/DEPLOYMENT.md).
   24-hour clock chosen in Settings, which the app keeps in the App Group for it, or else on the device's own. An
   estimate's notification shows the sentence the server wrote for that clock. Every other notification shows as the
   server wrote it.
-- **Live Activities** are switched off (`ParcelStore.offersLiveActivities`, and
-  `NSSupportsLiveActivities` in `Info.plist`). Settings has no switch for them, and the
-  app ends any still showing and withdraws the iPhone's registration, so the server
-  starts none.
 - **The widget**, Parcels, lists the parcels on their way and those delivered in the last day, its design chosen by
   how many there are (`DeliveryWidgetList.design`): up to one, two or three for a small, medium or large widget as
   their cards from the app's list, the list's Next up first (a large one with a single parcel adds its last four

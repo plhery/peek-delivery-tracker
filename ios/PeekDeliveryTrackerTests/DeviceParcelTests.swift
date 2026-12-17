@@ -808,7 +808,6 @@ final class DeviceParcelTests: XCTestCase {
         session.showWelcome()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         try await store.add(trackingNumber: " QvRmTzLpKw ", label: "", carrier: .unknown, trackingURL: nil, dpdPostcode: nil, asTyped: true)
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("lookup") }, ["lookup QvRmTzLpKw unknown"])
@@ -854,7 +853,6 @@ final class DeviceParcelTests: XCTestCase {
         session.showWelcome()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         let region = ParcelLookupCountry.hint()
 
         // Without an account.
@@ -1099,7 +1097,6 @@ final class DeviceParcelTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.showWelcome()
 
         XCTAssertTrue(store.isGuest)
@@ -1128,7 +1125,6 @@ final class DeviceParcelTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.showWelcome()
         XCTAssertEqual(store.parcels.first { $0.id == id }?.trackingEvents.last?.stage, .inTransit)
 
@@ -1186,7 +1182,6 @@ final class DeviceParcelTests: XCTestCase {
         let counted = Counted()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: quietNotifications(), checks: ParcelChecks { counted.events.append($0) })
-        store.setDeliveryLiveActivitiesEnabled(false)
         XCTAssertNil(store.parcelChecks[id])
 
         await store.readNotifiedLink("22222222222A", opened: true)
@@ -1243,7 +1238,6 @@ final class DeviceParcelTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceOrders: orders, deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.showWelcome()
         XCTAssertEqual(store.parcels.count, 2)
         XCTAssertEqual(store.orders.count, 2)
@@ -1327,7 +1321,6 @@ final class DeviceParcelTests: XCTestCase {
         session.showWelcome()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         try await store.add(trackingNumber: "1234567", label: "", carrier: .dhl, trackingURL: nil, dpdPostcode: nil)
         await device.registerAlerts(token: "token1", locale: .en)
@@ -1509,7 +1502,6 @@ final class DeviceParcelTests: XCTestCase {
         let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device)
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.showWelcome()
 
         try await store.refreshAll()
@@ -1553,7 +1545,6 @@ final class DeviceParcelTests: XCTestCase {
         let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device)
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.showWelcome()
 
         try await store.refreshAll()
@@ -1970,7 +1961,6 @@ final class DeviceParcelTests: XCTestCase {
         session.showWelcome()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         try await store.add(trackingNumber: "TESTPARCEL123789", label: "", carrier: .dpd, trackingURL: nil, dpdPostcode: " 75001 ")
         XCTAssertEqual(memory.entries, [given(.dpd, "75001")])
@@ -2773,7 +2763,6 @@ final class DeviceParcelTests: XCTestCase {
         session.showWelcome()
         let store = ParcelStore(configuration: PostcodeTestURLProtocol.configuration, session: session, localizer: Localizer(),
                                 transport: PostcodeTestURLProtocol.shared, device: device, deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         return (store, session, device, persistence)
     }
 
@@ -2913,7 +2902,6 @@ final class DeviceParcelTests: XCTestCase {
                                     transport: PostcodeTestURLProtocol.shared)
         let relaunched = ParcelStore(configuration: PostcodeTestURLProtocol.configuration, session: reopened, localizer: Localizer(),
                                      transport: PostcodeTestURLProtocol.shared, device: device, deviceNotifications: quietNotifications())
-        relaunched.setDeliveryLiveActivitiesEnabled(false)
         await reopened.bootstrap()
         XCTAssertEqual(reopened.user?.id, session.user?.id)
         await relaunched.claimDeviceParcels()
@@ -3374,7 +3362,6 @@ final class DeviceParcelTests: XCTestCase {
         let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device)
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.showWelcome()
 
         XCTAssertTrue(store.parcels.isEmpty)
@@ -3401,7 +3388,6 @@ final class DeviceParcelTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: client(Calls()), storage: storage), deviceOrders: DeviceOrders(defaults: defaults),
                                 deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         XCTAssertEqual(store.forgottenByForgetAll, 0, "Nobody is a guest yet")
         session.showWelcome()
         XCTAssertEqual(store.forgottenByForgetAll, 1)
@@ -3813,7 +3799,6 @@ final class DeviceParcelTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: notifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         func alerts() -> Int { calls.all.count { $0.hasPrefix("alert") } }
 
         _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
@@ -3846,7 +3831,6 @@ final class DeviceParcelTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: notifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
         for _ in 0..<200 { await Task.yield() }
@@ -3882,7 +3866,6 @@ final class DeviceParcelTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceNotifications: notifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         func alerts() -> [String] { calls.all.filter { $0.hasPrefix("alert") || $0.hasPrefix("unalert") } }
 
         _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
@@ -3935,7 +3918,6 @@ final class DeviceParcelTests: XCTestCase {
         defer { session.forceSignOut() }
         let store = ParcelStore(configuration: PostcodeTestURLProtocol.configuration, session: session, localizer: Localizer(),
                                 transport: transport, device: device, deviceNotifications: notifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         _ = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
         for _ in 0..<200 { await Task.yield() }
@@ -3977,7 +3959,6 @@ final class DeviceParcelTests: XCTestCase {
         let localizer = Localizer()
         let store = ParcelStore(configuration: configuration, session: session, localizer: localizer, transport: transport, device: device,
                                 deviceNotifications: notifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         let tail = "token1 \(NativePushLocale(localizer.language).rawValue) \(NativePushEnvironment.current.rawValue)"
         func alerts() -> [String] { calls.all.filter { $0.hasPrefix("alert") || $0.hasPrefix("unalert") } }
 
@@ -4037,7 +4018,6 @@ final class DeviceParcelTests: XCTestCase {
         let localizer = Localizer()
         let store = ParcelStore(configuration: configuration, session: session, localizer: localizer, transport: transport, device: device,
                                 deviceNotifications: notifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         XCTAssertNil(store.followedHere(shown))
 
         let claim = try await store.follow(ParcelLinkRoute(id: "33333333333A", name: "Books"), shown)
@@ -4559,7 +4539,6 @@ final class DeviceParcelTests: XCTestCase {
                                    transport: PostcodeTestURLProtocol.shared)
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: PostcodeTestURLProtocol.shared,
                                 device: device, deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         session.showWelcome()
         await store.load()
         return (store, try XCTUnwrap(store.parcels.first { $0.id == id }))
@@ -4691,7 +4670,6 @@ final class DeviceParcelTests: XCTestCase {
         session.showWelcome()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         XCTAssertTrue(store.keepsOrders)
         try await store.keepOrder(label: "  Rain   jacket ")
@@ -4771,7 +4749,6 @@ final class DeviceParcelTests: XCTestCase {
         let spent = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: client(calls), storage: Memory()), deviceOrders: DeviceOrders(defaults: defaults),
                                 deviceNotifications: quietNotifications())
-        spent.setDeliveryLiveActivitiesEnabled(false)
         await spent.loadOrders()
         do {
             _ = try await spent.add(trackingNumber: "TESTPARCEL456789", label: "Sneakers", carrier: .dhl, trackingURL: nil, dpdPostcode: nil,
@@ -4802,7 +4779,6 @@ final class DeviceParcelTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: client(Calls()), storage: Memory()),
                                 deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
         try await store.keepOrder(label: "Rain jacket")
         try await store.keepOrder(label: "Desk lamp")
         let jacket = store.orders[0], lamp = store.orders[1]
@@ -4866,7 +4842,6 @@ final class DeviceParcelTests: XCTestCase {
         session.showWelcome()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications())
-        store.setDeliveryLiveActivitiesEnabled(false)
 
         let lamp = try await store.keepOrder(label: "Desk lamp", details: ShopOrderDetails(shop: "amazon.fr", orderedOn: "2026-12-08", stage: .preparing))
         XCTAssertEqual(lamp.fromShop, FromShop(id: .amazon, name: "Amazon"), "Named as the service stores it")
@@ -4948,7 +4923,6 @@ final class DeviceParcelTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
                                 deviceOrders: DeviceOrders(defaults: defaults), deviceNotifications: quietNotifications(),
                                 shopImportDefaults: defaults)
-        store.setDeliveryLiveActivitiesEnabled(false)
         XCTAssertNil(store.shopImportOwner, "Signed out, nobody's")
         XCTAssertNil(store.shopImportClient())
         session.showWelcome()
@@ -5138,7 +5112,6 @@ final class DeviceParcelTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: links, storage: Memory()), deviceOrders: DeviceOrders(defaults: defaults),
                                 deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
-        store.setDeliveryLiveActivitiesEnabled(false)
         let owner = try XCTUnwrap(store.shopImportOwner)
         var clock = Date(timeIntervalSince1970: 1_800_000_000)
         let connections = ShopConnections(defaults: defaults, now: { clock })
@@ -5262,7 +5235,6 @@ final class DeviceParcelTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: client(Calls()), storage: Memory()), deviceOrders: orders,
                                 deviceNotifications: quietNotifications(), shopImportDefaults: defaults)
-        store.setDeliveryLiveActivitiesEnabled(false)
         await store.loadOrders()
         XCTAssertEqual(store.orders, kept)
 

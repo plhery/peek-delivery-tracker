@@ -182,7 +182,6 @@ final class ShopImportTests: XCTestCase {
         let demoStore = ParcelStore(configuration: demo, session: demoSession, localizer: Localizer(), transport: account.transport,
                                     device: DeviceParcels(client: nil, storage: ShopsTestStorage()),
                                     deviceNotifications: ShopsTestAccount.quietNotifications)
-        demoStore.setDeliveryLiveActivitiesEnabled(false)
         demoSession.enterDemo()
         XCTAssertNil(demoStore.shopImportClient())
         XCTAssertTrue(account.requests.isEmpty)
@@ -469,7 +468,6 @@ private final class ShopsTestAccount {
         store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                             device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopsTestStorage()),
                             deviceNotifications: Self.quietNotifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         let user = AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
         ShopsTestURLProtocol.verified = try JSONEncoder.deliveryTracker.encode(AuthSession(
             accessToken: "access", tokenType: "bearer", expiresIn: 3600,

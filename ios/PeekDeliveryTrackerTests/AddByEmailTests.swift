@@ -622,7 +622,6 @@ final class AddByEmailModelTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: InboxTestStorage()),
                                 deviceNotifications: Self.quietNotifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         XCTAssertNil(store.addByEmailClient(), "Signed out, there is no address to ask for")
         XCTAssertFalse(store.offersAccountPages, "Signed out, Settings has no row")
         let asked = requests.count
@@ -688,7 +687,6 @@ final class AddByEmailModelTests: XCTestCase {
         let demoSession = SessionStore(configuration: demo, defaults: preferences, persistence: InboxTestSessionPersistence(), transport: transport)
         let demoStore = ParcelStore(configuration: demo, session: demoSession, localizer: Localizer(), transport: transport,
                                     device: DeviceParcels(client: nil, storage: InboxTestStorage()), deviceNotifications: Self.quietNotifications)
-        demoStore.setDeliveryLiveActivitiesEnabled(false)
         demoSession.enterDemo()
         XCTAssertNil(demoStore.addByEmailClient())
         XCTAssertFalse(demoStore.offersAccountPages, "The demo has no row")

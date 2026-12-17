@@ -4,8 +4,8 @@ import ImageIO
 import UniformTypeIdentifiers
 
 /// A parcel's private note: up to 1,000 characters and five photos or PDFs, seen by its owner alone. It shows on the
-/// parcel's page, marks its row in the list and joins the list's search, and nowhere else: no widget, Live Activity,
-/// notification, intent, menu bar item, share or link carries it. An account keeps it on the service; a guest keeps
+/// parcel's page, marks its row in the list and joins the list's search, and nowhere else: no widget, notification,
+/// intent, menu bar item, share or link carries it. An account keeps it on the service; a guest keeps
 /// its words in the device parcel and its files in Application Support (`LocalNoteFiles`), until signing in sends them.
 enum ParcelNoteLimits {
     /// Counted in Unicode code points, as the server counts them.

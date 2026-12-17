@@ -52,7 +52,6 @@ final class ParcelCheckStoreTests: XCTestCase {
             checks: ParcelChecks { counted.events.append($0) },
             checkClock: ParcelCheckClock(now: { clock.now }, sleep: { try await clock.sleep(until: $0) })
         )
-        store.setDeliveryLiveActivitiesEnabled(false)
         try await session.verifyCode(email: "reader@example.test", code: "123456")
         return Signed(store: store, session: session, server: server, clock: clock, counted: counted, user: user.id,
                       parcel: server.parcel, transport: transport)

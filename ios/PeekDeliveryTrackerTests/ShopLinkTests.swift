@@ -297,7 +297,6 @@ final class ShopLinkTests: XCTestCase {
         let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
                                 device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
                                 deviceNotifications: Self.quietNotifications)
-        store.setDeliveryLiveActivitiesEnabled(false)
         let hm = ShopLinkAnswer.Unresolved(platformName: "parcelLab", shopName: "H&M", waitable: true)
 
         // A visitor: the public address, the link alone in a JSON body, and nothing that names a session or a site.

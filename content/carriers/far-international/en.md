@@ -3,7 +3,7 @@ title: FAR International tracking: numbers, statuses and contact
 description: Track a FAR International (泛远国际 / far800.com) parcel from China: FAR…YQ format, status meanings, last-mile delivery number, transit times and support contact.
 slug: far-international-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 FAR International (泛远国际, FAR International Logistics, founded in Hangzhou in 2004) is a Chinese cross-border logistics company that collects and inspects parcels in China before partners carry them abroad, clear customs and hand them to a local carrier for delivery. Paste the number the shop gave you in the box above (Peek names FAR at once from a `FAR…YQ` number), or look it up on [FAR's Track and Trace page](https://www.far800.com/en/logistics) to follow the parcel and check for a last-mile number.
@@ -78,7 +78,7 @@ FAR works for the shops and marketplaces that book it, and its FAQ sends them to
 
 ## FAR International customer service and contact
 
-On [FAR's English site](https://www.far800.com/en):
+As read on far800.com on 17 December 2026, on [FAR's English site](https://www.far800.com/en):
 
 - **Global hotline**: 400-128-5656, a Chinese service number. FAR's service page says its clients can reach it any time through a 24/7 customer service hotline. It doesn't say whether the number works from abroad or which languages are spoken.
 - **Email**: csc@far800.com.
@@ -88,13 +88,15 @@ About your order, ask the seller first: it booked FAR, not you.
 
 ## Track a FAR International parcel with Peek
 
-[Peek](/) names FAR International at once from a FAR…YQ number ("Detected carrier"). Pasting a far800.com result link with `key=` and a FAR number works too. For any other number, such as the last-mile one, paste it all the same: Peek follows more than 5,500 carriers and names the carrier when the number's shape is its own. When the shape fits several carriers, Peek shows "Checking tracking services…" while it asks around; when it fits none, Peek looks the number up once you add it. If Peek doesn't name the carrier, tap "Change" and pick it under "All carriers", or use "Change carrier" on a parcel you've already added. FAR International answers only for FAR…YQ numbers.
+[Peek](/) names FAR International straight away from a `FAR…YQ` number. Pasting a far800.com tracking result link carrying a FAR number works too. For any other number, such as the last-mile one, paste it all the same: Peek follows more than 5,500 carriers and names the carrier when the number's shape is its own. When the shape fits several carriers, Peek shows "Checking tracking services…" while it asks around; when it fits none, Peek looks the number up once you add it. If Peek doesn't name the carrier, tap "Change" and pick it under "All carriers", or use "Change carrier" on a parcel you've already added. Picked by hand, Peek accepts only `FAR…YQ` numbers for FAR International.
 
-Peek reads FAR's own tracking: the status, each line with its place and time, the delivery time and the last-mile number. Where FAR gives a line's time zone, Peek reads the time in that zone and shows it in your device's time zone. When FAR's delivery line names who signed, Peek shows that name. FAR gives no expected delivery date or weight.
+Peek reads FAR's own tracking: the status, each line with its place and time, the delivery time and the last-mile number. Where FAR gives a line's time zone, Peek reads the time in that zone and shows it in your device's time zone. When FAR's delivery line names who signed, the name stays in that line for you; a shared link hides it and shows `Delivered`. FAR gives no expected delivery date or weight.
 
-When FAR gives a last-mile number, Peek asks the carrier it belongs to: the post of the country you're looking it up from for a postal number (two letters, nine digits, two letters), such as [Correos](carrier:correos-spain) in Spain, or the one carrier the number's shape points to. Once that carrier shows a scan at least as recent as FAR's newest, Peek follows the parcel there and keeps FAR's history, and the parcel shows who delivers it ("Delivery with Correos", for example). Without such a carrier, Peek stays on FAR's tracking.
+When FAR gives a last-mile number, Peek asks the carrier it belongs to: the post of the country you're looking it up from for a 13-character postal code (two letters, nine digits, two letters), such as [Correos](carrier:correos-spain) in Spain, or the one carrier the number's shape points to. Once that carrier shows a scan at least as recent as FAR's newest, Peek follows the parcel there and keeps FAR's history, and the parcel shows who delivers it ("Delivery with Correos", for example). Without such a carrier, Peek stays on FAR's tracking.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day the parcel goes out for delivery, while FAR's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact FAR or the seller for you.
+While FAR's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day the parcel goes out for delivery, from 6 a.m. on the newest scan's clock (or Shanghai time when none is stated), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours (once another carrier takes over, its pace applies). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it (FAR International has no help link in Peek; once a delivering carrier with a help page takes over, Peek shows its help link). It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact FAR or the seller for you.
 
 ## Questions about FAR International tracking
 

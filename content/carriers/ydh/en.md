@@ -3,7 +3,7 @@ title: YDH tracking: YDH...YQ and AZ codes, handoffs and contacts
 description: Track a YDH Express cross-border parcel from China: YDH...YQ and YDH...AZ codes, scan codes like DSD and CARR, local partner handoffs, customs and support.
 slug: ydh-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-17
 ---
 
 YDH (*YDH Express* / *YDH Cross Border*, Chinese *义达跨境*) is a Chinese cross-border e-commerce logistics provider founded in 2005 and headquartered in Shanghai. Serving more than 20 Chinese cross-border e-commerce hubs, Shenzhen, Guangzhou, Hangzhou, Ningbo and Hong Kong among them, with offices in Japan, the United States, the United Kingdom and Belgium, YDH moves small parcels and commercial freight to more than 200 countries and regions before handing them off to local delivery partners. You can look up a shipment on [YDH's tracking portal](https://track.ydhex.com/track_query.aspx), or paste your tracking number into the box above.
@@ -53,7 +53,7 @@ Because YDH's transport contract is with the online merchant or marketplace rath
 
 ## YDH customer service and contacts
 
-Official office details published on [YDH's Contact Us page](https://www.ydhex.com/product/59/):
+As read on ydhex.com on 17 December 2026, official office details published on [YDH's Contact Us page](https://www.ydhex.com/product/59/):
 
 - **Customer service lines in China:** `800-988-1378` / `400-888-1378`.
 - **Shanghai customer service:** `(+86) 21-52277600` / `(+86) 21-52277688` (HQ: 28/F, AFC Grand Hongqiao International, No. 999 Li'an Road, Minhang District, Shanghai 201100, China).
@@ -65,13 +65,19 @@ Official office details published on [YDH's Contact Us page](https://www.ydhex.c
 
 ## Track a YDH parcel with Peek
 
-[Peek](/) automatically recognises `YDH` + 10 digits + `YQ` or `AZ` (`YDH4829173640YQ` and `YDH4829173640AZ`, digits invented) as YDH with high confidence, and also recognises pasted `track.ydhex.com/track_query.aspx?track_number=` links. If you ever need to select YDH manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "YDH Express", "YDH Cross Border" or "义达跨境" finds it too).
+[Peek](/) names YDH straight away for `YDH` + 10 digits + `YQ` or `AZ` (`YDH4829173640YQ` and `YDH4829173640AZ`, digits invented), and also recognises pasted track.ydhex.com tracking links carrying the number. If you ever need to select YDH manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "YDH Express", "YDH Cross Border" or "义达跨境" finds it too).
 
-Peek reads YDH's tracker directly and shows the stage ("Label created", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Delivered"), the scan wording, YDH's or the local carrier's, with its place, and the destination country. YDH's codes such as `CARR` and `DSD` set the stage; Peek doesn't show them. YDH dates its scans in China on Shanghai time and the local carrier's on their place's time zone; Peek shows them on your device's clock. When YDH gives the local carrier's own number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. The signer's name stays out of every Peek app, and Peek leaves out YDH's customer reference and partner label. YDH's tracker gives no estimated delivery date, weight, service name, pickup point or proof-of-delivery photo.
+Peek reads YDH's tracker directly and shows the stage ("Label created", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Delivered"), the scan wording, YDH's or the local carrier's, with its place, and the destination country. YDH's codes such as `CARR` and `DSD` set the stage; Peek doesn't show them. YDH dates its scans in China on Shanghai time and the local carrier's on their place's time zone; Peek shows them on your device's clock.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day YDH shows `OD`, every 2 minutes from 6 a.m. on the clock of YDH's newest scan, while YDH's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When YDH's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. Once the parcel has moved to another carrier, that carrier's pace applies (with USPS or GOFO US, at most every 30 minutes, and hourly after a failed check; with Poste Italiane, up to every 30 minutes, or every 10 minutes out for delivery). When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+When YDH gives the local carrier's own number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. The signer's name stays out of every Peek app, and Peek leaves out YDH's customer reference and partner label. YDH's tracker gives no estimated delivery date, weight, service name, pickup point or proof-of-delivery photo.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from YDH" link to YDH's contact page. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+While YDH's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day YDH scans the parcel out for delivery (`OD`), from 6 a.m. on the clock of YDH's newest scan, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours.
+
+Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on. Once the parcel has moved to another carrier, that carrier's pace applies (with USPS or GOFO Express, at most every 30 minutes, and hourly after a failed check; with Poste Italiane, up to every 30 minutes, or every 10 minutes out for delivery).
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and the note "Parcels often go quiet on long flights, at customs or over a weekend.", and past "Label created" it also offers "Get help from YDH" (to YDH's Chinese contact page; once Peek follows a delivering carrier, the label and link switch to that carrier when it has a help page). After three weeks with no new scan, the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot contact YDH, clear customs or redirect your parcel with the local delivery partner.
 
@@ -95,7 +101,7 @@ Contact your online seller or marketplace first for refunds or delivery issues. 
 
 :::sources
 - [YDH: Official Website](https://www.ydhex.com/) – founded 2005, 20+ Chinese hubs, 200+ countries/regions, 50+ airlines and shipping lines, customs clearance in 12 countries
-- [YDH: Contact Us](https://www.ydhex.com/product/59/) – Shanghai headquarters, China hotlines (`800-988-1378`, `400-888-1378`, `+86 21-52277600`/`7688`), Hong Kong, Japan, US, UK and Belgium offices (help URL linked by Peek)
+- [YDH: Contact Us](https://www.ydhex.com/product/59/) – Shanghai headquarters, China hotlines (`800-988-1378`, `400-888-1378`, `+86 21-52277600`/`7688`), Hong Kong, Japan, US, UK and Belgium offices (help page linked by Peek)
 - [YDH: Tracking Portal](https://track.ydhex.com/track_query.aspx) – public YDH parcel tracking lookup
-- [Universal Parcel Scraper: ydh](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ydh) – `YDH` + 10 digits + `YQ`/`AZ` detection, `track.ydhex.com` link rule, milestone codes (`IR`, `AF`, `DA`, `AA`, `RC`, `CARR`, `DSD`, `PU`, `OD`, `CC`, `DD`), the local carrier's number, scan clocks and help URL
+- [Universal Parcel Scraper: ydh](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ydh) – `YDH` + 10 digits + `YQ`/`AZ` detection, `track.ydhex.com` tracking links, milestone codes (`IR`, `AF`, `DA`, `AA`, `RC`, `CARR`, `DSD`, `PU`, `OD`, `CC`, `DD`), the local carrier's number, scan clocks and help page
 :::

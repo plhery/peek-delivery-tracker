@@ -3,7 +3,7 @@ title: DAO tracking: statuses, daoSHOP and missed deliveries
 description: Track a DAO parcel in Denmark with your 20-, 13- or 9-digit number: daoSHOP pickup with your 5-digit code, night delivery, tracking statuses and DAO contact.
 slug: dao-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Track a DAO parcel in Denmark by entering your 20-, 13- or 9-digit parcel number on DAO's "Track your parcel" page, in the dao app or in the box above. DAO (Dansk Avis Omdeling, delivering since 1921) brings online orders to your door at night 365 days a year or to a **daoSHOP** pickup point, where you collect with the parcel number and 5-digit collection code sent by text and email.
@@ -71,24 +71,28 @@ The shop holds the contract with DAO, but DAO's contact page also tells recipien
 
 ## DAO customer service and contact number
 
-As listed on DAO's contact page:
+As read on dao.as and kontakt.dao.as on 17 December 2026:
 
 - **Phone:** +45 72 33 08 50, Monday to Friday 8 am to 7 pm, Saturday and Sunday 8 am to 4 pm, Danish time.
 - **Email:** kundeservice@dao.as, with your 20-digit parcel number.
-- **Forms:** "Need help?" and feedback forms, linked from [DAO's Help and contact page](https://dao.as/en/contact-dao/); the damage form it links to is gone.
+- **Help centre, chat and forms:** DAO's [Help and contact page](https://dao.as/en/contact-dao/) links to its [help centre](https://kontakt.dao.as/hc/da) (in Danish, with a chat assistant that can hand over to an agent, and a contact form) and a feedback form; the damage form it links to is gone.
 - **Courier complaints:** kvalitetabo@dao.as or 44 51 75 70.
 
 > DAO warns about fake texts and emails in its name about a missing house number, a held parcel or a fee. DAO doesn't send payment links. Check in the dao app or on dao.as. If you gave card details, call your bank; if you approved a MitID request you didn't start, block MitID.
 
 ## Tracking a DAO parcel with Peek
 
-[Peek](/) asks about a 20-digit number starting `0005712696` or `0005715127` at DAO and the other likely carriers, PostNord among them, at once. When only DAO knows it, you see "DAO has this parcel."; when PostNord knows it too, Peek says how many carriers know the number and you choose yours. A 13-digit or 9-digit number needs "Change" and DAO, or a dao.as tracking link, which works with any number. DAO then answers with the 20-digit number, which is tracked from then on.
+[Peek](/) asks DAO straight away about a 20-digit number starting `0005712696` or `0005715127` that passes the 20-digit check digit, alongside [PostNord](carrier:postnord), [DSV](carrier:dsv) and [Swiss Post Cargo](carrier:swiss-post-cargo) (and [USPS](carrier:usps) in a browser from the US). If DAO knows it and PostNord does not, Peek names DAO; if PostNord knows it too, you choose yours.
 
-DAO's scans carry no time zone: Peek reads them on the clock of the scan's place, Danish time in Denmark, and lists DAO's own history. It can show the daoSHOP the parcel goes to or waits at. Statuses keep DAO's English wording. While you have it open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. Danish time on the day it shows `To be delivered today`, while DAO's own tracker answers (every 5 minutes when it needs a browser; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It also checks hourly after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+A 13-digit number starting with `7` or a 9-digit e-label code isn't asked of DAO on its own unless typed in the box on this page (or named by a tracking service), though the box doesn't make Peek favour DAO when several carriers know the number. Otherwise press "Change" and pick DAO — picked by hand, Peek accepts 20-digit numbers starting `00` that pass the 20-digit check digit, 13-digit numbers starting `7`, and 9-digit e-label codes. A dao.as tracking link carrying the number names DAO straight away. DAO then answers with the 20-digit number, which is tracked from then on.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from DAO" link to DAO's help centre. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+DAO's scans carry no time zone: Peek reads them on the clock of the scan's place, Danish time in Denmark, and lists DAO's own history. It can show the daoSHOP the parcel goes to or waits at, and "Picked up at" once collected. Statuses keep DAO's English wording. For a parcel sent abroad, the partner's tracking number shows, and when DAO's link names a carrier in Peek's list, the parcel can be followed there. DAO gives no expected arrival day and no weight. The masked names, your address and postcode, and the shop's address, hours and map position are left out.
 
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". For a parcel sent abroad, the partner's tracking number shows, and when DAO's link names a carrier in Peek's list, the parcel can be followed there. DAO gives no expected arrival day and no weight. The masked names, your address and postcode, and the shop's address, hours and map position are left out. Peek can't contact DAO for you.
+While DAO's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DAO scans the parcel out for delivery (`To be delivered today`), from 6 a.m. Danish time, those 10-minute checks step up to every 2 minutes (every 5 minutes when DAO's lookup opens a browser), slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and the note "Parcels often go quiet on long flights, at customs or over a weekend.", and past "Label created" it also offers "Get help from DAO" (to DAO's Danish help centre; once Peek follows a delivering partner abroad, the label and link switch to that carrier when it has a help page). After three weeks with no new scan, the note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact DAO for you.
 
 ## Questions about DAO tracking
 
@@ -116,6 +120,7 @@ No. DAO says it does not send payment links by text or email; always verify your
 - [DAO: Track your parcel](https://dao.as/en/track-your-parcel/) – number formats, not-found message, status page
 - [DAO: Find din pakke](https://dao.as/find-din-pakke/) – Danish tracking and wording
 - [DAO: Help and contact](https://dao.as/en/contact-dao/) – phone, hours, emails, forms, redirect, collection code, missing parcels, 5 days for damage
+- [DAO: Kundeservice](https://kontakt.dao.as/hc/da) – Danish help centre with chat, contact form, email, phone and hours (help page linked from Peek)
 - [DAO: Parcels](https://dao.as/en/private-parcels/) – night drop-offs, mailbox and door, more than 1,500 daoSHOPs, collection, e-label
 - [DAO: daoSHOP parcels](https://dao.as/en/private-parcels-daoshop/) – 2 to 4 days for private senders
 - [DAO: daoSHOP for businesses](https://dao.as/en/business-parcels-daoshop/) – more than 1,600 daoSHOPs, next-day delivery

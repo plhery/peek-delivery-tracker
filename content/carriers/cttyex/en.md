@@ -3,7 +3,7 @@ title: CTTYEX tracking: CTTY numbers, scans and Beijing time
 description: Track a CTTYEX (诚泰通运) parcel from China: CTTY…CN 16-character format, Beijing time stamps, "查询不到" not-found error, local delivery handover and support.
 slug: cttyex-tracking
 published: 2026-10-28
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Track a CTTYEX (Shenzhen Chengtai Tongyun International Logistics / 深圳诚泰通运国际物流, which says it was founded in 2011) parcel from China by pasting its 16-character `CTTY` + ten digits + `CN` number in the box above or on [cttyvip888.com](https://www.cttyvip888.com/assets/html/search.html) (capitals only, last two months of parcels). CTTYEX flies parcels for sellers on platforms such as Amazon, Wish, Tophatter, VOVA and Shopify and logs every scan — even local scans in your country — in Beijing time (`UTC+8`), which Peek converts to your device's time zone.
@@ -84,11 +84,11 @@ CTTYEX publishes no rules for recipients on delivery attempts, notice cards, pic
 
 ## CTTYEX contact
 
-CTTYEX's [联系我们 (contact us) page](https://www.cttyvip888.com/assets/html/contact.html) gives an address in Fuyong, Bao'an District, Shenzhen, and an email address. It lists no phone number, chat or contact form, is written in Chinese and has nothing for recipients. For your order, write to the seller.
+As read on cttyvip888.com on 17 December 2026, CTTYEX's [联系我们 (contact us) page](https://www.cttyvip888.com/assets/html/contact.html) gives an address in Fuyong, Bao'an District, Shenzhen, and an email address. It lists no phone number, chat or contact form, is written in Chinese and has nothing for recipients. For your order, write to the seller.
 
 ## Track a CTTYEX parcel with Peek
 
-[Peek](/) recognises CTTYEX from the number alone: CTTY, ten digits and CN is a shape no other carrier Peek follows uses. You can also paste a cttyvip888.com tracker link that holds the number after `nos=`.
+[Peek](/) names CTTYEX straight away from the number alone: CTTY, ten digits and CN is a shape no other carrier Peek follows uses. You can also paste a cttyvip888.com tracker link carrying the number.
 
 Peek reads the parcel from CTTYEX's tracker: its status, its scans and the country it's going to. Where a row opens with a town, or a town and state, Peek makes that the scan's place and drops the ZIP code; a processing centre's town stays in the wording. Peek also leaves out phone numbers. Duplicate rows are shown once, and each scan stays in CTTYEX's English. Each time is read on Beijing time and shown in your device's time zone, so the dates line up with your day; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name.
 
@@ -96,7 +96,9 @@ Peek's status follows the newest scan it understands, and the summary only when 
 
 CTTYEX's tracker shows no delivery estimate, weight or service name, and names neither the delivering company nor a second number, so Peek has none of them either. It keeps asking CTTYEX's tracker under the CTTY number and never moves the parcel to another carrier.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes; otherwise hourly. It can notify you of every scan, important steps only or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't contact CTTYEX or the seller for you.
+While CTTYEX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise (if an unmapped line puts the parcel out for delivery, from 6 a.m. Beijing time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from CTTYEX" (to CTTYEX's Chinese contact page). It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact CTTYEX or the seller for you.
 
 ## Questions about CTTYEX tracking
 

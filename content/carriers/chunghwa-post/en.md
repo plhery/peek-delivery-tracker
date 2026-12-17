@@ -3,7 +3,7 @@ title: Chunghwa Post (Taiwan Post) tracking: numbers and statuses
 description: Track a Chunghwa Post (Taiwan Post / 中華郵政) parcel: 13-character TW numbers, Chinese statuses, Europe post handovers, Taiwan/EU customs and 0800-700-365 contact.
 slug: chunghwa-post-tracking
 published: 2026-11-01
-updated: 2026-11-27
+updated: 2026-12-17
 ---
 
 Track a Chunghwa Post (Taiwan Post / 中華郵政, Taiwan's national post) parcel by pasting its 13-character international number (two letters such as `EE`, `RR`, `LX` or `CP`, nine digits and `TW`) in the box above or on Chunghwa Post's [Track & Trace Service](https://postserv.post.gov.tw/pstmail/main_mail.html?targetTxn=EB500201). Once scans show `已出口－資料詳如右方` (exported from Taiwan), your destination country's national post takes over using the same `TW` number — Peek checks both Chunghwa Post and your local post automatically.
@@ -92,7 +92,7 @@ Taipei Customs also warns that some goods are restricted or banned from import, 
 
 ## Chunghwa Post customer service and contact number
 
-Chunghwa Post's channels:
+As read on post.gov.tw on 17 December 2026, Chunghwa Post's channels:
 
 - **Customer service line**, 24 hours: 0800-700-365, then press 3 for English. From a mobile, call the paid number (04) 2354-2030.
 - **Items coming into Taiwan**: (03) 3180-700, extension 2431 for EMS, 2432 for parcels, 2430 for letters. Monday to Friday except holidays, 8:00 to 12:00 and 13:30 to 16:30 (letters 13:00 to 16:00), Taiwan time.
@@ -103,13 +103,15 @@ From abroad, dial +886 and drop the first 0 of the (03) and (04) numbers, as Chu
 
 ## Track a Chunghwa Post parcel with Peek
 
-[Peek](/) recognises two letters, nine digits and `TW` as Chunghwa Post straight away when the first letter is C, E, L or R (or the letters are FT or FZ) and the check digit, the last of the nine, is right. With a wrong one, Peek doesn't take it for Chunghwa Post: check the number on the receipt. Links to Chunghwa Post's tracker of the form `CSController?MAILNO=` work too. Peek doesn't take a UH number for Chunghwa Post by its shape, and doesn't read 14- or 20-digit domestic numbers from Chunghwa Post: paste them all the same, as Peek follows more than 5,500 carriers.
+[Peek](/) names Chunghwa Post straight away for two letters, nine digits and `TW` when the first letter is C, E, L or R (or the letters are FT, FZ or UC) and the check digit, the last of the nine, is right. With a wrong one, Peek doesn't take it for Chunghwa Post: check the number on the receipt. Tracking links to Chunghwa Post's tracker carrying the number work too. Peek doesn't name Chunghwa Post straight away for a `UH` number, and doesn't read 14- or 20-digit domestic numbers from Chunghwa Post: paste them all the same, as Peek follows more than 5,500 carriers.
 
 Peek reads Chunghwa Post's international tracker and shows each scan in Chinese, as Chunghwa Post wrote it, with the office that made it (an office written in Chinese is named by its town where Peek can place it). It knows the stages of the lines in the table above. Peek reads Chunghwa Post's own scans on Taiwan time, and scans made abroad on the local time of the post that made them. Chunghwa Post gives no expected delivery date or weight, and Peek leaves out the remarks beside each scan.
 
 For a number ending in `TW`, Peek also asks the national post of the country you track it from, with the same number: Poste Italiane from Italy, DHL from Germany, Correos from Spain, Royal Mail from the UK (Parcelforce for EMS). It switches to that post once it shows fresh scans, and keeps Chunghwa Post's history. The other way round, when your post's tracking names Taiwan as the destination, Peek asks Chunghwa Post with your post's number, unless it starts with U.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes once the parcel is out for delivery; otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". The 2-minute checks run from 6 a.m. local time on the day the parcel goes out for delivery, while Chunghwa Post's or your post's own tracker answers (after the hand-over, at your post's own pace); through tracking services, it's up to every 15 minutes that day, and otherwise hourly, or every 3 hours after a day without news. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Chunghwa Post, your post or the shop for you.
+While Chunghwa Post's or your post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day the parcel goes out for delivery, from 6 a.m. Taiwan time (or at your post's own clock and pace after the hand-over), those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Received by carrier"), Peek checks hourly. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a new scan while the parcel still shows "Received by carrier" or "In transit", Peek flags it (Chunghwa Post has no help link in Peek; once Peek follows your destination post, it offers that post's help link when it has one). It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Chunghwa Post, your post or the shop for you.
 
 ## Questions about Chunghwa Post tracking
 

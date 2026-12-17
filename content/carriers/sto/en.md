@@ -3,7 +3,7 @@ title: STO Express tracking: 申通快递 numbers, statuses, contact
 description: Track an STO Express (申通快递) parcel in China: what its numbers look like, what 签收 and STO's other scans mean, where parcels wait and how to reach STO.
 slug: sto-express-tracking
 published: 2026-11-03
-updated: 2026-11-20
+updated: 2026-12-17
 ---
 
 STO Express (申通快递, Shentong) is a Chinese express company that started in 1993 and calls itself China's first private express company. An STO number usually belongs to a parcel inside China, often an online order on its way to you, a friend or a forwarder's warehouse. Track it on [STO's site](https://www.sto.cn/pc), in the `查快递` (track a parcel) box, which is in Chinese, or in the box above.
@@ -60,7 +60,7 @@ To change the recipient's details, STO's online customer service has a topic for
 
 **Nothing yet.** STO's tracking answers nothing for a number it doesn't know yet, and nothing for one past its one-year limit. If it stays empty, check the number with the seller. Meanwhile, a parcel filed under STO Express shows "Waiting for STO Express"; two days after STO first answers with nothing, Peek asks you to check the number, choose another carrier or delete the parcel.
 
-**No update.** When a parcel at "Label created", "Received by carrier" or "In transit" has had no new scan for 4 days, Peek shows the day of the last scan ("No tracking update since …") and "Parcels often go quiet on long flights, at customs or over a weekend.", with "Get help from STO Express" to STO's online customer service. No tracking update (`快递单号没有记录更新`) is one of the topics in STO's online customer service. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**No update.** When a parcel at "Received by carrier" or "In transit" has had no new scan for 4 days, Peek shows the day of the last scan ("No tracking update since …") and "Parcels often go quiet on long flights, at customs or over a weekend.", with "Get help from STO Express" (to STO's Chinese online customer service). No tracking update (`快递单号没有记录更新`) is one of the topics in STO's online customer service. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **Lost or damaged.** Ask the seller first: the seller booked STO, not you. Under STO's service agreement, the sender, or someone the sender names, claims within 30 days of learning of the loss or damage, with proof. Without insurance (`保价`), STO pays the actual loss up to 500 yuan, or up to 100 yuan for documents. An insured parcel is paid up to its declared value. Without insurance or proof of value, STO pays three times the shipping fee. If STO is late through its own fault, it waives the shipping fee. See [lost parcels](guide:lost-parcel).
 
@@ -70,7 +70,7 @@ To change the recipient's details, STO's online customer service has a topic for
 
 ## STO Express contact and customer service
 
-STO lists:
+As read on sto.cn and page.sto.cn on 17 December 2026, STO lists:
 
 - **Online customer service** on page.sto.cn, linked from sto.cn as `在线咨询` (online enquiry): a chat assistant, with people answering from 8:30 to 22:00 in China. It has buttons to send a parcel, check prices and complain (`投诉反馈`).
 - **WeChat**: a service account and a mini program for sending parcels. STO is on Douyin too. All three are at the foot of sto.cn.
@@ -81,15 +81,17 @@ This page lists no phone number: Peek gives only contacts read in the text of ST
 
 An STO number's shape alone doesn't tell Peek it's STO's. Paste it all the same: [Peek](/) follows more than 5,500 carriers.
 
-For a 77 number with 15 digits, Peek asks STO Express and BRT at once, and shows "Checking tracking services…" meanwhile. If STO has the parcel, the line under the number names STO Express and says "has this parcel", and Peek files it there. If not, it says "not found yet · Peek keeps checking". Add it all the same: the parcel shows "Probably STO Express" and "Waiting for STO Express’s first scan", and Peek keeps asking STO. After a week with nothing, it asks you to check the number with the sender or choose another carrier.
+For a `77` number with 15 digits, Peek asks STO Express, [BRT](carrier:brt) and (in China, or as a last resort elsewhere) [Yunda Express](carrier:yunda), showing "Checking tracking services…" meanwhile. If STO Express knows it (even if BRT or Yunda knows it too), STO Express wins and Peek names STO Express. If not, it says "not found yet · Peek keeps checking" under the number. Add it all the same: the parcel shows "Probably STO Express" and "Waiting for STO Express’s first scan", and Peek keeps asking STO. After a week with nothing, it asks you to check the number with the sender or choose another carrier.
 
-Peek asks STO about 77 numbers only. For a 12-digit number, it asks some of the other carriers that use the shape (BRT among them) and tracking services. If they have the parcel and name STO Express, Peek files it there and asks STO at its next check.
+Typed anywhere outside this page, Peek asks STO Express on its own only for `77` 15-digit numbers. For a 12-digit or 13-digit number, Peek asks other carriers whose rules fit and tracking services, and asks STO Express only if a tracking service names it. Typed in the box on this page, 12-, 13- and 15-digit numbers are asked of STO Express straight away too, though the box doesn't make Peek favour STO Express when several carriers know the number (except on `77` 15-digit numbers, where STO Express wins).
 
-To have Peek read STO's own tracking from the start, tap "Change" and pick STO Express under "Fits this number" (12 digits, or 15 starting with 77). For 13 digits, or 15 not starting with 77, pick it under "All carriers" or search for STO or 申通. On a parcel you've already added, use "Change carrier". Peek's STO lookup takes only 12, 13 or 15 digits: pick STO Express for any other number, and the line under the number says STO Express "doesn’t issue numbers like this one".
+To have Peek read STO's own tracking from the start, tap "Change" and pick STO Express under "Fits this number" (12 digits, or 15 starting with `77`). For 13 digits, or 15 not starting with `77`, pick it under "All carriers" or search for STO or 申通. On a parcel you've already added, use "Change carrier". Picked by hand, Peek accepts only 12, 13 or 15 digits for STO Express: pick STO Express for any other number, and the line under the number says STO Express "doesn’t issue numbers like this one".
 
-Peek reads STO's own tracking, the one behind its online customer service. For each scan it shows the step (table above), the city of the STO site that made it (the site's Chinese name where Peek can't place it), and the time, read on China's clock and shown in your device's time zone. It shows a repeated scan once, and the parcel's weight when STO's scales recorded it. It leaves out STO's full line for each scan and, with it, couriers' and stations' names and phone numbers, pickup addresses and codes, and who signed. STO gives no expected delivery date, so Peek shows none. Peek follows the STO number only: a forwarder's number is another parcel to add.
+Peek reads STO's own tracking, the one behind its online customer service. For each scan it shows the step (table above), the city of the STO site that made it (the site's Chinese name where Peek can't place it), and the time, read on China's clock and shown in your device's time zone. It shows a repeated scan once, and the parcel's weight when STO's scales recorded it. It leaves out STO's full line for each scan and, with it, couriers' and stations' names and phone numbers, pickup addresses and codes, and who signed. STO gives no expected delivery date. Peek follows the STO number only: a forwarder's number is another parcel to add.
 
-While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. Beijing time on the day STO scans the parcel out for delivery, while STO's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created", unless it's expected that day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact STO, the forwarder or the seller for you.
+While STO's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day STO scans the parcel out for delivery, from 6 a.m. Beijing time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Received by carrier"), Peek checks hourly. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact STO, the forwarder or the seller for you.
 
 ## Questions about STO Express tracking
 

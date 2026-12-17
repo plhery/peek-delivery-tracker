@@ -25,6 +25,7 @@ import {
   heldStage,
   inferStage,
   MAX_STATUS_OBSERVATIONS_PER_SYNC,
+  droppedByCarrier,
   isOpenedParcelSyncDue,
   isTrackingSyncDue,
   isUnannouncedTrackingError,
@@ -5263,6 +5264,36 @@ describe('TrackingSyncService', () => {
     const lookup = { ...routed(owned('lookup'), unanswered), user_id: null, one_off: true };
     expect(isOpenedParcelSyncDue(lookup, new Date('2026-09-09T12:00:00Z'))).toBe(false);
     expect(isOpenedParcelSyncDue({ ...lookup, last_synced_at: '2026-09-08T12:00:15Z' }, new Date('2026-09-09T12:00:00Z'))).toBe(true);
+  });
+
+  it('asks daily about a parcel its carrier dropped a week after its newest scan, while nothing else answers', async () => {
+    const dropped = (id: string, extra: JsonObject = {}, routing: JsonObject = {}): JsonObject => ({ id, user_id: 'user-1', one_off: false,
+      carrier: 'seur', current_stage: 'in_transit', tracking_number: ON_THE_HOUR, created_at: '2026-11-27T10:00:00Z', archived_at: null,
+      last_synced_at: '2026-12-17T09:00:15Z', sync_status: 'error', ...extra,
+      carrier_data: { routing: { version: 1, configured_carrier: 'seur', confirmed_carrier: 'seur', confirmed_number: ON_THE_HOUR,
+        failures: { seur: { kind: 'no_history', count: 20, retry_at: '2026-12-17T10:00:00Z' } },
+        last_success_at: '2026-11-30T17:00:00Z', last_event_at: '2026-11-30T16:49:00Z', ...routing } } });
+    const check = async (at: string, parcels: JsonObject[]) => {
+      const client = fakeClient(parcels);
+      const now = new Date(at);
+      const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+        { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }), fetchUniversal: vi.fn().mockResolvedValue({ status: 'in_transit' }) },
+        null, () => now);
+      await service.sync();
+      return client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id);
+    };
+    expect(droppedByCarrier(dropped('seur'), new Date('2026-12-17T12:00:00Z'))).toBe(true);
+    // Checked three hours ago, it waits for a day between checks, overnight too.
+    await expect(check('2026-12-17T12:00:00Z', [dropped('seur')])).resolves.toEqual([]);
+    await expect(check('2026-12-17T12:00:00Z', [dropped('seur', { last_synced_at: '2026-12-16T12:00:15Z' })])).resolves.toEqual(['seur']);
+    await expect(check('2026-12-17T23:00:00Z', [dropped('seur', { last_synced_at: '2026-12-16T23:00:15Z' })])).resolves.toEqual(['seur']);
+    // Within the week after its newest scan, after a check something answered, or a carrier never confirmed for the
+    // number, it keeps its cadence.
+    await expect(check('2026-12-17T12:00:00Z', [dropped('moving', {}, { last_event_at: '2026-12-12T12:00:00Z' })])).resolves.toEqual(['moving']);
+    await expect(check('2026-12-17T12:00:00Z', [dropped('answered', { sync_status: 'ok' })])).resolves.toEqual(['answered']);
+    await expect(check('2026-12-17T12:00:00Z', [dropped('unconfirmed', {}, { confirmed_carrier: null })])).resolves.toEqual(['unconfirmed']);
+    await expect(check('2026-12-17T12:00:00Z', [dropped('failing', {}, { failures: { seur: { kind: 'transport', count: 3,
+      retry_at: '2026-12-17T10:00:00Z' } } })])).resolves.toEqual(['failing']);
   });
 
   it('still checks the followed lookups when the unfiled ones cannot be listed', async () => {

@@ -16,6 +16,14 @@ export const UNKNOWN_ITEM_REASONS: ReadonlySet<string> = new Set([
 ]);
 
 /**
+ * How long after a parcel's newest scan its own carrier, which gave that history, may stop listing it: carriers drop a
+ * parcel some days after it stops moving, as SEUR does for one left at its pickup point. Such an answer, with nothing
+ * else answering, is the carrier's answer for that parcel, not a failure (trackingAudit.ts), and the schedule asks it
+ * daily (trackingSync.ts). A carrier that stops listing parcels still moving still fails their refreshes.
+ */
+export const CARRIER_DROPS_AFTER_MS = 7 * 24 * 60 * 60 * 1_000;
+
+/**
  * A carrier's tracking that holds the number but shows no scan for it: ORLEN Paczka's error 1004 (a wrong
  * number, a parcel already collected or an Allegro one), MaltaPost's untrackable items, an item type
  * Slovenská pošta or PIN AG does not track. Asking again soon gets the same answer, so routing waits

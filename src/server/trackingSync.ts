@@ -1,5 +1,5 @@
 import 'server-only';
-import { answeredWithoutNews, carrierErrorReason, deferredTrackingFailure, NO_NEW_SCANS, PLACEHOLDER_NUMBER, selfPacedRefusal, trackingFailureCode, WITHHELD_REASON } from './trackingFailure';
+import { answeredWithoutNews, CARRIER_DROPS_AFTER_MS, carrierErrorReason, deferredTrackingFailure, NO_NEW_SCANS, PLACEHOLDER_NUMBER, selfPacedRefusal, trackingFailureCode, WITHHELD_REASON } from './trackingFailure';
 import { NUMBER_UNKNOWN, REFUSED_NUMBER, stoppedWaiting, TRACKING_WITHHELD } from '../lib/messages';
 import { CarrierError, carrierErrorKind, classifyStage, IndeterminateError, inferStage, stageSource, resultStage, resultHasUpdate, CARRIER_DEFINITIONS, type CarrierId } from 'universal-parcel-scraper';
 export { classifyStage, inferStage, stageSource, resultStage, resultHasUpdate } from 'universal-parcel-scraper';
@@ -1100,6 +1100,9 @@ function cadenceDue(
   // own refuses the one stored, and nothing has answered for the parcel for a day: the providers are
   // asked daily. Adding or changing the postcode checks it at once.
   if (waitsForPostcode(parcel, now)) return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
+  // Its own carrier dropped the parcel a week or more after its newest scan, and nothing else answers for it: daily,
+  // overnight too. Opening one of its links checks it as before.
+  if (!opened && droppedByCarrier(parcel, now)) return lastChecked < hourStart.minus({ hours: 23 }).toMillis();
   // A lookup without an account filed under no carrier, or under one with no adapter of its own, whose
   // newest scan is over 14 days old, followed or not, while nobody watches it: daily. It stays on
   // the schedule as long as before, and opening its link queues a check as before.
@@ -1175,6 +1178,20 @@ function cadenceDue(
     : local.startOf('minute').minus({ minutes: local.minute % intervalMinutes });
   if (!(lastChecked < windowStart.toMillis())) return false;
   return byTheMinute && lastMile ? 'last_mile' : true;
+}
+
+/**
+ * Whether the carrier tracking the parcel, which answered for its number, said at its last check that it holds no such
+ * parcel, nothing else answering either, CARRIER_DROPS_AFTER_MS or more after its newest scan: it dropped the parcel's
+ * history, which stays saved.
+ */
+export function droppedByCarrier(parcel: JsonObject, now: Date): boolean {
+  const routing = routingState(parcel);
+  const carrier = deliveringCarrier(parcel);
+  const kind = routing.failures[carrier]?.kind;
+  const newest = newestEvent(parcel);
+  return parcel.sync_status === 'error' && (kind === 'not_found' || kind === 'no_history')
+    && routing.confirmed_carrier === carrier && newest !== null && now.getTime() - newest >= CARRIER_DROPS_AFTER_MS;
 }
 
 /**
@@ -2995,6 +3012,7 @@ export class TrackingSyncService {
       handedTo(parcel),
       typeof parcel.expected_delivery === 'string' && parcel.expected_delivery.trim() ? deliveryToday(parcel, now) : null,
       !routing.last_success_at && String(parcel.current_stage ?? 'pending') === 'pending',
+      newestEvent(parcel),
     );
     await audit.start();
     // A parcel just added, or looked up, with no progress saved yet: its first answer.

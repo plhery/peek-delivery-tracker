@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { ChallengeError, IndeterminateError, InputRequiredError, InvalidInputError, NotFoundError, TransportError } from 'universal-parcel-scraper';
+import { ChallengeError, IndeterminateError, InputRequiredError, InvalidInputError, NoHistoryError, NotFoundError, TransportError } from 'universal-parcel-scraper';
 import type { StepOutcome } from 'universal-parcel-scraper/node';
 import { TrackingSyncAudit } from './trackingAudit';
 import { healthStepRecorder } from './trackingHealth';
@@ -570,6 +570,36 @@ describe('a check counted apart from failed refreshes', () => {
     expect(sample).toMatchObject({ subject: 'estafeta', healthy: false,
       details: { error_type: 'RoutingDeferredError', provider_failures: 'estafeta:transport,ParcelsApp:no_history' } });
     expect(sample).toMatchObject({ details: { lookups: 'ParcelsApp:no_history' } });
+  });
+
+  it('counts a carrier that dropped a parcel a week after its newest scan as answering, while other sources answer too', async () => {
+    const now = new Date('2026-12-17T12:00:00Z');
+    const check = async (newest: string | null, answeredBy: string | null = 'seur', provider = 'no_history') => {
+      const database = client();
+      const audit = new TrackingSyncAudit(database as unknown as SupabaseServiceClient, 'synthetic-package', 'TEST1234', 'seur',
+        'in_transit', { trigger: 'scheduled' }, now, answeredBy, null, null, null, false, newest === null ? null : Date.parse(newest));
+      const missing = new IndeterminateError('SEUR', 'SEUR does not locate the parcel', { reason: 'portal_not_found' });
+      await audit.observeFetch(async () => {
+        healthStepRecorder.lookup({ carrier: 'seur', finalStep: 'direct', outcome: 'indeterminate', errorType: 'IndeterminateError',
+          durationMs: 1, attempts: 1, error: missing });
+        if (provider === 'no_history') healthStepRecorder.lookup({ carrier: 'Postal Ninja', finalStep: 'direct', outcome: 'indeterminate',
+          errorType: 'NoHistoryError', durationMs: 1, attempts: 1, error: new NoHistoryError('Postal Ninja') });
+        else healthStepRecorder.lookup({ carrier: 'Postal Ninja', finalStep: 'direct', outcome: 'transport', errorType: 'TransportError',
+          durationMs: 1, attempts: 1, error: new TransportError('Postal Ninja') });
+      });
+      audit.record('fetch', 'failed', 100, {}, deferred);
+      await audit.finish({ outcome: 'error', sourceCarrier: 'seur', error: deferred,
+        providerFailures: { seur: { kind: 'no_history', count: 3 }, 'Postal Ninja': { kind: provider, count: 3 } } });
+      return refresh(database);
+    };
+    expect(await check('2026-11-30T16:49:00Z')).toMatchObject({ subject: 'seur', healthy: true,
+      details: { category: 'not_found', provider_failures: 'seur:no_history,Postal Ninja:no_history' } });
+    // Within the week, a carrier that loses a parcel still moving fails its refresh; so does one never confirmed for
+    // the number, a parcel without a scan, and a check where a source failed.
+    expect(await check('2026-12-12T12:00:00Z')).toMatchObject({ healthy: false });
+    expect(await check('2026-11-30T16:49:00Z', null)).toMatchObject({ healthy: false });
+    expect(await check(null)).toMatchObject({ healthy: false });
+    expect(await check('2026-11-30T16:49:00Z', 'seur', 'transport')).toMatchObject({ healthy: false });
   });
 
   it('tells nothing of the carrier for a parcel nothing has answered for since it was added', async () => {

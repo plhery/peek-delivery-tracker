@@ -17,7 +17,7 @@ import { healthMessage, healthReviewSignal, observeTrackingHealth, type HealthSa
 import { lookupVerdict, withLookupVerdicts } from './stepRecorder';
 import { SupabaseError, SyncJobLeaseLost, type SupabaseServiceClient } from './supabase';
 import { isRecord, type JsonObject } from './types';
-import { ABSTAINED_REASONS, PLACEHOLDER_NUMBER, SUMMARY_ONLY, trackingFailureCode } from './trackingFailure';
+import { ABSTAINED_REASONS, CARRIER_DROPS_AFTER_MS, PLACEHOLDER_NUMBER, SUMMARY_ONLY, trackingFailureCode } from './trackingFailure';
 import { trackingSupportGap, trackingSupportStart } from './trackingSupport';
 
 /**
@@ -324,6 +324,8 @@ export class TrackingSyncAudit {
      * never confirmed. Its failed refresh says nothing of the carrier's health and is counted apart (`unanswered`).
      */
     readonly unanswered = false,
+    /** When the parcel's newest scan was made, as epoch milliseconds, if it has one: a carrier may drop a parcel that stopped moving. */
+    readonly newestScanAt: number | null = null,
   ) {
     this.#startedAtIso = now.toISOString();
   }
@@ -583,7 +585,14 @@ export class TrackingSyncAudit {
       const repeated = !refused && completion.thinAnswer !== undefined && ownAnswer?.healthy === true
         && ownAnswer.details.category === 'ok' && await this.previousThinAnswer(subject) === completion.thinAnswer;
       const quiet = !refused && completion.answeredWithoutNews === true;
-      const answered = refused || repeated || quiet || (completion.outcome !== 'error' && !failedFetch);
+      // The carrier that answered for the number now says it holds no such parcel, a week after its newest scan, and
+      // every source asked answered too: it dropped the parcel's history, which stays (CARRIER_DROPS_AFTER_MS). The
+      // refresh got its answer, as a carrier's own not-found does.
+      const dropped = !refused && !repeated && !quiet && (completion.outcome === 'error' || failedFetch)
+        && this.answeredBy === subject && ownAnswer?.healthy === true && ownAnswer.details.category === 'not_found'
+        && this.newestScanAt !== null && Date.parse(this.#startedAtIso) - this.newestScanAt >= CARRIER_DROPS_AFTER_MS
+        && [...this.#healthSamples.values()].every((sample) => sample.healthy);
+      const answered = refused || repeated || quiet || dropped || (completion.outcome !== 'error' && !failedFetch);
       // A check routing holds back only for rate limits, a carrier's or a provider's, its own or a partner's (PostNL's
       // quota for Spring GDS, a pause after a slider), none of its lookups failing otherwise, has refreshed nothing yet;
       // a failed check of a parcel nothing has answered for since it was added, whose carrier was not asked or answered
@@ -620,6 +629,7 @@ export class TrackingSyncAudit {
         details: refused ? { category: 'input_required', ...refreshEvidence(completion, this.#lookups) }
           : repeated ? { category: 'repeated_answer', ...refreshEvidence(completion, this.#lookups), ...thin }
           : quiet ? { category: 'no_new_scans', ...refreshEvidence(completion, this.#lookups) }
+          : dropped ? { category: 'not_found', ...refreshEvidence(completion, this.#lookups) }
           : apart ? { category: apart, ...(values.error_type ? { error_type: values.error_type } : {}), ...refreshEvidence(completion, this.#lookups) }
           : { ...(values.error_type ? { error_type: values.error_type } : {}),
             ...[...this.#healthSamples.values()].reverse().find(sample => !sample.healthy && !sample.recovered)?.details,

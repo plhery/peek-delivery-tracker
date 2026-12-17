@@ -33,10 +33,11 @@ export const FAILED_SENDS_QUERY = '{app="delivery-tracker-auth"} |= "request com
 
 /**
  * The mail service's refusals of the address itself, made up or mistyped: Resend's "Invalid `to` field", such as for
- * an example.com address, and SMTP's 5.1.1, 5.1.2, 5.1.3 and 5.1.10 for a mailbox, domain or address that takes no
- * mail. The sender's typo, not a code Peek failed to send: counted in the logs, never reported.
+ * an example.com address, its "Invalid recipient address" for one it cannot read as an address, and SMTP's 5.1.1,
+ * 5.1.2, 5.1.3 and 5.1.10 for a mailbox, domain or address that takes no mail. The sender's typo, not a code Peek failed
+ * to send: counted in the logs, never reported.
  */
-const REFUSED_ADDRESS = /invalid [`'"]?to[`'"]? field|\b5\.1\.(?:1|2|3|10)\b/i;
+const REFUSED_ADDRESS = /invalid [`'"]?to[`'"]? field|invalid recipient address|\b5\.1\.(?:1|2|3|10)\b/i;
 
 const reportedAt = new Map<OutgoingEmailLimit, number>();
 

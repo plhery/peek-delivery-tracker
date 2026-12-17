@@ -172,11 +172,13 @@ describe('the watch on sign-in codes Auth could not send', () => {
     const typos = lokiAnswer([
       { error: '500: Error sending confirmation email: 550 Invalid `to` field. Please use our testing email address instead of domains like `example.com`.', lines: 2 },
       { error: '500: Error sending magic link email: 550 5.1.1 The email account that you tried to reach does not exist', lines: 1 },
+      // Resend's answer for an address it cannot read as one, such as a mistyped domain.
+      { error: '500: Error sending magic link email: gomail: could not send email 1: 550 "Invalid recipient address. The email address needs to follow the `email@example.com` format."', lines: 1 },
     ]);
     clock = minutes(10);
     await watch(typos).look();
     expect(reported).not.toHaveBeenCalled();
-    expect(logged).toHaveBeenCalledWith('sign_in_sends_address_refused', { refused: 3 }, 'info');
+    expect(logged).toHaveBeenCalledWith('sign_in_sends_address_refused', { refused: 4 }, 'info');
     expect(logged).not.toHaveBeenCalledWith('sign_in_sends_failed', expect.anything(), expect.anything());
 
     // Beside a send that failed for Peek's side, such as the mail service refusing Peek's own sender, only that one counts.

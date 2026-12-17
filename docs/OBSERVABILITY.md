@@ -1221,8 +1221,8 @@ provider failure in an `AggregateError` so every cause is visible.
   (`smtp_status`, `error_code`), and `sign_in_send` when Auth could not send sign-in codes:
   every ten minutes the server reads Auth's failed sends (5xx on its email paths) from Loki
   (`LOKI_URL`), with Auth's own words in `errors`. A send the mail service refused for the address
-  itself, made up or mistyped (Resend's "Invalid `to` field", as for an example.com address, or
-  SMTP's 5.1.1–5.1.3 and 5.1.10), is the sender's typo: it is logged, not reported. A warning, `day_warning`, once on a UTC day
+  itself, made up or mistyped (Resend's "Invalid `to` field", as for an example.com address, its
+  "Invalid recipient address", or SMTP's 5.1.1–5.1.3 and 5.1.10), is the sender's typo: it is logged, not reported. A warning, `day_warning`, once on a UTC day
   whose delivery emails and sign-in codes together pass `OUTGOING_EMAILS_WARNING_PER_DAY`
   (default 80, under the free plan's 100 a day), or whose emails of the one kind
   `OUTGOING_EMAILS_WARNING_COUNTS` names do, as `counted` says: a server started after the

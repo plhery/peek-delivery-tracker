@@ -755,7 +755,7 @@ describe('one-off parcels and their links', () => {
     const client = service();
     const request = vi.spyOn(client, 'request').mockResolvedValueOnce(null);
     await client.recordUsageMetrics();
-    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/record_usage_metrics', { method: 'POST', body: {} });
+    expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/rpc/record_usage_metrics', { method: 'POST', body: {}, timeoutMs: 60_000 });
   });
 
   it('changes a link and its alerts through functions, with ids, key hashes and endpoints in request bodies', async () => {

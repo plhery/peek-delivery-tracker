@@ -3857,9 +3857,13 @@ export class SupabaseServiceClient extends SupabaseClient {
     return { cases: Number(counts.cases ?? 0), signals: Number(counts.signals ?? 0) };
   }
 
-  /** Rewrites today's counts for the usage dashboard, and the additions of the day before. */
+  /**
+   * Rewrites today's counts for the usage dashboard, and the additions of the day before. Every ten minutes, and for the
+   * day before at the first call of a day, it also rewrites the provider, carrier health and goal counts, which take
+   * seconds and more than the usual 20 s on a busy evening: the database finishes them either way.
+   */
   async recordUsageMetrics(): Promise<void> {
-    await this.request('/rest/v1/rpc/record_usage_metrics', { method: 'POST', body: {} });
+    await this.request('/rest/v1/rpc/record_usage_metrics', { method: 'POST', body: {}, timeoutMs: 60_000 });
   }
 
   /** Counts an install as seen today, by the keyed hash of its counting id. */

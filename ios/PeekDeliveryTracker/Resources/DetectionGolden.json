@@ -3540,6 +3540,26 @@
     ]
   },
   {
+    "input": "00593529789999999904",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "ubi-smart-parcel",
+      "swiss-post-cargo",
+      "usps",
+      "nz-post",
+      "dsv"
+    ],
+    "preferred": [
+      "ubi-smart-parcel"
+    ],
+    "asked": [
+      "ubi-smart-parcel",
+      "swiss-post-cargo",
+      "dsv"
+    ]
+  },
+  {
     "input": "006002524",
     "carrier": "unknown",
     "confidence": "low",
@@ -107055,6 +107075,14 @@
     ]
   },
   {
+    "input": "GDSP99999999901",
+    "carrier": "gdex",
+    "confidence": "high",
+    "candidates": [
+      "gdex"
+    ]
+  },
+  {
     "input": "GE100312111WW",
     "carrier": "tnt",
     "confidence": "high",
@@ -128145,6 +128173,17 @@
     ]
   },
   {
+    "input": "SP999999999901BR",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "skypostal"
+    ],
+    "asked": [
+      "skypostal"
+    ]
+  },
+  {
     "input": "SP9999999999999980",
     "carrier": "super-parcel-track",
     "confidence": "high",
@@ -133369,6 +133408,17 @@
     ],
     "asked": [
       "rl-carriers"
+    ]
+  },
+  {
+    "input": "WC9999999901CN",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "wochi-international"
+    ],
+    "asked": [
+      "wochi-international"
     ]
   },
   {

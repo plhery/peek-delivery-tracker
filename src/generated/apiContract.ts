@@ -9185,6 +9185,12 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^AU\\d{13}$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^0059352978\\d{10}$",
+        "confidence": "low",
+        "checksum": "sscc",
+        "preferred": true
       }
     ],
     "trackingSearchUrl": "https://shipper.ubismartparcel.com/#/ubi",
@@ -13113,6 +13119,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^MY\\d{11}$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^GDSP\\d{11}$",
         "confidence": "high"
       }
     ],
@@ -33217,6 +33227,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^SP\\d{11}BR$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^SP\\d{12}BR$",
         "confidence": "low"
       }
     ],
@@ -116046,7 +116060,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "wochi-international"
+      "adapter": "wochi-international",
+      "recognitionRank": 618
     },
     "trackingUrlTemplate": "http://175.178.67.204:8082/trackIndex.htm?documentCode={trackingNumber}",
     "linkRules": [
@@ -116060,7 +116075,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^WC\\d{10}CN$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "http://175.178.67.204:8082/trackIndex.htm"
   },
   "xingji-hangda": {

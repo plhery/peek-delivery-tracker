@@ -9190,6 +9190,12 @@
           "pattern": "^AU\\d{13}$",
           "confidence": "low",
           "preferred": true
+        },
+        {
+          "pattern": "^0059352978\\d{10}$",
+          "confidence": "low",
+          "checksum": "sscc",
+          "preferred": true
         }
       ],
       "trackingSearchUrl": "https://shipper.ubismartparcel.com/#/ubi",
@@ -13118,6 +13124,10 @@
       "detectionRules": [
         {
           "pattern": "^MY\\d{11}$",
+          "confidence": "high"
+        },
+        {
+          "pattern": "^GDSP\\d{11}$",
           "confidence": "high"
         }
       ],
@@ -33222,6 +33232,10 @@
         },
         {
           "pattern": "^SP\\d{11}BR$",
+          "confidence": "low"
+        },
+        {
+          "pattern": "^SP\\d{12}BR$",
           "confidence": "low"
         }
       ],
@@ -116051,7 +116065,8 @@
       "timezone": "Asia/Shanghai",
       "tracking": {
         "mode": "automatic",
-        "adapter": "wochi-international"
+        "adapter": "wochi-international",
+        "recognitionRank": 618
       },
       "trackingUrlTemplate": "http://175.178.67.204:8082/trackIndex.htm?documentCode={trackingNumber}",
       "linkRules": [
@@ -116065,7 +116080,12 @@
           ]
         }
       ],
-      "detectionRules": [],
+      "detectionRules": [
+        {
+          "pattern": "^WC\\d{10}CN$",
+          "confidence": "low"
+        }
+      ],
       "trackingSearchUrl": "http://175.178.67.204:8082/trackIndex.htm"
     },
     "xingji-hangda": {

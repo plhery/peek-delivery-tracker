@@ -3968,6 +3968,33 @@ describe('persistent tracking routing', () => {
       expect(monitoring.reportRoutingEvent).not.toHaveBeenCalledWith('foreign_history_rejected', expect.anything());
     });
   });
+  describe('a universal\'s delivery naming only a carrier that refuses the number', () => {
+    // Ten digits whose DHL Express check digit fails, matched to a DHL Express delivery months before the reader added them.
+    const delivered = (): CarrierResult => ({ status: 'delivered', current_stage: 'delivered', last_update: '2026-06-23T07:11:00Z',
+      reported_carriers: ['DHL Express'], events: [{ time: '2026-06-14T02:18:00Z', description: 'Shipment Entered into System', stage: 'registered' },
+        { time: '2026-06-23T07:11:00Z', description: 'Shipment Delivered', stage: 'delivered' }] });
+
+    it('is no history for a parcel filed under no carrier, and the next provider is asked', async () => {
+      fixedPlan('Ship24', 'ParcelsApp');
+      const { router, universal } = setup();
+      universal.mockResolvedValueOnce(delivered());
+      universal.mockResolvedValueOnce(history());
+      const result = await router.fetch(parcel({ tracking_number: '8540000012', created_at: '2026-09-01T00:00:00Z' }), false);
+      expect(universal.mock.calls.map(([source]) => source)).toEqual(['Ship24', 'ParcelsApp']);
+      expect(result.result).toMatchObject({ tracking_provider: 'ParcelsApp', last_update: '2026-09-10T11:00:00Z' });
+      expect(monitoring.reportRoutingEvent).toHaveBeenCalledWith('foreign_history_rejected', expect.objectContaining({ provider: 'Ship24' }));
+    });
+
+    it('stands within the month, with a number the carrier issues, beside another name or under way', () => {
+      expect(foreignHistory(delivered(), 'unknown', '2026-09-01T00:00:00Z', '8540000012')).toBe(true);
+      expect(foreignHistory(delivered(), 'unknown', '2026-07-10T00:00:00Z', '8540000012')).toBe(false);
+      expect(foreignHistory(delivered(), 'unknown', '2026-09-01T00:00:00Z', '8540000011')).toBe(false);
+      expect(foreignHistory({ ...delivered(), reported_carriers: ['DHL Express', 'Deutsche Post'] }, 'unknown', '2026-09-01T00:00:00Z', '8540000012')).toBe(false);
+      expect(foreignHistory({ ...delivered(), reported_carriers: [] }, 'unknown', '2026-09-01T00:00:00Z', '8540000012')).toBe(false);
+      const moving: CarrierResult = { ...delivered(), status: 'in_transit', current_stage: 'in_transit', events: delivered().events!.slice(0, 1) };
+      expect(foreignHistory(moving, 'unknown', '2026-09-01T00:00:00Z', '8540000012')).toBe(false);
+    });
+  });
   describe('a universal\'s delivery that names no carrier', () => {
     // The carrier's own scan, a week after the delivery a provider matched the number to.
     const own = { provider_event_id: 'happy-post:delay', occurred_at: '2026-09-08T10:00:00Z', stage: 'in_transit', description: 'Delayed' };

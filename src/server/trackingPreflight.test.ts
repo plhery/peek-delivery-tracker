@@ -187,7 +187,9 @@ function settling(answer: Promise<unknown>) {
 }
 
 it('answers once one provider has dated history and cancels the other a second later, without counting it as failing', async () => {
-  vi.useFakeTimers(); telemetry.lookup.mockClear();
+  // The day after the history's delivery: a delivery months before the lookup, naming only DHL Express for ten digits that
+  // fail its check, would be another number's.
+  vi.useFakeTimers({ now: new Date('2026-10-02T00:00:00Z') }); telemetry.lookup.mockClear();
   const signals = scripted({ ParcelsApp: { at: 1_500, result: named('dhl-express', 'DHL Express') } });
   const service = health();
   const answer = preflightTracking('1234500401', service);
@@ -206,7 +208,7 @@ it('answers once one provider has dated history and cancels the other a second l
 });
 
 it('keeps what the other provider answers within that second: its outcome, its history and its carrier', async () => {
-  vi.useFakeTimers();
+  vi.useFakeTimers({ now: new Date('2026-10-02T00:00:00Z') });
   scripted({ ParcelsApp: { at: 1_000, result: named('dhl-express', 'DHL Express') }, Ship24: { at: 1_800, result: named('tipsa', 'TIPSA') } });
   const answer = preflightTracking('1234500402', health());
   await vi.advanceTimersByTimeAsync(1_800);

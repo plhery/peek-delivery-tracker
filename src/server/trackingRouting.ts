@@ -862,16 +862,32 @@ function finishedBeforeOwnScans(result: CarrierResult, carrier: string, stored: 
   return Number.isFinite(first) && newest > 0 && newest < first - OTHER_CARRIER_GAP;
 }
 /**
+ * Whether every carrier an answer names refuses the number by its check digit (`checksumRejections`): none
+ * of them issued it, so the provider matched the number to another one.
+ */
+function namesOnlyRefusing(result: CarrierResult, number: string): boolean {
+  const names = Array.isArray(result.reported_carriers)
+    ? result.reported_carriers.filter((name): name is string => typeof name === 'string') : [];
+  const refusing = new Set<string>(checksumRejections(number).map(({ carrier }) => carrier));
+  return names.length > 0 && names.every((name) => refusing.has(carrierIdFromName(name) ?? ''));
+}
+/**
  * Whether a universal history is the number's earlier parcel, not the one filed under this carrier
  * at this time. One that names no carrier is when the carrier's own stored scans moved on after its
  * delivery: the provider matched the number to another parcel. Whatever it names, so is one that
- * finished a month before the carrier's own first scan.
+ * finished a month before the carrier's own first scan. Under no carrier, so is one that finished a
+ * month before the parcel was added naming only carriers that refuse the number: Ship24 names DHL
+ * Express, with a delivery months old, for ten digits that fail DHL Express's waybill check.
  */
 export function foreignHistory(result: CarrierResult, carrier: string, addedAt: unknown, number: string, stored?: unknown): boolean {
   if (oldLabel(addedAt, result)) return true;
   if (carrier === 'unknown' && number.length <= SHORT_NUMBER_LENGTH && finished(result)) {
     const newest = newestScan([result]);
     return newest > 0 && newest < millis(addedAt) - SHORT_NUMBER_GAP;
+  }
+  if (carrier === 'unknown' && finished(result) && namesOnlyRefusing(result, number)) {
+    const newest = newestScan([result]);
+    if (newest > 0 && newest < millis(addedAt) - OTHER_CARRIER_GAP) return true;
   }
   if (carrier === 'unknown' || carrier === 'intl-post') return false;
   if (finishedBeforeOwnScans(result, carrier, stored)) return true;

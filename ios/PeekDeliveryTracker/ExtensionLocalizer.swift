@@ -1,4 +1,5 @@
 import Foundation
+import os
 
 /// The app's copy in its extensions, which can't reach the app's Localizer. Each extension
 /// bundles its own Localization.json; a key missing in one language falls back to English.
@@ -6,16 +7,15 @@ struct ExtensionLocalizer {
     let languageCode: String
     private let dictionaries: [String: [String: String]]
 
-    static let bundledDictionaries: [String: [String: String]] = {
-        guard let url = Bundle.main.url(forResource: "Localization", withExtension: "json"),
-              let data = try? Data(contentsOf: url),
-              let values = try? JSONDecoder().decode([String: [String: String]].self, from: data) else {
-            return [:]
-        }
-        return values
-    }()
+    /// Every language's copy, which the app's `Localizer` switches between.
+    static let bundledDictionaries: [String: [String: String]] = bundled(reading: nil).dictionaries
 
-    init(languageCode: String, dictionaries: [String: [String: String]] = bundledDictionaries) {
+    /// English, the fallback, and `languageCode` from the bundled copy, each language read once.
+    init(languageCode: String) {
+        self.init(languageCode: languageCode, dictionaries: Self.bundled(reading: ["en", languageCode]).dictionaries)
+    }
+
+    init(languageCode: String, dictionaries: [String: [String: String]]) {
         self.languageCode = languageCode
         self.dictionaries = dictionaries
     }
@@ -24,8 +24,56 @@ struct ExtensionLocalizer {
         self.init(languageCode: Self.languageCode(
             saved: savedLanguageCode,
             preferred: Locale.preferredLanguages,
-            available: Set(Self.bundledDictionaries.keys)
+            available: Self.bundled(reading: ["en"]).languages
         ))
+    }
+
+    /// The bundled copy as far as it has been read. An extension shows one language, and decoding all eleven takes
+    /// about 8 MB of a widget's 30, so it reads English and the language it shows alone, from the mapped file.
+    struct Bundled: Decodable {
+        static let wanted = CodingUserInfoKey(rawValue: "wanted")!
+        var languages: Set<String> = []
+        var dictionaries: [String: [String: String]] = [:]
+
+        init() {}
+
+        /// The file's languages, and the copy of those the decoder's `wanted` names, or of all when it names none.
+        init(from decoder: Decoder) throws {
+            let file = try decoder.container(keyedBy: Language.self)
+            let wanted = decoder.userInfo[Self.wanted] as? Set<String>
+            languages = Set(file.allKeys.map(\.stringValue))
+            for key in file.allKeys where wanted?.contains(key.stringValue) ?? true {
+                dictionaries[key.stringValue] = try file.decode([String: String].self, forKey: key)
+            }
+        }
+
+        private struct Language: CodingKey {
+            let stringValue: String
+            var intValue: Int? { nil }
+            init(stringValue: String) { self.stringValue = stringValue }
+            init?(intValue: Int) { nil }
+        }
+    }
+
+    private static let read = OSAllocatedUnfairLock(initialState: Bundled())
+
+    /// The bundled copy with the `wanted` languages the file has read, or every language when nil.
+    private static func bundled(reading wanted: Set<String>?) -> Bundled {
+        read.withLock { read in
+            let known = !read.languages.isEmpty
+            let missing = (wanted ?? read.languages).filter { read.dictionaries[$0] == nil && (!known || read.languages.contains($0)) }
+            if known, missing.isEmpty { return read }
+            let decoder = JSONDecoder()
+            if known || wanted != nil { decoder.userInfo[Bundled.wanted] = missing }
+            guard let url = Bundle.main.url(forResource: "Localization", withExtension: "json"),
+                  let data = try? Data(contentsOf: url, options: .alwaysMapped),
+                  let decoded = try? decoder.decode(Bundled.self, from: data) else {
+                return read
+            }
+            read.languages = decoded.languages
+            read.dictionaries.merge(decoded.dictionaries) { kept, _ in kept }
+            return read
+        }
     }
 
     /// The language saved by the app, else the first of the device's languages Peek speaks (`language(tag:)`),

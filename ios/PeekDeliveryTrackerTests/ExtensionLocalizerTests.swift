@@ -100,4 +100,17 @@ final class ExtensionLocalizerTests: XCTestCase {
         XCTAssertEqual(ExtensionLocalizer(savedLanguageCode: nil).languageCode, device)
         XCTAssertEqual(ExtensionLocalizer(savedLanguageCode: "garbage").languageCode, device)
     }
+
+    func testAnExtensionDecodesOnlyTheLanguagesItShows() throws {
+        let file = Data(#"{"en":{"a":"A"},"pl":{"a":"Ą"},"de":{"a":"Ä"}}"#.utf8)
+        let decoder = JSONDecoder()
+        decoder.userInfo[ExtensionLocalizer.Bundled.wanted] = Set(["en", "pl", "xx"])
+        let read = try decoder.decode(ExtensionLocalizer.Bundled.self, from: file)
+        XCTAssertEqual(read.languages, ["en", "pl", "de"])
+        XCTAssertEqual(read.dictionaries, ["en": ["a": "A"], "pl": ["a": "Ą"]])
+        XCTAssertEqual(try JSONDecoder().decode(ExtensionLocalizer.Bundled.self, from: file).dictionaries.keys.sorted(), ["de", "en", "pl"])
+
+        let german = ExtensionLocalizer(languageCode: "de")
+        XCTAssertEqual(german.text("shareExtension.title"), try XCTUnwrap(ExtensionLocalizer.bundledDictionaries["de"]?["shareExtension.title"]))
+    }
 }

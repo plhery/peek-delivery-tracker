@@ -295,6 +295,9 @@ sources stay readable and the bundle smaller.
 `Brand.json`'s truck liveries, most of the file, are read apart from the carriers' colours, which every card needs and
 which shouldn't wait for them.
 
+`Localization.json` holds every language, which the app switches between. The widget and the share extension decode
+only English, the fallback, and the language they show: a widget has little memory.
+
 `Reading.json`'s region names come from Node's ICU, as the scraper reads them on the server. A Node built on the
 system's ICU, such as Homebrew's, names some regions otherwise, so it keeps those that Node's own build last wrote.
 

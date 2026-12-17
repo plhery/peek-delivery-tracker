@@ -2149,8 +2149,9 @@ describe('TrackingSyncService', () => {
         await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
           .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
         saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
-        // What the check's audit found when it began.
-        return { ...saved, started: client.startSyncAttempt.mock.calls.at(-1)![1] } as JsonObject;
+        // What the check's audit found when it began, and what its steps recorded.
+        return { ...saved, started: client.startSyncAttempt.mock.calls.at(-1)![1],
+          steps: client.completeSyncAttempt.mock.calls.at(-1)?.[2] } as JsonObject;
       };
     };
     const dated = { expected_delivery: '2026-10-29', expected_delivery_from: '2026-10-28' };
@@ -2223,12 +2224,18 @@ describe('TrackingSyncService', () => {
       // The carrier states its day, still ahead, no longer holds and names none (`expected_delivery_withdrawn`).
       const withdrawn = await ahead('2026-10-27T07:00:00Z', answer('in_transit', { expected_delivery_withdrawn: true }, hub));
       expect(withdrawn.expected_delivery).toBeNull();
+      // The check's audit says the carrier withdrew it, so the review does not list the drop (ops/review/signals.sql).
+      const persisted = (checked: JsonObject) => (checked.steps as JsonObject[]).find((step) => step.step === 'persist_package')?.details;
+      expect(persisted(withdrawn)).toMatchObject({ expected_delivery_withdrawn: true });
       expect(withdrawn.carrier_data).not.toHaveProperty('expected_delivery_from');
       expect(withdrawn.carrier_data).not.toHaveProperty('expected_delivery_supplied_at');
       // Nothing is kept for the page to say once the day would have passed.
       const after = await ahead('2026-10-30T08:00:00Z', answer('in_transit', {}, hub));
       expect(after.expected_delivery).toBeNull();
       expect(after.carrier_data).not.toHaveProperty('last_expected_delivery');
+      // A withdrawal with no day to drop is not recorded.
+      const nothingLeft = await ahead('2026-10-30T09:00:00Z', answer('in_transit', { expected_delivery_withdrawn: true }, hub));
+      expect(persisted(nothingLeft)).not.toHaveProperty('expected_delivery_withdrawn');
       // A day kept apart once it passed goes with a withdrawal too.
       const passed = parcel();
       await passed('2026-10-26T20:00:00Z', answer('in_transit', dated));
@@ -2236,6 +2243,7 @@ describe('TrackingSyncService', () => {
       expect(missed.carrier_data).toMatchObject({ last_expected_delivery: '2026-10-29' });
       const taken = await passed('2026-10-30T14:00:00Z', answer('in_transit', { expected_delivery_withdrawn: true }, hub));
       expect(taken.expected_delivery).toBeNull();
+      expect(persisted(taken)).toMatchObject({ expected_delivery_withdrawn: true });
       expect(taken.carrier_data).not.toHaveProperty('last_expected_delivery');
     });
 

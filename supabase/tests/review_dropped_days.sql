@@ -31,13 +31,24 @@ values
    '2026-01-01T00:30:00Z', '{"last_update": "2025-12-31T18:00:00+01:00"}'),
   -- No clock of its own either, but the check recorded the date it began on its carrier's clock: passed.
   ('19000000-0000-0000-0000-000000000108', '19000000-0000-0000-0000-000000000001', 'EXAMPLEDROP0108', 'la-poste', 'in_transit',
-   '2026-01-01T00:30:00Z', '{"last_update": "2025-12-31T17:00:00Z"}');
+   '2026-01-01T00:30:00Z', '{"last_update": "2025-12-31T17:00:00Z"}'),
+  -- Still ahead on Los Angeles's clock, but the check's answer withdrew the day: withdrawn.
+  ('19000000-0000-0000-0000-000000000109', '19000000-0000-0000-0000-000000000001', 'EXAMPLEDROP0109', 'la-poste', 'in_transit',
+   '2026-01-01T06:00:00Z', '{"timezone": "America/Los_Angeles"}');
 
 insert into public.tracking_sync_attempts (package_id, trigger, configured_carrier, started_at, previous_expected_delivery,
   delivery_clock_date)
 select id, 'scheduled', 'la-poste', expected_delivery_changed_at - interval '1 minute', '2025-12-31',
   case when id = '19000000-0000-0000-0000-000000000108' then date '2026-01-01' end
 from public.packages where user_id = '19000000-0000-0000-0000-000000000001';
+
+-- The withdrawal the dropping check of parcel 109 recorded, and a step without one on parcel 102's.
+insert into public.tracking_sync_steps (attempt_id, sequence, step, status, details)
+select a.id, 1, 'persist_package', 'succeeded',
+  case when a.package_id = '19000000-0000-0000-0000-000000000109' then '{"expected_delivery_withdrawn": true}'::jsonb
+    else '{"saved_stage": "in_transit"}'::jsonb end
+from public.tracking_sync_attempts as a
+where a.package_id in ('19000000-0000-0000-0000-000000000109', '19000000-0000-0000-0000-000000000102');
 
 -- The failed attempt the last parcel's dropping check stored, and an older one stored before that check.
 insert into public.tracking_events (package_id, provider_event_id, stage, description, occurred_at, created_at)

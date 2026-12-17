@@ -228,8 +228,9 @@ order by by_hand, over_provider, steps desc, carrier, from_stage, to_stage;
 \echo '   that, the zone its answer declares, else the offset its newest scan states): passed, or early (still ahead:'
 \echo '   the ones to read). Without either: passed or early on every clock, or edge (passed on some clocks only).'
 \echo '   held: the dropping check stored a new failed-attempt or exception scan, which drops the day whenever it falls.'
+\echo '   withdrawn: the dropping check''s answer withdrew the day (its carrier said it no longer holds), as it may whenever.'
 \echo '   unknown: no day recorded, as before checks kept it; latest lists the early ones first. A carrier and stage whose'
-\echo '   drops all passed or were held is left out: those drops are the rule working.'
+\echo '   drops all passed, were held or were withdrawn is left out: those drops are the rule working.'
 with dropped as (
   select p.id, p.carrier, p.current_stage, p.expected_delivery_changed_at,
          case when a.previous_expected_delivery ~ '^\d{4}-\d{2}-\d{2}' then left(a.previous_expected_delivery, 10) end as day,
@@ -249,7 +250,12 @@ with dropped as (
            select from public.tracking_events as e
            where e.package_id = p.id and e.stage in ('failed_attempt', 'exception')
              and e.created_at >= a.started_at and e.created_at <= p.expected_delivery_changed_at
-         ) as held
+         ) as held,
+         -- So does an answer that withdraws it, which the check's audit records (trackingSync.ts).
+         exists (
+           select from public.tracking_sync_steps as s
+           where s.attempt_id = a.id and s.step = 'persist_package' and s.details->>'expected_delivery_withdrawn' = 'true'
+         ) as withdrawn
   from public.packages as p
   cross join lateral (
     select regexp_replace(substring(p.carrier_data->>'last_update' from 'T[0-9:.]+((?:\+\d{2}:?\d{2}|-(?!00:?00$)\d{2}:?\d{2}))$'),
@@ -258,7 +264,7 @@ with dropped as (
   left join pg_timezone_names as z on z.name = p.carrier_data->>'timezone'
   -- The check that dropped it: the parcel's last one begun by then.
   left join lateral (
-    select a.started_at, a.previous_expected_delivery, a.delivery_clock_date from public.tracking_sync_attempts as a
+    select a.id, a.started_at, a.previous_expected_delivery, a.delivery_clock_date from public.tracking_sync_attempts as a
     where a.package_id = p.id and a.started_at <= p.expected_delivery_changed_at
     order by a.started_at desc limit 1
   ) as a on true
@@ -266,15 +272,17 @@ with dropped as (
     and p.current_stage in ('pending', 'registered', 'accepted', 'in_transit', 'customs', 'out_for_delivery')
 )
 select carrier, current_stage as stage, 'delivery-tracker' as lane, count(*) as parcels,
-       count(*) filter (where not held and day < coalesce(local, west)) as passed,
-       count(*) filter (where not held and day >= coalesce(local, east)) as early,
-       count(*) filter (where not held and local is null and day >= west and day < east) as edge,
-       count(*) filter (where not held and day is null) as unknown, count(*) filter (where held) as held,
+       count(*) filter (where not held and not withdrawn and day < coalesce(local, west)) as passed,
+       count(*) filter (where not held and not withdrawn and day >= coalesce(local, east)) as early,
+       count(*) filter (where not held and not withdrawn and local is null and day >= west and day < east) as edge,
+       count(*) filter (where not held and not withdrawn and day is null) as unknown, count(*) filter (where held) as held,
+       count(*) filter (where withdrawn and not held) as withdrawn,
        array_to_string((array_agg(left(id::text, 8)
-         order by not held and day >= coalesce(local, east) desc nulls last, expected_delivery_changed_at desc))[1:5], ' ') as latest
+         order by not held and not withdrawn and day >= coalesce(local, east) desc nulls last, expected_delivery_changed_at desc))[1:5],
+         ' ') as latest
 from dropped
 group by 1, 2
-having count(*) filter (where held or day < coalesce(local, west)) < count(*)
+having count(*) filter (where held or withdrawn or day < coalesce(local, west)) < count(*)
 order by early desc, parcels desc, carrier, stage;
 
 \echo '== Planned steps passed: parcels on their way whose kept plan has a step dated over a day ago, by short id'

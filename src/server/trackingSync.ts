@@ -3880,6 +3880,8 @@ export class TrackingSyncService {
         return [...stored.filter((row) => !written.has(String(row.provider_event_id))
           && !deleteDescriptions.includes(String(row.description))), ...persistedEvents];
       };
+      // Whether the answer withdrew a day the parcel had, ahead or passed: the check's audit says so, for the review.
+      let droppedWithdrawn = false;
       if (!preserveSummary) {
         // A short answer may omit the return. Read the rows that will survive this write,
         // including any restaging of the return or a later delivery attempt.
@@ -3934,6 +3936,8 @@ export class TrackingSyncService {
         // An answer that withdraws the day (`expected_delivery_withdrawn`: the carrier states it no longer holds and names
         // none, as DPD Germany's changed date without a new one) keeps neither it nor, once it has passed, its passed day.
         const withdrawn = result.expected_delivery_withdrawn === true && !result.expected_delivery;
+        droppedWithdrawn = withdrawn && ((typeof parcel.expected_delivery === 'string' && parcel.expected_delivery.trim() !== '')
+          || typeof previousData.last_expected_delivery === 'string');
         const supplied = Date.parse(String(previousData.expected_delivery_supplied_at));
         if (result.expected_delivery) {
           carrierData.expected_delivery_supplied_at = Number.isFinite(supplied) && values.expected_delivery != null
@@ -4128,6 +4132,8 @@ export class TrackingSyncService {
         saved_stage: savedStage,
         ...(selectedStage !== null && savedStage !== selectedStage
           ? { stage_held: preserveSummary ? 'answer_set_aside' : 'earlier_stage' } : {}),
+        // The review's "Expected days dropped" leaves out a day the carrier withdrew (ops/review/signals.sql).
+        ...(droppedWithdrawn ? { expected_delivery_withdrawn: true } : {}),
       }));
       if (verified?.verdict === 'confirmed') recordEmailDoubtfulParcel('confirmed');
       // A correction to the carrier detection names or asks first is expected: it is logged and is no signal.

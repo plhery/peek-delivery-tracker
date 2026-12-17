@@ -58624,6 +58624,17 @@
     "candidates": []
   },
   {
+    "input": "4QXZLN999999990",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "sameday"
+    ],
+    "asked": [
+      "sameday"
+    ]
+  },
+  {
     "input": "4T1BE46K77U557013",
     "carrier": "unknown",
     "confidence": "none",
@@ -96550,9 +96561,19 @@
   },
   {
     "input": "BNI999999980",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "postmedia-parcel-services",
+    "confidence": "high",
+    "candidates": [
+      "postmedia-parcel-services"
+    ]
+  },
+  {
+    "input": "BNI999999990",
+    "carrier": "postmedia-parcel-services",
+    "confidence": "high",
+    "candidates": [
+      "postmedia-parcel-services"
+    ]
   },
   {
     "input": "BOBFQK7XZMW",
@@ -127461,6 +127482,46 @@
   },
   {
     "input": "SFR260329STBFF219EBD",
+    "carrier": "steadfast",
+    "confidence": "high",
+    "candidates": [
+      "steadfast"
+    ]
+  },
+  {
+    "input": "SFR260519ST4B5C24CBD",
+    "carrier": "steadfast",
+    "confidence": "high",
+    "candidates": [
+      "steadfast"
+    ]
+  },
+  {
+    "input": "SFR260709STD2FD98BBD",
+    "carrier": "steadfast",
+    "confidence": "high",
+    "candidates": [
+      "steadfast"
+    ]
+  },
+  {
+    "input": "SFR260715STE826352BD",
+    "carrier": "steadfast",
+    "confidence": "high",
+    "candidates": [
+      "steadfast"
+    ]
+  },
+  {
+    "input": "SFR260908STC9D19C2BD",
+    "carrier": "steadfast",
+    "confidence": "high",
+    "candidates": [
+      "steadfast"
+    ]
+  },
+  {
+    "input": "SFR260921ST400DF75BD",
     "carrier": "steadfast",
     "confidence": "high",
     "candidates": [

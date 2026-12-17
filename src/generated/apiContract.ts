@@ -9028,7 +9028,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^[12][A-Z][A-Z0-9]{2}(?:L[LN]|HD)\\d{9,12}(?:0\\d{2})?$",
+        "pattern": "^[124][A-Z][A-Z0-9]{2}(?:L[LN]|HD)\\d{9,12}(?:0\\d{2})?$",
         "confidence": "low"
       },
       {
@@ -13162,7 +13162,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Ho_Chi_Minh",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ghn",
+      "requirements": [
+        {
+          "field": "phoneDigits",
+          "validator": "phoneLastFour",
+          "optional": true,
+          "showsMore": true,
+          "label": "Last 4 digits of the phone number",
+          "type": "text",
+          "help": "GHN shows a parcel only with the last four digits of the recipient's or sender's phone. Without them, other sources are asked.",
+          "pattern": "^[0-9]{4}$",
+          "maxLength": 4,
+          "inputMode": "numeric",
+          "autoComplete": "off"
+        }
+      ]
     },
     "trackingUrlTemplate": "https://donhang.ghn.vn/?order_code={trackingNumber}",
     "linkRules": [
@@ -18010,7 +18025,22 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Johannesburg",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "buffalo-ex",
+      "requirements": [
+        {
+          "field": "phoneDigits",
+          "validator": "phoneLastFour",
+          "optional": true,
+          "showsMore": true,
+          "label": "Last 4 digits of the recipient's phone",
+          "type": "text",
+          "help": "BUFFALO's tracker shows a parcel only with the last four digits of the recipient's phone. Without them, other sources are asked.",
+          "pattern": "^[0-9]{4}$",
+          "maxLength": 4,
+          "inputMode": "numeric",
+          "autoComplete": "off"
+        }
+      ]
     },
     "trackingUrlTemplate": "https://www.buffaloex.com/tracks.html?order={trackingNumber}",
     "linkRules": [
@@ -18552,7 +18582,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Jakarta",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "idexpress",
+      "requirements": [
+        {
+          "field": "phoneDigits",
+          "validator": "phoneLastFour",
+          "optional": true,
+          "showsMore": true,
+          "label": "Last 4 digits of the phone number",
+          "type": "text",
+          "help": "ID Express shows a parcel only with the last four digits of the recipient's or sender's phone. Without them, other sources are asked.",
+          "pattern": "^[0-9]{4}$",
+          "maxLength": 4,
+          "inputMode": "numeric",
+          "autoComplete": "off"
+        }
+      ],
+      "recognitionRank": 529
     },
     "trackingUrlTemplate": "https://www.idexpress.com/lacak-paket?waybillNo={trackingNumber}",
     "linkRules": [
@@ -20076,9 +20122,30 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Dhaka",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "steadfast",
+      "requirements": [
+        {
+          "field": "trackingUrl",
+          "validator": "steadfastCapabilityUrl",
+          "optional": true,
+          "label": "Steadfast tracking link",
+          "type": "url",
+          "placeholder": "https://steadfast.com.bd/tl/…",
+          "help": "The link in Steadfast's text message opens the parcel; its tracker opens nothing from the tracking code alone."
+        }
+      ],
+      "linkToken": true
     },
     "linkRules": [
+      {
+        "domains": [
+          "steadfast.com.bd",
+          "www.steadfast.com.bd"
+        ],
+        "path": "^/tl?/([A-Za-z0-9_-]{20,64})/?$",
+        "keepsCapabilityUrl": true,
+        "lettersOnlyIds": true
+      },
       {
         "domains": [
           "steadfast.com.bd",
@@ -27421,7 +27488,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^BNI\\d{9}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://postmediaparcelservices.com/",
     "helpUrl": "https://postmediaparcelservices.com/#/support"
   },
@@ -33248,7 +33320,8 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "skypostal",
-      "recognitionRank": 729
+      "recognitionRank": 729,
+      "browserRecognitionRank": 120
     },
     "trackingUrlTemplate": "https://tracking.skypostal.com/?trck_number={trackingNumber}&lng_code=ENG",
     "linkRules": [

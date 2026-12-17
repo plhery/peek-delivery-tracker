@@ -21267,7 +21267,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Tunis",
     "tracking": {
       "mode": "automatic",
-      "adapter": "la-poste-tunisienne"
+      "adapter": "la-poste-tunisienne",
+      "recognitionRank": 611
     },
     "linkRules": [
       {
@@ -21282,7 +21283,14 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^[A-Z]{2}\\d{9}TN$",
+        "confidence": "low",
+        "checksum": "s10",
+        "preferred": true
+      }
+    ],
     "trackingUrlTemplate": "https://rapidposte.poste.tn/fr/Item_Events.asp?ItemId={trackingNumber}",
     "trackingSearchUrl": "https://www.poste.tn/"
   },

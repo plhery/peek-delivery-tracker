@@ -55,7 +55,7 @@ Was your parcel sent from Chile with a `CL` number? Once it has left Chile, chec
 
 **Stuck at customs.** The last line is `ENVÍO EN PROCESO DE INTERNACIÓN AL PAÍS`, and Peek flags the parcel as "Customs clearance". Customs may be checking the parcel, or waiting for a document or a payment: Correos de Chile tells you when something is needed.
 
-**Quiet for days.** When a parcel at "Label created", "Received by carrier" or "In transit" has had no new step for four days, Peek flags it with the day of that step ("No tracking update since Mon 12 Oct") and a "Get help from Correos de Chile" link. Parcels often go quiet on long flights or over a weekend. After three weeks with no new step, Peek says instead "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+**Quiet for days.** When a parcel at "Label created", "Received by carrier" or "In transit" has had no new step for four days, Peek flags it with the day of that step ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Correos de Chile" link. After three weeks with no new step, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 **Delivered, but nothing came.** Ask your neighbours and the delivery office, then the sender. See [delivered but not received](guide:delivered-not-received).
 

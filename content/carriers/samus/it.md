@@ -103,7 +103,7 @@ Per una spedizione registrata sotto SAMUS, Peek interroga nell’ordine ParcelsA
 
 Finché nessun servizio conosce il numero, una spedizione sotto SAMUS mostra «In attesa di SAMUS». Quando un servizio la segue, Peek controlla ogni ora, ogni 3 ore dopo un giorno senza nuovi aggiornamenti, dopo sette giorni senza novità su «Etichetta creata» ogni 6 ore, e fino a ogni 15 minuti il giorno in cui è in consegna mentre la tieni aperta o hai le notifiche attive. Quando le notifiche della spedizione sono disattivate e nessuno ha aperto Peek o il link della spedizione da un'ora, Peek la controlla ogni 6 ore, anche quando è in consegna. Un servizio che non conosceva il numero viene ricontrollato un giorno dopo.
 
-Se passano quattro giorni senza nuovi aggiornamenti mentre la spedizione resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»), insieme alla nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e al link «Chiedi aiuto a SAMUS».
+Se passano quattro giorni senza nuovi aggiornamenti mentre la spedizione resta su «Etichetta creata», «Preso in carico» o «In transito», Peek mostra «Nessun aggiornamento da quattro giorni» (o «Nessun aggiornamento da …»); oltre «Etichetta creata», mostra anche la nota «Spesso un pacco resta in silenzio durante un lungo volo, in dogana o nel fine settimana.» e al link «Chiedi aiuto a SAMUS».
 
 Peek può avvisarti per «Ogni scansione», «Passaggi importanti» o «Solo la consegna». Non può contattare SAMUS o il mittente al posto tuo.
 

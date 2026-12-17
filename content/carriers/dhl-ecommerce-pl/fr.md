@@ -75,7 +75,7 @@ Peek lit le statut actuel depuis Mój DHL en polonais ou en anglais, comme indiq
 
 Peek vérifie au maximum une fois par heure, y compris le jour de la livraison, attend 2 heures après une vérification échouée (une actualisation manuelle attend le même délai ; via les services de suivi seuls, toutes les heures et toutes les 3 heures après un jour sans nouvelle), et vérifie toutes les 6 heures après sept jours sans nouvelles à l’étape « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison.
 
-Si quatre jours passent sans nouvelle mise à jour alors que le colis reste sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), accompagné du message « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et du lien « Demande de l’aide à DHL eCommerce Poland ».
+Si quatre jours passent sans nouvelle mise à jour alors que le colis reste sur « Étiquette créée », « Pris en charge » ou « En transit », Peek affiche « Aucune mise à jour depuis quatre jours » (ou « Aucune mise à jour depuis … »), et une fois passé « Étiquette créée », accompagné du message « Un colis reste souvent silencieux pendant un long vol, à la douane ou le week-end. » et du lien « Demande de l’aide à DHL eCommerce Poland ».
 
 Peek peut vous envoyer des notifications pour « Chaque scan », « Étapes importantes » ou « Livraison seulement ». Il ne peut ni rediriger le colis ni contacter DHL ou la boutique à votre place.
 

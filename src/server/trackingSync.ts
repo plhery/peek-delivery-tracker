@@ -3402,6 +3402,8 @@ export class TrackingSyncService {
         ...(typeof result.tracking_provider === 'string' ? { tracking_provider: result.tracking_provider } : {}),
         // The carrier answered too, when a provider serves its answer on local clocks or in part.
         carrier_answered: result.carrier_answered === true,
+        // Whether the answer named the day the parcel is expected, so a source's dropped estimates can be counted.
+        expected_delivery_given: typeof result.expected_delivery === 'string' && result.expected_delivery.trim() !== '',
         // Why another source served the parcel: how its own carrier's lookup went.
         ...(sourceCarrierId !== carrierId && carrierId !== 'unknown' ? directLookup(audit, carrierId) : {}),
         swiss_post_ready: swissPostReady,

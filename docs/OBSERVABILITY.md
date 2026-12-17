@@ -162,7 +162,8 @@ All tables and views here are service-role only.
   (`skipped`). A successful
   `fetch` names the source that served the parcel (`source_carrier`, `unknown` for a universal provider, which
   `tracking_provider` then names) and has `carrier_answered`
-  when the carrier answered too, on local clocks, in part or with the label alone. When another source served a
+  when the carrier answered too, on local clocks, in part or with the label alone, and `expected_delivery_given`
+  when the answer named the day the parcel is expected, so a source's dropped estimates can be counted. When another source served a
   parcel filed under a carrier, `direct_outcome` says how that carrier's own lookup went in the
   check: `ok`, the category of its failure (such as `transport`, `schema` or `not_found`), or
   `not_asked` when the check ran none, as while it waits out an earlier failure, reuses an

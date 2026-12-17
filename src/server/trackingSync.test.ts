@@ -2220,10 +2220,14 @@ describe('TrackingSyncService', () => {
 
     it('goes, and leaves no passed day, once the carrier withdraws it', async () => {
       const ahead = parcel();
-      await ahead('2026-10-26T20:00:00Z', answer('in_transit', dated));
+      const given = await ahead('2026-10-26T20:00:00Z', answer('in_transit', dated));
       // The carrier states its day, still ahead, no longer holds and names none (`expected_delivery_withdrawn`).
       const withdrawn = await ahead('2026-10-27T07:00:00Z', answer('in_transit', { expected_delivery_withdrawn: true }, hub));
       expect(withdrawn.expected_delivery).toBeNull();
+      // The fetch says whether each answer named a day, so a source's dropped estimates can be counted.
+      const fetched = (checked: JsonObject) => (checked.steps as JsonObject[]).find((step) => step.step === 'fetch')?.details;
+      expect(fetched(given)).toMatchObject({ expected_delivery_given: true });
+      expect(fetched(withdrawn)).toMatchObject({ expected_delivery_given: false });
       // The check's audit says the carrier withdrew it, so the review does not list the drop (ops/review/signals.sql).
       const persisted = (checked: JsonObject) => (checked.steps as JsonObject[]).find((step) => step.step === 'persist_package')?.details;
       expect(persisted(withdrawn)).toMatchObject({ expected_delivery_withdrawn: true });

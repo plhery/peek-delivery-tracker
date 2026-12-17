@@ -2,7 +2,7 @@ import 'server-only';
 
 import type { ErrorReportsConfig } from '../lib/errorReportsConfig';
 import { isIP } from 'node:net';
-import { clientIp, HttpError, noContent } from './api';
+import { clientIp, HttpError, noContent, withErrorCode } from './api';
 import { errorType, logOperationalEvent, resolveSentryRelease } from './observability';
 import { RateLimiter } from './rateLimit';
 
@@ -11,6 +11,12 @@ const MAX_ENVELOPE_BYTES = 65_536;
 /** Every browser together: a release that breaks every page still sends Sentry a bounded stream. */
 const OVERALL_LIMIT = { limit: 60, window: 600 };
 const overall = new RateLimiter(1);
+/**
+ * A crawler, as its user agent says: a search engine's or a link preview's renderer runs the pages' scripts and
+ * reports what fails for it. Its agent names a page about it (`+https://…`), a spider or a bot's version; no
+ * reader's browser does.
+ */
+const CRAWLER = /\+https?:\/\/|HeadlessChrome\/|spider|bot\/\d/i;
 
 interface SentryProject {
   /** The DSN without the secret part an old one may carry: what a browser may be told. */
@@ -146,6 +152,8 @@ export async function forwardBrowserErrors(
   if (sentryProject(envelopeDsn(envelope))?.dsn !== target.dsn) {
     throw new HttpError(400, 'Not an error report for this site');
   }
+  // A crawler's report is no reader's, and would spend the allowance every browser shares: it goes no further.
+  if (CRAWLER.test(request.headers.get('user-agent') ?? '')) return withErrorCode(noContent(), 'crawler');
   const retryAfter = limiter.retryAfter('all', OVERALL_LIMIT);
   if (retryAfter) {
     throw new HttpError(429, 'Too many error reports. Try again later.', { 'Retry-After': String(retryAfter) });

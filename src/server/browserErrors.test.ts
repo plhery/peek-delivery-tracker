@@ -184,6 +184,28 @@ describe('the error report tunnel', () => {
     expect(send).toHaveBeenCalledTimes(60);
   });
 
+  it('passes no crawler\'s report on, and leaves the allowance every browser shares to readers', async () => {
+    const limiter = new RateLimiter(1);
+    const send = vi.fn(async () => new Response(null, { status: 200 }));
+    const crawlers = [
+      'Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko; compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm) Chrome/116.0.1938.76 Safari/537.36',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36; compatible; OAI-SearchBot/1.3; +https://openai.com/searchbot',
+      'Mozilla/5.0 (compatible; Baiduspider-render/2.0; +http://www.baidu.com/search/spider.html)',
+      'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.0.0 Safari/537.36',
+    ];
+    for (let sent = 0; sent < 80; sent += 1) {
+      const response = await forwardBrowserErrors(report(envelope(), { 'user-agent': crawlers[sent % crawlers.length]! }), { env: production, send, limiter });
+      expect(response.status).toBe(204);
+    }
+    expect(send).not.toHaveBeenCalled();
+    // A phone whose model ends in "bot" is a reader.
+    const reader = 'Mozilla/5.0 (Linux; Android 10; Cubot P40) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36';
+    for (let sent = 0; sent < 60; sent += 1) {
+      expect((await forwardBrowserErrors(report(envelope(), { 'user-agent': reader }), { env: production, send, limiter })).status).toBe(204);
+    }
+    expect(send).toHaveBeenCalledTimes(60);
+  });
+
   it('passes Sentry\'s limits back, so the browser waits', async () => {
     const send = vi.fn(async () => new Response(null, {
       status: 429, headers: { 'Retry-After': '60', 'X-Sentry-Rate-Limits': '60:error:organization' },

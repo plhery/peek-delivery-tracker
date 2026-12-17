@@ -1311,7 +1311,9 @@ without a DSN report nothing.
   to the project of `SENTRY_DSN`, with the browser's address as the user's
   (`user.ip_address`) and without its cookies or headers. It
   takes 64 KiB at most, 10 reports per client network and 60 from all browsers every 10
-  minutes, and passes Sentry's rate limits back. `browser_errors_refused` (with Sentry's
+  minutes, and passes Sentry's rate limits back. A crawler's report, as its user agent
+  names one, is answered without going further, so crawlers leave the 60 to readers; its
+  request line carries `error_code` `crawler`. `browser_errors_refused` (with Sentry's
   `upstream_status`) and `browser_errors_forward_failed` log what Sentry did not take.
 - **What they keep**: the error, its causes and stack, the page's address with its query,
   the browser's user agent and referrer, and the messages' wording, numbers and email

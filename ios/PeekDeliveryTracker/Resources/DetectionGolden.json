@@ -834,6 +834,17 @@
     ]
   },
   {
+    "input": "0004321PHC999000107",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "freightways-global"
+    ],
+    "asked": [
+      "freightways-global"
+    ]
+  },
+  {
     "input": "0005261095",
     "carrier": "unknown",
     "confidence": "low",
@@ -1625,6 +1636,26 @@
     "asked": [
       "brt",
       "colis-prive"
+    ]
+  },
+  {
+    "input": "00193529789999999906",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "team-global-express",
+      "swiss-post-cargo",
+      "usps",
+      "nz-post",
+      "dsv"
+    ],
+    "preferred": [
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express",
+      "swiss-post-cargo",
+      "dsv"
     ]
   },
   {
@@ -3544,6 +3575,7 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "team-global-express",
       "ubi-smart-parcel",
       "swiss-post-cargo",
       "usps",
@@ -3551,9 +3583,11 @@
       "dsv"
     ],
     "preferred": [
+      "team-global-express",
       "ubi-smart-parcel"
     ],
     "asked": [
+      "team-global-express",
       "ubi-smart-parcel",
       "swiss-post-cargo",
       "dsv"
@@ -17296,11 +17330,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "trans-o-flex",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "trans-o-flex"
     ],
     "asked": [
       "austrian-post",
@@ -21789,11 +21827,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "trans-o-flex",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "trans-o-flex"
     ],
     "asked": [
       "austrian-post",
@@ -21805,11 +21847,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "trans-o-flex",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "trans-o-flex"
     ],
     "asked": [
       "austrian-post",
@@ -23113,11 +23159,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "trans-o-flex",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "trans-o-flex"
     ],
     "asked": [
       "austrian-post",
@@ -30859,6 +30909,17 @@
   },
   {
     "input": "1ONBLN542507899",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "sameday"
+    ],
+    "asked": [
+      "sameday"
+    ]
+  },
+  {
+    "input": "1Q9QHD999999990",
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
@@ -44453,6 +44514,17 @@
       "gls-fr",
       "gls-de",
       "gls-ch"
+    ]
+  },
+  {
+    "input": "2QXZLN99999999990",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "sameday"
+    ],
+    "asked": [
+      "sameday"
     ]
   },
   {
@@ -64007,11 +64079,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "trans-o-flex",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "trans-o-flex"
     ],
     "asked": [
       "austrian-post",
@@ -68043,11 +68119,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "trans-o-flex",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "trans-o-flex"
     ],
     "asked": [
       "austrian-post",
@@ -68059,11 +68139,15 @@
     "carrier": "unknown",
     "confidence": "low",
     "candidates": [
+      "trans-o-flex",
       "ciblex",
       "inpost",
       "bpost",
       "austrian-post",
       "express-one"
+    ],
+    "preferred": [
+      "trans-o-flex"
     ],
     "asked": [
       "austrian-post",
@@ -94182,20 +94266,35 @@
   {
     "input": "AMZNL000001037508",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "dragonfly-nl"
+    ],
+    "asked": [
+      "dragonfly-nl"
+    ]
   },
   {
     "input": "AMZNL000008403664",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "dragonfly-nl"
+    ],
+    "asked": [
+      "dragonfly-nl"
+    ]
   },
   {
     "input": "AMZNL000009134020",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "dragonfly-nl"
+    ],
+    "asked": [
+      "dragonfly-nl"
+    ]
   },
   {
     "input": "AMZPSR020816106",
@@ -102474,6 +102573,21 @@
     "confidence": "high",
     "candidates": [
       "dealersend"
+    ]
+  },
+  {
+    "input": "DSV9999990",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dsv",
+      "australia-post"
+    ],
+    "preferred": [
+      "dsv"
+    ],
+    "asked": [
+      "dsv"
     ]
   },
   {
@@ -116952,6 +117066,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "MK999999998FR",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
+      "chronopost"
+    ]
   },
   {
     "input": "MKRI260070952",

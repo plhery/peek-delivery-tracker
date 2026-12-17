@@ -1646,6 +1646,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^GL\\d{9}FR$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^MK\\d{9}FR$",
+        "confidence": "low"
       }
     ],
     "aliases": [
@@ -7708,6 +7712,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^00\\d{18}$",
         "confidence": "low",
         "checksum": "sscc"
+      },
+      {
+        "pattern": "^DSV\\d{7}$",
+        "confidence": "low",
+        "preferred": true
       }
     ],
     "trackingSearchUrl": "https://mydsv.com/track-shipment",
@@ -9019,7 +9028,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^1[A-Z][A-Z0-9]{2}L[LN]\\d{9,12}(?:0\\d{2})?$",
+        "pattern": "^[12][A-Z][A-Z0-9]{2}(?:L[LN]|HD)\\d{9,12}(?:0\\d{2})?$",
         "confidence": "low"
       },
       {
@@ -9140,7 +9149,13 @@ export const CARRIER_CAPABILITIES = {
         "keepsCapabilityUrl": true
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{17}49\\d{5}$",
+        "confidence": "low",
+        "preferred": true
+      }
+    ],
     "trackingUrlTemplate": "https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref={trackingNumber}&type=barcode",
     "trackingSearchUrl": "https://www.trans-o-flex.com/sendungsverfolgung/tracking",
     "helpUrl": "https://www.trans-o-flex.com/ansprechpartner-kontaktieren/fragen-und-antworten/",
@@ -15886,6 +15901,12 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^[A-Z]{3}[A-IK-TV-Y]\\d{7}$",
         "confidence": "low",
         "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^00\\d9352978\\d{10}$",
+        "confidence": "low",
+        "checksum": "sscc",
+        "preferred": true
       }
     ],
     "trackingSearchUrl": "https://www.myteamge.com/",
@@ -41509,7 +41530,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "freightways-global",
       "recognitionRank": 668,
-      "recognitionPattern": "^(?:PHC\\d{9}|GSS\\d{14})$"
+      "recognitionPattern": "^(?:\\d{0,12}PHC\\d{9}|GSS\\d{14})$"
     },
     "trackingUrlTemplate": "https://track.fgmailconnect.co.nz/?id={trackingNumber}",
     "linkRules": [
@@ -41532,6 +41553,11 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^PHC\\d{9}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^\\d{1,12}PHC\\d{9}$",
         "confidence": "low",
         "servedCountriesOnly": true
       },
@@ -69732,7 +69758,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Amsterdam",
     "tracking": {
       "mode": "automatic",
-      "adapter": "dragonfly-nl"
+      "adapter": "dragonfly-nl",
+      "recognitionRank": 617
     },
     "trackingUrlTemplate": "https://dragonflyshipping.nl/en/track-your-package/?tracking-id={trackingNumber}",
     "linkRules": [
@@ -69745,7 +69772,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^AMZNL\\d{12}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://dragonflyshipping.nl/en/track-your-package/",
     "helpUrl": "https://dragonflyshipping.nl/en/support/"
   },

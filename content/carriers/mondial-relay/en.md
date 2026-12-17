@@ -14,7 +14,7 @@ Mondial Relay calls it the "numéro d'expédition": 8 digits, in the tracking em
 
 | Number (invented) | What it is |
 | --- | --- |
-| `48291736` | The shipment number. Also fits [Colisweb](carrier:colisweb) and Heppner. |
+| `48291736` | The shipment number. Also fits [Colisweb](carrier:colisweb), Heppner and others. |
 | `0048291736` | 10 digits: a brand code, then the shipment number. Also fits [DHL](carrier:dhl-express), Relais Colis and others. |
 | `004829173602` | 12 digits: the same plus the parcel's sequence. Also fits [DPD France](carrier:dpd-fr), [Colis Privé](carrier:colis-prive), [BRT](carrier:brt) and others. |
 | `00482917360101` | 14 digits: the start of the barcode, with the brand code, the shipment number, the parcel's sequence and the parcel count. Also fits DPD, [Chronopost](carrier:chronopost) and others. |
@@ -61,9 +61,8 @@ In Belgium, Mondial Relay compensates the sender, shop or private seller, so los
 
 ## Mondial Relay customer service and contact number
 
-As read on mondialrelay.be, inpost.es and inpost.pt on 17 December 2026:
+For France, see the contact page on Mondial Relay's French site. As read on mondialrelay.be, inpost.es and inpost.pt on 17 December 2026:
 
-- **France:** see the contact page on Mondial Relay's French site.
 - **Belgium:** +32 2 340 06 10 (written `+00 32 23 40 06 10` on mondialrelay.be) at local-call rates, Monday to Friday 8:00–19:00 and Saturday 8:00–18:00, a web form on mondialrelay.be, or customerservice@mondialrelay.be.
 - **Spain (now InPost):** 900 900 137 (free, from Spain only) or +34 938 16 62 34 (from any country), Monday to Friday 8:30–20:30 and Saturday 9:00–13:00, plus a 24/7 virtual assistant.
 - **Portugal (now InPost):** 211 245 624, Monday to Friday 9:00–18:00, plus a 24/7 virtual assistant and contact form.
@@ -76,13 +75,13 @@ As read on mondialrelay.be, inpost.es and inpost.pt on 17 December 2026:
 
 An 8-digit number also needs the "Delivery postcode": type the number alone, then the postcode in its field. Peek compares it with the recipient's as typed, in any country's format, but a Portuguese one needs all seven digits (1234-567, hyphen optional). A wrong one reads as not found. It's sent to Mondial Relay and, when needed, to tracking services.
 
-Peek shows Mondial Relay's French wordings as written, except the common ones, which it shows in English (`Colis en préparation chez l'expéditeur` as "The sender is preparing the parcel", `En cours de livraison` as "Out for delivery", `Disponible dans votre Point Relais` as "Ready for pickup", `Retiré par le destinataire` as "Collected by the recipient" and `Colis livré au destinataire` as "Delivered"), and each scan's logistics site on a map, plus the expected day, delivery time and destination country when given. While the parcel waits, it shows the Point Relais or locker's name and address; it shows the recipient's name under "Recipient" only if you're signed in to a Peek account (never on a shared link), and never shows your pickup code.
+Peek shows Mondial Relay's French wordings as written, except the common ones, which it shows in English (`Colis en préparation chez l'expéditeur` as "The sender is preparing the parcel", `En cours de livraison` as "Out for delivery", `Disponible dans votre Point Relais` as "Ready for pickup", `Retiré par le destinataire` as "Collected by the recipient" and `Colis livré au destinataire` as "Delivered"), and each scan's logistics site on a map, plus the expected day, delivery time and destination country when given. While the parcel waits, it shows the Point Relais or locker's name and address; it shows the recipient's name under "Recipient" only if you're signed in to a Peek account (never on a shared link), and doesn't show the pickup code from Mondial Relay's tracking.
 
-While Mondial Relay's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Mondial Relay scans the parcel out for delivery, from 6 a.m. Paris time (Madrid time for InPost Spain `FV` numbers), those 10-minute checks step up to every 2 minutes when Mondial Relay's app or InPost Spain answers directly — slowing to every 5 minutes once Peek has stored no new scan for 4 hours — or every 5 minutes when Peek has to open Mondial Relay's website in a browser, and return to the regular pace after 8 hours without a new scan. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+While Mondial Relay's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Mondial Relay scans the parcel out for delivery, from 6 a.m. Paris time, those 10-minute checks step up to every 5 minutes, as each one opens Mondial Relay's website in a browser, and return to the regular pace once Peek has stored no new scan for 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 
 After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Mondial Relay" (to Mondial Relay's French contact page). Peek can notify you of each change. Peek doesn't hand the parcel over to another carrier, though for a 12-digit shipment going outside Mondial Relay's six countries it can also read later last-mile scans from InPost's hub. It reads InPost Spain's `FV` numbers on inpost.es, but can't promise to find InPost's other Spanish or Portuguese parcels.
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Mondial Relay yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also offers "Get help from Mondial Relay" (to Mondial Relay's French contact page). Peek can notify you of each change. Peek doesn't follow the parcel to another carrier, though for a 12-, 14- or 26-digit number going outside France, Belgium, Luxembourg, the Netherlands, Spain and Portugal it can also read InPost's later delivery scans. It reads InPost Spain's `FV` numbers on inpost.es, but can't promise to find InPost's other Spanish or Portuguese parcels.
 
 ## Questions about Mondial Relay tracking
 

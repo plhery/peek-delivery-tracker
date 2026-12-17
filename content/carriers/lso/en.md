@@ -1,6 +1,6 @@
 ---
 title: LSO tracking: airbill numbers, statuses and delivery help
-description: Track an LSO (Lone Star Overnight) parcel: ZY0 airbill numbers, 1–3 day Ground and overnight times, 4-day delay texting, 15/30-day claims and recipient contact.
+description: Track an LSO (Lone Star Overnight) parcel: ZY0 airbill numbers, 1–3 day Ground and overnight times, 15/30-day claims and recipient contact.
 slug: lso-tracking
 published: 2026-10-15
 updated: 2026-12-17
@@ -50,7 +50,7 @@ The free-text status line can say more than the five steps. LSO publishes no lis
 
 ## LSO package not delivered, delayed or damaged
 
-**Delayed.** LSO's tracking page says that if your parcel is more than 4 days late, an LSO agent can text you an update during business hours: use "Text with a live agent!" on that page. For stalled tracking in general, see [tracking not updating](guide:tracking-not-updating).
+**Delayed.** If your parcel is late, use LSO's recipient form (below) with your airbill number. For stalled tracking in general, see [tracking not updating](guide:tracking-not-updating).
 
 **Outside LSO's area.** LSO works with other carriers for the rest of the country.
 
@@ -65,7 +65,6 @@ The free-text status line can say more than the five steps. LSO publishes no lis
 As read on lso.com on 17 December 2026:
 
 - **Recipient form:** on the [contact page](https://www.lso.com/contact-us), the recipient link opens a support form.
-- **Text with a live agent:** for packages delayed more than 4 days, from the [tracking page](https://www.lso.com/tracking), during regular business hours.
 
 Have the airbill number ready. LSO's holidays page lists 866.215.8009 for account holders ordering supplies or scheduling pickups.
 
@@ -73,11 +72,11 @@ Have the airbill number ready. LSO's holidays page lists 866.215.8009 for accoun
 
 [Peek](/) names LSO straight away for a number of the `ZY0` shape. A tracking link from lso.com/tracking or app.lso.com/tracking works too. No account, postcode or phone number needed.
 
-Peek can't read LSO's own tracking. It follows LSO parcels through tracking services instead and shows the status and history those services hold, in their wording. That history is often hours behind LSO's page, and for some parcels there's nothing yet. Peek shows no proof of delivery or pickup point for LSO, and a carrier expected delivery day only when a tracking service passes one on.
+Peek can't read LSO's own tracking. It follows LSO parcels through tracking services instead and shows the status and history those services hold, in their wording. That history is often hours behind LSO's page, and for some parcels there's nothing yet. Peek shows no proof of delivery or pickup point for LSO, and LSO's own expected delivery day only when a tracking service passes it on.
 
 Peek checks hourly, every 3 hours once a day passes without a new scan, and every 6 hours after seven days without news at "Label created". On the day the parcel is out for delivery, it checks up to every 15 minutes while you have it open or with notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-After 24 hours at "Label created" with nothing new, Peek explains that the sender may not have handed the parcel over yet. After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and the note "Parcels often go quiet on long flights, at customs or over a weekend.", and past "Label created" it also offers "Get help from LSO" (to LSO's contact page). After three weeks with no new scan, the note says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to LSO yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from LSO" (to LSO's contact page). After three weeks with no new scan, the note says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". For the signature, a claim or a delivery problem, go to LSO or the shop.
 
@@ -93,7 +92,7 @@ Saturday delivery isn't available for LSO Ground, Early Overnight or Economy Nex
 
 ### What should I do if my LSO package is delayed or stuck on Label created?
 
-`Label created` means the shipper created paperwork before LSO collected the parcel—ask the shop if nothing changes after a few days. If your parcel is more than 4 days late, use "Text with a live agent!" on lso.com/tracking during regular business hours.
+`Label created` means the shipper created paperwork before LSO collected the parcel—ask the shop if nothing changes after a few days. If it is late once LSO has it, use the recipient form linked from lso.com/contact-us.
 
 ### How do I file a claim for a lost or damaged LSO package?
 
@@ -101,11 +100,11 @@ Only an LSO account holder can file a claim, so online shoppers must reach out t
 
 ### How do I contact LSO customer service?
 
-Use the recipient form linked from lso.com/contact-us, or "Text with a live agent!" on lso.com/tracking during regular business hours if your package has been delayed more than 4 days. Have your airbill number ready.
+Use the recipient form linked from lso.com/contact-us. Have your airbill number ready.
 
 :::sources
 - [LSO: Lone Star Overnight home page](https://www.lso.com/) – who LSO is, coverage, partner carriers, services
-- [LSO: Online Package Tracking](https://www.lso.com/tracking) – tracker, up to 10 numbers, text with an agent after 4 days
+- [LSO: Online Package Tracking](https://www.lso.com/tracking) – tracker, up to 10 numbers
 - [LSO: Contact Us](https://www.lso.com/contact-us) – shipper and recipient form links
 - [LSO: Frequently Asked Questions](https://www.lso.com/faq) – one unique tracking number per label
 - [LSO: Claim Form](https://www.lso.com/lso-claim-form) – 30 and 15 days, packaging kept for inspection, account holders only, recipients go to the vendor

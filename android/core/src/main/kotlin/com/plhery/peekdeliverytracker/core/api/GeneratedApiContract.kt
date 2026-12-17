@@ -5606,6 +5606,7 @@ value class CarrierId(val rawValue: String) {
         val Hipobuy: CarrierId get() = CarrierId("hipobuy")
         val Logixtrack: CarrierId get() = CarrierId("logixtrack")
         val Dealfy: CarrierId get() = CarrierId("dealfy")
+        val MelhorEnvio: CarrierId get() = CarrierId("melhor-envio")
 
         val entries: List<CarrierId> by lazy {
             listOf(CarrierIdEntries0.ids, CarrierIdEntries1.ids, CarrierIdEntries2.ids, CarrierIdEntries3.ids, CarrierIdEntries4.ids, CarrierIdEntries5.ids)
@@ -11179,6 +11180,7 @@ private object CarrierIdEntries5 {
         "hipobuy",
         "logixtrack",
         "dealfy",
+        "melhor-envio",
     )
 }
 

@@ -96406,12 +96406,9 @@
   },
   {
     "input": "BOBFQK7XZMW",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "bob-go",
+    "confidence": "high",
     "candidates": [
-      "bob-go"
-    ],
-    "asked": [
       "bob-go"
     ]
   },
@@ -105614,12 +105611,9 @@
   },
   {
     "input": "F100D99999980",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "poste-italiane",
+    "confidence": "high",
     "candidates": [
-      "poste-italiane"
-    ],
-    "asked": [
       "poste-italiane"
     ]
   },
@@ -108122,8 +108116,13 @@
   {
     "input": "GSS10009699406448",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "freightways-global"
+    ],
+    "asked": [
+      "freightways-global"
+    ]
   },
   {
     "input": "GSSWAME38005Q",
@@ -116534,6 +116533,22 @@
     "confidence": "high",
     "candidates": [
       "micro-express"
+    ]
+  },
+  {
+    "input": "ME23002OWZ7BR",
+    "carrier": "melhor-envio",
+    "confidence": "high",
+    "candidates": [
+      "melhor-envio"
+    ]
+  },
+  {
+    "input": "ME26QK7XZM1BR",
+    "carrier": "melhor-envio",
+    "confidence": "high",
+    "candidates": [
+      "melhor-envio"
     ]
   },
   {
@@ -133926,12 +133941,9 @@
   },
   {
     "input": "WS12368808141435820DL",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "whatsship",
+    "confidence": "high",
     "candidates": [
-      "whatsship"
-    ],
-    "asked": [
       "whatsship"
     ]
   },

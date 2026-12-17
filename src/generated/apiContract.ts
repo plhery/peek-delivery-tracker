@@ -3407,7 +3407,7 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^F\\d{3}D\\d{8}$",
-        "confidence": "low"
+        "confidence": "high"
       },
       {
         "pattern": "^D\\d{5}[A-Z]\\d{6}$",
@@ -41474,7 +41474,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "freightways-global",
       "recognitionRank": 668,
-      "recognitionPattern": "^PHC\\d{9}$"
+      "recognitionPattern": "^(?:PHC\\d{9}|GSS\\d{14})$"
     },
     "trackingUrlTemplate": "https://track.fgmailconnect.co.nz/?id={trackingNumber}",
     "linkRules": [
@@ -41497,6 +41497,11 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^PHC\\d{9}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^GSS\\d{14}$",
         "confidence": "low",
         "servedCountriesOnly": true
       }
@@ -49270,7 +49275,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "America/Sao_Paulo",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "braspress"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -63489,7 +63494,7 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^WS\\d{17}DL$",
-        "confidence": "low"
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "https://www.whatsship.com/"
@@ -66213,7 +66218,8 @@ export const CARRIER_CAPABILITIES = {
     "tracking": {
       "mode": "automatic",
       "adapter": "gls-hu",
-      "recognitionRank": 607
+      "recognitionRank": 607,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://gls-group.com/HU/hu/csomagkovetes/?match={trackingNumber}",
     "linkRules": [
@@ -66233,8 +66239,7 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^3[034]\\d{8}$",
-        "confidence": "low",
-        "lastResort": true
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://gls-group.com/HU/hu/csomagkovetes/",
@@ -66582,6 +66587,10 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [
+      {
+        "pattern": "^BOBF[A-Z0-9]{7}$",
+        "confidence": "high"
+      },
       {
         "pattern": "^BOB[A-Z][A-Z0-9]{6,7}$",
         "confidence": "low"
@@ -155776,6 +155785,41 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://track.dealfy.com/"
+  },
+  "melhor-envio": {
+    "displayName": "Melhor Envio",
+    "aliases": [
+      "Melhor Rastreio",
+      "MelhorEnvio"
+    ],
+    "countries": [
+      "BR"
+    ],
+    "color": "#3598DC",
+    "selectable": true,
+    "timezone": "America/Sao_Paulo",
+    "tracking": {
+      "mode": "automatic",
+      "adapter": "melhor-envio"
+    },
+    "trackingUrlTemplate": "https://melhorrastreio.com.br/app/melhorenvio/{trackingNumber}",
+    "linkRules": [
+      {
+        "domains": [
+          "melhorrastreio.com.br",
+          "www.melhorrastreio.com.br"
+        ],
+        "path": "^/app/melhorenvio/(ME[A-Za-z0-9]{9,24})/?$"
+      }
+    ],
+    "detectionRules": [
+      {
+        "pattern": "^ME\\d{2}(?!\\d{7}BR$)[A-Z0-9]{7}BR$",
+        "confidence": "high"
+      }
+    ],
+    "trackingSearchUrl": "https://melhorrastreio.com.br/",
+    "helpUrl": "https://melhorenvio.com.br/blog/sobre-nos/melhor-rastreio/"
   }
 } as const;
 
@@ -161373,7 +161417,8 @@ export const CARRIER_IDS = [
   "zhonggu-shipping",
   "hipobuy",
   "logixtrack",
-  "dealfy"
+  "dealfy",
+  "melhor-envio"
 ] as const;
 export type ApiCarrierId = (typeof CARRIER_IDS)[number];
 

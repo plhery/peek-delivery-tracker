@@ -3,7 +3,7 @@ title: GLS France tracking: statuses, Relais GLS and contact
 description: Track a GLS parcel in France: which number to use, what GLS's statuses mean, missed deliveries, Relais GLS and lockers, and how to reach GLS France.
 slug: gls-france-tracking
 published: 2026-10-11
-updated: 2026-11-10
+updated: 2026-12-17
 ---
 
 GLS France, part of the GLS Group, works only with businesses, so your parcel comes from a shop or company. Track it on [GLS France's tracking page](https://gls-group.com/FR/en/parcel-tracking/) with the parcel number, no postcode needed, or paste the number in the box above. The number is in the seller's confirmation email or in GLS's email or SMS announcing the delivery.
@@ -66,19 +66,23 @@ GLS France's contract is with the sender, so compensation, refunds and complaint
 
 ## GLS France contact number and customer service
 
-As listed on GLS France's pages:
+As read on gls-group.com on 17 December 2026, GLS France lists:
 
 - **Phone:** 09 74 910 910, the recipient line, at standard rate. GLS gives no opening hours and only this French format.
-- **Contact form** for recipients on the [Nous contacter](https://gls-group.com/FR/fr/a-propos-de-gls/nous-contacter/) page.
+- **Contact form** for recipients on the [Nous contacter](https://gls-group.com/FR/fr/a-propos-de-gls/nous-contacter/) page (in French; requires your name, email, phone, postal address, situation and message, with parcel or notice number optional).
 - **Virtual assistant** on the tracking pages. No email address for recipients.
 
 > GLS France never asks you to pay or enter personal details through a simple SMS or email, and says SMS or WhatsApp messages from 06 or 07 numbers asking you to click a link are fake. Report them to securite-informatique@gls-france.com or the government's 33700 line. A parcel from outside the EU can bring a genuine request for duties and taxes from GLS or an authorised agent.
 
 ## Tracking a GLS France parcel with Peek
 
-[Peek](/) asks GLS France first, with GLS Germany and GLS Switzerland, for an 8-character number starting `00` and mixing letters and digits. For other 8-character codes, 11 digits and 12 digits with GLS's check digit, it asks the likely carriers, GLS France first when you're in France, and GLS France wins when it knows the parcel ("GLS France has this parcel."). No postcode is needed. Links from moncolis.gls-france.com, gls-france.com and gls-group pages with /FR/ work too; the notice reference doesn't.
+[Peek](/) asks GLS France first, alongside [GLS Germany](carrier:gls-de) and [GLS Switzerland](carrier:gls-ch), for an 8-character number starting `00` and mixing letters and digits — if GLS France knows it, GLS France wins. For other 8-character codes, 11 digits and 12 digits passing GLS's check digit, Peek asks GLS France (first when you look it up from France) alongside the other matching carriers: GLS France beats other GLS networks when it knows the parcel, while if a different brand (such as [Colis Privé](carrier:colis-prive)) knows it too, you choose yours. Typing one of these shared shapes in the box on this page asks GLS France straight away too, unless the number already belongs to another carrier. No postcode is needed. GLS France tracking links from moncolis.gls-france.com or gls-france.com (under `/fr/`) and from gls-group.com or gls-group.eu (under `/FR/`, carrying `match`, `parcelNumber` or `matchParcelNumber`) work too; the notice reference doesn't.
 
-Peek shows the status, the history, the expected day (until the parcel is out for delivery, waiting at a pickup point or held up by a problem), the sender's name, the delivery time and, while the parcel waits, the shop, locker or depot's name and address. GLS's scans carry facility codes such as `FR0012`, not towns, so nothing appears on the map. GLS France sends only status codes, so the wordings are Peek's own. Your name, address, contact details, signature and instructions are dropped; there's no weight. Peek checks GLS about once an hour, delivery day included (4 hours after a failed check), and refreshing by hand doesn't make it check sooner; after seven days without news at "Label created", it checks every 6 hours. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of each change. Old parcels drop out of GLS's tracking, and Peek doesn't follow a parcel to another carrier.
+Peek shows the status, the history, the expected day (until the parcel is out for delivery, waiting at a pickup point or held up by a problem), the sender's name, the delivery time and, while the parcel waits, the shop, locker or depot's name and address. GLS's scans carry facility codes such as `FR0012` rather than towns, so intermediate stops don't map; when GLS includes a recipient address, its town can end the route on the map for the parcel's owner (hidden on shared links), and "Recipient" shows only when signed in to a Peek account (never without an account or on shared links). GLS France sends only status codes, so the wordings are Peek's own. Your contact details, signature and delivery instructions are dropped, and Peek shows no weight.
+
+Peek checks GLS France at most once an hour (delivery day included, whether through GLS's own tracker or tracking services alone), waiting 4 hours after a failed check (refreshing by hand waits the same). After seven days without news at "Label created", or when the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to GLS France yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from GLS France" (to GLS France's French help page). It can notify you of "Every scan", "Important steps" or "Delivery only". Old parcels drop out of GLS's tracking, and Peek doesn't follow a parcel to another carrier or contact GLS for you.
 
 ## Questions about GLS tracking in France
 

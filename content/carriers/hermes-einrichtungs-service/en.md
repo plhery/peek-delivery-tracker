@@ -3,7 +3,7 @@ title: Hermes Einrichtungs-Service tracking: furniture deliveries
 description: Track a Hermes Einrichtungs-Service delivery: where the number is, the German statuses in English, changing the appointment and who to contact.
 slug: hermes-einrichtungs-service-tracking
 published: 2026-10-11
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
 Hermes Einrichtungs-Service (HES) is the Otto Group company that delivers furniture, large appliances and other bulky goods in Germany, with a two-person crew who carry them into your home on an agreed day. You track the delivery on myhes.de with the number in HES's email or SMS, or in the shop's shipping email. You can also paste it in the box above.
@@ -69,6 +69,8 @@ HES works only for businesses, so the shop that sold you the goods is your conta
 
 ## Hermes Einrichtungs-Service contact and phone number
 
+As read on hes.de and myhes.de on 17 December 2026, HES lists:
+
 - **Your delivery depot:** HES has no central hotline for recipients. The depot's phone, email and hours are in the order details on myhes.de, under "Dein HES Kundenservice". Give your tracking number when you contact it.
 - **Chatbot:** Hermine answers questions alongside the depot's customer service.
 - **The shop:** HES's contact page sends questions about a shipment to your shop or to the tracking on myhes.de.
@@ -80,15 +82,15 @@ Hermes Germany sends no SMS, but HES does, so a text from HES can be genuine.
 
 ## Tracking Hermes Einrichtungs-Service with Peek
 
-For a 19-digit delivery-note number with `0000` in places 11 to 14, [Peek](/) asks HES alone. A 17-digit number on that pattern can be DHL eCommerce's too, and a 21-digit one SEUR's, so Peek asks both. It doesn't ask HES about a 20-digit piece number (Kollinummer). If Peek shows another carrier or none, tap "Change" ("Change carrier" on a parcel already added) and choose Hermes Einrichtungs-Service, and the number is looked up on myhes.de, with no postcode needed. Paste the number, not a myhes.de link.
+For a 19-digit delivery-note number with `0000` in places 11 to 14, [Peek](/) asks HES alone. A 17-digit number on that pattern can be [DHL eCommerce](carrier:dhl-ecommerce)'s too, and a 21-digit one [SEUR](carrier:seur)'s, so Peek asks both; if HES alone knows it, Peek names HES, and if another carrier knows it too, you choose yours. Peek doesn't ask HES about a 20-digit piece number (Kollinummer) on a bare number unless a tracking service names it or you type it in the box on this page — typing it here asks HES straight away too, unless the shape already belongs to another carrier. If Peek shows another carrier or none, tap "Change" ("Change carrier" on a parcel already added) and choose Hermes Einrichtungs-Service, and the number is looked up on myhes.de, with no postcode needed. Paste the number, not a myhes.de link.
 
-Peek shows the status and history in HES's German wording, the planned delivery day with its time window when myhes.de gives one, the shop or dealer that sold the goods and the time of delivery. HES gives no places, so nothing appears on the map, and the van's live tracking isn't shown. A cancelled or returned order shows as a problem. Your name, address and delivery instructions are left out, and times are read as German time.
+Peek shows the status and history in HES's German wording, the planned delivery day with its time window when myhes.de gives one, the shop or dealer that sold the goods and the time of delivery. Peek shows no places on the map and no live van tracking. A cancelled or returned order shows as a problem. Your name, address and delivery instructions are left out, and times are read as German time.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day of the round, every 2 minutes while HES's own tracking answers, from 6 a.m. German time or, when HES gives a time window starting after 6:30, from half an hour before it opens (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise it checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+While HES's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day of the round, from 6 a.m. German time (or, when HES gives a time window starting after 6:30, from half an hour before it opens), those 10-minute checks step up to every 2 minutes; where no time window is given, they slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
 
-When the newest scan is four days old and the order is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". The parcel's page then says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Hermes Einrichtungs-Service" link to HES's FAQ on myhes.de. After three weeks with no new scan, it says "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-Peek can notify you of "Every scan", "Important steps" or "Delivery only".
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Hermes Einrichtungs-Service yet." After four days without a new scan while the order still shows "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." (changing after three weeks to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller.") with "Get help from Hermes Einrichtungs-Service" (to HES's German FAQ on myhes.de). Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Hermes Einrichtungs-Service tracking
 

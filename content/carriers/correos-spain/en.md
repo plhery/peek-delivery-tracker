@@ -3,7 +3,7 @@ title: Correos tracking: Spain's post, numbers and statuses
 description: Track a Correos parcel in Spain: what the tracking number looks like, what the Spanish statuses mean, missed deliveries, Citypaq, customs and contacts.
 slug: correos-tracking
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
 Correos is Spain's national post. Track a parcel on its English [delivery tracker](https://www.correos.es/es/en/tools/tracker/items) or paste the number in the box above. The number comes by email, SMS or on the paper notice. This page covers Correos in Spain, not Chile or Mexico; [Correos Express](carrier:correos-express) is a Correos subsidiary with its own numbers.
@@ -14,10 +14,10 @@ Correos publishes no official format, but its numbers usually look like this (ex
 
 | Shape | What it is |
 | --- | --- |
-| `PQ0ABC0000000000000000W` | 23 characters: the parcel code. Starts with a letter and ends with a check letter. |
-| `PQ0ABC000000000B` | 16 characters: the shipment code. A shipment can hold several parcels, each with its own 23-character code. |
-| `PR000000000000000C` | PR, 15 digits and C. |
-| `RR000000005ES` | 2 letters, 9 digits, ES: an international postal number from Spain. |
+| `PQ4KLM4829173654281937T` | 23 characters: the parcel code. Starts with a letter and ends with a check letter. |
+| `PQ4KLM482917365K` | 16 characters: the shipment code. A shipment can hold several parcels, each with its own 23-character code. |
+| `PR482917365428193C` | PR, 15 digits and C. |
+| `RR482917367ES` | 2 letters, 9 digits, ES: an international postal number from Spain. |
 
 Correos sends the code by email, text message or both and prints it on the arrival notice (aviso de llegada); shops put it in the shipping email. A Citypaq PIN only opens the locker: it isn't a tracking number.
 
@@ -64,7 +64,7 @@ Goods from outside the EU, and from the Canary Islands, Ceuta and Melilla, go th
 
 ## Correos customer service number
 
-Correos's channels, as read on 13 October 2026, are the same for English speakers:
+As read on correos.es on 17 December 2026, Correos's channels are the same for English speakers:
 
 - **Phone:** 915 197 197 or 900 400 004, Monday to Friday (excluding holidays) 8am to 8pm, Saturday 9am to 1pm.
 - **Online:** the [queries and complaints form](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details).
@@ -75,11 +75,13 @@ Correos's channels, as read on 13 October 2026, are the same for English speaker
 
 ## Tracking Correos parcels with Peek
 
-[Peek](/) names Correos at once for 23-character parcel codes, 16-character shipment codes, `PR` numbers and postal numbers ending ES. A code whose check letter fails names no carrier: check it for a typo, or pick Correos with "Change". For a shipment code with one parcel, Peek follows that parcel; with several, track each parcel's 23-character code. correos.es links with `tracking-number=` work, and so do older links with `numero=`.
+[Peek](/) names Correos straight away for 23-character parcel codes, 16-character shipment codes, `PR` numbers and 13-character postal numbers ending `ES` (each with a valid check letter or digit). A code whose check character fails names no carrier: check it for a typo, or pick Correos with "Change". For a shipment code with one parcel, Peek follows that parcel; with several, track each parcel's 23-character code. correos.es tracking links carrying `tracking-number` work too.
 
-Peek shows Correos's statuses in Correos's words: in Spanish, Portuguese or French if you use Peek in one of those, in English otherwise. It shows the latest 20 scans (without places), weight and dimensions, the delivered time and, while the parcel waits, the post office's name and address. It drops your address and signature (your name, when Correos gives it, shows under "Recipient" only to whoever added the parcel, never on a shared link). It shows no expected delivery date, and it reads times on Madrid's clock, except a Canary Islands delivery office's, on Canary time, and the origin post's scans on an item from abroad, on that country's clock.
+Peek shows Correos's statuses in Correos's words: in Spanish, Portuguese or French if you use Peek in one of those, in English otherwise. It shows the latest 20 scans (without places), weight and dimensions, the delivered time and, while the parcel waits, the post office's name and address. It drops your address and signature; your name, when Correos gives it, shows under "Recipient" only when signed in to a Peek account, never without an account or on a shared link. Peek shows no expected delivery date, and reads times on Madrid's clock, except a Canary Islands delivery office's on Canary time and the origin post's scans on an item from abroad on that country's clock. A 13-character postal number from abroad bound for Spain can be followed to Correos once Correos shows progress.
 
-A postal number from abroad bound for Spain can be followed to Correos once Correos shows progress. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes (up to every 2 from 6 a.m. local time on the day Correos scans the parcel out for delivery, while Correos's own tracker answers; through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you at every scan, at important steps or on delivery day only. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't pay customs or change a delivery.
+While Correos's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Correos scans the parcel out for delivery, from 6 a.m. local time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Correos yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from Correos" (to Correos's Spanish queries and complaints page). It can notify you of "Every scan", "Important steps" or "Delivery only", and can't pay customs or change a delivery.
 
 ## Questions about Correos tracking
 
@@ -122,6 +124,8 @@ Yes, with the Correos app: its Activity section shows the shipments that belong 
 - [Correos: Arancel y tasas para envíos de importación a la UE](https://www.correos.es/es/es/atencion-al-cliente/informacion-aduanera/arancel-para-envios-de-bajo-valor-en-la-ue) – €3 duty and €2 EU fee per product type
 - [Correos: Realiza tus gestiones aduaneras con Correos Aduanas](https://www.correos.es/es/es/herramientas/correos-aduanas) – Correos Aduanas
 - [Correos: Handling of queries and claims](https://www.correos.es/es/en/customer-service/your-query-your-complaint/handling-of-queries-and-claims) – phones, hours
+- [Correos: Queries and complaints form](https://www.correos.es/es/en/customer-service/your-query-your-complaint/queries-and-complaints-form/details) – online queries and complaints form
+- [Correos: Tu consulta, queja, reclamación o incidencia](https://www.correos.es/es/es/atencion-al-cliente/tu-consulta-tu-reclamacion) – Spanish queries and complaints hub (help page linked from Peek)
 - [Correos: Incidencias en el envío de paquetes](https://www.correos.es/es/es/atencion-al-cliente/recibir/incidencias) – offices, @CorreosAtiende
 - [Correos: Phishing](https://www.correos.es/es/en/customer-service/information-security/phishing) – never asks for data or payments by SMS
 - [SEPI: Grupo CORREOS](https://www.sepi.es/en/sectores/grupo-correos) – universal service, Correos Express in the group

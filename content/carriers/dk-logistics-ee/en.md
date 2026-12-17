@@ -3,7 +3,7 @@ title: DK Logistics tracking: waybill, delivery and contact
 description: Track a DK Logistics (DKL) shipment: which waybill number to use, what the Tallinn courier and forwarder carries, customs on imports and who to contact.
 slug: dk-logistics-tracking
 published: 2026-11-14
-updated: 2026-11-17
+updated: 2026-12-17
 ---
 
 DK Logistics (DKL, the Estonian company DK Logistics OÜ) is an international courier and freight forwarder with its head office in Tallinn. It carries express mail, small parcels and freight to and from Estonia, Latvia and Lithuania, and works with courier and transport companies in Europe and the CIS countries to reach the rest of the world. Track a shipment with its waybill number on dkl.ee, or paste the number in the box above.
@@ -55,7 +55,7 @@ DKL says it has no fixed price list for import deliveries, and it doesn't say ho
 
 ## DK Logistics contact and customer service
 
-dkl.ee lists:
+As read on dkl.ee on 17 December 2026, DK Logistics lists:
 
 - **Customer service phone**: +372 640 4014.
 - **Email**: info@dkl.ee.
@@ -67,13 +67,15 @@ Have the waybill number ready when you call or write.
 
 ## Track a DK Logistics shipment with Peek
 
-[Peek](/) can't tell a DK Logistics shipment by its number alone: DKL publishes no number shape, and Peek's catalog links none to it, so DKL never shows under "Fits this number". Paste the number all the same: Peek follows more than 5,500 carriers. Then pick DK Logistics with "Change" (on a parcel you've already added, "Change carrier"). Typing "DKL" or "DK Logistics OÜ" finds it too, and so does "Estonia". A number of six digits alone first shows "That looks like a pickup code": once you pick DK Logistics, Peek takes it as the tracking number. A link to dkl.ee doesn't help: the tracking form there gives no link with the number in it, so paste the number itself.
+[Peek](/) can't tell a DK Logistics shipment from its number alone: DKL publishes no fixed number shape, and Peek's catalog links none to it, so DKL never shows under "Fits this number". Paste the number all the same: Peek follows more than 5,500 carriers. Typing a number in the box on this page asks DK Logistics straight away too, unless the shape already belongs to another carrier.
 
-If you leave the carrier open, Peek looks for it through tracking services. When the number looks like other carriers' numbers, Peek asks the services while you add it ("Checking tracking services…"), and if none knows it yet, the carrier list says "Not found by tracking services yet. Peek will keep checking after you add it." A number that looks like no other carrier's isn't checked while you add it: the carrier list says "Peek will look it up after you add it." When the services name DK Logistics or DKL as the carrier and show the parcel moving, Peek files it under DK Logistics.
+Otherwise pick DK Logistics with "Change" (or "Change carrier" on a parcel you've already added); typing "DKL", "DK Logistics OÜ" or "Estonia" finds it too. Peek can track only 5 to 40 letters, digits and hyphens containing at least one digit (starting and ending with a letter or digit) at DK Logistics; for any other number it says "DK Logistics doesn’t issue numbers like this one". A number of six digits alone first shows "That looks like a pickup code": once you pick DK Logistics, Peek takes it as the tracking number. A link to dkl.ee doesn't help, so paste the number itself.
 
-DK Logistics has no tracker for Peek to read. So for a parcel filed under DK Logistics, Peek asks ParcelsApp, Ship24 and 17TRACK in turn, in an order that depends on the number (Ship24 first for a ten-digit number) and keeps the first one that has the parcel. It shows the status and history that service holds, in its wording. That history can lag behind DKL's own, and for some shipments there's nothing at all. Once a service has the parcel, its tracking link opens that service's page for the number; until then, the parcel has no tracking link. Peek doesn't pass your IP address or country on to the services.
+Peek reads DK Logistics' own English tracking page directly (falling back to universal tracking services if DKL's site blocks or fails). It shows the status and each scan in DKL's wording with its place and local date or time (read on the scan's place clock, or Estonian time when none is named), and leaves out the origin, destination, weight, piece count, remarks, delivery time and signer. Peek shows no expected delivery day. If DKL lists a waybill with no scans yet, Peek keeps checking rather than counting it as not found. When the parcel is filed under DK Logistics and DKL's tracker answers, the website button opens DKL's tracking page (or the tracking service's site while only a tracking service has answered).
 
-Peek checks hourly, and every 3 hours once a day passes without a new scan. On the day the parcel is out for delivery, while it's open in Peek or with notifications on, Peek checks it up to every 15 minutes. After seven days without news at "Label created", it checks every 6 hours. A service that didn't know the number is asked again a day later. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If the parcel goes four days without a new line at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …" with that line's day and a "Get help from DK Logistics" link. Notifications can follow "Every scan", "Important steps" or "Delivery only". It can't contact DK Logistics or the sender for you.
+While DK Logistics' own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise (if a scan puts the parcel out for delivery, from 6 a.m. local time, those 10-minute checks step up to every 2 minutes, slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours). Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DK Logistics yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from DK Logistics" (to DKL's English contacts page). Notifications can follow "Every scan", "Important steps" or "Delivery only". Peek can't contact DK Logistics or the sender for you.
 
 ## Questions about DK Logistics tracking
 
@@ -107,5 +109,5 @@ Call customer service on +372 640 4014 or write to info@dkl.ee, Monday to Friday
 - [DK Logistics: Contacts](https://www.dkl.ee/en/menu/6-CONTACTS.html) – phone, fax, email, hours, booking until 16:00, address
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty per kind of product up to €150 from 1 July 2026, €2 handling fee from 1 November 2026
 - [Maksu- ja Tolliamet: Saadetise maksustamine](https://www.emta.ee/eraklient/saadetised-reisimine-elama-asumine/saadetised/saadetise-maksustamine) – the same rules in Estonia, whatever the value, no handling fee on gifts between private persons
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – no DKL number shape, no dkl.ee link reading and no DKL tracker, DKL and DK Logistics OÜ as names, how Peek follows DKL parcels through tracking services
+- [Universal Parcel Scraper: DK Logistics](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dk-logistics-ee) – direct DKL tracker reading, accepted 5-to-40-character waybill shape, local clocks, shown and dropped fields, help page
 :::

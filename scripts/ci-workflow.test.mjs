@@ -79,7 +79,10 @@ it('builds the arm64 image as CI builds the amd64 one, once CI passes, apart fro
   assert.equal(armBuild.labels, ciBuild.labels.replaceAll('github.sha', 'env.COMMIT'));
   assert.equal(armBuild.platforms, 'linux/arm64');
   assert.equal(step(job.steps, 'Start the container and check it').run, step(ci.jobs.image.steps, 'Start the container and check it').run);
-  assert.match(step(job.steps, 'Publish the image').run, /\ndocker buildx imagetools create -t "\$MULTIARCH" "\$AMD64" "\$IMAGE"\n/);
+  const publish = step(job.steps, 'Publish the image').run;
+  assert.match(publish, /\n {2}docker buildx imagetools create -t "\$MULTIARCH" "\$AMD64" "\$IMAGE" 2>&1 \| tee create\.log && break\n/);
+  // Only the registry's "not found" for the image it has just accepted is asked again, a few times.
+  assert.match(publish, /\n {2}grep -q ': not found' create\.log && \[ "\$attempt" -lt 4 \] \|\| exit 1\n/);
   assert.ok(!ci.jobs.deploy.needs.includes('image-arm64'));
   assert.doesNotMatch(read('.github/workflows/deploy.yml'), /arm64|multiarch/);
 });

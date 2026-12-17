@@ -120,5 +120,10 @@ jobs:
             grep -q 'unknown blob' push.log || exit 1
             docker push "$IMAGE"
           fi
-          docker buildx imagetools create -t "$MULTIARCH" "$AMD64" "$IMAGE"
+          # The registry may not find the arm64 image it has just accepted yet ("not found"): ask again a little later.
+          for attempt in 1 2 3 4; do
+            docker buildx imagetools create -t "$MULTIARCH" "$AMD64" "$IMAGE" 2>&1 | tee create.log && break
+            grep -q ': not found' create.log && [ "$attempt" -lt 4 ] || exit 1
+            sleep 15
+          done
           docker buildx imagetools inspect "$MULTIARCH"

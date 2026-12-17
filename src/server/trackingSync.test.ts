@@ -7117,6 +7117,54 @@ describe('TrackingSyncService', () => {
     expect(adapter.fetchUniversal).not.toHaveBeenCalled();
   });
 
+  it('asks the earlier carrier once more when the delivery carrier first reads the parcel delivered, for the steps it tells late', async () => {
+    // The delivery carrier scans the parcel from the handoff on. The earlier carrier tells its scans in its own words,
+    // and an arrival at the delivery depot that only it tells, late.
+    const client = { ...fakeClient(), acquireTrackingProvider: vi.fn(), finishTrackingProvider: vi.fn() };
+    let now = new Date('2026-01-12T10:30:00Z');
+    let origin: CarrierResult = { status: 'in_transit', destination_country: 'FI', delivery_carrier: 'posti',
+      last_update: '2026-01-11T10:00:00Z', events: [{ time: '2026-01-11T10:00:00Z', description: 'In transport', stage: 'in_transit' }] };
+    const scanned = [{ time: '2026-01-12T10:00:00Z', description: 'Arrived at the sorting centre', stage: 'in_transit' }];
+    let delivery: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', last_update: '2026-01-12T10:00:00Z', events: scanned };
+    const adapter = {
+      fetch: vi.fn(async (carrier: string) => (carrier === 'posti' ? delivery : origin)),
+      fetchUniversal: vi.fn(),
+    };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => now);
+    let parcel: JsonObject = { id: 'closing', carrier: 'la-poste', tracking_number: 'CW123456785FR' };
+    const sync = async (at: string) => {
+      now = new Date(at);
+      adapter.fetch.mockClear();
+      client.insertEvents.mockClear();
+      await service.syncPackage(parcel);
+      parcel = { ...parcel, ...client.updatePackage.mock.calls.at(-1)![1] };
+      return adapter.fetch.mock.calls.map((call) => call[0]);
+    };
+    expect(await sync('2026-01-12T10:30:00Z')).toEqual(['la-poste', 'posti']);
+    expect(parcel.carrier_data).toMatchObject({ active_tracking_carrier: 'posti', handed_over_at: '2026-01-12T10:30:00.000Z' });
+    // A day on, the delivery carrier scans on and the earlier carrier is no longer asked.
+    delivery = { status: 'in_transit', current_stage: 'out_for_delivery', last_update: '2026-01-13T08:00:00Z',
+      events: [{ time: '2026-01-13T08:00:00Z', description: 'Out for delivery', stage: 'out_for_delivery' }, ...scanned] };
+    expect(await sync('2026-01-13T12:00:00Z')).toEqual(['posti']);
+    const delivering = parcel;
+    origin = { ...origin, last_update: '2026-01-13T07:05:00Z', events: [
+      { time: '2026-01-13T07:05:00Z', description: 'Arrived at the delivery depot', stage: 'in_transit' }, ...origin.events!] };
+    delivery = { status: 'delivered', current_stage: 'delivered', last_update: '2026-01-13T14:00:00Z',
+      events: [{ time: '2026-01-13T14:00:00Z', description: 'Delivered', stage: 'delivered' }, ...delivery.events!] };
+    expect(await sync('2026-01-13T14:30:00Z')).toEqual(['posti', 'la-poste']);
+    expect(client.insertEvents.mock.calls.flatMap((call) => call[0]).map((event: JsonObject) => event.description))
+      .toContain('Arrived at the delivery depot');
+    expect(parcel).toMatchObject({ current_stage: 'delivered', carrier_data: { earlier_checked_at: '2026-01-13T14:30:00.000Z' } });
+    // Once: the parcel stored delivered asks it no more.
+    expect(await sync('2026-01-13T16:00:00Z')).toEqual(['posti']);
+    // Nor within the hour after the earlier carrier was last asked, nor 14 days after the handoff.
+    parcel = { ...delivering, carrier_data: { ...delivering.carrier_data as JsonObject, earlier_checked_at: '2026-01-13T14:00:00.000Z' } };
+    expect(await sync('2026-01-13T14:30:00Z')).toEqual(['posti']);
+    parcel = delivering;
+    expect(await sync('2026-01-26T11:00:00Z')).toEqual(['posti']);
+    expect(adapter.fetchUniversal).not.toHaveBeenCalled();
+  });
+
   describe('an earlier carrier that reads the parcel delivered or returned after its handoff', () => {
     // The origin hands the parcel over at the delivery carrier's word alone, a summary with no scan, and returns it.
     const handedOver = (stored: JsonObject[]) => {
@@ -7436,10 +7484,11 @@ describe('TrackingSyncService', () => {
     expect(await sync('2026-01-13T10:00:00Z')).toEqual(['posti']);
     expect(parcel).toMatchObject({ current_stage: 'customs', last_status_text: 'Item presented to customs',
       carrier_data: { routing: { last_event_at: '2026-01-13T08:00:00.000Z' } } });
-    // A partner's scan newer than the origin's takes the summary back, once the day of follow-ups is over too.
+    // A partner's scan newer than the origin's takes the summary back, once the day of follow-ups is over too: the
+    // origin, asked once more as the partner delivers, is behind it.
     delivery = { status: 'delivered', current_stage: 'delivered', last_status_text: 'Delivered', last_update: '2026-01-13T10:45:00Z',
       events: [...delivery.events!, { time: '2026-01-13T10:45:00Z', description: 'Delivered', stage: 'delivered' }] };
-    expect(await sync('2026-01-13T11:00:00Z')).toEqual(['posti']);
+    expect(await sync('2026-01-13T11:00:00Z')).toEqual(['posti', 'la-poste']);
     expect(parcel).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered' });
   });
 

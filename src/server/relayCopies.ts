@@ -55,7 +55,7 @@
  *
  * The earlier carrier also publishes some of its own scans late, after the
  * new carrier's later ones are stored (trackingSync.ts asks it again for a day
- * after the handoff). Those announce nothing either. *
+ * after the handoff, and once more as the new carrier delivers). Those announce nothing either. *
  * A parcel that records no handoff may hold another carrier's rows too: the
  * carrier it was filed under before a correction, or one asked beside it, told
  * the same scans (BRT Chronopost's, SwiftX DHLink's). Such a row at the same

@@ -298,6 +298,11 @@ const EARLIER_FOLLOW_UP_MS = 24 * 60 * 60 * 1_000;
  * After that day, while the delivery carrier has scanned nothing past the label since the handoff (JRT hands a
  * parcel to DHL at the shipper's pre-advice and flies it days later), the earlier carrier still carries the
  * parcel: it is asked after the delivery carrier's answer, every EARLIER_ANNOUNCED_INTERVAL_MS, this long at most.
+ * Within that time it is also asked once more, no sooner than DELIVERY_PROBE_INTERVAL_MS after it was last asked, when
+ * the delivery carrier first reads the parcel delivered or returned: an earlier carrier that tells the delivery
+ * carrier's scans in its own words publishes some of them late, some that only it tells too (JS Express's arrival at J&T
+ * Germany's delivery depot, which J&T's own rows leave out, came over an hour after it), so the parcel's last steps are
+ * stored as it closes.
  */
 const EARLIER_ANNOUNCED_FOLLOW_UP_MS = 14 * 24 * 60 * 60 * 1_000;
 const EARLIER_ANNOUNCED_INTERVAL_MS = 3 * 60 * 60 * 1_000;
@@ -322,18 +327,28 @@ interface DeliveryProbe extends JsonObject {
 
 /**
  * How this check asks a handed-over parcel's earlier carrier again: alongside the delivery carrier within a day of
- * the handoff, at most hourly; after it, every 3 h for up to 14 days, once the delivery carrier's answer shows it
- * still only announces the parcel (`announcedOnly`). Never sooner than that carrier's own minimum interval.
+ * the handoff, at most hourly; after it, for up to 14 days, every 3 h once the delivery carrier's answer shows it
+ * still only announces the parcel (`announcedOnly`), and at most hourly once that answer first reads the parcel
+ * delivered or returned (`closesParcel`): `closing` allows only that. Never sooner than that carrier's own minimum
+ * interval.
  */
-function earlierFollowUp(metadata: JsonObject, now: Date): 'alongside' | 'announced' | null {
+function earlierFollowUp(metadata: JsonObject, now: Date): 'alongside' | 'announced' | 'closing' | null {
   const handedOver = Date.parse(String(metadata.handed_over_at ?? ''));
   const asked = Math.max(handedOver, Date.parse(String(metadata.earlier_checked_at ?? '')) || 0);
   const since = now.getTime() - handedOver;
   if (!(since >= 0)) return null;
   const minimum = minimumInterval(String(metadata.original_carrier ?? ''));
   if (since < EARLIER_FOLLOW_UP_MS) return now.getTime() - asked >= Math.max(DELIVERY_PROBE_INTERVAL_MS, minimum) ? 'alongside' : null;
-  return since < EARLIER_ANNOUNCED_FOLLOW_UP_MS && now.getTime() - asked >= Math.max(EARLIER_ANNOUNCED_INTERVAL_MS, minimum)
-    ? 'announced' : null;
+  if (!(since < EARLIER_ANNOUNCED_FOLLOW_UP_MS)) return null;
+  const waited = now.getTime() - asked;
+  return waited >= Math.max(EARLIER_ANNOUNCED_INTERVAL_MS, minimum) ? 'announced'
+    : waited >= Math.max(DELIVERY_PROBE_INTERVAL_MS, minimum) ? 'closing' : null;
+}
+
+/** Whether the delivery carrier's answer reads the parcel delivered or returned, and the parcel was not stored so. */
+function closesParcel(answer: CarrierResult, activeCarrier: string, parcel: JsonObject): boolean {
+  const stage = partnerStage(answer, activeCarrier);
+  return (stage === 'delivered' || stage === 'returned') && parcel.current_stage !== stage;
 }
 
 /** What a handoff writes into carrier_data, which a parcel handed back to its earlier carrier leaves behind. */
@@ -4484,7 +4499,8 @@ export class TrackingSyncService {
         throw error;
       }
       const result = normalizeCarrierResult(answer);
-      const afterAnnouncement = followUp === 'announced' && announcedOnly(result, activeCarrier, metadata)
+      const afterAnnouncement = (followUp === 'announced' && announcedOnly(result, activeCarrier, metadata)
+        || (followUp === 'announced' || followUp === 'closing') && closesParcel(result, activeCarrier, parcel))
         && await royalBrowserAllowed(carrierId, 'handoff');
       const earlier = afterAnnouncement ? await askEarlier() : await alongsideAnswer;
       // The earlier carrier asked again reads the parcel delivered or returned, and the delivery carrier does not: DHL's

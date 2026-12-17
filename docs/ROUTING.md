@@ -1336,7 +1336,10 @@ A parcel often changes carrier at the border. The origin history is always kept.
   since the handoff (a scan with only its wall clock, on every clock; a scan it places in a country the origin delivers in
   and it does not is the origin's, as USPS tells China Post's export scans) and shows no delivery round, problem, delivery or return (JRT hands a parcel
   to DHL at the shipper's pre-advice and flies it days later), the origin is asked after the
-  partner's answer every 3 h, for up to 14 days after the handoff. When the partner's identity
+  partner's answer every 3 h, for up to 14 days after the handoff. Within those 14 days it is also
+  asked once more when the partner's answer first reads the parcel delivered or returned, at most every
+  55 min or its own minimum interval: an origin that tells the partner's scans in its own words publishes
+  some late, some that only it tells too (JS Express's arrival at J&T Germany's delivery depot). When the partner's identity
   policy reads the origin's rows as its own (Royal Mail's tracker answers for Parcelforce), the
   origin's scans that the partner lists at the same instant, matching by the policy, are left out
   of the check, so each scan is stored once (`sharedNetworkCopies`). Whatever the policies, an origin's

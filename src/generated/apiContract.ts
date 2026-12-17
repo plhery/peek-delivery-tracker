@@ -21107,7 +21107,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Africa/Accra",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ghana-post"
     },
     "linkRules": [],
     "detectionRules": [],
@@ -31054,10 +31054,23 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kolkata",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "flyking"
     },
-    "linkRules": [],
-    "detectionRules": []
+    "linkRules": [
+      {
+        "domains": [
+          "www.flyking.in",
+          "flyking.in"
+        ],
+        "pathPattern": "^/track/?$",
+        "params": [
+          "cn"
+        ]
+      }
+    ],
+    "detectionRules": [],
+    "trackingUrlTemplate": "https://www.flyking.in/track/?cn={trackingNumber}",
+    "trackingSearchUrl": "https://www.flyking.in/track/"
   },
   "goodluck-courier": {
     "displayName": "Goodluck Courier Service",
@@ -31839,7 +31852,7 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Kuala_Lumpur",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "best-express-my"
     },
     "trackingUrlTemplate": "https://www.best-inc.my/track?bills={trackingNumber}",
     "linkRules": [

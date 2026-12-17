@@ -40972,6 +40972,16 @@
     ]
   },
   {
+    "input": "262042276",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dpd-ie",
+      "jadlog",
+      "nationex"
+    ]
+  },
+  {
     "input": "262100004540",
     "carrier": "unknown",
     "confidence": "low",
@@ -45398,6 +45408,27 @@
     "confidence": "low",
     "candidates": [
       "seur"
+    ]
+  },
+  {
+    "input": "302697194",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "tnt",
+      "dpd-ie",
+      "jadlog",
+      "nationex",
+      "tforce-freight",
+      "xpo-ltl"
+    ],
+    "preferred": [
+      "tnt"
+    ],
+    "asked": [
+      "tnt",
+      "tforce-freight",
+      "xpo-ltl"
     ]
   },
   {

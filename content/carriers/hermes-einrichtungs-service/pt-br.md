@@ -80,7 +80,7 @@ A Hermes Germany não envia SMS, mas a HES envia, portanto uma mensagem de texto
 
 ## Rastreando Hermes Einrichtungs-Service com o Peek
 
-Para um número de guia de 19 dígitos com `0000` nas posições 11 a 14, o [Peek](/) consulta apenas a HES. Um número de 17 dígitos nesse padrão também pode ser da DHL eCommerce, e um de 21 dígitos da SEUR, portanto o Peek consulta ambas. Ele não consulta a HES para um *Kollinummer* de 20 dígitos. Se o Peek mostrar outra transportadora ou nenhuma, toque em "Trocar" ("Trocar transportadora" em uma encomenda já adicionada) e selecione Hermes Einrichtungs-Service para consultar myhes.de sem precisar de código postal. Cole o número, não um link de myhes.de.
+Para um número de guia de 19 dígitos com um dia do ano (001 a 366) nas posições 2 a 4 e `0000` nas posições 11 a 14, o [Peek](/) consulta apenas a HES. Um número de 17 dígitos nesse padrão também pode ser da DHL eCommerce, e um de 21 dígitos da SEUR, portanto o Peek consulta ambas. Ele não consulta a HES para um *Kollinummer* de 20 dígitos. Se o Peek mostrar outra transportadora ou nenhuma, toque em "Trocar" ("Trocar transportadora" em uma encomenda já adicionada) e selecione Hermes Einrichtungs-Service para consultar myhes.de sem precisar de código postal. Cole o número, não um link de myhes.de.
 
 O Peek exibe o status e o histórico no texto original em alemão da HES, o dia planejado de entrega com a janela de horário quando myhes.de a informa, a loja ou revendedor e o horário de entrega. Como a HES não informa localidades, nada aparece no mapa e o rastreamento ao vivo do caminhão não é exibido. Um pedido cancelado ou devolvido aparece como problema. Seu nome, endereço e instruções de entrega ficam de fora, e os horários são lidos no fuso da Alemanha.
 

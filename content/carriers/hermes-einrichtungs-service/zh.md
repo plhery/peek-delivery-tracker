@@ -80,7 +80,7 @@ Hermes Germany 不发送短信，但 HES 会发送短信，因此来自 HES 的�
 
 ## 使用 Peek 追踪 Hermes Einrichtungs-Service
 
-对于第 11 至 14 位为 `0000` 的 19 位送货单号，[Peek](/) 会直接只向 HES 查询。采用同样格式的 17 位单号也可能属于 DHL eCommerce，21 位单号也可能属于 SEUR，因此 Peek 会同时询问两边。Peek 不会向 HES 查询 20 位单件编号（Kollinummer）。如果 Peek 显示了其他承运商或未匹配到，请点“更换”（已添加的包裹点“更换快递公司”）并选择 Hermes Einrichtungs-Service，系统随即会直接在 myhes.de 查询且无需提供邮编。请粘贴单号本身，而不是 myhes.de 网页链接。
+对于第 2 至 4 位为一年中某一天（001 至 366）、第 11 至 14 位为 `0000` 的 19 位送货单号，[Peek](/) 会直接只向 HES 查询。采用同样格式的 17 位单号也可能属于 DHL eCommerce，21 位单号也可能属于 SEUR，因此 Peek 会同时询问两边。Peek 不会向 HES 查询 20 位单件编号（Kollinummer）。如果 Peek 显示了其他承运商或未匹配到，请点“更换”（已添加的包裹点“更换快递公司”）并选择 Hermes Einrichtungs-Service，系统随即会直接在 myhes.de 查询且无需提供邮编。请粘贴单号本身，而不是 myhes.de 网页链接。
 
 Peek 会保留 HES 原始德语表述显示当前状态与历史记录，在 myhes.de 提供预约信息时显示计划派送日期及时间窗口，并显示售出商品的商家或经销商名称以及签收时间。由于 HES 不返回地点信息，地图上不会显示轨迹，也不会显示派送车实时定位。已取消或已退回的订单会标记为异常状态。你的姓名、地址和派送备注不会被展示，所有时间均按德国时间解析。
 

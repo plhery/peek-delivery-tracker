@@ -82,7 +82,7 @@ Hermes Germany non invia SMS, ma HES sì, quindi un SMS di HES può essere auten
 
 ## Tracciare Hermes Einrichtungs-Service con Peek
 
-[Peek](/) riconosce direttamente un numero di bolla HES di 19 cifre con lo schema previsto (`0000` nelle posizioni 11–14) e verifica HES anche sui codici corrispondenti di 21 cifre (insieme a SEUR) o di 17 cifre (insieme a DHL eCommerce); non interroga invece HES per un *Kollinummer* di 20 cifre. Se Peek mostra un altro corriere o nessuno, tocca «Cambia» (o «Cambia corriere» su una spedizione già aggiunta) e seleziona Hermes Einrichtungs-Service per consultare myhes.de senza CAP. Incolla il numero, non un link myhes.de.
+[Peek](/) riconosce direttamente un numero di bolla HES di 19 cifre con lo schema previsto (giorno dell’anno, 001 a 366, nelle posizioni 2–4, e `0000` nelle posizioni 11–14) e verifica HES anche sui codici corrispondenti di 21 cifre (insieme a SEUR) o di 17 cifre (insieme a DHL eCommerce); non interroga invece HES per un *Kollinummer* di 20 cifre. Se Peek mostra un altro corriere o nessuno, tocca «Cambia» (o «Cambia corriere» su una spedizione già aggiunta) e seleziona Hermes Einrichtungs-Service per consultare myhes.de senza CAP. Incolla il numero, non un link myhes.de.
 
 Peek mostra stato e cronologia nel tedesco pubblicato da myhes.de, il giorno previsto con la fascia oraria quando indicato, il negozio venditore e l’orario di consegna. HES non fornisce località, quindi non appare nulla sulla mappa e il live tracking del furgone non è mostrato. Un ordine annullato o reso compare come problema. Nome, indirizzo e istruzioni di consegna sono esclusi, e gli orari sono letti sull’ora tedesca.
 

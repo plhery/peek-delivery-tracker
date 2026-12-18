@@ -82,7 +82,7 @@ Hermes Germany nie wysyła SMS-ów, ale HES tak, więc wiadomość SMS od HES mo
 
 ## Śledzenie Hermes Einrichtungs-Service w Peek
 
-[Peek](/) rozpoznaje od razu 19-cyfrowy numer listu przewozowego HES zgodny ze wzorem (`0000` na pozycjach 11–14) i sprawdza HES również dla pasującego numeru 21-cyfrowego (obok SEUR) lub 17-cyfrowego (obok DHL eCommerce); nie odpytuje natomiast HES o 20-cyfrowy *Kollinummer*. Jeśli Peek wskaże innego przewoźnika albo żadnego, użyj „Zmień” (albo „Zmień przewoźnika” przy już dodanej przesyłce) i wybierz Hermes Einrichtungs-Service, a sprawdzi numer na myhes.de bez kodu pocztowego. Wklej sam numer, nie link myhes.de.
+[Peek](/) rozpoznaje od razu 19-cyfrowy numer listu przewozowego HES zgodny ze wzorem (dzień roku, 001–366, na pozycjach 2–4, i `0000` na pozycjach 11–14) i sprawdza HES również dla pasującego numeru 21-cyfrowego (obok SEUR) lub 17-cyfrowego (obok DHL eCommerce); nie odpytuje natomiast HES o 20-cyfrowy *Kollinummer*. Jeśli Peek wskaże innego przewoźnika albo żadnego, użyj „Zmień” (albo „Zmień przewoźnika” przy już dodanej przesyłce) i wybierz Hermes Einrichtungs-Service, a sprawdzi numer na myhes.de bez kodu pocztowego. Wklej sam numer, nie link myhes.de.
 
 Peek pokazuje status i historię w niemieckim brzmieniu z myhes.de, planowany dzień dostawy z przedziałem godzinowym (gdy strona go podaje), nazwę sklepu oraz godzinę dostawy. HES nie przekazuje lokalizacji, więc na mapie nic się nie wyświetla i nie widać pozycji auta na żywo. Anulowane lub zwrócone zamówienie widnieje jako problem. Imię, nazwisko, adres i wskazówki dostawy są pomijane, a godziny odczytywane w czasie niemieckim.
 

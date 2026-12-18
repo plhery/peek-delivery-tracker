@@ -902,16 +902,20 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         "CH": "de", "LI": "de", "LU": "de", "DK": "de", "NO": "de", "FI": "de", "CZ": "de", "HU": "de", "RO": "de",
         "HR": "de", "SI": "de", "EE": "de", "LV": "de", "LT": "de", "GR": "de", "IS": "co.uk"]
 
-    /// The store whose order history holds the parcel. TBA names no country and amazon.ca orders
-    /// ship under it too, so the delivery country decides there, and when there is no number.
+    /// The store whose order history holds the parcel. TBR is Amazon Brazil's prefix and TBAU Amazon Australia's.
+    /// TBA names no country and amazon.ca orders ship under it too, so the delivery country decides there, and
+    /// when there is no number.
     static func amazonMarketplace(_ number: String, country: String? = nil) -> String {
         let normalized = normalize(number)
         let destination = (country ?? "").trimmingCharacters(in: .whitespaces).uppercased()
         if normalized.hasPrefix("TBC") { return "ca" }
         if normalized.hasPrefix("TBM") { return "com.mx" }
+        if normalized.hasPrefix("TBR") { return "com.br" }
+        if normalized.hasPrefix("TBAU") { return "com.au" }
         if normalized.hasPrefix("TBA") { return destination == "CA" ? "ca" : "com" }
         if normalized.isEmpty {
-            return ["CA": "ca", "MX": "com.mx"][destination] ?? amazonStores[destination] ?? "com"
+            return ["CA": "ca", "MX": "com.mx", "AU": "com.au", "BR": "com.br"][destination]
+                ?? amazonStores[destination] ?? "com"
         }
         return amazonStores[String(normalized.prefix(2))] ?? "com"
     }

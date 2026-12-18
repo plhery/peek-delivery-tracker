@@ -872,8 +872,13 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertEqual(CarrierCatalog.amazonOrdersURL("TBA999999999980", country: " ca ").host, "www.amazon.ca")
         XCTAssertEqual(CarrierCatalog.amazonOrdersURL("TBA999999999980", country: "FR").host, "www.amazon.com")
         XCTAssertEqual(CarrierCatalog.amazonOrdersURL("TBM000000000001", country: "CA").host, "www.amazon.com.mx")
+        // Synthetic numbers in the shape of Amazon Brazil's and Amazon Australia's 9-digit ones.
+        XCTAssertEqual(CarrierCatalog.amazonOrdersURL("tbr 999999980", country: "US").host, "www.amazon.com.br")
+        XCTAssertEqual(CarrierCatalog.amazonOrdersURL("TBAU999999980", country: "CA").host, "www.amazon.com.au")
         XCTAssertEqual(CarrierCatalog.amazonOrdersURL("", country: "CH").host, "www.amazon.de")
         XCTAssertEqual(CarrierCatalog.amazonOrdersURL("", country: "CA").host, "www.amazon.ca")
+        XCTAssertEqual(CarrierCatalog.amazonOrdersURL("", country: "AU").host, "www.amazon.com.au")
+        XCTAssertEqual(CarrierCatalog.amazonOrdersURL("", country: "BR").host, "www.amazon.com.br")
         var parcel = Parcel(id: UUID(), trackingNumber: "TBA999999999980", label: "Example", carrier: .amazonLogistics,
             createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
         parcel.carrierData = CarrierData(destinationCountry: "CA")

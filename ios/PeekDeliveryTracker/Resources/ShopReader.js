@@ -29,6 +29,7 @@
   var MOST_CENSUS_SELECTORS = 120;
   var MOST_CENSUS_LINKS = 40;
   var MOST_SAMPLE = 800000;
+  var MOST_API_TRIES = 3;
 
   rules = rules || {};
   options = options || {};
@@ -408,9 +409,14 @@
    * packages are delivered. A package `state.package.unshipped` marks (a shop's placeholder for what the warehouse is
    * still preparing) is none: an order with only those isn't shipped yet. Null without the JSON, so the page is read
    * from its elements.
+   *
+   * `given` is the JSON where it doesn't come from the page's script: an API's answer (`apiOrders`). An order's `stage`
+   * may be `{ path, words: true }`, its status line in the words of the rules' `stages`; a package without a status line
+   * has the order's (`status`); a Track link elsewhere on the site that an overview link would name (`overview.paths`)
+   * goes to the Track page it names; and a cancelled order without a package has nothing to send.
    */
-  function stateOrders(rule) {
-    var state = assigned(rule.script);
+  function stateOrders(rule, given) {
+    var state = given !== undefined ? given : assigned(rule.script);
     var listed = state ? each(state, rule.list)[0] : null;
     if (!Array.isArray(listed)) return null;
     var pattern;
@@ -484,6 +490,141 @@
       orders.push(found);
     });
     return orders;
+  }
+
+  /** Whether `key` is `object`'s own, not its prototype's. */
+  function own(object, key) {
+    return object !== null && typeof object === 'object' && Object.prototype.hasOwnProperty.call(object, key);
+  }
+
+  /**
+   * An API's address, where it is https on one of the site's hosts or under the domain of one (`acs.aliexpress.com`
+   * beside `www.aliexpress.com`), else null.
+   */
+  function apiAddress(value) {
+    var target = address(value);
+    if (!target || target.protocol !== 'https:') return null;
+    var host = target.hostname.toLowerCase();
+    return hosts.some(function (site) {
+      var labels = site.split('.');
+      var parent = labels.length > 2 ? labels.slice(1).join('.') : site;
+      return host === site || host === parent || host.slice(-parent.length - 1) === '.' + parent;
+    }) ? target : null;
+  }
+
+  /**
+   * The orders a shop's orders page asks its own API for once it has loaded, and never writes into the page
+   * (`read.orders.api`, AliExpress's phone page): the reader asks the same API the page does, signed as the page signs
+   * it (`protocol`, `mtop` alone), and reads the orders in its answer (`groupedOrders`). The answer comes after the read
+   * that asked, which answers null, the page not understood yet: the apps read an orders page again until it is
+   * (ShopRead), and a later read finds the answer in `peekOrders` on the reader's window. An expired or missing token
+   * is asked again with the one its refusal set, as is a request that failed or timed out, `MOST_API_TRIES` times in
+   * all; any other refusal stays, and the page is read from its elements. Null without the rules or the answer.
+   */
+  function apiOrders(api) {
+    var view = doc.defaultView;
+    if (!view || !view.XMLHttpRequest || !here || api.protocol !== 'mtop' || !apiAddress(api.url)) return null;
+    var held = view.peekOrders;
+    if (held && held.done === true && held.answer) return groupedOrders(api, held.answer);
+    var tries = held && typeof held.tries === 'number' ? held.tries : 0;
+    if (held && (held.done === false || held.refused === true)) return null;
+    if (tries >= MOST_API_TRIES) return null;
+    mtopRequest(api, view, tries);
+    return null;
+  }
+
+  /**
+   * Asks an mtop API (Alibaba's, which AliExpress's pages use) as the page's own requests do: a POST of `data=` the
+   * rules' `data` as JSON, signed with the MD5 of the token in the rules' `token` cookie (before its `_`), the time,
+   * the `appKey` and that JSON, with the site's cookies. Its answer lands in `peekOrders` on the reader's window:
+   * `{ done: true, answer }`, the answer's `data` where its `ret` says it succeeded.
+   */
+  function mtopRequest(api, view, tries) {
+    var name = String(api.token || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    var cookie = name ? new RegExp('(?:^|;\\s*)' + name + '=([^;]*)').exec(doc.cookie || '') : null;
+    var token = '';
+    try {
+      token = cookie ? decodeURIComponent(cookie[1]).split('_')[0] : '';
+    } catch {
+      token = '';
+    }
+    var time = String(Math.round(now));
+    var data = JSON.stringify(api.data && typeof api.data === 'object' ? api.data : {});
+    var query = {
+      appKey: String(api.appKey || ''), t: time, sign: md5Hex(token + '&' + time + '&' + String(api.appKey || '') + '&' + data),
+      api: String(api.api || ''), v: String(api.version || ''), type: 'originaljson', dataType: 'json',
+    };
+    Object.keys(api.query || {}).forEach(function (key) {
+      if (typeof api.query[key] === 'string' && !own(query, key)) query[key] = api.query[key];
+    });
+    var target = apiAddress(api.url);
+    Object.keys(query).forEach(function (key) { target.searchParams.set(key, query[key]); });
+    var request = new view.XMLHttpRequest();
+    var again = function () { view.peekOrders = { done: true, tries: tries + 1 }; };
+    view.peekOrders = { done: false, tries: tries };
+    request.open('POST', target.href);
+    request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    request.withCredentials = true;
+    request.timeout = 8000;
+    request.onload = function () {
+      var answer = null;
+      try {
+        answer = JSON.parse(request.responseText);
+      } catch {
+        answer = null;
+      }
+      var said = String(list(answer && answer.ret)[0] || '');
+      if (said.indexOf('SUCCESS') === 0 && answer.data && typeof answer.data === 'object') {
+        view.peekOrders = { done: true, tries: tries + 1, answer: answer.data };
+      } else if (said.indexOf('FAIL_SYS_TOKEN') === 0) {
+        again();
+      } else {
+        view.peekOrders = { done: true, tries: tries + 1, refused: true };
+      }
+    };
+    request.onerror = again;
+    request.ontimeout = again;
+    request.send('data=' + encodeURIComponent(data));
+  }
+
+  /**
+   * The orders in an mtop page's answer, read by the rules' `orders` (state rules, as `stateOrders` reads them): each
+   * the fields of the components under one of its `container` components, by component name, in the page's order
+   * (`{ "app_oml_order_item_std": [fields, ...], ... }`), walking the answer's `structure` (each component's children,
+   * by key) from its `root` through its `components` (by key). Without a container, understood only where one of the
+   * `empty` components says the list is empty. Null for an answer not built so.
+   */
+  function groupedOrders(api, answer) {
+    var components = each(answer, api.components)[0];
+    var structure = each(answer, api.structure)[0];
+    var root = textAt(answer, api.root, 200);
+    if (!components || typeof components !== 'object' || !structure || typeof structure !== 'object' || !root) return null;
+    var groups = [];
+    var names = {};
+    var seen = {};
+    var visit = function (key, group, depth) {
+      if (depth > 40 || own(seen, key)) return;
+      seen[key] = true;
+      var part = own(components, key) ? components[key] : null;
+      var name = part && typeof part.compName === 'string' ? part.compName : null;
+      if (name) names[name] = true;
+      if (name && name === api.container) {
+        group = {};
+        if (groups.length < MOST_PACKAGES) groups.push(group);
+      } else if (group && name && part.fields && typeof part.fields === 'object') {
+        if (!own(group, name)) group[name] = [];
+        group[name].push(part.fields);
+      }
+      list(own(structure, key) ? structure[key] : null).forEach(function (child) {
+        if (typeof child === 'string') visit(child, group, depth + 1);
+      });
+    };
+    visit(root, null, 0);
+    if (!groups.length && !list(api.empty).some(function (name) { return own(names, name); })) return null;
+    var rule = {};
+    Object.keys(api.orders || {}).forEach(function (key) { rule[key] = api.orders[key]; });
+    rule.list = 'orders';
+    return stateOrders(rule, { orders: groups });
   }
 
   /**
@@ -718,6 +859,8 @@
    */
   function ordersPage() {
     var rule = read.orders || {};
+    var fetched = rule.api ? apiOrders(rule.api) : null;
+    if (fetched) return { page: 'orders', understood: true, orders: fetched, next: null };
     var listed = rule.state ? stateOrders(rule.state) : null;
     if (listed) return { page: 'orders', understood: true, orders: listed, next: null };
     var params = rule.params || {};

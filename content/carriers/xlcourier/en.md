@@ -1,23 +1,23 @@
 ---
-title: XLCourier tracking: XLC codes, heavy UK parcels and help
-description: Track an XLCourier (XL Courier UK) bulky parcel: XLC and ZX codes, 100–1600 scan statuses, 30–70 kg delivery times, POD signatures and Birmingham support.
+title: XLCourier tracking: XLC codes, heavy parcels and help
+description: Track an XLCourier (XL Courier) bulky parcel in the UK or Germany: XLC and ZX codes, 100–1600 scan statuses, 30–90 kg delivery times, POD signatures and support.
 slug: xlcourier-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-18
 ---
 
-XLCourier (*XL Courier Limited*, based in Birmingham) is a UK courier specialising in heavy, oversized and bulky B2B and e-commerce deliveries — particularly parcels weighing 30 to 70 kg such as furniture, household appliances, electric bicycles, large-capacity batteries, fitness equipment and fragile or industrial goods. Operating its own UK delivery fleet across the North East, East and South of England alongside nationwide UK distribution, XLCourier quotes an average transit time of 1 to 3 working days with live GPS tracking and electronic Proof of Delivery (POD). You can look up a parcel on [XLCourier's Track Your Order page](https://www.xlcourier.com/trackOrder), or paste your tracking number into the box above.
+XLCourier (*XL Courier Limited*, based in Birmingham, with a German office in Ratingen) specialises in heavy, oversized and bulky B2B and e-commerce deliveries across the UK and Germany — particularly parcels weighing 30 to 90 kg such as furniture, household appliances, electric bicycles, large-capacity batteries, fitness equipment and industrial goods. Operating its own vehicles across the North East, East and South of England as well as western, central and southern Germany, XLCourier quotes an average delivery time of 1 to 3 working days with live GPS tracking and electronic Proof of Delivery (POD). Look up a parcel on [XLCourier's Track Your Order page](https://www.xlcourier.com/trackOrder), or paste your tracking number or `xlcourier.com` link into the box above.
 
 ## XLCourier tracking numbers: XLC and ZX formats
 
-Find your tracking number in the retailer's dispatch email, SMS notification or order screen. XLCourier numbers follow two prefixes:
+Find your tracking number in the retailer's dispatch email, SMS notification or order screen. XLCourier numbers follow two shapes:
 
 | Format (invented) | What it is |
 | --- | --- |
-| `XLC48291736405` | Standard XLCourier UK waybill: `XLC` followed by 10 to 12 digits (13 to 15 characters total). |
-| `ZX48291736` | Alternate 10-character XLCourier code (`ZX` + 8 digits), accepted by XLCourier's tracking portal. |
+| `XLC48291736405` | Standard XLCourier waybill: `XLC` followed by 10 to 12 digits (13 to 15 characters total), named XLCourier straight away. |
+| `ZX48291736` | Alternate 10-character XLCourier code (`ZX` and 8 digits): paste an `xlcourier.com` tracking link, or pick XLCourier by hand. |
 
-If your bulky UK delivery is carried by another UK large-parcel network — such as [XDP](carrier:xdp), [Parcelforce](carrier:parcelforce) or [APC Overnight](carrier:apc-overnight) — check [tracking number formats](guide:tracking-number-formats) to identify its prefix.
+Peek drops spaces, dots and hyphens from every tracking number before checking it. If your bulky UK delivery is carried by another large-parcel network — such as [XDP](carrier:xdp), [Parcelforce Worldwide](carrier:parcelforce) or [APC Overnight](carrier:apc-overnight) — check [tracking number formats](guide:tracking-number-formats) to identify its prefix.
 
 ## What XLCourier tracking statuses and codes mean
 
@@ -36,17 +36,17 @@ XLCourier's tracker gives each scan a numeric event code (`100` to `1600`), a sh
 
 XLCourier uses the same title `Scheduled` for code `200` (pickup from the sender scheduled) and code `900` (delivery to you scheduled): the line under the title tells them apart.
 
-## How XLCourier UK bulky delivery works
+## How XLCourier bulky delivery works
 
-According to [xlcourier.com](https://www.xlcourier.com/) and [XLCourier's About Us page](https://www.xlcourier.com/aboutUs):
+According to [xlcourier.com](https://www.xlcourier.com/), [XLCourier's Services page](https://www.xlcourier.com/services) and [About Us](https://www.xlcourier.com/aboutUs):
 
-- **Heavy and specialist items:** built for 30–70 kg and oversized items including sofas, cabinets, white goods, e-bikes, scooters, portable power stations / large-capacity batteries, gym machines, glass/TV displays and industrial equipment, handled with forklifts and padded straps.
-- **Transit time and notifications:** XLCourier quotes an average delivery time of **1 to 3 working days**, with UK customer support available over live chat, WhatsApp, SMS and email and live GPS driver visibility on delivery day.
-- **Electronic Proof of Delivery (POD):** couriers capture a digital recipient signature and multi-angle POD photo upon delivery.
+- **Heavy and specialist items:** built for 30–90 kg and oversized items including large furniture, home appliances, electric bicycles, large-capacity batteries, fitness equipment, high-value products and industrial equipment, handled with forklifts and padded straps.
+- **Transit time and notifications:** XLCourier quotes an average delivery time of **1 to 3 working days**, with live GPS tracking and local customer support via live chat, WhatsApp, SMS and email.
+- **Electronic Proof of Delivery (POD):** couriers capture a recipient signature and multi-angle POD photo upon delivery.
 
 ## XLCourier parcel delayed, failed delivery or damaged
 
-Because the UK retailer or e-commerce seller is XLCourier's contracting client, always notify the seller alongside contacting XLCourier if a heavy delivery fails or arrives damaged.
+Because the retailer or e-commerce seller is XLCourier's contracting client, notify the seller alongside contacting XLCourier if a heavy delivery fails or arrives damaged.
 
 - **Failed delivery (`1100`):** check the scan reason (for example access restrictions, no answer or incomplete address) and contact XLCourier's customer service and the seller right away, before a return (`1200`) is scheduled.
 - **Heavy or fragile goods damaged:** inspect external packaging before signing the digital POD; photograph any crush marks or torn cartons and report visible damage immediately to the seller and XLCourier.
@@ -54,50 +54,59 @@ Because the UK retailer or e-commerce seller is XLCourier's contracting client, 
 
 ## XLCourier customer service and contacts
 
-Official contacts published on [XLCourier Contact Us](https://www.xlcourier.com/contactUs):
+As read on [XLCourier Contact Us](https://www.xlcourier.com/contactUs) on 18 December 2026:
 
-- **UK customer service email:** `customerservice@xlcourier.com`.
-- **UK phone:** `07476 947927`.
-- **Germany customer service:** `decustomerservice@xlcourier.com`, `+49 177 5831818`.
-- **Address:** XL Courier Limited, Unit 40, Holly Park Industrial Estate, Spitfire Road, Birmingham, B24 9PB, United Kingdom.
+- **UK customer service:** `customerservice@xlcourier.com`, phone `07476 947927`, Unit 40, Holly Park Industrial Estate, Spitfire Road, Birmingham, B24 9PB, United Kingdom.
+- **Germany customer service:** `decustomerservice@xlcourier.com`, phone `+49 177 5831818` (`49177 5831818`), Halskestraße 26, 40880 Ratingen, Germany.
 - **Additional channels:** live chat, WhatsApp, SMS and email support noted on [xlcourier.com](https://www.xlcourier.com/).
 
-> Be cautious of unsolicited text messages demanding an online card fee to "reschedule" a heavy UK delivery. Verify your `XLC` number directly on [xlcourier.com/trackOrder](https://www.xlcourier.com/trackOrder) or confirm with `customerservice@xlcourier.com`. See [delivery scam texts](guide:delivery-scam-texts).
+The message form on XLCourier's Contact Us page asks for a company name, pickup postcode and estimated weekly parcel volume for a business quotation from XLCourier's sales team; for an individual parcel enquiry, email or call the UK or Germany customer service contacts above.
+
+> Be cautious of unsolicited text messages demanding an online card fee to "reschedule" a delivery. Verify your `XLC` number directly on [xlcourier.com/trackOrder](https://www.xlcourier.com/trackOrder) or confirm with `customerservice@xlcourier.com`. See [delivery scam texts](guide:delivery-scam-texts).
 
 ## Track an XLCourier parcel with Peek
 
-[Peek](/) automatically recognises `XLC` + 10 to 12 digits (`XLC48291736405`, digits invented) as XLCourier with high confidence, and also recognises pasted `xlcourier.com/trackOrder?number=` links. For `ZX` + 8-digit codes (`ZX48291736`), tap "Change" while adding or "Change carrier" on the parcel screen and select XLCourier (searching "XL Courier" or "XLC" finds it too).
+[Peek](/) names XLCourier straight away for `XLC` followed by 10 to 12 digits (`XLC48291736405`, invented), and reads tracking links from `xlcourier.com` that carry the number for both `XLC` and `ZX` codes. On a bare `ZX` and 8-digit code (`ZX48291736`, invented), Peek asks [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it) rather than XLCourier unless a tracking service names XLCourier; tap "Change" while adding or "Change carrier" on a parcel you've already added and choose XLCourier (searching `XL Courier` or `XLC` finds it too).
 
-Peek reads XLCourier's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), XLCourier's scan line with the reason for a failed visit (phone numbers and email addresses taken out) and the depot or hub an arrival line names. XLCourier's codes (`100` to `1600`) set the stage; Peek doesn't show them. XLCourier gives each scan's time without a zone: Peek dates it on its place's time zone, UK time for a UK depot, and shows it on your device's clock. The recipient's address isn't shown; while the parcel is on its way, your own map can end its route at the address's town, which shared links don't show. XLCourier's tracker gives no estimated delivery date, weight, service name, separate delivery time or local partner.
+Peek can track only `XLC` and 10 to 12 digits, or `ZX` and 8 digits, at XLCourier; for any other number it says "XLCourier doesn’t issue numbers like this one".
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day XLCourier shows `1000` (`Out for Delivery`), every 2 minutes from 6 a.m. on the clock of the newest scan's place, while XLCourier's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When XLCourier's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+**What Peek shows.** Peek reads XLCourier's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), XLCourier's scan line with the reason for a failed visit (with phone numbers and email addresses stripped out) and the depot or hub an arrival line names. XLCourier gives each scan's time without a time zone: for parcels with a five-digit German postcode, Peek reads each scan on Germany's clock and shows it in your device's time zone; for parcels with a UK postcode (or no postcode), Peek keeps each scan as a local date and time.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from XLCourier" link to XLCourier's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+The recipient's full street address is never shown; while the parcel is on its way and XLCourier gives a UK or German postcode or a placed depot scan, your own map can end its route at the destination town (hidden on shared links). Peek shows no expected delivery date, weight, separate delivery time or delivering partner. Tap "Open the XLCourier website" to view the parcel on `xlcourier.com`.
+
+**How often Peek checks.** While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and hourly otherwise. On the day XLCourier shows `1000` (`Out for Delivery`), from 6 a.m. on the carrier's clock, those 10-minute checks speed up to every 2 minutes while XLCourier's own tracker answers — slowing to every 5 minutes after 4 hours with no new scan stored and returning to regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), checks drop to hourly, and every 6 hours after seven days at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the delivery day while you have it open or notifications are on. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+**Waiting, quiet parcels and alerts.** Until XLCourier lists a first scan, Peek shows "Waiting for XLCourier"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily and weekly once a week has passed since you added it.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to XLCourier yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from XLCourier" link to XLCourier's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot book a delivery slot, access live driver GPS maps or arrange redelivery with XLCourier for you.
 
 ## Questions about XLCourier tracking
 
-### What is XLCourier in the UK?
+### What is XLCourier?
 
-XLCourier (*XL Courier Limited*, based in Birmingham) is a specialist UK courier focused on heavy and oversized parcels (typically 30–70 kg) such as furniture, appliances, e-bikes, large-capacity batteries and fitness equipment.
+XLCourier (*XL Courier Limited*, based in Birmingham, with a German office in Ratingen) is a specialist courier in the UK and Germany focused on heavy and oversized parcels (30–90 kg) such as furniture, appliances, electric bicycles, large-capacity batteries and fitness equipment.
 
 ### What does an XLCourier tracking number look like?
 
-Most XLCourier numbers start with `XLC` followed by 10 to 12 digits (for example `XLC48291736405`, digits invented). XLCourier's tracker also supports `ZX` + 8-digit codes (`ZX48291736`).
+Most XLCourier numbers start with `XLC` followed by 10 to 12 digits (for example `XLC48291736405`, digits invented). XLCourier's tracker also accepts `ZX` and 8 digits (`ZX48291736`).
 
 ### How long does XLCourier delivery take?
 
-On [xlcourier.com](https://www.xlcourier.com/), XLCourier states an average UK delivery time of **1 to 3 working days**, with electronic Proof of Delivery (POD) and signature on arrival.
+On [xlcourier.com](https://www.xlcourier.com/), XLCourier states an average delivery time of **1 to 3 working days**, with electronic Proof of Delivery (POD) and signature on arrival.
 
-### How do I contact XLCourier UK customer service?
+### How do I contact XLCourier customer service?
 
-Email `customerservice@xlcourier.com` or call `07476 947927` with your `XLC` tracking number. XLCourier also names live chat, WhatsApp and SMS on [xlcourier.com](https://www.xlcourier.com/).
+In the UK, email `customerservice@xlcourier.com` or call `07476 947927`. In Germany, email `decustomerservice@xlcourier.com` or call `+49 177 5831818`. XLCourier also notes live chat, WhatsApp and SMS support on [xlcourier.com](https://www.xlcourier.com/).
 
 :::sources
-- [XLCourier: Home](https://www.xlcourier.com/) – UK extra-large/heavy courier (30–70 kg), 1–3 working days average delivery, live GPS, POD signature and UK coverage
-- [XLCourier: About Us](https://www.xlcourier.com/aboutUs) – TMS/WMS workflow, specialist handling, electronic POD and company background
+- [XLCourier: Home](https://www.xlcourier.com/) – UK and Germany heavy-parcel courier (30–90 kg), 1–3 working days average delivery, live GPS, POD signature and multi-angle photo, live chat/WhatsApp/SMS/email support
+- [XLCourier: Services](https://www.xlcourier.com/services) – extra-large express delivery, reverse mail returns, after-sales logistics, UK and Germany coverage
+- [XLCourier: About Us](https://www.xlcourier.com/aboutUs) – parent company Jiufang, TMS/WMS workflow, UK and Germany expansion
 - [XLCourier: Track Your Order](https://www.xlcourier.com/trackOrder) – public tracking portal
-- [XLCourier: Contact Us](https://www.xlcourier.com/contactUs) – `customerservice@xlcourier.com`, `07476 947927`, DE contacts and Birmingham headquarters (`Unit 40, Holly Park Industrial Estate, B24 9PB`) (help URL linked by Peek)
-- [Universal Parcel Scraper: xlcourier](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xlcourier) – `XLC` / `ZX` formats, `trackOrder?number=` link rule, event codes `100`–`1600`, each scan's place clock, depot parsing and help URL
+- [XLCourier: Contact Us](https://www.xlcourier.com/contactUs) – UK and Germany emails, phone numbers, Birmingham and Ratingen office addresses, business quotation form
+- [Universal Parcel Scraper: xlcourier](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/xlcourier) – `XLC` + 10–12 digits and `ZX` + 8 digits formats, `xlcourier.com` links, event codes `100`–`1600`, German vs UK scan clocks, depot parsing and what Peek shows and omits
 :::

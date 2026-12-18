@@ -2125,7 +2125,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "xlcourier",
       "catalog": "xlcourier",
       "slug": "xlcourier-tracking",
-      "title": "XLCourier tracking: XLC codes, heavy UK parcels and help",
+      "title": "XLCourier tracking: XLC codes, heavy parcels and help",
       "name": "XLCourier",
       "color": "#044ad6"
     },

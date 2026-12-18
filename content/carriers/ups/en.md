@@ -1,40 +1,44 @@
 ---
 title: UPS tracking: numbers, statuses and missed deliveries
-description: Track a UPS parcel: what the 1Z tracking number looks like, what Exception and other UPS scans mean, Access Points, customs charges and your rights if it's lost.
+description: Track a UPS parcel: 1Z, 18-digit and Mail Innovations numbers, Exception and other UPS scans, Access Points, customs charges and your rights if it's lost.
 slug: ups-tracking
 published: 2026-10-13
-updated: 2026-11-17
+updated: 2026-12-18
 ---
 
-UPS (United Parcel Service) tracking numbers usually start with `1Z`. Paste the number, or a UPS tracking link, in the box above to follow the parcel; UPS's own tracking page is on ups.com.
+UPS (United Parcel Service) tracking numbers usually start with `1Z`. Paste the number, or a `ups.com` tracking link, in the box above to follow the parcel; UPS's own tracking page is on `ups.com`.
 
 ## UPS tracking number: where to find it and what it looks like
 
-The shop that sent the parcel gives you the number, usually in its shipping email or on your order page. A ups.com tracking link carries it too, after `tracknum=`. Still nothing? See [where else to find a tracking number](guide:find-tracking-number).
+The shop that sent the parcel gives you the number, usually in its shipping email or on your order page. A `ups.com` tracking link that carries the number works too. Still nothing? See [where else to find a tracking number](guide:find-tracking-number).
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `1Z1234567812345674` | UPS's parcel number: `1Z` and 16 letters and digits, 18 characters in all. The last digit is a check digit worked out from the 15 characters before it. |
+| `1Z9W4E7R8403927153` | Standard UPS parcel number: `1Z` and 16 letters and digits, 18 characters in all. The last digit is a valid check digit worked out from the 15 characters before it. |
+| `804927163850492716` | 18 digits starting with `80` (sequence number used by UPS Mail Innovations and WorldShip); Peek asks UPS alone. |
+| `92612901001304350827461857` | 26 digits starting with `9261` with a valid check digit (UPS Mail Innovations barcode); Peek asks UPS first, then [USPS](carrier:usps) if UPS and tracking services miss it. |
+
+Peek drops spaces, dots and hyphens from every number before checking it.
 
 ## What UPS tracking statuses mean, including Exception
 
-UPS's tracking page has a progress bar (`Label Created`, `We Have Your Package`, `On the Way`, `Out for Delivery`, `Delivered`) and the scans underneath. These are the scan wordings Peek reads from UPS, in English, roughly in the order a parcel meets them, with the status Peek shows for each.
+UPS's tracking page has a progress bar ("Label Created", "We Have Your Package", "On the Way", "Out for Delivery", "Delivered") and the scans underneath. These are the scan wordings Peek reads from UPS, in English, roughly in the order a parcel meets them, with the status Peek shows for each.
 
 | UPS's scan | Peek shows | What it means |
 | --- | --- | --- |
-| `Shipper created a label, UPS has not received the package yet.` | Label created | The sender has made a label. UPS doesn't have the parcel yet. |
-| `Drop-Off`, `Pickup Scan` | Received by carrier | UPS has it: the sender handed it in at an access point, or UPS collected it. UPS's origin scan, also worded `Arrived at Facility`, counts here too. |
-| `Arrived at Facility`, `Departed from Facility`, `Processing at UPS Facility` | In transit | It's moving through UPS's network. `Export Scan` and `Import Scan` mark a border. |
-| `Your package is prepared for clearance.` | At customs | It's going through customs. |
-| `Your package is pending release from a Government Agency. We'll notify the receiver or sender if information is needed.` | At customs | A government agency is holding it, between the export and import scans. UPS contacts you or the sender if information is needed. |
-| `Your package has been released by a government agency.` | In transit | The agency has let it go. |
-| `Duties or taxes are due on this package.` | At customs | You have to pay import charges before UPS delivers it (see below). |
-| `Loaded on Delivery Vehicle`, `Out For Delivery Today` | Out for delivery | A driver has it. |
+| `Shipper created a label, UPS has not received the package yet.` | "Label created" | The sender has made a label. UPS doesn't have the parcel yet. |
+| `Drop-Off`, `Pickup Scan` | "Received by carrier" | UPS has it: the sender handed it in at an access point, or UPS collected it. UPS's origin scan, also worded `Arrived at Facility`, counts here too. |
+| `Arrived at Facility`, `Departed from Facility`, `Processing at UPS Facility` | "In transit" | It's moving through UPS's network. `Export Scan` and `Import Scan` mark a border. |
+| `Your package is prepared for clearance.` | "At customs" | It's going through customs. |
+| `Your package is pending release from a Government Agency. We'll notify the receiver or sender if information is needed.` | "At customs" | A government agency is holding it, between the export and import scans. UPS contacts you or the sender if information is needed. |
+| `Your package has been released by a government agency.` | "In transit" | The agency has let it go. |
+| `Duties or taxes are due on this package.` | "At customs" | You have to pay import charges before UPS delivers it (see below). |
+| `Loaded on Delivery Vehicle`, `Out For Delivery Today` | "Out for delivery" | A driver has it. |
 | `Delivery instructions have been provided by the receiver.` | Unchanged | The receiver has given UPS delivery instructions. It's a notice, not a scan: Peek keeps the status before it, such as "Out for delivery". |
-| `The receiver was not available at the time of the final delivery attempt.` | Delivery attempted | The last try failed. |
-| `Delivered to UPS Access Point™`, `UPS Access Point™ possession` | Ready for pickup | It's waiting for you at a UPS Access Point. |
-| `DELIVERED` | Delivered | Delivered, or collected by you from an access point. |
-| `Return to Sender` | Returned to sender | It's going back to the sender. |
+| `The receiver was not available at the time of the final delivery attempt.` | "Delivery attempted" | The last try failed. |
+| `Delivered to UPS Access Point™`, `UPS Access Point™ possession` | "Ready for pickup" | It's waiting for you at a UPS Access Point. |
+| `DELIVERED` | "Delivered" | Delivered, or collected by you from an access point. |
+| `Return to Sender` | "Returned to sender" | It's going back to the sender. |
 
 `Exception` is UPS's generic status, and it can mean a mere delay. Read the scan under it: `We're sorry this package may experience a temporary delay.` is just that, while `The company or receiver name is incorrect. This will delay delivery.` means the delivery waits on your details (Peek shows "Needs attention"). Peek goes by the newest scan, not the generic status.
 
@@ -64,15 +68,27 @@ If you live in Great Britain or Ireland and bought from a shop, the shop is resp
 - **England, Scotland and Wales**: Citizens Advice says the seller should chase the courier, not you. If the item hasn't arrived within 30 days of buying it, you can cancel and ask for your money back. If it was left somewhere you didn't agree to and went missing, the seller has to sort it out.
 - **Ireland**: the CCPC says that without an agreed date, the order must arrive within 30 days of purchase. If it doesn't, arrange a new delivery date with the business; if that passes too, you're entitled to a full refund. A parcel damaged or lost in transit should be replaced, and the business stays responsible until you, or someone you nominate, have the parcel in hand, even if the courier says it was delivered.
 
-Marked `DELIVERED` but not there? UPS's page can show where the parcel was left (`Left at: Front Door`, for example) and a proof of delivery, which Peek doesn't keep. Check ups.com, then contact the shop. More in [delivered but not received](guide:delivered-not-received) and [lost parcels](guide:lost-parcel).
+Marked delivered but not there? UPS's page can show where the parcel was left (`Left at: Front Door`, for example) and a proof of delivery, which Peek doesn't keep. Check `ups.com`, then contact the shop. More in [delivered but not received](guide:delivered-not-received) and [lost parcels](guide:lost-parcel).
 
 ## Tracking UPS parcels with Peek
 
-[Peek](/) names UPS at once for a `1Z` number whose check digit is right; with a wrong one, UPS refuses it as mistyped. Links holding a `1Z` number work too. Peek looks up only `1Z` numbers at UPS: other shapes go to tracking services.
+[Peek](/) names UPS straight away for a `1Z` number (18 characters: `1Z` and 16 letters or digits) with a valid check digit. With a failing check digit, Peek does not ask UPS automatically; if you pick UPS via "Change" while adding or "Change carrier" on an added parcel, UPS rejects it as mistyped. For 18 digits starting with `80`, Peek asks UPS alone (showing "Probably UPS" while UPS doesn't list it yet). For 26 digits starting with `9261` and a valid check digit, Peek asks UPS first, and asks [USPS](carrier:usps) only if UPS and tracking services miss it. Tracking links from `ups.com` that carry the number work too.
 
-Peek opens ups.com's tracking page in a browser on its own server and reads the reply: while you have the parcel open, or on its delivery day with notifications on, up to every 10 minutes, and every 5 minutes from 6 a.m. local time on the day UPS scans the parcel out for delivery, while UPS's own tracking answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If UPS refuses, or only the status can be read, tracking services fill in the history. It shows the status, each scan on a map with its exact time, the scheduled delivery day (never a time window), the delivered time and, while the parcel waits, the Access Point's name and address. It can notify you at every scan, at important steps or on delivery day only.
+Peek can track only `1Z` and 16 letters or digits, 18-digit numbers, or `9261` and 22 digits with a valid check digit at UPS; for any other number it says "UPS doesn’t issue numbers like this one".
 
-It drops the signatory, your address, proof of delivery and where the parcel was left, and shows no delivery photo or weight. Scans appear in UPS's English; delivery reads "DELIVERED". When UPS hands a Ground Saver parcel to the [US Postal Service](carrier:usps) and names its number, Peek follows it there once USPS shows progress ("Delivery with USPS").
+**What Peek shows.** Peek shows the status, each scan on a map with its time (scans with a place clock show in your device's time zone; day-only drop-off scans stay as a local date), the scheduled delivery day and time window (when UPS supplies one), the delivered time, and while the parcel waits, the Access Point's name and address ("Picked up at" once collected).
+
+When you are signed into a Peek account, Peek can show "Recipient" (hidden without an account and on shared links). While the parcel is on its way and UPS gives a destination country or a placed scan, your own map can end at the destination town, which shared links don't show. Peek drops the signatory, full street address, proof of delivery and where the parcel was left, and shows no delivery photo or weight. Scans appear in UPS's English; delivery reads `DELIVERED`. Tap "Open the UPS website" to open the parcel on `ups.com`.
+
+When UPS hands a Ground Saver parcel to [USPS](carrier:usps) and names its number, Peek follows it there once USPS shows progress ("Delivery with USPS").
+
+**How often Peek checks.** While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and hourly otherwise. On the day UPS shows the parcel out for delivery — from 6 a.m. on the carrier's clock, or from 30 minutes before a delivery window opens and through the window — those 10-minute checks speed up to every 2 minutes while UPS's feed answers directly (or every 5 minutes when a fuller check is needed). Without a delivery window, checks slow to every 5 minutes after 4 hours with no new scan stored and return to regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the delivery day while you have it open or notifications are on. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+**Waiting, quiet parcels and alerts.** Until UPS lists a first scan, Peek shows "Waiting for UPS"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily and weekly once a week has passed since you added it.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to UPS yet." When the newest scan is four days old at "Label created", "Received by carrier" or "In transit", Peek flags the date ("No tracking update since …"). Past "Label created", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." and "Get help from UPS" (linking to UPS's UK contact page), and after three quiet weeks "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about UPS tracking
 
@@ -90,17 +106,16 @@ No: Peek only reads UPS's tracking. Changes you make with UPS show up in the sca
 
 ### Is a UPS delivery text a scam?
 
-It can be. Citizens Advice says a message asking you to pay to get a parcel or to reschedule its delivery is usually a scam, and delivery companies won't ask you to pay through a link in a text or email. Real import charges show up in the tracking as customs scans, so check the number on ups.com or in Peek instead of tapping the link. In the UK, forward the text to 7726 for free. In the US, the FTC says to contact the shipping company through a website or phone number you know is real. More in [delivery scam texts](guide:delivery-scam-texts).
+It can be. Citizens Advice says a message asking you to pay to get a parcel or to reschedule its delivery is usually a scam, and delivery companies won't ask you to pay through a link in a text or email. Real import charges show up in the tracking as customs scans, so check the number on `ups.com` or in Peek instead of tapping the link. In the UK, forward suspicious text messages to `7726` for free and suspicious emails to `report@phishing.gov.uk`. More in [delivery scam texts](guide:delivery-scam-texts).
 
 :::sources
 - [Citizens Advice: If something you ordered hasn't arrived](https://www.citizensadvice.org.uk/consumer/somethings-gone-wrong-with-a-purchase/if-something-you-ordered-hasnt-been-delivered/) – seller's responsibility, 30 days, agreed place, scam messages (same advice for England, Scotland and Wales)
 - [GOV.UK: Tax and customs for goods sent from abroad](https://www.gov.uk/goods-sent-from-abroad/tax-and-duty) – the courier's bill, about 3 weeks, return to sender
-- [GOV.UK: Report internet scams and phishing](https://www.gov.uk/report-suspicious-emails-websites-phishing) – forward scam texts to 7726
+- [GOV.UK: Report internet scams and phishing](https://www.gov.uk/report-suspicious-emails-websites-phishing) – forward suspicious texts to 7726 and emails to `report@phishing.gov.uk`
 - [CCPC: Your consumer rights if your order is not delivered](https://www.ccpc.ie/consumer-advice/consumer-rights/buying-goods/non-delivery-of-goods) – 30 days, new date, refund, responsible until you have it (Ireland)
 - [Revenue: Buying goods from outside the EU](https://www.revenue.ie/en/customs/individuals/buying-online-personal/outside-eu.aspx) – €3 per kind of product since 1 July 2026, paid to the courier before delivery
 - [Revenue: Buying goods online for personal use](https://www.revenue.ie/en/customs/individuals/buying-online-personal/index.aspx) – couriers' administration fee
-- [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €2 Union handling fee since 1 November 2026
+- [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty until 1 July 2028 and €2 Union handling fee since 1 November 2026
 - [European Commission: The temporary EUR 3 customs duty and the Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product on distance sales, whatever the items' value
-- [FTC: Fake shipping notification emails and text messages](https://consumer.ftc.gov/consumer-alerts/2023/12/fake-shipping-notification-emails-text-messages-what-you-need-know-holiday-season) – contact the shipping company through a website or number you know
-- [Universal Parcel Scraper: UPS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ups) – number shapes, check digit, UPS's scan wordings (a government agency's hold and release, the receiver's delivery instructions, the request for the importer's identification number), what Peek reads from UPS
+- [Universal Parcel Scraper: UPS](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ups) – `1Z`, 18-digit (`80…`) and `9261` Mail Innovations rules, check digit, UPS's scan wordings (a government agency's hold and release, the receiver's delivery instructions, the request for the importer's identification number), Ground Saver handoff to USPS, and what Peek reads and omits
 :::

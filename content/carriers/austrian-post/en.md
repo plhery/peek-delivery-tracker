@@ -1,31 +1,35 @@
 ---
 title: Austrian Post tracking: numbers, statuses and pickup
-description: Track an Austrian Post parcel in English: 22-digit and AT tracking numbers, English and German status meanings, yellow notices, Poststation pickup and hotline.
+description: Track an Austrian Post parcel in English: 22-digit, 24-digit, JJATA and AT numbers, status meanings, yellow notices, Poststation pickup and hotline.
 slug: austrian-post-tracking
 published: 2026-10-11
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
-Austrian Post (Österreichische Post AG, based in Vienna) is Austria's national postal operator. Paste your tracking number in the box above, enter it on post.at (which has an English switch) or open the Post App to follow your parcel. Look for the tracking number in the shop's shipping email, in Austrian Post's e-notification or on the yellow notice left after a missed delivery.
+Austrian Post (Österreichische Post AG, based in Vienna) is Austria's national postal operator. Paste your tracking number in the box above, enter it on `post.at` (which has an English switch) or open the Post App to follow your parcel. Look for the tracking number in the shop's shipping email, in Austrian Post's e-notification or on the yellow notice left after a missed delivery.
 
 ## Austrian Post tracking number format and where to find it
 
-Austrian Post's help pages give two shapes for an item number (digits invented here):
+Austrian Post parcels use several number shapes (digits invented here):
 
 | Shape | What it is |
 | --- | --- |
-| `1048291736548291736482` | Austrian Post's own number: 22 digits starting 10. |
-| `RR482917367AT` | An international postal number: two letters, nine digits, two letters. Ending in AT, it is Austrian Post's. |
+| `1048291736548291736482` | Austrian Post's own parcel number: 22 digits (often starting with `10`). |
+| `RR482917367AT` | 13-character postal number: two letters, nine digits (including a valid check digit) and `AT`. |
+| `JJATA4829103756482910` | `JJATA` and 16 digits (21 characters): used on parcels Austrian Post sends to Germany, named Austrian Post straight away. |
+| `584829103756482910375648` | 24-digit cross-border parcel number (EURODIS network). |
+
+Peek drops spaces, dots and hyphens from every tracking number before checking it. Austrian Post's tracker also handles 14-digit numbers (such as Hermes Austria parcels it delivers) and valid 13-character postal numbers ending in other countries' codes when you choose Austrian Post by hand.
 
 **Where it turns up.** In the shop's shipping email; in Austrian Post's e-notification (email or Post App), if you have a free Post Account and the sender sent its shipping data; and on the yellow notice after a missed delivery.
 
 The 6-digit CRN code on a customs sticker is not the tracking number.
 
-**Lookalikes.** Many carriers use 22 digits. `0123450123451234567890` has TIPSA's shape and `0012340012345678901234` belongs to [CTT Express](carrier:ctt-express); `RR482917367DE` is a postal number from another country's post. If post.at doesn't know your number, check which carrier the shop named.
+**Lookalikes.** Many carriers use 22 digits — such as [CTT Express](carrier:ctt-express), [TIPSA](carrier:tipsa), [Estafeta](carrier:estafeta) and [USPS](carrier:usps) — and `RR482917367DE` is a 13-character postal number from another country's post. If `post.at` doesn't know your number, check which carrier the shop named.
 
 ## Austrian Post tracking statuses explained
 
-post.at shows its tracking in German and, through the EN switch, in English. Each row gives the English wording, then the German one.
+`post.at` shows its tracking in German and, through the EN switch, in English. Each row gives the English wording, then the German one.
 
 | Austrian Post's status | What it means for you |
 | --- | --- |
@@ -61,7 +65,7 @@ The help pages use summary statuses such as `Item in distribution`, while histor
 
 **Post Empfangsbox.** The courier leaves a notice whose barcode opens your building's parcel box once only, so take the parcel out at once.
 
-**Customs.** Austrian Post declares parcels from outside the EU and collects import VAT, duty and its own import fee on delivery or at the branch. Since 1 July 2026, parcels worth up to €150 pay a flat €3 customs duty per kind of product, and since 1 November 2026, a €2 Union handling fee per kind of product is due as well on online purchases, whatever the value. The €3 duty applies until 1 July 2028. More in [parcels held at customs](guide:customs).
+**Customs.** Austrian Post declares parcels from outside the EU and collects import VAT, customs duty and its own import fee on delivery or at the branch. As read on [Austrian Post's import page](https://www.post.at/en/p/c/import) on 18 December 2026, Austrian Post's gross import customs service fee is €7.20 for third-country items worth up to €150 (waived when the seller uses IOSS), €14.40 over €150 to €1,000, and €43.20 over €1,000, with a €34.56 processing and storage fee if Austrian Post has to contact you for missing details. Since 1 July 2026, parcels worth up to €150 pay a flat €3 customs duty per kind of product, and since 1 November 2026, a €2 Union handling fee per kind of product is due as well on online purchases, whatever the value. The €3 duty applies until 1 July 2028. More in [parcels held at customs](guide:customs).
 
 ## Austrian Post parcel late, lost or damaged
 
@@ -77,27 +81,38 @@ The sender is Austrian Post's customer, so the sender is your first contact for 
 
 ## Austrian Post customer service number and contact
 
-As listed on Austrian Post's pages:
+As read on `post.at` on 18 December 2026:
 
-- **Hotline for private customers:** +43 800 010 100, Monday to Friday 7:00 to 19:00, Saturday 8:00 to 13:00.
-- **Contact form:** on [post.at's contact page](https://www.post.at/k/f/kontaktformular), round the clock.
+- **Retail customer service hotline:** +43 800 010 100, Monday to Friday 7:00 to 19:00, Saturday 8:00 to 13:00.
+- **Self-service machines and pickup stations:** +43 800 01 01 01, Monday to Saturday 7:00 to 20:00.
+- **Contact form:** on [post.at's contact form](https://www.post.at/k/f/kontaktformular), 24/7.
 - **Email:** none for recipients.
 
-> Austrian Post warns of fake SMS about missed deliveries asking you to confirm details through a link, and of fake yellow notices with a QR code. Its real emails end in @post.at, and it never asks for your IBAN to deliver a regular parcel.
+> Austrian Post warns of fake SMS about missed deliveries asking you to confirm details through a link, and of fake yellow notices with a QR code. Its real emails end in `@post.at`, and it never asks for your IBAN to deliver a regular parcel.
 
 ## Tracking Austrian Post parcels with Peek
 
-[Peek](/) recognises an international number ending in AT with a valid check digit as Austrian Post at once. For 22 digits, Peek asks Austrian Post first and names it when it knows the number; otherwise it checks tracking services, then [USPS](carrier:usps). When the number also has TIPSA's or CTT Express's shape, Peek asks them at the same time. For 24 digits, it asks Austrian Post, InPost and Ciblex, and names Austrian Post when only it knows the number. If Peek names no carrier, pick with "Change". A post.at link is read only with an international postal number inside (two letters, nine digits, two letters); for 22 or 24 digits, paste the number alone.
+[Peek](/) names Austrian Post straight away for `JJATA` and 16 digits, and for 13-character postal numbers ending in `AT` with a valid check digit — except the prefixes `PZ`, `XR`, `XT`, `XU`, `XW` and `XY`, where Peek asks Austrian Post together with [Chronopost](carrier:chronopost).
 
-Peek shows the status, the history with each facility on a map, the weight, the dimensions, the delivery time and an expected delivery (a day, a span of days or a time window) while the parcel is accepted or in distribution; once it's out for delivery, only a time window for that day. Times show in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It shows a parcel as ready for pickup, but not where, and no sender. Austrian Post's wordings appear in German, as its tracking gives them, so a delivered parcel shows `Sendung wurde zugestellt`.
+For 22 digits (other than shapes another carrier names straight away, such as [CTT Express](carrier:ctt-express) or [USPS](carrier:usps)), Peek asks Austrian Post together with other carriers sharing that shape (such as [Estafeta](carrier:estafeta), and carriers such as [TIPSA](carrier:tipsa), [CTT Express](carrier:ctt-express), [PostNL](carrier:postnl) or [Planzer](carrier:planzer) where their pattern fits), and asks [USPS](carrier:usps) afterwards if none of them or tracking services knows the number. On 22 digits starting with `10`, Austrian Post wins automatically if more than one answers, and Peek shows "Probably Austrian Post" while none lists it yet. For 24 digits, Peek asks Austrian Post together with [InPost](carrier:inpost) and [Express One](carrier:express-one) (plus [Ciblex](carrier:ciblex) when you look it up from France, and [bpost](carrier:bpost) on numbers starting with `3232` or `3299`, where bpost wins automatically if both answer).
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 on the day Austrian Post scans the parcel out for delivery, from 6 a.m. local time or, when it gives a time window, from half an hour before it opens, while Austrian Post's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps only (customs scans among them) or on delivery day only. After `Übergabe an Zustellpartner` on a 22-digit number, Peek does not follow the partner. Another post's postal number passes to Austrian Post once Austrian Post shows a scan at least as recent as the origin's newest, when the origin gives Austria as the destination or, with none, while you follow it from Austria; an AT postal number you follow from another country passes the same way to that country's post (DHL from Germany, La Poste from France). Peek then follows the delivering carrier's pace.
+If Peek names no carrier, pick Austrian Post with "Change" while adding or "Change carrier" on an added parcel. Peek can track only 14-, 22- or 24-digit numbers, `JJATA` and 16 digits, or valid 13-character postal numbers at Austrian Post; for any other number it says "Austrian Post doesn’t issue numbers like this one". Tracking links from `post.at` work only when the link carries an `AT` 13-character postal number or a `JJATA` number; for 22 or 24 digits, paste the number alone.
+
+**What Peek shows.** Peek shows the status, the history with each facility on a map, the weight, the dimensions, the delivery time and an expected delivery (a day, a span of days or a time window on Vienna time) while the parcel is accepted or in distribution; once it's out for delivery, only a time window for that day. Times show in your device's time zone ("Times are in your time zone:" and its name). Peek shows a parcel as "Ready for pickup", but shows no pickup location or sender. Austrian Post's wordings appear in German, as its tracking gives them, so a delivered parcel shows `Sendung wurde zugestellt`. Tap "Open the Austrian Post website" to open `post.at`'s tracking page.
+
+**How often Peek checks.** While Austrian Post's own tracker answers, Peek checks at most once an hour — even while you have the parcel open — and up to every 20 minutes on the day Austrian Post shows the parcel out for delivery while you have it open or notifications are on (otherwise hourly). After seven days without news at "Label created", or when the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery; after a failed check, Peek waits at least an hour. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the delivery day while you have it open or notifications are on.
+
+**Waiting, quiet parcels and alerts.** Until Austrian Post lists a first scan, Peek shows "Waiting for Austrian Post"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily and weekly once a week has passed since you added it.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Austrian Post yet." When the newest scan is four days old at "Label created", "Received by carrier" or "In transit", Peek flags the date ("No tracking update since …"). Past "Label created", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." and "Get help from Austrian Post" (linking to Austrian Post's German contact page), and after three quiet weeks "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" (customs scans among them) or "Delivery only".
+
+**Hand-overs.** On a 24-digit parcel, once Austrian Post records an arrival scan in Romania, Peek hands off delivery tracking to [FAN Courier](carrier:fan-courier) under that 24-digit number. After `Übergabe an Zustellpartner` on a 22-digit number, Peek does not follow the partner. Another post's 13-character postal number passes to Austrian Post once Austrian Post shows a scan at least as recent as the origin's newest, when the origin gives Austria as the destination or, with none, while you follow it from Austria; an `AT` postal number you follow from another country passes the same way to that country's post (such as [DHL](carrier:dhl) when you look it up from Germany, or [La Poste / Colissimo](carrier:la-poste) from France). Peek then follows the delivering carrier's pace.
 
 ## Questions about Austrian Post tracking
 
 ### Can I track an Austrian Post parcel in English?
 
-Yes. post.at has an English version, and switching the tracking page to EN displays Austrian Post's status descriptions in English. Peek shows Austrian Post's wordings in German, as its tracking gives them, with a stage of its own such as "At customs".
+Yes. `post.at` has an English version, and switching the tracking page to EN displays Austrian Post's status descriptions in English. Peek shows Austrian Post's wordings in German, as its tracking gives them, with a stage of its own such as "At customs".
 
 ### Why is my Austrian Post tracking number not working?
 
@@ -113,12 +128,13 @@ Something is missing for your parcel's customs declaration. Austrian Post stores
 
 ### How do I contact Austrian Post customer service in English?
 
-Austrian Post has no customer service email for recipients. Call the private-customer hotline on +43 800 010 100 (Monday to Friday 7:00 to 19:00, Saturday 8:00 to 13:00) or use the 24/7 contact form on [post.at's contact page](https://www.post.at/k/f/kontaktformular).
+Austrian Post has no customer service email for recipients. Call the retail customer service hotline on +43 800 010 100 (Monday to Friday 7:00 to 19:00, Saturday 8:00 to 13:00), call +43 800 01 01 01 for pickup stations (Monday to Saturday 7:00 to 20:00), or use the 24/7 contact form on [post.at's contact form](https://www.post.at/k/f/kontaktformular).
 
 :::sources
 - [Austrian Post: FAQ](https://www.post.at/en/p/c/faq) – number examples, delivery times, 14 days, customs
+- [Austrian Post: Import, fees, and import documents](https://www.post.at/en/p/c/import) – €7.20 / €14.40 / €43.20 import customs service fees, IOSS waiver, €34.56 processing and storage fee, customs impediment uploads
 - [Austrian Post: Helpful information about your item status](https://www.post.at/en/p/c/helpful-information-item-status) – English status meanings, pickup
-- [Austrian Post: Contact us by phone](https://www.post.at/en/k/c/hotline) – hotline, hours, status list
+- [Austrian Post: Contact us by phone](https://www.post.at/en/k/c/hotline) – retail hotline (`+43 800 010 100`), self-service hotline (`+43 800 01 01 01`), hours, status list
 - [Austrian Post: Contact](https://www.post.at/en/k/c/contact-us) – hotline, contact form
 - [Austrian Post: Item inquiry](https://www.post.at/en/p/a/item-inquiry) – who starts a search, deadlines
 - [Austrian Post: Damage report](https://www.post.at/en/p/a/damage-report) – 7 days
@@ -133,5 +149,7 @@ Austrian Post has no customer service email for recipients. Call the private-cus
 - [Österreichische Post: Postempfangsbox](https://www.post.at/p/c/empfangsbox) – parcel box
 - [Österreichische Post: FAQ Privatkund\*innen](https://www.post.at/p/c/faq-privat) – CRN code, customs
 - [Österreichische Post: Jahresfinanzbericht 2023](https://assets.post.at/-/media/Dokumente/De/Investor-Relations/Geschaefts--und-Nachhaltigkeitsberichte/Jahresfinanzbericht-Oesterreichische-Post-AG-2023.pdf) – legal name, seat
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, the customs scans and their meaning
+- [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per item (≤ €150, since 1 July 2026, until 1 July 2028) and €2 Union handling fee (since 1 November 2026)
+- [European Commission: Guidance on the €3 customs duty and the Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 fee per item whatever the value
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number rules (`JJATA`, `AT` postal exceptions, 14-, 22- and 24-digit numbers), hourly and 20-minute check limits, FAN Courier handoff on Romania arrivals, customs scans and what Peek reads
 :::

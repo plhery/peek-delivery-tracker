@@ -26,6 +26,7 @@
       "site": "aliexpress.com",
       "hosts": [
         "www.aliexpress.com",
+        "m.aliexpress.com",
         "login.aliexpress.com",
         "passport.aliexpress.com",
         "www.aliexpress.us",

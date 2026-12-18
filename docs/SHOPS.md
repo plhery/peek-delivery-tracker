@@ -13,7 +13,7 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
 ## What a shop is made of
 
 - `shared/shop-import/<shop>.json`, its **rules**: data, never code. `paths` say which page
-  is the sign-in, a check, the orders, a Track page and the page a parcel is shared from
+  is the sign-in, a check, the orders (and `ordersAlso`, other paths a site serves them at), a Track page and the page a parcel is shared from
   (`share`; the Track page's path where the shop has none), each of which the apps need to
   list the shop; `sites` list each country's site and
   hosts; `read` says where an order's number, day, items, stage and packages are, and on a
@@ -23,7 +23,10 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
   gives a package's number, carrier and stage, take them from there: the apps then open no
   Track page for it. `read.orders.next` (a link) or `read.orders.more` (a token in the page's
   state) gives the next orders page; `read.track.share` says how the Track page's Share
-  button asks the shop for a share link, for a shop whose share links Peek's server follows. Compare with the other shops' files:
+  button asks the shop for a share link, for a shop whose share links Peek's server follows. An orders page that asks the
+  shop's API for its orders and never writes them into the page is read from that API:
+  `read.orders.api` says how the page asks it (Alibaba's mtop, which AliExpress's phone page
+  uses) and where the orders are in the answer, read as `read.orders.state` reads its JSON. Compare with the other shops' files:
   [reader.js](../shared/shop-import/reader.js) says what each field does.
 - [reader.js](../shared/shop-import/reader.js), the only **code**, ships inside the apps.
   Change it only when no rule can say what a page needs, and keep every other shop's tests

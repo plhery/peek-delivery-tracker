@@ -973,9 +973,9 @@ Key server modules:
     Send this page. Nothing leaves the phone during a
     read but what moves on in Peek: what it adds, an order kept without a number takes its
     number, a parcel the phone follows gets what its Track page said, and a parcel in Peek, or
-    one added, is given the shop's name where it names none and, in its note, the items the
-    note doesn't hold yet (`shop` and `note` on `PATCH /api/packages/{id}`), once a package on
-    each device; its name stays the reader's. A package added is named after its first item,
+    one added, is given the shop's name where it names none (`shop` on
+    `PATCH /api/packages/{id}`), once a package on each device; its name and note stay the
+    reader's. A package added is named after its first item,
     cut short by one rule in both apps (`ShopReading.label`, tested on
     [labels.json](../shared/shop-import/labels.json)): before the first separator (" – ",
     ", ", "(", "|", "【"…), before a word like "for", "pour" or "für" once 16 characters are

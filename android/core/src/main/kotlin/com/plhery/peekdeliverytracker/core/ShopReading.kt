@@ -625,29 +625,16 @@ fun shopDetail(items: List<String>, name: String): String? {
     return named.joinToString(" · ")
 }
 
-/** What a read writes on a parcel in Peek ([shopDescription]): the shop it was bought from, and its whole note. */
-data class ShopDescription(val shop: String?, val note: String?)
+/** What a read writes on a parcel in Peek ([shopDescription]): the shop it was bought from. */
+data class ShopDescription(val shop: String)
 
 /**
- * What a read writes on a parcel in Peek of a line whose items are [items], from [shop]'s site: the shop's name where the
- * parcel names none ("From Amazon"), and the items its note doesn't hold yet, each on a line, under the note's own words.
- * None where the parcel holds both already; an item that is the parcel's whole name isn't written. The reader's name and
- * note are never changed otherwise.
+ * What a read writes on a parcel in Peek from [shop]'s site: the shop's name where the parcel names none ("From Amazon").
+ * None where it names one. The reader's name and note are never changed: a shop's item titles are too long for a note.
  */
-fun shopDescription(parcel: Parcel, items: List<String>, shop: String): ShopDescription? {
-    val note = parcel.note?.trimmingWhitespacesAndNewlines().orEmpty()
-    val folded = note.lowercase(Locale.ROOT)
-    val missing = mutableListOf<String>()
-    for (item in items) {
-        val name = item.trimmingWhitespacesAndNewlines()
-        if (name.isEmpty() || name in missing || fold(name) == fold(parcel.label) || folded.contains(name.lowercase(Locale.ROOT))) continue
-        missing += name
-    }
-    val named = if (parcel.fromShop == null) shop.trimmingWhitespacesAndNewlines().nonEmpty else null
-    val lines = missing.joinToString("\n")
-    val written = if (missing.isEmpty()) null else ParcelNotes.clip(if (note.isEmpty()) lines else "$note\n\n$lines")
-    if (named == null && written == null) return null
-    return ShopDescription(named, written)
+fun shopDescription(parcel: Parcel, shop: String): ShopDescription? {
+    if (parcel.fromShop != null) return null
+    return shop.trimmingWhitespacesAndNewlines().nonEmpty?.let(::ShopDescription)
 }
 
 /** What the phone read on [pick]'s Track page, as the server takes it for a parcel it follows from the phone. */

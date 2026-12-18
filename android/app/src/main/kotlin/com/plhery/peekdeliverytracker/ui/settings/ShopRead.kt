@@ -451,9 +451,8 @@ internal class ShopRead(
     }
 
     /**
-     * Writes on the parcels in Peek of [list] what their lines say they hold ([shopDescription]): the shop's name where one
-     * names none, and the items its note doesn't hold yet. Each line once on this device; one that doesn't reach the
-     * server is tried with the next read.
+     * Writes on the parcels in Peek of [list] the shop's name where one names none ([shopDescription]). Each line once on
+     * this device; one that doesn't reach the server is tried with the next read.
      */
     private suspend fun describe(source: DeliveriesSource, list: ShopPickList, added: Map<String, ShopImport>) {
         val described = imports.described(account, site.site)
@@ -464,15 +463,15 @@ internal class ShopRead(
         }
     }
 
-    /** Writes on [parcel], [pick]'s, what its items and the shop say, counted ("shop-import-described", by site) where it changed it. */
+    /** Writes on [parcel], [pick]'s, the shop's name, counted ("shop-import-described", by site) where it changed it. */
     private suspend fun describe(source: DeliveriesSource, parcel: Parcel, pick: ShopPick) {
-        val change = shopDescription(parcel, pick.items, rules.name)
+        val change = shopDescription(parcel, rules.name)
         if (change == null) {
             imports.describe(account, site.site, pick.key)
             return
         }
         try {
-            source.describe(parcel, change.shop, change.note)
+            source.describe(parcel, change.shop, null)
             imports.describe(account, site.site, pick.key)
             source.action("shop-import-described", reason = site.site)
         } catch (error: CancellationException) {

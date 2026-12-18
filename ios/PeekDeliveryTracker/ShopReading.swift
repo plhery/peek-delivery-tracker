@@ -574,25 +574,12 @@ enum ShopReading {
         return named.joined(separator: " · ")
     }
 
-    /// What a read writes on a parcel in Peek of a line whose items are `items`, from `shop`'s site: the shop's name where
-    /// the parcel names none ("From Amazon"), and the items its note doesn't hold yet, each on a line, under the note's
-    /// own words. None where the parcel holds both already; an item that is the parcel's whole name isn't written. The
-    /// reader's name and note are never changed otherwise.
-    static func description(_ parcel: Parcel, items: [String], shop: String) -> ShopDescription? {
-        let note = parcel.note?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
-        let folded = note.lowercased()
-        var missing: [String] = []
-        for item in items {
-            let name = item.trimmingCharacters(in: .whitespacesAndNewlines)
-            guard !name.isEmpty, !missing.contains(name), fold(name) != fold(parcel.label),
-                  !folded.contains(name.lowercased()) else { continue }
-            missing.append(name)
-        }
-        let named = parcel.fromShop == nil ? shop.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty : nil
-        let written = missing.isEmpty ? nil
-            : ParcelNoteText.clip(note.isEmpty ? missing.joined(separator: "\n") : note + "\n\n" + missing.joined(separator: "\n"))
-        guard named != nil || written != nil else { return nil }
-        return ShopDescription(shop: named, note: written)
+    /// What a read writes on a parcel in Peek from `shop`'s site: the shop's name where the parcel names none ("From
+    /// Amazon"). None where it names one. The reader's name and note are never changed: a shop's item titles are too long
+    /// for a note.
+    static func description(_ parcel: Parcel, shop: String) -> ShopDescription? {
+        guard parcel.fromShop == nil, let named = shop.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty else { return nil }
+        return ShopDescription(shop: named)
     }
 
     /// What the phone read on `pick`'s Track page, as the server takes it for a parcel it follows from the phone.
@@ -628,10 +615,9 @@ enum ShopReading {
     }
 }
 
-/// What a read writes on a parcel in Peek (`ShopReading.description`): the shop it was bought from, and its whole note.
+/// What a read writes on a parcel in Peek (`ShopReading.description`): the shop it was bought from.
 struct ShopDescription: Equatable {
-    var shop: String?
-    var note: String?
+    var shop: String
 }
 
 /// What a read of a site found, as the shop reader answered it, kept on this device to show its list again without

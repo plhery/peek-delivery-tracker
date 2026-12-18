@@ -729,28 +729,14 @@ class ShopReadingTests {
     private fun parcel(label: String, number: String = "TBA312345678901", note: String? = null, shop: FromShop? = null) =
         makeParcel(trackingNumber = number).copy(label = label, carrier = CarrierId.AmazonOrder, note = note, fromShop = shop)
 
-    /** A parcel found in Peek keeps the name its reader gave it: the shop is named where none is, and the items go in its note, under the reader's own words, each once. */
+    /** A parcel found in Peek keeps the name and note its reader gave it: the shop is named where none is, and the items' long titles stay out of the note. */
     @Test
-    fun aParcelInPeekIsGivenItsShopWhereItHasNoneAndTheItemsItsNoteLacks() {
-        val items = listOf("Filtres à eau, lot de 3", "Détartrant 500 ml")
-        assertEquals(
-            ShopDescription(shop = "Amazon", note = "Filtres à eau, lot de 3\nDétartrant 500 ml"),
-            shopDescription(parcel("Kettle stuff"), items, "Amazon"),
-        )
-        val amazon = FromShop(id = ShopId.Amazon, name = "Amazon")
-        assertEquals(
-            ShopDescription(shop = null, note = "For Mum\n\nFiltres à eau, lot de 3\nDétartrant 500 ml"),
-            shopDescription(parcel("Kettle stuff", note = "For Mum", shop = amazon), items, "Amazon"),
-        )
-        // An item the note holds already, whatever its case, or that is the parcel's whole name, isn't written again.
-        assertNull(shopDescription(parcel("Filtres à eau, lot de 3", note = "détartrant 500 ML", shop = amazon), items + listOf("Détartrant 500 ml", " "), "Amazon"))
+    fun aParcelInPeekIsGivenItsShopWhereItHasNoneAndKeepsItsNote() {
+        assertEquals(ShopDescription("Amazon"), shopDescription(parcel("Kettle stuff"), "Amazon"))
+        assertEquals(ShopDescription("Amazon"), shopDescription(parcel("Kettle stuff", note = "For Mum"), " Amazon "))
+        assertNull(shopDescription(parcel("Kettle stuff", note = "For Mum", shop = FromShop(id = ShopId.Amazon, name = "Amazon")), "Amazon"))
         // A parcel named by another shop keeps it.
-        assertNull(shopDescription(parcel("Lampe de bureau LED", shop = FromShop(name = "Fnac")), listOf("Lampe de bureau LED"), "Amazon"))
-        // The note stays within its limit.
-        val long = "a".repeat(ParcelNotes.MAX_LENGTH - 5)
-        val note = shopDescription(parcel("Kettle", note = long, shop = amazon), items, "Amazon")?.note!!
-        assertEquals(ParcelNotes.MAX_LENGTH, ParcelNotes.length(note))
-        assertTrue(note.startsWith("$long\n\nFil"))
+        assertNull(shopDescription(parcel("Lampe de bureau LED", shop = FromShop(name = "Fnac")), "Amazon"))
     }
 
     /** Under a parcel's name, the card says the items it holds where the name isn't the one item. */

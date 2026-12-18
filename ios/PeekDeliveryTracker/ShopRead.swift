@@ -333,21 +333,20 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                                             added: holding.added, shares: kept.shares))
     }
 
-    /// Writes on the parcels in Peek of `list` what their lines say they hold (`ShopReading.description`): the shop's
-    /// name where one names none, and the items its note doesn't hold yet. Each line once on this device; one that
-    /// doesn't reach the server is tried with the next read.
+    /// Writes on the parcels in Peek of `list` the shop's name where one names none (`ShopReading.description`). Each
+    /// line once on this device; one that doesn't reach the server is tried with the next read.
     private func describe(_ list: ShopPickList, _ holding: Holding, _ adder: Adder) async {
         let described = imports?.described(account, site: site.site) ?? []
         for pick in list.picks where pick.kind == .inPeek && !described.contains(pick.key) {
             guard let parcel = ShopReading.parcel(pick, added: holding.added, parcels: holding.parcels) else { continue }
-            await describe(parcel, pick.key, items: pick.items, adder)
+            await describe(parcel, pick.key, adder)
         }
     }
 
-    /// Writes on `parcel`, the line `key`'s, what its `items` and the shop say, counted (`shop-import-described`, by
-    /// site) where it changed it.
-    private func describe(_ parcel: Parcel, _ key: String, items: [String], _ adder: Adder) async {
-        guard let change = ShopReading.description(parcel, items: items, shop: rules.name) else {
+    /// Writes on `parcel`, the line `key`'s, the shop's name, counted (`shop-import-described`, by site) where it changed
+    /// it.
+    private func describe(_ parcel: Parcel, _ key: String, _ adder: Adder) async {
+        guard let change = ShopReading.description(parcel, shop: rules.name) else {
             imports?.describe(account, site: site.site, key: key)
             return
         }
@@ -654,7 +653,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 else { return nil }
                 return found
             },
-            describe: { [parcels] parcel, change in try await parcels.describe(parcel, shop: change.shop, note: change.note) }
+            describe: { [parcels] parcel, change in try await parcels.describe(parcel, shop: change.shop, note: nil) }
         )
     }
 
@@ -731,7 +730,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
                 imports?.parcel(account, site: site.site, key: pick.key, id: parcel.id)
                 became[pick.key] = ShopImport(parcel: parcel.id)
                 adder.shared(site.site)
-                await describe(parcel, pick.key, items: pick.items, adder)
+                await describe(parcel, pick.key, adder)
                 return
             }
             adder.shareFailed("unresolved")
@@ -747,7 +746,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         let parcel = try await adder.add(number, name, adder.carrier(number, pick.carrier), site.site, kept, nil)
         imports?.parcel(account, site: site.site, key: pick.key, id: parcel.id)
         became[pick.key] = ShopImport(parcel: parcel.id)
-        await describe(parcel, pick.key, items: pick.items, adder)
+        await describe(parcel, pick.key, adder)
         guard parcel.syncStatus == .unsupported,
               let reading = ShopReading.readingRequest(pick, site: site.site, rulesVersion: rules.version, readAt: readAt)
         else { return }

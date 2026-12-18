@@ -566,27 +566,15 @@ final class ShopReadingTests: XCTestCase {
         return parcel
     }
 
-    /// A parcel found in Peek keeps the name its reader gave it: the shop is named where none is, and the items go in
-    /// its note, under the reader's own words, each once.
-    func testAParcelInPeekIsGivenItsShopWhereItHasNoneAndTheItemsItsNoteLacks() {
-        let items = ["Filtres à eau, lot de 3", "Détartrant 500 ml"]
-        XCTAssertEqual(ShopReading.description(parcel("Kettle stuff"), items: items, shop: "Amazon"),
-                       ShopDescription(shop: "Amazon", note: "Filtres à eau, lot de 3\nDétartrant 500 ml"))
-        let amazon = FromShop(id: .amazon, name: "Amazon")
-        XCTAssertEqual(ShopReading.description(parcel("Kettle stuff", note: "For Mum", shop: amazon), items: items, shop: "Amazon"),
-                       ShopDescription(shop: nil, note: "For Mum\n\nFiltres à eau, lot de 3\nDétartrant 500 ml"))
-        // An item the note holds already, whatever its case, or that is the parcel's whole name, isn't written again.
-        XCTAssertEqual(ShopReading.description(parcel("Filtres à eau, lot de 3", note: "détartrant 500 ML", shop: amazon),
-                                               items: items + ["Détartrant 500 ml", " "], shop: "Amazon"),
-                       nil)
+    /// A parcel found in Peek keeps the name and note its reader gave it: the shop is named where none is, and the items'
+    /// long titles stay out of the note.
+    func testAParcelInPeekIsGivenItsShopWhereItHasNoneAndKeepsItsNote() {
+        XCTAssertEqual(ShopReading.description(parcel("Kettle stuff"), shop: "Amazon"), ShopDescription(shop: "Amazon"))
+        XCTAssertEqual(ShopReading.description(parcel("Kettle stuff", note: "For Mum"), shop: " Amazon "), ShopDescription(shop: "Amazon"))
+        XCTAssertNil(ShopReading.description(parcel("Kettle stuff", note: "For Mum", shop: FromShop(id: .amazon, name: "Amazon")),
+                                             shop: "Amazon"))
         // A parcel named by another shop keeps it.
-        XCTAssertNil(ShopReading.description(parcel("Lampe de bureau LED", shop: FromShop(name: "Fnac")),
-                                             items: ["Lampe de bureau LED"], shop: "Amazon"))
-        // The note stays within its limit.
-        let long = String(repeating: "a", count: ParcelNoteLimits.maxLength - 5)
-        let note = ShopReading.description(parcel("Kettle", note: long, shop: amazon), items: items, shop: "Amazon")?.note
-        XCTAssertEqual(note.map(ParcelNoteText.length), ParcelNoteLimits.maxLength)
-        XCTAssertEqual(note.map { $0.hasPrefix(long + "\n\nFil") }, true)
+        XCTAssertNil(ShopReading.description(parcel("Lampe de bureau LED", shop: FromShop(name: "Fnac")), shop: "Amazon"))
     }
 
     /// Under a parcel's name, the card says the items it holds where the name isn't the one item.

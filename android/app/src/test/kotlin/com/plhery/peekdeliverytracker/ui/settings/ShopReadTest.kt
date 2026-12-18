@@ -689,12 +689,12 @@ class ShopReadTest {
     }
 
     /**
-     * A read gives a parcel it finds in Peek the shop's name where it names none, and the items its note lacks, counted:
-     * once on this device, and again with the next read where it didn't reach the server.
+     * A read gives a parcel it finds in Peek the shop's name where it names none, counted, and leaves its note: once on this
+     * device, and again with the next read where it didn't reach the server.
      */
     @Test
     fun aReadDescribesTheParcelsItFindsInPeekOnce() {
-        val parcel = DemoCards.parcels().first()
+        val parcel = DemoCards.parcels().first { it.fromShop == null }
         shownBefore()
         read(FakeShop.pages(carrierNumber = parcel.trackingNumber)) { describeFailure = IOException("Offline") }
         assertTrue(source.descriptions.isEmpty())
@@ -704,8 +704,7 @@ class ShopReadTest {
         source.describeFailure = null
         tap(SHOP_IMPORT_READ_NOW)
         repeat(10) { settle() }
-        val note = listOfNotNull(parcel.note?.trim()?.ifEmpty { null }, KETTLE_NAME).joinToString("\n\n")
-        assertEquals(listOf(Triple(parcel.id, if (parcel.fromShop == null) "Amazon" else null, note)), source.descriptions)
+        assertEquals(listOf(Triple<UUID, String?, String?>(parcel.id, "Amazon", null)), source.descriptions)
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-described"))
         press(SHOP_READ_NOT_NOW)
 
@@ -715,9 +714,8 @@ class ShopReadTest {
     }
 
     /**
-     * A parcel a read adds is described as it goes in: the kettle's and the tea's, whose names are their items cut short,
-     * have the full names in their notes; the shop is named on each; an order kept without a number isn't a parcel to
-     * describe.
+     * A parcel a read adds is described as it goes in: the shop is named on the kettle's and the tea's, whose names are
+     * their items cut short, and their notes stay empty; an order kept without a number isn't a parcel to describe.
      */
     @Test
     fun aParcelAddedByAReadIsDescribedAsItGoesIn() {
@@ -725,7 +723,7 @@ class ShopReadTest {
         val kettleParcel = source.parcels.value.single { it.trackingNumber == CARRIER_NUMBER }
         val teaParcel = source.parcels.value.single { it.trackingNumber == AMAZON_NUMBER }
         assertEquals(
-            listOf(Triple(kettleParcel.id, "Amazon", KETTLE_NAME), Triple<UUID, String?, String?>(teaParcel.id, "Amazon", TEA)),
+            listOf(Triple<UUID, String?, String?>(kettleParcel.id, "Amazon", null), Triple<UUID, String?, String?>(teaParcel.id, "Amazon", null)),
             source.descriptions,
         )
         assertEquals(listOf<String?>("amazon.fr", "amazon.fr"), counted("shop-import-described"))

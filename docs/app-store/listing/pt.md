@@ -74,15 +74,8 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Marcar como entregue: quando uma encomenda já te chegou, mas a transportadora nunca o indicou, marca-a tu. Escolhe «Marcar como entregue» no menu ••• da encomenda, toca em «Já a recebeste? Marcar como entregue» numa encomenda que ficou sem novidades, ou seleciona «Já chegou» depois de «Acertei nesta?», com «Anular» logo ali. Se a transportadora registar a encomenda mais tarde, a última palavra é dela.
-• Importar de lojas, nas Definições: inicia sessão na tua conta Amazon, AliExpress, eBay, Shein ou Temu sem sair do Peek, e ele lê os teus pedidos e propõe-te as respetivas encomendas em cartões iguais aos da tua lista, mesmo antes de serem enviadas. As encomendas que adicionas, e as que já estão no Peek, ficam associadas à respetiva loja, e a nota de cada uma indica os nomes dos artigos que contém. Se, ao adicionares uma encomenda, escreveres o número de pedido de uma loja, ou um número que só se segue na tua conta Amazon, o Peek propõe-te «Importar de Amazon». Sempre que abres o Peek, ele volta a procurar, e a tua lista mostra «2 encomendas novas de Amazon · Ver»; toca num site ligado para veres o que ele encontrou da última vez. Podes ligar vários sites da Amazon, com ou sem conta do Peek.
-• Os pedidos de uma loja ganham as cores dela e dizem em que ponto estão, e por baixo do nome de uma encomenda de uma loja aparece «Encomenda Amazon». Quando uma encomenda deixa de receber atualizações da loja, o cartão e a página da encomenda explicam porquê e o que fazer.
-• Um pedido sem número de seguimento agora arquiva-se, restaura-se e elimina-se como uma encomenda, e «Deslizar um cartão para a esquerda», nas Definições, permite escolher entre «Arquivar» e «Eliminar». O Peek pergunta antes de eliminar algo de vez.
-• Novo «Código postal de entrega» nas Definições: o Peek passa-o às transportadoras que precisam de um código postal ou que mostram mais com ele, como a DPD.
-• O Peek IA pronuncia-se sobre mais encomendas e, quando um dia se destaca, indica-o: «esta semana, mais provável amanhã».
-• Quando uma transportadora escreve antecipadamente o percurso de uma encomenda, o Peek mostra o plano e a data indicando que não são um registo real, e deixa de verificar 30 dias depois dessa data se não chegar nada real: o cartão diz «O Peek deixou de verificar».
-• Quando a tua resposta a «Acertei nesta?» aponta para um problema na entrega, o Peek diz-te que transportadora contactar.
-• As ligações curtas de partilha da Amazon (a.co, amzn.eu) agora adicionam a respetiva encomenda.
-• «Ponto nas encomendas atualizadas» fica agora desativado até o ativares.
-• O Peek conhece mais 92 transportadoras. Quando o início de sessão com a Apple ou a Google falha, agora diz-te para tentares novamente ou iniciares sessão com e-mail. Além disso, o Peek faz uma segunda tentativa antes de dizer que está indisponível.
+• «Importar de lojas» volta a ler os teus pedidos da AliExpress e da Shein. Os dois sites mudaram as páginas que mostram no telemóvel, por isso o Peek abre-os agora como o faria o navegador de um computador. Onde diziam «Em pausa enquanto o Peek resolve isto», estão de volta.
+• Com um número Amazon começado por TBR ou TBAU, «Abrir os meus pedidos Amazon» abre agora amazon.com.br ou amazon.com.au, onde está esse pedido, em vez de amazon.com.
+• Uma encomenda vinda de «Importar de lojas» indica agora apenas a sua loja: a nota já não fica com os títulos longos dos artigos.
+• O Peek reconhece mais transportadoras pelos números de seguimento, e os seus widgets usam menos memória.
 ```

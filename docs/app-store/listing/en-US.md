@@ -76,15 +76,8 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• Mark as delivered: when a parcel has reached you but its carrier never said so, mark it yourself. Choose “Mark as delivered” in the parcel’s ••• menu, tap “Already have it? Mark as delivered” on a parcel that has gone quiet, or pick “It has arrived” after “Did I get this one right?”, with Undo right there. If the carrier scans the parcel afterwards, its word wins.
-• Import from shops, in Settings: sign in to Amazon, AliExpress, eBay, Shein or Temu inside Peek, and it reads your orders and offers their packages as cards like the ones in your list, even before they ship. Packages you add, and those already in Peek, get their shop and, in their note, the names of the items inside. When you add a parcel and type a shop’s order number, or a number only your Amazon account can track, Peek offers “Import from Amazon”. Each time you open Peek it looks again, and your list shows “2 new Amazon packages · Review”; tap a connected site to see what it last found. You can connect several Amazon sites, with or without a Peek account.
-• Orders from a shop wear its colours and say where they stand, and a shop’s parcel says “From Amazon” under its name. When a parcel’s updates from a shop stop, its card and page say why and what to do.
-• An order without a tracking number now archives, restores and deletes like a parcel, and “Swipe left on a card” in Settings chooses Archive or Delete. Peek asks before deleting anything for good.
-• New “Delivery postcode” in Settings: Peek gives it to carriers that need a postcode or show more with one, such as DPD.
-• Peek AI speaks up on more parcels, and when one day stands out it names it: “this week, most likely tomorrow”.
-• When a carrier writes a parcel’s route in advance, Peek shows its plan and date as no real scan, and stops checking 30 days after that date if nothing real comes: the card says “Peek stopped checking”.
-• When your answer to “Did I get this one right?” hints at a delivery problem, Peek names the carrier to contact.
-• Amazon’s short share links (a.co, amzn.eu) now add their parcel.
-• “Dot on updated parcels” is now off until you switch it on.
-• Peek knows 92 more carriers. A failed Apple or Google sign-in now says to try again or sign in with email, and Peek asks once more before saying it can’t be reached.
+• Import from shops reads your AliExpress and Shein orders again. Both sites changed the pages they show a phone, so Peek now opens them as a computer’s browser would. Where they said “Paused while Peek fixes it”, they’re back.
+• For an Amazon number starting TBR or TBAU, “Open my Amazon orders” now opens amazon.com.br or amazon.com.au, where that order is, instead of amazon.com.
+• A parcel from Import from shops now just names its shop: its note no longer gets the items’ long titles.
+• Peek recognises more carriers from their tracking numbers, and its widgets use less memory.
 ```

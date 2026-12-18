@@ -74,15 +74,8 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Als zugestellt markieren: Ist ein Paket bei dir angekommen, ohne dass sein Paketdienst es je gemeldet hat, markiere es selbst. Wähle im •••-Menü des Pakets „Als zugestellt markieren“, tippe bei einem Paket, um das es still geworden ist, auf „Schon da? Als zugestellt markieren“, oder antworte auf „Liege ich hier richtig?“ mit „Es ist schon da“; „Rückgängig“ ist gleich daneben. Scannt der Paketdienst das Paket danach, hat er das letzte Wort.
-• Aus Shops importieren, in den Einstellungen: Melde dich direkt in Peek bei Amazon, AliExpress, eBay, Shein oder Temu an, dann liest Peek deine Bestellungen und bietet dir ihre Pakete als Karten an, wie du sie aus deiner Liste kennst, schon bevor sie verschickt werden. Pakete, die du hinzufügst, und solche, die schon in Peek sind, bekommen ihren Shop zugeordnet, und in ihrer Notiz stehen die Namen der enthaltenen Artikel. Gibst du beim Hinzufügen eines Pakets die Bestellnummer eines Shops oder eine Nummer ein, die sich nur in deinem Amazon-Konto verfolgen lässt, bietet dir Peek „Aus Amazon importieren“ an. Bei jedem Öffnen schaut Peek erneut nach, und deine Liste zeigt „2 neue Pakete von Amazon · Ansehen“; tippe auf eine verbundene Website, um zu sehen, was Peek dort zuletzt gefunden hat. Du kannst mehrere Amazon-Websites verbinden, mit oder ohne Peek-Konto.
-• Bestellungen aus einem Shop tragen seine Farben und zeigen, wie weit sie sind, und unter dem Namen eines Pakets aus einem Shop steht „Von Amazon“. Kommen zu einem Paket keine Updates vom Shop mehr, sagen seine Karte und seine Seite, warum und was zu tun ist.
-• Eine Bestellung ohne Sendungsnummer lässt sich jetzt wie ein Paket archivieren, wiederherstellen und löschen, und mit „Karte nach links wischen“ in den Einstellungen wählst du zwischen „Archivieren“ und „Löschen“. Peek fragt nach, bevor etwas endgültig gelöscht wird.
-• Neu in den Einstellungen: „Postleitzahl der Lieferadresse“. Peek gibt sie an Paketdienste weiter, die eine Postleitzahl brauchen oder mit ihr mehr zeigen, etwa DPD.
-• Peek AI meldet sich bei mehr Paketen zu Wort und nennt einen Tag, wenn einer heraussticht: „diese Woche, am ehesten morgen“.
-• Schreibt ein Paketdienst den Weg eines Pakets im Voraus, zeigt Peek dessen Plan und Datum an und macht klar, dass das kein echter Scan ist. Kommt bis 30 Tage nach diesem Datum nichts Echtes, prüft Peek nicht mehr, und auf der Karte steht „Peek prüft nicht mehr“.
-• Deutet deine Antwort auf „Liege ich hier richtig?“ auf ein Problem mit der Zustellung hin, nennt dir Peek den Paketdienst, an den du dich wenden kannst.
-• Kurze Amazon-Links zum Teilen (a.co, amzn.eu) fügen jetzt ihr Paket hinzu.
-• „Punkt bei aktualisierten Paketen“ ist jetzt aus, bis du ihn einschaltest.
-• Peek kennt 92 weitere Paketdienste. Schlägt die Anmeldung mit Apple oder Google fehl, rät Peek jetzt, es erneut zu versuchen oder dich mit E-Mail anzumelden. Außerdem unternimmt Peek einen zweiten Versuch, bevor es meldet, dass es nicht erreichbar ist.
+• „Aus Shops importieren“ liest deine AliExpress- und Shein-Bestellungen wieder. Beide Websites haben ihre Seiten fürs Handy geändert, deshalb öffnet Peek sie jetzt so, wie es der Browser eines Computers täte. Wo bei ihnen „Pausiert, bis Peek es behoben hat“ stand, sind sie wieder da.
+• Bei einer Amazon-Nummer, die mit TBR oder TBAU beginnt, führt „Meine Amazon-Bestellungen öffnen“ jetzt zu amazon.com.br oder amazon.com.au, wo diese Bestellung liegt, statt zu amazon.com.
+• Ein Paket, das über „Aus Shops importieren“ kommt, nennt jetzt nur noch seinen Shop: Seine Notiz bekommt nicht mehr die langen Namen der Artikel.
+• Peek erkennt mehr Paketdienste an ihren Sendungsnummern, und seine Widgets brauchen weniger Arbeitsspeicher.
 ```

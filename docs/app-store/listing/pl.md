@@ -74,15 +74,8 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Oznacz jako dostarczoną: gdy przesyłka do ciebie dotarła, ale przewoźnik nigdy tego nie podał, oznacz ją samodzielnie. Wybierz „Oznacz jako dostarczoną” w menu ••• przesyłki, stuknij „Już masz? Oznacz jako dostarczoną” przy przesyłce, która zamilkła, albo po pytaniu „Dobrze to odczytałem?” wybierz „Już dotarła”, a przycisk „Cofnij” masz tuż obok. Jeśli przewoźnik zeskanuje przesyłkę później, ostatnie słowo należy do niego.
-• Import ze sklepów w Ustawieniach: zaloguj się do Amazon, AliExpress, eBay, Shein lub Temu bez wychodzenia z Peek, a Peek odczyta twoje zamówienia i zaproponuje ich przesyłki jako karty takie jak na twojej liście, nawet zanim zostaną wysłane. Przesyłki, które dodasz, i te, które już są w Peek, zostają przypisane do swojego sklepu, a w ich notatce pojawiają się nazwy zawartych w nich produktów. Gdy przy dodawaniu przesyłki wpiszesz numer zamówienia ze sklepu albo numer, który da się śledzić tylko na twoim koncie Amazon, Peek zaproponuje „Importuj z serwisu Amazon”. Przy każdym otwarciu Peek sprawdza ponownie, a na twojej liście pojawia się „Amazon: 2 nowe przesyłki · Zobacz”; stuknij połączoną stronę, by zobaczyć, co Peek znalazł na niej ostatnio. Możesz połączyć kilka stron Amazon, z kontem Peek lub bez niego.
-• Zamówienia ze sklepu mają jego kolory i pokazują, na jakim są etapie, a pod nazwą przesyłki ze sklepu widnieje „Sklep: Amazon”. Gdy ze sklepu przestają napływać aktualizacje przesyłki, jej karta i strona wyjaśniają, dlaczego tak jest i co zrobić.
-• Zamówienie bez numeru śledzenia można teraz archiwizować, przywracać i usuwać tak jak przesyłkę, a opcja „Przesunięcie karty w lewo” w Ustawieniach pozwala wybrać „Archiwizuj” lub „Usuń”. Peek zapyta, zanim coś trwale usunie.
-• Nowość w Ustawieniach: „Kod pocztowy odbiorcy”. Peek przekazuje go przewoźnikom, którzy potrzebują kodu pocztowego albo pokazują z nim więcej, takim jak DPD.
-• Peek AI zabiera głos przy większej liczbie przesyłek, a gdy któryś dzień się wyróżnia, wskazuje go: „w tym tygodniu, najpewniej jutro”.
-• Gdy przewoźnik z góry zapisuje trasę przesyłki, Peek pokazuje jego plan i datę z zaznaczeniem, że to nie prawdziwy skan, i przestaje sprawdzać 30 dni po tej dacie, jeśli nic prawdziwego nie nadejdzie: na karcie widać wtedy „Peek przestał sprawdzać”.
-• Gdy twoja odpowiedź na „Dobrze to odczytałem?” wskazuje na problem z doręczeniem, Peek podpowie, z którym przewoźnikiem się skontaktować.
-• Krótkie linki do udostępniania z Amazon (a.co, amzn.eu) dodają teraz swoją przesyłkę.
-• „Kropka przy zaktualizowanych przesyłkach” jest teraz wyłączona, dopóki jej nie włączysz.
-• Peek zna 92 kolejnych przewoźników. Po nieudanym logowaniu przez Apple lub Google pojawia się teraz podpowiedź, by spróbować ponownie albo zalogować się przez e-mail. Ponadto Peek ponawia próbę, zanim poinformuje, że nie można się z nim połączyć.
+• „Import ze sklepów” znów odczytuje twoje zamówienia z AliExpress i Shein. Oba serwisy zmieniły strony, które pokazują na telefonie, więc Peek otwiera je teraz tak, jak zrobiłaby to przeglądarka na komputerze. Tam, gdzie widniało „Wstrzymano, dopóki Peek tego nie naprawi”, znów są dostępne.
+• Przy numerze Amazon zaczynającym się od TBR lub TBAU przycisk „Otwórz moje zamówienia Amazon” otwiera teraz amazon.com.br lub amazon.com.au, gdzie znajduje się to zamówienie, zamiast amazon.com.
+• Przesyłka dodana przez „Import ze sklepów” podaje teraz tylko swój sklep: do jej notatki nie trafiają już długie nazwy produktów.
+• Peek rozpoznaje więcej przewoźników po numerach śledzenia, a jego widżety zużywają mniej pamięci.
 ```

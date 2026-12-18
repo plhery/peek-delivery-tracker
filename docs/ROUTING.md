@@ -1264,7 +1264,9 @@ A parcel often changes carrier at the border. The origin history is always kept.
 - The partner is only adopted once its own adapter (no required inputs) returns dated,
   fresh progress: a scan no older than the origin's newest. A partner's time on a whole
   minute is compared to the minute, since a partner relaying the origin's scans may keep
-  only their minute (CTT's copies of Royal Mail's). Without a summary stage, its newest dated
+  only their minute (CTT's copies of Royal Mail's). A partner that dates a scan by its day alone
+  (Česká pošta, Israel Post, Colis Privé) is compared by day, on its own clock, for adoption and
+  for the `listed` and `held` markers below; no time of day is made up for it. Without a summary stage, its newest dated
   scan that states a stage or whose wording reads as one tells whether it has the parcel: newer
   scans no rule reads yet do not hide the progress before them, and do not turn a pre-advice
   into a scan. A partner whose only input is optional

@@ -8836,6 +8836,41 @@ describe('TrackingSyncService', () => {
     }
   });
 
+  it('compares a partner that dates its scans by the day alone to the origin’s newest day, on the partner’s clock', async () => {
+    // Česká pošta keeps the calendar day of a scan and no clock: DHL failed to deliver the item, which now waits at a post
+    // office. The origin's 08:40 is 08:40 in Prague too.
+    const origin: CarrierResult = { status: 'exception', current_stage: 'failed_attempt', delivery_carrier: 'ceska-posta',
+      destination_country: 'CZ', last_update: '2026-12-18T08:40:00+01:00', timezone: 'Europe/Berlin',
+      events: [{ time: '2026-12-18T08:40:00+01:00', description: 'Delivery attempt failed', stage: 'failed_attempt' },
+        { time: '2026-12-10T10:00:00+01:00', description: 'Posted', stage: 'in_transit' }] };
+    for (const [day, stage, active, marks] of [
+      ['2026-12-18', 'ready_for_pickup', 'ceska-posta', {}],
+      // Older than the origin's news: not adopted, but it has the parcel.
+      ['2026-12-17', 'ready_for_pickup', undefined, { held: true }],
+      // Before the origin's first scan: a reused number's earlier item.
+      ['2026-12-01', 'ready_for_pickup', undefined, {}],
+      // On record without a scan of its own, on the origin's day: announced.
+      ['2026-12-18', 'registered', undefined, { listed: true, announced: true, held: true }],
+    ] as const) {
+      const client = fakeClient();
+      const adapter = { fetch: vi.fn(async (carrier: string): Promise<CarrierResult> => carrier === 'ceska-posta'
+        ? { status: stage === 'registered' ? 'pending' : 'in_transit', current_stage: stage, last_update: null, last_update_local: day,
+          ...(stage === 'ready_for_pickup' ? { pickup_point: 'Praha 1' } : {}),
+          events: [{ local_time: day, description: stage === 'registered' ? 'Data received' : 'Item ready for pickup', stage }] }
+        : origin) };
+      await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-12-18T09:00:00Z'))
+        .syncPackage({ id: 'day-only-partner', carrier: 'dhl', tracking_number: 'CP123456785DE' }, { trigger: 'scheduled' });
+      expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['dhl', 'ceska-posta']);
+      const data = client.updatePackage.mock.calls.at(-1)![1].carrier_data as JsonObject;
+      expect(data.active_tracking_carrier).toBe(active);
+      if (!active) {
+        const probe = data.delivery_probe as JsonObject;
+        expect({ listed: probe.listed, announced: probe.announced, held: probe.held })
+          .toEqual({ listed: undefined, announced: undefined, held: undefined, ...marks });
+      }
+    }
+  });
+
   it.each([
     // A partner can leave its newest scans unstaged, with no summary: the scans before them still show it has the parcel.
     ['holds unstaged scans after a staged one', [['17:30', 'Admitted at the sorting centre', 'in_transit'], ['17:45', 'Code X12'], ['17:51', 'Status 63']], 'swiss-post', false],

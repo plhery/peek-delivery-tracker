@@ -499,6 +499,17 @@ function earliestResultTime(result: CarrierResult, carrierId: string): number {
   return times.length ? Math.min(...times) : 0;
 }
 
+/**
+ * The newest day, up to `today`, a result gives a scan or its summary without an instant: a bare date, or a wall clock
+ * in no zone (`scanDay`, `clockDay`). '' without one. A partner that keeps only the day of its scans (Česká pošta,
+ * Israel Post, Colis Privé) dates every row so.
+ */
+function newestScanDay(result: CarrierResult, today: string): string {
+  return [{ time: result.last_update, local_time: (result as JsonObject).last_update_local }, ...(result.events ?? [])]
+    .map((row) => scanDay(row as JsonObject) ?? clockDay(row as JsonObject) ?? '')
+    .reduce((newest, day) => (day > newest && day <= today ? day : newest), '');
+}
+
 function previousDeliveryProbe(parcel: JsonObject, carrier: string, number: string): DeliveryProbe | null {
   const data = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
   const stored = data.delivery_probe;
@@ -4586,19 +4597,28 @@ export class TrackingSyncService {
             Date.parse(routingState(parcel).last_event_at || '') || 0);
           const terminal = ['delivered', 'returned'].find((stage) => stage === resultStage(origin) || stage === parcel.current_stage);
           const deliveryTime = latestResultTime(delivery, candidate.carrier);
+          // A partner that keeps only the day of its scans (Česká pošta) is compared by day, on its own clock: no
+          // instant is made up from a day.
+          const zone = resultTimezone(candidate.carrier, delivery);
+          const dayOf = (time: number) => time > 0 ? DateTime.fromMillis(time, { zone }).toISODate() ?? '' : '';
+          const deliveryDay = newestScanDay(delivery, dayOf(this.now().getTime()));
+          const dated = deliveryTime > 0 || deliveryDay !== '';
           const deliveryStage = partnerStage(delivery, candidate.carrier);
           // Origin feeds sometimes re-stamp the partner's local completion
           // time with another offset. Explicit, same-day terminal agreement
           // confirms the route without rewriting either provider's timestamps.
           const sameCompletion = terminal && resultStage(origin) === terminal
-            && deliveryStage === terminal && deliveryTime > 0 && originTime > 0
-            && new Date(deliveryTime).toISOString().slice(0, 10) === new Date(originTime).toISOString().slice(0, 10)
-            && new Date(watermark).toISOString().slice(0, 10) === new Date(originTime).toISOString().slice(0, 10);
+            && deliveryStage === terminal && originTime > 0
+            && ((deliveryTime > 0
+              && new Date(deliveryTime).toISOString().slice(0, 10) === new Date(originTime).toISOString().slice(0, 10)
+              && new Date(watermark).toISOString().slice(0, 10) === new Date(originTime).toISOString().slice(0, 10))
+              || (deliveryDay !== '' && deliveryDay === dayOf(originTime) && dayOf(watermark) === dayOf(originTime)));
           const scanned = delivery.status !== 'pending' && !['pending', 'registered'].includes(deliveryStage ?? 'pending');
           // A partner relaying the origin's scans may keep only their minute (CTT's copy of Royal
-          // Mail's departure): a time on a whole minute is compared to the minute.
-          const fresh = deliveryTime >= (deliveryTime % 60_000 === 0 ? watermark - watermark % 60_000 : watermark);
-          if (scanned && (candidate.basis !== 'destination' || deliveryTime > 0)
+          // Mail's departure): a time on a whole minute is compared to the minute, and a day to the day.
+          const fresh = deliveryTime >= (deliveryTime % 60_000 === 0 ? watermark - watermark % 60_000 : watermark)
+            || (deliveryDay !== '' && deliveryDay >= dayOf(watermark));
+          if (scanned && (candidate.basis !== 'destination' || dated)
             && resultHasUpdate(delivery) && (fresh || sameCompletion)
             && (!terminal || deliveryStage === terminal)) {
             // The local delivery hides the origin failure from the router, which reports every other one.
@@ -4623,12 +4643,13 @@ export class TrackingSyncService {
           }
           // It has the parcel on record and no scan yet: the record the earlier carrier sent ahead. With news of
           // its own, its first scan comes next.
-          if (!scanned && deliveryTime > 0) Object.assign(probe, { listed: true }, fresh ? { announced: true, misses: 1 } : {});
+          if (!scanned && dated) Object.assign(probe, { listed: true }, fresh ? { announced: true, misses: 1 } : {});
           // Either way it has the parcel, unless its answer predates the origin's first scan (a reused number's
           // earlier parcel); an origin with no dated scan can't tell. India Post's EMS items in Germany: DHL scans
           // them, and India Post relays a later German scan, so the origin stays followed and the card names DHL.
           const originFirst = earliestResultTime(origin, carrierId);
-          if (deliveryTime > 0 && originFirst > 0 && deliveryTime >= originFirst) probe.held = true;
+          if (originFirst > 0 && ((deliveryTime > 0 && deliveryTime >= originFirst)
+            || (deliveryDay !== '' && deliveryDay >= dayOf(originFirst)))) probe.held = true;
         } catch (error) {
           fallbackError = errorType(error);
           // The probe gives a partner no input but a postcode (fetchHandoff): a partner asking for

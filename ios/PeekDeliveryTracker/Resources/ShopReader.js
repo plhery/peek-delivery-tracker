@@ -387,10 +387,15 @@
     return found;
   }
 
+  /** The stage a status line says in the words of the rules' `stages`, or null. */
+  function wordsStage(text) {
+    var stage = stageByWords(text, (read.orders || {}).stages);
+    return ORDER_STAGES.indexOf(stage) >= 0 ? stage : null;
+  }
+
   /** The stage an order card's status line says in the words of the rules' `stages`, or null. */
   function cardStage(card) {
-    var stage = stageByWords(first(card, (read.orders || {}).status, 120), (read.orders || {}).stages);
-    return ORDER_STAGES.indexOf(stage) >= 0 ? stage : null;
+    return wordsStage(first(card, (read.orders || {}).status, 120));
   }
 
   /**
@@ -433,7 +438,8 @@
         var parsed = dayOf(clean(placed, 120) || '', locales(null), zone);
         day = parsed ? parsed.year + '-' + pad(parsed.month + 1) + '-' + pad(parsed.day) : null;
       }
-      var stage = stageAt(entry, rule.stage, ORDER_STAGES);
+      var stage = rule.stage && rule.stage.words === true ? wordsStage(textAt(entry, rule.stage.path, 120))
+        : stageAt(entry, rule.stage, ORDER_STAGES);
       var found = { order: order, placed: day, items: textsAt(entry, rule.items, MOST_ORDER_ITEMS), packages: [], nothing: false };
       if (stage) found.stage = stage;
       var seen = {};

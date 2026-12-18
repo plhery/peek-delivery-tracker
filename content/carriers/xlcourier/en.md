@@ -15,7 +15,7 @@ Find your tracking number in the retailer's dispatch email, SMS notification or 
 | Format (invented) | What it is |
 | --- | --- |
 | `XLC48291736405` | Standard XLCourier waybill: `XLC` followed by 10 to 12 digits (13 to 15 characters total), named XLCourier straight away. |
-| `ZX48291736` | Alternate 10-character XLCourier code (`ZX` and 8 digits): paste an `xlcourier.com` tracking link, or pick XLCourier by hand. |
+| `ZX48291736` | Alternate 10-character XLCourier code (`ZX` and 8 digits), a shape other carriers use too: type it in the box on this page, paste an `xlcourier.com` tracking link, or pick XLCourier by hand. |
 
 Peek drops spaces, dots and hyphens from every tracking number before checking it. If your bulky UK delivery is carried by another large-parcel network — such as [XDP](carrier:xdp), [Parcelforce Worldwide](carrier:parcelforce) or [APC Overnight](carrier:apc-overnight) — check [tracking number formats](guide:tracking-number-formats) to identify its prefix.
 
@@ -57,8 +57,7 @@ Because the retailer or e-commerce seller is XLCourier's contracting client, not
 As read on [XLCourier Contact Us](https://www.xlcourier.com/contactUs) on 18 December 2026:
 
 - **UK customer service:** `customerservice@xlcourier.com`, phone `07476 947927`, Unit 40, Holly Park Industrial Estate, Spitfire Road, Birmingham, B24 9PB, United Kingdom.
-- **Germany customer service:** `decustomerservice@xlcourier.com`, phone `+49 177 5831818` (`49177 5831818`), Halskestraße 26, 40880 Ratingen, Germany.
-- **Additional channels:** live chat, WhatsApp, SMS and email support noted on [xlcourier.com](https://www.xlcourier.com/).
+- **Germany customer service:** `decustomerservice@xlcourier.com`, phone `+49 177 5831818`, Halskestraße 26, 40880 Ratingen, Germany.
 
 The message form on XLCourier's Contact Us page asks for a company name, pickup postcode and estimated weekly parcel volume for a business quotation from XLCourier's sales team; for an individual parcel enquiry, email or call the UK or Germany customer service contacts above.
 
@@ -66,19 +65,19 @@ The message form on XLCourier's Contact Us page asks for a company name, pickup 
 
 ## Track an XLCourier parcel with Peek
 
-[Peek](/) names XLCourier straight away for `XLC` followed by 10 to 12 digits (`XLC48291736405`, invented), and reads tracking links from `xlcourier.com` that carry the number for both `XLC` and `ZX` codes. On a bare `ZX` and 8-digit code (`ZX48291736`, invented), Peek asks [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it) rather than XLCourier unless a tracking service names XLCourier; tap "Change" while adding or "Change carrier" on a parcel you've already added and choose XLCourier (searching `XL Courier` or `XLC` finds it too).
+[Peek](/) names XLCourier straight away for `XLC` followed by 10 to 12 digits (`XLC48291736405`, invented), and reads tracking links from `xlcourier.com` that carry the number for both `XLC` and `ZX` codes. On a bare `ZX` and 8-digit code (`ZX48291736`, invented), Peek asks XLCourier first when you type it in the box on this page; anywhere else it asks carriers whose numbers share that shape, such as [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it), rather than XLCourier unless a tracking service names XLCourier. To file it under XLCourier yourself, tap "Change" while adding or "Change carrier" on a parcel you've already added and choose XLCourier (searching `XL Courier` or `XLC` finds it too).
 
 Peek can track only `XLC` and 10 to 12 digits, or `ZX` and 8 digits, at XLCourier; for any other number it says "XLCourier doesn’t issue numbers like this one".
 
-**What Peek shows.** Peek reads XLCourier's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), XLCourier's scan line with the reason for a failed visit (with phone numbers and email addresses stripped out) and the depot or hub an arrival line names. XLCourier gives each scan's time without a time zone: for parcels with a five-digit German postcode, Peek reads each scan on Germany's clock and shows it in your device's time zone; for parcels with a UK postcode (or no postcode), Peek keeps each scan as a local date and time.
+**What Peek shows.** Peek reads XLCourier's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), XLCourier's scan line with the reason for a failed visit (with phone numbers and email addresses stripped out) and the depot or hub an arrival line names. XLCourier gives each scan's time without a time zone: Peek reads each scan on Germany's clock for a parcel with a five-digit German postcode and on UK time otherwise, and shows it in your device's time zone.
 
 The recipient's full street address is never shown; while the parcel is on its way and XLCourier gives a UK or German postcode or a placed depot scan, your own map can end its route at the destination town (hidden on shared links). Peek shows no expected delivery date, weight, separate delivery time or delivering partner. Tap "Open the XLCourier website" to view the parcel on `xlcourier.com`.
 
-**How often Peek checks.** While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and hourly otherwise. On the day XLCourier shows `1000` (`Out for Delivery`), from 6 a.m. on the carrier's clock, those 10-minute checks speed up to every 2 minutes while XLCourier's own tracker answers — slowing to every 5 minutes after 4 hours with no new scan stored and returning to regular pace after 8 hours.
+**How often Peek checks.** While XLCourier's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day XLCourier shows `1000` (`Out for Delivery`), from 6 a.m. on the carrier's clock, those 10-minute checks speed up to every 2 minutes. They slow to every 5 minutes once Peek has stored no new scan for 4 hours, and return to the regular pace after 8 hours.
 
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), checks drop to hourly, and every 6 hours after seven days at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the delivery day while you have it open or notifications are on. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), checks drop to hourly, and every 6 hours after seven days at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. When notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
 
-**Waiting, quiet parcels and alerts.** Until XLCourier lists a first scan, Peek shows "Waiting for XLCourier"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily and weekly once a week has passed since you added it.
+**Waiting, quiet parcels and alerts.** Until XLCourier lists a first scan on a parcel filed under XLCourier, Peek shows "Waiting for XLCourier"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it.
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to XLCourier yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from XLCourier" link to XLCourier's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 

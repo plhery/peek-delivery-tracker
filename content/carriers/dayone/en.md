@@ -22,7 +22,7 @@ Peek drops spaces, dots and hyphens from every tracking number before checking i
 
 **Where to find it.** In the shop's shipping email or on your order page. If you can't find it, see [how to find your tracking number](guide:find-tracking-number).
 
-**On DayOne's tracker.** You can look up as many as 10 numbers at a time, one per line. The tracker only looks up numbers starting with `DOT0` or `DOT1`: any other number, such as a local post's, shows `Not found`. Next to the tracking number, a result can show a `Reference Number`, the shop's own reference for the order, and the country the parcel is going to.
+**On DayOne's tracker.** You can look up as many as 10 numbers at a time, one per line. The tracker only looks up numbers with `DOT0` or `DOT1` in them: any other number, such as a local post's, shows `Not found`. Next to the tracking number, a result can show a `Reference Number`, the shop's own reference for the order, and the country the parcel is going to.
 
 ## DayOne tracking statuses explained
 
@@ -73,7 +73,7 @@ DayOne publishes no rules for delivery attempts, notice cards or pickup points: 
 
 DayOne sends you to the shop. Its tracker says: "For all package logistics, lost items, refunds, and resending related issues, please contact the customer service of the ordering store."
 
-**`Not found`.** DayOne has nothing under the number yet. Check the number: `DOT` and 16 digits. If it's right, the order may not have been sent yet. Peek shows "Waiting for DayOne" and keeps checking. If DayOne still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and from then on checks it daily, and weekly once a week has passed since you added it. If nothing comes after a few days, ask the shop.
+**`Not found`.** DayOne has nothing under the number yet. Check the number: `DOT` and 16 digits. If it's right, the order may not have been sent yet. Peek shows "Waiting for DayOne" and keeps checking. If DayOne still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and from then on checks it daily, and then weekly once a week has passed since you added it. If nothing comes after a few days, ask the shop.
 
 **Only `Info received` or `Order processed by shipper`.** Nobody has scanned the parcel yet. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DayOne yet." If it stays like that for several days, ask the shop when it was sent.
 
@@ -96,17 +96,17 @@ DayOne's tracker gives no phone number, chat, contact form or street address (it
 
 ## Track a DayOne parcel with Peek
 
-[Peek](/) names DayOne straight away from `DOT` and 16 digits ("Detected carrier"). Tracking links from `dayonetrack.com` that carry the number work too. If Peek doesn't name DayOne for your number, tap "Change" while adding and pick DayOne under "All carriers" (searching `Day One` finds it too), or use "Change carrier" on a parcel you've already added. Peek can track only `DOT` and 16 digits at DayOne; for any other number it says "DayOne doesn’t issue numbers like this one".
+[Peek](/) names DayOne straight away from `DOT` and 16 digits ("Detected carrier"). Tracking links from `dayonetrack.com` that carry the number work too. To choose DayOne yourself, tap "Change" while adding and pick it under "All carriers" (searching `Day One` finds it too), or use "Change carrier" on a parcel you've already added. Peek can track only `DOT` and 16 digits at DayOne; for any other number it says "DayOne doesn’t issue numbers like this one".
 
-Peek reads DayOne's own tracker for `DOT0` and `DOT1` numbers alike — showing the status, each scan with its place, the destination country and (on `DOT0` parcels) the time of delivery. For a `DOT` number starting with any other digit (`DOT2` to `DOT9`), DayOne's own tracker has no lookup, so Peek asks tracking services instead. Tap "Open the DayOne website" to view the parcel on `dayonetrack.com`.
+Peek reads DayOne's own tracker for `DOT0` and `DOT1` numbers alike — showing the status, each scan with its place, the destination country and the time of delivery. For a `DOT` number starting with any other digit (`DOT2` to `DOT9`), DayOne's own tracker has no lookup, so Peek asks tracking services instead. While DayOne's tracker answers, "Open the DayOne website" opens the parcel on `dayonetrack.com`.
 
-On `DOT0` numbers, DayOne gives each scan the time-zone offset of its place, and Peek shows it in your device's time zone. On `DOT1` numbers, scans carry no offset and Peek keeps each scan's local date and time. Peek leaves out postcodes, the name of the person who took a delivered parcel, and the shop's `Reference Number`, and shows no expected delivery date or weight.
+On `DOT0` numbers, DayOne gives each scan the time offset of its place. On `DOT1` numbers it gives none, and Peek works out each scan's clock from its place or the scans around it (your country's once a scan says the parcel has arrived). Peek shows every time in your device's time zone. Peek leaves out postcodes, the name of the person who took a delivered parcel, and the shop's `Reference Number`, and shows no expected delivery date or weight.
 
 DayOne's tracker doesn't show the delivering company's number, but its lookup sometimes has it. Peek then asks that company too: your country's post for a 13-character postal number (two letters, nine digits, two letters), such as [Royal Mail](carrier:royal-mail), [USPS](carrier:usps), [Canada Post](carrier:canada-post), [An Post](carrier:an-post) or [Australia Post](carrier:australia-post), or the carrier the number's shape points to, such as [YunExpress](carrier:yunexpress) for a `YT` number. Once that carrier shows a scan at least as recent as DayOne's newest, Peek follows the parcel there, shows its number next to the `DOT` number and keeps DayOne's history.
 
-**How often Peek checks.** While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and hourly otherwise. On the day DayOne shows the parcel out for delivery, from 6 a.m. on the carrier's clock, those 10-minute checks speed up to every 2 minutes while DayOne's own tracker answers — slowing to every 5 minutes after 4 hours with no new scan stored and returning to regular pace after 8 hours.
+**How often Peek checks.** While DayOne's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DayOne shows the parcel out for delivery, from 6 a.m. local time, those 10-minute checks step up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. Through tracking services alone, Peek checks hourly, every 3 hours once the newest scan is a day old, and every 6 hours after seven days at "Label created"; on the delivery day, up to every 15 minutes while you have it open in Peek or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. Through tracking services alone, Peek checks hourly, every 3 hours once the newest scan is a day old, and every 6 hours after seven days at "Label created"; on the day the parcel is out for delivery, up to every 15 minutes while you have it open in Peek or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
 
 Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact DayOne or the shop for you.
 
@@ -126,10 +126,10 @@ DayOne has nothing under that number yet. Check that you typed `DOT` and all 16 
 
 ### Why are the times on DayOne's tracker out of order?
 
-Each scan shows the local time where it was made, with no time zone, and the tracker sorts the scans by those times. In the northern winter, Beijing is 8 hours ahead of London and 13 ahead of New York, so a scan in your country can look older than the last one in China. Sydney is 3 hours ahead of Beijing in the Australian summer, so scans there look newer. For `DOT0` parcels, Peek converts each scan's time to your device's time zone.
+Each scan shows the local time where it was made, with no time zone, and the tracker sorts the scans by those times. In the northern winter, Beijing is 8 hours ahead of London and 13 ahead of New York, so a scan in your country can look older than the last one in China. Sydney is 3 hours ahead of Beijing in the Australian summer, so scans there look newer. Peek shows each time in your device's time zone.
 
 :::sources
-- [DayOne: Dayone Tracking](https://www.dayonetrack.com/) – warehouse, not a courier; after-sales to the shop; privacy statement; business email (`info@dayone-shipping.com`); English and Chinese
+- [DayOne: Dayone Tracking](https://www.dayonetrack.com/) – warehouse, not a courier; after-sales to the shop; privacy statement; business email (`info@dayone-shipping.com`); English and Chinese; 10 numbers at a time; `DOT0` and `DOT1` lookups; statuses; result fields; times
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty since 1 July 2026 (until 1 July 2028), €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per item whatever the value, what an item is
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `DOT` + 16 digits shape, `dayonetrack.com` links, `DOT0` and `DOT1` lookups, scan wordings and codes, clocks, the delivering company's number, hand-over and what Peek reads and omits

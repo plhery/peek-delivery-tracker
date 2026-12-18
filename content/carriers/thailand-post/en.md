@@ -1,23 +1,23 @@
 ---
-title: Thailand Post tracking: TH S10 codes, EMS statuses & help
-description: Track a Thailand Post (ไปรษณีย์ไทย) parcel: 13-character TH S10 codes, domestic and EMS scan codes, COD remittance, customs clearance and 1545 Contact Center.
+title: Thailand Post tracking: TH codes, EMS statuses & help
+description: Track a Thailand Post (ไปรษณีย์ไทย) parcel: 13-character TH numbers, domestic and EMS scan codes, COD remittance, customs clearance and 1545 support.
 slug: thailand-post-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-18
 ---
 
-**Thailand Post** (*Thailand Post Co., Ltd.*, Thai *บริษัท ไปรษณีย์ไทย จำกัด*) is the national postal operator of Thailand ([thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en)). Serving domestic mail, registered parcels, EMS, Same Day, heavy LogisPost and cash-on-delivery (COD) across Thailand as well as international [EMS](carrier:ems) World, Registered, ePacket, Courier Post (up to 200 kg) and Courier Post Plus worldwide, Thailand Post provides public tracking at [track.thailandpost.co.th](https://track.thailandpost.co.th/) and international updates via [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update). You can look up a Thai postal shipment there or paste your 13-character `TH` tracking number into the box above.
+**Thailand Post** (*Thailand Post Co., Ltd.*, Thai *บริษัท ไปรษณีย์ไทย จำกัด*) is the national postal operator of Thailand ([thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en)). Serving domestic mail, registered parcels, EMS, Same Day, heavy LogisPost and cash-on-delivery (COD) across Thailand as well as international [EMS](carrier:ems) World, Registered, ePacket, Courier Post and Courier Post Plus worldwide, Thailand Post provides public tracking at [track.thailandpost.co.th](https://track.thailandpost.co.th/) and international updates via [international.thailandpost.com](https://sites.google.com/thailandpost.com/interthp/update). You can look up a Thai postal shipment there or paste your 13-character `TH` tracking number into the box above.
 
-## Thailand Post tracking numbers (13-character `TH` S10 format)
+## Thailand Post tracking numbers (13-character `TH` format)
 
-Tracked domestic and international Thailand Post items use 13-character Universal Postal Union (UPU) S10 codes: two uppercase service letters, 8 serial digits, 1 S10 check digit and the country code `TH`:
+Tracked domestic and international Thailand Post items use 13-character postal numbers: two uppercase service letters, 8 serial digits, 1 check digit and the country code `TH`:
 
 | Format (invented) | What it is |
 | --- | --- |
-| `EE482917367TH` | 13-character Thailand Post [EMS](carrier:ems) express item (`EE` prefix + 9 digits with valid S10 check digit + `TH`). |
-| `RR739184627TH` | 13-character Thailand Post registered mail or small packet (`RR` prefix + 9 digits with valid S10 check digit + `TH`). |
+| `EE482917367TH` | 13-character Thailand Post [EMS](carrier:ems) express item (`EE` prefix + 9 digits with valid check digit + `TH`). |
+| `RR739184627TH` | 13-character Thailand Post registered mail or small packet (`RR` prefix + 9 digits with valid check digit + `TH`). |
 
-Domestic Express/EMS, Registered (`R...TH`), ePacket (`L...TH`) and domestic parcel prefixes (`E`, `R`, `C`, `W`, etc. ending in `TH`) all follow the same 13-character S10 check-digit structure. Untracked ordinary letters without a 13-character barcode cannot be tracked online. See [tracking number formats](guide:tracking-number-formats).
+Domestic Express/EMS, Registered (`R...TH`), ePacket (`L...TH`) and domestic parcel prefixes (`E`, `R`, `C`, `W`, etc. ending in `TH`) all follow the same 13-character check-digit structure. Untracked ordinary letters without a 13-character barcode cannot be tracked online. See [tracking number formats](guide:tracking-number-formats).
 
 ## What Thailand Post tracking statuses mean
 
@@ -49,7 +49,7 @@ Thailand Post's tracker pairs UPU-aligned numeric `statusID` codes with English 
 
 ## Thailand Post customer service and 1545 Contact Center
 
-Official support channels published on [Thailand Post Contact Us](https://www.thailandpost.co.th/un/contact_thp/un/41) and [thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en):
+As read on 18 December 2026, official support channels published on [Thailand Post Contact Us](https://www.thailandpost.co.th/un/contact_thp/un/41) and [thailandpost.co.th](https://www.thailandpost.co.th/index.php?page=index&language=en):
 
 - **THP Contact Center (Thailand):** **`1545`** (general inquiries, item tracing and service complaints).
 - **Official contact & inquiry portal:** [thailandpost.co.th/un/contact_thp/un/41](https://www.thailandpost.co.th/un/contact_thp/un/41).
@@ -59,11 +59,17 @@ Official support channels published on [Thailand Post Contact Us](https://www.th
 
 ## Track a Thailand Post parcel with Peek
 
-[Peek](/) detects Thailand Post automatically as the sole candidate when you enter any valid 13-character `TH` S10 code (`EE482917367TH` or `RR739184627TH`, invented) and recognises pasted `track.thailandpost.co.th/?trackNumber=` tracking links directly. If you ever need to switch carriers manually (for example to compare your destination post's own scans once an export arrives abroad), tap "Change" while adding or "Change carrier" on the parcel screen.
+[Peek](/) detects Thailand Post automatically as the sole candidate when you enter any valid 13-character postal number ending in `TH` (`EE482917367TH` or `RR739184627TH`, invented) and recognises pasted tracking links from `track.thailandpost.co.th` that carry the number. If you ever need to switch carriers manually (for example to compare your destination post's own scans once an export arrives abroad), tap "Change" while adding or "Change carrier" on a parcel already added. Peek can track only a valid 13-character postal number ending in `TH` at Thailand Post; for any other number it says "Thailand Post doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.").
 
-Peek reads Thailand Post's tracker, and its other host when the first fails, and shows the stage ("Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), the scan's English wording, the post office and the delivery time. The status codes set the stage, and no Peek app shows them; the addressee's name shows under "Recipient" on your own parcel page, never on a shared link, and no app shows the name of whoever took the parcel. Thailand Post's own scans carry Bangkok's offset. A foreign post's EDI scan holds that office's wall clock, which Thailand Post stores as if it were Bangkok time, so Peek dates it on the office's time zone (Tokyo's for `TOKYO INTERNATIONAL`), a scan without a place on the zone of the scan beside it, and shows them all on your device's clock. Peek leaves out the driver's name, phone numbers, the signature and the masked contact note; Thailand Post gives no estimated delivery day.
+Until Thailand Post lists a first scan on a parcel filed under Thailand Post, Peek shows "Waiting for Thailand Post" while keeping up checks daily, and then weekly once a week has passed since you added it (and after two days with no record, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."). Once a parcel is filed under Thailand Post, tap "Open the Thailand Post website" to open the item on `track.thailandpost.co.th`.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day Thailand Post shows `31` (`Item out for physical delivery`), every 2 minutes from 6 a.m. on the newest scan's clock, while Thailand Post's tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Thailand Post's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek reads Thailand Post's tracker, and its other host when the first fails, and shows the stage ("Received by carrier", "In transit", "Out for delivery", "Ready for pickup", "Delivery attempted", "Needs attention", "Returned to sender", "Delivered"), the scan's English wording, the post office and the delivery time. The status codes set the stage, and no Peek app shows them; the addressee's name shows under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link, and no Peek app shows the name of whoever signed for or took the parcel.
+
+Thailand Post's own scans carry Bangkok's offset. A foreign post's EDI scan holds that office's wall clock, which Thailand Post stores as if it were Bangkok time, so Peek dates it on the office's time zone (Tokyo's for `TOKYO INTERNATIONAL`) and a scan without a place on the zone of the scan beside it. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no estimated delivery day, driver's name, phone numbers, signature or masked contact note.
+
+While Thailand Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Thailand Post shows the parcel out for delivery (`31`, `Item out for physical delivery`), from 6 a.m. on the newest scan's clock, Peek checks up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery.
+
+After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Thailand Post" link to Thailand Post's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
@@ -73,7 +79,7 @@ You can pick alert presets for "Every scan", "Important steps" or "Delivery only
 
 ### What does a Thailand Post tracking number look like?
 
-Thailand Post tracked items use 13-character UPU S10 codes starting with two service letters, followed by 9 digits (ending in a check digit) and `TH` — for example `EE482917367TH` for EMS or `RR739184627TH` for Registered mail (invented).
+Thailand Post tracked items use 13-character postal numbers starting with two service letters, followed by 9 digits (ending in a check digit) and `TH` — for example `EE482917367TH` for EMS or `RR739184627TH` for Registered mail (invented).
 
 ### What does code `36` (`Successfully transfer money to seller`) mean?
 
@@ -89,8 +95,8 @@ Call the THP Contact Center on **`1545`** in Thailand or use the official contac
 
 :::sources
 - [Thailand Post: Official Website](https://www.thailandpost.co.th/index.php?page=index&language=en) – *Thailand Post Co., Ltd.*, domestic/international EMS, Registered, Courier Post, LogisPost and COD services
-- [Thailand Post: Contact Us & THP Contact Center 1545](https://www.thailandpost.co.th/un/contact_thp/un/41) – official customer support, complaints portal and `1545` hotline (help URL linked by Peek)
+- [Thailand Post: Contact Us & THP Contact Center 1545](https://www.thailandpost.co.th/un/contact_thp/un/41) – official customer support, complaints portal and `1545` hotline
 - [Thailand Post: Public Tracker](https://track.thailandpost.co.th/) – official online tracking lookup
 - [Thailand Post: International Service Advisories](https://sites.google.com/thailandpost.com/interthp/update) – international tracking status and service notices
-- [Universal Parcel Scraper: thailand-post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/thailand-post) – `TH` S10 check-digit validation, dual-host failover, UPU-aligned `statusID` mapping (`3`–`36`, `57`), Bangkok vs. foreign EDI clocks and signatory extraction
+- [Universal Parcel Scraper: thailand-post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/thailand-post) – 13-character `TH` check-digit validation, dual-host failover, `statusID` mapping (`3`–`36`, `57`), Bangkok vs. foreign EDI clocks and omitted fields
 :::

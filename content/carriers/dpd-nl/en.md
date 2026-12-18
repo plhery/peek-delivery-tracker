@@ -3,7 +3,7 @@ title: DPD Netherlands tracking: statuses, delivery and contact
 description: Track a DPD parcel in the Netherlands: the 14-digit number, what DPD's statuses mean, delivery days, Parcel Points, missing parcels and who to call.
 slug: dpd-netherlands-tracking
 published: 2026-11-02
-updated: 2026-11-20
+updated: 2026-12-18
 ---
 
 DPD Netherlands is DPD (Nederland) B.V., the DPD company that delivers parcels in the Netherlands. Track a parcel with the 14-digit parcel number from DPD's email: on DPD's Track & Trace at dpd.nl, in the myDPD app, or in the box above.
@@ -18,7 +18,7 @@ DPD calls it the parcel number. It is in the email DPD sends you, and DPD's trac
 
 DPD's tracker also takes a reference number, such as the one on the driver's not-at-home notice. Peek doesn't: it needs the 14-digit parcel number.
 
-Fourteen digits are not only DPD Netherlands' shape. DPD companies in other countries use it too, such as [DPD Germany](carrier:dpd-de), [DPD UK](carrier:dpd-uk) and [DPD France](carrier:dpd-fr), and so do SEUR, BRT and Chronopost. If the shop's email names [PostNL](carrier:postnl) or [DHL eCommerce Netherlands](carrier:dhl-ecommerce-nl) instead, the number is theirs. No number at all? See [how to find your tracking number](guide:find-tracking-number).
+Fourteen digits are not only DPD Netherlands' shape. DPD companies in other countries use it too, such as [DPD Germany](carrier:dpd-de), [DPD UK](carrier:dpd-uk) and [DPD France](carrier:dpd-fr), and so do [SEUR](carrier:seur), [BRT](carrier:brt) and [Chronopost](carrier:chronopost). If the shop's email names [PostNL](carrier:postnl) or [DHL eCommerce Netherlands](carrier:dhl-ecommerce-nl) instead, the number is theirs. No number at all? See [how to find your tracking number](guide:find-tracking-number).
 
 ## What DPD Netherlands' tracking statuses mean
 
@@ -37,7 +37,7 @@ Peek reads DPD's steps in English. In the order a parcel usually meets them:
 | `Return to sender` | The parcel is going back to the sender. |
 | `Other tracking update` | A message from DPD with no step of its own. The parcel stays at the step it was at. |
 
-DPD gives Peek each step once, with its latest date and no place: the scans between steps, and earlier rounds of a step, are missing. Times are on Dutch time, unless DPD names another time zone.
+Without your delivery postcode, DPD gives Peek each step once, with its latest date and no place: the scans between steps, and earlier rounds of a step, are missing. With your delivery postcode, DPD unlocks its full verified scan history with places and wordings. Times are on Dutch time, unless DPD names another time zone.
 
 ## DPD delivery in the Netherlands: days, time slots and Parcel Points
 
@@ -85,7 +85,7 @@ For a missing or damaged parcel, DPD sends you to the shop or sender, which then
 
 ## DPD Netherlands contact and customer service
 
-Peek can't contact DPD or the shop for you. On DPD Netherlands' English contact page:
+Peek can't contact DPD or the shop for you. As read on 18 December 2026, on DPD Netherlands' English contact page:
 
 - **Phone:** 085-0022222 (local rate) for a parcel delivered in the Netherlands, Monday to Friday from 8 am to 5.30 pm, Saturday from 9 am to 5 pm, Dutch time. Have your 14-digit parcel number ready.
 - **Form:** the contact form for recipients, on the same page. It asks for the parcel number, your name, your postcode, your house number and your email.
@@ -97,15 +97,21 @@ DPD doesn't say whether its staff speak English.
 
 ## Tracking a DPD Netherlands parcel with Peek
 
-Paste the 14-digit number in [Peek](/). Other carriers use that shape, so Peek asks the likely ones, by your country (your phone's region, or on the web where you connect from). In the Netherlands it asks DPD Netherlands early. You see "DPD Netherlands has this parcel." once DPD places the parcel in the Netherlands. While DPD still places it in another country, Peek doesn't take it for DPD Netherlands': a parcel still in Germany, for example, may show as DPD Germany's, and Peek then follows it from there into the Netherlands. If you see "not found yet · Peek keeps checking", press "Change" and pick DPD Netherlands, or use "Change carrier" on a parcel already added. Paste it all the same: Peek follows more than 5,500 carriers.
+Paste the 14-digit number in [Peek](/). Other carriers use that shape, so Peek asks DPD Netherlands together with other likely networks — such as DPD Belgium, [DPD Switzerland](carrier:dpd-ch), [DPD Germany](carrier:dpd-de), [DPD France](carrier:dpd-fr) and [BRT](carrier:brt). You see "DPD Netherlands has this parcel." once DPD places the parcel in the Netherlands. While DPD still places it in another country, Peek doesn't take it for DPD Netherlands': a parcel still in Germany, for example, may show as [DPD Germany](carrier:dpd-de)'s, and Peek then follows it from there into the Netherlands. If you see "not found yet · Peek keeps checking", press "Change" and pick DPD Netherlands, or use "Change carrier" on a parcel already added.
 
-Paste the 14 digits alone: with a character added after them, Peek's carrier check leaves DPD Netherlands out. A myDPD link from www.dpdgroup.com/nl/ with `parcelNumber=` works too, and names DPD Netherlands straight away.
+Paste the 14 digits alone for automatic detection: with a character added after them, Peek's carrier check leaves DPD Netherlands out. Once you pick DPD Netherlands, Peek can track a 14-digit DPD parcel number (with or without its valid check character) or a 25-character shipment ID starting `MPS`, `EXP` or `B2C` followed by 14 digits and a valid `yyyymmdd` date; for any other number it says "DPD Netherlands doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). Tracking links from `dpdgroup.com` or `dpd.com` for the Netherlands that carry the number work too, and name DPD Netherlands straight away.
 
-Peek shows DPD's status, its steps in the words of the table above, the expected delivery day and the delivery time. DPD asks for your postcode to show more, and Peek doesn't send one, so DPD gives Peek its short summary. Peek therefore also asks tracking services, and shows their fuller history when one has it.
+Until DPD lists a first scan on a parcel filed under DPD Netherlands, Peek shows "Waiting for DPD Netherlands" while keeping up checks daily, and then weekly once a week has passed since you added it (and after two days with no record, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."). Once a parcel is filed under DPD Netherlands, tap "Open the DPD Netherlands website" to open the parcel on `dpdgroup.com`.
 
-Sometimes DPD Netherlands hands a parcel to DPD's company in another country: [DPD Germany](carrier:dpd-de), [DPD France](carrier:dpd-fr), [DPD UK](carrier:dpd-uk), [DPD Ireland](carrier:dpd-ie), [DPD Poland](carrier:dpd-pl), [DPD Portugal](carrier:dpd-pt), DPD Austria, [DPD Switzerland](carrier:dpd-ch), [SEUR](carrier:seur) in Spain or [BRT](carrier:brt) in Italy. Once DPD says the parcel is at a delivery depot in one of these countries, or further on, Peek asks that company with the same number. It follows that company once it has a scan as recent as DPD Netherlands' latest. Until then, Peek follows DPD Netherlands, and the parcel's card already names the company that delivers.
+An optional "Delivery postcode" field (3 to 12 letters and digits, with at least one digit) lets Peek unlock DPD's verified scan history with places and wordings, as well as the delivery window, sender name, weight and pickup point when DPD gives them; if DPD rejects the postcode, Peek falls back to the unverified summary. Without a postcode, DPD gives its short unverified summary (status, steps in the words of the table above, expected delivery day and delivery time), so Peek also asks tracking services and shows their fuller history when one has it. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks DPD up to every 10 minutes, and up to every 2 minutes on the day DPD scans the parcel out for delivery, from 6 a.m. Dutch time or, when DPD gives a window, from half an hour before it opens, whichever is later, while DPD's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It notifies you as you choose: "Every scan", "Important steps" or "Delivery only". To change the delivery, use myDPD.
+Sometimes DPD Netherlands hands a parcel to DPD's company in another country: [DPD Germany](carrier:dpd-de), [DPD France](carrier:dpd-fr), [DPD UK](carrier:dpd-uk), [DPD Ireland](carrier:dpd-ie), [DPD Poland](carrier:dpd-pl), [DPD Portugal](carrier:dpd-pt), [DPD Austria](carrier:dpd-at), [DPD Switzerland](carrier:dpd-ch), [SEUR](carrier:seur) in Spain or [BRT](carrier:brt) in Italy. Once DPD says the parcel is at a delivery depot in one of these countries, or further on, Peek asks that company with the same number. It follows that company once it has a scan as recent as DPD Netherlands' latest. Until then, Peek follows DPD Netherlands, and the parcel's card already names the company that delivers.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DPD Netherlands yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from DPD Netherlands" link to DPD Netherlands' contact page, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+
+While DPD Netherlands' own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DPD Netherlands shows the parcel out for delivery — from 6 a.m. Dutch time or, when DPD gives a window, from half an hour before it opens, whichever is later — Peek checks up to every 2 minutes, and without a delivery window slows to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When another DPD company takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It notifies you as you choose: "Every scan", "Important steps" or "Delivery only". To change the delivery, use myDPD.
 
 ## Questions about DPD tracking in the Netherlands
 
@@ -142,5 +148,5 @@ Yes. In myDPD, up to 30 minutes before delivery, you can choose another day, ano
 - [DPD Netherlands: Terms of use (PDF)](https://www.dpd.com/wp-content/uploads/sites/220/2022/01/Disclaimer-ENG-2022-01.pdf) – DPD (Nederland) B.V.
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per kind of product up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per kind of product whatever the value
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, the step wordings Peek shows, the hand-over to other DPD companies
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, optional Delivery postcode for verified scans, the step wordings Peek shows and the hand-over to other DPD companies
 :::

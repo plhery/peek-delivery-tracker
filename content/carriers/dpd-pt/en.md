@@ -3,7 +3,7 @@ title: DPD Portugal tracking: statuses, Pickup points and contact
 description: Track a DPD Portugal parcel with your 14-digit number: Portuguese statuses in English, Predict time window, 2,300 Pickup points & 72h lockers, and 21 854 6001.
 slug: dpd-portugal-tracking
 published: 2026-10-22
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
 Track a DPD Portugal parcel across mainland Portugal, Madeira and the Azores by pasting your 14-digit parcel number (often starting `0955` to `0988`) in the box above or on [tracking.dpd.pt/en](https://tracking.dpd.pt/en). Part of Geopost, DPD Portugal offers Predict one-hour delivery windows, about 2,300 Pickup shops and lockers (a locker, open around the clock, holds a parcel 72 hours), and customer support on 21 854 6001 or via its 24/7 chatbot Maria.
@@ -17,7 +17,7 @@ DPD normally emails you the parcel number. Missed the driver? The number is also
 | `09558473629104` | 14 digits starting 0955 to 0988: a DPD Portugal parcel number. |
 | `09558473629104S` | The same number with its check character, as printed on the label. |
 
-Other 14-digit numbers, with or without a check character, also fit [DPD UK](carrier:dpd-uk), [DPD Germany](carrier:dpd-de), Chronopost and other DPD networks, so check which carrier the shop's email names.
+Other 14-digit numbers, with or without a check character, also fit [DPD UK](carrier:dpd-uk), [DPD Germany](carrier:dpd-de), [Chronopost](carrier:chronopost) and other DPD networks, so check which carrier the shop's email names.
 
 If DPD answers `Não encontrámos resultados para …` ("we found no results for …"), it doesn't know the number yet. DPD asks you to check it against the email and try again, or to ask the sender.
 
@@ -79,7 +79,7 @@ DPD's tracker opens in Portuguese, with English and French versions. Peek shows 
 
 ## DPD Portugal contact number and customer service
 
-DPD Portugal's channels on its [contact page](https://www.dpd.com/pt/pt/ajuda/contactos/):
+As read on 18 December 2026, DPD Portugal's channels on its [contact page](https://www.dpd.com/pt/pt/ajuda/contactos/):
 
 - **Phone** 21 854 6001 for private customers (+351 21 854 6001 from abroad), Monday to Friday 8:30am to 7:30pm and Saturday 9am to 1pm (Lisbon time).
 - **Email** suporte.cliente@dpd.pt, and a **contact form** for requests and complaints, with a field for the parcel number.
@@ -91,11 +91,23 @@ The contact page, in Portuguese or English, doesn't say which languages the line
 
 ## Tracking a DPD Portugal parcel with Peek
 
-For 14 digits starting 0955 to 0988, with or without the check character, [Peek](/) asks the likely carriers, DPD Portugal first, and shows "DPD Portugal has this parcel." when DPD knows it. For another DPD number, paste it all the same: Peek follows more than 5,500 carriers. If DPD Portugal doesn't come up, pick it with "Change", or "Change carrier" on the parcel. tracking.dpd.pt/track-and-trace links with `reference=` work too, and dpd.com/pt/ or dpdgroup.com/pt/ links with `parcelNumber=`.
+For 14 digits starting `0955` to `0988`, with or without its valid check character, [Peek](/) asks DPD Portugal together with other likely DPD networks (such as [DPD Switzerland](carrier:dpd-ch), [DPD Germany](carrier:dpd-de) and [DPD France](carrier:dpd-fr), plus [Chronopost](carrier:chronopost) when the check character is present). If DPD Portugal and another asked network both answer, DPD Portugal wins automatically, and you see "DPD Portugal has this parcel." when DPD knows it. If none of them knows the number yet, Peek shows "Probably DPD Portugal" and "Waiting for DPD Portugal’s first scan", keeping up its regular checks for up to 30 days and changing after a week without a scan to "DPD Portugal still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
 
-Peek reads DPD's Portuguese tracking, so the wordings stay Portuguese. Once a Pickup point takes your parcel, Peek shows its name. On the delivery day, it shows the window sent with `HORÁRIO DE ENTREGA ENVIADA AO DESTINATÁRIO` until the parcel is delivered, goes back to the depot or a delivery fails. DPD's map and the name of whoever signed stay on DPD's page. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 once the parcel is out for delivery (every 5 when it has to open DPD's tracker in a browser), and can notify you with "Every scan", "Important steps" or "Delivery only". The faster checks run on the day DPD scans the parcel out for delivery, from 6 a.m. Lisbon time (once DPD has sent the window, from half an hour before it opens), and only while DPD's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+For another 14-digit DPD number (with or without its valid check character), Peek asks DPD Portugal together with other DPD networks when you look it up from Portugal or from the box on this page; from elsewhere on Peek's main page, pick DPD Portugal with "Change" while adding or "Change carrier" on a parcel already added. Peek can track only a 14-digit DPD parcel number (with or without its valid check character) at DPD Portugal; for any other number it says "DPD Portugal doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). Track & Trace links from `tracking.dpd.pt`, `dpd.pt`, `dpd.com` or `dpdgroup.com` for Portugal that carry the number work too.
 
-When La Poste's tracking names DPD Portugal and gives its number, Peek can follow the parcel there once DPD shows progress. The same goes for a Chronopost parcel: when Chronopost's tracking gives the DPD number and Portugal as the delivery country, Peek names DPD Portugal as the delivering carrier, with that number, and switches to DPD Portugal once DPD shows a scan at least as recent as Chronopost's latest. Peek can't change a delivery or claim for you.
+On a parcel filed under DPD Portugal with no scan yet, Peek shows "Waiting for DPD Portugal" while keeping up checks daily, and then weekly once a week has passed since you added it (and after two days with no record, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."). Once a parcel is filed under DPD Portugal, tap "Open the DPD Portugal website" to view the parcel on `tracking.dpd.pt`.
+
+Peek reads DPD's Portuguese tracking (checking DPD's group service too for a `0955`–`0988` parcel not yet on `tracking.dpd.pt`), so the wordings stay Portuguese. Once a Pickup point takes your parcel, Peek shows its name. On the delivery day, it shows the window sent with `HORÁRIO DE ENTREGA ENVIADA AO DESTINATÁRIO` until the parcel is delivered, goes back to the depot or a delivery fails. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no scan places, map coordinates, depot codes, proof of delivery, signature or signer's name, expected delivery day without a window, weight, service name or sender name.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DPD Portugal yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from DPD Portugal" link to DPD Portugal's support page, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+
+While DPD Portugal's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open or on its delivery day with notifications on, and hourly otherwise. On the day DPD Portugal shows the parcel out for delivery — from 6 a.m. Lisbon time, or once DPD has sent a delivery window, from half an hour before it opens — Peek checks up to every 2 minutes while DPD Portugal answers without Peek opening its website in a browser, and to every 5 minutes after a check that had to open it.
+
+Without a delivery window, those faster checks slow to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Peek can notify you with "Every scan", "Important steps" or "Delivery only".
+
+When [La Poste](carrier:la-poste)'s tracking names DPD Portugal and gives its number, Peek can follow the parcel there once DPD shows progress. The same goes for a [Chronopost](carrier:chronopost) parcel: when Chronopost's tracking gives the DPD number and Portugal as the delivery country, Peek names DPD Portugal as the delivering carrier, with that number, and switches to DPD Portugal once DPD shows a scan at least as recent as Chronopost's latest. Peek can't change a delivery or claim for you.
 
 ## Questions about DPD Portugal tracking
 

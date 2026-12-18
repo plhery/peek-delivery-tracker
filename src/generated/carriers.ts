@@ -2109,7 +2109,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "korea-post",
       "catalog": "korea-post",
       "slug": "korea-post-tracking",
-      "title": "Korea Post tracking: EMS KR codes, 13-digit parcels & help",
+      "title": "Korea Post tracking: KR codes, domestic parcels & help",
       "name": "Korea Post",
       "color": "#da291c"
     },
@@ -2309,7 +2309,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "thailand-post",
       "catalog": "thailand-post",
       "slug": "thailand-post-tracking",
-      "title": "Thailand Post tracking: TH S10 codes, EMS statuses & help",
+      "title": "Thailand Post tracking: TH codes, EMS statuses & help",
       "name": "Thailand Post",
       "color": "#ef172f"
     },

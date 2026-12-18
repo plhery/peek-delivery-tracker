@@ -1,21 +1,21 @@
 ---
-title: Korea Post tracking: EMS KR codes, 13-digit parcels & help
-description: Track a Korea Post (ePOST) parcel: S10 numbers ending in KR, 13-digit domestic codes, EMS & Korean statuses, customs handoffs, delivery times and support.
+title: Korea Post tracking: KR codes, domestic parcels & help
+description: Track a Korea Post (ePOST) parcel: 13-character KR numbers, 13-digit domestic codes, EMS & Korean statuses, customs handoffs, delivery times and support.
 slug: korea-post-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-18
 ---
 
 Korea Post (*우정사업본부*, online portal *ePOST* / *인터넷우체국*) is the national postal operator of South Korea under the Ministry of Science and ICT. It operates domestic parcel and registered-mail delivery across South Korea alongside international **EMS** (Express Mail Service to over 100 destinations, plus 70+ countries via EMS Premium), **K-Packet** and international registered airmail/parcels. You can check international shipments on [Korea Post's English EMS tracker](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp), check domestic parcels on [ePOST Domestic Tracking](https://service.epost.go.kr/iservice/usr/trace/usrtrc001k01.jsp), or paste your tracking number into the box above.
 
-## Korea Post tracking numbers: KR S10 and 13-digit domestic formats
+## Korea Post tracking numbers: 13-character KR and domestic formats
 
 Check your postal counter receipt, Korean online-store order screen or dispatch confirmation email. Korea Post uses two main formats depending on whether the item travels internationally or within South Korea:
 
 | Format (invented) | What it is |
 | --- | --- |
-| `EM482917367KR` | International **EMS** merchandise shipment (UPU S10 format ending in `KR`; documents typically start with `EE`). |
-| `RR482917367KR` | International registered mail or K-Packet item (UPU S10 format: 2 letters + 9 digits with check digit + `KR`). |
+| `EM482917367KR` | International **EMS** merchandise shipment (13-character postal number ending in `KR`; documents typically start with `EE`). |
+| `RR482917367KR` | International registered mail or K-Packet item (13-character postal number: 2 letters + 9 digits with check digit + `KR`). |
 | `6482917364058` | 13-digit domestic South Korean registered mail or parcel number (starting with digits `1`–`6`). Shares 13-digit all-numeric shape with [Correos de Chile](carrier:correos-chile), [Delhivery](carrier:delhivery), [Econt](carrier:econt), [Paquetexpress](carrier:paquetexpress) and others. |
 
 On [Korea Post's EMS overview](https://ems.epost.go.kr/front.Introduction01.postal), `EE` prefixes denote EMS documents (not requiring merchandise customs inspection) while `EM` prefixes denote EMS merchandise shipments. For other international postal codes, see [tracking number formats](guide:tracking-number-formats).
@@ -50,9 +50,9 @@ According to [Korea Post's EMS Service Overview](https://ems.epost.go.kr/front.I
 
 ## Korea Post customer service and contacts
 
-Official contacts published on [ePOST Customer Centre](https://www.epost.go.kr/bbs.RetrieveBbsMain.comm), [ePOST Main Portal](https://www.epost.go.kr/main.retrieveMainPage.comm) and [EMS Service Overview](https://ems.epost.go.kr/front.Introduction01.postal):
+As read on 18 December 2026, official contacts published on [ePOST Customer Centre](https://www.epost.go.kr/bbs.RetrieveBbsMain.comm), [ePOST Main Portal](https://www.epost.go.kr/main.retrieveMainPage.comm) and [EMS Service Overview](https://ems.epost.go.kr/front.Introduction01.postal):
 
-- **Korea Post Customer Centre (within South Korea):** `1588-1300` (weekdays `09:00–18:00` KST, closed Saturdays and public holidays; caller pays).
+- **Korea Post Customer Centre (within South Korea):** `1588-1300` (weekdays `09:00–18:00` KST, closed Saturdays, Sundays and public holidays; caller pays).
 - **From outside South Korea:** `+82-42-609-4295`, same hours.
 - **Email:** `help@posa.or.kr`.
 - **Online FAQ & inquiries:** [ePOST Customer Centre](https://www.epost.go.kr/bbs.RetrieveBbsMain.comm) and the *e-mail EMS Inquiry* option on [trace.epost.go.kr](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp).
@@ -62,13 +62,19 @@ Official contacts published on [ePOST Customer Centre](https://www.epost.go.kr/b
 
 ## Track a Korea Post parcel with Peek
 
-[Peek](/) automatically recognises any UPU S10 tracking number ending in `KR` (`EM482917367KR` or `RR482917367KR`, digits invented) as Korea Post with high confidence, and also recognises pasted `trace.epost.go.kr` links carrying `POST_CODE=` and `service.epost.go.kr` links carrying `sid1=`. A 13-digit domestic number (`6482917364058`) fits several carriers: Peek names Korea Post among them and asks you to choose. You can also pick it later with "Change carrier" on the parcel screen (searching "South Korea Post" or "ePOST" finds it too), or paste the ePOST link instead.
+[Peek](/) recognises any valid 13-character postal number ending in `KR` (`EM482917367KR` or `RR482917367KR`, invented) as Korea Post straight away, and recognises pasted tracking links from `trace.epost.go.kr` or `service.epost.go.kr` that carry the number. For a 13-digit domestic number starting with `6` (`6482917364058`, invented), Peek asks Korea Post when you look it up from South Korea (showing "Korea Post has this parcel." when Korea Post knows it); from outside South Korea, Peek checks Korea Post only if carriers for your country and tracking services don't find it. For 13-digit domestic numbers starting with `1` to `5`, Peek doesn't ask Korea Post automatically on a bare number unless a tracking service names it — tap "Change" while adding or "Change carrier" on a parcel already added (searching "South Korea Post" or "ePOST" finds it too), or paste the ePOST tracking link instead.
 
-Peek reads Korea Post's English EMS tracker for `KR` numbers and ePOST's Korean domestic tracker for 13-digit ones. It shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery" on domestic parcels, "Delivery attempted", "Delivered"), the scan wording with its post office or airport, and the delivery time on domestic parcels. Domestic scans are dated on Korean time, and international ones on their place's time zone (New York's for a scan in New York, for example); Peek shows them on your device's clock. The recipient's name Korea Post shows appears under "Recipient" on your own parcel page, never on a shared link; the signer's name stays out of every Peek app, and Peek leaves out the service name, the sender's name and the offices' phone numbers. Korea Post's tracker gives no estimated delivery date, weight or pickup point.
+Peek can track only a 13-character postal number (two letters, nine digits and two letters) or a 13-digit domestic number at Korea Post; for any other number it says "Korea Post doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). Until Korea Post lists a first scan on a parcel filed under Korea Post, Peek shows "Waiting for Korea Post" while keeping up checks daily, and then weekly once a week has passed since you added it (and after two days with no record, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."). Once a parcel is filed under Korea Post, tap "Open the Korea Post website" to view the item on `trace.epost.go.kr`.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day a domestic parcel shows `배달준비`, every 2 minutes from 6 a.m. Korean time, while Korea Post's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Korea Post's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek reads Korea Post's English EMS tracker for `KR` numbers and ePOST's Korean domestic tracker for 13-digit ones. It shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery" on domestic parcels, "Delivery attempted", "Delivered"), the scan wording with its post office or airport, and the delivery time on domestic parcels.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Korea Post" link to ePOST's Customer Centre. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+Domestic scans are dated on Korean time, and international ones on their place's time zone (New York's for a scan in New York, for example); times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. The recipient's name Korea Post shows appears under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link; no Peek app shows the signer's name. Peek shows no estimated delivery date, weight, pickup point, service name, sender's name or office phone numbers.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Korea Post yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from Korea Post" link to ePOST's Customer Centre. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+
+While Korea Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Korea Post shows a domestic parcel out for delivery (`배달준비`), from 6 a.m. Korean time, Peek checks up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery.
+
+After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs, redirect a parcel or file an EMS inquiry with Korea Post on your behalf.
 
@@ -76,7 +82,7 @@ You can pick alert presets for "Every scan", "Important steps" or "Delivery only
 
 ### What do `EE...KR`, `EM...KR` and `RR...KR` mean?
 
-They are 13-character UPU S10 international postal numbers sent from South Korea: `EE` is used for EMS documents, `EM` for EMS merchandise parcels and `RR` (or other `R`/`C`/`L` prefixes) for registered mail, K-Packet and international parcels.
+They are 13-character international postal numbers sent from South Korea: `EE` is used for EMS documents, `EM` for EMS merchandise parcels and `RR` (or other `R`/`C`/`L` prefixes) for registered mail, K-Packet and international parcels.
 
 ### Why did my Korea Post EMS parcel stop updating after leaving the airport?
 
@@ -88,7 +94,7 @@ Korea Post handles collection, export sorting and air dispatch out of South Kore
 
 ### How do I contact Korea Post customer service?
 
-Call `1588-1300` within South Korea (Mon–Fri `09:00–18:00` KST, closed Saturdays and holidays), email `help@posa.or.kr`, or use [ePOST Customer Centre](https://www.epost.go.kr/bbs.RetrieveBbsMain.comm).
+Call `1588-1300` within South Korea (Mon–Fri `09:00–18:00` KST, closed Saturdays, Sundays and holidays), email `help@posa.or.kr`, or use [ePOST Customer Centre](https://www.epost.go.kr/bbs.RetrieveBbsMain.comm).
 
 :::sources
 - [Korea Post: English EMS Track/Confirm](https://trace.epost.go.kr/xtts/tt/epost/ems/ems_eng.jsp) – international EMS tracking portal and partner destination posts
@@ -97,7 +103,7 @@ Call `1588-1300` within South Korea (Mon–Fri `09:00–18:00` KST, closed Satur
 - [Korea Post (ePOST): Shipping Conditions by Country](https://ems.epost.go.kr/front.EmsApplyGoCondition.postal) – country-specific EMS limits and customs notes
 - [Korea Post (ePOST): Expected Delivery Days & Price Calculator](https://ems.epost.go.kr/front.EmsDeliveryDelivery09.postal) – EMS, EMS Premium and parcel delivery calculator
 - [Korea Post (ePOST): Prohibited & Restricted Items](https://ems.epost.go.kr/front.Introduction04.postal) – international mailing restrictions
-- [Korea Post (ePOST): Customer Centre](https://www.epost.go.kr/bbs.RetrieveBbsMain.comm) – `1588-1300`, `help@posa.or.kr`, weekday `09:00–18:00` KST hours and the Naju address (help URL linked by Peek)
+- [Korea Post (ePOST): Customer Centre](https://www.epost.go.kr/bbs.RetrieveBbsMain.comm) – `1588-1300`, `help@posa.or.kr`, weekday `09:00–18:00` KST hours and the Naju address
 - [Korea Post (ePOST): Main Portal](https://www.epost.go.kr/main.retrieveMainPage.comm) – domestic parcel, registered mail, EMS and K-Packet overview, `+82-42-609-4295` for callers abroad
-- [Universal Parcel Scraper: korea-post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/korea-post) – `KR` S10 and 13-digit detection, `trace.epost.go.kr` / `service.epost.go.kr` link rules, English EMS + Korean domestic status maps, scan clocks, dropped fields and help URL
+- [Universal Parcel Scraper: korea-post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/korea-post) – 13-character `KR` and 13-digit domestic detection, ePOST tracking links, English EMS and Korean domestic status maps, scan clocks and omitted fields
 :::

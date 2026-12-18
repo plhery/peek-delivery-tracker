@@ -3,7 +3,7 @@ title: MRW tracking: number, statuses in English and contact
 description: Track an MRW parcel in Spain or Portugal: 12-digit shipment number, Spanish status translations, MRW Point pickup, 7-day hidden-damage claims and customer service.
 slug: mrw-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 MRW is a Spanish courier network with more than 550 franchise offices across Spain, Portugal, Andorra and Gibraltar. Track your parcel by entering its 12-digit shipment number (without the slash) into the "No abonados" field on [MRW's tracking page](https://www.mrw.es/seguimiento/) or [mrw.pt](https://www.mrw.pt/seguimiento/), or paste it in the box above. The number comes from the shop's dispatch email, MRW's SMS (`MRW-es`) or your MRW office receipt.
@@ -24,7 +24,7 @@ Where it turns up:
 - **From a shop:** in the shipping email or on the order page.
 - **By SMS:** genuine MRW texts come from the sender "MRW-es". Links like www.mrw.pt/track/… open MRW's page for arranging delivery, not the tracking.
 
-Twelve digits alone also fit [FedEx](carrier:fedex), [DPD France](carrier:dpd-fr), [Mondial Relay](carrier:mondial-relay), Colis Privé, [BRT](carrier:brt), SF Express and others. If MRW doesn't know it, check the shipping email for the carrier's name.
+Twelve digits alone also fit [FedEx](carrier:fedex), [DPD France](carrier:dpd-fr), [Mondial Relay](carrier:mondial-relay), [Colis Privé](carrier:colis-prive), [BRT](carrier:brt), [SF Express](carrier:sf-express) and others. If MRW doesn't know it, check the shipping email for the carrier's name.
 
 When MRW answers "Envío no encontrado" (shipment not found), check the digits. If they're right, MRW's message says the parcel simply hasn't reached MRW yet.
 
@@ -70,7 +70,7 @@ MRW's terms are a contract with the sender, which for an order is the shop: star
 
 ## MRW contact number and customer service
 
-As MRW's sites list them:
+As read on 18 December 2026, MRW's sites list:
 
 - **Spain:** +34 91 829 66 89, which MRW's fraud page calls its only customer service number. Its FAQ gives both +34 91 829 66 89 and 900 103 668 as the customer service phone, open 8:00 to 20:00 Monday to Friday and 9:00 to 13:00 on Saturdays. Email: informacion@mrw.es, which the contact page gives as customer service's. On X: @mrw_clientes. Topic forms are on the [contact page](https://www.mrw.es/empresa_mensajeria_urgente/MRW_contacto_paqueteria.asp).
 - **Portugal:** +351 219 587 279, charged as a national landline call, @mrw_portugal on X, and the [Contate-nos page](https://www.mrw.pt/empresa_mensajeria_urgente/MRW_contacto_paqueteria.asp).
@@ -80,11 +80,19 @@ MRW lists no chat, mrw.pt gives no email, and MRW says to take its numbers from 
 
 ## Tracking MRW parcels with Peek
 
-[Peek](/) recognises the five digits, letter and six digits shape as MRW straight away. A 12-digit number fits many carriers and Peek can't ask MRW whether it knows one, so it doesn't pick MRW on its own: choose MRW with "Change". Type the 12 digits without the slash. An mrw.es tracking link works only when it holds the letter shape; MRW's SMS links don't.
+[Peek](/) recognises the five digits, letter and six digits shape (`48291A573649`, invented) as MRW straight away; MRW has no tracking link pattern of its own, though pasting a link that carries that letter shape still picks out the number (MRW's SMS delivery-arrangement links don't carry the shipment number).
 
-Statuses appear in Spanish; unknown ones show as "Actualización de seguimiento". Peek shows the status, the history and each office (postcode and town, "(Plataforma)" for a hub) on a map, and can notify you of every scan, important steps or delivery day only. It drops the pickup point's address and gives no expected delivery date.
+A 12-digit number (`482910573649`, invented) fits many carriers, and Peek doesn't ask MRW automatically on a bare 12-digit number unless a tracking service names it (Peek asks other 12-digit carriers such as [Sending](carrier:sending) in Spain, or [BRT](carrier:brt) and [Colis Privé](carrier:colis-prive) when no country is set, plus tracking services). Choose MRW with "Change" while adding or "Change carrier" on a parcel already added, typing the 12 digits without the slash. Peek can track only 12 digits or 5 digits, a letter and 6 digits at MRW; for any other number it says "MRW doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.").
 
-MRW's times carry no time zone: Peek reads them on the clock of each office's place and lists MRW's own history. If MRW gives only a summary, the history comes from universal tracking services; if none has it, you see only MRW's current status. MRW's Spanish tracking also answers for MRW Portugal parcels.
+Until MRW lists a first scan on a parcel filed under MRW, Peek shows "Waiting for MRW" while keeping up checks daily, and then weekly once a week has passed since you added it (and after two days with no record, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."). Once a parcel is filed under MRW, tap "Open the MRW website" to open `mrw.es/seguimiento`.
+
+Statuses appear in Spanish; unknown ones show as "Actualización de seguimiento". Peek shows the status, the history and each office (postcode and town, "(Plataforma)" for a hub) on a map. Peek shows no expected delivery date or pickup point address. MRW's times carry no time zone: Peek dates each scan on its office's time zone, shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. If MRW gives only a summary, the history comes from tracking services; if none has it, you see only MRW's current status. MRW's Spanish tracking also answers for MRW Portugal parcels.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to MRW yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from MRW" link to MRW's contact page, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+
+While MRW's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day MRW shows the parcel out for delivery (`Envío en reparto`), from 6 a.m. on the newest scan's clock, Peek checks up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about MRW tracking
 

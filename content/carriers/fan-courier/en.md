@@ -3,14 +3,14 @@ title: FAN Courier tracking: AWB numbers, statuses and FANbox
 description: Track a FAN Courier parcel in Romania: where the AWB number comes from, what the tracking statuses mean, FANbox lockers, missed deliveries and contacts.
 slug: fan-courier-tracking
 published: 2026-10-13
-updated: 2026-11-20
+updated: 2026-12-18
 ---
 
 FAN Courier (legally FAN Courier Express S.R.L.) is a Romanian courier founded in 1998, with more than 3,000 FANbox lockers across the country; it calls itself Romania's courier leader since 2006. Track a parcel with its AWB number on [fancourier.ro's AWB Tracking page](https://www.fancourier.ro/en/awb-track/), with the link in FAN's SMS or in the FAN Courier app. The AWB comes from the shop or person who sent the parcel.
 
 ## FAN Courier AWB: the tracking number
 
-AWB (Air Waybill) is FAN's name for the document that goes with each parcel, and its number is your tracking number. FAN doesn't publish its length, but the AWBs its tracker answers are 13 digits, like the invented `2123456789012`.
+AWB (Air Waybill) is FAN's name for the document that goes with each parcel, and its number is your tracking number. FAN doesn't publish its length, but the AWBs its tracker answers are 13 digits, like the invented `2482917364058` or `7000849271635`.
 
 Where to find it:
 
@@ -22,7 +22,7 @@ No number at all? See [how to find a tracking number](guide:find-tracking-number
 
 `The AWB was not found` can mean a typo, or a parcel FAN hasn't collected: FAN registers it automatically once it collects it from the sender.
 
-Lookalikes: [Econt](carrier:econt) numbers are also 13 digits, [Cargus](carrier:cargus) calls its numbers AWBs too, and [Sameday](carrier:sameday) AWBs start with `1` and letters (`1ABC123456789`). Go by the courier the email names. More in [tracking number formats](guide:tracking-number-formats).
+Lookalikes: [Econt](carrier:econt) numbers are also 13 digits, [Cargus](carrier:cargus) calls its numbers AWBs too, and [Sameday](carrier:sameday) AWBs start with `1` and letters (`1ABC482917364`). Go by the courier the email names. More in [tracking number formats](guide:tracking-number-formats).
 
 ## What FAN Courier's tracking statuses mean
 
@@ -70,7 +70,7 @@ FAN gives no number of days after which to worry. Unless you agreed another date
 
 ## FAN Courier contact number and customer service
 
-FAN's channels:
+As read on `fancourier.ro` on 18 December 2026, FAN's channels:
 
 - **Phone** 021.9336 (+40 21 9336 from abroad, a normal-rate number), 0723 55 22 33 or 0742 55 22 33 from Vodafone and Orange, or \*9336. Monday to Friday, 09.00 to 17.00, Romanian time.
 - **Email** customer@fancourier.ro; FANbox problems fanbox@fancourier.ro; Collect Point collectpoint@fancourier.ro; parcels from or to abroad international@fancourier.ro.
@@ -81,11 +81,21 @@ FAN's channels:
 
 ## Tracking FAN Courier parcels with Peek
 
-[Peek](/) asks FAN Courier itself about a 13-digit number starting with `2`, `3`, `4`, `5` or `7`, and iMile too for one starting with `3`. When your phone's region or your connection is Bulgarian, it also asks Econt, and when it is Indian, [Delhivery](carrier:delhivery) for the numbers Delhivery's own rule takes. If only FAN knows it, you'll see "FAN Courier has this parcel."; if another carrier knows it too, you choose. An AWB of any other shape isn't recognised: paste it all the same (Peek follows more than 5,500 carriers), then press "Change" and pick "FAN Courier". A link from FAN's tracking page, Romanian (`/awb-tracking/`) or English (`/en/awb-track/`), with `tracking=` or `awb=` or with a 13-digit AWB after `/awb-tracking/`, goes straight to FAN Courier.
+For 13 digits starting with `7000` (`7000849271635`, invented), [Peek](/) asks FAN Courier from any country — together with [Econt](carrier:econt) when you look it up from Bulgaria, or [Delhivery](carrier:delhivery) from India (from other countries, Econt comes only after tracking services). If FAN Courier knows it, Peek shows "FAN Courier has this parcel." and chooses FAN Courier automatically if another carrier answers too. While none lists it yet, Peek shows "Probably FAN Courier" and "Waiting for FAN Courier’s first scan", keeps its regular pace for 30 days, and after a week says "FAN Courier still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
 
-Peek shows each of FAN's scans with its town and time. FAN's times carry no time zone, so Peek reads them on the clock of the town FAN names (Romanian time for a town in Romania) and shows them in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Scans keep FAN's English wording, except `Shipment picked up`, which shows as "Shipment collected". While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 from 6 a.m. Romanian time on the day FAN scans the parcel out for delivery, while FAN's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+For other 13-digit numbers starting with `2`, `3`, `4`, `5` or `7` (`2482917364058`, invented), Peek asks FAN Courier when you look the number up from Romania or type it in the box on this page — together with [Ukrposhta](carrier:ukrposhta) and [iMile](carrier:imile) when the number starts with `3` (with [Econt](carrier:econt) coming only after tracking services outside Bulgaria). From outside Romania on Peek's main page, Peek doesn't ask FAN Courier automatically on a bare number unless a tracking service names it. To file a parcel under FAN Courier yourself, tap "Change" while adding or "Change carrier" on a parcel you've already added (searching `FAN Courier Express` or `FANbox` finds it too).
 
-It shows no expected delivery day and no FANbox name, and leaves out the recipient's name, contents, weight and payment details. A return travels under its own AWB, so this one never shows as returned.
+Peek drops spaces, dots and hyphens before checking. Peek can track only a 13-digit AWB or a 24-digit EURODIS barcode at FAN Courier; for any other number it says "FAN Courier doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). Tracking links from `fancourier.ro` that carry the number go straight to FAN Courier.
+
+Until FAN Courier lists a first scan on a parcel filed under FAN Courier (through its link or by choosing it), Peek shows "Waiting for FAN Courier"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. While FAN Courier's tracker answers, "Open the FAN Courier website" opens the parcel on `fancourier.ro`.
+
+Peek shows each of FAN's scans with its town and time. FAN's times carry no time zone, so Peek reads them on the clock of the town FAN names (Romanian time for a town in Romania) and shows them in your device's time zone; the history ends with "Times are in your time zone:" and its name. Scans keep FAN's English wording, except `Shipment picked up`, which shows as "Shipment collected". Peek shows no expected delivery day, FANbox name, recipient name, signer's name, contents, weight or payment details. A return travels under its own AWB, so this one never shows as returned.
+
+While FAN Courier's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day FAN Courier shows the parcel out for delivery, from 6 a.m. Romanian time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since …"). Past "Label created", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." and "Get help from FAN Courier" (linking to FAN Courier's Romanian contact page), and after three quiet weeks "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about FAN Courier tracking
 
@@ -133,5 +143,5 @@ Not on FAN's tracker, which needs the AWB or a reference. Ask the shop, open FAN
 - [FAN Courier: Terms of use of the FAN Courier Mobile App](https://www.fancourier.ro/en/terms-of-use-of-the-fan-courier-mobile-app/) – AWB, account by phone number, registered orders, Locations
 - [ANCOM: Comanzi online? Ce obligatii au cei care iti livreaza colete?](https://www.ancom.ro/despre-noi/media/comunicate-de-presa/comanzi-online-63-ce-obligatii-au-cei-care-iti-livreaza-colete-63/) – 30 days to deliver, what ANCOM can and can't do about a courier
 - [Cargus: Track your parcel](https://www.cargus.ro/en/personal/track-your-parcel/) – Cargus's numbers are AWBs
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 13-digit (`7000` and `2`–`5`/`7`) and 24-digit EURODIS rules, `fancourier.ro` links, scan clocks, wordings and what Peek reads and omits
 :::

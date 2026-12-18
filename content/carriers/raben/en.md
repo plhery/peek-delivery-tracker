@@ -3,7 +3,7 @@ title: Raben tracking: shipment number, statuses and delivery
 description: Track a Raben pallet or groupage shipment: where to find the number, myRaben status meanings, unloading rules (HUN/UNLO), 7-day damage claims and contacts.
 slug: raben-tracking
 published: 2026-11-01
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 Raben Group is a family-owned European logistics carrier founded in 1931 in the Netherlands and headquartered near Poznań, Poland, moving pallets and groupage (part loads) across 17 European countries — including bulky online shop orders. Paste your shipment number or myRaben link into the box above, or enter it in the "Shipment tracking" box on raben-group.com, to follow each step and the planned delivery day; the sections below explain unloading and what to do about damage.
@@ -14,7 +14,7 @@ Raben gives each shipment its own number. The business that booked the transport
 
 | Number (invented) | What it is |
 | --- | --- |
-| `274829173648291` | 27 and 13 more digits: the shape of a Raben shipment number in Peek's catalog. |
+| `274829173648291` | 15 digits starting `27`, `94` or `61`: the shipment-number shapes Peek recognises for Raben. |
 | `27 4829 1736 4829 1` | The same with spaces. Spaces and dashes don't matter in Peek. |
 | `oftc.myraben.com/link/ShipmentInformation?ShipmentNumber=274829173648291` | A link to one shipment on Raben's tracker, as raben-group.com's tracking box opens it. Paste the whole link into Peek. |
 
@@ -74,7 +74,7 @@ Raben Poland's pallet FAQ explains how a delivery works there. Extras are booked
 
 ## Raben contact and customer service
 
-As listed on Raben's sites:
+As read on 18 December 2026 on Raben's sites:
 
 - **Your shipment's contact.** Raben asks you to contact the dedicated person shown on the shipment's status page, which Peek doesn't show.
 - **Hours.** Raben Poland's customer service works Monday to Friday, 8:00 to 16:00 Polish time, aims to answer within 3 hours and serves customers in Polish as standard.
@@ -82,13 +82,19 @@ As listed on Raben's sites:
 
 ## Track a Raben shipment with Peek
 
-Raben's shape is shared with BRT and Yunda, so Peek can't tell Raben by the number alone. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek asks Raben and BRT, then Ozon as a last resort if neither knows the number ("Checking tracking services…") and shows "Raben has this parcel." when Raben's tracker knows the number; if several know it, you choose. If none does yet, the parcel reads "No tracking history yet" while Peek keeps checking, or "Waiting for Raben" once you've picked Raben. To set the carrier yourself, press "Change" and pick "Raben" under "Fits this number", or search for it (Raben Group finds it too). On a parcel you've already added, use "Change carrier".
+Raben's 15-digit shapes (`27`, `94` or `61` followed by 13 digits) are shared with [BRT](carrier:brt) and Yunda, so Peek can't tell Raben by the number alone. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek shows "Checking tracking services…" and asks Raben together with [BRT](carrier:brt), showing "Raben has this parcel." when Raben's tracker knows the number; if several know it, you choose.
 
-A tracking link from myraben.com or oftc.myraben.com (…/link/ShipmentInformation?ShipmentNumber=…) files the parcel under Raben straight away. If your Raben number has another shape, pick Raben by hand: Peek asks Raben's tracker for any 4 to 40 letters and digits, with at least one digit.
+Typing another 4- to 40-character number with at least one digit in the box on this page also asks Raben first when it doesn't belong to another carrier by its shape. If none lists it yet, the parcel reads "No tracking history yet" while Peek keeps checking. To set the carrier yourself, tap "Change" and pick Raben under "Fits this number", or search for it (`Raben Group`, `Raben Logistics` or `Raben Sittam` find it too); on a parcel already added, use "Change carrier".
 
-Peek reads Raben's tracker in English: the status, each step in Raben's wording with its town and country, the planned delivery day (a date, without a time) or, once the driver's place on the round sets one, the delivery slot with its times, the weight and the delivery time. Times show in your device's time zone. Steps that only change a date or data leave the status as it was. Peek leaves out the item count, volume, progress bar, remarks and the office's contact. The public tracker gives no sender or recipient name, address, pickup point, service or proof of delivery.
+Tracking links from myraben.com or oftc.myraben.com that carry the shipment number file the parcel under Raben straight away ("Detected carrier"). Peek can track 4 to 40 letters and digits containing at least one digit at Raben; for any other number it says "Raben doesn’t issue numbers like this one". Filed under Raben before its first scan, a shipment shows "Waiting for Raben"; if Raben still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Raben yet."
 
-When you have the shipment open in Peek, or on its delivery day with notifications on, Peek asks Raben directly up to every 10 minutes, and up to every 2 on the day Raben scans it out for delivery, from 6 a.m. on the clock of the country of its latest scan or, once Raben gives a delivery slot, from half an hour before it opens, while Raben's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), Peek checks hourly; after seven days without news at "Label created", every 6 hours. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan on a shipment at "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since …", and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Raben or the shop for you, book unloading or file a claim.
+Peek reads Raben's tracker in English: the status, each step in Raben's wording with its town and country, the planned delivery day (a date, without a time) or, once the driver's place on the round sets one, the delivery slot with its times, the weight and the delivery time. While Raben's own tracker answers, "Open the Raben website" opens the shipment on myRaben. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Steps that only change a date or data leave the status as it was. Peek leaves out the item count, volume, progress bar, remarks and the office's contact, and shows no sender or recipient name, address, pickup point, dimensions or proof of delivery.
+
+While Raben's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Raben scans the shipment out for delivery, from 6 a.m. on the clock of the country of its latest scan (with a delivery window, from 30 minutes before it opens), those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+
+After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly; after seven days without news at "Label created", every 6 hours. Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the shipment is out for delivery. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+After four days without a scan on a shipment at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since …"). Past "Label created", it also shows "Parcels often go quiet on long flights, at customs or over a weekend.", and after three weeks without a new scan "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Raben or the shop for you, book unloading or file a claim.
 
 ## Questions about Raben tracking
 

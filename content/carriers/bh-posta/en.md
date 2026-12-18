@@ -3,7 +3,7 @@ title: BH Pošta tracking: Bosnia S10 numbers, statuses and help
 description: Track a BH Pošta (JP BH POŠTA Sarajevo) parcel to or from Bosnia and Herzegovina: BA S10 codes, Bosnian statuses, delivery standards, customs and call 1312.
 slug: bh-posta-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-18
 ---
 
 Track a BH Pošta (JP BH POŠTA d.o.o. Sarajevo) parcel sent to or from Bosnia and Herzegovina by pasting its 13-character UPU S10 tracking code into the box above. Headquartered in Sarajevo, JP BH Pošta is one of Bosnia and Herzegovina's public postal operators, handling domestic and international letters, parcels up to 31.5 kg, BH PostExpress, EMS and PostPak cash-on-delivery across Bosnia and Herzegovina, Serbia and Montenegro. You can check an item on [posta.ba/pracenje-posiljaka/](https://www.posta.ba/pracenje-posiljaka/) or follow it in Peek with automatic updates.
@@ -14,10 +14,10 @@ BH Pošta tracks registered mail, parcels and EMS items using standard 13-charac
 
 | Number | What it is |
 | --- | --- |
-| `RR482917367BA` | Registered mail (`R`) posted in Bosnia and Herzegovina (`BA`), with valid S10 check digit `7`. Peek recognises the international postal format and asks BH Pošta first. |
-| `CP482917367BA` | Parcel (`C`) posted in Bosnia and Herzegovina (`BA`), with valid S10 check digit `7`. Peek asks BH Pošta first. |
-| `RR482917360BA` | Invalid S10 check digit (`0` instead of `7`): check your receipt or dispatch email for a mistyped digit. |
-| Inbound foreign S10 code (e.g. ending in `DE`, `CN`, `US`) | International mail sent **to** Bosnia and Herzegovina keeps the sending post's country suffix; BH Pošta's tracker also scans inbound S10 codes once they arrive in Bosnia and Herzegovina. |
+| `RR482917367BA` | Registered mail (`R`) posted in Bosnia and Herzegovina (`BA`), with valid check digit `7`. Peek asks BH Pošta together with Pošte Srpske (and [Chronopost](carrier:chronopost) when you look it up from France). |
+| `CP482917367BA` | Parcel (`C`) posted in Bosnia and Herzegovina (`BA`), with valid check digit `7`. Peek asks BH Pošta together with Pošte Srpske (and [Chronopost](carrier:chronopost) when you look it up from France). |
+| `RR482917360BA` | Invalid check digit (`0` instead of `7`): check your receipt or dispatch email for a mistyped digit. |
+| Inbound foreign 13-character postal code (e.g. ending in `DE`, `CN`, `US`) | International mail sent **to** Bosnia and Herzegovina keeps the sending post's country suffix; BH Pošta's tracker also scans inbound postal codes once they arrive in Bosnia and Herzegovina. |
 
 Spaces, dashes and lower case don't matter when you paste the code into Peek.
 
@@ -41,7 +41,7 @@ BH Pošta's web tracker (`bhpwebout.posta.ba/trackwebapp/`) publishes scan descr
 | `Na dostavi` | Out for delivery with the local postal carrier today. | "Out for delivery" |
 | `Pošiljka uručena` | Delivered to the recipient. | "Delivered" |
 
-**Times.** BH Pošta prints local office wall-clock timestamps (`dd.MM.yyyy HH:mm:ss`) without a UTC offset.
+**Times.** BH Pošta prints local office timestamps (`dd.MM.yyyy HH:mm:ss`) without a UTC offset. Peek dates each scan on its local clock (or Sarajevo time) and shows times in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
 ## Delivery times, parcel limits, customs and claims
 
@@ -61,7 +61,7 @@ According to BH Pošta's [Parcel Services](https://www.posta.ba/paketske-usluge/
 
 ## BH Pošta contact number and customer service
 
-As read on 28 November 2026, BH Pošta's [Contact](https://www.posta.ba/contact/) and [Complaints](https://www.posta.ba/reklamacije-i-prigovori/) pages list:
+As read on 18 December 2026, BH Pošta's [Contact](https://www.posta.ba/contact/) and [Complaints](https://www.posta.ba/reklamacije-i-prigovori/) pages list:
 
 - **Customer Centre (within Bosnia and Herzegovina):** `1312` (telegram service: `1202`).
 - **Regional Postal Centres (from abroad, replace leading `0` with `+387`):** Main Postal Centre Sarajevo `033 723 440` (`gpc@posta.ba`), CP Sarajevo `033 723 401`, Bihać `037 229 201`, Travnik `030 547 102`, Zenica `032 448 101`, Tuzla `035 308 101`, Mostar `036 511 511`, Goražde `038 241 187`.
@@ -71,14 +71,18 @@ As read on 28 November 2026, BH Pošta's [Contact](https://www.posta.ba/contact/
 
 ## Track a BH Pošta parcel with Peek
 
-- **A `BA` S10 code:** Paste your 13-character code (for example `RR482917367BA` or `CP482917367BA`, both invented) into [Peek](/). Peek recognises the international postal format and queries BH Pošta first, confirming "BH Pošta has this parcel." once BH Pošta lists scans.
-- **An inbound foreign S10 code:** Paste it as usual — Peek follows international postal transfers automatically, or you can tap "Change" (or "Change carrier") and choose BH Pošta once the parcel enters Bosnia and Herzegovina.
+- **A `BA` 13-character postal code:** Paste your 13-character code (for example `RR482917367BA` or `CP482917367BA`, both invented) into [Peek](/). A code starting with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` and ending in `BA` is named [Chronopost](carrier:chronopost) straight away; for other valid `BA` codes, Peek shows "Checking tracking services…" and asks BH Pošta together with Pošte Srpske (plus [Chronopost](carrier:chronopost) when you look it up from France; outside France, Chronopost is asked only as a last resort), showing "BH Pošta has this parcel." once BH Pošta lists scans. With a wrong check digit, Peek says "This number’s check digit doesn’t add up."
+- **An inbound foreign 13-character postal code:** Paste it as usual — Peek follows international postal transfers automatically, or you can tap "Change" (or "Change carrier" once added) and choose BH Pošta once the parcel enters Bosnia and Herzegovina. Peek can track only valid 13-character postal codes at BH Pošta; for any other number it says "BH Pošta doesn’t issue numbers like this one". Peek has no dedicated BH Pošta link pattern, though a link carrying a valid 13-character postal code still fills in that number — otherwise paste the code alone.
 
-Peek queries BH Pošta's tracking web app directly and shows the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), every dated Bosnian scan event with postal office and country, and local wall-clock times. Because BH Pošta's tracker provides no expected delivery date and returns an empty table for items it has not seen yet, Peek falls back to universal tracking providers when BH Pošta's table is empty. Tap "Get help from BH Pošta" to open BH Pošta's contact page, or look up directly at [posta.ba/pracenje-posiljaka/](https://www.posta.ba/pracenje-posiljaka/).
+Peek reads BH Pošta's tracking web app directly and shows the stage ("Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered") and every dated Bosnian scan with its postal office and country. Times are dated on each scan's local clock (or Sarajevo time) and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery date, weight, pickup point or proof of delivery, and while BH Pošta's tracker answers there is no "Open the BH Pošta website" button — you can look up directly at [posta.ba/pracenje-posiljaka/](https://www.posta.ba/pracenje-posiljaka/). When BH Pošta's table is empty, Peek falls back to tracking services.
 
-While no scans have been published yet, Peek shows "Waiting for BH Pošta" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on (every 2 minutes when out for delivery today from 06:00 on the carrier's clock, while BH Pošta's own tracker answers), and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to BH Pošta yet."
+Filed under BH Pošta before its first scan, a parcel shows "Waiting for BH Pošta". If BH Pošta still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it.
 
-You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot submit customs documents or postal inquiries for you.
+While BH Pošta's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day BH Pošta shows the parcel out for delivery, from 6 a.m. Sarajevo time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from BH Pošta" link to BH Pošta's contact page; after more than three weeks without updates, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." You can choose notifications for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and cannot submit customs documents or postal inquiries for you.
 
 ## Questions about BH Pošta tracking
 
@@ -108,5 +112,5 @@ Call `1312` within Bosnia and Herzegovina, call the Main Postal Centre in Saraje
 - [JP BH Pošta: Carinske informacije](https://www.posta.ba/carinske-informacije/) – veterinary/health inspection and quantity limits on imported animal-origin products (protein powders, omega-3 fish oil, collagen) under Official Gazette 90/17
 - [JP BH Pošta: Reklamacije i prigovori](https://www.posta.ba/reklamacije-i-prigovori/) – 6-month sender inquiry (`P-105`/`CN 08`), immediate recipient damage report, 30/60-day written response, `P-112` compensation claim, `bhpostexpress@posta.ba`, phone `1312`
 - [JP BH Pošta: Kontakt](https://www.posta.ba/contact/) – Customer Centre `1312`, regional postal centre numbers, `postanski@posta.ba`, Sarajevo HQ Obala Kulina bana 8
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – UPU S10 validation (`^[A-Z]{2}\d{9}BA$` recognition priority), `bhpwebout.posta.ba/trackwebapp/` ASP.NET tracker, Bosnian scan wordings, office/country location extraction, empty-table provider fallback and local clocks
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 13-character postal validation for `BA` codes, BH Pošta tracker, Bosnian scan wordings, office/country location extraction, empty-table provider fallback and scan timestamps
 :::

@@ -3,7 +3,7 @@ title: Quick Rabbit tracking: PKG codes, statuses and Citibox
 description: Track a Quick Rabbit parcel in Spain: what its PKG code looks like, what each Spanish status means, Citibox lockers, changing a delivery and claims.
 slug: quick-rabbit-tracking
 published: 2026-10-28
-updated: 2026-11-17
+updated: 2026-12-18
 ---
 
 Quick Rabbit is a Spanish delivery company for online shops and retailers, based in Madrid. It delivers across Spain to your door, to pick-up points and to Citibox lockers. Track a parcel with its `PKG` code on [Quick Rabbit's tracking page](https://web.quickrabbit.es/es/tracking) or paste it in the box above. Quick Rabbit says you'll find the code in your confirmation email or shipping receipt.
@@ -69,23 +69,30 @@ For any problem with a parcel, Quick Rabbit's contact page sends you to the clai
 
 ## Quick Rabbit contact
 
-- **Email:** customer@quickrabbit.es, its main channel. For an urgent incident, put "URGENT" in the subject.
-- **Hours:** Monday to Friday 8:00 to 20:00, Saturday 9:00 to 14:00, closed on Sunday, Madrid time (its FAQ gives these as the sales team's hours).
-- **Address:** Avenida de Aragón, 404, 28022 Madrid.
+As read on 18 December 2026 on Quick Rabbit's contact and customer-service pages (operated by *GO TRUCK LOGISTIC, S.L.*):
 
-The contact page's form is for businesses asking for a quote.
+- **Email:** info@quickrabbit.es, its primary service channel. For an urgent incident, put "URGENT" in the subject.
+- **Phone:** +34 686 343 261.
+- **Hours:** Monday to Friday, 9:00 to 18:00, closed Saturday and Sunday, Madrid time (its FAQ gives these as its commercial team's hours).
+- **Address:** Avenida de Aragón, 404, acceso 19, módulo 1-2, nave 1, 28022 Madrid.
+
+For an incident with a package, Quick Rabbit asks you to follow the claim process on its tracking page.
 
 ## Track a Quick Rabbit parcel with Peek
 
-[Peek](/) recognises a Quick Rabbit number by its shape: `PKG`, three digits, the eight-digit date and nine digits, or the longer `PKG…ES…` code, in capitals or not, spaces allowed. A `WT` reference of 16 digits isn't enough on its own: Peek asks Quick Rabbit and shows "Quick Rabbit has this parcel." when it knows the number; if it doesn't, Peek asks tracking services too and keeps checking after you add the parcel. A reference of another shape: paste it all the same (Peek follows more than 5,500 carriers), press "Change" and pick Quick Rabbit. For a reference, Peek then shows the `PKG` code under "Quick Rabbit tracks this as". A Quick Rabbit tracking link with `ref=` works too.
+[Peek](/) names Quick Rabbit straight away ("Detected carrier") for its `PKG` formats (`PKG`, three digits, an eight-digit date and nine digits, or the longer `PKG…ES…` code), in capitals or not, spaces allowed. For a `WT` reference of 16 digits (`WT4829173640582917`, invented), Peek shows "Checking tracking services…" and asks Quick Rabbit alone, showing "Quick Rabbit has this parcel." when Quick Rabbit knows it; while Quick Rabbit doesn't list it yet, the card shows "Probably Quick Rabbit" and "Waiting for Quick Rabbit’s first scan", keeps checking on its regular pace for up to 30 days, and after a week says "Quick Rabbit still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
 
-Peek reads Quick Rabbit's own tracker: the status, the history in the English lines above and the delivery time, read on Madrid time and shown in your device's time zone. Quick Rabbit names no places, so there's no map. Peek leaves out the estimated delivery date, the destination city, the shipper's reference and the courier's coordinates, which can be your door. There's no proof of delivery and no locker code, and Peek doesn't hand the parcel on to Citibox: the locker steps are Quick Rabbit's own lines.
+For a reference of another shape, typing it in the box on this page asks Quick Rabbit first when it doesn't belong to another carrier by its shape; on Peek's main page, paste it all the same (Peek follows more than 5,500 carriers), tap "Change" (or "Change carrier" once added) and pick Quick Rabbit. Peek can track 6 to 40 letters and digits at Quick Rabbit; for any other number it says "Quick Rabbit doesn’t issue numbers like this one". For a reference, Peek shows the `PKG` code under "Quick Rabbit tracks this as". Tracking links from web.quickrabbit.es or quickrabbit.es that carry the number name Quick Rabbit straight away ("Detected carrier").
 
-While the parcel is open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. Madrid time on the day Quick Rabbit scans the parcel out for delivery, while Quick Rabbit's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has spent seven days at "Label created" with no news. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Filed under Quick Rabbit before its first scan, a parcel shows "Waiting for Quick Rabbit". If Quick Rabbit still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Quick Rabbit yet."
 
-If a parcel at "Label created", "Received by carrier" or "In transit" has no new scan for four days, Peek flags it with the latest scan's day ("No tracking update since …"), and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Quick Rabbit" link. After three weeks that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+Peek reads Quick Rabbit's own tracker: the status, the history in the English lines above and the delivery time. While Quick Rabbit's own tracker answers, "Open the Quick Rabbit website" opens the parcel on Quick Rabbit's tracker. Times are read on Madrid time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Quick Rabbit names no places, so there's no map. Peek leaves out the estimated delivery date, the destination city, the shipper's reference and the courier's coordinates, and shows no weight, proof of delivery or locker code. Peek doesn't hand the parcel on to Citibox: the locker steps are Quick Rabbit's own lines.
 
-Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't change the delivery, open a claim, or contact Quick Rabbit or the shop for you.
+While Quick Rabbit's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Quick Rabbit scans the parcel out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+If a parcel at "Label created", "Received by carrier" or "In transit" has no new scan for four days, Peek flags it with the latest scan's day ("No tracking update since …"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Quick Rabbit" link. After three weeks without a new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only". It can't change the delivery, open a claim, or contact Quick Rabbit or the shop for you.
 
 ## Questions about Quick Rabbit tracking
 
@@ -103,13 +110,14 @@ Press `Actualizar datos de entrega` on the tracking page and enter your email. T
 
 ### How do I contact Quick Rabbit?
 
-Email customer@quickrabbit.es, with "URGENT" in the subject for an urgent incident. For a problem with a parcel, use the claim on the tracking page, as the contact page asks.
+Email info@quickrabbit.es (with "URGENT" in the subject for an urgent incident) or call +34 686 343 261 Monday to Friday, 9:00 to 18:00 Madrid time. For a problem with a parcel, follow the claim process on the tracking page.
 
 :::sources
 - [Quick Rabbit: Seguimiento de Paquetes](https://web.quickrabbit.es/es/tracking) – tracking code and where to find it, not-found message, reference, statuses, updating a delivery, claims, urgent support
 - [Quick Rabbit: Package Tracking](https://web.quickrabbit.es/en/tracking) – the tracker in English
-- [Quick Rabbit: Contacto](https://web.quickrabbit.es/es/contact) – claims through tracking, email, urgent incidents, hours (the sales team's, per its FAQ), address
+- [Quick Rabbit: Contacto](https://web.quickrabbit.es/es/contact) – claims through tracking, info@quickrabbit.es, +34 686 343 261, urgent incidents, hours, address
 - [Quick Rabbit: Contact](https://web.quickrabbit.es/en/contact) – the same page in English
+- [Quick Rabbit: Customer Service](https://web.quickrabbit.es/en/customer-service) – customer service email, phone, hours, GO TRUCK LOGISTIC, S.L.
 - [Quick Rabbit: E-commerce & retail logistics in Spain](https://web.quickrabbit.es/en) – 50 provinces, claims from the tracking page
 - [Quick Rabbit: About Us](https://web.quickrabbit.es/en/about) – more than 5 years, partners
 - [Quick Rabbit: Our Services](https://web.quickrabbit.es/en/services) – SMS and email notifications, retry service

@@ -50,6 +50,12 @@ const ORDERS_BEFORE_SIGN_IN = new Set(['temu', 'aliexpress']);
 const READER_WAITS_FROM: Readonly<Record<NativePlatform, number>> = { apple: 9199, android: 37 };
 
 /**
+ * The first build of each app that opens a shop whose rules ask for a computer's pages (`computer`) as a computer's
+ * browser. An older one opens AliExpress and Shein as a phone, whose pages the rules can't read: it is served them paused.
+ */
+const COMPUTER_FROM: Readonly<Record<NativePlatform, number>> = { apple: 9362, android: 41 };
+
+/**
  * The shops served to the app build a request's user-agent names. iPhone and Mac builds are numbered by the commit they
  * are built from (scripts/upload-ios-app.sh), so a local build (1) isn't held back; Android's is its versionCode.
  */
@@ -59,8 +65,9 @@ function forOlderApps(request: NextRequest, shops: ShopRules[]): ShopRules[] {
   const build = Number(appBuild(request, platform === 'apple' ? 'ios' : 'android') ?? Number.NaN);
   if (!Number.isInteger(build) || (platform === 'apple' && build === 1)) return shops;
   if (build < SIGN_IN_FROM[platform]) return [];
-  if (build >= READER_WAITS_FROM[platform]) return shops;
-  return shops.map((rules) => ORDERS_BEFORE_SIGN_IN.has(rules.shop) && rules.enabled ? { ...rules, enabled: false, reason: 'paused' } : rules);
+  const held = (rules: ShopRules) => (build < READER_WAITS_FROM[platform] && ORDERS_BEFORE_SIGN_IN.has(rules.shop))
+    || (build < COMPUTER_FROM[platform] && rules.computer === true);
+  return shops.map((rules) => rules.enabled && held(rules) ? { ...rules, enabled: false, reason: 'paused' } : rules);
 }
 
 /** How a read of a shop's site can end on the phone. */

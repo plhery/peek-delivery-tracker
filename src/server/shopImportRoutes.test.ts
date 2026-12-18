@@ -65,13 +65,25 @@ describe('Import from shops', () => {
       return body.shops.filter((shop: { enabled: boolean; reason?: string }) => !shop.enabled && shop.reason === 'paused')
         .map((shop: { shop: string }) => shop.shop);
     };
-    expect(await paused('PeekDeliveryTracker/9131 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual(['aliexpress', 'temu']);
-    expect(await paused('PeekDeliveryTracker/36 okhttp/5.3.2 Android/16')).toEqual(['aliexpress', 'temu']);
-    expect(await paused('PeekDeliveryTracker/37 okhttp/5.3.2 Android/16')).toEqual([]);
+    expect(await paused('PeekDeliveryTracker/9131 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual(['aliexpress', 'temu', 'shein']);
+    expect(await paused('PeekDeliveryTracker/36 okhttp/5.3.2 Android/16')).toEqual(['aliexpress', 'temu', 'shein']);
+    expect(await paused('PeekDeliveryTracker/37 okhttp/5.3.2 Android/16')).not.toContain('temu');
     expect(await paused('PeekDeliveryTracker/99999 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual([]);
     // A build from Xcode, and anything that isn't an app.
     expect(await paused('PeekDeliveryTracker/1 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual([]);
     expect(await paused('Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X)')).toEqual([]);
+  });
+
+  it('serves AliExpress and Shein paused to an app build that opens them as a phone, whose pages their rules can\'t read', async () => {
+    const paused = async (agent: string) => {
+      const body = await (await readRules(request('/api/account/shop-import?schema=1', 'GET', undefined, { 'User-Agent': agent }), none)).json();
+      return body.shops.filter((shop: { enabled: boolean; reason?: string }) => !shop.enabled && shop.reason === 'paused')
+        .map((shop: { shop: string }) => shop.shop);
+    };
+    expect(await paused('PeekDeliveryTracker/9361 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual(['aliexpress', 'shein']);
+    expect(await paused('PeekDeliveryTracker/9362 CFNetwork/3860.100.1 Darwin/25.0.0')).toEqual([]);
+    expect(await paused('PeekDeliveryTracker/40 okhttp/5.3.2 Android/16')).toEqual(['aliexpress', 'shein']);
+    expect(await paused('PeekDeliveryTracker/41 okhttp/5.3.2 Android/16')).toEqual([]);
   });
 
   it('serves no shop to an app build whose Continue opens no sign-in, so it hides Import from shops', async () => {

@@ -755,9 +755,10 @@ Key server modules:
     number names (`followedNumbers` in `parcelsFromText.ts`).
   - An email to the parcel's sender, as a marketplace or a parcel shop writes to a seller
     ("on its way to the buyer", "thanks for dropping off your parcel"), as a carrier's receipt
-    for a parcel handed in does ("Einlieferungsbeleg"), or as a shop or a
-    carrier writes of a return the reader sends back ("your return has been received"), adds
-    its parcel too. Only words that speak to the sender count, in the subject and the first
+    for a parcel handed in does ("Einlieferungsbeleg", "preuve de dépôt de votre colis"), or as
+    a shop or a carrier writes of a return the reader sends back ("your return has been
+    received"), adds its parcel too. Only words that speak to the sender count, in the
+    subject and the first
     2,000 characters of the text, never "buyer protection", a parcel dropped off for the
     reader, a shop's rules for returns or a parcel going back to its sender undelivered
     (`inboundEmail/sentByReader.ts`). The name then starts with "(you sent)" in the language

@@ -30,6 +30,9 @@ const PHRASES: readonly string[] = [
   String.raw`(?:ton|votre)\s+acheteu(?:r|se)`,
   String.raw`(?:tu\s+as|vous\s+avez)\s+(?:bien\s+)?(?:envoye|expedie|depose|vendu)`,
   String.raw`d'avoir\s+(?:depose|envoye|expedie)`,
+  // A carrier's receipt for a parcel handed in: "Preuve de dépôt de votre colis". Not a bare "preuve de dépôt", which
+  // a buyer's email asks of the seller.
+  String.raw`(?:preuve|justificatif|recepisse|recu|bordereau)\s+de\s+depot\s+(?:de|pour)\s+(?:votre|ton)\s+(?:colis|envoi|paquet)`,
   // de
   String.raw`(?:an\s+(?:den|deinen|ihren)|zum|zu\s+(?:deinem|ihrem))\s+kaufer`,
   String.raw`(?:an\s+(?:die|deine|ihre)|zur|zu\s+(?:deiner|ihrer))\s+kauferin`,

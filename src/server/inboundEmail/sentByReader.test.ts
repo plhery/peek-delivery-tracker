@@ -17,6 +17,8 @@ const SENT: Record<string, [string, string][]> = {
     ['Ton colis est en route', 'Ton colis est en route vers l’acheteur. Numéro de suivi 0000000000'],
     ['Dépôt confirmé', 'Merci d’avoir déposé ton colis au point relais. Il sera livré à ton acheteur.'],
     ['Article vendu', 'Vous avez vendu un article sur Example Market.'],
+    ['Preuve de dépôt de votre colis', 'Numéro de colis AB000000000FR\nDestinataire Example Person\nPoint de dépôt Example Shop'],
+    ['Example Post', 'Votre justificatif de dépôt pour ton envoi 0000000000.'],
   ],
   de: [
     ['Dein Paket ist unterwegs', 'Dein Paket ist auf dem Weg zum Käufer. Sendungsnummer 0000000000'],
@@ -104,6 +106,8 @@ const RECEIVED: [string, string][] = [
   ['Your parcel is ready to collect', 'Your parcel has been dropped off at the Example ParcelShop for you to collect.'],
   ['Delivered', 'Your parcel was dropped off in your safe place. Thank you for shopping with us.'],
   ['Ton colis est arrivé', 'Ton colis a été déposé au point relais. Protection acheteurs incluse.'],
+  ['Ta commande est en retard', 'Demande au vendeur sa preuve de dépôt du colis. Protection acheteurs incluse.'],
+  ['Votre colis est arrivé', 'Confirmation de dépôt de votre colis dans la consigne Example Locker.'],
   ['Dein Paket kommt', 'Der Verkäufer hat dein Paket verschickt. Käuferschutz inklusive.'],
   ['Tu pedido está en camino', 'Protección al comprador: si no llega, te devolvemos el dinero.'],
   ['O seu pedido foi enviado', 'Proteção ao Comprador: reembolso se não chegar.'],

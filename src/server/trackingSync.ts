@@ -1338,9 +1338,18 @@ function overdueMs(parcel: JsonObject, dueAt: (parcel: JsonObject, at: Date) => 
   return now.getTime() - high * 60_000;
 }
 
+/** The parcels a scheduled run found due, by id, and when it ran. */
+interface DueRecord {
+  readonly at: number;
+  readonly ids: ReadonlySet<string>;
+}
+
 /**
  * Sets in `late`, by id, how long each of these due parcels has been due, plus `headStart`, and
- * returns how long the longest-waiting of them has been due (overdueMs).
+ * returns how long the longest-waiting of them has been due (overdueMs). One the run before found not due (`lastDue`)
+ * counts as due since that run at most: its cadence has quickened since, as a lookup's does when its link is opened,
+ * and the search reads the quicker cadence back to its last check, over hours nobody waited for it. `late` keeps those
+ * hours, so the run's order is the same.
  */
 function measureOverdue(
   parcels: Iterable<JsonObject>,
@@ -1349,12 +1358,14 @@ function measureOverdue(
   startedAt: number,
   late: Map<string, number>,
   headStart = 0,
+  lastDue: DueRecord | null = null,
 ): number {
   let longest = 0;
   for (const parcel of parcels) {
     const overdue = overdueMs(parcel, dueAt, now, startedAt);
     late.set(String(parcel.id), overdue + headStart);
-    longest = Math.max(longest, overdue);
+    const since = lastDue && !lastDue.ids.has(String(parcel.id)) ? Math.max(0, now.getTime() - lastDue.at) : Infinity;
+    longest = Math.max(longest, Math.min(overdue, since));
   }
   return longest;
 }
@@ -2291,6 +2302,8 @@ export class TrackingSyncService {
   #gaveWay: { lookups: SharedLookups; until: number } | null = null;
   /** When the service started, on its clock: a parcel whose wait a release ended came due no sooner (overdueMs). */
   readonly #startedAt: number;
+  /** The parcels the last scheduled run that read every list found due (measureOverdue). */
+  #lastDue: DueRecord | null = null;
   /** What the checks under way hold, the scheduled run's and the single parcels' alike. */
   readonly #holds = new CheckHolds(BROWSER_CHECKS);
   /**
@@ -2350,7 +2363,8 @@ export class TrackingSyncService {
       // first, accounts' and lookups' alike, so a parcel a run that stopped for another check left
       // keeps its place, and none waits behind parcels that came due after it.
       const late = new Map<string, number>();
-      recordScheduledBacklog('account', owned.length, measureOverdue(owned, due(false), now, this.#startedAt, late, ACCOUNT_HEAD_START_MS));
+      recordScheduledBacklog('account', owned.length,
+        measureOverdue(owned, due(false), now, this.#startedAt, late, ACCOUNT_HEAD_START_MS, this.#lastDue));
       recordChecksStopped('account', active.filter((parcel) => checksStopped(parcel, now)).length);
       // An account's parcel whose number nobody has answered for a day is rechecked after every
       // other parcel and lookup, within its account's share, a few a run.
@@ -2390,6 +2404,7 @@ export class TrackingSyncService {
       const oneOff = await this.oneOffPackages(lookupLists, due(true), due(true, true), now, MAX_ONE_OFF_PACKAGES_PER_SYNC,
         late, context.signal, admit);
       if (!admitted) admit([], MAX_ONE_OFF_PACKAGES_PER_SYNC);
+      if (lookupLists.failed.size === 0) this.#lastDue = { at: now.getTime(), ids: new Set(late.keys()) };
       if (limitLeft) summary.limit_left = limitLeft;
       if (oneOff.backlog) {
         summary.lookups_due = oneOff.backlog.due;
@@ -2791,11 +2806,11 @@ export class TrackingSyncService {
     // read leaves its kind unknown, not empty; the unfollowed ones are those the followed list
     // leaves out, so they need both.
     const followedRead = !failed.has('list_one_off_packages');
-    const overdue = measureOverdue(followedNow, followedDue, now, this.#startedAt, late);
+    const overdue = measureOverdue(followedNow, followedDue, now, this.#startedAt, late, 0, this.#lastDue);
     recordScheduledBacklog('lookup', followedRead ? followedNow.length : null, overdue);
     recordChecksStopped('lookup', followedRead ? followed.filter((parcel) => checksStopped(parcel, now)).length : null);
     recordScheduledBacklog('unfollowed', followedRead && !failed.has('list_unfiled_one_off_packages') ? unfollowed.size : null,
-      measureOverdue(unfollowed, unfollowedDue, now, this.#startedAt, late));
+      measureOverdue(unfollowed, unfollowedDue, now, this.#startedAt, late, 0, this.#lastDue));
     // The backlog counts the parcels a carrier's rate limit leaves (carrierLimits.ts); the run's share does not.
     const due = admit(latestFirst([...followedNow, ...unfollowed], late), limit);
     const taken = due.slice(0, limit);

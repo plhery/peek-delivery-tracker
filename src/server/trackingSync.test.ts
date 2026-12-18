@@ -4896,6 +4896,30 @@ describe('TrackingSyncService', () => {
     expect(account[2]).toBeLessThanOrEqual(7 * 60_000);
   });
 
+  it('counts a lookup the run before found not due as due since that run at most, once its link is opened', async () => {
+    const client = fakeClient([]);
+    client.listFollowedOneOffPackages.mockResolvedValue([{ carrier: 'swiss-post', current_stage: 'in_transit',
+      tracking_number: 'TEST1234', sync_status: 'ok', id: 'opened', user_id: null, one_off: true, last_synced_at: '2026-09-09T08:00:00Z' }]);
+    // Nobody reads it at 10:12, so it is checked every 6 hours: not due. Its link is opened before the run at 10:14, which
+    // checks it every 10 minutes, as it would have from 08:10 had anyone read it.
+    client.listUnwatchedPackageIds.mockResolvedValueOnce(['opened']).mockResolvedValue([]);
+    let now = new Date('2026-09-09T10:12:00Z');
+    const recorded = vi.spyOn(metrics, 'recordScheduledBacklog');
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
+      { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) }, null, () => now);
+    await service.sync();
+    now = new Date('2026-09-09T10:14:00Z');
+    const summary = await service.sync();
+    const lookups = recorded.mock.calls.filter(([kind]) => kind === 'lookup');
+    expect(lookups.map(([, due]) => due)).toEqual([0, 1]);
+    // The two minutes since the run before, not the two hours since 08:10.
+    expect(lookups[1][2]).toBeGreaterThan(0);
+    expect(lookups[1][2]).toBeLessThanOrEqual(2 * 60_000);
+    expect(summary).toMatchObject({ lookups_due: 1, lookup_overdue_s: Math.round((lookups[1][2] ?? 0) / 1_000) });
+    // The run still checks it.
+    expect(client.startSyncAttempt.mock.calls.map(([, values]) => values.package_id)).toEqual(['opened']);
+  });
+
   it('leaves a kind of lookup unknown, not empty, when the run cannot list it', async () => {
     const client = fakeClient([]);
     client.listFollowedOneOffPackages.mockRejectedValue(new Error('timeout'));

@@ -29797,7 +29797,8 @@
       "dpd-uk",
       "fukuyama",
       "geniki-taxydromiki",
-      "gls-es"
+      "gls-es",
+      "gls-sk"
     ],
     "preferred": [
       "dhl-express"
@@ -29958,7 +29959,8 @@
       "dhl-freight",
       "dpd-ie",
       "dpd-uk",
-      "gls-es"
+      "gls-es",
+      "gls-sk"
     ],
     "asked": [
       "packeta"
@@ -30173,7 +30175,8 @@
       "dhl-freight",
       "dpd-ie",
       "dpd-uk",
-      "gls-es"
+      "gls-es",
+      "gls-sk"
     ],
     "asked": [
       "packeta"
@@ -30483,7 +30486,8 @@
       "dhl-freight",
       "dpd-ie",
       "dpd-uk",
-      "gls-es"
+      "gls-es",
+      "gls-sk"
     ],
     "asked": [
       "packeta"
@@ -30532,7 +30536,8 @@
       "dpd-uk",
       "fukuyama",
       "geniki-taxydromiki",
-      "gls-es"
+      "gls-es",
+      "gls-sk"
     ],
     "preferred": [
       "dhl-express"
@@ -59029,7 +59034,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59049,7 +59055,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59160,7 +59167,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59180,7 +59188,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59233,7 +59242,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59281,7 +59291,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59301,7 +59312,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59327,7 +59339,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -59408,7 +59421,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -59433,7 +59447,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59453,7 +59468,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59479,7 +59495,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -59612,7 +59629,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -59668,7 +59686,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -59699,7 +59718,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -59761,7 +59781,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -59786,7 +59807,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59838,7 +59860,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59868,7 +59891,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59888,7 +59912,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59908,7 +59933,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -59928,7 +59954,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -60101,7 +60128,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -60121,7 +60149,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -60340,7 +60369,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-cz"
     ],
     "asked": [
       "packeta"
@@ -60657,7 +60687,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -60805,7 +60836,8 @@
       "dpd-ie",
       "dpd-uk",
       "fukuyama",
-      "geniki-taxydromiki"
+      "geniki-taxydromiki",
+      "gls-cz"
     ],
     "preferred": [
       "dhl-express"
@@ -74067,7 +74099,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -74113,7 +74146,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -74133,7 +74167,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -74430,7 +74465,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -74642,7 +74678,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -74662,7 +74699,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -74682,7 +74720,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -74762,7 +74801,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -74782,7 +74822,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -75153,7 +75194,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -75173,7 +75215,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"
@@ -75397,7 +75440,8 @@
       "dhl-ecommerce-es",
       "dhl-freight",
       "dpd-ie",
-      "dpd-uk"
+      "dpd-uk",
+      "gls-si"
     ],
     "asked": [
       "packeta"

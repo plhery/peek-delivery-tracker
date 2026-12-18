@@ -73761,7 +73761,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Prague",
     "tracking": {
       "mode": "automatic",
-      "adapter": "gls-cz"
+      "adapter": "gls-cz",
+      "recognitionRank": 596,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://gls-group.com/CZ/cs/sledovani-zasilek/?match={trackingNumber}",
     "linkRules": [
@@ -73778,7 +73780,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^50\\d{8}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://gls-group.com/CZ/cs/sledovani-zasilek/",
     "helpUrl": "https://gls-group.com/CZ/cs/kontakty/"
   },
@@ -73830,7 +73837,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Bratislava",
     "tracking": {
       "mode": "automatic",
-      "adapter": "gls-sk"
+      "adapter": "gls-sk",
+      "recognitionRank": 597,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://gls-group.com/SK/sk/sledovanie-zasielok/?match={trackingNumber}",
     "linkRules": [
@@ -73847,7 +73856,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^19\\d{8}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://gls-group.com/SK/sk/sledovanie-zasielok/",
     "helpUrl": "https://gls-group.com/SK/sk/gls-kontakt/"
   },
@@ -74000,7 +74014,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Ljubljana",
     "tracking": {
       "mode": "automatic",
-      "adapter": "gls-si"
+      "adapter": "gls-si",
+      "recognitionRank": 613,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://gls-group.com/SI/sl/sledenje-posiljki/?match={trackingNumber}",
     "linkRules": [
@@ -74017,7 +74033,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^70\\d{8}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://gls-group.com/SI/sl/sledenje-posiljki/",
     "helpUrl": "https://gls-group.com/SI/sl/gls-kontakt/"
   },

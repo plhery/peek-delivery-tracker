@@ -326,8 +326,17 @@
     return found.filter(function (item) { return item !== undefined && item !== null; });
   }
 
-  /** The first value at a JSON path as text (a number as its digits), cut to `most`. */
+  /**
+   * The first value at a JSON path as text (a number as its digits), cut to `most`; at `{ path, param }`, the query
+   * parameter of the address at the path (an order's number in its link, which a JSON number would round).
+   */
   function textAt(value, jsonPath, most) {
+    if (jsonPath && typeof jsonPath === 'object' && !Array.isArray(jsonPath)) {
+      var link = textAt(value, jsonPath.path, 2000);
+      var named = link ? address(link) : null;
+      var part = named ? param(named, jsonPath.param) : null;
+      return part ? clean(part, most) : null;
+    }
     var picked = each(value, jsonPath)[0];
     return clean(typeof picked === 'number' ? String(picked) : picked, most);
   }

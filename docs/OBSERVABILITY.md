@@ -271,7 +271,8 @@ account's or a lookup's, follows its number any more (its parcel or account was 
 the number was checked without being saved) and after its last check; a parcel following the
 number again stops the clock (`unfollowed_at`). Repeating an audit write does not count the
 same check twice. Cases retain sightings, fallback counts, detection candidates, the last
-outcome and direct verification evidence.
+outcome and direct verification evidence: progress the carrier itself dated, with a calendar
+day alone for one that keeps no clock (Česká pošta), up to today on its clock.
 
 Six digits filed under no carrier are a pickup code, the one that opens a parcel locker or
 collects a parcel at a pickup point, not a tracking number: neither their checks nor their

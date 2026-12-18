@@ -96,6 +96,16 @@ describe('a case held for a carrier recognition asks through a browser', () => {
     expect(retain.mock.calls[0][1].browser_pending).toBe(held || undefined);
   });
 
+  it('counts the progress of a carrier that dates its scans by the day alone, up to today on its clock', () => {
+    const parcel = { tracking_number: 'RR123456785CZ', carrier: 'ceska-posta' };
+    const now = new Date('2026-12-18T09:00:00Z');
+    const answer = (day: string) => ({ status: 'in_transit', current_stage: 'ready_for_pickup', last_update_local: day,
+      events: [{ local_time: day, description: 'Item ready for pickup', stage: 'ready_for_pickup' }] }) as CarrierResult;
+    expect(trackingSupportEvidence(parcel, answer('2026-12-16'), 'ceska-posta', 'updated', false, now).support_direct_progress).toBe(true);
+    // A day still ahead there is no scan yet.
+    expect(trackingSupportEvidence(parcel, answer('2026-12-19'), 'ceska-posta', 'updated', false, now).support_direct_progress).toBe(false);
+  });
+
   it('settles it when such a carrier tracks the number directly and leaves no gap', () => {
     const fedex = { tracking_number: '123456789012', carrier: 'fedex' };
     expect(trackingSupportEvidence(fedex, progress, 'fedex', 'updated', false).support_settled).toBe(true);

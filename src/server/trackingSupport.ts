@@ -2,11 +2,13 @@ import 'server-only';
 
 import { randomUUID } from 'node:crypto';
 import { CARRIER_DEFINITIONS, recognitionCandidates, type CarrierId, type CarrierResult } from 'universal-parcel-scraper';
-import { latestResultTime } from 'universal-parcel-scraper/app';
+import { DateTime } from 'luxon';
+import { latestResultTime, resultTimezone } from 'universal-parcel-scraper/app';
 import type { ApiCarrierDetectionResponse, ApiCarrierId } from '../generated/apiContract';
 import { detectCarrierMatch, isPickupCode, normalizeTrackingNumber } from '../lib/carriers';
 import { spanishPersonalId } from './cpfNumbers';
 import { directHistoryNumber } from './directLocalHistory';
+import { newestScanDay } from './eventIdentity';
 import { captureOperationalError, errorType, logOperationalEvent } from './observability';
 import type { SupabaseServiceClient } from './supabase';
 import { directCarrier, hasRoutingProgress } from './trackingRouting';
@@ -156,6 +158,15 @@ export async function retainDetectionSupport(
   }
 }
 
+/**
+ * A carrier that keeps only the day of its scans (Česká pošta, Israel Post) dates its progress by that day, on its own
+ * clock, up to today there: no instant is made up from a day.
+ */
+function dayOnlyProgress(result: CarrierResult, carrier: string, now: Date): boolean {
+  const today = DateTime.fromJSDate(now, { zone: resultTimezone(carrier, result) }).toISODate() ?? '';
+  return newestScanDay(result, today) !== '';
+}
+
 /** Only accepted progress from this exact number can verify a direct fix. */
 export function trackingSupportEvidence(
   parcel: JsonObject,
@@ -163,12 +174,13 @@ export function trackingSupportEvidence(
   sourceCarrier: string,
   outcome: string,
   preserveSummary: boolean,
+  now = new Date(),
 ): JsonObject {
   const number = directHistoryNumber(parcel, result);
   const provider = typeof result.tracking_provider === 'string' ? result.tracking_provider.slice(0, 80) : null;
   const directProgress = ['updated', 'unchanged'].includes(outcome) && !preserveSummary && !provider
     && directCarrier(sourceCarrier) && hasRoutingProgress(result)
-    && latestResultTime(result, sourceCarrier) > 0;
+    && (latestResultTime(result, sourceCarrier) > 0 || dayOnlyProgress(result, sourceCarrier, now));
   return {
     support_lookup_number: typeof number === 'string' ? number : null,
     support_provider: provider,

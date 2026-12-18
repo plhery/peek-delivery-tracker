@@ -78,6 +78,7 @@
 import { createHash } from 'node:crypto';
 import { DateTime, FixedOffsetZone } from 'luxon';
 import { carrierIdFromName, eventTimestamp, sameInstantIdentityPolicy, statusMapAnswer, trackingPlace, type SameInstantIdentityPolicy, type SameInstantScan } from 'universal-parcel-scraper/app';
+import type { CarrierResult } from 'universal-parcel-scraper';
 import { carrierHomeZone, locatePlace } from 'universal-parcel-scraper/places';
 import { EVENT_STAGE_ORDER, tieOrder } from '../lib/stages';
 import { isRecord, type JsonObject } from './types';
@@ -1956,6 +1957,17 @@ export function clockDay(scan: JsonObject): string | null {
   if (eventTimestamp(timeOf(scan).trim())) return null;
   const day = LOCAL_CLOCK.exec(localTimeOf(scan))?.[1];
   return day && DateTime.fromISO(day).isValid ? day : null;
+}
+
+/**
+ * The newest day, up to `today`, a result gives a scan or its summary without an instant: a bare date, or a wall clock
+ * in no zone (`scanDay`, `clockDay`). '' without one. A partner that keeps only the day of its scans (Česká pošta,
+ * Israel Post, Colis Privé) dates every row so.
+ */
+export function newestScanDay(result: CarrierResult, today: string): string {
+  return [{ time: result.last_update, local_time: (result as JsonObject).last_update_local }, ...(result.events ?? [])]
+    .map((row) => scanDay(row as JsonObject) ?? clockDay(row as JsonObject) ?? '')
+    .reduce((newest, day) => (day > newest && day <= today ? day : newest), '');
 }
 
 /** The wall clock a row kept (`local_time`), with or without the time of day. */

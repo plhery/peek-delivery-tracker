@@ -54,7 +54,7 @@ import { LOOKUP_SYNC_PRIORITY, READER_SYNC_REASONS, REDETECTION_PAGE, SCHEDULED_
 import { providerAllowed } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { CheckHolds, type CheckHold } from './checkHolds';
-import { clockDay, datedObservations, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
+import { clockDay, datedObservations, newestScanDay, filledPlaceholders, handedOverTwins, heldPastFirstStored, misdatedCopies, providerEventId, requalifiedPlaces, restatedIdentities, restatedMinutes, retimedScans, rewordedScans, rezonedScans, sameInstantIdentities, scanDay, sharedNetworkCopies, sharedScans, storedTwins, strippedMarkup, relayedScans, supersededSnapshots, UNIVERSAL_PROVIDER, unnamedRowCarrier, UNWORDED_STEP, withHeldClocks, withIdentities, withoutCopyDrift, withStatedClocks } from './eventIdentity';
 export { providerEventId } from './eventIdentity';
 import {
   askedFor,
@@ -497,17 +497,6 @@ function earliestResultTime(result: CarrierResult, carrierId: string): number {
   const zone = resultTimezone(carrierId, result);
   const times = (result.events ?? []).map((event) => Date.parse(eventTimestamp(event.time, zone) ?? '')).filter((time) => time > 0);
   return times.length ? Math.min(...times) : 0;
-}
-
-/**
- * The newest day, up to `today`, a result gives a scan or its summary without an instant: a bare date, or a wall clock
- * in no zone (`scanDay`, `clockDay`). '' without one. A partner that keeps only the day of its scans (Česká pošta,
- * Israel Post, Colis Privé) dates every row so.
- */
-function newestScanDay(result: CarrierResult, today: string): string {
-  return [{ time: result.last_update, local_time: (result as JsonObject).last_update_local }, ...(result.events ?? [])]
-    .map((row) => scanDay(row as JsonObject) ?? clockDay(row as JsonObject) ?? '')
-    .reduce((newest, day) => (day > newest && day <= today ? day : newest), '');
 }
 
 function previousDeliveryProbe(parcel: JsonObject, carrier: string, number: string): DeliveryProbe | null {
@@ -4253,7 +4242,7 @@ export class TrackingSyncService {
         ...(progressDisappeared && sourceCarrierId === carrierId && typeof result.tracking_provider !== 'string'
           ? { thinAnswer: thinAnswerId(result, selectedStage, events) } : {}),
         providerFailures: routing?.failures,
-        supportEvidence: trackingSupportEvidence(parcel, result, sourceCarrierId, outcome, preserveSummary),
+        supportEvidence: trackingSupportEvidence(parcel, result, sourceCarrierId, outcome, preserveSummary, this.now()),
       } as const;
       await audit.finish(completion);
       audit.reportAnomalies(anomalies, completion, anomalyScans, anomalyAnswers);

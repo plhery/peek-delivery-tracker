@@ -24,7 +24,7 @@ Peek drops spaces, dots and hyphens from every tracking number before checking i
 
 ## Neighbour Express tracking statuses explained
 
-Neighbour Express returns English status milestones with numeric status codes (`1`, `2`, `3`, `4`, `10`, `100`, `203`, `360`, `405`, `515`, `520`, `900`), Canadian city/province locations (on outbound shipments) and explicit UTC offsets. Peek maps each code to a standard stage:
+Neighbour Express returns English status milestones with numeric status codes (`1`, `2`, `3`, `4`, `10`, `100`, `203`, `360`, `405`, `515`, `520`, `900`), Canadian city/province locations (on outbound shipments) and each scan's time-zone offset. Peek maps each code to a standard stage:
 
 | Neighbour Express shows | What it means for you | Peek shows |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Neighbour Express returns English status milestones with numeric status codes (`
 | `the shipment is out for delivery` (`520`) | With the courier for delivery today. | "Out for delivery" |
 | `Delivered` (`10`, `203` or `900`) | Delivered to the recipient address or completed at the return warehouse. | "Delivered" |
 
-**Times and omitted details.** Neighbour Express supplies explicit UTC offsets (such as `UTC-05:00` or `UTC-08:00`), which Peek shows in your device's time zone alongside Canadian cities and provinces. Peek omits recipient details, street addresses, free-form notes, delivery photos and signatures, and shows no expected delivery date.
+**Times and omitted details.** Neighbour Express supplies each scan's time-zone offset (such as `UTC-05:00` or `UTC-08:00`), which Peek shows in your device's time zone alongside Canadian cities and provinces. Peek omits recipient details, street addresses, free-form notes, delivery photos and signatures, and shows no expected delivery date.
 
 ## Delivery services, PUDO stations and return refund timelines
 
@@ -66,7 +66,7 @@ Neighbour Express's support FAQ mentions email support and live chat on its webs
 
 - **A Neighbour Express tracking link:** Paste a tracking link from `neighbourexpress.com` or `neighbourexpress.ca` that carries the number into [Peek](/). Peek selects Neighbour Express straight away and extracts the reference automatically.
 - **A 16-character `N…D…` delivery reference:** For `N`, two digits, `E` or `T`, one digit, `D`, and ten digits (`N48E2D7391048265`, invented), Peek asks Neighbour Express together with [UniUni](carrier:uniuni).
-- **An `NR` return label or another reference:** On a bare number, Peek doesn't ask Neighbour Express automatically unless a tracking service names it (on `NR` followed by ten digits, Peek asks carriers such as [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz)). Tap "Change" while adding or "Change carrier" on a parcel you've already added and choose **Neighbour Express**.
+- **An `NR` return label or another reference:** On a bare number, Peek doesn't ask Neighbour Express automatically unless a tracking service names it (on `NR` followed by ten digits, Peek asks carriers such as [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz)). Tap "Change" while adding or "Change carrier" on a parcel you've already added and choose **Neighbour Express**.
 
 Peek can track only 6- to 40-character numbers of letters and digits at Neighbour Express (not six-character codes starting with `N` and ending with `R`); for any other number it says "Neighbour Express doesn’t issue numbers like this one".
 
@@ -109,5 +109,5 @@ Call toll-free `1-800-683-5708` or submit a Support Ticket with your tracking nu
 - [Neighbour Express: About Us](https://neighbourexpress.com/about-neighbour-express) – founded 2021, 100+ Neighbour Express Point community stations, 15 major Canadian cities including Montreal, Calgary, Edmonton, Ottawa, Winnipeg and Victoria, 48-hour small-parcel delivery target
 - [Neighbour Express: Free Return Service](https://neighbourexpress.com/free-return-service) – `NR` return label workflow, 3–5 working days to warehouse, 2–3 working days warehouse check and photo upload, 1–3 week seller refund timeline, label requirement
 - [Neighbour Express: Support](https://neighbourexpress.com/support) – `1-800-683-5708`, Support Ticket form and Contact Reason list, FAQs (5–8 business days to warehouse, Support Ticket after a week without updates, no bags/boxes, no return pickups, label expiry)
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `N` + 2 digits + `E`/`T` + 1 digit + `D` + 10 digits rule and UniUni overlap, return-label split (`NR` and `N…R`), `neighbourexpress.com` and `neighbourexpress.ca` links, status codes (`1`, `2`, `3`, `4`, `10`, `100`, `203`, `360`, `405`, `515`, `520`, `900`), explicit UTC offsets and what Peek shows and omits
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `N` + 2 digits + `E`/`T` + 1 digit + `D` + 10 digits rule and UniUni overlap, return-label split (`NR` and `N…R`), `neighbourexpress.com` and `neighbourexpress.ca` links, status codes (`1`, `2`, `3`, `4`, `10`, `100`, `203`, `360`, `405`, `515`, `520`, `900`), scan time-zone offsets and what Peek shows and omits
 :::

@@ -15,7 +15,7 @@ Yusuda's own waybills are 15 characters long: `SYD`, ten digits, and `YQ`. Peek 
 | Shape | Invented example | What it is |
 | --- | --- | --- |
 | `SYD` + 10 digits + `YQ` | `SYD4829173605YQ` | Yusuda cross-border waybill, named Yusuda straight away |
-| `XM` + 1 digit + 4 letters/digits (at least one letter) + 6 digits | `XM4A9K2738194` | Yusuda 13-character reference; Peek asks Yusuda alone |
+| `XM` + 1 digit + 4 letters/digits (at least one letter) + 6 digits | `XM4A9K2738194` | Yusuda 13-character reference; Peek asks Yusuda alone (or together with Fermopoint when the sixth and seventh characters are both letters) |
 
 Peek drops spaces, dots and hyphens from every tracking number before checking it. If those four middle characters after `XM` and a digit are all digits, Peek asks [La Poste / Colissimo](carrier:la-poste) instead.
 
@@ -80,7 +80,7 @@ Skip the enquiry form on Yusuda's contact page: the page explicitly labels it a 
 
 ## Tracking a Yusuda parcel with Peek
 
-[Peek](/) names Yusuda straight away for `SYD` + 10 digits + `YQ` (`SYD4829173605YQ`, invented). For a 13-character reference starting with `XM`, one digit, four letters or digits that are not all digits, and six digits (`XM4A9K2738194`, invented), Peek asks Yusuda alone and shows "Probably Yusuda" while Yusuda hasn't listed it yet. Tracking links carrying a `SYD…YQ` number work too; for an `XM` reference, paste the number alone.
+[Peek](/) names Yusuda straight away for `SYD` + 10 digits + `YQ` (`SYD4829173605YQ`, invented). For a 13-character reference starting with `XM`, one digit, four letters or digits that are not all digits, and six digits (`XM4A9K2738194`, invented), Peek asks Yusuda alone and shows "Probably Yusuda" while Yusuda hasn't listed it yet — except when the sixth and seventh characters are both letters, where Peek asks Yusuda together with Fermopoint instead. Tracking links carrying a `SYD…YQ` number work too; for an `XM` reference, paste the number alone.
 
 You can also choose Yusuda via "Change" while adding or "Change carrier" on a parcel you've already added (searching `Yusuda`, `YUSUDA Global Logistics` or `裕速达`). Peek can track only 6- to 40-character numbers of letters and digits at Yusuda; for any other number it says "Yusuda doesn’t issue numbers like this one". Because Peek drops hyphens before checking, a reference containing hyphens will not match Yusuda's tracker if it depends on those hyphens.
 

@@ -98,7 +98,7 @@ DayOne's tracker gives no phone number, chat, contact form or street address (it
 
 [Peek](/) names DayOne straight away from `DOT` and 16 digits ("Detected carrier"). Tracking links from `dayonetrack.com` that carry the number work too. If Peek doesn't name DayOne for your number, tap "Change" while adding and pick DayOne under "All carriers" (searching `Day One` finds it too), or use "Change carrier" on a parcel you've already added. Peek can track only `DOT` and 16 digits at DayOne; for any other number it says "DayOne doesn’t issue numbers like this one".
 
-Peek reads DayOne's own tracker for `DOT0` and `DOT1` numbers alike — showing the status, each scan with its place, the destination country and the time of delivery. For a `DOT` number starting with any other digit (`DOT2` to `DOT9`), DayOne's own tracker has no lookup, so Peek asks tracking services instead. Tap "Open the DayOne website" to view the parcel on `dayonetrack.com`.
+Peek reads DayOne's own tracker for `DOT0` and `DOT1` numbers alike — showing the status, each scan with its place, the destination country and (on `DOT0` parcels) the time of delivery. For a `DOT` number starting with any other digit (`DOT2` to `DOT9`), DayOne's own tracker has no lookup, so Peek asks tracking services instead. Tap "Open the DayOne website" to view the parcel on `dayonetrack.com`.
 
 On `DOT0` numbers, DayOne gives each scan the time-zone offset of its place, and Peek shows it in your device's time zone. On `DOT1` numbers, scans carry no offset and Peek keeps each scan's local date and time. Peek leaves out postcodes, the name of the person who took a delivered parcel, and the shop's `Reference Number`, and shows no expected delivery date or weight.
 

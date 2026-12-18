@@ -76,7 +76,7 @@ Marked delivered but not there? UPS's page can show where the parcel was left (`
 
 Peek can track only `1Z` and 16 letters or digits, 18-digit numbers, or `9261` and 22 digits with a valid check digit at UPS; for any other number it says "UPS doesn’t issue numbers like this one".
 
-**What Peek shows.** Peek shows the status, each scan on a map with its time (scans with a place clock show in your device's time zone; day-only drop-off scans stay as a local date), the scheduled delivery day and time window (when UPS supplies one), the delivered time, and while the parcel waits, the Access Point's name and address ("Picked up at" once collected).
+**What Peek shows.** Peek shows the status, each scan on a map with its time (scans with a place clock show in your device's time zone; day-only drop-off scans stay as a local date), the scheduled delivery day and time window (when UPS supplies one), the delivered time, and while the parcel waits, the Access Point's name and address (once collected, Peek shows "Picked up at" and its name instead of the pickup card).
 
 When you are signed into a Peek account, Peek can show "Recipient" (hidden without an account and on shared links). While the parcel is on its way and UPS gives a destination country or a placed scan, your own map can end at the destination town, which shared links don't show. Peek drops the signatory, full street address, proof of delivery and where the parcel was left, and shows no delivery photo or weight. Scans appear in UPS's English; delivery reads `DELIVERED`. Tap "Open the UPS website" to open the parcel on `ups.com`.
 

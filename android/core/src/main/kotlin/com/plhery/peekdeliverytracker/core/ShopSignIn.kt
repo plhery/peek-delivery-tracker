@@ -39,7 +39,7 @@ enum class ShopPage {
  * What the page at [url] is on [site]: off the site where it isn't https on one of the site's hosts, else by the first
  * of the rules' paths its own starts with, segment by segment (`/ap/signin` takes `/ap/signin/x`, not `/ap/signins`).
  * The path is matched without the language segment the rules' `language` pattern finds (Amazon's `/-/en/`), as the
- * reader matches it.
+ * reader matches it. The orders are at `orders` or one of `ordersAlso` (AliExpress's phone page).
  */
 fun ShopImportRules.page(site: ShopImportSite, url: String): ShopPage {
     val address = siteAddress(site, url) ?: return ShopPage.Elsewhere
@@ -48,7 +48,7 @@ fun ShopImportRules.page(site: ShopImportSite, url: String): ShopPage {
     return when {
         paths.signIn.any { under(path, it) } -> ShopPage.SignIn
         paths.checks.any { under(path, it) } -> ShopPage.Check
-        under(path, paths.orders) -> ShopPage.Orders
+        under(path, paths.orders) || paths.ordersAlso.orEmpty().any { under(path, it) } -> ShopPage.Orders
         else -> ShopPage.Other
     }
 }

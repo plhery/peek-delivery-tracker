@@ -32,7 +32,9 @@ extension ShopImportRules {
                                         paths.language)
         if paths.signIn.contains(where: { Self.under(path, $0) }) { return .signIn }
         if paths.checks.contains(where: { Self.under(path, $0) }) { return .check }
-        if Self.under(path, paths.orders) { return .orders }
+        if Self.under(path, paths.orders) || (paths.ordersAlso ?? []).contains(where: { Self.under(path, $0) }) {
+            return .orders
+        }
         return .other
     }
 

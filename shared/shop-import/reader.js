@@ -1867,7 +1867,7 @@
     answer = { page: 'other', understood: false };
   } else if (under(path, paths.track)) {
     answer = trackPage();
-  } else if (under(path, paths.orders)) {
+  } else if (under(path, paths.orders) || list(paths.ordersAlso).some(function (prefix) { return under(path, prefix); })) {
     answer = ordersPage();
   } else {
     answer = { page: 'other', understood: false };

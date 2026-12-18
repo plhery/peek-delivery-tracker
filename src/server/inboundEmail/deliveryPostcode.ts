@@ -85,6 +85,11 @@ const POSTCODE_SHAPES: Readonly<Record<string, RegExp>> = {
  * "1000-001 Lisboa", "00-950 Warszawa". A year in a date ("18 november 2026 om") is followed by no town.
  */
 const POSTCODE_TOWN = /(?:^|[\s,;(-])(?:([A-Z]{1,2})-)?(\d{4} ?[A-Z]{2}|\d{4}-\d{3}|\d{2}-\d{3}|\d{4,5})\s+(?=\p{Lu}[\p{L}'.-]{1,})/u;
+/**
+ * A postcode and a town in lower case, alone on their line, as a reader types their own address ("75011 paris"):
+ * read only beside the country the line or the next names.
+ */
+const POSTCODE_LOWER_TOWN = /^[\s,;(]*(?:([A-Z]{1,2})-)?(\d{4} ?[A-Z]{2}|\d{4}-\d{3}|\d{2}-\d{3}|\d{4,5})\s+\p{Ll}[\p{L}'. -]{1,40}(?:\(\s*[A-Z]{2}\s*\))?$/u;
 /** A time or a copyright says the line is a date's or a footer's, not an address's. */
 const NOT_ADDRESS = /\d{1,2}:\d{2}|©|\(c\)\s*\d{4}|copyright/iu;
 
@@ -100,10 +105,12 @@ function countryOf(line: string, prefix: string | undefined): string {
 /** The postcode on a line, with the country the line or the next names, or null. */
 function postcodeOn(line: string, next: string): DeliveryPostcode | null {
   if (NOT_ADDRESS.test(line)) return null;
-  const found = POSTCODE_TOWN.exec(line);
+  const lower = POSTCODE_TOWN.test(line) ? null : POSTCODE_LOWER_TOWN.exec(line.trim());
+  const found = lower ?? POSTCODE_TOWN.exec(line);
   if (!found) return null;
   const postcode = found[2]!.toUpperCase();
   const country = countryOf(line, found[1]) || (POSTCODE_TOWN.test(next) ? '' : countryOf(next, undefined));
+  if (lower && !country) return null;
   if (country && !POSTCODE_SHAPES[country]!.test(postcode)) return null;
   if (!country && found[1]) return null;
   return { postcode, country };

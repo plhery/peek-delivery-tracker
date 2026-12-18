@@ -50,6 +50,18 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read(`Carrier: Mondial Relay\nTracking number: ${UPS}`)).toEqual([`${UPS} ups`]);
   });
 
+  it('names the carrier a shop\'s sentence ships the parcel with, across a wrapped line', () => {
+    const notice = (sentence: string) => `Bonne nouvelle, ton colis part aujourd’hui : il sera expédié\n${sentence} Merci !\nNuméro de suivi\n48371926`;
+    expect(read(notice('par Mondial Relay.'))).toEqual(['48371926 mondial-relay']);
+    expect(read('Your order will be shipped with Mondial Relay.\nTracking number: 48371926')).toEqual(['48371926 mondial-relay']);
+    // Two carriers, or a name with no word for "by" before it, say nothing.
+    for (const sentence of ['par Mondial Relay ou Colissimo.', 'en point relais Mondial Relay.']) {
+      expect(read(notice(sentence)), sentence).toEqual(['48371926 unknown']);
+    }
+    // A carrier's own email keeps its own.
+    expect(read(notice('par Mondial Relay.'), ['colisweb'])).toEqual(['48371926 colisweb']);
+  });
+
   it('reads a label alone on its line above its number, as a shop\'s table prints one', () => {
     expect(read('Livraison\n\nExpress \n\nVotre numéro de colis\n\n1234567899 \n\nPaiement')).toEqual(['1234567899 unknown']);
     expect(read('Tracking number\n1234567899')).toEqual(['1234567899 unknown']);

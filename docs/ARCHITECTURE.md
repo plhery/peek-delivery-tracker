@@ -606,9 +606,9 @@ Key server modules:
     label that names a carrier or a brand ("DPD tracking number:", "FedEx:") names the one of
     them the number fits, or the one its shape prefers. A shop's email that labels a number of eight characters or
     fewer also names one of the couriers it fits, in words or a link, or the number stays unread: a shop's own shipment
-    or order number is that short. A line that names the carrier ("Transporteur : Mondial Relay", "Carrier: DHL eCommerce")
-    files a number under it when its shape fits that carrier among others and the line names no other carrier and no
-    group ("GLS", "DPD"); a carrier's own email keeps its own. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
+    or order number is that short. A line or a sentence that names the carrier ("Transporteur : Mondial Relay", "Carrier:
+    DHL eCommerce", "expédiée par Mondial Relay") files a number under it when its shape fits that carrier among others
+    and the line names no other carrier and no group ("GLS", "DPD"); a carrier's own email keeps its own. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
     it and in one case, so no run cut out of a mailing tool's encoded value is one, and a host name after a tracking
     word (a mailing tool's click domain) is none. A link whose number is part of a number the text prints, or holds
     it, names that parcel and adds none (Planzer prints `reference.shipment` and links the shipment): the printed
@@ -698,7 +698,8 @@ Key server modules:
     address's, under a label such as "Delivery address" or "Leveradres" or the recipient's heading beside the sender's
     ("Empfänger", as GLS prints it), or, in an email forwarded by hand, the one in
     the forwarder's signature above the forwarded part when it names its country ("(BE)", "Belgium", "B-1000"): a
-    business forwarding its supplier's notice has its goods delivered there. The sender's own address, in its footer,
+    business forwarding its supplier's notice has its goods delivered there. A town in lower case ("75011 paris") counts
+    only beside the country it names. The sender's own address, in its footer,
     is never read, and two delivery addresses that differ give none. Without one, the number is filed under no
     carrier and its owner is asked for the postcode (`routing.input_needed`), as when a check finds that carrier
     needs it.

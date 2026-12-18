@@ -94,8 +94,8 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  *
  * `carriers` are those the text's writer is, when it is a carrier's own email: a number whose shape proved no
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
- * their shape is taken (`carrierNumberInText`). Any other text's line that names the carrier ("Transporteur : Mondial
- * Relay") names it for a number whose shape fits it and others (`fromCarrierLine`).
+ * their shape is taken (`carrierNumberInText`). Any other text's line or sentence that names the carrier ("Transporteur :
+ * Mondial Relay", "expédiée par Mondial Relay") names it for a number whose shape fits it and others (`fromCarrierLine`).
  *
  * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`). A shop's email that labels a number
  * as short as an order's names one of the couriers it fits (`unnamedShortNumber`).
@@ -122,6 +122,18 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
  * the label.
  */
 const CARRIER_LINE = /^[\s*_>]*(?:shipping\s+|delivery\s+)?(?:carrier|courier|transporteur|versanddienstleister|paketdienst|zusteller|corriere|vettore|transportista|transportadora|vervoerder|bezorger|przewo[źz]nik|kurier|dopravce)[\s*_]*[:：]\s*(.+)$/iu;
+
+/**
+ * A sentence that says who carries the parcel, as a shop's shipping email writes it, across a line's wrap: "il sera
+ * expédié par Mondial Relay", "will be shipped with DHL eCommerce". Its name is read after the word for "by", to the
+ * sentence's end. A verb after the name ("wird mit Hermes versendet") is not read.
+ */
+const SHIPPED_BY = new RegExp(String.raw`(?<![\p{L}])(?:${[
+  'shipped', 'sent', 'dispatched', 'delivered', 'carried', 'expédi\\p{L}*', 'envoy\\p{L}*', 'livr\\p{L}*', 'achemin\\p{L}*',
+  'versendet', 'verschickt', 'versandt', 'geliefert', 'zugestellt', 'spedit\\p{L}*', 'consegnat\\p{L}*', 'inviat\\p{L}*',
+  'enviad\\p{L}*', 'entregad\\p{L}*', 'despachad\\p{L}*', 'entregue', 'verzonden', 'verstuurd', 'bezorgd', 'geleverd',
+  'wysłan\\p{L}*', 'dostarczon\\p{L}*', 'nadan\\p{L}*',
+].join('|')})\s+(?:by|with|via|through|par|avec|mit|durch|con|tramite|por|com|pela|pelo|met|door|przez)\s+([^\n.!?,;:()]{2,40})`, 'giu');
 
 /** A carrier's name or alias, by its first word: the carrier, or a group's name ("GLS") that stands for several. */
 let carrierNames: Map<string, { carrier: CarrierId | null; name: RegExp }[]> | undefined;
@@ -170,11 +182,11 @@ function carrierOfLine(value: string): CarrierId | null {
   return carrier && !others.length ? carrier : null;
 }
 
-/** The carriers a text's carrier lines name (CARRIER_LINE), each once. */
+/** The carriers a text's carrier lines (CARRIER_LINE) and sentences (SHIPPED_BY) name, each once. */
 function carriersOfLines(text: string): CarrierId[] {
   const carriers = new Set<CarrierId>();
-  for (const line of text.split(/\r?\n/)) {
-    const value = CARRIER_LINE.exec(line)?.[1];
+  const values = [...text.split(/\r?\n/).map((line) => CARRIER_LINE.exec(line)?.[1]), ...[...text.matchAll(SHIPPED_BY)].map((found) => found[1])];
+  for (const value of values) {
     const carrier = value ? carrierOfLine(value) : null;
     if (carrier) carriers.add(carrier);
   }

@@ -20,6 +20,15 @@ describe('deliveryPostcode', () => {
       .toEqual({ postcode: '1000-001', country: 'PT' });
   });
 
+  it('reads an address typed in lower case only beside the country it names', () => {
+    expect(deliveryPostcode(email('Votre colis est prêt', ' Adresse de livraison ', '', ' rue de l’exemple 12 ', '75011 exempleville ',
+      'France ', '', 'Bonjour Alex,'))).toEqual({ postcode: '75011', country: 'FR' });
+    expect(deliveryPostcode(email('Your order', 'Delivery address:', 'examplestraat 12', '1000 brussel (BE)')))
+      .toEqual({ postcode: '1000', country: 'BE' });
+    // Without a country, a line of digits and words in lower case says nothing.
+    expect(deliveryPostcode(email('Votre colis', 'Adresse de livraison', 'rue de l’exemple 12', '75011 exempleville', 'Merci'))).toBeNull();
+  });
+
   it('reads the recipient\'s address under the heading a carrier\'s notice prints beside the sender\'s', () => {
     expect(deliveryPostcode(email('Ihr Paket kommt', 'Paketnummer', '12345678901', 'Versender', 'Beispiel Shop GmbH',
       'Musterstraße 1, 54321 Senderstadt', 'Empfänger', 'Erika Beispiel', 'Beispielweg 12 , 10115 Berlin', 'Ablageort')))

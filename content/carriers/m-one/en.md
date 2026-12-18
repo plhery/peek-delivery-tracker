@@ -3,7 +3,7 @@ title: M-ONE tracking (Milšped ONE): statuses, delivery and help
 description: Track an M-ONE (Milšped ONE) parcel in Serbia: the number, what the Serbian statuses mean, missed deliveries, parcel lockers, claims and contacts.
 slug: m-one-tracking
 published: 2026-11-03
-updated: 2026-11-29
+updated: 2026-12-18
 ---
 
 M-ONE, also written Milšped ONE, is a Serbian courier founded in 2020 and part of Milšped Group. It delivers parcels for businesses and online shops to any address in Serbia, through its own distribution network across the country, parcel lockers and parcel shops. Track a parcel in the "TRACK" section of [m-one.rs](https://m-one.rs/en), or paste the number in the box above. The number comes from the shop or the sender.
@@ -14,7 +14,7 @@ M-ONE calls it the barcode number. Its tracker's box says "Order number": enter 
 
 | Number | What it is |
 | --- | --- |
-| `AA482917367RS` | Two letters, nine digits and `RS`, the [international postal format](guide:tracking-number-formats) with Serbia's code. The last digit is a check digit. |
+| `AA482917367RS` | Two letters, nine digits and `RS`, the [13-character postal number](guide:tracking-number-formats) with Serbia's code. The last digit is a check digit. |
 | `RS4829173640581` | `RS` and 13 digits, M-ONE's own number shape. |
 | `RS482917364058` | `RS` and 12 digits, another shape M-ONE's own tracker shows. |
 
@@ -29,6 +29,7 @@ M-ONE's tracker answers in Serbian, even on its English site. Peek keeps M-ONE's
 | M-ONE says | Peek shows | What it means for you |
 | --- | --- | --- |
 | `Kreiran nalog za preuzimanje` | Label created | A pickup order was created. The sender has booked M-ONE, but M-ONE doesn't have the parcel yet. |
+| `Poslat kuriru nalog za prikupljanje` | Label created | The pickup order has been sent to a courier, before collection from the sender. |
 | `Preuzeta od pošiljaoca` | Received by carrier | M-ONE's courier collected the parcel from the sender. |
 | `U lokalnom tranzitu` | In transit | Moving between M-ONE's depots. |
 | `U distributivnom centru dostave` | In transit | At the depot that delivers to you. It comes back after each round that didn't deliver. |
@@ -37,7 +38,9 @@ M-ONE's tracker answers in Serbian, even on its English site. Peek keeps M-ONE's
 | `Na dostavnom vozilu` | Out for delivery | On the delivery van: it should come today. |
 | `Zaduzena za paketomat` | Out for delivery | A courier has taken it out for a parcel locker. |
 | `Čeka u paketomatu` | Ready for pickup | Waiting in the parcel locker. Use the code from your Viber or SMS message. |
+| `Pošiljka ostavljena u paket šopu` | Ready for pickup | Left at a parcel shop waiting for you to collect. |
 | `Pokušaj uručenja (primaocu ostavljeno obaveštenje)` | Delivery attempted | A delivery attempt failed, and you were left a notice. |
+| `Nije isporučena - Isključen telefon` | Delivery attempted | Not delivered on the round because the recipient's phone was switched off. |
 | `Primalac ce doci po paket` | Ready for pickup | You will come for the parcel, so it waits at the depot. It repeats on every round until you collect it. |
 | `Uručena pošiljka` | Delivered | Handed over, or collected from a parcel locker. |
 
@@ -71,25 +74,29 @@ M-ONE's current express service is "Today for Tomorrow": delivery by 7 PM Serbia
 
 ## M-ONE contact and customer service
 
-From m-one.rs:
+As read on `m-one.rs` on 18 December 2026:
 
-- **Phone:** 011 222 8 222 (+381 11 222 8 222 from abroad). The call centre answers on working days, 08:00 to 16:00 Serbian time. Have the parcel number ready.
-- **Complaints:** reklamacije@m-one.rs. For damage, M-ONE's FAQ says to call 011 222 8 222; its other terms of use (July 2024) give 011/2203547 for its complaints service.
-- **Customer service:** podrskaMone@milsped.com.
-- **General:** office@m-one.rs and info@m-one.rs.
+- **Phone:** **011 222 8 222** (**+381 11 222 8 222** from abroad). Business hours are Monday to Friday, 08:00 to 16:00 Serbian time. Have the parcel number ready.
+- **Complaints:** **reklamacije@m-one.rs**. For damage, M-ONE's FAQ says to call 011 222 8 222; its other terms of use (July 2024) give **011/2203547** for its complaints service.
+- **Customer service:** **podrskaMone@milsped.com**.
+- **General:** **office@m-one.rs** and **info@m-one.rs**.
 - **Office:** M-One, Arsenija Čarnojevića 59 V, 11070 Novi Beograd.
 
-The documents at the foot of m-one.rs include M-ONE's general terms and a compensation request form (*Zahtev za nadoknadu štete*).
+The documents at the foot of `m-one.rs` include M-ONE's general terms and a compensation request form (*Zahtev za nadoknadu štete*).
 
 ## Track an M-ONE parcel with Peek
 
-[Peek](/) recognises the postal shape, two letters, nine digits and `RS` with a valid check digit, but the shape alone doesn't name M-ONE. Peek asks Pošta Srbije, M-ONE and [Chronopost](carrier:chronopost): you see "Checking tracking services…", then "M-ONE has this parcel." when M-ONE knows the number. If not yet, you see "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit, no carrier is asked: compare the number with your shipping message.
+[Peek](/) recognises the 13-character postal shape ending in `RS` with a valid check digit, though the shape alone doesn't name M-ONE. Peek shows "Unknown postal carrier" while asking [Pošta Srbije](carrier:posta-srbije) and M-ONE (plus [Chronopost](carrier:chronopost) when you look it up from France; outside France, Chronopost is asked only as a last resort): you see "Checking tracking services…", then "M-ONE has this parcel." when M-ONE knows the number. If not yet, you see "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit, no carrier is asked: compare the number with your shipping message.
 
-A number starting with `C`, `E`, `L` or `R`, ending in `RS` and with a valid check digit is named [Pošta Srbije](carrier:posta-srbije) from its shape. If yours came from M-ONE, pick "M-ONE" with "Change". For `RS` and 13 digits, Peek names M-ONE straight away under "Detected carrier". Peek names no carrier from `RS` and 12 digits, so pick "M-ONE" with "Change" there. A link to M-ONE's tracker with any of these shapes after `?` (m-one.rs/en?…) can be pasted as well, and names M-ONE.
+A number starting with `C`, `E`, `L` or `R`, ending in `RS` and with a valid check digit is named [Pošta Srbije](carrier:posta-srbije) straight away from its shape. If yours came from M-ONE, pick "M-ONE" with "Change" (or "Change carrier" once added). For `RS` and 13 digits, Peek names M-ONE straight away under "Detected carrier". For `RS` and 12 digits, typing it in the box on this page asks M-ONE first; on Peek's main page, pick "M-ONE" with "Change". Peek can track two letters, nine digits and `RS`, or `RS` and 12 or 13 digits, at M-ONE; for any other number it says "M-ONE doesn’t issue numbers like this one". Pasting an `m-one.rs` tracking link with any of those shapes works too, and names M-ONE straight away.
 
-Peek reads M-ONE's own tracker. You get the status and the history in M-ONE's Serbian words, the depot where a scan names one, and the parcel's weight. M-ONE gives its times without a time zone. Peek reads them on Serbian time and shows them in your device's time zone. M-ONE's tracker gives no expected delivery day and no pickup point, so Peek shows neither. The sender's name is left out; the recipient's name, when M-ONE gives it, shows under "Recipient" on your own parcel page, never on a shared link. A parcel filed under M-ONE shows "Waiting for M-ONE" until M-ONE knows the number, and Peek keeps checking.
+Peek reads M-ONE's own tracker. You get the status and the history in M-ONE's Serbian words, the depot where a scan names one, the destination country and the parcel's weight. M-ONE gives its times without a time zone: Peek dates them on Serbian time and shows them in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery day, pickup point, parcel count, sender name or origin country. The recipient's name, when M-ONE gives it, shows under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link. While M-ONE's own tracker answers, "Open the M-ONE website" opens the parcel on `m-one.rs`.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. Serbian time on the day the parcel goes out for delivery, while M-ONE's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours once the parcel has shown "Label created" for seven days. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+A parcel filed under M-ONE shows "Waiting for M-ONE" until M-ONE knows the number, and Peek keeps checking; if M-ONE still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to M-ONE yet."
+
+While M-ONE's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day M-ONE shows the parcel out for delivery, from 6 a.m. Serbian time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
 
 When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from M-ONE" link to M-ONE's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
@@ -115,13 +122,13 @@ In Serbian, it says the recipient will come for the parcel. The parcel waits at 
 
 ### What is M-ONE's phone number?
 
-011 222 8 222, or +381 11 222 8 222 from abroad, on working days from 08:00 to 16:00 Serbian time. For damage, call by the end of the next working day after delivery.
+011 222 8 222, or +381 11 222 8 222 from abroad, Monday to Friday from 08:00 to 16:00 Serbian time. For damage, call by the end of the next working day after delivery.
 
 :::sources
 - [M-ONE: Home](https://m-one.rs/en) – founded 2020, Milšped Group, network across Serbia, TRACK section and its messages, barcode number, "Today for Tomorrow", same-day service in Belgrade, returns, parcel lockers and parcel shops, business hours, info@ and customer service emails, documents
 - [M-ONE: Frequently asked questions](https://m-one.rs/en/cesta-pitanja) – who can receive, notice after a failed attempt, postage paid by sender or recipient, damage complaints by the next working day, 011 222 8 222
-- [M-ONE: Contact](https://m-one.rs/en/kontakt) – address, phone, office@, reklamacije@, info@ and customer service emails
+- [M-ONE: Contact](https://m-one.rs/en/kontakt) – address, phone (011 222 8 222), business hours (Mon–Fri 08:00–16:00), office@, reklamacije@, info@ and podrskaMone@milsped.com
 - [M-ONE: Opšti uslovi obavljanja poštanskih usluga](https://m-one.rs/pdf/Op%C5%A1ti%20uslovi.docx) – M-ONE e-comm doo, working days and call centre hours, delivery times, Track&Trace, closed delivery, cash on delivery, who can receive, safe place, notice and 5 working days, returns, parcel lockers, claim deadlines and contents, answer times, appeal to the regulator, who gets compensation
 - [M-ONE: Ostali uslovi korišćenja](https://m-one.rs/pdf/OSTALI%20USLOVI%20KORI%C5%A0%C4%86ENJA%2029072024.pdf) – MILŠPED ONE doo, complaints service 011/2203547 and reklamacije@m-one.rs
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shapes, status wordings and meanings, what M-ONE's tracker gives and what Peek reads
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shapes, `m-one.rs` tracking links, status wordings (`ST01`–`ST54`) and meanings, what M-ONE's tracker gives and what Peek reads
 :::

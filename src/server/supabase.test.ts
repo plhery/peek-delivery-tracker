@@ -832,6 +832,29 @@ describe('one-off parcels and their links', () => {
     expect(request.mock.calls[3]).toEqual(['/rest/v1/parcel_link_alerts?id=eq.alert-1', { method: 'DELETE', prefer: 'return=minimal' }]);
   });
 
+  it('records what an alert handled scan by scan when one went since the queue was read, skipping the ones gone', async () => {
+    const client = service();
+    const gone = () => new SupabaseError('Supabase POST request failed (409)', 409, '23503');
+    const request = vi.spyOn(client, 'request')
+      .mockRejectedValueOnce(gone()).mockResolvedValueOnce(null).mockRejectedValueOnce(gone()).mockResolvedValueOnce(null);
+    await client.recordParcelLinkAlertDeliveries('alert-1', ['event-1', 'event-2', 'event-3']);
+    expect(request.mock.calls.map(([, init]) => (init!.body as JsonObject[]).map((row) => row.event_id))).toEqual([
+      ['event-1', 'event-2', 'event-3'], ['event-1'], ['event-2'], ['event-3'],
+    ]);
+
+    // An alert gone with its link, or its one scan gone, leaves nothing to record.
+    request.mockReset().mockRejectedValue(gone());
+    await expect(client.recordParcelLinkAlertDeliveries('alert-1', ['event-1'])).resolves.toBeUndefined();
+    await expect(client.recordParcelLinkAlertDeliveries('alert-1', ['event-1', 'event-2'])).resolves.toBeUndefined();
+    expect(request).toHaveBeenCalledTimes(4);
+
+    // Any other refusal still fails the record, whole or scan by scan.
+    request.mockReset().mockRejectedValueOnce(new SupabaseError('down', 503));
+    await expect(client.recordParcelLinkAlertDeliveries('alert-1', ['event-1', 'event-2'])).rejects.toThrow('down');
+    request.mockReset().mockRejectedValueOnce(gone()).mockRejectedValueOnce(new SupabaseError('down', 503));
+    await expect(client.recordParcelLinkAlertDeliveries('alert-1', ['event-1', 'event-2'])).rejects.toThrow('down');
+  });
+
   it('reads the numbers of the alerts\' parcels only for the links that hide them', async () => {
     const client = service();
     const parcel = { tracking_number: 'TESTPARCEL983456', carrier_data: { delivery_tracking_number: 'TESTPOST987654321' } };

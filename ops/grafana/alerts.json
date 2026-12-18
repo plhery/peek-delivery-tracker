@@ -121,6 +121,18 @@
       "description": "Each check leaves a provider health sample for every carrier or provider it asked; the rule counts those asked about 20 parcels or more in 3 hours (each sample's parcel is its check attempt's) without one ok sample. A \"not found\" or \"no history\" answer counts as healthy, so a provider that says it has no history for every number opens no incident and Sentry stays quiet. The rule fires once for each such carrier or provider, labelled source; tracking_health_samples of that subject by details->>'category' over the last 3 hours shows what it answered. Adapters and providers are fixed in Universal Parcel Scraper (the adapters lane); a carrier that refuses Peek's requests is also its own Sentry incident."
     },
     {
+      "uid": "peek-estimates-unread",
+      "title": "Peek carrier estimates unread",
+      "datasource": "prometheus",
+      "expr": "count((sum by (carrier) (increase(carrier_step_total{step=\"estimate\", outcome!~\"ok|not_found\"}[6h])) >= 20) and on (carrier) (sum by (carrier) (increase(carrier_step_total{step=\"estimate\", outcome!~\"ok|not_found\"}[6h])) >= 0.5 * sum by (carrier) (increase(carrier_step_total{step=\"estimate\"}[6h])))) or vector(0)",
+      "for": "0s",
+      "severity": "warning",
+      "noDataState": "OK",
+      "execErrState": "KeepLast",
+      "summary": "A carrier's reads of the delivery estimate failed 20 times or more in the last 6 hours, half of its reads or more: its parcels go without an expected day while every check still answers.",
+      "description": "An adapter that reads the estimate apart from the history records that read as its estimate step (Chronopost's public page): ok with a day, not_found when the carrier gives none (reason no_estimate or estimate_passed), else why the read failed: schema with estimate_unread for a reply worded otherwise, challenge with estimate_refused, budget, or a failed request's kind. The history stands without the estimate, so no check fails, no health incident opens and Sentry stays quiet. sum by (carrier, outcome, reason) (increase(carrier_step_total{step=\"estimate\"}[6h])) shows which carrier and why. Adapters are fixed in Universal Parcel Scraper (the adapters lane). Clears once the last 6 hours hold fewer failed reads, or fewer than half."
+    },
+    {
       "uid": "peek-proxy-traffic-high",
       "title": "Peek proxy traffic high",
       "datasource": "prometheus",

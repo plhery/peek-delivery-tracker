@@ -1746,6 +1746,13 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
   healthy, so a provider that says it has no history for every number opens no incident and
   Sentry stays quiet. Ordinary days never reach it. It fires once for each such carrier or
   provider, labelled `source`, read from `metrics.silent_sources`.
+- **Peek carrier estimates unread**: an adapter that reads the delivery estimate apart from
+  the history (Chronopost's public page) failed that read 20 times or more in the last 6
+  hours, half of its reads or more. The read is its `estimate` step in `carrier_step_total`:
+  `ok` with a day, `not_found` when the carrier gives none (`no_estimate`, `estimate_passed`),
+  and otherwise why it failed, such as `schema` with `estimate_unread` for a reply worded
+  otherwise. The history stands without the estimate, so no check fails and Sentry stays
+  quiet while parcels go without their expected day.
 - **Peek proxy traffic high**: the tracking proxy routes and residential browser reads carried
   over 60 MB in the last 24 hours (`tracking_proxy_bytes_total` and
   `browser_network_bytes_total{route="residential"}`), about 1.8 GB a month. The residential

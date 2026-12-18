@@ -1,0 +1,2 @@
+Import from shops reads your AliExpress and Shein orders again.
+An Amazon number starting TBR or TBAU now opens your orders on Amazon Brazil or Amazon Australia.

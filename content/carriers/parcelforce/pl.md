@@ -68,7 +68,7 @@ Reklamację lub skargę złóż bezpośrednio przez stronę Parcelforce.
 
 ## Śledzenie paczek Parcelforce w Peek
 
-[Peek](/) rozpoznaje Parcelforce od razu przy numerach typu `EA482917367GB` z prawidłową cyfrą kontrolną oraz przy 14-znakowych numerach `PB`. Sam numer przesyłki zbiorczej nie jest śledzony. Działa link Parcelforce z parametrem `trackNumber=` oraz link Royal Mail zakończony `#/tracking-results/` i numerem Parcelforce.
+[Peek](/) rozpoznaje Parcelforce od razu przy numerach typu `EA482917367GB` z prawidłową cyfrą kontrolną oraz przy numerach typu `PBTR4829173654` (`PB`, dwie litery i dziesięć cyfr). Sam numer przesyłki zbiorczej nie jest śledzony. Działa link Parcelforce z parametrem `trackNumber=` oraz link Royal Mail zakończony `#/tracking-results/` i numerem Parcelforce.
 
 Peek odczytuje Parcelforce ze strony Royal Mail, otwierając ją w prawdziwej przeglądarce na serwerze, więc sprawdzenie trwa dłużej i może się nie udać, gdy strona blokuje automatyczne wizyty. Peek próbuje wtedy uniwersalnych usług śledzenia, które jednak mają niewiele danych dla Parcelforce.
 

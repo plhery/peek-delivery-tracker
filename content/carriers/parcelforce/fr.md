@@ -68,7 +68,7 @@ Pour une demande d’indemnisation ou une réclamation, passe par le site web de
 
 ## Suivre un colis Parcelforce avec Peek
 
-[Peek](/) identifie Parcelforce immédiatement pour les numéros du type `EA482917367GB` dotés d’un chiffre de contrôle valide ainsi que pour les numéros `PB` à 14 caractères. Un numéro d’envoi seul n’est pas suivi. Un lien Parcelforce contenant `trackNumber=` fonctionne, tout comme un lien Royal Mail se terminant par `#/tracking-results/` suivi d’un numéro Parcelforce.
+[Peek](/) identifie Parcelforce immédiatement pour les numéros du type `EA482917367GB` dotés d’un chiffre de contrôle valide ainsi que pour les numéros du type `PBTR4829173654` (`PB`, deux lettres et dix chiffres). Un numéro d’envoi seul n’est pas suivi. Un lien Parcelforce contenant `trackNumber=` fonctionne, tout comme un lien Royal Mail se terminant par `#/tracking-results/` suivi d’un numéro Parcelforce.
 
 Peek consulte Parcelforce sur le site de Royal Mail en l’ouvrant dans un vrai navigateur sur son serveur : chaque vérification prend donc plus de temps et peut échouer lorsque le site bloque les visites automatisées. Peek essaie alors les services de suivi universels, qui contiennent peu d’informations pour Parcelforce.
 

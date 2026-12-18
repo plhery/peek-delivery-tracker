@@ -57,7 +57,7 @@ Depois de uma entrega sem sucesso, o rastreamento pode informar o próximo passo
 
 Os canais da La Poste listados pela ARCEP e pelo diretório oficial de serviços públicos da França são:
 
-- **Do exterior:** +33 810 821 821, atendimento internacional ao cliente, de segunda a sexta, das 8h às 19h (horário da França).
+- **Do exterior:** +33 810 821 821, atendimento internacional ao cliente, em francês ou inglês, de segunda a sexta, das 8h30 às 19h (horário da França); custa € 0,06 por minuto mais o valor da ligação.
 - **Da França:** 3631, de segunda a sexta das 8h30 às 19h e sábado das 8h30 às 13h. O serviço é gratuito; paga-se apenas o custo de ligação para telefone fixo.
 - **Online:** pelo site da La Poste, laposte.fr.
 - **Por correio:** Service consommateurs, 99 999 La Poste. Você também pode perguntar em uma agência postal.
@@ -102,4 +102,5 @@ Confira o número com os formatos acima: um código terminado em `FR` que começ
 - [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – a La Poste nunca pede pagamento por SMS ou e-mail, phishing@laposte.fr e 33700
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – formatos de código, caracteres de verificação, textos das leituras da La Poste e etapas do Peek, pontos de retirada, parceiros no exterior e o que o Peek lê
 - [Universal Parcel Scraper: histórico de rastreamento auditado](https://github.com/plhery/universal-parcel-scraper/blob/main/testing/auditedTrackingHistory.json) – textos da La Poste vistos em encomendas reais
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – números 3631 e linha internacional, horários e custo
 :::

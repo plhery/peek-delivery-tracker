@@ -68,7 +68,7 @@ Parcelforce Worldwide 隶属于[英国皇家邮政（Royal Mail）](carrier:roya
 
 ## 使用 Peek 跟踪 Parcelforce 包裹
 
-对于校验位有效的 `EA482917367GB` 类型单号以及 14 位 `PB` 单号，[Peek](/) 会直接识别为 Parcelforce；单独的托运单号无法追踪。包含 `trackNumber=` 的 Parcelforce 查询链接，以及结尾为 `#/tracking-results/` 加 Parcelforce 单号的 Royal Mail 链接均可直接粘贴识别。
+对于校验位有效的 `EA482917367GB` 类型单号以及 `PBTR4829173654` 类单号（`PB`、两个字母和十位数字），[Peek](/) 会直接识别为 Parcelforce；单独的托运单号无法追踪。包含 `trackNumber=` 的 Parcelforce 查询链接，以及结尾为 `#/tracking-results/` 加 Parcelforce 单号的 Royal Mail 链接均可直接粘贴识别。
 
 Peek 会在服务器端用真实浏览器打开 Royal Mail 查询页面读取 Parcelforce 信息，因此单次刷新耗时稍长，且当网站拦截自动访问时可能失败；此时 Peek 会尝试通用物流查询服务，但这些服务对 Parcelforce 收录很少。
 

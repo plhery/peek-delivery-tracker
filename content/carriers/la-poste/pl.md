@@ -59,7 +59,7 @@ Gdy paczka opuszcza Francję, śledzenie La Poste może podać zagranicznego par
 
 Według Arcep oraz francuskiego rządowego katalogu *Service-Public.fr* z obsługą klienta La Poste skontaktujesz się następująco:
 
-- **Z Polski i zza granicy:** `+33 810 821 821` (międzynarodowe biuro obsługi klienta), od poniedziałku do piątku w godz. 8:00–19:00 czasu francuskiego.
+- **Z Polski i zza granicy:** `+33 810 821 821` (międzynarodowe biuro obsługi klienta, po francusku lub angielsku), od poniedziałku do piątku w godz. 8:30–19:00 czasu francuskiego; 0,06 € za minutę plus koszt połączenia.
 - **Z terenu Francji:** `3631`, od poniedziałku do piątku 8:30–19:00 oraz w soboty 8:30–13:00 (usługa bezpłatna, koszt połączenia jak na numer stacjonarny).
 - **Online i listownie:** przez formularz na `laposte.fr` albo pocztą na adres `Service consommateurs, 99 999 LA POSTE`.
 
@@ -102,4 +102,5 @@ We Francji tak – według La Poste Groupe listy i paczki są tam doręczane sze
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – wzorce numerów i cyfr kontrolnych, etapy statusów, prywatność i interwały odświeżania w Peek
 - [Universal Parcel Scraper: zweryfikowana historia śledzenia](https://github.com/plhery/universal-parcel-scraper/blob/main/testing/auditedTrackingHistory.json) – potwierdzone francuskie komunikaty statusów La Poste
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – przekazywanie międzynarodowych numerów FR z adresem w Polsce do Poczty Polskiej
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – numery 3631 i linia międzynarodowa, godziny pracy i koszt
 :::

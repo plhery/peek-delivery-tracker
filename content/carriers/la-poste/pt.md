@@ -54,7 +54,7 @@ Quando a encomenda sai de França, o rastreio da La Poste pode nomear a empresa 
 
 Os canais da La Poste, segundo a Arcep e o diretório oficial francês Service-Public.fr:
 
-- **A partir de Portugal:** +33 810 821 821, o serviço de clientes internacional, de segunda a sexta das 8h às 19h, hora de França.
+- **A partir de Portugal:** +33 810 821 821, o serviço de clientes internacional, em francês ou inglês, de segunda a sexta das 8h30 às 19h, hora de França; custa 0,06 € por minuto mais o preço da chamada.
 - **Em França:** 3631, de segunda a sexta das 8h30 às 19h e ao sábado das 8h30 às 13h. O serviço é gratuito; pagas o preço de uma chamada para um fixo.
 - **Por escrito:** no site da La Poste, laposte.fr, ou por correio para Service consommateurs, 99 999 La Poste.
 
@@ -99,4 +99,5 @@ O estado do rastreio indica o prazo exato — por exemplo, 5 dias na mensagem `V
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – formas do número, chaves de controlo, frases da La Poste e etapas do Peek, empresa que entrega fora de França, o que o Peek lê
 - [Universal Parcel Scraper: histórico de rastreio verificado](https://github.com/plhery/universal-parcel-scraper/blob/main/testing/auditedTrackingHistory.json) – frases da La Poste vistas em encomendas reais
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – CTT para números postais com destino Portugal
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – números 3631 e linha internacional, horários e custo
 :::

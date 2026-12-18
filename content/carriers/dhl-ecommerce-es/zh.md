@@ -17,7 +17,7 @@ DHL eCommerce Iberia（原名 DHL Parcel Iberia，旧名称仍偶有出现）是
 | 格式 | 示例 | 可能所属的快递 |
 | --- | --- | --- |
 | 10 位数字 | `4829173649` | DHL eCommerce Iberia，但也可能属于 [DHL Express](carrier:dhl-express)、Mondial Relay、Relais Colis 和 GLS Spain |
-| 两位字母 + 7 位数字 + `0` | `KL48291730` | DHL eCommerce Iberia |
+| 两位字母（非 `AD` 或 `QR`）+ 7 位数字 + `0` | `KL48291730` | DHL eCommerce Iberia，但也可能属于 [GLS Italy](carrier:gls-it) 和 [TNT Italy](carrier:tnt-it) |
 | `JJD000061`、`JJD000268`、`JJD000269` 或 `JJD000368` + 14 位数字 | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 如果网店邮件对 10 位单号写明了 [Mondial Relay](carrier:mondial-relay) 或 [GLS Spain](carrier:gls-es)，请前往对应承运商查询。两位字母 + 九位数字 + `ES` 属于西班牙邮政 [Correos](carrier:correos-spain)。
@@ -69,7 +69,7 @@ Peek 会向 DHL 请求英文状态文案，不过少数扫描仍以西班牙语�
 
 ## 使用 Peek 跟踪 DHL eCommerce Iberia 包裹
 
-对于“两位字母 + 7 位数字 + `0`”的单号，[Peek](/) 会同时询问 DHL eCommerce Iberia 和采用同一形态的 [TNT Italy](carrier:tnt-it)。对于 10 位数字，Peek 会询问 DHL eCommerce Iberia、Packeta 和 BOX NOW，并在葡萄牙或无地区信息且其余均未查到时询问 DHL Freight；若通过 DHL Express 校验位，则会先询问 DHL Express（以及同样通过校验的 ACS Courier 与 Geniki Taxydromiki），且若 DHL Express 查有记录则以 DHL Express 为准。如果不同品牌的多家承运商均有记录或暂均无记录，可在“更换快递公司”中手动挑选。上表所列前缀的 `JJD` 条码会直接识别为 DHL eCommerce Iberia。DHL 的其他编号（12 或 22 位数字、其他 `JJD` 条码、邮政单号）只有在那里手动选择“DHL eCommerce Iberia”后才能查询，且无需邮编。
+对于“两位字母 + 7 位数字 + `0`”的单号（`AD…` 和 `QR…` 单号除外，Peek 会直接识别为 [Allegro One](carrier:allegro-one) 和 Qwintry 的单号），[Peek](/) 会询问 DHL eCommerce Iberia、[GLS Italy](carrier:gls-it) 和 [TNT Italy](carrier:tnt-it)，部分字母组合还会询问其他承运商；若只有 DHL eCommerce Iberia 查有记录，Peek 即识别为它，若其他承运商也有记录，则由你选择，但对于 DHL eCommerce 查有记录的 `GM` 单号，以 [DHL eCommerce](carrier:dhl-ecommerce) 为准。对于 10 位数字，Peek 会询问 DHL eCommerce Iberia、Packeta 和 BOX NOW，并在葡萄牙或无地区信息且其余均未查到时询问 DHL Freight；若通过 DHL Express 校验位，则会先询问 DHL Express（以及同样通过校验的 ACS Courier 与 Geniki Taxydromiki），且若 DHL Express 查有记录则以 DHL Express 为准。如果不同品牌的多家承运商均有记录或暂均无记录，可在“更换快递公司”中手动挑选。上表所列前缀的 `JJD` 条码会直接识别为 DHL eCommerce Iberia。DHL 的其他编号（12 或 22 位数字、其他 `JJD` 条码、邮政单号）只有在那里手动选择“DHL eCommerce Iberia”后才能查询，且无需邮编。
 
 你也可以直接粘贴西班牙语、葡萄牙语或英语的 DHL eCommerce Iberia 追踪链接（含 `/LiveTracking/ModificarEnvio/`、`ModificarMeuEnvio` 或 `ModifyMyShipment`），无论单号形态如何均直接归属 DHL eCommerce Iberia（链接末尾的邮编会被忽略，因为查询无需邮编）。
 

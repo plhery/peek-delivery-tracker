@@ -59,7 +59,7 @@ Quando la spedizione lascia la Francia, il tracciamento di La Poste può indicar
 
 Secondo l'Arcep e l'annuario ufficiale francese *Service-Public.fr*, puoi contattare La Poste così:
 
-- **Dall'Italia e dalla Svizzera:** `+33 810 821 821` (servizio clienti internazionale), dal lunedì al venerdì dalle 8:00 alle 19:00 (ora francese).
+- **Dall'Italia e dalla Svizzera:** `+33 810 821 821` (servizio clienti internazionale, in francese o inglese), dal lunedì al venerdì dalle 8:30 alle 19:00 (ora francese), 0,06 € al minuto più il costo della chiamata.
 - **Dalla Francia:** `3631`, dal lunedì al venerdì 8:30–19:00 e il sabato 8:30–13:00 (servizio gratuito più il costo di una chiamata verso rete fissa).
 - **Online e per posta:** modulo sul sito `laposte.fr` oppure posta ordinaria a `Service consommateurs, 99 999 LA POSTE`.
 
@@ -105,4 +105,5 @@ In Francia sì: La Poste Groupe recapita posta e pacchi sei giorni su sette (dal
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – formati e cifre di controllo, mappatura degli stati, privacy e frequenze di verifica su Peek
 - [Universal Parcel Scraper: storico di tracciamento verificato](https://github.com/plhery/universal-parcel-scraper/blob/main/testing/auditedTrackingHistory.json) – diciture francesi di La Poste rilevate su spedizioni reali
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – passaggio dei codici postali FR verso Poste Italiane e La Posta Svizzera
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – numeri 3631 e linea internazionale, orari e costi
 :::

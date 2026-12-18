@@ -68,7 +68,7 @@ Para um pedido de indenização ou uma reclamação, acesse o próprio site da P
 
 ## Acompanhe encomendas da Parcelforce com o Peek
 
-O [Peek](/) identifica a Parcelforce de imediato em códigos no estilo `EA482917367GB` com dígito verificador válido e em códigos `PB` de 14 caracteres. Um número de remessa isolado não é rastreado. Links de rastreamento da Parcelforce com `trackNumber=` funcionam, assim como links do Royal Mail terminados em `#/tracking-results/` seguido de um código Parcelforce.
+O [Peek](/) identifica a Parcelforce de imediato em códigos no estilo `EA482917367GB` com dígito verificador válido e em códigos como `PBTR4829173654` (`PB`, duas letras e dez dígitos). Um número de remessa isolado não é rastreado. Links de rastreamento da Parcelforce com `trackNumber=` funcionam, assim como links do Royal Mail terminados em `#/tracking-results/` seguido de um código Parcelforce.
 
 O Peek consulta a Parcelforce no site de rastreamento do Royal Mail abrindo a página em um navegador real no servidor, portanto a verificação demora um pouco mais e pode falhar caso o site bloqueie acessos automatizados; nessas horas o Peek recorre a serviços universais de rastreamento, que têm poucos dados sobre a Parcelforce.
 

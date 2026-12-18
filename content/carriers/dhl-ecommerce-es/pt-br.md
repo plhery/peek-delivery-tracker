@@ -17,7 +17,7 @@ Os formatos que o catálogo do Peek reconhece (exemplos inventados):
 | Formato | Exemplo | A quem pode pertencer |
 | --- | --- | --- |
 | 10 dígitos | `4829173649` | DHL eCommerce Iberia, mas também [DHL Express](carrier:dhl-express), Mondial Relay, Relais Colis e GLS Spain |
-| Duas letras, 7 dígitos e `0` | `KL48291730` | DHL eCommerce Iberia |
+| Duas letras (exceto `AD` e `QR`), 7 dígitos e `0` | `KL48291730` | DHL eCommerce Iberia, mas também [GLS Italy](carrier:gls-it) e [TNT Itália](carrier:tnt-it) |
 | `JJD000061`, `JJD000268`, `JJD000269` ou `JJD000368` + 14 dígitos | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 Se o e-mail da loja indicar [Mondial Relay](carrier:mondial-relay) ou [GLS Spain](carrier:gls-es) para um código de 10 dígitos, rastreie por lá. Duas letras, nove dígitos e `ES` pertencem aos [Correos](carrier:correos-spain).
@@ -69,7 +69,7 @@ Procure os canais da DHL eCommerce no site da DHL do país de entrega (Espanha o
 
 ## Acompanhe encomendas DHL eCommerce Ibéria com o Peek
 
-Para duas letras, 7 dígitos e `0`, o [Peek](/) consulta DHL eCommerce Iberia e [TNT Itália](carrier:tnt-it), cujos códigos têm o mesmo padrão. Para 10 dígitos, consulta DHL eCommerce Iberia, Packeta e BOX NOW — além de DHL Freight (de Portugal ou sem país identificado, apenas se as demais não encontrarem) e DHL Express primeiro quando o dígito verificador bate (junto com ACS Courier e Geniki Taxydromiki, que passam no mesmo teste); se a DHL Express também reconhecer o código, ela prevalece. Se marcas diferentes reconhecerem ou nenhuma reconhecer, escolha em "Trocar transportadora". Códigos `JJD` no formato da tabela acima são atribuídos à DHL eCommerce Iberia na hora. Demais códigos da DHL (12 ou 22 dígitos, outros `JJD`, números postais) só funcionam depois de escolher "DHL eCommerce Iberia" ali, sem exigir código postal.
+Para duas letras, 7 dígitos e `0` (exceto códigos `AD…` e `QR…`, que o Peek atribui de imediato à [Allegro One](carrier:allegro-one) e à Qwintry), o [Peek](/) consulta DHL eCommerce Iberia, [GLS Italy](carrier:gls-it) e [TNT Itália](carrier:tnt-it), além de outras transportadoras para algumas combinações de letras; se só a DHL eCommerce Iberia conhecer o código, o Peek o identifica, e se outra transportadora também o conhecer, você escolhe a sua, mas a [DHL eCommerce](carrier:dhl-ecommerce) prevalece num código `GM` que conheça. Para 10 dígitos, consulta DHL eCommerce Iberia, Packeta e BOX NOW — além de DHL Freight (de Portugal ou sem país identificado, apenas se as demais não encontrarem) e DHL Express primeiro quando o dígito verificador bate (junto com ACS Courier e Geniki Taxydromiki, que passam no mesmo teste); se a DHL Express também reconhecer o código, ela prevalece. Se marcas diferentes reconhecerem ou nenhuma reconhecer, escolha em "Trocar transportadora". Códigos `JJD` no formato da tabela acima são atribuídos à DHL eCommerce Iberia na hora. Demais códigos da DHL (12 ou 22 dígitos, outros `JJD`, números postais) só funcionam depois de escolher "DHL eCommerce Iberia" ali, sem exigir código postal.
 
 Links de envio da página da DHL eCommerce Iberia em espanhol, português ou inglês (`/LiveTracking/ModificarEnvio/`, `ModificarMeuEnvio` ou `ModifyMyShipment`) também podem ser colados e apontam direto para DHL eCommerce Iberia independentemente do formato (qualquer código postal no link é descartado, pois não é necessário).
 

@@ -59,7 +59,7 @@ Entre Francia y la Península o Baleares no hay aduana: la Agencia Tributaria re
 
 Canales de La Poste según la Arcep y el directorio oficial francés de Service-Public.fr, y de Correos según su web:
 
-- **La Poste desde España:** +33 810 821 821, su servicio de atención internacional, de lunes a viernes de 8:00 a 19:00, hora de Francia (la misma que en la Península; en Canarias, una hora menos).
+- **La Poste desde España:** +33 810 821 821, su servicio de atención internacional, en francés o inglés, de lunes a viernes de 8:30 a 19:00, hora de Francia (la misma que en la Península; en Canarias, una hora menos); cuesta 0,06 € por minuto más el precio de la llamada.
 - **La Poste desde Francia:** 3631, de lunes a viernes de 8:30 a 19:00 y sábados de 8:30 a 13:00. El servicio es gratuito; pagas lo que cuesta una llamada a un fijo.
 - **La Poste por escrito:** en su web, laposte.fr, o por correo postal a Service consommateurs, 99 999 La Poste.
 - **Correos:** 915 197 197 o 900 400 004, de lunes a viernes no festivos de 8 a 20 h y sábados de 9 a 13 h.
@@ -104,4 +104,5 @@ Compara el número con las formas de arriba: si acaba en `FR` y empieza por XU, 
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – formas del número, claves de control, frases de La Poste y etapas de Peek, empresa que entrega fuera de Francia, lo que lee Peek
 - [Universal Parcel Scraper: SEUR](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/seur) – estado de SEUR para una entrega a un vecino
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Correos para números postales con destino España
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – números 3631 y la línea internacional, sus horarios y su coste
 :::

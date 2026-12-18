@@ -68,7 +68,7 @@ Für Entschädigungsanträge oder Beschwerden nutze die eigene Website von Parce
 
 ## Parcelforce-Pakete mit Peek verfolgen
 
-[Peek](/) erkennt Parcelforce sofort bei Nummern der Form `EA482917367GB` mit gültiger Prüfziffer sowie bei 14-stelligen `PB`-Nummern. Eine reine Consignment-Nummer wird nicht verfolgt. Ein Parcelforce-Tracking-Link mit `trackNumber=` funktioniert ebenso wie ein Royal-Mail-Link, der auf `#/tracking-results/` plus Parcelforce-Nummer endet.
+[Peek](/) erkennt Parcelforce sofort bei Nummern der Form `EA482917367GB` mit gültiger Prüfziffer sowie bei Nummern der Form `PBTR4829173654` (`PB`, zwei Buchstaben und zehn Ziffern). Eine reine Consignment-Nummer wird nicht verfolgt. Ein Parcelforce-Tracking-Link mit `trackNumber=` funktioniert ebenso wie ein Royal-Mail-Link, der auf `#/tracking-results/` plus Parcelforce-Nummer endet.
 
 Peek ruft Parcelforce auf der Royal-Mail-Website in einem echten Browser auf seinem Server auf; eine Abfrage dauert deshalb länger und kann fehlschlagen, wenn die Website automatisierte Aufrufe blockiert. Peek fragt dann universelle Tracking-Dienste an, die für Parcelforce jedoch wenig vorhalten.
 

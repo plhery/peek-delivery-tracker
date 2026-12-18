@@ -57,7 +57,7 @@ Peek 会逐字保留 La Poste 的法语扫描原文，并根据最新一条记�
 
 ARCEP 与法国官方公共服务目录列出的 La Poste 联系渠道如下：
 
-- **从法国境外拨打：** +33 810 821 821（国际客户服务），周一至周五法国时间 8:00 至 19:00。
+- **从法国境外拨打：** +33 810 821 821（国际客户服务，使用法语或英语），周一至周五法国时间 8:30 至 19:00；每分钟 0.06 欧元，另加通话费。
 - **从法国境内拨打：** 3631，周一至周五 8:30 至 19:00，周六 8:30 至 13:00。服务本身免费，仅按普通固话通话计费。
 - **在线办理：** 通过 La Poste 网站 laposte.fr。
 - **邮寄信件：** Service consommateurs, 99 999 La Poste；也可直接前往邮局咨询。
@@ -102,4 +102,5 @@ La Poste 集团公布数据显示，2025 年有 41% 的 Colissimo 包裹在寄�
 - [Cybermalveillance.gouv.fr: L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – La Poste 绝不通过短信或邮件索要取件费用、phishing@laposte.fr 与 33700 举报渠道
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – 单号格式、校验字符、La Poste 扫描文案与 Peek 阶段、取件点、境外合作承运商及 Peek 读取的内容
 - [Universal Parcel Scraper: audited tracking history](https://github.com/plhery/universal-parcel-scraper/blob/main/testing/auditedTrackingHistory.json) – 真实包裹上出现过的 La Poste 文案
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – 3631 与国际热线的号码、服务时间与费用
 :::

@@ -68,7 +68,7 @@ Per un reclamo o una richiesta di rimborso usa il sito web di Parcelforce.
 
 ## Tracciare pacchi Parcelforce con Peek
 
-[Peek](/) identifica subito Parcelforce per i codici tipo `EA482917367GB` con cifra di controllo valida e per i codici `PB` da 14 caratteri. Un numero di spedizione da solo non viene tracciato. Un link Parcelforce con `trackNumber=` funziona, così come un link Royal Mail che termina con `#/tracking-results/` e un codice Parcelforce.
+[Peek](/) identifica subito Parcelforce per i codici tipo `EA482917367GB` con cifra di controllo valida e per i codici tipo `PBTR4829173654` (`PB`, due lettere e dieci cifre). Un numero di spedizione da solo non viene tracciato. Un link Parcelforce con `trackNumber=` funziona, così come un link Royal Mail che termina con `#/tracking-results/` e un codice Parcelforce.
 
 Peek legge Parcelforce sul sito Royal Mail aprendolo in un browser reale sul server, quindi ogni controllo impiega più tempo e può fallire se il sito blocca gli accessi automatici. Peek prova allora i servizi di tracciamento universali, che però hanno pochi dati su Parcelforce.
 

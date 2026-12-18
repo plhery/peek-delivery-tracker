@@ -17,7 +17,7 @@ Formaty znane w katalogu Peek (przykłady wymyślone):
 | Format | Przykład | Do kogo może należeć |
 | --- | --- | --- |
 | 10 cyfr | `4829173649` | DHL eCommerce Iberia, ale też [DHL Express](carrier:dhl-express), [Mondial Relay](carrier:mondial-relay), Relais Colis i GLS Hiszpania |
-| Dwie litery, 7 cyfr, następnie `0` | `KL48291730` | DHL eCommerce Iberia (i TNT Włochy) |
+| Dwie litery (poza `AD` i `QR`), 7 cyfr, następnie `0` | `KL48291730` | DHL eCommerce Iberia, ale też [GLS Włochy](carrier:gls-it) i [TNT Włochy](carrier:tnt-it) |
 | `JJD000061`, `JJD000268`, `JJD000269` lub `JJD000368` oraz 14 cyfr | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 Jeśli e-mail ze sklepu wskazuje dla 10-cyfrowego numeru [Mondial Relay](carrier:mondial-relay) lub GLS Hiszpania, śledź go tam. Dwie litery, dziewięć cyfr i `ES` to numer [Correos](carrier:correos-spain).
@@ -69,7 +69,7 @@ Danych kontaktowych DHL eCommerce szukaj na stronie DHL właściwej dla kraju do
 
 ## Śledzenie paczek DHL eCommerce Iberia w Peek
 
-[Peek](/) obsługuje ponad 5500 przewoźników. Dla dwóch liter, 7 cyfr i `0` pyta DHL eCommerce Iberia oraz TNT Włochy, które stosują ten sam format. Dla 10 cyfr pyta DHL eCommerce Iberia, [Packeta](carrier:packeta) i BOX NOW oraz DHL Freight (z Portugalii lub bez znanego kraju dopiero, gdy pozostali nie znają numeru), a przy poprawnej cyfrze kontrolnej najpierw DHL Express (oraz ACS Courier i [Geniki Taxydromiki](carrier:geniki-taxydromiki), które spełniają tę samą kontrolę); jeśli DHL Express także zna numer, ma pierwszeństwo. Gdy paczkę zna kilka marek lub żadna, wybierz przewoźnika przez „Zmień przewoźnika”. Kod `JJD` w formacie z tabeli powyżej od razu wskazuje DHL eCommerce Iberia („Wykryty przewoźnik”). Pozostałe numery DHL (12 lub 22 cyfry, inne `JJD`, pocztowe numery przesyłek) działają dopiero po ręcznym wyborze „DHL eCommerce Iberia”. Kod pocztowy nie jest wymagany.
+[Peek](/) obsługuje ponad 5500 przewoźników. Dla dwóch liter, 7 cyfr i `0` (oprócz numerów `AD…` i `QR…`, które Peek od razu przypisuje [Allegro One](carrier:allegro-one) i Qwintry) pyta DHL eCommerce Iberia, [GLS Włochy](carrier:gls-it) i [TNT Włochy](carrier:tnt-it), a przy niektórych parach liter także innych przewoźników; jeśli numer zna tylko DHL eCommerce Iberia, Peek go podaje, a jeśli zna go też inny przewoźnik, wybierasz swojego, ale przy numerze `GM` znanym [DHL eCommerce](carrier:dhl-ecommerce) to ono wygrywa. Dla 10 cyfr pyta DHL eCommerce Iberia, [Packeta](carrier:packeta) i BOX NOW oraz DHL Freight (z Portugalii lub bez znanego kraju dopiero, gdy pozostali nie znają numeru), a przy poprawnej cyfrze kontrolnej najpierw DHL Express (oraz ACS Courier i [Geniki Taxydromiki](carrier:geniki-taxydromiki), które spełniają tę samą kontrolę); jeśli DHL Express także zna numer, ma pierwszeństwo. Gdy paczkę zna kilka marek lub żadna, wybierz przewoźnika przez „Zmień przewoźnika”. Kod `JJD` w formacie z tabeli powyżej od razu wskazuje DHL eCommerce Iberia („Wykryty przewoźnik”). Pozostałe numery DHL (12 lub 22 cyfry, inne `JJD`, pocztowe numery przesyłek) działają dopiero po ręcznym wyborze „DHL eCommerce Iberia”. Kod pocztowy nie jest wymagany.
 
 Działają też linki ze strony śledzenia DHL eCommerce Iberia po hiszpańsku, portugalsku lub angielsku (`/LiveTracking/ModificarEnvio/`, `ModificarMeuEnvio` lub `ModifyMyShipment`) — od razu wskazują DHL eCommerce Iberia niezależnie od formatu numeru, a kod pocztowy na końcu linku jest pomijany.
 

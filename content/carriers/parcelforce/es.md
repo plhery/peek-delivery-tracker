@@ -68,7 +68,7 @@ Para reclamaciones o quejas, entra en la propia web de Parcelforce.
 
 ## Seguir paquetes de Parcelforce con Peek
 
-[Peek](/) identifica a Parcelforce al instante en números como `EA482917367GB` con dígito de control válido y en números `PB` de 14 caracteres. Un número de envío aislado no se rastrea. Un enlace de Parcelforce con `trackNumber=` funciona, igual que un enlace de Royal Mail acabado en `#/tracking-results/` más un número de Parcelforce.
+[Peek](/) identifica a Parcelforce al instante en números como `EA482917367GB` con dígito de control válido y en números como `PBTR4829173654` (`PB`, dos letras y diez dígitos). Un número de envío aislado no se rastrea. Un enlace de Parcelforce con `trackNumber=` funciona, igual que un enlace de Royal Mail acabado en `#/tracking-results/` más un número de Parcelforce.
 
 Peek consulta Parcelforce en la web de Royal Mail abriéndola en un navegador real en su servidor, por lo que cada comprobación tarda más y puede fallar si el sitio bloquea visitas automatizadas. Entonces Peek prueba servicios universales de seguimiento, que guardan poca información sobre Parcelforce.
 

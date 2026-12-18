@@ -64,7 +64,7 @@ Meldet sich bei dir vor Ort [DHL](carrier:dhl), [DPD](carrier:dpd-de), die [Öst
 
 Laut Arcep und dem amtlichen französischen Verwaltungsportal *Service-Public.fr* erreichst du den Verbraucherservice von La Poste so:
 
-- **Aus Deutschland, Österreich und der Schweiz:** `+33 810 821 821` (internationaler Kundenservice), Montag bis Freitag von 8:00 bis 19:00 Uhr französischer Zeit.
+- **Aus Deutschland, Österreich und der Schweiz:** `+33 810 821 821` (internationaler Kundenservice, auf Französisch oder Englisch), Montag bis Freitag von 8:30 bis 19:00 Uhr französischer Zeit; 0,06 € pro Minute zzgl. des Anrufpreises.
 - **Innerhalb Frankreichs:** `3631`, Montag bis Freitag von 8:30 bis 19:00 Uhr und Samstag von 8:30 bis 13:00 Uhr (Service kostenlos zzgl. Festnetzgesprächstarif).
 - **Online und per Post:** über das Kontaktformular auf `laposte.fr` oder schriftlich an `Service consommateurs, 99 999 LA POSTE`.
 
@@ -107,4 +107,5 @@ Prüfe die ersten Buchstaben einer `…FR`-Nummer: Beginnt sie mit `XU`, `XR`, `
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – Nummernformate, Prüfzeichen, Statuszuordnung, Datenschutz und Abfrageintervall in Peek
 - [Universal Parcel Scraper: geprüfter Sendungsverlauf](https://github.com/plhery/universal-parcel-scraper/blob/main/testing/auditedTrackingHistory.json) – im Live-Betrieb bestätigte französische Statusmeldungen von La Poste
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Übergabe internationaler FR-Postnummern an DHL, Österreichische Post und Schweizerische Post
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – Rufnummern 3631 und die internationale Leitung, deren Sprechzeiten und Kosten
 :::

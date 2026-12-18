@@ -63,7 +63,7 @@ Si le facteur n'a pas pu te remettre ton colis, La Poste te prévient par un avi
 Les canaux de La Poste, tels que les indiquent l'Arcep et l'annuaire de Service-Public.fr :
 
 - **En France :** le 3631, du lundi au vendredi de 8 h 30 à 19 h et le samedi de 8 h 30 à 13 h. Le service est gratuit ; tu paies le prix d'un appel vers un fixe.
-- **Depuis la Belgique, la Suisse ou ailleurs :** le +33 810 821 821, service clients international, du lundi au vendredi de 8 h à 19 h (heure de Paris).
+- **Depuis la Belgique, la Suisse ou ailleurs :** le +33 810 821 821, service clients international, en français ou en anglais, du lundi au vendredi de 8 h 30 à 19 h (heure de Paris) ; il coûte 0,06 € la minute plus le prix de l'appel.
 - **En ligne :** sur le site de La Poste, laposte.fr.
 - **Par courrier :** Service consommateurs, 99 999 La Poste. Ou dans un point de contact postal.
 
@@ -115,4 +115,5 @@ Compare-le aux formes ci-dessus : un numéro en …FR qui commence par XU, XR, X
 - [Cybermalveillance.gouv.fr : L'hameçonnage à la livraison de colis](https://www.cybermalveillance.gouv.fr/tous-nos-contenus/actualites/escroqueries-livraison-colis) – La Poste ne demande jamais de payer par SMS ou par mail, phishing@laposte.fr, 33700
 - [Universal Parcel Scraper : La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – formes de numéro, clés de contrôle, formulations de La Poste et étapes de Peek, points de retrait, partenaires à l'étranger, ce que Peek lit
 - [Universal Parcel Scraper : historique de suivi vérifié](https://github.com/plhery/universal-parcel-scraper/blob/main/testing/auditedTrackingHistory.json) – formulations de La Poste relevées sur de vrais colis
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – numéros 3631 et ligne internationale, horaires et tarif
 :::

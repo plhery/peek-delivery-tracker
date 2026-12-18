@@ -95372,6 +95372,18 @@
     ]
   },
   {
+    "input": "ASD9999901",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post",
+      "lianyu-international"
+    ],
+    "asked": [
+      "lianyu-international"
+    ]
+  },
+  {
     "input": "ASDF159017190",
     "carrier": "unknown",
     "confidence": "none",
@@ -113575,8 +113587,8 @@
   },
   {
     "input": "JXOUM9999999901YQ",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "juxi-express",
+    "confidence": "high",
     "candidates": [
       "juxi-express"
     ]
@@ -116987,6 +116999,17 @@
     "confidence": "high",
     "candidates": [
       "dhl"
+    ]
+  },
+  {
+    "input": "LY9999999999901",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "lianyu-international"
+    ],
+    "asked": [
+      "lianyu-international"
     ]
   },
   {
@@ -121149,6 +121172,17 @@
     "confidence": "high",
     "candidates": [
       "kazpost"
+    ]
+  },
+  {
+    "input": "PD999999999901",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "wiio"
+    ],
+    "asked": [
+      "wiio"
     ]
   },
   {

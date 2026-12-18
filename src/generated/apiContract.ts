@@ -34003,7 +34003,7 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^JXO[A-Z]{2}\\d{10}YQ$",
-        "confidence": "low"
+        "confidence": "high"
       }
     ],
     "helpUrl": "https://juxiex.com/contact.php"
@@ -43522,6 +43522,7 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Wiio Pengda Logistics",
       "Wiio Limited",
+      "PD",
       "PD Express",
       "蓬达",
       "蓬达物流",
@@ -43554,6 +43555,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^ZLX[A-Z]{2}\\d{10}[A-Z]{2}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^PD\\d{12}$",
         "confidence": "low"
       }
     ],
@@ -104290,7 +104295,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "lianyu-international"
+      "adapter": "lianyu-international",
+      "recognitionRank": 307
     },
     "trackingUrlTemplate": "http://www.lygjexpress.cn:8082/trackIndex.htm?documentCode={trackingNumber}",
     "linkRules": [
@@ -104304,7 +104310,16 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^LY\\d{13}$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^ASD\\d{7}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "http://www.lygjexpress.cn:8082/trackIndex.htm"
   },
   "lightcone-scm": {

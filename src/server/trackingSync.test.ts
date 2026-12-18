@@ -8872,6 +8872,38 @@ describe('TrackingSyncService', () => {
   });
 
   it.each([
+    ['ceska-posta', 'CZ', '2026-12-18'],
+    ['hrvatska-posta', 'HR', '2026-12-18T09:45:00'],
+  ] as const)('hands over to %s on a scan with no instant without asking providers for the origin’s number', async (partner, country, local) => {
+    // A provider asked for the parcel's number holds the origin's scans (DHL's failed attempt), no copy of the
+    // partner's to date: the handover the probe found stands.
+    vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['Ship24'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '2026-12-18T09:01:30Z' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined),
+    };
+    const origin: CarrierResult = { status: 'exception', current_stage: 'failed_attempt', delivery_carrier: partner,
+      destination_country: country, last_update: '2026-12-18T08:40:00+01:00', timezone: 'Europe/Berlin',
+      events: [{ time: '2026-12-18T08:40:00+01:00', description: 'Delivery attempt failed', stage: 'failed_attempt' },
+        { time: '2026-12-10T10:00:00+01:00', description: 'Posted', stage: 'in_transit' }] };
+    const adapter = {
+      fetch: vi.fn(async (carrier: string): Promise<CarrierResult> => carrier === partner
+        ? { status: 'in_transit', current_stage: 'ready_for_pickup', last_update: null, last_update_local: local, pickup_point: 'Post office 1',
+          events: [{ local_time: local, description: 'Item ready for pickup', stage: 'ready_for_pickup' }] }
+        : origin),
+      fetchUniversal: vi.fn().mockResolvedValue({ ...origin, delivery_carrier: undefined }),
+    };
+    await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date('2026-12-18T09:00:00Z'))
+      .syncPackage({ id: 'local-partner', carrier: 'dhl', tracking_number: 'CP123456785DE', current_stage: 'failed_attempt' }, { trigger: 'release' });
+    expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['dhl', partner]);
+    expect(adapter.fetchUniversal).not.toHaveBeenCalled();
+    const saved = client.updatePackage.mock.calls.at(-1)![1];
+    expect(saved.carrier_data.active_tracking_carrier).toBe(partner);
+    expect(saved.carrier_data.tracking_provider).toBeUndefined();
+    expect(saved.current_stage).toBe('ready_for_pickup');
+  });
+
+  it.each([
     // A partner can leave its newest scans unstaged, with no summary: the scans before them still show it has the parcel.
     ['holds unstaged scans after a staged one', [['17:30', 'Admitted at the sorting centre', 'in_transit'], ['17:45', 'Code X12'], ['17:51', 'Status 63']], 'swiss-post', false],
     ['holds scans only their wording stages', [['17:45', 'Leaving the sorting centre'], ['17:51', 'Code X12']], 'swiss-post', false],

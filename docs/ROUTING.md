@@ -416,7 +416,9 @@ So does a day alone from a carrier the catalog says gives such scans no clock by
 that clock, so the carrier's answer serves the parcel and no provider is asked for it. So
 does a wall clock still more than a day after the check on the earliest clock there is
 (UTC+14), which the scraper leaves undated: the carrier got the date wrong (a delivery dated
-weeks ahead), and a copy carries the same date. The stage it gives is seen at the check that
+weeks ahead), and a copy carries the same date. So does the answer of a partner the check's probe
+hands the parcel to (Handoffs, below): providers are asked for the parcel under its filed carrier,
+whose scans they hold, and no copy of the partner's. The stage it gives is seen at the check that
 first meets it (`observed_without_timestamp`, flagged that once), as any stage change without
 a time ([`directLocalHistory.ts`](../src/server/directLocalHistory.ts)). What
 follows serves the scans it cannot date: a day alone from any other carrier, even one whose

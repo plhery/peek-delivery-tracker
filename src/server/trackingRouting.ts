@@ -1726,7 +1726,10 @@ export class TrackingRouter {
             state.confirmed_postcode = typeof parcel.dpd_postcode === 'string' ? parcel.dpd_postcode : null;
           }
         };
-        if (hasUnresolvedDirectCurrent(value.sourceCarrierId, value.result, now())) {
+        // The partner this check's probe handed the parcel to: providers are asked for the parcel under its filed
+        // carrier, whose scans they hold, with no copy of the partner's to date. The handover stands, as one dated does.
+        const handedOver = !candidate && !metadata.original_carrier && value.sourceCarrierId !== carrier;
+        if (!handedOver && hasUnresolvedDirectCurrent(value.sourceCarrierId, value.result, now())) {
           // Preserve the direct evidence, but let timestamped or richer
           // providers supply the normal timeline and freshness watermark.
           // A discovered candidate with no instants cannot displace a source

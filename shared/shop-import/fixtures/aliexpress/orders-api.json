@@ -1,0 +1,261 @@
+{
+  "api": "mtop.aliexpress.trade.buyer.order.list",
+  "data": {
+    "data": {
+      "app_om_root_0882_100001": {
+        "compName": "app_om_root",
+        "fields": {}
+      },
+      "app_oml_status_tabs_std_8571_100003": {
+        "compName": "app_oml_status_tabs_std",
+        "fields": {
+          "tabs": [
+            {
+              "text": "View all",
+              "selected": true
+            }
+          ]
+        }
+      },
+      "app_oml_pagination_6047_100002": {
+        "compName": "app_oml_pagination",
+        "fields": {
+          "hasMore": false
+        }
+      },
+      "app_oml_order_container_4612_81000000000000010": {
+        "compName": "app_oml_order_container",
+        "fields": {}
+      },
+      "app_oml_order_status_std_1522_s-8100000000000001": {
+        "compName": "app_oml_order_status_std",
+        "fields": {
+          "orderDateFormat": "Dec 4, 2026",
+          "statusText": "Awaiting delivery"
+        }
+      },
+      "app_om_store_header_std_1380_sr-8100000000000001": {
+        "compName": "app_om_store_header_std",
+        "fields": {
+          "name": "Synthetic Store",
+          "href": "//www.aliexpress.com/store/1000001"
+        }
+      },
+      "app_oml_order_price_std_9993_p-8100000000000001": {
+        "compName": "app_oml_order_price_std",
+        "fields": {
+          "totalPrice": "£9.99",
+          "totalText": "Total for 1 item"
+        }
+      },
+      "app_oml_order_item_std_0928_81000000000000010-81000000000000010": {
+        "compName": "app_oml_order_item_std",
+        "fields": {
+          "itemTitle": "USB-C cable, 2 m, braided",
+          "href": "https://www.aliexpress.com/s/order/detail?orderId=8100000000000001",
+          "quantity": 1,
+          "utParams": {
+            "args": {
+              "orderId": 8100000000000001,
+              "orderStatus": 8
+            }
+          }
+        }
+      },
+      "app_oml_order_item_std_0928_81000000000000011-81000000000000011": {
+        "compName": "app_oml_order_item_std",
+        "fields": {
+          "itemTitle": "Phone case, clear",
+          "href": "https://www.aliexpress.com/s/order/detail?orderId=8100000000000001",
+          "quantity": 1,
+          "utParams": {
+            "args": {
+              "orderId": 8100000000000001,
+              "orderStatus": 8
+            }
+          }
+        }
+      },
+      "app_oml_order_actions_std_4021_a-8100000000000001": {
+        "compName": "app_oml_order_actions_std",
+        "fields": {
+          "buttons": [
+            {
+              "type": "TRACKING",
+              "actionType": "OPEN_URL",
+              "text": "Track status",
+              "orderId": 8100000000000001,
+              "href": "https://www.aliexpress.com/p/tracking/index.html?_addShare=no&_login=yes&tradeOrderId=8100000000000001"
+            },
+            {
+              "type": "REPURCHASE",
+              "actionType": "ASYNC",
+              "text": "Add all to cart",
+              "orderId": 8100000000000001
+            }
+          ]
+        }
+      },
+      "app_oml_order_container_4612_81000000000000020": {
+        "compName": "app_oml_order_container",
+        "fields": {}
+      },
+      "app_oml_order_status_std_1522_s-8100000000000002": {
+        "compName": "app_oml_order_status_std",
+        "fields": {
+          "orderDateFormat": "Nov 20, 2026",
+          "statusText": "Completed"
+        }
+      },
+      "app_om_store_header_std_1380_sr-8100000000000002": {
+        "compName": "app_om_store_header_std",
+        "fields": {
+          "name": "Synthetic Store",
+          "href": "//www.aliexpress.com/store/1000001"
+        }
+      },
+      "app_oml_order_price_std_9993_p-8100000000000002": {
+        "compName": "app_oml_order_price_std",
+        "fields": {
+          "totalPrice": "£9.99",
+          "totalText": "Total for 1 item"
+        }
+      },
+      "app_oml_order_item_std_0928_81000000000000020-81000000000000020": {
+        "compName": "app_oml_order_item_std",
+        "fields": {
+          "itemTitle": "Seed tray, 12 cells",
+          "href": "https://www.aliexpress.com/s/order/detail?orderId=8100000000000002",
+          "quantity": 1,
+          "utParams": {
+            "args": {
+              "orderId": 8100000000000002,
+              "orderStatus": 8
+            }
+          }
+        }
+      },
+      "app_oml_order_actions_std_4021_a-8100000000000002": {
+        "compName": "app_oml_order_actions_std",
+        "fields": {
+          "buttons": [
+            {
+              "type": "TRACKING",
+              "actionType": "OPEN_URL",
+              "text": "Track status",
+              "orderId": 8100000000000002,
+              "href": "https://www.aliexpress.com/p/tracking/index.html?_addShare=no&_login=yes&tradeOrderId=8100000000000002"
+            },
+            {
+              "type": "REPURCHASE",
+              "actionType": "ASYNC",
+              "text": "Add all to cart",
+              "orderId": 8100000000000002
+            }
+          ]
+        }
+      },
+      "app_oml_order_container_4612_81000000000000030": {
+        "compName": "app_oml_order_container",
+        "fields": {}
+      },
+      "app_oml_order_status_std_1522_s-8100000000000003": {
+        "compName": "app_oml_order_status_std",
+        "fields": {
+          "orderDateFormat": "Dec 1, 2026",
+          "statusText": "Cancelled"
+        }
+      },
+      "app_om_store_header_std_1380_sr-8100000000000003": {
+        "compName": "app_om_store_header_std",
+        "fields": {
+          "name": "Synthetic Store",
+          "href": "//www.aliexpress.com/store/1000001"
+        }
+      },
+      "app_oml_order_price_std_9993_p-8100000000000003": {
+        "compName": "app_oml_order_price_std",
+        "fields": {
+          "totalPrice": "£9.99",
+          "totalText": "Total for 1 item"
+        }
+      },
+      "app_oml_order_item_std_0928_81000000000000030-81000000000000030": {
+        "compName": "app_oml_order_item_std",
+        "fields": {
+          "itemTitle": "Bike light set",
+          "href": "https://www.aliexpress.com/s/order/detail?orderId=8100000000000003",
+          "quantity": 1,
+          "utParams": {
+            "args": {
+              "orderId": 8100000000000003,
+              "orderStatus": 8
+            }
+          }
+        }
+      },
+      "app_oml_order_actions_std_4021_a-8100000000000003": {
+        "compName": "app_oml_order_actions_std",
+        "fields": {
+          "buttons": [
+            {
+              "type": "REPURCHASE",
+              "actionType": "ASYNC",
+              "text": "Add all to cart",
+              "orderId": 8100000000000003
+            }
+          ]
+        }
+      }
+    },
+    "page": {
+      "root": "app_om_root_0882_100001",
+      "structure": {
+        "app_om_root_0882_100001": [
+          "app_oml_status_tabs_std_8571_100003",
+          "app_oml_pagination_6047_100002"
+        ],
+        "app_oml_pagination_6047_100002": [
+          "app_oml_order_container_4612_81000000000000010",
+          "app_oml_order_container_4612_81000000000000020",
+          "app_oml_order_container_4612_81000000000000030"
+        ],
+        "app_oml_order_container_4612_81000000000000010": [
+          "app_oml_order_status_std_1522_s-8100000000000001",
+          "app_om_store_header_std_1380_sr-8100000000000001",
+          "app_omd_order_line_container_2686_81000000000000011",
+          "app_oml_order_price_std_9993_p-8100000000000001",
+          "app_oml_order_actions_std_4021_a-8100000000000001"
+        ],
+        "app_omd_order_line_container_2686_81000000000000011": [
+          "app_oml_order_item_std_0928_81000000000000010-81000000000000010",
+          "app_oml_order_item_std_0928_81000000000000011-81000000000000011"
+        ],
+        "app_oml_order_container_4612_81000000000000020": [
+          "app_oml_order_status_std_1522_s-8100000000000002",
+          "app_om_store_header_std_1380_sr-8100000000000002",
+          "app_omd_order_line_container_2686_81000000000000021",
+          "app_oml_order_price_std_9993_p-8100000000000002",
+          "app_oml_order_actions_std_4021_a-8100000000000002"
+        ],
+        "app_omd_order_line_container_2686_81000000000000021": [
+          "app_oml_order_item_std_0928_81000000000000020-81000000000000020"
+        ],
+        "app_oml_order_container_4612_81000000000000030": [
+          "app_oml_order_status_std_1522_s-8100000000000003",
+          "app_om_store_header_std_1380_sr-8100000000000003",
+          "app_omd_order_line_container_2686_81000000000000031",
+          "app_oml_order_price_std_9993_p-8100000000000003",
+          "app_oml_order_actions_std_4021_a-8100000000000003"
+        ],
+        "app_omd_order_line_container_2686_81000000000000031": [
+          "app_oml_order_item_std_0928_81000000000000030-81000000000000030"
+        ]
+      }
+    }
+  },
+  "ret": [
+    "SUCCESS::调用成功"
+  ],
+  "v": "1.0"
+}

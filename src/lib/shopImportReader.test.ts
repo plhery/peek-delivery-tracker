@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInThisContext } from 'node:vm';
@@ -510,6 +511,153 @@ describe('the shop reader on Amazon', () => {
     expect(new RegExp(one.numberPattern).test('TRACKING')).toBe(false);
     expect(new RegExp(list.orderPattern).test('402-0000000-0000001')).toBe(true);
     expect('/-/en/your-orders/orders'.replace(new RegExp(amazon.paths.language), '')).toBe('/your-orders/orders');
+  });
+});
+
+describe('the shop reader on AliExpress\'s phone orders page, which its script builds from the order list API', () => {
+  /** XMLHttpRequest as the page's window holds it: what the reader asked, answered by the test. */
+  class Request {
+    static made: Request[] = [];
+    method = '';
+    url = '';
+    headers: Record<string, string> = {};
+    body = '';
+    timeout = 0;
+    withCredentials = false;
+    responseText = '';
+    onload: (() => void) | null = null;
+    onerror: (() => void) | null = null;
+    ontimeout: (() => void) | null = null;
+    constructor() { Request.made.push(this); }
+    open(method: string, url: string) { this.method = method; this.url = url; }
+    setRequestHeader(name: string, value: string) { this.headers[name] = value; }
+    send(body: string) { this.body = body; }
+    answer(json: unknown) { this.responseText = JSON.stringify(json); this.onload!(); }
+  }
+
+  type Held = { done: boolean; tries?: number; answer?: unknown; refused?: boolean } | undefined;
+  const view = window as unknown as { XMLHttpRequest: unknown; peekOrders?: Held };
+  const phone = 'https://www.aliexpress.com/s/order/index';
+  const aliTrack = (order: string) => `https://www.aliexpress.com/s/ae-tracking/index?tradeOrderId=${order}`;
+  const answer = JSON.parse(readFileSync(join(shared, 'fixtures', 'aliexpress', 'orders-api.json'), 'utf8')) as unknown;
+  const html = readFileSync(join(shared, 'fixtures', 'aliexpress', 'orders-api-mobile.html'), 'utf8');
+  /** The page in the window's own document, as the apps' web views hold it. */
+  const readPhone = (rules: unknown = aliexpress, url = phone) => {
+    document.body.innerHTML = html;
+    return reader(document, url, rules, 'aliexpress.com', now);
+  };
+  const token = 'synthtoken00000000000000000000aa';
+
+  let real: unknown;
+  beforeEach(() => {
+    real = view.XMLHttpRequest;
+    view.XMLHttpRequest = Request;
+    Request.made = [];
+    delete view.peekOrders;
+    document.cookie = `_m_h5_tk=${token}_1797000000000; path=/`;
+  });
+  afterEach(() => {
+    view.XMLHttpRequest = real;
+    document.body.innerHTML = '';
+    document.cookie = '_m_h5_tk=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+  });
+
+  it('knows the page as the orders, and asks the API as the page does, signed with the page\'s token, before it reads any', () => {
+    expect(readPhone()).toMatchObject({ page: 'orders', understood: false, orders: [] });
+    expect(Request.made).toHaveLength(1);
+    const [request] = Request.made;
+    const target = new URL(request!.url);
+    const data = '{"statusTab":"aeAllOrders","ext":"{\\"protocolStd\\":\\"1\\"}","clientPlatform":"msite"}';
+    expect(request).toMatchObject({
+      method: 'POST', timeout: 8000, withCredentials: true, headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    });
+    expect(target.origin + target.pathname).toBe('https://acs.aliexpress.com/h5/mtop.aliexpress.trade.buyer.order.list/1.0/');
+    expect(Object.fromEntries(target.searchParams)).toEqual({
+      appKey: '24815441', t: String(now), api: 'mtop.aliexpress.trade.buyer.order.list', v: '1.0', type: 'originaljson',
+      dataType: 'json', jsv: '2.7.5', needLogin: 'true',
+      // mtop's signature: the MD5 of the token, the time, the app key and the data.
+      sign: createHash('md5').update(`${token}&${now}&24815441&${data}`).digest('hex'),
+    });
+    expect(request!.body).toBe(`data=${encodeURIComponent(data)}`);
+    expect(view.peekOrders).toEqual({ done: false, tries: 0 });
+    // A read while the answer is on its way asks nothing more.
+    expect(readPhone()).toMatchObject({ page: 'orders', understood: false });
+    expect(Request.made).toHaveLength(1);
+  });
+
+  it('reads the orders in the answer at the next read: each order\'s Track page, and a cancelled one as nothing', () => {
+    readPhone();
+    Request.made[0]!.answer(answer);
+    const read = readPhone();
+
+    expect(Request.made).toHaveLength(1);
+    expect(read).toMatchObject({ page: 'orders', understood: true, next: null });
+    expect(read.orders).toEqual([
+      {
+        order: '8100000000000001', placed: '2026-12-04', nothing: false,
+        items: ['USB-C cable, 2 m, braided', 'Phone case, clear'],
+        // Track status names the tracking page, which goes to the order's Track page as the card's link did.
+        packages: [{
+          order: '8100000000000001', shipment: null, item: null, index: null, track: aliTrack('8100000000000001'),
+          items: ['USB-C cable, 2 m, braided', 'Phone case, clear'], status: 'Awaiting delivery',
+        }],
+      },
+      {
+        order: '8100000000000002', placed: '2026-11-20', nothing: false, items: ['Seed tray, 12 cells'],
+        packages: [{
+          order: '8100000000000002', shipment: null, item: null, index: null, track: aliTrack('8100000000000002'),
+          items: ['Seed tray, 12 cells'], status: 'Completed',
+        }],
+      },
+      { order: '8100000000000003', placed: '2026-12-01', stage: 'cancelled', nothing: true, items: ['Bike light set'], packages: [] },
+    ]);
+  });
+
+  it('asks again with the token an expired one\'s refusal set, and reads the page itself once the API refuses otherwise', () => {
+    readPhone();
+    Request.made[0]!.answer({ ret: ['FAIL_SYS_TOKEN_EXOIRED::令牌过期'], data: {} });
+    expect(view.peekOrders).toEqual({ done: true, tries: 1 });
+    document.cookie = '_m_h5_tk=synthtoken11111111111111111111bb_1797000000001; path=/';
+    readPhone();
+    expect(Request.made).toHaveLength(2);
+    expect(new URL(Request.made[1]!.url).searchParams.get('sign'))
+      .toBe(createHash('md5').update(`synthtoken11111111111111111111bb&${now}&24815441&${new URLSearchParams(Request.made[1]!.body).get('data')}`).digest('hex'));
+
+    Request.made[1]!.answer({ ret: ['FAIL_SYS_ILLEGAL_ACCESS::非法请求'], data: {} });
+    expect(readPhone()).toMatchObject({ page: 'orders', understood: false });
+    expect(Request.made).toHaveLength(2);
+  });
+
+  it('gives up after three requests that failed or timed out', () => {
+    for (let tries = 0; tries < 3; tries += 1) {
+      readPhone();
+      const request = Request.made[tries]!;
+      if (tries === 1) request.ontimeout!();
+      else request.onerror!();
+    }
+    expect(readPhone()).toMatchObject({ page: 'orders', understood: false });
+    expect(Request.made).toHaveLength(3);
+  });
+
+  it('understands no answer built otherwise, and asks no API off the shop\'s domains', () => {
+    readPhone();
+    Request.made[0]!.answer({ ret: ['SUCCESS::调用成功'], data: { data: {}, page: { root: 'app_om_root_0882_1', structure: {} } } });
+    expect(readPhone()).toMatchObject({ page: 'orders', understood: false });
+
+    delete view.peekOrders;
+    Request.made = [];
+    const elsewhere = structuredClone(aliexpress);
+    elsewhere.read.orders.api.url = 'https://acs.example.com/h5/mtop.aliexpress.trade.buyer.order.list/1.0/';
+    expect(readPhone(elsewhere)).toMatchObject({ page: 'orders', understood: false });
+    expect(Request.made).toHaveLength(0);
+  });
+
+  it('still reads the order cards of the page a computer gets at /p/order/index.html', () => {
+    document.body.innerHTML = readFileSync(join(shared, 'fixtures', 'aliexpress', 'orders-mobile.html'), 'utf8');
+    const read = reader(document, 'https://www.aliexpress.com/p/order/index.html', aliexpress, 'aliexpress.com', now);
+    expect(read).toMatchObject({ page: 'orders', understood: true });
+    expect((read.orders as { order: string }[]).map((entry) => entry.order))
+      .toEqual(['8100000000000001', '8100000000000002', '8100000000000003']);
   });
 });
 

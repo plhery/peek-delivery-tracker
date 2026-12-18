@@ -61,7 +61,8 @@
       ],
       "overview": {
         "paths": [
-          "/p/order/detail.html"
+          "/p/order/detail.html",
+          "/p/tracking/index.html"
         ]
       },
       "params": {
@@ -73,7 +74,7 @@
       "card": [
         "a.order-item"
       ],
-      "orderPattern": "[?&]orderId=(\\d{12,20})",
+      "orderPattern": "(?:[?&]orderId=)?(\\d{12,20})",
       "placed": [
         ".order-item-header-date"
       ],
@@ -123,7 +124,45 @@
       },
       "list": [
         ".empty-info"
-      ]
+      ],
+      "api": {
+        "protocol": "mtop",
+        "url": "https://acs.aliexpress.com/h5/mtop.aliexpress.trade.buyer.order.list/1.0/",
+        "api": "mtop.aliexpress.trade.buyer.order.list",
+        "version": "1.0",
+        "appKey": "24815441",
+        "token": "_m_h5_tk",
+        "query": {
+          "jsv": "2.7.5",
+          "needLogin": "true"
+        },
+        "data": {
+          "statusTab": "aeAllOrders",
+          "ext": "{\"protocolStd\":\"1\"}",
+          "clientPlatform": "msite"
+        },
+        "components": "data",
+        "structure": "page.structure",
+        "root": "page.root",
+        "container": "app_oml_order_container",
+        "orders": {
+          "order": {
+            "path": "app_oml_order_item_std.*.href",
+            "param": "orderId"
+          },
+          "placed": "app_oml_order_status_std.0.orderDateFormat",
+          "items": "app_oml_order_item_std.*.itemTitle",
+          "stage": {
+            "path": "app_oml_order_status_std.0.statusText",
+            "words": true
+          },
+          "status": "app_oml_order_status_std.0.statusText",
+          "packages": "app_oml_order_actions_std.*.buttons.*",
+          "package": {
+            "track": "href"
+          }
+        }
+      }
     },
     "track": {
       "page": [

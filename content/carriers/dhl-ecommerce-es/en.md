@@ -17,7 +17,7 @@ The shapes Peek's catalog knows (examples invented):
 | Shape | Example | Whose it can be |
 | --- | --- | --- |
 | 10 digits | `4829173649` | DHL eCommerce Iberia, but also [DHL Express](carrier:dhl-express), Mondial Relay, Relais Colis and GLS Spain |
-| Two letters, 7 digits, then `0` | `KL48291730` | DHL eCommerce Iberia |
+| Two letters (not `AD` or `QR`), 7 digits, then `0` | `KL48291730` | DHL eCommerce Iberia, but also [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it) |
 | `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` or `JJD000368`, then 14 digits | `JJD00006148291736482917` | DHL eCommerce Iberia |
 
 If the shop's email names [Mondial Relay](carrier:mondial-relay) or [GLS Spain](carrier:gls-es) for a 10-digit number, track it there. Two letters, nine digits and `ES` is a [Correos](carrier:correos-spain) number.
@@ -49,7 +49,7 @@ Some need explaining:
 
 **Nobody home.** A failed attempt shows as `The delivery could not be made due to consignee absent`, or `Receiver closed: delivery not possible` when the address was closed. Later scans such as `New delivery date requested` or `Delivery agreed with recipient` mean a new delivery date has been asked for or agreed. If you see `Incorrect address details: delivery not possible` instead, the address details didn't let the courier deliver: Peek shows "Needs attention", and you or the sender need to sort it out before the parcel moves on.
 
-**ServicePoints.** `Parcel will be delivered to a DHL ServicePoint` and `Parcel is on it's way to our DHL ServicePoint` mean the parcel is heading for a DHL ServicePoint shop. Once it's ready there, Peek shows a "Pickup point" card with the shop's name and address, directions and a button to copy the address (and "Picked up at" once collected). Peek doesn't get the opening hours: check them, and how long the parcel waits, with DHL.
+**ServicePoints.** `Parcel will be delivered to a DHL ServicePoint` and `Parcel is on it's way to our DHL ServicePoint` mean the parcel is heading for a DHL ServicePoint shop. Once it's ready there, Peek shows a "Pickup point" card with the shop's name and address, directions and a button to copy the address. After you collect it, Peek shows "Picked up at" with the shop. Peek doesn't get the opening hours: check them, and how long the parcel waits, with DHL.
 
 ## Parcel delayed, lost or damaged
 
@@ -69,9 +69,9 @@ Look for DHL eCommerce's contact details on DHL's website for the country the pa
 
 ## Tracking DHL eCommerce Iberia parcels with Peek
 
-[Peek](/) names DHL eCommerce Iberia straight away for a `JJD` plate starting `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` or `JJD000368` plus 14 digits. For two letters, 7 digits and `0`, Peek asks DHL eCommerce Iberia, [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it); if DHL eCommerce Iberia alone knows it, Peek names it, and if another carrier knows it too, you choose yours.
+[Peek](/) names DHL eCommerce Iberia straight away for a `JJD` plate starting `JJD000061`, `JJD000064`, `JJD000268`, `JJD000269` or `JJD000368` plus 14 digits. For two letters, 7 digits and `0` (except `AD…` and `QR…` numbers, which Peek names as [Allegro One](carrier:allegro-one)'s and Qwintry's straight away), Peek asks DHL eCommerce Iberia, [GLS Italy](carrier:gls-it) and [TNT Italy](carrier:tnt-it), plus other carriers for some letter pairs; if DHL eCommerce Iberia alone knows it, Peek names it, and if another carrier knows it too, you choose yours, though [DHL eCommerce](carrier:dhl-ecommerce) wins a `GM` number it knows.
 
-For 10 digits, Peek asks [Packeta](carrier:packeta) (and [DHL Express](carrier:dhl-express) first when its check digit passes, in which case DHL Express wins if it knows the number, plus Greek couriers when you look it up from Greece). When you look it up from Spain or Portugal, Peek asks DHL eCommerce Iberia as a last resort if those carriers and tracking services miss it (alongside DHL Freight from Spain). Outside Spain and Portugal, or when no country is known, Peek does not ask DHL eCommerce Iberia on a bare 10-digit number unless a tracking service names it or you type it in the box on this page.
+For 10 digits, Peek asks [DHL Express](carrier:dhl-express) first when its check digit passes (DHL Express wins over DHL eCommerce Iberia if it knows the number), [Packeta](carrier:packeta) when the number doesn't start with `0`, and local carriers with 10-digit numbers when you look it up from their countries, such as Greece or the UK. When you look it up from Spain or Portugal, Peek asks DHL eCommerce Iberia as a last resort if those carriers and tracking services miss it (alongside DHL Freight from Spain). Outside Spain and Portugal, or when no country is known, Peek does not ask DHL eCommerce Iberia on a bare 10-digit number unless a tracking service names it or you type it in the box on this page.
 
 Choosing "DHL eCommerce Iberia" with "Change" or "Change carrier" lets Peek track DHL eCommerce Iberia's other formats too (12 or 22 digits, other `JJD` plates, 13-character postal numbers). Shipment links from clientesparcel.dhl.es (in Spanish, Portuguese or English) name DHL eCommerce Iberia straight away, whatever the number's shape; any postcode at the end is left out, as none is needed.
 
@@ -81,7 +81,7 @@ While DHL eCommerce Iberia's own tracker answers, Peek checks up to every 10 min
 
 After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
-After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DHL eCommerce Iberia yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from DHL eCommerce Iberia" (to DHL eCommerce's Spanish contact page; once Peek follows CTT Express, the label and link switch to CTT Express when it has a help page). Peek can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact DHL or the shop for you.
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DHL eCommerce Iberia yet." After four days without a new scan while the parcel still shows "Label created", "Received by carrier" or "In transit", Peek flags it, and past "Label created" it also shows the note "Parcels often go quiet on long flights, at customs or over a weekend." with "Get help from DHL eCommerce Iberia" (to DHL eCommerce's Spanish contact page; once Peek follows CTT Express, the label and link switch to CTT Express). Peek can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact DHL or the shop for you.
 
 ## Questions about DHL eCommerce tracking
 

@@ -16,9 +16,10 @@ While DSV merges Schenker into its systems, it keeps two trackers: a shipment bo
 
 | Number (invented) | What it is |
 | --- | --- |
-| `DEKLM482917365` | 14 characters: a European country code such as DE, SE, DK or PL, three letters and nine digits. A former DB Schenker road shipment number, and the shape Peek's catalog gives DSV. |
+| `DEKLM482917365` | 14 characters: a European country code such as DE, SE, DK or PL, three letters and nine digits. A former DB Schenker road shipment number, and one of the shapes Peek asks DSV about while you add it. |
 | `KLM4829173` | Three letters and seven or eight digits: another former DB Schenker road shipment number. Peek doesn't name DSV from this shape. |
 | `094827361549283711` | 18 digits (20 with `00` in front): the barcode number on a package of a former DB Schenker road shipment. |
+| `DSV4829173` | `DSV` and seven digits: a myDSV number. Peek asks DSV about it while you add it. |
 | Letters and digits | A myDSV shipment, booking or house bill number. Peek asks myDSV with any 5 to 40 letters and digits that hold at least one digit. |
 | myDSV tracking link | A link to myDSV's tracker carrying the number, as dsv.com's "Track DSV shipment" opens it. |
 
@@ -26,7 +27,7 @@ A customer or order reference, or the airline's master air waybill, can find a s
 
 ## What DSV tracking statuses mean
 
-myDSV logs each time a shipment is scanned, from the booking to the proof of delivery. Its public view gives high-level information; the private view, on request, shows the shipment's details. Here are myDSV's steps as Peek reads them:
+myDSV follows a shipment from pickup to delivery, and anyone with its number can track it on dsv.com. Here are myDSV's steps as Peek reads them:
 
 | DSV says | What it means for you | Peek's status |
 | --- | --- | --- |
@@ -67,7 +68,7 @@ On the way it also shows `Linehaul departed`, `Linehaul arrived`, `Terminal inve
 
 **Online orders.** DSV's Parcel E-commerce service collects a shop's parcels, consolidates them across borders and has local last-mile networks deliver them, so another carrier may bring yours. If the shop's email names one or gives a second number, track that too: Peek's DSV lookup names no next carrier.
 
-**Updates and proof of delivery.** In myDSV, users can set up notifications, for example for pickup or customs clearance, see estimated arrival times for road cargo and download the proof of delivery once the shipment is complete. If you didn't book DSV, ask the sender. DSV's pages don't say how many delivery attempts it makes or how long a terminal keeps goods: ask the DSV office handling the delivery.
+**Updates and proof of delivery.** In myDSV, users get updates by email, SMS or in myDSV, with estimated arrival times for road cargo, and can download the proof of delivery once it's available. If you didn't book DSV, ask the sender. DSV's pages don't say how many delivery attempts it makes or how long a terminal keeps goods: ask the DSV office handling the delivery.
 
 **Customs.** In most countries where it has offices, DSV is a licensed customs broker; elsewhere it works with agents. For help with a clearance, DSV says to contact DSV in that country. In the EU, goods bought online from outside the EU carry a €3 customs duty per kind of product on orders up to €150, since 1 July 2026, and a €2 Union handling fee per kind of product, whatever the value, since 1 November 2026. The €3 duty applies until 1 July 2028. Elsewhere, your country's own rules apply: see [parcels held at customs](guide:customs).
 
@@ -86,15 +87,15 @@ As read on dsv.com on 17 December 2026, DSV lists:
 - **Contact form:** on DSV's [help and contact page](https://www.dsv.com/en/support/help-and-contact).
 - **Local offices:** DSV is in more than 90 countries; [find your local DSV office](https://www.dsv.com/en/support/find-dsv) by country.
 - **Claims:** through eClaims, from DSV's [Claims page](https://www.dsv.com/en/support/self-services/claims).
-- **DSV A/S:** Hedehusene, Denmark, +45 43 20 30 40, as its legal notice gives them. It isn't a tracking line.
+- **DSV A/S:** Hedehusene, Denmark, +45 43 20 30 40, as its legal notice gives them.
 
 DSV's help pages give no phone number for tracking.
 
 ## Track a DSV shipment with Peek
 
-Paste a 14-character number like `DEKLM482917365` and Peek asks DSV while you add it ("Checking tracking services…"), then shows "DSV has this parcel." when DSV knows it. If DSV doesn't list it yet, the parcel reads "Waiting for DSV’s first scan", marked "Probably DSV", while Peek keeps asking; after a week, Peek asks you to check the number or choose another carrier. Peek also asks DSV about 20-digit barcodes starting `00` with a valid check digit (outside [DHL Paket](carrier:dhl)'s own `0034043…` range), alongside [Swiss Post Cargo](carrier:swiss-post-cargo) and, on their ranges, [Bring](carrier:bring), [PostNord](carrier:postnord), [DAO](carrier:dao) or [Matkahuolto](carrier:matkahuolto): if DSV alone knows it, Peek names DSV, if Bring, PostNord or DAO knows it on its own range that carrier wins, and if Swiss Post Cargo or Matkahuolto knows it too, you choose yours.
+Paste a 14-character number like `DEKLM482917365` and Peek asks DSV while you add it ("Checking tracking services…"), then shows "DSV has this parcel." when DSV knows it. If DSV doesn't list it yet, the parcel reads "Waiting for DSV’s first scan", marked "Probably DSV", while Peek keeps asking; after a week, Peek asks you to check the number or choose another carrier. Peek also asks DSV about 20-digit barcodes starting `00` with a valid check digit (except barcodes Peek names another carrier for at once, such as [DHL Paket](carrier:dhl)'s own `0034043…` ones), alongside [Swiss Post Cargo](carrier:swiss-post-cargo) and, on their ranges, carriers such as [Bring](carrier:bring), [PostNord](carrier:postnord), [Posti](carrier:posti), [DAO](carrier:dao) or [Matkahuolto](carrier:matkahuolto). If DSV alone knows it, Peek names DSV; if the carrier that owns the barcode's range knows it, such as Bring for `00370…`, that carrier wins; if others know it too, you choose yours.
 
-For any other number shape (such as `KLM4829173` or myDSV bookings), Peek doesn't ask DSV on a bare number unless a tracking service names it or you type it in the box on this page — typing it here asks DSV straight away too, unless the shape already belongs to another carrier. To set DSV yourself, press "Change" and search for DSV; "Schenker" finds it too ("Also called DB Schenker"). On a parcel you've already added, use "Change carrier". A tracking link from mydsv.com (with `query`) or from www.dsv.com or mydsv.dsv.com under `/mydsv/tracking-public` or `/app/tracking-public` (with `refNumber`) files the parcel under DSV straight away.
+Peek also asks DSV about myDSV numbers made of `DSV` and seven digits, like `DSV4829173`. For other numbers, such as `KLM4829173` or other myDSV booking numbers, Peek doesn't ask DSV by the shape alone: it asks DSV when a tracking service names it, or straight away when you type the number in the box on this page, unless the shape already names another carrier. To set DSV yourself, press "Change" and search for DSV; "Schenker" finds it too ("Also called DB Schenker"). On a parcel you've already added, use "Change carrier". A link to a shipment on myDSV's tracker (mydsv.com) or on the Schenker tracker (dsv.com or mydsv.dsv.com), as dsv.com's tracking box opens them, files the parcel under DSV straight away.
 
 Peek asks myDSV first. A former DB Schenker road number or package barcode that myDSV doesn't know goes to the Schenker tracker, which Peek reads for road shipments only: for an air or sea shipment found only there, use "Track Schenker shipment" on dsv.com.
 
@@ -114,7 +115,7 @@ Yes. DSV, founded in 1976, completed its purchase of Schenker from Deutsche Bahn
 
 ### How do I track a DB Schenker shipment now?
 
-Type the number under "Track Schenker shipment" in dsv.com's "Track your shipment" box, or paste it in the box above; unless it has 14 characters and starts with a country code, choose DSV as the carrier yourself. Peek asks myDSV, then the Schenker tracker for a road shipment.
+Type the number under "Track Schenker shipment" in dsv.com's "Track your shipment" box, or type it in the box above, which asks DSV about it straight away. Peek asks myDSV, then the Schenker tracker for a road shipment.
 
 ### What does handover of cargo mean on DSV tracking?
 
@@ -125,7 +126,8 @@ DSV has handed the goods over at the end of its service, and the shipment is com
 Its help pages give none for tracking. Use the contact form or find your local DSV office on dsv.com. The number in DSV A/S's legal notice, +45 43 20 30 40 in Denmark, isn't a tracking line.
 
 :::sources
-- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – tracking without an account, the two tracking fields, dbschenker.com merged into dsv.com, public and private view, scans log, notifications, proof of delivery
+- [DSV: myDSV](https://www.dsv.com/en/digital-solutions/mydsv) – tracking without an account, the two tracking fields, dbschenker.com merged into dsv.com, notifications
+- [DSV: myDSV Road](https://www.dsv.com/en/digital-solutions/mydsv/road) – tracking with a shipment number without contacting DSV, updates from pickup to delivery by email, SMS or in myDSV, estimated arrival times for road cargo, proof of delivery
 - [DSV: Self-services](https://www.dsv.com/en/support/self-services) – DSV and Schenker trackers, eClaims, Schenker systems until migration
 - [DSV: Frequently asked questions](https://www.dsv.com/en/support/faq) – contact form, two myDSV versions during the transition
 - [DSV: Help and contact](https://www.dsv.com/en/support/help-and-contact) – over 90 countries, office finder

@@ -1,2 +1,3 @@
 Import from shops reads your AliExpress and Shein orders again.
+A parcel from Import from shops now just names its shop: its note no longer gets the items’ long titles.
 An Amazon number starting TBR or TBAU now opens your orders on Amazon Brazil or Amazon Australia.

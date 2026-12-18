@@ -3,7 +3,7 @@ title: Stone3PL tracking: numbers, statuses and contact
 description: Track a Stone3PL parcel from China: its number, status meanings, destination local carrier handover, EU customs rules and Shenzhen contact.
 slug: stone3pl-tracking
 published: 2026-11-03
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 Stone3PL is a Shenzhen-based logistics company in the Stone Group that ships e-commerce parcels from China worldwide with local delivery partners. Track the number from your seller (Peek links `S` and 18 digits to Stone3PL) in English on [Stone3PL's tracking page](https://stone3pl.com/?route=services/track) or paste it in the box above. Below: what Stone3PL statuses such as `Order Submited.` and `Pick up by local carrier at destination port` mean, how to find the local carrier's number, and how to get help.
@@ -47,7 +47,7 @@ Lines from the destination country can use other words. Peek reads common words 
 
 **Overall status.** Stone3PL's tracker also gives each parcel an overall status. When that status means ready for pickup, delivered or a problem, Peek shows "Ready for pickup", "Delivered" or "Needs attention", even before a line says so.
 
-**Times.** Stone3PL gives times without a time zone. Peek reads the lines from the start of the trip as China time (UTC+8), and the destination country's lines and `International shipment release - Import` on that country's time (on one of its zones if it has several), and shows them in your device's time zone.
+**Times.** Stone3PL gives times without a time zone. Peek reads the lines from the start of the trip as China time (UTC+8), and the destination country's lines and `International shipment release - Import` on that country's time (on one of its zones if it has several). Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
 ## Who delivers Stone3PL parcels
 
@@ -63,11 +63,11 @@ Its pages don't say which company delivers in which country: look for the delive
 
 Stone3PL works for the businesses that ship with it and has no help pages for recipients, so for a late, lost, damaged or returned parcel, contact the seller first.
 
-**Nothing yet.** Peek keeps checking. It shows "Waiting for Stone3PL" if you picked Stone3PL, and "No tracking history yet" if no carrier was named when you added the number. After two days with nothing, Peek flags a parcel added without a carrier ("Still waiting for the carrier’s first update"): check the number with the seller. If you picked Stone3PL and it still doesn't know the number two days later, with nothing else answering for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and Peek from then on checks it daily, and weekly once a week has passed since you added it.
+**Nothing yet.** Peek keeps checking. It shows "Waiting for Stone3PL" if you picked Stone3PL, and "No tracking history yet" if no carrier was named when you added the number. After two days with nothing, Peek flags a parcel added without a carrier ("Still waiting for the carrier’s first update"): check the number with the seller. If you picked Stone3PL and it still doesn't know the number two days later, with nothing else answering for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it.
 
-**Only `Order Submited.` or `Shipment information received`.** Stone3PL has the order's details, but maybe not the parcel. If nothing new comes for several days, ask the seller if the parcel was handed over.
+**Only `Order Submited.` or `Shipment information received`.** Stone3PL has the order's details, but maybe not the parcel. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Stone3PL yet." If nothing new comes for several days, ask the seller if the parcel was handed over.
 
-**No update for days.** When a parcel at "Label created", "Received by carrier" or "In transit" has had no new line for four days, Peek flags it with the day of its latest line ("No tracking update since Mon 12 Oct") and notes that parcels often go quiet on long flights, at customs or over a weekend. See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
+**No update for days.** When a parcel at "Label created", "Received by carrier" or "In transit" has had no new line for four days, Peek flags it with the day of its latest line ("No tracking update since Mon 12 Oct"); past "Label created", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from Stone3PL" link, and after three weeks "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." See [why tracking stops updating](guide:tracking-not-updating) and [tracking parcels from China](guide:tracking-from-china).
 
 **"Needs attention".** Stone3PL marked a problem. Read the newest line, then ask the seller what happens next.
 
@@ -79,31 +79,32 @@ Stone3PL works for the businesses that ship with it and has no help pages for re
 
 ## Stone3PL contact
 
-On [Stone3PL's contact page](https://stone3pl.com/index.php?route=services/contact_us), for its Shenzhen headquarters ("STONE3PL Marketing Dpt"):
+As read on 18 December 2026 on [Stone3PL's contact page](https://stone3pl.com/index.php?route=services/contact_us), for its Shenzhen headquarters ("STONE3PL Marketing Dpt"):
 
 - **Email**: support@stone3pl.com. Stone3PL's privacy policy gives the same address.
-- **Phone**: 86-0755-81466633, a number in Shenzhen, China. Stone3PL gives no opening hours and doesn't say which languages it speaks.
 - **Address**: Ground Floor, Building C5, Xin'an Industry Co., No.2 Industrial Zone, Gushu 2nd Rd., Baoan, Shenzhen, Guangdong Province, China.
 
-About your order, ask the seller first: the seller booked Stone3PL, not you.
+Stone3PL's contact page lists no phone number or opening hours. About your order, ask the seller first: the seller booked Stone3PL, not you.
 
 ## Track a Stone3PL parcel with Peek
 
-[Peek](/) follows Stone3PL parcels, but it can't tell a Stone3PL number by its shape alone. When you paste a number made of S and 18 digits, Peek shows "Checking tracking services…" while it asks Stone3PL. If Stone3PL has the parcel, the carrier line says Stone3PL "has this parcel", and Peek follows it there. A link to Stone3PL's tracker with one number after `nums=` names Stone3PL at once ("Detected carrier").
+[Peek](/) follows Stone3PL parcels, but it can't tell a Stone3PL number by its shape alone. When you paste a number made of `S` and 18 digits, Peek shows "Checking tracking services…" while it asks Stone3PL alone. If Stone3PL has the parcel, the carrier line says "Stone3PL has this parcel.", and Peek follows it there. Typing another 4- to 40-character number with at least one digit in the box on this page also asks Stone3PL first when the number doesn't belong to another carrier by its shape. Tracking links from stone3pl.com that carry one number name Stone3PL straight away ("Detected carrier").
 
-For any other number, paste it all the same: Peek follows more than 5,500 carriers. When a shape fits some carriers only weakly, Peek shows "Checking tracking services…" while it asks them; a number that fits no shape is looked up once you add it. If Peek doesn't name the carrier, tap "Change" and pick Stone3PL under "All carriers", or use "Change carrier" on a parcel you've already added.
+For any other number, paste it all the same: Peek follows more than 5,500 carriers. When a shape fits some carriers only weakly, Peek shows "Checking tracking services…" while it asks them; on Peek's main page, a number that fits no shape is looked up once you add it. If Peek doesn't name the carrier, tap "Change" and pick Stone3PL under "All carriers", or use "Change carrier" on a parcel you've already added. Peek can track 4 to 40 letters and digits containing at least one digit at Stone3PL; for any other number it says "Stone3PL doesn’t issue numbers like this one".
 
-Peek reads the overall status, each line with its time, the countries the parcel leaves from and goes to, and the delivering company and its number when given. It drops phone numbers. Stone3PL gives no expected delivery date, weight, scan places or proof of delivery.
+Peek reads the overall status, each line with its time, the countries the parcel leaves from and goes to, and the delivering company and its number when given. While Stone3PL's own tracker answers, "Open the Stone3PL website" opens the parcel on Stone3PL's tracker. Peek drops phone numbers and shows no expected delivery date, weight, scan places or proof of delivery.
 
-When Stone3PL names the delivering company and gives its number, Peek asks that company. With a postal number (two letters, nine digits, two letters) and no company named, Peek asks the post of the destination country, such as [USPS](carrier:usps) in the US, [Royal Mail](carrier:royal-mail) in the UK, [An Post](carrier:an-post) in Ireland, [Canada Post](carrier:canada-post) or [Australia Post](carrier:australia-post). With another number, it asks the one carrier that number's shape belongs to, if there is one. Once that carrier shows a scan at least as recent as Stone3PL's newest, Peek follows the parcel there and keeps Stone3PL's history. A company Stone3PL names shows on the parcel even before that ("Delivery with USPS", for example). While that company has only the announcement of the parcel, with no scan of its own, the parcel shows "Announced to …, not received yet" instead. Without such a carrier, Peek stays on Stone3PL's tracking.
+When Stone3PL names the delivering company and gives its number, Peek asks that company. With a 13-character postal number (two letters, nine digits, two letters) and no company named, Peek asks the post of the destination country, such as [USPS](carrier:usps) in the US, [Royal Mail](carrier:royal-mail) in the UK, [An Post](carrier:an-post) in Ireland, [Canada Post](carrier:canada-post) or [Australia Post](carrier:australia-post). With another number, it asks the one carrier that number's shape belongs to, if there is one. Once that carrier shows a scan at least as recent as Stone3PL's newest, Peek follows the parcel there and keeps Stone3PL's history. A company Stone3PL names shows on the parcel even before that ("Delivery with USPS", for example). While that company has only the announcement of the parcel, with no scan of its own, the parcel shows "Announced to …, not received yet" instead. Without such a carrier, Peek stays on Stone3PL's tracking.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. destination-country time on the day the parcel goes out for delivery, while Stone3PL's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly; after seven days without news at "Label created", every 6 hours. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Stone3PL or the seller for you.
+While Stone3PL's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Stone3PL shows the parcel out for delivery, from 6 a.m. on the clock of Stone3PL's newest scan, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly; after seven days without news at "Label created", every 6 hours.
+
+Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". It can't contact Stone3PL or the seller for you.
 
 ## Questions about Stone3PL tracking
 
 ### Is Stone3PL legit?
 
-Stone3PL is part of the Stone Group, headquartered in Baoan, Shenzhen, citing 10+ years of experience and 8,000+ contract customers on its site, with a published address, phone number and support email. Because it works for merchants rather than recipients, questions about your order go to the shop first.
+Stone3PL is part of the Stone Group, headquartered in Baoan, Shenzhen, citing 10+ years of experience and 8,000+ contract customers on its site, with a published address and support email. Because it works for merchants rather than recipients, questions about your order go to the shop first.
 
 ### Who delivers Stone3PL parcels in my country?
 
@@ -119,13 +120,13 @@ Stone3PL publishes no transit times for recipients. Go by the delivery window fr
 
 ### How do I contact Stone3PL about a delayed or missing parcel?
 
-Ask the seller first, as Stone3PL publishes no recipient claims process. Stone3PL's Shenzhen headquarters lists support@stone3pl.com and phone 86-0755-81466633 (no opening hours or languages published).
+Ask the seller first, as Stone3PL publishes no recipient claims process. Stone3PL's Shenzhen headquarters lists support@stone3pl.com (no phone number or opening hours published).
 
 :::sources
 - [Stone3PL: Home](https://stone3pl.com/) – e-commerce logistics from China to the world, for sellers, DDP customs clearance and Delivered Duty Paid, return and resend service, warehouses in NORAM, APAC and EMEA
 - [Stone3PL: Logistics tracking](https://stone3pl.com/?route=services/track) – tracker in English, up to 40 numbers one per line, letters, digits and dashes in capitals, companies its tracker follows
 - [Stone3PL: About us](https://stone3pl.com/index.php?route=services/about_us) – Stone Group, Shenzhen headquarters, 10+ years of experience, 8,000+ contract customers, global reputable logistics providers
-- [Stone3PL: Contact us](https://stone3pl.com/index.php?route=services/contact_us) – Shenzhen headquarters, email, phone, address
+- [Stone3PL: Contact us](https://stone3pl.com/index.php?route=services/contact_us) – Shenzhen headquarters, email, address
 - [Stone3PL: Privacy Policy](https://stone3pl.com/index.php?route=services/privacy) – support email
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty per item up to €150 since 1 July 2026, €2 Union handling fee since 1 November 2026
 - [European Commission: Guidance on the €3 customs duty and Union handling fee (PDF)](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – €2 per item whatever the value, what an item is

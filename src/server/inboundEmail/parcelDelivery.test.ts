@@ -121,6 +121,24 @@ describe('the order and the shop in schema.org ParcelDelivery metadata', () => {
     </div>`).parcels).toEqual(new Map([['1704000000007', {}]]));
   });
 
+  it('reads the day a parcel is expected, when its expected arrival is one day', () => {
+    const until = (written: string, from = '') => `<div itemscope itemtype="https://schema.org/ParcelDelivery">
+      <meta itemprop="trackingNumber" content="1704000000007">${from}
+      <time itemprop="expectedArrivalUntil" datetime="${written}">Friday</time>
+    </div>`;
+    const day = (html: string) => parcelDeliveryData(html).parcels.get('1704000000007')?.expectedDay;
+    // The day as written, in its own time zone.
+    expect(day(until('2026-12-20T23:30:00+01:00'))).toBe('2026-12-20');
+    expect(day(until('2026-12-20', '<meta itemprop="expectedArrivalFrom" content="2026-12-20T08:00:00+01:00">'))).toBe('2026-12-20');
+    expect(day(jsonLd({ trackingNumber: '1704000000007', expectedArrivalFrom: '2026-12-20T08:00:00Z', expectedArrivalUntil: '2026-12-20T18:00:00Z' }))).toBe('2026-12-20');
+    // A span of days, a start alone, and a day that is none give no day.
+    expect(day(until('2026-12-22', '<meta itemprop="expectedArrivalFrom" content="2026-12-20">'))).toBeUndefined();
+    expect(day(jsonLd({ trackingNumber: '1704000000007', expectedArrivalFrom: '2026-12-20' }))).toBeUndefined();
+    for (const none of ['2026-02-30', '20/12/2026', 'Friday', '1999-12-20']) expect(day(until(none))).toBeUndefined();
+    // Two items that expect it on two days give none.
+    expect(day(until('2026-12-20') + jsonLd({ trackingNumber: '1704000000007', expectedArrivalUntil: '2026-12-21' }))).toBeUndefined();
+  });
+
   it('says the data is there even when its items give no number', () => {
     expect(parcelDeliveryData('<div itemscope itemtype="https://schema.org/ParcelDelivery"></div>')).toEqual({ found: true, parcels: new Map() });
     expect(parcelDeliveryData('<p>ParcelDelivery</p>')).toEqual({ found: false, parcels: new Map() });

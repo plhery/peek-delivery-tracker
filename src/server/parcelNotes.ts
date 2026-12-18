@@ -110,8 +110,11 @@ export function servedFile(file: JsonObject, ownerId: string, expires = fileAddr
   };
 }
 
-/** A stored note from emails as the owner is served it: only what has a known shape, or null when nothing does. */
-export function servedEmailNote(value: unknown): ApiEmailNote | null {
+/**
+ * A stored note from emails as the owner is served it: only what has a known shape, or null when nothing does. The day
+ * an email expected the parcel goes once its carrier gives a day of its own, or it is delivered (`carrierSaid`).
+ */
+export function servedEmailNote(value: unknown, carrierSaid = false): ApiEmailNote | null {
   const stored = Array.isArray(value) ? value[0] : value;
   const note = isRecord(stored) && isRecord(stored.note) ? stored.note : null;
   if (!note) return null;
@@ -126,15 +129,17 @@ export function servedEmailNote(value: unknown): ApiEmailNote | null {
   const pickupCode = text(note.pickupCode, 20);
   const returnCode = text(note.returnCode, 20);
   const returnDays = positive(note.returnDays);
+  const expectedDay = !carrierSaid && typeof note.expectedDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(note.expectedDay) ? note.expectedDay : null;
   const served: ApiEmailNote = {
     items,
     ...(order ? { order } : {}),
     ...(pickupCode ? { pickup_code: pickupCode } : {}),
     ...(returnDays && returnDays <= 365 ? { return_days: returnDays } : {}),
     ...(returnCode ? { return_code: returnCode } : {}),
+    ...(expectedDay ? { expected_day: expectedDay } : {}),
   };
   // As the inbox keeps it (`saysSomething`): the days to return alone, or an order number alone, are no note.
-  return items.length || served.pickup_code || served.return_code || (served.order && served.return_days) ? served : null;
+  return items.length || served.pickup_code || served.return_code || served.expected_day || (served.order && served.return_days) ? served : null;
 }
 
 /**
@@ -146,7 +151,7 @@ export function withOwnerNote(row: JsonObject, ownerId: string | null, now = Dat
   if (!('package_notes' in row) && !('package_files' in row) && !('package_email_notes' in row)) return row;
   const { package_notes: storedNote, package_files: stored, package_email_notes: storedEmailNote, ...parcel } = row;
   const note = noteText(storedNote);
-  const emailNote = servedEmailNote(storedEmailNote);
+  const emailNote = servedEmailNote(storedEmailNote, Boolean(parcel.expected_delivery) || parcel.current_stage === 'delivered');
   const expires = fileAddressExpiry(now);
   const files = ownerId && UUID.test(ownerId)
     ? storedFiles(stored).flatMap((file) => servedFile(file, ownerId, expires) ?? [])
@@ -184,7 +189,8 @@ export interface AssistantNote {
 function assistantEmailNote(value: unknown): AssistantEmailNote | null {
   const stored = Array.isArray(value) ? value[0] : value;
   // The owner's policy hides a removed block; the service role's read must too.
-  const served = isRecord(stored) && stored.removed !== true ? servedEmailNote(stored) : null;
+  // An assistant is told no expected day: the parcel's own date is the carrier's.
+  const served = isRecord(stored) && stored.removed !== true ? servedEmailNote(stored, true) : null;
   if (!served) return null;
   return {
     items: served.items,

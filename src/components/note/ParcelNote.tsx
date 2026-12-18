@@ -128,19 +128,20 @@ function FileThumb({ file, onPhoto, onPdf, children }: {
  * note and removes it, Remove removes it. Either is for good: later emails don't bring it back.
  */
 function EmailBlock({ emailNote, note, store }: { emailNote: EmailNote; note: NoteController; store: NoteStore }) {
-  const { t } = useI18n();
+  const { t, languageTag } = useI18n();
   const title = useId();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   // While a deleted note waits for its Undo, its words are not the note's: Keep waits too.
   const deleting = note.toast?.kind === 'note';
+  useEffect(() => { if (emailNote.expectedDay) trackAction('parcel-email-note-day-shown'); }, [emailNote.expectedDay]);
 
   async function change(keep: boolean) {
     if (busy || !store.removeEmailNote) return;
     setBusy(true);
     setFailed(false);
     try {
-      await store.removeEmailNote(keep ? noteWithEmail(note.text, emailNote, t) : undefined);
+      await store.removeEmailNote(keep ? noteWithEmail(note.text, emailNote, t, languageTag) : undefined);
       trackAction(keep ? 'parcel-email-note-keep' : 'parcel-email-note-remove', 'success');
     } catch {
       trackAction(keep ? 'parcel-email-note-keep' : 'parcel-email-note-remove', 'error');
@@ -152,7 +153,7 @@ function EmailBlock({ emailNote, note, store }: { emailNote: EmailNote; note: No
   return <section className="note-email" aria-labelledby={title}>
     <h3 className="note-email__title" id={title}><Icon name="mail" />{t('note.email.title')}</h3>
     <ul className="note-email__lines">
-      {emailNoteLines(emailNote, t).map((line, index) => <li key={index}>{line}</li>)}
+      {emailNoteLines(emailNote, t, languageTag).map((line, index) => <li key={index}>{line}</li>)}
     </ul>
     <div className="note-email__actions">
       <button type="button" className="text-button" disabled={busy || deleting} onClick={() => void change(true)}>{t('note.email.keep')}</button>

@@ -53,9 +53,9 @@ function text(element: Element): string | null {
   return value;
 }
 
-/** A microdata property's value: its `content`, else its text (`text`). */
+/** A microdata property's value: its `content`, a `<time>`'s `datetime`, else its text (`text`). */
 function value(element: Element): string | null {
-  return (element.attribs.content ?? text(element))?.trim() ?? null;
+  return (element.attribs.content ?? (element.name === 'time' ? element.attribs.datetime : undefined) ?? text(element))?.trim() ?? null;
 }
 
 /** A script's text, whole. */
@@ -82,6 +82,8 @@ interface Said {
   carrier: unknown;
   order: unknown;
   shop: unknown;
+  from: unknown;
+  until: unknown;
 }
 
 /** A microdata ParcelDelivery item's number, its carrier's name and the order it is part of: its number and its seller. */
@@ -92,6 +94,8 @@ function microdataParcel(item: Element): Said {
     carrier: property(item, 'carrier'),
     order: order && property(order, 'orderNumber'),
     shop: order && (property(order, 'seller') ?? property(order, 'merchant')),
+    from: property(item, 'expectedArrivalFrom'),
+    until: property(item, 'expectedArrivalUntil'),
   };
 }
 
@@ -101,7 +105,10 @@ const named = (field: unknown): unknown => (isRecord(field) ? field.name : field
 /** A JSON-LD ParcelDelivery item's number, its carrier's name and the order it is part of: its number and its seller. */
 function jsonParcel(item: Record<string, unknown>): Said {
   const order = isRecord(item.partOfOrder) ? item.partOfOrder : undefined;
-  return { number: item.trackingNumber, carrier: named(item.carrier), order: order?.orderNumber, shop: named(order?.seller ?? order?.merchant) };
+  return {
+    number: item.trackingNumber, carrier: named(item.carrier), order: order?.orderNumber, shop: named(order?.seller ?? order?.merchant),
+    from: item.expectedArrivalFrom, until: item.expectedArrivalUntil,
+  };
 }
 
 /** What a schema.org ParcelDelivery item in an email says of the parcel whose number it gives. */
@@ -112,6 +119,8 @@ export interface ParcelDeliveryParcel {
   order?: string;
   /** The order's seller (or merchant), by name. */
   shop?: string;
+  /** The day it is expected (`YYYY-MM-DD`), when its expected arrival is one day: never a span of days. */
+  expectedDay?: string;
 }
 
 /** The schema.org ParcelDelivery data in an email's HTML. */
@@ -140,6 +149,21 @@ function orderNumber(number: unknown): string | undefined {
   return ORDER_NUMBER.test(order) ? order : undefined;
 }
 
+/** The day a schema.org date or date-time is on, as written (its own time zone's): `2026-12-20T18:00:00+01:00` is the 20th. */
+function day(written: unknown): string | undefined {
+  const date = typeof written === 'string' ? /^(\d{4})-(\d{2})-(\d{2})(?:$|T)/.exec(written.trim()) : null;
+  if (!date) return undefined;
+  const [, year, month, dayOfMonth] = date.map(Number) as [number, number, number, number];
+  const at = new Date(Date.UTC(year, month - 1, dayOfMonth));
+  return year >= 2000 && year < 2100 && at.getUTCMonth() === month - 1 && at.getUTCDate() === dayOfMonth ? date[0].slice(0, 10) : undefined;
+}
+
+/** The one day an expected arrival names: its last, when its first is on that day too or not given. */
+function expectedDay(from: unknown, until: unknown): string | undefined {
+  const last = day(until);
+  return last && (from === undefined || from === null || day(from) === last) ? last : undefined;
+}
+
 function shopName(name: unknown): string | undefined {
   if (typeof name !== 'string') return undefined;
   const shop = name.replace(/\s+/g, ' ').trim();
@@ -148,7 +172,7 @@ function shopName(name: unknown): string | undefined {
 
 /**
  * What an email's schema.org ParcelDelivery items, microdata or JSON-LD, say of the parcels whose numbers they give: the
- * carrier, the order's number and its seller. No metadata URL is followed, and a value is read no further than a number
+ * carrier, the order's number and its seller, and the day it is expected. No metadata URL is followed, and a value is read no further than a number
  * or a name runs (`text`).
  */
 export function parcelDeliveryData(html: string): ParcelDeliveryData {
@@ -156,14 +180,14 @@ export function parcelDeliveryData(html: string): ParcelDeliveryData {
   let found = false;
   // A value two items give otherwise is null until the end, then left out.
   const parcels = new Map<string, { [K in keyof ParcelDeliveryParcel]: ParcelDeliveryParcel[K] | null }>();
-  const add = ({ number, carrier, order, shop }: Said) => {
+  const add = ({ number, carrier, order, shop, from, until }: Said) => {
     found = true;
     if (typeof number !== 'string' || number.length > MOST_VALUE_LENGTH) return;
     const normalized = normalizeTrackingNumber(number);
     if (!normalized) return;
     const parcel = parcels.get(normalized) ?? {};
-    const given = { carrier: carrierNamed(carrier), order: orderNumber(order), shop: shopName(shop) };
-    for (const key of ['carrier', 'order', 'shop'] as const) {
+    const given = { carrier: carrierNamed(carrier), order: orderNumber(order), shop: shopName(shop), expectedDay: expectedDay(from, until) };
+    for (const key of ['carrier', 'order', 'shop', 'expectedDay'] as const) {
       const said = given[key];
       if (said === undefined) continue;
       const known = parcel[key];

@@ -161940,6 +161940,7 @@ export interface ApiEmailNote {
   "pickup_code"?: string;
   "return_days"?: number;
   "return_code"?: string;
+  "expected_day"?: string;
 }
 
 export type ApiPackageFileType = "image/jpeg" | "image/png" | "image/webp" | "application/pdf";

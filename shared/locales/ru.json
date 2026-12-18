@@ -1448,6 +1448,7 @@
   "note.files.offline": "Нет подключения. Фото и файлы добавятся, когда вы снова будете в сети.",
   "note.email.title": "Из вашего письма",
   "note.email.order": "Заказ {{order}}",
+  "note.email.expectedDay": "Ожидаемая доставка: {{day}}",
   "note.email.pickupCode": "Код получения: {{code}}",
   "note.email.returnDays.one": "Вернуть можно в течение {{count}} дня",
   "note.email.returnDays.few": "Вернуть можно в течение {{count}} дней",

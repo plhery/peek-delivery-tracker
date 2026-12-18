@@ -1,7 +1,8 @@
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useMemo, useRef, useState } from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import * as analytics from '../../lib/analytics';
 import { NoteFileError, type PreparedFile } from '../../lib/parcelNote';
 import type { EmailNote } from '../../types';
 import { noteFilesOf, ParcelNote, type NoteFile, type NoteStore } from './ParcelNote';
@@ -439,6 +440,17 @@ describe('what the shop\'s email said', () => {
       '2 × Example wool socks, Forest Green', 'Order EX-4821', 'Return within 30 days',
     ]);
     expect(within(block()).queryByRole('textbox')).not.toBeInTheDocument();
+  });
+
+  it('says the day the email expected the parcel, and counts each time it shows', () => {
+    const shown = vi.spyOn(analytics, 'trackAction').mockImplementation(() => undefined);
+    setup({ emailNote: { items: [], expectedDay: '2026-12-20' } });
+    expect(within(block()).getAllByRole('listitem').map((item) => item.textContent)).toEqual([expect.stringMatching(/^Expected delivery: \w{3} 20 Dec/)]);
+    expect(shown.mock.calls.filter(([action]) => action === 'parcel-email-note-day-shown')).toHaveLength(1);
+    shown.mockClear();
+    cleanup();
+    setup({ emailNote });
+    expect(shown.mock.calls.filter(([action]) => action === 'parcel-email-note-day-shown')).toHaveLength(0);
   });
 
   it('keeps it under the reader\'s words in one change, and is gone', async () => {

@@ -1448,6 +1448,7 @@
   "note.files.offline": "你已离线，恢复联网后会添加照片和文件。",
   "note.email.title": "来自你的邮件",
   "note.email.order": "订单 {{order}}",
+  "note.email.expectedDay": "预计送达：{{day}}",
   "note.email.pickupCode": "取件码：{{code}}",
   "note.email.returnDays.one": "{{count}} 天内可退货",
   "note.email.returnDays.few": "{{count}} 天内可退货",

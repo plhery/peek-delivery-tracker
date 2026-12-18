@@ -652,7 +652,7 @@ Key server modules:
     supplies the carrier when it pairs the exact number with one unambiguous catalogue name (`inboundEmail/parcelDelivery.ts`).
     The order it is part of (`partOfOrder`) gives its seller's name, which names the email's parcels when its words and
     sender name no shop, and its order number, which goes in the parcel's note when the email's words and the earlier
-    note give none. A value two items give otherwise is not taken, and what the email's words, sender or links say
+    note give none; the day it expects the parcel goes in the note too (below). A value two items give otherwise is not taken, and what the email's words, sender or links say
     always wins. This evidence is applied after the ordinary text and link reading, including
     when a kept email is read again. `inbound_email_parcel_delivery_total` counts the emails read that hold it, and
     what it filled.
@@ -806,7 +806,11 @@ Key server modules:
     variant, a pickup code, a return code and the days to return, and the order number only
     beside one of these: the email's words', else its schema.org data's. The days to return need an item, a code or the order number beside
     them: alone they are any shop's boilerplate, so the email leaves no note, and the server
-    serves none from a stored one. Never a name, address, phone number, email, price, link, tracking
+    serves none from a stored one. The day its schema.org data expects the parcel (`expectedArrivalUntil`, when its
+    expected arrival is one day) makes a note too, a later email's replacing it: the server serves it as `expected_day`
+    only while the parcel's carrier gives no day of its own (`expected_delivery`) and it is not delivered, and tells an
+    assistant none, so the carrier's day always wins and the parcel's own date line stays the carrier's. The web shows
+    it as "Expected delivery: Sun 20 Dec" under the items. Never a name, address, phone number, email, price, link, tracking
     number or sentence, 600 characters at most. It joins what earlier emails said and lives
     in `package_email_notes`, never in the owner's note: the server writes it
     (`set_package_email_note`), and only while `inbound_mailboxes.email_notes` is on. The

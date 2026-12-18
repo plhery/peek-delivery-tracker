@@ -356,7 +356,7 @@ function createRuntime(): PrometheusRuntime {
     }),
     inboundEmailParcelDeliveryTotal: new Counter({
       name: 'inbound_email_parcel_delivery_total',
-      help: 'Emails received at forwarding addresses and read whose HTML holds schema.org ParcelDelivery data, by use: present for each, carrier when it named the carrier of a number the email left unknown, shop when it named the shop the parcels took as their name, none being written, order when it gave the order number of the email\'s note, none being written.',
+      help: 'Emails received at forwarding addresses and read whose HTML holds schema.org ParcelDelivery data, by use: present for each, carrier when it named the carrier of a number the email left unknown, shop when it named the shop the parcels took as their name, none being written, order when it gave the order number of the email\'s note, none being written, expected_day when it gave the note the day the parcel is expected.',
       labelNames: ['use'] as const,
       registers: [registry],
     }),
@@ -949,7 +949,7 @@ export function recordInboundEmailRedirectLinks(outcome: 'followed' | 'followed_
 }
 
 /** What an email's ParcelDelivery data (parcelDelivery.ts) was used for: `present` for each email read that holds it. */
-export type InboundEmailParcelDeliveryUse = 'present' | 'carrier' | 'shop' | 'order';
+export type InboundEmailParcelDeliveryUse = 'present' | 'carrier' | 'shop' | 'order' | 'expected_day';
 
 /** An email received and read whose hidden ParcelDelivery data was there, or filled something its words left empty. */
 export function recordInboundEmailParcelDelivery(use: InboundEmailParcelDeliveryUse): void {

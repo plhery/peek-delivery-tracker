@@ -275,6 +275,7 @@ export function toEmailNote(row: ApiEmailNote): EmailNote {
     ...(row.pickup_code ? { pickupCode: row.pickup_code } : {}),
     ...(row.return_days ? { returnDays: row.return_days } : {}),
     ...(row.return_code ? { returnCode: row.return_code } : {}),
+    ...(row.expected_day ? { expectedDay: row.expected_day } : {}),
   };
 }
 

@@ -5,16 +5,23 @@ import { emailNoteOf, itemLine, mergeEmailNotes, MOST_EMAIL_NOTE_ITEMS, storedEm
 const lines = (...rows: string[]) => rows.join('\n');
 
 describe('emailNoteOf', () => {
+  it('takes the day the email\'s hidden data expects the parcel, which alone makes a note, and says so', () => {
+    const said: string[] = [];
+    expect(emailNoteOf('Shipped', 'On its way', [], { expectedDay: '2026-12-20', onSaid: (field) => said.push(field) })).toEqual({ items: [], expectedDay: '2026-12-20' });
+    expect(emailNoteOf('Shipped', 'On its way', [], { expectedDay: 'Friday', onSaid: (field) => said.push(field) })).toBeNull();
+    expect(said).toEqual(['expectedDay']);
+  });
+
   it('takes the order number the email\'s hidden data gives when its words give none, and says so', () => {
     const items = lines('Example wool socks', 'Quantity: 2');
     let said = 0;
-    const onSaidOrder = () => { said += 1; };
-    expect(emailNoteOf('Shipped', items, [], { order: 'NB-482913', onSaidOrder })?.order).toBe('NB-482913');
+    const onSaid = (field: string) => { if (field === 'order') said += 1; };
+    expect(emailNoteOf('Shipped', items, [], { order: 'NB-482913', onSaid })?.order).toBe('NB-482913');
     expect(said).toBe(1);
-    expect(emailNoteOf('Your order EX-4821 has shipped', items, [], { order: 'NB-482913', onSaidOrder })?.order).toBe('EX-4821');
+    expect(emailNoteOf('Your order EX-4821 has shipped', items, [], { order: 'NB-482913', onSaid })?.order).toBe('EX-4821');
     // One that is a tracking number of the email's never goes in; nor does one alone make a note.
-    expect(emailNoteOf('Shipped', items, ['NB482913'], { order: 'NB-482913', onSaidOrder })).toEqual({ items: [{ name: 'Example wool socks', quantity: 2 }] });
-    expect(emailNoteOf('Shipped', 'On its way', [], { order: 'NB-482913', onSaidOrder })).toBeNull();
+    expect(emailNoteOf('Shipped', items, ['NB482913'], { order: 'NB-482913', onSaid })).toEqual({ items: [{ name: 'Example wool socks', quantity: 2 }] });
+    expect(emailNoteOf('Shipped', 'On its way', [], { order: 'NB-482913', onSaid })).toBeNull();
     expect(said).toBe(1);
   });
 
@@ -167,5 +174,13 @@ describe('mergeEmailNotes', () => {
 
   it('starts from the new note when there is none', () => {
     expect(mergeEmailNotes(null, { items: [], returnDays: 30 })).toEqual({ items: [], returnDays: 30 });
+  });
+
+  it('takes a later email\'s expected day over the earlier one, and keeps the earlier one when it gives none', () => {
+    const earlier = { items: [{ name: 'Example tea mug', quantity: 2 }], expectedDay: '2026-12-20' };
+    expect(mergeEmailNotes(earlier, { items: [], expectedDay: '2026-12-22' }).expectedDay).toBe('2026-12-22');
+    expect(mergeEmailNotes(earlier, { items: [{ name: 'Example socks', quantity: 1 }] }).expectedDay).toBe('2026-12-20');
+    expect(storedEmailNote({ items: [], expectedDay: '2026-12-20' })).toEqual({ items: [], expectedDay: '2026-12-20' });
+    expect(storedEmailNote({ items: [], expectedDay: 'soon' })).toBeNull();
   });
 });

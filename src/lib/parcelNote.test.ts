@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import en from '../../shared/locales/en.json';
 import { translateMessage, type MessageKey, type Messages } from './messages';
 import {
-  clipNote, FILE_MAX_BYTES, fileProblemLine, hasNote, NOTE_MAX_LENGTH, NoteFileError, noteFileName, noteLength, notePieces,
+  clipNote, emailNoteLines, FILE_MAX_BYTES, fileProblemLine, hasNote, NOTE_MAX_LENGTH, NoteFileError, noteFileName, noteLength, notePieces,
   noteSearchText, prepareNoteFile, retriable, uploadProblem, withoutFile,
 } from './parcelNote';
 import type { ParcelFile } from '../types';
@@ -14,6 +14,15 @@ const file = (id: string, name = `${id}.jpg`): ParcelFile => ({
 
 afterEach(() => {
   vi.unstubAllGlobals();
+});
+
+describe('what the emails said', () => {
+  it('says the day the email expected the parcel under its items, in the reader\'s language', () => {
+    const now = Date.parse('2026-12-18T10:00:00Z');
+    const note = { items: [{ name: 'Example wool socks', quantity: 2 }], order: 'EX-4821', returnDays: 30, expectedDay: '2026-12-20' };
+    expect(emailNoteLines(note, t, 'en-GB', now)).toEqual(['2 × Example wool socks', 'Expected delivery: Sun 20 Dec', 'Order EX-4821', 'Return within 30 days']);
+    expect(emailNoteLines({ items: [], expectedDay: 'soon' }, t, 'en-GB', now)).toEqual([]);
+  });
 });
 
 describe('a note’s words', () => {

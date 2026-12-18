@@ -3,7 +3,8 @@ import 'server-only';
 /**
  * What a forwarded email says about its parcel that the parcel's page doesn't: what is inside (the shop's item lines,
  * with the size or colour it labels), a pickup or locker code, and the time or code for a return, with the shop's
- * order number alongside. Read by rules alone, from a shop's email: a carrier's counts parcels, not items.
+ * order number alongside, and the day its hidden data expects it. Read by rules alone, from a shop's email: a carrier's
+ * counts parcels, not items.
  *
  * It never takes a name, an address, a phone number, an email address, a price, a link or a tracking number: an item
  * line that holds one of them is dropped, and a code must be labelled as one.
@@ -22,7 +23,22 @@ export interface EmailNote {
   /** Days the shop gives to send it back. */
   returnDays?: number;
   returnCode?: string;
+  /**
+   * The day the email's hidden data (parcelDelivery.ts) expects it, `YYYY-MM-DD`: the parcel's page shows it until its
+   * carrier gives a day of its own (parcelNotes.ts).
+   */
+  expectedDay?: string;
 }
+
+/** What an email's hidden data says, which its note takes: what its words don't give, `onSaid` is told of each. */
+export interface SaidInData {
+  order?: string;
+  expectedDay?: string;
+  onSaid?: (field: 'order' | 'expectedDay') => void;
+}
+
+/** A day as a note keeps it. */
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
 /** At most this many item lines, and this many characters in all, as the parcel's page shows them. */
 export const MOST_EMAIL_NOTE_ITEMS = 8;
@@ -219,14 +235,9 @@ const ORDER = new RegExp(String.raw`(?<![\p{L}])(?:${ORDER_WORDS})(?:\s*(?:numbe
 /**
  * Reads the note an email gives, from its subject and text, or null when it holds nothing worth one (`saysSomething`).
  * `excluded` are the tracking numbers it names, normalized, which never go in. `said` is what its hidden data says
- * (parcelDelivery.ts): its order number goes in when the words give none, and `onSaidOrder` is called when it does.
+ * (parcelDelivery.ts): its order number goes in when the words give none, and its expected day.
  */
-export function emailNoteOf(
-  subject: string,
-  text: string,
-  excluded: readonly string[] = [],
-  said: { order?: string; onSaidOrder?: () => void } = {},
-): EmailNote | null {
+export function emailNoteOf(subject: string, text: string, excluded: readonly string[] = [], said: SaidInData = {}): EmailNote | null {
   const lines = text.split('\n').slice(0, 600);
   const items = itemsIn(lines, excluded).slice(0, MOST_EMAIL_NOTE_ITEMS);
   // Links are dropped first: their parameters can spell anything.
@@ -245,17 +256,20 @@ export function emailNoteOf(
   const written = ORDER.exec(`${subject}\n${prose}`)?.[1]?.toUpperCase();
   const order = written ?? said.order;
   if (order && !excluded.includes(order.replace(/-/g, ''))) note.order = order;
+  if (said.expectedDay && DAY.test(said.expectedDay)) note.expectedDay = said.expectedDay;
   if (!saysSomething(note)) return null;
-  if (note.order && !written) said.onSaidOrder?.();
+  if (note.order && !written) said.onSaid?.('order');
+  if (note.expectedDay) said.onSaid?.('expectedDay');
   return fitted(note);
 }
 
 /**
- * Whether a note tells the reader something of its parcel's own: an item, a pickup or return code, or the order number
- * beside the days to return it. The days alone are any shop's boilerplate, and an order number alone is no note.
+ * Whether a note tells the reader something of its parcel's own: an item, a pickup or return code, the day it is
+ * expected, or the order number beside the days to return it. The days alone are any shop's boilerplate, and an order
+ * number alone is no note.
  */
 function saysSomething(note: EmailNote): boolean {
-  return note.items.length > 0 || Boolean(note.pickupCode || note.returnCode || (note.order && note.returnDays));
+  return note.items.length > 0 || Boolean(note.pickupCode || note.returnCode || note.expectedDay || (note.order && note.returnDays));
 }
 
 /** The note's lines as the page shows them, in the email's words; the apps add their own labels for the rest. */
@@ -277,12 +291,13 @@ export function storedEmailNote(value: unknown): EmailNote | null {
   const note: EmailNote = { items };
   for (const key of ['order', 'pickupCode', 'returnCode'] as const) if (text(stored[key])) note[key] = text(stored[key]);
   if (typeof stored.returnDays === 'number' && Number.isInteger(stored.returnDays)) note.returnDays = stored.returnDays;
+  if (typeof stored.expectedDay === 'string' && DAY.test(stored.expectedDay)) note.expectedDay = stored.expectedDay;
   return saysSomething(note) ? note : null;
 }
 
 /**
  * A later email's note added to the one the parcel has: its new items, up to the limits, and the codes and the order
- * number the first note lacked. What the first email said stays.
+ * number the first note lacked. What the first email said stays, but for the day it is expected: the later email's.
  */
 export function mergeEmailNotes(stored: EmailNote | null, read: EmailNote): EmailNote {
   if (!stored) return fitted({ ...read, items: [...read.items] });
@@ -293,13 +308,15 @@ export function mergeEmailNotes(stored: EmailNote | null, read: EmailNote): Emai
     const value = stored[key] ?? read[key];
     if (value !== undefined) (merged as unknown as Record<string, unknown>)[key] = value;
   }
+  const expectedDay = read.expectedDay ?? stored.expectedDay;
+  if (expectedDay) merged.expectedDay = expectedDay;
   return fitted(merged);
 }
 
 /** Drops the last items until the note fits MOST_EMAIL_NOTE_LENGTH. */
 function fitted(note: EmailNote): EmailNote {
   const length = () => note.items.reduce((sum, item) => sum + itemLine(item).length + 1, 0)
-    + (note.order?.length ?? 0) + (note.pickupCode?.length ?? 0) + (note.returnCode?.length ?? 0) + 40;
+    + (note.order?.length ?? 0) + (note.pickupCode?.length ?? 0) + (note.returnCode?.length ?? 0) + (note.expectedDay?.length ?? 0) + 40;
   while (note.items.length > 1 && length() > MOST_EMAIL_NOTE_LENGTH) note.items.pop();
   return note;
 }

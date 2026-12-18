@@ -1,3 +1,4 @@
+import { localizedCalendarDate } from './format';
 import type { MessageKey, Translate } from './messages';
 import type { EmailNote, Parcel, ParcelFileType } from '../types';
 
@@ -33,10 +34,16 @@ export function hasNote(parcel: Pick<Parcel, 'note' | 'files'>): boolean {
   return Boolean(parcel.note?.trim()) || Boolean(parcel.files?.length);
 }
 
-/** What the emails said, a line each: "2 × Wool socks, Green", then the order number, the codes and the days to return. */
-export function emailNoteLines(note: EmailNote, t: Translate): string[] {
+/**
+ * What the emails said, a line each: "2 × Wool socks, Green", the day the email expected it ("Expected delivery: Fri
+ * 20 Dec"), then the order number, the codes and the days to return.
+ */
+export function emailNoteLines(note: EmailNote, t: Translate, languageTag: string, now = Date.now()): string[] {
+  // Noon, so that the day is that day in every time zone.
+  const expected = note.expectedDay ? new Date(`${note.expectedDay}T12:00:00`) : null;
   return [
     ...note.items.map(({ name, quantity, variant }) => `${quantity} × ${name}${variant ? `, ${variant}` : ''}`),
+    ...(expected && !Number.isNaN(expected.getTime()) ? [t('note.email.expectedDay', { day: localizedCalendarDate(expected, languageTag, now) })] : []),
     ...(note.order ? [t('note.email.order', { order: note.order })] : []),
     ...(note.pickupCode ? [t('note.email.pickupCode', { code: note.pickupCode })] : []),
     ...(note.returnDays ? [t('note.email.returnDays.many', { count: note.returnDays })] : []),
@@ -45,8 +52,8 @@ export function emailNoteLines(note: EmailNote, t: Translate): string[] {
 }
 
 /** The note with what the emails said under it, for Keep in my note, cut to the note's limit. */
-export function noteWithEmail(text: string, note: EmailNote, t: Translate): string {
-  const lines = emailNoteLines(note, t).join('\n');
+export function noteWithEmail(text: string, note: EmailNote, t: Translate, languageTag: string): string {
+  const lines = emailNoteLines(note, t, languageTag).join('\n');
   return clipNote(text.trim() ? `${text.trimEnd()}\n\n${lines}` : lines);
 }
 

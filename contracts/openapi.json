@@ -168214,7 +168214,7 @@
       "EmailNote": {
         "type": "object",
         "additionalProperties": false,
-        "description": "What a forwarded email said about the parcel that its page doesn't show, read by Peek's rules when the email named this parcel alone: the items, a pickup or locker code, the days or a code for a return, and the shop's order number beside them. Read-only: the owner removes it (PATCH `remove_email_note: true`) or turns it off for the account (`emailNotes` on the forwarding address). The item names and the codes are the email's own words; the apps label the rest in their language.",
+        "description": "What a forwarded email said about the parcel that its page doesn't show, read by Peek's rules when the email named this parcel alone: the items, a pickup or locker code, the days or a code for a return, the shop's order number beside them, and the day the email expected it. Read-only: the owner removes it (PATCH `remove_email_note: true`) or turns it off for the account (`emailNotes` on the forwarding address). The item names and the codes are the email's own words; the apps label the rest in their language.",
         "required": [
           "items"
         ],
@@ -168270,6 +168270,11 @@
             "type": "string",
             "minLength": 1,
             "maxLength": 20
+          },
+          "expected_day": {
+            "type": "string",
+            "format": "date",
+            "description": "The day the email's schema.org ParcelDelivery data expects the parcel, as it wrote it (a later email's replaces it). Served only while the parcel's carrier gives no day of its own and it is not delivered."
           }
         }
       },

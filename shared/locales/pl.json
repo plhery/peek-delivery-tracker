@@ -1448,6 +1448,7 @@
   "note.files.offline": "Nie masz połączenia. Zdjęcia i pliki zostaną dodane, gdy wrócisz do sieci.",
   "note.email.title": "Z twojego e-maila",
   "note.email.order": "Zamówienie {{order}}",
+  "note.email.expectedDay": "Przewidywana dostawa: {{day}}",
   "note.email.pickupCode": "Kod odbioru: {{code}}",
   "note.email.returnDays.one": "Zwrot w ciągu {{count}} dnia",
   "note.email.returnDays.few": "Zwrot w ciągu {{count}} dni",

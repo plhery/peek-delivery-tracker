@@ -126,6 +126,18 @@ describe('the owner\'s parcel', () => {
     }
   });
 
+  it('serves the day an email expected the parcel until its carrier gives one or it is delivered, and never to an assistant', () => {
+    const stored = { note: { items: [], expectedDay: '2026-12-20' } };
+    expect(withOwnerNote({ id: 'p', expected_delivery: null, current_stage: 'in_transit', package_email_notes: stored }, owner, NOW))
+      .toEqual({ id: 'p', expected_delivery: null, current_stage: 'in_transit', email_note: { items: [], expected_day: '2026-12-20' } });
+    expect(withOwnerNote({ id: 'p', expected_delivery: '2026-12-21', package_email_notes: stored }, owner, NOW)).toEqual({ id: 'p', expected_delivery: '2026-12-21' });
+    expect(withOwnerNote({ id: 'p', current_stage: 'delivered', package_email_notes: stored }, owner, NOW)).toEqual({ id: 'p', current_stage: 'delivered' });
+    // Beside the rest of the note, only the day goes.
+    expect(withOwnerNote({ id: 'p', expected_delivery: '2026-12-21', package_email_notes: { note: { ...stored.note, pickupCode: '4821' } } }, owner, NOW))
+      .toEqual({ id: 'p', expected_delivery: '2026-12-21', email_note: { items: [], pickup_code: '4821' } });
+    expect(assistantNote({ package_email_notes: stored }).emailNote).toBeNull();
+  });
+
   it('serves no file a stored row does not type as one Peek keeps', () => {
     const file = servedFile({ id: photoId, name: 'Receipt.jpg', content_type: 'image/jpeg', size: 0, created_at: 'never' }, owner, fileAddressExpiry(NOW));
     expect(file).toMatchObject({ size: 1, created_at: '1970-01-01T00:00:00.000Z' });

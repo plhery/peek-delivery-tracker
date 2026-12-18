@@ -5325,13 +5325,71 @@
       "interval": "1d"
     },
     {
+      "type": "table",
+      "id": 143,
+      "title": "Expected day from an email in the parcel's note: shown, per platform",
+      "description": "The line “Expected delivery: <day>” in a parcel's note, under “From your email”: the day the email's schema.org ParcelDelivery data expected the parcel, shown while its carrier gives no day of its own and it is not delivered. How many sessions it showed in and how many times, each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app. Sessions shown counts each session once a week; times shown counts each opening of a note that showed it. The line only informs, with nothing to tap, so there is no use to count. The apps count from their release that shows it. From Umami's parcel-email-note-day-shown event.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 223,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id, count(*) as shown\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2 and e.event_name = 'parcel-email-note-day-shown'\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(shown) as \"Times shown\"\nfrom sessions\ngroup by week, platform\norder by week desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
       "type": "row",
       "id": 52,
       "title": "Landing",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 223,
+        "y": 231,
         "w": 24,
         "h": 1
       },
@@ -5348,7 +5406,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 224,
+        "y": 232,
         "w": 16,
         "h": 12
       },
@@ -5434,7 +5492,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 236,
+        "y": 244,
         "w": 24,
         "h": 1
       },
@@ -5451,7 +5509,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 237,
+        "y": 245,
         "w": 16,
         "h": 8
       },
@@ -5577,7 +5635,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 237,
+        "y": 245,
         "w": 8,
         "h": 8
       },
@@ -5647,7 +5705,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 237,
+        "y": 245,
         "w": 24,
         "h": 1
       },
@@ -5664,7 +5722,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 238,
+        "y": 246,
         "w": 12,
         "h": 9
       },
@@ -5738,7 +5796,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 238,
+        "y": 246,
         "w": 12,
         "h": 9
       },
@@ -5808,7 +5866,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 247,
+        "y": 255,
         "w": 24,
         "h": 1
       },
@@ -5825,7 +5883,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 248,
+        "y": 256,
         "w": 24,
         "h": 8
       },
@@ -5890,7 +5948,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 256,
+        "y": 264,
         "w": 12,
         "h": 9
       },
@@ -6025,7 +6083,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 256,
+        "y": 264,
         "w": 12,
         "h": 9
       },
@@ -6079,7 +6137,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 265,
+        "y": 273,
         "w": 24,
         "h": 1
       },
@@ -6096,7 +6154,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 266,
+        "y": 274,
         "w": 12,
         "h": 9
       },
@@ -6170,7 +6228,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 266,
+        "y": 274,
         "w": 12,
         "h": 9
       },
@@ -6240,7 +6298,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 275,
+        "y": 283,
         "w": 24,
         "h": 1
       },
@@ -6257,7 +6315,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 276,
+        "y": 284,
         "w": 24,
         "h": 9
       },
@@ -6311,7 +6369,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 285,
+        "y": 293,
         "w": 24,
         "h": 1
       },
@@ -6328,7 +6386,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 286,
+        "y": 294,
         "w": 8,
         "h": 9
       },
@@ -6439,7 +6497,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 286,
+        "y": 294,
         "w": 16,
         "h": 9
       },
@@ -6546,7 +6604,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 295,
+        "y": 303,
         "w": 24,
         "h": 1
       },
@@ -6563,7 +6621,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 296,
+        "y": 304,
         "w": 12,
         "h": 9
       },
@@ -6637,7 +6695,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 296,
+        "y": 304,
         "w": 12,
         "h": 9
       },
@@ -6691,7 +6749,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 305,
+        "y": 313,
         "w": 24,
         "h": 1
       },
@@ -6708,7 +6766,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 306,
+        "y": 314,
         "w": 14,
         "h": 9
       },
@@ -6782,7 +6840,7 @@
       },
       "gridPos": {
         "x": 14,
-        "y": 306,
+        "y": 314,
         "w": 10,
         "h": 9
       },
@@ -6847,7 +6905,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 315,
+        "y": 323,
         "w": 24,
         "h": 8
       },
@@ -6912,7 +6970,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 323,
+        "y": 331,
         "w": 24,
         "h": 8
       },
@@ -6977,7 +7035,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 331,
+        "y": 339,
         "w": 24,
         "h": 9
       },
@@ -7047,7 +7105,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 340,
+        "y": 348,
         "w": 24,
         "h": 1
       },
@@ -7064,7 +7122,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 341,
+        "y": 349,
         "w": 12,
         "h": 7
       },
@@ -7110,7 +7168,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 341,
+        "y": 349,
         "w": 6,
         "h": 7
       },
@@ -7173,7 +7231,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 341,
+        "y": 349,
         "w": 6,
         "h": 7
       },
@@ -7236,7 +7294,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 348,
+        "y": 356,
         "w": 24,
         "h": 8
       },
@@ -7290,7 +7348,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 356,
+        "y": 364,
         "w": 24,
         "h": 1
       },
@@ -7307,7 +7365,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 357,
+        "y": 365,
         "w": 24,
         "h": 9
       },
@@ -7425,7 +7483,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 366,
+        "y": 374,
         "w": 24,
         "h": 1
       },
@@ -7442,7 +7500,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 367,
+        "y": 375,
         "w": 24,
         "h": 9
       },
@@ -7580,7 +7638,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 376,
+        "y": 384,
         "w": 24,
         "h": 8
       },
@@ -7634,7 +7692,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 385,
+        "y": 393,
         "w": 24,
         "h": 1
       },
@@ -7651,7 +7709,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 386,
+        "y": 394,
         "w": 24,
         "h": 9
       },
@@ -7737,7 +7795,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 387,
+        "y": 395,
         "w": 24,
         "h": 1
       },
@@ -7754,7 +7812,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 388,
+        "y": 396,
         "w": 12,
         "h": 8
       },
@@ -7869,7 +7927,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 388,
+        "y": 396,
         "w": 12,
         "h": 8
       },
@@ -7952,7 +8010,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 396,
+        "y": 404,
         "w": 24,
         "h": 9
       },
@@ -8010,7 +8068,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 405,
+        "y": 413,
         "w": 24,
         "h": 8
       },
@@ -8068,7 +8126,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 413,
+        "y": 421,
         "w": 24,
         "h": 8
       },
@@ -8126,7 +8184,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 421,
+        "y": 429,
         "w": 24,
         "h": 9
       },
@@ -8184,7 +8242,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 430,
+        "y": 438,
         "w": 24,
         "h": 8
       },
@@ -8238,7 +8296,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 438,
+        "y": 446,
         "w": 24,
         "h": 1
       },
@@ -8255,7 +8313,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 439,
+        "y": 447,
         "w": 24,
         "h": 9
       },
@@ -8325,7 +8383,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 448,
+        "y": 456,
         "w": 24,
         "h": 1
       },
@@ -8342,7 +8400,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 449,
+        "y": 457,
         "w": 24,
         "h": 9
       },
@@ -8412,7 +8470,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 458,
+        "y": 466,
         "w": 24,
         "h": 1
       },
@@ -8429,7 +8487,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 459,
+        "y": 467,
         "w": 24,
         "h": 9
       },
@@ -8531,7 +8589,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 458,
+        "y": 466,
         "w": 24,
         "h": 1
       },
@@ -8548,7 +8606,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 459,
+        "y": 467,
         "w": 12,
         "h": 8
       },
@@ -8606,7 +8664,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 459,
+        "y": 467,
         "w": 6,
         "h": 8
       },
@@ -8669,7 +8727,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 459,
+        "y": 467,
         "w": 6,
         "h": 8
       },
@@ -8732,7 +8790,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 467,
+        "y": 475,
         "w": 24,
         "h": 9
       },
@@ -8790,7 +8848,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 476,
+        "y": 484,
         "w": 24,
         "h": 8
       },
@@ -8848,7 +8906,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 484,
+        "y": 492,
         "w": 24,
         "h": 9
       },
@@ -8922,7 +8980,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 493,
+        "y": 501,
         "w": 24,
         "h": 8
       },
@@ -9012,7 +9070,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 501,
+        "y": 509,
         "w": 24,
         "h": 9
       },
@@ -9086,7 +9144,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 510,
+        "y": 518,
         "w": 24,
         "h": 9
       },
@@ -9160,7 +9218,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 519,
+        "y": 527,
         "w": 24,
         "h": 8
       },
@@ -9234,7 +9292,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 527,
+        "y": 535,
         "w": 24,
         "h": 8
       },
@@ -9292,7 +9350,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 535,
+        "y": 543,
         "w": 24,
         "h": 8
       },

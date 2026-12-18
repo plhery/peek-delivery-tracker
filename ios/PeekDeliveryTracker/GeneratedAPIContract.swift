@@ -11498,6 +11498,7 @@ struct EmailNote: Codable, Equatable, Hashable, Sendable {
     var pickupCode: String? = nil
     var returnDays: Int? = nil
     var returnCode: String? = nil
+    var expectedDay: String? = nil
 }
 
 enum PackageFileType: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {

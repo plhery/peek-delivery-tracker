@@ -227,6 +227,8 @@ export interface EmailNote {
   pickupCode?: string;
   returnDays?: number;
   returnCode?: string;
+  /** The day the email expected the parcel (`YYYY-MM-DD`), served while its carrier gives no day of its own. */
+  expectedDay?: string;
 }
 
 /** Where a scan happened, located on the server from its free-text location. */

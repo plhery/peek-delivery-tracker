@@ -646,6 +646,15 @@ describe('an email to a forwarding address', () => {
       expect(counted.mock.calls.filter(([use]) => use === 'order')).toEqual([]);
     });
 
+    it('puts the day it expects the parcel in the parcel\'s note, and counts it', async () => {
+      const db = account();
+      const counted = vi.spyOn(metrics, 'recordInboundEmailParcelDelivery');
+      await posted(new TextEncoder().encode(fixture().replace('<meta itemprop="trackingNumber" content="1704000000007">',
+        '<meta itemprop="trackingNumber" content="1704000000007"><meta itemprop="expectedArrivalUntil" content="2026-12-20T18:00:00+01:00">')));
+      expect(db.writeNote).toHaveBeenCalledExactlyOnceWith(userId, 'new-1704000000007', { items: [], expectedDay: '2026-12-20' });
+      expect(counted.mock.calls).toEqual([['present'], ['carrier'], ['expected_day']]);
+    });
+
     it('takes no order the data gives otherwise twice, or gives another parcel', async () => {
       const db = account();
       const twice = ordered(fixture(), 'NB-482913', 'Nordic Boots').replace('</body>',

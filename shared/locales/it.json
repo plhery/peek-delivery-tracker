@@ -1448,6 +1448,7 @@
   "note.files.offline": "Sei offline. Foto e file verranno aggiunti appena torni online.",
   "note.email.title": "Dalla tua e-mail",
   "note.email.order": "Ordine {{order}}",
+  "note.email.expectedDay": "Consegna prevista: {{day}}",
   "note.email.pickupCode": "Codice di ritiro: {{code}}",
   "note.email.returnDays.one": "Reso entro {{count}} giorno",
   "note.email.returnDays.few": "Reso entro {{count}} giorni",

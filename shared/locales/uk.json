@@ -1448,6 +1448,7 @@
   "note.files.offline": "Ви офлайн. Фото й файли буде додано, щойно з’явиться з’єднання.",
   "note.email.title": "З вашого листа",
   "note.email.order": "Замовлення {{order}}",
+  "note.email.expectedDay": "Очікувана доставка: {{day}}",
   "note.email.pickupCode": "Код отримання: {{code}}",
   "note.email.returnDays.one": "Повернення протягом {{count}} дня",
   "note.email.returnDays.few": "Повернення протягом {{count}} днів",

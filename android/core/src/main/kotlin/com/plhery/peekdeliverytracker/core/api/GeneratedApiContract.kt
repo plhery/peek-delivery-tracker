@@ -11477,6 +11477,7 @@ data class EmailNote(
     @SerialName("pickup_code") val pickupCode: String? = null,
     @SerialName("return_days") val returnDays: Int? = null,
     @SerialName("return_code") val returnCode: String? = null,
+    @SerialName("expected_day") val expectedDay: String? = null,
 )
 
 @Serializable

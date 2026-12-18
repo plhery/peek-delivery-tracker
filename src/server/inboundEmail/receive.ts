@@ -148,30 +148,30 @@ export function onlyParcel(additions: readonly ParcelAddition[]): string | null 
   return parcels.size === 1 ? [...parcels][0]! : null;
 }
 
-/** The order number an email's hidden data (parcelDelivery.ts) gives the one parcel it names, under any of its numbers. */
-function saidOrder(mail: InboundMail, additions: readonly ParcelAddition[]): string | undefined {
-  const orders = new Set(additions.flatMap(({ trackingNumber }) => mail.parcelDelivery.parcels.get(normalizeTrackingNumber(trackingNumber))?.order ?? []));
-  return orders.size === 1 ? [...orders][0] : undefined;
+/** What an email's hidden data (parcelDelivery.ts) gives the one parcel it names, under any of its numbers, when its numbers agree. */
+function saidOf(mail: InboundMail, additions: readonly ParcelAddition[], field: 'order' | 'expectedDay'): string | undefined {
+  const said = new Set(additions.flatMap(({ trackingNumber }) => mail.parcelDelivery.parcels.get(normalizeTrackingNumber(trackingNumber))?.[field] ?? []));
+  return said.size === 1 ? [...said][0] : undefined;
 }
 
 /**
  * Puts what a shop's email says about the one parcel it names (emailNoteOf) on that parcel's page, beside what earlier
- * emails said, unless the owner removed it or turned notes from emails off. The order number its hidden data gives
- * goes in when neither its words nor an earlier email's note give one, and `onSaidOrder` is called. Returns whether
- * it wrote one. A failure leaves the parcel as it was, and is reported.
+ * emails said, unless the owner removed it or turned notes from emails off. Its hidden data gives the order number
+ * when neither its words nor an earlier email's note give one, and the day it is expected; `onSaid` is told of each
+ * written. Returns whether it wrote one. A failure leaves the parcel as it was, and is reported.
  */
 async function noteFromEmail(
   service: SupabaseServiceClient,
   userId: string,
   mail: InboundMail,
   additions: readonly ParcelAddition[],
-  onSaidOrder: () => void,
+  onSaid: (field: 'order' | 'expectedDay') => void,
 ): Promise<boolean> {
   const packageId = onlyParcel(additions);
   if (!packageId) return false;
-  let said = false;
+  const said = new Set<'order' | 'expectedDay'>();
   const read = emailNoteOf(mail.subject, mail.text, additions.map(({ trackingNumber }) => trackingNumber.toUpperCase().replace(/[\s.\-/]/g, '')), {
-    order: saidOrder(mail, additions), onSaidOrder: () => { said = true; },
+    order: saidOf(mail, additions, 'order'), expectedDay: saidOf(mail, additions, 'expectedDay'), onSaid: (field) => said.add(field),
   });
   if (!read) return false;
   try {
@@ -180,7 +180,8 @@ async function noteFromEmail(
     const earlier = stored ? storedEmailNote(stored.note) : null;
     const note = mergeEmailNotes(earlier, read);
     const written = await service.setPackageEmailNote(userId, packageId, { ...note });
-    if (written && said && !earlier?.order) onSaidOrder();
+    if (written && said.has('order') && !earlier?.order) onSaid('order');
+    if (written && said.has('expectedDay')) onSaid('expectedDay');
     return written;
   } catch (error) {
     logOperationalEvent('inbound_email_note_failed', { error_type: errorType(error) }, 'error');
@@ -368,7 +369,7 @@ export async function addFromMail(
   const named = await nameFollowedParcels(service, userId, additions, name);
   if (reading.labelSaid && name === label && (named || additions.some(({ outcome }) => outcome === 'added'))) used.add('shop');
   // A shop's email, read whole: a carrier's counts parcels, not items.
-  const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions, () => used.add('order'));
+  const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions, (field) => used.add(field === 'order' ? 'order' : 'expected_day'));
   await announce(service, userId, additions);
   const checked = delivered && (carriers.length || relaysCarrier(mail, reading)) ? await checkDelivered(service, userId, additions) : 0;
   return {

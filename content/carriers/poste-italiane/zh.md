@@ -17,7 +17,7 @@ Poste Italiane 将运单号称为“codice spedizione”。它位于收据或面
 | 格式（示例） | 说明 |
 | --- | --- |
 | `RA48291736058` | `RA` 加 11 位数字。 |
-| `3UW4829173605` | `1UW` 或 `3UW` 加 10 位字母或数字。 |
+| `3UW4829173605` | `1UW`、`3UW` 或 `8UW` 加 10 位字母或数字。 |
 | `2IMA4829173605` | `2IMA` 加 10 位数字。 |
 | `5PA4829173605` | `5P` 加 11 位字母或数字。 |
 | `482917A360582` | 数字中间夹带一个字母：SDA 风格的单号。 |
@@ -82,9 +82,19 @@ poste.it 上列出的客服联系方式如下：
 
 ## 使用 Peek 查询 Poste Italiane 包裹
 
-对于以 `RA`、`JF`、`EF`、`EG`、`GF`、`JG` 或 `LF` 开头且后接 11 位数字的单号；`1UW`、`3UW` 或 `8UW` 开头且后接 10 位字母或数字的单号；`2IMA` 开头且后接 10 位数字的单号；`2IVC` 开头，后接 4 位数字、一个字母或数字及 5 位数字的单号；`5P` 开头且后接 11 位字母或数字的单号；`1P` 开头，后接 2 位数字、一个字母及 8 位数字的单号；`JJITA` 开头且后接 13 位字母或数字的单号；`F` 开头，后接 3 位数字、`D` 及 8 位数字的单号；以及以 `C`、`E`、`L` 或 `R` 开头、以 `IT` 结尾、校验位有效的 13 位邮政单号，或以 `ZA`/`ZC` 开头的此类单号，[Peek](/) 会直接识别为 Poste Italiane。对于同时符合 La Poste 格式的纯数字 `5P` 单号，Peek 会同时查询两家公司，在意大利地区优先查询 Poste Italiane；SDA 风格的单号则仅向 Poste Italiane 查询。其他格式（如 12 位纯数字）同时适用于多家快递公司：Peek 会逐一查询使用该格式的承运商（包括 Poste Italiane），你也可以点“更换”自行选择快递公司。以 `#/risultati-spedizioni/` 加单号结尾的 poste.it 链接同样可以直接粘贴查询。对于以 `IT` 结尾的国际邮政单号，Peek 也会直接向 Poste Italiane 查询，并在单号以 `C`、`E`、`L` 或 `R` 开头时立即识别为 Poste Italiane。
+对于以 `RA`、`JF`、`EF`、`EG`、`GF`、`JG` 或 `LF` 开头且后接 11 位数字的单号；`1UW`、`3UW` 或 `8UW` 开头且后接 10 位字母或数字的单号；`2IMA` 开头且后接 10 位数字的单号；`2IVC` 开头，后接 4 位数字、一个字母或数字及 5 位数字的单号；`5P` 开头且后接 11 位字母或数字的单号；`1P` 开头，后接 2 位数字、一个字母及 8 位数字的单号；`JJITA` 开头且后接 13 位字母或数字的单号；`F` 开头，后接 3 位数字、`D` 及 8 位数字的单号；以及以 `C`、`E`、`L` 或 `R` 开头、以 `IT` 结尾、校验位有效的 13 位邮政单号，或以 `ZA`/`ZC` 开头的此类单号，[Peek](/) 会直接识别为 Poste Italiane。如果纯数字 `5P` 单号通过了 [La Poste](carrier:la-poste) 的校验位，Peek 会同时向两家承运商查询：哪家查到就显示哪家，若两家都有记录则由你自行选择。其他以 `IT` 结尾的有效邮政单号以及 `X` 开头的 `IT` 单号（不含 Chronopost 的 `XR`/`XT`/`XU`/`XW`/`XY` 前缀）会向 Poste Italiane 查询，查到即显示 Poste Italiane。由 6 位数字、1 个字母和 6 位数字组成的单号（SDA 格式，如 `482917A365428`）以及 `D` + 5 位数字 + 1 个字母 + 6 位数字仅向 Poste Italiane 查询；其他 SDA 格式单号会向 Poste Italiane 查询，同时一并查询 AliExpress / Cainiao 或 [Sengi Express](carrier:sengi-express)。
 
-Peek 在你打开这个包裹时，或在派送当天且开启了通知时，最快每 30 分钟检查一次更新，包裹进入派送后最快每 10 分钟一次；其余时间，以及连续两天无新动态后（若仍停留在“已生成面单”或“已揽收”，则为 12 小时后），每小时检查一次，查询失败时则在一小时后重试；手动刷新也同样要等这个间隔，停在“已生成面单”七天无新动态后每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。状态变化时，Peek 可以向你发送通知。页面会显示当前状态、最新 20 条带精确时间的扫描记录（在地图上标出对应邮局或城镇）以及预计派送日期，并保留 Poste 的意大利语原文。页面不显示寄件人、重量、尺寸或具体取件邮局。未知单号以及超出查询期限的单号都会显示为未查到记录。当 Poste 的扫描记录显示带有有效 `IT` 结尾国际邮政单号（如 `RR…IT`、`CW…IT` 或 `ZC…IT`）的包裹正在发往海外时，Peek 还会同步向目的地派送机构（如 Royal Mail、USPS 或 DHL）查询，并在对方出现更新的扫描记录后自动切换跟踪。
+通过 Poste Italiane 校验位的 12 位纯数字单号，会向 Poste Italiane 以及使用该格式的其他承运商查询，从意大利查询时其中包括 [BRT](carrier:brt)；若只有 Poste Italiane 查到，Peek 会直接显示它，若其他承运商也有记录，则由你自行选择。在本页输入框中输入共用格式也会立即向 Poste Italiane 查询，你也可以通过“更换”或“更换快递公司”手动选择 Poste Italiane。包含单号的 poste.it 和 sda.it 查询链接同样可用。
+
+Peek 直接读取 Poste Italiane（必要时改用浏览器读取），显示当前状态、最新 20 条在地图上标出邮局或城镇的扫描记录、Poste 提供时的预计派送日期以及 Poste 列出时的进口税费。记录正文保留 Poste 的意大利语原文，具体时间按你所在的时区显示；记录末尾会注明“时间按你所在的时区显示：…”。
+
+当 Poste 提供收件人地址时，其所在城镇会作为包裹所有者的地图路线终点（在分享链接中隐藏）；“收件人”仅在登录 Peek 账号时显示，在分享链接中或未登录时绝不显示。Peek 不显示寄件人、重量、取件邮局及签收人。未知单号以及超出查询期限的单号都会显示为未查到记录。当 Poste 的扫描记录显示以 `IT` 结尾的有效 13 位邮政单号（如 `RR…IT`、`CW…IT` 或 `ZC…IT`）正发往海外时，Peek 还会向目的地派送机构（如 Royal Mail、USPS 或 DHL）查询，并在对方出现更新的扫描记录时切换至该承运商。
+
+在 Poste Italiane 官方查询正常响应期间，Peek 每小时检查一次；你在 Peek 中打开该包裹期间，或在派送当天且开启了通知时，最快每 30 分钟检查一次；包裹派送当天自意大利时间早上 6 点起，这些检查会加快至每 10 分钟一次。查询失败后会等待一小时（手动刷新同样等待一小时）。仅通过追踪服务查询时，Peek 每小时检查一次，静默一天后改为每 3 小时一次，派送当天在打开页面或开启通知时最快每 15 分钟一次。一旦海外承运商接手，则改按其节奏更新。
+
+连续两天无新动态后（若包裹仍停留在“已生成面单”或“已揽收”，则为 12 小时后），Peek 改为每小时检查一次；停留在“已生成面单”七天无新动态后，每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或其链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。
+
+停留在“已生成面单”满 24 小时且无后续记录时，Peek 会提示“寄件人还没有把包裹交给 Poste Italiane。”若包裹仍停留在“已生成面单”、“已揽收”或“运输中”且连续四天没有新扫描记录，Peek 会将其标记出来，并在越过“已生成面单”后同时显示提示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”及“向 Poste Italiane 寻求帮助”（前往 Poste Italiane 的意大利语帮助中心；当 Peek 转而追踪海外派送承运商且对方有帮助页面时，文案和链接会切换至该承运商）。Peek 可按“每次扫描”、“重要环节”或“仅派送当天”发送通知，但无法代你联系 Poste Italiane。
 
 ## Poste Italiane 物流查询常见问题
 
@@ -120,5 +130,6 @@ Cerca Spedizioni 中的最新一行记录会告诉你状态：`In consegna` 表�
 - [Poste Italiane: Carta dei servizi postali](https://www.media.poste.it/37381c9f-a87e-4292-8b89-00e88fa53323/web/carta-servizi-non-universali) – Crono 时效、破损处理、理赔与周六派送规则
 - [Poste Italiane: Carta dei servizi postali universali](https://www.media.poste.it/c919f7cf-8236-428e-82fc-f8b2be8428b8/web/carta-servizi-universali) – Poste Delivery Standard 申诉期限
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起货值 150 欧元及以下按类征收 3 欧元临时关税，自 2026 年 11 月 1 日起按类征收 2 欧元欧盟处理费
+- [Poste Italiane: Assistenza](https://www.poste.it/assistenza/) – 意大利语帮助中心
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的内容
 :::

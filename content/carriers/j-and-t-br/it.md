@@ -21,15 +21,17 @@ Se il messaggio di spedizione riporta un codice di 15 caratteri che inizia con `
 
 ## Significato degli stati J&T Express Brazil
 
-J&T Express Brazil pubblica le proprie descrizioni di scansione in portoghese. `Em transferencia` copre tre fasi diverse a seconda del codice di stato di J&T: la registrazione prima del ritiro («Etichetta creata»), il trasferimento tra centri («In transito», che J&T pubblica talvolta anche senza una scansione di ritiro precedente) oppure una segnalazione di problema durante il trasferimento («Da controllare»). Peek le distingue grazie al codice di stato di J&T.
+J&T Express Brazil pubblica le proprie descrizioni di scansione in portoghese. `Em transferencia` copre diverse fasi a seconda del codice di stato di J&T: la registrazione prima del ritiro («Etichetta creata»), il trasferimento tra centri («In transito», che J&T pubblica talvolta anche senza una scansione di ritiro precedente), lo sdoganamento di un pacco dall'estero («In dogana») oppure una segnalazione di problema («Da controllare», o «Tentativo di consegna» quando una consegna non è riuscita). Peek le distingue grazie al codice di stato di J&T e a quella riga.
 
 | J&T Express Brazil mostra | Cosa significa per te | Peek mostra |
 | --- | --- | --- |
 | `Em transferencia` (registrazione prima del ritiro) | Il mittente ha registrato la lettera di vettura in formato elettronico prima del ritiro fisico; altre scansioni `Em transferencia` senza ritiro precedente compaiono comunque come «In transito». | «Etichetta creata» |
 | `Coletado`, `... retirou a encomenda` | Un corriere o una sede J&T ha ritirato il pacco dal mittente o dal punto di consegna. | «Preso in carico» |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | Il pacco è arrivato in un centro di trasferimento o smistamento, o ne è ripartito verso il tuo stato. | «In transito» |
-| `Em transferencia`, `Pedidos problemáticos na transferência` | J&T ha segnalato un problema durante il trasferimento. | «Da controllare» |
+| `Em transferencia`, `Iniciado o processo de desembaraço aduaneiro`, `Revisão de tributo concluída - Remessa liberado` | Un pacco dall'estero ha avviato lo sdoganamento brasiliano, oppure la revisione fiscale è completata. | «In dogana» |
+| `Em transferencia`, `Pedidos problemáticos na transferência`, `Falha na coleta` | J&T ha segnalato un problema durante il trasferimento, oppure non è riuscita a ritirare il pacco dal mittente. | «Da controllare» |
 | `Em Rota de Entrega`, `... enviando a encomenda` | Un corriere locale ha caricato il pacco per la consegna al tuo indirizzo. | «In consegna» |
+| `Em transferencia`, `Falha na entrega` | Il corriere non è riuscito a consegnare il pacco. | «Tentativo di consegna» |
 | `Pedido Entregue` | J&T ha registrato il pacco come consegnato. | «Consegnato» |
 
 Tra il ritiro e `Em Rota de Entrega`, un pacco che attraversa diversi stati brasiliani può viaggiare su gomma per giorni fra centri di trasferimento senza scansioni intermedie. L'evento successivo compare di solito quando il camion viene scaricato in un centro regionale o nella tua unità di consegna locale.
@@ -80,7 +82,7 @@ Contatta prima il venditore per rimborsi o cambi di indirizzo. Per contattare di
 
 [Peek](/) riconosce automaticamente una lettera di vettura di 15 cifre che inizia con `8880`, `8881` o `99988` come J&T Express Brazil («Corriere rilevato»), così come i link incollati `jtexpress.com.br/trajectoryQuery` o `/mobile/expressTracking` contenenti `waybillNo=`. Peek può interrogare J&T Express Brazil solo per un numero di 15 cifre che inizia con `888` o `99988`. Se Peek propone un altro corriere per uno di questi numeri, tocca «Cambia» mentre aggiungi il pacco oppure «Cambia corriere» nella schermata del pacco e seleziona J&T Express Brazil (anche cercando «J&T Express Brasil» o «J&T Brazil»; Peek segue oltre 5.500 corrieri). Per un codice di formato diverso, scegliere J&T Express Brazil non serve.
 
-Peek interroga direttamente il tracking pubblico di J&T Express Brazil e mostra lo stato corrente («Etichetta creata», «Preso in carico», «In transito», «In consegna», «Consegnato»), le descrizioni delle scansioni in portoghese e gli orari letti in ora locale brasiliana (`America/Sao_Paulo`, mostrati nel fuso orario del tuo dispositivo). Peek non mostra data prevista, punto di ritiro né foto della consegna. Quando una riga di J&T cita il corriere, Peek omette il nome e la nota di contatto che lo segue.
+Peek interroga direttamente il tracking pubblico di J&T Express Brazil e mostra lo stato corrente («Etichetta creata», «Preso in carico», «In transito», «In dogana», «In consegna», «Tentativo di consegna», «Consegnato»), le descrizioni delle scansioni in portoghese e gli orari letti in ora locale brasiliana (`America/Sao_Paulo`, mostrati nel fuso orario del tuo dispositivo). Peek non mostra data prevista, punto di ritiro né foto della consegna. Quando una riga di J&T cita il corriere, Peek omette il nome e la nota di contatto che lo segue.
 
 Peek controlla J&T Express Brazil al massimo ogni 30 minuti, anche mentre tieni il pacco aperto in Peek o nel giorno della consegna con le notifiche attive, e l'aggiornamento manuale non controlla prima; dopo un tentativo fallito attende un'ora. Altrimenti controlla ogni ora. Dopo 12 ore fermo su «Etichetta creata» o «Preso in carico», o dopo due giorni senza novità, controlla ogni ora, e ogni 6 ore dopo sette giorni su «Etichetta creata». Quando le notifiche del pacco sono disattivate e nessuno ha aperto Peek o il link del pacco da un'ora, Peek lo controlla ogni 6 ore, anche quando è in consegna. Peek non interroga servizi di tracking terzi per J&T Express Brazil: ogni aggiornamento arriva direttamente dal tracker di J&T.
 

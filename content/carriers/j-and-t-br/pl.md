@@ -21,15 +21,17 @@ Jeśli w powiadomieniu ze sklepu widnieje 15-znakowy kod zaczynający się od `B
 
 ## Co oznaczają statusy J&T Express Brazil
 
-J&T Express Brazil publikuje opisy skanów po portugalsku. Komunikat `Em transferencia` obejmuje trzy etapy zależnie od kodu statusu J&T: rejestrację przed odbiorem („Zarejestrowana”), transport między centrami („W transporcie”, co J&T publikuje czasem również bez wcześniejszego skanu odbioru) albo zgłoszony problem w przeładunku („Wymaga uwagi”). Peek rozróżnia je na podstawie kodu statusu J&T.
+J&T Express Brazil publikuje opisy skanów po portugalsku. `Em transferencia` obejmuje kilka etapów, zależnie od kodu statusu J&T i towarzyszącego mu opisu: rejestrację przed odbiorem („Zarejestrowana”), przemieszczanie między centrami („W transporcie”, co J&T czasem publikuje nawet bez wcześniejszego skanu odbioru), odprawę celną przesyłki z zagranicy („W urzędzie celnym”) albo skan problemu („Wymaga uwagi”, a przy nieudanym doręczeniu „Próba doręczenia”). Peek rozróżnia je na podstawie kodu statusu J&T i tego opisu.
 
 | J&T Express Brazil podaje | Co to oznacza dla ciebie | Peek pokazuje |
 | --- | --- | --- |
 | `Em transferencia` (rejestracja przed odbiorem) | Nadawca zarejestrował list przewozowy elektronicznie przed fizycznym odbiorem; inne skany `Em transferencia` bez wcześniejszego odbioru nadal wyświetlają się jako „W transporcie”. | „Zarejestrowana” |
 | `Coletado`, `... retirou a encomenda` | Kierowca lub oddział J&T odebrał przesyłkę od nadawcy albo z punktu nadania. | „Przyjęta przez przewoźnika” |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | Przesyłka dotarła do centrum przeładunkowego lub sortowni albo opuściła je w drodze do twojego stanu. | „W transporcie” |
-| `Em transferencia`, `Pedidos problemáticos na transferência` | J&T zgłosiło problem podczas przeładunku. | „Wymaga uwagi” |
+| `Em transferencia`, `Iniciado o processo de desembaraço aduaneiro`, `Revisão de tributo concluída - Remessa liberado` | Przesyłka z zagranicy rozpoczęła odprawę celną w Brazylii albo zakończono przegląd podatkowy. | „W urzędzie celnym” |
+| `Em transferencia`, `Pedidos problemáticos na transferência`, `Falha na coleta` | J&T zgłosiło problem podczas przeładunku albo nie mogło odebrać przesyłki od nadawcy. | „Wymaga uwagi” |
 | `Em Rota de Entrega`, `... enviando a encomenda` | Lokalny kurier załadował paczkę do doręczenia pod twój adres. | „W doręczeniu” |
+| `Em transferencia`, `Falha na entrega` | Kurier nie mógł doręczyć przesyłki. | „Próba doręczenia” |
 | `Pedido Entregue` | J&T odnotowało doręczenie przesyłki. | „Dostarczona” |
 
 Między odbiorem a statusem `Em Rota de Entrega` przesyłka przemierzająca kilka stanów Brazylii może jechać transportem drogowym przez kilka dni bez skanów pośrednich. Kolejny wpis pojawia się zwykle po rozładunku w regionalnej sortowni lub lokalnym oddziale doręczającym.
@@ -80,7 +82,7 @@ W sprawach zwrotów lub zmiany adresu skontaktuj się najpierw ze sprzedawcą. B
 
 [Peek](/) automatycznie rozpoznaje 15-cyfrowy numer listu przewozowego zaczynający się od `8880`, `8881` lub `99988` jako J&T Express Brazil („Wykryty przewoźnik”), a także wklejone linki `jtexpress.com.br/trajectoryQuery` lub `/mobile/expressTracking` z parametrem `waybillNo=`. Peek może odpytać J&T Express Brazil tylko o 15-cyfrowy numer zaczynający się od `888` lub `99988`. Jeśli Peek zaproponuje innego przewoźnika dla takiego numeru, dotknij „Zmień” przy dodawaniu lub „Zmień przewoźnika” na ekranie paczki i wybierz J&T Express Brazil (wyszukiwanie „J&T Express Brasil” lub „J&T Brazil” również ją znajduje; Peek obsługuje ponad 5 500 przewoźników). Przy kodzie o innym formacie wybranie J&T Express Brazil nic nie da.
 
-Peek odpytuje bezpośrednio publiczne śledzenie J&T Express Brazil i wyświetla bieżący etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W doręczeniu”, „Dostarczona”), portugalskie opisy skanów oraz godziny odczytane w brazylijskim czasie lokalnym (`America/Sao_Paulo`, przeliczone na strefę czasową twojego urządzenia). Peek nie pokazuje przewidywanej daty doręczenia, punktu odbioru ani zdjęcia z doręczenia. Gdy wpis J&T zawiera imię kuriera, Peek pomija to imię i następującą po nim informację kontaktową.
+Peek odpytuje bezpośrednio publiczne śledzenie J&T Express Brazil i wyświetla bieżący etap („Zarejestrowana”, „Przyjęta przez przewoźnika”, „W transporcie”, „W urzędzie celnym”, „W doręczeniu”, „Próba doręczenia”, „Dostarczona”), portugalskie opisy skanów oraz godziny odczytane w brazylijskim czasie lokalnym (`America/Sao_Paulo`, przeliczone na strefę czasową twojego urządzenia). Peek nie pokazuje przewidywanej daty doręczenia, punktu odbioru ani zdjęcia z doręczenia. Gdy wpis J&T zawiera imię kuriera, Peek pomija to imię i następującą po nim informację kontaktową.
 
 Peek sprawdza J&T Express Brazil nie częściej niż co 30 minut — również gdy masz paczkę otwartą w Peek albo w dniu doręczenia z włączonymi powiadomieniami, a ręczne odświeżenie nie przyspiesza kolejnego zapytania; po nieudanym sprawdzeniu czeka godzinę. W pozostałych przypadkach sprawdza co godzinę. Po 12 godzinach z samym statusem „Zarejestrowana” lub „Przyjęta przez przewoźnika” albo po dwóch dniach bez nowych zdarzeń sprawdza co godzinę, a po siedmiu dniach na etapie „Zarejestrowana” — co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Peek nie korzysta z zewnętrznych usług śledzących dla J&T Express Brazil: każda aktualizacja pochodzi bezpośrednio z systemu J&T.
 

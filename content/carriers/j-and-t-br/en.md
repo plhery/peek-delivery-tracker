@@ -21,15 +21,17 @@ If your dispatch message carries a 15-character `BR` code (`BR`, 12 digits and a
 
 ## What J&T Express Brazil tracking statuses mean
 
-J&T Express Brazil publishes its scan descriptions in Portuguese. `Em transferencia` covers three stages depending on J&T's status code: a pre-collection registration ("Label created"), movement between centres ("In transit", which J&T sometimes posts even when no collection scan is listed before it), or a problem scan during transfer ("Needs attention"). Peek tells them apart by J&T's status code.
+J&T Express Brazil publishes its scan descriptions in Portuguese. `Em transferencia` covers several stages, depending on J&T's status code and the line that comes with it: a registration before collection ("Label created"), movement between centres ("In transit", which J&T sometimes posts even when no collection scan is listed before it), customs clearance of a parcel from abroad ("At customs"), or a problem scan ("Needs attention", or "Delivery attempted" when a delivery failed). Peek tells them apart by J&T's status code and that line.
 
 | J&T Express Brazil says | What it means for you | Peek shows |
 | --- | --- | --- |
 | `Em transferencia` (registration before collection) | The sender registered the waybill electronically before physical collection; other `Em transferencia` scans without an earlier collection scan still show "In transit". | "Label created" |
 | `Coletado`, `... retirou a encomenda` | A J&T driver or unit collected the parcel from the sender or drop-off point. | "Received by carrier" |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | The parcel arrived at or left a transfer centre or sorting unit on its way toward your state. | "In transit" |
-| `Em transferencia`, `Pedidos problemáticos na transferência` | J&T flagged a problem during transfer. | "Needs attention" |
+| `Em transferencia`, `Iniciado o processo de desembaraço aduaneiro`, `Revisão de tributo concluída - Remessa liberado` | A parcel from abroad has started Brazilian customs clearance, or its tax review is done. | "At customs" |
+| `Em transferencia`, `Pedidos problemáticos na transferência`, `Falha na coleta` | J&T flagged a problem during transfer, or couldn't collect the parcel from the sender. | "Needs attention" |
 | `Em Rota de Entrega`, `... enviando a encomenda` | A local courier has loaded the parcel for delivery to your address. | "Out for delivery" |
+| `Em transferencia`, `Falha na entrega` | The courier couldn't deliver the parcel. | "Delivery attempted" |
 | `Pedido Entregue` | J&T recorded the parcel as delivered. | "Delivered" |
 
 Between collection and `Em Rota de Entrega`, a parcel crossing several Brazilian states can travel by road for days between transfer centres without an intermediate scan. The next event usually appears once the truck is unloaded at a regional sorting hub or your destination delivery unit.
@@ -81,7 +83,7 @@ If a dispute with a participating store or carrier goes unresolved, Brazilian co
 
 [Peek](/) names J&T Express Brazil straight away for a 15-digit waybill number starting `8880`, `8881` or `99988`, and also recognises pasted tracking links from jtexpress.com.br carrying the waybill number. Picked by hand, Peek accepts only a 15-digit number starting `888` or `99988`. If it guesses a different carrier for one of those, tap "Change" while adding or "Change carrier" on the parcel screen and choose J&T Express Brazil (searching for "J&T Express Brasil" or "J&T Brazil" finds it too); for a code of any other shape, choosing J&T Express Brazil doesn't help.
 
-Peek queries J&T Express Brazil's guest tracking directly and displays the current stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered", or "Needs attention" for J&T's problem scan), J&T's Portuguese scan descriptions and timestamps read on Brasília time and displayed in your device's time zone. Peek shows no expected date, pickup point or delivery photo for J&T Express Brazil. When J&T's line names the courier, Peek leaves out the name and the contact note that follows it.
+Peek queries J&T Express Brazil's guest tracking directly and displays the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivery attempted", "Delivered", or "Needs attention" for J&T's problem scan), J&T's Portuguese scan descriptions and timestamps read on Brasília time and displayed in your device's time zone. Peek shows no expected date, pickup point or delivery photo for J&T Express Brazil. When J&T's line names the courier, Peek leaves out the name and the contact note that follows it.
 
 Peek checks J&T Express Brazil at most every 30 minutes while you have the parcel open in Peek or on its delivery day with notifications on, out for delivery too, and hourly otherwise; refreshing by hand doesn't check sooner, and after a failed check it waits an hour. Peek asks no tracking services for J&T Express Brazil: every update comes from J&T's own tracker.
 

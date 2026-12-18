@@ -21,15 +21,17 @@ updated: 2026-11-29
 
 ## 极兔巴西物流状态说明
 
-J&T Express Brazil 的扫描描述均为葡萄牙语。其中 `Em transferencia` 会依据极兔的状态码对应三个阶段：揽收前的电子登记（“已生成面单”）、转运中心之间的运输（“运输中”，有时即使前面未列出揽收记录，极兔也会发送此转运状态），或转运途中出现问题（“需要留意”）。Peek 会依据极兔状态码加以区分。
+J&T Express Brazil 的扫描描述均为葡萄牙语。其中 `Em transferencia` 会依据极兔的状态码及随附的描述对应多个阶段：揽收前的电子登记（“已生成面单”）、转运中心之间的运输（“运输中”，有时即使前面未列出揽收记录，极兔也会发送此转运状态）、海外包裹的清关（“清关中”），或转运途中出现问题（“需要留意”，投递失败时为“派送未成功”）。Peek 会依据极兔状态码及该描述加以区分。
 
 | 极兔巴西显示 | 中文含义 | Peek 显示 |
 | --- | --- | --- |
 | `Em transferencia`（揽收前登记） | 寄件人在实际揽收前完成了电子运单登记；其他没有前置揽收记录的 `Em transferencia` 扫描仍会显示为“运输中”。 | “已生成面单” |
 | `Coletado`、`... retirou a encomenda` | 极兔快递员或网点已从寄件人或寄件点收件。 | “已揽收” |
 | `Em transferencia`、`Chegada da encomenda expressa`、`Saída da encomenda expressa` | 包裹已到达或离开转运中心/分拨站，正在发往你所在的州。 | “运输中” |
-| `Em transferencia`、`Pedidos problemáticos na transferência` | 极兔标记该包裹在转运途中出现异常。 | “需要留意” |
+| `Em transferencia`、`Iniciado o processo de desembaraço aduaneiro`、`Revisão de tributo concluída - Remessa liberado` | 海外包裹已开始巴西清关，或税务审核已完成。 | “清关中” |
+| `Em transferencia`、`Pedidos problemáticos na transferência`、`Falha na coleta` | 极兔标记该包裹在转运途中出现异常，或未能从寄件人处揽收。 | “需要留意” |
 | `Em Rota de Entrega`、`... enviando a encomenda` | 当地快递员已装车，准备派送至你的地址。 | “派送中” |
+| `Em transferencia`、`Falha na entrega` | 快递员未能派送该包裹。 | “派送未成功” |
 | `Pedido Entregue` | 极兔已记录该包裹签收。 | “已签收” |
 
 在揽收与 `Em Rota de Entrega` 之间，跨越巴西多个州的包裹可能经公路在转运中心之间运输数日而不产生中间扫描；下一条动态通常会在货车抵达区域分拨中心或目的地派送站卸货后出现。
@@ -80,7 +82,7 @@ J&T Express Brazil 还提供接入巴西税务合规计划 *Programa Remessa Con
 
 输入以 `8880`、`8881` 或 `99988` 开头的 15 位运单号时，[Peek](/) 会以高置信度自动识别为 J&T Express Brazil；同时也支持粘贴包含 `waybillNo=` 的 `jtexpress.com.br/trajectoryQuery` 或 `/mobile/expressTracking` 链接。Peek 只能就以 `888` 或 `99988` 开头的 15 位数字向 J&T Express Brazil 查询。如果这类单号被 Peek 猜成别家，可在添加时点击“更换”或在包裹页点击“更换快递公司”选择 J&T Express Brazil（搜索“J&T Express Brasil”或“J&T Brazil”也能找到）。其他格式的单号即使手动选择 J&T Express Brazil 也无济于事。
 
-Peek 直接查询 J&T Express Brazil 网站访客跟踪接口，显示当前阶段（“已生成面单”、“已揽收”、“运输中”、“派送中”、“已签收”）、极兔的葡萄牙语扫描描述，以及按巴西本地时间（`America/Sao_Paulo`）解析并换算为你设备时区的时间戳。Peek 不显示预计送达日期、自提点或签收照片；当极兔记录里出现快递员姓名时，Peek 会略去该姓名及其后的联系提示。
+Peek 直接查询 J&T Express Brazil 网站访客跟踪接口，显示当前阶段（“已生成面单”、“已揽收”、“运输中”、“清关中”、“派送中”、“派送未成功”、“已签收”）、极兔的葡萄牙语扫描描述，以及按巴西本地时间（`America/Sao_Paulo`）解析并换算为你设备时区的时间戳。Peek 不显示预计送达日期、自提点或签收照片；当极兔记录里出现快递员姓名时，Peek 会略去该姓名及其后的联系提示。
 
 Peek 最多每 30 分钟向 J&T Express Brazil 查询一次，在你打开包裹页面时，或在派送当天且开启了通知时也是如此，手动刷新也不会提前触发；若查询失败则等待一小时再试。其余情况每小时检查一次。若停留在“已生成面单”或“已揽收”满 12 小时，或连续两天无新动态，不论如何跟踪都改为每小时检查一次；若在“已生成面单”停留满七天，则每 6 小时检查一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。Peek 不会为极兔巴西询问任何物流查询服务，所有更新均来自极兔自己的查询系统。
 

@@ -21,15 +21,17 @@ Se o código da sua compra começar por `BR` e tiver 15 caracteres (`BR`, 12 dí
 
 ## O que significam os status da J&T Express Brasil
 
-As atualizações da J&T Express Brasil aparecem em português. `Em transferencia` cobre três etapas conforme o código de status da J&T: o registro antes da coleta ("Etiqueta criada"), o transporte entre centros ("Em trânsito", que a J&T às vezes publica mesmo sem registro de coleta anterior) ou uma ocorrência durante a transferência ("Precisa de atenção"). O Peek distingue essas etapas pelo código de status da J&T.
+As atualizações da J&T Express Brasil aparecem em português. `Em transferencia` cobre várias etapas, conforme o código de status da J&T e a mensagem que vem com ele: o registro antes da coleta ("Etiqueta criada"), o transporte entre centros ("Em trânsito", que a J&T às vezes publica mesmo sem registro de coleta anterior), o desembaraço aduaneiro de uma encomenda do exterior ("Na alfândega") ou uma ocorrência ("Precisa de atenção", ou "Tentativa de entrega" quando a entrega falhou). O Peek distingue essas etapas pelo código de status da J&T e por essa mensagem.
 
 | Status da J&T Express Brasil | O que significa para você | O Peek mostra |
 | --- | --- | --- |
 | `Em transferencia` (registro antes da coleta) | O remetente registrou a etiqueta eletronicamente antes da coleta física; outras leituras `Em transferencia` sem coleta anterior ainda aparecem como "Em trânsito". | "Etiqueta criada" |
 | `Coletado`, `... retirou a encomenda` | Um motorista ou unidade da J&T recolheu o pacote com o vendedor ou no ponto de postagem. | "Recebida pela transportadora" |
 | `Em transferencia`, `Chegada da encomenda expressa`, `Saída da encomenda expressa` | A encomenda chegou ou saiu de um centro de transferência ou unidade de triagem a caminho do seu estado. | "Em trânsito" |
-| `Em transferencia`, `Pedidos problemáticos na transferência` | A J&T sinalizou um problema durante a transferência. | "Precisa de atenção" |
+| `Em transferencia`, `Iniciado o processo de desembaraço aduaneiro`, `Revisão de tributo concluída - Remessa liberado` | Uma encomenda do exterior iniciou o desembaraço aduaneiro no Brasil, ou a revisão de tributos foi concluída. | "Na alfândega" |
+| `Em transferencia`, `Pedidos problemáticos na transferência`, `Falha na coleta` | A J&T sinalizou um problema durante a transferência, ou não conseguiu coletar a encomenda com o remetente. | "Precisa de atenção" |
 | `Em Rota de Entrega`, `... enviando a encomenda` | O entregador saiu com o pacote para entrega no seu endereço. | "Saiu para entrega" |
+| `Em transferencia`, `Falha na entrega` | O entregador não conseguiu entregar a encomenda. | "Tentativa de entrega" |
 | `Pedido Entregue` | A J&T registrou a entrega como concluída. | "Entregue" |
 
 Em trajetos rodoviários entre estados distantes, o pacote pode passar alguns dias sem nova leitura entre centros de transferência. O próximo registro costuma surgir quando a carga é descarregada no hub regional ou na unidade que atende a sua cidade.
@@ -80,7 +82,7 @@ Para reembolso ou alteração de pedido, fale primeiro com o vendedor. Para trat
 
 O [Peek](/) reconhece automaticamente códigos de 15 dígitos iniciados por `8880`, `8881` ou `99988` como J&T Express Brasil, além de links colados de `jtexpress.com.br/trajectoryQuery` ou `/mobile/expressTracking` com o parâmetro `waybillNo=`. O Peek só consegue consultar a J&T Express Brasil sobre códigos de 15 dígitos iniciados por `888` ou `99988`. Se o Peek identificar outra transportadora para um desses códigos, toque em "Trocar" ao adicionar ou em "Trocar transportadora" na tela da encomenda e selecione J&T Express Brazil (pesquisar "J&T Express Brasil" ou "J&T Brazil" também encontra). Para um código de outro formato, escolher a J&T Express Brazil não adianta.
 
-O Peek consulta o rastreio público da J&T Express Brasil e mostra a etapa atual ("Etiqueta criada", "Recebida pela transportadora", "Em trânsito", "Saiu para entrega", "Entregue"), o histórico de mensagens em português e os horários lidos no fuso de Brasília (`America/Sao_Paulo`, exibidos no fuso do seu aparelho). O Peek não mostra previsão de entrega, ponto de retirada nem foto de comprovante. Quando a mensagem da J&T cita o entregador, o Peek omite o nome e a observação de contato que vem depois dele.
+O Peek consulta o rastreio público da J&T Express Brasil e mostra a etapa atual ("Etiqueta criada", "Recebida pela transportadora", "Em trânsito", "Na alfândega", "Saiu para entrega", "Tentativa de entrega", "Entregue"), o histórico de mensagens em português e os horários lidos no fuso de Brasília (`America/Sao_Paulo`, exibidos no fuso do seu aparelho). O Peek não mostra previsão de entrega, ponto de retirada nem foto de comprovante. Quando a mensagem da J&T cita o entregador, o Peek omite o nome e a observação de contato que vem depois dele.
 
 O Peek consulta a J&T Express Brasil no máximo a cada 30 minutos, também com a encomenda aberta na tela ou no dia da entrega com as notificações ativadas, e atualizar manualmente não consulta antes disso; depois de uma consulta com falha, espera uma hora. Fora disso, de hora em hora. Depois de 12 horas só com "Etiqueta criada" ou "Recebida pela transportadora", ou de dois dias sem novidade, consulta de hora em hora em qualquer caso, e a cada 6 horas depois de sete dias em "Etiqueta criada". Quando as notificações da encomenda estão desativadas e ninguém abriu o Peek nem o link dela na última hora, o Peek a verifica a cada 6 horas, mesmo quando saiu para entrega. O Peek não consulta serviços de rastreamento para a J&T Express Brazil: todas as atualizações vêm do rastreio da própria J&T.
 

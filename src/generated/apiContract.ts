@@ -162800,6 +162800,7 @@ export interface ApiParcelOrder {
   "note": string | null;
   "created_at": string;
   "from_shop"?: ApiFromShop;
+  "shop_order"?: string;
   "ordered_on"?: string;
   "stage"?: ApiOrderStage;
   "stage_at"?: string;
@@ -162814,6 +162815,7 @@ export interface ApiCreateParcelOrderRequest {
   "label": string;
   "note"?: string;
   "shop"?: string;
+  "shop_order"?: string;
   "ordered_on"?: string;
   "stage"?: ApiOrderStage;
   "from_device"?: boolean;
@@ -162824,6 +162826,7 @@ export interface ApiUpdateParcelOrderRequest {
   "label"?: string;
   "note"?: string | null;
   "shop"?: string | null;
+  "shop_order"?: string | null;
   "ordered_on"?: string | null;
   "stage"?: ApiOrderStage | null;
 }

@@ -12,8 +12,9 @@ import { packageLabel, packageNote } from './validation';
 
 /**
  * An order the reader keeps before it has a tracking number ("Shoes from Zalando"): a title and a note, and the shop
- * it comes from, the day it was ordered and how far it has gone (its stage) when an app's import, an assistant or the
- * reader knows them; nothing to check. It is not a parcel, so nothing that reads parcels sees it: it is never checked, counted, announced, shared
+ * it comes from, the shop's own number for it, the day it was ordered and how far it has gone (its stage) when an app's
+ * import, an assistant or the reader knows them; nothing to check. Kept again under a number it has, from the same shop
+ * or one not named, it is the same order: an import and an assistant that both keep it make one. It is not a parcel, so nothing that reads parcels sees it: it is never checked, counted, announced, shared
  * or exported with them. It counts against the account's parcel limit. Its number, added later through
  * /api/orders/{id}/number (accountAdd.ts), turns it into a parcel with its title and note, and the order goes.
  * Only the server reads the table (parcel_orders). The app's session keeps and numbers them, and so do a Peek token
@@ -24,7 +25,7 @@ import { packageLabel, packageNote } from './validation';
  * listed again only when asked for (`archived`), and brought back while there is room.
  */
 
-const ORDER_COLUMNS = 'id,label,note,created_at,shop_name,ordered_on,stage,stage_at,archived_at';
+const ORDER_COLUMNS = 'id,label,note,created_at,shop_name,shop_order,ordered_on,stage,stage_at,archived_at';
 export { ORDER_STAGES };
 /** As many as the account's open parcels can be, and as many as its parcels in all with the archived ones. */
 const MOST_ORDERS = 50;
@@ -38,6 +39,7 @@ function orderRows(value: unknown): ApiParcelOrder[] {
     return [{
       id: row.id, label: row.label, note: typeof row.note === 'string' ? row.note : null, created_at: String(row.created_at),
       ...shop ? { from_shop: shop } : {},
+      ...typeof row.shop_order === 'string' ? { shop_order: row.shop_order } : {},
       ...typeof row.ordered_on === 'string' ? { ordered_on: row.ordered_on } : {},
       ...isOrderStage(row.stage) ? { stage: row.stage, ...typeof row.stage_at === 'string' ? { stage_at: row.stage_at } : {} } : {},
       ...typeof row.archived_at === 'string' ? { archived_at: row.archived_at } : {},
@@ -52,6 +54,19 @@ function orderShop(value: unknown, nullable: boolean): string | null {
   const name = shopName(value);
   if (!name && !nullable) throw new HttpError(400, 'shop must be a name');
   return name;
+}
+
+/**
+ * The shop's own number for an order, as its page or email writes it (402-1234567-1234567 at Amazon): at most 40
+ * characters, with at least four letters or digits, one of them a digit. Null forgets it where null is allowed.
+ */
+export function orderNumber(value: unknown, nullable: boolean): string | null {
+  if (value === null && nullable) return null;
+  const number = typeof value === 'string' ? value.trim() : '';
+  if (!number || number.length > 40 || !/\d/.test(number) || (number.match(/[A-Za-z0-9]/g)?.length ?? 0) < 4) {
+    throw new HttpError(400, 'shop_order must be the shop\'s number for the order, with at least four letters or digits');
+  }
+  return number;
 }
 
 /** The day an order was placed (YYYY-MM-DD), within the last two years and no later than tomorrow. */
@@ -129,30 +144,35 @@ function fromDevice(body: JsonObject): boolean {
 }
 
 /**
- * Keeps an order for the account, with its title and an optional note, shop, day it was ordered and stage, within the
- * parcel limit. One a guest's device brings archived (`archived`) is kept archived, needing room only in the 500.
+ * Keeps an order for the account, with its title and an optional note, shop, the shop's number for it, day it was
+ * ordered and stage, within the parcel limit. One a guest's device brings archived (`archived`) is kept archived,
+ * needing room only in the 500. An order the account keeps already under that number, from the same shop or one not
+ * named, is answered instead (`matched`), with the note, shop, day and stage it lacked; its title stays.
  */
 export async function createOrder(
   service: SupabaseServiceClient,
   userId: string,
   body: JsonObject,
   source: ParcelOrderSource,
-): Promise<ApiParcelOrder> {
+): Promise<{ order: ApiParcelOrder; matched: boolean }> {
   const label = orderLabel(body);
   const note = body.note === undefined ? null : packageNote(body.note);
   const shop = body.shop === undefined ? null : orderShop(body.shop, false);
+  const number = body.shop_order === undefined ? null : orderNumber(body.shop_order, false);
   const ordered = body.ordered_on === undefined ? null : orderedOn(body.ordered_on, false);
   const stage = body.stage === undefined ? null : orderStage(body.stage, false);
   const moved = (source === 'web' || source === 'app') && fromDevice(body);
   if (body.archived !== undefined && typeof body.archived !== 'boolean') throw new HttpError(400, 'archived must be true or false');
   const archived = body.archived === true;
+  // The orders kept before, to tell the one a number answers from one kept now.
+  const before = number ? new Set((await accountOrders(service, userId, { archived: true })).map(({ id }) => id)) : null;
   let created: unknown;
   try {
     created = await service.request('/rest/v1/rpc/keep_account_order', {
       method: 'POST',
       body: {
         p_user_id: userId, p_label: label, p_note: note, p_shop_name: shop, p_ordered_on: ordered, p_stage: stage,
-        ...archived ? { p_archived: true } : {},
+        ...archived ? { p_archived: true } : {}, ...number ? { p_shop_order: number } : {},
       },
     });
   } catch (error) {
@@ -166,13 +186,14 @@ export async function createOrder(
   }
   const [order] = orderRows(Array.isArray(created) ? created : [created]);
   if (!order) throw new SupabaseError('Supabase did not return the new order');
-  recordParcelOrder(moved ? 'moved' : 'kept', source);
-  return order;
+  const matched = before?.has(order.id) === true;
+  recordParcelOrder(matched ? 'matched' : moved ? 'moved' : 'kept', source);
+  return { order, matched };
 }
 
 /**
- * Renames an order or changes its note, shop, day it was ordered or stage (null forgets each); a stage given is dated
- * now. Null when the account has no such order.
+ * Renames an order or changes its note, shop, the shop's number for it, day it was ordered or stage (null forgets
+ * each); a stage given is dated now. Null when the account has no such order.
  */
 export async function updateOrder(
   service: SupabaseServiceClient,
@@ -181,12 +202,13 @@ export async function updateOrder(
   body: JsonObject,
 ): Promise<ApiParcelOrder | null> {
   const changes: {
-    label?: string; note?: string | null; shop_name?: string | null; ordered_on?: string | null;
+    label?: string; note?: string | null; shop_name?: string | null; shop_order?: string | null; ordered_on?: string | null;
     stage?: ApiOrderStage | null; stage_at?: string | null;
   } = {};
   if (body.label !== undefined) changes.label = orderLabel(body);
   if (body.note !== undefined) changes.note = packageNote(body.note);
   if (body.shop !== undefined) changes.shop_name = orderShop(body.shop, true);
+  if (body.shop_order !== undefined) changes.shop_order = orderNumber(body.shop_order, true);
   if (body.ordered_on !== undefined) changes.ordered_on = orderedOn(body.ordered_on, true);
   if (body.stage !== undefined) {
     changes.stage = orderStage(body.stage, true);

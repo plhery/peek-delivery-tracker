@@ -160395,7 +160395,7 @@
       },
       "post": {
         "operationId": "createParcelOrder",
-        "description": "Keeps an order that has no tracking number yet, under its title. It counts toward the account's parcel limit as an open parcel does: 409 once the account holds 50 open parcels and orders, or 500 in all with the archived ones; one kept `archived` needs room in the 500 alone. A Peek token that may add parcels (`parcels:write`) keeps one too, as a script or an integration does; its requests count against its grant, 120 a minute, as `/mcp` does.",
+        "description": "Keeps an order that has no tracking number yet, under its title. Given the shop's number for it (`shop_order`), an order the account keeps already under that number is answered instead, with what it lacked filled in, and counts nothing new. It counts toward the account's parcel limit as an open parcel does: 409 once the account holds 50 open parcels and orders, or 500 in all with the archived ones; one kept `archived` needs room in the 500 alone. A Peek token that may add parcels (`parcels:write`) keeps one too, as a script or an integration does; its requests count against its grant, 120 a minute, as `/mcp` does.",
         "requestBody": {
           "required": true,
           "content": {
@@ -160408,7 +160408,7 @@
         },
         "responses": {
           "201": {
-            "description": "The order",
+            "description": "The order: the one kept, or the one the account keeps already under its `shop_order`",
             "content": {
               "application/json": {
                 "schema": {
@@ -172158,6 +172158,12 @@
             "description": "Only when the order names its shop.",
             "$ref": "#/components/schemas/FromShop"
           },
+          "shop_order": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "Only when known: the shop's own number for the order, as its page or email writes it (402-1234567-1234567 at Amazon)."
+          },
           "ordered_on": {
             "type": "string",
             "format": "date",
@@ -172217,6 +172223,12 @@
             "maxLength": 40,
             "description": "The shop it comes from, such as Amazon or Temu: a known shop's name, id or site is stored in its own spelling."
           },
+          "shop_order": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 40,
+            "description": "The shop's own number for the order, as its page or email writes it, with at least four letters or digits, one of them a digit. An order the account keeps already under that number, from that shop or one not named, is answered instead of a second one, and takes the note, shop, day and stage it lacks; its title stays."
+          },
           "ordered_on": {
             "type": "string",
             "format": "date",
@@ -172258,6 +172270,14 @@
             ],
             "maxLength": 40,
             "description": "The shop it comes from; null forgets it."
+          },
+          "shop_order": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40,
+            "description": "The shop's own number for the order; null forgets it."
           },
           "ordered_on": {
             "type": [

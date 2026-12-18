@@ -229,12 +229,12 @@ final class ShopReadingTests: XCTestCase {
         let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-12-13", items: ["Tapis de yoga"], packages: [], nothing: false)
         let order = try XCTUnwrap(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first)
         XCTAssertEqual(ShopReading.orderDetails(order.picks[0], in: order, shop: "Amazon"),
-                       ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-13", stage: .ordered))
+                       ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-13", stage: .ordered, number: "402-0000000-0000007"))
 
         // A Track page read without a number: what its code or stage says.
         let lamp = try XCTUnwrap(list().onTheWay.first { $0.order == "402-0000000-0000002" })
         XCTAssertEqual(ShopReading.orderDetails(lamp.picks[0], in: lamp, shop: "Amazon"),
-                       ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-12", stage: .preparing))
+                       ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-12", stage: .preparing, number: "402-0000000-0000002"))
         func stage(code: String?, stage: String?) throws -> OrderStage {
             var parcel = ShopReaderAnswer.of(Self.notShipped)!.parcel!
             parcel.code = code
@@ -259,14 +259,33 @@ final class ShopReadingTests: XCTestCase {
         let temu = ShopReading.pickList(try XCTUnwrap(answer?.orders), readings: [:], inPeek: [], shop: "Temu").onTheWay
         XCTAssertEqual(temu.map(\.stage), [.preparing, nil])
         XCTAssertEqual(temu.map { ShopReading.orderDetails($0.picks[0], in: $0, shop: "Temu") }, [
-            ShopOrderDetails(shop: "Temu", orderedOn: "2026-12-13", stage: .preparing),
-            ShopOrderDetails(shop: "Temu", orderedOn: "2026-12-12", stage: .ordered),
+            ShopOrderDetails(shop: "Temu", orderedOn: "2026-12-13", stage: .preparing, number: "PO-211-00000000000000001"),
+            ShopOrderDetails(shop: "Temu", orderedOn: "2026-12-12", stage: .ordered, number: "PO-211-00000000000000002"),
         ])
 
         // An order with no day read sends none.
         let undated = ShopReaderOrder(order: "402-0000000-0000008", placed: nil, items: ["Gourde"], packages: [], nothing: false)
         let other = try XCTUnwrap(ShopReading.pickList([undated], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first)
         XCTAssertNil(ShopReading.orderDetails(other.picks[0], in: other, shop: "Amazon").orderedOn)
+    }
+
+    /// The shop's number for an order goes along where it fits the service's rule (`shop_order`): trimmed, at most 40
+    /// characters, a digit and at least four letters or digits. The service answers an order kept under it already.
+    func testAnOrdersNumberGoesAlongWhereTheServiceTakesIt() throws {
+        XCTAssertEqual(ShopReading.orderNumber(" 402-0000000-0000007 "), "402-0000000-0000007")
+        XCTAssertEqual(ShopReading.orderNumber("PO-211-00000000000000001"), "PO-211-00000000000000001")
+        XCTAssertEqual(ShopReading.orderNumber("A-1-B-2"), "A-1-B-2")
+        XCTAssertNil(ShopReading.orderNumber(nil))
+        XCTAssertNil(ShopReading.orderNumber(""))
+        XCTAssertNil(ShopReading.orderNumber("ABCDE"), "No digit")
+        XCTAssertNil(ShopReading.orderNumber("1-2-3"), "Three letters or digits")
+        XCTAssertNil(ShopReading.orderNumber("١٢٣٤٥"), "Digits the service doesn't count")
+        XCTAssertNil(ShopReading.orderNumber(String(repeating: "1", count: 41)))
+        XCTAssertEqual(ShopReading.orderNumber(String(repeating: "1", count: 40))?.count, 40)
+
+        let bare = ShopReaderOrder(order: "12", placed: nil, items: ["Gourde"], packages: [], nothing: false)
+        let order = try XCTUnwrap(ShopReading.pickList([bare], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first)
+        XCTAssertNil(ShopReading.orderDetails(order.picks[0], in: order, shop: "Amazon").number)
     }
 
     func testALineAddedFromAnEarlierListShowsInPeek() {
@@ -608,7 +627,8 @@ final class ShopReadingTests: XCTestCase {
 
     func testAParcelIsNamedAfterItsFirstItemsFirstWords() throws {
         let order = list().onTheWay[0]
-        XCTAssertEqual(ShopReading.label(order.picks[1], in: order, shop: "Amazon"), "Filtres à eau")
+        XCTAssertEqual(ShopReading.label(order.picks[1], in: order, shop: "Amazon", language: "en"), "2 items: Filtres à eau")
+        XCTAssertEqual(ShopReading.label(order.picks[0], in: order, shop: "Amazon", language: "en"), "Bouilloire électrique 1,7 L")
 
         let items = ["Casque audio sans fil à réduction de bruit active, noir, 40 heures d’autonomie"]
         let long = try XCTUnwrap(ShopReading.pickList([ShopReaderOrder(order: "o", items: items)], readings: [:], inPeek: [], shop: "Amazon").orders.first)
@@ -618,6 +638,23 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(ShopReading.label(bare.picks[0], in: bare, shop: "Amazon"), "Amazon")
         let blank = try XCTUnwrap(ShopReading.pickList([ShopReaderOrder(order: "o", items: [" \n "])], readings: [:], inPeek: [], shop: "Amazon").orders.first)
         XCTAssertEqual(ShopReading.label(blank.picks[0], in: blank, shop: "Amazon"), "Amazon")
+    }
+
+    /// A package of several items says how many before its first one's name, each item counted once, in the app's
+    /// language; one of a single item, or several of the same, just names it.
+    func testAPackageOfSeveralItemsSaysHowMany() throws {
+        func label(_ items: [String], _ language: String) throws -> String {
+            let order = try XCTUnwrap(ShopReading.pickList([ShopReaderOrder(order: "o", items: items)], readings: [:], inPeek: [],
+                                                           shop: "Amazon").orders.first)
+            return ShopReading.label(order.picks[0], in: order, shop: "Amazon", language: language)
+        }
+        let items = ["Tapis de yoga - antidérapant 6 mm", "Gourde isotherme", "Bande élastique"]
+        XCTAssertEqual(try label(items, "fr"), "3 articles\u{A0}: Tapis de yoga")
+        XCTAssertEqual(try label(items, "en"), "3 items: Tapis de yoga")
+        XCTAssertEqual(try label(Array(items.prefix(2)), "pl"), "2 produkty: Tapis de yoga")
+        XCTAssertEqual(try label(items + ["  ", "gourde ISOTHERME"], "en"), "3 items: Tapis de yoga")
+        XCTAssertEqual(try label(["Gourde isotherme", "Gourde isotherme"], "en"), "Gourde isotherme")
+        XCTAssertEqual(try label(["Gourde isotherme"], "fr"), "Gourde isotherme")
     }
 
     /// The name rule both apps share gives each title of shared/shop-import/labels.json its label.

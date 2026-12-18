@@ -104,6 +104,36 @@ it('counts an order a guest brought from its device on signing in as moved, not 
   expect(request).toHaveBeenCalledTimes(3);
 });
 
+it('keeps an order under its shop\'s number, and answers the one kept already under it as matched', async () => {
+  const assistants = { ...order, id: '7e000000-0000-4000-a000-0000000000b1', label: 'Comics and games', shop_order: '402-0000000-0000081' };
+  const request = vi.spyOn(SupabaseServiceClient.prototype, 'request')
+    .mockResolvedValueOnce([assistants])
+    .mockResolvedValueOnce(assistants)
+    .mockResolvedValueOnce([assistants])
+    .mockResolvedValueOnce({ ...order, shop_order: '402-0000000-0000082' });
+  const keep = (body: unknown) => POST(new NextRequest('https://delivery.example/api/orders', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Authorization: 'Bearer order-test' },
+    body: JSON.stringify(body),
+  }), { params: Promise.resolve({}) });
+  const same = await keep({ label: 'Tapis de yoga', shop: 'Amazon', shop_order: ' 402-0000000-0000081 ', stage: 'ordered' });
+  expect(same.status).toBe(201);
+  expect(await same.json()).toEqual(assistants);
+  expect(request).toHaveBeenLastCalledWith('/rest/v1/rpc/keep_account_order', {
+    method: 'POST', body: {
+      p_user_id: userId, p_label: 'Tapis de yoga', p_note: null, p_shop_name: 'Amazon', p_ordered_on: null, p_stage: 'ordered',
+      p_shop_order: '402-0000000-0000081',
+    },
+  });
+  expect(await (await keep({ label: 'Lamp', shop_order: '402-0000000-0000082' })).json()).toMatchObject({ shop_order: '402-0000000-0000082' });
+  expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['matched', 'web'], ['kept', 'web']]);
+  for (const number of ['ABCDE', '12', '', 7, `1${'0'.repeat(40)}`]) {
+    const refused = await keep({ label: 'Mug', shop_order: number });
+    expect(refused.status).toBe(400);
+  }
+  expect(request).toHaveBeenCalledTimes(4);
+});
+
 it('renames an order or changes its note, and says when the account has no such order', async () => {
   const request = vi.spyOn(SupabaseServiceClient.prototype, 'request')
     .mockResolvedValueOnce([{ ...order, label: 'Boots', note: null }])

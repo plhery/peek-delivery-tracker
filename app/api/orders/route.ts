@@ -20,11 +20,14 @@ export const GET = withPeekToken(apiRoute(async (context) => {
   return json(answer);
 });
 
-/** Keeps an order with a title and no tracking number yet, for the app's session or a Peek token that may add parcels. */
+/**
+ * Keeps an order with a title and no tracking number yet, for the app's session or a Peek token that may add parcels: the
+ * one the account keeps already under the shop's number for it, where one does.
+ */
 export const POST = withPeekToken(apiRoute(async (context) => {
   const body = await readJsonObject(context.request);
-  return json(await createOrder(requireService(context), requireUser(context).id, body, sessionSource(context.request)), 201);
+  return json((await createOrder(requireService(context), requireUser(context).id, body, sessionSource(context.request))).order, 201);
 }, { serviceRequired: true }), { scope: 'parcels:write', name: 'api_keep_order' }, async (context, service, caller) => {
   const body = await readJsonObject(context.request);
-  return json(await createOrder(service, caller.userId, body, 'api'), 201);
+  return json((await createOrder(service, caller.userId, body, 'api')).order, 201);
 });

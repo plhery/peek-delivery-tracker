@@ -457,10 +457,19 @@ enum ShopReading {
     }
 
     /// The name a parcel added from a read's list takes: its first item's, by `label(_:)`, else its order's first item's,
-    /// else the shop's name.
-    static func label(_ pick: ShopPick, in order: ShopPickOrder, shop: String) -> String {
+    /// else the shop's name. A package of several items says how many before its first one's ("3 items: Yoga mat"), in
+    /// `language`.
+    static func label(_ pick: ShopPick, in order: ShopPickOrder, shop: String,
+                      language: String = AppLanguage.current.rawValue) -> String {
         let name = label((pick.items.first ?? order.items.first) ?? "")
-        return name.isEmpty ? shop : name
+        guard !name.isEmpty else { return shop }
+        var seen: Set<String> = []
+        let count = pick.items.filter { item in
+            item.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty.map { seen.insert(fold($0)).inserted } ?? false
+        }.count
+        guard count > 1 else { return name }
+        return ExtensionLocalizer(languageCode: language).text("shopImport.pick.items.many", count: count)
+            .replacingOccurrences(of: "{{name}}", with: name)
     }
 
     /// A shop's long item title made a parcel's name, by the rule both apps share (shared/shop-import/labels.json's
@@ -517,8 +526,8 @@ enum ShopReading {
         return String(scalars[first...last])
     }
 
-    /// What an order kept without a number tells Peek, from `pick` of `order` on `shop`'s site: the shop's name, the day
-    /// it was placed, and how far the shop has come with it: the stage its orders page gives (Temu's), else what its
+    /// What an order kept without a number tells Peek, from `pick` of `order` on `shop`'s site: the shop's name, its
+    /// number for the order where it fits the service's rule, the day it was placed, and how far the shop has come with it: the stage its orders page gives (Temu's), else what its
     /// Track page says, if read: sent (`shipped`, or out for delivery), being prepared (the shop's code for shipping
     /// soon, Amazon's), else ordered.
     static func orderDetails(_ pick: ShopPick, in order: ShopPickOrder, shop: String) -> ShopOrderDetails {
@@ -533,7 +542,16 @@ enum ShopReading {
             let day = Localizer.dateCalendar.dateComponents([.year, .month, .day], from: date)
             return String(format: "%04d-%02d-%02d", day.year ?? 0, day.month ?? 0, day.day ?? 0)
         }
-        return ShopOrderDetails(shop: shop, orderedOn: placed, stage: stage)
+        return ShopOrderDetails(shop: shop, orderedOn: placed, stage: stage, number: orderNumber(order.order))
+    }
+
+    /// A shop's number for an order as Peek keeps it (`shop_order`), by the service's rule: trimmed, at most 40
+    /// characters, with a digit and at least four letters or digits. Nil where it doesn't fit.
+    static func orderNumber(_ number: String?) -> String? {
+        guard let number = number?.trimmingCharacters(in: .whitespacesAndNewlines), number.utf16.count <= 40 else { return nil }
+        let digits = number.unicodeScalars.filter { (48...57).contains($0.value) }.count
+        let letters = number.unicodeScalars.filter { (65...90).contains($0.value) || (97...122).contains($0.value) }.count
+        return digits > 0 && digits + letters >= 4 ? number : nil
     }
 
     /// The carrier a package's `number` is filed under: the one its shape names, else among the carriers it fits the

@@ -63,7 +63,12 @@ Key server modules:
   and an assistant keeps and numbers orders with `keep_order` and `add_order_number`; their
   numbers go through the step email uses (`addParcelsFromText` with `order`), which fills an
   order only from a text that names one number the account doesn't follow yet.
-  `parcel_order_total` counts orders kept and numbered by where they came from.
+  An order may carry the shop's own number for it (`shop_order`, such as Amazon's `402-…`; a digit and at least four
+  letters or digits): Import from shops sends it, and an assistant gives it to `keep_order` as `orderNumber`. Keeping
+  an order under a number the account keeps already for that shop (or for none), written with or without its dashes
+  and spaces, answers that order instead, with the shop, day and stage it lacked filled in (`keep_account_order`,
+  under the account's lock), so an import and an assistant reading the same order keep it once.
+  `parcel_order_total` counts orders kept, matched and numbered by where they came from.
 - A parcel or an order names the shop it was bought from (`shop_name`, served as `from_shop`; `src/lib/shops.ts`):
   any name, a known shop's (Amazon, Temu, AliExpress, Shein, eBay, Vinted) in its own spelling and with its id.
   Import from shops names it, an assistant gives it to `add_parcels` and `keep_order` and changes it with `update_order`, an email from a
@@ -975,12 +980,13 @@ Key server modules:
     number, a parcel the phone follows gets what its Track page said, and a parcel in Peek, or
     one added, is given the shop's name where it names none (`shop` on
     `PATCH /api/packages/{id}`), once a package on each device; its name and note stay the
-    reader's. A package added is named after its first item,
+    reader's. A package added is named after its first item, with how many it holds first
+    when it holds several ("3 items: Yoga mat"), its first item's name
     cut short by one rule in both apps (`ShopReading.label`, tested on
     [labels.json](../shared/shop-import/labels.json)): before the first separator (" – ",
     ", ", "(", "|", "【"…), before a word like "for", "pour" or "für" once 16 characters are
     kept, and at most 36 characters, on a word. A package goes in as a parcel of the site, an
-    order not shipped yet as an order with its shop, the day it was placed and its stage (the
+    order not shipped yet as an order with its shop, its number there, the day it was placed and its stage (the
     orders page's, else what its Track page said, else ordered), with what a Track page said
     only for a parcel the server can't follow; the server hears how each read ended.
   - Several sites of a shop can be connected at once. The phone keeps, for each account and
@@ -1194,8 +1200,9 @@ Key server modules:
     title as they take a parcel, and `delete_parcel` needs no number for one; `remove_order` deletes one too.
     Deleting an order answers all it held (title, note, shop, day and stage) for `keep_order` to keep it
     again, and `list_parcels` lists archived orders with the archived parcels. `keep_order`
-    given a title kept already sets the shop, day and stage it is given that differ, and
-    `update_order` changes an order's title and note too and forgets its shop, day or stage
+    given a title kept already sets the shop, day and stage it is given that differ, one given an order number
+    kept already answers that order with what it lacked, and
+    `update_order` changes an order's title, note and number too and forgets its shop, day, stage or number
     when told to (`forget`).
     `/api/parcels` only reads. `keep_order` keeps an order without a number once a title, and
     `add_order_number` finds one by its id or its title, never on a guess (several orders of one

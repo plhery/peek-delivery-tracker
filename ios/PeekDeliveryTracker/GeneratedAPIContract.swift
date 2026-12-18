@@ -12744,6 +12744,7 @@ struct ParcelOrder: Codable, Equatable, Hashable, Sendable, Identifiable {
     var note: String? = nil
     var createdAt: String
     var fromShop: FromShop? = nil
+    var shopOrder: String? = nil
     var orderedOn: String? = nil
     var stage: OrderStage? = nil
     var stageAt: String? = nil
@@ -12758,6 +12759,7 @@ struct CreateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {
     var label: String
     var note: String? = nil
     var shop: String? = nil
+    var shopOrder: String? = nil
     var orderedOn: String? = nil
     var stage: OrderStage? = nil
     var fromDevice: Bool? = nil
@@ -12768,6 +12770,7 @@ struct UpdateParcelOrderRequest: Codable, Equatable, Hashable, Sendable {
     var label: String? = nil
     var note: String? = nil
     var shop: String? = nil
+    var shopOrder: String? = nil
     var orderedOn: String? = nil
     var stage: OrderStage? = nil
 }

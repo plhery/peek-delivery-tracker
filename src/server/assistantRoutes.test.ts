@@ -218,10 +218,23 @@ function orders(...kept: Array<{ id: string; label: string; note: string | null;
       return [Object.assign(order, (init as { body: object }).body)];
     }
     if (path === '/rest/v1/rpc/keep_account_order') {
-      const body = (init as { body: { p_label: string; p_note: string | null; p_shop_name: string | null; p_ordered_on: string | null; p_stage: string | null } }).body;
+      const body = (init as { body: {
+        p_label: string; p_note: string | null; p_shop_name: string | null; p_ordered_on: string | null; p_stage: string | null;
+        p_shop_order?: string;
+      } }).body;
+      // The order kept under the same number, as the database answers it, with what it lacked.
+      const key = (number: unknown) => String(number ?? '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+      const same = body.p_shop_order ? kept.find((order) => order.shop_order && key(order.shop_order) === key(body.p_shop_order)) : undefined;
+      if (same) {
+        return Object.assign(same, {
+          note: same.note ?? body.p_note, shop_name: same.shop_name ?? body.p_shop_name, ordered_on: same.ordered_on ?? body.p_ordered_on,
+          stage: same.stage ?? body.p_stage,
+        });
+      }
       const order = {
         id: `7e000000-0000-4000-a000-00000000000${kept.length + 1}`, label: body.p_label, note: body.p_note, created_at: ADDED,
         shop_name: body.p_shop_name, ordered_on: body.p_ordered_on, stage: body.p_stage, stage_at: body.p_stage ? ADDED : null,
+        ...body.p_shop_order ? { shop_order: body.p_shop_order } : {},
       };
       kept.push(order);
       return order;
@@ -1055,6 +1068,42 @@ describe('the MCP endpoint', () => {
     // The edit scope changes an order; the write scope alone keeps one.
     const writeOnly = await call(connect(['parcels:write']), 'update_order', { order: id, stage: 'cancelled' });
     expect(writeOnly.result).toMatchObject({ isError: true });
+  });
+
+  it('keeps an order under its shop\'s number, and answers the order an import kept under it already', async () => {
+    // The app's import kept the order under its first item's name, with its number and nothing else.
+    const imported = { id: '7e000000-0000-4000-a000-000000000001', label: 'Tapis de yoga', note: null, created_at: ADDED,
+      shop_name: 'Amazon', shop_order: '402-0000000-0000081', stage: 'ordered' };
+    const request = orders(imported);
+    const writer = connect(['parcels:read', 'parcels:write', 'parcels:edit']);
+    const same = await call(writer, 'keep_order', {
+      title: 'Comics and games', note: 'Locker pickup', shop: 'Amazon', orderNumber: ' 402-0000000-0000081 ', ordered: '2026-12-18',
+    });
+    expect(request).toHaveBeenCalledWith('/rest/v1/rpc/keep_account_order', {
+      method: 'POST', body: {
+        p_user_id: userId, p_label: 'Comics and games', p_note: 'Locker pickup', p_shop_name: 'Amazon', p_ordered_on: '2026-12-18',
+        p_stage: null, p_shop_order: '402-0000000-0000081',
+      },
+    });
+    expect(same.result!.structuredContent).toEqual({
+      order: {
+        id: imported.id, title: 'Tapis de yoga', note: 'Locker pickup', shop: 'Amazon', orderNumber: '402-0000000-0000081',
+        ordered: '2026-12-18', stage: 'ordered',
+      },
+      outcome: 'known',
+    });
+    expect(same.result!.content![0]!.text).toContain('rename_parcel gives it the title "Comics and games"');
+    expect(vi.mocked(recordParcelOrder).mock.calls).toEqual([['matched', 'assistant']]);
+    // Another number is another order; a number without a digit is refused.
+    const other = await call(writer, 'keep_order', { title: 'Desk lamp', shop: 'Amazon', orderNumber: '402-0000000-0000082' });
+    expect(other.result!.structuredContent).toMatchObject({ order: { title: 'Desk lamp', orderNumber: '402-0000000-0000082' }, outcome: 'kept' });
+    const refused = await call(writer, 'keep_order', { title: 'Mug', orderNumber: 'ABCDE' });
+    expect(refused.result).toMatchObject({ isError: true, content: [{ text: expect.stringContaining('shop_order must be') }] });
+    // update_order gives an order its number, or forgets it.
+    const given = await call(writer, 'update_order', { order: 'desk lamp', orderNumber: '402-0000000-0000083' });
+    expect(given.result!.structuredContent).toMatchObject({ order: { orderNumber: '402-0000000-0000083' } });
+    const forgot = await call(writer, 'update_order', { order: 'desk lamp', forget: ['orderNumber'] });
+    expect((forgot.result!.structuredContent as { order: Record<string, unknown> }).order.orderNumber).toBeUndefined();
   });
 
   it('gives an order its one number by its id or its title, and the parcel takes its place', async () => {

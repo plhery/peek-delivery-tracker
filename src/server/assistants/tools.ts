@@ -35,7 +35,7 @@ import { keepParcelFeedback } from '../parcelFeedback';
 import { addParcelsFromText, MOST_TEXT_LENGTH, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { storedFile } from '../parcelFiles';
 import { assistantNote, MAX_PARCEL_FILES, type AssistantNote } from '../parcelNotes';
-import { accountOrders, createOrder, findOrder, ORDER_STAGES, removeOrder, setOrderArchived, updateOrder } from '../parcelOrders';
+import { accountOrders, createOrder, findOrder, ORDER_STAGES, orderNumber, removeOrder, setOrderArchived, updateOrder } from '../parcelOrders';
 import { holdsPostcodeCountry, savePostcodeCountry } from '../postcodeCountry';
 import { privateValues, redactedScans, viewerStatusText } from '../privateDetails';
 import { accountShopWaits, removeShopWait } from '../shopWaits';
@@ -474,7 +474,8 @@ function missingScope(scope: Scope, resourceMetadata: string) {
  */
 const AMAZON_WHERE = 'Amazon shows a parcel\'s carrier and tracking ID only inside the user\'s Amazon account, under '
   + 'Your Orders, then Track package. Amazon\'s emails hold no tracking number, and an Amazon order number (three '
-  + 'groups of digits joined by dashes) is never one: never send it, and don\'t search the user\'s emails for Amazon orders.';
+  + 'groups of digits joined by dashes) is never one: never send it to add_parcels, and don\'t search the user\'s emails '
+  + 'for Amazon orders. keep_order takes it as the order\'s orderNumber.';
 /**
  * Amazon's Share tracking link, which its app makes for one parcel and people send to whoever waits for it: the
  * amazon-order carrier follows it without the account, and Amazon's short link to it is read for it.
@@ -622,6 +623,7 @@ function orderSummary(order: ApiParcelOrder) {
   return {
     id: order.id, title: order.label, note: order.note,
     ...order.from_shop ? { shop: order.from_shop.name } : {},
+    ...order.shop_order ? { orderNumber: order.shop_order } : {},
     ...order.ordered_on ? { ordered: order.ordered_on } : {},
     ...order.stage ? { stage: order.stage } : {},
     ...order.archived_at ? { archived: true } : {},
@@ -631,6 +633,11 @@ function orderSummary(order: ApiParcelOrder) {
 /** What a tool takes for an order's shop, day and stage (keep_order, update_order). */
 const ORDER_SHOP = z.string().max(MOST_SHOP_NAME_LENGTH).describe('The shop the order was placed with, as the user or '
   + 'the order email names it, such as "Amazon", "Temu" or "Zalando": Peek shows it in the shop\'s colours when it knows the shop');
+const ORDER_NUMBER = z.string().max(40).describe('The shop\'s own number for the order, as its confirmation email '
+  + 'or order page writes it, such as 402-1234567-1234567 at Amazon; not a tracking number. Peek keeps one order per '
+  + 'number: Import from shops in the Peek app keeps the orders it reads under theirs');
+/** A shop's order number as two compare: its letters and digits, in capitals, as keep_account_order compares them. */
+const orderNumberKey = (number: string) => number.toUpperCase().replace(/[^\p{L}\p{N}]/gu, '');
 const ORDER_DAY = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).describe('The day the order was placed, as YYYY-MM-DD');
 const ORDER_STAGE = z.enum(ORDER_STAGES).describe('How far the order has gone, as the shop shows it: ordered, preparing '
   + '(the shop is packing it), shipped (on its way without a tracking number yet), out_for_delivery, delivered or cancelled');
@@ -782,8 +789,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         + 'link that shows it to anyone who has it, only when the user asks, and stop_sharing_parcel stops it; '
         + 'archive_parcel puts one away and restore_parcel brings it back; delete_parcel deletes one for good, only when '
         + 'the user asks and confirms. An order with '
-        + 'no tracking number yet, as before the shop ships, is kept by its title with keep_order, with its shop, the day it '
-        + 'was ordered and its stage when known, update_order changes those as the shop moves it along, and a parcel\'s '
+        + 'no tracking number yet, as before the shop ships, is kept by its title with keep_order, with its shop, its order '
+        + 'number, the day it was ordered and its stage when known, update_order changes those as the shop moves it along, and a parcel\'s '
         + 'shop too, and add_order_number '
         + 'gives it its number later; list_parcels lists them as orders, rename_parcel and set_parcel_note change their '
         + 'title and note, and archive_parcel, restore_parcel and delete_parcel take them as they take parcels. Give add_parcels and keep_order '
@@ -938,7 +945,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     title: 'Keep an order without a tracking number',
     description: 'Keeps an order the user waits for that has no tracking number yet, as before the shop ships it, '
       + 'under a title such as the shop and what was ordered ("Shoes from Zalando"), with a note when the user gives '
-      + 'one, and the shop, the day it was ordered and its stage when you know them. Peek shows it beside the parcels, '
+      + 'one, and the shop, its order number, the day it was ordered and its stage when you know them. Give the order '
+      + 'number whenever the email or page shows it: an order Peek keeps already under it, as Import from shops in the '
+      + 'Peek app keeps the orders it reads, is that order, and takes what it lacks rather than being kept twice. Peek shows it beside the parcels, '
       + 'in its shop\'s colours, and counts it toward the account\'s parcel limit, but follows nothing until '
       + 'add_order_number gives it its tracking number. An order already kept under this title takes the shop, day '
       + 'and stage given and keeps its note; update_order changes the rest. When there is a tracking number, or a link to the shop\'s '
@@ -947,24 +956,37 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       title: z.string().min(1).max(80).describe('What to call the order, usually what was ordered, such as "Running shoes"'),
       note: z.string().max(1000).optional().describe('A note the user wants kept with the order, such as the size'),
       shop: ORDER_SHOP.optional(),
+      orderNumber: ORDER_NUMBER.optional(),
       ordered: ORDER_DAY.optional(),
       stage: ORDER_STAGE.optional(),
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('keep_order'),
-  }, allowed('keep_order', async ({ title, note, shop, ordered, stage }: {
-    title: string; note?: string; shop?: string; ordered?: string; stage?: typeof ORDER_STAGES[number];
+  }, allowed('keep_order', async ({ title, note, shop, orderNumber: givenNumber, ordered, stage }: {
+    title: string; note?: string; shop?: string; orderNumber?: string; ordered?: string; stage?: typeof ORDER_STAGES[number];
   }) => {
     const label = title.trim();
     if (!label) return refusal('An order needs a title.');
+    let number: string | null = null;
+    if (givenNumber?.trim()) {
+      try {
+        number = orderNumber(givenNumber, false);
+      } catch (error) {
+        if (!(error instanceof HttpError)) throw error;
+        return refusal(`Not kept: ${error.message}.`);
+      }
+    }
+    // An order kept under this title is this one, unless it holds another order number: then the number tells.
     const kept = (await accountOrders(service, caller.userId))
-      .find((order) => order.label.toLocaleLowerCase() === label.toLocaleLowerCase());
+      .find((order) => order.label.toLocaleLowerCase() === label.toLocaleLowerCase()
+        && (!number || !order.shop_order || orderNumberKey(order.shop_order) === orderNumberKey(number)));
     if (kept) {
       // What the call says of an order kept already is news of it, as update_order would give it: only what differs
       // changes, so a stage given again keeps its time.
       const name = shop?.trim() ? shopName(shop) : null;
       const changes = {
         ...name && name !== kept.from_shop?.name ? { shop: name } : {},
+        ...number && !kept.shop_order ? { shop_order: number } : {},
         ...ordered && ordered !== kept.ordered_on ? { ordered_on: ordered } : {},
         ...stage && stage !== kept.stage ? { stage } : {},
       };
@@ -982,13 +1004,22 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         + `${Object.keys(changes).length ? ', and now has what was given' : ''}.\n\n${JSON.stringify(value)}`);
     }
     let order;
+    let matched;
     try {
-      order = await createOrder(service, caller.userId, {
-        label, ...note?.trim() ? { note } : {}, ...shop?.trim() ? { shop } : {}, ...ordered ? { ordered_on: ordered } : {}, ...stage ? { stage } : {},
-      }, 'assistant');
+      ({ order, matched } = await createOrder(service, caller.userId, {
+        label, ...note?.trim() ? { note } : {}, ...shop?.trim() ? { shop } : {}, ...number ? { shop_order: number } : {},
+        ...ordered ? { ordered_on: ordered } : {}, ...stage ? { stage } : {},
+      }, 'assistant'));
     } catch (error) {
       if (!(error instanceof HttpError) || error.status >= 500) throw error;
       return refusal(error.status === 409 ? 'Not kept: the account follows as many parcels as it may.' : `Not kept: ${error.message}.`);
+    }
+    if (matched) {
+      // Kept already under its number, as an import keeps the orders it reads: it took what it lacked, kept its title.
+      const value = { order: orderSummary(order), outcome: 'known' };
+      return answer(value, `This order is already kept under order number ${order.shop_order ?? number}, as "${order.label}" `
+        + `(order ${order.id}): it now has what it lacked of what was given. rename_parcel gives it the title "${label}" `
+        + `if the user prefers it.\n\n${JSON.stringify(value)}`);
     }
     const value = { order: orderSummary(order), outcome: 'kept' };
     return answer(value, `Kept "${order.label}" as order ${order.id}: Peek shows it beside the parcels. Once the shop `
@@ -1038,7 +1069,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
   server.registerTool('update_order', {
     title: 'Update an order, or a parcel\'s shop',
     description: 'Changes one of the user\'s orders without a tracking number, kept with keep_order or in Peek: its '
-      + 'title, note, shop, the day it was ordered or its stage as the shop moves it along: preparing once the shop '
+      + 'title, note, shop, its order number, the day it was ordered or its stage as the shop moves it along: preparing once the shop '
       + 'packs it, shipped once it leaves without a tracking number, then delivered, or cancelled. forget removes what '
       + 'Peek should no longer show. It also changes or forgets the shop of a parcel that has a tracking number, whose '
       + 'stage comes from its carrier\'s scans. An empty shop forgets it too. order is the id keep_order gave or the '
@@ -1052,16 +1083,17 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       note: z.string().max(4000).optional().describe('The order\'s whole new note, at most 1,000 characters, replacing '
         + 'the one it has: read it with get_parcel first to add to it. set_parcel_note with "" deletes it'),
       shop: ORDER_SHOP.optional(),
+      orderNumber: ORDER_NUMBER.optional(),
       ordered: ORDER_DAY.optional(),
       stage: ORDER_STAGE.optional(),
-      forget: z.array(z.enum(['shop', 'ordered', 'stage'])).max(3).optional().describe('What Peek should no longer '
-        + 'show: "shop", "ordered" for the day it was ordered, "stage"'),
+      forget: z.array(z.enum(['shop', 'orderNumber', 'ordered', 'stage'])).max(4).optional().describe('What Peek should '
+        + 'no longer show: "shop", "orderNumber", "ordered" for the day it was ordered, "stage"'),
     }),
     annotations: { readOnlyHint: false, destructiveHint: true, idempotentHint: true, openWorldHint: false },
     _meta: security('update_order'),
-  }, allowed('update_order', async ({ order: named, title, note, shop: given, ordered, stage, forget = [] }: {
-    order: string; title?: string; note?: string; shop?: string; ordered?: string; stage?: typeof ORDER_STAGES[number];
-    forget?: Array<'shop' | 'ordered' | 'stage'>;
+  }, allowed('update_order', async ({ order: named, title, note, shop: given, orderNumber: number, ordered, stage, forget = [] }: {
+    order: string; title?: string; note?: string; shop?: string; orderNumber?: string; ordered?: string;
+    stage?: typeof ORDER_STAGES[number]; forget?: Array<'shop' | 'orderNumber' | 'ordered' | 'stage'>;
   }) => {
     // An empty title or note is none given, as assistants fill in what they leave out; forget says what goes.
     const shop = forget.includes('shop') ? '' : given;
@@ -1071,9 +1103,9 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       // carrier's scans give its stage.
       const parcel = await ownedRow(service, caller.userId, named);
       if (!parcel) return noSuchOrder(named);
-      if (ordered || stage || forget.some((what) => what !== 'shop')) {
-        return refusal('A parcel with a tracking number has no ordered day or stage here: its stage comes from its '
-          + 'carrier\'s scans. Give its shop alone.');
+      if (ordered || stage || number?.trim() || forget.some((what) => what !== 'shop')) {
+        return refusal('A parcel with a tracking number has no order number, ordered day or stage here: its stage '
+          + 'comes from its carrier\'s scans. Give its shop alone.');
       }
       if (title?.trim() || note?.trim()) {
         return refusal('A parcel with a tracking number takes only its shop here: rename_parcel names it and '
@@ -1091,11 +1123,13 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       ...title?.trim() ? { label: title } : {},
       ...note?.trim() ? { note } : {},
       ...shop !== undefined ? { shop: shop.trim() ? shop : null } : {},
+      ...forget.includes('orderNumber') ? { shop_order: null } : number?.trim() ? { shop_order: number } : {},
       ...forget.includes('ordered') ? { ordered_on: null } : ordered ? { ordered_on: ordered } : {},
       ...forget.includes('stage') ? { stage: null } : stage ? { stage } : {},
     };
     if (!Object.keys(changes).length) {
-      return refusal('Nothing to change: give the order\'s title, note, shop, the day it was ordered or its stage, or what to forget.');
+      return refusal('Nothing to change: give the order\'s title, note, shop, order number, the day it was ordered or its '
+        + 'stage, or what to forget.');
     }
     let changed;
     try {

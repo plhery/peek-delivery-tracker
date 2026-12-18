@@ -166,8 +166,8 @@ begin
       or has_function_privilege('authenticated', 'public.set_account_order_archived(uuid,uuid,boolean)', 'EXECUTE')
       or has_function_privilege('anon', 'public.set_account_order_archived(uuid,uuid,boolean)', 'EXECUTE')
       or not has_function_privilege('service_role', 'public.set_account_order_archived(uuid,uuid,boolean)', 'EXECUTE')
-      or has_function_privilege('authenticated', 'public.keep_account_order(uuid,text,text,text,date,text,boolean)', 'EXECUTE')
-      or not has_function_privilege('service_role', 'public.keep_account_order(uuid,text,text,text,date,text,boolean)', 'EXECUTE') then
+      or has_function_privilege('authenticated', 'public.keep_account_order(uuid,text,text,text,date,text,boolean,text)', 'EXECUTE')
+      or not has_function_privilege('service_role', 'public.keep_account_order(uuid,text,text,text,date,text,boolean,text)', 'EXECUTE') then
     raise exception 'Orders can be read or kept outside the server';
   end if;
 end;

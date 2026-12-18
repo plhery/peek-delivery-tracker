@@ -551,9 +551,10 @@ final class ParcelOrderTests: XCTestCase {
                        FromShop(id: nil, name: "Nordic Lamps"))
 
         let kept = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(
-            label: "Desk lamp", details: ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-08", stage: .preparing)))
+            label: "Desk lamp", details: ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-08", stage: .preparing,
+                                                          number: "402-0000000-0000001")))
         XCTAssertEqual(String(decoding: kept, as: UTF8.self),
-                       #"{"label":"Desk lamp","ordered_on":"2026-12-08","shop":"Amazon","stage":"preparing"}"#)
+                       #"{"label":"Desk lamp","ordered_on":"2026-12-08","shop":"Amazon","shop_order":"402-0000000-0000001","stage":"preparing"}"#)
         let undated = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(
             label: "Desk lamp", details: ShopOrderDetails(shop: "Amazon", orderedOn: nil, stage: .ordered)))
         XCTAssertEqual(String(decoding: undated, as: UTF8.self), #"{"label":"Desk lamp","shop":"Amazon","stage":"ordered"}"#)
@@ -563,12 +564,12 @@ final class ParcelOrderTests: XCTestCase {
         // A guest's order brought into the account: the same body, with all it holds and `from_device`; the service
         // dates its stage.
         let guests = ParcelOrder(id: Self.first, label: "Desk lamp", note: "Blue", createdAt: "2026-12-01T09:00:00.000Z",
-                                 fromShop: FromShop(id: nil, name: "Nordic Lamps"), orderedOn: "2026-12-08", stage: .shipped,
-                                 stageAt: "2026-12-02T09:00:00.000Z")
+                                 fromShop: FromShop(id: nil, name: "Nordic Lamps"), shopOrder: "NL-1234", orderedOn: "2026-12-08",
+                                 stage: .shipped, stageAt: "2026-12-02T09:00:00.000Z")
         let today = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-14T10:00:00Z"))
         let moved = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: guests, now: today))
         XCTAssertEqual(String(decoding: moved, as: UTF8.self),
-                       #"{"from_device":true,"label":"Desk lamp","note":"Blue","ordered_on":"2026-12-08","shop":"Nordic Lamps","stage":"shipped"}"#)
+                       #"{"from_device":true,"label":"Desk lamp","note":"Blue","ordered_on":"2026-12-08","shop":"Nordic Lamps","shop_order":"NL-1234","stage":"shipped"}"#)
         let bare = try JSONEncoder.deliveryTracker.encode(ParcelOrderKeep(moving: ParcelOrder(id: Self.first, label: "Tent", createdAt: "x")))
         XCTAssertEqual(String(decoding: bare, as: UTF8.self), #"{"from_device":true,"label":"Tent"}"#)
 

@@ -179,6 +179,7 @@ extension ParcelOrder {
         self.init(id: id, label: label, note: note, createdAt: createdAt)
         guard let details else { return }
         fromShop = FromShop.named(details.shop)
+        shopOrder = details.number
         orderedOn = details.orderedOn
         stage = details.stage
         stageAt = createdAt
@@ -382,15 +383,18 @@ enum ShopStopped {
     static func reset() { counted.removeAll() }
 }
 
-/// What a shop's import tells Peek of an order kept without a number: the shop's name, the day it was placed and its
-/// stage, which `POST /api/orders` takes as `shop`, `ordered_on` and `stage`.
+/// What a shop's import tells Peek of an order kept without a number: the shop's name, the day it was placed, its
+/// stage and the shop's own number for it, which `POST /api/orders` takes as `shop`, `ordered_on`, `stage` and
+/// `shop_order`. The service answers an order the account keeps already under that number rather than a second one.
 struct ShopOrderDetails: Equatable, Sendable {
     var shop: String
     var orderedOn: String?
     var stage: OrderStage
+    var number: String? = nil
 }
 
-/// The body of `POST /api/orders`: the order's name, its note, and its shop, day and stage where it has them. One a guest
+/// The body of `POST /api/orders`: the order's name, its note, and its shop, its number there, day and stage where it
+/// has them. One a guest
 /// kept on this iPhone goes with `from_device` as signing in brings it along, moved rather than kept, for the server's
 /// count and the analytics, and `archived` when the guest archived it. The generated request would send `ordered_on`
 /// and `from_device` as `orderedOn` and `fromDevice`.
@@ -398,6 +402,7 @@ struct ParcelOrderKeep: Encodable {
     let label: String
     var note: String? = nil
     var shop: String? = nil
+    var shopOrder: String? = nil
     var orderedOn: String? = nil
     var stage: OrderStage? = nil
     var fromDevice = false
@@ -407,6 +412,7 @@ struct ParcelOrderKeep: Encodable {
     init(label: String, details: ShopOrderDetails? = nil) {
         self.label = label
         shop = details?.shop
+        shopOrder = details?.number
         orderedOn = details?.orderedOn
         stage = details?.stage
     }
@@ -417,6 +423,7 @@ struct ParcelOrderKeep: Encodable {
         label = order.label
         note = order.note
         shop = order.fromShop?.name
+        shopOrder = ShopReading.orderNumber(order.shopOrder)
         orderedOn = order.orderedOn.flatMap { Self.recent($0, now: now) ? $0 : nil }
         stage = order.stage
         fromDevice = true
@@ -439,6 +446,7 @@ struct ParcelOrderKeep: Encodable {
 
     private enum CodingKeys: String, CodingKey {
         case label, note, shop, stage, archived
+        case shopOrder = "shop_order"
         case orderedOn = "ordered_on"
         case fromDevice = "from_device"
     }
@@ -448,6 +456,7 @@ struct ParcelOrderKeep: Encodable {
         try container.encode(label, forKey: .label)
         try container.encodeIfPresent(note, forKey: .note)
         try container.encodeIfPresent(shop, forKey: .shop)
+        try container.encodeIfPresent(shopOrder, forKey: .shopOrder)
         try container.encodeIfPresent(orderedOn, forKey: .orderedOn)
         try container.encodeIfPresent(stage, forKey: .stage)
         if fromDevice { try container.encode(true, forKey: .fromDevice) }

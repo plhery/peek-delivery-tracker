@@ -241,7 +241,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertNil(failure)
         XCTAssertEqual(added.parcels.map(\.number), ["TBA312345678901", "1Z999AA10123456784"])
         XCTAssertEqual(added.parcels.map(\.site), ["amazon.fr", "amazon.fr"])
-        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "Filtres à eau"])
+        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "2 items: Filtres à eau"])
         XCTAssertEqual(added.parcels.map(\.parcel.carrier)[1], .ups)
         // Only the parcel the server can't follow gets what its Track page said.
         XCTAssertEqual(added.readings.count, 1)
@@ -252,8 +252,9 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(reading.status?.stage, .delivered)
         // The lamp, not shipped yet, is kept as an order.
         XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
-        // With its shop, the day it was placed, and its Track page's "shipping soon" as being prepared.
-        XCTAssertEqual(added.orderDetails, [ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-12", stage: .preparing)])
+        // With its shop, its number there, the day it was placed, and its Track page's "shipping soon" as being prepared.
+        XCTAssertEqual(added.orderDetails, [ShopOrderDetails(shop: "Amazon", orderedOn: "2026-12-12", stage: .preparing,
+                                                             number: "402-0000000-0000002")])
         XCTAssertEqual(added.parcels.map(\.order), [nil, nil])
         // What went in shows as Already in Peek: nothing is left to add.
         XCTAssertEqual(read.done, [kettle.key, filters.key, lamp.key])
@@ -735,7 +736,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(read.done, [filters.key, lamp.key])
         XCTAssertNil(read.automaticFailure)
         XCTAssertEqual(added.parcels.map(\.number), ["1Z999AA10123456784"])
-        XCTAssertEqual(added.parcels.map(\.label), ["Filtres à eau"])
+        XCTAssertEqual(added.parcels.map(\.label), ["2 items: Filtres à eau"])
         XCTAssertEqual(added.orders.map(\.label), ["Lampe de bureau LED"])
         XCTAssertEqual(added.automatic, ["amazon.fr", "amazon.fr"])
         XCTAssertEqual(read.became, [filters.key: ShopImport(parcel: added.parcels[0].parcel.id),
@@ -937,7 +938,7 @@ final class ShopReadTests: XCTestCase {
         XCTAssertEqual(added.parcels.map(\.number), ["synth-kettle", "1Z999AA10123456784", "synth-lamp"])
         XCTAssertEqual(added.parcels.map(\.parcel.carrier), [.amazonOrder, .ups, .amazonOrder])
         XCTAssertEqual(added.parcels.map(\.url), [shareURL("synth-kettle"), nil, shareURL("synth-lamp")])
-        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "Filtres à eau", "Lampe de bureau LED"])
+        XCTAssertEqual(added.parcels.map(\.label), ["Bouilloire électrique 1,7 L", "2 items: Filtres à eau", "Lampe de bureau LED"])
         XCTAssertEqual(added.shared, ["amazon.fr", "amazon.fr"])
         XCTAssertTrue(added.orders.isEmpty)
         XCTAssertTrue(added.readings.isEmpty, "Peek's server follows them")

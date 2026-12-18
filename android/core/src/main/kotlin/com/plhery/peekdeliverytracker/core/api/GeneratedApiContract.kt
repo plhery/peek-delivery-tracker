@@ -12672,6 +12672,7 @@ data class ParcelOrder(
     val note: String? = null,
     @SerialName("created_at") val createdAt: String,
     @SerialName("from_shop") val fromShop: FromShop? = null,
+    @SerialName("shop_order") val shopOrder: String? = null,
     @SerialName("ordered_on") val orderedOn: String? = null,
     val stage: OrderStage? = null,
     @SerialName("stage_at") val stageAt: String? = null,
@@ -12688,6 +12689,7 @@ data class CreateParcelOrderRequest(
     val label: String,
     val note: String? = null,
     val shop: String? = null,
+    @SerialName("shop_order") val shopOrder: String? = null,
     @SerialName("ordered_on") val orderedOn: String? = null,
     val stage: OrderStage? = null,
     @SerialName("from_device") val fromDevice: Boolean? = null,
@@ -12699,6 +12701,7 @@ data class UpdateParcelOrderRequest(
     val label: String? = null,
     val note: String? = null,
     val shop: String? = null,
+    @SerialName("shop_order") val shopOrder: String? = null,
     @SerialName("ordered_on") val orderedOn: String? = null,
     val stage: OrderStage? = null,
 )

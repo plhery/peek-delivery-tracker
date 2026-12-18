@@ -3,7 +3,7 @@ title: CTT tracking: numbers, statuses and pickup in Portugal
 description: Track a CTT Portugal parcel (Seguir objeto): PT tracking numbers, status meanings, Locky & Loja CTT pickup deadlines, EU customs fees and CTT contact number.
 slug: ctt-tracking
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 CTT (CTT – Correios de Portugal) is Portugal's national postal service, alongside its express division CTT Expresso (separate from Spanish-run [CTT Express](carrier:ctt-express)). Track a postal or express parcel on [ctt.pt's Seguir objeto](https://www.ctt.pt/feapl_2/app/open/objectSearch/objectSearch.jspx?request_locale=pt) (available in English), in the CTT app, or by pasting the number in the box above. The tracking code arrives by CTT SMS or email, on a paper notice, or from the sender.
@@ -14,10 +14,10 @@ Most CTT codes are two letters for the product, nine digits and two letters for 
 
 | Shape (invented) | What it is |
 | --- | --- |
-| `RR000000005PT` | A CTT postal code. The last of the nine digits is a check digit. |
-| `RR000000005ES` | Same shape, another country: that country's post created it (here Spain's [Correos](carrier:correos-spain)). |
-| `0012340012345678901234` | 22 digits: on ctt.pt, a shipment that started in Spain. |
-| `0012340012345678901234001` | 25 digits. |
+| `RR482917367PT` | A CTT postal code. The last of the nine digits is a check digit. |
+| `RR482917367ES` | Same shape, another country: that country's post created it (here Spain's [Correos](carrier:correos-spain)). |
+| `0048290048291736051428` | 22 digits: on ctt.pt, a shipment that started in Spain. |
+| `0048290048291736051428001` | 25 digits. |
 
 The 22- and 25-digit shapes are also [CTT Express](carrier:ctt-express)'s, the Spanish-run courier between Spain and Portugal, with its own tracking on cttexpress.com.
 
@@ -70,7 +70,7 @@ Postal parcels can be extended up to 30 days. Bring the notice and an ID (Cartã
 
 CTT says some countries share international tracking late or not at all. For a stalled parcel, ask the sender, who bought the delivery from CTT; see [tracking that isn't updating](guide:tracking-not-updating).
 
-**Customs.** For parcels from outside the EU without VAT paid at purchase, you pay VAT plus CTT's €7 clearance fee (plus VAT) up to €150, and VAT, duties and €14 from €150 to €1,000. Since 1 July 2026 purchases up to €150 also pay €3 duty per product type. The €3 duty applies until 1 July 2028. Since 1 November 2026, a €2 EU handling fee per product type applies too, whatever the value, owed by whoever declares the goods to customs; VAT is added to it and, if it wasn't paid at checkout, you pay it when the parcel reaches Portugal. You have 20 days after arrival in Portugal; then it goes back to the sender for good. See [parcels held at customs](guide:customs).
+**Customs.** For parcels from outside the EU without VAT paid at purchase, you pay VAT plus CTT's €7 clearance fee (plus VAT) up to €150, and VAT, duties and €14 from €150 to €1,000. Since 1 July 2026 purchases up to €150 also pay €3 duty (+ VAT) per product type. The €3 duty applies until 1 July 2028. Since 1 November 2026, a €2 EU handling fee (+ VAT) per product type applies too, whatever the value, owed by whoever declares the goods to customs; if it wasn't paid at checkout, you pay it when the parcel reaches Portugal. You have 20 days after arrival in Portugal; then it goes back to the sender for good. See [parcels held at customs](guide:customs).
 
 **Complaints** go through CTT's contact form, the support line or a Loja or Ponto CTT, within one year of acceptance (national) or six months (international). CTT Expresso's conditions give the sender 8 days after delivery to claim for damage and 30 days for loss or delay.
 
@@ -78,7 +78,7 @@ CTT says some countries share international tracking late or not at all. For a s
 
 ## CTT customer service and contact number
 
-CTT's channels, as read on 11 October 2026:
+CTT's channels, as read on 18 December 2026:
 
 - **Phone** 21 047 16 16 (from abroad +351 21 047 16 16), working days 8:30 to 19:30, at landline rates. No English-language line is listed.
 - **Contact form** on [ctt.pt](https://www.ctt.pt/ajuda/particulares/apoio-ao-cliente/contactos/formulario-de-contacto); CTT replies weekdays 8:30 to 19:30.
@@ -89,13 +89,19 @@ CTT's channels, as read on 11 October 2026:
 
 ## Tracking CTT parcels with Peek
 
-[Peek](/) recognises CTT's postal codes (two letters, nine digits, `PT`, valid check digit) at once and reads them from CTT's tracking; ctt.pt links with `objects=` work too. With one digit wrong, the check digit no longer fits and Peek recognises no carrier, so check the number. Other CTT codes aren't read from CTT; Peek uses universal tracking services.
+[Peek](/) recognises CTT's 13-character postal codes (two letters, nine digits, `PT`, valid check digit) straight away ("Detected carrier") as **CTT Portugal** and reads them from CTT's tracking; tracking links from ctt.pt that carry the number work too. With one digit wrong, Peek says "This number’s check digit doesn’t add up.": check the number, or choose "Track it as typed". Peek can track only valid 13-character postal numbers at CTT Portugal; for any other number it says "CTT Portugal doesn’t issue numbers like this one". Other CTT codes aren't read from CTT directly; Peek follows them through tracking services.
 
-Peek shows the status and the newest 20 scans with a rough place (depot or point) on a map, plus CTT's status code. It drops the sender (the recipient's name, when CTT gives it, shows under "Recipient" only to whoever added the parcel, never on a shared link), and CTT gives no expected delivery day. Times are read on Lisbon time, or Azores time for the islands, and shown in your device's time zone.
+Filed under CTT Portugal before its first scan, a parcel shows "Waiting for CTT Portugal". If CTT still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to CTT Portugal yet."
 
-CTT Express's 22- and 25-digit numbers (`00`, four digits, `00`, then 14 digits, plus `001` for 25) go to CTT Express, which Peek lists separately: history without places, the expected delivery day, weight, delivery time and Spanish wordings such as `El envío fue entregado correctamente`.
+Peek shows the status and scan history with a rough place (depot or point) on a map. While CTT Portugal's own tracker answers, "Open the CTT Portugal website" opens the parcel on ctt.pt. It drops the sender (the recipient's name, when CTT gives it, shows under "Recipient" only to whoever added the parcel, never on a shared link), and Peek shows no expected delivery date. Times are read on Lisbon time, or Azores time for the islands, and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, or every 2 minutes from 6 a.m. local time on the day CTT scans the parcel out for delivery, while CTT's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. It can notify you when the status changes. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+[CTT Express](carrier:ctt-express) is listed separately in Peek: 25-digit codes (`0048290048291736051428001`, invented) are named CTT Express straight away, while 22-digit codes (`0048290048291736051428`, invented) are asked of [TIPSA](carrier:tipsa), [Austrian Post](carrier:austrian-post) and CTT Express together (TIPSA wins automatically if more than one answers). Under CTT Express, Peek shows history without places, the expected delivery day, weight, delivery time and Spanish wordings such as `El envío fue entregado correctamente`.
+
+While CTT Portugal's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day CTT scans the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+After four days without a new scan on a parcel at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since …"). Past "Label created", the parcel's page also shows "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from CTT Portugal" link; after three weeks without a new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Notifications can follow "Every scan", "Important steps" or "Delivery only". Peek can't contact CTT or the shop for you.
 
 ## Questions about CTT tracking
 
@@ -109,7 +115,7 @@ A Loja CTT (post office), Ponto CTT (partner shop), Cacifo Locky locker or Paysh
 
 ### What customs fees does CTT charge on non-EU parcels to Portugal?
 
-When VAT wasn't paid at checkout, you pay VAT plus CTT's €7 (+ VAT) clearance fee up to €150, or VAT, duties and €14 from €150 to €1,000, alongside the €3 EU duty per product type up to €150 (since 1 July 2026) and the €2 (+ VAT) EU handling fee per product type regardless of value (since 1 November 2026). Unpaid parcels return to the sender after 20 days.
+When VAT wasn't paid at checkout, you pay VAT plus CTT's €7 (+ VAT) clearance fee up to €150, or VAT, duties and €14 from €150 to €1,000, alongside the €3 (+ VAT) EU duty per product type up to €150 (since 1 July 2026) and the €2 (+ VAT) EU handling fee per product type regardless of value (since 1 November 2026). Unpaid parcels return to the sender after 20 days.
 
 ### Does CTT customer service speak English and what is the phone number?
 

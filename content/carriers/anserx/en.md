@@ -3,7 +3,7 @@ title: AnserX tracking: BTYCN...YQ codes, handoffs & contacts
 description: Track an AnserX (斑头雁) cross-border parcel from China: BTYCN...YQ waybills, BTY scan codes, local partner handoffs, customs and Shenzhen customer support.
 slug: anserx-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-18
 ---
 
 AnserX (*Shenzhen AnserX International Logistics Technology Co., Ltd.*, Chinese *斑头雁国际物流*), founded in 2018 and headquartered in Shenzhen, is a Chinese cross-border e-commerce logistics provider operating dedicated small-parcel lines from China to the United States, Europe (including the UK, France and Germany), Japan, Canada, Australia, Southeast Asia, Mexico, Nigeria and Saudi Arabia, alongside FBA air/sea freight (0–30 kg, max side 1.2 m) and overseas warehouses. You can track a shipment on [AnserX's OMS tracking portal](https://oms.anserx.com/tracking), or paste your waybill number into the box above.
@@ -48,7 +48,7 @@ AnserX's customers are the sellers who ship with it, so contact your seller firs
 
 ## AnserX customer service and contacts
 
-Official contacts published on [AnserX Contact Us](https://www.anserx.com/contact-us.html) and [anserx.com](https://www.anserx.com/):
+As read on 18 December 2026, official contacts published on [AnserX Contact Us](https://www.anserx.com/contact-us.html) and [anserx.com](https://www.anserx.com/):
 
 - **24-hour customer service hotlines (China):** `0755-2891 8474` and `0755-2868-5256` (online customer service `09:00–24:00` China time).
 - **Customer service email:** `bantouyankf@anserx.com`.
@@ -58,15 +58,19 @@ Official contacts published on [AnserX Contact Us](https://www.anserx.com/contac
 
 ## Track an AnserX parcel with Peek
 
-[Peek](/) automatically recognises `BTYCN` + 10 digits + `YQ` (`BTYCN4829173640YQ`, digits invented) as AnserX with high confidence, and also recognises pasted `oms.anserx.com/tracking?nos=` links. If you ever need to choose AnserX manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching "斑头雁" or "AnserX International Logistics" finds it too).
+[Peek](/) automatically names AnserX straight away ("Detected carrier") for `BTYCN` + 10 digits + `YQ` (`BTYCN4829173640YQ`, digits invented), and tracking links from oms.anserx.com that carry the number go straight to AnserX too. If you ever need to choose AnserX manually, tap "Change" while adding or "Change carrier" on the parcel screen (searching `斑头雁` or `AnserX International Logistics` finds it too). Peek can track only `BTYCN` + 10 digits + `YQ` at AnserX; for any other number it says "AnserX doesn’t issue numbers like this one".
 
-Peek reads AnserX's OMS tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the English scan wording (the Chinese when a scan has none), the city or hub without its postcode, and the destination country. The `BTY_` codes set the stage; no Peek app shows them. AnserX writes its own scans on Beijing time; the local carrier's relayed scans are dated on their place's time zone (Los Angeles's for a scan in Los Angeles, Mexico City's for one in Puebla), and Peek shows them all on your device's clock. When AnserX gives the delivery carrier's number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. A USPS barcode loses its routing ZIP prefix. Peek leaves out the customer account code and order reference; AnserX's tracker gives no estimated delivery date, weight, service name, delivery time of its own or proof-of-delivery photo.
+Before AnserX's first scan, the parcel shows "Waiting for AnserX". If AnserX still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to AnserX yet."
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 10 minutes; on the day AnserX shows `BTY_LASTMILE_DELIVERING`, every 2 minutes from 6 a.m. on the clock of the newest scan's place, while AnserX's own tracker answers. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When AnserX's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the out-for-delivery day. Once the parcel has moved to another carrier, that carrier's pace applies: with USPS, at most every 30 minutes, and hourly after a failed check. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Peek reads AnserX's OMS tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the English scan wording (the Chinese when a scan has none), the city or hub without its postcode, and the destination country. While AnserX's own tracker answers, "Open the AnserX website" opens the parcel on AnserX's tracker. AnserX writes its own scans on Beijing time; the local carrier's relayed scans are dated on their place's time zone (Los Angeles's for a scan in Los Angeles, Mexico City's for one in Puebla). Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
-When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from AnserX" link to AnserX's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+When AnserX gives the delivery carrier's number and Peek recognises that carrier, Peek checks that it has the parcel: the parcel then shows "Delivery with" and the carrier's name, and lists both numbers. A USPS barcode loses its routing ZIP prefix. Peek shows no expected delivery date, weight, separate delivery time or proof of delivery, and leaves out customer account codes and order references.
 
-You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs or contact AnserX or your local courier for you.
+While AnserX's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day AnserX shows `BTY_LASTMILE_DELIVERING`, from 6 a.m. on the clock of the newest scan's place, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. After 12 hours with only "Label created" or "Received by carrier", or two days without news, those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created".
+
+Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. Once the parcel has moved to another carrier, that carrier's pace applies: with USPS, at most every 30 minutes (through tracking services too), and hourly after a failed check. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend.", with a "Get help from AnserX" link to AnserX's contact page. After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." You can pick alert presets for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking updates only and cannot clear customs or contact AnserX or your local courier for you.
 
 ## Questions about AnserX tracking
 
@@ -89,7 +93,7 @@ Ask your online store or marketplace first for order issues and refunds. For car
 :::sources
 - [AnserX: Official Website](https://www.anserx.com/) – dedicated small-parcel lines, FBA 0–30 kg / 1.2 m limits, overseas warehouses and Shenzhen headquarters
 - [AnserX: About Us](https://www.anserx.com/about.html) – founded 2018, global routes (US, Europe, Japan, Southeast Asia, Russia, Australia) and smart routing platform
-- [AnserX: Contact Us](https://www.anserx.com/contact-us.html) – `bantouyankf@anserx.com`, `0755-2891 8474`, `0755-2868-5256`, online service `09:00–24:00` and Shenzhen address (help URL linked by Peek)
+- [AnserX: Contact Us](https://www.anserx.com/contact-us.html) – `bantouyankf@anserx.com`, `0755-2891 8474`, `0755-2868-5256`, online service `09:00–24:00` and Shenzhen address
 - [AnserX: OMS Tracking Portal](https://oms.anserx.com/tracking) – public tracking lookup
-- [Universal Parcel Scraper: anserx](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/anserx) – `BTYCN...YQ` detection, `oms.anserx.com/tracking?nos=` link rule, `BTY_*` scan codes, Beijing time for its own scans and each place's time zone for relayed ones, local `deliveryNo` extraction and help URL
+- [Universal Parcel Scraper: anserx](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/anserx) – `BTYCN...YQ` detection, `oms.anserx.com` tracking links, `BTY_*` scan codes, Beijing time for its own scans and each place's time zone for relayed ones, local delivery number extraction and contact page link
 :::

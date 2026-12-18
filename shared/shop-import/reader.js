@@ -462,7 +462,7 @@
         if (!known) {
           if (count >= MOST_PACKAGES) return;
           count += 1;
-          known = { order: order, shipment: shipment, item: null, index: null, track: null, items: [], status: textAt(shipped, box.status, 120) };
+          known = { order: order, shipment: shipment, item: null, index: null, track: null, items: [], status: textAt(shipped, box.status, 120) || textAt(entry, rule.status, 120) };
           if (key) seen[key] = known;
           found.packages.push(known);
         }

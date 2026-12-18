@@ -14,8 +14,8 @@ Alle SpeedPAK-Nummern, die bei Orange Connex nachgeschlagen wurden, hatten 28 Bu
 
 | Nummer | Was sie ist |
 | --- | --- |
-| `ES0000000000000000000000000N` | ES und 26 Buchstaben und Ziffern: SpeedPAK. |
-| `EE1234567890123456789012345X` | EE und 26 Buchstaben und Ziffern: ebenfalls SpeedPAK. |
+| `ES0000000000000000000000000N` | ES und 13 Ziffern, danach 13 Buchstaben oder Ziffern: SpeedPAK. |
+| `EE1234567890123456789012345X` | EE und 13 Ziffern, danach 13 Buchstaben oder Ziffern: ebenfalls SpeedPAK. |
 | `EE123456789CN` | Zwei Buchstaben, neun Ziffern, zwei Buchstaben: eine internationale Postnummer, keine SpeedPAK-Nummer. |
 
 Auf eBays Seiten für Verkäufer ist auch von SpeedPAK-Nummern mit EX oder EM am Anfang die Rede. Eine EX-Nummer mit 28 Zeichen verfolgt Peek als SpeedPAK: Bei den bisher gelesenen transportierte [DHL Express](carrier:dhl-express) das Paket auf der ganzen Strecke. EM-Nummern verfolgt Peek nicht als SpeedPAK.

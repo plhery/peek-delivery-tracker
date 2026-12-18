@@ -14,8 +14,8 @@ Każdy numer obsługiwany przez śledzenie SpeedPAK składa się z 28 wielkich l
 
 | Przykładowy numer | Co oznacza |
 | --- | --- |
-| `ES1000482910573649281047290N` | `ES` oraz 26 liter i cyfr: przesyłka SpeedPAK. |
-| `EE1000482910573649281047290X` | `EE` oraz 26 liter i cyfr: również przesyłka SpeedPAK. |
+| `ES1000482910573649281047290N` | `ES` oraz 13 cyfr, po nich 13 liter lub cyfr: przesyłka SpeedPAK. |
+| `EE1000482910573649281047290X` | `EE` oraz 13 cyfr, po nich 13 liter lub cyfr: również przesyłka SpeedPAK. |
 | `EE482910576CN` | Dwie litery, dziewięć cyfr z cyfrą kontrolną S10 i dwie litery: międzynarodowy numer pocztowy (tu [China Post](carrier:china-post)), a nie SpeedPAK. |
 
 Peek rozpoznaje jako SpeedPAK także 28-znakowe numery z prefiksem `EX` – w przesyłkach odczytanych dotąd pod tym formatem całą trasę od nadawcy do odbiorcy obsługiwał [DHL Express](carrier:dhl-express). Jeśli w zamówieniu brakuje numeru, Orange Connex zaleca kupującym skontaktować się bezpośrednio ze sprzedawcą na eBay lub platformie zakupu, aby potwierdzić wysyłkę. Pomocne wskazówki znajdziesz również w poradniku [gdzie znaleźć numer śledzenia](guide:find-tracking-number).

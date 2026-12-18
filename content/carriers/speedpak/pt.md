@@ -14,9 +14,9 @@ Todos os números SpeedPAK lidos no seguimento da Orange Connex têm 28 letras e
 
 | Número | O que é |
 | --- | --- |
-| `ES4829173640582917364058290N` | `ES` e 26 letras ou dígitos: SpeedPAK. |
-| `EE4829173640582917364058295X` | `EE` e 26 letras ou dígitos: também SpeedPAK. |
-| `EX4829173640582917364058291A` | `EX` e 26 letras ou dígitos: SpeedPAK (nos envios observados, transportados pela [DHL Express](carrier:dhl-express)). |
+| `ES4829173640582917364058290N` | `ES` e 13 dígitos, depois 13 letras ou dígitos: SpeedPAK. |
+| `EE4829173640582917364058295X` | `EE` e 13 dígitos, depois 13 letras ou dígitos: também SpeedPAK. |
+| `EX4829173640582917364058291A` | `EX` e 13 dígitos, depois 13 letras ou dígitos: SpeedPAK (nos envios observados, transportados pela [DHL Express](carrier:dhl-express)). |
 | `EE482917367CN` | Duas letras, nove dígitos, duas letras: código postal internacional, não SpeedPAK. |
 
 As páginas do eBay para vendedores referem também códigos SpeedPAK iniciados por `EM`, mas o Peek não segue números `EM` como SpeedPAK.

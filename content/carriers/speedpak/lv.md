@@ -14,9 +14,9 @@ Katrs Orange Connex izsekošanā nolasītais SpeedPAK numurs bija 28 burtus un c
 
 | Numurs | Kas tas ir |
 | --- | --- |
-| `ES4829173640582917364058290N` | `ES` un 26 burti un cipari: SpeedPAK. |
-| `EE4829173640582917364058295X` | `EE` un 26 burti un cipari: arī SpeedPAK. |
-| `EX4829173640582917364058291A` | `EX` un 26 burti un cipari: SpeedPAK. Līdz šim nolasītajos gadījumos visu ceļu pārvadāja [DHL Express](carrier:dhl-express). |
+| `ES4829173640582917364058290N` | `ES` un 13 cipari, pēc tam 13 burti vai cipari: SpeedPAK. |
+| `EE4829173640582917364058295X` | `EE` un 13 cipari, pēc tam 13 burti vai cipari: arī SpeedPAK. |
+| `EX4829173640582917364058291A` | `EX` un 13 cipari, pēc tam 13 burti vai cipari: SpeedPAK. Līdz šim nolasītajos gadījumos visu ceļu pārvadāja [DHL Express](carrier:dhl-express). |
 | `EE482917367CN` | Divi burti, deviņi cipari, divi burti: starptautisks pasta numurs, nevis SpeedPAK. |
 
 eBay lapās pārdevējiem minēti arī SpeedPAK numuri, kas sākas ar `EM`, taču Peek tos neizseko kā SpeedPAK.

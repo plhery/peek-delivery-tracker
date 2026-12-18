@@ -14,8 +14,8 @@ Tutti i numeri SpeedPAK letti sul tracking di Orange Connex avevano 28 lettere e
 
 | Numero | Che cos'è |
 | --- | --- |
-| `ES0000000000000000000000000N` | ES e 26 lettere e cifre: SpeedPAK. |
-| `EE1234567890123456789012345X` | EE e 26 lettere e cifre: anche questo è SpeedPAK. |
+| `ES0000000000000000000000000N` | ES e 13 cifre, poi 13 lettere o cifre: SpeedPAK. |
+| `EE1234567890123456789012345X` | EE e 13 cifre, poi 13 lettere o cifre: anche questo è SpeedPAK. |
 | `EE123456789CN` | Due lettere, nove cifre, due lettere: un numero postale internazionale, non SpeedPAK. |
 
 Le pagine di eBay per i venditori parlano anche di numeri SpeedPAK che cominciano con EX o EM. Peek traccia come SpeedPAK un numero EX di 28 caratteri: nei numeri letti finora, [DHL Express](carrier:dhl-express) ha portato il pacco per tutto il tragitto. I numeri EM non li traccia come SpeedPAK.

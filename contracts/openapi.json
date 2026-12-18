@@ -172394,6 +172394,13 @@
                 "type": "string",
                 "description": "The orders list."
               },
+              "ordersAlso": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Other paths the site serves the orders list at (AliExpress's phone page at /s/order/index, where a computer stays at the `orders` path): the apps and the reader take them as the orders list too, and open `orders`. Absent where the shop has none."
+              },
               "track": {
                 "type": "string",
                 "description": "A delivery's tracking page."

@@ -13243,6 +13243,7 @@ data class ShopImportRulesPaths(
     val signIn: List<String>,
     val checks: List<String>,
     val orders: String,
+    val ordersAlso: List<String>? = null,
     val track: String,
     val share: String,
     val language: String? = null,

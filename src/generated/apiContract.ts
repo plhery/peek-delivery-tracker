@@ -162851,6 +162851,7 @@ export interface ApiShopImportRules {
   "signIn": Array<string>;
   "checks": Array<string>;
   "orders": string;
+  "ordersAlso"?: Array<string>;
   "track": string;
   "share": string;
   "language"?: string;

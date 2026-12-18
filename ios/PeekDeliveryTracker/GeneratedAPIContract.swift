@@ -13239,6 +13239,7 @@ struct ShopImportRulesPaths: Codable, Equatable, Hashable, Sendable {
     var signIn: [String]
     var checks: [String]
     var orders: String
+    var ordersAlso: [String]? = nil
     var track: String
     var share: String
     var language: String? = nil

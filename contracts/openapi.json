@@ -172361,6 +172361,10 @@
             "type": "boolean",
             "description": "True: the apps offer a reader to send a page of the shop they can't read, masked (`POST /api/account/shop-import/samples`)."
           },
+          "computer": {
+            "type": "boolean",
+            "description": "True: the apps open the shop's site as a computer's browser, at a phone's size, where the site a phone's browser gets can't be read."
+          },
           "reason": {
             "type": "string"
           },

@@ -188,7 +188,7 @@ class ShopFinds {
             readEach(source, account, ::due) { read ->
                 if (newsSite == read.site.site) source.action("shop-import-bg-news-read", reason = read.site.site)
                 val page = try {
-                    source.shopPages.page(context, read.profile, read::keeps, read)
+                    source.shopPages.page(context, read.profile, read.rules.computer == true, read::keeps, read)
                 } catch (_: RuntimeException) {
                     null
                 }

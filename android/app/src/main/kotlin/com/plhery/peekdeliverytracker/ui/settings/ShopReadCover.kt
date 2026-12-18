@@ -921,7 +921,7 @@ private fun TextAction(text: String, tag: String, action: () -> Unit, enabled: B
 @SuppressLint("ViewConstructor") // Made in code alone.
 internal class ShopReadHolder(context: Context, private val read: ShopRead, pages: ShopWebPages, private val hidden: Boolean = false) : FrameLayout(context) {
     private val page: ShopWebPage? = try {
-        pages.page(context, read.profile, read::keeps, read)
+        pages.page(context, read.profile, read.rules.computer == true, read::keeps, read)
     } catch (_: RuntimeException) {
         null
     }

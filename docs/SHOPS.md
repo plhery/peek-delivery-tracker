@@ -23,7 +23,10 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
   gives a package's number, carrier and stage, take them from there: the apps then open no
   Track page for it. `read.orders.next` (a link) or `read.orders.more` (a token in the page's
   state) gives the next orders page; `read.track.share` says how the Track page's Share
-  button asks the shop for a share link, for a shop whose share links Peek's server follows. Compare with the other shops' files:
+  button asks the shop for a share link, for a shop whose share links Peek's server follows.
+  `"computer": true` opens the shop as a computer's browser at a phone's width, for a shop
+  whose phone pages can't be read (AliExpress sends a phone to an orders page that names no
+  order; Shein's phone pages have no `gbRawData`). Compare with the other shops' files:
   [reader.js](../shared/shop-import/reader.js) says what each field does.
 - [reader.js](../shared/shop-import/reader.js), the only **code**, ships inside the apps.
   Change it only when no rule can say what a page needs, and keep every other shop's tests
@@ -52,8 +55,9 @@ the same rules.
 ## Working on a shop with an agent
 
 1. **Sign in to the shop in your own browser.** The apps open the site a phone gets, so make
-   the window phone-sized with a phone's user agent (the browser's device toolbar does both).
-   The iPad and Mac apps get the computer's site.
+   the window phone-sized with a phone's user agent (the browser's device toolbar does both);
+   for a shop with `"computer": true`, phone-sized with the computer's own user agent.
+   The iPad app gets the computer's site.
 2. **Get the page to the agent.** An agent with a browser tool reads the page in your
    browser. Otherwise, save it yourself: in the developer tools, right-click `<html>` in
    Elements, Copy outer HTML, and paste it into a file **outside the repository**. Save the

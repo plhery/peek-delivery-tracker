@@ -226,6 +226,15 @@ class ShopImportTests {
         assertTrue(ApiJson.decodeFromString(ShopImportRules.serializer(), File("../../shared/shop-import/amazon.json").readText()).takesSamples)
     }
 
+    /** A shop's pages are a computer's only where its signed rules ask for them (`computer`). */
+    @Test
+    fun aComputersPagesAreAskedOnlyInTheSignedRules() {
+        assertNull(read(ShopTestSigning.shop(amazon)).first.shops.single().computer)
+        val computer = amazon.replace("\"enabled\": true,", "\"enabled\": true, \"computer\": true,")
+        assertEquals(true, read(ShopTestSigning.shop(computer)).first.shops.single().computer)
+        assertNull(read(ShopTestSigning.shop(amazon, unsigned = computer)).first.shops.single().computer)
+    }
+
     @Test
     fun aShopWhoseRulesDontVerifyDropsOut() {
         val tampered = ShopTestSigning.shop(amazon, signedRules = amazon.replace("amazon.fr", "amazon.de"))

@@ -2,9 +2,10 @@
   "shop": "aliexpress",
   "name": "AliExpress",
   "schema": 1,
-  "version": "2026-12-16.1",
+  "version": "2026-12-18.1",
   "enabled": true,
   "samples": true,
+  "computer": true,
   "paths": {
     "signIn": [
       "/p/ug-login-page/login.html"

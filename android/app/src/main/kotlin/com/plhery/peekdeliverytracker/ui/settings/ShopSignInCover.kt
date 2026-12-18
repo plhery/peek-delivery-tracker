@@ -130,9 +130,10 @@ interface ShopWebPage {
 interface ShopWebPages {
     /**
      * A page in [context] with the web data of [profile] alone, whose main frame stays where [keeps] allows, telling
-     * [events] what it hears. Throws where no WebView can be made.
+     * [events] what it hears; [computer] where the shop's rules ask for a computer's pages (`computer`), which it tells
+     * the shop it is. Throws where no WebView can be made.
      */
-    fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage
+    fun page(context: Context, profile: String, computer: Boolean, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage
 
     /**
      * Forgets the sign-in in [profile] now, on a site disconnected: its cookies and storage, or, where the WebView has
@@ -441,7 +442,7 @@ private fun ShopBar(frame: ShopFrame, close: () -> Unit, modifier: Modifier) {
 @SuppressLint("ViewConstructor") // Made in code alone.
 private class ShopPageHolder(context: Context, private val frame: ShopFrame, pages: ShopWebPages) : FrameLayout(context) {
     private val page: ShopWebPage? = try {
-        pages.page(context, frame.profile, frame::keeps, frame)
+        pages.page(context, frame.profile, frame.rules.computer == true, frame::keeps, frame)
     } catch (_: RuntimeException) {
         frame.failed()
         null

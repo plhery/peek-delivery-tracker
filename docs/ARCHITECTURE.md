@@ -922,7 +922,10 @@ Key server modules:
     profile, left out of backups and device transfers; on iPhone, iPad and Mac a website
     data store named for the account and site, left out of the iPhone's and iPad's backups.
     The Mac's pages give the shop an iPhone web view's user agent and an iPhone's width, so
-    the shop serves the phone pages the rules are written for (`ShopWebLook`).
+    the shop serves the phone pages the rules are written for (`ShopWebLook`). A shop whose
+    phone pages can't be read (`computer` in its rules: AliExpress's phone orders page names
+    no order, Shein's has no `gbRawData`) gets a computer browser's user agent on every
+    device instead, still at the phone's width.
     The sign-in page stays on the site's hosts over https (links off them that the reader
     follows open in the browser) and runs none of Peek's scripts until it reaches the rules'
     orders page without an error (the shop's robot page) or a failed load. Some shops serve

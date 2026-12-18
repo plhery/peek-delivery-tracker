@@ -162846,6 +162846,7 @@ export interface ApiShopImportRules {
   "version": string;
   "enabled": boolean;
   "samples"?: boolean;
+  "computer"?: boolean;
   "reason"?: string;
   "paths"?: {
   "signIn": Array<string>;

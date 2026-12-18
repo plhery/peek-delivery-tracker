@@ -520,6 +520,24 @@ final class ShopSignInTests: XCTestCase {
         #endif
     }
 
+    /// A shop whose phone pages can't be read (`computer`: AliExpress sends a phone to an orders page that names no order)
+    /// is told a Mac's web view on every device, at an iPhone's size on the Mac.
+    func testAShopAskingForAComputersPagesIsToldAMacsWebView() throws {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let aliexpress = ShopTestSigning.rules(try String(contentsOf: root.appendingPathComponent("shared/shop-import/aliexpress.json"), encoding: .utf8))
+        XCTAssertEqual(aliexpress.computer, true)
+        XCTAssertNil(amazon.computer)
+        let site = try XCTUnwrap(aliexpress.sites.first)
+        let frame = ShopFrame(rules: aliexpress, site: site, account: one, count: { _ in }, open: { _ in }, connected: {})
+        for asPhone in [true, false] {
+            let page = WebKitShopPage(owner: frame, asPhone: asPhone)
+            XCTAssertEqual(page.web.customUserAgent, ShopWebLook.computerUserAgent)
+            XCTAssertEqual(page.web.frame.size, asPhone ? ShopWebLook.phoneSize : .zero)
+        }
+        XCTAssertTrue(ShopWebLook.computerUserAgent.hasPrefix("Mozilla/5.0 (Macintosh; Intel Mac OS X "))
+        XCTAssertFalse(ShopWebLook.computerUserAgent.contains("Mobile"))
+    }
+
     /// A guest's Import from shops goes to the account they sign in to on this device: each site the account hasn't
     /// connected is the account's as it stood, with the guest's sign-in to it, so the shop doesn't ask again; one it has
     /// stays its own, and the guest's sign-in to it goes. The lines join the account's, the account's own kept. The next

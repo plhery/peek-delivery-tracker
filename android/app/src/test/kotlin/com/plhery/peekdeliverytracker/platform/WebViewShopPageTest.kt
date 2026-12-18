@@ -78,6 +78,27 @@ class WebViewShopPageTest {
         assertEquals("https://www.shop.example/orders", shadowOf(web).lastLoadedUrl)
     }
 
+    /**
+     * A shop whose phone pages can't be read (`computer` in its rules) is told a computer's Chrome of the WebView's
+     * version; any other keeps the WebView's own user agent.
+     */
+    @Test
+    fun aShopAskingForAComputersPagesIsToldAComputersChrome() {
+        val phone = web.settings.userAgentString
+        shopPage(web, "profile", keeps, events, profiles)
+        assertEquals(phone, web.settings.userAgentString)
+        val computer = WebView(context)
+        shopPage(computer, "profile", keeps, events, profiles, computer = true)
+        assertEquals(computerUserAgent(phone), computer.settings.userAgentString)
+        assertEquals(
+            "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36",
+            computerUserAgent(
+                "Mozilla/5.0 (Linux; Android 16; Pixel 9 Build/BP2A.250605.031; wv) AppleWebKit/537.36 (KHTML, like Gecko) " +
+                    "Version/4.0 Chrome/143.0.7499.34 Mobile Safari/537.36",
+            ),
+        )
+    }
+
     @Test
     fun theMainFrameStaysOnTheSiteAndALinkTheReaderFollowedOffItOpensInTheBrowser() {
         val client = ShopClient(keeps, events)

@@ -431,6 +431,7 @@ class ShopImportSettingsTest {
         assertEquals(1, source.shopPages.made.size)
         assertEquals(shopProfile(UUID(0, 7), "amazon.fr"), page.profile)
         assertEquals(listOf("https://www.amazon.fr/your-orders/orders"), page.loads)
+        assertFalse(page.computer)
         assertEquals(text("shopImport.frameLine"), words(SHOP_SIGN_IN_LINE))
         assertEquals("www.amazon.fr", words(SHOP_SIGN_IN_HOST))
         // The main frame stays on the site, over https.
@@ -438,6 +439,12 @@ class ShopImportSettingsTest {
         assertFalse(page.keeps("http://www.amazon.fr/ap/signin"))
         assertFalse(page.keeps("https://www.amazon.de/ap/signin"))
         assertFalse(page.keeps("https://example.com/"))
+    }
+
+    /** A shop whose phone pages can't be read (`computer` in its rules) has its page tell it it is a computer's. */
+    @Test
+    fun aShopAskingForAComputersPagesHasOne() {
+        assertTrue(signIn(rules = amazon().copy(computer = true)).computer)
     }
 
     /**

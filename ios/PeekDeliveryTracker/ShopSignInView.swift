@@ -138,10 +138,13 @@ private struct ShopPageView: ShopPageRepresentable {
 
 /// How Peek's web views of a shop's site look to the shop. On the Mac as on an iPhone: the iPhone's user agent, so the
 /// shop serves the phone pages its rules and the shop reader are written and tested against, and an iPhone's size for
-/// a read's page out of sight (`shopReadPageSize`).
+/// a read's page out of sight (`shopReadPageSize`). A shop whose rules ask for a computer's pages (`computer`: the phone
+/// pages can't be read) is told a Mac's web view on every device, at the same size.
 enum ShopWebLook {
     /// What WKWebView says it is on an iPhone.
     static let phoneUserAgent = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148"
+    /// What WKWebView says it is on a Mac, and on an iPad.
+    static let computerUserAgent = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko)"
     /// An iPhone's screen, in points.
     static let phoneSize = CGSize(width: 430, height: 932)
     #if os(macOS)
@@ -184,14 +187,19 @@ final class WebKitShopPage: NSObject, ShopWebPage, WKNavigationDelegate, WKUIDel
     private var pageIsError = false
     private var watching: [NSKeyValueObservation] = []
 
-    /// `asPhone`: the page shows the shop an iPhone's (`ShopWebLook`), as on the Mac.
+    /// `asPhone`: the page shows the shop an iPhone's (`ShopWebLook`), as on the Mac; a computer's where the owner's
+    /// rules ask for one.
     init(owner: any ShopPageOwner, asPhone: Bool = ShopWebLook.onMac) {
         frame = owner
         let configuration = WKWebViewConfiguration()
         configuration.websiteDataStore = WKWebsiteDataStore(forIdentifier: owner.store)
         configuration.preferences.javaScriptCanOpenWindowsAutomatically = false
         web = WKWebView(frame: asPhone ? CGRect(origin: .zero, size: ShopWebLook.phoneSize) : .zero, configuration: configuration)
-        if asPhone { web.customUserAgent = ShopWebLook.phoneUserAgent }
+        if owner.rules.computer == true {
+            web.customUserAgent = ShopWebLook.computerUserAgent
+        } else if asPhone {
+            web.customUserAgent = ShopWebLook.phoneUserAgent
+        }
         super.init()
         #if os(macOS)
         web.appearance = NSAppearance(named: .aqua)

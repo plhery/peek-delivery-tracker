@@ -53,6 +53,8 @@ describe('the rules', () => {
     expect(() => checkShopRules({ ...amazon, codes: { SHIPPED: 'flying' } })).toThrow('codes');
     expect(() => checkShopRules({ ...amazon, sites: [{ site: 'amazon.fr', hosts: ['www.amazon.fr'], enabled: false }] })).toThrow('says why');
     expect(() => checkShopRules({ ...amazon, sites: [...amazon.sites, amazon.sites[0]] })).toThrow('twice');
+    expect(() => checkShopRules({ ...amazon, computer: true })).not.toThrow();
+    expect(() => checkShopRules({ ...amazon, computer: 'yes' })).toThrow('computer must be true or false');
     // Each page path the apps' contract requires, without which they drop the shop.
     const contract = JSON.parse(readFileSync(join(__dirname, '../../../contracts/openapi.json'), 'utf8')) as {
       components: { schemas: { ShopImportRules: { properties: { paths: { required: string[] } } } } };

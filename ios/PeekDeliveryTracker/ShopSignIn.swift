@@ -327,6 +327,8 @@ extension ShopWebEvents {
 /// store's cookies and storage, starts at `start`, and goes where `navigation` lets it.
 @MainActor
 protocol ShopPageOwner: ShopWebEvents {
+    /// The shop's rules, which say what the page tells the shop it is (`computer`).
+    var rules: ShopImportRules { get }
     /// The data store the page keeps its cookies and storage in.
     var store: UUID { get }
     /// Where the page starts.

@@ -127,9 +127,9 @@ class FakeShopWebPages : ShopWebPages {
     var sharing: ((String) -> String?)? = null
     var shared: ((String) -> String?)? = null
 
-    override fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
+    override fun page(context: Context, profile: String, computer: Boolean, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         if (failing) throw IllegalStateException("No WebView.")
-        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared) { reading }.also { made += it }
+        return FakeShopWebPage(View(context), profile, keeps, events, shop, sampled, masked, sharing, shared, computer) { reading }.also { made += it }
     }
 
     /** The profiles forgotten, in order. */
@@ -162,6 +162,8 @@ class FakeShopWebPage(
     private val masked: (Int) -> Boolean = { true },
     private val sharing: ((String) -> String?)? = null,
     private val shared: ((String) -> String?)? = null,
+    /** Whether the page tells the shop it is a computer's browser, as the shop's rules ask. */
+    val computer: Boolean = false,
     private val reading: () -> String? = { null },
 ) : ShopWebPage {
     val loads = mutableListOf<String>()

@@ -37,9 +37,9 @@ import kotlin.math.roundToInt
  * else the WebView's default profile. The page is always light, as the shop draws it for a light browser.
  */
 object WebViewShopPages : ShopWebPages {
-    override fun page(context: Context, profile: String, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
+    override fun page(context: Context, profile: String, computer: Boolean, keeps: (String) -> Boolean, events: ShopWebEvents): ShopWebPage {
         val web = WebView(ContextThemeWrapper(context, android.R.style.Theme_Material_Light_NoActionBar))
-        return shopPage(web, profile, keeps, events, WebViewShopProfiles)
+        return shopPage(web, profile, keeps, events, WebViewShopProfiles, computer)
     }
 
     /**
@@ -106,9 +106,19 @@ private object WebViewShopProfiles : ShopProfiles {
 }
 
 /**
+ * What a computer's Chrome of the WebView's version says it is, for a shop whose phone pages can't be read: the
+ * WebView's own user agent, [phone], names its Chrome.
+ */
+internal fun computerUserAgent(phone: String): String {
+    val chrome = Regex("Chrome/(\\d+)").find(phone)?.groupValues?.get(1) ?: "131"
+    return "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/$chrome.0.0.0 Safari/537.36"
+}
+
+/**
  * [web] in [profile] (before anything else touches it, as a profile must be set), with a browser's defaults where they
  * matter to a shop's sign-in: JavaScript, DOM storage and cookies on, pinch to zoom; no file or content access and no
- * other window, so a link that would open one opens in the frame, where its client decides. Never darkened. Where
+ * other window, so a link that would open one opens in the frame, where its client decides. Never darkened. With
+ * [computer], it tells the shop it is a computer's Chrome ([computerUserAgent]), still at the phone's width. Where
  * anything here throws, [web] is destroyed, rather than left holding the window, and the error thrown.
  */
 // The shop's sign-in is a script; the WebView keeps its main frame on the shop's site.
@@ -119,6 +129,7 @@ internal fun shopPage(
     keeps: (String) -> Boolean,
     events: ShopWebEvents,
     profiles: ShopProfiles,
+    computer: Boolean = false,
 ): ShopWebPage {
     val client = ShopClient(keeps, events)
     try {
@@ -133,6 +144,7 @@ internal fun shopPage(
             setSupportZoom(true)
             builtInZoomControls = true
             displayZoomControls = false
+            if (computer) userAgentString = computerUserAgent(userAgentString)
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             web.settings.isAlgorithmicDarkeningAllowed = false

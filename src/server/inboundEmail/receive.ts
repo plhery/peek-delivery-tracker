@@ -325,6 +325,7 @@ export async function addFromMail(
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
     addedBy: { by: 'email' }, skipDeleted: true, shop: reading.shop ?? null,
     emailPostcode: emailPostcode(mail, reading),
+    parcelCarriers: mail.parcelCarriers,
     ...(linksOnly ? {} : {
       redirectLinks: mail.redirectLinks,
       ...orderConfirmation ? { orderConfirmation: true } : {},

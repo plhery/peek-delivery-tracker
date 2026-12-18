@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { POST as reread } from '../../app/api/inbound/reread/route';
@@ -67,6 +68,18 @@ async function posted(body: unknown, { recipient = 'reread', secret = SECRET } =
 }
 
 describe('a kept email read again', () => {
+  it('previews the carrier in ParcelDelivery metadata and imports it on apply', async () => {
+    const db = kept(readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url)), 1);
+    expect(await (await posted({ id: 7 })).json()).toMatchObject({
+      applied: false, numbers: [{ carrier: 'budbee', outcome: 'new' }],
+    });
+    expect(db.create).not.toHaveBeenCalled();
+    expect(await (await posted({ id: 7, apply: true })).json()).toMatchObject({
+      applied: true, numbers: [{ carrier: 'budbee', outcome: 'added' }],
+    });
+    expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, '1704000000007', 'H&M', 'budbee', null, null);
+  });
+
   it('says what an email would add, by carrier and without its numbers, and adds nothing in a dry run', async () => {
     const db = kept(shipped, 72);
     const response = await posted({ id: 7 });

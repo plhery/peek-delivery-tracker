@@ -1,0 +1,16 @@
+From: H&M <shipping@hm.example.test>
+To: add+abcdefghijklmnop@in.example.com
+Subject: Your order has shipped
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+  <div itemscope itemtype="http://schema.org/ParcelDelivery">
+    <div itemprop="carrier" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="Budbee">
+    </div>
+    <meta itemprop="trackingNumber" content="1704000000007">
+    <link itemprop="trackingUrl" href="https://track.budbee.com/sv/1704000000007/verify">
+  </div>
+  <p>Tracking number: 1704000000007</p>
+</body></html>

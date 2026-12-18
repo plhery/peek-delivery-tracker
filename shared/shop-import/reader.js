@@ -447,7 +447,8 @@
         if (shipped === null || typeof shipped !== 'object') return;
         if (box.unshipped && each(shipped, box.unshipped)[0] === true) return;
         var named = onSite(textAt(shipped, box.track, 2000));
-        var track = named && under(pathOf(named), paths.track) ? named.href : null;
+        var overview = named && !under(pathOf(named), paths.track) ? overviewTrack(named) : null;
+        var track = named && under(pathOf(named), paths.track) ? named.href : overview ? overview.href : null;
         var number = null;
         each(shipped, box.number).some(function (value) {
           number = numberOf(typeof value === 'number' ? String(value) : clean(value, 120));

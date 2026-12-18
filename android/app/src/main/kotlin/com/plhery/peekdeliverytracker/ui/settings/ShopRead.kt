@@ -790,7 +790,7 @@ internal class ShopRead(
      * found in Peek is ([describe]); without either, an order. This device keeps what it became.
      */
     private suspend fun addOne(source: DeliveriesSource, pick: ShopPick, order: ShopPickOrder, label: String? = null, kept: UUID? = null) {
-        val name = label ?: shopLabel(pick, order, rules.name)
+        val name = label ?: shopLabel(pick, order, rules.name, source.localizer)
         val share = pick.share
         if (share != null) {
             val found = linked(source, share)
@@ -814,8 +814,9 @@ internal class ShopRead(
         if (number == null) {
             // An order kept already waits on for its number.
             if (kept != null) throw IllegalStateException("No number yet")
-            // The order says which shop it is from, when it was placed and how far the shop has it, when its page says.
-            val shop = ShopOrder(rules.name, order.placed, order.stage ?: OrderStage.Ordered)
+            // The order says which shop it is from, when it was placed, how far the shop has it, when its page says, and
+            // the shop's number for it, under which the server answers the order the account keeps already.
+            val shop = ShopOrder(rules.name, order.placed, order.stage ?: OrderStage.Ordered, order.order)
             val id = source.keepOrder(name, shop).id
             imports.order(account, site.site, pick.key, id)
             became[pick.key] = ShopImport(order = id.toString())

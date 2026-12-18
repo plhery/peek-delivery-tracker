@@ -36,6 +36,7 @@ import com.plhery.peekdeliverytracker.core.FriendsClient
 import com.plhery.peekdeliverytracker.core.FriendsStore
 import com.plhery.peekdeliverytracker.core.GivenPostcode
 import com.plhery.peekdeliverytracker.core.ImportChargesPreview
+import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.MaintenanceNotice
 import com.plhery.peekdeliverytracker.core.NativeRoute
 import com.plhery.peekdeliverytracker.core.PushKind
@@ -426,6 +427,9 @@ interface DeliveriesSource {
 
     /** `localizer.errorMessage(error)`. */
     fun errorMessage(error: Throwable): String
+
+    /** The app's words, in the language it shows, for what is named away from a screen (Import from shops' names). */
+    val localizer: Localizer
 
     /** Leaves the demo for the first screen. */
     fun showWelcome()
@@ -888,6 +892,8 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
     override val asksParcelFeedback: Boolean get() = container.configuration.asksParcelFeedback
 
     override fun errorMessage(error: Throwable): String = container.localizer.errorMessage(error)
+
+    override val localizer: Localizer get() = container.localizer
 
     override fun showWelcome() = container.session.showWelcome()
 

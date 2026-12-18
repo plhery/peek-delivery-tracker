@@ -126,7 +126,7 @@ class ShopBackgroundReads(context: Context, parameters: WorkerParameters) : Coro
                     val (pick, order) = onTheWay.single()
                     val carrier = pick.number?.takeIf { pick.share == null && !pick.byShop }?.let { shopCarrier(it, pick.carrier) }
                         ?.takeIf { it != CarrierId.Unknown }
-                    localizer.text("shopImport.bg.addedOne", mapOf("name" to shopLabel(pick, order, shop))) to if (carrier == null) {
+                    localizer.text("shopImport.bg.addedOne", mapOf("name" to shopLabel(pick, order, shop, localizer))) to if (carrier == null) {
                         localizer.text("shopImport.bg.addedOne.shop", mapOf("shop" to shop))
                     } else {
                         val name = CarrierCatalog.shared.info(carrier, localizer.language).displayName
@@ -134,7 +134,7 @@ class ShopBackgroundReads(context: Context, parameters: WorkerParameters) : Coro
                     }
                 }
                 else -> localizer.text("shopImport.bg.newParcels.many", mapOf("count" to onTheWay.size, "shop" to shop)) to
-                    shopAddedNames(onTheWay.map { (pick, order) -> shopLabel(pick, order, shop) }, localizer)
+                    shopAddedNames(onTheWay.map { (pick, order) -> shopLabel(pick, order, shop, localizer) }, localizer)
             }
             return mapOf("title" to title, "body" to body, "kind" to NativeRoute.SHOP_FOUND, "shop_site" to read.site.site)
         }

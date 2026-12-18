@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.CreateParcelOrderRequest
@@ -86,6 +87,43 @@ class ParcelOrdersTests {
             Json.parseToJsonElement("""{"label":"Running shoes","shop":"Amazon","ordered_on":"2026-10-26","stage":"preparing"}"""),
             Json.parseToJsonElement(transport.requests.single().text().orEmpty()),
         )
+    }
+
+    @Test
+    fun anOrderFromAShopSendsTheShopsNumberForItWhereKnown() = runTest {
+        val transport = serving(jsonResponse(201, shoesJson))
+        val shop = ShopOrder("Amazon", LocalDate.of(2026, 10, 26), OrderStage.Preparing, " 402-1234567-1234567 ")
+        client(transport).parcelOrdersClient().keep("Running shoes", shop)
+        client(transport).parcelOrdersClient().move("Running shoes", null, shop)
+        // One the service wouldn't take goes without.
+        client(transport).parcelOrdersClient().keep("Running shoes", shop.copy(number = "A-1"))
+
+        val (kept, moved, without) = transport.requests.map { Json.parseToJsonElement(it.text().orEmpty()) }
+        assertEquals(
+            Json.parseToJsonElement("""{"label":"Running shoes","shop":"Amazon","shop_order":"402-1234567-1234567","ordered_on":"2026-10-26","stage":"preparing"}"""),
+            kept,
+        )
+        assertEquals(
+            Json.parseToJsonElement(
+                """{"label":"Running shoes","shop":"Amazon","shop_order":"402-1234567-1234567","ordered_on":"2026-10-26","stage":"preparing","from_device":true}""",
+            ),
+            moved,
+        )
+        assertEquals(Json.parseToJsonElement("""{"label":"Running shoes","shop":"Amazon","ordered_on":"2026-10-26","stage":"preparing"}"""), without)
+        // The answer reads the number the order is kept under.
+        assertEquals(
+            "402-1234567-1234567",
+            ApiJson.decodeFromString(ParcelOrder.serializer(), shoesJson.dropLast(1) + ""","shop_order":"402-1234567-1234567"}""").shopOrder,
+        )
+    }
+
+    @Test
+    fun aShopsNumberIsKeptAsTheServiceTakesIt() {
+        val now = Instant.parse("2026-12-13T12:00:00Z")
+        assertEquals("402-1234567-1234567", ShopOrder("Amazon", number = " 402-1234567-1234567\n").kept(now)?.number)
+        assertEquals("PO1234", ShopOrder.number("PO1234"))
+        assertEquals("9".repeat(40), ShopOrder.number("9".repeat(40)))
+        for (refused in listOf(null, "", "   ", "9".repeat(41), "A-12", "ABCDEFGH", "#1 2", "١٢٣٤٥", "ÉÉÉ1")) assertNull(refused, ShopOrder.number(refused))
     }
 
     @Test
@@ -212,6 +250,9 @@ class ParcelOrdersTests {
         var restoreFailure: Exception? = null
         val requests = mutableListOf<String>()
 
+        /** What the service answers a kept order with where it keeps one already under the shop's number. */
+        var already: ParcelOrder? = null
+
         override suspend fun list(): List<ParcelOrder> {
             requests += "list"
             failure?.let { throw it }
@@ -220,6 +261,7 @@ class ParcelOrdersTests {
 
         override suspend fun keep(label: String, shop: ShopOrder?): ParcelOrder {
             requests += "keep" + (shop?.let { " $it" } ?: "")
+            already?.let { return it }
             val order = ParcelOrder(UUID(0, 9), label, null, "2026-10-29T10:00:00.000Z")
             orders = orders + order
             return order
@@ -311,6 +353,20 @@ class ParcelOrdersTests {
         store.read(reader)
         store.keep(reader, "Desk lamp")
         assertEquals(listOf("Running shoes", "Desk lamp"), store.orders(reader).map { it.label })
+    }
+
+    /** An order the account keeps already under the shop's number (the assistant's) is answered: its card is not doubled. */
+    @Test
+    fun anOrderTheAccountKeepsAlreadyTakesThePlaceOfItsCard() = runTest {
+        val client = FakeClient().apply { orders = listOf(shoes, lamp) }
+        val store = ParcelOrdersStore(client)
+        store.show(reader)
+        store.read(reader)
+        val answered = lamp.copy(fromShop = FromShop(ShopId.Amazon, "Amazon"), shopOrder = "402-1234567-1234567", stage = OrderStage.Preparing)
+        client.already = answered
+        val kept = store.keep(reader, "3 items: Desk lamp", ShopOrder("Amazon", stage = OrderStage.Preparing, number = "402-1234567-1234567"))
+        assertEquals(answered, kept)
+        assertEquals(listOf(shoes, answered), store.orders(reader))
     }
 
     @Test
@@ -602,12 +658,19 @@ class ParcelOrdersTests {
         assertEquals(OrderStage.Preparing, kept.stage)
         assertEquals("2026-12-13T12:00:00Z", kept.stageAt)
         assertEquals(listOf(kept), DeviceOrders(defaults).load())
-        assertEquals(ShopOrder("Amazon", LocalDate.of(2026, 12, 8), OrderStage.Preparing), kept.shopOrder)
+        assertEquals(ShopOrder("Amazon", LocalDate.of(2026, 12, 8), OrderStage.Preparing), kept.shop)
+        assertNull(kept.shopOrder)
+
+        // With the shop's number for it, kept on the phone and brought along with it.
+        val numbered = store.keep(OrdersOwner.Device, "Desk lamp", shop.copy(number = "402-1234567-1234567"))
+        assertEquals("402-1234567-1234567", numbered.shopOrder)
+        assertEquals(numbered, DeviceOrders(defaults).load().last())
+        assertEquals(ShopOrder("Amazon", LocalDate.of(2026, 12, 8), OrderStage.Preparing, "402-1234567-1234567"), numbered.shop)
 
         // One without a shop has none of it.
         val plain = store.keep(OrdersOwner.Device, "Desk lamp")
         assertEquals(listOf(null, null, null, null), listOf(plain.fromShop, plain.orderedOn, plain.stage, plain.stageAt))
-        assertNull(plain.shopOrder)
+        assertNull(plain.shop)
 
         // An account's goes to the service as given, for the service to keep it so.
         store.keep(reader, "Running shoes", shop)
@@ -632,8 +695,8 @@ class ParcelOrdersTests {
                 shoes,
                 lamp.copy(fromShop = FromShop(ShopId.Temu, "Temu")),
                 ParcelOrder(
-                    UUID(0, 5), "Phone case", null, "2026-10-28T11:00:00.000Z", FromShop(null, "Corner Bike Shop"), "2026-10-27", OrderStage.Shipped,
-                    "2026-10-28T11:00:00.000Z",
+                    UUID(0, 5), "Phone case", null, "2026-10-28T11:00:00.000Z", FromShop(null, "Corner Bike Shop"), orderedOn = "2026-10-27",
+                    stage = OrderStage.Shipped, stageAt = "2026-10-28T11:00:00.000Z",
                 ),
             ),
             DeviceOrders(defaults).load(),

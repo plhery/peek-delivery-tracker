@@ -81,7 +81,9 @@ fun DeliveryApiClient.parcelOrdersClient(): ParcelOrdersClient = object : Parcel
 
 /**
  * What keeping an order sends (`POST /api/orders`), Add's or Import from shops' for an account and a guest's brought
- * along ([fromDevice]) alike: its name, note and shop, with the day and stage, and whether it comes [archived].
+ * along ([fromDevice]) alike: its name, note and shop, with the day, stage and the shop's number for it
+ * ([ShopOrder.number], which the server answers an order the account keeps already under with that order), and whether it
+ * comes [archived].
  */
 internal fun orderRequest(
     label: String,
@@ -90,18 +92,25 @@ internal fun orderRequest(
     fromDevice: Boolean? = null,
     archived: Boolean = false,
 ) = CreateParcelOrderRequest(
-    label = label, note = note, shop = shop?.name, orderedOn = shop?.orderedOn?.toString(), stage = shop?.stage, fromDevice = fromDevice,
-    archived = archived.takeIf { it },
+    label = label, note = note, shop = shop?.name, shopOrder = ShopOrder.number(shop?.number), orderedOn = shop?.orderedOn?.toString(),
+    stage = shop?.stage, fromDevice = fromDevice, archived = archived.takeIf { it },
 )
 
 /**
- * The shop an order is kept from, as Import from shops reads it: its [name] ("Amazon"), the day it was placed there, and
- * how far the shop has it: the stage its orders page gives (Temu's), else ordered.
+ * The shop an order is kept from, as Import from shops reads it: its [name] ("Amazon"), the day it was placed there, how
+ * far the shop has it: the stage its orders page gives (Temu's), else ordered, and the shop's own [number] for the order
+ * (402-1234567-1234567 at Amazon) where known.
  */
-data class ShopOrder(val name: String, val orderedOn: LocalDate? = null, val stage: OrderStage? = OrderStage.Ordered) {
+data class ShopOrder(
+    val name: String,
+    val orderedOn: LocalDate? = null,
+    val stage: OrderStage? = OrderStage.Ordered,
+    val number: String? = null,
+) {
     /**
      * As the service keeps it (`parcelOrders.ts`), for an account and on a guest's phone alike: the name as [ShopNames]
-     * keeps it, and the day while it is no older than two years and no later than tomorrow. Null where no name is left.
+     * keeps it, the day while it is no older than two years and no later than tomorrow, and the number as [number] keeps
+     * it. Null where no name is left.
      */
     fun kept(now: Instant): ShopOrder? {
         val name = ShopNames.stored(name) ?: return null
@@ -109,7 +118,20 @@ data class ShopOrder(val name: String, val orderedOn: LocalDate? = null, val sta
             val midnight = it.atStartOfDay(ZoneOffset.UTC).toInstant()
             midnight <= now + Duration.ofDays(2) && midnight >= now - Duration.ofDays(2 * 366)
         }
-        return ShopOrder(name, day, stage)
+        return ShopOrder(name, day, stage, number(number))
+    }
+
+    companion object {
+        /**
+         * A shop's number for an order as the service takes it (`shop_order`): trimmed, at most 40 characters, with at
+         * least four ASCII letters or digits, one of them a digit. Null for anything else, which the order goes without.
+         */
+        fun number(text: String?): String? {
+            val number = text?.trim()?.takeIf { it.isNotEmpty() && it.length <= 40 } ?: return null
+            val digits = number.count { it in '0'..'9' }
+            val letters = number.count { it in 'a'..'z' || it in 'A'..'Z' }
+            return number.takeIf { digits > 0 && digits + letters >= 4 }
+        }
     }
 }
 
@@ -135,9 +157,12 @@ fun List<ParcelOrder>.archived(
     }.sortedByDescending { order -> order.archivedAt?.let(DateParser::date) }
 }
 
-/** The shop a kept order names, with the day it was ordered and its stage; none where it names no shop. */
-val ParcelOrder.shopOrder: ShopOrder?
-    get() = fromShop?.let { ShopOrder(it.name, orderedOn?.let(::calendarDay), stage) }
+/**
+ * The shop a kept order names, with the day it was ordered, its stage and the shop's number for it; none where it names
+ * no shop.
+ */
+val ParcelOrder.shop: ShopOrder?
+    get() = fromShop?.let { ShopOrder(it.name, orderedOn?.let(::calendarDay), stage, shopOrder) }
 
 /** Whose orders the list shows: an account's, kept on the service, or a guest's, kept on this phone ([DeviceOrders]). */
 sealed interface OrdersOwner {
@@ -148,9 +173,10 @@ sealed interface OrdersOwner {
 
 /**
  * The orders a guest keeps on this phone, oldest first, beside the parcels it follows without an account: a name and a
- * note each, the shop, the day it was ordered and the stage where it has them, and when it was archived, in the app's
- * preferences for this server and nowhere else, never sent to the public routes. They take the device's room with its
- * parcels, a hundred in all, as on the web (`MAX_RECENTS`). Each start of an account brings them into it ([ParcelOrdersStore.bringAlong]).
+ * note each, the shop, the day it was ordered, the stage and the shop's number for it where it has them, and when it
+ * was archived, in the app's preferences for this server and nowhere else, never sent to the public routes. They take
+ * the device's room with its parcels, a hundred in all, as on the web (`MAX_RECENTS`). Each start of an account brings
+ * them into it ([ParcelOrdersStore.bringAlong]).
  * `suffix`: the server's [AppConfiguration.storageSuffix], as for the device's parcels.
  */
 class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
@@ -164,6 +190,7 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
         val note: String? = null,
         val createdAt: String,
         val shop: String? = null,
+        val shopOrder: String? = null,
         val orderedOn: String? = null,
         val stage: String? = null,
         val stageAt: String? = null,
@@ -196,7 +223,7 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
             val stage = row.stage?.let(OrderStage::fromRawValue)
             ParcelOrder(
                 id = id, label = name, note = note(row.note), createdAt = row.createdAt,
-                fromShop = ShopNames.fromShop(row.shop?.let(ShopNames::stored)),
+                fromShop = ShopNames.fromShop(row.shop?.let(ShopNames::stored)), shopOrder = ShopOrder.number(row.shopOrder),
                 orderedOn = row.orderedOn?.takeIf { calendarDay(it) != null },
                 stage = stage, stageAt = row.stageAt.takeIf { stage != null }, archivedAt = row.archivedAt,
             )
@@ -211,8 +238,8 @@ class DeviceOrders(private val defaults: UserDefaults, suffix: String = "") {
         }
         val rows = orders.map {
             Row(
-                it.id.toString().lowercase(), it.label, it.note, it.createdAt, it.fromShop?.name, it.orderedOn, it.stage?.rawValue,
-                it.stageAt, it.archivedAt,
+                it.id.toString().lowercase(), it.label, it.note, it.createdAt, it.fromShop?.name, it.shopOrder, it.orderedOn,
+                it.stage?.rawValue, it.stageAt, it.archivedAt,
             )
         }
         defaults.set(json.encodeToString(ListSerializer(Row.serializer()), rows).encodeToByteArray(), key)
@@ -344,9 +371,10 @@ class ParcelOrdersStore(
 
     /**
      * Keeps an order named [label] for [owner] (Add's "Add without a number", or Import from shops' order not shipped
-     * yet, from [shop]), and answers it: its card joins the list at once. Throws where it can't. A guest's stays on this
-     * phone, named as the web's front door names one, with its shop, day and stage kept as the service keeps an
-     * account's ([ShopOrder.kept]) and its stage dated now; a name that is a link, or no room left, keeps nothing.
+     * yet, from [shop]), and answers it: its card joins the list at once, or takes the place of the one the account keeps
+     * already under the shop's number for it, which the service answers then. Throws where it can't. A guest's stays on
+     * this phone, named as the web's front door names one, with its shop, day, stage and number kept as the service keeps
+     * an account's ([ShopOrder.kept]) and its stage dated now; a name that is a link, or no room left, keeps nothing.
      */
     suspend fun keep(owner: OrdersOwner, label: String, shop: ShopOrder? = null): ParcelOrder {
         show(owner)
@@ -359,7 +387,7 @@ class ParcelOrdersStore(
             }
             val at = DateParser.isoString(now())
             val order = ParcelOrder(
-                id = UUID.randomUUID(), label = name, createdAt = at, fromShop = ShopNames.fromShop(kept?.name),
+                id = UUID.randomUUID(), label = name, createdAt = at, fromShop = ShopNames.fromShop(kept?.name), shopOrder = kept?.number,
                 orderedOn = kept?.orderedOn?.toString(), stage = kept?.stage, stageAt = kept?.stage?.let { at },
             )
             setDevice(deviceState.value + order)
@@ -369,8 +397,11 @@ class ParcelOrdersStore(
         val started = generation
         val order = client.keep(label, shop)
         val shown = shownState.value
-        if (started != generation || shown == null || shown.orders.any { it.id == order.id }) return order
-        shownState.value = shown.copy(orders = shown.orders + order)
+        if (started != generation || shown == null) return order
+        // The service answers an order the account keeps already under the shop's number with that order: it takes the
+        // place of its card rather than joining the list again.
+        val orders = if (shown.orders.any { it.id == order.id }) shown.orders.map { if (it.id == order.id) order else it } else shown.orders + order
+        shownState.value = shown.copy(orders = orders)
         return order
     }
 
@@ -529,7 +560,7 @@ class ParcelOrdersStore(
             for (order in deviceState.value.toList()) {
                 if (!current()) break
                 val kept = try {
-                    client.move(order.label, order.note, order.shopOrder?.kept(now()), archived = order.isArchived)
+                    client.move(order.label, order.note, order.shop?.kept(now()), archived = order.isArchived)
                 } catch (error: CancellationException) {
                     throw error
                 } catch (_: Exception) {

@@ -68,7 +68,7 @@ class TurnstileSheetScreenshotTest {
     private fun show(dark: Boolean = false, iPad: Boolean = false) {
         val source = FakeDeliveries(DemoCards.parcels(AppLanguage.En), reader).apply {
             verification = sheet
-            localizer = Localizer(AppLanguage.En, variant = "android")
+            errorLocalizer = Localizer(AppLanguage.En, variant = "android")
         }
         compose.waitsForMaps()
         compose.setContent {

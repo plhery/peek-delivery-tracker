@@ -558,11 +558,17 @@ fun shopNumbering(list: ShopPickList, kept: Map<String, UUID>): List<Triple<Shop
 fun shopNumber(number: String): String = number.uppercase(Locale.ROOT).filter { it.isLetterOrDigit() }
 
 /**
- * The name a parcel added from a read's list takes: its first item's, by [shopLabel], else its order's first item's, else
- * the shop's name.
+ * The name a parcel or an order added from a read's list takes: its first item's, by [shopLabel], else its order's first
+ * item's, else the shop's name. A line whose own items hold two titles or more says how many before the name
+ * ("3 items: Desk lamp", `shopImport.pick.items`); one named after its order's items or the shop doesn't, as its
+ * package may hold only some of them.
  */
-fun shopLabel(pick: ShopPick, order: ShopPickOrder, shop: String): String =
-    shopLabel(pick.items.firstOrNull() ?: order.items.firstOrNull() ?: "").ifEmpty { shop }
+fun shopLabel(pick: ShopPick, order: ShopPickOrder, shop: String, localizer: Localizer): String {
+    val name = shopLabel(pick.items.firstOrNull() ?: order.items.firstOrNull() ?: "").ifEmpty { shop }
+    val count = pick.items.filter { it.isNotBlank() }.map(::fold).distinct().size
+    if (count < 2) return name
+    return localizer.text("shopImport.pick.items.many", mapOf("count" to count, "name" to name))
+}
 
 /**
  * A shop's long item title made a parcel's name, by the rule both apps share (shared/shop-import/labels.json's cases):

@@ -105,7 +105,7 @@ class TurnstileSheetTest {
     private fun show(dark: Boolean = false, recreation: Recreation? = null) {
         source = FakeDeliveries(listOf(lamp), reader).apply {
             verification = sheet
-            localizer = this@TurnstileSheetTest.localizer
+            errorLocalizer = this@TurnstileSheetTest.localizer
         }
         val content: @Composable () -> Unit = {
             CompositionLocalProvider(LocalDeliveriesState provides { deliveries = it }) {

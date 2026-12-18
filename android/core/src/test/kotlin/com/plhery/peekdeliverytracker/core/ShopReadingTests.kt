@@ -40,6 +40,8 @@ import org.junit.Test
  * goes to the server. Nothing here comes from a real account.
  */
 class ShopReadingTests {
+    private val english = Localizer(AppLanguage.En)
+
     private val ordersJson = """
         {"schema":1,"rules":"2026-12-13.2","page":"orders","understood":true,"future":{"a":1},"orders":[
           {"order":"402-0000000-0000001","placed":"2026-12-08","nothing":false,
@@ -429,7 +431,6 @@ class ShopReadingTests {
 
     @Test
     fun aNotificationNamesThreeParcelsAddedAtMost() {
-        val english = Localizer(AppLanguage.En)
         assertEquals("Kettle", shopAddedNames(listOf("Kettle"), english))
         assertEquals("Kettle · Lamp · Tea", shopAddedNames(listOf("Kettle", "Lamp", "Tea"), english))
         assertEquals("Kettle · Lamp · Tea + 2 more", shopAddedNames(listOf("Kettle", "Lamp", "Tea", "Mug", "Rug"), english))
@@ -774,12 +775,36 @@ class ShopReadingTests {
     fun aParcelIsNamedAfterItsFirstItemsFirstWords() {
         val list = shopPickList(orders, read, inPeek = emptySet(), shop = "Amazon")
         val order = list.onTheWay.first()
-        assertEquals("Filtres à eau", shopLabel(order.picks[1], order, "Amazon"))
+        // Its package holds two items.
+        assertEquals("2 items: Filtres à eau", shopLabel(order.picks[1], order, "Amazon", english))
 
         val long = ShopPickOrder("o", null, listOf("Casque audio sans fil à réduction de bruit active, noir, 40 heures d’autonomie"), emptyList())
         val pick = shopPickList(listOf(ShopReaderOrder(order = "o", items = long.items)), emptyMap(), emptySet(), "Amazon").orders.single().picks.single()
-        assertEquals("Casque audio sans fil à réduction de", shopLabel(pick, long, "Amazon"))
-        assertEquals("Amazon", shopLabel(pick.copy(items = emptyList()), long.copy(items = emptyList()), "Amazon"))
+        assertEquals("Casque audio sans fil à réduction de", shopLabel(pick, long, "Amazon", english))
+        assertEquals("Amazon", shopLabel(pick.copy(items = emptyList()), long.copy(items = emptyList()), "Amazon", english))
+    }
+
+    @Test
+    fun aLineOfSeveralItemsSaysHowManyBeforeTheFirstOnesName() {
+        val items = listOf("Desk lamp, black, 40 W", "Light bulbs, pack of 4", "Desk lamp, black, 40 W", " Lamp shade ")
+        // An order not shipped yet: its line holds the order's items.
+        val order = shopPickList(listOf(ShopReaderOrder(order = "402-1234567-1234567", items = items)), emptyMap(), emptySet(), "Amazon").orders.single()
+        val pick = order.picks.single()
+        assertEquals(items, pick.items)
+        // Three titles: the one repeated counts once.
+        assertEquals("3 items: Desk lamp", shopLabel(pick, order, "Amazon", english))
+        assertEquals("3 articles\u00A0: Desk lamp", shopLabel(pick, order, "Amazon", Localizer(AppLanguage.Fr)))
+        val yoga = listOf("Tapis de yoga", "Gourde isotherme", "Bande élastique")
+        val french = ShopPickOrder("o", null, yoga, emptyList())
+        assertEquals("3 articles\u00A0: Tapis de yoga", shopLabel(pick.copy(items = yoga), french, "Amazon", Localizer(AppLanguage.Fr)))
+
+        // One item, or one title with blanks beside it or written otherwise, is named alone.
+        assertEquals("Tapis de yoga", shopLabel(pick.copy(items = listOf("Tapis de yoga")), french, "Amazon", english))
+        assertEquals("Tapis de yoga", shopLabel(pick.copy(items = listOf("Tapis de yoga", "  ", "TAPIS DE YOGA ")), french, "Amazon", english))
+        // A package that names no items of its own takes its order's first, or the shop's name, without a count: it may
+        // hold only some of them.
+        assertEquals("Tapis de yoga", shopLabel(pick.copy(items = emptyList()), french, "Amazon", english))
+        assertEquals("Amazon", shopLabel(pick.copy(items = emptyList()), french.copy(items = emptyList()), "Amazon", english))
     }
 
     @Test
@@ -793,7 +818,7 @@ class ShopReadingTests {
         // A title of spaces names nothing: the shop's name stands.
         val order = ShopPickOrder("o", null, listOf("   "), emptyList())
         val pick = shopPickList(listOf(ShopReaderOrder(order = "o", items = order.items)), emptyMap(), emptySet(), "Temu").orders.single().picks.single()
-        assertEquals("Temu", shopLabel(pick, order, "Temu"))
+        assertEquals("Temu", shopLabel(pick, order, "Temu", english))
     }
 
     @Test

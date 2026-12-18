@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.test.core.app.ApplicationProvider
 import com.plhery.peekdeliverytracker.core.AccountInvitationMemory
+import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.GivenPostcode
@@ -783,10 +784,12 @@ class FakeDeliveries(
         feedbackRequests += parcel.id to feedback
     }
 
-    /** The app's words for an error, where a test gives them ([localizer]), else the error's own message. */
-    override fun errorMessage(error: Throwable): String = localizer?.errorMessage(error) ?: error.message ?: "error"
+    /** The app's words for an error, where a test gives them ([errorLocalizer]), else the error's own message. */
+    override fun errorMessage(error: Throwable): String = errorLocalizer?.errorMessage(error) ?: error.message ?: "error"
 
-    var localizer: Localizer? = null
+    var errorLocalizer: Localizer? = null
+
+    override var localizer: Localizer = Localizer(AppLanguage.En, variant = "android")
 
     override fun showWelcome() {
         welcomes++

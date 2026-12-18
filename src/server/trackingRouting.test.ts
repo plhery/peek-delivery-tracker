@@ -13,6 +13,7 @@ import { universalCarrierHints } from 'universal-parcel-scraper/app';
 import { BudgetExceededError, ChallengeError, IndeterminateError, InputRequiredError, InvalidInputError, NoHistoryError, NotFoundError, RateLimitedError, TransportError } from 'universal-parcel-scraper';
 import * as scraper from 'universal-parcel-scraper';
 import { recognitionAskedCarriers } from '../lib/carriers';
+import { universalOnlyCarrier } from '../test/universalOnlyCarrier';
 import { healthStepRecorder, observeTrackingHealth, type HealthSample } from './trackingHealth';
 import { RoyalBrowserPaused } from './royalBrowserAdmission';
 import { ProviderRefusals } from './providerRefusals';
@@ -5227,10 +5228,12 @@ describe('universal preflight and recipient input', () => {
   });
   it('files an unknown parcel under the journey owner a provider names among several carriers', async () => {
     const value = setup();
-    value.universal.mockResolvedValue({ ...history(), discovered_carrier: 'jomalls',
-      reported_carriers: ['Estafeta', 'Jomall', 'DHL Express'] });
-    const result = await value.router.fetch(parcel({ tracking_number: 'JMWL0000000001YQ' }), false);
-    expect(result.correction).toEqual({ carrier: 'jomalls', trackingUrl: null, postcode: null });
+    // A carrier tracked only through universal providers, whichever the installed release has.
+    const owner = universalOnlyCarrier();
+    value.universal.mockResolvedValue({ ...history(), discovered_carrier: owner.id,
+      reported_carriers: ['Estafeta', owner.name, 'DHL Express'] });
+    const result = await value.router.fetch(parcel({ tracking_number: owner.number }), false);
+    expect(result.correction).toEqual({ carrier: owner.id, trackingUrl: null, postcode: null });
     expect(result.result.tracking_provider).toBeDefined();
   });
   it.each(['unknown', 'la-poste'])('keeps provider history and changes only an unknown carrier: %s', async (carrier) => {

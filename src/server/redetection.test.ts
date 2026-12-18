@@ -2,6 +2,7 @@ import { recognitionCandidates } from 'universal-parcel-scraper';
 import { describe, expect, it } from 'vitest';
 import { newDeliveryPartner, rerouteAskable, rerouteCarrier } from './redetection';
 import { catalogRules, opensBrowser, recognizers } from './trackingRouting';
+import { universalOnlyCarrier } from '../test/universalOnlyCarrier';
 import type { JsonObject } from './types';
 
 const routing = { version: 1, configured_carrier: 'unknown', failures: {}, probe_cursor: 0, discovery_cursor: 0, rules: 'older' };
@@ -18,6 +19,8 @@ it('points an unknown parcel to the carrier its number is now detected as', () =
 
 // A synthetic number no rule claims and no carrier's recognition is asked about.
 const UNCLAIMED = 'ABCD0000000001CN';
+// A carrier tracked only through universal providers, whichever the installed release has.
+const NO_ADAPTER = universalOnlyCarrier();
 // The carrier recognition asks about a ten-digit DHL Express waybill after DHL Express, as the scraper orders them.
 const NEXT = recognitionCandidates('1234567891')[1]!.carrier;
 
@@ -46,7 +49,7 @@ it('points a delivered parcel filed under no carrier to the carrier a provider n
   expect(rerouteCarrier(lost('2026-09-10T13:00:00Z'), 'newer', Date.parse('2026-09-10T12:00:00Z'))).toBeNull();
   // Nothing else is asked about it: its detected carrier, a carrier without an adapter, or one filed under a carrier.
   expect(rerouteCarrier(parcel({ current_stage: 'delivered' }))).toBeNull();
-  expect(rerouteCarrier(finished('delivered', { reported_carriers: ['Jomall'] }, { tracking_number: 'JMWL0000000001YQ' })))
+  expect(rerouteCarrier(finished('delivered', { reported_carriers: [NO_ADAPTER.name] }, { tracking_number: NO_ADAPTER.number })))
     .toBeNull();
   expect(rerouteCarrier(finished('delivered', {}, { carrier: 'dhl' }))).toBeNull();
 });
@@ -75,12 +78,12 @@ it('passes over a carrier that shows the number only with an input the parcel do
 });
 
 it('points a parcel filed under no carrier to a carrier without an adapter of its own', () => {
-  expect(rerouteCarrier(parcel({ tracking_number: 'JMWL0000000001YQ' }, { reported_carriers: ['Jomall', 'Estafeta'] })))
-    .toBe('jomalls');
+  expect(rerouteCarrier(parcel({ tracking_number: NO_ADAPTER.number }, { reported_carriers: [NO_ADAPTER.name, 'Estafeta'] })))
+    .toBe(NO_ADAPTER.id);
   // No provider has answered for it yet: its check asks them about that carrier.
-  expect(rerouteCarrier(parcel({ tracking_number: 'JMWL0000000001YQ' }, { tracking_provider: undefined }))).toBe('jomalls');
+  expect(rerouteCarrier(parcel({ tracking_number: NO_ADAPTER.number }, { tracking_provider: undefined }))).toBe(NO_ADAPTER.id);
   // A parcel filed under a carrier keeps it.
-  expect(rerouteCarrier(parcel({ carrier: 'dhl', tracking_number: 'JMWL0000000001YQ' }, { routing: { failures: { dhl: { kind: 'not_found' } } } })))
+  expect(rerouteCarrier(parcel({ carrier: 'dhl', tracking_number: NO_ADAPTER.number }, { routing: { failures: { dhl: { kind: 'not_found' } } } })))
     .toBeNull();
 });
 

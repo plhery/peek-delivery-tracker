@@ -4,8 +4,10 @@ import { decodeHTMLStrict } from 'entities';
 import { Parser } from 'htmlparser2';
 import PostalMime, { type Address, type Email } from 'postal-mime';
 import { carriedLink, shopTrackingLink, type ShopTrackingLink } from 'universal-parcel-scraper';
+import type { CarrierId } from '../../types';
 import { MOST_SHOP_LINKS } from '../shopLinks';
 import { carrierLink } from './carrierSender';
+import { parcelDeliveryCarriers } from './parcelDelivery';
 
 /** What Peek keeps from an email: the text to read numbers from, which it drops after, and who sent it. */
 export interface InboundMail {
@@ -22,6 +24,8 @@ export interface InboundMail {
   subject: string;
   /** The subject, the body as text, and the links of its HTML, one per line. */
   text: string;
+  /** Carrier names explicitly paired with tracking numbers in the email's structured ParcelDelivery data. */
+  parcelCarriers: ReadonlyMap<string, CarrierId>;
   /**
    * Its links to a carrier's site or a shop's tracking platform (`shopTrackingLink`: parcelLab's delivery-status.com),
    * as `text` holds them: all that is read of an email whose subject names no shipping word.
@@ -456,6 +460,7 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
     origin: sender.address,
     subject,
     text,
+    parcelCarriers: parcelDeliveryCarriers(html.slice(0, MOST_HTML_LENGTH)),
     trackingLinks: read.filter((link) => carriers.has(link)),
     redirectLinks: redirects,
     confirmation: gmailConfirmation(email, body, links),

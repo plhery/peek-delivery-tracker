@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { NextRequest } from 'next/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { GET as exportAccount } from '../../app/api/account/export/route';
@@ -504,6 +505,73 @@ function account(options: { known?: string[]; deleted?: string[]; allowance?: nu
 }
 
 describe('an email to a forwarding address', () => {
+  it('imports the labelled number under Budbee when H&M supplies ParcelDelivery metadata', async () => {
+    const number = '1704000000007';
+    const raw = new Uint8Array(readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url)));
+    const db = account();
+    expect((await posted(raw)).status).toBe(202);
+    expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, number, 'H&M', 'budbee', null, null);
+  });
+
+  it('reads JSON-LD carrier evidence from the HTML part when the number comes from plain text', async () => {
+    const number = '1704000000007';
+    const metadata = JSON.stringify({
+      '@context': 'https://schema.org', '@type': 'ParcelDelivery',
+      carrier: { '@type': 'Organization', name: 'Budbee' }, trackingNumber: number,
+      trackingUrl: `https://track.budbee.com/sv/${number}/verify`,
+    });
+    const raw = new TextEncoder().encode([
+      'From: H&M <shipping@hm.example.test>', `To: ${recipient}`, 'Subject: Your order has shipped',
+      'MIME-Version: 1.0', 'Content-Type: multipart/alternative; boundary="synthetic"', '',
+      '--synthetic', 'Content-Type: text/plain; charset=utf-8', '', `Tracking number: ${number}`,
+      '--synthetic', 'Content-Type: text/html; charset=utf-8', '',
+      `<html><head><script type="application/ld+json">${metadata}</script></head><body>On its way</body></html>`,
+      '--synthetic--', '',
+    ].join('\r\n'));
+    const db = account();
+    expect((await posted(raw)).status).toBe(202);
+    expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, number, 'H&M', 'budbee', null, null);
+  });
+
+  it('uses the metadata only for its own number, preserving other carrier evidence', async () => {
+    const raw = readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url), 'utf8');
+    const db = account();
+    const another = '1704000000008';
+    await posted(new TextEncoder().encode(raw.replace('</body>', `<p>Tracking number: ${another}</p><p>Tracking number: ${UPS}</p></body>`)));
+    expect(db.create.mock.calls.map(([, number, , carrier]) => [number, carrier])).toEqual([
+      [UPS, 'ups'], ['1704000000007', 'budbee'], [another, 'unknown'],
+    ]);
+  });
+
+  it('keeps a number unknown when the ParcelDelivery metadata refers to another number', async () => {
+    const raw = readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url), 'utf8');
+    const db = account();
+    await posted(new TextEncoder().encode(raw.replace('content="1704000000007"', 'content="1234567899"')));
+    expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, '1704000000007', 'H&M', 'unknown', null, null);
+  });
+
+  it('keeps a carrier already identified with certainty when metadata disagrees', async () => {
+    const raw = readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url), 'utf8');
+    const db = account();
+    await posted(new TextEncoder().encode(raw.replaceAll('1704000000007', UPS)));
+    expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, UPS, 'H&M', 'ups', null, null);
+  });
+
+  it('does not add an extra parcel from hidden metadata alone', async () => {
+    const raw = readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url), 'utf8');
+    const db = account();
+    await posted(new TextEncoder().encode(raw.replace('<p>Tracking number: 1704000000007</p>', `<p>Tracking number: ${UPS}</p>`)));
+    expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, UPS, 'H&M', 'ups', null, null);
+  });
+
+  it('does not make a non-shipping email eligible solely from hidden metadata', async () => {
+    const raw = readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url), 'utf8');
+    const db = account();
+    expect((await posted(new TextEncoder().encode(raw.replace('Your order has shipped', 'Weekly offers')))).status).toBe(202);
+    expect(db.create).not.toHaveBeenCalled();
+    expect(db.claimMail).not.toHaveBeenCalled();
+  });
+
   it('adds the numbers it names, labelled with the shop, and records what it did', async () => {
     const db = account();
     const response = await posted(mail('"Example Shop" <orders@example-shop.com>', 'Shipped', `Your parcels ${UPS} and ${DHL} are on their way.`));

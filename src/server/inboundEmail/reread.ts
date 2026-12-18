@@ -97,7 +97,9 @@ export async function rereadKeptMail(
   }
 
   // What adding would do, without adding, claiming or following anything a reader would.
-  const { numbers, pairs, unresolved } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers);
+  const { numbers, pairs, unresolved } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers, {
+    parcelCarriers: mail.parcelCarriers,
+  });
   // The code the doubt ladder takes, once the email's numbers are read, as a number of the email's.
   const waiting = !reading.delivered && !numbers.length && waitableLinks(unresolved).length > 0;
   const ladder = shortCodeVerdict(mail, reading, numbers.map(({ normalized }) => normalized), waiting);

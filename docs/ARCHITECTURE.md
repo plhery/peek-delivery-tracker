@@ -643,6 +643,9 @@ Key server modules:
     (`shop_waits.session`) and asks as that browser each time; the link and its cookies go when the wait ends. Their requests stay on the
     public internet (`src/server/publicFetch.ts`): a public host on its default port, each redirect checked again, a
     connection only to a name whose addresses are all public, and at most a megabyte read of an answer.
+    For a number already read whose carrier is unknown, the HTML's schema.org `ParcelDelivery` microdata or JSON-LD
+    supplies the carrier when it pairs the exact number with one unambiguous catalogue name (`inboundEmail/parcelDelivery.ts`).
+    This evidence is applied after the ordinary text and link reading, including when a kept email is read again.
     A link that writes the address it opens into itself, as Amazon SES' click links, DHL eCommerce's `/lnk/` and
     Airmee's `airm.ee` short links do, is read as that address, with its words and without a request (the scraper's
     `carriedLink`); the web's Add sheet and front door read a pasted one so when it names no number as it stands

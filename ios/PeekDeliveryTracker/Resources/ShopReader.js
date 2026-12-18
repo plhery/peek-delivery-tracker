@@ -480,6 +480,7 @@
         if (!made.carrier && orderCarrier) made.carrier = orderCarrier;
         if (!made.stage && stage === 'delivered') made.stage = 'delivered';
       });
+      found.nothing = !found.packages.length && stage === 'cancelled';
       orders.push(found);
     });
     return orders;

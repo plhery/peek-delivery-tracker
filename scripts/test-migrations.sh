@@ -666,6 +666,19 @@ if [[ "$unchecked" != "3" ]]; then
   exit 1
 fi
 
+# A followed lookup its own carrier dropped a week after its newest scan is checked daily: not listed among those not
+# checked for 8 h. One the carrier stopped listing three days after its newest scan still is.
+psql "$database_url" -X -q -f "$repo_root/supabase/tests/review_dropped_lookup.sql"
+unchecked=$(psql "$database_url" -X -A -F '|' -v hours=24 -f "$repo_root/ops/review/signals.sql" \
+  | awk '/^== Followed lookups not checked for 8 h to 24 h/ { section = 1; next } /^== / { section = 0 } section' \
+  | awk '/^seur\|error\|/' | cut -d '|' -f 4)
+psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "
+  delete from public.packages where tracking_number in ('EXAMPLEDROPPED01', 'EXAMPLEDROPPED02')"
+if [[ "$unchecked" != "1" ]]; then
+  echo "followed lookups not checked for 8 h: parcels = '$unchecked' (1: the lookup its carrier dropped 10 days after its newest scan is checked daily and left out)" >&2
+  exit 1
+fi
+
 # Lookups behind schedule: listed when every scheduled run of the last 30 minutes, from 20 minutes back at least, found a
 # followed lookup due for over an hour; not once a run finds them on time.
 psql "$database_url" -X -q -v ON_ERROR_STOP=1 -c "

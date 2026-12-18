@@ -601,11 +601,16 @@ having count(*) >= 3 and min(started_at) <= now() - interval '20 minutes' and mi
 \echo '== Followed lookups not checked for 8 h to 24 h: two hours past the 6 h of one nobody waits for, or one stuck at its'
 \echo '   label, none expected (new: added in the window). A lookup with a scan, an alert or a link opened in 24 h; routing'
 \echo '   deferrals, a delivery postcode awaited, scans over 14 days old, a check queued in the last hour and a hand fix'
-\echo '   reopening the lookup in the last hour left out. Many at once: the runs can''t keep up (Lookups behind schedule).'
+\echo '   reopening the lookup in the last hour left out, and so is one its own carrier dropped a week after its newest scan,'
+\echo '   which the schedule checks daily. Many at once: the runs can''t keep up (Lookups behind schedule).'
 select package.carrier, package.sync_status,
        count(*) filter (where package.created_at >= :since and package.created_at < :upto) as new, count(*) as parcels,
        min(package.last_synced_at)::timestamp(0) as oldest_check
 from public.packages as package
+  -- The carrier the parcel is tracked under: the one a handoff moved it to (deliveringCarrier, trackingSync.ts).
+  cross join lateral (select case when package.carrier_data->>'original_carrier' = package.carrier
+    and coalesce(package.carrier_data->>'active_tracking_carrier', '') not in ('', package.carrier)
+    then package.carrier_data->>'active_tracking_carrier' else package.carrier end as carrier) as delivering
 where package.one_off and package.archived_at is null
   and (package.current_stage not in ('pending', 'delivered', 'returned') or package.carrier_data->>'return_held' = 'true')
   and package.last_synced_at < now() - interval '8 hours'
@@ -617,6 +622,16 @@ where package.one_off and package.archived_at is null
   and not coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'quiet_until', 'timestamptz')
     then (package.carrier_data->'routing'->>'quiet_until')::timestamptz > now() - interval '1 hour' end, false)
   and package.carrier_data->'routing'->'input_needed'->>'field' is distinct from 'dpdPostcode'
+  -- Its own carrier, which answered for the number, said at its last check that it holds no such parcel, a week or more
+  -- after its newest scan, nothing else answering either (droppedByCarrier, trackingSync.ts): the schedule asks it daily.
+  and not coalesce(package.sync_status = 'error'
+    and package.carrier_data->'routing'->>'confirmed_carrier' = delivering.carrier
+    and package.carrier_data #>> array['routing', 'failures', delivering.carrier, 'kind'] in ('not_found', 'no_history')
+    and greatest(
+      case when pg_input_is_valid(package.carrier_data->'routing'->>'last_event_at', 'timestamptz')
+        then (package.carrier_data->'routing'->>'last_event_at')::timestamptz end,
+      case when pg_input_is_valid(package.carrier_data->>'last_update', 'timestamptz')
+        then (package.carrier_data->>'last_update')::timestamptz end) <= now() - interval '7 days', false)
   -- Peek stops checking a parcel on schedule 30 days past the delivery its carrier wrote in advance while no real scan
   -- has come since (checksStopped, trackingSync.ts): its check is not due. Read here by the day of that delivery.
   and not coalesce((

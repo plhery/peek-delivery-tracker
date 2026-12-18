@@ -674,7 +674,7 @@ reopened in the last hour with its old check, as the stored-scan replay does whe
 until the schedule checks it; one its owner marked as delivered has left the schedule and is not listed), lookups behind schedule (every scheduled run of the last 30 minutes found a followed
 lookup due for over an hour: the worker can't keep up), such lookups not checked for 8 h, two hours past the 6 h of one
 nobody waits for (many carriers at once while the lookups are behind schedule: the worker's capacity, not those
-carriers), and readers' answers that something is off. It
+carriers; one its own carrier dropped a week after its newest scan is checked daily and left out), and readers' answers that something is off. It
 only reads, and shows a number as its shape (`MY + 10 digits + US`, from
 `private.tracking_number_pattern`). Free text can name a place, a shop or a person, so
 wording shows `…` for each word fewer than five stored wordings share and `#` for digits,

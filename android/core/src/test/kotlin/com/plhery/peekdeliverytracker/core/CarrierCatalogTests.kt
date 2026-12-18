@@ -970,8 +970,13 @@ class CarrierCatalogTests {
         assertEquals("www.amazon.ca", host(CarrierCatalog.amazonOrdersUrl("TBA999999999980", country = " ca ")))
         assertEquals("www.amazon.com", host(CarrierCatalog.amazonOrdersUrl("TBA999999999980", country = "FR")))
         assertEquals("www.amazon.com.mx", host(CarrierCatalog.amazonOrdersUrl("TBM000000000001", country = "CA")))
+        // Synthetic numbers in the shape of Amazon Brazil's and Amazon Australia's 9-digit ones.
+        assertEquals("www.amazon.com.br", host(CarrierCatalog.amazonOrdersUrl("tbr 999999980", country = "US")))
+        assertEquals("www.amazon.com.au", host(CarrierCatalog.amazonOrdersUrl("TBAU999999980", country = "CA")))
         assertEquals("www.amazon.de", host(CarrierCatalog.amazonOrdersUrl("", country = "CH")))
         assertEquals("www.amazon.ca", host(CarrierCatalog.amazonOrdersUrl("", country = "CA")))
+        assertEquals("www.amazon.com.au", host(CarrierCatalog.amazonOrdersUrl("", country = "AU")))
+        assertEquals("www.amazon.com.br", host(CarrierCatalog.amazonOrdersUrl("", country = "BR")))
         var parcel = parcel("TBA999999999980", "Example", CarrierId.AmazonLogistics, "2026-09-10T12:00:00Z")
         parcel = parcel.copy(carrierData = CarrierData(destinationCountry = "CA"))
         val link = catalog.trackingLinks(parcel, AppLanguage.En).first()

@@ -1707,16 +1707,20 @@ class CarrierCatalog private constructor(
             "RO" to "de", "HR" to "de", "SI" to "de", "EE" to "de", "LV" to "de", "LT" to "de", "GR" to "de", "IS" to "co.uk",
         )
 
-        /** The store whose order history holds the parcel. TBA names no country and amazon.ca orders ship
-         * under it too, so the delivery country decides there, and when there is no number. */
+        /** The store whose order history holds the parcel. TBR is Amazon Brazil's prefix and TBAU Amazon Australia's.
+         * TBA names no country and amazon.ca orders ship under it too, so the delivery country decides there, and
+         * when there is no number. */
         fun amazonMarketplace(number: String, country: String? = null): String {
             val normalized = normalize(number)
             val destination = (country ?: "").trimmingWhitespaces().uppercase()
             if (normalized.startsWith("TBC")) return "ca"
             if (normalized.startsWith("TBM")) return "com.mx"
+            if (normalized.startsWith("TBR")) return "com.br"
+            if (normalized.startsWith("TBAU")) return "com.au"
             if (normalized.startsWith("TBA")) return if (destination == "CA") "ca" else "com"
             if (normalized.isEmpty()) {
-                return mapOf("CA" to "ca", "MX" to "com.mx")[destination] ?: amazonStores[destination] ?: "com"
+                return mapOf("CA" to "ca", "MX" to "com.mx", "AU" to "com.au", "BR" to "com.br")[destination]
+                    ?: amazonStores[destination] ?: "com"
             }
             return amazonStores[normalized.characterPrefix(2)] ?: "com"
         }

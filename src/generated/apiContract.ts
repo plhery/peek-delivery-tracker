@@ -303,6 +303,11 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^GFIT\\d{14}$",
+        "confidence": "low",
+        "checksum": "gofo-europe"
+      },
+      {
         "pattern": "^UUSC\\d{12}$",
         "confidence": "low"
       },
@@ -717,7 +722,7 @@ export const CARRIER_CAPABILITIES = {
         }
       ],
       "recognitionRank": 999,
-      "recognitionPattern": "^\\d{12}$"
+      "recognitionPattern": "^(?:\\d{12}|00\\d4016138\\d{10})$"
     },
     "trackingUrlTemplate": "https://www.dhl.de/en/privatkunden/dhl-sendungsverfolgung.html?piececode={trackingNumber}",
     "linkRules": [
@@ -799,6 +804,12 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^34043(?!400|447|4640|489|525|533|537|542|571|579|580)(?:38[3-9]|39\\d|[45]\\d{2})\\d{10}$",
         "confidence": "high",
         "checksum": "gs1"
+      },
+      {
+        "pattern": "^00\\d4016138\\d{10}$",
+        "confidence": "low",
+        "checksum": "sscc",
+        "preferred": true
       },
       {
         "pattern": "^\\d{12}$",
@@ -5636,7 +5647,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "UTC",
     "tracking": {
       "mode": "automatic",
-      "adapter": "aramex"
+      "adapter": "aramex",
+      "recognitionRank": 616,
+      "recognitionPattern": "^\\d{10}$"
     },
     "linkRules": [
       {
@@ -11831,7 +11844,7 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "s10"
       },
       {
-        "pattern": "^PS[0-9A-Z]{11}$",
+        "pattern": "^PS(?!\\d{9}(?!BG)[A-Z]{2}$)[0-9A-Z]{11}$",
         "confidence": "high"
       },
       {
@@ -71557,7 +71570,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Australia/Sydney",
     "tracking": {
       "mode": "automatic",
-      "adapter": "dragonfly-au"
+      "adapter": "dragonfly-au",
+      "recognitionRank": 614
     },
     "trackingUrlTemplate": "https://dragonflyshipping.com.au/track-your-package/?tracking-id={trackingNumber}",
     "linkRules": [
@@ -71570,7 +71584,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^DRNFLY\\d{12}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://dragonflyshipping.com.au/track-your-package/",
     "helpUrl": "https://dragonflyshipping.com.au/faq/"
   },

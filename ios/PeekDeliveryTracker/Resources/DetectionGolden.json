@@ -2013,6 +2013,26 @@
     ]
   },
   {
+    "input": "00340161389999999999",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "swiss-post-cargo",
+      "usps",
+      "nz-post",
+      "dsv"
+    ],
+    "preferred": [
+      "dhl"
+    ],
+    "asked": [
+      "dhl",
+      "swiss-post-cargo",
+      "dsv"
+    ]
+  },
+  {
     "input": "00340306576911969135",
     "carrier": "unknown",
     "confidence": "low",
@@ -9112,7 +9132,8 @@
       "dhl-express"
     ],
     "asked": [
-      "dhl-express"
+      "dhl-express",
+      "aramex"
     ]
   },
   {
@@ -11586,7 +11607,8 @@
       "dhl-express"
     ],
     "asked": [
-      "dhl-express"
+      "dhl-express",
+      "aramex"
     ]
   },
   {
@@ -12219,7 +12241,8 @@
       "dhl-express"
     ],
     "asked": [
-      "dhl-express"
+      "dhl-express",
+      "aramex"
     ]
   },
   {
@@ -14666,6 +14689,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -15082,6 +15106,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -16756,6 +16781,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -16975,6 +17001,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -17191,6 +17218,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -18941,6 +18969,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -20186,6 +20215,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -20900,6 +20930,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -21061,6 +21092,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -21747,6 +21779,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -22210,6 +22243,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -26111,6 +26145,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -26524,6 +26559,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -26863,6 +26899,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -27163,6 +27200,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -27680,7 +27718,8 @@
       "dhl-express"
     ],
     "asked": [
-      "dhl-express"
+      "dhl-express",
+      "aramex"
     ]
   },
   {
@@ -29310,6 +29349,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -29694,6 +29734,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -30419,6 +30460,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -31948,6 +31990,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -32425,6 +32468,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -32634,6 +32678,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -34240,6 +34285,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -35843,6 +35889,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -36159,6 +36206,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -36423,6 +36471,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -37123,6 +37172,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -37513,6 +37563,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -38039,6 +38090,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -38531,6 +38583,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -38879,6 +38932,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -38999,6 +39053,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -39980,6 +40035,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -40105,6 +40161,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -40461,6 +40518,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -40509,6 +40567,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -40627,6 +40686,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -43260,6 +43320,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -44128,6 +44189,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -44251,6 +44313,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -44337,6 +44400,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -44925,6 +44989,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -45471,6 +45536,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -45672,6 +45738,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -45825,6 +45892,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -45890,6 +45958,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -47353,6 +47422,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -47427,6 +47497,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -47920,6 +47991,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -48649,6 +48721,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -48869,6 +48942,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -48919,6 +48993,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -49864,6 +49939,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -51774,6 +51850,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -53562,6 +53639,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -53681,6 +53759,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -54146,6 +54225,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -55389,6 +55469,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -56011,6 +56092,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -57461,6 +57543,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -57881,7 +57964,8 @@
       "dhl-express"
     ],
     "asked": [
-      "dhl-express"
+      "dhl-express",
+      "aramex"
     ]
   },
   {
@@ -58229,6 +58313,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -59030,6 +59115,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -59107,6 +59193,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -59175,6 +59262,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -59305,6 +59393,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -59358,6 +59447,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -59386,6 +59476,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -59445,6 +59536,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -60338,6 +60430,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -60483,6 +60576,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -60893,6 +60987,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -61520,6 +61615,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -61548,6 +61644,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -61667,6 +61764,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -61727,6 +61825,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -61755,6 +61854,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -61783,6 +61883,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -61811,6 +61912,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -62807,6 +62909,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "cdl"
     ]
   },
@@ -64164,6 +64267,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -64611,6 +64715,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -64677,6 +64782,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -64790,6 +64896,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -65342,6 +65449,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -67825,6 +67933,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -68410,6 +68519,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -69454,6 +69564,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -69675,6 +69786,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -70225,6 +70337,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -70472,6 +70585,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -71434,6 +71548,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -71482,6 +71597,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -71586,6 +71702,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -72173,6 +72290,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -72360,6 +72478,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -72816,6 +72935,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -72956,6 +73076,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -73213,6 +73334,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -73327,6 +73449,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -75570,6 +75693,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -75598,6 +75722,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -75626,6 +75751,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -75654,6 +75780,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -75682,6 +75809,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -76134,6 +76262,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -76236,6 +76365,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -76559,6 +76689,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -76854,6 +76985,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -77001,6 +77133,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -77029,6 +77162,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -77779,6 +77913,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -78282,6 +78417,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -78437,6 +78573,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -78574,6 +78711,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -79068,6 +79206,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -80355,6 +80494,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -80441,6 +80581,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -81046,6 +81187,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -81141,6 +81283,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -81169,6 +81312,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -81888,6 +82032,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -82162,6 +82307,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -82522,6 +82668,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -82794,6 +82941,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -83392,6 +83540,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -85686,6 +85835,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -86506,6 +86656,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -87203,6 +87354,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -87531,6 +87683,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -89662,6 +89815,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -89690,6 +89844,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -89794,6 +89949,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -89822,6 +89978,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -89904,6 +90061,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -90393,6 +90551,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -90451,6 +90610,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -91089,6 +91249,7 @@
     ],
     "asked": [
       "dhl-express",
+      "aramex",
       "packeta"
     ]
   },
@@ -102480,26 +102641,46 @@
   {
     "input": "DRNFLY000020465971",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "dragonfly-au"
+    ],
+    "asked": [
+      "dragonfly-au"
+    ]
   },
   {
     "input": "DRNFLY000020665131",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "dragonfly-au"
+    ],
+    "asked": [
+      "dragonfly-au"
+    ]
   },
   {
     "input": "DRNFLY000020896056",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "dragonfly-au"
+    ],
+    "asked": [
+      "dragonfly-au"
+    ]
   },
   {
     "input": "DRNFLY000023971907",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "dragonfly-au"
+    ],
+    "asked": [
+      "dragonfly-au"
+    ]
   },
   {
     "input": "DS0123456789RR",

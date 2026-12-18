@@ -3,7 +3,7 @@ title: Onlog Express tracking: AA codes, Brazil statuses & help
 description: Track an Onlog Express parcel in Brazil: AA 12-character tracking codes, distribution centre scan meanings, scam fee warnings and São Paulo customer support.
 slug: onlog-express-tracking
 published: 2026-11-23
-updated: 2026-11-23
+updated: 2026-12-18
 ---
 
 **Onlog Express** (*Onlog Franqueadora*) is a Brazilian parcel-delivery and logistics network headquartered in São Paulo with over 20 years of logistics-partnership experience and more than 18 million parcels delivered across Brazil ([onlogexpress.com.br](https://onlogexpress.com.br/)). Connecting e-commerce merchants and businesses to nationwide delivery operators across service tiers ranging from urgent minute-level and same-day dispatch (*Entrega em Minutos*, *Entrega no Dia*) to priority (*Expresso D1*) and economy (*Econômico D2*) alongside fulfillment and international freight, Onlog provides public tracking by object code or CPF/CNPJ at [conecta.log.br/rastreio.php](https://conecta.log.br/rastreio.php). You can check a shipment there or paste your 12-character `AA` tracking code into the box above.
@@ -17,7 +17,7 @@ Onlog Express public guest tracking uses a 12-character object code starting wit
 | `AA4829173605` | 12-character Onlog Express object code (`AA` + 10 digits). |
 | `AA7391846208` | Alternative 12-character `AA` Onlog Express parcel reference. |
 
-Check your retailer's dispatch email or `onlog.app.br/rastreio/...` tracking link for the `AA` reference. If you do not have the code, Onlog's web portal at [conecta.log.br/rastreio.php](https://conecta.log.br/rastreio.php) also lets recipients search using their Brazilian CPF or CNPJ (and includes a separate lookup option for objects prior to 01/01/2025). See [tracking number formats](guide:tracking-number-formats).
+Check your retailer's dispatch email or `onlog.app.br` tracking link for the `AA` reference. If you do not have the code, Onlog's web portal at [conecta.log.br/rastreio.php](https://conecta.log.br/rastreio.php) also lets recipients search using their Brazilian CPF or CNPJ (and includes a separate lookup option for objects prior to 01/01/2025). See [tracking number formats](guide:tracking-number-formats).
 
 ## What Onlog Express tracking statuses mean
 
@@ -25,7 +25,7 @@ Onlog Express publishes Portuguese scan descriptions from label creation and col
 
 | Onlog Express says (PT-BR) | What it means for you | Peek shows |
 | --- | --- | --- |
-| `OBJETO CRIADO`, `ETIQUETA EMITIDA` | Shipment created and label issued electronically before physical pickup. | "Label created" |
+| `OBJETO CRIADO`, `ETIQUETA EMITIDA`, `LIBERADO PARA COLETA` | Shipment created, label issued electronically or released for collection before physical pickup. | "Label created" |
 | `OBJETO POSTADO`, `COLETA DE ENCOMENDA` | Parcel posted at an Onlog unit or collected from the sender. | "Received by carrier" |
 | `OBJETO EM TRANSFERÊNCIA`, `ENTRADA NO CENTRO DE DISTRIBUIÇÃO`, `ENCAMINHADO PARA O OPERADOR LOGÍSTICO`, `BIPE DE EXPEDIÇÃO`, `BIPE DE RECEBIMENTO` | Received at a distribution centre, dispatched between facilities or forwarded to the regional logistics operator. | "In transit" |
 | `OBJETO SAIU PARA ENTREGA AO DESTINATÁRIO`, `BIPE DE SAÍDA PARA ENTREGA` | Out with the local delivery courier for final doorstep delivery today. | "Out for delivery" |
@@ -47,23 +47,27 @@ According to [onlogexpress.com.br](https://onlogexpress.com.br/):
 
 ## Onlog Express customer service and São Paulo contacts
 
-Official contact channels published on [onlogexpress.com.br](https://onlogexpress.com.br/):
+As read on [onlogexpress.com.br](https://onlogexpress.com.br/) on 18 December 2026:
 
-- **Telephone (São Paulo):** `(11) 5662-8108` and `(11) 5663-3829`.
-- **Email:** `atendimento@onlogexpress.com.br`.
-- **Support hours:** Monday to Friday, `08:00` to `18:00` BRT (closed Saturdays and Sundays).
-- **Headquarters (*Matriz São Paulo*):** Rua Estados Unidos, 2031, Jardim América, São Paulo – SP, Brazil.
+- **Telephone (São Paulo):** **(11) 5662-8108** and **(11) 5663-3829**.
+- **Email:** **atendimento@onlogexpress.com.br**.
+- **Support hours:** Monday to Friday, 08:00 to 18:00 BRT.
+- **Headquarters (*Matriz São Paulo*):** Rua Estados Unidos, 2031, Jardim América, São Paulo – SP, CEP 01427-002, Brazil.
 - **Online tracker:** [conecta.log.br/rastreio.php](https://conecta.log.br/rastreio.php).
 
 > Remember Onlog's official warning: Onlog never charges release fees by email, WhatsApp or telephone. Ignore and report any message demanding a PIX or card payment to unlock a parcel. See [delivery scam texts](guide:delivery-scam-texts).
 
 ## Track an Onlog Express parcel with Peek
 
-When you enter a 12-character `AA` code (`AA4829173605` or `AA7391846208`, invented), [Peek](/) asks [Colis Privé](carrier:colis-prive), [Aramex Australia](carrier:aramex-au) and [Aramex New Zealand](carrier:aramex-nz), then the tracking services, then Onlog Express, whose tracker it opens in a browser, and shows "Onlog Express has this parcel." once Onlog confirms it. Peek also recognises pasted `onlog.app.br/rastreio/AA...` links as Onlog's. If you ever need to choose Onlog yourself, tap "Change" while adding or "Change carrier" on the parcel screen (searching "ONLOG" or "Onlog Franqueadora" finds it too).
+When you enter a 12-character `AA` code (`AA4829173605` or `AA7391846208`, invented) from Brazil, [Peek](/) checks tracking services and then Onlog Express (from France it asks [Colis Privé](carrier:colis-prive) first, from Australia [Aramex Australia](carrier:aramex-au), and from New Zealand [Aramex New Zealand](carrier:aramex-nz); outside their own countries those three are last resorts). You see "Onlog Express has this parcel." once Onlog confirms it. If none of them knows it yet once Onlog Express has been asked, the parcel shows "Probably Onlog Express" and "Waiting for Onlog Express’s first scan", keeping up its regular checks for up to 30 days and changing after a week without a scan to "Onlog Express still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
 
-Peek reads Onlog's tracker in a browser and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the Portuguese scan wording and the scan's place. Onlog gives each scan a clock to the minute without an offset: Peek dates it on its place's time zone (São Paulo's for a scan in São Paulo, Manaus's for Manaus), a scan without a place on the zone of the scan beside it, or else on São Paulo's, and shows them all on your device's clock. Onlog's tracker gives no estimated delivery day, weight, event codes or delivery time.
+Peek also recognises pasted `onlog.app.br` tracking links carrying an `AA` code straight away. Peek can track only `AA` followed by 10 digits at Onlog Express (searching "ONLOG" or "Onlog Franqueadora" finds it via "Change" too); for any other number it says "Onlog Express doesn’t issue numbers like this one". Once a parcel is filed under Onlog Express, tap "Open the Onlog Express website" to open the shipment on `onlog.app.br`.
 
-While you have the parcel open in Peek, or on its delivery day with notifications on, Peek checks up to every 30 minutes, the least time Onlog allows between two checks, and an hour after a failed check; it makes no 2-minute checks on the out-for-delivery day. Otherwise Peek checks hourly. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days at "Label created". When Onlog's tracker doesn't answer and Peek follows the parcel through tracking services alone, it checks hourly, every 3 hours after a quiet day, and up to every 30 minutes on the out-for-delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Filed under Onlog Express, a parcel not yet listed shows "Waiting for Onlog Express" while Peek keeps checking daily, and then weekly once a week has passed since you added it; if Onlog Express still doesn't know the number two days later, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Onlog Express yet."
+
+Peek reads Onlog's tracker directly and shows the stage ("Label created", "Received by carrier", "In transit", "Out for delivery", "Delivered"), the Portuguese scan wording and the scan's place. Onlog gives each scan a clock to the minute without an offset: Peek dates it on its place's time zone (São Paulo's for a scan in São Paulo, Manaus's for Manaus), a scan without a place on the zone of the scan beside it, or else on São Paulo's. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no estimated delivery day, weight, event codes or delivery time.
+
+While Onlog Express's own tracker answers, Peek checks up to every 30 minutes while you have the parcel open in Peek or on its delivery day with notifications on, the least time Onlog allows between two checks (and an hour after a failed check), and hourly otherwise; it makes no 2-minute checks on the out-for-delivery day. After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 30 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
@@ -90,5 +94,5 @@ Call `(11) 5662-8108` or `(11) 5663-3829`, or email `atendimento@onlogexpress.co
 :::sources
 - [Onlog Express: Official Website](https://onlogexpress.com.br/) – service tiers (*Entrega em Minutos*, *Entrega no Dia*, *Expresso D1*, *Econômico D2*), 18M+ parcels, 20+ years, anti-fee-scam notice and São Paulo HQ contacts
 - [Onlog Express: Official Tracker (Conecta)](https://conecta.log.br/rastreio.php) – public tracking by object code or CPF/CNPJ
-- [Universal Parcel Scraper: onlog-express](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/onlog-express) – `AA\d{10}` format, `onlog.app.br/rastreio/` link rule, 13-phrase Portuguese status map, browser lookup at most every 30 minutes (60 after a failure) and the scan clocks
+- [Universal Parcel Scraper: onlog-express](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/onlog-express) – `AA` 12-character format, `onlog.app.br` tracking links, Portuguese status map, browser lookup at most every 30 minutes (60 after a failure) and scan clocks
 :::

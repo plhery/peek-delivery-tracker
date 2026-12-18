@@ -3,7 +3,7 @@ title: Correos Express tracking: statuses in English and contact
 description: Track a Correos Express parcel in Spain, Portugal or Europe: 16- or 23-digit numbers vs Correos, Spanish statuses in English, Punto Correos pickup and phones.
 slug: correos-express-tracking
 published: 2026-10-10
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 Track a Correos Express parcel across Spain, Portugal and Europe by pasting your 16- or 23-digit all-numeric shipment number in the box above or on [s.correosexpress.com](https://s.correosexpress.com/). Correos Express is the urgent-parcel carrier of Spain's Correos group and uses different numbers and tracking from [Correos](carrier:correos-spain), the national post office (whose codes include letters); for phone help in Spain call 900 122 333 (or 913 277 020), and in Portugal 229 762 810.
@@ -17,14 +17,15 @@ Correos, the post office, is Correos Express's parent company, but each has its 
 
 ## Your Correos Express tracking number
 
-Correos Express publishes no number format; its tracker asks for the *número de envío* (shipment number). Peek's catalog knows two all-digit shapes, each ending in a check digit (examples invented):
+Correos Express publishes no number format; its tracker asks for the *número de envío* (shipment number). Peek's carrier list knows these all-digit shapes (examples invented):
 
 | Number | Whose it is |
 | --- | --- |
-| `1234 5678 9012 3452` | 16 digits: Correos Express, but also [DHL eCommerce](carrier:dhl-ecommerce), [Canada Post](carrier:canada-post), TNT and Evri UK. |
-| `12345678901234567890123` | 23 digits: Correos Express, unless digits 15 to 17 are 000: Peek's catalog gives those to [Australia Post](carrier:australia-post). |
-| `RR000000005ES` | Letters and digits in [the postal format](guide:tracking-number-formats): Correos, the post office, not Correos Express. |
-| `0123/45678901` | With a slash: [NACEX](carrier:nacex), another courier. |
+| `3849 1726 0584 1929` | 16 digits ending in a check digit: Correos Express, but also [DHL eCommerce](carrier:dhl-ecommerce), [Canada Post](carrier:canada-post), [TNT](carrier:tnt) and [Evri](carrier:evri). |
+| `2611 4829 1736 0584` | 16 digits starting with a year (`26` or `27`) and month (`01`–`12`): Correos Express, [TNT](carrier:tnt) and [DHL eCommerce](carrier:dhl-ecommerce). |
+| `38491726058419273605848` | 23 digits ending in a check digit: Correos Express, unless digits 15 to 17 are `000`, which go to [Australia Post](carrier:australia-post). |
+| `RR482917367ES` | Letters and digits in [the 13-character postal format](guide:tracking-number-formats): [Correos](carrier:correos-spain), the post office, not Correos Express. |
+| `2841/48291736` | With a slash: [NACEX](carrier:nacex), another courier. |
 
 Correos Express doesn't say where you'll find the number and publishes no SMS sender name, so check the shop's shipping email or your order page ([more places to look](guide:find-tracking-number)).
 
@@ -74,18 +75,26 @@ The sender, usually the shop, holds the contract; Correos Express sends recipien
 
 ## Correos Express contact number and customer service
 
-As Correos Express's sites listed them on 9 October 2026 (none in English):
+As read on Correos Express's sites on 18 December 2026 (none in English):
 
-- **Spain:** 900 122 333, no published hours; Spain's CNMC says calls to 900 numbers are free from mobiles and landlines. The tracker shows another number, 913 277 020. There's also the [customer service form](https://www.correosexpress.es/es/atencion-al-cliente/contacto/atencion-al-cliente), which asks for the shipment number and your postcode, and [@Cex_responde](https://x.com/Cex_responde) on X.
-- **Portugal:** 229 762 810 at the landline rate, Monday to Friday, 08:30 to 19:00. Recipients can also email destinatarioscep@correosexpress.com.
+- **Spain:** **900 122 333**, no published hours; Spain's CNMC says calls to 900 numbers are free from mobiles and landlines. The tracker shows another number, **913 277 020**. There's also the [customer service form](https://www.correosexpress.es/es/atencion-al-cliente/contacto/atencion-al-cliente), which asks for the shipment number and your postcode, and [@Cex_responde](https://x.com/Cex_responde) on X.
+- **Portugal:** **229 762 810** at the landline rate, Monday to Friday, 08:30 to 19:00. Recipients can also email **destinatarioscep@correosexpress.com**.
 
 > Correos Express says it never asks for bank details or website logins and runs no 807 premium-rate line; if in doubt, call 900 122 333. In 2022, the Spanish authority INCIBE warned of fake SMS signed "CORREOS EXPRESS" asking for a small customs fee after a failed delivery. Don't open the link.
 
 ## Tracking Correos Express parcels with Peek
 
-A 16-digit number is shared, so [Peek](/) asks the likely carriers; a 23-digit number points to Correos Express, apart from the Australia Post case above. If Peek doesn't offer Correos Express, check the digits. Paste the number, not a link.
+A 16-digit number is shared, so [Peek](/) asks the likely carriers together (Correos Express alongside [Evri](carrier:evri), [Canada Post](carrier:canada-post), [TNT](carrier:tnt) and [DHL eCommerce](carrier:dhl-ecommerce) when the check digit passes, or TNT, Correos Express and DHL eCommerce for 16 digits starting with `26` or `27` and a month); a 23-digit number ending in a valid check digit asks Correos Express alone, apart from the Australia Post case above. Peek can track only 16- or 23-digit numbers at Correos Express; for any other number it says "Correos Express doesn’t issue numbers like this one". Paste the number itself, not a link. Once a parcel is filed under Correos Express, tap "Open the Correos Express website" to open `s.correosexpress.com`.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day Correos Express scans the parcel out for delivery, while Correos Express's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps or delivery day only. It shows the status, the estimated delivery (only while the parcel is still on its way) and the history, with each scan's place on a map. It leaves out the proof of delivery, contact details and delivery comments, and can't contact Correos Express for you.
+Filed under Correos Express, a parcel not yet listed shows "Waiting for Correos Express" while Peek keeps checking daily, and then weekly once a week has passed since you added it; if Correos Express still doesn't know the number two days later, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Correos Express yet." When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Correos Express" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+
+Peek reads Correos Express's own tracker (and falls back to Correos's *localizador* when Correos Express's form no longer holds the shipment) and shows the status, the estimated delivery day while the parcel is still on its way, and the history with each scan's place on a map. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. When Correos Express returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in, never without an account or on a shared link. Peek shows no signer's name, pickup PIN, proof-of-delivery image or contact details, and can't contact Correos Express for you.
+
+While Correos Express's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open or on its delivery day with notifications on, and hourly otherwise. On the day Correos Express scans the parcel out for delivery, from 6 a.m. local time, Peek checks up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Correos Express tracking
 
@@ -126,13 +135,13 @@ No. Correos Express publishes no English customer-service channel, and its track
 - [Correos: Correos delivery tracker](https://www.correos.es/es/en/tools/tracker/items) – Correos's English tracker
 - [Correos Express: Términos y condiciones del transporte](https://www.correosexpress.es/es/atencion-al-cliente/tyc-transporte) – reservations
 - [Correos Express: Restricciones y avisos](https://www.correosexpress.es/es/atencion-al-cliente/situaciones-especiales) – weather restrictions
-- [Correos Express: Alerta de seguridad](https://www.correosexpress.es/es/legales/alerta-de-seguridad) – scam warning
+- [Correos Express: Alerta de seguridad](https://www.correosexpress.es/es/legales/alerta-de-seguridad) – scam warning, 900 122 333
 - [Correos Express Portugal: Siga seu envio](https://s.correosexpress.com/SeguimientoSinCP/search-pt) – Portuguese tracker, Portuguese menus
 - [Correos Express Portugal: Perguntas frequentes](https://www.correosexpress.pt/pt/apoio-ao-cliente/perguntas-frequentes) – deliveries, ESTACIONADO, damage
-- [Correos Express Portugal: Apoio ao Cliente](https://www.correosexpress.pt/pt/apoio-ao-cliente/contacto/apoio-cliente) – phone, hours, email
+- [Correos Express Portugal: Apoio ao Cliente](https://www.correosexpress.pt/pt/apoio-ao-cliente/contacto/apoio-cliente) – phone (229 762 810), hours (08:30–19:00), destinatarioscep@correosexpress.com
 - [Correos Express Portugal: Termos e Condições de Transporte](https://www.correosexpress.pt/pt/apoio-ao-cliente/tec-transporte) – 3 working days, PIN
-- [Correos Express Portugal: Paq Ponto](https://www.correosexpress.pt/pt/empresa/enviar/peninsulares/paq-ponto) – lockers
+- [Correos Express Portugal: Paq Ponto](https://www.correosexpress.pt/pt/empresa/enviar/peninsulares/paq-ponto) – lockers (3 days)
 - [CNMC: Números 800 y 900](https://blog.cnmc.es/2019/04/24/llamadas-a-numeros-800-y-900-gratis-para-el-consumidor-y-quien-paga/) – free 900 calls
 - [INCIBE: SMS fraudulentos](https://www.incibe.es/ciudadania/avisos/en-circulacion-sms-fraudulentos-que-suplantan-correos-y-otras-empresas-de) – fake SMS
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 16-digit (GS1 and dated `26`/`27` + month) and 23-digit rules, direct + Correos localizador fallback, recipient name on own page and omitted fields
 :::

@@ -3,20 +3,20 @@ title: Hrvatska pošta tracking: statuses, lockers and contacts
 description: Track a Hrvatska pošta (Croatian Post) parcel in English: HR item number format, tracking statuses, paketomat lockers, post office hold times, customs and phone.
 slug: hrvatska-posta-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-12-18
 ---
 
 Hrvatska pošta (Croatian Post) is Croatia's national post and runs the Paket24 parcel service and, according to its English site, about 300 round-the-clock paketomat lockers. Track a parcel in English on its [English tracking page](https://posiljka.posta.hr/en/tracking) — the plain `posiljka.posta.hr` address opens in Croatian — or paste the item number (*prijamni broj pošiljke*) in the box above. Tracked items sent from Croatia end in `HR`, and parcels from abroad keep their sending post's number from your shipping email or Hrvatska pošta's SMS and notices.
 
 ## Hrvatska pošta tracking number
 
-Hrvatska pošta calls it the item number (*prijamni broj pošiljke*). Items posted in Croatia carry the [international postal shape](guide:tracking-number-formats): two letters, nine digits, then `HR`. Only items sent with a tracking service have one.
+Hrvatska pošta calls it the item number (*prijamni broj pošiljke*). Items posted in Croatia carry the [13-character postal shape](guide:tracking-number-formats): two letters, nine digits, then `HR`. Only items sent with a tracking service have one.
 
 | Shape (invented) | What it is |
 | --- | --- |
 | `RR482917367HR` | A postal item from Croatia: 13 characters ending in `HR`. Spaces don't matter (`RR 482 917 367 HR`). |
 | `RR482917367CN` | An item from abroad keeps the foreign post's number, ending in the country it came from. |
-| Other barcodes | The form also takes other barcodes of at least 5 characters, such as `3S…` codes, 12-digit numbers and 20-digit SSCC codes. |
+| Other barcodes | When you pick Hrvatska pošta manually in Peek, Peek also accepts `3S…` codes, 12-digit barcodes, valid 20-digit parcel barcodes starting `00`, `J…` codes and `BAT…` codes. |
 
 You'll find it in the sender's message, and Hrvatska pošta's official messages carry it too: the arrival notice left in your letterbox (when the item has one) and the SMS and e-mail for parcel lockers. Lost it? See [how to find a tracking number](guide:find-tracking-number).
 
@@ -69,17 +69,19 @@ The notice gives the exact deadline, counted from the day on it. Away for a whil
 
 Hrvatska pošta aims to deliver 85% of domestic items in its fastest category the next working day; Paket 24 takes one to three working days (three for islands). If nothing moves for days, see [tracking that isn't updating](guide:tracking-not-updating).
 
-**Customs.** For goods from outside the EU, Hrvatska pošta acts as your customs representative and collects VAT (and duty where due) plus its fee on delivery: 2.46 € for items up to 150 € without an IOSS number, 4.91 € from 150 to 1,000 €. With an IOSS number the shop has charged the VAT already, so neither the VAT nor Hrvatska pošta's fee is charged again. Since 1 July 2026, though, each item in a parcel up to 150 € carries a flat customs duty of 3 €, IOSS or not, and since 1 November 2026 an EU handling fee of 2 € per kind of product applies too on online purchases, whatever the value. See [parcels held at customs](guide:customs). Charged VAT you had already paid the shop? Send a complaint and refund request at a post office or with the web form, with proof of payment, Hrvatska pošta's receipt and the order invoice; the Contact Centre answers within 15 days.
+**Customs.** For goods from outside the EU, Hrvatska pošta acts as your customs representative and collects VAT (and duty where due) plus its fee on delivery: 2.46 € for items up to 150 € without an IOSS number, 4.91 € from 150 to 1,000 €. With an IOSS number the shop has charged the VAT already, so neither the VAT nor Hrvatska pošta's fee is charged again.
+
+Since 1 July 2026, though, each item in a parcel up to 150 € carries a flat customs duty of 3 €, IOSS or not, and since 1 November 2026 an EU handling fee of 2 € per kind of product applies too on online purchases, whatever the value. See [parcels held at customs](guide:customs). Charged VAT you had already paid the shop? Send a complaint and refund request at a post office or with the web form, with proof of payment, Hrvatska pošta's receipt and the order invoice; the Contact Centre answers within 15 days.
 
 **Complaints** (loss, delay, damage, missing contents): within 3 months of posting for domestic items, 6 months for international ones, at a post office or with the web form. Report damage when the item is handed over, so a report can be drawn up; for a locker parcel, within one hour of collection. Hrvatska pošta answers within 30 days (60 internationally); then the Consumer Complaints Committee and the regulator HAKOM. Compensation goes to the sender, so for an online order, the shop claims.
 
 ## Hrvatska pošta contact number and email
 
-Hrvatska pošta's channels on posta.hr:
+As read on Hrvatska pošta's pages on 18 December 2026:
 
-- **Contact Centre:** 072 303 304 from Croatia, Monday to Friday 7:00 to 19:00, Saturday 7:00 to 15:00, at your operator's fixed-network rate. Have the item number ready.
-- **From abroad:** +385 1 6626 870.
-- **E-mail:** kontakt.szk@posta.hr.
+- **Contact Centre:** **072 303 304** from Croatia, Monday to Friday 7:00 to 19:00, Saturday 7:00 to 15:00, at your operator's fixed-network rate. Have the item number ready.
+- **From abroad:** **+385 1 6626 870**.
+- **E-mail:** **kontakt.szk@posta.hr**.
 - **Web form:** [kontakt.posta.hr](https://obrasci.posta.hr/kontakt), in Croatian; the recommended route for complaints.
 - **By post:** HP - Hrvatska pošta d.d., Poštanska ulica 9, 10410 Velika Gorica.
 - **In person:** any post office.
@@ -90,11 +92,21 @@ You can't call post offices or postmen directly.
 
 ## Tracking Hrvatska pošta parcels with Peek
 
-[Peek](/) names a postal number starting C, E, L or R and ending `HR` as Hrvatska pošta's straight away when its check digit is valid. For other valid numbers ending `HR`, such as `UA…HR` or `VV…HR`, it asks Hrvatska pošta (and [Chronopost](carrier:chronopost)) at once and shows "Hrvatska pošta has this parcel." when it knows the number, or "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit Hrvatska pošta isn't asked, and picking it by hand doesn't help (Peek says it "doesn’t issue numbers like this one"): check the number with the sender. A posiljka.posta.hr tracking link with the number in it, or a posta.hr track-and-trace link, always names Hrvatska pošta. Its other barcodes, typed, never do: use "Change".
+[Peek](/) names a 13-character postal number starting `C`, `E`, `L` or `R` and ending `HR` as Hrvatska pošta's straight away when its check digit is valid. For other valid numbers ending `HR`, such as `UA…HR` or `VV…HR`, Peek asks Hrvatska pošta (and [Chronopost](carrier:chronopost) together with it from France or when your country isn't set, with Hrvatska pošta winning automatically if both answer; outside France, Chronopost is only a last resort), and shows "Hrvatska pošta has this parcel." when Hrvatska pošta knows it. If none of the asked carriers lists it yet, the parcel shows "Probably Hrvatska pošta" and "Waiting for Hrvatska pošta’s first scan", keeping up its regular checks for up to 30 days and changing after a week without a scan to "Hrvatska pošta still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+
+With a wrong check digit Hrvatska pošta isn't asked. A `posiljka.posta.hr` or `posta.hr` tracking link names Hrvatska pošta straight away. Its other barcodes, typed, aren't matched automatically: pick "Hrvatska pošta" via "Change". Peek can track a valid 13-character postal number, a `3S` code (3 to 15 letters and digits), 12 digits, a valid 20-digit parcel barcode starting `00`, a `J` code (16 to 35 letters and digits) or `BAT` plus 1 to 12 digits at Hrvatska pošta; for any other number it says "Hrvatska pošta doesn’t issue numbers like this one". Once a parcel is filed under Hrvatska pošta, tap "Open the Hrvatska pošta website" to open the item on `posiljka.posta.hr`.
 
 An item from abroad is followed at its foreign post first. When that post says the item is going to Croatia (or names no destination and you're in Croatia), Peek also asks Hrvatska pošta with the same number, and moves to it once it has a fresh scan; the earlier history stays. To follow it at Hrvatska pošta straight away, pick "Hrvatska pošta" with "Change".
 
-Peek lists Hrvatska pošta's own history, in the English wording of its English site. Hrvatska pošta's times carry no time zone, so Peek dates scans at Croatian post offices and parcel lockers on Croatian time, and scans abroad on the local time of the facility's country when its office code shows one (in a country with several time zones, that of the place the scan names when Peek knows it, else Croatian time). Peek can show the post office or parcel locker where the parcel waits (by name) and the weight. There's no expected delivery day, and postcodes are left out. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes (every 2 once out for delivery, every 5 when it has to open Hrvatska pošta's site in a browser), otherwise hourly, and can notify you when the status changes. The faster checks run on the day Hrvatska pošta scans the parcel out for delivery, from 6 a.m. Croatian time, and only while Hrvatska pošta's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day). After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+Filed under Hrvatska pošta, a parcel not yet listed shows "Waiting for Hrvatska pošta" while Peek keeps checking daily, and then weekly once a week has passed since you added it; if Hrvatska pošta still doesn't know the number two days later, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Hrvatska pošta yet." When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Hrvatska pošta" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
+
+Peek lists Hrvatska pošta's own history, in the English wording of its English site. Hrvatska pošta's times carry no time zone, so Peek dates scans at Croatian post offices and parcel lockers on Croatian time, and scans abroad on the local time of the facility's country when its office code shows one (in a country with several time zones, that of the place the scan names when Peek knows it, else Croatian time). Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek can show the post office or parcel locker where the parcel waits (by name) and the weight, and shows no expected delivery day, service name, sender name, recipient name or postcodes.
+
+While Hrvatska pošta's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open or on its delivery day with notifications on, and hourly otherwise. On the day Hrvatska pošta scans the parcel out for delivery, from 6 a.m. Croatian time, Peek checks up to every 2 minutes while Hrvatska pošta answers without Peek opening its website in a browser, and to every 5 minutes after a check that had to open it, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. You can choose alerts for "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Croatian Post tracking
 
@@ -115,17 +127,17 @@ Yes, with the postal number the sender gave you, which ends in the sending count
 Call the Contact Centre on **072 303 304** from Croatia (or **+385 1 6626 870** from abroad) with your item number ready, or submit the web form at [kontakt.posta.hr](https://obrasci.posta.hr/kontakt). If a paketomat PIN didn't arrive, check Viber's business inbox and your spam folder first, then ask the Contact Centre to resend it.
 
 :::sources
-- [Croatian Post: Track your item](https://posiljka.posta.hr/en/tracking) – English tracker, item number, 5-character minimum, format error, HR/EN switch
+- [Croatian Post: Track your item](https://posiljka.posta.hr/en/tracking) – English tracker, item number, format error, HR/EN switch
 - [Hrvatska pošta: Praćenje pošiljaka](https://posiljka.posta.hr/hr/tracking) – Croatian tracker, field name, example number
 - [Croatian Post: Tracking results](https://posiljka.posta.hr/en/tracking/trackingdata) – status wordings, headings, weight, no-data notice, contact line
-- [Croatian Post: Contact us](https://hrvatska.posta.hr/en/contact-us) – 072 303 304, number from abroad, web form, address
+- [Croatian Post: Contact us](https://hrvatska.posta.hr/en/contact-us) – 072 303 304, +385 1 6626 870 from abroad, web form, address
 - [Croatian Post: About us](https://hrvatska.posta.hr/en/about-us) – national post, about 300 parcel lockers
 - [Croatian Post: Core business](https://hrvatska.posta.hr/en/our-business/core-business) – post offices, Paket24, lockers open 0–24
 - [Hrvatska pošta: Kontakt centar](https://www.posta.hr/kontakt-centar) – contact centre hours, call cost, item number
-- [Hrvatska pošta: Paketomati](https://www.posta.hr/paketomati-9743) – 3 days, reminder, PIN or barcode, redirect link, card payment, a new code, Viber and spam folders, a door that won't open (pages 1 and 2)
+- [Hrvatska pošta: Paketomati](https://www.posta.hr/paketomati-9743) – 3 days, reminder, PIN or barcode, redirect link, card payment, a new code, Viber and spam folders, a door that won't open
 - [Hrvatska pošta: Uvjeti korištenja Paketomata](https://www.posta.hr/UserDocsImages/Dokumenti_2024/Uvjeti%20kori%C5%A1tenja%20Paketomata%20-%201.1.2025%20.pdf) – missed deliveries to lockers, one-hour damage report, card payment
-- [Hrvatska pošta: Unutarnji promet](https://www.posta.hr/unutarnji-promet-2153?pojam=&page=1) – notice, 5 working days, delivery attempt, redelivery, holding up to 30 days, storage fee, who may collect, the notice's bearer, no direct calls to offices (pages 1 to 3)
-- [Hrvatska pošta: Međunarodni promet](https://www.posta.hr/medjunarodni-promet?pojam=&page=1) – customs fees, IOSS, VAT refund request and documents, 15-day answer, items stuck abroad (pages 1 to 3)
+- [Hrvatska pošta: Unutarnji promet](https://www.posta.hr/unutarnji-promet-2153?pojam=&page=1) – notice, 5 working days, delivery attempt, redelivery, holding up to 30 days, storage fee, who may collect, the notice's bearer, no direct calls to offices
+- [Hrvatska pošta: Međunarodni promet](https://www.posta.hr/medjunarodni-promet?pojam=&page=1) – customs fees (2.46 € and 4.91 €), IOSS, VAT refund request and documents, 15-day answer, items stuck abroad
 - [Croatian Customs Administration: Nova pravila za robu koja se nabavlja putem prodaje na daljinu – e-trgovina](https://carina.gov.hr/pristup-informacijama/propisi-i-sporazumi/carinsko-postupanje/nova-pravila-za-robu-koja-se-nabavlja-putem-prodaje-na-daljinu-e-trgovina/2718) – flat 3 € duty per kind of product from 1 July 2026, whatever the VAT route
 - [Hrvatska pošta: Opći uvjeti za obavljanje univerzalne usluge](https://www.posta.hr/UserDocsImages/Dokumenti_2026/Op%C4%87i_uvjeti_za_obavljanje_univerzalne%20usluge_1.8.2026.pdf) – arrival notice, 5 and 15 working days, e-mail, compensation to the sender
 - [Hrvatska pošta: Opći uvjeti za obavljanje ostalih poštanskih usluga](https://www.posta.hr/UserDocsImages/Dokumenti_2026/Opci_uvjeti_za_obavljanje_ostalih_postanskih_usluga_1.11.2026.pdf) – edition of 1 November 2026: Paket 15 working days and one delivery attempt, Paket 24 5 working days and a follow-up contact, lockers 3 days
@@ -136,5 +148,5 @@ Call the Contact Centre on **072 303 304** from Croatia (or **+385 1 6626 870** 
 - [Hrvatska pošta: Kako prepoznati pokušaje prijevare](https://hrvatska.posta.hr/hr/kako-prepoznati-pokusaje-prijevare-uime-hrvatske-poste) – signs of fake SMS, undeliverable-parcel lure, card number and CVC warning
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 2 € Union handling fee per kind of product from 1 November 2026
 - [European Commission: Guidance on the 3 EUR customs duty and Union handling fee](https://taxation-customs.ec.europa.eu/document/download/053e5b4e-f0be-4f20-9a23-3e3b659a6676_en?filename=Customs%20Guidance%20on%20EUR%203%20customs%20duty.pdf) – handling fee per item whatever the value
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads, status wordings and what they mean, refused numbers, links, moving to Hrvatska pošta from the post abroad
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – number shapes (13-character postal codes, `3S`, 12-digit, 20-digit `00` parcel barcodes, `J`, `BAT`), status wordings and what they mean, `posiljka.posta.hr`/`posta.hr` links, moving to Hrvatska pošta from the post abroad and omitted fields
 :::

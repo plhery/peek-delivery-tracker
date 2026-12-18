@@ -218,9 +218,15 @@ const ORDER = new RegExp(String.raw`(?<![\p{L}])(?:${ORDER_WORDS})(?:\s*(?:numbe
 
 /**
  * Reads the note an email gives, from its subject and text, or null when it holds nothing worth one (`saysSomething`).
- * `excluded` are the tracking numbers it names, normalized, which never go in.
+ * `excluded` are the tracking numbers it names, normalized, which never go in. `said` is what its hidden data says
+ * (parcelDelivery.ts): its order number goes in when the words give none, and `onSaidOrder` is called when it does.
  */
-export function emailNoteOf(subject: string, text: string, excluded: readonly string[] = []): EmailNote | null {
+export function emailNoteOf(
+  subject: string,
+  text: string,
+  excluded: readonly string[] = [],
+  said: { order?: string; onSaidOrder?: () => void } = {},
+): EmailNote | null {
   const lines = text.split('\n').slice(0, 600);
   const items = itemsIn(lines, excluded).slice(0, MOST_EMAIL_NOTE_ITEMS);
   // Links are dropped first: their parameters can spell anything.
@@ -236,9 +242,12 @@ export function emailNoteOf(subject: string, text: string, excluded: readonly st
   if (pickupCode && !excluded.includes(pickupCode)) note.pickupCode = pickupCode;
   if (returnCode && !excluded.includes(returnCode)) note.returnCode = returnCode;
   if (returnDays >= 7 && returnDays <= 365) note.returnDays = returnDays;
-  const order = ORDER.exec(`${subject}\n${prose}`)?.[1]?.toUpperCase();
+  const written = ORDER.exec(`${subject}\n${prose}`)?.[1]?.toUpperCase();
+  const order = written ?? said.order;
   if (order && !excluded.includes(order.replace(/-/g, ''))) note.order = order;
-  return saysSomething(note) ? fitted(note) : null;
+  if (!saysSomething(note)) return null;
+  if (note.order && !written) said.onSaidOrder?.();
+  return fitted(note);
 }
 
 /**

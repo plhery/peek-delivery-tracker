@@ -586,6 +586,78 @@ describe('an email to a forwarding address', () => {
     expect(db.claimMail).not.toHaveBeenCalled();
   });
 
+  describe('the shop and the order its hidden data names', () => {
+    const fixture = () => readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url), 'utf8');
+    /** The fixture's ParcelDelivery item, part of an order with this number sold by this shop, and the email's words. */
+    const ordered = (raw: string, order: string, shop: string, words = '<p>Example wool socks</p><p>Quantity: 2</p>') => raw
+      .replace('<meta itemprop="trackingNumber" content="1704000000007">', `<meta itemprop="trackingNumber" content="1704000000007">
+      <div itemprop="partOfOrder" itemscope itemtype="http://schema.org/Order"><meta itemprop="orderNumber" content="${order}">
+        <div itemprop="seller" itemscope itemtype="http://schema.org/Organization"><meta itemprop="name" content="${shop}"></div></div>`)
+      .replace('</body>', `${words}</body>`);
+    const fromCarrier = (raw: string) => raw.replace('H&M <shipping@hm.example.test>', 'DPD France <noreply@dpd.fr>');
+
+    it('names a carrier\'s parcel after the shop when its words name none, and counts each use', async () => {
+      const db = account();
+      const counted = vi.spyOn(metrics, 'recordInboundEmailParcelDelivery');
+      await posted(new TextEncoder().encode(fromCarrier(ordered(fixture(), 'NB-482913', 'Nordic Boots', ''))));
+      // DPD France's own email: its number is DPD France's, whatever the hidden data says, and it holds no note.
+      expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, '1704000000007', 'Nordic Boots', 'dpd-fr', null, null);
+      expect(db.record).toHaveBeenCalledWith(userId, 'added', 1, null, 'Nordic Boots');
+      expect(counted.mock.calls).toEqual([['present'], ['shop']]);
+    });
+
+    it('keeps the shop the email\'s words or sender name', async () => {
+      const db = account();
+      await posted(new TextEncoder().encode(ordered(fixture(), 'NB-482913', 'Nordic Boots')));
+      await posted(new TextEncoder().encode(fromCarrier(ordered(fixture(), 'NB-482913', 'Nordic Boots', '<p>Your parcel from Lamp Studio is on its way</p>'))));
+      expect(db.create.mock.calls.map(([, number, label, carrier]) => [number, label, carrier])).toEqual([
+        ['1704000000007', 'H&M', 'budbee'], ['1704000000007', 'Lamp Studio', 'dpd-fr'],
+      ]);
+    });
+
+    it('names a followed parcel without a name after it, and leaves one with a name', async () => {
+      const db = account({ known: ['1704000000007'] });
+      db.name.mockResolvedValue(true);
+      const counted = vi.spyOn(metrics, 'recordInboundEmailParcelDelivery');
+      await posted(new TextEncoder().encode(fromCarrier(ordered(fixture(), 'NB-482913', 'Nordic Boots', ''))));
+      expect(db.name).toHaveBeenCalledWith(userId, 'known-1704000000007', 'Nordic Boots');
+      expect(counted.mock.calls).toEqual([['present'], ['shop']]);
+      db.name.mockResolvedValue(false);
+      counted.mockClear();
+      await posted(new TextEncoder().encode(fromCarrier(ordered(fixture(), 'NB-482913', 'Nordic Boots', ''))));
+      expect(counted.mock.calls).toEqual([['present']]);
+    });
+
+    it('puts the order number in the parcel\'s note when the words give none, and counts it', async () => {
+      const db = account();
+      const counted = vi.spyOn(metrics, 'recordInboundEmailParcelDelivery');
+      await posted(new TextEncoder().encode(ordered(fixture(), 'NB-482913', 'Nordic Boots')));
+      expect(db.writeNote).toHaveBeenCalledExactlyOnceWith(userId, 'new-1704000000007', { items: [{ name: 'Example wool socks', quantity: 2 }], order: 'NB-482913' });
+      expect(counted.mock.calls).toEqual([['present'], ['carrier'], ['order']]);
+    });
+
+    it('keeps the order number the words or an earlier email give', async () => {
+      const db = account({ known: ['1704000000007'] });
+      const counted = vi.spyOn(metrics, 'recordInboundEmailParcelDelivery');
+      await posted(new TextEncoder().encode(ordered(fixture(), 'NB-482913', 'Nordic Boots').replace('Your order has shipped', 'Your order EX-4821 has shipped')));
+      db.emailNote.mockResolvedValue({ note: { items: [{ name: 'Example tea mug', quantity: 1 }], order: 'EX-1111' }, removed: false });
+      await posted(new TextEncoder().encode(ordered(fixture(), 'NB-482913', 'Nordic Boots')));
+      expect(db.writeNote.mock.calls.map(([, , note]) => note.order)).toEqual(['EX-4821', 'EX-1111']);
+      expect(counted.mock.calls.filter(([use]) => use === 'order')).toEqual([]);
+    });
+
+    it('takes no order the data gives otherwise twice, or gives another parcel', async () => {
+      const db = account();
+      const twice = ordered(fixture(), 'NB-482913', 'Nordic Boots').replace('</body>',
+        `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'ParcelDelivery', trackingNumber: '1704000000007', partOfOrder: { orderNumber: 'NB-482914' } })}</script></body>`);
+      await posted(new TextEncoder().encode(twice));
+      await posted(new TextEncoder().encode(ordered(fixture(), 'NB-482913', 'Nordic Boots').replace('content="1704000000007"', 'content="1234567899"')));
+      expect(db.writeNote.mock.calls.map(([, , note]) => note)).toEqual([
+        { items: [{ name: 'Example wool socks', quantity: 2 }] }, { items: [{ name: 'Example wool socks', quantity: 2 }] },
+      ]);
+    });
+  });
+
   it('adds the numbers it names, labelled with the shop, and records what it did', async () => {
     const db = account();
     const response = await posted(mail('"Example Shop" <orders@example-shop.com>', 'Shipped', `Your parcels ${UPS} and ${DHL} are on their way.`));

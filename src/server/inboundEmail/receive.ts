@@ -2,14 +2,15 @@ import 'server-only';
 
 import { carrierBrand } from 'universal-parcel-scraper/app';
 import type { CarrierId } from '../../types';
+import { normalizeTrackingNumber } from '../../lib/carriers';
 import { tagLocale } from '../../lib/locale';
 import { SHOPS, shopId } from '../../lib/shops';
 import { HttpError } from '../api';
 import { wakeEmailAddedWorker, wakeSyncWorker } from '../background';
 import { ownSenderAddress } from '../email/config';
 import {
-  recordInboundEmail, recordInboundEmailAirmeeShortLink, recordInboundEmailDeletedNumbers, recordInboundEmailNextLink, recordInboundEmailRedirectLinks,
-  recordInboundEmailShortCode,
+  recordInboundEmail, recordInboundEmailAirmeeShortLink, recordInboundEmailDeletedNumbers, recordInboundEmailNextLink,
+  recordInboundEmailParcelDelivery, recordInboundEmailRedirectLinks, recordInboundEmailShortCode, type InboundEmailParcelDeliveryUse,
 } from '../metrics';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
@@ -22,6 +23,7 @@ import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
 import { headerFromAddress, readInboundMail, type InboundMail } from './mail';
 import { fromNoParcelSender } from './senders';
 import { orderConfirmationSubject } from './orderConfirmation';
+import { parcelDeliveryCarriers, parcelDeliveryShop } from './parcelDelivery';
 import { sentByReader, sentName } from './sentByReader';
 import { fromMemberRelay, relayedShopName, shopNameOf, shopNamedIn } from './shopName';
 import { shortCodeNumber, shortCodeVerdict, type ShortCodeVerdict } from './shortCodes';
@@ -146,26 +148,40 @@ export function onlyParcel(additions: readonly ParcelAddition[]): string | null 
   return parcels.size === 1 ? [...parcels][0]! : null;
 }
 
+/** The order number an email's hidden data (parcelDelivery.ts) gives the one parcel it names, under any of its numbers. */
+function saidOrder(mail: InboundMail, additions: readonly ParcelAddition[]): string | undefined {
+  const orders = new Set(additions.flatMap(({ trackingNumber }) => mail.parcelDelivery.parcels.get(normalizeTrackingNumber(trackingNumber))?.order ?? []));
+  return orders.size === 1 ? [...orders][0] : undefined;
+}
+
 /**
  * Puts what a shop's email says about the one parcel it names (emailNoteOf) on that parcel's page, beside what earlier
- * emails said, unless the owner removed it or turned notes from emails off. Returns whether it wrote one. A failure
- * leaves the parcel as it was, and is reported.
+ * emails said, unless the owner removed it or turned notes from emails off. The order number its hidden data gives
+ * goes in when neither its words nor an earlier email's note give one, and `onSaidOrder` is called. Returns whether
+ * it wrote one. A failure leaves the parcel as it was, and is reported.
  */
 async function noteFromEmail(
   service: SupabaseServiceClient,
   userId: string,
   mail: InboundMail,
   additions: readonly ParcelAddition[],
+  onSaidOrder: () => void,
 ): Promise<boolean> {
   const packageId = onlyParcel(additions);
   if (!packageId) return false;
-  const read = emailNoteOf(mail.subject, mail.text, additions.map(({ trackingNumber }) => trackingNumber.toUpperCase().replace(/[\s.\-/]/g, '')));
+  let said = false;
+  const read = emailNoteOf(mail.subject, mail.text, additions.map(({ trackingNumber }) => trackingNumber.toUpperCase().replace(/[\s.\-/]/g, '')), {
+    order: saidOrder(mail, additions), onSaidOrder: () => { said = true; },
+  });
   if (!read) return false;
   try {
     const stored = await service.packageEmailNote(userId, packageId);
     if (stored?.removed) return false;
-    const note = mergeEmailNotes(stored ? storedEmailNote(stored.note) : null, read);
-    return await service.setPackageEmailNote(userId, packageId, { ...note });
+    const earlier = stored ? storedEmailNote(stored.note) : null;
+    const note = mergeEmailNotes(earlier, read);
+    const written = await service.setPackageEmailNote(userId, packageId, { ...note });
+    if (written && said && !earlier?.order) onSaidOrder();
+    return written;
   } catch (error) {
     logOperationalEvent('inbound_email_note_failed', { error_type: errorType(error) }, 'error');
     captureOperationalError(error, { component: 'inbound-email', operation: 'email_note' });
@@ -205,8 +221,13 @@ export interface MailReading {
    * tool's redirects lead to the order's page, which names the parcel once the shop ships, as a Shopify shop's does.
    */
   orderConfirmation: boolean;
-  /** The name its parcels take: the shop's, tidied, or the one a carrier's email names; none for the reader's own (`byReader`). */
+  /**
+   * The name its parcels take: the shop's, tidied, or the one a carrier's email names; none for the reader's own
+   * (`byReader`). The shop its hidden data names (parcelDelivery.ts) when its words give none (`labelSaid`).
+   */
   label: string;
+  /** Its label is the shop its hidden data names. */
+  labelSaid?: true;
   /**
    * The shop Peek knows (lib/shops.ts) it comes from, which its parcels are marked with: the site of who wrote it, as
    * Temu's emails come from temu.com, else the shop its name is, as a carrier's email names it ("Paket von Temu").
@@ -219,10 +240,15 @@ export function mailReading(mail: InboundMail): MailReading {
   const delivered = deliveredSubject(mail.subject);
   const linksOnly = !own.length && !delivered && !shippingSubject(mail.subject);
   const carriers = own.length ? own : carriersByTheirName(mail, linksOnly);
-  const label = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers))
+  const written = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers))
     : mail.byReader ? '' : senderShop(mail);
+  const said = written ? undefined : parcelDeliveryShop(mail.parcelDelivery);
+  const label = written || said || '';
   const shop = mail.byReader ? null : shopId(site(mail.origin.split('@')[1] ?? '')?.name) ?? shopId(label);
-  return { carriers, delivered, linksOnly, orderConfirmation: orderConfirmationSubject(mail.subject), label, ...shop ? { shop: SHOPS[shop] } : {} };
+  return {
+    carriers, delivered, linksOnly, orderConfirmation: orderConfirmationSubject(mail.subject), label,
+    ...said ? { labelSaid: true as const } : {}, ...shop ? { shop: SHOPS[shop] } : {},
+  };
 }
 
 /** The shop an email's sender stands for: the seller a marketplace's relay passes on for (`relayedShopName`), else its own name. */
@@ -313,7 +339,10 @@ export async function addFromMail(
   checked: number;
   result: InboundMailResult | 'unavailable';
   shortCode: ShortCodeVerdict | null;
+  /** What its hidden ParcelDelivery data was used for, `present` when it has some. */
+  parcelDelivery: InboundEmailParcelDeliveryUse[];
 }> {
+  const used = new Set<InboundEmailParcelDeliveryUse>(mail.parcelDelivery.found ? ['present'] : []);
   const { carriers, delivered, linksOnly, orderConfirmation, label } = reading;
   // A seller's notice tells of a parcel the reader sent: still followed, its name says so.
   const name = sentByReader(mail.subject, mail.text) ? await nameSentParcel(service, userId, label) : label;
@@ -325,7 +354,7 @@ export async function addFromMail(
     addNew: !delivered, retryEligibility: true, twins: true, onWaiting: (waits) => { waiting = waits.length > 0; },
     addedBy: { by: 'email' }, skipDeleted: true, shop: reading.shop ?? null,
     emailPostcode: emailPostcode(mail, reading),
-    parcelCarriers: mail.parcelCarriers,
+    parcelCarriers: parcelDeliveryCarriers(mail.parcelDelivery), onParcelCarrier: () => used.add('carrier'),
     ...(linksOnly ? {} : {
       redirectLinks: mail.redirectLinks,
       ...orderConfirmation ? { orderConfirmation: true } : {},
@@ -337,11 +366,14 @@ export async function addFromMail(
   const shortCode = shortCodeOf(mail, reading, additions, waiting);
   if (shortCode?.add) additions.push(...await addShortCode(service, userId, mail, reading, name, { ...shortCode, add: shortCode.add }, emailAt));
   const named = await nameFollowedParcels(service, userId, additions, name);
+  if (reading.labelSaid && name === label && (named || additions.some(({ outcome }) => outcome === 'added'))) used.add('shop');
   // A shop's email, read whole: a carrier's counts parcels, not items.
-  const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions);
+  const noted = !carriers.length && !linksOnly && await noteFromEmail(service, userId, mail, additions, () => used.add('order'));
   await announce(service, userId, additions);
   const checked = delivered && (carriers.length || relaysCarrier(mail, reading)) ? await checkDelivered(service, userId, additions) : 0;
-  return { additions, named, noted, checked, result: mailResult(additions, { named, delivered, waiting }), shortCode };
+  return {
+    additions, named, noted, checked, result: mailResult(additions, { named, delivered, waiting }), shortCode, parcelDelivery: [...used],
+  };
 }
 
 /**
@@ -405,9 +437,10 @@ export async function receiveInboundMail(
     await service.recordInboundMail(userId, 'limited', 0);
     return finish('limited', claim.scope ?? 'account');
   }
-  const { additions, named, noted, checked, result, shortCode } = await addFromMail(service, userId, mail, reading);
+  const { additions, named, noted, checked, result, shortCode, parcelDelivery } = await addFromMail(service, userId, mail, reading);
   if (result === 'unavailable') throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');
   if (shortCode) recordInboundEmailShortCode(shortCode);
+  for (const use of parcelDelivery) recordInboundEmailParcelDelivery(use);
   const added = additions.filter(({ outcome }) => outcome === 'added').length;
   const deleted = additions.filter(({ outcome }) => outcome === 'deleted').length;
   recordInboundEmailDeletedNumbers(result, deleted);

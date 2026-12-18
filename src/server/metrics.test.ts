@@ -523,6 +523,15 @@ describe('prometheus carrier metrics', () => {
     expect(text).toContain('inbound_email_airmee_short_link_total{outcome="unread"} 1');
   });
 
+  it('counts emails whose hidden ParcelDelivery data was there, and what it filled', async () => {
+    metrics.recordInboundEmailParcelDelivery('present');
+    metrics.recordInboundEmailParcelDelivery('present');
+    metrics.recordInboundEmailParcelDelivery('order');
+    const text = await scraped();
+    expect(text).toContain('inbound_email_parcel_delivery_total{use="present"} 2');
+    expect(text).toContain('inbound_email_parcel_delivery_total{use="order"} 1');
+  });
+
   it('counts shop links read by platform, what brought them and outcome', async () => {
     metrics.recordShopLink('shopify', 'email', 'no_tracking_yet');
     metrics.recordShopLink('shopify', 'wait', 'resolved');

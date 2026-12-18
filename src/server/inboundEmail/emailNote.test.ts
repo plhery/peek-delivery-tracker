@@ -5,6 +5,19 @@ import { emailNoteOf, itemLine, mergeEmailNotes, MOST_EMAIL_NOTE_ITEMS, storedEm
 const lines = (...rows: string[]) => rows.join('\n');
 
 describe('emailNoteOf', () => {
+  it('takes the order number the email\'s hidden data gives when its words give none, and says so', () => {
+    const items = lines('Example wool socks', 'Quantity: 2');
+    let said = 0;
+    const onSaidOrder = () => { said += 1; };
+    expect(emailNoteOf('Shipped', items, [], { order: 'NB-482913', onSaidOrder })?.order).toBe('NB-482913');
+    expect(said).toBe(1);
+    expect(emailNoteOf('Your order EX-4821 has shipped', items, [], { order: 'NB-482913', onSaidOrder })?.order).toBe('EX-4821');
+    // One that is a tracking number of the email's never goes in; nor does one alone make a note.
+    expect(emailNoteOf('Shipped', items, ['NB482913'], { order: 'NB-482913', onSaidOrder })).toEqual({ items: [{ name: 'Example wool socks', quantity: 2 }] });
+    expect(emailNoteOf('Shipped', 'On its way', [], { order: 'NB-482913', onSaidOrder })).toBeNull();
+    expect(said).toBe(1);
+  });
+
   it('reads a marketplace block: the name, its variant line and "x1" under it', () => {
     const note = emailNoteOf('Package shipped', lines(
       'Package details', '.', '.', 'Package contents', '.',

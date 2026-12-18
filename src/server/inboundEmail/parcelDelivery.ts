@@ -61,31 +61,115 @@ function value(element: Element): string | null {
 /** A script's text, whole. */
 const scriptText = (script: Element) => script.children.map((node) => (DomUtils.isText(node) ? node.data : '')).join('');
 
-/** Read the two properties only after their item scope identifies one number and one carrier. */
-function microdataParcel(item: Element): [string, string] | null {
-  const numbers = properties(item, 'trackingNumber');
-  const carriers = properties(item, 'carrier');
-  if (numbers.length !== 1 || carriers.length !== 1) return null;
-  const carrier = carriers[0]!;
-  const names = Object.hasOwn(carrier.attribs, 'itemscope') ? properties(carrier, 'name') : [carrier];
-  if (names.length !== 1) return null;
-  const number = value(numbers[0]!);
-  const name = value(names[0]!);
-  return number === null || name === null ? null : [number, name];
+/** A microdata item's one property `name`: its value, or the `name` of the item it holds. None when it has several. */
+function property(item: Element, name: string): string | undefined {
+  const found = properties(item, name);
+  if (found.length !== 1) return undefined;
+  const element = found[0]!;
+  const named = Object.hasOwn(element.attribs, 'itemscope') ? properties(element, 'name') : [element];
+  return named.length === 1 ? value(named[0]!) ?? undefined : undefined;
 }
 
-/** The carrier's explicit name and number, in a schema.org ParcelDelivery item. No metadata URL is followed. */
-export function parcelDeliveryCarriers(html: string): ReadonlyMap<string, CarrierId> {
-  if (!/ParcelDelivery/i.test(html)) return new Map();
-  const hints = new Map<string, CarrierId | null>();
-  const add = (number: unknown, name: unknown) => {
-    if (typeof number !== 'string' || typeof name !== 'string' || number.length > MOST_VALUE_LENGTH || name.length > MOST_VALUE_LENGTH) return;
+/** The item a microdata item's one property `name` holds. */
+function heldItem(item: Element, name: string): Element | undefined {
+  const found = properties(item, name);
+  return found.length === 1 && Object.hasOwn(found[0]!.attribs, 'itemscope') ? found[0] : undefined;
+}
+
+/** What one ParcelDelivery item says, as written. */
+interface Said {
+  number: unknown;
+  carrier: unknown;
+  order: unknown;
+  shop: unknown;
+}
+
+/** A microdata ParcelDelivery item's number, its carrier's name and the order it is part of: its number and its seller. */
+function microdataParcel(item: Element): Said {
+  const order = heldItem(item, 'partOfOrder');
+  return {
+    number: property(item, 'trackingNumber'),
+    carrier: property(item, 'carrier'),
+    order: order && property(order, 'orderNumber'),
+    shop: order && (property(order, 'seller') ?? property(order, 'merchant')),
+  };
+}
+
+/** A JSON-LD value written as a name, or as an item (`Organization`) with one. */
+const named = (field: unknown): unknown => (isRecord(field) ? field.name : field);
+
+/** A JSON-LD ParcelDelivery item's number, its carrier's name and the order it is part of: its number and its seller. */
+function jsonParcel(item: Record<string, unknown>): Said {
+  const order = isRecord(item.partOfOrder) ? item.partOfOrder : undefined;
+  return { number: item.trackingNumber, carrier: named(item.carrier), order: order?.orderNumber, shop: named(order?.seller ?? order?.merchant) };
+}
+
+/** What a schema.org ParcelDelivery item in an email says of the parcel whose number it gives. */
+export interface ParcelDeliveryParcel {
+  /** The carrier it names, when the name is one carrier's alone in the catalog. */
+  carrier?: CarrierId;
+  /** The number of the order the parcel is part of, as the email's own words would give it (emailNote.ts). */
+  order?: string;
+  /** The order's seller (or merchant), by name. */
+  shop?: string;
+}
+
+/** The schema.org ParcelDelivery data in an email's HTML. */
+export interface ParcelDeliveryData {
+  /** Whether the email holds a ParcelDelivery item, whatever it says. */
+  found: boolean;
+  /** What its items say of each number (normalized); a value two items give otherwise is left out. */
+  parcels: ReadonlyMap<string, ParcelDeliveryParcel>;
+}
+
+/** An order's number under the rules the email's words are read by: a digit among 5 to 24 letters, digits and hyphens. */
+const ORDER_NUMBER = /^(?=[A-Z0-9-]*\d)[A-Z0-9][A-Z0-9-]{3,22}[A-Z0-9]$/;
+/** A shop's name, never an address or a link. */
+const NOT_A_NAME = /@|:\/\/|www\./i;
+
+function carrierNamed(name: unknown): CarrierId | undefined {
+  if (typeof name !== 'string' || name.length > MOST_VALUE_LENGTH) return undefined;
+  const carriers = carriersNamed(name);
+  return carriers.length === 1 ? carriers[0] : undefined;
+}
+
+function orderNumber(number: unknown): string | undefined {
+  const written = typeof number === 'number' && Number.isSafeInteger(number) ? String(number) : number;
+  if (typeof written !== 'string') return undefined;
+  const order = written.trim().replace(/^#\s*/, '').toUpperCase();
+  return ORDER_NUMBER.test(order) ? order : undefined;
+}
+
+function shopName(name: unknown): string | undefined {
+  if (typeof name !== 'string') return undefined;
+  const shop = name.replace(/\s+/g, ' ').trim();
+  return shop.length >= 2 && shop.length <= 60 && /\p{L}/u.test(shop) && !NOT_A_NAME.test(shop) ? shop : undefined;
+}
+
+/**
+ * What an email's schema.org ParcelDelivery items, microdata or JSON-LD, say of the parcels whose numbers they give: the
+ * carrier, the order's number and its seller. No metadata URL is followed, and a value is read no further than a number
+ * or a name runs (`text`).
+ */
+export function parcelDeliveryData(html: string): ParcelDeliveryData {
+  if (!/ParcelDelivery/i.test(html)) return { found: false, parcels: new Map() };
+  let found = false;
+  // A value two items give otherwise is null until the end, then left out.
+  const parcels = new Map<string, { [K in keyof ParcelDeliveryParcel]: ParcelDeliveryParcel[K] | null }>();
+  const add = ({ number, carrier, order, shop }: Said) => {
+    found = true;
+    if (typeof number !== 'string' || number.length > MOST_VALUE_LENGTH) return;
     const normalized = normalizeTrackingNumber(number);
-    const carriers = carriersNamed(name);
-    if (!normalized || carriers.length !== 1) return;
-    const carrier = carriers[0]!;
-    const known = hints.get(normalized);
-    hints.set(normalized, known === undefined || known === carrier ? carrier : null);
+    if (!normalized) return;
+    const parcel = parcels.get(normalized) ?? {};
+    const given = { carrier: carrierNamed(carrier), order: orderNumber(order), shop: shopName(shop) };
+    for (const key of ['carrier', 'order', 'shop'] as const) {
+      const said = given[key];
+      if (said === undefined) continue;
+      const known = parcel[key];
+      (parcel as Record<string, unknown>)[key] = known === undefined || known === said ? said : null;
+    }
+    parcels.set(normalized, parcel);
   };
 
   const pending = [...parseDocument(html).children];
@@ -94,8 +178,7 @@ export function parcelDeliveryCarriers(html: string): ReadonlyMap<string, Carrie
     if (!DomUtils.isTag(node)) continue;
     for (const child of node.children) pending.push(child);
     if (Object.hasOwn(node.attribs, 'itemscope') && node.attribs.itemtype?.split(/\s+/).some((type) => PARCEL_DELIVERY.test(type))) {
-      const parcel = microdataParcel(node);
-      if (parcel) add(...parcel);
+      add(microdataParcel(node));
     }
 
     // JSON-LD expresses the same item, either on its own or in a graph.
@@ -110,9 +193,21 @@ export function parcelDeliveryCarriers(html: string): ReadonlyMap<string, Carrie
       for (const item of items) {
         if (!isRecord(item) || typeof item['@type'] !== 'string') continue;
         if (!PARCEL_DELIVERY.test(item['@type']) && !(context && item['@type'] === 'ParcelDelivery')) continue;
-        add(item.trackingNumber, isRecord(item.carrier) ? item.carrier.name : item.carrier);
+        add(jsonParcel(item));
       }
     }
   }
-  return new Map([...hints].filter((entry): entry is [string, CarrierId] => entry[1] !== null));
+  const settled = (parcel: Record<string, unknown>) => Object.fromEntries(Object.entries(parcel).filter(([, said]) => said !== null)) as ParcelDeliveryParcel;
+  return { found, parcels: new Map([...parcels].map(([number, parcel]) => [number, settled(parcel)])) };
+}
+
+/** The carriers an email's ParcelDelivery data names, by number. */
+export function parcelDeliveryCarriers(data: ParcelDeliveryData): ReadonlyMap<string, CarrierId> {
+  return new Map([...data.parcels].flatMap(([number, { carrier }]) => (carrier ? [[number, carrier] as const] : [])));
+}
+
+/** The shop an email's ParcelDelivery data names, when every item that names one names the same. */
+export function parcelDeliveryShop(data: ParcelDeliveryData): string | undefined {
+  const shops = new Set([...data.parcels.values()].flatMap(({ shop }) => (shop ? [shop] : [])));
+  return shops.size === 1 ? [...shops][0] : undefined;
 }

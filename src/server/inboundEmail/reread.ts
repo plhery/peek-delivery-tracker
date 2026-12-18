@@ -6,6 +6,7 @@ import { followedNumbers, needsPostcodeOnly, parcelNumbersInText, type ParcelAdd
 import { waitableLinks } from '../shopWaits';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
 import { readInboundMail, type InboundMail } from './mail';
+import { parcelDeliveryCarriers } from './parcelDelivery';
 import { fromNoParcelSender } from './senders';
 import { addFromMail, emailPostcode, mailReading, readText } from './receive';
 import { shortCodeNumber, shortCodeVerdict } from './shortCodes';
@@ -98,7 +99,7 @@ export async function rereadKeptMail(
 
   // What adding would do, without adding, claiming or following anything a reader would.
   const { numbers, pairs, unresolved } = await parcelNumbersInText(kept.userId, readText(mail, reading), reading.carriers, {
-    parcelCarriers: mail.parcelCarriers,
+    parcelCarriers: parcelDeliveryCarriers(mail.parcelDelivery),
   });
   // The code the doubt ladder takes, once the email's numbers are read, as a number of the email's.
   const waiting = !reading.delivered && !numbers.length && waitableLinks(unresolved).length > 0;

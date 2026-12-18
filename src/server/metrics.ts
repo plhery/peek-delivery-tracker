@@ -43,7 +43,7 @@ export type SyncQueueKind = 'account' | 'lookup' | 'scheduled' | 'release';
 export type SyncQueue = Record<SyncQueueKind, { queued: number; oldestSeconds: number }>;
 
 /** Bump when the series or their labels change, so a hot-reloaded copy does not reuse an older shape. */
-const RUNTIME_VERSION = 28;
+const RUNTIME_VERSION = 29;
 
 interface PrometheusRuntime {
   version: number;
@@ -84,6 +84,7 @@ interface PrometheusRuntime {
   inboundEmailNextLinkTotal: Counter<'outcome'>;
   inboundEmailRedirectLinkTotal: Counter<'outcome'>;
   inboundEmailAirmeeShortLinkTotal: Counter<'outcome'>;
+  inboundEmailParcelDeliveryTotal: Counter<'use'>;
   shopLinkTotal: Counter<'platform' | 'via' | 'outcome'>;
   accountPostcodeGivenTotal: Counter<'source' | 'reason'>;
   inboundEmailShortCodeTotal: Counter<'row' | 'outcome' | 'reason'>;
@@ -351,6 +352,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'inbound_email_airmee_short_link_total',
       help: 'Airmee short links (airm.ee/<code>) in emails received at forwarding addresses, by outcome: read when the scraper\'s carriedLink reads the parcel page one opens, unread when it reads none, as Airmee changing its links\' format would make them.',
       labelNames: ['outcome'] as const,
+      registers: [registry],
+    }),
+    inboundEmailParcelDeliveryTotal: new Counter({
+      name: 'inbound_email_parcel_delivery_total',
+      help: 'Emails received at forwarding addresses and read whose HTML holds schema.org ParcelDelivery data, by use: present for each, carrier when it named the carrier of a number the email left unknown, shop when it named the shop the parcels took as their name, none being written, order when it gave the order number of the email\'s note, none being written.',
+      labelNames: ['use'] as const,
       registers: [registry],
     }),
     shopLinkTotal: new Counter({
@@ -939,6 +946,14 @@ export function recordInboundEmailNextLink(outcome: 'added' | 'none'): void {
  */
 export function recordInboundEmailRedirectLinks(outcome: 'followed' | 'followed_order_confirmation', links: number): void {
   count(runtime.inboundEmailRedirectLinkTotal, 'inbound_email_redirect_link_total', { outcome }, links);
+}
+
+/** What an email's ParcelDelivery data (parcelDelivery.ts) was used for: `present` for each email read that holds it. */
+export type InboundEmailParcelDeliveryUse = 'present' | 'carrier' | 'shop' | 'order';
+
+/** An email received and read whose hidden ParcelDelivery data was there, or filled something its words left empty. */
+export function recordInboundEmailParcelDelivery(use: InboundEmailParcelDeliveryUse): void {
+  count(runtime.inboundEmailParcelDeliveryTotal, 'inbound_email_parcel_delivery_total', { use });
 }
 
 /**

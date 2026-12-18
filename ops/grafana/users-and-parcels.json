@@ -5261,6 +5261,70 @@
       "interval": "1d"
     },
     {
+      "type": "timeseries",
+      "id": 142,
+      "title": "Emails with hidden ParcelDelivery data, per day, by what it filled",
+      "description": "Emails received at forwarding addresses and read whose HTML holds schema.org ParcelDelivery data (inbound_email_parcel_delivery_total), by use: present for each, carrier when it named the carrier of a number the email left unknown, shop when its seller named the parcels because the email's words and sender named none, order when its order number went in the parcel's note because the words and the earlier note gave none. The email's own words, sender and links always win. From Prometheus; the counters restart with each deploy.",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${prometheus}"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 215,
+        "w": 12,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${prometheus}"
+          },
+          "refId": "A",
+          "expr": "sum by (use) (increase(inbound_email_parcel_delivery_total[1d]))",
+          "legendFormat": "{{use}}",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "custom": {
+            "drawStyle": "bars",
+            "lineWidth": 1,
+            "fillOpacity": 80,
+            "showPoints": "never",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "barAlignment": 1
+          },
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
       "type": "row",
       "id": 52,
       "title": "Landing",

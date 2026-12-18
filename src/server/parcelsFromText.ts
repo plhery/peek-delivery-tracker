@@ -413,6 +413,8 @@ export interface AddingOptions {
   trust?: TextTrust;
   /** An email's ParcelDelivery metadata: carrier hints for exact numbers already read. */
   parcelCarriers?: ReadonlyMap<string, CarrierId>;
+  /** Called when `parcelCarriers` names the carrier of a number the text leaves unknown. */
+  onParcelCarrier?: () => void;
   /**
    * True for an email, whose two numbers for one package (`twinNumbers`) are followed as one parcel: the account's
    * under either number, else the marketplace's number alone, added. The pair is kept for that parcel, so either
@@ -749,7 +751,9 @@ export async function parcelNumbersInText(
   userId: string,
   text: string,
   carriers: readonly CarrierId[] = [],
-  { trust, redirectLinks = [], orderConfirmation, addedBy, parcelCarriers }: Pick<AddingOptions, 'trust' | 'redirectLinks' | 'orderConfirmation' | 'addedBy' | 'parcelCarriers'> = {},
+  { trust, redirectLinks = [], orderConfirmation, addedBy, parcelCarriers, onParcelCarrier }: Pick<
+    AddingOptions, 'trust' | 'redirectLinks' | 'orderConfirmation' | 'addedBy' | 'parcelCarriers' | 'onParcelCarrier'
+  > = {},
 ): Promise<{
   numbers: NumberInText[];
   unresolved: ShopLinkReading['unresolved'];
@@ -764,10 +768,14 @@ export async function parcelNumbersInText(
   const links = await shopLinkNumbers(text.slice(0, MOST_TEXT_LENGTH), undefined, redirects, addedBy?.by);
   const followed = { outcome: orderConfirmation ? 'followed_order_confirmation' as const : 'followed' as const, links: links.clicks ?? 0 };
   const linked = links.numbers.filter(({ normalized }) => !named.has(normalized));
+  let hinted = false;
   const resolved = withShopLinkNumbers(read, linked).map((number) => {
     const carrier = parcelCarriers?.get(number.normalized);
-    return carrier && number.match.carrier === 'unknown' ? fromCarrier(number, [carrier]) : number;
+    if (!carrier || number.match.carrier !== 'unknown') return number;
+    hinted = true;
+    return fromCarrier(number, [carrier]);
   });
+  if (hinted) onParcelCarrier?.();
   const numbers = [...demos, ...resolved].slice(0, MOST_NUMBERS_PER_TEXT);
   // A carrier's own email's values joined by " / ", or one in brackets after the other, name one parcel.
   const pairs = carriers.length ? numberPairs(text, numbers) : [];

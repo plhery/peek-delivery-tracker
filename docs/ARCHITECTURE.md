@@ -650,7 +650,12 @@ Key server modules:
     connection only to a name whose addresses are all public, and at most a megabyte read of an answer.
     For a number already read whose carrier is unknown, the HTML's schema.org `ParcelDelivery` microdata or JSON-LD
     supplies the carrier when it pairs the exact number with one unambiguous catalogue name (`inboundEmail/parcelDelivery.ts`).
-    This evidence is applied after the ordinary text and link reading, including when a kept email is read again.
+    The order it is part of (`partOfOrder`) gives its seller's name, which names the email's parcels when its words and
+    sender name no shop, and its order number, which goes in the parcel's note when the email's words and the earlier
+    note give none. A value two items give otherwise is not taken, and what the email's words, sender or links say
+    always wins. This evidence is applied after the ordinary text and link reading, including
+    when a kept email is read again. `inbound_email_parcel_delivery_total` counts the emails read that hold it, and
+    what it filled.
     A link that writes the address it opens into itself, as Amazon SES' click links, DHL eCommerce's `/lnk/` and
     Airmee's `airm.ee` short links do, is read as that address, with its words and without a request (the scraper's
     `carriedLink`); the web's Add sheet and front door read a pasted one so when it names no number as it stands
@@ -736,8 +741,8 @@ Key server modules:
     shop the email says it carries for ("Colis de Example Shop", "Paket von Example Shop", "leverans från Example Shop",
     "Votre colis EXAMPLE SHOP n° …", "Votre colis Example est en chemin", "Versender & Paketnummer: Example Shop" up to the number after it, `inboundEmail/shopName.ts`; a sender's reference or number, such as
     "Référence expéditeur", names nobody), without its legal form and any slogan after it, a short title before a seller's name ("Dr.") or a sole trader's owner after it ("Inh."), as written when a legal form shows a name that starts in small letters is a company's, with its "!" when a word that follows names comes right after it ("Paket von Example mal! ist unterwegs"), or by its web address without "www." when the email names it
-    so ("Your shipment from www.example-shop.com"), unless it is the carrier's own; or left unnamed: a carrier's
-    mailbox name says nothing of the parcel. An email eBay passes on to a member's eBay
+    so ("Your shipment from www.example-shop.com"), unless it is the carrier's own; or after the seller its schema.org
+    data names (below); or left unnamed: a carrier's mailbox name says nothing of the parcel. An email eBay passes on to a member's eBay
     address ("eBay - <member>", from its members' domain) is named after the seller it says
     the parcel comes from, else "eBay": the member's name is never the shop's.
   - An email that names exactly two numbers, a marketplace's own logistics number
@@ -799,7 +804,7 @@ Key server modules:
     one parcel the account follows also leaves what it lists on that parcel, read by rules
     with no AI (`inboundEmail/emailNote.ts`): up to eight items with their quantity and
     variant, a pickup code, a return code and the days to return, and the order number only
-    beside one of these. The days to return need an item, a code or the order number beside
+    beside one of these: the email's words', else its schema.org data's. The days to return need an item, a code or the order number beside
     them: alone they are any shop's boilerplate, so the email leaves no note, and the server
     serves none from a stored one. Never a name, address, phone number, email, price, link, tracking
     number or sentence, 600 characters at most. It joins what earlier emails said and lives

@@ -71,6 +71,20 @@ class ShopSignInTests {
     }
 
     @Test
+    fun aliExpressOrdersAreKnownWhereAPhoneOrAComputerGetsThem() {
+        val aliexpress = ApiJson.decodeFromString(ShopImportRules.serializer(), File("../../shared/shop-import/aliexpress.json").readText())
+        val site = aliexpress.sites.first { it.site == "aliexpress.com" }
+        // A phone is sent from the orders' address to the page AliExpress's script builds; a computer stays there.
+        assertEquals(ShopPage.Orders, aliexpress.page(site, "https://www.aliexpress.com/s/order/index"))
+        assertEquals(ShopPage.Orders, aliexpress.page(site, "https://www.aliexpress.com/p/order/index.html"))
+        assertEquals(ShopPage.Other, aliexpress.page(site, "https://www.aliexpress.com/s/order/detail?orderId=8100000000000001"))
+        assertEquals("https://www.aliexpress.com/p/order/index.html", aliexpress.ordersUrl(site))
+        // Rules without other orders paths know the orders at theirs alone.
+        val one = aliexpress.copy(paths = aliexpress.paths?.copy(ordersAlso = null))
+        assertEquals(ShopPage.Other, one.page(site, "https://www.aliexpress.com/s/order/index"))
+    }
+
+    @Test
     fun theFrameStartsAtTheSitesOrders() {
         assertEquals("https://www.amazon.fr/your-orders/orders", amazon.ordersUrl(fr))
         assertNull(amazon.copy(paths = null).ordersUrl(fr))

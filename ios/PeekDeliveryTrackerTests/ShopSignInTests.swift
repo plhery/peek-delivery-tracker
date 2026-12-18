@@ -20,6 +20,13 @@ final class ShopSignInTests: XCTestCase {
         let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
         return try! String(contentsOf: root.appendingPathComponent("shared/shop-import/temu.json"), encoding: .utf8)
     }()
+    /// AliExpress's rules as the server serves them (shared/shop-import/aliexpress.json): a phone is sent from its orders'
+    /// address to another page, which its script builds.
+    private static let aliexpress: ShopImportRules = {
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let rules = try! String(contentsOf: root.appendingPathComponent("shared/shop-import/aliexpress.json"), encoding: .utf8)
+        return ShopTestSigning.rules(rules)
+    }()
     private var fr: ShopImportSite { amazon.sites.first { $0.site == "amazon.fr" }! }
     private var de: ShopImportSite { amazon.sites.first { $0.site == "amazon.de" }! }
     private let one = UUID(uuidString: "00000000-0000-4000-8000-000000000001")!
@@ -39,6 +46,18 @@ final class ShopSignInTests: XCTestCase {
         XCTAssertEqual(page(fr, "https://www.amazon.fr"), .other)
         // A path that only begins like a rule's is another page.
         XCTAssertEqual(page(fr, "https://www.amazon.fr/ap/signinx"), .other)
+    }
+
+    func testAliExpressOrdersAreKnownWhereAPhoneOrAComputerGetsThem() {
+        let rules = Self.aliexpress
+        let site = rules.sites.first { $0.site == "aliexpress.com" }!
+        XCTAssertEqual(rules.page(site, url: URL(string: "https://www.aliexpress.com/s/order/index")), .orders)
+        XCTAssertEqual(rules.page(site, url: URL(string: "https://www.aliexpress.com/p/order/index.html")), .orders)
+        XCTAssertEqual(rules.page(site, url: URL(string: "https://www.aliexpress.com/s/order/detail?orderId=8100000000000001")), .other)
+        XCTAssertEqual(rules.ordersURL(site)?.absoluteString, "https://www.aliexpress.com/p/order/index.html")
+        var one = rules
+        one.paths?.ordersAlso = nil
+        XCTAssertEqual(one.page(site, url: URL(string: "https://www.aliexpress.com/s/order/index")), .other)
     }
 
     /// A site read in a language other than its own puts it first in the path (amazon.de in English, /-/en/): each page

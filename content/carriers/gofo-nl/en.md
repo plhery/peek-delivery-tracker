@@ -3,7 +3,7 @@ title: GOFO Netherlands tracking: GFNL numbers, statuses and help
 description: Track a GOFO Netherlands (CIRRO Parcel NL) parcel: GFNL and CINL codes, Dutch scan meanings, 3 delivery attempts, 14-day warehouse hold and customer support.
 slug: gofo-netherlands-tracking
 published: 2026-12-08
-updated: 2026-12-08
+updated: 2026-12-18
 ---
 
 GOFO Netherlands (`GOFO Netherlands B.V.`, also listed in Peek as **GOFO NL** and **CIRRO Parcel Netherlands**) is the Dutch delivery network of GOFO, a U.S.-founded last-mile carrier launched in August 2023 that partners with local Delivery Service Providers across the Netherlands. Its tracking numbers begin with `GFNL` or `CINL`: track one on [GOFO Netherlands' tracking page](https://www.gofo.com/nl/tracking-results/) or paste it in the box above. No number yet? See [how to find a tracking number](guide:find-tracking-number).
@@ -65,7 +65,7 @@ GOFO's [English Customer Support FAQ](https://www.gofo.com/nl/en/contact-us/) an
 
 ## GOFO Netherlands customer service
 
-Contact GOFO about delivery issues (POD, a new attempt during the 14-day hold, or an address change before the parcel is with the driver); start with the shop for refunds or loss claims. On 8 December 2026, GOFO Netherlands gave recipients:
+Contact GOFO about delivery issues (POD, a new attempt during the 14-day hold, or an address change before the parcel is with the driver); start with the shop for refunds or loss claims. As read on 18 December 2026, GOFO Netherlands gives recipients:
 
 - **Phone (Hotline for Recipients):** `+31 30 249 2200`, Monday to Friday, `09:00–18:00`, excluding public holidays
 - **Email:** `cs@nl.gofo.com`
@@ -74,11 +74,17 @@ Keep your `GFNL` or `CINL` tracking number and order number ready.
 
 ## Tracking a GOFO Netherlands parcel with Peek
 
-[Peek](/) recognises `GFNL` + 14 digits (`GFNL48291736058418`, invented — valid check digit), `GFNL` + 13 digits (`GFNL4829173605841`), `CINL` + 13/14 digits (`CINL4829173605841` / `CINL48291736058412`) and `gofo.com/nl/...?id=` links straight away (or pick GOFO Netherlands via "Change" / "Change carrier", searching `GOFO NL` or `CIRRO Parcel Netherlands`).
+[Peek](/) recognises `GFNL` + 14 digits (`GFNL48291736058418`, invented — valid check digit), `GFNL` + 13 digits (`GFNL4829173605841`), `CINL` + 13 or 14 digits (`CINL4829173605841` / `CINL48291736058412`) and tracking links from gofo.com's Dutch pages that carry the number straight away ("Detected carrier"). You can also pick GOFO Netherlands via "Change" (or "Change carrier" once added), searching `GOFO NL` or `CIRRO Parcel Netherlands`.
 
-Peek reads GOFO Netherlands directly and shows the status, the Dutch scan history, the delivery time and the expected delivery date (until out for delivery, delivered, returned or at a pickup point). It leaves out delivery photos (open [gofo.com/nl/tracking-results/](https://www.gofo.com/nl/tracking-results/) for those), weight and portal notices.
+Peek reads GOFO Netherlands directly and shows the status, the Dutch scan history, the delivery time and the expected delivery date (until out for delivery, delivered, returned or at a pickup point). While GOFO Netherlands' own tracker answers, "Open the GOFO Netherlands website" opens the parcel on gofo.com. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek leaves out delivery photos (open [gofo.com/nl/tracking-results/](https://www.gofo.com/nl/tracking-results/) for those), weight and portal notices.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek reads GOFO's Dutch tracking up to every 10 minutes, and up to every 2 minutes from 6 a.m. local time on the day GOFO scans `Bezorger is onderweg`, while GOFO's own tracker answers (through tracking services alone, hourly, every 3 hours after a quiet day and up to every 15 minutes on that day); otherwise hourly. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If only `Zending nog niet ontvangen of verwerkt` still shows a day after the label, Peek says "The sender hasn’t handed it to GOFO Netherlands yet." Until a first scan appears, "Waiting for GOFO Netherlands"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." (Peek then checks it daily, and weekly after a week). Four days without a new scan at "Received by carrier" or "In transit" show "Parcels often go quiet on long flights, at customs or over a weekend." and "Get help from GOFO Netherlands" (linking to GOFO's Dutch contact page); three quiet weeks show "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Times convert to your time zone ("Times are in your time zone: …"), with "Every scan", "Important steps" or "Delivery only" alerts. Peek monitors tracking only and cannot view POD photos, change your address or book redelivery for you.
+Until a first scan appears, Peek shows "Waiting for GOFO Netherlands". If GOFO still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it (`Zending nog niet ontvangen of verwerkt` alone), Peek says "The sender hasn’t handed it to GOFO Netherlands yet."
+
+While GOFO Netherlands' own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day GOFO scans `Bezorger is onderweg`, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+After four days without a new scan at "Label created", "Received by carrier" or "In transit", Peek flags the parcel with that scan's day ("No tracking update since …"). Past "Label created", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from GOFO Netherlands" link (to GOFO's Dutch contact page); after three quiet weeks, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot view POD photos, change your address or book redelivery for you.
 
 ## Questions about GOFO Netherlands tracking
 
@@ -110,10 +116,10 @@ Enter your `GFNL` or `CINL` number on [gofo.com/nl/en/tracking-results/](https:/
 - [GOFO Netherlands: Ship with Us](https://www.gofo.com/nl/en/ship-with-us/) – Standard Parcel limits (≤ 30 kg, L ≤ 100 cm, L+W+H ≤ 150 cm, 3 free attempts)
 - [GOFO Netherlands: Mailbox Parcel](https://www.gofo.com/nl/en/gofo-mailbox-parcel/) – `38 × 26.5 × 3.2 cm`, 2 kg max, Mon–Sat letterbox delivery, two-photo POD
 - [GOFO Netherlands: Customer Support (English)](https://www.gofo.com/nl/en/contact-us/) – `+31 30 249 2200`, `cs@nl.gofo.com`, Mon–Fri 09:00–18:00; FAQ on `GFNL`/`CINL`, 3–5 / 1–2 working days, customs pauses, 5-day check, mailbox/neighbour drop-offs, 3 attempts and 14-day hold, address form, no pickup points/rescheduling/returns, POD and sender claim rule
-- [GOFO Netherlands: Klantenservice (Dutch)](https://www.gofo.com/nl/contact-us/) – Dutch contact page (help URL linked by Peek) and FAQ
+- [GOFO Netherlands: Klantenservice (Dutch)](https://www.gofo.com/nl/contact-us/) – Dutch contact page and FAQ
 - [GOFO Netherlands: Tracking Results](https://www.gofo.com/nl/tracking-results/) – Dutch tracking portal
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 customs duty per item (≤ €150, since 1 July 2026) and €2 EU handling fee (since 1 November 2026)
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – EU 30-day rule and seller damage liability
 - [Your Europe: FAQs, shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/faq/index_en.htm) – seller must prove delivery
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `GFNL`/`CINL` detection with `gofo-europe` checksum, aliases, `gofo.com/nl` link rule, Europe/Amsterdam clock, 18 Dutch status wordings and categories, kept and omitted fields
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `GFNL`/`CINL` detection with check digit, aliases, `gofo.com/nl` tracking links, Europe/Amsterdam clock, Dutch status wordings and categories, kept and omitted fields
 :::

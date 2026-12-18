@@ -3,24 +3,24 @@ title: FedEx International Connect tracking: FIC numbers and scans
 description: Track a FedEx International Connect (FIC) parcel by 20-character number: scan meanings, local partner handoffs, UK and EU import charges and consumer rights.
 slug: fedex-international-connect-tracking
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-18
 ---
 
 Track a **FedEx International Connect (FIC)** cross-border parcel by pasting your 20-character FIC tracking number or `fictracking.fedex.com` link in the box above. FedEx International Connect handles international e-commerce parcels exported from the UK and other hubs and hands them to local postal or courier partners for final delivery. You can look up a shipment directly on [fictracking.fedex.com](https://fictracking.fedex.com/) or let [Peek](/) check FIC automatically and follow the local partner's scans when FIC links to a recognised partner carrier's tracker.
 
 ## FedEx International Connect tracking number: format and differences from standard FedEx
 
-An FIC tracking number has 20 characters: three uppercase shipper letters, four digits, the two-letter origin country code (often `GB`) and eleven digits. Starlinks Global shares the same 20-character pattern, so Peek checks **FedEx International Connect** first (`preferred`) during lookup, and recognises `fictracking.fedex.com` links immediately. All examples below are invented:
+An FIC tracking number has 20 characters: three uppercase shipper letters, four digits, the two-letter origin country code (often `GB`) and eleven digits. [Starlinks Global](carrier:starlinks-global) shares the same 20-character pattern, so Peek asks **FedEx International Connect** together with Starlinks Global (and FedEx International Connect wins automatically if both answer), and recognises tracking links from `fictracking.fedex.com` straight away. All examples below are invented:
 
 | Example (invented) | What it is |
 | --- | --- |
-| `FEX4829GB17360514289` | 3 letters + 4 digits + 2-letter origin country + 11 digits (20 characters): FedEx International Connect (FIC) number. Peek checks FIC first automatically. |
-| `https://fictracking.fedex.com/?MyFICNumber=FEX4829GB17360514289` | FIC tracking link (`?MyFICNumber=…`): Peek recognises **FedEx International Connect** straight away. |
+| `FEX4829GB17360514289` | 3 letters + 4 digits + 2-letter origin country + 11 digits (20 characters): FedEx International Connect (FIC) number. |
+| `https://fictracking.fedex.com/?MyFICNumber=FEX4829GB17360514289` | FIC tracking link: Peek names **FedEx International Connect** straight away. |
 | `FEX4829GB1736051428` | Only 10 trailing digits instead of 11: incomplete number — re-check your dispatch email. |
 
 Spaces, dashes and letter case are ignored when pasting.
 
-**Not the same as standard FedEx numbers.** Standard 12-digit, 15-digit and 20-digit all-numeric numbers belong on [FedEx](carrier:fedex), and 13-digit Polish domestic numbers on [FedEx Poland](carrier:fedex-pl). While the search box on [fictracking.fedex.com](https://fictracking.fedex.com/) accepts an FIC tracking number, a Carrier Local tracking number or an Order Reference number, Peek's FedEx International Connect adapter queries FIC only by the 20-character FIC number. If you only have the local postal or courier tracking number, paste that number directly so Peek tracks it with the local carrier instead. Still searching? See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+**Not the same as standard FedEx numbers.** Standard 12-digit, 15-digit and 20-digit all-numeric numbers belong on [FedEx](carrier:fedex), and 13-digit Polish domestic numbers on [FedEx Poland](carrier:fedex-pl). While the search box on [fictracking.fedex.com](https://fictracking.fedex.com/) accepts an FIC tracking number, a Carrier Local tracking number or an Order Reference number, Peek queries FIC only by the 20-character FIC number. If you only have the local postal or courier tracking number, paste that number directly so Peek tracks it with the local carrier instead. Still searching? See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
 ## What FedEx International Connect statuses mean
 
@@ -40,7 +40,7 @@ FIC's tracking page lists scans newest first in uppercase English, usually paire
 
 **What Peek reads and drops.** From FIC's "Shipment Details" table, Peek displays the parcel weight in kilograms, destination country and — when the `"View More Tracking"` button opens a recognised partner carrier's own tracker for the partner tracking number shown on the page — automatically switches last-mile tracking to that partner carrier (links to third-party aggregator pages do not name a partner). FIC's tracker does not supply an expected delivery date, and Peek omits the shipper's customer reference and piece count. Duplicate partner rows are deduplicated automatically.
 
-**Scan clocks across borders.** Early scans keep their facility local wall-clock times. From `RECEIVED BY PARTNER CARRIER` onward, partner scans without a location are read in the destination country's time zone when that country uses a single time zone (so European partner scans do not drift against FIC's UK hub clock); otherwise they remain local times.
+**Scan clocks across borders.** Early scans are dated on their facility's local clock. From `RECEIVED BY PARTNER CARRIER` onward, partner scans without a location are dated on the destination country's time zone when that country uses a single time zone (so European partner scans do not drift against FIC's UK hub clock). Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
 ## Customs charges in the UK, Ireland and the EU
 
@@ -61,13 +61,17 @@ More in [parcels held at customs](guide:customs).
 
 ## Tracking FedEx International Connect parcels with Peek
 
-Paste your 20-character FIC number (such as the invented `FEX4829GB17360514289`) or a `fictracking.fedex.com/?MyFICNumber=…` link into [Peek](/). Pasting the link selects **FedEx International Connect** immediately; for a bare 20-character number, Peek checks FIC first automatically (or you can choose it directly via "Change" / "Change carrier").
+Paste your 20-character FIC number (such as the invented `FEX4829GB17360514289`) or a tracking link from `fictracking.fedex.com` into [Peek](/). Pasting a tracking link from `fictracking.fedex.com` that carries the number names **FedEx International Connect** straight away ("Detected carrier"). For a bare 20-character number, Peek shows "Checking tracking services…" and asks FedEx International Connect together with [Starlinks Global](carrier:starlinks-global); FedEx International Connect wins automatically if both answer, and Peek shows "FedEx International Connect has this parcel." when FIC confirms it. You can also choose it manually via "Change" (or "Change carrier" once added), searching `FedEx Cross Border`, `P2P TrakPak` or `TrakPak`. Peek can track only three letters, four digits, a two-letter country code and eleven digits at FedEx International Connect; for any other number it says "FedEx International Connect doesn’t issue numbers like this one".
 
-Peek connects directly to `fictracking.fedex.com`, showing the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), weight in kg, destination country and up to 100 deduplicated scans newest first. When FIC's `"View More Tracking"` button points to a recognised local carrier's own tracker for the listed partner number, Peek automatically follows final delivery with that local carrier while preserving FIC's export leg under "Earlier journey". Use "Open the FedEx International Connect website" to open the FIC tracking page directly, or "Get help from FedEx International Connect" to visit FedEx UK customer support.
+Peek connects directly to `fictracking.fedex.com`, showing the current stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), weight in kg, destination country and deduplicated scans newest first. When FIC's `"View More Tracking"` button points to a recognised local carrier's own tracker for the listed partner number, Peek automatically follows final delivery with that local carrier while preserving FIC's export leg under "Earlier journey". While FedEx International Connect's own tracker answers, "Open the FedEx International Connect website" opens the FIC tracking page directly. Peek shows no expected delivery date, sender or recipient name, address or signature.
 
-When FIC has no record yet, Peek shows "Waiting for FedEx International Connect" and keeps checking; after two days without a record, it shows "Check the tracking number". While you view the parcel or on delivery day with notifications enabled, Peek checks FIC directly up to every 10 minutes (every 2 minutes from 6 a.m. local time once it is out for delivery). Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), it checks hourly (every 6 hours after 7 quiet days in "Label created"). Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day while you have it open or notifications are on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek shows "No tracking update since Mon 12 Oct" and "Parcels often go quiet on long flights, at customs or over a weekend.", and after three weeks without news it shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to FedEx International Connect yet."
+Filed under FedEx International Connect before its first scan, a parcel shows "Waiting for FedEx International Connect". If FIC still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to FedEx International Connect yet."
 
-Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot pay customs charges, change delivery addresses or file retailer claims.
+While FedEx International Connect's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day FIC shows the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+
+After four days without a scan in "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since Mon 12 Oct"). Past "Label created", the parcel's page also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from FedEx International Connect" link to FedEx UK customer support; after three weeks without news, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Notifications support "Every scan", "Important steps" or "Delivery only". Peek monitors tracking only and cannot pay customs charges, change delivery addresses or file retailer claims.
 
 ## Questions about FedEx International Connect tracking
 
@@ -77,7 +81,7 @@ An FIC tracking number is a 20-character cross-border code made of three shipper
 
 ### Why won't my order reference work in Peek's FIC tracker?
 
-While [fictracking.fedex.com](https://fictracking.fedex.com/) lets you search by FIC number, Carrier Local tracking number or Order Reference, Peek's FedEx International Connect adapter only queries FIC by the 20-character FIC number. If you have the local carrier's tracking number instead, paste that into Peek so it tracks with the delivering carrier directly.
+While [fictracking.fedex.com](https://fictracking.fedex.com/) lets you search by FIC number, Carrier Local tracking number or Order Reference, Peek only queries FIC by the 20-character FIC number. If you have the local carrier's tracking number instead, paste that into Peek so it tracks with the delivering carrier directly.
 
 ### Who delivers my FIC parcel after `TRANSFERRED TO PARTNER CARRIER`?
 
@@ -100,5 +104,5 @@ Treat payment links in unexpected texts or emails with caution. Citizens Advice 
 - [Revenue: Buying goods from outside the EU](https://www.revenue.ie/en/customs/individuals/buying-online-personal/outside-eu.aspx) – €3 customs duty per distinct product type up to €150 from 1 July 2026, checkout vs courier collection
 - [Revenue: Union Handling Fee, what does this mean for consumers?](https://www.revenue.ie/en/customs/individuals/union-handling-fee/what-does-this-mean.aspx) – €2 Union handling fee from 1 November 2026, non-refundable, scam email/SMS warning
 - [European Commission: EU customs reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – €3 duty from 1 July 2026 and €2 Union handling fee from 1 November 2026
-- [Universal Parcel Scraper: FedEx International Connect](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/fedex-international-connect) – `^[A-Z]{3}\d{4}[A-Z]{2}\d{11}$` preferred rule, `fictracking.fedex.com/?MyFICNumber=` link rule, direct HTML adapter, status codes (`102`–`433`), `"View More Tracking"` partner handoff and destination-zone clocks
+- [Universal Parcel Scraper: FedEx International Connect](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/fedex-international-connect) – 20-character FIC format, `fictracking.fedex.com` tracking links, status codes (`102`–`433`), `"View More Tracking"` partner handoff and destination-zone clocks
 :::

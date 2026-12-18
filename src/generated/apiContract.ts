@@ -7423,7 +7423,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://boxnow.cy/track",
-    "helpUrl": "https://www.boxnow.gr/get-in-touch"
+    "helpUrl": "https://www.boxnow.gr/get-in-touch",
+    "trackingUrlTemplate": "https://boxnow.cy/en/track?track={trackingNumber}"
   },
   "cdek": {
     "displayName": "CDEK",
@@ -13959,7 +13960,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "helpUrl": "https://ajuda.loggi.com/hc/pt-br"
+    "helpUrl": "https://ajuda.loggi.com/hc/pt-br",
+    "trackingUrlTemplate": "https://app.loggi.com/rastreador/{trackingNumber}"
   },
   "lotte-global": {
     "displayName": "Lotte Global Logistics",
@@ -140906,7 +140908,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "1express": {
     "displayName": "1Express",
-    "color": "#333333",
+    "color": "#29166f",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -146845,7 +146847,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "kec": {
     "displayName": "KEC",
-    "color": "#333333",
+    "color": "#f26f20",
     "selectable": true,
     "timezone": "Asia/Hong_Kong",
     "tracking": {

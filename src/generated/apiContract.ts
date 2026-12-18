@@ -10220,7 +10220,12 @@ export const CARRIER_CAPABILITIES = {
         "keepsCapabilityUrl": true
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^CSG\\d{15}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://track.instabox.com/en",
     "helpUrl": "https://instabox.com/en-SE/help"
   },
@@ -11792,7 +11797,14 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{10}$",
+        "confidence": "low",
+        "checksum": "mod7",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://www.blue.cl/",
     "helpUrl": "https://www.blue.cl/nosotros/centro-de-ayuda"
   },
@@ -13057,7 +13069,14 @@ export const CARRIER_CAPABILITIES = {
         "path": "^/(?:corp/recieve|situation|online)/tracking_no_hunt/([^/?#]+)/?$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^\\d{10,11}$",
+        "confidence": "low",
+        "checksum": "mod7",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://corp.fukutsu.co.jp/online/tracking_no_hunt",
     "helpUrl": "https://corp.fukutsu.co.jp/online/inquiry/entry/"
   },

@@ -67,13 +67,15 @@ dkl.ee 公布了以下联系方式：
 
 ## 使用 Peek 追踪 DK Logistics 货运
 
-[Peek](/) 无法仅凭单号识别 DK Logistics：DKL 未公布单号格式，Peek 目录也未绑定格式，因此 DKL 不会出现在“符合这个单号”下。你仍可直接粘贴单号（Peek 跟踪 5,500 多家快递公司），随后点“更换”选择 DK Logistics（已添加的包裹点“更换快递公司”），搜索 “DKL”、“DK Logistics OÜ” 或 “Estonia” 也能找到。只输入 6 位数字时会先显示“这看起来像取件码”，选定 DK Logistics 后 Peek 会把它当作运单号。dkl.ee 的表单查询不生成含单号的链接，请直接粘贴单号本身。
+[Peek](/) 无法仅凭单号识别 DK Logistics 货运：DKL 没有公布固定单号格式，Peek 目录也未将任何格式与它绑定，因此 DKL 不会出现在“符合这个单号”下。你仍可直接粘贴单号：Peek 跟踪 5,500 多家快递公司。在本页输入框中输入单号时，只要该格式不属于其他已确定的快递公司，Peek 也会立即向 DK Logistics 查询。
 
-若不指定快递公司，Peek 会通过综合追踪服务查找：当单号与其他快递公司的单号相似时，Peek 会在你添加时就向这些服务查询（“正在查询物流服务…”），若都还没有记录，快递公司列表会显示“物流查询服务暂未找到。添加后 Peek 会继续查询。”；与任何快递公司的单号都不相似的单号不会在添加时查询，列表会显示“添加后 Peek 会查询。”。一旦综合服务指明快递公司为 DK Logistics 或 DKL 并显示包裹在移动，Peek 会将其归入 DK Logistics。
+否则，请点击“更换”（已添加包裹上为“更换快递公司”）选择 DK Logistics；输入“DKL”、“DK Logistics OÜ”或“Estonia”也能找到它。在 DK Logistics 下，Peek 只能追踪 5 至 40 位字母和数字且至少包含一位数字的单号（空格、点和连字符会被去掉）；其他单号会显示“DK Logistics 不使用这种格式的单号”。纯 6 位数字会先提示“这看起来像取件码”：选择 DK Logistics 后，Peek 就会按运单号查询。粘贴 dkl.ee 链接没有帮助，请直接粘贴单号本身。
 
-由于 DK Logistics 没有可供 Peek 直接读取的追踪接口，归入 DK Logistics 后 Peek 会按顺序向 ParcelsApp、Ship24 和 17TRACK 查询（顺序视单号而定，10 位数字优先查 Ship24）并保留首个查到记录的服务及其原文（可能滞后于 DKL 自己的记录，部分运单也可能无记录）。查到记录后详情页链接指向对应服务页面，之前则无追踪链接。Peek 不会向这些服务传递你的 IP 地址或所在国家。
+Peek 会直接读取 DK Logistics 自己的英文追踪页（若 DKL 网站拦截或无法访问，则改用物流查询服务）。它会按 DKL 原文显示状态以及每条扫描的地点与日期（DKL 自身的扫描不带具体时间；若某条扫描带有时间，则按扫描地当地时间读取并换算为你所在时区显示，轨迹末尾会注明“时间按你所在的时区显示：…”），不显示起运地、目的地、重量、件数、备注、签收时间及签收人。Peek 不显示预计送达日期。若 DKL 列出了运单但尚无扫描记录，Peek 会继续查询，而不会判为未找到。Peek 没有指向单个 DKL 运单的链接，因此在 DKL 官网追踪有响应时，你的包裹不会显示“打开 DK Logistics 官网”按钮；仅在只有物流查询服务响应时，按钮会打开该服务页面。收到你分享链接的人只能看到单号首尾，但会看到前往 DKL 追踪页的按钮。
 
-Peek 每小时检查一次，满一天无新扫描改为每 3 小时一次；派送当天在屏幕打开或开启通知时最高每 15 分钟检查一次；在“已生成面单”下满七天无更新改为每 6 小时一次。如果该包裹已关闭通知，且过去一小时内无人打开 Peek 或该包裹的链接，Peek 会改为每 6 小时检查一次，即使正在派送中也是如此。未查到记录的服务一天后重试。若包裹停在“已生成面单”、“已揽收”或“运输中”连续四天没有新记录，Peek 会显示“自……起没有物流更新”（附上该条记录的日期）和“向 DK Logistics 寻求帮助”链接。通知可以是“每次扫描”、“重要环节”或“仅派送当天”。Peek 无法代替你联系 DK Logistics 或寄件人。
+只要 DK Logistics 自己的追踪页有响应，当你在 Peek 中打开包裹或在派送当天开启通知时，Peek 最高每 10 分钟检查一次，其余时间每小时一次（若扫描显示包裹正在派送，从当地时间早上 6 点起，这每 10 分钟一次的检查会加快到每 2 分钟一次，若连续 4 小时未存到新扫描则放慢到每 5 分钟一次，8 小时后恢复常规频率）。仅通过物流查询服务时，Peek 每小时检查一次，无更新满一天后每 3 小时一次，派送当天在包裹打开或开启通知时最高每 15 分钟一次。
+
+连续两天无新动态后（包裹仍显示“已生成面单”或“已揽收”时为 12 小时），Peek 改为每小时检查一次；在“已生成面单”下满七天无新动态则每 6 小时一次。若包裹已关闭通知且过去一小时内无人打开 Peek 或分享链接，Peek 会每 6 小时检查一次，即使正在派送中也是如此。停留在“已生成面单”满 24 小时且没有后续记录时，Peek 会提示“寄件人还没有把包裹交给 DK Logistics。”包裹仍停留在“已生成面单”、“已揽收”或“运输中”且满四天无新扫描时，Peek 会标出提醒；离开“已生成面单”阶段后，还会显示“包裹在长途航班上、在海关或遇到周末时，常常暂时没有动静。”及“向 DK Logistics 寻求帮助”（指向 DKL 英文联系页面）。通知可选“每次扫描”、“重要环节”或“仅派送当天”。Peek 无法代替你联系 DK Logistics 或寄件人。
 
 ## DK Logistics 追踪常见问题
 
@@ -107,5 +109,5 @@ DKL 办公时间为爱沙尼亚时间周一至周五 09:00–17:00，周末及�
 - [DK Logistics: Contacts](https://www.dkl.ee/en/menu/6-CONTACTS.html) – 电话、传真、邮箱、营业时间、16:00 截单与地址
 - [European Commission: EU Customs Reform](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en) – 自 2026 年 7 月 1 日起 150 欧元以内每类 3 欧元关税、自 2026 年 11 月 1 日起 2 欧元处理费
 - [Maksu- ja Tolliamet: Saadetise maksustamine](https://www.emta.ee/eraklient/saadetised-reisimine-elama-asumine/saadetised/saadetise-maksustamine) – 爱沙尼亚同样适用上述规则且私人礼品免收处理费
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 无 DKL 单号规则、不读取 dkl.ee 链接且无 DKL 追踪接口、DKL 与 DK Logistics OÜ 别名以及 Peek 经综合服务追踪方式
+- [Universal Parcel Scraper: DK Logistics](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dk-logistics-ee) – 直接读取 DKL 追踪页、Peek 可在那里追踪的 5 至 40 位字符单号、本地时钟、显示与略去字段、帮助页
 :::

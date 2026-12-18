@@ -26,23 +26,40 @@ function properties(item: Element, name: string): Element[] {
   return found;
 }
 
-/** An element's text, including inline markup, in document order. */
-function text(element: Element): string {
+/** The longest number or carrier's name read: a longer value is neither. */
+const MOST_VALUE_LENGTH = 80;
+/** The most nodes a value is read from: a number or a name is written in a few, its inline markup included. */
+const MOST_VALUE_NODES = 50;
+
+/**
+ * An element's text, including inline markup, in document order, with its runs of white space made one; null once it
+ * passes MOST_VALUE_LENGTH characters or MOST_VALUE_NODES nodes. A value holding the items nested in it is read no
+ * further than that, so items nested deep are read in time linear in the email's length.
+ */
+function text(element: Element): string | null {
   const pending = [...element.children].reverse();
   let value = '';
+  let nodes = 0;
   while (pending.length) {
+    if (++nodes > MOST_VALUE_NODES) return null;
     const node = pending.pop()!;
-    if (DomUtils.isText(node)) value += node.data;
-    else if (DomUtils.isTag(node)) {
+    if (DomUtils.isText(node)) {
+      value += node.data.slice(0, 4 * MOST_VALUE_LENGTH).replace(/\s+/g, ' ');
+      if (value.trim().length > MOST_VALUE_LENGTH) return null;
+    } else if (DomUtils.isTag(node)) {
       for (let index = node.children.length - 1; index >= 0; index--) pending.push(node.children[index]!);
     }
   }
   return value;
 }
 
-function value(element: Element): string {
-  return (element.attribs.content ?? text(element)).trim();
+/** A microdata property's value: its `content`, else its text (`text`). */
+function value(element: Element): string | null {
+  return (element.attribs.content ?? text(element))?.trim() ?? null;
 }
+
+/** A script's text, whole. */
+const scriptText = (script: Element) => script.children.map((node) => (DomUtils.isText(node) ? node.data : '')).join('');
 
 /** Read the two properties only after their item scope identifies one number and one carrier. */
 function microdataParcel(item: Element): [string, string] | null {
@@ -51,7 +68,10 @@ function microdataParcel(item: Element): [string, string] | null {
   if (numbers.length !== 1 || carriers.length !== 1) return null;
   const carrier = carriers[0]!;
   const names = Object.hasOwn(carrier.attribs, 'itemscope') ? properties(carrier, 'name') : [carrier];
-  return names.length === 1 ? [value(numbers[0]!), value(names[0]!)] : null;
+  if (names.length !== 1) return null;
+  const number = value(numbers[0]!);
+  const name = value(names[0]!);
+  return number === null || name === null ? null : [number, name];
 }
 
 /** The carrier's explicit name and number, in a schema.org ParcelDelivery item. No metadata URL is followed. */
@@ -59,7 +79,7 @@ export function parcelDeliveryCarriers(html: string): ReadonlyMap<string, Carrie
   if (!/ParcelDelivery/i.test(html)) return new Map();
   const hints = new Map<string, CarrierId | null>();
   const add = (number: unknown, name: unknown) => {
-    if (typeof number !== 'string' || typeof name !== 'string' || number.length > 80 || name.length > 80) return;
+    if (typeof number !== 'string' || typeof name !== 'string' || number.length > MOST_VALUE_LENGTH || name.length > MOST_VALUE_LENGTH) return;
     const normalized = normalizeTrackingNumber(number);
     const carriers = carriersNamed(name);
     if (!normalized || carriers.length !== 1) return;
@@ -81,7 +101,7 @@ export function parcelDeliveryCarriers(html: string): ReadonlyMap<string, Carrie
     // JSON-LD expresses the same item, either on its own or in a graph.
     if (node.name !== 'script' || node.attribs.type?.toLowerCase() !== 'application/ld+json') continue;
     let data: unknown;
-    try { data = JSON.parse(text(node)); } catch { continue; }
+    try { data = JSON.parse(scriptText(node)); } catch { continue; }
     const roots = Array.isArray(data) ? data : [data];
     for (const root of roots) {
       if (!isRecord(root)) continue;

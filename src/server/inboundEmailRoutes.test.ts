@@ -557,6 +557,20 @@ describe('an email to a forwarding address', () => {
     expect(db.create).toHaveBeenCalledExactlyOnceWith(userId, UPS, 'H&M', 'ups', null, null);
   });
 
+  it('keeps the carrier the email names in its words, its sender or a link over the one its hidden data names', async () => {
+    const raw = readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url), 'utf8');
+    const db = account();
+    // A carrier line names DPD, whose numbers the number's shape fits, beside hidden data naming Budbee.
+    await posted(new TextEncoder().encode(raw.replace('<p>Tracking number: 1704000000007</p>', '<p>Carrier: DPD France</p><p>Tracking number: 1704000000007</p>')));
+    // DPD France sends it.
+    await posted(new TextEncoder().encode(raw.replace('H&M <shipping@hm.example.test>', 'DPD France <noreply@dpd.fr>')));
+    // A link to DPD France's tracking page names the number.
+    await posted(new TextEncoder().encode(raw.replace('</body>', '<a href="https://trace.dpd.fr/fr/trace/1704000000007">Track</a></body>')));
+    expect(db.create.mock.calls.map(([, number, , carrier]) => [number, carrier])).toEqual([
+      ['1704000000007', 'dpd-fr'], ['1704000000007', 'dpd-fr'], ['1704000000007', 'dpd-fr'],
+    ]);
+  });
+
   it('does not add an extra parcel from hidden metadata alone', async () => {
     const raw = readFileSync(new URL('./fixtures/hm-parcellab-budbee.eml', import.meta.url), 'utf8');
     const db = account();

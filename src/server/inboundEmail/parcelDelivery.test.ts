@@ -51,6 +51,23 @@ describe('carrier evidence in schema.org ParcelDelivery metadata', () => {
       + parcel('1234567899', 'Example Carrier'))).toEqual(new Map());
   });
 
+  it('reads items nested thousands deep in time linear in the email', () => {
+    // Each item's number holds the items below it, which the reader would otherwise read again at every level.
+    const level = '<div itemscope itemtype="https://schema.org/ParcelDelivery"><meta itemprop="carrier" content="Budbee"><span itemprop="trackingNumber">';
+    const nested = level.repeat(12_000) + '1704000000007' + '</span></div>'.repeat(12_000);
+    const started = performance.now();
+    expect(parcelDeliveryCarriers(nested)).toEqual(new Map([['1704000000007', 'budbee']]));
+    expect(performance.now() - started).toBeLessThan(1_500);
+  });
+
+  it('reads a number written across white space and inline markup, and no value spread over more', () => {
+    expect(parcelDeliveryCarriers(parcel('1704000000007', 'Budbee').replace('<meta itemprop="trackingNumber" content="1704000000007">',
+      `<span itemprop="trackingNumber">\n${' '.repeat(120)}<b>1704 0000</b> <i>00007</i>\n${' '.repeat(120)}</span>`)))
+      .toEqual(new Map([['1704000000007', 'budbee']]));
+    expect(parcelDeliveryCarriers(parcel('1704000000007', 'Budbee').replace('<meta itemprop="trackingNumber" content="1704000000007">',
+      `<span itemprop="trackingNumber">${'<b></b>'.repeat(60)}1704000000007</span>`))).toEqual(new Map());
+  });
+
   it('ignores malformed JSON-LD while still reading valid microdata', () => {
     expect(parcelDeliveryCarriers('<script type="application/ld+json">{ParcelDelivery</script>' + parcel('1704000000007', 'Budbee')))
       .toEqual(new Map([['1704000000007', 'budbee']]));

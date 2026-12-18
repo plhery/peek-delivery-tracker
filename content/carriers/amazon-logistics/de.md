@@ -59,9 +59,9 @@ Für Fragen zu deiner Lieferung ist der Amazon-Kundenservice da. Für Chat und R
 
 ## Amazon Logistics mit Peek verfolgen
 
-[Peek](/) kann ein Amazon-Logistics-Paket weder verfolgen noch speichern: Status, Verlauf und Zustellungsfoto zeigt Amazon nur in deinem Konto. Fügst du eine der Nummern oben oder einen track.amazon-Link ein, prüft Peek zuerst Amazons öffentliche Sendungsverfolgung von Amazon Shipping. Antwortet Amazon dort, ist es ein Paket von [Amazon Shipping](carrier:amazon-shipping) oder eine Bestellung aus einem anderen Onlineshop, die Amazon für den Händler verschickt, und Peek verfolgt es: „Amazon Shipping bietet eine öffentliche Sendungsverfolgung an. Peek hält diese Lieferung für dich aktuell.“ Stellt Amazon den Verlauf nicht mehr bereit, kannst du das Paket als Referenz behalten.
+[Peek](/) kann ein Amazon-Logistics-Paket nicht über seine Nummer verfolgen: Status, Verlauf und Zustellungsfoto zeigt Amazon nur in deinem Konto oder über einen Link, den du aus der Amazon-App teilst. Fügst du eine der Nummern oben oder einen track.amazon-Link ein, prüft Peek zuerst Amazons öffentliche Sendungsverfolgung von Amazon Shipping. Antwortet Amazon dort, ist es ein Paket von [Amazon Shipping](carrier:amazon-shipping) oder eine Bestellung aus einem anderen Onlineshop, die Amazon für den Händler verschickt, und Peek verfolgt es: „Amazon Shipping bietet eine öffentliche Sendungsverfolgung an. Peek hält diese Lieferung für dich aktuell.“ Stellt Amazon den Verlauf nicht mehr bereit, kannst du das Paket als Referenz behalten.
 
-Sonst schreibt Peek „Lieferungen von Amazon Logistics lassen sich meist unter „Meine Bestellungen“ bei Amazon verfolgen.“ und bietet „Meine Amazon-Bestellungen öffnen“ an. Der Knopf öffnet die Bestellübersicht der Amazon-Seite, auf die das Kürzel zeigt: amazon.de für `DE`, `AT` und `CH`, amazon.com für `TBA`, amazon.com.au für `TBAU` und amazon.com.br für `TBR` (die iPhone- und Android-App öffnen bei diesen beiden amazon.com). Klappt die Prüfung gerade nicht, tippst du auf „Erneut prüfen“. Eine Bestellnummer erkennt Peek: „Das sieht nach einer Amazon-Bestellnummer aus“.
+Sonst schreibt Peek „Peek kann diese Nummer nicht verfolgen: Amazon zeigt die Sendungsverfolgung nur in deinem Amazon-Konto.“ und „Öffne in der Amazon-App die Sendungsverfolgung, teile sie und wähle Peek, oder füge den Link in Peek ein.“ und bietet „Meine Amazon-Bestellungen öffnen“ an. Der Knopf öffnet die Bestellübersicht der Amazon-Seite, auf die das Kürzel zeigt: amazon.de für `DE`, `AT` und `CH`, amazon.com für `TBA`, amazon.ca für `TBC`, amazon.com.mx für `TBM`, amazon.com.au für `TBAU` und amazon.com.br für `TBR` (die iPhone-App öffnet bei diesen beiden amazon.com). Klappt die Prüfung gerade nicht, tippst du auf „Erneut prüfen“. Eine Bestellnummer erkennt Peek: „Das sieht nach einer Amazon-Bestellnummer aus“.
 
 ## Fragen zu Amazon Logistics
 
@@ -71,7 +71,7 @@ Amazon Logistics ist Amazons eigener Lieferdienst für die letzte Meile, der in 
 
 ### Wo gebe ich meine Amazon Logistics Trackingnummer (DE / TBA) ein?
 
-Im Amazon-Konto unter „Meine Bestellungen“ › „Lieferung verfolgen“ siehst du Status, Live-Karte und teils ein Zustellfoto — für normale Amazon-Logistics-Pakete gibt es keine öffentliche Sendungsverfolgung. Fügst du eine `DE`- oder `TBA`-Nummer in Peek ein, prüft Peek, ob es sich um eine öffentlich verfolgbare [Amazon-Shipping](carrier:amazon-shipping)-Sendung handelt.
+Im Amazon-Konto unter „Meine Bestellungen“ › „Lieferung verfolgen“ siehst du Status, Live-Karte und teils ein Zustellfoto — per Nummer verfolgt Amazon Logistics ein Paket nur in deinem Konto (oder über einen aus der Amazon-App geteilten Link, den Peek verfolgen kann). Fügst du eine `DE`- oder `TBA`-Nummer in Peek ein, prüft Peek, ob es sich um eine öffentlich verfolgbare [Amazon-Shipping](carrier:amazon-shipping)-Sendung handelt.
 
 ### Liefert Amazon Logistics auch in Österreich und der Schweiz?
 

@@ -55,15 +55,15 @@ Otázky k vašim objednávkám řeší zákaznická podpora Amazonu. Na Amazon.c
 
 ## Sledování Amazon Logistics v Peeku
 
-[Peek](/) nemůže sledovat ani uložit balík Amazon Logistics: Amazon zobrazuje jeho stav, historii a fotografii pouze ve vašem účtu. Vložte některé z těchto čísel nebo odkaz track.amazon a Peek nejprve zkontroluje veřejné sledování Amazon Shipping od Amazonu. Pokud Amazon odpoví, jde o balík [Amazon Shipping](carrier:amazon-shipping), případně prodej uskutečněný mimo Amazon, který Amazon přepravuje pro prodejce, a Peek jej sleduje: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Pokud Amazon už neposkytuje jeho historii, může zůstat jako reference.
+[Peek](/) nemůže sledovat balík Amazon Logistics podle jeho čísla: Amazon zobrazuje jeho stav, historii a fotografii pouze ve vašem účtu nebo přes odkaz sdílený z aplikace Amazon. Vložte některé z těchto čísel nebo odkaz track.amazon a Peek nejprve zkontroluje veřejné sledování Amazon Shipping od Amazonu. Pokud Amazon odpoví, jde o balík [Amazon Shipping](carrier:amazon-shipping), případně prodej uskutečněný mimo Amazon, který Amazon přepravuje pro prodejce, a Peek jej sleduje: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Pokud Amazon už neposkytuje jeho historii, může zůstat jako reference.
 
-Jinak Peek napíše „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ a nabídne „Open my Amazon orders“, což otevře historii objednávek na webu, na který číslo ukazuje: amazon.co.uk pro `UK`, amazon.ie pro `IE`, amazon.com pro `TBA`, amazon.com.au pro `TBAU` a amazon.com.br pro `TBR` (aplikace pro iPhone a Android u těchto dvou otevírají amazon.com). Pokud kontrola nemůže proběhnout, klepněte na „Check again“. Číslo objednávky zobrazí „That looks like an Amazon order number“.
+Jinak Peek napíše „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.“ a „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.“ a nabídne „Open my Amazon orders“, což otevře historii objednávek na webu, na který číslo ukazuje: amazon.co.uk pro `UK`, amazon.ie pro `IE`, amazon.com pro `TBA`, amazon.ca pro `TBC`, amazon.com.mx pro `TBM`, amazon.com.au pro `TBAU` a amazon.com.br pro `TBR` (aplikace pro iPhone u těchto dvou otevírá amazon.com). Pokud kontrola nemůže proběhnout, klepněte na „Check again“. Číslo objednávky zobrazí „That looks like an Amazon order number“.
 
 ## Otázky k Amazon Logistics
 
 ### Jak sledovat objednávku Amazon Logistics s číslem TBA nebo UK?
 
-Otevřete Your Orders na webu nebo v aplikaci Amazon, kde jste objednávali, a vyberte Track Package. Amazon Logistics nenabízí veřejné sledování mimo váš účet; pokud číslo `TBA` nebo s kódem země odpovídá na veřejném sledování Amazonu, jde o balík Amazon Shipping z jiného obchodu a Peek jej sleduje přímo.
+Otevřete Your Orders na webu nebo v aplikaci Amazon, kde jste objednávali, a vyberte Track Package. Amazon Logistics sleduje číslo jen ve vašem účtu (nebo přes odkaz sdílený z aplikace Amazon, který Peek dokáže sledovat); pokud číslo `TBA` nebo s kódem země odpovídá na veřejném sledování Amazonu, jde o balík Amazon Shipping z jiného obchodu a Peek jej sleduje přímo.
 
 ### Co je Amazon Logistics a je to totéž co Amazon?
 

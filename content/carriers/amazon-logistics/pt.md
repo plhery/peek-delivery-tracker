@@ -45,15 +45,15 @@ Recebeste um SMS ou um e-mail sobre uma entrega que não esperavas? Antes de car
 
 ## Rastreio da Amazon Logistics no Peek
 
-O [Peek](/) não consegue seguir nem guardar uma encomenda da Amazon Logistics: a Amazon só mostra o estado, o histórico e a fotografia dentro da tua conta. Se colares um destes números ou um link do track.amazon, o Peek consulta primeiro o seguimento público da Amazon Shipping. Se a Amazon responder, a encomenda é da Amazon Shipping ou de uma venda feita fora da Amazon que a Amazon envia em nome do vendedor, e o Peek segue-a: «A Amazon Shipping disponibiliza seguimento público para esta encomenda. O Peek mantém esta entrega atualizada.» Se a Amazon já não disponibilizar o histórico, o Peek diz-te isso e podes guardá-la como referência.
+O [Peek](/) não consegue seguir uma encomenda da Amazon Logistics pelo número: a Amazon só mostra o estado, o histórico e a fotografia dentro da tua conta, ou através de uma ligação partilhada a partir da app da Amazon. Se colares um destes números ou um link do track.amazon, o Peek consulta primeiro o seguimento público da Amazon Shipping. Se a Amazon responder, a encomenda é da Amazon Shipping ou de uma venda feita fora da Amazon que a Amazon envia em nome do vendedor, e o Peek segue-a: «A Amazon Shipping disponibiliza seguimento público para esta encomenda. O Peek mantém esta entrega atualizada.» Se a Amazon já não disponibilizar o histórico, o Peek diz-te isso e podes guardá-la como referência.
 
-Caso contrário, o Peek diz «As entregas da Amazon Logistics são geralmente acompanhadas na página «Os meus pedidos» da Amazon.» e mostra o botão «Abrir os meus pedidos Amazon», que abre o histórico de pedidos do site que o número indica: a Amazon.es para `PT` e `ES`, a Amazon.com para `TBA`, a Amazon.com.au para `TBAU` e a Amazon.com.br para `TBR` (as apps para iPhone e Android abrem a amazon.com para estes dois). Se a consulta falhar, toca em «Tentar novamente». Com um número de pedido, vês «Parece um número de pedido da Amazon».
+Caso contrário, o Peek diz «O Peek não consegue acompanhar este número: a Amazon só mostra o seguimento na tua conta Amazon.» e «Na app da Amazon, abre o seguimento da encomenda, partilha-o e escolhe o Peek, ou cola a ligação no Peek.», e mostra o botão «Abrir os meus pedidos Amazon», que abre o histórico de pedidos do site que o número indica: a Amazon.es para `PT` e `ES`, a Amazon.com para `TBA`, a Amazon.ca para `TBC`, a Amazon.com.mx para `TBM`, a Amazon.com.au para `TBAU` e a Amazon.com.br para `TBR` (a app para iPhone abre a amazon.com para estes dois). Se a consulta falhar, toca em «Tentar novamente». Com um número de pedido, vês «Parece um número de pedido da Amazon».
 
 ## Perguntas sobre a Amazon Logistics
 
 ### O que é a Amazon Logistics?
 
-É a rede de entregas da própria Amazon, também chamada AMZL. Não tem rastreio público: a encomenda segue-se em «Os meus pedidos», na Amazon.es, a loja da Amazon onde compras a partir de Portugal e que podes usar em português.
+É a rede de entregas da própria Amazon, também chamada AMZL. Pelo número não tem rastreio público: a encomenda segue-se em «Os meus pedidos», na Amazon.es (a loja da Amazon onde compras a partir de Portugal e que podes usar em português), ou através de uma ligação partilhada a partir da app da Amazon, que o Peek consegue seguir.
 
 ### O que faço se a encomenda da Amazon não chegar?
 

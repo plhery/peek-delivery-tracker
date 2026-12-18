@@ -55,15 +55,15 @@ Klausimus dėl užsakymų tvarko Amazon Customer Service. Svetainėje Amazon.co.
 
 ## Amazon Logistics sekimas su Peek
 
-[Peek](/) negali sekti ar išsaugoti Amazon Logistics siuntos tiesiogiai: Amazon rodo būseną, istoriją ir pristatymo nuotrauką tik tavo paskyroje. Įklijavus tokį numerį arba track.amazon nuorodą, Peek pirmiausia patikrina viešą Amazon Shipping sistemą. Jei Amazon atsako, tai yra [Amazon Shipping](carrier:amazon-shipping) siunta (pirkinys ne iš Amazon, kurį Amazon pristato pardavėjui), ir Peek ją seka: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Jei Amazon istorijos nebegrąžina, įrašas gali likti kaip nuoroda.
+[Peek](/) negali sekti Amazon Logistics siuntos pagal numerį: Amazon rodo būseną, istoriją ir pristatymo nuotrauką tik tavo paskyroje arba per nuorodą, kuria pasidaliji iš Amazon programėlės. Įklijavus tokį numerį arba track.amazon nuorodą, Peek pirmiausia patikrina viešą Amazon Shipping sistemą. Jei Amazon atsako, tai yra [Amazon Shipping](carrier:amazon-shipping) siunta (pirkinys ne iš Amazon, kurį Amazon pristato pardavėjui), ir Peek ją seka: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Jei Amazon istorijos nebegrąžina, įrašas gali likti kaip nuoroda.
 
-Priešingu atveju Peek rodo „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ ir siūlo mygtuką „Open my Amazon orders“, atidarantį užsakymų istoriją numerį atitinkančioje svetainėje: amazon.co.uk (`UK`), amazon.ie (`IE`), amazon.com (`TBA`), amazon.com.au (`TBAU`) ir amazon.com.br (`TBR`; „iPhone“ ir „Android“ programėlės šiems dviem atidaro amazon.com). Jei patikra negali įvykti, spausk „Check again“. Įvedus užsakymo numerį rodoma „That looks like an Amazon order number“.
+Priešingu atveju Peek rodo „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.“ ir „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.“ bei siūlo mygtuką „Open my Amazon orders“, atidarantį užsakymų istoriją numerį atitinkančioje svetainėje: amazon.co.uk (`UK`), amazon.ie (`IE`), amazon.com (`TBA`), amazon.ca (`TBC`), amazon.com.mx (`TBM`), amazon.com.au (`TBAU`) ir amazon.com.br (`TBR`; „iPhone“ programėlė šiems dviem atidaro amazon.com). Jei patikra negali įvykti, spausk „Check again“. Įvedus užsakymo numerį rodoma „That looks like an Amazon order number“.
 
 ## Klausimai apie Amazon Logistics
 
 ### Kaip sekti Amazon Logistics užsakymą su TBA arba UK numeriu?
 
-Atidaryk Your Orders Amazon svetainėje ar programėlėje, kurioje užsakei, ir pasirink Track Package. Amazon Logistics neturi viešo sekimo už paskyros ribų; jei `TBA` ar šalies kodo numeris atsako viešame Amazon sekime, tai kitos parduotuvės Amazon Shipping siunta ir Peek ją seka tiesiogiai.
+Atidaryk Your Orders Amazon svetainėje ar programėlėje, kurioje užsakei, ir pasirink Track Package. Amazon Logistics seka numerį tik tavo paskyroje (arba per iš Amazon programėlės bendrinamą nuorodą, kurią Peek gali sekti); jei `TBA` ar šalies kodo numeris atsako viešame Amazon sekime, tai kitos parduotuvės Amazon Shipping siunta ir Peek ją seka tiesiogiai.
 
 ### Kas yra Amazon Logistics ir ar tai tas pats, kas Amazon?
 

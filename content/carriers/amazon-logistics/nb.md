@@ -55,15 +55,15 @@ Amazon Customer Service håndterer spørsmål om ordrene dine. På Amazon.co.uk:
 
 ## Amazon Logistics-sporing i Peek
 
-[Peek](/) kan ikke spore eller lagre en Amazon Logistics-pakke: Amazon viser bare status, historikk og leveringsbilde inne på kontoen din. Limer du inn et slikt nummer eller en track.amazon-lenke, sjekker Peek først Amazons offentlige Amazon Shipping-sporing. Hvis Amazon svarer, gjelder det en [Amazon Shipping](carrier:amazon-shipping)-pakke, eller et kjøp utenfor Amazon som Amazon sender for selgeren, og Peek sporer den: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Hvis Amazon ikke lenger gir historikk, kan den lagres som referanse.
+[Peek](/) kan ikke spore en Amazon Logistics-pakke ut fra nummeret: Amazon viser status, historikk og leveringsbilde bare inne på kontoen din, eller via en lenke du deler fra Amazon-appen. Limer du inn et slikt nummer eller en track.amazon-lenke, sjekker Peek først Amazons offentlige Amazon Shipping-sporing. Hvis Amazon svarer, gjelder det en [Amazon Shipping](carrier:amazon-shipping)-pakke, eller et kjøp utenfor Amazon som Amazon sender for selgeren, og Peek sporer den: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Hvis Amazon ikke lenger gir historikk, kan den lagres som referanse.
 
-Ellers viser Peek meldingen "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." og knappen "Open my Amazon orders", som åpner ordrehistorikken på nettstedet nummeret peker til: amazon.co.uk for `UK`, amazon.ie for `IE`, amazon.com for `TBA` amazon.com.au for `TBAU` og amazon.com.br for `TBR` (iPhone- og Android-appene åpner amazon.com for disse to). Hvis sjekken ikke kan kjøres, trykker du "Check again". Et ordrenummer gir meldingen "That looks like an Amazon order number".
+Ellers viser Peek meldingen "Peek can’t follow this number: Amazon shows its tracking only in your Amazon account." og "In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.", og knappen "Open my Amazon orders", som åpner ordrehistorikken på nettstedet nummeret peker til: amazon.co.uk for `UK`, amazon.ie for `IE`, amazon.com for `TBA`, amazon.ca for `TBC`, amazon.com.mx for `TBM`, amazon.com.au for `TBAU` og amazon.com.br for `TBR` (iPhone-appen åpner amazon.com for disse to). Hvis sjekken ikke kan kjøres, trykker du "Check again". Et ordrenummer gir meldingen "That looks like an Amazon order number".
 
 ## Spørsmål om Amazon Logistics
 
 ### Hvordan sporer jeg en Amazon Logistics-ordre med et TBA- eller UK-nummer?
 
-Åpne Your Orders på Amazon-nettstedet eller i appen der du bestilte, og velg Track Package. Amazon Logistics tilbyr ikke offentlig sporing utenfor kontoen din; hvis et `TBA`- eller landkodenummer svarer i Amazons offentlige sporing, er det en Amazon Shipping-pakke fra en annen butikk som Peek sporer direkte.
+Åpne Your Orders på Amazon-nettstedet eller i appen der du bestilte, og velg Track Package. Amazon Logistics sporer et nummer bare i kontoen din (eller via en lenke delt fra Amazons app, som Peek kan følge); hvis et `TBA`- eller landkodenummer svarer i Amazons offentlige sporing, er det en Amazon Shipping-pakke fra en annen butikk som Peek sporer direkte.
 
 ### Hva er Amazon Logistics, og er det det samme som Amazon?
 

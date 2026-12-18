@@ -55,15 +55,15 @@ Amazon Customer Service gestionează întrebările despre comenzile tale. Pe Ama
 
 ## Urmărirea Amazon Logistics în Peek
 
-[Peek](/) nu poate urmări sau salva un colet Amazon Logistics: Amazon afișează statusul, istoricul și fotografia de livrare doar în interiorul contului tău. Dacă lipești unul dintre aceste coduri sau un link track.amazon, Peek verifică mai întâi sistemul public de urmărire Amazon Shipping. Dacă Amazon răspunde, înseamnă că este un colet [Amazon Shipping](carrier:amazon-shipping) (o achiziție făcută în afara Amazon pe care Amazon o livrează pentru vânzător), iar Peek îl urmărește: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Dacă Amazon nu mai oferă istoricul, poate rămâne salvat ca referință.
+[Peek](/) nu poate urmări un colet Amazon Logistics după număr: Amazon afișează statusul, istoricul și fotografia de livrare doar în contul tău sau printr-un link distribuit din aplicația Amazon. Dacă lipești unul dintre aceste coduri sau un link track.amazon, Peek verifică mai întâi sistemul public de urmărire Amazon Shipping. Dacă Amazon răspunde, înseamnă că este un colet [Amazon Shipping](carrier:amazon-shipping) (o achiziție făcută în afara Amazon pe care Amazon o livrează pentru vânzător), iar Peek îl urmărește: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Dacă Amazon nu mai oferă istoricul, poate rămâne salvat ca referință.
 
-În caz contrar, Peek afișează „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.” și îți oferă butonul „Open my Amazon orders”, care deschide istoricul comenzilor pe site-ul indicat de cod: amazon.co.uk pentru `UK`, amazon.ie pentru `IE`, amazon.com pentru `TBA`, amazon.com.au pentru `TBAU` și amazon.com.br pentru `TBR` (aplicațiile pentru iPhone și Android deschid amazon.com pentru aceste două). Dacă verificarea nu poate rula, apasă „Check again”. Un număr de comandă primește mesajul „That looks like an Amazon order number”.
+În caz contrar, Peek afișează „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.” și „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.” și îți oferă butonul „Open my Amazon orders”, care deschide istoricul comenzilor pe site-ul indicat de cod: amazon.co.uk pentru `UK`, amazon.ie pentru `IE`, amazon.com pentru `TBA`, amazon.ca pentru `TBC`, amazon.com.mx pentru `TBM`, amazon.com.au pentru `TBAU` și amazon.com.br pentru `TBR` (aplicația pentru iPhone deschide amazon.com pentru aceste două). Dacă verificarea nu poate rula, apasă „Check again”. Un număr de comandă primește mesajul „That looks like an Amazon order number”.
 
 ## Întrebări despre Amazon Logistics
 
 ### Cum urmăresc o comandă Amazon Logistics cu cod TBA sau UK?
 
-Deschide secțiunea Your Orders pe site-ul sau în aplicația Amazon de unde ai comandat și alege Track Package. Amazon Logistics nu oferă urmărire publică în afara contului; dacă un cod `TBA` sau cu prefix de țară răspunde pe pagina publică Amazon, coletul aparține Amazon Shipping de la un alt magazin și Peek îl urmărește direct.
+Deschide secțiunea Your Orders pe site-ul sau în aplicația Amazon de unde ai comandat și alege Track Package. Amazon Logistics urmărește un număr doar în contul tău (sau printr-un link partajat din aplicația Amazon, pe care Peek îl poate urmări); dacă un cod `TBA` sau cu prefix de țară răspunde pe pagina publică Amazon, coletul aparține Amazon Shipping de la un alt magazin și Peek îl urmărește direct.
 
 ### Ce este Amazon Logistics și este același lucru cu Amazon?
 

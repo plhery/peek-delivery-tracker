@@ -55,15 +55,15 @@ A rendeléseiddel kapcsolatos kérdéseket az Amazon ügyfélszolgálata kezeli.
 
 ## Amazon Logistics követése a Peekben
 
-A [Peek](/) nem tud Amazon Logistics csomagot követni vagy elmenteni: az Amazon csak a fiókodban mutatja annak állapotát, előzményeit és fotóját. Illeszd be ezen számok egyikét vagy egy track.amazon linket, és a Peek először az Amazon nyilvános Amazon Shipping követőjét ellenőrzi. Ha az Amazon válaszol, az egy [Amazon Shipping](carrier:amazon-shipping) csomag, vagy egy Amazonon kívüli eladás, amelyet az Amazon szállít az eladó helyett, és a Peek követi: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Ha az Amazon már nem adja ki az előzményeit, hivatkozásként megmaradhat.
+A [Peek](/) nem tud Amazon Logistics csomagot követni a száma alapján: az Amazon csak a fiókodban, vagy az Amazon alkalmazásból megosztott linken keresztül mutatja annak állapotát, előzményeit és fotóját. Illeszd be ezen számok egyikét vagy egy track.amazon linket, és a Peek először az Amazon nyilvános Amazon Shipping követőjét ellenőrzi. Ha az Amazon válaszol, az egy [Amazon Shipping](carrier:amazon-shipping) csomag, vagy egy Amazonon kívüli eladás, amelyet az Amazon szállít az eladó helyett, és a Peek követi: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.” Ha az Amazon már nem adja ki az előzményeit, hivatkozásként megmaradhat.
 
-Ellenkező esetben a Peek azt írja: „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.”, és felkínálja az „Open my Amazon orders” gombot, amely megnyitja a rendelési előzményeket a szám által jelzett oldalon: amazon.co.uk a `UK`, amazon.ie az `IE`, amazon.com a `TBA`, amazon.com.au a `TBAU` és amazon.com.br a `TBR` számokhoz (az iPhone- és Android-alkalmazás ennél a kettőnél az amazon.com oldalt nyitja meg). Ha az ellenőrzés nem fut le, koppints a „Check again” gombra. Rendelésszámra a „That looks like an Amazon order number” üzenet jelenik meg.
+Ellenkező esetben a Peek azt írja: „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.” és „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.”, és felkínálja az „Open my Amazon orders” gombot, amely megnyitja a rendelési előzményeket a szám által jelzett oldalon: amazon.co.uk a `UK`, amazon.ie az `IE`, amazon.com a `TBA`, amazon.ca a `TBC`, amazon.com.mx a `TBM`, amazon.com.au a `TBAU` és amazon.com.br a `TBR` számokhoz (az iPhone-alkalmazás ennél a kettőnél az amazon.com oldalt nyitja meg). Ha az ellenőrzés nem fut le, koppints a „Check again” gombra. Rendelésszámra a „That looks like an Amazon order number” üzenet jelenik meg.
 
 ## Kérdések az Amazon Logisticsról
 
 ### Hogyan követhetek egy Amazon Logistics rendelést TBA vagy UK számmal?
 
-Nyisd meg a Your Orders oldalt azon az Amazon webhelyen vagy alkalmazásban, ahol rendeltél, és válaszd a Track Package opciót. Az Amazon Logistics nem kínál nyilvános követést a fiókodon kívül; ha egy `TBA` vagy országkódos szám válaszol az Amazon nyilvános követőjén, az egy másik webáruház Amazon Shipping csomagja, amelyet a Peek közvetlenül követ.
+Nyisd meg a Your Orders oldalt azon az Amazon webhelyen vagy alkalmazásban, ahol rendeltél, és válaszd a Track Package opciót. Az Amazon Logistics csak a fiókodban követi a számot (vagy az Amazon alkalmazásból megosztott linken keresztül, amelyet a Peek tud követni); ha egy `TBA` vagy országkódos szám válaszol az Amazon nyilvános követőjén, az egy másik webáruház Amazon Shipping csomagja, amelyet a Peek közvetlenül követ.
 
 ### Mi az Amazon Logistics, és ugyanaz-e, mint az Amazon?
 

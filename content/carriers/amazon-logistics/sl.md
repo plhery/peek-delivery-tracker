@@ -55,15 +55,15 @@ Amazonova podpora strankam rešuje vprašanja o vaših naročilih. Na Amazon.co.
 
 ## Sledenje Amazon Logistics v Peeku
 
-[Peek](/) ne more slediti ali shraniti paketa Amazon Logistics: Amazon prikaže njegov status, zgodovino in fotografijo samo v vašem računu. Prilepite eno od teh številk ali povezavo track.amazon in Peek najprej preveri Amazonov javni sledilnik Amazon Shipping. Če Amazon odgovori, gre za paket [Amazon Shipping](carrier:amazon-shipping) ali prodajo zunaj Amazona, ki jo Amazon dostavi za prodajalca, in Peek mu sledi: »Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.« Če Amazon ne daje več njegove zgodovine, lahko ostane kot referenca.
+[Peek](/) ne more slediti paketu Amazon Logistics po njegovi številki: Amazon prikaže njegov status, zgodovino in fotografijo samo v vašem računu ali prek povezave, ki jo delite iz aplikacije Amazon. Prilepite eno od teh številk ali povezavo track.amazon in Peek najprej preveri Amazonov javni sledilnik Amazon Shipping. Če Amazon odgovori, gre za paket [Amazon Shipping](carrier:amazon-shipping) ali prodajo zunaj Amazona, ki jo Amazon dostavi za prodajalca, in Peek mu sledi: »Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.« Če Amazon ne daje več njegove zgodovine, lahko ostane kot referenca.
 
-Sicer Peek sporoči »Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.« in ponudi »Open my Amazon orders«, kar odpre zgodovino naročil na strani, na katero kaže številka: amazon.co.uk za `UK`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.com.au za `TBAU` in amazon.com.br za `TBR` (aplikaciji za iPhone in Android za ti dve odpreta amazon.com). Če preverjanja ni mogoče zagnati, tapnite »Check again«. Številka naročila dobi »That looks like an Amazon order number«.
+Sicer Peek sporoči »Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.« in »In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.« ter ponudi »Open my Amazon orders«, kar odpre zgodovino naročil na strani, na katero kaže številka: amazon.co.uk za `UK`, amazon.ie za `IE`, amazon.com za `TBA`, amazon.ca za `TBC`, amazon.com.mx za `TBM`, amazon.com.au za `TBAU` in amazon.com.br za `TBR` (aplikacija za iPhone za ti dve odpre amazon.com). Če preverjanja ni mogoče zagnati, tapnite »Check again«. Številka naročila dobi »That looks like an Amazon order number«.
 
 ## Vprašanja o Amazon Logistics
 
 ### Kako sledim naročilu Amazon Logistics s številko TBA ali UK?
 
-Odprite Your Orders na Amazonovi spletni strani ali v aplikaciji, kjer ste naročili, in izberite Track Package. Amazon Logistics ne ponuja javnega sledenja zunaj vašega računa; če številka `TBA` ali s kodo države odgovori na Amazonovem javnem sledilniku, gre za paket Amazon Shipping iz druge trgovine in Peek mu sledi neposredno.
+Odprite Your Orders na Amazonovi spletni strani ali v aplikaciji, kjer ste naročili, in izberite Track Package. Amazon Logistics sledi številki samo v vašem računu (ali prek povezave, deljene iz Amazonove aplikacije, ki ji Peek lahko sledi); če številka `TBA` ali s kodo države odgovori na Amazonovem javnem sledilniku, gre za paket Amazon Shipping iz druge trgovine in Peek mu sledi neposredno.
 
 ### Kaj je Amazon Logistics in ali je to isto kot Amazon?
 

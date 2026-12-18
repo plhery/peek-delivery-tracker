@@ -55,15 +55,15 @@ Amazon Customer Service behandelt vragen over je bestellingen. Op Amazon.co.uk:
 
 ## Amazon Logistics volgen in Peek
 
-[Peek](/) kan een Amazon Logistics-pakket niet rechtstreeks volgen of opslaan: Amazon toont de status, geschiedenis en bezorgfoto alleen binnen je account. Plak je een van deze nummers of een track.amazon-link, dan controleert Peek eerst Amazons openbare Amazon Shipping-tracker. Antwoordt Amazon daar, dan gaat het om een [Amazon Shipping](carrier:amazon-shipping)-pakket (een aankoop buiten Amazon die Amazon voor de verkoper bezorgt), en volgt Peek het wel: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Geeft Amazon de geschiedenis niet langer vrij, dan kan het pakket als referentie blijven staan.
+[Peek](/) kan een Amazon Logistics-pakket niet op nummer volgen: Amazon toont de status, geschiedenis en bezorgfoto alleen binnen je account, of via een link die je vanuit de Amazon-app deelt. Plak je een van deze nummers of een track.amazon-link, dan controleert Peek eerst Amazons openbare Amazon Shipping-tracker. Antwoordt Amazon daar, dan gaat het om een [Amazon Shipping](carrier:amazon-shipping)-pakket (een aankoop buiten Amazon die Amazon voor de verkoper bezorgt), en volgt Peek het wel: "Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date." Geeft Amazon de geschiedenis niet langer vrij, dan kan het pakket als referentie blijven staan.
 
-Anders toont Peek "Amazon Logistics deliveries are usually tracked in Your Orders on Amazon." met de knop "Open my Amazon orders", die de bestelgeschiedenis opent op de bijpassende Amazon-site: amazon.co.uk voor `UK`, amazon.ie voor `IE`, amazon.com voor `TBA`, amazon.com.au voor `TBAU` en amazon.com.br voor `TBR` (de iPhone- en Android-app openen voor deze twee amazon.com). Kan de controle niet worden uitgevoerd, tik dan op "Check again". Bij een bestelnummer toont Peek "That looks like an Amazon order number".
+Anders toont Peek "Peek can’t follow this number: Amazon shows its tracking only in your Amazon account." en "In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.", met de knop "Open my Amazon orders", die de bestelgeschiedenis opent op de bijpassende Amazon-site: amazon.co.uk voor `UK`, amazon.ie voor `IE`, amazon.com voor `TBA`, amazon.ca voor `TBC`, amazon.com.mx voor `TBM`, amazon.com.au voor `TBAU` en amazon.com.br voor `TBR` (de iPhone-app opent voor deze twee amazon.com). Kan de controle niet worden uitgevoerd, tik dan op "Check again". Bij een bestelnummer toont Peek "That looks like an Amazon order number".
 
 ## Veelgestelde vragen over Amazon Logistics
 
 ### Hoe volg ik een Amazon Logistics-bestelling met een TBA- of UK-nummer?
 
-Open Your Orders op de Amazon-website of in de app waar je hebt besteld en kies Track Package. Amazon Logistics biedt geen openbare tracking buiten je account; antwoordt een `TBA`-nummer of landcodenummer op Amazons openbare tracker, dan is het een Amazon Shipping-pakket van een andere winkel en volgt Peek het direct.
+Open Your Orders op de Amazon-website of in de app waar je hebt besteld en kies Track Package. Amazon Logistics volgt een nummer alleen in je account (of via een link gedeeld vanuit de Amazon-app, die Peek kan volgen); antwoordt een `TBA`-nummer of landcodenummer op Amazons openbare tracker, dan is het een Amazon Shipping-pakket van een andere winkel en volgt Peek het direct.
 
 ### Wat is Amazon Logistics en is het hetzelfde als Amazon?
 

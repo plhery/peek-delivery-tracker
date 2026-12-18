@@ -60,15 +60,15 @@ Pour une question de livraison, Amazon renvoie vers son service client. Voici ce
 
 ## Suivre un colis Amazon Logistics avec Peek
 
-[Peek](/) ne peut ni suivre ni enregistrer un colis Amazon Logistics : Amazon n'affiche son statut, son historique et sa photo que dans ton compte. Colle l'un de ces numéros, ou un lien track.amazon, et Peek vérifie d'abord le suivi public d'Amazon Shipping (track.amazon.fr pour un numéro FR ou BE). Si Amazon répond, Peek suit le colis comme un colis [Amazon Shipping](carrier:amazon-shipping) et affiche « Le suivi public est disponible avec Amazon Shipping. Peek te tiendra au courant de cette livraison. » Si Amazon ne donne plus son historique, Peek le dit et tu peux garder le colis comme référence.
+[Peek](/) ne peut pas suivre un colis Amazon Logistics à partir de son numéro : Amazon n'affiche son statut, son historique et sa photo que dans ton compte, ou via un lien partagé depuis l'app Amazon. Colle l'un de ces numéros, ou un lien track.amazon, et Peek vérifie d'abord le suivi public d'Amazon Shipping (track.amazon.fr pour un numéro FR ou BE). Si Amazon répond, Peek suit le colis comme un colis [Amazon Shipping](carrier:amazon-shipping) et affiche « Le suivi public est disponible avec Amazon Shipping. Peek te tiendra au courant de cette livraison. » Si Amazon ne donne plus son historique, Peek le dit et tu peux garder le colis comme référence.
 
-Sinon, tu lis « Les livraisons Amazon Logistics se suivent généralement dans Vos commandes sur Amazon. », avec le bouton « Voir mes commandes Amazon », qui ouvre l'historique de commandes du site que désigne le numéro : amazon.fr pour FR, amazon.com.be pour BE, amazon.de pour CH, amazon.com pour TBA, amazon.com.au pour TBAU et amazon.com.br pour TBR (les applis iPhone et Android ouvrent amazon.com pour ces deux-là). Si la vérification échoue, touche « Réessayer ». Un numéro de commande donne « On dirait un numéro de commande Amazon ».
+Sinon, Peek affiche « Peek ne peut pas suivre ce numéro : Amazon n’affiche son suivi que dans ton compte Amazon. » et « Dans l’app Amazon, ouvre le suivi du colis, partage-le et choisis Peek, ou colle le lien dans Peek. », avec le bouton « Voir mes commandes Amazon », qui ouvre l'historique de commandes du site que désigne le numéro : amazon.fr pour FR, amazon.com.be pour BE, amazon.de pour CH, amazon.com pour TBA, amazon.ca pour TBC, amazon.com.mx pour TBM, amazon.com.au pour TBAU et amazon.com.br pour TBR (l'appli iPhone ouvre amazon.com pour ces deux-là). Si la vérification échoue, touche « Réessayer ». Un numéro de commande donne « On dirait un numéro de commande Amazon ».
 
 ## Questions sur le suivi Amazon Logistics
 
 ### Comment suivre un colis Amazon Logistics (numéro FR, BE ou TBA) ?
 
-Ouvre **Vos commandes** sur le site Amazon où tu as commandé (amazon.fr, amazon.com.be…) : Amazon Logistics n'affiche pas son suivi en dehors de ton compte. Tu peux aussi coller ton numéro `FR`, `BE` ou `TBA` ci-dessus : s'il passe par le suivi public d'[Amazon Shipping](carrier:amazon-shipping) (track.amazon.fr pour un numéro FR ou BE), Peek le suit directement ; sinon il t'envoie vers Vos commandes.
+Ouvre **Vos commandes** sur le site Amazon où tu as commandé (amazon.fr, amazon.com.be…) : par son numéro, Amazon Logistics n'affiche son suivi que dans ton compte (ou via un lien partagé depuis l'app Amazon, que Peek peut suivre). Tu peux aussi coller ton numéro `FR`, `BE` ou `TBA` ci-dessus : s'il passe par le suivi public d'[Amazon Shipping](carrier:amazon-shipping) (track.amazon.fr pour un numéro FR ou BE), Peek le suit directement ; sinon il t'envoie vers Vos commandes.
 
 ### Que veut dire un numéro de suivi TBC sur Amazon ?
 
@@ -76,7 +76,7 @@ C'est une forme de numéro Amazon : TBC et 12 chiffres, comme TBA ou TBM. Si Ama
 
 ### Pourquoi mon numéro de suivi Amazon ne marche pas ailleurs ?
 
-Parce qu'Amazon Logistics n'a pas de suivi public : seul Vos commandes affiche ce colis. Un numéro accepté par track.amazon.fr est un colis Amazon Shipping, ou une commande passée hors d'Amazon et expédiée par Amazon : Peek peut le suivre.
+Parce qu'Amazon Logistics n'affiche pas le suivi d'un numéro en dehors de ton compte : il ne se suit que dans Vos commandes, ou via un lien partagé depuis l'app Amazon que Peek peut suivre. Un numéro accepté par track.amazon.fr est un colis Amazon Shipping, ou une commande passée hors d'Amazon et expédiée par Amazon : Peek peut le suivre.
 
 ### Comment contacter Amazon Logistics en Belgique ?
 

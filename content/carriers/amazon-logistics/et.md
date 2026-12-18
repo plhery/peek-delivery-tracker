@@ -55,15 +55,15 @@ Amazoni klienditeenindus tegeleb küsimustega sinu tellimuste kohta. Saidil Amaz
 
 ## Amazon Logisticsi jälgimine Peekis
 
-[Peek](/) ei saa Amazon Logisticsi pakki jälgida ega salvestada: Amazon näitab selle staatust, ajalugu ja fotot ainult sinu kontol. Kleebi mõni neist numbritest või track.amazoni link ja Peek kontrollib esmalt Amazoni avalikku Amazon Shippingu jälgijat. Kui Amazon vastab, on tegu [Amazon Shippingu](carrier:amazon-shipping) pakiga või väljaspool Amazoni tehtud ostuga, mida Amazon müüja eest veab, ja Peek jälgib seda: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Kui Amazon enam selle ajalugu ei anna, võib see jääda viiteks.
+[Peek](/) ei saa Amazon Logisticsi pakki selle numbri järgi jälgida: Amazon näitab selle staatust, ajalugu ja fotot ainult sinu kontol või lingi kaudu, mida jagad Amazoni äpist. Kleebi mõni neist numbritest või track.amazoni link ja Peek kontrollib esmalt Amazoni avalikku Amazon Shippingu jälgijat. Kui Amazon vastab, on tegu [Amazon Shippingu](carrier:amazon-shipping) pakiga või väljaspool Amazoni tehtud ostuga, mida Amazon müüja eest veab, ja Peek jälgib seda: „Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.“ Kui Amazon enam selle ajalugu ei anna, võib see jääda viiteks.
 
-Muul juhul ütleb Peek „Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.“ ja pakub „Open my Amazon orders“, mis avab tellimuste ajaloo saidil, millele number viitab: amazon.co.uk koodile `UK`, amazon.ie koodile `IE`, amazon.com koodile `TBA`, amazon.com.au koodile `TBAU` ja amazon.com.br koodile `TBR` (iPhone’i ja Androidi äpid avavad nende kahe puhul amazon.com). Kui kontroll ei saa käivituda, puuduta „Check again“. Tellimuse number saab vastuse „That looks like an Amazon order number“.
+Muul juhul ütleb Peek „Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.“ ja „In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.“ ning pakub „Open my Amazon orders“, mis avab tellimuste ajaloo saidil, millele number viitab: amazon.co.uk koodile `UK`, amazon.ie koodile `IE`, amazon.com koodile `TBA`, amazon.ca koodile `TBC`, amazon.com.mx koodile `TBM`, amazon.com.au koodile `TBAU` ja amazon.com.br koodile `TBR` (iPhone’i äpp avab nende kahe puhul amazon.com). Kui kontroll ei saa käivituda, puuduta „Check again“. Tellimuse number saab vastuse „That looks like an Amazon order number“.
 
 ## Küsimused Amazon Logisticsi kohta
 
 ### Kuidas jälgida Amazon Logisticsi tellimust TBA- või UK-numbriga?
 
-Ava Your Orders Amazoni saidil või rakenduses, kus tellisid, ja vali Track Package. Amazon Logistics ei paku avalikku jälgimist väljaspool sinu kontot; kui `TBA`- või riigikoodiga number vastab Amazoni avalikus jälgijas, on tegu teise poe Amazon Shippingu pakiga ja Peek jälgib seda otse.
+Ava Your Orders Amazoni saidil või rakenduses, kus tellisid, ja vali Track Package. Amazon Logistics jälgib numbrit ainult sinu kontol (või Amazoni rakendusest jagatud lingi kaudu, mida Peek suudab jälgida); kui `TBA`- või riigikoodiga number vastab Amazoni avalikus jälgijas, on tegu teise poe Amazon Shippingu pakiga ja Peek jälgib seda otse.
 
 ### Mis on Amazon Logistics ja kas see on sama mis Amazon?
 

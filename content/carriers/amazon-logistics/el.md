@@ -55,15 +55,15 @@ updated: 2026-11-27
 
 ## Παρακολούθηση Amazon Logistics στο Peek
 
-Το [Peek](/) δεν μπορεί να παρακολουθήσει ή να αποθηκεύσει ένα δέμα Amazon Logistics: η Amazon εμφανίζει την κατάσταση, το ιστορικό και τη φωτογραφία του μόνο στον λογαριασμό σας. Επικολλήστε έναν από αυτούς τους αριθμούς ή έναν σύνδεσμο track.amazon και το Peek ελέγχει πρώτα το δημόσιο σύστημα παρακολούθησης Amazon Shipping της Amazon. Αν η Amazon απαντήσει, πρόκειται για δέμα [Amazon Shipping](carrier:amazon-shipping), ή πώληση εκτός Amazon που μεταφέρει η Amazon για τον πωλητή, και το Peek το παρακολουθεί: «Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.» Αν η Amazon δεν δίνει πλέον το ιστορικό του, μπορεί να μείνει ως αναφορά.
+Το [Peek](/) δεν μπορεί να παρακολουθήσει ένα δέμα Amazon Logistics από τον αριθμό του: η Amazon εμφανίζει την κατάσταση, το ιστορικό και τη φωτογραφία του μόνο στον λογαριασμό σας ή μέσω συνδέσμου που μοιράζεστε από την εφαρμογή της Amazon. Επικολλήστε έναν από αυτούς τους αριθμούς ή έναν σύνδεσμο track.amazon και το Peek ελέγχει πρώτα το δημόσιο σύστημα παρακολούθησης Amazon Shipping της Amazon. Αν η Amazon απαντήσει, πρόκειται για δέμα [Amazon Shipping](carrier:amazon-shipping), ή πώληση εκτός Amazon που μεταφέρει η Amazon για τον πωλητή, και το Peek το παρακολουθεί: «Public tracking is available with Amazon Shipping. Peek will keep this delivery up to date.» Αν η Amazon δεν δίνει πλέον το ιστορικό του, μπορεί να μείνει ως αναφορά.
 
-Διαφορετικά το Peek εμφανίζει «Amazon Logistics deliveries are usually tracked in Your Orders on Amazon.» και προσφέρει «Open my Amazon orders», που ανοίγει το ιστορικό παραγγελιών στον ιστότοπο που υποδεικνύει ο αριθμός: amazon.co.uk για `UK`, amazon.ie για `IE`, amazon.com για `TBA`, amazon.com.au για `TBAU` και amazon.com.br για `TBR` (οι εφαρμογές για iPhone και Android ανοίγουν το amazon.com για αυτά τα δύο). Αν ο έλεγχος δεν μπορεί να εκτελεστεί, πατήστε «Check again». Ένας αριθμός παραγγελίας εμφανίζει «That looks like an Amazon order number».
+Διαφορετικά το Peek εμφανίζει «Peek can’t follow this number: Amazon shows its tracking only in your Amazon account.» και «In Amazon’s app, open the parcel’s tracking, tap Share tracking and pick Peek, or paste the link into Peek.», και προσφέρει «Open my Amazon orders», που ανοίγει το ιστορικό παραγγελιών στον ιστότοπο που υποδεικνύει ο αριθμός: amazon.co.uk για `UK`, amazon.ie για `IE`, amazon.com για `TBA`, amazon.ca για `TBC`, amazon.com.mx για `TBM`, amazon.com.au για `TBAU` και amazon.com.br για `TBR` (η εφαρμογή για iPhone ανοίγει το amazon.com για αυτά τα δύο). Αν ο έλεγχος δεν μπορεί να εκτελεστεί, πατήστε «Check again». Ένας αριθμός παραγγελίας εμφανίζει «That looks like an Amazon order number».
 
 ## Ερωτήσεις για την Amazon Logistics
 
 ### Πώς παρακολουθώ μια παραγγελία Amazon Logistics με αριθμό TBA ή UK;
 
-Ανοίξτε το Your Orders στον ιστότοπο ή την εφαρμογή Amazon όπου παραγγείλατε και επιλέξτε Track Package. Η Amazon Logistics δεν προσφέρει δημόσια παρακολούθηση εκτός λογαριασμού· αν ένας αριθμός `TBA` ή με κωδικό χώρας απαντά στο δημόσιο σύστημα της Amazon, πρόκειται για δέμα Amazon Shipping από άλλο κατάστημα και το Peek το παρακολουθεί απευθείας.
+Ανοίξτε το Your Orders στον ιστότοπο ή την εφαρμογή Amazon όπου παραγγείλατε και επιλέξτε Track Package. Η Amazon Logistics παρακολουθεί έναν αριθμό μόνο στον λογαριασμό σας (ή μέσω συνδέσμου που μοιράζεστε από την εφαρμογή της Amazon, τον οποίο το Peek μπορεί να παρακολουθήσει)· αν ένας αριθμός `TBA` ή με κωδικό χώρας απαντά στο δημόσιο σύστημα της Amazon, πρόκειται για δέμα Amazon Shipping από άλλο κατάστημα και το Peek το παρακολουθεί απευθείας.
 
 ### Τι είναι η Amazon Logistics και είναι το ίδιο με την Amazon;
 

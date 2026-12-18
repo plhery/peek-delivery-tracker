@@ -45,9 +45,9 @@ Según Amazon, su Servicio de Atención al Cliente está disponible 24/7 para cu
 
 ## Seguimiento de Amazon Logistics en Peek
 
-[Peek](/) no puede seguir ni guardar un paquete de Amazon Logistics: Amazon solo muestra su estado, su historial y su foto dentro de tu cuenta. Si pegas un número con una de las formas de arriba o un enlace de track.amazon, Peek consulta primero el seguimiento público de Amazon Shipping. Si Amazon responde, es un paquete de [Amazon Shipping](carrier:amazon-shipping) o un pedido hecho fuera de Amazon que Amazon envía en nombre del vendedor, y Peek lo sigue: «Amazon Shipping ofrece seguimiento público para este paquete. Peek mantendrá esta entrega al día.» Si Amazon ya no da su historial, verás un aviso y puedes conservarlo como referencia.
+[Peek](/) no puede seguir un paquete de Amazon Logistics solo con su número: Amazon muestra su estado, su historial y su foto únicamente dentro de tu cuenta o mediante un enlace compartido desde la app de Amazon. Si pegas un número con una de las formas de arriba o un enlace de track.amazon, Peek consulta primero el seguimiento público de Amazon Shipping. Si Amazon responde, es un paquete de [Amazon Shipping](carrier:amazon-shipping) o un pedido hecho fuera de Amazon que Amazon envía en nombre del vendedor, y Peek lo sigue: «Amazon Shipping ofrece seguimiento público para este paquete. Peek mantendrá esta entrega al día.» Si Amazon ya no da su historial, verás un aviso y puedes conservarlo como referencia.
 
-Si no, verás «Las entregas de Amazon Logistics suelen seguirse desde Mis pedidos en Amazon.» y el botón «Abrir mis pedidos de Amazon», que abre el historial de pedidos de la web que indica el número: Amazon.es para `ES` y `PT`, Amazon.com para `TBA`, Amazon.com.au para `TBAU` y Amazon.com.br para `TBR` (las apps de iPhone y Android abren amazon.com para esos dos). Si la consulta falla, pulsa «Volver a comprobar». Con un número de pedido verás «Parece un número de pedido de Amazon».
+Si no, Peek muestra «Peek no puede seguir este número: Amazon solo muestra su seguimiento en tu cuenta de Amazon.» y «En la app de Amazon, abre el seguimiento del paquete, compártelo y elige Peek, o pega el enlace en Peek.», y ofrece el botón «Abrir mis pedidos de Amazon», que abre el historial de pedidos de la web que indica el número: Amazon.es para `ES` y `PT`, Amazon.com para `TBA`, Amazon.ca para `TBC`, Amazon.com.mx para `TBM`, Amazon.com.au para `TBAU` y Amazon.com.br para `TBR` (la app de iPhone abre amazon.com para esos dos). Si la consulta falla, pulsa «Volver a comprobar». Con un número de pedido verás «Parece un número de pedido de Amazon».
 
 ## Preguntas sobre el seguimiento de Amazon Logistics
 
@@ -57,7 +57,7 @@ Es la red que entrega los pedidos de Amazon en el último tramo desde más de 20
 
 ### ¿Se puede seguir un paquete de Amazon Logistics fuera de Amazon o en un mapa?
 
-No. Amazon no publica el seguimiento de Amazon Logistics fuera de tu cuenta, así que el estado, el historial y la foto de entrega solo se ven en Mis pedidos en Amazon.es. Si pegas un número `ES`, `PT`, `FR`, `DE` o `TBA` en Peek, primero comprueba si corresponde a [Amazon Shipping](carrier:amazon-shipping) (con seguimiento público); si no, te ofrece el botón «Abrir mis pedidos de Amazon».
+Solo mediante un enlace compartido desde la app de Amazon, que Peek puede seguir: por número, Amazon Logistics solo muestra el estado, el historial y la foto de entrega en Mis pedidos en Amazon.es. Si pegas un número `ES`, `PT`, `FR`, `DE` o `TBA` en Peek, primero comprueba si corresponde a [Amazon Shipping](carrier:amazon-shipping) (con seguimiento público); si no, te ofrece el botón «Abrir mis pedidos de Amazon».
 
 ### ¿Cuántos días guarda un paquete un Amazon Locker?
 

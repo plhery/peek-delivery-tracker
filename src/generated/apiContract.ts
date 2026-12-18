@@ -25562,7 +25562,7 @@ export const CARRIER_CAPABILITIES = {
       "recognitionRank": 862,
       "recognitionPattern": "^[A-Z]\\d{8}$"
     },
-    "trackingUrlTemplate": "https://pack-man.gr/anazitisi-apostolis.html?code={trackingNumber}",
+    "trackingUrlTemplate": "https://asapcouriers.gr/tracking?number={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -25590,8 +25590,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://pack-man.gr/anazitisi-apostolis.html",
-    "helpUrl": "https://pack-man.gr/contact-us.html"
+    "trackingSearchUrl": "https://asapcouriers.gr/tracking",
+    "helpUrl": "https://asapcouriers.gr/contact"
   },
   "pannon-xp": {
     "displayName": "Pannon XP",
@@ -34503,7 +34503,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://www.far800.com/"
+    "trackingSearchUrl": "https://www.far800.com/",
+    "helpUrl": "https://www.far800.com/en/service/qa"
   },
   "castle-parcels": {
     "displayName": "Castle Parcels",
@@ -36816,7 +36817,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Warsaw",
     "tracking": {
       "mode": "automatic",
-      "adapter": "ambro-express"
+      "adapter": "ambro-express",
+      "recognitionRank": 306,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://ambroexpress.pl/sledzenie-przesylek#{trackingNumber}",
     "linkRules": [
@@ -36829,7 +36832,12 @@ export const CARRIER_CAPABILITIES = {
         "fragment": "^([A-Za-z0-9]{13})$"
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^2[01]\\d{11}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://ambroexpress.pl/sledzenie-przesylek",
     "helpUrl": "https://ambroexpress.pl/kontakt"
   },
@@ -41674,7 +41682,8 @@ export const CARRIER_CAPABILITIES = {
         "servedCountriesOnly": true
       }
     ],
-    "trackingSearchUrl": "https://track.fgmailconnect.co.nz/"
+    "trackingSearchUrl": "https://track.fgmailconnect.co.nz/",
+    "helpUrl": "https://freightwaysglobal.co.nz/contact/"
   },
   "hitch": {
     "displayName": "Hitch",
@@ -66290,7 +66299,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "https://tms.byt56.com.cn/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "https://tms.byt56.com.cn/trackIndex.htm"
+    "trackingSearchUrl": "https://tms.byt56.com.cn/trackIndex.htm",
+    "helpUrl": "https://www.byt56.com.cn/contact.html"
   },
   "jch": {
     "displayName": "JCH",

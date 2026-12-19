@@ -74,8 +74,9 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• «Importar desde tiendas» vuelve a leer tus pedidos de AliExpress y Shein. Las dos webs han cambiado las páginas que muestran en el teléfono, así que Peek ahora las abre como lo haría el navegador de un ordenador. Donde decían «En pausa mientras Peek lo arregla», han vuelto.
-• Con un número de Amazon que empieza por TBR o TBAU, «Abrir mis pedidos de Amazon» ahora abre amazon.com.br o amazon.com.au, donde está ese pedido, en lugar de amazon.com.
-• Un paquete añadido con «Importar desde tiendas» ahora solo indica su tienda: su nota ya no recoge los largos títulos de los artículos.
-• Peek reconoce más transportistas por sus números de seguimiento, y sus widgets usan menos memoria.
+• ¿Has añadido un paquete o un pedido desde el enlace de seguimiento de una tienda? Desde su menú ••• ahora puedes ver el pedido en la página de la tienda. Hasta que el transportista escanee el paquete, o si la tienda cancela el pedido, una línea bajo su estado muestra lo que indica la tienda, como «enviado» o «cancelado».
+• Con el enlace de una tienda a un pedido aún no enviado, Peek ahora crea ese pedido al momento, y sus paquetes se añaden a él cuando la tienda los envía.
+• La primera pantalla ahora ofrece, debajo de «Pegar y seguir», las demás formas de añadir paquetes: «Tiendas», «Correos» y «ChatGPT».
+• Un paquete añadido por correo ahora muestra en su nota el día de entrega previsto en el correo, hasta que el transportista indique una fecha.
+• «Importar desde tiendas» ahora cuenta en cada tienda los pedidos y paquetes que la mencionan, como los añadidos por correo o por un asistente. Un pedido añadido tanto aquí como por un asistente ya solo aparece una vez, y el nombre de un paquete con varios artículos indica cuántos lleva, como en «3 artículos: Esterilla de yoga».
 ```

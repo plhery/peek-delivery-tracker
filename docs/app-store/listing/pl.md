@@ -74,8 +74,9 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• „Import ze sklepów” znów odczytuje twoje zamówienia z AliExpress i Shein. Oba serwisy zmieniły strony, które pokazują na telefonie, więc Peek otwiera je teraz tak, jak zrobiłaby to przeglądarka na komputerze. Tam, gdzie widniało „Wstrzymano, dopóki Peek tego nie naprawi”, znów są dostępne.
-• Przy numerze Amazon zaczynającym się od TBR lub TBAU przycisk „Otwórz moje zamówienia Amazon” otwiera teraz amazon.com.br lub amazon.com.au, gdzie znajduje się to zamówienie, zamiast amazon.com.
-• Przesyłka dodana przez „Import ze sklepów” podaje teraz tylko swój sklep: do jej notatki nie trafiają już długie nazwy produktów.
-• Peek rozpoznaje więcej przewoźników po numerach śledzenia, a jego widżety zużywają mniej pamięci.
+• Przy przesyłce lub zamówieniu dodanym z linku śledzenia od sklepu w menu ••• można teraz zobaczyć zamówienie na stronie sklepu. Dopóki przewoźnik nie zeskanuje przesyłki albo gdy sklep anuluje zamówienie, pod statusem widnieje linijka z tym, co podaje sklep, na przykład „wysłana” lub „anulowana”.
+• Gdy link sklepu prowadzi do zamówienia, które nie zostało jeszcze wysłane, Peek teraz od razu dodaje to zamówienie, a jego przesyłki dołączą do niego, gdy sklep je wyśle.
+• Pierwszy ekran proponuje teraz pod przyciskiem „Wklej i śledź” inne sposoby dodawania przesyłek: „Sklepy”, „E-maile” i „ChatGPT”.
+• Przesyłka dodana e-mailem pokazuje teraz w notatce dzień dostawy przewidziany w e-mailu, dopóki przewoźnik nie poda daty.
+• „Import ze sklepów” liczy teraz przy każdym sklepie zamówienia i przesyłki z jego nazwą, na przykład dodane e-mailem lub przez asystenta. Zamówienie dodane zarówno tutaj, jak i przez asystenta pojawia się już tylko raz, a przesyłka z kilkoma produktami ma w nazwie ich liczbę, na przykład „3 produkty: Mata do jogi”.
 ```

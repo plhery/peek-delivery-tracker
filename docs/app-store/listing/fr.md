@@ -76,8 +76,9 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• « Importer depuis les boutiques » lit à nouveau tes commandes AliExpress et Shein. Les deux sites ont changé les pages qu’ils affichent sur téléphone : Peek les ouvre donc désormais comme le ferait le navigateur d’un ordinateur. Là où ils affichaient « En pause, le temps que Peek règle ça », ils sont de retour.
-• Pour un numéro Amazon commençant par TBR ou TBAU, « Voir mes commandes Amazon » ouvre désormais amazon.com.br ou amazon.com.au, où se trouve cette commande, au lieu d’amazon.com.
-• Un colis ajouté via « Importer depuis les boutiques » indique désormais simplement sa boutique : sa note ne reprend plus les longs intitulés des articles.
-• Peek reconnaît plus de transporteurs à leurs numéros de suivi, et ses widgets consomment moins de mémoire.
+• Tu as ajouté un colis ou une commande depuis le lien de suivi d’une boutique ? Son menu ••• permet désormais de voir la commande sur le site de la boutique. Tant que le transporteur n’a pas scanné le colis, ou si la boutique annule la commande, une ligne sous son statut reprend ce qu’indique la boutique, comme « expédié » ou « annulé ».
+• Le lien d’une boutique vers une commande pas encore expédiée crée désormais aussitôt cette commande, et ses colis la rejoignent quand la boutique les expédie.
+• Le premier écran propose désormais, sous « Coller et suivre », les autres façons d’ajouter des colis : « Boutiques », « E-mails » et « ChatGPT ».
+• Un colis ajouté par e-mail affiche désormais dans sa note le jour de livraison prévu par l’e-mail, jusqu’à ce que le transporteur donne une date.
+• « Importer depuis les boutiques » compte désormais, sous chaque boutique, les commandes et les colis qui la mentionnent, comme ceux ajoutés par e-mail ou par un assistant. Une commande ajoutée à la fois ici et par un assistant n’apparaît plus qu’une fois, et le nom d’un colis de plusieurs articles indique leur nombre, comme « 3 articles : Tapis de yoga ».
 ```

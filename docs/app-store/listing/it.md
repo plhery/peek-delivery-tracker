@@ -74,8 +74,9 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• «Importa dai negozi» legge di nuovo i tuoi ordini di AliExpress e Shein. Entrambi i siti hanno cambiato le pagine che mostrano sul telefono, quindi ora Peek li apre come farebbe il browser di un computer. Dove indicavano «In pausa mentre Peek lo sistema», sono tornati.
-• Per un numero Amazon che inizia con TBR o TBAU, «Apri i miei ordini Amazon» ora apre amazon.com.br o amazon.com.au, dove si trova quell’ordine, invece di amazon.com.
-• Un pacco aggiunto con «Importa dai negozi» ora indica solo il suo negozio: la sua nota non riporta più i lunghi titoli degli articoli.
-• Peek riconosce più corrieri dai loro numeri di tracciamento, e i suoi widget usano meno memoria.
+• Hai aggiunto un pacco o un ordine dal link di tracciamento di un negozio? Dal suo menu ••• ora puoi vedere l’ordine sulla pagina del negozio. Finché il corriere non scansiona il pacco, o se il negozio annulla l’ordine, una riga sotto il suo stato riporta ciò che indica il negozio, come «spedito» o «annullato».
+• Con il link di un negozio per un ordine non ancora spedito, Peek ora crea subito quell’ordine, e i suoi pacchi vi si aggiungono quando il negozio li spedisce.
+• La prima schermata ora propone, sotto «Incolla e traccia», gli altri modi per aggiungere pacchi: «Negozi», «Email» e «ChatGPT».
+• Un pacco aggiunto via e-mail ora mostra nella sua nota il giorno di consegna previsto dall’e-mail, finché il corriere non indica una data.
+• «Importa dai negozi» ora conta, sotto ogni negozio, gli ordini e i pacchi che lo nominano, come quelli aggiunti via e-mail o da un assistente. Un ordine aggiunto sia qui sia da un assistente compare una sola volta, e il nome di un pacco con più articoli ne riporta il numero, come in «3 articoli: Tappetino da yoga».
 ```

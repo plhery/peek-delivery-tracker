@@ -74,8 +74,9 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• “Importar de lojas” volta a ler seus pedidos da AliExpress e da Shein. Os dois sites mudaram as páginas que mostram no celular, então o Peek agora os abre como faria o navegador de um computador. Onde diziam “Pausado enquanto o Peek resolve isso”, eles estão de volta.
-• Com um código da Amazon que começa com TBR ou TBAU, “Abrir meus pedidos da Amazon” agora abre amazon.com.br ou amazon.com.au, onde está esse pedido, em vez de amazon.com.
-• Uma encomenda vinda de “Importar de lojas” agora mostra só a loja dela: a anotação não recebe mais os títulos longos dos itens.
-• O Peek reconhece mais transportadoras pelo código de rastreamento, e seus widgets usam menos memória.
+• Adicionou uma encomenda ou um pedido pelo link de rastreamento de uma loja? No menu •••, agora dá para ver o pedido no site da loja. Até a transportadora registrar a primeira movimentação da encomenda, ou se a loja cancelar o pedido, uma linha abaixo da situação da encomenda mostra o que a loja informa, como “enviada” ou “cancelada”.
+• Com o link de uma loja para um pedido ainda não enviado, o Peek agora cria esse pedido na hora, e as encomendas entram nele quando a loja as envia.
+• A primeira tela agora mostra, abaixo de “Colar e rastrear”, as outras formas de adicionar encomendas: “Lojas”, “E-mails” e “ChatGPT”.
+• Uma encomenda adicionada por e-mail agora mostra na anotação o dia de entrega previsto no e-mail, até a transportadora informar uma data.
+• “Importar de lojas” agora conta, em cada loja, os pedidos e as encomendas que a citam, como os adicionados por e-mail ou por um assistente. Um pedido adicionado aqui e também por um assistente aparece só uma vez, e o nome de uma encomenda com vários itens traz a quantidade deles, como em “3 itens: Tapete de yoga”.
 ```

@@ -76,8 +76,9 @@ parcel,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where,
 ## What's new
 
 ```text
-• Import from shops reads your AliExpress and Shein orders again. Both sites changed the pages they show a phone, so Peek now opens them as a computer’s browser would. Where they said “Paused while Peek fixes it”, they’re back.
-• For an Amazon number starting TBR or TBAU, “Open my Amazon orders” now opens amazon.com.br or amazon.com.au, where that order is, instead of amazon.com.
-• A parcel from Import from shops now just names its shop: its note no longer gets the items’ long titles.
-• Peek recognises more carriers from their tracking numbers, and its widgets use less memory.
+• Added a parcel or an order from a shop’s tracking link? Its ••• menu now opens the order on the shop’s page. Until the carrier scans the parcel, or if the shop cancels it, a line under its state says what the shop says, such as “shipped” or “cancelled”.
+• A shop’s link for an order that hasn’t shipped yet now becomes that order right away, and its parcels join it when the shop sends them.
+• The first screen now offers the other ways to add parcels under Paste and track: Shops, Emails and ChatGPT.
+• A parcel added from an email now shows in its note the day the email expected it, until the carrier gives a date.
+• Import from shops now counts under each shop the orders and parcels that name it, such as those added by email or by an assistant. An order added both here and by an assistant appears only once, and a package of several items is named with their count, as in “3 items: Yoga mat”.
 ```

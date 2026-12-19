@@ -74,8 +74,9 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• „Aus Shops importieren“ liest deine AliExpress- und Shein-Bestellungen wieder. Beide Websites haben ihre Seiten fürs Handy geändert, deshalb öffnet Peek sie jetzt so, wie es der Browser eines Computers täte. Wo bei ihnen „Pausiert, bis Peek es behoben hat“ stand, sind sie wieder da.
-• Bei einer Amazon-Nummer, die mit TBR oder TBAU beginnt, führt „Meine Amazon-Bestellungen öffnen“ jetzt zu amazon.com.br oder amazon.com.au, wo diese Bestellung liegt, statt zu amazon.com.
-• Ein Paket, das über „Aus Shops importieren“ kommt, nennt jetzt nur noch seinen Shop: Seine Notiz bekommt nicht mehr die langen Namen der Artikel.
-• Peek erkennt mehr Paketdienste an ihren Sendungsnummern, und seine Widgets brauchen weniger Arbeitsspeicher.
+• Ein Paket oder eine Bestellung über den Tracking-Link eines Shops hinzugefügt? Im •••-Menü kannst du die Bestellung jetzt auf der Seite des Shops ansehen. Bis der Paketdienst das Paket scannt oder falls der Shop die Bestellung storniert, zeigt eine Zeile unter dem Status, was der Shop meldet, etwa „verschickt“ oder „storniert“.
+• Bei einem Shop-Link zu einer noch nicht versandten Bestellung legt Peek die Bestellung jetzt sofort an, und ihre Pakete kommen dazu, sobald der Shop sie verschickt.
+• Der erste Bildschirm bietet jetzt unter „Einfügen und verfolgen“ die anderen Wege an, Pakete hinzuzufügen: „Shops“, „E-Mails“ und „ChatGPT“.
+• Ein per E-Mail hinzugefügtes Paket zeigt jetzt in seiner Notiz den voraussichtlichen Zustelltag aus der E-Mail, bis der Paketdienst ein Datum nennt.
+• „Aus Shops importieren“ zählt jetzt bei jedem Shop die Bestellungen und Pakete, bei denen er angegeben ist, etwa die per E-Mail oder von einem Assistenten hinzugefügten. Eine Bestellung, die sowohl hier als auch von einem Assistenten hinzugefügt wurde, erscheint nur noch einmal, und ein Paket mit mehreren Artikeln trägt deren Anzahl im Namen, etwa „3 Artikel: Yogamatte“.
 ```

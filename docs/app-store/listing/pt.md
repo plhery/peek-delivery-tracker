@@ -74,8 +74,9 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• «Importar de lojas» volta a ler os teus pedidos da AliExpress e da Shein. Os dois sites mudaram as páginas que mostram no telemóvel, por isso o Peek abre-os agora como o faria o navegador de um computador. Onde diziam «Em pausa enquanto o Peek resolve isto», estão de volta.
-• Com um número Amazon começado por TBR ou TBAU, «Abrir os meus pedidos Amazon» abre agora amazon.com.br ou amazon.com.au, onde está esse pedido, em vez de amazon.com.
-• Uma encomenda vinda de «Importar de lojas» indica agora apenas a sua loja: a nota já não fica com os títulos longos dos artigos.
-• O Peek reconhece mais transportadoras pelos números de seguimento, e os seus widgets usam menos memória.
+• Adicionaste uma encomenda ou um pedido a partir da ligação de seguimento de uma loja? O menu ••• permite agora ver o pedido no site da loja. Enquanto a transportadora não registar a encomenda, ou se a loja cancelar o pedido, uma linha por baixo do estado mostra o que a loja indica, como «enviada» ou «cancelada».
+• Com a ligação de uma loja para um pedido ainda não enviado, o Peek cria agora esse pedido de imediato, e as encomendas juntam-se a ele quando a loja as envia.
+• O primeiro ecrã mostra agora, por baixo de «Colar e seguir», as outras formas de adicionar encomendas: «Lojas», «E-mails» e «ChatGPT».
+• Uma encomenda adicionada por e-mail mostra agora na nota o dia de entrega previsto no e-mail, até a transportadora indicar uma data.
+• «Importar de lojas» conta agora, em cada loja, os pedidos e as encomendas que a referem, como os adicionados por e-mail ou por um assistente. Um pedido adicionado aqui e também por um assistente aparece só uma vez, e o nome de uma encomenda com vários artigos indica quantos são, como em «3 artigos: Tapete de ioga».
 ```

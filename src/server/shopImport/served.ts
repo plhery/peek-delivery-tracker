@@ -2,6 +2,7 @@ import 'server-only';
 
 import { createHash } from 'node:crypto';
 import { requiresAmazonAccount } from '../../lib/amazon';
+import { isOrderStage } from '../../lib/orderStages';
 import { fromShop } from '../../lib/shops';
 import { isRecord, type JsonObject } from '../types';
 
@@ -32,14 +33,29 @@ const SHOP_COLUMNS = ['shop_site', 'shop_read_at', 'shop_paused', 'shop_updates'
 
 /**
  * A stored package row as it is served with its shop: `from_shop` names the shop it was bought from (lib/shops.ts),
- * and the rest is its shop's reading (`withShopSite`).
+ * `shop_page` says its owner can open the shop's order page it came from, `shop_stage` (and `shop_stage_at`) is where
+ * that page says it stands, and the rest is its shop's reading (`withShopSite`).
  */
 export function withShopReading(row: JsonObject): JsonObject {
+  return withShopPage(withFromShop(row));
+}
+
+function withFromShop(row: JsonObject): JsonObject {
   if (!('shop_name' in row)) return withShopSite(row);
   const { shop_name: name, ...rest } = row;
   const shop = fromShop(name);
   const served = withShopSite(rest);
   return shop ? { ...served, from_shop: shop } : served;
+}
+
+function withShopPage(row: JsonObject): JsonObject {
+  if (!('shop_wait_id' in row) && !('shop_stage' in row)) return row;
+  const { shop_wait_id: page, shop_stage: stage, shop_stage_at: stageAt, ...rest } = row;
+  return {
+    ...rest,
+    ...typeof page === 'string' ? { shop_page: true } : {},
+    ...isOrderStage(stage) ? { shop_stage: stage, ...typeof stageAt === 'string' ? { shop_stage_at: stageAt } : {} } : {},
+  };
 }
 
 /**

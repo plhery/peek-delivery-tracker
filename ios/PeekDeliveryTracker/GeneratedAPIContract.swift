@@ -11421,6 +11421,9 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var seenAt: String? = nil
     var shop: ParcelShop? = nil
     var fromShop: FromShop? = nil
+    var shopPage: Bool? = nil
+    var shopStage: OrderStage? = nil
+    var shopStageAt: String? = nil
 
     private enum CodingKeys: String, CodingKey {
         case id
@@ -11463,6 +11466,9 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case seenAt
         case shop
         case fromShop
+        case shopPage
+        case shopStage
+        case shopStageAt
     }
 }
 
@@ -12642,6 +12648,19 @@ struct ShopWait: Codable, Equatable, Hashable, Sendable, Identifiable {
     var createdAt: String
     var expiresAt: String
     var expiredAt: String? = nil
+    var orderID: UUID? = nil
+
+    private enum CodingKeys: String, CodingKey {
+        case id
+        case platform
+        case platformName
+        case shopName
+        case label
+        case createdAt
+        case expiresAt
+        case expiredAt
+        case orderID = "orderId"
+    }
 }
 
 enum ShopPlatform: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
@@ -12710,6 +12729,7 @@ struct ShopWaitRequest: Codable, Equatable, Hashable, Sendable {
 
 struct ShopWaitsResponse: Codable, Equatable, Hashable, Sendable {
     var shopWaits: [ShopWait]
+    var orders: [ParcelOrder]? = nil
 }
 
 enum ShopId: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
@@ -12750,6 +12770,7 @@ struct ParcelOrder: Codable, Equatable, Hashable, Sendable, Identifiable {
     var stage: OrderStage? = nil
     var stageAt: String? = nil
     var archivedAt: String? = nil
+    var shopPage: Bool? = nil
 }
 
 struct ParcelOrdersResponse: Codable, Equatable, Hashable, Sendable {
@@ -12877,6 +12898,10 @@ enum ShopPause: String, Codable, CaseIterable, Hashable, Sendable, Identifiable 
 struct DeliveryPostcode: Codable, Equatable, Hashable, Sendable {
     var postcode: String
     var country: String
+}
+
+struct ShopPageResponse: Codable, Equatable, Hashable, Sendable {
+    var url: String
 }
 
 enum CarrierDetectionResponseAmazonShippingStatus: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
@@ -13434,6 +13459,9 @@ extension Parcel {
         seenAt = try values.decodeIfPresent(String.self, forKey: .seenAt)
         shop = try values.decodeIfPresent(ParcelShop.self, forKey: .shop)
         fromShop = try values.decodeIfPresent(FromShop.self, forKey: .fromShop)
+        shopPage = try values.decodeIfPresent(Bool.self, forKey: .shopPage)
+        shopStage = try values.decodeIfPresent(OrderStage.self, forKey: .shopStage)
+        shopStageAt = try values.decodeIfPresent(String.self, forKey: .shopStageAt)
     }
 }
 

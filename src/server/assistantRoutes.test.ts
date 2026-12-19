@@ -1660,7 +1660,7 @@ describe('the MCP endpoint', () => {
     expect(await listed('delivered')).not.toHaveProperty('waiting');
 
     expect((await call(secret, 'stop_shop_wait', { wait: open.id.toUpperCase() })).result!.structuredContent).toEqual({ id: open.id, stopped: true });
-    expect(request).toHaveBeenCalledWith(`/rest/v1/shop_waits?id=eq.${open.id}&user_id=eq.${userId}&select=id`, { method: 'DELETE', prefer: 'return=representation' });
+    expect(request).toHaveBeenCalledWith(`/rest/v1/shop_waits?id=eq.${open.id}&user_id=eq.${userId}&followed_at=is.null&select=id`, { method: 'DELETE', prefer: 'return=representation' });
     expect((await call(secret, 'stop_shop_wait', { wait: open.id })).result).toMatchObject({
       isError: true, content: [{ text: expect.stringContaining('No such wait') }],
     });

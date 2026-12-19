@@ -22,7 +22,9 @@ import { packageLabel, packageNote } from './validation';
  * from (recordParcelOrder). A guest keeps its orders on its device, as it keeps its parcels, and signing in brings them
  * here with `from_device`, counted as moved rather than kept. Its number gives the parcel its shop.
  * An order is archived as a parcel is (setOrderArchived): off the list, no longer an open parcel against the limit,
- * listed again only when asked for (`archived`), and brought back while there is room.
+ * listed again only when asked for (`archived`), and brought back while there is room. A shop's order link that names
+ * no parcel yet stands for an order of its own (shopWaits.ts), which shows the stage the shop gives it and takes the
+ * link's parcels; deleting the order forgets the link (forget_order_shop_waits).
  */
 
 const ORDER_COLUMNS = 'id,label,note,created_at,shop_name,shop_order,ordered_on,stage,stage_at,archived_at';
@@ -43,6 +45,7 @@ function orderRows(value: unknown): ApiParcelOrder[] {
       ...typeof row.ordered_on === 'string' ? { ordered_on: row.ordered_on } : {},
       ...isOrderStage(row.stage) ? { stage: row.stage, ...typeof row.stage_at === 'string' ? { stage_at: row.stage_at } : {} } : {},
       ...typeof row.archived_at === 'string' ? { archived_at: row.archived_at } : {},
+      ...Array.isArray(row.shop_waits) && row.shop_waits.length ? { shop_page: true as const } : {},
     }];
   });
 }
@@ -101,8 +104,9 @@ export async function accountOrders(
   userId: string,
   { archived = false }: { archived?: boolean } = {},
 ): Promise<ApiParcelOrder[]> {
+  // With the shop's order link that stands for an order (shopWaits.ts), which its owner opens (`shop_page`).
   const params = new URLSearchParams({
-    select: ORDER_COLUMNS, user_id: `eq.${userId}`, ...archived ? {} : { archived_at: 'is.null' }, order: 'created_at.asc',
+    select: `${ORDER_COLUMNS},shop_waits(id)`, user_id: `eq.${userId}`, ...archived ? {} : { archived_at: 'is.null' }, order: 'created_at.asc',
     limit: String(archived ? MOST_ORDERS_ARCHIVED : MOST_ORDERS),
   });
   return orderRows(await service.request(`/rest/v1/parcel_orders?${params}`));

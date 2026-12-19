@@ -11454,6 +11454,9 @@ data class Parcel(
     @SerialName("seen_at") val seenAt: String? = null,
     val shop: ParcelShop? = null,
     @SerialName("from_shop") val fromShop: FromShop? = null,
+    @SerialName("shop_page") val shopPage: Boolean? = null,
+    @SerialName("shop_stage") val shopStage: OrderStage? = null,
+    @SerialName("shop_stage_at") val shopStageAt: String? = null,
 )
 
 @Serializable
@@ -12553,6 +12556,7 @@ data class ShopWait(
     @SerialName("created_at") val createdAt: String,
     @SerialName("expires_at") val expiresAt: String,
     @SerialName("expired_at") val expiredAt: String? = null,
+    @SerialName("order_id") val orderId: UUID? = null,
 )
 
 @Serializable
@@ -12628,6 +12632,7 @@ data class ShopWaitRequest(
 @Serializable
 data class ShopWaitsResponse(
     @SerialName("shop_waits") val shopWaits: List<ShopWait>,
+    val orders: List<ParcelOrder>? = null,
 )
 
 @Serializable
@@ -12678,6 +12683,7 @@ data class ParcelOrder(
     val stage: OrderStage? = null,
     @SerialName("stage_at") val stageAt: String? = null,
     @SerialName("archived_at") val archivedAt: String? = null,
+    @SerialName("shop_page") val shopPage: Boolean? = null,
 )
 
 @Serializable
@@ -12820,6 +12826,11 @@ enum class ShopPause(val rawValue: String) {
 data class DeliveryPostcode(
     val postcode: String,
     val country: String,
+)
+
+@Serializable
+data class ShopPageResponse(
+    val url: String,
 )
 
 @Serializable

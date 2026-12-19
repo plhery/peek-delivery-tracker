@@ -641,11 +641,21 @@ Key server modules:
     (`a.co/d/…`, `amzn.eu/d/…`, as its app's Share tracking button hands out) is one of them: one request, its body
     unread, gives the redirect, and only a Share tracking link is taken from it, with the link (`tracking_url`), which
     Add fills in in the number's place; a product's or a list's names none, and none is waited for. At most three
-    such links are read, in eight seconds, read-only and signed in to nothing but the link's own key; only the number
-    and carrier are kept (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`). A link
-    that names no parcel yet is kept as a wait (`src/server/shopWaits.ts`), asked again every four hours for 14 days.
-    Shopify shows an order to five browsers at most, so a Shopify wait keeps the cookies its first reading was given
-    (`shop_waits.session`) and asks as that browser each time; the link and its cookies go when the wait ends. Their requests stay on the
+    such links are read, in eight seconds, read-only and signed in to nothing but the link's own key
+    (`src/server/shopLinks.ts`, resolved by the scraper's `resolveShopTrackingLink`). In an account the link itself is
+    kept (`shop_waits`, `src/server/shopWaits.ts`), the same way for every platform. One that names no parcel yet but
+    gives its order becomes that order, with the order's number, date and the stage the shop gives it, read again every
+    four hours, daily after 14 days or once archived, until the shop ships, cancels or delivers; one that gives no
+    order waits 14 days. Once it names parcels, they point to it (`packages.shop_wait_id`), it is read again every 12
+    hours for the parcels the shop ships later, until each of its parcels is delivered or archived and the shop's page
+    no longer says the order is under way, 60 days at most, and a parcel added later under one of its numbers, as from a pasted link, points
+    to it within the day. Each parcel shows where the shop's page says it stands (`shop_stage`) in a line of its own,
+    while its carrier has not scanned it or once the shop cancels it: the shop's word never becomes a tracking event,
+    so the carrier's history, its language and its clocks stay the carrier's. Its owner opens the shop's page from the
+    parcel or the order (`/api/packages/{id}/shop-page`, `/api/orders/{id}/shop-page`), and the link never leaves the
+    server otherwise, nor travels in an address. It goes with the order, or a day after the last of its parcels.
+    Shopify shows an order to five browsers at most, so a Shopify link keeps the cookies its first reading was given
+    (`shop_waits.session`) and asks as that browser each time; the cookies go with the link. Their requests stay on the
     public internet (`src/server/publicFetch.ts`): a public host on its default port, each redirect checked again, a
     connection only to a name whose addresses are all public, and at most a megabyte read of an answer.
     For a number already read whose carrier is unknown, the HTML's schema.org `ParcelDelivery` microdata or JSON-LD

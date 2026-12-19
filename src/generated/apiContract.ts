@@ -161932,6 +161932,9 @@ export interface ApiPackageRow {
   "paused": ApiShopPause | null;
 };
   "from_shop"?: ApiFromShop;
+  "shop_page"?: boolean;
+  "shop_stage"?: ApiOrderStage;
+  "shop_stage_at"?: string;
 }
 
 export interface ApiPackageFile {
@@ -162763,6 +162766,7 @@ export interface ApiShopWait {
   "created_at": string;
   "expires_at": string;
   "expired_at": string | null;
+  "order_id"?: string;
 }
 
 export type ApiShopPlatform = "parcellab" | "shopify" | "narvar" | "aftership" | "sendcloud" | "parcelpanel" | "manhattan" | "amazon" | "shipup" | "karla" | "track123";
@@ -162801,6 +162805,7 @@ export interface ApiShopWaitRequest {
 
 export interface ApiShopWaitsResponse {
   "shop_waits": Array<ApiShopWait>;
+  "orders"?: Array<ApiParcelOrder>;
 }
 
 export type ApiShopId = "amazon" | "temu" | "aliexpress" | "shein" | "ebay" | "vinted";
@@ -162823,6 +162828,7 @@ export interface ApiParcelOrder {
   "stage"?: ApiOrderStage;
   "stage_at"?: string;
   "archived_at"?: string;
+  "shop_page"?: boolean;
 }
 
 export interface ApiParcelOrdersResponse {
@@ -162962,4 +162968,8 @@ export type ApiShopPause = "signed_out" | "check" | "disconnected";
 export interface ApiDeliveryPostcode {
   "postcode": string;
   "country": string;
+}
+
+export interface ApiShopPageResponse {
+  "url": string;
 }

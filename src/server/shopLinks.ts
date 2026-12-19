@@ -2,7 +2,7 @@ import 'server-only';
 
 import {
   normalizeTrackingNumber, resolveShopTrackingLink, shopTrackingLinks, type ShopLinkFailure, type ShopLinkParcel,
-  type ShopLinkResolution, type ShopTrackingLink,
+  type ShopLinkResolution, type ShopOrder, type ShopTrackingLink,
 } from 'universal-parcel-scraper';
 import type { NumberInText } from '../peek/lookup/reading';
 import { recordShopLink } from './metrics';
@@ -26,11 +26,25 @@ export interface UnresolvedShopLink {
   reason: ShopLinkFailure;
   link: ShopTrackingLink;
   session?: string;
+  /** What the platform says of the order (its number and stage), before the shop ships. */
+  order?: ShopOrder;
+}
+
+/**
+ * A platform's own link that named parcels, kept for its owner as an unresolved one is (shopWaits.ts follows it): the
+ * parcels it named, with the stage the shop gives each.
+ */
+export interface ResolvedShopLink {
+  link: ShopTrackingLink;
+  parcels: ShopLinkParcel[];
+  session?: string;
 }
 
 export interface ShopLinkReading {
   numbers: NumberInText[];
   unresolved: UnresolvedShopLink[];
+  /** The platforms' own links that named parcels; a mailing tool's redirect is never one. */
+  resolved?: ResolvedShopLink[];
   /**
    * Set when a redirect was followed after an earlier one named a parcel, one more click at the shop's mailing tool:
    * the numbers only those later redirects named.
@@ -55,9 +69,10 @@ export const resolvePublicly: Resolver = (link, options) => resolveShopTrackingL
  * order"), come after them, one at a time and `MOST_SHOP_LINKS` links in
  * all: one that names a parcel does not stop the next, as an email's second parcel has its own link, though following
  * each counts as the reader's click. Each is followed to the carrier's or the platform's link, never loading a page
- * that is neither. All take `RESOLVE_MS` together. Nothing of the page but the number and the carrier is kept: no
- * name, no address. `via`, what brought the text, counts each link read (shop_link_total); a reading that adds
- * nothing, as a dry run, gives none.
+ * that is neither. All take `RESOLVE_MS` together. Nothing of the page but the numbers, the carriers, the order's
+ * number and the stages the shop gives is kept: no name, no address. A platform's own link that named parcels comes
+ * back with them (`resolved`), for the account to keep with its parcels (shopWaits.ts). `via`, what brought the text,
+ * counts each link read (shop_link_total); a reading that adds nothing, as a dry run, gives none.
  */
 export async function shopLinkNumbers(
   text: string,
@@ -70,13 +85,18 @@ export async function shopLinkNumbers(
   const known = new Set(direct.map(({ url }) => url));
   const numbers: ShopLinkParcel[] = [];
   const unresolved: UnresolvedShopLink[] = [];
+  const resolved: ResolvedShopLink[] = [];
   const read = (link: ShopTrackingLink, resolution: ShopLinkResolution) => {
     if (via) recordShopLink(resolution.platform ?? link.platform, via, resolution.status === 'resolved' ? 'resolved' : resolution.reason);
-    if (resolution.status === 'resolved') numbers.push(...resolution.parcels);
-    else {
+    if (resolution.status === 'resolved') {
+      numbers.push(...resolution.parcels);
+      if (link.platform !== 'redirect' && resolution.parcels.length) {
+        resolved.push({ link, parcels: resolution.parcels, ...resolution.session ? { session: resolution.session } : {} });
+      }
+    } else {
       unresolved.push({
         platform: resolution.platform ?? null, shop: resolution.shop ?? null, reason: resolution.reason, link: resolution.link ?? link,
-        ...resolution.session ? { session: resolution.session } : {},
+        ...resolution.session ? { session: resolution.session } : {}, ...resolution.order ? { order: resolution.order } : {},
       });
     }
     return resolution.status === 'resolved';
@@ -96,7 +116,7 @@ export async function shopLinkNumbers(
     if (read(link, await resolveSafely(link, resolve, left))) named ??= numbers.length;
   }
   const found = parcelNumbers(numbers);
-  const clicked = clicks ? { clicks } : {};
+  const clicked = { ...clicks ? { clicks } : {}, ...resolved.length ? { resolved } : {} };
   if (!next) return { numbers: found, unresolved, ...clicked };
   const earlier = new Set(parcelNumbers(numbers.slice(0, named)).map(({ normalized }) => normalized));
   return { numbers: found, unresolved, nextLinks: found.map(({ normalized }) => normalized).filter((number) => !earlier.has(number)), ...clicked };

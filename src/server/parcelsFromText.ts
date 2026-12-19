@@ -20,7 +20,7 @@ import { captureOperationalError } from './observability';
 import { reviewDemoCarrier, reviewDemoNumbersInText } from './reviewDemo';
 import { settleTypedSupportCases } from './reviewQueues';
 import { shopLinkNumbers, withShopLinkNumbers, type ShopLinkReading } from './shopLinks';
-import { keepShopWaits, waitableLinks } from './shopWaits';
+import { followShopLinksSafely, keepShopWaits, waitableLinks } from './shopWaits';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
 import { markToVerify, type ToVerify } from './toVerify';
 import { requiredRequirements } from './carriers';
@@ -757,6 +757,7 @@ export async function parcelNumbersInText(
 ): Promise<{
   numbers: NumberInText[];
   unresolved: ShopLinkReading['unresolved'];
+  resolved?: ShopLinkReading['resolved'];
   pairs: NumberPair[];
   nextLinks?: string[];
   redirects?: { outcome: RedirectOutcome; links: number };
@@ -781,6 +782,7 @@ export async function parcelNumbersInText(
   const pairs = carriers.length ? numberPairs(text, numbers) : [];
   return {
     numbers, unresolved: links.unresolved, pairs,
+    ...links.resolved ? { resolved: links.resolved } : {},
     ...links.nextLinks ? { nextLinks: links.nextLinks } : {},
     ...followed.links ? { redirects: followed } : {},
   };
@@ -790,8 +792,9 @@ export async function parcelNumbersInText(
  * Reads a text's tracking numbers and adds them to the account (addNumbersToAccount), named `label`. `carriers`
  * are those the text's writer is, for a carrier's own email (trackingNumbersInText). In a review demo account the
  * text's demo numbers come first (reviewDemo.ts). A shop's tracking-page link adds the parcels its platform names
- * (shopLinkNumbers), after the text's own numbers; one that names none yet, as before the shop ships, is kept as a wait
- * for its parcels when the text adds no parcel of its own (keepShopWaits).
+ * (shopLinkNumbers), after the text's own numbers, and is kept with them (followShopLinks); one that names none yet, as
+ * before the shop ships, is kept with an order that waits for its parcels when the text adds no parcel of its own
+ * (keepShopWaits).
  */
 export async function addParcelsFromText(
   service: SupabaseServiceClient,
@@ -801,17 +804,22 @@ export async function addParcelsFromText(
   carriers: readonly CarrierId[] = [],
   options: AddingOptions = {},
 ): Promise<ParcelAddition[]> {
-  const { numbers, unresolved, pairs, nextLinks, redirects } = await parcelNumbersInText(userId, text, carriers, options);
+  const { numbers, unresolved, resolved, pairs, nextLinks, redirects } = await parcelNumbersInText(userId, text, carriers, options);
   if (redirects) options.onRedirects?.(redirects.outcome, redirects.links);
   if (nextLinks) options.onNextLinks?.(nextLinks);
   // A link that names no parcel yet waits, unless the text names the parcel itself.
   const waiting = options.addNew !== false && !numbers.length ? waitableLinks(unresolved) : [];
   if (waiting.length) {
     try {
-      options.onWaiting?.(await keepShopWaits(service, userId, waiting, label, options.addedBy ? { addedBy: options.addedBy } : {}));
+      options.onWaiting?.((await keepShopWaits(service, userId, waiting, label, options.addedBy ? { addedBy: options.addedBy } : {})).waits);
     } catch (error) {
       captureOperationalError(error, { component: 'shop_links', operation: 'keep_wait' });
     }
   }
-  return numbers.length ? addNumbersToAccount(service, userId, numbers, label, { ...options, pairs }) : [];
+  if (!numbers.length) return [];
+  const additions = await addNumbersToAccount(service, userId, numbers, label, { ...options, pairs });
+  if (resolved && options.addNew !== false) {
+    await followShopLinksSafely(service, userId, resolved, additions, label, options.addedBy ? { addedBy: options.addedBy } : {});
+  }
+  return additions;
 }

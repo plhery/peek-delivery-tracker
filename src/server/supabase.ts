@@ -54,6 +54,10 @@ const PACKAGE_COLUMNS = [
   'shop_read_at',
   'shop_paused',
   'shop_updates',
+  // The shop's order link it came from (shopWaits.ts), served as `shop_page`, and the stage the shop gives it.
+  'shop_wait_id',
+  'shop_stage',
+  'shop_stage_at',
 ].join(',');
 /**
  * The package shape the API returns once eventPlaces.ts has served it. A

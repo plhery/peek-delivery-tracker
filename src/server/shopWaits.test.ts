@@ -10,7 +10,7 @@ vi.mock('./parcelsFromText', () => ({
 }));
 
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
-import { checkShopWaits, keepShopWaits, resetShopWaitPauses, shopWaitResponse, waitableLinks } from './shopWaits';
+import { checkShopWaits, followShopLinks, keepShopWaits, resetShopWaitPauses, shopPageLink, shopWaitResponse, waitableLinks } from './shopWaits';
 
 // Made-up order keys.
 const LINK = 'https://hm.delivery-status.com/pl/?orderNo=9900000000001&s=0000aaaa1111bbbb2222cccc3333dddd';
@@ -37,6 +37,10 @@ const row = (id: string, extra: Record<string, unknown> = {}) => ({
   id, platform: 'parcellab', shop: 'hm', label: 'H&M', created_at: '2026-11-25T00:00:00Z', next_check_at: '2026-11-26T00:00:00Z',
   expires_at: '2026-12-09T00:00:00Z', expired_at: null, ...extra,
 });
+
+/** The parcel limit, as keep_account_order answers it. */
+const limit = () => { throw new SupabaseError('Supabase POST request failed (400)', 400, 'P0001'); };
+const insertOf = (calls: Call[]) => calls.find(({ method, path }) => method === 'POST' && path.startsWith('/rest/v1/shop_waits'));
 
 beforeEach(() => {
   added.outcome = 'added';
@@ -74,22 +78,23 @@ describe('a wait for a shop to ship', () => {
   });
 
   it('keeps a Shopify wait\'s cookies with its link, and names its platform', async () => {
-    const { client, calls } = service((call) => call.method === 'GET' ? [] : [{ ...row('w4', { platform: 'shopify', shop: 'example-shop', label: '' }) }]);
-    const [wait] = await keepShopWaits(client, USER, [{ platform: 'shopify', url: SHOPIFY, shop: 'example-shop', session: 'cookies' }], '', { now: NOW });
-    expect(calls.find(({ method }) => method === 'POST')?.body).toMatchObject({ platform: 'shopify', link: SHOPIFY, session: 'cookies' });
+    const { client, calls } = service((call) => call.method === 'GET' ? [] : call.path.includes('rpc/') ? limit() : [{ ...row('w4', { platform: 'shopify', shop: 'example-shop', label: '' }) }]);
+    const { waits: [wait] } = await keepShopWaits(client, USER, [{ platform: 'shopify', url: SHOPIFY, shop: 'example-shop', session: 'cookies' }], '', { now: NOW });
+    expect(insertOf(calls)?.body).toMatchObject({ platform: 'shopify', link: SHOPIFY, session: 'cookies' });
     expect(wait).toMatchObject({ platform: 'shopify', platform_name: 'Shopify', shop_name: 'Example Shop' });
     expect(JSON.stringify(wait)).not.toContain('cookies');
   });
 
-  it('keeps one wait per link, for 14 days, asked again within the half hour when the reader asked', async () => {
+  it('keeps one wait per link, for 14 days at the parcel limit, asked again within the half hour when the reader asked', async () => {
     const { client, calls } = service((call) => call.method === 'GET'
       ? [{ ...row('w1'), link: LINK }]
-      : [{ ...row('w2', { shop: 'shop', label: 'Lamp' }) }]);
-    const waits = await keepShopWaits(client, USER, [
+      : call.path.includes('rpc/') ? limit() : [{ ...row('w2', { shop: 'shop', label: 'Lamp' }) }]);
+    const { waits, orders } = await keepShopWaits(client, USER, [
       { platform: 'parcellab', url: LINK, shop: 'hm' }, { platform: 'parcellab', url: OTHER, shop: 'shop' },
     ], '  Lamp ', { soon: true, now: NOW });
     expect(waits.map(({ id }) => id)).toEqual(['w1', 'w2']);
-    const insert = calls.find(({ method }) => method === 'POST');
+    expect(orders).toEqual([]);
+    const insert = insertOf(calls);
     expect(insert?.body).toMatchObject({
       user_id: USER, platform: 'parcellab', shop: 'shop', link: OTHER, label: 'Lamp',
       next_check_at: '2026-11-26T01:30:00.000Z', expires_at: '2026-12-10T01:00:00.000Z',
@@ -102,57 +107,101 @@ describe('a wait for a shop to ship', () => {
 
   it("keeps no wait for Amazon's short link, even when a reader asks", async () => {
     const { client, calls } = service(() => { throw new Error('not asked'); });
-    await expect(keepShopWaits(client, USER, [{ platform: 'amazon', url: 'https://a.co/d/0aB1cD2e' }], '', { now: NOW })).resolves.toEqual([]);
+    await expect(keepShopWaits(client, USER, [{ platform: 'amazon', url: 'https://a.co/d/0aB1cD2e' }], '', { now: NOW })).resolves.toEqual({ waits: [], orders: [] });
     expect(calls).toEqual([]);
   });
 
   it('keeps how the link came in, for the parcels it leads to', async () => {
-    const { client, calls } = service((call) => call.method === 'GET' ? [] : [{ ...row('w3') }]);
+    const { client, calls } = service((call) => call.method === 'GET' ? [] : call.path.includes('rpc/') ? limit() : [{ ...row('w3') }]);
     await keepShopWaits(client, USER, [{ platform: 'parcellab', url: LINK, shop: 'hm' }], '', { now: NOW, addedBy: { by: 'email' } });
-    expect(calls.find(({ method }) => method === 'POST')?.body).toMatchObject({ added_by: 'email', added_by_assistant: null });
+    expect(insertOf(calls)?.body).toMatchObject({ added_by: 'email', added_by_assistant: null });
   });
 
   it('keeps none past the account\'s 20 open waits, and one kept meanwhile is no failure', async () => {
     const full = service((call) => call.method === 'GET' ? Array.from({ length: 20 }, (_, index) => ({ ...row(`w${index}`), link: `${OTHER}${index}` })) : []);
-    await expect(keepShopWaits(full.client, USER, [{ platform: 'parcellab', url: LINK }], '')).resolves.toEqual([]);
+    await expect(keepShopWaits(full.client, USER, [{ platform: 'parcellab', url: LINK }], '')).resolves.toEqual({ waits: [], orders: [] });
     expect(full.calls.some(({ method }) => method === 'POST')).toBe(false);
     const raced = service((call) => {
+      if (call.path.includes('rpc/')) return limit();
       if (call.method === 'POST') throw new SupabaseError('Supabase POST request failed (409)', 409, '23505');
       return [];
     });
-    await expect(keepShopWaits(raced.client, USER, [{ platform: 'parcellab', url: LINK }], '')).resolves.toEqual([]);
+    await expect(keepShopWaits(raced.client, USER, [{ platform: 'parcellab', url: LINK }], '')).resolves.toEqual({ waits: [], orders: [] });
+  });
+});
+
+describe('an order for a link that names no parcel yet', () => {
+  it('stands for the wait, with the shop, its number and stage, and lasts as long as the order', async () => {
+    const order = { id: 'o1', label: 'H&M', note: null, created_at: '2026-11-26T01:00:00Z', shop_name: 'H&M', shop_order: '9900000000001', stage: 'preparing', stage_at: '2026-11-26T01:00:00Z' };
+    const { client, calls } = service((call) => call.method === 'GET' ? [] : call.path.includes('rpc/keep_account_order') ? order : [{ ...row('w5', { order_id: 'o1', expires_at: null }) }]);
+    const kept = await keepShopWaits(client, USER, [{ platform: 'parcellab', url: LINK, shop: 'hm', order: { number: '9900000000001', stage: 'preparing' } }], '', { now: NOW });
+    expect(calls.find(({ path }) => path.includes('rpc/keep_account_order'))?.body).toEqual({
+      p_user_id: USER, p_label: 'H&M', p_shop_name: 'H&M', p_stage: 'preparing', p_shop_order: '9900000000001',
+    });
+    expect(insertOf(calls)?.body).toMatchObject({ order_id: 'o1', label: 'H&M', expires_at: null });
+    expect(kept.orders).toEqual([expect.objectContaining({ id: 'o1', label: 'H&M', stage: 'preparing', shop_page: true, from_shop: { id: null, name: 'H&M' } })]);
+    // Apps that predate such orders read the day a plain wait would end; newer ones list the order.
+    expect(kept.waits).toEqual([expect.objectContaining({ id: 'w5', order_id: 'o1', expires_at: '2026-12-09T00:00:00.000Z' })]);
+    expect(JSON.stringify(kept)).not.toContain('orderNo');
+  });
+
+  it('is named after the reader\'s name for it, else the shop, else the platform', async () => {
+    const answered = (label: string) => ({ id: 'o2', label, note: null, created_at: '2026-11-26T01:00:00Z' });
+    const keep = async (label: string, shop?: string) => {
+      const { client, calls } = service((call) => call.method === 'GET' ? [] : call.path.includes('rpc/') ? [answered('x')] : [{ ...row('w6') }]);
+      await keepShopWaits(client, USER, [{ platform: 'shopify', url: SHOPIFY, ...shop ? { shop } : {} }], label, { now: NOW });
+      return calls.find(({ path }) => path.includes('rpc/'))?.body;
+    };
+    expect(await keep('Lamp', 'example-shop')).toMatchObject({ p_label: 'Lamp', p_shop_name: 'Example Shop' });
+    expect(await keep('', 'example-shop')).toMatchObject({ p_label: 'Example Shop' });
+    expect(await keep('')).toMatchObject({ p_label: 'Shopify', p_shop_name: null });
   });
 });
 
 describe('the scheduled check of waits', () => {
   const due = (extra: Record<string, unknown> = {}) => ({ ...row('w1'), user_id: USER, link: LINK, checks: 2, ...extra });
+  const PARCEL = { trackingNumber: '00340000000000000001', carrier: 'dhl' as const, confidence: 'high' as const };
 
-  function run(resolution: ShopLinkResolution, rows = [due()]) {
+  function run(resolution: ShopLinkResolution, rows = [due()], { packages = [] as unknown[], orders = [] as unknown[] } = {}) {
     const { client, calls } = service((call) => {
-      if (call.method === 'GET') return rows;
+      if (call.method === 'GET') {
+        if (call.path.startsWith('/rest/v1/packages')) return packages;
+        if (call.path.startsWith('/rest/v1/parcel_orders')) return orders;
+        return rows;
+      }
       if (call.method === 'PATCH' && call.body?.expired_at && !call.path.includes('id=eq.')) return [{ id: 'old' }];
       return null;
     });
     const resolve = vi.fn(async () => resolution);
     return { calls, resolve, result: checkShopWaits(client, { now: NOW, resolve }) };
   }
+  const waitUpdate = (calls: Call[], id = 'w1') => calls.find(({ method, path }) => method === 'PATCH' && path.startsWith('/rest/v1/shop_waits') && path.includes(`id=eq.${id}`))?.body;
 
-  it('turns a wait whose shop shipped into its parcels, under its name, and forgets it with its link', async () => {
-    const { calls, resolve, result } = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [{ trackingNumber: '00340000000000000001', carrier: 'dhl', confidence: 'high' }] });
+  it('adds the parcels of a wait whose shop shipped, under its name, and follows its link from then on', async () => {
+    const { calls, resolve, result } = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [{ ...PARCEL, stage: 'shipped' }] },
+      [due()], { packages: [{ id: 'p', tracking_number: PARCEL.trackingNumber, shop_stage: null }] });
     await expect(result).resolves.toEqual({ checked: 1, resolved: 1, expired: 1 });
     expect(resolve).toHaveBeenCalledWith({ platform: 'parcellab', url: LINK, shop: 'hm' }, expect.anything());
     expect(added.calls[0][1]).toBe(USER);
     expect(added.calls[0][3]).toBe('H&M');
     // A wait kept before waits said how their link came in adds its parcels saying nothing.
     expect(added.calls[0][4]).toEqual({});
-    expect(calls.some(({ method, path }) => method === 'DELETE' && path.includes('id=eq.w1'))).toBe(true);
-    // Those 14 days old lose their link; those that ran out a month ago go.
+    expect(calls.some(({ method, path }) => method === 'DELETE' && path.includes('id=eq.w1'))).toBe(false);
+    expect(waitUpdate(calls)).toMatchObject({
+      followed_at: '2026-11-26T01:00:00.000Z', expires_at: null, numbers: [PARCEL.trackingNumber], next_check_at: '2026-11-26T13:00:00.000Z',
+    });
+    // The parcel points to the link and shows the shop's stage, apart from its carrier's tracking.
+    expect(calls.find(({ method, body }) => method === 'PATCH' && body?.shop_wait_id)).toMatchObject({ body: { shop_wait_id: 'w1' } });
+    expect(calls.find(({ method, path }) => method === 'PATCH' && path.includes('id=in.(p)'))?.path).toContain('shop_wait_id=is.null');
+    expect(calls.find(({ method, body }) => method === 'PATCH' && body?.shop_stage)).toMatchObject({ body: { shop_stage: 'shipped', shop_stage_at: null } });
+    // Those 14 days old lose their link; those that ran out a month ago go; parcels added under a link's numbers point to it.
     expect(calls.find(({ method, body }) => method === 'PATCH' && body?.link === null)?.path).toContain('expires_at=lte.2026-11-26T01:00:00.000Z');
     expect(calls.find(({ method, path }) => method === 'DELETE' && path.includes('expired_at=lt.'))?.path).toContain('2026-10-27T01:00:00.000Z');
+    expect(calls.find(({ path }) => path.includes('rpc/attach_shop_link_parcels'))?.body).toEqual({ p_now: '2026-11-26T01:00:00.000Z' });
   });
 
   it('adds a shipped wait\'s parcels saying how its link came in', async () => {
-    const { result } = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [{ trackingNumber: '00340000000000000001', carrier: 'dhl', confidence: 'high' }] },
+    const { result } = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [PARCEL] },
       [due({ added_by: 'assistant', added_by_assistant: 'claude' })]);
     await result;
     expect(added.calls[0][4]).toEqual({ addedBy: { by: 'assistant', assistant: 'claude' } });
@@ -161,25 +210,25 @@ describe('the scheduled check of waits', () => {
   it('asks again in a few hours while the shop hasn\'t shipped, and within the hour when the account could not add', async () => {
     const waiting = run({ platform: 'parcellab', shop: 'hm', status: 'unresolved', reason: 'no_tracking_yet' });
     await waiting.result;
-    expect(waiting.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).toEqual({ checks: 3, last_reason: 'no_tracking_yet', next_check_at: '2026-11-26T05:00:00.000Z' });
+    expect(waitUpdate(waiting.calls)).toEqual({ checks: 3, last_reason: 'no_tracking_yet', next_check_at: '2026-11-26T05:00:00.000Z' });
     added.outcome = 'limited';
-    const limited = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [{ trackingNumber: '00340000000000000001', carrier: 'dhl', confidence: 'high' }] });
+    const limited = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [PARCEL] });
     await expect(limited.result).resolves.toMatchObject({ resolved: 0 });
-    expect(limited.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).toEqual({ checks: 3, next_check_at: '2026-11-26T02:00:00.000Z' });
+    expect(waitUpdate(limited.calls)).toEqual({ checks: 3, next_check_at: '2026-11-26T02:00:00.000Z' });
   });
 
   it('backs off a refused wait and leaves its platform alone for an hour', async () => {
     const refused = run({ platform: 'parcellab', shop: 'hm', status: 'unresolved', reason: 'rate_limited' }, [due(), due({ id: 'w2' })]);
     await expect(refused.result).resolves.toMatchObject({ checked: 1 });
     // 4 h doubled for each check before (two), at most a day.
-    expect(refused.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).toMatchObject({ next_check_at: '2026-11-26T17:00:00.000Z' });
+    expect(waitUpdate(refused.calls)).toMatchObject({ next_check_at: '2026-11-26T17:00:00.000Z' });
     expect(refused.resolve).toHaveBeenCalledTimes(1);
   });
 
   it('stops waiting for a link no platform reads any more', async () => {
     const gone = run({ status: 'unresolved', reason: 'unsupported' });
     await gone.result;
-    expect(gone.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).toEqual({ checks: 3, link: null, session: null, expired_at: '2026-11-26T01:00:00.000Z', last_reason: null });
+    expect(waitUpdate(gone.calls)).toEqual({ checks: 3, link: null, session: null, expired_at: '2026-11-26T01:00:00.000Z', last_reason: null });
   });
 
   it('asks a Shopify order page as the browser of its first visit, and keeps the cookies it sets meanwhile', async () => {
@@ -187,10 +236,127 @@ describe('the scheduled check of waits', () => {
     const waiting = run({ platform: 'shopify', shop: 'example-shop', status: 'unresolved', reason: 'no_tracking_yet', session: 'second' }, [shopify]);
     await waiting.result;
     expect(waiting.resolve).toHaveBeenCalledWith({ platform: 'shopify', url: SHOPIFY, shop: 'example-shop' }, expect.objectContaining({ session: 'first' }));
-    expect(waiting.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).toMatchObject({ session: 'second', last_reason: 'no_tracking_yet' });
+    expect(waitUpdate(waiting.calls)).toMatchObject({ session: 'second', last_reason: 'no_tracking_yet' });
     // The same cookies again change nothing; past its three weeks, the order is not found and the wait asks on.
     const same = run({ platform: 'shopify', status: 'unresolved', reason: 'not_found', session: 'first' }, [shopify]);
     await same.result;
-    expect(same.calls.find(({ path }) => path.includes('id=eq.w1'))?.body).not.toHaveProperty('session');
+    expect(waitUpdate(same.calls)).not.toHaveProperty('session');
+  });
+
+  describe('of a link an order stands for', () => {
+    const ORDER = { id: 'o1', label: 'Lamp', stage: 'ordered', shop_order: null, archived_at: null };
+    const ordered = (extra: Record<string, unknown> = {}) => due({ order_id: 'o1', expires_at: null, label: 'H&M', ...extra });
+
+    it('gives the order the stage and number the shop gives it, and asks again in a few hours, daily after two weeks', async () => {
+      const preparing = run({ platform: 'parcellab', shop: 'hm', status: 'unresolved', reason: 'no_tracking_yet', order: { number: '9900000000001', stage: 'preparing' } },
+        [ordered()], { orders: [ORDER] });
+      await preparing.result;
+      const orderUpdate = preparing.calls.find(({ method, path }) => method === 'PATCH' && path.startsWith('/rest/v1/parcel_orders'));
+      expect(orderUpdate?.path).toContain('id=eq.o1');
+      expect(orderUpdate?.body).toEqual({ shop_order: '9900000000001', stage: 'preparing', stage_at: '2026-11-26T01:00:00.000Z' });
+      expect(waitUpdate(preparing.calls)).toEqual({ checks: 3, last_reason: 'no_tracking_yet', next_check_at: '2026-11-26T05:00:00.000Z' });
+      // A wait that began a month ago, as one whose order is archived, is asked once a day; it never runs out.
+      const late = run({ platform: 'parcellab', status: 'unresolved', reason: 'no_tracking_yet' }, [ordered({ created_at: '2026-10-26T00:00:00Z' })], { orders: [ORDER] });
+      await late.result;
+      expect(waitUpdate(late.calls)).toMatchObject({ next_check_at: '2026-11-27T01:00:00.000Z' });
+      expect(waitUpdate(late.calls)).not.toHaveProperty('expired_at');
+    });
+
+    it('stops asking for an order the shop cancelled, or a link no platform reads any more, and keeps the link', async () => {
+      for (const resolution of [
+        { platform: 'parcellab' as const, status: 'unresolved' as const, reason: 'no_tracking_yet' as const, order: { stage: 'cancelled' as const } },
+        { status: 'unresolved' as const, reason: 'unsupported' as const },
+      ]) {
+        const over = run(resolution, [ordered()], { orders: [ORDER] });
+        await over.result;
+        expect(waitUpdate(over.calls)).toMatchObject({ next_check_at: null });
+        expect(waitUpdate(over.calls)).not.toHaveProperty('link');
+      }
+    });
+
+    it('numbers the order with its one parcel, under its title, and follows the link with the parcel', async () => {
+      const shipped = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [PARCEL] }, [ordered()], { orders: [ORDER] });
+      await expect(shipped.result).resolves.toMatchObject({ resolved: 1 });
+      expect(added.calls[0][3]).toBe('Lamp');
+      expect(added.calls[0][4]).toEqual({ order: { id: 'o1', keepTitle: true } });
+      expect(waitUpdate(shipped.calls)).toMatchObject({ followed_at: '2026-11-26T01:00:00.000Z', label: 'Lamp' });
+      // Several parcels take its title and the order goes; numbered, it is gone already.
+      expect(shipped.calls.some(({ method, path }) => method === 'DELETE' && path.startsWith('/rest/v1/parcel_orders') && path.includes('id=eq.o1'))).toBe(true);
+    });
+  });
+
+  describe('of a followed link', () => {
+    const followed = (extra: Record<string, unknown> = {}) => due({ followed_at: '2026-11-20T00:00:00Z', expires_at: null, numbers: [PARCEL.trackingNumber], ...extra });
+    const LATER = { trackingNumber: '00340000000000000002', carrier: 'dhl' as const, confidence: 'high' as const, stage: 'preparing' as const };
+
+    it('adds the parcels the shop shipped since, and none the reader left out or deleted', async () => {
+      const read = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [{ ...PARCEL, stage: 'delivered' }, LATER] }, [followed()],
+        { packages: [{ id: 'p', tracking_number: PARCEL.trackingNumber, shop_stage: 'shipped', current_stage: 'in_transit' }] });
+      await read.result;
+      expect(added.calls).toHaveLength(1);
+      expect((added.calls[0][2] as { normalized: string }[]).map(({ normalized }) => normalized)).toEqual([LATER.trackingNumber]);
+      expect(added.calls[0][4]).toEqual({ skipDeleted: true });
+      expect(read.calls.find(({ method, body }) => method === 'PATCH' && body?.shop_stage)?.body).toEqual({ shop_stage: 'delivered', shop_stage_at: null });
+      expect(waitUpdate(read.calls)).toMatchObject({ numbers: [PARCEL.trackingNumber, LATER.trackingNumber], next_check_at: '2026-11-26T13:00:00.000Z' });
+    });
+
+    it('stops reading once each of its parcels is delivered or archived', async () => {
+      const done = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [PARCEL] }, [followed()],
+        { packages: [{ id: 'p', tracking_number: PARCEL.trackingNumber, current_stage: 'delivered' }] });
+      await done.result;
+      expect(added.calls).toEqual([]);
+      expect(waitUpdate(done.calls)).toMatchObject({ next_check_at: null });
+      // The shop may still ship the rest of an order it says is not over.
+      const rest = run({ platform: 'parcellab', shop: 'hm', status: 'resolved', parcels: [PARCEL], order: { stage: 'shipped' } }, [followed()],
+        { packages: [{ id: 'p', tracking_number: PARCEL.trackingNumber, current_stage: 'delivered' }] });
+      await rest.result;
+      expect(waitUpdate(rest.calls)).toMatchObject({ next_check_at: '2026-11-26T13:00:00.000Z' });
+    });
+  });
+});
+
+describe('a link that named parcels', () => {
+  const PARCEL = { trackingNumber: '00340000000000000001', carrier: 'dhl' as const, confidence: 'high' as const, stage: 'shipped' as const };
+
+  it('is kept with the parcels added from it, and with those the reader adds within the day', async () => {
+    const { client, calls } = service((call) => {
+      if (call.method === 'GET') return call.path.startsWith('/rest/v1/packages') ? [{ id: 'p1', tracking_number: PARCEL.trackingNumber }] : [];
+      return call.method === 'POST' ? [{ ...row('w7') }] : null;
+    });
+    await followShopLinks(client, USER, [{ link: { platform: 'parcellab', url: LINK, shop: 'hm' }, parcels: [PARCEL] }],
+      [{ trackingNumber: PARCEL.trackingNumber, carrier: 'dhl', outcome: 'added', packageId: 'p1', jobId: null }], 'Shoes', { now: NOW });
+    expect(insertOf(calls)?.body).toMatchObject({
+      link: LINK, label: 'Shoes', followed_at: '2026-11-26T01:00:00.000Z', numbers: [PARCEL.trackingNumber], expires_at: null,
+      next_check_at: '2026-11-26T13:00:00.000Z',
+    });
+    expect(calls.find(({ method, body }) => method === 'PATCH' && body?.shop_wait_id)?.body).toEqual({ shop_wait_id: 'w7' });
+    expect(calls.find(({ method, body }) => method === 'PATCH' && body?.shop_name)?.body).toEqual({ shop_name: 'H&M' });
+    // A pasted link's parcels come later, through the reader's Add: it is read again soon for their stages.
+    const pasted = service((call) => (call.method === 'POST' ? [{ ...row('w8') }] : []));
+    await followShopLinks(pasted.client, USER, [{ link: { platform: 'parcellab', url: LINK }, parcels: [PARCEL] }], [], '', { now: NOW });
+    expect(insertOf(pasted.calls)?.body).toMatchObject({ numbers: [PARCEL.trackingNumber], next_check_at: '2026-11-26T01:30:00.000Z' });
+  });
+
+  it('is followed from now on when an order stood for it, and the order goes', async () => {
+    const { client, calls } = service((call) => (call.method === 'GET' && call.path.startsWith('/rest/v1/shop_waits')
+      ? [{ ...row('w9', { order_id: 'o9', expires_at: null }), link: LINK, numbers: null }] : []));
+    await followShopLinks(client, USER, [{ link: { platform: 'parcellab', url: LINK }, parcels: [PARCEL] }],
+      [{ trackingNumber: PARCEL.trackingNumber, carrier: 'dhl', outcome: 'known', packageId: 'p2' }], '', { now: NOW });
+    expect(calls.find(({ method, path }) => method === 'PATCH' && path.includes('id=eq.w9'))?.body).toMatchObject({ followed_at: '2026-11-26T01:00:00.000Z', numbers: [PARCEL.trackingNumber] });
+    expect(calls.some(({ method, path }) => method === 'DELETE' && path.includes('parcel_orders') && path.includes('id=eq.o9'))).toBe(true);
+    // A mailing tool's redirect, or Amazon's short link, is never kept.
+    const none = service(() => { throw new Error('not asked'); });
+    await followShopLinks(none.client, USER, [{ link: { platform: 'amazon', url: 'https://a.co/d/0aB1cD2e' }, parcels: [PARCEL] }], [], '');
+    expect(none.calls).toEqual([]);
+  });
+
+  it('opens to its owner alone, from the parcel or the order', async () => {
+    const { client, calls } = service((call) => (call.path.startsWith('/rest/v1/packages') ? [{ shop_wait_id: 'w1' }] : [{ link: LINK }]));
+    await expect(shopPageLink(client, USER, { packageId: 'p1' })).resolves.toBe(LINK);
+    expect(calls.every(({ path }) => path.includes(`user_id=eq.${USER}`))).toBe(true);
+    await expect(shopPageLink(client, USER, { orderId: 'o1' })).resolves.toBe(LINK);
+    expect(calls.at(-1)?.path).toContain('order_id=eq.o1');
+    const none = service(() => []);
+    await expect(shopPageLink(none.client, USER, { packageId: 'p1' })).resolves.toBeNull();
   });
 });

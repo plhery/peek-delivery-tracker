@@ -1012,7 +1012,7 @@ export function recordInboundEmailDeletedNumbers(ending: string, numbers: number
 }
 
 /** Where an order without a number, or the number it is given later, came from (parcelOrders.ts). */
-export type ParcelOrderSource = 'web' | 'app' | 'api' | 'assistant' | 'email';
+export type ParcelOrderSource = 'web' | 'app' | 'api' | 'assistant' | 'email' | 'shop_link';
 
 /**
  * An order kept without a tracking number, one given its number later, one a guest kept on its device brought into

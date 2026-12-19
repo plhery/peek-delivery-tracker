@@ -160716,6 +160716,44 @@
         ]
       }
     },
+    "/api/orders/{orderId}/shop-page": {
+      "parameters": [
+        {
+          "name": "orderId",
+          "in": "path",
+          "required": true,
+          "schema": {
+            "type": "string",
+            "format": "uuid"
+          }
+        }
+      ],
+      "get": {
+        "operationId": "getParcelOrderShopPage",
+        "description": "The shop's order page that stands for the order (`shop_page`), for its owner to open in the browser. 404 when Peek keeps none for it.",
+        "responses": {
+          "200": {
+            "description": "The shop's order page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopPageResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
     "/api/account/shop-import": {
       "get": {
         "operationId": "getShopImport",
@@ -160896,6 +160934,38 @@
             "$ref": "#/components/responses/ApiError"
           },
           "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "502": {
+            "$ref": "#/components/responses/ApiError"
+          }
+        }
+      }
+    },
+    "/api/packages/{packageId}/shop-page": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/PackageId"
+        }
+      ],
+      "get": {
+        "operationId": "getPackageShopPage",
+        "description": "The shop's order page the parcel came from (`shop_page`), for its owner to open in the browser. 404 when Peek keeps none for it.",
+        "responses": {
+          "200": {
+            "description": "The shop's order page",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ShopPageResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/ApiError"
+          },
+          "404": {
             "$ref": "#/components/responses/ApiError"
           },
           "502": {
@@ -168160,6 +168230,20 @@
           "from_shop": {
             "description": "Only when the parcel names the shop it comes from: an order's, an import's, an assistant's or an email's.",
             "$ref": "#/components/schemas/FromShop"
+          },
+          "shop_page": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only when the parcel came from a shop's order link that Peek keeps: GET /api/packages/{packageId}/shop-page answers it, for its owner to open."
+          },
+          "shop_stage": {
+            "description": "Only when the shop's order page gives the parcel a stage: where the shop says it stands, in the shop's own word and clock, apart from the carrier's tracking.",
+            "$ref": "#/components/schemas/OrderStage"
+          },
+          "shop_stage_at": {
+            "type": "string",
+            "format": "date-time",
+            "description": "With shop_stage, when the shop says it took that stage, if its page says so with its zone."
           }
         }
       },
@@ -171869,7 +171953,7 @@
       "ShopWait": {
         "type": "object",
         "additionalProperties": false,
-        "description": "A shop's tracking-page link that names no parcel yet, as before the shop ships, which Peek waits for: it asks the shop's platform again every few hours until `expires_at`, then adds the parcels it names under `label` and the wait goes. The link itself never leaves the server.",
+        "description": "A shop's tracking-page link that names no parcel yet, as before the shop ships, which Peek waits for: it asks the shop's platform again every few hours, then adds the parcels it names under `label`. Peek keeps an order for each such link (`order_id`), which shows the stage the shop gives it and takes its parcels, and lists only the plain waits an account at its parcel limit keeps, which end at `expires_at`. The link itself never leaves the server but to its owner (`shop_page`).",
         "required": [
           "id",
           "platform",
@@ -171911,7 +171995,7 @@
           "expires_at": {
             "type": "string",
             "format": "date-time",
-            "description": "When Peek stops asking: 14 days after the wait began."
+            "description": "When Peek stops asking a plain wait: 14 days after it began. For one an order stands for, which lasts as long as the order, the same day, for apps that predate such orders."
           },
           "expired_at": {
             "type": [
@@ -171920,6 +172004,11 @@
             ],
             "format": "date-time",
             "description": "When Peek stopped asking without a parcel; null while it waits."
+          },
+          "order_id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "The order that stands for the wait (GET /api/orders), when there is one: an app lists the order and not the wait."
           }
         }
       },
@@ -172090,6 +172179,13 @@
             "items": {
               "$ref": "#/components/schemas/ShopWait"
             }
+          },
+          "orders": {
+            "type": "array",
+            "description": "The orders kept for the waits (`order_id`), as GET /api/orders lists them.",
+            "items": {
+              "$ref": "#/components/schemas/ParcelOrder"
+            }
           }
         }
       },
@@ -172204,6 +172300,11 @@
             "type": "string",
             "format": "date-time",
             "description": "Only for an archived order: when it was archived."
+          },
+          "shop_page": {
+            "type": "boolean",
+            "const": true,
+            "description": "Only when a shop's order link stands for the order: GET /api/orders/{orderId}/shop-page answers it, for its owner to open. Listed orders say it."
           }
         }
       },
@@ -172862,6 +172963,20 @@
             "type": "string",
             "pattern": "^[A-Z]{2}$",
             "description": "The ISO 3166-1 country the postcode is from."
+          }
+        }
+      },
+      "ShopPageResponse": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "description": "The shop's order page. It may show the reader's name and address, and open the order for whoever holds it: an app opens it in the browser and keeps it nowhere."
           }
         }
       }

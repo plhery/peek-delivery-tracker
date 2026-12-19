@@ -6,7 +6,7 @@ import { HttpError, json, readJsonObject, requireService, requireUser, type ApiC
 import { appPlatform } from './nativeVerification';
 import { RateLimiter } from './rateLimit';
 import { MOST_SHOP_LINKS, shopLinkNumbers, type Resolver } from './shopLinks';
-import { keepShopWaits, textShopLinks, waitsFor } from './shopWaits';
+import { followShopLinksSafely, keepShopWaits, textShopLinks, waitsFor } from './shopWaits';
 
 /** A pasted or shared text is a message or a link, never a whole email. */
 const MOST_TEXT = 4_000;
@@ -22,14 +22,16 @@ function requestText(body: Record<string, unknown>): string {
 
 /**
  * What a text's shop links name, read for `key` (an account, or a visitor's network): the numbers and carriers, or
- * why a link named none. Nothing of the page or the link is answered.
+ * why a link named none. Nothing of the page or the link is answered. For an account (`userId`), a link that named
+ * parcels is kept, and the parcels the reader adds from it within the day point to it (followShopLinks).
  */
-export async function readShopLinks(context: ApiContext, key: string, resolve?: Resolver): Promise<Response> {
+export async function readShopLinks(context: ApiContext, key: string, resolve?: Resolver, userId?: string): Promise<Response> {
   const text = requestText(await readJsonObject(context.request));
   const retryAfter = reads.retryAfter(key, READS);
   if (retryAfter) throw new HttpError(429, 'Too many requests. Try again shortly.', { 'Retry-After': String(retryAfter) });
   const links = textShopLinks(text).length;
   const reading = links ? await shopLinkNumbers(text, resolve, [], appPlatform(context.request) ?? 'web') : { numbers: [], unresolved: [] };
+  if (userId && reading.resolved && context.service) await followShopLinksSafely(context.service, userId, reading.resolved, [], '');
   const answer: ApiShopLinkResponse = {
     links: Math.min(links, MOST_SHOP_LINKS),
     parcels: reading.numbers.map(({ match }) => ({
@@ -48,15 +50,14 @@ export async function readShopLinks(context: ApiContext, key: string, resolve?: 
   return json(answer);
 }
 
-/** Waits for the parcels of a text's shop links, for the signed-in account. */
+/** Waits for the parcels of a text's shop links, for the signed-in account, each with an order that stands for it. */
 export async function keepShopWaitsRoute(context: ApiContext): Promise<Response> {
   const user = requireUser(context);
   const body = await readJsonObject(context.request);
   const text = requestText(body);
   const label = typeof body.label === 'string' ? body.label : '';
   if ([...label].length > 80) throw new HttpError(400, 'Invalid label');
-  const answer: ApiShopWaitsResponse = {
-    shop_waits: await keepShopWaits(requireService(context), user.id, textShopLinks(text), label, { soon: true, addedBy: { by: 'hand' } }),
-  };
+  const kept = await keepShopWaits(requireService(context), user.id, textShopLinks(text), label, { soon: true, addedBy: { by: 'hand' } });
+  const answer: ApiShopWaitsResponse = { shop_waits: kept.waits, orders: kept.orders };
   return json(answer);
 }

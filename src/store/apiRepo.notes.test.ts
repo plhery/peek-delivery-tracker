@@ -80,6 +80,12 @@ describe("an account parcel's note", () => {
     expect('toVerify' in toParcel({ ...packageRow, to_verify: false })).toBe(false);
   });
 
+  it('reads the shop’s order page Peek keeps for a parcel, and the shop’s stage for it, apart from its scans', () => {
+    expect(toParcel({ ...packageRow, shop_page: true, shop_stage: 'preparing' })).toMatchObject({ shopPage: true, shopStage: 'preparing' });
+    const plain = toParcel(packageRow);
+    expect('shopPage' in plain || 'shopStage' in plain).toBe(false);
+  });
+
   it('saves the words with the parcel’s PATCH, a blank note as null, and keeps the request alive as the page goes', async () => {
     const fetch = vi.fn<typeof globalThis.fetch>(async () => json({ ...packageRow, note: 'Door code 4812' }));
     vi.stubGlobal('fetch', fetch);

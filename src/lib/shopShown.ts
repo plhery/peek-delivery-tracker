@@ -25,6 +25,21 @@ export function useShopShown(action: 'shop-order-shown' | 'shop-badge-shown' | '
   }, [action, id, reason]);
 }
 
+/**
+ * Counts the line on a parcel's page that says where the shop's order page has it (`shop-stage-shown`), once for each
+ * parcel on this page load, by shop.
+ */
+export function useShopStageShown(id: string, shown: boolean, shop: FromShop | null | undefined): void {
+  const reason = shown ? shop ? shopReason(shop) : 'other' : null;
+  useEffect(() => {
+    if (!reason) return;
+    const key = `shop-stage-shown:${id}`;
+    if (counted.has(key)) return;
+    counted.add(key);
+    trackAction('shop-stage-shown', undefined, undefined, reason);
+  }, [id, reason]);
+}
+
 /** Forgets what was counted, for tests. */
 export function resetShopShown(): void {
   counted.clear();

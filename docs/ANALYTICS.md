@@ -119,6 +119,11 @@ are virtual names, never real URLs.
   a guest's device. An
   order a guest's device brings into the account on signing in is no new `order-add`.
   An order's page is a screen (`order`), so a number added on it is told from one added through Add.
+  The ••• menu of an account's parcel or order kept from a shop's order page counts, each time it opens offering
+  "See the order at …", `shop-page-shown`, and that item pressed `shop-page-open` (outcome `success` when the page
+  opened, `error` when Peek could not read it), each with `spot` `parcel` or `order` and by shop (`reason`: a shop
+  Peek knows, else `other`). A parcel's page that says where the shop's page has the parcel ("H&M says: being
+  prepared") counts `shop-stage-shown` once per parcel and page load or launch, by shop.
   An order that names its shop counts its card shown (`shop-order-shown`, once per order and page load or launch)
   and opened (`shop-order-open`), and a parcel card's shop badge counts the same (`shop-badge-shown`,
   `shop-badge-open`), as does the badge on a parcel's page (`shop-badge-page-shown`), a shared link's included. The

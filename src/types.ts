@@ -4,6 +4,7 @@ import type {
   ApiEventPlace,
   ApiFromShop,
   ApiImportCharges,
+  ApiOrderStage,
   ApiPackageFileType,
   ApiPeekAi,
   ApiRecipientAction,
@@ -86,6 +87,13 @@ export interface Parcel {
   senderName?: string;
   /** The shop it was bought from, when an order, an import, an assistant or an email named it (`from_shop`). */
   fromShop?: FromShop;
+  /** Peek keeps the shop's order page the parcel came from, which its owner opens (`shop_page`). */
+  shopPage?: true;
+  /**
+   * Where the shop's order page says the parcel stands (`shop_stage`), in the shop's word: kept apart from the
+   * carrier's scans, which it never joins.
+   */
+  shopStage?: ApiOrderStage;
   shop?: ParcelShop;
   expectedDeliveryFrom?: string;
   /**

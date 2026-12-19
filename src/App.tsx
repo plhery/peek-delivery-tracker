@@ -62,6 +62,7 @@ import { takeAppShortcut } from './lib/appShortcutLaunch';
 import { useWidgetBoard } from './lib/widgetBoardPage';
 import { listedSource, usePageTools } from './lib/pageTools';
 import { currentStage, isDelivered } from './lib/stages';
+import { shopPageUrl } from './lib/shopWaitsApi';
 import { loadNotificationPreferences, saveShownUnits, useNotificationPreferences } from './store/notificationPreferences';
 import { useParcels } from './store/ParcelsContext';
 import { MaintenanceStrip } from './components/MaintenanceStrip';
@@ -1042,6 +1043,7 @@ export default function App({
           onDelete={() => deleteOrder(openOrder)}
           onAddNumber={(text) => addOrderNumber(openOrder, text)}
           onOpenParcel={(parcelId) => openParcelDetail(parcelId)}
+          shopPage={mode === 'api' && apiAuth && openOrder.shop_page ? () => shopPageUrl({ orderId: openOrder.id }, apiAuth) : undefined}
         />
       )}
 

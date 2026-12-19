@@ -1,5 +1,6 @@
-import type { ApiShopLinkResponse, ApiShopWait, ApiShopWaitsResponse } from '../generated/apiContract';
+import type { ApiShopLinkResponse, ApiShopPageResponse, ApiShopWait, ApiShopWaitsResponse } from '../generated/apiContract';
 import { authenticatedFetch, type ApiAuth } from './apiClient';
+import { announceOrders } from './parcelOrdersApi';
 
 /**
  * The shop links API: what a shop's tracking-page link names (signed in or not), and the account's waits for shops
@@ -24,12 +25,27 @@ export async function listShopWaits(auth: ApiAuth, signal?: AbortSignal): Promis
   return (await answer<ApiShopWaitsResponse>(await authenticatedFetch('/api/shop-waits', auth, { signal }))).shop_waits;
 }
 
-/** Waits for the parcels of the text's shop links, named `label`. */
+/**
+ * Waits for the parcels of the text's shop links, named `label`: a link that gives its order is kept as that order,
+ * listed with the account's orders, and another waits.
+ */
 export async function keepShopWait(text: string, label: string, auth: ApiAuth): Promise<ApiShopWait[]> {
   const response = await authenticatedFetch('/api/shop-waits', auth, { method: 'POST', body: JSON.stringify({ text, label }) });
-  const waits = (await answer<ApiShopWaitsResponse>(response)).shop_waits;
+  const kept = await answer<ApiShopWaitsResponse>(response);
   announceShopWaits();
-  return waits;
+  if (kept.orders?.length) announceOrders();
+  return kept.shop_waits;
+}
+
+/**
+ * The shop's order page Peek keeps for one of the account's parcels or orders. It opens the reader's order, with
+ * their name and address: it is read as it is opened, and kept nowhere.
+ */
+export async function shopPageUrl(of: { packageId: string } | { orderId: string }, auth: ApiAuth): Promise<string> {
+  const path = 'packageId' in of
+    ? `/api/packages/${encodeURIComponent(of.packageId)}/shop-page`
+    : `/api/orders/${encodeURIComponent(of.orderId)}/shop-page`;
+  return (await answer<ApiShopPageResponse>(await authenticatedFetch(path, auth))).url;
 }
 
 export async function removeShopWait(id: string, auth: ApiAuth): Promise<void> {

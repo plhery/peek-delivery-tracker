@@ -3,9 +3,12 @@ import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ApiParcelOrder } from '../../generated/apiContract';
+import { trackAction } from '../../lib/analytics';
 import { OrderRequestError } from '../../lib/parcelOrdersApi';
 import { ParcelAlreadyExistsError } from '../../types';
 import { OrderPage } from './OrderPage';
+
+vi.mock('../../lib/analytics', async (original) => ({ ...await original<typeof import('../../lib/analytics')>(), trackAction: vi.fn() }));
 
 const order: ApiParcelOrder = { id: '57000000-0000-4000-a000-000000000001', label: 'Shoes from the shop', note: null, created_at: '2026-12-05T10:00:00Z' };
 // A made-up number with a valid check digit.
@@ -216,5 +219,28 @@ describe('an order’s page', () => {
     await user.click(within(foot).getByRole('button', { name: 'Delete permanently' }));
     await user.click(within(screen.getByRole('dialog', { name: 'Permanently delete Shoes from the shop?' })).getByRole('button', { name: 'Delete permanently' }));
     expect(onDelete).toHaveBeenCalledOnce();
+  });
+
+  it('opens the shop’s order page Peek keeps for it from the menu, in a new tab, counted by shop', async () => {
+    const tab = { opener: {}, location: { href: '' }, close: vi.fn() };
+    const popup = vi.spyOn(window, 'open').mockReturnValue(tab as unknown as Window);
+    // A made-up order page: the real one opens the reader's order.
+    const shopPage = vi.fn(async () => 'https://shop.example.test/orders/1?token=t');
+    vi.mocked(trackAction).mockClear();
+    const { user } = open({ shop_page: true, from_shop: { id: 'temu', name: 'Temu' } }, { shopPage });
+    await user.click(screen.getByLabelText('Order actions'));
+    expect(trackAction).toHaveBeenCalledWith('shop-page-shown', undefined, 'order', 'temu');
+    expect(menuItems()).toEqual(['Edit name', 'Add a note', 'See the order at Temu', 'Archive order', 'Delete permanently']);
+    await user.click(screen.getByRole('button', { name: 'See the order at Temu' }));
+    await waitFor(() => expect(tab.location.href).toBe('https://shop.example.test/orders/1?token=t'));
+    expect(trackAction).toHaveBeenCalledWith('shop-page-open', 'success', 'order', 'temu');
+
+    // A page that answers no web page is not opened.
+    shopPage.mockResolvedValueOnce('javascript:alert(1)');
+    await user.click(screen.getByLabelText('Order actions'));
+    await user.click(screen.getByRole('button', { name: 'See the order at Temu' }));
+    expect(await screen.findByText('Couldn’t open the shop’s page. Try again.')).toBeInTheDocument();
+    expect(tab.close).toHaveBeenCalled();
+    popup.mockRestore();
   });
 });

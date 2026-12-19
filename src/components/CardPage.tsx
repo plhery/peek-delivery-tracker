@@ -9,7 +9,7 @@ import type { CardOrigin } from '../lib/cardTransition';
  * out of its card and goes back into it, under Back, the page's name and its ••• menu. Its first section,
  * `.detail__hero`, is the card's counterpart; `style` carries the colours the card wears.
  */
-export function CardPage({ name, title, style, origin, findCard, menuLabel, menu, menuButton, initialFocus, busy = false, onClose, children }: {
+export function CardPage({ name, title, style, origin, findCard, menuLabel, menu, menuButton, initialFocus, busy = false, onClose, onMenuOpen, children }: {
   /** What the page is about, for a screen reader: the card's name. */
   name: string;
   /** The page's kind, in the header: "Order details". */
@@ -27,6 +27,8 @@ export function CardPage({ name, title, style, origin, findCard, menuLabel, menu
   /** A sheet of the page's own is open: the page keeps still under it. */
   busy?: boolean;
   onClose: () => void;
+  /** The ••• menu opened, to count what it offers. */
+  onMenuOpen?: () => void;
   children: ReactNode;
 }) {
   const { t } = useI18n();
@@ -62,7 +64,7 @@ export function CardPage({ name, title, style, origin, findCard, menuLabel, menu
             {t('detail.back')}
           </button>
           <span>{title}</span>
-          <details className="detail__actions-menu" ref={actions}>
+          <details className="detail__actions-menu" ref={actions} onToggle={(event) => { if (event.currentTarget.open) onMenuOpen?.(); }}>
             <summary ref={menuButton} aria-label={menuLabel}><span aria-hidden="true">•••</span></summary>
             <div onClick={(event) => {
               if (event.target instanceof Element && event.target.closest('button') && actions.current) actions.current.open = false;

@@ -3916,7 +3916,7 @@
       "type": "timeseries",
       "id": 83,
       "title": "Orders without a number: kept and numbered per day, by account or guest and where",
-      "description": "Orders kept without a tracking number (kept, solid) and numbers given to them later (numbered, dashed), for accounts and for guests. Account: from the server's parcel_order_total, by where each came from: web or app with the app's session, api a script or an integration with a Peek token, assistant a tool call (keep_order, add_order_number), email a forwarded email; moved (dotted) counts the orders a guest kept on its device and brought into the account on signing in, already counted as the guest's; matched, a keep that the shop's number for the order answered with an order kept already, as when an import and an assistant both keep one. The counters restart with each deploy. Guest: the orders a guest keeps on its device and the numbers it gives them, which never reach the server, from the analytics events order-add and order-number in guest mode, by platform (web, iPhone, iPad and Mac, Android). Days are UTC.",
+      "description": "Orders kept without a tracking number (kept, solid) and numbers given to them later (numbered, dashed), for accounts and for guests. Account: from the server's parcel_order_total, by where each came from: web or app with the app's session, api a script or an integration with a Peek token, assistant a tool call (keep_order, add_order_number), email a forwarded email, shop_link a shop's link that named no parcel yet; moved (dotted) counts the orders a guest kept on its device and brought into the account on signing in, already counted as the guest's; matched, a keep that the shop's number for the order answered with an order kept already, as when an import and an assistant both keep one. The counters restart with each deploy. Guest: the orders a guest keeps on its device and the numbers it gives them, which never reach the server, from the analytics events order-add and order-number in guest mode, by platform (web, iPhone, iPad and Mac, Android). Days are UTC.",
       "datasource": {
         "type": "datasource",
         "uid": "-- Mixed --"
@@ -4148,13 +4148,71 @@
       "interval": "1d"
     },
     {
+      "type": "table",
+      "id": 149,
+      "title": "The shop's order page and stage: offered, opened and shown, per week",
+      "description": "A shop's order link Peek keeps with the order and the parcels it brought (parcelLab, Shopify, Shipup, Karla, Track123 and the other platforms Peek reads), each week (from Monday, UTC), on the web, in the iPhone, iPad and Mac app and in the Android app, guests and accounts together (only an account keeps such a link). Menus offering it counts the sessions whose parcel or order ••• menu opened with \"See the order at …\"; opened counts the pages it opened from there, failed those Peek could not read. Parcel pages saying the shop's stage counts the parcels whose page said where the shop's page has them (\"H&M says: being prepared\"), once per parcel and page load or launch. The apps count from their release after this panel. From Umami's shop-page-shown, shop-page-open and shop-stage-shown events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 164,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id, e.event_name,\n    coalesce(p.string_value, 'parcel') as spot, o.string_value as outcome\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  left join event_data p on p.website_event_id = e.event_id and p.data_key = 'spot'\n  left join event_data o on o.website_event_id = e.event_id and o.data_key = 'outcome'\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('shop-page-shown', 'shop-page-open', 'shop-stage-shown')\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(distinct session_id) filter (where event_name = 'shop-page-shown' and spot = 'parcel') as \"Parcel menus offering it (sessions)\",\n  count(*) filter (where event_name = 'shop-page-open' and spot = 'parcel' and outcome = 'success') as \"Opened from a parcel\",\n  count(distinct session_id) filter (where event_name = 'shop-page-shown' and spot = 'order') as \"Order menus offering it (sessions)\",\n  count(*) filter (where event_name = 'shop-page-open' and spot = 'order' and outcome = 'success') as \"Opened from an order\",\n  count(*) filter (where event_name = 'shop-page-open' and outcome = 'error') as \"Failed to open\",\n  count(*) filter (where event_name = 'shop-stage-shown') as \"Parcel pages saying the shop's stage\"\nfrom events\ngroup by week, platform\norder by week desc, platform"
+        }
+      ]
+    },
+    {
       "type": "row",
       "id": 47,
       "title": "Order-number notes",
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 164,
+        "y": 172,
         "w": 24,
         "h": 1
       }
@@ -4170,7 +4228,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 165,
+        "y": 173,
         "w": 24,
         "h": 9
       },
@@ -4224,7 +4282,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 174,
+        "y": 182,
         "w": 24,
         "h": 1
       },
@@ -4241,7 +4299,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 175,
+        "y": 183,
         "w": 12,
         "h": 8
       },
@@ -4366,7 +4424,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 175,
+        "y": 183,
         "w": 12,
         "h": 8
       },
@@ -4447,7 +4505,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 183,
+        "y": 191,
         "w": 12,
         "h": 8
       },
@@ -4542,7 +4600,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 183,
+        "y": 191,
         "w": 12,
         "h": 8
       },
@@ -4637,7 +4695,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 191,
+        "y": 199,
         "w": 12,
         "h": 8
       },
@@ -4747,7 +4805,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 191,
+        "y": 199,
         "w": 12,
         "h": 8
       },
@@ -4906,7 +4964,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 199,
+        "y": 207,
         "w": 12,
         "h": 8
       },
@@ -4980,7 +5038,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 199,
+        "y": 207,
         "w": 12,
         "h": 8
       },
@@ -5044,7 +5102,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 207,
+        "y": 215,
         "w": 12,
         "h": 8
       },
@@ -5095,14 +5153,14 @@
       "type": "timeseries",
       "id": 112,
       "title": "Shop links read, per day, by platform and outcome",
-      "description": "Shop tracking-page links read (shop_link_total), by the platform that runs the page (parcellab, shopify, …; amazon for Amazon's short link to a Share tracking page; redirect for a mailing tool's click that led to none) and how it ended: resolved (it named its parcels), or why it named none, such as no_tracking_yet before the shop ships. The second series splits the same reads by what brought the link: email, assistant or another way a text is added; web, apple or android for a link pasted in that app's Add; wait for a wait's check. From Prometheus; the counters restart with each deploy.",
+      "description": "Shop tracking-page links read (shop_link_total), by the platform that runs the page (parcellab, shopify, …; amazon for Amazon's short link to a Share tracking page; redirect for a mailing tool's click that led to none) and how it ended: resolved (it named its parcels), or why it named none, such as no_tracking_yet before the shop ships. The second series splits the same reads by what brought the link: email, assistant or another way a text is added; web, apple or android for a link pasted in that app's Add; wait for a wait's check, follow for a later read of a link kept with its parcels. From Prometheus; the counters restart with each deploy.",
       "datasource": {
         "type": "prometheus",
         "uid": "${prometheus}"
       },
       "gridPos": {
         "x": 12,
-        "y": 207,
+        "y": 215,
         "w": 12,
         "h": 8
       },
@@ -5176,7 +5234,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 215,
+        "y": 223,
         "w": 12,
         "h": 8
       },
@@ -5271,7 +5329,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 215,
+        "y": 223,
         "w": 12,
         "h": 8
       },
@@ -5335,7 +5393,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 223,
+        "y": 231,
         "w": 12,
         "h": 8
       },
@@ -5389,7 +5447,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 231,
+        "y": 239,
         "w": 24,
         "h": 1
       },
@@ -5406,7 +5464,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 232,
+        "y": 240,
         "w": 16,
         "h": 12
       },
@@ -5492,7 +5550,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 244,
+        "y": 252,
         "w": 24,
         "h": 1
       },
@@ -5509,7 +5567,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 245,
+        "y": 253,
         "w": 16,
         "h": 8
       },
@@ -5635,7 +5693,7 @@
       },
       "gridPos": {
         "x": 16,
-        "y": 245,
+        "y": 253,
         "w": 8,
         "h": 8
       },
@@ -5705,7 +5763,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 245,
+        "y": 253,
         "w": 24,
         "h": 1
       },
@@ -5722,7 +5780,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 246,
+        "y": 254,
         "w": 12,
         "h": 9
       },
@@ -5796,7 +5854,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 246,
+        "y": 254,
         "w": 12,
         "h": 9
       },
@@ -5866,7 +5924,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 255,
+        "y": 263,
         "w": 24,
         "h": 1
       },
@@ -5883,7 +5941,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 256,
+        "y": 264,
         "w": 24,
         "h": 8
       },
@@ -5948,7 +6006,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 264,
+        "y": 272,
         "w": 12,
         "h": 9
       },
@@ -6083,7 +6141,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 264,
+        "y": 272,
         "w": 12,
         "h": 9
       },
@@ -6137,7 +6195,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 273,
+        "y": 281,
         "w": 24,
         "h": 1
       },
@@ -6154,7 +6212,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 274,
+        "y": 282,
         "w": 12,
         "h": 9
       },
@@ -6228,7 +6286,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 274,
+        "y": 282,
         "w": 12,
         "h": 9
       },
@@ -6298,7 +6356,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 283,
+        "y": 291,
         "w": 24,
         "h": 1
       },
@@ -6315,7 +6373,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 284,
+        "y": 292,
         "w": 24,
         "h": 9
       },
@@ -6369,7 +6427,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 293,
+        "y": 301,
         "w": 24,
         "h": 1
       },
@@ -6386,7 +6444,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 294,
+        "y": 302,
         "w": 8,
         "h": 9
       },
@@ -6497,7 +6555,7 @@
       },
       "gridPos": {
         "x": 8,
-        "y": 294,
+        "y": 302,
         "w": 16,
         "h": 9
       },
@@ -6604,7 +6662,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 303,
+        "y": 311,
         "w": 24,
         "h": 1
       },
@@ -6621,7 +6679,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 304,
+        "y": 312,
         "w": 12,
         "h": 9
       },
@@ -6695,7 +6753,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 304,
+        "y": 312,
         "w": 12,
         "h": 9
       },
@@ -6749,7 +6807,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 313,
+        "y": 321,
         "w": 24,
         "h": 1
       },
@@ -6766,7 +6824,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 314,
+        "y": 322,
         "w": 14,
         "h": 9
       },
@@ -6840,7 +6898,7 @@
       },
       "gridPos": {
         "x": 14,
-        "y": 314,
+        "y": 322,
         "w": 10,
         "h": 9
       },
@@ -6905,7 +6963,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 323,
+        "y": 331,
         "w": 24,
         "h": 8
       },
@@ -6970,7 +7028,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 331,
+        "y": 339,
         "w": 24,
         "h": 8
       },
@@ -7035,7 +7093,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 339,
+        "y": 347,
         "w": 24,
         "h": 9
       },
@@ -7105,7 +7163,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 348,
+        "y": 356,
         "w": 24,
         "h": 1
       },
@@ -7122,7 +7180,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 349,
+        "y": 357,
         "w": 12,
         "h": 7
       },
@@ -7168,7 +7226,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 349,
+        "y": 357,
         "w": 6,
         "h": 7
       },
@@ -7231,7 +7289,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 349,
+        "y": 357,
         "w": 6,
         "h": 7
       },
@@ -7294,7 +7352,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 356,
+        "y": 364,
         "w": 24,
         "h": 8
       },
@@ -7348,7 +7406,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 364,
+        "y": 372,
         "w": 24,
         "h": 1
       },
@@ -7365,7 +7423,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 365,
+        "y": 373,
         "w": 24,
         "h": 9
       },
@@ -7483,7 +7541,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 374,
+        "y": 382,
         "w": 24,
         "h": 1
       },
@@ -7500,7 +7558,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 375,
+        "y": 383,
         "w": 24,
         "h": 9
       },
@@ -7638,7 +7696,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 384,
+        "y": 392,
         "w": 24,
         "h": 8
       },
@@ -7692,7 +7750,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 393,
+        "y": 401,
         "w": 24,
         "h": 1
       },
@@ -7709,7 +7767,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 394,
+        "y": 402,
         "w": 24,
         "h": 9
       },
@@ -7795,7 +7853,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 395,
+        "y": 403,
         "w": 24,
         "h": 1
       },
@@ -7812,7 +7870,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 396,
+        "y": 404,
         "w": 12,
         "h": 8
       },
@@ -7927,7 +7985,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 396,
+        "y": 404,
         "w": 12,
         "h": 8
       },
@@ -8010,7 +8068,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 404,
+        "y": 412,
         "w": 24,
         "h": 9
       },
@@ -8068,7 +8126,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 413,
+        "y": 421,
         "w": 24,
         "h": 8
       },
@@ -8126,7 +8184,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 421,
+        "y": 429,
         "w": 24,
         "h": 8
       },
@@ -8184,7 +8242,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 429,
+        "y": 437,
         "w": 24,
         "h": 9
       },
@@ -8242,7 +8300,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 438,
+        "y": 446,
         "w": 24,
         "h": 8
       },
@@ -8296,7 +8354,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 446,
+        "y": 454,
         "w": 24,
         "h": 1
       },
@@ -8313,7 +8371,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 447,
+        "y": 455,
         "w": 24,
         "h": 9
       },
@@ -8383,7 +8441,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 456,
+        "y": 464,
         "w": 24,
         "h": 1
       },
@@ -8400,7 +8458,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 457,
+        "y": 465,
         "w": 24,
         "h": 9
       },
@@ -8470,7 +8528,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 466,
+        "y": 474,
         "w": 24,
         "h": 1
       },
@@ -8487,7 +8545,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 467,
+        "y": 475,
         "w": 24,
         "h": 9
       },
@@ -8589,7 +8647,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 466,
+        "y": 474,
         "w": 24,
         "h": 1
       },
@@ -8606,7 +8664,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 467,
+        "y": 475,
         "w": 12,
         "h": 8
       },
@@ -8664,7 +8722,7 @@
       },
       "gridPos": {
         "x": 12,
-        "y": 467,
+        "y": 475,
         "w": 6,
         "h": 8
       },
@@ -8727,7 +8785,7 @@
       },
       "gridPos": {
         "x": 18,
-        "y": 467,
+        "y": 475,
         "w": 6,
         "h": 8
       },
@@ -8790,7 +8848,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 475,
+        "y": 483,
         "w": 24,
         "h": 9
       },
@@ -8848,7 +8906,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 484,
+        "y": 492,
         "w": 24,
         "h": 8
       },
@@ -8906,7 +8964,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 492,
+        "y": 500,
         "w": 24,
         "h": 9
       },
@@ -8980,7 +9038,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 501,
+        "y": 509,
         "w": 24,
         "h": 8
       },
@@ -9070,7 +9128,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 509,
+        "y": 517,
         "w": 24,
         "h": 9
       },
@@ -9144,7 +9202,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 518,
+        "y": 526,
         "w": 24,
         "h": 9
       },
@@ -9218,7 +9276,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 527,
+        "y": 535,
         "w": 24,
         "h": 8
       },
@@ -9292,7 +9350,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 535,
+        "y": 543,
         "w": 24,
         "h": 8
       },
@@ -9350,7 +9408,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 543,
+        "y": 551,
         "w": 24,
         "h": 8
       },
@@ -9424,7 +9482,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 551,
+        "y": 559,
         "w": 24,
         "h": 8
       },
@@ -9482,7 +9540,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 559,
+        "y": 567,
         "w": 24,
         "h": 8
       },
@@ -9536,7 +9594,7 @@
       "collapsed": false,
       "gridPos": {
         "x": 0,
-        "y": 567,
+        "y": 575,
         "w": 24,
         "h": 1
       },
@@ -9553,7 +9611,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 568,
+        "y": 576,
         "w": 24,
         "h": 8
       },
@@ -9618,7 +9676,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 576,
+        "y": 584,
         "w": 24,
         "h": 9
       },

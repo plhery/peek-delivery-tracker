@@ -73,7 +73,9 @@ import { DeleteDialog } from './DeleteDialog';
 import { TrackingJournal } from './TrackingJournal';
 import { CarrierMark } from './CarrierMark';
 import { ShopBadge, useShopUnder } from './ShopBadge';
-import { useShopShown } from '../lib/shopShown';
+import { openShopPage, shopPageReason, shopStageShown } from '../lib/shopPage';
+import { useShopShown, useShopStageShown } from '../lib/shopShown';
+import { shopPageUrl } from '../lib/shopWaitsApi';
 import { carrierBrand } from '../lib/carrierBrand';
 import { Icon } from './Icon';
 import { ParcelStamp } from './ParcelStamp';
@@ -399,6 +401,10 @@ export function ParcelDetail({
   const [deliveryMark, deliveryMarkBox] = useCoveredBox<HTMLSpanElement>(hero, placed && !!deliveryLabel);
   const shop = parcel.fromShop ?? null;
   useShopShown('shop-badge-page-shown', parcel.id, shop);
+  // The shop's order page Peek keeps for the parcel, which the ••• menu opens, and the shop's word for where it stands.
+  const shopPage = parcel.shopPage && apiAuth ? apiAuth : null;
+  const shopSays = shopStageShown(parcel.shopStage, current?.stage);
+  useShopStageShown(parcel.id, !!shopSays, shop);
   const [shopMark, shopMarkBox] = useCoveredBox<HTMLSpanElement>(hero, placed && !!shop);
   // The pill stands beside the carrier where it has room, and only under it does it add a line to the card.
   const marks = useRef<HTMLSpanElement>(null);
@@ -660,6 +666,7 @@ export function ParcelDetail({
         <details className="detail__actions-menu" ref={actionsMenu} onToggle={(event) => {
           // Counted each time the menu opens offering the mark.
           if (event.currentTarget.open && canMark && !parcel.markedDeliveredAt) trackAction('parcel-mark-delivered-menu-shown');
+          if (event.currentTarget.open && shopPage) trackAction('shop-page-shown', undefined, 'parcel', shopPageReason(shop));
         }}>
           <summary ref={actionsSummary} aria-label={t('detail.parcelActions')}>
             <span aria-hidden="true">•••</span>
@@ -691,6 +698,12 @@ export function ParcelDetail({
               if (actionsMenu.current) actionsMenu.current.open = false;
               trackAction('parcel-carrier-help');
             }}>{t('detail.contactCarrier', { carrier: help.name })}</a>}
+            {shopPage && <button type="button" onClick={() => {
+              if (actionsMenu.current) actionsMenu.current.open = false;
+              setCheckError(null);
+              void openShopPage(() => shopPageUrl({ packageId: parcel.id }, shopPage), 'parcel', shop)
+                .catch(() => setCheckError(t('shopPage.failed')));
+            }}>{shop ? t('shopPage.open', { shop: shop.name }) : t('shopPage.openPlain')}</button>}
             {/* The question its reader answered waits for the next update: here it can be opened again. */}
             {feedback.held && <button type="button" onClick={() => {
               if (actionsMenu.current) actionsMenu.current.open = false;
@@ -872,6 +885,9 @@ export function ParcelDetail({
           </p>
         )}
         <p className={`detail__state${sweep}`}>{statusLabel}</p>
+        {shopSays && <p className="detail__sender detail__shop-stage">
+          {shop ? t('shopStage.says', { shop: shop.name, stage: t(`shopStage.${shopSays}`) }) : t('shopStage.saysPlain', { stage: t(`shopStage.${shopSays}`) })}
+        </p>}
         {rechecking === 'slow' && <p className="detail__check-line" aria-hidden="true">{t('check.still', { carrier: displayedCarrier.name })}</p>}
         {rechecking !== 'none' && <p className="sr-only" role="status">{t(rechecking === 'failed' ? 'check.noAnswer' : rechecking === 'slow' ? 'check.still' : 'check.with',
           { carrier: displayedCarrier.name })}</p>}

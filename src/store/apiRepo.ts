@@ -206,6 +206,8 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     writtenAheadBy: row.written_ahead_by ?? undefined,
     senderName: row.carrier_data?.sender_name?.trim() || undefined,
     ...(row.from_shop ? { fromShop: row.from_shop } : {}),
+    ...(row.shop_page ? { shopPage: true as const } : {}),
+    ...(row.shop_stage ? { shopStage: row.shop_stage } : {}),
     ...(row.shop?.site ? { shop: { site: row.shop.site, readAt: row.shop.read_at ?? null, paused: row.shop.paused ?? null } } : {}),
     expectedDeliveryFrom: row.carrier_data?.expected_delivery_from ?? undefined,
     pickupPoint: row.carrier_data?.pickup_point?.trim() || undefined,

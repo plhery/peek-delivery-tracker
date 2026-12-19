@@ -4,6 +4,7 @@ import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import type { CardOrigin } from '../../lib/cardTransition';
 import { localizedCalendarDate } from '../../lib/format';
+import { openShopPage, shopPageReason } from '../../lib/shopPage';
 import { userErrorMessage } from '../../lib/userMessages';
 import { ParcelAlreadyExistsError } from '../../types';
 import { CardPage } from '../CardPage';
@@ -25,10 +26,10 @@ const TRACKED: Partial<Record<NonNullable<ApiParcelOrder['stage']>, ApiStage>> =
  * An order's page, opened out of its card: a parcel's page whose tracking number is still a field. The name is pressed
  * to change it, the ••• menu renames it, writes its note, archives it or deletes it for good once asked, and the field
  * takes the number once the shop sends it: Paste while it is empty, Add once it holds something. An archived order's
- * page ends with Restore and Delete permanently, as an archived parcel's does. Who keeps the order is the caller's
- * business: the account, or the visitor's browser.
+ * page ends with Restore and Delete permanently, as an archived parcel's does. An order kept from the shop's order page
+ * opens that page from the menu. Who keeps the order is the caller's business: the account, or the visitor's browser.
  */
-export function OrderPage({ order, origin, forNumber = false, lock, busy = false, onClose, onRename, onSaveNote, onArchive, onRestore, onDelete, onAddNumber, onOpenParcel }: {
+export function OrderPage({ order, origin, forNumber = false, lock, busy = false, onClose, onRename, onSaveNote, onArchive, onRestore, onDelete, onAddNumber, onOpenParcel, shopPage }: {
   order: ApiParcelOrder;
   origin: CardOrigin | null;
   /** Opened by the card's "Add number": the field has the keyboard. */
@@ -51,6 +52,8 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
   onAddNumber: (text: string) => Promise<void>;
   /** Opens the parcel that already follows the number. */
   onOpenParcel?: (parcelId: string) => void;
+  /** Reads the shop's order page Peek keeps for the order (`shop_page`), which the menu opens. */
+  shopPage?: () => Promise<string>;
 }) {
   const { t, languageTag } = useI18n();
   const ordered = orderedDay(order, languageTag);
@@ -172,9 +175,14 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
     initialFocus={forNumber ? field : undefined}
     busy={busy || noteBusy || adding || confirmingDelete}
     onClose={onClose}
+    onMenuOpen={() => { if (shopPage) trackAction('shop-page-shown', undefined, 'order', shopPageReason(order.from_shop)); }}
     menu={<>
       <button type="button" onClick={beginTitleEdit}>{t('order.rename')}</button>
       <button type="button" onClick={() => setEditingNote(true)}>{t(noted ? 'note.edit' : 'note.add')}</button>
+      {shopPage && <button type="button" onClick={() => {
+        setActionError(null);
+        void openShopPage(shopPage, 'order', order.from_shop).catch(() => { if (mounted.current) setActionError(t('shopPage.failed')); });
+      }}>{order.from_shop ? t('shopPage.open', { shop: order.from_shop.name }) : t('shopPage.openPlain')}</button>}
       {!archived && <button type="button" disabled={acting} onClick={() => void act(onArchive, setArchiving, 'order.archiveFailed')}>
         {archiving ? t('detail.archiving') : t('order.archive')}
       </button>}

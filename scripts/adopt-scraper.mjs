@@ -5,6 +5,7 @@
 //
 //   node scripts/adopt-scraper.mjs due                    whether this run is its slot's adoption (reads package.json and npm)
 //   node scripts/adopt-scraper.mjs resolve [--version=1.2.3] [--database-ready]
+//   node scripts/adopt-scraper.mjs provenance --version=1.2.3   fails unless the scraper's release workflow built it
 //   node scripts/adopt-scraper.mjs snapshot <file>        before installing the release
 //   node scripts/adopt-scraper.mjs gate <file> [--database-ready]   exits 3 when the release waits for a migration
 //   node scripts/adopt-scraper.mjs peers
@@ -538,9 +539,10 @@ async function registryDocument() {
   });
   if (!response.ok) throw new Error(`The npm registry answered ${response.status} for ${PACKAGE_NAME}`);
   const document = await response.json();
-  const tarballs = Object.fromEntries(Object.entries(document.versions ?? {})
-    .map(([version, manifest]) => [version, manifest?.dist?.tarball]));
-  return { distTags: document['dist-tags'] ?? {}, tarballs };
+  const versions = Object.entries(document.versions ?? {});
+  const tarballs = Object.fromEntries(versions.map(([version, manifest]) => [version, manifest?.dist?.tarball]));
+  const integrities = Object.fromEntries(versions.map(([version, manifest]) => [version, manifest?.dist?.integrity]));
+  return { distTags: document['dist-tags'] ?? {}, tarballs, integrities };
 }
 
 /** Whether npm serves a tarball: it lists a release before its tarball stops answering 404. */
@@ -563,6 +565,75 @@ export async function waitUntilServed(version, { tarballs = async () => (await r
       throw new Error(`npm does not serve ${PACKAGE_NAME}@${version}`);
     }
   }, { attempts, pauseMs, pause });
+}
+
+// ---------------------------------------------------------------------------
+// Provenance
+// ---------------------------------------------------------------------------
+
+/** Where every release is built: the scraper's release workflow on its main branch. */
+export const RELEASE_BUILD = Object.freeze({
+  repository: 'https://github.com/plhery/universal-parcel-scraper',
+  path: '.github/workflows/release.yml',
+  ref: 'refs/heads/main',
+});
+
+const SLSA_PROVENANCE = 'https://slsa.dev/provenance/v1';
+
+/**
+ * Why npm's build provenance for a release does not show that the release workflow built
+ * the tarball npm serves, or null when it does. `attestations` is the registry's list for
+ * the release (it checked their signatures when the release was published) and
+ * `integrity` the tarball's `dist.integrity`, which `npm install` checks the tarball against.
+ */
+export function provenanceProblem(version, integrity, attestations) {
+  const provenance = (attestations ?? []).find((entry) => entry?.predicateType === SLSA_PROVENANCE);
+  if (!provenance) return 'npm holds no build provenance for it';
+  let statement;
+  try {
+    statement = JSON.parse(Buffer.from(provenance.bundle.dsseEnvelope.payload, 'base64').toString('utf8'));
+  } catch {
+    return 'its build provenance cannot be read';
+  }
+  const subject = (statement?.subject ?? []).find((entry) => entry?.name === `pkg:npm/${PACKAGE_NAME}@${version}`);
+  if (!subject) return 'its build provenance is for another release';
+  const digest = /^sha512-(.+)$/.exec(integrity ?? '')?.[1];
+  if (!digest || Buffer.from(digest, 'base64').toString('hex') !== subject.digest?.sha512) {
+    return 'its build provenance is for another tarball than the one npm serves';
+  }
+  const workflow = statement.predicate?.buildDefinition?.externalParameters?.workflow ?? {};
+  if (Object.entries(RELEASE_BUILD).some(([key, expected]) => workflow[key] !== expected)) {
+    return `it was built by ${workflow.path ?? 'an unnamed workflow'} on ${workflow.ref ?? 'an unnamed ref'} of ${
+      workflow.repository ?? 'an unnamed repository'}`;
+  }
+  return null;
+}
+
+async function attestationsOf(version) {
+  return retry(async () => {
+    const response = await fetch(`https://registry.npmjs.org/-/npm/v1/attestations/${PACKAGE_NAME}@${version}`, {
+      signal: AbortSignal.timeout(20_000),
+    });
+    if (!response.ok) throw new Error(`The npm registry answered ${response.status} for the attestations of ${PACKAGE_NAME}@${version}`);
+    return (await response.json()).attestations;
+  }, { attempts: 3, pauseMs: 10_000 }).catch((error) => {
+    if (/answered 404/.test(error.message)) return [];
+    throw error;
+  });
+}
+
+/**
+ * Stops a release that the scraper's release workflow did not build, before npm installs
+ * it and runs its scripts: a stolen npm token or login could publish one by hand.
+ */
+async function checkProvenance(version) {
+  const { integrities } = await retry(registryDocument, { attempts: 3, pauseMs: 5_000 });
+  const problem = provenanceProblem(version, integrities[version], await attestationsOf(version));
+  if (problem) {
+    throw new Error(`${PACKAGE_NAME} ${version} is not adopted: ${problem}. A release must be built by ${
+      RELEASE_BUILD.path} on main of ${RELEASE_BUILD.repository}.`);
+  }
+  console.log(`${PACKAGE_NAME} ${version} was built by ${RELEASE_BUILD.path} on main of ${RELEASE_BUILD.repository}.`);
 }
 
 // ---------------------------------------------------------------------------
@@ -775,6 +846,7 @@ async function main() {
   });
   if (command === 'due') return due();
   if (command === 'resolve') return resolveTarget(values.version.trim(), values['database-ready']);
+  if (command === 'provenance' && values.version) return checkProvenance(values.version.trim());
   if (command === 'snapshot' && file) return writeFile(file, `${JSON.stringify(await installedRelease(), null, 2)}\n`);
   if (command === 'gate' && file) return gate(file, values['database-ready']);
   if (command === 'peers') return checkPeers();
@@ -782,7 +854,7 @@ async function main() {
   if (command === 'holds' && file && values.version) {
     return void process.stdout.write(`${holdsRelease(await readJson(file), values.version.trim())}\n`);
   }
-  throw new Error('Usage: adopt-scraper.mjs due | resolve [--version=X.Y.Z] [--database-ready] | snapshot <file> | gate <file> [--database-ready] | peers | holds <package.json> --version=X.Y.Z | held --version=X.Y.Z');
+  throw new Error('Usage: adopt-scraper.mjs due | resolve [--version=X.Y.Z] [--database-ready] | provenance --version=X.Y.Z | snapshot <file> | gate <file> [--database-ready] | peers | holds <package.json> --version=X.Y.Z | held --version=X.Y.Z');
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

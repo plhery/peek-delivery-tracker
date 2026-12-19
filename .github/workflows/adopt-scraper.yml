@@ -190,6 +190,16 @@ jobs:
           if-no-files-found: error
           retention-days: 1
 
+      # Before npm installs the release and runs its scripts: npm's build
+      # provenance must show the scraper's release workflow on its main branch
+      # built it. A stolen npm token or login could publish one by hand.
+      - name: Check who built the release
+        id: provenance
+        if: steps.target.outputs.adopt == 'true'
+        env:
+          VERSION: ${{ steps.target.outputs.version }}
+        run: node scripts/adopt-scraper.mjs provenance "--version=$VERSION"
+
       - if: steps.target.outputs.adopt == 'true'
         run: npm ci
 
@@ -346,7 +356,8 @@ jobs:
         env:
           VERSION: ${{ steps.target.outputs.version }}
           FAILED: >-
-            ${{ steps.install.outcome == 'failure' && 'npm could not install the release.'
+            ${{ steps.provenance.outcome == 'failure' && 'npm''s build provenance does not show the scraper''s release workflow built this release.'
+            || steps.install.outcome == 'failure' && 'npm could not install the release.'
             || steps.peers.outcome == 'failure' && 'The app does not have the optional peer versions this release needs.'
             || steps.regenerate.outcome == 'failure' && 'The contract, the iPhone resources or the carrier pages could not be regenerated.'
             || steps.patch.outcome == 'failure' && 'The release changed files an adoption does not own.'

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { chmodSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -29,6 +30,8 @@ import {
   parseVersion,
   peerMismatches,
   pinnedVersion,
+  provenanceProblem,
+  RELEASE_BUILD,
   readMigrations,
   retry,
   slotAdoption,
@@ -717,6 +720,69 @@ describe('waiting for the registry', () => {
       throw new Error(`attempt ${calls}`);
     }, { attempts: 3, pauseMs: 0, pause: async () => {} }), /attempt 3/);
     assert.equal(calls, 3);
+  });
+});
+
+describe('the build provenance of a release', () => {
+  const tarball = Buffer.from('a synthetic tarball');
+  const integrity = `sha512-${createHash('sha512').update(tarball).digest('base64')}`;
+  const attestations = ({ name = 'pkg:npm/universal-parcel-scraper@0.3.0',
+    sha512 = createHash('sha512').update(tarball).digest('hex'), workflow = RELEASE_BUILD,
+    predicateType = 'https://slsa.dev/provenance/v1' } = {}) => [
+    { predicateType: 'https://github.com/npm/attestation/tree/main/specs/publish/v0.1', bundle: { dsseEnvelope: { payload: '' } } },
+    {
+      predicateType,
+      bundle: {
+        dsseEnvelope: {
+          payload: Buffer.from(JSON.stringify({
+            subject: [{ name, digest: { sha512 } }],
+            predicate: { buildDefinition: { externalParameters: { workflow } } },
+          })).toString('base64'),
+        },
+      },
+    },
+  ];
+
+  it('accepts a release the release workflow built on main', () => {
+    assert.equal(provenanceProblem('0.3.0', integrity, attestations()), null);
+  });
+
+  it('stops a release without build provenance', () => {
+    assert.match(provenanceProblem('0.3.0', integrity, []), /no build provenance/);
+    assert.match(provenanceProblem('0.3.0', integrity, undefined), /no build provenance/);
+    assert.match(provenanceProblem('0.3.0', integrity, attestations({ predicateType: 'https://slsa.dev/provenance/v0.2' })),
+      /no build provenance/);
+  });
+
+  it('stops a release built elsewhere', () => {
+    for (const workflow of [
+      { ...RELEASE_BUILD, ref: 'refs/heads/other' },
+      { ...RELEASE_BUILD, path: '.github/workflows/other.yml' },
+      { ...RELEASE_BUILD, repository: 'https://github.com/someone/universal-parcel-scraper' },
+      {},
+    ]) {
+      assert.match(provenanceProblem('0.3.0', integrity, attestations({ workflow })), /^it was built by /);
+    }
+  });
+
+  it('stops provenance that names another release or tarball', () => {
+    assert.match(provenanceProblem('0.3.0', integrity, attestations({ name: 'pkg:npm/universal-parcel-scraper@0.2.0' })),
+      /another release/);
+    assert.match(provenanceProblem('0.3.0', integrity, attestations({ sha512: '00' })), /another tarball/);
+    assert.match(provenanceProblem('0.3.0', undefined, attestations()), /another tarball/);
+  });
+
+  it('stops provenance it cannot read', () => {
+    const [publish, provenance] = attestations();
+    provenance.bundle.dsseEnvelope.payload = Buffer.from('not json').toString('base64');
+    assert.match(provenanceProblem('0.3.0', integrity, [publish, provenance]), /cannot be read/);
+  });
+
+  it('is checked before npm installs the release', () => {
+    const { steps } = load(readFileSync(new URL('../.github/workflows/adopt-scraper.yml', import.meta.url), 'utf8')).jobs.adopt;
+    const provenance = steps.findIndex((step) => step.id === 'provenance');
+    const firstInstall = steps.findIndex((step) => /\bnpm (ci|install)\b/.test(step.run ?? ''));
+    assert.ok(provenance > -1 && provenance < firstInstall);
   });
 });
 

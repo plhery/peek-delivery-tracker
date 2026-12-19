@@ -13,6 +13,8 @@
 // and parcel it changes first (its backup), and needs `--from`. `--source <a,b>` keeps the rows of those sources only.
 // `--from-app <commit>` reads with the earlier release the app's code at that commit too, so a change of the app's own
 // reading (a gap note it now reads as a notice) shows as a release's changes do; `--from` may then name this release.
+// `--json <file>` writes the report's counts as one JSON object, with the parcels moved by short id and `holds`, the
+// reasons a person must look before it applies (replayHolds in storedReplay.ts): none lets a timer apply it.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -38,7 +40,7 @@ async function replayModule(directory, source = root) {
   });
   return import(pathToFileURL(output).href);
 }
-const { STORED_SCANS_QUERY, followedScans, replayParcel, replaySql, steppedBack } = await replayModule(cache);
+const { STORED_SCANS_QUERY, followedScans, replayHolds, replayParcel, replaySql, steppedBack } = await replayModule(cache);
 
 if (args.includes('--query')) {
   console.log(STORED_SCANS_QUERY);
@@ -126,6 +128,21 @@ console.log(`\nParcels moved with their current scan: ${followed.length}.`);
 for (const step of followed) console.log(`        ${short(step.parcel)} ${step.from} -> ${step.to}`);
 
 const sqlFile = option('--sql');
+const jsonFile = option('--json');
+if (jsonFile) {
+  const count = (kind) => {
+    const found = changes.filter((change) => change.kind === kind);
+    return { rows: found.length, parcels: new Set(found.map((change) => change.parcel)).size, open: found.filter((change) => change.open).length };
+  };
+  const step = ({ parcel, from, to }) => ({ parcel: short(parcel), from, to });
+  writeFileSync(jsonFile, `${JSON.stringify({
+    version, from, rows: parcels.reduce((sum, parcel) => sum + parcel.events.length, 0), parcels: parcels.length, leftOut: replayed.length - changes.length,
+    changes: { rows: changes.length, parcels: new Set(changes.map((change) => change.parcel)).size, clock: count('clock'), stage: count('stage'), copy: count('copy') },
+    stageTo: Object.fromEntries([...new Set(changes.filter((change) => change.kind === 'stage').map((change) => change.to))].sort()
+      .map((to) => [to, changes.filter((change) => change.kind === 'stage' && change.to === to).length])),
+    steppedBack: stepBacks.map(step), followed: followed.map(step), holds: replayHolds(changes, stepBacks, followed),
+  })}\n`, { mode: 0o600 });
+}
 if (sqlFile) {
   writeFileSync(sqlFile, replaySql(changes, moved, parcels), { mode: 0o600 });
   console.log(`\nWrote the guarded transaction for ${changes.length} rows and ${moved.length} parcels to ${sqlFile}; it ends open, to roll back or commit.`

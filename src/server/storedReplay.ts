@@ -499,6 +499,29 @@ export function followedScans(parcels: readonly StoredParcel[], changes: readonl
   });
 }
 
+/** The most rows and parcel moves a replay applies with no one looking (`replayHolds`). */
+export const UNATTENDED_REPLAY = { rows: 250, moves: 5 } as const;
+/** Stages that tell a reader to act or that the parcel is done: a replay with no one looking never moves a parcel to one. */
+const ATTENDED_STAGES = new Set(['out_for_delivery', 'delivered', 'failed_attempt', 'ready_for_pickup', 'returned', 'exception']);
+
+/**
+ * Why a replay must wait for a person before it applies, as code words; none when it may apply unattended (a timer
+ * after each adoption): a parcel stepped back, more than `UNATTENDED_REPLAY.moves` parcels moved, a parcel moved to an
+ * attended stage or an open parcel's row restaged to one, an open parcel's clock changed, or more than
+ * `UNATTENDED_REPLAY.rows` rows changed.
+ */
+export function replayHolds(changes: readonly ReplayedChange[], stepBacks: readonly StepBack[], followed: readonly StepBack[]): string[] {
+  const holds = new Set<string>();
+  if (stepBacks.length) holds.add('step_back');
+  const moves = [...stepBacks, ...followed];
+  if (moves.length > UNATTENDED_REPLAY.moves) holds.add('moves');
+  if (moves.some((step) => ATTENDED_STAGES.has(step.to))) holds.add('moved_to_attended_stage');
+  if (changes.some((change) => change.kind === 'stage' && change.open && ATTENDED_STAGES.has(change.to))) holds.add('restaged_to_attended_stage');
+  if (changes.some((change) => change.kind === 'clock' && change.open)) holds.add('open_clock');
+  if (changes.length > UNATTENDED_REPLAY.rows) holds.add('rows');
+  return [...holds];
+}
+
 const literal = (value: string) => `'${value.replaceAll("'", "''")}'`;
 
 const idList = (ids: readonly string[]) => `array[${[...new Set(ids)].sort().map(literal).join(', ')}]::uuid[]`;

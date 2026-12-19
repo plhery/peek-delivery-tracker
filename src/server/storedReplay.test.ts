@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { providerEventId } from './eventIdentity';
-import { followedScans, replayParcel, replaySql, steppedBack, type StoredParcel, type StoredScan } from './storedReplay';
+import { followedScans, replayHolds, replayParcel, replaySql, steppedBack, UNATTENDED_REPLAY, type ReplayedChange, type StoredParcel, type StoredScan } from './storedReplay';
 import type { JsonObject } from './types';
 
 const snapshot = { id: 'parcel-1', eventRevision: 'saved-revision' };
@@ -552,5 +552,31 @@ describe('stored scan replay', () => {
       .toEqual([{ parcel: 'parcel-1', from: 'exception', to: 'failed_attempt' }]);
     expect(followedScans([{ ...parcel(late, noon), stage: 'exception' }], [clock, reread]))
       .toEqual([{ parcel: 'parcel-1', from: 'exception', to: 'failed_attempt' }]);
+  });
+
+  it('holds a replay for a person when it steps back, moves many parcels or to an attended stage, re-dates an open parcel or changes many rows', () => {
+    const restage = (row: string, open: boolean, to: string): ReplayedChange => ({ kind: 'stage', parcel: `parcel-${row}`, row, source: 'gofo', open,
+      from: 'in_transit', to, code: '1', reason: 'mapped', declared: to, stageSource: 'carrier_map', read: { description: '', raw: {} } });
+    const redate = (row: string, open: boolean): ReplayedChange => ({ kind: 'clock', parcel: `parcel-${row}`, row, source: 'gofo', open,
+      from: '2026-09-09T10:00:00Z', to: '2026-09-09T12:00:00Z', time: '2026-09-09T14:00:00+02:00', timeZone: 'Europe/Warsaw', basis: 'carrier',
+      providerEventId: `gofo:${row}`, previousProviderEventId: `gofo:${row}`, clash: false });
+    const move = (parcel: string, to: string) => ({ parcel, from: 'in_transit', to });
+
+    // Rows restaged on their way, a closed parcel re-dated, one parcel moved on its way: it applies unattended.
+    expect(replayHolds([restage('a', true, 'customs'), restage('b', false, 'delivered'), redate('c', false)], [], [move('a', 'customs')])).toEqual([]);
+    expect(replayHolds([], [], [])).toEqual([]);
+
+    expect(replayHolds([restage('a', true, 'registered')], [move('a', 'registered')], [])).toEqual(['step_back']);
+    const moves = Array.from({ length: UNATTENDED_REPLAY.moves + 1 }, (_, n) => move(`p${n}`, 'customs'));
+    expect(replayHolds([], [], moves.slice(1))).toEqual([]);
+    expect(replayHolds([], [], moves)).toEqual(['moves']);
+    for (const to of ['out_for_delivery', 'delivered', 'failed_attempt', 'ready_for_pickup', 'returned', 'exception']) {
+      expect(replayHolds([], [], [move('a', to)])).toEqual(['moved_to_attended_stage']);
+      expect(replayHolds([restage('a', true, to)], [], [])).toEqual(['restaged_to_attended_stage']);
+    }
+    expect(replayHolds([redate('a', true)], [], [])).toEqual(['open_clock']);
+    const rows = Array.from({ length: UNATTENDED_REPLAY.rows + 1 }, (_, n) => restage(`r${n}`, false, 'customs'));
+    expect(replayHolds(rows.slice(1), [], [])).toEqual([]);
+    expect(replayHolds(rows, [], [])).toEqual(['rows']);
   });
 });

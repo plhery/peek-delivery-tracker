@@ -333,3 +333,12 @@ It keeps what the sync keeps with that stage: a return the newer scans only carr
 (`unconfirmed_delivery_until`). So the replay runs after each
 adoption, and its rows and parcels are applied the same way: backup, rolled-back run, commit with
 the counts checked.
+
+`--json <file>` writes the report's counts as one JSON object, with the parcels it moves by short id and
+`holds`, the reasons a person must look before it applies (`replayHolds` in
+[storedReplay.ts](../src/server/storedReplay.ts)): a parcel stepped back, more than 5 parcels moved, a
+parcel moved, or an open parcel's row restaged, to out for delivery, delivered, a failed attempt, ready for
+pickup, returned or a problem, an open parcel's scan re-dated, or more than 250 rows changed. A replay
+with no holds can be applied by a timer with no one looking. The replay reads each stored row again
+but does not run the adapter's whole answer, so rows a new release holds back, such as a carrier's
+scans entered in one batch, stay stored until a hand fix removes them.

@@ -2020,7 +2020,7 @@ export const CARRIER_CAPABILITIES = {
         }
       ]
     },
-    "trackingUrlTemplate": "https://mydeliveries.paack.app/tracking?tracking_number={trackingNumber}",
+    "trackingUrlTemplate": "https://paack.co/shipments/tracking?tracking_number={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -2077,7 +2077,7 @@ export const CARRIER_CAPABILITIES = {
       "IT",
       "GB"
     ],
-    "trackingSearchUrl": "https://mydeliveries.paack.app/tracking",
+    "trackingSearchUrl": "https://paack.co/shipments/tracking",
     "helpUrl": "https://help.paack.app/es/support/home"
   },
   "asendia": {
@@ -15948,6 +15948,11 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^[A-Z]{3}[A-IK-TV-Y]\\d{7}$",
+        "confidence": "low",
+        "servedCountriesOnly": true
+      },
+      {
+        "pattern": "^GO\\d[A-Z]\\d{6}$",
         "confidence": "low",
         "servedCountriesOnly": true
       },
@@ -46816,9 +46821,9 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://t.swftbox.com/",
+    "trackingSearchUrl": "https://t2.swftbox.com/",
     "helpUrl": "https://www.swftbox.com/contactus",
-    "trackingUrlTemplate": "https://t.swftbox.com/{trackingNumber}"
+    "trackingUrlTemplate": "https://t2.swftbox.com/{trackingNumber}"
   },
   "tolos": {
     "displayName": "Tolos",

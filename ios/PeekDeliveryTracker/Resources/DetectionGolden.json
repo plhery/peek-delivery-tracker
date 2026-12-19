@@ -108592,14 +108592,24 @@
   {
     "input": "GO2S221596",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
+    ]
   },
   {
     "input": "GO2S537195",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "team-global-express"
+    ],
+    "asked": [
+      "team-global-express"
+    ]
   },
   {
     "input": "GOSU1029960",

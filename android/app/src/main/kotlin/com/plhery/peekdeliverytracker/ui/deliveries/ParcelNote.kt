@@ -106,6 +106,7 @@ import androidx.core.net.toUri
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.DemoNote
+import com.plhery.peekdeliverytracker.core.EMAIL_NOTE_DAY_SHOWN
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.NoteFileError
 import com.plhery.peekdeliverytracker.core.NoteFileProblem
@@ -114,6 +115,7 @@ import com.plhery.peekdeliverytracker.core.ParcelNotes
 import com.plhery.peekdeliverytracker.core.api.EmailNote
 import com.plhery.peekdeliverytracker.core.api.PackageFile
 import com.plhery.peekdeliverytracker.core.api.Parcel
+import com.plhery.peekdeliverytracker.core.expectedDate
 import com.plhery.peekdeliverytracker.core.fileLabel
 import com.plhery.peekdeliverytracker.core.fileProblemLine
 import com.plhery.peekdeliverytracker.core.fileTitle
@@ -965,6 +967,16 @@ private fun EmailNoteBlock(state: DeliveriesState, parcel: Parcel, emailNote: Em
     val type = PeekTheme.type
     val busy = work.emailNoteBusy(parcel.id)
     val lines = remember(emailNote, localizer) { emailNote.lines(localizer) }
+    // The day the email expected the parcel counts once as it shows for the parcel, the page recreated included, and
+    // again for another day, as the web counts it.
+    val day = emailNote.expectedDate?.let { emailNote.expectedDay }
+    var dayCounted by rememberSaveable(parcel.id) { mutableStateOf<String?>(null) }
+    LaunchedEffect(parcel.id, day) {
+        if (day != null && dayCounted != day) {
+            dayCounted = day
+            state.source.action(EMAIL_NOTE_DAY_SHOWN)
+        }
+    }
     Column(
         Modifier
             .fillMaxWidth()

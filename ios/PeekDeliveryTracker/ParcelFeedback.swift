@@ -458,11 +458,12 @@ final class ParcelFeedbackModel: ObservableObject {
             moment = .ask
         }
         heldContact = moment == .held && page.map { memory.contactAfter($0.subject, update: $0.update) } == true
-        if moment == .held, let page, heldCounted != page.update {
+        // Counted again only for another update, as the page tells them apart: a passed day dropped is the same one.
+        if moment == .held, let page, !sameFeedbackUpdate(heldCounted, page.update) {
             heldCounted = page.update
             report("parcel-feedback-held", nil)
         }
-        if contactLine != nil, let page, lineCounted != page.update {
+        if contactLine != nil, let page, !sameFeedbackUpdate(lineCounted, page.update) {
             lineCounted = page.update
             report("parcel-feedback-contact-line-shown", nil)
         }

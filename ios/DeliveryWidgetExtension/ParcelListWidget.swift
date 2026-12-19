@@ -42,6 +42,8 @@ private struct ParcelListProvider: TimelineProvider {
 
     func getTimeline(in context: Context, completion: @escaping (Timeline<ParcelListEntry>) -> Void) {
         let now = Date()
+        // A placed widget draws its parcels: the app counts the day at its next open (`widget-show`).
+        DeliveryWidgetSharedStore(appGroupIdentifier: DeliveryWidgetSharedStore.appGroupIdentifier())?.noteShown(at: now)
         let entry = currentEntry(context.family, at: now)
         // The parcels' days and sections, and their steps' times, change at midnight while the app stays closed.
         let entries = [entry] + DeliveryWidgetDays.changes(in: entry.parcels, after: now).map { currentEntry(context.family, at: $0) }
@@ -224,7 +226,7 @@ private struct ParcelCards: View {
             }
         }
         .containerBackground(for: .widget) { DeliveryWidgetCardBackground(card: only.card, art: only.art) }
-        .widgetURL(only.parcel.deepLink)
+        .widgetURL(only.parcel.widgetLink)
     }
 
     /// Two cards: side by side, or one above the other in a large widget.
@@ -232,7 +234,7 @@ private struct ParcelCards: View {
         let layout = size == .large ? AnyLayout(VStackLayout(spacing: 8)) : AnyLayout(HStackLayout(spacing: 8))
         return layout {
             ForEach(shown) { item in
-                Link(destination: item.parcel.deepLink) {
+                Link(destination: item.parcel.widgetLink) {
                     DeliveryWidgetCardView(parcel: item.parcel, card: item.card, art: item.art, shape: route,
                                            marked: item.parcel.newUpdate == true)
                         .padding(route == .half ? 10 : 14)
@@ -249,7 +251,7 @@ private struct ParcelCards: View {
     private func listCards(_ shown: [Shown]) -> some View {
         VStack(spacing: 8) {
             ForEach(shown) { item in
-                Link(destination: item.parcel.deepLink) {
+                Link(destination: item.parcel.widgetLink) {
                     ParcelListCard(parcel: item.parcel, card: item.card, art: item.art)
                 }
                 .buttonStyle(.plain)
@@ -607,7 +609,7 @@ private struct ParcelListLink<Content: View>: View {
         if size == .small {
             content
         } else {
-            Link(destination: parcel.deepLink) { content.contentShape(Rectangle()) }
+            Link(destination: parcel.widgetLink) { content.contentShape(Rectangle()) }
                 .buttonStyle(.plain)
         }
     }

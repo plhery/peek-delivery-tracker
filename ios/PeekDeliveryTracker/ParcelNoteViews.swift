@@ -591,6 +591,10 @@ struct EmailNoteBlock: View {
         .accessibilityElement(children: .contain)
         .accessibilityLabel(localizer.text("note.email.title"))
         .accessibilityIdentifier("parcel.note.email")
+        // The day the email expected the parcel counts as it shows, and again for another day, as the web counts it.
+        .task(id: emailNote.expectedDay) {
+            if emailNote.expectedDate != nil { DeliveryAnalytics.shared.action(EmailNote.dayShownEvent) }
+        }
     }
 
     private func button(_ key: String, keep: Bool) -> some View {

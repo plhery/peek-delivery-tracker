@@ -233,16 +233,28 @@ extension PackageFile {
 /// account's parcel, until its owner keeps it in the note or removes it. Like the note, it is its owner's alone and
 /// stays on the parcel's page.
 extension EmailNote {
-    /// A line each, as the web words them (`emailNoteLines`): "2 × Wool socks, Green", then the order number, the
-    /// pickup code, the days to return and the return code.
-    @MainActor func lines(_ localizer: Localizer) -> [String] {
+    /// Counted as the day the email expected the parcel shows in its note, as the web counts it.
+    static let dayShownEvent = "parcel-email-note-day-shown"
+
+    /// A line each, as the web words them (`emailNoteLines`): "2 × Wool socks, Green", the day the email expected the
+    /// parcel ("Expected delivery: Fri 20 Dec"), then the order number, the pickup code, the days to return and the
+    /// return code.
+    @MainActor func lines(_ localizer: Localizer, now: Date = Date()) -> [String] {
         items.map { item in "\(item.quantity) × \(item.name)" + (item.variant?.nonEmpty.map { ", \($0)" } ?? "") }
             + [
+                expectedDate.map { localizer.text("note.email.expectedDay", ["day": localizer.shortDate($0, now: now)]) },
                 order?.nonEmpty.map { localizer.text("note.email.order", ["order": $0]) },
                 pickupCode?.nonEmpty.map { localizer.text("note.email.pickupCode", ["code": $0]) },
                 returnDays.flatMap { $0 > 0 ? localizer.text("note.email.returnDays.many", ["count": $0]) : nil },
                 returnCode?.nonEmpty.map { localizer.text("note.email.returnCode", ["code": $0]) },
             ].compactMap { $0 }
+    }
+
+    /// The day the email expected the parcel (`expected_day`, "2026-12-20"), which the server serves until the carrier
+    /// gives its own: the start of that day here, as the carrier's days are read.
+    var expectedDate: Date? {
+        guard let day = expectedDay, day.range(of: #"^\d{4}-\d{2}-\d{2}$"#, options: .regularExpression) != nil else { return nil }
+        return DateParser.deliveryDate(day)
     }
 
     /// The note with these lines under it, for Keep in my note: the note's words without what trails them, a blank

@@ -74,6 +74,17 @@ class ParcelNoteTests {
         assertEquals(listOf<String>(), EmailNote(items = emptyList(), order = "", returnDays = 0).lines(english))
     }
 
+    /** As src/lib/parcelNote.test.ts: the day the email expected the parcel, under its items, in the reader's language. */
+    @Test
+    fun theDayTheEmailExpectedReadsUnderTheItems() {
+        val now = DateParser.deliveryDate("2026-12-18")!!
+        val note = EmailNote(items = listOf(EmailNoteItemsItem("Wool socks", 2)), order = "SYN-4821", returnDays = 30, expectedDay = "2026-12-20")
+        assertEquals(listOf("2 × Wool socks", "Expected delivery: Sun 20 Dec", "Order SYN-4821", "Return within 30 days"), note.lines(english, now))
+        assertEquals(listOf<String>(), EmailNote(items = emptyList(), expectedDay = "soon").lines(english, now))
+        assertNull("A day, not a time", EmailNote(items = emptyList(), expectedDay = "2026-12-20T10:00:00Z").expectedDate)
+        assertEquals(listOf("Livraison prévue\u00A0: dim 20 déc"), EmailNote(items = emptyList(), expectedDay = "2026-12-20").lines(Localizer(AppLanguage.Fr), now))
+    }
+
     /** Keep in my note: the note without its trailing space, a blank line and the lines, cut to the note's limit. */
     @Test
     fun keepingAnEmailNotePutsItsLinesUnderTheNote() {

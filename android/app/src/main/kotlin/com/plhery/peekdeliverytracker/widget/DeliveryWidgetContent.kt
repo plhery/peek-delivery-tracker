@@ -354,7 +354,7 @@ internal fun PageTap(intent: Intent) {
 
 /** `widgetURL` and `Link`: the parcel on the deliveries, through the app's routing (NativeRoute), in the app's window. */
 internal fun openParcel(context: Context, parcel: DeliveryWidgetParcel): Action =
-    actionStartActivity(Intent(Intent.ACTION_VIEW, parcel.deepLink.toUri(), context, MainActivity::class.java))
+    actionStartActivity(Intent(Intent.ACTION_VIEW, parcel.widgetLink.toUri(), context, MainActivity::class.java))
 
 /** The widget's whole surface, its corners the launcher's, as a widget's background is. */
 internal fun root(): GlanceModifier =

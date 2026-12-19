@@ -76,7 +76,7 @@ class DeliveryWidgetTest {
     private val app = ApplicationProvider.getApplicationContext<Context>()
 
     private fun opens(parcel: DeliveryWidgetParcel) =
-        hasStartActivityClickAction(Intent(Intent.ACTION_VIEW, Uri.parse(parcel.deepLink), app, MainActivity::class.java))
+        hasStartActivityClickAction(Intent(Intent.ACTION_VIEW, Uri.parse(parcel.widgetLink), app, MainActivity::class.java))
 
     /** The Parcels widget showing `list` at `size`, every card's pictures drawn ([art]). */
     private fun show(list: DeliveryWidgetList, size: DpSize, test: androidx.glance.appwidget.testing.unit.GlanceAppWidgetUnitTest.() -> Unit) =

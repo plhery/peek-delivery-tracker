@@ -86,6 +86,9 @@ open class PeekApplication : Application(), Configuration.Provider {
     /** The links the app was opened with before the stores were made, counted once they are ([linkOpened]). */
     private var waitingOpens = 0
 
+    /** The widget's taps that opened the app before the stores were made, by spot, counted once they are ([widgetOpened]). */
+    private val waitingWidgetOpens = mutableListOf<String>()
+
     /** The kinds of the notifications opened before the stores were made, counted once they are ([notificationOpened]). */
     private val waitingNotificationOpens = mutableListOf<PushKind>()
 
@@ -190,6 +193,8 @@ open class PeekApplication : Application(), Configuration.Provider {
             waitingInvitation = null
             repeat(waitingOpens) { container.linkOpened() }
             waitingOpens = 0
+            waitingWidgetOpens.forEach(container::widgetOpened)
+            waitingWidgetOpens.clear()
             waitingNotificationOpens.forEach(container::notificationOpened)
             waitingNotificationOpens.clear()
             waitingFunctionOpens.forEach(container::appFunctionOpened)
@@ -288,6 +293,15 @@ open class PeekApplication : Application(), Configuration.Provider {
     fun linkOpened() {
         val container = container.value
         if (container != null) container.linkOpened() else waitingOpens++
+    }
+
+    /**
+     * A tap on the widget opened the app with its link ([WidgetCounting]), counted as `widget-open` by `spot` in place of
+     * [linkOpened]; one that comes before the stores are made is counted once they are. On the main thread.
+     */
+    fun widgetOpened(spot: String) {
+        val container = container.value
+        if (container != null) container.widgetOpened(spot) else waitingWidgetOpens += spot
     }
 
     /**

@@ -86,7 +86,7 @@ class ParcelsWidgetTest {
     private val sample = sampleList()
 
     private fun opens(parcel: DeliveryWidgetParcel) =
-        hasStartActivityClickAction(Intent(Intent.ACTION_VIEW, Uri.parse(parcel.deepLink), app, MainActivity::class.java))
+        hasStartActivityClickAction(Intent(Intent.ACTION_VIEW, Uri.parse(parcel.widgetLink), app, MainActivity::class.java))
 
     private val opensList = hasStartActivityClickAction(Intent(Intent.ACTION_VIEW, Uri.parse(DeliveryWidgetList.link), app, MainActivity::class.java))
 

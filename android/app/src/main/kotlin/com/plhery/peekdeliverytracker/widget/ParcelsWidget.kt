@@ -43,7 +43,10 @@ class ParcelsWidget : GlanceAppWidget() {
 
     override suspend fun provideGlance(context: Context, id: GlanceId) {
         val source = DeliveryWidgetSource.placed(context)
-        val list = source.list(AppClock.now())
+        val now = AppClock.now()
+        // A placed widget draws its parcels: the app counts the day at its next open (`widget-show`).
+        source.store.noteShown(now)
+        val list = source.list(now)
         provideContent { ParcelsWidgetContent(list, LocalSize.current, source::read) }
     }
 

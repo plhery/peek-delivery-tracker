@@ -80,8 +80,9 @@ data class AnalyticsCatalog(
  *   `InstallCounting.STORAGE_KEY`. Only this class writes them.
  * - `platform`: the device it runs on (see `Platform`), read as each event goes, as the iPhone reads `Platform.current`
  *   for each payload: a foldable opened into a tablet or a Chromebook taken out of tablet mode counts as what it is
- *   then. `version`: the app's version name, as `AppConfiguration.version`. `store`: the store the build is for
- *   ([Store]), sent with each event.
+ *   then. `version`: the app's version name, as `AppConfiguration.version`, and `build` its version code, as
+ *   `AppConfiguration.build`: each event carries both ([versionLabel]). `store`: the store the build is for ([Store]),
+ *   sent with each event.
  * - `preferredLanguages`: the device's languages as BCP 47 tags, its first one first
  *   (`Resources.getSystem().configuration.locales`), as `Locale.preferredLanguages`; not the app's own language. The
  *   first is sent as the iPhone's would be (`languageTag`).
@@ -102,6 +103,7 @@ class DeliveryAnalytics(
     private val catalog: AnalyticsCatalog? = AnalyticsCatalog.bundled,
     private val deviceParcels: () -> Int = { 0 },
     private val now: () -> Instant = AppClock::now,
+    private val build: String = "",
 ) {
     /**
      * An install whose reader once turned statistics off keeps them off (`object(forKey:) as? Bool ?? true`). No screen
@@ -335,16 +337,27 @@ class DeliveryAnalytics(
     }
 
     private fun payload(event: Event, configuration: Configuration, platform: Platform): JsonObject =
-        payload(event, configuration, platform, preferredLanguages().firstOrNull()?.let(::languageTag) ?: "en", store)
+        payload(event, configuration, platform, preferredLanguages().firstOrNull()?.let(::languageTag) ?: "en", store, versionLabel(version, build))
 
     companion object {
         const val PREFERENCE_KEY = "sdt.analytics.enabled"
 
+        /**
+         * The app's version and build as each event carries them, as the iPhone's do: "1.42 (310)", the version alone
+         * without a build, none without a version.
+         */
+        fun versionLabel(version: String, build: String): String? = when {
+            version.isBlank() -> null
+            build.isBlank() -> version
+            else -> "$version ($build)"
+        }
+
         /** No account IDs, device IDs, tokens, query strings, referrers or user-entered text. */
-        fun payload(event: Event, configuration: Configuration, platform: Platform, language: String, store: Store): JsonObject {
+        fun payload(event: Event, configuration: Configuration, platform: Platform, language: String, store: Store, version: String? = null): JsonObject {
             val properties = linkedMapOf<String, JsonElement>(
                 "platform" to JsonPrimitive(platform.rawValue), "store" to JsonPrimitive(store.rawValue), "mode" to JsonPrimitive(event.mode.rawValue),
             )
+            version?.let { properties["version"] = JsonPrimitive(it) }
             event.outcome?.let { properties["outcome"] = JsonPrimitive(it.rawValue) }
             event.spot?.let { properties["spot"] = JsonPrimitive(it) }
             event.reason?.let { properties["reason"] = JsonPrimitive(it) }
@@ -441,6 +454,20 @@ class AnalyticsLifecycleObserver(private val analytics: DeliveryAnalytics, priva
     /** `.onOpenURL`: a link opened the app. */
     fun urlOpened() = analytics.action("deep-link-open")
 
+    /** `.onOpenURL` for a widget's link: `widget-open` by its spot, in place of `deep-link-open` ([WidgetCounting]). */
+    fun widgetOpened(spot: String) = analytics.action("widget-open", spot = spot)
+
+    /**
+     * `WidgetCounting.count()`, at each open: a `widget-show` for each day in `shownDays`, fourteen at most, then the
+     * widgets `placed` now against those at the last count, saved in `defaults` ([WidgetCounting.changes]).
+     */
+    fun widgetsCounted(placed: Int, shownDays: List<String>, defaults: UserDefaults) {
+        repeat(minOf(shownDays.size, 14)) { analytics.action("widget-show") }
+        val before = defaults.string(forKey = WidgetCounting.PLACED_KEY)?.toIntOrNull()
+        defaults.set(placed.toString(), forKey = WidgetCounting.PLACED_KEY)
+        WidgetCounting.changes(placed, before).forEach { analytics.action(it) }
+    }
+
     companion object {
         fun mode(isDemo: Boolean, signedIn: Boolean): DeliveryAnalytics.Mode = when {
             isDemo -> DeliveryAnalytics.Mode.Demo
@@ -458,5 +485,33 @@ class AnalyticsLifecycleObserver(private val analytics: DeliveryAnalytics, priva
                 AuthenticationState.Demo, is AuthenticationState.SignedIn -> "deliveries"
             }
         }
+    }
+}
+
+/**
+ * The home screen widget's use, as the iPhone's `WidgetCounting` and the web's Windows widget count it
+ * (docs/ANALYTICS.md). A tap on the widget opens a link it marks ([DeliveryWidgetList.marker]), counted as `widget-open`,
+ * `spot` `parcel` for a parcel's or `home` for the rest, in place of `deep-link-open`. At each open the app counts the
+ * widgets placed and removed since the last (`widget-place`, `widget-remove`) and a `widget-show` for each day a placed
+ * widget drew its parcels since then ([DeliveryWidgetSharedStore.noteShown]).
+ */
+object WidgetCounting {
+    /** The widgets placed at the last count, in the app's own defaults. */
+    const val PLACED_KEY = "sdt.analytics.widgetsPlaced.v1"
+
+    /** The spot a widget's link counts under, null for a link that isn't a widget's. */
+    fun spot(url: String): String? {
+        val link = Url.parse(url) ?: return null
+        if (link.query?.split('&')?.contains(DeliveryWidgetList.marker) != true) return null
+        return if (NativeRoute(url) is NativeRoute.Parcel) "parcel" else "home"
+    }
+
+    /**
+     * One `widget-place` or `widget-remove` for each widget placed or removed since the last count, five at most; none
+     * at the first count, which only learns how many there are.
+     */
+    fun changes(placed: Int, before: Int?): List<String> {
+        if (before == null || placed == before) return emptyList()
+        return List(minOf(kotlin.math.abs(placed - before), 5)) { if (placed > before) "widget-place" else "widget-remove" }
     }
 }

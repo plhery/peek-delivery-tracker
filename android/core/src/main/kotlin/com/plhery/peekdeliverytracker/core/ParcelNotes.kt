@@ -7,6 +7,7 @@ import com.plhery.peekdeliverytracker.core.api.PackageFileType
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import java.math.RoundingMode
 import java.text.NumberFormat
+import java.time.Instant
 import java.util.UUID
 import java.util.regex.Pattern
 import kotlin.math.max
@@ -66,12 +67,26 @@ object ParcelNotes {
 val Parcel.hasNote: Boolean
     get() = note?.trimmingWhitespacesAndNewlines()?.isNotEmpty() == true || !files.isNullOrEmpty()
 
+/** Counted as the day the email expected the parcel shows in its note, as the web counts it. */
+const val EMAIL_NOTE_DAY_SHOWN = "parcel-email-note-day-shown"
+
+private val calendarDay = Regex("""^\d{4}-\d{2}-\d{2}$""")
+
 /**
- * What the shop's emails said, a line each, as the web's `emailNoteLines` writes them: "2 × Wool socks, Green", then the
- * order number, the pickup code, the days to return and the return code.
+ * The day the email expected the parcel (`expected_day`, "2026-12-20"), which the server serves until the carrier gives
+ * its own: the start of that day here, as the carrier's days are read.
  */
-fun EmailNote.lines(localizer: Localizer): List<String> = buildList {
+val EmailNote.expectedDate: Instant?
+    get() = expectedDay?.takeIf { calendarDay.matches(it) }?.let { DateParser.deliveryDate(it) }
+
+/**
+ * What the shop's emails said, a line each, as the web's `emailNoteLines` writes them: "2 × Wool socks, Green", the day
+ * the email expected the parcel ("Expected delivery: Fri 20 Dec"), then the order number, the pickup code, the days to
+ * return and the return code.
+ */
+fun EmailNote.lines(localizer: Localizer, now: Instant = AppClock.now()): List<String> = buildList {
     for (item in items) add("${item.quantity} × ${item.name}" + (item.variant?.nonEmpty?.let { ", $it" } ?: ""))
+    expectedDate?.let { add(localizer.text("note.email.expectedDay", mapOf("day" to localizer.shortDate(it, now = now)))) }
     order?.nonEmpty?.let { add(localizer.text("note.email.order", mapOf("order" to it))) }
     pickupCode?.nonEmpty?.let { add(localizer.text("note.email.pickupCode", mapOf("code" to it))) }
     returnDays?.takeIf { it > 0 }?.let { add(localizer.text("note.email.returnDays.many", mapOf("count" to it))) }

@@ -8,7 +8,9 @@ account screens. `store` says where the app came from: `play` or `fdroid`, the A
 `store` flavor (F-Droid's build, which F-Droid's catalog, Peek's own F-Droid repository and GitHub's
 releases carry), `appstore` on the iPhone, iPad and Mac, and `microsoft` from the web app the Microsoft
 Store installed (Edge opens it from the Store with `app-info://platform/microsoft-store` as its
-referrer, and the app keeps that in `localStorage`); the rest of the web sends none. No event carries a
+referrer, and the app keeps that in `localStorage`); the rest of the web sends none. `version` names the
+build: the app's version and build on the iPhone, iPad, Mac and Android ("1.42 (310)"), the day the page was
+built on the web ("2026-12-19"). No event carries a
 persistent identifier or account identity, so Umami's visitor counts are its own estimates.
 Installs are counted apart, by a counting id ([Counting installs](#counting-installs)).
 
@@ -280,6 +282,11 @@ are virtual names, never real URLs.
   (`widget-show`, once a day); the app sends those at its next open. A tap opens the app and
   counts `widget-open`, `spot` `parcel` for a parcel's card, pass or row or `home` for the rest
   of the widget; a tap on the empty widget opens the add sheet and counts `widget-add`.
+- **Home screen widget** (iPhone, iPad, Mac and Android): the same names. A tap opens a link the
+  widget marks (`from=widget`), counted as `widget-open`, `spot` `parcel` or `home`, in place of
+  `deep-link-open`. Each time the app opens it counts the widgets placed and removed since the last
+  count (`widget-place`, `widget-remove`, none at the first) and sends a `widget-show` for each day a
+  placed widget drew its parcels, once the day is over.
 - **Settings**: language, appearance, notifications and the app row beside them (`notifications-app-get`),
   widgets, export, account deletion, app opens.
 - **Delivery email**: switched on or off in Settings, the one-time offer accepted or

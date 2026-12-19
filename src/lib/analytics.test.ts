@@ -229,6 +229,17 @@ describe('where a page load came from', () => {
     expect(payloads()[0].referrer).toBe(sent);
   });
 
+  it('sends the day the page was built as its version, and none from a build that has no day', async () => {
+    vi.stubEnv('PEEK_BUILD_DAY', '2026-12-19');
+    const a = await import('./analytics');
+    a.trackAction('search');
+    await a.startAnalytics(); await settle();
+    const versions = payloads().map((payload) => payload.data.version);
+    expect(versions.length).toBeGreaterThan(0);
+    expect(new Set(versions)).toEqual(new Set(['2026-12-19']));
+    vi.unstubAllEnvs();
+  });
+
   it('sends no language the page does not declare, or one Peek does not speak', async () => {
     document.documentElement.lang = 'nl';
     const a = await import('./analytics');

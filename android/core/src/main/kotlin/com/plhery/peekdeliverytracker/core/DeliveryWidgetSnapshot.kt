@@ -84,6 +84,9 @@ data class DeliveryWidgetParcel(
     /** `deepLink`: the parcel on the deliveries, as the app's routing opens it (NativeRoute). */
     val deepLink: String get() = "peekdeliverytracker://parcel/${id.uuidString}"
 
+    /** [deepLink] marked as the widget's ([DeliveryWidgetList.marker]), which the app counts as `widget-open`. */
+    val widgetLink: String get() = "$deepLink?${DeliveryWidgetList.marker}"
+
     /**
      * The parcel as the widgets word it at `date`: as the app wrote it for the last midnight before it, and in transit
      * again once its round's day is over.
@@ -354,7 +357,39 @@ class DeliveryWidgetSharedStore(private val defaults: UserDefaults) {
         defaults.removeObject(forKey = snapshotKey)
     }
 
+    /**
+     * Notes the day a placed widget drew its parcels, as the phone's calendar names it ("2026-12-19"): the app sends a
+     * `widget-show` for each day at its next open ([takeShownDays]), as the web's widget counts the days the board showed
+     * it. Fourteen days at most.
+     */
+    fun noteShown(at: Instant, zone: ZoneId = ZoneId.systemDefault()): Unit = synchronized(shownLock) {
+        val day = at.atZone(zone).toLocalDate().toString()
+        val days = shownDays
+        if (day !in days) defaults.set((days + day).takeLast(14).joinToString(","), forKey = shownDaysKey)
+    }
+
+    /**
+     * The days noted before today's, which are then forgotten: today's waits until it is over, so that each day counts
+     * once, however often the app opens on it.
+     */
+    fun takeShownDays(before: Instant, zone: ZoneId = ZoneId.systemDefault()): List<String> = synchronized(shownLock) {
+        val today = before.atZone(zone).toLocalDate().toString()
+        val days = shownDays
+        val over = days.filter { it < today }
+        if (over.isNotEmpty()) defaults.set(days.filter { it >= today }.joinToString(","), forKey = shownDaysKey)
+        over
+    }
+
+    private val shownDays: List<String>
+        get() = defaults.string(forKey = shownDaysKey)?.split(',')?.filter { it.isNotEmpty() }.orEmpty()
+
     companion object {
+        /** The widget draws on its own thread while the app takes the days on the main one. */
+        private val shownLock = Any()
+
+        /** The days a placed widget drew its parcels, which the app sends at its next open ([noteShown], [takeShownDays]). */
+        private const val shownDaysKey = "sdt.deliveryWidget.shownDays.v1"
+
         /**
          * The Parcels widget's kind. It keeps the name of the Next delivery widget it replaced: the widgets readers
          * placed carry it.

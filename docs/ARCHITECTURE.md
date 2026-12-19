@@ -809,8 +809,8 @@ Key server modules:
     serves none from a stored one. The day its schema.org data expects the parcel (`expectedArrivalUntil`, when its
     expected arrival is one day) makes a note too, a later email's replacing it: the server serves it as `expected_day`
     only while the parcel's carrier gives no day of its own (`expected_delivery`) and it is not delivered, and tells an
-    assistant none, so the carrier's day always wins and the parcel's own date line stays the carrier's. The web shows
-    it as "Expected delivery: Sun 20 Dec" under the items. Never a name, address, phone number, email, price, link, tracking
+    assistant none, so the carrier's day always wins and the parcel's own date line stays the carrier's. The web and the
+    apps show it as "Expected delivery: Sun 20 Dec" under the items. Never a name, address, phone number, email, price, link, tracking
     number or sentence, 600 characters at most. It joins what earlier emails said and lives
     in `package_email_notes`, never in the owner's note: the server writes it
     (`set_package_email_note`), and only while `inbound_mailboxes.email_notes` is on. The

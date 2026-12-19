@@ -3,6 +3,7 @@ import Foundation
 import UIKit
 #endif
 import SwiftUI
+import WidgetKit
 
 /// One catalog shared with the web app; only these names can leave the device.
 struct AnalyticsCatalog: Decodable {
@@ -256,11 +257,20 @@ final class DeliveryAnalytics {
         flush()
     }
 
+    /// The app's version and build as each event carries them, as Android's do: "1.42 (310)", the version alone without
+    /// a build, none without a version.
+    nonisolated static func versionLabel(_ version: String = AppConfiguration.version, build: String = AppConfiguration.build) -> String? {
+        guard let version = version.nonEmpty else { return nil }
+        return build.isEmpty ? version : "\(version) (\(build))"
+    }
+
     /// No account IDs, device IDs, tokens, query strings, referrers or user-entered text.
-    static func payload(_ event: Event, configuration: Configuration, platform: Platform? = nil) -> [String: Any] {
+    static func payload(_ event: Event, configuration: Configuration, platform: Platform? = nil,
+                        version: String? = DeliveryAnalytics.versionLabel()) -> [String: Any] {
         let platform = platform ?? .current
         // The store the app came from, as Android's builds say play or fdroid: one place for every app.
         var properties = ["platform": platform.rawValue, "store": "appstore", "mode": event.mode.rawValue]
+        if let version { properties["version"] = version }
         if let outcome = event.outcome { properties["outcome"] = outcome.rawValue }
         if let spot = event.spot { properties["spot"] = spot }
         if let reason = event.reason { properties["reason"] = reason }
@@ -396,7 +406,54 @@ struct AnalyticsLifecycleObserver: View {
                     Task { await DeliveryAnalytics.shared.start() }
                 }
             }
+            // The widgets, counted at each open (`WidgetCounting`).
+            .onChange(of: phase, initial: true) { _, phase in
+                if phase == .active { WidgetCounting.count() }
+            }
             .onChange(of: localizer.language) { _, _ in DeliveryAnalytics.shared.action("language-change") }
-            .onOpenURL { _ in DeliveryAnalytics.shared.action("deep-link-open") }
+            .onOpenURL { url in
+                if let spot = WidgetCounting.spot(of: url) {
+                    DeliveryAnalytics.shared.action("widget-open", spot: spot)
+                } else {
+                    DeliveryAnalytics.shared.action("deep-link-open")
+                }
+            }
+    }
+}
+
+/// The home screen widgets' use, as the web counts its Windows widget (docs/ANALYTICS.md). A tap on a widget opens a
+/// link it marks (`DeliveryWidgetList.marker`), counted as `widget-open`, `spot` `parcel` for a parcel's or `home` for
+/// the rest, in place of `deep-link-open`. At each open the app counts the widgets placed and removed since the last
+/// (`widget-place`, `widget-remove`) and a `widget-show` for each day a placed widget drew its parcels since then
+/// (`DeliveryWidgetSharedStore.noteShown`).
+@MainActor
+enum WidgetCounting {
+    /// The widgets placed at the last count, in the app's own defaults.
+    static let placedKey = "sdt.analytics.widgetsPlaced.v1"
+
+    /// The spot a widget's link counts under, nil for a link that isn't a widget's.
+    static func spot(of url: URL) -> String? {
+        guard url.query?.split(separator: "&").contains(Substring(DeliveryWidgetList.marker)) == true else { return nil }
+        if case .parcel? = NativeRoute(url: url) { return "parcel" }
+        return "home"
+    }
+
+    /// One `widget-place` or `widget-remove` for each widget placed or removed since the last count, five at most; none
+    /// at the first count, which only learns how many there are.
+    static func changes(placed: Int, before: Int?) -> [String] {
+        guard let before, placed != before else { return [] }
+        return Array(repeating: placed > before ? "widget-place" : "widget-remove", count: min(abs(placed - before), 5))
+    }
+
+    static func count(defaults: UserDefaults = .standard, now: Date = Date()) {
+        let store = DeliveryWidgetSharedStore(appGroupIdentifier: DeliveryWidgetSharedStore.appGroupIdentifier())
+        for _ in (store?.takeShownDays(before: now) ?? []).prefix(14) { DeliveryAnalytics.shared.action("widget-show") }
+        Task {
+            guard let widgets = try? await WidgetCenter.shared.currentConfigurations() else { return }
+            let placed = widgets.filter { DeliveryWidgetSharedStore.kinds.contains($0.kind) }.count
+            let before = defaults.object(forKey: placedKey) as? Int
+            defaults.set(placed, forKey: placedKey)
+            for event in changes(placed: placed, before: before) { DeliveryAnalytics.shared.action(event) }
+        }
     }
 }

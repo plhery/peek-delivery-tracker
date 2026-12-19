@@ -20,6 +20,7 @@ import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.addByEmailClient
 import com.plhery.peekdeliverytracker.core.AnalyticsCatalog
 import com.plhery.peekdeliverytracker.core.AnalyticsLifecycleObserver
+import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppConfiguration
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AppNotices
@@ -118,6 +119,7 @@ import com.plhery.peekdeliverytracker.ui.draw.MapTextWidths
 import com.plhery.peekdeliverytracker.ui.settings.ShopFinds
 import com.plhery.peekdeliverytracker.ui.settings.ShopWebPages
 import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
+import com.plhery.peekdeliverytracker.widget.DeliveryWidgetUpdates
 import com.plhery.peekdeliverytracker.widget.GlanceWidgetCenter
 import com.plhery.peekdeliverytracker.widget.WidgetCardPictures
 import kotlinx.coroutines.CoroutineScope
@@ -243,6 +245,7 @@ class AppContainer(
         catalog = AnalyticsCatalog.bundled,
         // Read once a sighting goes, after start: the parcels are made by then.
         deviceParcels = { parcels.followedHere },
+        build = BuildConfig.VERSION_CODE.toString(),
     )
 
     private val analyticsObserver = AnalyticsLifecycleObserver(analytics, scope)
@@ -250,6 +253,9 @@ class AppContainer(
     /** Whether the root has shown, its first screen counted ([analytics]); the links opened before then wait for it. */
     private var rootShown = false
     private var linksBeforeRoot = 0
+
+    /** The widget's taps before the root showed, by spot ([widgetOpened]). */
+    private val widgetOpensBeforeRoot = mutableListOf<String>()
 
     /** `ArrivalMotion`'s device motion, which the welcome's parcel tilts with: the phone's sensors. */
     val motion: ArrivalMotionSource = SensorArrivalMotion(context)
@@ -715,6 +721,8 @@ class AppContainer(
                     rootShown = true
                     repeat(linksBeforeRoot) { analyticsObserver.urlOpened() }
                     linksBeforeRoot = 0
+                    widgetOpensBeforeRoot.forEach(analyticsObserver::widgetOpened)
+                    widgetOpensBeforeRoot.clear()
                 }
             }
         }
@@ -727,6 +735,11 @@ class AppContainer(
      */
     fun linkOpened() {
         if (rootShown) analyticsObserver.urlOpened() else linksBeforeRoot++
+    }
+
+    /** A widget's tap, `widget-open` by `spot`, counted as [linkOpened] counts a link. On the main thread. */
+    fun widgetOpened(spot: String) {
+        if (rootShown) analyticsObserver.widgetOpened(spot) else widgetOpensBeforeRoot += spot
     }
 
     /**
@@ -837,6 +850,8 @@ class AppContainer(
         if (!active) invitation.clearPreview()
         if (!active) return
         analyticsObserver.foreground()
+        // The home screen widgets, counted at each open ([WidgetCounting]).
+        analyticsObserver.widgetsCounted(DeliveryWidgetUpdates.placedIds(context).size, deliveryWidgetStore.takeShownDays(AppClock.now()), defaults)
         scope.launch { refreshCatalog() }
         // The next delivery's shortcut, which the system may have kept from changing while the app was away: in front it
         // allows the change again.

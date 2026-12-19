@@ -270,6 +270,23 @@ final class ParcelNoteTests: XCTestCase {
         XCTAssertEqual(EmailNote(items: [], pickupCode: "4821").lines(localizer), ["Code de retrait\u{00A0}: 4821"])
     }
 
+    // As src/lib/parcelNote.test.ts: the day the email expected the parcel, under its items, in the reader's language.
+    func testTheDayTheEmailExpectedReadsUnderTheItems() throws {
+        let localizer = Localizer()
+        let previous = localizer.language
+        defer { localizer.language = previous }
+        localizer.language = .en
+        let now = try XCTUnwrap(DateParser.deliveryDate("2026-12-18"))
+        let note = EmailNote(items: [EmailNoteItemsItem(name: "Example wool socks", quantity: 2)], order: "EX-4821", returnDays: 30,
+                             expectedDay: "2026-12-20")
+        XCTAssertEqual(note.lines(localizer, now: now), ["2 × Example wool socks", "Expected delivery: Sun 20 Dec", "Order EX-4821", "Return within 30 days"])
+        XCTAssertEqual(EmailNote(items: [], expectedDay: "soon").lines(localizer, now: now), [])
+        XCTAssertNil(EmailNote(items: [], expectedDay: "2026-12-20T10:00:00Z").expectedDate, "A day, not a time")
+        localizer.language = .fr
+        XCTAssertEqual(EmailNote(items: [], expectedDay: "2026-12-20").lines(localizer, now: now), ["Livraison prévue\u{00A0}: dim 20 déc"])
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(EmailNote.dayShownEvent))
+    }
+
     func testKeepInMyNotePutsTheLinesUnderTheNotesWordsWithinTheLimit() {
         let localizer = Localizer()
         let previous = localizer.language

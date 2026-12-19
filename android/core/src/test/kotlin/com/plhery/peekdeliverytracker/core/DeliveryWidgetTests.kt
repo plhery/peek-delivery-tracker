@@ -50,6 +50,8 @@ class DeliveryWidgetTests {
         val parcel = widgetParcel(label = "Parcel", outForDelivery = false)
         assertEquals("peekdeliverytracker://parcel/${parcel.id.toString().uppercase()}", parcel.deepLink)
         assertEquals(NativeRoute.Parcel(parcel.id), NativeRoute(parcel.deepLink))
+        assertEquals(NativeRoute.Parcel(parcel.id), NativeRoute(parcel.widgetLink))
+        assertEquals("parcel", WidgetCounting.spot(parcel.widgetLink))
     }
 
     /** `testTheWidgetsCardsAreDrawnOnceForTheWidgetToRead`, its naming half: the drawings wait for :app. */

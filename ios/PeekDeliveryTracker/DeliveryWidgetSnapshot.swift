@@ -54,6 +54,11 @@ struct DeliveryWidgetParcel: Codable, Equatable, Hashable, Identifiable, Sendabl
     var deepLink: URL {
         URL(string: "peekdeliverytracker://parcel/\(id.uuidString)")!
     }
+
+    /// `deepLink` marked as the widget's (`DeliveryWidgetList.marker`), which the app counts as `widget-open`.
+    var widgetLink: URL {
+        URL(string: "peekdeliverytracker://parcel/\(id.uuidString)?\(DeliveryWidgetList.marker)")!
+    }
 }
 
 /// A parcel's detail from a moment on, and its section and whether it is Next up, where the app published them.
@@ -283,8 +288,11 @@ enum DeliveryWidgetSelection {
 /// The Parcels widget: the widgets' parcels as cards, passes, or rows under the app list's sections, by how many there
 /// are, and a last line that counts those left out.
 enum DeliveryWidgetList {
+    /// What marks the widget's links, which the app counts as `widget-open` (`WidgetCounting`) and its routes leave aside.
+    static let marker = "from=widget"
+
     /// Opens the deliveries.
-    static let link = URL(string: "peekdeliverytracker://parcels")!
+    static let link = URL(string: "peekdeliverytracker://parcels?\(marker)")!
 
     enum Size: CaseIterable, Sendable {
         case small, medium, large
@@ -494,6 +502,8 @@ struct DeliveryWidgetSharedStore {
     /// Set while Settings has Peek AI off, which the widget gallery's sample follows.
     private static let peekAiOffKey = "sdt.deliveryWidget.peekAiOff.v1"
     private static let snapshotKey = "sdt.deliveryWidget.snapshot.v1"
+    /// The days a placed widget drew its parcels, which the app sends at its next open (`noteShown`, `takeShownDays`).
+    private static let shownDaysKey = "sdt.deliveryWidget.shownDays.v1"
     private let defaults: UserDefaults
 
     init?(appGroupIdentifier: String, fallbackToStandard: Bool = false) {
@@ -544,6 +554,32 @@ struct DeliveryWidgetSharedStore {
 
     func clearSnapshot() {
         defaults.removeObject(forKey: Self.snapshotKey)
+    }
+
+    /// Notes the day a placed widget drew its parcels, as the device's calendar names it ("2026-12-19"): the app sends a
+    /// `widget-show` for each day at its next open (`takeShownDays`), as the web's widget counts the days the board
+    /// showed it. Fourteen days at most.
+    func noteShown(at date: Date, calendar: Calendar = .current) {
+        let day = Self.day(date, calendar: calendar)
+        var days = defaults.stringArray(forKey: Self.shownDaysKey) ?? []
+        guard !days.contains(day) else { return }
+        days.append(day)
+        defaults.set(Array(days.suffix(14)), forKey: Self.shownDaysKey)
+    }
+
+    /// The days noted before today's, which are then forgotten: today's waits until it is over, so that each day counts
+    /// once, however often the app opens on it.
+    func takeShownDays(before date: Date, calendar: Calendar = .current) -> [String] {
+        let today = Self.day(date, calendar: calendar)
+        let days = defaults.stringArray(forKey: Self.shownDaysKey) ?? []
+        let over = days.filter { $0 < today }
+        if !over.isEmpty { defaults.set(days.filter { $0 >= today }, forKey: Self.shownDaysKey) }
+        return over
+    }
+
+    static func day(_ date: Date, calendar: Calendar) -> String {
+        let parts = calendar.dateComponents([.year, .month, .day], from: date)
+        return String(format: "%04d-%02d-%02d", parts.year ?? 0, parts.month ?? 0, parts.day ?? 0)
     }
 
     static func appGroupIdentifier(bundle: Bundle = .main) -> String {

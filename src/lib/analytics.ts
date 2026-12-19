@@ -190,6 +190,9 @@ async function flush() {
       if (counts && !event.name && event.mode !== 'demo') void countBrowser(event.mode === 'account');
       const locale = pageLocale();
       const store = webStore();
+      // The build the page runs, by its day (next.config.ts), as the apps send their version and build: how long readers
+      // keep an old one open or installed.
+      const version = process.env.PEEK_BUILD_DAY;
       try {
         const response = await fetch(config.endpoint, {
           method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true,
@@ -201,7 +204,7 @@ async function flush() {
             language: navigator.language, screen: `${window.screen.width}x${window.screen.height}`,
             ...(event.name ? { name: event.name } : {}),
             data: { platform: window.matchMedia?.('(display-mode: standalone)').matches ? 'pwa' : 'web',
-              ...(store ? { store } : {}), mode: event.mode, ...(locale ? { locale } : {}), ...(event.outcome ? { outcome: event.outcome } : {}),
+              ...(store ? { store } : {}), ...(version ? { version } : {}), mode: event.mode, ...(locale ? { locale } : {}), ...(event.outcome ? { outcome: event.outcome } : {}),
               ...(event.spot ? { spot: event.spot } : {}), ...(event.reason ? { reason: event.reason } : {}) },
           } }),
         });

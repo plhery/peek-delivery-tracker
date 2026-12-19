@@ -57,6 +57,7 @@ import com.plhery.peekdeliverytracker.core.ReviewPrompt
 import com.plhery.peekdeliverytracker.core.ReviewRequester
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.SwipeAction
+import com.plhery.peekdeliverytracker.core.WidgetCounting
 import com.plhery.peekdeliverytracker.core.linkPostcodeAnswer
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
@@ -1387,6 +1388,7 @@ class DeliveriesInbox(
     private val sharedDraftWaiting: () -> Boolean = { false },
     private val functionOpened: (String) -> Unit = {},
     private val trackLink: (String) -> String? = { null },
+    private val widgetOpened: (String) -> Unit = {},
 ) {
     private val parcelState = MutableStateFlow(parcel)
     private val addState = MutableStateFlow(add)
@@ -1492,7 +1494,7 @@ class DeliveriesInbox(
      * reads, and last a friend's invitation, which [invitationLink] shows over everything. The app's parcel and
      * invitation links come by ParcelLinkActivity, which keeps them out of the window's intent; one sent to the window
      * itself comes here. Each is counted ([opened], `deep-link-open`), whatever it leads to, as the iPhone's analytics
-     * hear every `.onOpenURL`. Each is noted as the address seen last ([repeated], `LinkDeliveries.isRepeat`), and the
+     * hear every `.onOpenURL`, but for the widget's, counted as `widget-open` ([widgetOpened], [WidgetCounting]). Each is noted as the address seen last ([repeated], `LinkDeliveries.isRepeat`), and the
      * same again within a second isn't followed again where RootView's `open(_:)` would drop it: a parcel's link, a
      * friend, a link to a number, an invitation. The list's own routes, `parcel/<uuid>`, `parcels` and `add`, which
      * ParcelListView's `handleURL` follows unguarded, open again. One of the shortcuts on the app's icon opens one of
@@ -1507,7 +1509,8 @@ class DeliveriesInbox(
         }
         if (intent?.action != Intent.ACTION_VIEW) return
         val url = intent.dataString ?: return
-        opened()
+        // A tap on the widget counts as its own, by its spot ([WidgetCounting]).
+        WidgetCounting.spot(url)?.let(widgetOpened) ?: opened()
         val shortcut = LauncherShortcuts.shortcut(intent)
         shortcut?.let(shortcutUsed)
         AppFunctionLinks.function(intent)?.let(functionOpened)
@@ -1590,6 +1593,7 @@ class DeliveriesInbox(
             shortcutUsed: (String) -> Unit = {},
             functionOpened: (String) -> Unit = {},
             trackLink: (String) -> String? = { null },
+            widgetOpened: (String) -> Unit = {},
         ): DeliveriesInbox {
             val registry = activity.savedStateRegistry
             val saved = registry.consumeRestoredStateForKey(SAVED)
@@ -1598,7 +1602,7 @@ class DeliveriesInbox(
                 invitationLink, opened, saved?.getString(NOTIFIED_FRIEND)?.let(UUID::fromString), saved?.getString(NOTIFIED_LINK),
                 notificationOpened,
                 saved?.getString(ADD)?.let { AddLink(it, saved.getBoolean(ADD_SHORTCUT), saved.getBoolean(ADD_TRACK_LINK)) },
-                repeated, shortcutUsed, sharedDraftWaiting, functionOpened, trackLink,
+                repeated, shortcutUsed, sharedDraftWaiting, functionOpened, trackLink, widgetOpened,
             )
             registry.registerSavedStateProvider(SAVED) {
                 Bundle().apply {

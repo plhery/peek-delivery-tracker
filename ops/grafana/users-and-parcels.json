@@ -9396,6 +9396,129 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "row",
+      "id": 144,
+      "title": "The apps' widgets and versions",
+      "collapsed": false,
+      "gridPos": {
+        "x": 0,
+        "y": 551,
+        "w": 24,
+        "h": 1
+      },
+      "panels": []
+    },
+    {
+      "type": "timeseries",
+      "id": 145,
+      "title": "Home screen widget on the apps: placed, shown and used per day",
+      "description": "Peek's home screen widget on the iPhone, iPad and Mac, and on Android, each UTC day. Placed and Removed: widgets added or taken off since the app's last open, counted at its next open (none at its first count). Shown: days a placed widget drew its parcels, once a day and device, sent at the app's first open after the day is over. Parcel opened and Widget opened: taps on a parcel, or elsewhere on the widget, each opening the app; those count in place of a link opened (deep-link-open). The apps count it from their release after this panel. From Umami's widget-place, widget-remove, widget-show and widget-open events on the iPhone's and Android's properties; the Windows widget has its own panel.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 552,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "time_series",
+          "rawSql": "select date_trunc('day', e.created_at) as time,\n  case e.event_name when 'widget-place' then 'Placed' when 'widget-remove' then 'Removed' when 'widget-show' then 'Shown'\n    else case sp.string_value when 'parcel' then 'Parcel opened' else 'Widget opened' end end\n  || ' · ' || case e.website_id when 'ef8ea2c1-b395-41c1-ab00-b10fd719fb15' then 'iPhone, iPad and Mac' else 'Android' end as metric,\n  count(*) as value\nfrom website_event e\nleft join event_data sp on sp.website_event_id = e.event_id and sp.data_key = 'spot'\nwhere e.website_id in ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15', '799a2e1c-f13f-488f-8b79-60a4a53abdef') and e.event_type = 2\n  and $__timeFilter(e.created_at)\n  and e.event_name in ('widget-place', 'widget-remove', 'widget-show', 'widget-open')\ngroup by 1, 2\norder by 1, 2"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 0,
+            "showPoints": "always",
+            "spanNulls": true,
+            "axisSoftMin": 0,
+            "stacking": {
+              "mode": "none",
+              "group": "A"
+            },
+            "pointSize": 5
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "showLegend": true,
+          "displayMode": "list",
+          "placement": "bottom"
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      },
+      "interval": "1d"
+    },
+    {
+      "type": "table",
+      "id": 146,
+      "title": "App versions in use, last 7 days: opens and visitors by version",
+      "description": "Which builds readers run, over the last 7 days whatever the dashboard's range: the app's version and build on the iPhone, iPad, Mac and Android (\"1.42 (310)\"), the day the page was built on the web. Opens: app-open and app-foreground events; Visitors: Umami's own estimate of the visits behind them. Every event carries its version (data key version) from each app's release after this panel; earlier builds send none (Not sent). From Umami's three properties.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 560,
+        "w": 24,
+        "h": 9
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, app) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n)\nselect s.app as \"App\", coalesce(v.string_value, 'Not sent') as \"Version\",\n  count(*) as \"Opens\", count(distinct e.session_id) as \"Visitors, Umami's estimate\"\nfrom website_event e\njoin sites s on s.website_id = e.website_id\nleft join event_data v on v.website_event_id = e.event_id and v.data_key = 'version'\nwhere e.event_type = 2 and e.event_name in ('app-open', 'app-foreground') and e.created_at > now() - interval '7 days'\ngroup by 1, 2\norder by 1, 3 desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

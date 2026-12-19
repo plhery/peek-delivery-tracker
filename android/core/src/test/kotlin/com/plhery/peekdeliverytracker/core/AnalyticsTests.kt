@@ -1,6 +1,9 @@
 package com.plhery.peekdeliverytracker.core
 
 import java.io.IOException
+import java.time.Duration
+import java.time.Instant
+import java.time.ZoneId
 import java.util.UUID
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
@@ -64,6 +67,37 @@ class AnalyticsTests {
         assertNull(catalog.event("/api/push/preferences", "GET", null))
     }
 
+    /** As the iPhone's and the web's widgets count: a tap by its spot, placements by the change, the days it drew once each. */
+    @Test
+    fun theWidgetCountsItsTapsPlacementsAndDays() {
+        val id = UUID.randomUUID()
+        val parcel = "peekdeliverytracker://parcel/${id.uuidString}?${DeliveryWidgetList.marker}"
+        assertEquals("parcel", WidgetCounting.spot(parcel))
+        assertEquals(NativeRoute.Parcel(id), NativeRoute(parcel))
+        assertEquals("home", WidgetCounting.spot(DeliveryWidgetList.link))
+        assertEquals(NativeRoute.Parcels, NativeRoute(DeliveryWidgetList.link))
+        assertNull(WidgetCounting.spot("peekdeliverytracker://parcel/${id.uuidString}"))
+        assertNull(WidgetCounting.spot("peekdeliverytracker://parcels?from=widgets"))
+
+        assertEquals(emptyList<String>(), WidgetCounting.changes(2, null))
+        assertEquals(listOf("widget-place", "widget-place"), WidgetCounting.changes(2, 0))
+        assertEquals(List(5) { "widget-remove" }, WidgetCounting.changes(0, 9))
+        assertEquals(emptyList<String>(), WidgetCounting.changes(1, 1))
+
+        val store = DeliveryWidgetSharedStore(MemoryDefaults())
+        val zone = ZoneId.of("Europe/Paris")
+        val first = Instant.parse("2026-12-17T10:00:00Z")
+        val day = Duration.ofDays(1)
+        store.noteShown(first, zone)
+        store.noteShown(first.plusSeconds(3_600), zone)
+        store.noteShown(first + day, zone)
+        assertEquals(listOf("2026-12-17"), store.takeShownDays(first + day, zone))
+        assertEquals(emptyList<String>(), store.takeShownDays(first + day, zone))
+        assertEquals(listOf("2026-12-18"), store.takeShownDays(first + day.multipliedBy(2), zone))
+        for (offset in 0L until 20L) store.noteShown(first + day.multipliedBy(offset), zone)
+        assertEquals(14, store.takeShownDays(first + day.multipliedBy(30), zone).size)
+    }
+
     /** The device is the app's to read, so each platform is given; Android's take the place of the iPhone, iPad and Mac. */
     @Test
     fun payloadContainsOnlyFixedNamesAndDeviceMetadata() {
@@ -79,6 +113,13 @@ class AnalyticsTests {
         val fdroid = DeliveryAnalytics.payload(event, configuration, DeliveryAnalytics.Platform.Android, "en", DeliveryAnalytics.Store.Fdroid)
         assertEquals(setOf("platform", "store", "mode", "outcome"), fdroid["data"]!!.jsonObject.keys)
         assertEquals("fdroid", fdroid["data"]!!.jsonObject.string("store"))
+        // The app's version and build, as the iPhone's events carry them.
+        val versioned = DeliveryAnalytics.payload(
+            event, configuration, DeliveryAnalytics.Platform.Android, "en", DeliveryAnalytics.Store.Play, DeliveryAnalytics.versionLabel("1.42", "310"),
+        )
+        assertEquals("1.42 (310)", versioned["data"]!!.jsonObject.string("version"))
+        assertEquals("1.42", DeliveryAnalytics.versionLabel("1.42", ""))
+        assertNull(DeliveryAnalytics.versionLabel("", "310"))
         // A notification opened says what it was about.
         val opened = DeliveryAnalytics.payload(
             DeliveryAnalytics.Event("welcome", "notification-open", null, DeliveryAnalytics.Mode.Anonymous, spot = PushKind.EmailAdded.rawValue),
@@ -181,7 +222,7 @@ class AnalyticsTests {
         }
         assertEquals(
             """{"website":"$website","hostname":"delivery.example","url":"/deliveries","title":"deliveries","language":"fr-CH",""" +
-                """"browser":"Delivery Android","os":"Android OS","device":"mobile","data":{"platform":"android","store":"play","mode":"account"}}""",
+                """"browser":"Delivery Android","os":"Android OS","device":"mobile","data":{"platform":"android","store":"play","mode":"account","version":"1.2"}}""",
             view.json["payload"].toString(),
         )
         assertEquals("app-open", open.payload.string("name"))

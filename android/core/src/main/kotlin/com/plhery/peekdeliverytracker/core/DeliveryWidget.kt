@@ -103,8 +103,11 @@ data class DeliveryWidgetList(
     }
 
     companion object {
-        /** `link`: the deliveries, which the last line opens ([NativeRoute.Parcels]). */
-        const val link = "peekdeliverytracker://parcels"
+        /** What marks the widget's links, which the app counts as `widget-open` ([WidgetCounting]) and its routes leave aside. */
+        const val marker = "from=widget"
+
+        /** `link`: the deliveries, which the last line opens ([NativeRoute.Parcels]), marked as the widget's ([marker]). */
+        const val link = "peekdeliverytracker://parcels?$marker"
 
         /**
          * `layouts(count:size:)`: the layouts a widget tries for `count` parcels, the first that fits being the one it

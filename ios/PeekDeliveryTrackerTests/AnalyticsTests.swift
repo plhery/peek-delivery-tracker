@@ -47,7 +47,12 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual(payload["name"] as? String, "parcel-add")
         XCTAssertEqual((payload["data"] as? [String: String])?["platform"], DeliveryAnalytics.Platform.current.rawValue)
         XCTAssertEqual((payload["data"] as? [String: String])?["store"], "appstore")
-        XCTAssertEqual(Set((payload["data"] as? [String: String] ?? [:]).keys), ["platform", "store", "mode", "outcome"])
+        XCTAssertEqual(Set((payload["data"] as? [String: String] ?? [:]).keys), ["platform", "store", "mode", "outcome", "version"])
+        // The app's version and build, as Android's events carry them.
+        XCTAssertEqual((payload["data"] as? [String: String])?["version"], "\(AppConfiguration.version) (\(AppConfiguration.build))")
+        XCTAssertEqual(DeliveryAnalytics.versionLabel("1.42", build: "310"), "1.42 (310)")
+        XCTAssertEqual(DeliveryAnalytics.versionLabel("1.42", build: ""), "1.42")
+        XCTAssertNil(DeliveryAnalytics.versionLabel("", build: "310"))
         for (platform, device) in [(DeliveryAnalytics.Platform.iphone, "mobile"), (.ipad, "tablet"), (.mac, "desktop")] {
             let payload = DeliveryAnalytics.payload(.init(screen: "parcel", name: nil, outcome: nil, mode: .demo), configuration: configuration, platform: platform)
             XCTAssertEqual((payload["data"] as? [String: String])?["platform"], platform.rawValue)
@@ -61,6 +66,39 @@ final class AnalyticsTests: XCTestCase {
         XCTAssertEqual((opened["data"] as? [String: String])?["spot"], "email-added")
         XCTAssertTrue(configuration.valid(for: URL(string: "https://delivery.example")!))
         XCTAssertFalse(configuration.valid(for: URL(string: "https://another.example")!))
+    }
+
+    /// As the web counts its Windows widget: a widget's tap by its spot, placements by the change, the days it drew once each.
+    @MainActor func testTheWidgetsCountTheirTapsPlacementsAndDays() throws {
+        let id = UUID()
+        let parcel = try XCTUnwrap(URL(string: "peekdeliverytracker://parcel/\(id.uuidString)?\(DeliveryWidgetList.marker)"))
+        XCTAssertEqual(WidgetCounting.spot(of: parcel), "parcel")
+        XCTAssertEqual(NativeRoute(url: parcel), .parcel(id), "The marker leaves the route as it was")
+        XCTAssertEqual(WidgetCounting.spot(of: DeliveryWidgetList.link), "home")
+        XCTAssertNil(WidgetCounting.spot(of: try XCTUnwrap(URL(string: "peekdeliverytracker://parcel/\(id.uuidString)"))))
+        XCTAssertNil(WidgetCounting.spot(of: try XCTUnwrap(URL(string: "peekdeliverytracker://parcels?from=widgets"))))
+
+        XCTAssertEqual(WidgetCounting.changes(placed: 2, before: nil), [], "The first count only learns how many there are")
+        XCTAssertEqual(WidgetCounting.changes(placed: 2, before: 0), ["widget-place", "widget-place"])
+        XCTAssertEqual(WidgetCounting.changes(placed: 0, before: 9), Array(repeating: "widget-remove", count: 5))
+        XCTAssertEqual(WidgetCounting.changes(placed: 1, before: 1), [])
+
+        let suite = "widget-days-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let store = DeliveryWidgetSharedStore(defaults: defaults)
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = try XCTUnwrap(TimeZone(identifier: "Europe/Paris"))
+        let first = try XCTUnwrap(ISO8601DateFormatter().date(from: "2026-12-17T10:00:00Z"))
+        let day: TimeInterval = 86_400
+        store.noteShown(at: first, calendar: calendar)
+        store.noteShown(at: first + 3_600, calendar: calendar)
+        store.noteShown(at: first + day, calendar: calendar)
+        XCTAssertEqual(store.takeShownDays(before: first + day, calendar: calendar), ["2026-12-17"], "Today's waits until it is over")
+        XCTAssertEqual(store.takeShownDays(before: first + day, calendar: calendar), [])
+        XCTAssertEqual(store.takeShownDays(before: first + 2 * day, calendar: calendar), ["2026-12-18"])
+        for offset in 0..<20 { store.noteShown(at: first + Double(offset) * day, calendar: calendar) }
+        XCTAssertEqual(store.takeShownDays(before: first + 30 * day, calendar: calendar).count, 14)
     }
 
     @MainActor func testConfigurationRejectsCredentialsAndUnencryptedCollection() {

@@ -130202,6 +130202,22 @@
     ]
   },
   {
+    "input": "SWECN9999999970YQ",
+    "carrier": "shouwu",
+    "confidence": "high",
+    "candidates": [
+      "shouwu"
+    ]
+  },
+  {
+    "input": "SWECN99999999970YQ",
+    "carrier": "shouwu",
+    "confidence": "high",
+    "candidates": [
+      "shouwu"
+    ]
+  },
+  {
     "input": "SWECN999999999960YO",
     "carrier": "shouwu",
     "confidence": "high",
@@ -130211,6 +130227,14 @@
   },
   {
     "input": "SWECN999999999980YQ",
+    "carrier": "shouwu",
+    "confidence": "high",
+    "candidates": [
+      "shouwu"
+    ]
+  },
+  {
+    "input": "SWECN9999999999970YQ",
     "carrier": "shouwu",
     "confidence": "high",
     "candidates": [

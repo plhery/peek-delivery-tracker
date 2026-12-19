@@ -34376,6 +34376,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^SWECN\\d{12}YQ$",
         "confidence": "high"
+      },
+      {
+        "pattern": "^SWECN(?:\\d{10,11}|\\d{13})YQ$",
+        "confidence": "high"
       }
     ],
     "trackingSearchUrl": "https://admin.shshouwu.com/track.html"

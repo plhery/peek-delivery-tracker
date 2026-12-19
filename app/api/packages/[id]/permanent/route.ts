@@ -27,8 +27,8 @@ export const DELETE = apiRoute<PackageParameters>(async (context) => {
   if (!found) throw new HttpError(404, 'Package not found');
   const age = Date.now() - Date.parse(String(found.created_at ?? ''));
   const soon = age >= 0 && age < SOON_MS;
-  // Its stage is read before it goes, and only when it is logged: the package shape getPackage reads leaves it out.
-  const stage = soon ? await client.packageStage(String(found.id)).catch(() => null) : null;
+  // Its stage and how it was added are read before it goes, and only when it is logged: getPackage's shape leaves them out.
+  const facts = soon ? await client.deletedParcelFacts(String(found.id)).catch(() => null) : null;
   // A parcel merged into another still answers to its old id: delete the one found.
   if (!await client.deletePackage(String(found.id))) throw new HttpError(404, 'Package not found');
   // A parcel an email added from a doubtful code (toVerify.ts) its reader deleted before any scan confirmed it.
@@ -37,7 +37,8 @@ export const DELETE = apiRoute<PackageParameters>(async (context) => {
   if (soon) {
     logOperationalEvent('parcel_deleted_soon', {
       user_id: requireUser(context).id, package_id: String(found.id), minutes: Math.round(age / 60_000),
-      carrier: String(found.carrier ?? 'unknown'), stage: stage ?? 'unknown',
+      carrier: String(found.carrier ?? 'unknown'), stage: facts?.stage ?? 'unknown', added_by: facts?.addedBy ?? 'unknown',
+      ...facts?.addedByAssistant ? { added_by_assistant: facts.addedByAssistant } : {},
     });
   }
   return json({ ok: true });

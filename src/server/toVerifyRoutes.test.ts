@@ -52,7 +52,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseUserClient.prototype, 'setPackageDelivered').mockResolvedValue(undefined);
   vi.spyOn(SupabaseUserClient.prototype, 'changePackageCarrier').mockResolvedValue(true);
   vi.spyOn(SupabaseUserClient.prototype, 'deletePackage').mockResolvedValue(true);
-  vi.spyOn(SupabaseUserClient.prototype, 'packageStage').mockResolvedValue('pending');
+  vi.spyOn(SupabaseUserClient.prototype, 'deletedParcelFacts').mockResolvedValue({ stage: 'pending', addedBy: 'email', addedByAssistant: null });
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -113,15 +113,24 @@ it('logs a parcel deleted within a day of its add, without its number, for the e
   const deletedSoon = () => logged.mock.calls.filter(([event]) => event === 'parcel_deleted_soon').map(([, fields]) => fields);
   const added = (hoursAgo: number) => vi.spyOn(SupabaseUserClient.prototype, 'getPackage')
     .mockResolvedValue({ ...parcel, created_at: new Date(Date.now() - hoursAgo * 3_600_000).toISOString() });
-  // The package shape getPackage reads has no current_stage: the stage is read on its own, before the delete.
-  const stage = vi.spyOn(SupabaseUserClient.prototype, 'packageStage').mockResolvedValue('in_transit');
+  // The package shape getPackage reads has no current_stage nor added_by: they are read on their own, before the delete.
+  const facts = vi.spyOn(SupabaseUserClient.prototype, 'deletedParcelFacts')
+    .mockResolvedValue({ stage: 'in_transit', addedBy: 'assistant', addedByAssistant: 'chatgpt' });
   added(2);
   expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
-  expect(deletedSoon()).toEqual([{ user_id: userId, package_id: packageId, minutes: 120, carrier: 'dhl-express', stage: 'in_transit' }]);
-  expect(stage).toHaveBeenCalledExactlyOnceWith(packageId);
+  expect(deletedSoon()).toEqual([{
+    user_id: userId, package_id: packageId, minutes: 120, carrier: 'dhl-express', stage: 'in_transit', added_by: 'assistant',
+    added_by_assistant: 'chatgpt',
+  }]);
+  expect(facts).toHaveBeenCalledExactlyOnceWith(packageId);
   added(30);
   expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
   expect(deletedSoon()).toHaveLength(1);
-  expect(stage).toHaveBeenCalledOnce();
+  expect(facts).toHaveBeenCalledOnce();
+  // A parcel added before added_by was kept says so as unknown, and only an assistant's add names its kind.
+  facts.mockResolvedValueOnce({ stage: 'pending', addedBy: null, addedByAssistant: null });
+  added(1);
+  expect((await call(deleteForever, 'DELETE', undefined, '/permanent')).status).toBe(200);
+  expect(deletedSoon()[1]).toEqual({ user_id: userId, package_id: packageId, minutes: 60, carrier: 'dhl-express', stage: 'pending', added_by: 'unknown' });
   expect(JSON.stringify(logged.mock.calls)).not.toContain(parcel.tracking_number);
 });

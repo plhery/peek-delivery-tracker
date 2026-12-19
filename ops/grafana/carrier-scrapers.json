@@ -1031,7 +1031,7 @@
       "type": "timeseries",
       "id": 101,
       "title": "Provider calls by purpose, hourly",
-      "description": "Lookups sent to the universal providers per hour, from Prometheus, by why they were sent: to name a number's carrier before one is filed (the preflight of the Add sheet and of a carrier check), or to follow a parcel. A check of a parcel filed under no carrier asks them to name it too, and counts here under following a parcel: the panel beside counts those per day, by the number's age. The counters restart with each deploy. Whatever the carrier filter.",
+      "description": "Lookups sent to the universal providers per hour, from Prometheus, by why they were sent: to name a number's carrier before one is filed (the preflight of the Add sheet and of a carrier check), or to follow a parcel. Most naming calls are not in the first line: a check of a parcel filed under no carrier asks the providers to name it too, and counts here under following a parcel; the panel beside counts those per day, by the number's age. The counters restart with each deploy. Whatever the carrier filter.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
       "gridPos": {"x": 0, "y": 49, "w": 12, "h": 8},
       "interval": "1h",
@@ -1064,11 +1064,11 @@
         "overrides": [
           {
             "matcher": {"id": "byName", "options": "recognition"},
-            "properties": [{"id": "displayName", "value": "Naming the carrier"}, {"id": "color", "value": {"mode": "fixed", "fixedColor": "#c98500"}}]
+            "properties": [{"id": "displayName", "value": "Naming before filing (Add sheet, carrier checks)"}, {"id": "color", "value": {"mode": "fixed", "fixedColor": "#c98500"}}]
           },
           {
             "matcher": {"id": "byName", "options": "tracking"},
-            "properties": [{"id": "displayName", "value": "Following a parcel"}]
+            "properties": [{"id": "displayName", "value": "Following a parcel, unfiled ones' naming included"}]
           }
         ]
       },
@@ -1078,7 +1078,7 @@
       "type": "timeseries",
       "id": 110,
       "title": "Naming calls of parcels with no carrier, per day, by the number's age",
-      "description": "Lookups that checks of parcels filed under no carrier sent to the universal providers each full UTC day, asking them to name the carrier, by the parcel's age at the check: its first day, days 1–3, days 3–7, a week and more. The Add sheet's own naming lookups belong to no check: they are the \"Naming the carrier\" bars beside. From metrics.naming_calls_daily, which supabase/migrations/20261214020000_naming_calls_by_age.sql defines.",
+      "description": "Lookups that checks of parcels filed under no carrier sent to the universal providers each full UTC day, asking them to name the carrier, by the parcel's age at the check: its first day, days 1–3, days 3–7, a week and more. The Add sheet's own naming lookups belong to no check: they are the \"Naming before filing\" line beside. From metrics.naming_calls_daily, which supabase/migrations/20261214020000_naming_calls_by_age.sql defines.",
       "datasource": {"type": "grafana-postgresql-datasource", "uid": "${metrics}"},
       "gridPos": {"x": 12, "y": 49, "w": 12, "h": 8},
       "targets": [

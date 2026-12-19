@@ -1306,13 +1306,17 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const stage = currentStage(parcel.events, parcel.returnHeld) ?? 'pending';
     // Whether an email added it from a doubtful code no scan confirmed yet (toVerify.ts): the mark goes with the parcel.
     const doubtful = await service.clearToVerify(caller.userId, parcel.id).catch(() => false);
+    const soon = age >= 0 && age < DELETED_SOON_MS;
+    // How it came into the account, read before it goes, and only when it is logged.
+    const facts = soon ? await service.deletedParcelFacts(parcel.id).catch(() => null) : null;
     if (!await service.deleteAccountPackage(caller.userId, parcel.id)) return refusal(NO_PARCEL);
     // As the app's Delete counts and logs it (app/api/packages/[id]/permanent): a doubtful parcel its reader deleted, and
     // one deleted within a day of its add, which may have been added wrongly.
     if (doubtful) recordEmailDoubtfulParcel('reader_deleted');
-    if (age >= 0 && age < DELETED_SOON_MS) {
+    if (soon) {
       logOperationalEvent('parcel_deleted_soon', {
         user_id: caller.userId, package_id: parcel.id, minutes: Math.round(age / 60_000), carrier: parcel.carrier, stage,
+        added_by: facts?.addedBy ?? 'unknown', ...facts?.addedByAssistant ? { added_by_assistant: facts.addedByAssistant } : {},
         assistant: caller.assistant,
       });
     }

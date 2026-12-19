@@ -631,10 +631,17 @@ export class SupabaseClient {
     })}`))[0] ?? null;
   }
 
-  /** A parcel's stored stage, read on its own: the API's package shape does not carry it. */
-  async packageStage(packageId: string): Promise<string | null> {
-    const row = rows(await this.request(`/rest/v1/packages?${query({ select: 'current_stage', id: `eq.${packageId}`, limit: '1' })}`))[0];
-    return typeof row?.current_stage === 'string' ? row.current_stage : null;
+  /**
+   * What a parcel deleted soon after its add is logged with (`parcel_deleted_soon`), read on its own before it goes: its
+   * stored stage and how it came into its account (`added_by`, with the assistant's kind), which the API's package shape
+   * does not carry. Null where the row says nothing: parcels added before `added_by` was kept say nothing of it.
+   */
+  async deletedParcelFacts(packageId: string): Promise<{ stage: string | null; addedBy: string | null; addedByAssistant: string | null }> {
+    const row = rows(await this.request(`/rest/v1/packages?${query({
+      select: 'current_stage,added_by,added_by_assistant', id: `eq.${packageId}`, limit: '1',
+    })}`))[0];
+    const text = (value: unknown) => typeof value === 'string' ? value : null;
+    return { stage: text(row?.current_stage), addedBy: text(row?.added_by), addedByAssistant: text(row?.added_by_assistant) };
   }
 
   async getPackageByTrackingNumber(trackingNumber: string): Promise<JsonObject | null> {

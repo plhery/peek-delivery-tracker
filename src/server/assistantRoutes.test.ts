@@ -108,6 +108,7 @@ beforeEach(() => {
   vi.spyOn(service, 'accountTimeZone').mockResolvedValue(Intl.DateTimeFormat().resolvedOptions().timeZone);
   vi.spyOn(service, 'accountShowsPeekAi').mockResolvedValue(true);
   vi.spyOn(service, 'clearToVerify').mockResolvedValue(false);
+  vi.spyOn(service, 'deletedParcelFacts').mockResolvedValue({ stage: null, addedBy: null, addedByAssistant: null });
   vi.spyOn(service, 'accountPackageShared').mockResolvedValue(false);
   // list_parcels lists the account's orders and shop waits too: none unless a test keeps some with orders().
   const request = service.request;
@@ -1617,12 +1618,17 @@ describe('the MCP endpoint', () => {
     vi.spyOn(service, 'deleteAccountPackage').mockResolvedValue(true);
     vi.mocked(service.clearToVerify).mockResolvedValueOnce(true);
     vi.mocked(recordEmailDoubtfulParcel).mockClear();
+    vi.mocked(service.deletedParcelFacts).mockResolvedValueOnce({ stage: 'in_transit', addedBy: 'email', addedByAssistant: null });
 
     expect((await call(connect(['parcels:edit']), 'delete_parcel', { parcel: UPS, trackingNumber: UPS })).result!.structuredContent)
       .toMatchObject({ deleted: true, note: null });
     expect(recordEmailDoubtfulParcel).toHaveBeenCalledExactlyOnceWith('reader_deleted');
     const logged = vi.mocked(console.log).mock.calls.flat().map(String).find((line) => line.includes('parcel_deleted_soon'));
-    expect(JSON.parse(logged!)).toMatchObject({ user_id: userId, package_id: parcel.id, minutes: 120, carrier: 'ups', stage: 'in_transit' });
+    expect(JSON.parse(logged!)).toMatchObject({
+      user_id: userId, package_id: parcel.id, minutes: 120, carrier: 'ups', stage: 'in_transit', added_by: 'email',
+    });
+    expect(JSON.parse(logged!)).not.toHaveProperty('added_by_assistant');
+    expect(service.deletedParcelFacts).toHaveBeenCalledWith(parcel.id);
     expect(logged).not.toContain(UPS);
   });
 

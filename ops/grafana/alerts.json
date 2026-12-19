@@ -170,6 +170,31 @@
       "execErrState": "KeepLast",
       "summary": "The static residential plan has under 5 days of data left at the last day's pace and would run out before its cycle ends, or the host stopped counting it.",
       "description": "The browsers that read carriers from static residential addresses reach them through relays on the host, which count each tunnel's bytes by host. The host's job (peek-static-egress-metrics, every minute) adds them up with an allowance for the provider's own overhead and publishes peek_static_plan_cycle_used_bytes, peek_static_plan_cap_bytes, peek_static_plan_cycle_end_timestamp_seconds and the counter peek_static_plan_bytes_total. The rule fires when what is left lasts under 5 days at the last day's rate and that rate would spend it before the cycle ends; then raise the plan or cut what the relays' peek_static_relay_bytes_total shows by host. It also fires when the job has not run for 30 minutes or its series are missing. Compare the provider's own usage figure from time to time and set it with peek-static-egress-metrics --set-used <GB>."
+    },
+    {
+      "uid": "peek-browser-refresh-failed",
+      "title": "Peek browser refresh failed",
+      "datasource": "prometheus",
+      "expr": "(1 - min(peek_browser_host_refresh_last_run_success)) or vector(0)",
+      "for": "0s",
+      "severity": "warning",
+      "noDataState": "OK",
+      "execErrState": "KeepLast",
+      "summary": "The weekly rebuild of the carrier browsers on the newest Chrome failed; they still run the previous image.",
+      "description": "Every week the production host rebuilds the image of the Chrome browsers that read carriers on the newest google-chrome-stable, with the scraper and playwright-core versions Peek runs, checks that Chrome starts sandboxed in it, then moves the browser containers to it one at a time and moves them all back if one fails (delivery-tracker-browser-refresh). peek_browser_host_refresh_last_run_success is 0 after a failed run, its step label saying where it stopped: versions, build, sandbox or rollout. Read the journal of delivery-tracker-browser-refresh.service and start it again once fixed. It clears when a run succeeds; \"Peek browsers not refreshed\" reaches the user if none does for 16 days."
+    },
+    {
+      "uid": "peek-browsers-not-refreshed",
+      "title": "Peek browsers not refreshed",
+      "datasource": "prometheus",
+      "expr": "absent(peek_browser_host_refresh_last_success_timestamp_seconds) or ((time() - max(peek_browser_host_refresh_last_success_timestamp_seconds)) > bool 1382400)",
+      "for": "1h",
+      "severity": "warning",
+      "notify": "user",
+      "noDataState": "Alerting",
+      "execErrState": "KeepLast",
+      "summary": "The carrier browsers have run the same Chrome for over 16 days: two weekly refreshes failed or did not run.",
+      "description": "The Chrome browsers that read carriers on the production host face carrier pages all day, so they move to the newest google-chrome-stable every week (delivery-tracker-browser-refresh.timer). This fires when no refresh moved them all for 16 days, or the series is missing. Look at \"Peek browser refresh failed\" and the journal of delivery-tracker-browser-refresh.service, check that the timer is active, and run the service again."
     }
   ]
 }

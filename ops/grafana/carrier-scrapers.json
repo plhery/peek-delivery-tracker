@@ -4335,6 +4335,83 @@
           }
         }
       ]
+    },
+    {
+      "type": "row",
+      "id": 118,
+      "title": "Carrier browsers",
+      "collapsed": true,
+      "gridPos": {"x": 0, "y": 240, "w": 24, "h": 1},
+      "panels": [
+        {
+          "type": "stat",
+          "id": 119,
+          "title": "Since the browsers' Chrome was refreshed",
+          "description": "The Chrome browsers on the production host that read carriers are rebuilt every week on the newest google-chrome-stable and moved to it one at a time (delivery-tracker-browser-refresh). Time since a refresh last moved them all; orange once a weekly run is missed, red from 16 days, where \"Peek browsers not refreshed\" reaches the user.",
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "gridPos": {"x": 0, "y": 241, "w": 8, "h": 5},
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "time() - max(peek_browser_host_refresh_last_success_timestamp_seconds)",
+              "legendFormat": "Since the last refresh",
+              "instant": true,
+              "datasource": {"type": "prometheus", "uid": "${datasource}"}
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "unit": "dtdurations",
+              "noValue": "No refresh yet",
+              "color": {"mode": "thresholds"},
+              "thresholds": {"mode": "absolute", "steps": [{"color": "green", "value": null}, {"color": "orange", "value": 691200}, {"color": "red", "value": 1382400}]},
+              "min": 0
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+            "colorMode": "value",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "textMode": "value",
+            "wideLayout": true
+          }
+        },
+        {
+          "type": "stat",
+          "id": 120,
+          "title": "Chrome in each browser",
+          "description": "The Chrome version each browser container on the production host runs, as the last refresh found it.",
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "gridPos": {"x": 8, "y": 241, "w": 16, "h": 5},
+          "targets": [
+            {
+              "refId": "A",
+              "expr": "max by (service, version) (peek_browser_host_chrome_info)",
+              "legendFormat": "{{service}}: Chrome {{version}}",
+              "instant": true,
+              "datasource": {"type": "prometheus", "uid": "${datasource}"}
+            }
+          ],
+          "fieldConfig": {
+            "defaults": {
+              "noValue": "No refresh yet",
+              "color": {"mode": "thresholds"},
+              "thresholds": {"mode": "absolute", "steps": [{"color": "text", "value": null}]}
+            },
+            "overrides": []
+          },
+          "options": {
+            "reduceOptions": {"calcs": ["lastNotNull"], "fields": "", "values": false},
+            "colorMode": "none",
+            "graphMode": "none",
+            "justifyMode": "center",
+            "textMode": "name",
+            "wideLayout": true
+          }
+        }
+      ]
     }
   ]
 }

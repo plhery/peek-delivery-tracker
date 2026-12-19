@@ -5,7 +5,10 @@ Supabase (Auth, PostgREST, Postgres 16+) and HTTPS. To run one of your own, star
 [Self-hosting](SELF-HOSTING.md); this page has the optional services, how a server shuts down and
 moves, and how Peek's own site is built, deployed and run. The Docker image uses Debian across
 its build and runtime stages, installs Chromium for tracking, and reaps browser helper
-processes with Tini. Update the image and deploy it to change the browser runtime.
+processes with Tini. Update the image and deploy it to change the browser runtime. Peek's own
+server sets `TRACKING_CHROMIUM_CDP_URL` instead: its browser lookups go to a sandboxed Chrome in
+a container of its own on the host, rebuilt on the newest Chrome every week, and the image's
+Chromium does not run there.
 The official instance runs at
 `https://peektracker.com`, behind Cloudflare.
 

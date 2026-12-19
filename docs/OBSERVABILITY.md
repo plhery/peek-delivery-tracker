@@ -1612,7 +1612,9 @@ at the top. It opens on the carrier goals, the universal providers, the carriers
 tracking quality, with the scrapers' state in one line of tiles; the rows below, collapsed,
 hold these panels. Its "Silent carriers" table lists carriers with lookups last week but none in two
 days: silence isn't success. Its "Review signals" row counts what the hourly review lists.
-The "Deploys" toggle marks app restarts, where the counters start again.
+The "Deploys" toggle marks app restarts, where the counters start again. Its "Carrier
+browsers" row shows the Chrome each of the host's browsers runs and the time since the weekly
+refresh last moved them to the newest.
 
 The dashboards in `ops/grafana` are the source. After changing one, run
 `npm run grafana:dashboards` to see which dashboards and panels differ in Grafana, then
@@ -1721,7 +1723,7 @@ evaluates every minute, in its "Peek alerts" folder. Since 2026-10-26 Grafana's 
 notification policy sends alerts to `grafana-only`, a contact point that sends nothing, so
 most fire in Grafana only. A rule with `"notify": "user"` in the file gets the label
 `notify=user`, and only those reach the `telegram-paul` contact point, grouped by alert name.
-Here those are **Peek down for 15 minutes** and **Peek static plan data**. Sentry already reports each error, each
+Here those are **Peek down for 15 minutes**, **Peek static plan data** and **Peek browsers not refreshed**. Sentry already reports each error, each
 carrier or provider outage, and a scheduled sync that is missed, fails or passes its
 30-minute limit (its cron monitors). The rules cover what none of those show:
 
@@ -1782,6 +1784,12 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
   allowance for the provider's own overhead, into `peek_static_plan_cycle_used_bytes` beside
   the plan's cap and the cycle's end. Raise the plan, or cut the hosts the relays show. It
   also fires when the job has stopped for 30 minutes or its series are missing.
+- **Peek browser refresh failed**: the weekly job on the host that rebuilds the carrier
+  browsers' image on the newest Chrome, checks that Chrome starts sandboxed in it and moves the
+  browsers to it one at a time failed, and they stay on the previous image.
+  `peek_browser_host_refresh_last_run_success` is 0, its `step` saying where the run stopped.
+- **Peek browsers not refreshed**: no refresh has moved the browsers to a new image for 16
+  days, two weekly runs, or its series is missing; it reaches the user.
 
 Each threshold sits above what ordinary days reach; a future scan alerts every time, as each
 is a fault to fix. The database rules read

@@ -1624,6 +1624,9 @@ enum class ParcelMenuItem {
     /** The help page of the parcel's carrier, as its quiet note links it; its title names the carrier. */
     ContactCarrier,
 
+    /** The shop's order page Peek keeps for its owner's parcel, read when pressed; its title names the shop where it has one. */
+    ShopPage,
+
     /** "Report a problem": the question under the page's history, held back by its reader's answer, opened again. */
     ReportProblem;
 
@@ -1642,12 +1645,19 @@ enum class ParcelMenuItem {
             Restore -> "detail.restore"
             Delete -> "detail.delete"
             ContactCarrier -> "detail.contactCarrier"
+            ShopPage -> "shopPage.open"
             ReportProblem -> "feedback.report"
         }
 
-    /** The values its title fills in: the name of the `carrier` whose support it leads to. */
-    fun titleValues(carrier: String?): Map<String, String> =
-        if (this == ContactCarrier && carrier != null) mapOf("carrier" to carrier) else emptyMap()
+    /** Its title's key where the parcel names its `shop` or none: the shop's page says "the shop" without one. */
+    fun titleKey(shop: String?): String = if (this == ShopPage && shop == null) "shopPage.openPlain" else titleKey
+
+    /** The values its title fills in: the name of the `carrier` whose support it leads to, or of the `shop` whose page it opens. */
+    fun titleValues(carrier: String?, shop: String? = null): Map<String, String> = when {
+        this == ContactCarrier && carrier != null -> mapOf("carrier" to carrier)
+        this == ShopPage && shop != null -> mapOf("shop" to shop)
+        else -> emptyMap()
+    }
 
     val symbol: String
         get() = when (this) {
@@ -1664,6 +1674,7 @@ enum class ParcelMenuItem {
             Restore -> "arrow.uturn.backward"
             Delete -> "trash"
             ContactCarrier -> "envelope"
+            ShopPage -> "storefront"
             ReportProblem -> "exclamationmark.circle"
         }
 
@@ -1678,7 +1689,8 @@ enum class ParcelMenuItem {
          * the support of a carrier with a help page (`help`), and opens again the question its reader answered while
          * it waits for the parcel's next update (`report`). The parcel's own note follows its name, on every parcel
          * but one read through someone else's link that the service still keeps. The page marks its reader's `own`
-         * parcel as delivered, or takes the mark back ([deliveredMarkItem]), beside its archive.
+         * parcel as delivered, or takes the mark back ([deliveredMarkItem]), beside its archive. It opens the shop's
+         * order page Peek keeps for the account's own parcel (`shopPage`) after its carrier's support.
          */
         fun menu(
             parcel: Parcel,
@@ -1688,6 +1700,7 @@ enum class ParcelMenuItem {
             help: Boolean = false,
             report: Boolean = false,
             own: Boolean = false,
+            shopPage: Boolean = false,
         ): List<List<ParcelMenuItem>> {
             val named = listOf(Rename) + (if (reader && !frozen) emptyList() else listOf(if (parcel.hasNote) EditNote else AddNote))
             val changes = if (reader || frozen) {
@@ -1697,7 +1710,11 @@ enum class ParcelMenuItem {
             }
             return (if (onCard) listOf(listOf(Open)) else emptyList()) +
                 listOf(
-                    changes + (if (help) listOf(ContactCarrier) else emptyList()) + (if (report) listOf(ReportProblem) else emptyList()),
+                    changes + listOfNotNull(
+                        ContactCarrier.takeIf { help },
+                        ShopPage.takeIf { shopPage && !onCard && !reader && !frozen },
+                        ReportProblem.takeIf { report },
+                    ),
                     listOfNotNull(parcel.deliveredMarkItem(own && !onCard && !reader && !frozen), if (parcel.isArchived) Restore else Archive),
                     listOf(Delete),
                 )

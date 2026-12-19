@@ -52,6 +52,7 @@ import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
 import com.plhery.peekdeliverytracker.core.api.ShopLinkRequest
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
+import com.plhery.peekdeliverytracker.core.api.ShopPageResponse
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPageSampleResponse
 import com.plhery.peekdeliverytracker.core.api.ShopReadResultRequest
@@ -520,6 +521,21 @@ class DeliveryApiClient(
     /** Removes an order. One already gone (404) counts as done. */
     suspend fun removeOrder(id: UUID) {
         rawRequest("$ORDERS/${id.toString().lowercase()}", "DELETE", missing = 404)
+    }
+
+    /**
+     * The shop's order page Peek keeps for the account's parcel [id] ([ShopPageResponse]), or null where it keeps none
+     * (404). The page shows the buyer's name and address: it is read when its reader asks, opened, and kept nowhere.
+     */
+    suspend fun packageShopPage(id: UUID): String? = shopPage("/api/packages/${id.uuidString}/shop-page")
+
+    /** The shop's order page Peek keeps for the account's order [id], as [packageShopPage] reads a parcel's. */
+    suspend fun orderShopPage(id: UUID): String? = shopPage("$ORDERS/${id.toString().lowercase()}/shop-page")
+
+    private suspend fun shopPage(path: String): String? {
+        val response = rawRequest(path, missing = 404)
+        if (response.statusCode == 404) return null
+        return decodeAnswer(ShopPageResponse.serializer(), response.body).url
     }
 
     suspend fun rename(id: UUID, label: String): Parcel = request(

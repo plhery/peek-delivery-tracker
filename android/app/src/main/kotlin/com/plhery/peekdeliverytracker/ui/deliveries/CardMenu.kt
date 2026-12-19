@@ -604,12 +604,13 @@ internal fun MenuItems(
     choose: (ParcelMenuItem) -> Unit,
     first: AccessibilityFocus,
     carrier: String? = null,
+    shop: String? = null,
 ) {
     items.forEachIndexed { index, group ->
         if (index > 0) MenuSeparator()
         for (item in group) {
             MenuItemRow(
-                item, shortcuts, choose, carrier,
+                item, shortcuts, choose, carrier, shop,
                 enabled = !(busy && item == ParcelMenuItem.Delete),
                 modifier = if (item == items.first().first()) Modifier.accessibilityFocus(first) else Modifier,
             )
@@ -623,13 +624,14 @@ private fun MenuItemRow(
     shortcuts: Boolean,
     choose: (ParcelMenuItem) -> Unit,
     carrier: String?,
+    shop: String?,
     enabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
     val localizer = LocalLocalizer.current
     val type = PeekTheme.type
     val colors = PeekTheme.colors
-    val title = localizer.text(item.titleKey, item.titleValues(carrier))
+    val title = localizer.text(item.titleKey(shop), item.titleValues(carrier, shop))
     val key = if (shortcuts) item.shortcutLabel else null
     // The menu's words and symbols are vibrant on its glass: the label a shade lighter, a disabled item's fainter.
     val ink = if (enabled) colors.label.copy(alpha = 0.8f) else colors.tertiaryLabel
@@ -720,14 +722,14 @@ private fun menuFont(): TextStyle = PeekTheme.type.let { it.fixed(IosTextStyle.B
  * its longest title or keys need on one line, up to `room`; past that, its titles wrap between words.
  */
 @Composable
-internal fun parcelMenuWidth(items: List<List<ParcelMenuItem>>, shortcuts: Boolean, room: Float, carrier: String? = null): Float {
+internal fun parcelMenuWidth(items: List<List<ParcelMenuItem>>, shortcuts: Boolean, room: Float, carrier: String? = null, shop: String? = null): Float {
     val density = LocalDensity.current
     val narrow = with(density) { MENU_WIDTH.toPx() }
     if (!PeekTheme.dynamicTypeSize.isAccessibilitySize) return narrow
     val localizer = LocalLocalizer.current
     val font = menuFont()
     val measurer = rememberTextMeasurer()
-    val words = items.flatten().flatMap { listOfNotNull(localizer.text(it.titleKey, it.titleValues(carrier)), it.shortcutLabel.takeIf { shortcuts }) }
+    val words = items.flatten().flatMap { listOfNotNull(localizer.text(it.titleKey(shop), it.titleValues(carrier, shop)), it.shortcutLabel.takeIf { shortcuts }) }
     val widest = words.maxOfOrNull { measurer.measure(it, font, maxLines = 1, softWrap = false).size.width } ?: 0
     val chrome = with(density) { (ROW_START + PeekTheme.type.menuSymbolColumn() + SYMBOL_GAP + ROW_END).toPx() }
     return (widest + chrome).coerceIn(narrow, max(narrow, room))

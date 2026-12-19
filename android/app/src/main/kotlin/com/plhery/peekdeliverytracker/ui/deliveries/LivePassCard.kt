@@ -96,6 +96,8 @@ import com.plhery.peekdeliverytracker.core.reason
 import com.plhery.peekdeliverytracker.core.refusedPostcode
 import com.plhery.peekdeliverytracker.core.roundOver
 import com.plhery.peekdeliverytracker.core.scheduledDelivery
+import com.plhery.peekdeliverytracker.core.shopPageReason
+import com.plhery.peekdeliverytracker.core.shopSays
 import com.plhery.peekdeliverytracker.core.showsMoreWithPhoneDigits
 import com.plhery.peekdeliverytracker.core.showsMoreWithPostcode
 import com.plhery.peekdeliverytracker.core.writtenAheadStep
@@ -159,7 +161,7 @@ internal class PassBell(
  * - The carrier the app swapped from, one parcel under two numbers ([SameParcelNotice]) where `sameParcel` asks, and what
  *   the parcel's carrier needs (B-S73, B-S74) where it is the reader's to change. The name, which a tap renames (B-G01), beside the stamp; the sender and who delivers; the postcode the
  *   carrier refused or couldn't check (B-ST09), and that the carrier shows more with one, or else with the last 4
- *   digits of a phone; the status and its date;
+ *   digits of a phone; the status, the shop's word on where it stands apart from the carrier's ([shopSays]), and its date;
  *   that the sender still has it; what the carrier waits on; that the scans are made up (B-ST11); the journey's steps.
  *
  * `atlas` is null until it is read, `sample` is the made-up parcel nothing on can change or share, `readerLink`
@@ -174,7 +176,8 @@ internal class PassBell(
  * TalkBack going back to the share button, `onTrackSuggested` Add with the number a mistyped one's note suggests,
  * `sameParcel` the answers about one parcel under two numbers, `onPromptShown` counts a note counted as it shows,
  * `onPostcodeAskShown` the postcode a guest's page asks its owner for, by why ([postcodeAsk]), as the website counts it,
- * and `onShopShown` the pill naming the parcel's shop by its carrier, by shop ([reason]).
+ * `onShopShown` the pill naming the parcel's shop by its carrier, by shop ([reason]), and `onShopStageShown` the line with
+ * the shop's word, by shop ([shopPageReason]).
  *
  * `peekAiDoubt`, Peek AI's doubt on the carrier's date as TalkBack hears it ("Peek AI: maybe later",
  * `parcelPeekAiDoubt`): its "?" after the date the pass gives, while the reader shows Peek AI.
@@ -207,6 +210,7 @@ internal fun LivePassCard(
     onPostcodeAskShown: ((reason: String) -> Unit)? = null,
     check: ParcelCheck = ParcelCheck.None,
     onShopShown: ((reason: String) -> Unit)? = null,
+    onShopStageShown: ((reason: String) -> Unit)? = null,
 ) {
     val localizer = LocalLocalizer.current
     val language = LocalLanguage.current
@@ -245,6 +249,10 @@ internal fun LivePassCard(
     val hang = remember { PassHang() }
     val shopReason = shop?.reason
     if (shopReason != null && onShopShown != null) LaunchedEffect(parcel.id, shopReason) { onShopShown(shopReason) }
+    // The shop's word on where it stands, before its carrier's first scan or once cancelled: none on a copy Peek no longer updates.
+    val shopSays = if (frozen) null else localizer.shopSays(parcel)
+    val shopStageReason = shopPageReason(shop).takeIf { shopSays != null }
+    if (shopStageReason != null && onShopStageShown != null) LaunchedEffect(parcel.id, shopStageReason) { onShopStageShown(shopStageReason) }
     val globeFocus = remember { AccessibilityFocus() }
     val nameFocus = remember { AccessibilityFocus() }
     val marksFocus = remember { AccessibilityFocus() }
@@ -485,6 +493,10 @@ internal fun LivePassCard(
                     color = ink,
                     style = type.subheadline.sfLines(),
                 )
+                // The shop's word, muted under the carrier's: never one of its steps.
+                shopSays?.let {
+                    Text(it, Modifier.testTag(PAGE_SHOP_STAGE), color = secondary, style = type.caption.sfLines())
+                }
                 if (check == ParcelCheck.Slow) {
                     Text(
                         localizer.text("check.still", mapOf("carrier" to carrier)),

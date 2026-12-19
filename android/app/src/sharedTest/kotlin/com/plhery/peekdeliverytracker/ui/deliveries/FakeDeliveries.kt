@@ -670,6 +670,24 @@ class FakeDeliveries(
         return shopLinkAnswer ?: throw DeliveryApiError.ServiceFailed(500)
     }
 
+    /**
+     * The shop's order page each parcel or order has (`shop_page`), as the server reads it for the account: its link, or
+     * none (404); [shopPageFailure] fails the reads while set. The ids read, in order.
+     */
+    val keptShopPages = mutableMapOf<UUID, String>()
+    var shopPageFailure: Exception? = null
+    val shopPageReads = mutableListOf<UUID>()
+
+    override suspend fun parcelShopPage(parcel: Parcel): String? = readShopPage(parcel.id)
+
+    override suspend fun orderShopPage(orderId: UUID): String? = readShopPage(orderId)
+
+    private fun readShopPage(id: UUID): String? {
+        shopPageReads += id
+        shopPageFailure?.let { throw it }
+        return keptShopPages[id]
+    }
+
     override fun viewerLink(parcel: Parcel): String? = viewerLinks[parcel.id]
 
     /**

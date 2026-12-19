@@ -42,6 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -54,11 +55,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
+import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.ExperimentalPalette
 import com.plhery.peekdeliverytracker.core.ParcelAddition
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
+import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ShopWait
@@ -70,6 +73,7 @@ import com.plhery.peekdeliverytracker.core.orderedDay
 import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.shopLinkQuery
+import com.plhery.peekdeliverytracker.core.shopPageReason
 import com.plhery.peekdeliverytracker.core.trackedStage
 import com.plhery.peekdeliverytracker.core.waits
 import com.plhery.peekdeliverytracker.core.words
@@ -549,7 +553,8 @@ private fun WaitPageParts(state: DeliveriesState, wait: ShopWait, pageId: UUID) 
 
 /**
  * The ••• menu of an order's or a shop wait's page, on the parcel menu's glass ([PageMenuGlass]): for an order, Edit
- * name, Add a note or Edit note, Archive, or Restore once archived, and Delete, which asks first as a parcel's does;
+ * name, Add a note or Edit note, the shop's order page Peek keeps for the account's order (`shop_page`), counted each
+ * time the menu opens offering it, Archive, or Restore once archived, and Delete, which asks first as a parcel's does;
  * for a wait, Stop waiting, or Remove once it ran out. It goes at once with its page.
  */
 @Composable
@@ -562,13 +567,39 @@ internal fun AwaitedMenuOverlay(state: DeliveriesState, request: PageMenuRequest
     val menu = rememberMenuPresence(request) { state.pageMenu = null }
     val pageId = request.pageId
     val focus = state.returnFocus
+    val session by state.source.session.collectAsState()
+    val uriHandler = LocalUriHandler.current
+    // The shop's order page Peek keeps for the account's order: none for a guest's or the demo's.
+    val shopPage = (page as? AwaitedPage.Order)?.order?.takeIf {
+        it.shopPage == true && session is AuthenticationState.SignedIn && !state.source.isDemo && !state.source.isGuest
+    }
+    LaunchedEffect(request) {
+        if (shopPage != null) {
+            state.source.action(ShopShown.PAGE_SHOWN, reason = shopPageReason(shopPage.fromShop), spot = ShopShown.PAGE_ORDER)
+        }
+    }
     val rows: List<AwaitedMenuRow> = when (page) {
-        is AwaitedPage.Order -> listOf(
+        is AwaitedPage.Order -> listOfNotNull(
             AwaitedMenuRow(localizer.text("order.rename"), "pencil", ORDER_MENU_RENAME) { state.renameOrderOnPage(pageId, focus) },
             AwaitedMenuRow(
                 localizer.text(if (page.order.note.isNullOrBlank()) "note.add" else "note.edit"),
                 if (page.order.note.isNullOrBlank()) "note.text.badge.plus" else "note.text", ORDER_MENU_NOTE,
             ) { state.writeOrderNote(pageId) },
+            shopPage?.let { order ->
+                val shop = order.fromShop?.name?.takeIf { it.isNotBlank() }
+                val title = shop?.let { localizer.text("shopPage.open", mapOf("shop" to it)) } ?: localizer.text("shopPage.openPlain")
+                AwaitedMenuRow(title, "storefront", ORDER_MENU_SHOP_PAGE) {
+                    // Read once pressed and opened as a carrier's page opens, in the browser; kept nowhere.
+                    state.openOrderShopPage(pageId) { link ->
+                        try {
+                            uriHandler.openUri(link)
+                            true
+                        } catch (_: IllegalArgumentException) {
+                            false
+                        }
+                    }
+                }
+            },
             if (page.order.isArchived) {
                 AwaitedMenuRow(localizer.text("order.restore"), "arrow.uturn.backward", ORDER_MENU_RESTORE) { state.restoreOrderOnPage(pageId) }
             } else {
@@ -618,6 +649,7 @@ const val ORDER_NOTE_SAVE = "orderPage.noteSave"
 const val ORDER_NOTE_CANCEL = "orderPage.noteCancel"
 const val ORDER_MENU_RENAME = "orderPage.menu.rename"
 const val ORDER_MENU_NOTE = "orderPage.menu.note"
+const val ORDER_MENU_SHOP_PAGE = "orderPage.menu.shopPage"
 const val ORDER_MENU_ARCHIVE = "orderPage.menu.archive"
 const val ORDER_MENU_RESTORE = "orderPage.menu.restore"
 const val ORDER_MENU_DELETE = "orderPage.menu.delete"

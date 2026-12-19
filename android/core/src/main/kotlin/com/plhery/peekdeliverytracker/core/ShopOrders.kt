@@ -75,6 +75,41 @@ fun FromShop.identity(): CarrierVisualIdentity = CarrierVisualIdentity.platform(
  */
 val Parcel.badgeShop: FromShop? get() = fromShop?.takeIf { it.name.isNotBlank() }
 
+/** What the shop's order page is counted under (`shopPageReason`): the shop Peek knows, else `other`, as for none. */
+fun shopPageReason(shop: FromShop?): String = shop?.reason ?: "other"
+
+/** The link of a shop's order page as it opens (`openShopPage`): a web page's alone, http or https with a host; else none. */
+fun shopPageLink(url: String?): String? {
+    val link = url?.trim() ?: return null
+    val scheme = listOf("https://", "http://").firstOrNull { link.startsWith(it, ignoreCase = true) } ?: return null
+    val host = link.substring(scheme.length).substringBefore('/').substringBefore('?').substringBefore('#').substringAfterLast('@')
+    return link.takeIf { host.isNotEmpty() }
+}
+
+/**
+ * The stage the shop's order page gives a parcel (`shop_stage`), which its page says apart from its carrier's and never
+ * among its steps (`shopStageShown`): while its carrier has not scanned it (no step of the carrier's, or still pending or
+ * registered; its owner's delivered mark is none), and whenever the shop cancelled it. Null when there is nothing to say.
+ */
+val Parcel.shopStageShown: OrderStage?
+    get() {
+        val said = shopStage ?: return null
+        val stage = carrierEvent?.stage
+        val scanned = stage != null && stage != TrackingStage.Pending && stage != TrackingStage.Registered
+        return said.takeIf { it == OrderStage.Cancelled || !scanned }
+    }
+
+/**
+ * The parcel page's line with the shop's word ([shopStageShown]), under its status: "Amazon says: shipped", with the shop
+ * its pill names, or "The shop says: shipped" where it names none. Null when there is nothing to say.
+ */
+fun Localizer.shopSays(parcel: Parcel): String? {
+    val stage = parcel.shopStageShown ?: return null
+    val word = text("shopStage.${stage.rawValue}")
+    return parcel.badgeShop?.let { text("shopStage.says", mapOf("shop" to it.name, "stage" to word)) }
+        ?: text("shopStage.saysPlain", mapOf("stage" to word))
+}
+
 /**
  * Why the updates of a parcel only the phone follows from its shop stopped: the shop signed the reader out of the site
  * it was imported from, asked a check, or the reader disconnected the site (`shop.paused`: the server's for an
@@ -194,7 +229,10 @@ fun Localizer.orderedDay(order: ParcelOrder, now: Instant = AppClock.now(), zone
  * with a pill opened counts `shop-badge-open`. And a parcel whose updates stopped ([shopStopped]), as its card or page
  * says so (`shop-stopped-shown`, by [STOPPED_CARD] or [STOPPED_PAGE] and why), once for each parcel and place, or the
  * list's banner ([STOPPED_BANNER]) once for each site and why, and the page's or banner's button pressed
- * (`shop-stopped-open`).
+ * (`shop-stopped-open`). The shop's order page Peek keeps for a parcel or an order counts each time their menu opens
+ * offering it (`shop-page-shown`) and when it is pressed (`shop-page-open`, success once open, error where it could not
+ * be read), by [PAGE_PARCEL] or [PAGE_ORDER] and shop ([shopPageReason]); and the parcel page's line with the shop's word
+ * ([shopSays]) once for each parcel (`shop-stage-shown`).
  */
 object ShopShown {
     const val ORDER_SHOWN = "shop-order-shown"
@@ -207,6 +245,11 @@ object ShopShown {
     const val STOPPED_CARD = "card"
     const val STOPPED_PAGE = "page"
     const val STOPPED_BANNER = "banner"
+    const val PAGE_SHOWN = "shop-page-shown"
+    const val PAGE_OPEN = "shop-page-open"
+    const val PAGE_PARCEL = "parcel"
+    const val PAGE_ORDER = "order"
+    const val STAGE_SHOWN = "shop-stage-shown"
 
     private val counted = mutableSetOf<String>()
 

@@ -91,6 +91,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.awaitingHandover
+import com.plhery.peekdeliverytracker.core.badgeShop
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasNewUpdate
@@ -99,6 +100,7 @@ import com.plhery.peekdeliverytracker.core.marksDelivered
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.quotedWords
 import com.plhery.peekdeliverytracker.core.shipmentFacts
+import com.plhery.peekdeliverytracker.core.shopPageReason
 import com.plhery.peekdeliverytracker.core.waitingAt
 import com.plhery.peekdeliverytracker.core.writtenAheadLine
 import com.plhery.peekdeliverytracker.ui.AccessibilityFocus
@@ -507,6 +509,8 @@ private fun PassHeader(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
         check = state.source.parcelCheck(parcel),
         // The pill naming its shop, once for each parcel while the app runs.
         onShopShown = { if (ShopShown.take(ShopShown.BADGE_PAGE_SHOWN, parcel.id)) state.source.action(ShopShown.BADGE_PAGE_SHOWN, reason = it) },
+        // The shop's word on where it stands, once for each parcel while the app runs.
+        onShopStageShown = { if (ShopShown.take(ShopShown.STAGE_SHOWN, parcel.id)) state.source.action(ShopShown.STAGE_SHOWN, reason = it) },
     )
 }
 
@@ -923,15 +927,24 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
     val feedback = state.source.feedbacks.of(request.pageId)
     val report = feedback?.held == true
     val own = state.source.ownsParcel(parcel)
-    val items = remember(parcel, help != null, report, own) {
+    // The shop's order page Peek keeps for the account's own parcel: not a guest's, the demo's, nor one read through a link.
+    val session by state.source.session.collectAsState()
+    val shopPage = own && parcel.shopPage == true && state.sample(request.pageId) == null && !state.source.isDemo && !state.source.isGuest &&
+        session is AuthenticationState.SignedIn
+    val shop = parcel.badgeShop
+    val items = remember(parcel, help != null, report, own, shopPage) {
         ParcelMenuItem.menu(
             parcel, onCard = false, reader = state.source.viewerLink(parcel) != null, frozen = state.source.isFrozen(parcel),
-            help = help != null, report = report, own = own,
+            help = help != null, report = report, own = own, shopPage = shopPage,
         )
     }
-    // Counted once each time the menu opens offering the mark.
+    // Counted once each time the menu opens offering the mark, and the shop's page by shop.
     val offersMark = items.any { ParcelMenuItem.MarkDelivered in it }
-    LaunchedEffect(request) { if (offersMark) state.source.action("parcel-mark-delivered-menu-shown") }
+    val offersShopPage = items.any { ParcelMenuItem.ShopPage in it }
+    LaunchedEffect(request) {
+        if (offersMark) state.source.action("parcel-mark-delivered-menu-shown")
+        if (offersShopPage) state.source.action(ShopShown.PAGE_SHOWN, reason = shopPageReason(shop), spot = ShopShown.PAGE_PARCEL)
+    }
     val shortcuts = keyboardConnected()
     val title = parcel.label.ifEmpty { localized("common.parcel") }
     val menu = rememberMenuPresence(request) { state.pageMenu = null }
@@ -950,14 +963,26 @@ private fun PageMenuOverlay(state: DeliveriesState, request: PageMenuRequest) {
                 }
             } else if (item == ParcelMenuItem.ReportProblem) {
                 feedback?.reopen()
+            } else if (item == ParcelMenuItem.ShopPage) {
+                // Read once pressed and opened as the carrier's pages open, in the browser; kept nowhere.
+                state.menuParcel(request.pageId)?.let { chosen ->
+                    state.openShopPage(request.pageId, chosen) { link ->
+                        try {
+                            uriHandler.openUri(link)
+                            true
+                        } catch (_: IllegalArgumentException) {
+                            false
+                        }
+                    }
+                }
             } else {
                 state.menuParcel(request.pageId)?.let { state.choseOnPage(request.pageId, item, it) }
             }
         }
     }
     MenuKeys(shortcuts, items, choose)
-    PageMenuGlass(state, request, menu, title, width = { room -> parcelMenuWidth(items, shortcuts, room = room, carrier = help?.name) }) {
-        MenuItems(items, shortcuts, busy = state.pageWorking(request.pageId), choose, menu.first, carrier = help?.name)
+    PageMenuGlass(state, request, menu, title, width = { room -> parcelMenuWidth(items, shortcuts, room = room, carrier = help?.name, shop = shop?.name) }) {
+        MenuItems(items, shortcuts, busy = state.pageWorking(request.pageId), choose, menu.first, carrier = help?.name, shop = shop?.name)
     }
 }
 
@@ -1056,6 +1081,7 @@ const val PAGE_MENU = "parcelPage.menu"
 const val PAGE_PASS = "parcelPage.pass"
 const val PAGE_STATUS = "parcelPage.status"
 const val PAGE_STILL_CHECKING = "parcelPage.stillChecking"
+const val PAGE_SHOP_STAGE = "parcelPage.shopStage"
 const val PAGE_MARKS = "parcelPage.marks"
 const val PAGE_GLOBE = "parcelPage.globe"
 const val PAGE_SHARE = "parcelPage.share"

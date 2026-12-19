@@ -321,6 +321,16 @@ interface DeliveriesSource {
      */
     suspend fun readShopLink(text: String): ShopLinkResponse
 
+    /**
+     * The link of the shop's order page Peek keeps for the account's own `parcel` (`shop_page`), read when its menu's
+     * item is pressed; null where none is kept. It opens a page with the buyer's name and address: whoever asks opens
+     * it and keeps it nowhere. None without an account.
+     */
+    suspend fun parcelShopPage(parcel: Parcel): String? = null
+
+    /** The shop's order page Peek keeps for the account's order `orderId`, as [parcelShopPage] reads a parcel's. */
+    suspend fun orderShopPage(orderId: UUID): String? = null
+
     /** `store.deliveryEmail`, as the account's preferences and the session change: null without one. */
     val deliveryEmail: StateFlow<DeliveryEmail?>
 
@@ -815,6 +825,10 @@ class ContainerDeliveries(private val container: AppContainer) : DeliveriesSourc
         DeliveryApiClient.numberRefusal(question, container.configuration, container.transport)
 
     override suspend fun readShopLink(text: String): ShopLinkResponse = container.readShopLink(text)
+
+    override suspend fun parcelShopPage(parcel: Parcel): String? = container.parcelShopPage(parcel.id)
+
+    override suspend fun orderShopPage(orderId: UUID): String? = container.orderShopPage(orderId)
 
     override val deliveryEmail get() = container.deliveryEmail
 

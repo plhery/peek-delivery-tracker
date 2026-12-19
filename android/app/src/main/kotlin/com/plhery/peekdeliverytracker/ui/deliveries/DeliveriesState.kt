@@ -56,6 +56,7 @@ import com.plhery.peekdeliverytracker.core.ParcelTrackingNumber
 import com.plhery.peekdeliverytracker.core.PullToRefreshModel
 import com.plhery.peekdeliverytracker.core.Rect as CoreRect
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
+import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.ShopWaitsOwner
 import com.plhery.peekdeliverytracker.core.SwipeAction
 import com.plhery.peekdeliverytracker.core.TrackingNumberCopy
@@ -72,6 +73,8 @@ import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
 import com.plhery.peekdeliverytracker.core.parcelName
 import com.plhery.peekdeliverytracker.core.reason
+import com.plhery.peekdeliverytracker.core.shopPageLink
+import com.plhery.peekdeliverytracker.core.shopPageReason
 import com.plhery.peekdeliverytracker.core.trackingChanged
 import com.plhery.peekdeliverytracker.core.trackingNumbers
 import com.plhery.peekdeliverytracker.core.waits
@@ -1821,6 +1824,50 @@ internal class DeliveriesState(
     }
 
     /**
+     * The ••• "See the order at Amazon" of the account's own parcel on the page with `pageId` (`openShopPage`): the link
+     * of the shop's order page Peek keeps for it, read in the page's `run` and handed to `open`, which opens it as the
+     * carrier's pages open and says whether it did. The link shows the buyer's name and address: nothing here keeps it.
+     * Counted `shop-page-open` on the parcel, by shop; an alert says when it couldn't be opened (`shopPage.failed`).
+     */
+    fun openShopPage(pageId: UUID, parcel: Parcel, open: (String) -> Boolean) {
+        if (navigator.navigation.shown != pageId) return
+        source.pageWork.run(pageId, source.scope, ::shopPageFailure) {
+            openShop(ShopShown.PAGE_PARCEL, shopPageReason(parcel.badgeShop), open) { source.parcelShopPage(parcel) }
+        }
+    }
+
+    /** The order page's ••• "See the order at Amazon", as [openShopPage] opens a parcel's, counted on the order. */
+    fun openOrderShopPage(pageId: UUID, open: (String) -> Boolean) {
+        if (navigator.navigation.shown != pageId) return
+        val order = shownOrder(pageId)?.takeIf { it.shopPage == true } ?: return
+        source.pageWork.run(pageId, source.scope, { text("shopPage.failed") }) {
+            openShop(ShopShown.PAGE_ORDER, shopPageReason(order.fromShop), open) { source.orderShopPage(order.id) }
+        }
+    }
+
+    /**
+     * Reads the shop's order page with `read` and opens it, a web page's link alone ([shopPageLink]): counted
+     * `shop-page-open` at [spot] for [reason], a success once open, else an error, which throws for the page to say.
+     */
+    private suspend fun openShop(spot: String, reason: String, open: (String) -> Boolean, read: suspend () -> String?) {
+        val opened = try {
+            shopPageLink(read())?.let(open) == true
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            false
+        }
+        source.action(ShopShown.PAGE_OPEN, if (opened) DeliveryAnalytics.Outcome.Success else DeliveryAnalytics.Outcome.Error, reason, spot)
+        if (!opened) throw ShopPageUnopened()
+    }
+
+    /** What a parcel page's shop page that couldn't be opened says, whatever failed. No rating is asked for today. */
+    private fun shopPageFailure(@Suppress("UNUSED_PARAMETER") error: Throwable): String {
+        source.reviewPrompt.noteBadMoment(now())
+        return text("shopPage.failed")
+    }
+
+    /**
      * The "It has arrived" answer on the page with `pageId` marks its parcel delivered ([ArrivedMark]): at once, with no
      * alert, as the answer was sent whatever comes of the mark; its Undo takes the mark back as the menu does.
      */
@@ -2613,8 +2660,8 @@ internal class DeliveriesState(
             ParcelMenuItem.Delete -> deleting = DeleteRequest(parcel.id, pageId)
             ParcelMenuItem.MarkDelivered -> markOnPage(pageId, parcel, marked = true, counter = "parcel-mark-delivered-menu")
             ParcelMenuItem.UnmarkDelivered -> markOnPage(pageId, parcel, marked = false, counter = "parcel-mark-delivered-undo")
-            // The menu opens the carrier's help page itself, with the browser at hand, and the page's question.
-            ParcelMenuItem.ContactCarrier, ParcelMenuItem.ReportProblem -> Unit
+            // The menu opens the carrier's help page and the shop's page itself, with the browser at hand, and the page's question.
+            ParcelMenuItem.ContactCarrier, ParcelMenuItem.ShopPage, ParcelMenuItem.ReportProblem -> Unit
         }
     }
 
@@ -2740,8 +2787,10 @@ internal class DeliveriesState(
             ParcelMenuItem.Archive -> archive(parcel)
             ParcelMenuItem.Restore -> restore(parcel)
             ParcelMenuItem.Delete -> deleting = DeleteRequest(parcel.id, pageId = null)
-            // Only the parcel's page offers its carrier's support, its question and its delivered mark.
-            ParcelMenuItem.ContactCarrier, ParcelMenuItem.ReportProblem, ParcelMenuItem.MarkDelivered, ParcelMenuItem.UnmarkDelivered -> Unit
+            // Only the parcel's page offers its carrier's support, its shop's page, its question and its delivered mark.
+            ParcelMenuItem.ContactCarrier, ParcelMenuItem.ShopPage, ParcelMenuItem.ReportProblem, ParcelMenuItem.MarkDelivered,
+            ParcelMenuItem.UnmarkDelivered,
+            -> Unit
         }
     }
 
@@ -3011,6 +3060,9 @@ internal const val ARCHIVE_KEY = "archive"
 
 /** The overview's key in the list: its first item, which holds the search. */
 internal const val OVERVIEW_KEY = "overview"
+
+/** A shop's order page that couldn't be read or opened: its page says so in its own words ([DeliveriesState.openShopPage]). */
+private class ShopPageUnopened : Exception()
 
 /** Where a link to a number on the site is counted shown and added from (`track-link-shown`, `track-link-add`): Add. */
 private const val TRACK_LINK_SPOT = "add"

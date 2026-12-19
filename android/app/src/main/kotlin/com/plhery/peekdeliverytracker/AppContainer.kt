@@ -122,6 +122,7 @@ import com.plhery.peekdeliverytracker.ui.theme.CarrierIdentities
 import com.plhery.peekdeliverytracker.widget.DeliveryWidgetUpdates
 import com.plhery.peekdeliverytracker.widget.GlanceWidgetCenter
 import com.plhery.peekdeliverytracker.widget.WidgetCardPictures
+import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
@@ -481,6 +482,17 @@ class AppContainer(
     suspend fun readShopLink(text: String): ShopLinkResponse =
         if (session.stateFlow.value is AuthenticationState.SignedIn) api.readShopLink(text)
         else DeliveryApiClient.publicShopLink(text, configuration, transport)
+
+    /**
+     * The shop's order page Peek keeps for the account's parcel `packageId` (`/api/packages/{id}/shop-page`), or null
+     * where it keeps none or nobody is signed in. The page shows the buyer's name and address: never logged nor kept.
+     */
+    suspend fun parcelShopPage(packageId: UUID): String? =
+        if (session.stateFlow.value is AuthenticationState.SignedIn) api.packageShopPage(packageId) else null
+
+    /** The shop's order page Peek keeps for the account's order `orderId`, as [parcelShopPage] reads a parcel's. */
+    suspend fun orderShopPage(orderId: UUID): String? =
+        if (session.stateFlow.value is AuthenticationState.SignedIn) api.orderShopPage(orderId) else null
 
     /**
      * `ParcelLinkStore()`, or in a debug build the preview `sdt.debug.parcelLink` asks for; a test's reads before both. The

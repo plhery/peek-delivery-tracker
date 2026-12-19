@@ -21155,7 +21155,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://domestictrack.ethio.post/PostGlobal/WebTrack/Track.aspx",
+    "trackingSearchUrl": "https://domestictrack.ethio.post/PostGlobal/Track/Track.aspx",
     "helpUrl": "https://ethio.post/contact/"
   },
   "euroexpress-ba": {
@@ -64108,7 +64108,6 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "universal"
     },
-    "trackingUrlTemplate": "https://www.aparcels.com/track/{trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -64119,8 +64118,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.aparcels.com/",
-    "helpUrl": "https://www.aparcels.com/contact.html"
+    "noOfficialPage": "down"
   },
   "cargo-international": {
     "displayName": "Cargo International",
@@ -75135,7 +75133,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://forexeship.com/trackmybox/"
+    "trackingSearchUrl": "https://apps.forexcargo.us/mobile/box_tracking"
   },
   "forex-cargo-au": {
     "displayName": "Forex Cargo Australia",
@@ -76642,8 +76640,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.traplus.com/profoundui/traplus?pgm=TRAPLUSPUI/PUITRAPCL&p1=TRACKWEB%20%20----WebTrackingGUISN&l1=256&p2=fr_FR&l2=15&lang=fr_FR"
+    "detectionRules": []
   },
   "hailify": {
     "displayName": "Hailify",
@@ -77422,7 +77419,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://webapps.cloud.savinodelbene.com/webtng/tracking/fastTrackingView.xhtml"
+    "trackingSearchUrl": "https://www.savinodelbene.com/"
   },
   "schoeni": {
     "displayName": "Schöni Transport",
@@ -77451,7 +77448,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://my.schoeni.ch/public/de-ch/track-and-trace"
+    "trackingSearchUrl": "https://schoeni.ch/"
   },
   "senpex": {
     "displayName": "Senpex",
@@ -77541,7 +77538,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.swacargo.com/swacargo_com_ui/tracking"
+    "trackingSearchUrl": "https://www.swacargo.com/swacargo_com_ui/manage/tracking"
   },
   "span-alaska": {
     "displayName": "Span Alaska",
@@ -77574,7 +77571,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://portal.spanalaska.com/"
+    "trackingSearchUrl": "https://portal.spanalaska.com/tracker"
   },
   "spediamo": {
     "displayName": "Spediamo",
@@ -77605,7 +77602,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://spediamo.it/ext/tracking"
+    "trackingSearchUrl": "https://spediamo.it/"
   },
   "spedirecomodo": {
     "displayName": "SpedireComodo",
@@ -79163,7 +79160,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.hlyex.com/"
+    "trackingSearchUrl": "https://www.hlyex.com/#/logistics"
   },
   "juyuanwuliu": {
     "displayName": "Juyuan Logistics",
@@ -79644,7 +79641,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.auodexpress.com/user.html#/way-search"
+    "trackingSearchUrl": "https://www.auodexpress.com/"
   },
   "bgy": {
     "displayName": "BGY",
@@ -80299,7 +80296,7 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       }
     ],
-    "trackingSearchUrl": "https://www.posbru.com.bn/"
+    "trackingSearchUrl": "https://bn.postglobal.online/vpo/tracking"
   },
   "box-supply-chain": {
     "displayName": "BOX Supply Chain",
@@ -80566,7 +80563,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.ema56.com/",
+    "trackingSearchUrl": "https://ema56.kingtrans.net/WebTrack",
     "helpUrl": "https://www.ema56.com/?contact/"
   },
   "fanglian": {
@@ -97679,7 +97676,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://dxt.com.au/",
+    "trackingSearchUrl": "https://portal.transvirtual.com/Track/10654",
     "helpUrl": "https://dxt.com.au/contact-us-2/"
   },
   "dt-solutions": {
@@ -115388,7 +115385,6 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.stluciapostal.com/services/track-and-trace/",
     "helpUrl": "https://www.stluciapostal.com/services/track-and-trace/"
   },
   "udel": {
@@ -126262,7 +126258,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.btxglobal.com/",
+    "trackingSearchUrl": "https://mybtx.com/tracking/Tracking/TrackingLanding",
     "helpUrl": "https://info.btxglobal.com/contact-us/"
   },
   "bxb-delivery": {
@@ -130900,7 +130896,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://xfdexp.nextsls.com/tracking/app",
+    "trackingSearchUrl": "https://xfdexp.nextsls.com/tracking/app#/tracking",
     "helpUrl": "http://www.newfengda.com/help/lxwm.html"
   },
   "newyh": {
@@ -132555,8 +132551,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "http://www.skyworldaircargo.com/",
-    "trackingUrlTemplate": "http://www.skyworldaircargo.com/"
+    "trackingSearchUrl": "https://www.skyworldaircargo.com/",
+    "trackingUrlTemplate": "https://www.skyworldaircargo.com/"
   },
   "sl56": {
     "displayName": "Shenglan Logistics",
@@ -133061,7 +133057,6 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.syrianpost.gov.sy/postal-tracking",
     "helpUrl": "https://www.syrianpost.gov.sy/contact.html"
   },
   "szbmm": {
@@ -133153,7 +133148,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.tazmanian.com/Default.aspx"
+    "trackingSearchUrl": "https://tazonline.tazmanian.com/Default.aspx#quicktrac"
   },
   "tfs-tianfusheng": {
     "displayName": "TFS TianFuSheng",
@@ -134714,7 +134709,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://xunyue.hk.nextsls.com/tracking/app"
+    "trackingSearchUrl": "https://xunyue.hk.nextsls.com/tracking/app#/tracking"
   },
   "xyd-logistics": {
     "displayName": "XYD Logistics",
@@ -135041,7 +135036,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.upin56.com/home"
+    "trackingSearchUrl": "https://www.upin56.com/logisticsQuery"
   },
   "youtai-international": {
     "displayName": "Youtai International",
@@ -137369,8 +137364,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.rsa.global/tracking/detail"
+    "detectionRules": []
   },
   "servientrega-ecuador": {
     "displayName": "Servientrega Ecuador",
@@ -138072,7 +138066,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://flywin-international.com/track",
+    "trackingSearchUrl": "https://flywin-international.com/en/track",
     "helpUrl": "https://flywin-international.com/contact"
   },
   "french-bee": {
@@ -138863,7 +138857,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://kiitajat.fi/"
+    "trackingSearchUrl": "https://app.kuljetusvelho.fi/webtrack.php?env=kiitajat&lang=fi"
   },
   "kln": {
     "displayName": "KLN",
@@ -154492,8 +154486,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "universal"
     },
     "linkRules": [],
-    "detectionRules": [],
-    "trackingSearchUrl": "https://www.bahri.sa/en/logistic-services/cargo-tracking/"
+    "detectionRules": []
   },
   "batik-air-cargo": {
     "displayName": "Batik Air Cargo",
@@ -155263,7 +155256,7 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.maskargo.com/en/shipment-tracking.html"
+    "trackingSearchUrl": "https://www.malaysiaairlines.com/content/mk/en/shipment-tracking.html"
   },
   "mariana-express-lines": {
     "displayName": "Mariana Express Lines",

@@ -87,6 +87,25 @@ describe('GuestSettings', () => {
     expect(within(sheet).getAllByRole('switch')).toEqual([within(sheet).getByRole('switch', { name: 'Dot on updated parcels' })]);
   });
 
+  it('offers Import from shops, which the apps do, above the preferences where they import from a shop', async () => {
+    const user = userEvent.setup();
+    const site = { ...PLAIN_SITE, appStore: { id: '6761234567', providerToken: null }, shopImport: ['amazon'] } as const;
+    render(<SiteProvider site={site}><I18nProvider initialLocale="en"><GuestSettings /></I18nProvider></SiteProvider>);
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    const sheet = screen.getByRole('dialog', { name: 'Settings' });
+    const deliveries = within(sheet).getByRole('region', { name: 'Deliveries' });
+    await user.click(within(deliveries).getByRole('button', { name: /Import from shops/ }));
+    expect(within(deliveries).getAllByRole('link').map((link) => link.textContent)).toEqual(['iPhone app', 'Mac app']);
+    expect(deliveries.compareDocumentPosition(within(sheet).getByRole('region', { name: 'Preferences' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
+  it('leaves Import from shops out where the site has no app', async () => {
+    const user = userEvent.setup();
+    render(<SiteProvider site={{ ...PLAIN_SITE, shopImport: ['amazon'] }}><I18nProvider initialLocale="en"><GuestSettings /></I18nProvider></SiteProvider>);
+    await user.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(within(screen.getByRole('dialog', { name: 'Settings' })).queryByRole('region', { name: 'Deliveries' })).not.toBeInTheDocument();
+  });
+
   it('offers the language on a page whose footer has none, a parcel\'s', async () => {
     const user = userEvent.setup();
     render(<I18nProvider initialLocale="en"><GuestSettings language /></I18nProvider>);

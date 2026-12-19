@@ -135,6 +135,9 @@ are virtual names, never real URLs.
   shows them (`add-ways-shown`), and as one is pressed (`add-ways-open`), by chip (`reason`: `shops`, `emails` or
   `chatgpt`) and what it did (`spot`: `page`, `sign-in` where a guest signs in first, or `app` where the web shows
   the apps). An app's link under the web's Shops counts `add-ways-app-open` (`reason`: `iphone`, `android` or `mac`).
+  The web's Settings, a guest's and an account's, show Import from shops, marked App, where the web shows Shops: it
+  counts `shop-import-web-shown` once each time Settings show it, `shop-import-web-open` as it opens the apps' links,
+  and `shop-import-web-app` as one is followed, with the same `reason`.
   The same chips on the apps' first screen count `welcome-ways-shown` once each time that screen comes with them and
   `welcome-ways-open` as one is pressed, with the same `reason` and `spot`; the usage dashboard's "Add's other ways
   on the apps' first screen" panel shows them per week and platform, with the sessions that then signed in or

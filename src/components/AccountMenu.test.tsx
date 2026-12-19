@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import { PEEK_SITE, renderOnPeek } from '../test/site';
 import { SiteProvider } from '../SiteContext';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
@@ -266,6 +266,22 @@ describe('AccountMenu', () => {
     expect(onDelete).not.toHaveBeenCalled();
     expect(note()).toBeNull();
   });
+  it('offers Import from shops after Assistants in the deliveries, opening the apps’ links in place', async () => {
+    const { readAddByEmail } = await import('../lib/addByEmail');
+    const { readAssistants } = await import('../lib/assistants');
+    vi.mocked(readAddByEmail).mockReturnValue(new Promise(() => {}));
+    vi.mocked(readAssistants).mockReturnValue(new Promise(() => {}));
+    const user = userEvent.setup();
+    const site = { ...PEEK_SITE, emailImport: true, assistants: true, shopImport: ['amazon'] } as const;
+    render(<SiteProvider site={site}><AccountMenu email="owner@example.test" apiAuth={apiAuth} /></SiteProvider>);
+    await user.click(screen.getByLabelText('Account options for owner@example.test'));
+    const rows = within(screen.getByRole('region', { name: 'Deliveries' })).getAllByRole('button');
+    expect(rows.map((row) => row.textContent)).toEqual(['Add parcels by email›', 'Assistants›', 'Import from shopsApp']);
+    await user.click(rows[2]);
+    expect(screen.getByText('Import from your shops in the Peek app')).toBeVisible();
+    expect(screen.getByRole('heading', { name: 'Settings' })).toBeInTheDocument();
+  });
+
   it('opens on Add parcels by email or Assistants each time Add asks for it', async () => {
     const { readAddByEmail } = await import('../lib/addByEmail');
     const { readAssistants } = await import('../lib/assistants');

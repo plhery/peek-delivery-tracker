@@ -16,6 +16,7 @@ import { ComputerAppRow } from './ComputerAppRow';
 import { Icon } from './Icon';
 import { NotificationControl } from './NotificationControl';
 import { PreferenceSettings } from './Preferences';
+import { ShopImportRow } from './ShopImportRow';
 import { SignInAgain } from './SignInAgain';
 
 type AccountAction = 'export' | 'delete' | 'sign-out' | 'reset-demo';
@@ -142,7 +143,8 @@ export function AccountMenu({ email, onExport, onDelete, onSignOut, onExitDemo, 
             <div><strong>{email || t('app.demo')}</strong>{email && <span>{t('account.signedIn')}</span>}</div></div>
           {apiAuth && <section className="settings-group" aria-labelledby="settings-deliveries"><h3 id="settings-deliveries" className="settings-group__title">{t('native.deliveries')}</h3><div className="settings-box"><NotificationControl apiAuth={apiAuth} email={email} variant="row" />
             {inboxOffered && <button ref={inboxButton} className="settings-row" type="button" onClick={() => navigate('inbox')}><Icon name="mail" /><span>{t('inbox.row')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}
-            {assistantsOffered && <button ref={assistantsButton} className="settings-row" type="button" onClick={() => navigate('assistants')}><Icon name="globe" /><span>{t('assistants.row')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}</div></section>}
+            {assistantsOffered && <button ref={assistantsButton} className="settings-row" type="button" onClick={() => navigate('assistants')}><Icon name="globe" /><span>{t('assistants.row')}</span><span className="settings-chevron" aria-hidden="true">›</span></button>}
+            <ShopImportRow /></div></section>}
           {/* The deliveries' cards swipe, the demo's too. */}
           <PreferenceSettings apiAuth={apiAuth} language swipe />
           {page === 'home' && <ComputerAppRow />}

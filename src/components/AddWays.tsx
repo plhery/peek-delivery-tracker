@@ -3,7 +3,7 @@ import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { androidAppLink } from '../lib/androidTest';
 import type { AddWay } from '../lib/addWays';
-import { appStoreLink } from '../lib/appStore';
+import { appStoreLink, type AppStoreCampaign } from '../lib/appStore';
 import type { StoreApp } from '../lib/storeApps';
 import { useAppStore, useSite } from '../SiteContext';
 import { AppOffer } from './AppOffer';
@@ -37,19 +37,11 @@ export function AddWays({ signedIn, onOpen, className = '' }: {
   className?: string;
 }) {
   const { t } = useI18n();
-  const site = useSite();
-  const appStore = useAppStore();
   const ways = useAddWays();
   const [apps, setApps] = useState(false);
   const shown = ways.length > 0;
   useEffect(() => { if (shown) trackAction('add-ways-shown'); }, [shown]);
   if (!shown) return null;
-  const android = androidAppLink(site.android);
-  const links: { app: StoreApp; href: string; label: string }[] = [
-    ...appStore ? [{ app: 'iphone' as const, href: appStoreLink(appStore, 'web-add-ways'), label: t('landing.more.app') }] : [],
-    ...android ? [{ app: 'android' as const, href: android, label: t('landing.more.androidApp') }] : [],
-    ...appStore ? [{ app: 'mac' as const, href: appStoreLink(appStore, 'web-add-ways', true), label: t('landing.more.macApp') }] : [],
-  ];
   function press(way: AddWay) {
     if (way === 'shops') {
       if (!apps) trackAction('add-ways-open', undefined, 'app', 'shops');
@@ -67,11 +59,32 @@ export function AddWays({ signedIn, onOpen, className = '' }: {
         <Icon name={ICONS[way]} />{t(`add.ways.${way}`)}{way === 'shops' && <small className="add-ways__tag">{t('add.ways.app')}</small>}
       </button>)}
     </div>
-    {apps && <AppOffer className="add-ways__apps" title={t('add.ways.apps.title')} body={t('door.shopImport.body')}>
-      <span className="add-ways__links">
-        {links.map(({ app, href, label }) => <a key={app} href={href} target="_blank" rel="noopener noreferrer"
-          onClick={() => trackAction('add-ways-app-open', undefined, undefined, app)}>{label}</a>)}
-      </span>
-    </AppOffer>}
+    {apps && <ShopApps className="add-ways__apps" campaign="web-add-ways" onFollow={(app) => trackAction('add-ways-app-open', undefined, undefined, app)} />}
   </div>;
+}
+
+/**
+ * Import from shops in the apps, for the web, which reads no shop: Peek's mark, what the apps do, and a link to each
+ * app's store, the iPhone's and the Mac's where the site has an App Store app, Android's where it has one. `onFollow`
+ * counts a link followed.
+ */
+export function ShopApps({ campaign, className, onFollow }: {
+  campaign: Extract<AppStoreCampaign, 'web-add-ways' | 'web-settings-shops'>;
+  className: string;
+  onFollow: (app: StoreApp) => void;
+}) {
+  const { t } = useI18n();
+  const site = useSite();
+  const appStore = useAppStore();
+  const android = androidAppLink(site.android);
+  const links: { app: StoreApp; href: string; label: string }[] = [
+    ...appStore ? [{ app: 'iphone' as const, href: appStoreLink(appStore, campaign), label: t('landing.more.app') }] : [],
+    ...android ? [{ app: 'android' as const, href: android, label: t('landing.more.androidApp') }] : [],
+    ...appStore ? [{ app: 'mac' as const, href: appStoreLink(appStore, campaign, true), label: t('landing.more.macApp') }] : [],
+  ];
+  return <AppOffer className={className} title={t('add.ways.apps.title')} body={t('door.shopImport.body')}>
+    <span className="add-ways__links">
+      {links.map(({ app, href, label }) => <a key={app} href={href} target="_blank" rel="noopener noreferrer" onClick={() => onFollow(app)}>{label}</a>)}
+    </span>
+  </AppOffer>;
 }

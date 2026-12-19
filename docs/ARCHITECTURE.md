@@ -840,9 +840,11 @@ Key server modules:
   the server offers it: Shops (a shop the rules offer), Emails (`INBOUND_EMAIL_ADDRESS`) and
   ChatGPT (assistants on). In the apps each opens its page: Import from shops, Add by email,
   Assistants. Emails and ChatGPT need an account, so a guest's open sign-in first. The web
-  reads no shop: its Shops chip is marked App and shows the apps' links under the chips. A
-  web guest finds the chips under the front door's field, and an app's guest under Paste and
-  track on the app's first screen, where a guest's Emails or ChatGPT opens its page once signed in.
+  reads no shop: its Shops chip is marked App and shows the apps' links under the chips, and
+  its Settings, a guest's and an account's, have Import from shops, marked App, which shows the
+  same links under the row. A web guest finds the chips under the front door's field, the
+  installed web app's on its first screen too, and an app's guest under Paste and track on the
+  app's first screen, where a guest's Emails or ChatGPT opens its page once signed in.
 - **Import from shops**: every account, and every guest, can let the iPhone and Android apps
   read its orders on a shop's site, signed in on the phone, and follow the parcels in them, from
   the shops in `shared/shop-import/`. It reaches readers with the app releases that bring it.

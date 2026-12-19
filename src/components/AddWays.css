@@ -6,6 +6,8 @@
 .add-ways__chip svg { width: 17px; height: 17px; flex: 0 0 auto; }
 .add-ways__chip[aria-expanded="true"] { border-color: var(--ink-soft); }
 .add-ways__tag { padding: 1px 7px; border-radius: 999px; background: var(--control); color: var(--ink-soft); font-size: 11.5px; font-weight: 600; }
-.add-ways__apps { justify-self: stretch; flex-wrap: wrap; text-align: left; }
+.add-ways__apps { justify-self: stretch; flex-wrap: wrap; background: var(--paper); text-align: left; }
 .add-ways__links { display: flex; flex-wrap: wrap; flex-basis: 100%; column-gap: 16px; padding-left: 42px; }
 .add-ways__links a { min-height: 40px; }
+/* Settings' Import from shops opens the same links under its row, inside the row's box. */
+.settings-box > .settings-shop-apps { flex-wrap: wrap; border: 0; border-top: 1px solid var(--line); border-radius: 0; }

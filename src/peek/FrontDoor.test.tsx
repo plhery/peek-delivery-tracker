@@ -1821,6 +1821,18 @@ describe('FrontDoor: Add’s other ways for a guest', () => {
     await waitFor(() => expect(field).toBeEnabled());
     expect(screen.queryByText('or let Peek add them')).not.toBeInTheDocument();
   });
+
+  it('offers them on the installed app’s first screen, which has no landing, Shops with the phone apps’ links', async () => {
+    vi.stubGlobal('matchMedia', vi.fn((query: string) => ({
+      matches: query === '(display-mode: standalone)', addEventListener: vi.fn(), removeEventListener: vi.fn(),
+    })));
+    const { user } = door({ ...site, shopImport: ['amazon'] });
+    expect(await screen.findByText('or let Peek add them')).toBeVisible();
+    await user.click(screen.getByRole('button', { name: /Shops/ }));
+    expect(screen.getByText('Import from your shops in the Peek app')).toBeVisible();
+    expect(screen.getByRole('link', { name: 'iPhone app' })).toBeVisible();
+    expect(screen.getByRole('link', { name: 'Android app' })).toBeVisible();
+  });
 });
 
 describe('FrontDoor: the landing', () => {

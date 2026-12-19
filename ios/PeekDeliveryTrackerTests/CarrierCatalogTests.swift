@@ -1573,9 +1573,14 @@ final class CarrierCatalogTests: XCTestCase {
         parcel.trackingNumber = "PAACK12345"
         parcel.carrier = .paack
         parcel.dpdPostcode = "75001"
-        XCTAssertEqual(
-            try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .fr).first).url.absoluteString,
-            "https://mydeliveries.paack.app/tracking?tracking_number=PAACK12345"
+        // Either address until the app adopts the scraper release that moved Paack's tracker to paack.co/shipments.
+        let paackUrl = try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .fr).first).url.absoluteString
+        XCTAssertTrue(
+            [
+                "https://mydeliveries.paack.app/tracking?tracking_number=PAACK12345",
+                "https://paack.co/shipments/tracking?tracking_number=PAACK12345",
+            ].contains(paackUrl),
+            paackUrl
         )
     }
 

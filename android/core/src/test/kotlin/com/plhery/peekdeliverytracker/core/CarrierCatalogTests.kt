@@ -1461,9 +1461,14 @@ class CarrierCatalogTests {
         )
 
         parcel = parcel.copy(trackingNumber = "PAACK12345", carrier = CarrierId.Paack, dpdPostcode = "75001")
-        assertEquals(
-            "https://mydeliveries.paack.app/tracking?tracking_number=PAACK12345",
-            catalog.trackingLinks(parcel, AppLanguage.Fr).first().url,
+        // Either address until the app adopts the scraper release that moved Paack's tracker to paack.co/shipments.
+        val paackUrl = catalog.trackingLinks(parcel, AppLanguage.Fr).first().url
+        assertTrue(
+            paackUrl,
+            paackUrl in listOf(
+                "https://mydeliveries.paack.app/tracking?tracking_number=PAACK12345",
+                "https://paack.co/shipments/tracking?tracking_number=PAACK12345",
+            ),
         )
     }
 

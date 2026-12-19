@@ -6319,7 +6319,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "evri-uk",
       "recognitionRank": 615,
-      "recognitionPattern": "^(?:(?:[HT][0-9A-Z]{5}|C00HHA)\\d{10}|\\d{16})$"
+      "recognitionPattern": "^(?:[HT][0-9A-Z]{5}|C00HHA)\\d{10}$"
     },
     "trackingUrlTemplate": "https://www.evri.com/track/parcel/{trackingNumber}/details",
     "linkRules": [

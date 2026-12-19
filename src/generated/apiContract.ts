@@ -16590,6 +16590,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^HLS\\d{11}$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^SMZ\\d{13}ZQ$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.dhlink.com/trackQuery",
@@ -32830,6 +32834,10 @@ export const CARRIER_CAPABILITIES = {
     "detectionRules": [
       {
         "pattern": "^B[RS]\\d{9}MG$",
+        "confidence": "low"
+      },
+      {
+        "pattern": "^HK\\d{9}[A-Z]{2}\\d{2}$",
         "confidence": "low"
       }
     ],
@@ -59137,12 +59145,19 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Shanghai",
     "tracking": {
       "mode": "automatic",
-      "adapter": "universal"
+      "adapter": "ock-cn",
+      "recognitionRank": 157
     },
     "linkRules": [],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^OCK\\d{11}$",
+        "confidence": "low"
+      }
+    ],
     "trackingSearchUrl": "https://www.ock56.com/track.php",
-    "helpUrl": "https://www.ock56.com/contact.php"
+    "helpUrl": "https://www.ock56.com/contact.php",
+    "trackingUrlTemplate": "https://www.ock56.com/track.php?number={trackingNumber}"
   },
   "ocolchonespack": {
     "displayName": "Ocolchonespack",
@@ -70642,6 +70657,11 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^QH\\d{12}FS$",
         "confidence": "low",
         "preferred": true
+      },
+      {
+        "pattern": "^QH\\d{10}$",
+        "confidence": "low",
+        "preferred": true
       }
     ],
     "trackingUrlTemplate": "http://www.fsqh.hailei2018.com:8082/trackIndex.htm?documentCode={trackingNumber}",
@@ -71895,7 +71915,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^HHH\\d{10}YQ$",
+        "confidence": "high"
+      }
+    ],
     "trackingUrlTemplate": "http://szhhh.rtb56.com/track_query.aspx",
     "trackingSearchUrl": "http://szhhh.rtb56.com/track_query.aspx"
   },

@@ -110332,15 +110332,19 @@
   },
   {
     "input": "HHH1001984021YQ",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "hhh",
+    "confidence": "high",
+    "candidates": [
+      "hhh"
+    ]
   },
   {
     "input": "HHH1001987474YQ",
-    "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "carrier": "hhh",
+    "confidence": "high",
+    "candidates": [
+      "hhh"
+    ]
   },
   {
     "input": "HHWAB9999999980YQ",
@@ -110425,8 +110429,24 @@
   {
     "input": "HK101003756PH01",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "morning-global"
+    ],
+    "asked": [
+      "morning-global"
+    ]
+  },
+  {
+    "input": "HK999999984JP71",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "morning-global"
+    ],
+    "asked": [
+      "morning-global"
+    ]
   },
   {
     "input": "HKG1132478",
@@ -119914,6 +119934,17 @@
     "candidates": []
   },
   {
+    "input": "OCK99999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "ock-cn"
+    ],
+    "asked": [
+      "ock-cn"
+    ]
+  },
+  {
     "input": "OD3289740150013",
     "carrier": "unknown",
     "confidence": "none",
@@ -123212,6 +123243,26 @@
     "asked": [
       "gls-it",
       "tnt-it"
+    ]
+  },
+  {
+    "input": "QH9999999984",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "fsqh",
+      "colis-prive",
+      "aramex-au",
+      "aramex-nz"
+    ],
+    "preferred": [
+      "fsqh"
+    ],
+    "asked": [
+      "fsqh",
+      "colis-prive",
+      "aramex-au",
+      "aramex-nz"
     ]
   },
   {
@@ -128753,6 +128804,17 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "SMZ9999999999984ZQ",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhlink"
+    ],
+    "asked": [
+      "dhlink"
+    ]
   },
   {
     "input": "SN221198170JP",

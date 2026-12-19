@@ -1903,9 +1903,11 @@ describe('parseTrackingInput', () => {
     expect(CARRIERS['c-chez-vous'].trackingUrl?.('4TZKO15679059600')).toBe(
       'https://www.cchezvous.fr/suivi-colis/4TZKO156790--59600',
     );
-    expect(CARRIERS.paack.trackingUrl?.('PAACK12345')).toBe(
+    // Either address until the app adopts the scraper release that moved Paack's tracker to paack.co/shipments.
+    expect([
       'https://mydeliveries.paack.app/tracking?tracking_number=PAACK12345',
-    );
+      'https://paack.co/shipments/tracking?tracking_number=PAACK12345',
+    ]).toContain(CARRIERS.paack.trackingUrl?.('PAACK12345'));
   });
 
   it('trusts a broad GLS identifier only when it comes from the official domain', () => {

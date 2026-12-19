@@ -1,0 +1,4 @@
+A parcel from a shop’s tracking link shows what the shop says until the carrier scans it, and its menu opens the order at the shop.
+A link for an order not yet shipped becomes that order; its parcels join it when they ship.
+The first screen offers Shops, Emails and ChatGPT under Paste and track.
+A parcel from an email shows the day the email expected it.

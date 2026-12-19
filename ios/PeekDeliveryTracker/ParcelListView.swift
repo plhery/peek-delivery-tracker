@@ -17,6 +17,12 @@ struct ParcelListView: View {
     /// Settings from the first screen's gear, over the window rather than the first screen: they stay open as it lifts
     /// away under them, once Import from shops has brought the first parcels in.
     @State private var showingSettings = false
+    /// The sign-in one of the first screen's other ways asked for, and the way whose page opens once signed in.
+    @State private var wayUnlock: UnlockReason?
+    @State private var wayAfterSignIn: AddWay?
+    #if os(macOS)
+    @Environment(\.openSettings) private var openSettings
+    #endif
     /// A sheet or an alert over a Mac's window: the tabs wait for it, and their menu items dim.
     @State private var sheetOver = false
     /// The stamps earned since the passport was last opened.
@@ -57,13 +63,15 @@ struct ParcelListView: View {
         .accessibilityHidden(showsFirstOpen)
         .overlay {
             if showsFirstOpen {
-                FirstOpenView(covered: adding || showingSettings, onAdd: { firstParcel = $0 },
-                              showSettings: { showingSettings = true })
+                FirstOpenView(covered: adding || showingSettings || wayUnlock != nil, onAdd: { firstParcel = $0 },
+                              showSettings: { showingSettings = true }, onWay: openFirstWay)
                     // It lifts away, and the deliveries under it show the parcel that just came in.
                     .transition(.asymmetric(insertion: .opacity, removal: .move(edge: .top).combined(with: .opacity)))
             }
         }
         .sheet(isPresented: $showingSettings) { AccountView().formOnPad() }
+        // Over the deliveries rather than the first screen, which lifts away once the guest has signed in.
+        .unlockSheet($wayUnlock, onDismiss: openWayAfterSignIn)
         .onChange(of: showingSettings) { _, open in DeliveryAnalytics.shared.view(open ? "account" : "deliveries") }
         .onChange(of: FirstOpenPresence(guest: session.isGuest, empty: store.parcels.isEmpty && store.orders.isEmpty, adding: adding), initial: true) { before, now in
             // It comes back when the last parcel is forgotten, at once on a launch. It leaves when the
@@ -140,6 +148,35 @@ struct ParcelListView: View {
 
     private func choose(_ tab: Int) {
         if !PlatformApplication.shared.windowCovered { selection = tab }
+    }
+
+    /// One of Add's other ways on the first screen (`AddWays`): Settings opens on its page, as from Add, or a guest
+    /// signs in first for Emails and ChatGPT, whose page opens once they have. Counted (`welcome-ways-open`).
+    private func openFirstWay(_ way: AddWay) {
+        switch AddWays.press(way, signedIn: session.user != nil, name: "welcome-ways-open") {
+        case .page:
+            openWayPage(way)
+        case .signIn:
+            wayAfterSignIn = way
+            wayUnlock = .account
+        }
+    }
+
+    /// The sign-in a way asked for has closed: signed in, Settings opens on its page; Not now leaves the first screen.
+    private func openWayAfterSignIn() {
+        guard let way = wayAfterSignIn else { return }
+        wayAfterSignIn = nil
+        if session.user != nil { openWayPage(way) }
+    }
+
+    /// Settings on `way`'s page: over the window on a phone or iPad, in its own window on the Mac.
+    private func openWayPage(_ way: AddWay) {
+        AddWays.shared.ask(way)
+        #if os(macOS)
+        openSettings()
+        #else
+        showingSettings = true
+        #endif
     }
 }
 

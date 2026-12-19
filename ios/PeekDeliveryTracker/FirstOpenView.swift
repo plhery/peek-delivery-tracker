@@ -141,7 +141,7 @@ enum FirstOpenJourney {
 }
 
 /// The first screen of an iPhone nobody has followed a parcel on: a sample parcel crossing the
-/// world on its map, scan by scan, over the question and the field that answers it. On an iPad or an
+/// world on its map, scan by scan, over the question, the field that answers it and Add's other ways. On an iPad or an
 /// open iPhone Duo the journey fills the screen and the question stands over it, as on the landing;
 /// a Duo standing half open gives each its own side of the fold. It stands over the deliveries and
 /// leaves once the first parcel is in.
@@ -151,6 +151,8 @@ struct FirstOpenView: View {
     let onAdd: (FirstParcelRequest) -> Void
     /// Settings over the window, from the gear beside Sign in. A Mac opens its Settings window instead.
     var showSettings: () -> Void = {}
+    /// One of Add's other ways under Paste and track pressed (`AddWays`): the deliveries open its page, or sign-in first.
+    var onWay: (AddWay) -> Void = { _ in }
 
     @EnvironmentObject private var session: SessionStore
     @EnvironmentObject private var store: ParcelStore
@@ -176,6 +178,10 @@ struct FirstOpenView: View {
     @State private var heroCaption: CGFloat = 0
     @Namespace private var transition
     @ObservedObject private var catalog = CarrierCatalog.shared
+    @ObservedObject private var ways = AddWays.shared
+    @ObservedObject private var shopImport = ShopImportStore.shared
+    /// Whether Add's other ways were counted as they showed (`welcome-ways-shown`): once each time the screen comes.
+    @State private var waysCounted = false
 
     private var running: Bool {
         !reduceMotion && scenePhase == .active && !covered && atlas != nil && links.route == nil && !showingSample
@@ -246,6 +252,14 @@ struct FirstOpenView: View {
             }
         }
         .onChange(of: reduceMotion) { _, reduce in if reduce { step = FirstOpenJourney.stillStep } }
+        // Shops shows once the server has said which shops a guest can import from, as Add asks it.
+        .task(id: store.shopImportOwner) {
+            guard !store.isDemo else { return }
+            await AddWays.readShops(store: store, shopImport: shopImport)
+        }
+        .onChange(of: !shownWays.isEmpty, initial: true) { _, shown in
+            if shown { AddWays.counted(shownWays, already: &waysCounted, name: "welcome-ways-shown") }
+        }
     }
 
     // MARK: - The sample parcel on its map
@@ -426,6 +440,7 @@ struct FirstOpenView: View {
                         }
                     }
                     .padding(.top, 30)
+                    waysRow.padding(.top, 18)
                 }
                 .accessibilityElement(children: .contain)
                 .accessibilitySortPriority(FirstOpenReading.question)
@@ -516,6 +531,7 @@ struct FirstOpenView: View {
                 } else {
                     demoButton(large: false).padding(.top, 20)
                 }
+                waysRow.padding(.top, roomy ? 16 : 12)
             }
             .accessibilityElement(children: .contain)
             .accessibilitySortPriority(FirstOpenReading.question)
@@ -567,6 +583,21 @@ struct FirstOpenView: View {
         }
         .buttonStyle(TactileButtonStyle())
         .accessibilityIdentifier("welcome.paste")
+    }
+
+    /// Add's other ways, as Add shows them under its button (`AddWays`): what Peek adds by itself, where the server
+    /// offers it. A guest's Emails and ChatGPT sign in first. Never in the demo.
+    private var shownWays: [AddWay] {
+        store.isDemo ? [] : ways.shown(store: store, session: session, shopImport: shopImport)
+    }
+
+    /// "or let Peek add them" and the chips, where there are any; one under the other at the largest text sizes.
+    @ViewBuilder private var waysRow: some View {
+        let shown = shownWays
+        if !shown.isEmpty {
+            AddWaysRow(ways: shown, stacks: dynamicTypeSize.isAccessibilitySize, onPress: onWay)
+                .transition(.opacity)
+        }
     }
 
     /// A build without a server has only its demo to show.

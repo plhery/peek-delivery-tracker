@@ -26,6 +26,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.ui.RootHost
 import com.plhery.peekdeliverytracker.ui.SHOT
 import com.plhery.peekdeliverytracker.ui.screenshot
+import com.plhery.peekdeliverytracker.ui.settings.ShopImportFixtures
 import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.RuleChain
@@ -56,7 +57,10 @@ class FirstOpenScreenshotTest {
     /** The window's bars in points: the status bar at the top, the gesture bar at the bottom, a cutout at the start. */
     private class Bars(val top: Int = 62, val bottom: Int = 24, val cutout: Int = 0)
 
-    /** The first open, the build tracking without an account unless not [tracks]. */
+    /**
+     * The first open, the build tracking without an account unless not [tracks], its server offering a guest Import from
+     * shops, so that Add's other ways show Shops beside Emails and ChatGPT.
+     */
     private fun show(
         language: AppLanguage = AppLanguage.En,
         dark: Boolean = false,
@@ -65,7 +69,10 @@ class FirstOpenScreenshotTest {
         tracks: Boolean = true,
         bars: Bars = Bars(),
     ) {
-        val source = FakeDeliveries(emptyList(), AuthenticationState.Welcome).apply { tracksWithoutAccount = tracks }
+        val source = FakeDeliveries(emptyList(), AuthenticationState.Welcome).apply {
+            tracksWithoutAccount = tracks
+            shopImportFake.offer = ShopImportFixtures.offer()
+        }
         compose.waitsForMaps()
         // The journey and the carriers move on frame by frame, which the clock gives only when asked.
         if (!reduceMotion) compose.mainClock.autoAdvance = false

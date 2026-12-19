@@ -1079,11 +1079,12 @@ internal class DeliveriesState(
     /**
      * One of Add's other ways pressed ([AddWaysRow]): Add closes, and Settings opens on the [way]'s page, as Add's offer
      * of Import from shops opens it ([importFrom]). A guest's Emails and ChatGPT need an account: the sign-in comes first,
-     * over the list, and its page opens once signed in. Counted by way, and by what it did (`page` or `sign-in`).
+     * over the list, and its page opens once signed in. Counted as [name], `add-ways-open` from Add or `welcome-ways-open`
+     * from the first open ([FirstOpen.askWay]), by way, and by what it did (`page` or `sign-in`).
      */
-    fun openWay(way: AddWay) {
+    fun openWay(way: AddWay, name: String = "add-ways-open") {
         val signIn = way.needsAccount && source.session.value == AuthenticationState.Welcome
-        source.action("add-ways-open", reason = way.reason, spot = if (signIn) "sign-in" else "page")
+        source.action(name, reason = way.reason, spot = if (signIn) "sign-in" else "page")
         closeAdd()
         if (signIn) {
             pageAfterSignIn = way.page

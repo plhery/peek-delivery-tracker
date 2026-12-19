@@ -1280,8 +1280,14 @@ final class AddWaysTests: XCTestCase {
         XCTAssertEqual(sent, ["add-ways-open page shops", "add-ways-open page emails", "add-ways-open page chatgpt",
                               "add-ways-open page shops", "add-ways-open sign-in emails", "add-ways-open sign-in chatgpt"])
 
+        // The first open's chips are counted apart from Add's.
+        sent = []
+        XCTAssertEqual(AddWays.press(.emails, signedIn: false, name: "welcome-ways-open", send: send), .signIn)
+        XCTAssertEqual(AddWays.press(.shops, signedIn: false, name: "welcome-ways-open", send: send), .page)
+        XCTAssertEqual(sent, ["welcome-ways-open sign-in emails", "welcome-ways-open page shops"])
+
         let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
-        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["add-ways-shown", "add-ways-open"]))
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["add-ways-shown", "add-ways-open", "welcome-ways-shown", "welcome-ways-open"]))
     }
 
     /// The row is counted once each time Add opens with it, not as it draws again or its chips change; not where none shows.
@@ -1299,6 +1305,12 @@ final class AddWaysTests: XCTestCase {
         var next = false
         AddWays.counted([.emails], already: &next, send: send)
         XCTAssertEqual(sent, ["add-ways-shown", "add-ways-shown"], "Add opened again")
+
+        var welcome = false
+        AddWays.counted([.emails, .chatgpt], already: &welcome, name: "welcome-ways-shown", send: send)
+        AddWays.counted([.shops, .emails, .chatgpt], already: &welcome, name: "welcome-ways-shown", send: send)
+        XCTAssertEqual(sent.last, "welcome-ways-shown", "The first open's own, once")
+        XCTAssertEqual(sent.count, 3)
     }
 
     /// In every language the three chips fit on one row under the button: with their symbols on the largest iPhone, and

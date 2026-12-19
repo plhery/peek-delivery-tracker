@@ -7411,6 +7411,70 @@ extension ParcelLogicTests {
         }
     }
 
+    /// A guest's first open offers Add's other ways under Paste and track, as Add does: VoiceOver finds "or let Peek add
+    /// them", Emails and ChatGPT after Paste and track and before the picture, on an iPhone, the smallest one, the largest
+    /// one, one on its side and an iPad either way up.
+    @MainActor func testAGuestsFirstOpenOffersAddsOtherWaysUnderPasteAndTrack() async throws {
+        let restore = try turnOnAccessibility()
+        defer { restore() }
+        let localizer = Localizer()
+        let previousLanguage = localizer.language
+        defer { localizer.language = previousLanguage }
+        localizer.language = .en
+        let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
+        let suite = "first-open-ways-\(UUID().uuidString)"
+        let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let configuration = AppConfiguration(mode: .api, apiBaseURL: URL(string: "https://render.test")!,
+                                             supabaseURL: URL(string: "https://render.test"), supabasePublishableKey: "render",
+                                             googleAuthEnabled: false, appleAuthEnabled: false, emailOTPEnabled: true,
+                                             appGroupIdentifier: "render.test")
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: MemorySessionPersistence())
+        await session.bootstrap()
+        XCTAssertTrue(session.isGuest)
+        let store = ParcelStore(configuration: configuration, session: session, localizer: localizer,
+                                device: DeviceParcels(client: nil, storage: RenderTestStorage()))
+        let links = ParcelLinkStore(defaults: defaults, configuration: configuration)
+        let order = [localizer.text("landing.pasteAndTrack"), localizer.text("add.ways.title"), localizer.text("add.ways.emails"),
+                     localizer.text("add.ways.chatgpt"), localizer.text("landing.pip.open")]
+        for size in [CGSize(width: 390, height: 844), CGSize(width: 375, height: 667), CGSize(width: 440, height: 956),
+                     CGSize(width: 844, height: 390), CGSize(width: 1032, height: 1376), CGSize(width: 1376, height: 1032)] {
+            let host = UIHostingController(rootView: FirstOpenView(covered: false) { _ in }
+                .environmentObject(session)
+                .environmentObject(store)
+                .environmentObject(localizer)
+                .environmentObject(links)
+                .environment(\.locale, AppLanguage.en.locale))
+            let window = UIWindow(windowScene: scene)
+            let container = UIViewController()
+            window.rootViewController = container
+            container.addChild(host)
+            host.view.frame = CGRect(origin: .zero, size: size)
+            container.view.addSubview(host.view)
+            host.didMove(toParent: container)
+            window.isHidden = false
+            defer { window.isHidden = true }
+            let label = "first-open-ways-\(Int(size.width))x\(Int(size.height))"
+            var heard: [String] = []
+            for _ in 0..<40 {
+                try await Task.sleep(for: .milliseconds(250))
+                heard = accessibilityLabels(host.view)
+                if order.allSatisfy(heard.contains) { break }
+            }
+            let at = order.compactMap { heard.firstIndex(of: $0) }
+            XCTAssertEqual(at.count, order.count, "\(label): \(heard)")
+            XCTAssertEqual(at, at.sorted(), "\(label): \(heard)")
+            XCTAssertLessThanOrEqual(host.sizeThatFits(in: size).width, size.width + 0.5, label)
+            let image = UIGraphicsImageRenderer(size: size).image { _ in
+                host.view.drawHierarchy(in: host.view.bounds, afterScreenUpdates: true)
+            }
+            let attachment = XCTAttachment(image: image)
+            attachment.name = label
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
     /// VoiceOver reads the first open from its masthead: the app's name, Settings and Sign in, the question and the ways
     /// to answer it, then the picture, though it starts at the window's top, and the carriers last. That holds on an
     /// iPhone, the smallest one, one on its side, an iPad either way up and a Mac's window, with a server and in the demo.

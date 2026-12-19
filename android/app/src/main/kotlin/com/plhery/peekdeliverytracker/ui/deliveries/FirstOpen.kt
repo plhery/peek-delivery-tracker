@@ -220,6 +220,23 @@ internal class FirstOpen(shownState: MutableState<Boolean>, sampleState: Mutable
 
     /** Whether Settings were asked for, taken once. */
     fun takeSettings(): Boolean = settingsAsked.also { settingsAsked = false }
+
+    /** One of Add's other ways pressed under Paste and track, until the deliveries, whose Settings they open, take it. */
+    var wayAsked: AddWay? by mutableStateOf(null)
+        private set
+
+    /**
+     * `onWay(way)`: the deliveries' tab is chosen and they open the [way]'s page in their Settings, or the sign-in first
+     * for a guest's Emails and ChatGPT ([DeliveriesState.openWay]). Nothing while Add is up.
+     */
+    fun askWay(way: AddWay) {
+        if (addOpen) return
+        chooseDeliveries()
+        wayAsked = way
+    }
+
+    /** The way asked for, taken once. */
+    fun takeWay(): AddWay? = wayAsked.also { wayAsked = null }
 }
 
 /** A first parcel asked for from the first open, and where TalkBack goes back to once Add has gone. */
@@ -310,6 +327,16 @@ private fun FirstOpenView(firstOpen: FirstOpen, source: DeliveriesSource) {
         settingsCounted = true
         source.action("welcome-settings-shown")
     }
+    // Add's other ways under Paste and track, as Add shows them, where the build has a server; counted once each time
+    // the first open comes with them (`welcome-ways-shown`). Every layout draws them.
+    val session by source.session.collectAsState()
+    val ways = addWays(source, session).takeIf { source.tracksWithoutAccount }.orEmpty()
+    var waysCounted by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(ways.isNotEmpty()) {
+        if (ways.isEmpty() || waysCounted) return@LaunchedEffect
+        waysCounted = true
+        source.action("welcome-ways-shown")
+    }
     LaunchedEffect(atlas != null) {
         if (atlas == null || appeared) return@LaunchedEffect
         // The story starts from its first scan; a still picture shows the parcel a day away.
@@ -331,7 +358,7 @@ private fun FirstOpenView(firstOpen: FirstOpen, source: DeliveriesSource) {
     val stack = remember(state) { PageStack(firstOpen.zoom, state::closeFirstSample) }
     Box(Modifier.fillMaxSize().background(PeekTheme.colors.background).semantics { journeyStep = step }) {
         if (identity == null) return@Box
-        val scene = rememberScene(state, firstOpen, identity, step, atlas, appeared, appearance, running, language)
+        val scene = rememberScene(state, firstOpen, identity, step, atlas, appeared, appearance, running, language, ways)
         ZoomStack(
             transition = firstOpen.zoom,
             top = if (firstOpen.sampleShown) FirstOpenJourney.parcelId else null,
@@ -364,6 +391,8 @@ private class FirstOpenScene(
     val status: (Int) -> String,
     /** `FirstOpenJourney.ping(step:)` at each step. */
     val ping: (Int) -> String?,
+    /** Add's other ways under Paste and track ([AddWaysRow]), as Add shows them; none without a server. */
+    val ways: List<AddWay>,
 )
 
 @Composable
@@ -377,6 +406,7 @@ private fun rememberScene(
     appearance: Animatable<Float, *>,
     running: Boolean,
     language: AppLanguage,
+    ways: List<AddWay>,
 ): FirstOpenScene {
     val localizer = LocalLocalizer.current
     val use24HourTime = LocalUse24HourTime.current
@@ -395,7 +425,7 @@ private fun rememberScene(
     val ping = { at: Int -> FirstOpenJourney.ping(at, localizer) }
     return FirstOpenScene(
         state, firstOpen, identity, step, parcel(step), atlas, appeared, appearance, running, language, state.source.tracksWithoutAccount,
-        status, ping,
+        status, ping, ways,
     )
 }
 
@@ -864,7 +894,7 @@ private fun FirstOpenSettings(scene: FirstOpenScene) {
  * `ask(roomy:centred:)`: Track any parcel. in large title rounded bold, tightened 1.2, in the ink, on at most two lines
  * shrinking to 70 % rather than be cut and ending in an ellipsis past that (at the accessibility sizes on the lines it
  * needs), a heading; under it the lead in subheadline; then the field over Paste and track, or the demo where the build
- * has no server. Roomy, it stands lower and further apart, the carriers rolling at its foot. [centred] stands it in the
+ * has no server, and Add's other ways under them ([FirstOpenWays]). Roomy, it stands lower and further apart, the carriers rolling at its foot. [centred] stands it in the
  * middle of its room, and where it [fills] its room the carriers keep to its foot. 24 in from the sides and no wider
  * than 560, centred.
  */
@@ -904,6 +934,7 @@ private fun FirstOpenAsk(
         } else {
             DemoButton(scene, large = false, Modifier.padding(top = 20.dp).fillMaxWidth())
         }
+        FirstOpenWays(scene, Modifier.padding(top = if (roomy) 16.dp else 12.dp))
         if (fills) Spacer(Modifier.weight(1f))
         if (roomy) CarrierFleet(rolling = scene.running && !probe, Modifier.padding(bottom = 14.dp))
     }
@@ -985,6 +1016,16 @@ private fun PasteButton(scene: FirstOpenScene, large: Boolean, modifier: Modifie
     }
 }
 
+/**
+ * `waysRow`: Add's other ways under Paste and track, as Add shows them ([AddWaysRow]), where there are any. A press opens
+ * the way's page in the deliveries' Settings, or the sign-in first for a guest's Emails and ChatGPT ([FirstOpen.askWay]).
+ */
+@Composable
+private fun FirstOpenWays(scene: FirstOpenScene, modifier: Modifier = Modifier) {
+    if (scene.ways.isEmpty()) return
+    AddWaysRow(scene.ways, enabled = true, open = scene.firstOpen::askWay, modifier = modifier)
+}
+
 /** `demoButton(large:)`: a build without a server has only its demo to show (`session.enterDemo()`). */
 @Composable
 private fun DemoButton(scene: FirstOpenScene, large: Boolean, modifier: Modifier = Modifier) {
@@ -1029,7 +1070,8 @@ internal fun FirstParcelPrimaryButton(
 /**
  * `poster(size:top:)`: an iPad's, an open foldable's or a large window's. The journey fills the screen and the
  * question stands over it, its title as large as the screen allows up to 76, the field and Paste and track on one line
- * while the field keeps 320 for a number, one under the other otherwise; a quiet sky fades the route out under it.
+ * while the field keeps 320 for a number, one under the other otherwise, Add's other ways under them; a quiet sky fades
+ * the route out under it.
  * The route keeps between the question and the parcel's name, named low in the corner of its map, over the carriers
  * rolling by. A tap anywhere on the map opens the sample, as on the phone's picture. It all fades in.
  */
@@ -1152,6 +1194,7 @@ private fun PosterForeground(
             } else {
                 DemoButton(scene, large = true, Modifier.padding(top = 30.dp).widthIn(max = 420.dp).fillMaxWidth())
             }
+            FirstOpenWays(scene, Modifier.padding(top = 18.dp).takesTaps())
         }
         // At the accessibility sizes the route keeps a phone's least room between the two, or the screen takes the
         // phone's layout, whose picture grows with its words.

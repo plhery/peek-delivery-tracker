@@ -252,6 +252,11 @@ fun DeliveriesTab(
             }
             snapshotFlow { firstOpen.settingsAsked }.filter { it }.collect { if (firstOpen.takeSettings()) state.account() }
         }
+        // One of Add's other ways on the first open, which chose this tab first: its page opens in these Settings, or
+        // the sign-in first.
+        LaunchedEffect(state) {
+            snapshotFlow { firstOpen.wayAsked }.filterNotNull().collect { firstOpen.takeWay()?.let { state.openWay(it, "welcome-ways-open") } }
+        }
         DeliveriesKeys(state, scope, reduceMotion)
         // Android's back with the search open closes it, as the toggle and Esc do, where Esc does: the list in view (no
         // page over it, or beside a parcel, which takes no back) with nothing over it. Before the stack, whose page's

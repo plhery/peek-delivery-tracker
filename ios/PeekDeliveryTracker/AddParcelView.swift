@@ -707,11 +707,7 @@ struct AddParcelView: View {
     /// waited for, whose button stands in Add's.
     private var shownWays: [AddWay] {
         guard offersWays, !waitForShop else { return [] }
-        return ways.shown(
-            shops: shopImport.offersShops(to: shopImportAccount),
-            account: store.offersAccountPages ? session.user?.id : nil,
-            guest: store.isGuest && store.tracksWithoutAccount && session.configuration.authenticationConfigured
-        )
+        return ways.shown(store: store, session: session, shopImport: shopImport)
     }
 
     /// "or let Peek add them" and the chips, where there are any.
@@ -746,9 +742,7 @@ struct AddParcelView: View {
 
     /// Which shops the server lets the account, or a guest, import from, where Settings hasn't asked yet.
     private func readShops() async {
-        guard shopImport.offer(for: shopImportAccount) == nil, let owner = store.shopImportOwner,
-              let client = store.shopImportClient() else { return }
-        await shopImport.read(owner, client: client)
+        await AddWays.readShops(store: store, shopImport: shopImport)
     }
 
     /// Under a note that names `shop`, where Import from shops offers a site of it to connect on this device: "Import
@@ -2537,6 +2531,25 @@ final class AddWays: ObservableObject {
         }
     }
 
+    /// The chips Add, or the first screen, shows to the reader `store` and `session` have: Shops where Import from shops
+    /// offers a shop to them, Emails and ChatGPT for the account Settings shows its account pages to, or for a guest
+    /// who can sign in.
+    func shown(store: ParcelStore, session: SessionStore, shopImport: ShopImportStore) -> [AddWay] {
+        shown(
+            shops: shopImport.offersShops(to: ShopImportStore.account(store.shopImportOwner)),
+            account: store.offersAccountPages ? session.user?.id : nil,
+            guest: store.isGuest && store.tracksWithoutAccount && session.configuration.authenticationConfigured
+        )
+    }
+
+    /// Asks which shops the server lets the account, or a guest, import from, where Settings hasn't asked yet: Shops
+    /// shows once it has answered.
+    static func readShops(store: ParcelStore, shopImport: ShopImportStore) async {
+        guard shopImport.offer(for: ShopImportStore.account(store.shopImportOwner)) == nil, let owner = store.shopImportOwner,
+              let client = store.shopImportClient() else { return }
+        await shopImport.read(owner, client: client)
+    }
+
     /// What the server answered `account` as Settings read `way`'s page: a 404 (`offered` false) takes the chip away
     /// until an answer offers it again.
     func answered(_ way: AddWay, account: UUID, offered: Bool) {
@@ -2562,18 +2575,20 @@ final class AddWays: ObservableObject {
         return asked.way
     }
 
-    /// Counts the row as Add shows `ways` (`add-ways-shown`): once each time Add opens with it, which `already` keeps.
-    static func counted(_ ways: [AddWay], already: inout Bool, send: ((String) -> Void)? = nil) {
+    /// Counts the row as Add shows `ways` (`add-ways-shown`), or the first screen (`welcome-ways-shown`): once each time
+    /// it opens with it, which `already` keeps.
+    static func counted(_ ways: [AddWay], already: inout Bool, name: String = "add-ways-shown", send: ((String) -> Void)? = nil) {
         guard !ways.isEmpty, !already else { return }
         already = true
-        (send ?? { DeliveryAnalytics.shared.action($0) })("add-ways-shown")
+        (send ?? { DeliveryAnalytics.shared.action($0) })(name)
     }
 
     /// What pressing `way` does: its page, or sign-in first for a guest where it needs an account. Counted
-    /// (`add-ways-open`) by what it did (`spot`) and by way (`reason`).
-    static func press(_ way: AddWay, signedIn: Bool, send: ((_ name: String, _ spot: String, _ reason: String) -> Void)? = nil) -> Press {
+    /// (`add-ways-open`, or the first screen's `welcome-ways-open`) by what it did (`spot`) and by way (`reason`).
+    static func press(_ way: AddWay, signedIn: Bool, name: String = "add-ways-open",
+                      send: ((_ name: String, _ spot: String, _ reason: String) -> Void)? = nil) -> Press {
         let press: Press = way.needsAccount && !signedIn ? .signIn : .page
-        (send ?? { DeliveryAnalytics.shared.action($0, spot: $1, reason: $2) })("add-ways-open", press.rawValue, way.rawValue)
+        (send ?? { DeliveryAnalytics.shared.action($0, spot: $1, reason: $2) })(name, press.rawValue, way.rawValue)
         return press
     }
 }

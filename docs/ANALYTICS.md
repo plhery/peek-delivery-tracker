@@ -135,6 +135,10 @@ are virtual names, never real URLs.
   shows them (`add-ways-shown`), and as one is pressed (`add-ways-open`), by chip (`reason`: `shops`, `emails` or
   `chatgpt`) and what it did (`spot`: `page`, `sign-in` where a guest signs in first, or `app` where the web shows
   the apps). An app's link under the web's Shops counts `add-ways-app-open` (`reason`: `iphone`, `android` or `mac`).
+  The same chips on the apps' first screen count `welcome-ways-shown` once each time that screen comes with them and
+  `welcome-ways-open` as one is pressed, with the same `reason` and `spot`; the usage dashboard's "Add's other ways
+  on the apps' first screen" panel shows them per week and platform, with the sessions that then signed in or
+  connected a shop.
 - **Links to a number** (`/track#<number>`): the number put in the front door's field (`spot` `door`) or in the
   deliveries' Add on the web and in the apps (`spot` `add`) counts `track-link-shown`, and the parcel it then adds,
   by the door's lookup or Add's button, `track-link-add`, with the same `spot`. On a phone the door's row that opens

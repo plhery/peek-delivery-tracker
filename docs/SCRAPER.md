@@ -201,7 +201,10 @@ release changes one of these:
 - a tracking number that is more than letters and digits;
 - the number shape that marks a Quickpac parcel;
 - the stages;
-- the names of the universal providers.
+- the names of the universal providers;
+- a new form the scraper keeps of a link, postcode or phone digits: `INPUT_FIXTURES` in
+  `scripts/adopt-scraper.mjs` holds made-up inputs of each form the database checks, and a
+  form a release no longer gives stops nothing.
 
 A migration that makes one of these changes declares it, one line per change, in the form
 the run's summary gives:
@@ -234,8 +237,9 @@ gh workflow run adopt-scraper.yml -f version=1.2.3 -f database_ready=true
 
 `database_ready` vouches for one release, so it is refused without a version.
 
-The gate compares catalog data. Rules written as scraper code, such as URL shapes and the
-Mondial Relay barcode checksum, are outside it. So is the rule for a number with no digit:
+Besides those fixtures, the gate compares catalog data. Rules written as scraper code, such
+as a link form no fixture holds and the Mondial Relay barcode checksum, are outside it: a
+carrier that gains a link form gets a fixture of it. So is the rule for a number with no digit:
 the scraper's `validTrackingNumber` takes six to ten letters that a detection rule claims
 and the database six or more, so a wider rule there needs a migration first. A changed
 stage also needs the `Stage` enum in `contracts/openapi.json` edited by hand.

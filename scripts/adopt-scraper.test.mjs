@@ -10,6 +10,7 @@ import {
   BY_HAND_TITLE,
   ENFORCED_BY,
   adoptionSlot,
+  canonicalInputs,
   chooseTarget,
   compareVersions,
   continueCommand,
@@ -489,7 +490,54 @@ describe('what the database enforces', () => {
     assert.ok(facets.carriers.includes('unknown'));
     assert.ok(facets.stages.includes('delivered'));
     assert.ok(facets.providers.length > 0);
+    assert.ok(facets.canonicalInputs.length > 0);
     assert.deepEqual(diffDatabaseFacets(facets, facets), []);
+  });
+});
+
+describe('links, postcodes and phone digits as the scraper keeps them', () => {
+  const scraper = {
+    normalizeCarrierInputs(carrier, number, link, postcode, phone) {
+      if (postcode.startsWith('CH-')) throw new TypeError('Enter a Swiss postcode');
+      return {
+        trackingUrl: link ? link.replace('/fr/', '/').replace(/\/$/, '') : null,
+        postcode: postcode ? postcode.toUpperCase().replace(' ', '') : null,
+        phoneDigits: phone || null,
+      };
+    },
+    capabilityUrlFromTyped: (carrier, typed) => `https://track.example.test/${typed}`,
+  };
+
+  it('keeps one entry per form and leaves out what the release refuses', () => {
+    assert.deepEqual(canonicalInputs(scraper, [
+      { carrier: 'trusk', number: 'AB3DE5GH7J', link: 'https://track.example.test/fr/aB3dE5gH7j/' },
+      { carrier: 'trusk', number: 'AB3DE5GH7J', typed: 'aB3dE5gH7j' },
+      { carrier: 'paack', number: 'PK1234567890', postcode: 'e14 5ab' },
+      { carrier: 'idexpress', number: 'IDE123456789012', phone: '1234' },
+      { carrier: 'gls-ch', number: '12345678901', postcode: 'CH-8000' },
+    ]), ['idexpress phone: 1234', 'paack postcode: E145AB', 'trusk link: https://track.example.test/aB3dE5gH7j']);
+  });
+
+  it('stops on an error that is not a refusal', () => {
+    const broken = { ...scraper, normalizeCarrierInputs: () => { throw new RangeError('broken'); } };
+    assert.throws(() => canonicalInputs(broken, [{ carrier: 'paack', number: 'PK1234567890', postcode: '28001' }]), RangeError);
+  });
+
+  it('blocks a new form until a migration declares it, and lets a form go without one', async () => {
+    const facets = (forms) => ({ ...databaseFacets(release()), canonicalInputs: forms });
+    const before = { version: '0.2.0', facets: facets(['dpd postcode: SW1A 1AA', 'trusk link: https://track.example.test/aB3dE5gH7j']) };
+    const after = { version: '0.3.0', facets: facets(['trusk link: https://track.example.test/fr/aB3dE5gH7j']) };
+    const line = 'canonicalInputs added trusk link: https://track.example.test/fr/aB3dE5gH7j';
+    const ledger = { missingMigrations: async () => [] };
+    const held = await decideGate({ before, after, migrations: [], ...ledger });
+    assert.equal(held.blocked, true);
+    assert.ok(held.report.includes(`-- Database gate: ${line}`));
+    assert.doesNotMatch(held.report, /removed|SW1A/);
+    const declared = await decideGate({ before, after, migrations: [{ name: '20261220100000_trusk_links', sql: `-- Database gate: ${line}\n` }], ...ledger });
+    assert.equal(declared.blocked, false);
+    const gone = await decideGate({ before, after: { ...after, facets: facets([]) }, migrations: [], ...ledger });
+    assert.equal(gone.blocked, false);
+    assert.match(gone.report, /changes nothing the database enforces/);
   });
 });
 

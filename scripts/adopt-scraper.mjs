@@ -253,7 +253,14 @@ export const ENFORCED_BY = {
     'set_owned_notification_preferences',
   ],
   providers: ['tracking_provider_health_provider_check'],
+  canonicalInputs: [
+    'packages_tracking_url_check', 'packages_dpd_postcode_check', 'packages_phone_digits_check',
+    'create_owned_package', 'change_owned_package_carrier',
+  ],
 };
+
+/** Facets where only a new entry asks something of the database: one the release no longer gives asks nothing. */
+const ADDED_ONLY = new Set(['canonicalInputs']);
 
 const facetTitles = {
   carriers: 'Carrier ids',
@@ -262,9 +269,12 @@ const facetTitles = {
   forcedCarriers: 'Tracking numbers that always belong to one carrier',
   stages: 'Stages',
   providers: 'Universal providers',
+  canonicalInputs: 'Links, postcodes and phone digits as the scraper keeps them',
 };
 
 const facetNotes = {
+  canonicalInputs: 'These are the made-up inputs of `INPUT_FIXTURES` in `scripts/adopt-scraper.mjs`, as the release keeps them. '
+    + 'Check that the database takes each new form; when it already does, continue with `database_ready=true`.',
   forcedCarriers: 'The app copies this shape too, in `src/server/validation.ts`.',
   stages: 'A stage the app notifies about also joins the default of `notification_preferences.enabled_stages` '
     + 'and raises the limit on how many stages an account enables. '
@@ -352,13 +362,80 @@ export function databaseFacets({ catalog, stages, providers }) {
   };
 }
 
+const amazonShare = '0f1e2d3c-4b5a-4968-8776-a5b4c3d2e1f0'; // gitleaks:allow: made-up share token
+const steadfastToken = 'Ab3dEf6hIj9kLm2nOp5qRs8tUv1wXy4z'; // gitleaks:allow: made-up link token
+
+/**
+ * Made-up inputs of each form the database checks for itself: a carrier's link (or the id a
+ * reader types, `typed`, which the scraper turns into one), a postcode, phone digits. `number`
+ * is the tracking number as the add path passes it.
+ */
+export const INPUT_FIXTURES = [
+  { carrier: 'amazon-order', number: '0F1E2D3C4B5A49688776A5B4C3D2E1F0', link: `https://www.amazon.co.uk/progress-tracker/package/share/?ref=ppx_pt2_mob_ap_st_rcpt&shareToken=${amazonShare}&vt=SHARED_PACKAGE_TRACKING` },
+  { carrier: 'amazon-order', number: '0F1E2D3C4B5A49688776A5B4C3D2E1F0', link: `https://www.amazon.in/progress-tracker/package/share/?unauthenticated=1&giftView=1&vt=SHARED_GIFT_TRACKING&ref=ppx_pt2_mob_ap_st_rcpt&shareToken=${amazonShare}` },
+  { carrier: 'amazon-order', number: '0F1E2D3C4B5A49688776A5B4C3D2E1F0', link: `https://amazon.com.au/progress-tracker/package/share/?shareToken=${amazonShare}&vt=SHARED_PACKAGE_TRACKING` },
+  { carrier: 'dachser', number: '9019999999986', link: 'https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle?cliente=generico&numeroUnico=9019999999986&fecha=20260513&clave=TESTKEY9' },
+  { carrier: 'dachser', number: '9010000005678', link: 'https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle?numeroUnico=9010000005678&hash=AbCdEf12' },
+  { carrier: 'planzer', number: '9999012345678', link: 'https://trackandtrace.planzergroup.com/shared/sendungen/9999012345678?accessKey=abcdefghijklmnopqrstuvwxyzABCDEF' },
+  { carrier: 'max-pakket', number: 'MXTT88F27D091ABA1889', link: 'https://emens.mendrix.cloud/TrackAndTrace/tnt?Tracecode=MXTT88F27D091ABA1889&OrderId=39118&utm_source=email' },
+  { carrier: 'instabox', number: 'IB9990000001', link: 'https://track.instabox.com/sv/IB9990000001/locker-to-locker-recipient?authCode=synthetic-notification-code' },
+  { carrier: 'instabox', number: 'IB9990000002', link: 'https://track.instabox.com/sv-SE/IB9990000002?c=synthetic-notification-code' },
+  { carrier: 'nz-couriers', number: 'ZZZZ047193', link: 'https://receiver.nzcouriers.co.nz/?consignmentid=CU..ZZZZ047193.Z.0000000.1&utm_source=email' },
+  { carrier: 'castle-parcels', number: 'ZZZZ047194', link: 'https://receiver.castleparcels.co.nz/?consignmentid=CU..ZZZZ047194.Z.0000000.12' },
+  { carrier: 'now-couriers', number: 'ZZZZ047194', link: 'https://receiver.nowcouriers.co.nz/?request_id=3&customer_number=ZZ00000&consignment_id=ZZZZ047194' },
+  { carrier: 'post-haste', number: 'ZZZZ047194', link: 'https://receiver.posthaste.co.nz/?key_type=customerlabel&customer_id=0000000&consignment_id_ref=ZZZZ047194' },
+  { carrier: 'trans-o-flex', number: '900000000000000149101155', link: 'https://trans-o-flex.com/sendungsverfolgung/tracking/?type=barcode&ref=900000000000000149101155&zip=10115&streetno=12a&utm_source=mail' },
+  { carrier: 'trans-o-flex', number: '1234567890', link: 'https://www.trans-o-flex.com/sendungsverfolgung/tracking?ref=1234567890&zip=10115&streetno=12a' },
+  { carrier: 'steadfast', number: steadfastToken.toUpperCase(), link: `https://steadfast.com.bd/tl/${steadfastToken}?utm_source=sms` },
+  { carrier: 'steadfast', number: steadfastToken.toUpperCase(), typed: steadfastToken },
+  { carrier: 'pickup-mtaani', number: 'PUM-ZZZ-ZZZ-AB1CD', link: 'https://new.pickupmtaani.com/track-package?package=PUM-ZZZ-ZZZ-Ab1cD' },
+  { carrier: '7hours-express', number: 'XY7KP2QR9T', link: 'https://api.7hoursexpress.com/tracking/?objectId=Xy7Kp2Qr9T&utm_source=sms' },
+  { carrier: '7hours-express', number: 'XY7KP2QR9T', typed: 'Xy7Kp2Qr9T' },
+  { carrier: 'trusk', number: 'AB3DE5GH7J', link: 'https://track.trusk.com/fr/aB3dE5gH7j/' },
+  { carrier: 'trusk', number: 'AB3DE5GH7J', typed: 'aB3dE5gH7j' },
+  { carrier: 'mondial-relay', number: '12345678', postcode: 'f-75001' },
+  { carrier: 'mondial-relay', number: '12345678', postcode: '1000' },
+  { carrier: 'dpd', number: '05212345678901', postcode: 'sw1a 1aa' },
+  { carrier: 'dpd', number: '05212345678901', postcode: 'D-10115' },
+  { carrier: 'dpd-de', number: '01234567890123', postcode: ' 10115 ' },
+  { carrier: 'gls-ch', number: '12345678901', postcode: '8000' },
+  { carrier: 'colis-prive', number: 'AB1234567890', postcode: 'b-1000' },
+  { carrier: 'colis-prive', number: 'AB1234567890', postcode: 'L 1234' },
+  { carrier: 'colis-prive', number: 'AB1234567890', postcode: '75001' },
+  { carrier: 'heppner', number: '123456789', postcode: '75001' },
+  { carrier: 'paack', number: 'PK1234567890', postcode: 'e14 5ab' },
+  { carrier: 'paack', number: 'PK1234567890', postcode: '28001' },
+  { carrier: 'idexpress', number: 'IDE123456789012', phone: '1234' },
+];
+
+/**
+ * What a release keeps of each input fixture, as the database receives it, one entry per link,
+ * postcode or phone digits. A fixture the release refuses gives none: a refusal reaches no row.
+ */
+export function canonicalInputs({ normalizeCarrierInputs, capabilityUrlFromTyped }, fixtures = INPUT_FIXTURES) {
+  const entries = new Set();
+  for (const { carrier, number, link = '', typed, postcode = '', phone = '' } of fixtures) {
+    let kept;
+    try {
+      kept = normalizeCarrierInputs(carrier, number, typed ? capabilityUrlFromTyped(carrier, typed) ?? '' : link, postcode, phone);
+    } catch (error) {
+      if (error instanceof TypeError) continue; // how the scraper refuses an input
+      throw error;
+    }
+    if (kept.trackingUrl) entries.add(`${carrier} link: ${kept.trackingUrl}`);
+    if (kept.postcode) entries.add(`${carrier} postcode: ${kept.postcode}`);
+    if (kept.phoneDigits) entries.add(`${carrier} phone: ${kept.phoneDigits}`);
+  }
+  return [...entries].sort();
+}
+
 /** The facets that differ, with what each gained and lost. */
 export function diffDatabaseFacets(before, after) {
   return Object.keys(ENFORCED_BY).flatMap((facet) => {
     const was = new Set(before[facet]);
     const is = new Set(after[facet]);
     const added = [...is].filter((entry) => !was.has(entry));
-    const removed = [...was].filter((entry) => !is.has(entry));
+    const removed = ADDED_ONLY.has(facet) ? [] : [...was].filter((entry) => !is.has(entry));
     return added.length > 0 || removed.length > 0 ? [{ facet, added, removed }] : [];
   });
 }
@@ -654,14 +731,21 @@ export async function installedRelease() {
   if (typeof scraper.universalSources !== 'function') {
     throw new Error(`The installed ${PACKAGE_NAME} does not export universalSources`);
   }
+  // A missing function would throw TypeErrors, which read as refused inputs.
+  for (const name of ['normalizeCarrierInputs', 'capabilityUrlFromTyped']) {
+    if (typeof scraper[name] !== 'function') throw new Error(`The installed ${PACKAGE_NAME} does not export ${name}`);
+  }
   return {
     version: (await installedManifest(PACKAGE_NAME)).version,
-    facets: databaseFacets({
-      catalog: scraper.CARRIER_CATALOG,
-      stages: scraper.STAGES,
-      // Every provider the router can ask, the opt-in one included.
-      providers: [...new Set([...(scraper.UNIVERSAL_SOURCES ?? []), ...scraper.universalSources(true)])],
-    }),
+    facets: {
+      ...databaseFacets({
+        catalog: scraper.CARRIER_CATALOG,
+        stages: scraper.STAGES,
+        // Every provider the router can ask, the opt-in one included.
+        providers: [...new Set([...(scraper.UNIVERSAL_SOURCES ?? []), ...scraper.universalSources(true)])],
+      }),
+      canonicalInputs: canonicalInputs(scraper),
+    },
   };
 }
 

@@ -7559,7 +7559,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^[A-Z][1-9](?=(?:\\d*[A-Z]){2})[0-9A-Z]{8}$",
+        "pattern": "^[A-Z][1-9](?!.*[A-Z]{2})(?=(?:\\d*[A-Z]){2})[0-9A-Z]{8}$",
         "confidence": "low"
       }
     ],

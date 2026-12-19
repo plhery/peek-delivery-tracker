@@ -93603,13 +93603,8 @@
   {
     "input": "A32GX15922",
     "carrier": "unknown",
-    "confidence": "low",
-    "candidates": [
-      "chit-chats"
-    ],
-    "asked": [
-      "chit-chats"
-    ]
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "A33713236AC",
@@ -93625,13 +93620,8 @@
   {
     "input": "A33GX37548",
     "carrier": "unknown",
-    "confidence": "low",
-    "candidates": [
-      "chit-chats"
-    ],
-    "asked": [
-      "chit-chats"
-    ]
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "A35663290AG",
@@ -119920,13 +119910,8 @@
   {
     "input": "O2AgL1Jhi6",
     "carrier": "unknown",
-    "confidence": "low",
-    "candidates": [
-      "chit-chats"
-    ],
-    "asked": [
-      "chit-chats"
-    ]
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "OD3289740150013",
@@ -138524,13 +138509,8 @@
   {
     "input": "f4JZFWKhwf",
     "carrier": "unknown",
-    "confidence": "low",
-    "candidates": [
-      "chit-chats"
-    ],
-    "asked": [
-      "chit-chats"
-    ]
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "fmpp3100284908",

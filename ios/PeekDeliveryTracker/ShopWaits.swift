@@ -22,25 +22,32 @@ extension ShopWait {
 }
 
 /// The answer of `/api/shop-waits`, read leniently: a wait this app can't read, such as a newer server's platform,
-/// drops out instead of failing the whole list.
-struct ShopWaitsOffer: Decodable {
+/// drops out instead of failing the whole list. Keeping a wait also answers the orders kept instead of waits, for the
+/// links that give their order (`orders`), read the same way.
+struct ShopWaitsOffer: Decodable, Equatable {
     let waits: [ShopWait]
+    let orders: [ParcelOrder]
 
     static func decode(_ data: Data) throws -> [ShopWait] {
-        do { return try JSONDecoder.deliveryTracker.decode(Self.self, from: data).waits }
+        try read(data).waits
+    }
+
+    static func read(_ data: Data) throws -> ShopWaitsOffer {
+        do { return try JSONDecoder.deliveryTracker.decode(Self.self, from: data) }
         catch { throw DeliveryAPIError.invalidResponse }
     }
 
-    private enum Keys: String, CodingKey { case shopWaits }
+    private enum Keys: String, CodingKey { case shopWaits, orders }
 
     init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: Keys.self)
-        waits = try container.decode([Known].self, forKey: .shopWaits).compactMap(\.wait)
+        waits = try container.decode([Known<ShopWait>].self, forKey: .shopWaits).compactMap(\.value)
+        orders = ((try? container.decodeIfPresent([Known<ParcelOrder>].self, forKey: .orders)) ?? nil)?.compactMap(\.value) ?? []
     }
 
-    private struct Known: Decodable {
-        let wait: ShopWait?
-        init(from decoder: any Decoder) throws { wait = try? ShopWait(from: decoder) }
+    private struct Known<Value: Decodable>: Decodable {
+        let value: Value?
+        init(from decoder: any Decoder) throws { value = try? Value(from: decoder) }
     }
 }
 

@@ -1476,6 +1476,9 @@ enum ParcelMenuItem: Hashable {
     case contactCarrier(String)
     /// "Report a problem": the question under the page's history, held back by its reader's answer, opened again.
     case reportProblem
+    /// "See the order at Amazon", or "at the shop" for a parcel that names none (`nil`): the shop's order page Peek keeps
+    /// for an account's parcel (`ShopOrderPage`).
+    case shopPage(String?)
 
     /// The items in groups that a line sets apart. A card's menu also opens the parcel, and shares it as the
     /// page's own button does. Every parcel in the list can be changed, in the demo and without an account as
@@ -1485,14 +1488,18 @@ enum ParcelMenuItem: Hashable {
     /// carrier to change. The page's menu also leads to the support of a carrier with a help page (`help`, its name),
     /// and opens again the question its reader answered while it waits for the parcel's next update (`report`).
     /// A parcel that takes a private note (`notes`) offers it right under its name. The page's menu of the reader's own
-    /// parcel (`own`) marks it delivered, or takes the mark back, beside its archive (`Parcel.markDeliveredItem`).
+    /// parcel (`own`) marks it delivered, or takes the mark back, beside its archive (`Parcel.markDeliveredItem`). The
+    /// page's menu of an account's parcel kept with its shop's order page (`shopPage`) opens that page, named by the shop
+    /// its pill names, after the carrier's support.
     static func menu(for parcel: Parcel, onCard: Bool, reader: Bool = false, frozen: Bool = false,
-                     help: String? = nil, report: Bool = false, notes: Bool = false, own: Bool = false) -> [[Self]] {
+                     help: String? = nil, report: Bool = false, notes: Bool = false, own: Bool = false,
+                     shopPage: Bool = false) -> [[Self]] {
         let naming: [Self] = [.rename] + (notes ? [.note(edit: parcel.hasNote)] : [])
         let changes: [Self] = reader || frozen
             ? naming + (parcel.trackingNumber.isEmpty ? [] : [.copyTrackingNumber])
             : naming + (onCard ? [.share] : []) + [.copyTrackingNumber, .changeCarrier]
-        return (onCard ? [[.open]] : []) + [changes + (help.map { [.contactCarrier($0)] } ?? []) + (report ? [.reportProblem] : []),
+        let page: [Self] = shopPage && !onCard ? [.shopPage(parcel.badgeShop?.name)] : []
+        return (onCard ? [[.open]] : []) + [changes + (help.map { [.contactCarrier($0)] } ?? []) + page + (report ? [.reportProblem] : []),
                                             (parcel.markDeliveredItem(own: own && !onCard && !reader && !frozen).map { [$0] } ?? [])
                                                 + [parcel.isArchived ? .restore : .archive], [.delete]]
     }
@@ -1512,12 +1519,17 @@ enum ParcelMenuItem: Hashable {
         case .reportProblem: "feedback.report"
         case .markDelivered: "parcel.markDelivered"
         case .unmarkDelivered: "parcel.unmarkDelivered"
+        case .shopPage(let shop): shop == nil ? "shopPage.openPlain" : "shopPage.open"
         }
     }
 
     /// The values its title fills in.
     var titleValues: [String: String] {
-        if case .contactCarrier(let carrier) = self { ["carrier": carrier] } else { [:] }
+        switch self {
+        case .contactCarrier(let carrier): ["carrier": carrier]
+        case .shopPage(let shop?): ["shop": shop]
+        default: [:]
+        }
     }
 
     /// What a keyboard presses for it, as in Mail. It acts on the parcel shown, beside the list or over it.
@@ -1526,7 +1538,8 @@ enum ParcelMenuItem: Hashable {
         case .copyTrackingNumber: KeyboardShortcut("c", modifiers: [.command, .shift])
         case .archive, .restore: KeyboardShortcut("a", modifiers: [.command, .control])
         case .delete: KeyboardShortcut(.delete, modifiers: .command)
-        case .open, .rename, .note, .share, .changeCarrier, .contactCarrier, .reportProblem, .markDelivered, .unmarkDelivered: nil
+        case .open, .rename, .note, .share, .changeCarrier, .contactCarrier, .reportProblem, .markDelivered, .unmarkDelivered,
+             .shopPage: nil
         }
     }
 
@@ -1545,6 +1558,7 @@ enum ParcelMenuItem: Hashable {
         case .reportProblem: "exclamationmark.circle"
         case .markDelivered: "checkmark.circle"
         case .unmarkDelivered: "xmark.circle"
+        case .shopPage: "storefront"
         }
     }
 }

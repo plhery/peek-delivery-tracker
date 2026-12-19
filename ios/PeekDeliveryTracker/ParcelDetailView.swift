@@ -179,10 +179,17 @@ struct ParcelDetailView: View {
                                                        frozen: store.isFrozen(parcel),
                                                        help: catalog.helpLink(for: parcel, language: localizer.language)?.name,
                                                        report: feedback.standing == .found && feedback.moment == .held,
-                                                       notes: takesNote(parcel), own: store.ownsDelivery(parcel)),
+                                                       notes: takesNote(parcel), own: store.ownsDelivery(parcel),
+                                                       shopPage: store.offersShopPage(parcel)),
                             busy: working, shortcuts: keyboard,
-                            // The menu opened with "Mark as delivered" in it.
-                            shown: { if $0 == .markDelivered { DeliveryAnalytics.shared.action("parcel-mark-delivered-menu-shown") } }
+                            // The menu opened with "Mark as delivered" or the shop's order page in it.
+                            shown: { item in
+                                switch item {
+                                case .markDelivered: DeliveryAnalytics.shared.action("parcel-mark-delivered-menu-shown")
+                                case .shopPage: ShopOrderPage.shown(.parcel, shop: parcel.badgeShop)
+                                default: break
+                                }
+                            }
                         ) { chose($0, on: parcel) }
                     } label: {
                         Image(systemName: "ellipsis")
@@ -620,6 +627,15 @@ struct ParcelDetailView: View {
                             .font(.subheadline)
                             .checkSweep(sweeping)
                             .checkHeard(check.map { localizer.checkLine($0, carrier: checkedCarrier(parcel)) })
+                        // The shop's word for where it stands, from its order page, apart from the carrier's: before the
+                        // carrier's first scan, or once the shop cancelled it (`Parcel.shopSays`).
+                        if let says = parcel.shopSays {
+                            Text(localizer.shopStageLine(says, shop: shop))
+                                .font(.caption).foregroundStyle(Brand.secondaryText)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .accessibilityIdentifier("parcel.shopStage")
+                                .onAppear { if sample == nil { ShopOrderPage.stageShown(parcel.id, shop: shop) } }
+                        }
                         if check == .slow {
                             Text(localizer.checkLine(.slow, carrier: checkedCarrier(parcel)))
                                 .font(.caption)
@@ -1318,6 +1334,22 @@ struct ParcelDetailView: View {
             reportAsked += 1
         case .markDelivered: markDelivered(parcel, from: "parcel-mark-delivered-menu")
         case .unmarkDelivered: markDelivered(parcel, false, from: "parcel-mark-delivered-undo")
+        case .shopPage: openShopPage(parcel)
+        }
+    }
+
+    /// Opens the shop's order page Peek keeps for the parcel in the reader's browser, where their session with the shop
+    /// is. The link is read now and forgotten once opened; a failure says the page couldn't be opened.
+    private func openShopPage(_ parcel: Parcel) {
+        errorMessage = nil
+        Task {
+            do {
+                try await ShopOrderPage.open(.parcel, shop: parcel.badgeShop, read: { try await store.shopPage(for: parcel) },
+                                             browse: { await openURL.taking($0) })
+            } catch where error.isCancellation {
+            } catch {
+                errorMessage = localizer.text("shopPage.failed")
+            }
         }
     }
 

@@ -60,9 +60,15 @@ enum OrderMenuItem: Hashable {
     case open, rename, archive, restore, delete
     /// "Add a note", or "Edit note" once it has one (`edit`).
     case note(edit: Bool)
+    /// "See the order at Amazon", or "at the shop" for an order that names none (`nil`): the shop's order page Peek keeps
+    /// for it (`ShopOrderPage`), as a parcel's page offers it.
+    case shopPage(String?)
 
-    static func menu(for order: ParcelOrder, onCard: Bool) -> [[Self]] {
-        let naming: [Self] = onCard ? [.open] : [.rename, .note(edit: order.note?.nonEmpty != nil)]
+    /// The page's menu of an order kept with its shop's order page (`shopPage`: the account's own) also opens that page,
+    /// after its note.
+    static func menu(for order: ParcelOrder, onCard: Bool, shopPage: Bool = false) -> [[Self]] {
+        let naming: [Self] = onCard ? [.open]
+            : [.rename, .note(edit: order.note?.nonEmpty != nil)] + (shopPage ? [.shopPage(order.fromShop?.name.nonEmpty)] : [])
         return [naming, [order.isArchived ? .restore : .archive], [.delete]]
     }
 
@@ -74,7 +80,13 @@ enum OrderMenuItem: Hashable {
         case .archive: "order.archive"
         case .restore: "order.restore"
         case .delete: "detail.delete"
+        case .shopPage(let shop): ParcelMenuItem.shopPage(shop).titleKey
         }
+    }
+
+    /// The values its title fills in.
+    var titleValues: [String: String] {
+        if case .shopPage(let shop) = self { ParcelMenuItem.shopPage(shop).titleValues } else { [:] }
     }
 
     /// A parcel's keys for the same actions.
@@ -83,7 +95,7 @@ enum OrderMenuItem: Hashable {
         case .archive: ParcelMenuItem.archive.shortcut
         case .restore: ParcelMenuItem.restore.shortcut
         case .delete: ParcelMenuItem.delete.shortcut
-        case .open, .rename, .note: nil
+        case .open, .rename, .note, .shopPage: nil
         }
     }
 
@@ -95,6 +107,7 @@ enum OrderMenuItem: Hashable {
         case .archive: ParcelMenuItem.archive.symbol
         case .restore: ParcelMenuItem.restore.symbol
         case .delete: ParcelMenuItem.delete.symbol
+        case .shopPage: ParcelMenuItem.shopPage(nil).symbol
         }
     }
 }
@@ -259,6 +272,98 @@ enum ShopShown {
 
     /// Forgets what was counted, for tests.
     static func reset() { counted.removeAll() }
+}
+
+/// The shop's order page Peek keeps for one of the account's parcels or orders (`shopPage`), which the ••• menu of the
+/// parcel's or the order's page opens in the reader's browser, where their session with the shop is; and the shop's
+/// word for where a parcel stands (`shopStage`), which the parcel's page says apart from the carrier's tracking. The page
+/// shows the buyer's name and address: its link is read as the item is pressed, opened and forgotten, never kept, logged
+/// or counted. Counted, at the spot `parcel` or `order` and by shop: the menu opened offering it (`shop-page-shown`), the
+/// item pressed (`shop-page-open`, `success` once the browser took the page, `error` when it could not be read), and
+/// the parcel's line shown (`shop-stage-shown`, once for each parcel while the app runs). The web's is
+/// `src/lib/shopPage.ts`.
+@MainActor
+enum ShopOrderPage {
+    enum Spot: String { case parcel, order }
+
+    /// Takes the action, its outcome, the spot and the reason; the app's analytics where none is given.
+    typealias Send = (_ action: String, _ outcome: DeliveryAnalytics.Outcome?, _ spot: String?, _ reason: String) -> Void
+
+    /// The browser didn't take the page.
+    struct NotOpened: Error {}
+
+    /// What it is counted under: the shop Peek knows, else `other`, as the shop's badge is, also for an order or a parcel
+    /// that names no shop.
+    static func reason(_ shop: FromShop?) -> String { shop.map(ShopShown.reason) ?? "other" }
+
+    /// The link the service answered as a page a browser opens: a web address, else nil.
+    nonisolated static func webPage(_ link: String) -> URL? {
+        guard let url = URL(string: link.trimmingCharacters(in: .whitespacesAndNewlines)),
+              let scheme = url.scheme?.lowercased(), scheme == "https" || scheme == "http",
+              url.host?.isEmpty == false else { return nil }
+        return url
+    }
+
+    /// The menu opened offering the shop's page.
+    static func shown(_ spot: Spot, shop: FromShop?, send: Send? = nil) {
+        (send ?? count)("shop-page-shown", nil, spot.rawValue, reason(shop))
+    }
+
+    /// Reads the shop's page (`read`) and hands it to the browser (`browse`, which answers whether it took it). Throws
+    /// when the page could not be read or opened, which the page says (`shopPage.failed`); one cancelled, as the reader
+    /// signed out meanwhile, is not counted.
+    static func open(_ spot: Spot, shop: FromShop?, read: () async throws -> URL, browse: (URL) async -> Bool,
+                     send: Send? = nil) async throws {
+        do {
+            let page = try await read()
+            guard await browse(page) else { throw NotOpened() }
+            (send ?? count)("shop-page-open", .success, spot.rawValue, reason(shop))
+        } catch {
+            if !error.isCancellation { (send ?? count)("shop-page-open", .error, spot.rawValue, reason(shop)) }
+            throw error
+        }
+    }
+
+    /// The parcel's line saying where the shop has it shown: once for each parcel while the app runs.
+    static func stageShown(_ id: UUID, shop: FromShop?, send: Send? = nil) {
+        guard ShopShown.take("shop-stage-shown", id) else { return }
+        (send ?? count)("shop-stage-shown", nil, nil, reason(shop))
+    }
+
+    private static func count(_ action: String, _ outcome: DeliveryAnalytics.Outcome?, _ spot: String?, _ reason: String) {
+        DeliveryAnalytics.shared.action(action, outcome, spot: spot, reason: reason)
+    }
+}
+
+extension Parcel {
+    /// The stage the shop's order page gives it (`shopStage`), said on its page apart from the carrier's tracking: while
+    /// the carrier has not scanned it (no stage yet, or still pending or registered), and whenever the shop cancelled it.
+    /// Nil when there is nothing to say. The web's `shopStageShown`.
+    var shopSays: OrderStage? {
+        guard let shopStage else { return nil }
+        if shopStage == .cancelled { return shopStage }
+        switch currentStage {
+        case nil, .pending, .registered: return shopStage
+        default: return nil
+        }
+    }
+}
+
+extension Localizer {
+    /// The line a parcel's page says the shop's word in: "Amazon says: being prepared", or "The shop says: shipped" for
+    /// a parcel that names no shop.
+    func shopStageLine(_ stage: OrderStage, shop: FromShop?) -> String {
+        let word = text("shopStage.\(stage.rawValue)")
+        guard let shop else { return text("shopStage.saysPlain", ["stage": word]) }
+        return text("shopStage.says", ["shop": shop.name, "stage": word])
+    }
+}
+
+extension OpenURLAction {
+    /// Opens `url`, a web page in the reader's browser, and answers whether it was taken.
+    @MainActor func taking(_ url: URL) async -> Bool {
+        await withCheckedContinuation { done in self(url) { done.resume(returning: $0) } }
+    }
 }
 
 extension Parcel {

@@ -128,6 +128,8 @@ struct OrderMenuButtons: View {
     var busy = false
     /// The items show their keys, on the order the keyboard acts on, while a keyboard is connected.
     var shortcuts = false
+    /// Told of each item as the menu opens with it, for those counted as shown.
+    var shown: (OrderMenuItem) -> Void = { _ in }
     let choose: (OrderMenuItem) -> Void
 
     @EnvironmentObject private var localizer: Localizer
@@ -137,9 +139,10 @@ struct OrderMenuButtons: View {
         ForEach(Array(items.enumerated()), id: \.offset) { index, group in
             if index > 0 { Divider() }
             ForEach(group, id: \.self) { item in
-                Button(localizer.text(item.titleKey), systemImage: item.symbol) { choose(item) }
+                Button(localizer.text(item.titleKey, item.titleValues), systemImage: item.symbol) { choose(item) }
                     .keyboardShortcut(shortcuts && keyboard.isConnected ? item.shortcut : nil)
                     .disabled(busy && item == .delete)
+                    .onAppear { shown(item) }
             }
         }
     }
@@ -344,7 +347,8 @@ struct OrderCardPicture: View {
 /// An order's page, built from a parcel's: its card in its card's colours, with its mark, the name to rename, where it
 /// stands and the track, empty until its shop has sent it; under it, where a parcel shows its number, a field to give the
 /// order its number, unless it is archived; the note; and when it was kept. The ••• menu renames it, writes its note,
-/// archives or restores it and deletes it for good once asked, as a parcel's page does, with the same keys. A number Add
+/// opens the shop's order page Peek keeps for an account's order (`ShopOrderPage`), archives or restores it and deletes
+/// it for good once asked, as a parcel's page does, with the same keys. A number Add
 /// would save as it stands is added to the order at once, and the page closes on the new parcel; anything more opens Add
 /// with the text.
 struct OrderPage: View {
@@ -365,6 +369,7 @@ struct OrderPage: View {
     @EnvironmentObject private var localizer: Localizer
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.keyboardInFront) private var keyboardInFront
+    @Environment(\.openURL) private var openURL
 
     @State private var number = ""
     @State private var adding = false
@@ -406,8 +411,11 @@ struct OrderPage: View {
             if let order {
                 ToolbarItem(placement: .topBarTrailing) {
                     Menu {
-                        OrderMenuButtons(items: OrderMenuItem.menu(for: order, onCard: false), busy: working,
-                                         shortcuts: keyboard) { chose($0, on: order) }
+                        OrderMenuButtons(items: OrderMenuItem.menu(for: order, onCard: false, shopPage: store.offersShopPage(order)),
+                                         busy: working, shortcuts: keyboard,
+                                         // The menu opened with the shop's order page in it.
+                                         shown: { if case .shopPage = $0 { ShopOrderPage.shown(.order, shop: order.fromShop) } }
+                        ) { chose($0, on: order) }
                     } label: {
                         Image(systemName: "ellipsis")
                     }
@@ -618,7 +626,7 @@ struct OrderPage: View {
         KeyboardShortcuts {
             if let order {
                 ForEach(OrderMenuItem.menu(for: order, onCard: false).joined().filter { $0.shortcut != nil }, id: \.self) { item in
-                    Button(localizer.text(item.titleKey)) { chose(item, on: order) }
+                    Button(localizer.text(item.titleKey, item.titleValues)) { chose(item, on: order) }
                         .keyboardShortcut(item.shortcut)
                         .disabled(working)
                 }
@@ -646,6 +654,22 @@ struct OrderPage: View {
                 AccessibilityNotification.Announcement(localizer.text("app.restoredAnnouncement", ["name": order.label])).post()
             }
         case .delete: deleting = true
+        case .shopPage: openShopPage(order)
+        }
+    }
+
+    /// Opens the shop's order page Peek keeps for the order in the reader's browser, as a parcel's page does: read now
+    /// and forgotten once opened; a failure says the page couldn't be opened.
+    private func openShopPage(_ order: ParcelOrder) {
+        failure = nil
+        Task {
+            do {
+                try await ShopOrderPage.open(.order, shop: order.fromShop, read: { try await store.shopPage(for: order) },
+                                             browse: { await openURL.taking($0) })
+            } catch where error.isCancellation {
+            } catch {
+                failure = localizer.text("shopPage.failed")
+            }
         }
     }
 

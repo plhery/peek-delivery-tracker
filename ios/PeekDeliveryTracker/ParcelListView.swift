@@ -2110,7 +2110,8 @@ private struct DeliveryListView: View {
                 case .archive: Task { await archive(order) }
                 case .restore: restore(order)
                 case .delete: prompts.deleting = order.id
-                case .rename, .note: break
+                // The card's menu names and opens the order; only its page offers its note and its shop's page.
+                case .rename, .note, .shopPage: break
                 }
             },
             deleting: Binding(get: { prompts.deleting == order.id }, set: { prompts.deleting = $0 ? order.id : nil }),
@@ -2154,8 +2155,9 @@ private struct DeliveryListView: View {
         case .archive: Task { await archive(parcel) }
         case .restore: restore(parcel)
         case .delete: prompts.deleting = parcel.id
-        // Only the parcel's page offers its carrier's support, its question opened again, and marking it delivered.
-        case .contactCarrier, .reportProblem, .markDelivered, .unmarkDelivered: break
+        // Only the parcel's page offers its carrier's support, its question opened again, marking it delivered and its
+        // shop's order page.
+        case .contactCarrier, .reportProblem, .markDelivered, .unmarkDelivered, .shopPage: break
         }
     }
 

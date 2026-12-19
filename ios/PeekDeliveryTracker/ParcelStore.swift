@@ -971,7 +971,8 @@ final class ParcelStore: ObservableObject {
     }
 
     /// Waits for the parcels of Add's shop links, named as the reader named them: the wait shows on the list at once,
-    /// and the waits are read again.
+    /// and the waits are read again. A link that gives its order but no parcel yet is kept as that order instead, which
+    /// shows on the list at once, after the others, as an order kept by hand does.
     func keepShopWait(_ links: String, label: String) async throws {
         let label = label.trimmingCharacters(in: .whitespacesAndNewlines)
         #if DEBUG
@@ -981,7 +982,14 @@ final class ParcelStore: ObservableObject {
         let generation = session.generation
         let kept = try await api.keepShopWait(links, label: label)
         try session.checkGeneration(generation)
-        shopWaits.kept(kept)
+        shopWaits.kept(kept.waits)
+        if !kept.orders.isEmpty {
+            orderChanges += 1
+            for order in kept.orders {
+                orders.removeAll { $0.id == order.id }
+                orders.append(order)
+            }
+        }
         Task { await loadShopWaits() }
     }
 
@@ -1767,6 +1775,36 @@ final class ParcelStore: ObservableObject {
     func ownsDelivery(_ parcel: Parcel) -> Bool {
         if isGuest { return device.ownsDelivery(id: parcel.id) }
         return (isDemo || session.user != nil) && parcels.contains { $0.id == parcel.id }
+    }
+
+    /// Whether the parcel's page offers the shop's order page Peek keeps for it (`shopPage`): one of the account's own
+    /// parcels, never the demo's, a guest's or someone else's followed through their link.
+    func offersShopPage(_ parcel: Parcel) -> Bool {
+        parcel.shopPage == true && keepsAccountOrders && parcels.contains { $0.id == parcel.id }
+    }
+
+    /// Whether the order's page offers the shop's order page Peek keeps for it: one of the account's orders.
+    func offersShopPage(_ order: ParcelOrder) -> Bool {
+        order.shopPage == true && keepsAccountOrders && orders.contains { $0.id == order.id }
+    }
+
+    /// The shop's order page Peek keeps for the account's parcel, read as it is opened and kept nowhere
+    /// (`ShopOrderPage`).
+    func shopPage(for parcel: Parcel) async throws -> URL {
+        guard offersShopPage(parcel) else { throw DeliveryAPIError.parcelMissing }
+        let generation = session.generation
+        let page = try await api.shopPage(packageID: parcel.id)
+        try session.checkGeneration(generation)
+        return page
+    }
+
+    /// The shop's order page Peek keeps for the account's order, as a parcel's.
+    func shopPage(for order: ParcelOrder) async throws -> URL {
+        guard offersShopPage(order) else { throw DeliveryAPIError.parcelMissing }
+        let generation = session.generation
+        let page = try await api.shopPage(orderID: order.id)
+        try session.checkGeneration(generation)
+        return page
     }
 
     /// The moment a guest marked the parcel this iPhone keeps through the link delivered, for the link's page.

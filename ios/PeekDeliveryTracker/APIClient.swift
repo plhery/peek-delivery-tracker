@@ -749,11 +749,11 @@ final class DeliveryAPIClient {
         return try ShopLinkAnswer.decode(try await rawRequest("/api/shop-links", method: "POST", body: body).0)
     }
 
-    /// Waits for the parcels of the text's shop links, named `label`, and answers the waits kept for them: none when
-    /// the account's waits are full.
-    func keepShopWait(_ links: String, label: String) async throws -> [ShopWait] {
+    /// Waits for the parcels of the text's shop links, named `label`, and answers the waits kept for them, none when
+    /// the account's waits are full, and the orders kept instead for the links that give their order.
+    func keepShopWait(_ links: String, label: String) async throws -> ShopWaitsOffer {
         let body = try JSONEncoder.deliveryTracker.encode(ShopWaitRequest(text: links, label: label))
-        return try ShopWaitsOffer.decode(try await rawRequest("/api/shop-waits", method: "POST", body: body).0)
+        return try ShopWaitsOffer.read(try await rawRequest("/api/shop-waits", method: "POST", body: body).0)
     }
 
     /// What a text's shop links name, read without sign-in or cookies, as the app's other requests without an account
@@ -827,6 +827,23 @@ final class DeliveryAPIClient {
     /// Adds the order's number as Add adds a parcel: the parcel takes the order's place, its name and its note.
     func addNumber(toOrder id: UUID, _ input: CreatePackageRequest) async throws -> CreatePackageResponse {
         try await request("/api/orders/\(id.uuidString.lowercased())/number", method: "POST", body: input)
+    }
+
+    /// The shop's order page Peek keeps for one of the account's parcels (`shop_page`); 404 when none is kept. It shows
+    /// the buyer's name and address: read as it is opened, and kept nowhere (`ShopOrderPage`).
+    func shopPage(packageID id: UUID) async throws -> URL {
+        try Self.webPage(await request("/api/packages/\(id.uuidString.lowercased())/shop-page"))
+    }
+
+    /// The shop's order page Peek keeps for one of the account's orders, as a parcel's.
+    func shopPage(orderID id: UUID) async throws -> URL {
+        try Self.webPage(await request("/api/orders/\(id.uuidString.lowercased())/shop-page"))
+    }
+
+    /// A shop's page answered as one a browser opens: a web address, nothing else.
+    private static func webPage(_ answer: ShopPageResponse) throws -> URL {
+        guard let page = ShopOrderPage.webPage(answer.url) else { throw DeliveryAPIError.invalidResponse }
+        return page
     }
 
     func deleteAccount(confirmation: String, appleAuthorizationCode: String? = nil) async throws {

@@ -77,7 +77,11 @@ A long press on a parcel's card, or a secondary click, opens its menu; a pointer
 card up. The menu opens and shares the parcel and does what its page's ••• menu does: rename
 it, add or edit its note, copy its tracking number, change its carrier, archive it with Undo as
 a swipe does or bring it back, and delete it once confirmed. The page's ••• menu also leads to the support of
-a carrier with a help page. The toast that offers Undo leaves after seven
+a carrier with a help page. An account's parcel or order kept with its shop's order page (`shop_page`) offers that
+page in its page's ••• menu, opened in the reader's browser: the link, which shows the buyer's name and address, is
+asked for as the item is pressed and kept nowhere (`ShopOrderPage`). Until the carrier's first scan, or once the shop
+cancelled it, the parcel's page says under its status where the shop's page has it, apart from the carrier's
+tracking. The toast that offers Undo leaves after seven
 seconds; while VoiceOver or Switch Control is on, it stays until another message takes its place.
 
 A parcel's note is its owner's alone: words, and up to five photos or PDFs, on the parcel's

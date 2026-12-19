@@ -1710,7 +1710,7 @@ struct AddParcelView: View {
     }
 
     /// Asks Peek to wait for the shop to ship the parcels its link names, under the name typed, and closes: the wait
-    /// shows on the list.
+    /// shows on the list, or the order the link gives when it names no parcel yet.
     private func waitForShopToShip() {
         guard waitForShop, !saving, let question = shopLinkQuestion else { return }
         focusedField = nil

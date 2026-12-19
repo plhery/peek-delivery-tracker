@@ -1216,6 +1216,339 @@ final class ParcelOrderTests: XCTestCase {
         store.undoOrder = store.orders.first
         XCTAssertNil(store.undoParcel)
     }
+
+    // MARK: - The shop's order page
+
+    /// A made-up shop's order page: never a reader's.
+    private static let shopPage = URL(string: "https://shop.example/orders/status?token=synthetic")!
+
+    private static func parcelRow(_ id: UUID, extra: String = "") -> String {
+        #"{"id":"\#(id.uuidString.lowercased())","tracking_number":"TESTPARCEL123789","label":"Desk lamp","carrier":"dhl","created_at":"2026-12-01T09:00:00Z","sync_status":"ok","notifications_muted":false\#(extra)}"#
+    }
+
+    /// The account's parcel says whether Peek keeps the shop's order page for it and where that page has it, and an
+    /// order whether it keeps its page; the page's link is answered alone, and only a web page is opened.
+    func testAParcelsAndAnOrdersShopPageAndTheShopsStageAreRead() throws {
+        let kept = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data(Self.parcelRow(Self.first,
+            extra: #","from_shop":{"id":null,"name":"Nordic Lamps"},"shop_page":true,"shop_stage":"preparing","shop_stage_at":"2026-12-02T09:00:00.000Z""#).utf8))
+        XCTAssertEqual(kept.shopPage, true)
+        XCTAssertEqual(kept.shopStage, .preparing)
+        XCTAssertEqual(kept.shopStageAt, "2026-12-02T09:00:00.000Z")
+        let undated = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data(Self.parcelRow(Self.first,
+            extra: #","shop_stage":"out_for_delivery""#).utf8))
+        XCTAssertEqual(undated.shopStage, .outForDelivery)
+        XCTAssertNil(undated.shopStageAt)
+        XCTAssertNil(undated.shopPage)
+        let plain = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data(Self.parcelRow(Self.first).utf8))
+        XCTAssertNil(plain.shopPage)
+        XCTAssertNil(plain.shopStage)
+
+        let order = try JSONDecoder.deliveryTracker.decode(ParcelOrder.self, from: Data(#"{"id":"\#(Self.first.uuidString.lowercased())","label":"Desk lamp","note":null,"created_at":"2026-12-01T09:00:00.000Z","stage":"preparing","shop_page":true}"#.utf8))
+        XCTAssertEqual(order.shopPage, true)
+        XCTAssertNil(try JSONDecoder.deliveryTracker.decode(ParcelOrder.self, from: Data(Self.json(Self.first, label: "Desk lamp").utf8)).shopPage)
+
+        let answer = try JSONDecoder.deliveryTracker.decode(ShopPageResponse.self, from: Data(#"{"url":"\#(Self.shopPage.absoluteString)"}"#.utf8))
+        XCTAssertEqual(ShopOrderPage.webPage(answer.url), Self.shopPage)
+        XCTAssertEqual(ShopOrderPage.webPage("http://shop.example/orders/1")?.host, "shop.example")
+        for link in ["", "shop.example/orders/1", "javascript:alert(1)", "mailto:orders@shop.example", "https://", "file:///etc/hosts",
+                     "peekdeliverytracker://p/abc"] {
+            XCTAssertNil(ShopOrderPage.webPage(link), link)
+        }
+    }
+
+    /// The shop's word shows while the carrier hasn't scanned the parcel, or whenever the shop cancelled it, in its own
+    /// line: "Amazon says: being prepared", "The shop says: …" without a shop. The carrier's stage is left as it is.
+    func testTheShopsStageShowsUntilTheCarriersFirstScanAndWheneverTheShopCancelled() {
+        func parcel(_ shopStage: OrderStage?, scans: [TrackingStage] = [], marked: Bool = false) -> Parcel {
+            var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl,
+                                createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+            parcel.shopStage = shopStage
+            parcel.trackingEvents = scans.enumerated().map { index, stage in
+                TrackingEvent(id: UUID(), packageID: parcel.id, stage: stage, description: stage.rawValue,
+                              occurredAt: "2026-12-0\(index + 2)T09:00:00Z")
+            }
+            if marked { parcel.markedDeliveredAt = "2026-12-09T09:00:00Z" }
+            return parcel
+        }
+        XCTAssertNil(parcel(nil).shopSays, "The shop's page said nothing")
+        XCTAssertNil(parcel(nil, scans: [.registered]).shopSays)
+        XCTAssertEqual(parcel(.preparing).shopSays, .preparing, "No scan yet")
+        XCTAssertEqual(parcel(.shipped, scans: [.pending]).shopSays, .shipped)
+        XCTAssertEqual(parcel(.shipped, scans: [.registered]).shopSays, .shipped, "Only the label")
+        XCTAssertNil(parcel(.shipped, scans: [.registered, .inTransit]).shopSays, "The carrier has it")
+        XCTAssertNil(parcel(.delivered, scans: [.outForDelivery]).shopSays)
+        XCTAssertNil(parcel(.preparing, marked: true).shopSays, "Its owner marked it delivered")
+        XCTAssertEqual(parcel(.cancelled, scans: [.inTransit]).shopSays, .cancelled, "A cancelled order is said whatever the carrier says")
+        XCTAssertEqual(parcel(.cancelled, scans: [.delivered]).shopSays, .cancelled)
+        // The carrier's own stage is untouched.
+        let cancelled = parcel(.cancelled, scans: [.inTransit])
+        XCTAssertEqual(cancelled.currentStage, .inTransit)
+        XCTAssertEqual(cancelled.trackingEvents.count, 1)
+
+        XCTAssertEqual(english.shopStageLine(.preparing, shop: Self.amazon), "Amazon says: being prepared")
+        XCTAssertEqual(english.shopStageLine(.outForDelivery, shop: nil), "The shop says: out for delivery")
+        XCTAssertEqual(english.shopStageLine(.cancelled, shop: FromShop(id: nil, name: "Nordic Lamps")), "Nordic Lamps says: cancelled")
+        for stage in OrderStage.allCases {
+            XCTAssertNotEqual(english.text("shopStage.\(stage.rawValue)"), "shopStage.\(stage.rawValue)", stage.rawValue)
+        }
+        english.language = .fr
+        XCTAssertEqual(english.shopStageLine(.shipped, shop: nil), "La boutique indique\u{00A0}: expédié")
+    }
+
+    /// The parcel's page and the order's page offer the shop's order page in their ••• menu, named by the shop the pill
+    /// or the order names, after the carrier's support on a parcel's and after the note on an order's; never on a card.
+    func testThePagesMenusOfferTheShopsOrderPageNamedByItsShop() {
+        var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123789", label: "Desk lamp", carrier: .dhl,
+                            createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        parcel.fromShop = Self.amazon
+        XCTAssertEqual(ParcelMenuItem.menu(for: parcel, onCard: false, help: "DHL", report: true, shopPage: true), [
+            [.rename, .copyTrackingNumber, .changeCarrier, .contactCarrier("DHL"), .shopPage("Amazon"), .reportProblem],
+            [.archive], [.delete],
+        ])
+        XCTAssertEqual(ParcelMenuItem.menu(for: parcel, onCard: false, reader: true, shopPage: true)[0].last, .shopPage("Amazon"))
+        XCTAssertEqual(ParcelMenuItem.menu(for: parcel, onCard: false), [[.rename, .copyTrackingNumber, .changeCarrier], [.archive], [.delete]],
+                       "Nothing kept: no item")
+        XCTAssertEqual(ParcelMenuItem.menu(for: parcel, onCard: true, shopPage: true),
+                       ParcelMenuItem.menu(for: parcel, onCard: true), "A card's menu doesn't offer it")
+        parcel.fromShop = FromShop(id: nil, name: " ")
+        XCTAssertEqual(ParcelMenuItem.menu(for: parcel, onCard: false, shopPage: true)[0].last, .shopPage(nil), "No pill: the shop")
+
+        XCTAssertEqual(english.text(ParcelMenuItem.shopPage("Amazon").titleKey, ParcelMenuItem.shopPage("Amazon").titleValues),
+                       "See the order at Amazon")
+        XCTAssertEqual(english.text(ParcelMenuItem.shopPage(nil).titleKey, ParcelMenuItem.shopPage(nil).titleValues),
+                       "See the order at the shop")
+        XCTAssertEqual(ParcelMenuItem.shopPage(nil).symbol, "storefront")
+        XCTAssertNil(ParcelMenuItem.shopPage("Amazon").shortcut)
+        XCTAssertEqual(english.text("shopPage.failed"), "Couldn’t open the shop’s page. Try again.")
+
+        var order = Self.shopOrder(Self.amazon, stage: .preparing)
+        XCTAssertEqual(OrderMenuItem.menu(for: order, onCard: false, shopPage: true),
+                       [[.rename, .note(edit: false), .shopPage("Amazon")], [.archive], [.delete]])
+        XCTAssertEqual(OrderMenuItem.menu(for: order, onCard: false), [[.rename, .note(edit: false)], [.archive], [.delete]])
+        XCTAssertEqual(OrderMenuItem.menu(for: order, onCard: true, shopPage: true), [[.open], [.archive], [.delete]])
+        order.fromShop = nil
+        XCTAssertEqual(OrderMenuItem.menu(for: order, onCard: false, shopPage: true)[0].last, .shopPage(nil))
+        XCTAssertEqual(english.text(OrderMenuItem.shopPage("Temu").titleKey, OrderMenuItem.shopPage("Temu").titleValues),
+                       "See the order at Temu")
+        XCTAssertEqual(english.text(OrderMenuItem.shopPage(nil).titleKey, OrderMenuItem.shopPage(nil).titleValues),
+                       "See the order at the shop")
+        XCTAssertEqual(OrderMenuItem.shopPage(nil).symbol, ParcelMenuItem.shopPage(nil).symbol)
+        XCTAssertNil(OrderMenuItem.shopPage(nil).shortcut)
+    }
+
+    /// The menu opened offering the shop's page counts each time, the item pressed counts how it went, and the stage's
+    /// line once for each parcel while the app runs: at the spot `parcel` or `order`, by the shop Peek knows, else
+    /// `other`. The link itself is in no count.
+    func testTheShopsPageAndStageAreCountedBySpotAndShop() async throws {
+        ShopShown.reset()
+        defer { ShopShown.reset() }
+        var sent: [String] = []
+        let send: ShopOrderPage.Send = { action, outcome, spot, reason in
+            sent.append([action, outcome?.rawValue, spot, reason].compactMap { $0 }.joined(separator: " "))
+        }
+        XCTAssertEqual(ShopOrderPage.reason(Self.amazon), "amazon")
+        XCTAssertEqual(ShopOrderPage.reason(FromShop(id: nil, name: "Nordic Lamps")), "other")
+        XCTAssertEqual(ShopOrderPage.reason(nil), "other")
+
+        ShopOrderPage.shown(.parcel, shop: Self.amazon, send: send)
+        ShopOrderPage.shown(.parcel, shop: Self.amazon, send: send)
+        ShopOrderPage.shown(.order, shop: nil, send: send)
+
+        var browsed: [URL] = []
+        try await ShopOrderPage.open(.parcel, shop: Self.amazon, read: { Self.shopPage }, browse: { browsed.append($0); return true }, send: send)
+        do {
+            try await ShopOrderPage.open(.order, shop: nil, read: { throw DeliveryAPIError.serviceFailed(404) },
+                                         browse: { browsed.append($0); return true }, send: send)
+            XCTFail("No page kept")
+        } catch {}
+        do {
+            try await ShopOrderPage.open(.parcel, shop: FromShop(id: .vinted, name: "Vinted"), read: { Self.shopPage },
+                                         browse: { _ in false }, send: send)
+            XCTFail("The browser didn't take it")
+        } catch { XCTAssertTrue(error is ShopOrderPage.NotOpened) }
+        do {
+            try await ShopOrderPage.open(.order, shop: Self.amazon, read: { throw CancellationError() }, browse: { _ in true }, send: send)
+            XCTFail("Cancelled")
+        } catch { XCTAssertTrue(error.isCancellation) }
+        XCTAssertEqual(browsed, [Self.shopPage])
+
+        let id = UUID()
+        ShopOrderPage.stageShown(id, shop: Self.amazon, send: send)
+        ShopOrderPage.stageShown(id, shop: Self.amazon, send: send)
+        ShopOrderPage.stageShown(UUID(), shop: nil, send: send)
+        XCTAssertTrue(ShopShown.take("shop-badge-page-shown", id), "The badge's count is its own")
+
+        XCTAssertEqual(sent, [
+            "shop-page-shown parcel amazon", "shop-page-shown parcel amazon", "shop-page-shown order other",
+            "shop-page-open success parcel amazon", "shop-page-open error order other", "shop-page-open error parcel vinted",
+            "shop-stage-shown amazon", "shop-stage-shown other",
+        ])
+        XCTAssertFalse(sent.contains { $0.contains("shop.example") })
+
+        let catalog = try XCTUnwrap(AnalyticsCatalog.bundled)
+        XCTAssertTrue(Set(catalog.actions).isSuperset(of: ["shop-page-shown", "shop-page-open", "shop-stage-shown"]))
+        // Reading the page is counted where it is pressed, never by the route.
+        XCTAssertNil(catalog.event(path: "/api/packages/\(Self.first.uuidString.lowercased())/shop-page", method: "GET", body: nil))
+        XCTAssertNil(catalog.event(path: "/api/orders/\(Self.first.uuidString.lowercased())/shop-page", method: "GET", body: nil))
+    }
+
+    /// Only the account's own parcels and orders offer the shop's page: not before signing in, nor one off the list, nor
+    /// one with no page kept. The link is asked of the service as the item is pressed, for that parcel or order alone.
+    func testOnlyTheAccountsOwnParcelsAndOrdersOfferTheShopsPageWhichIsReadAsItIsPressed() async throws {
+        let transport = ParcelOrderTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let configuration = ParcelOrderTestURLProtocol.configuration
+        let user = AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        let kept = Self.first, plain = Self.second, order = UUID()
+        let page = Self.shopPage.absoluteString
+        nonisolated(unsafe) var answer = (200, Data(#"{"url":"\#(page)"}"#.utf8))
+        nonisolated(unsafe) var asked: [String] = []
+        ParcelOrderTestURLProtocol.handler = { request in
+            let path = request.url?.path ?? ""
+            if path == "/auth/v1/verify" { return (200, signedIn) }
+            let method = request.httpMethod ?? "GET"
+            if path.hasSuffix("/shop-page") { asked.append("\(method) \(path)") }
+            switch (method, path) {
+            case ("GET", "/api/packages"):
+                let rows = [Self.parcelRow(kept, extra: #","from_shop":{"id":"amazon","name":"Amazon"},"shop_page":true,"shop_stage":"preparing""#),
+                            Self.parcelRow(plain)]
+                return (200, Data(#"{"packages":[\#(rows.joined(separator: ","))]}"#.utf8))
+            case ("GET", "/api/orders"):
+                return (200, Data(#"{"orders":[{"id":"\#(order.uuidString.lowercased())","label":"Desk lamp","note":null,"created_at":"2026-12-01T09:00:00.000Z","shop_page":true}]}"#.utf8))
+            case ("GET", "/api/packages/\(kept.uuidString.lowercased())/shop-page"),
+                 ("GET", "/api/orders/\(order.uuidString.lowercased())/shop-page"):
+                return answer
+            case ("GET", "/api/shop-waits"): return (200, Data(#"{"shop_waits":[]}"#.utf8))
+            default: return (404, Data(#"{"error":"Not found"}"#.utf8))
+            }
+        }
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+
+        var outsider = try JSONDecoder.deliveryTracker.decode(Parcel.self, from: Data(Self.parcelRow(kept, extra: #","shop_page":true"#).utf8))
+        XCTAssertFalse(store.offersShopPage(outsider), "Nobody is signed in")
+        do { _ = try await store.shopPage(for: outsider); XCTFail("Not offered") } catch {}
+        XCTAssertTrue(asked.isEmpty)
+
+        try await session.verifyCode(email: "test@example.test", code: "123456")
+        await store.load()
+        await store.loadOrders()
+        let parcel = try XCTUnwrap(store.parcels.first { $0.id == kept })
+        XCTAssertTrue(store.offersShopPage(parcel))
+        XCTAssertFalse(store.offersShopPage(try XCTUnwrap(store.parcels.first { $0.id == plain })), "No page kept")
+        outsider.id = UUID()
+        XCTAssertFalse(store.offersShopPage(outsider), "Not one of the account's")
+        let keptOrder = try XCTUnwrap(store.orders.first)
+        XCTAssertTrue(store.offersShopPage(keptOrder))
+        var plainOrder = keptOrder
+        plainOrder.shopPage = nil
+        XCTAssertFalse(store.offersShopPage(plainOrder))
+
+        let parcelPage = try await store.shopPage(for: parcel)
+        XCTAssertEqual(parcelPage, Self.shopPage)
+        let orderPage = try await store.shopPage(for: keptOrder)
+        XCTAssertEqual(orderPage, Self.shopPage)
+        XCTAssertEqual(asked, ["GET /api/packages/\(kept.uuidString.lowercased())/shop-page",
+                               "GET /api/orders/\(order.uuidString.lowercased())/shop-page"])
+
+        // None kept any more (404), or a link that is no web page: nothing to open.
+        answer = (404, Data(#"{"error":"No shop page is kept for this parcel"}"#.utf8))
+        do { _ = try await store.shopPage(for: parcel); XCTFail("None kept") } catch { XCTAssertFalse(error.isCancellation) }
+        answer = (200, Data(#"{"url":"javascript:alert(1)"}"#.utf8))
+        do { _ = try await store.shopPage(for: keptOrder); XCTFail("Not a web page") } catch {
+            guard case DeliveryAPIError.invalidResponse = error else { return XCTFail("\(error)") }
+        }
+
+        // Signed out, the parcels and orders go, and nothing is offered.
+        session.forceSignOut()
+        XCTAssertFalse(store.offersShopPage(parcel))
+    }
+
+    // MARK: - A shop link kept as an order
+
+    /// Keeping a wait for a link that gives its order but no parcel yet answers that order instead of a wait: it shows
+    /// with the account's orders at once, after the others, as an order kept by hand does, and one this app can't read
+    /// drops out. An answer without orders leaves them as they are.
+    func testAShopLinkKeptAsAnOrderShowsWithTheOrdersAtOnce() async throws {
+        let transport = ParcelOrderTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        let configuration = ParcelOrderTestURLProtocol.configuration
+        let user = AuthUser(id: UUID(), email: "test@example.test", isAnonymous: false)
+        let signedIn = try JSONEncoder.deliveryTracker.encode(AuthSession(
+            accessToken: "access", tokenType: "bearer", expiresIn: 3600,
+            expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
+        ))
+        let earlier = UUID(), kept = UUID(), unreadable = UUID(), wait = UUID()
+        func order(_ id: UUID, _ label: String, stage: String = "preparing") -> String {
+            #"{"id":"\#(id.uuidString.lowercased())","label":"\#(label)","note":null,"created_at":"2026-12-01T09:00:00.000Z","#
+                + #""from_shop":{"name":"Example Shop"},"stage":"\#(stage)"}"#
+        }
+        let asOrder = #"{"shop_waits":[],"orders":[\#(order(kept, "Wool coat")),\#(order(unreadable, "Scarf", stage: "teleported"))]}"#
+        let asWait = #"{"shop_waits":[{"id":"\#(wait.uuidString.lowercased())","platform":"parcellab","platform_name":"parcelLab","#
+            + #""shop_name":"Example Shop","label":"Boots","created_at":"2026-12-01T09:00:00.000Z","expires_at":"2026-12-15T09:00:00.000Z","expired_at":null}]}"#
+        nonisolated(unsafe) var answer = asOrder
+        nonisolated(unsafe) var keeping = 0
+        ParcelOrderTestURLProtocol.handler = { request in
+            let path = request.url?.path ?? ""
+            if path == "/auth/v1/verify" { return (200, signedIn) }
+            switch (request.httpMethod ?? "GET", path) {
+            case ("GET", "/api/packages"): return (200, Data(#"{"packages":[]}"#.utf8))
+            // The service lists the order it kept, as the list's reads after a wait kept find it.
+            case ("GET", "/api/orders"):
+                let listed = [order(earlier, "Desk lamp")] + (keeping > 0 ? [order(kept, "Wool coat")] : [])
+                return (200, Data(#"{"orders":[\#(listed.joined(separator: ","))]}"#.utf8))
+            case ("POST", "/api/shop-waits"):
+                keeping += 1
+                return (200, Data(answer.utf8))
+            case ("GET", "/api/shop-waits"): return (200, Data(#"{"shop_waits":[]}"#.utf8))
+            default: return (404, Data(#"{"error":"Not found"}"#.utf8))
+            }
+        }
+
+        // Read as the answer comes: the waits alone for the list's reads, the orders too for a wait kept.
+        let read = try ShopWaitsOffer.read(Data(asOrder.utf8))
+        XCTAssertEqual(read.waits, [])
+        XCTAssertEqual(read.orders.map(\.id), [kept], "An order this app can't read drops out")
+        XCTAssertEqual(read.orders.first?.fromShop?.name, "Example Shop")
+        XCTAssertEqual(try ShopWaitsOffer.read(Data(asWait.utf8)).orders, [], "No orders in the answer")
+        XCTAssertEqual(try ShopWaitsOffer.read(Data(#"{"shop_waits":[],"orders":null}"#.utf8)).orders, [])
+        XCTAssertEqual(try ShopWaitsOffer.decode(Data(asWait.utf8)).map(\.id), [wait])
+
+        let session = SessionStore(configuration: configuration, defaults: defaults, persistence: ShopWaitTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: english, transport: transport,
+                                device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: ShopWaitTestStorage()),
+                                deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }))
+        try await session.verifyCode(email: "test@example.test", code: "123456")
+        await store.load()
+        await store.loadOrders()
+        XCTAssertEqual(store.orders.map(\.id), [earlier])
+
+        let link = "https://track.example/orders/status?token=synthetic"
+        try await store.keepShopWait(link, label: "Wool coat")
+        XCTAssertEqual(keeping, 1)
+        XCTAssertEqual(store.orders.map(\.id), [earlier, kept], "The order shows at once, after the others")
+        XCTAssertEqual(store.orders.last?.label, "Wool coat")
+        XCTAssertTrue(store.shopWaits.waits.isEmpty, "No wait for a link kept as its order")
+
+        // Kept again, it shows once.
+        try await store.keepShopWait(link, label: "Wool coat")
+        XCTAssertEqual(store.orders.map(\.id), [earlier, kept])
+
+        // A link that waits leaves the orders alone.
+        answer = asWait
+        try await store.keepShopWait(link, label: "Boots")
+        XCTAssertEqual(keeping, 3)
+        XCTAssertEqual(store.orders.map(\.id), [earlier, kept])
+        XCTAssertEqual(store.shopWaits.waits.map(\.id), [wait], "The wait shows at once")
+    }
 }
 
 /// Add's other ways under its button (docs/ARCHITECTURE.md): which chips show, on their rows' terms in Settings; what a

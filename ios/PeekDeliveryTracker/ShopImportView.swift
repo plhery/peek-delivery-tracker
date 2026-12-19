@@ -160,9 +160,10 @@ struct ShopImportPage: View {
         return rules.openSites.isEmpty ? nil : .connect(rules)
     }
 
-    /// How many parcels in Peek came from `rules`' sites.
+    /// How many parcels and orders `rules`' screen lists under In Peek.
     private func inPeek(_ rules: ShopImportRules) -> Int {
-        rules.inPeek(parcels.parcels).count
+        let held = rules.held(parcels.parcels, orders: parcels.orders)
+        return held.parcels.count + held.orders.count
     }
 
     /// Reads `site` of `rules`' shop in the sheet, with the rules as the server serves them; answers false where it
@@ -501,11 +502,18 @@ struct ShopHeld: Equatable {
 }
 
 extension ShopImportRules {
-    /// This shop's parcels in Peek: those of `parcels` from its sites, whether delivered, archived or not, as its row
-    /// counts them.
+    /// This shop's parcels in Peek, whether delivered, archived or not: those of `parcels` from its sites, and those
+    /// that name it as their shop (by its id, else its name), as an email or an assistant keeps them.
     func inPeek(_ parcels: [Parcel]) -> [Parcel] {
         let sites = Set(sites.map(\.site))
-        return parcels.filter { $0.shop.map { sites.contains($0.site) } ?? false }
+        return parcels.filter { parcel in
+            parcel.shop.map { sites.contains($0.site) } ?? false || parcel.fromShop.map(names) == true
+        }
+    }
+
+    /// Whether `from` names this shop: by its id, else its name.
+    func names(_ from: FromShop) -> Bool {
+        from.id.map { $0.rawValue == shop } ?? (from.name.lowercased() == name.lowercased())
     }
 
     /// What its screen lists under In Peek: its parcels in `parcels` neither delivered nor archived, the one expected
@@ -521,10 +529,9 @@ extension ShopImportRules {
             default: first.offset < second.offset
             }
         }
-        let name = self.name.lowercased()
         return ShopHeld(parcels: shown.map(\.element), orders: orders.filter { order in
             guard let from = order.fromShop, !order.isArchived, !order.settled else { return false }
-            return from.id.map { $0.rawValue == shop } ?? (from.name.lowercased() == name)
+            return names(from)
         })
     }
 }

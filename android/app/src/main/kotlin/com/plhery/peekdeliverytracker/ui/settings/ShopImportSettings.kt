@@ -11,7 +11,6 @@ import androidx.compose.ui.semantics.contentDescription
 import com.plhery.peekdeliverytracker.core.CarrierVisualIdentity
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.held
-import com.plhery.peekdeliverytracker.core.inPeek
 import com.plhery.peekdeliverytracker.core.orderStatus
 import com.plhery.peekdeliverytracker.core.orders
 import com.plhery.peekdeliverytracker.core.ordersOwner
@@ -574,7 +573,8 @@ private class ShopSignIn(asked: ShopSignInAsk? = null) {
 
 /**
  * The shops page: the shops the server offers, each drawn as a parcel card draws it (its truck and name in its colours),
- * those with a site connected on this device first under Connected, each saying how many of its parcels are in Peek and
+ * those with a site connected on this device first under Connected, each saying how many parcels and orders its screen
+ * lists under In Peek and
  * when it was last read ("3 in Peek · read 12 min ago"), or, in orange, the first site that signed the reader out or
  * asks a check, with Sign in or Open, its own button ([onSignIn]); a tap on the row opens the shop's screen ([onOpen]).
  * Then the others under More shops (Shops where none is connected), each with a quiet Connect, or paused while Peek
@@ -596,6 +596,9 @@ private fun ShopsPage(
     val colors = PeekTheme.colors
     val type = PeekTheme.type
     val parcels by state.source.parcels.collectAsState()
+    val shownOrders by state.source.parcelOrders.shownFlow.collectAsState()
+    val session by state.source.session.collectAsState()
+    val orders = shownOrders.orders(session.ordersOwner)
     val listed = shopsListed(offer?.shops.orEmpty().filter { it.offeredSites.isNotEmpty() }, connections)
     PushedPage(localized("shopImport.title"), scroll, backEnabled = true, onBack = onBack) {
         if (listed.connected.isNotEmpty()) {
@@ -609,7 +612,7 @@ private fun ShopsPage(
                         shop.paused -> localized("shopImport.pausedLine")
                         trouble == null && read != null -> localizer.text(
                             "shopImport.rowInPeek",
-                            mapOf("count" to shop.inPeek(parcels).size, "age" to localizer.relativeTime(Instant.ofEpochMilli(read).toString(), now)),
+                            mapOf("count" to shop.held(parcels, orders).let { it.parcels.size + it.orders.size }, "age" to localizer.relativeTime(Instant.ofEpochMilli(read).toString(), now)),
                         )
                         else -> null
                     }

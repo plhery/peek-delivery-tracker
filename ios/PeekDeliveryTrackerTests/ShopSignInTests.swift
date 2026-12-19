@@ -242,10 +242,11 @@ final class ShopSignInTests: XCTestCase {
         let none = ShopImportRules.listed([temu, amazon], [])
         XCTAssertEqual([none.connected.map(\.shop), none.more.map(\.shop)], [[], ["temu", "amazon"]])
 
-        func parcel(_ number: String, site: String? = "amazon.fr", expected: String? = nil) -> Parcel {
+        func parcel(_ number: String, site: String? = "amazon.fr", expected: String? = nil, from: FromShop? = nil) -> Parcel {
             var parcel = Parcel(id: UUID(), trackingNumber: number, label: number, carrier: .amazonLogistics,
                                 createdAt: "2026-12-01T09:00:00Z", syncStatus: .unsupported, notificationsMuted: false)
             parcel.shop = site.map { ParcelShop(site: $0, readAt: "2026-12-10T09:00:00Z") }
+            parcel.fromShop = from
             parcel.expectedDelivery = expected
             return parcel
         }
@@ -258,10 +259,13 @@ final class ShopSignInTests: XCTestCase {
             parcel("TBA312345678901"), parcel("TBA305918274631", site: "amazon.de", expected: "2026-12-20"),
             parcel("TBA318273645509", expected: "2026-12-18"), delivered, archived,
             parcel("TESTPARCEL123789", site: "temu.com", expected: "2026-12-17"), parcel("TBA301928374655", site: nil),
-            parcel("TBA314263748590"),
+            parcel("TBA314263748590"), parcel("TBA307715420963", site: nil, from: FromShop(id: .amazon, name: "Amazon")),
+            parcel("TESTPARCEL456123", site: nil, from: FromShop(name: "amazon")),
+            parcel("TESTPARCEL789456", site: nil, from: FromShop(id: .temu, name: "Amazon")),
         ]
         XCTAssertEqual(amazon.inPeek(parcels).map(\.trackingNumber), [
             "TBA312345678901", "TBA305918274631", "TBA318273645509", "TBA309182736455", "TBA316450927381", "TBA314263748590",
+            "TBA307715420963", "TESTPARCEL456123",
         ])
 
         func order(_ label: String, _ shop: FromShop?, stage: OrderStage? = .shipped, archived: Bool = false) -> ParcelOrder {
@@ -276,7 +280,8 @@ final class ShopSignInTests: XCTestCase {
             order("Mug", FromShop(id: .temu, name: "Amazon")), order("Pen", nil),
         ]
         let held = amazon.held(parcels, orders: orders)
-        XCTAssertEqual(held.parcels.map(\.trackingNumber), ["TBA318273645509", "TBA305918274631", "TBA312345678901", "TBA314263748590"])
+        XCTAssertEqual(held.parcels.map(\.trackingNumber), ["TBA318273645509", "TBA305918274631", "TBA312345678901", "TBA314263748590",
+                                                      "TBA307715420963", "TESTPARCEL456123"])
         XCTAssertEqual(held.orders.map(\.label), ["Kettle", "Lamp"])
         XCTAssertTrue(amazon.held([delivered, archived], orders: []).isEmpty)
     }

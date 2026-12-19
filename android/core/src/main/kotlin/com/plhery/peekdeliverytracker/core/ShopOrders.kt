@@ -223,11 +223,17 @@ object ShopShown {
     fun reset() = counted.clear()
 }
 
-/** This shop's parcels in Peek: those of [parcels] from its sites, delivered, archived or not, as its row counts them. */
+/**
+ * This shop's parcels in Peek, delivered, archived or not: those of [parcels] from its sites, and those that name it as
+ * their shop (by its id, else its name), as an email or an assistant keeps them.
+ */
 fun ShopImportRules.inPeek(parcels: List<Parcel>): List<Parcel> {
-    val names = sites.map { it.site }.toSet()
-    return parcels.filter { it.shop?.site in names }
+    val sites = sites.map { it.site }.toSet()
+    return parcels.filter { it.shop?.site in sites || it.fromShop?.let(::names) == true }
 }
+
+/** Whether [from] names this shop: by its id, else its name. */
+fun ShopImportRules.names(from: FromShop): Boolean = from.id?.let { it.rawValue == shop } ?: (from.name.lowercase() == name.lowercase())
 
 /** What a shop's screen lists under In Peek ([held]): its parcels, then its orders. */
 data class ShopHeld(val parcels: List<Parcel> = emptyList(), val orders: List<ParcelOrder> = emptyList()) {
@@ -243,13 +249,11 @@ fun ShopImportRules.held(parcels: List<Parcel>, orders: List<ParcelOrder>): Shop
     val expected = { parcel: Parcel -> parcel.expectedDelivery?.let(DateParser::deliveryDate) }
     val shown = inPeek(parcels).filter { !it.isArchived && !it.isDelivered }
         .sortedWith(compareBy(nullsLast()) { parcel: Parcel -> expected(parcel) })
-    val name = this.name.lowercase()
     return ShopHeld(
         shown,
         orders.filter { order ->
             val from = order.fromShop ?: return@filter false
-            !order.isArchived && order.stage != OrderStage.Delivered && order.stage != OrderStage.Cancelled &&
-                (from.id?.let { it.rawValue == shop } ?: (from.name.lowercase() == name))
+            !order.isArchived && order.stage != OrderStage.Delivered && order.stage != OrderStage.Cancelled && names(from)
         },
     )
 }

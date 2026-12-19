@@ -77,7 +77,7 @@ struct ShopReadSheet: View {
                 .padding(.horizontal, 60)
                 .accessibilityAddTraits(.isHeader)
         }
-        .padding(.horizontal, 12)
+        .padding(.horizontal, 16)
         .padding(.top, 14)
         .frame(minHeight: 60)
     }
@@ -195,7 +195,7 @@ private struct ShopReadListView: View {
                         }
                     }
                 }
-                .padding(.horizontal, 20).padding(.vertical, 8)
+                .padding(.horizontal, 24).padding(.top, 12).padding(.bottom, 8)
                 .frame(maxWidth: 520)
                 .frame(maxWidth: .infinity)
                 .animation(reduceMotion ? nil : .snappy(duration: 0.32), value: shown.map(\.id))
@@ -266,6 +266,7 @@ private struct ShopReadListView: View {
                 .accessibilityIdentifier("shopRead.all")
             }
         }
+        .padding(.top, 8)
         if read.fromKept {
             keptLine
         } else if let line {
@@ -371,8 +372,8 @@ private struct ShopReadListView: View {
 
     @ViewBuilder private func section(_ title: String, _ lines: [ShopPickSections.Line], ticks: Bool) -> some View {
         Text(title.uppercased(with: localizer.language.locale))
-            .font(.caption.weight(.semibold)).tracking(1.5).foregroundStyle(Brand.secondaryText)
-            .padding(.top, 10).padding(.leading, 2)
+            .font(.caption2.weight(.medium)).tracking(1).foregroundStyle(Brand.secondaryText)
+            .padding(.top, 14).padding(.leading, 2)
             .accessibilityAddTraits(.isHeader)
         ForEach(lines) { line in
             ShopPickRow(read: read, pick: line.pick, order: line.order, ticks: ticks)

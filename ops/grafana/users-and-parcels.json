@@ -3042,7 +3042,7 @@
       "type": "timeseries",
       "id": 43,
       "title": "Outgoing emails per day",
-      "description": "Emails sent each UTC day through the SMTP service: delivery emails and sign-in codes, stacked, since both share the provider's allowance. Delivery emails skipped at a daily cap and those that failed are drawn beside them. The dashed lines are the limits: Peek's own cap counts delivery emails only, in any 24 hours (DELIVERY_EMAILS_PER_DAY, default 80); Resend's Free plan counts both kinds together per UTC day. Change the lines here when a cap or the plan changes.",
+      "description": "Emails sent each UTC day, stacked: sign-in codes at the bottom, which go through Resend, and delivery emails above them, which go through Amazon SES. Delivery emails skipped at a daily cap and those that failed are drawn beside them. The dashed lines are the limits: Resend's Free plan counts the sign-in codes per UTC day; Peek's own cap counts delivery emails, in any 24 hours (DELIVERY_EMAILS_PER_DAY, 300 here). Amazon SES bills each email and has no daily allowance this small. Change the lines here when a cap or the plan changes.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${datasource}"
@@ -3063,7 +3063,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "time_series",
-          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  delivery_sent as \"Delivery emails sent\",\n  sign_in_codes as \"Sign-in codes\",\n  delivery_capped as \"Delivery emails skipped at a cap\",\n  delivery_failed as \"Delivery emails failed\",\n  80 as \"Peek's cap: 80 delivery emails in 24 h\",\n  100 as \"Resend Free, if that is the plan: 100 a UTC day\"\nfrom metrics.outgoing_emails_daily\nwhere $__timeFilter(day)\norder by 1"
+          "rawSql": "select (day::timestamp at time zone 'UTC') as time,\n  sign_in_codes as \"Sign-in codes\",\n  delivery_sent as \"Delivery emails sent\",\n  delivery_capped as \"Delivery emails skipped at a cap\",\n  delivery_failed as \"Delivery emails failed\",\n  300 as \"Peek's cap: 300 delivery emails in 24 h\",\n  100 as \"Resend Free, sign-in codes only: 100 a UTC day\"\nfrom metrics.outgoing_emails_daily\nwhere $__timeFilter(day)\norder by 1"
         }
       ],
       "fieldConfig": {
@@ -3166,7 +3166,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Peek's cap: 80 delivery emails in 24 h"
+              "options": "Peek's cap: 300 delivery emails in 24 h"
             },
             "properties": [
               {
@@ -3210,7 +3210,7 @@
           {
             "matcher": {
               "id": "byName",
-              "options": "Resend Free, if that is the plan: 100 a UTC day"
+              "options": "Resend Free, sign-in codes only: 100 a UTC day"
             },
             "properties": [
               {
@@ -3268,8 +3268,8 @@
     {
       "type": "bargauge",
       "id": 44,
-      "title": "Outgoing emails per month",
-      "description": "Delivery emails and sign-in codes sent each UTC calendar month, this month and the two before, against 3,000: the monthly quota of Resend's Free plan, if that is the plan.",
+      "title": "Sign-in codes per month",
+      "description": "Sign-in codes sent each UTC calendar month, this month and the two before, against 3,000: the monthly quota of Resend's Free plan, which only they go through. Delivery emails go through Amazon SES, billed per email.",
       "datasource": {
         "type": "grafana-postgresql-datasource",
         "uid": "${datasource}"
@@ -3290,7 +3290,7 @@
           "editorMode": "code",
           "rawQuery": true,
           "format": "table",
-          "rawSql": "select to_char(month, 'YYYY-MM') as \"Month\", total as \"Emails\"\nfrom (\n  select date_trunc('month', day)::date as month, sum(delivery_sent + sign_in_codes)::integer as total\n  from metrics.outgoing_emails_daily\n  where day >= (date_trunc('month', now() at time zone 'UTC') - interval '2 months')::date\n  group by 1\n) as monthly\norder by month desc"
+          "rawSql": "select to_char(month, 'YYYY-MM') as \"Month\", total as \"Sign-in codes\"\nfrom (\n  select date_trunc('month', day)::date as month, sum(sign_in_codes)::integer as total\n  from metrics.outgoing_emails_daily\n  where day >= (date_trunc('month', now() at time zone 'UTC') - interval '2 months')::date\n  group by 1\n) as monthly\norder by month desc"
         }
       ],
       "fieldConfig": {
@@ -3327,7 +3327,7 @@
         "reduceOptions": {
           "values": true,
           "calcs": [],
-          "fields": "/^Emails$/"
+          "fields": "/^Sign-in codes$/"
         },
         "orientation": "horizontal",
         "displayMode": "basic",

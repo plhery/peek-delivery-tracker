@@ -1687,11 +1687,11 @@ the Supabase stack's network to reach the database.
   or a carrier picked by hand), by week of addition, with how many of those 7 days old had a scan
   within 7 days. The "IDs Peek doesn't recognize" row shows them beside Add's note about them,
   shown and followed by an add on each platform.
-- `metrics.outgoing_emails_daily`: emails sent each UTC day through the SMTP service, delivery
-  emails (sent, skipped at a daily cap, failed) and sign-in codes, which share the provider's
-  allowance. "Outgoing emails per day" draws them against Peek's cap and the provider's daily
-  quota, "Outgoing emails per month" against its monthly one; their lines are written in the
-  panels, so change them with a cap or the plan.
+- `metrics.outgoing_emails_daily`: emails sent each UTC day, delivery emails (sent, skipped at
+  a daily cap, failed) and sign-in codes, each through its own mail service. "Outgoing emails
+  per day" draws the delivery emails against Peek's cap and the sign-in codes against their
+  service's daily quota, "Sign-in codes per month" against its monthly one; their lines are
+  written in the panels, so change them with a cap or the plan.
 - `metrics.email_follows`: delivery email links to a parcel followed each UTC day, as the
   website counted them ([ANALYTICS.md](ANALYTICS.md)). "Delivery emails sent and links followed
   per day" sets them beside the delivery emails sent, and "Delivery email links followed of

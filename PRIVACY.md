@@ -1,6 +1,6 @@
 # Peek privacy notice
 
-Effective: 17 December 2026
+Effective: 19 December 2026
 
 Peek follows parcels, on the web and in its iPhone and Android apps. This
 notice says what the official service at peektracker.com processes to do that.
@@ -140,7 +140,7 @@ The app, its database and sign-in (self-hosted Supabase), its logs and its
 analytics run on a server rented from netcup GmbH, in Germany. Requests reach
 it through Cloudflare, which relays them and sees network metadata such as your
 IP address. Google provides Google sign-in and Apple Sign in with Apple.
-Resend delivers the service's emails, as described under "Emails".
+Resend and Amazon SES deliver the service's emails, as described under "Emails".
 Cloudflare Email Routing receives the emails you forward to your Peek address
 and passes them to the service. An assistant you connect, such as Claude or
 ChatGPT, receives what you allowed it: your parcels' names, senders, carriers,
@@ -310,9 +310,11 @@ scanner and no review prompt.
 
 ## Emails
 
-Peek sends two kinds of email, both through Resend (Resend, Inc., United
-States): the sign-in code you ask for and, only if you turn it on, an email
-when a parcel is ready for pickup and one when it is delivered.
+Peek sends two kinds of email: the sign-in code you ask for, through Resend
+(Resend, Inc., United States), and, only if you turn it on, an email when a
+parcel is ready for pickup and one when it is delivered, through Amazon SES
+(Amazon Web Services EMEA SARL, Luxembourg), in its Frankfurt region, in
+Germany.
 
 The delivery email is off until you turn it on under Settings › Notifications,
 or accept the offer shown once after a delivery. It goes to the
@@ -332,12 +334,21 @@ switch, for one parcel in that parcel's notification settings, or with the
 link in every email, which works without signing in and takes effect at once. That link
 carries a token that tells the service which account it belongs to.
 
-Resend receives your email address and the content of each email, and keeps
-messages and delivery logs in the United States for 30 days. The transfer
+Resend receives your email address and the content of each sign-in email, and
+keeps messages and delivery logs in the United States for 30 days. The transfer
 relies on the EU–US Data Privacy Framework and on standard contractual clauses,
 with their Swiss additions, in Resend's data processing agreement. Resend
 publishes the companies that work on its behalf, such as Amazon Web Services,
 at [resend.com/legal/subprocessors](https://resend.com/legal/subprocessors).
+
+Amazon receives your email address and the content of each delivery email, in
+Germany. For 30 days, Peek can look up there whether an email arrived, by its
+address and its subject, which holds the parcel's name. Amazon's data
+processing addendum, part of its service terms, holds the standard
+contractual clauses, with their Swiss addition, for anything that leaves the
+European Economic Area or Switzerland. Amazon publishes the companies that
+work on its behalf at
+[aws.amazon.com/compliance/sub-processors](https://aws.amazon.com/compliance/sub-processors/).
 
 ## Usage analytics
 
@@ -608,7 +619,7 @@ days after no parcel follows its number any more, because the parcel or the
 account was deleted or you checked the number without saving it, then deleted.
 A new check of the number restarts the 10 days. What a check learnt about a
 number's carrier also goes after 90 days without a new check. The record of a
-delivery email goes with the account; Resend deletes its own copy after 30 days.
+delivery email goes with the account; Amazon's own record of one can be looked up for 30 days.
 Turning off adding parcels by email deletes the forwarding address, what it
 recorded and the emails kept from it; a new address replaces the old one, which
 then takes no more email. A kept email is deleted 30 days after it came, or

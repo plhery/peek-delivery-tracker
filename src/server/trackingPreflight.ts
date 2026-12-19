@@ -9,10 +9,9 @@ import type { ApiCarrierId } from '../generated/apiContract';
 import { providerCarrier } from './providerCarrier';
 import { refusesNumber } from './numberRefusal';
 import { reportRoutingEvent } from './observability';
-import { recordProviderBudgetSpent, withLookupPurpose } from './metrics';
+import { recordProviderBudgetSpent, recordProviderLimited, withLookupPurpose } from './metrics';
 import { providerMisses } from './providerMisses';
-import { providerAllowed, providerRefusedGuest } from './providerPolicy';
-import { carrierErrorReason } from './trackingFailure';
+import { providerAllowed, providerRefused } from './providerPolicy';
 
 export type PreflightOutcome = { provider: UniversalSource; outcome: 'history' | 'no_history' | 'input_required' | 'unavailable' | 'deferred' };
 const BUDGET_MS = 8_000;
@@ -91,7 +90,10 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       lease = await withinSignal(acquiring, bounded);
     }
     catch { return settled.signal.aborted ? null : { provider, outcome: 'unavailable' }; }
-    if (!lease.token) return { provider, outcome: 'deferred' };
+    if (!lease.token) {
+      if (lease.limited) recordProviderLimited(provider);
+      return { provider, outcome: 'deferred' };
+    }
     const started = performance.now();
     // An answer without history counts against the provider's budget, as on a sync (providerMisses.ts), which an Add never waits for.
     const missed = () => {
@@ -125,7 +127,7 @@ async function lookup(number: string, health: ProviderHealth, signal: AbortSigna
       // Cancelled because nobody waits any more, or because the other provider answered: not this provider's failure.
       if (stop.aborted) { kind = 'unanswered'; return signal.aborted ? { provider, outcome: 'unavailable' } : null; }
       const failure = carrierErrorKind(error);
-      if (carrierErrorReason(error) === 'guest_refused') providerRefusedGuest(provider);
+      providerRefused(provider, error);
       retryAfterMs = Math.max(0, Math.min(7 * 86_400_000, retryAfterMsOf(error) ?? 0));
       // Missing recipient data is an answer about one parcel, never an upstream outage.
       if (failure === 'input_required') { kind = 'not_found'; return { provider, outcome: plausibleInputRequest(number) ? 'input_required' : 'no_history' }; }

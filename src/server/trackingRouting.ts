@@ -16,11 +16,11 @@ import { isCarrierFeedName, isKnownCarrierName, statusMapAnswer } from 'universa
 import { brandCarrierIds, carrierBrand, carrierIdFromName, universalCarrierHints } from 'universal-parcel-scraper/app';
 import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition, type UnreadEstimateValue } from './observability';
 import { markLookup, unmarkLookups } from './stepRecorder';
-import { recordChecksumRejection, recordProviderBudgetSpent, recordProviderInput, recordRestDeferred } from './metrics';
+import { recordChecksumRejection, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRestDeferred } from './metrics';
 import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
 import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
 import type { ProviderMisses } from './providerMisses';
-import { providerAllowed, providerRefusedGuest } from './providerPolicy';
+import { providerAllowed, providerRefused } from './providerPolicy';
 import { personalIdNumber } from './cpfNumbers';
 import { captureDirectLocalHistory, directHistoryNumber, directLocalHistory, hasUnresolvedDirectCurrent, hasUnresolvedDirectHistory } from './directLocalHistory';
 import { withoutDisputedDelivery } from './disputedDelivery';
@@ -2530,7 +2530,7 @@ export class TrackingRouter {
           // Still another check's when the wait would cut into its budget, or sent its lookups for the hour
           // (providerPolicy.ts): the check moves on to the next provider, and this one keeps no rest.
           heldUntil.set(source, millis(lease.retry_at));
-          if (lease.limited) paused.add(source);
+          if (lease.limited) { paused.add(source); recordProviderLimited(source); }
           report(lease.limited ? 'provider_limited' : 'provider_held', source); return null;
         }
         if (!lease.token) {
@@ -2577,8 +2577,8 @@ export class TrackingRouter {
         delete state.failures[source];
         return { result: { ...result, tracking_provider: source }, sourceCarrierId: 'unknown', swissPostReady: null, handoffFallbackErrorType: null };
       } catch (caught) {
-        // A provider that refuses this server's guest lookups is asked less for a while (providerPolicy.ts).
-        if (token !== null && carrierErrorReason(caught) === 'guest_refused') providerRefusedGuest(source);
+        // A provider that refuses this server is asked less for a while (providerPolicy.ts).
+        if (token !== null) providerRefused(source, caught);
         pending = carrierErrorReason(caught) === 'lookup_pending';
         // The provider reads the carriers on after the call (Ordertracker) and has its answer for the next ask: it
         // keeps no failure and no rest. The check comes back after the other providers, or the next check does.
@@ -2601,6 +2601,7 @@ export class TrackingRouter {
           ? this.options.refusals?.refused(source, universalNumber, now().getTime()) : undefined;
         if (refusal === 'blocked' || refusal === 'still_blocked') {
           report('provider_blocked', source, 'rate_limited', caught);
+          recordProviderRefused(source, 'blocked');
           // Only a block still in place after its pause is raised. A first one finds a number the provider tracked, so
           // the parcel keeps that answer, and its next check, after the pause, raises the block if it lasts.
           if (refusal === 'still_blocked') raiseBlock(source, caught);

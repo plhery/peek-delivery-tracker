@@ -10,7 +10,7 @@ import { EMAIL_STAGES, type DeliveredTime, type EmailStage } from './email/types
 import type { StoredAppNotice } from './appNotices';
 import type { AssistantClient } from './assistants/clients';
 import { assistantFamily, type AssistantFamily } from './assistants/family';
-import type { SyncQueue } from './metrics';
+import { recordProviderHourlyLimit, type SyncQueue } from './metrics';
 import { captureOperationalError } from './observability';
 import { SCOPES, type Scope } from './assistants/settings';
 import { scanSource } from './scanRepeats';
@@ -765,6 +765,7 @@ export class SupabaseClient {
 
   async acquireTrackingProvider(provider: string, background = false): Promise<{ token: string | null; retry_at: string; held?: boolean; limited?: true }> {
     const limit = providerLimit(provider, background);
+    if (limit) recordProviderHourlyLimit(provider, limit.limit);
     const result = await this.request('/rest/v1/rpc/acquire_tracking_provider', {
       method: 'POST', body: { p_provider: provider, ...(limit ? { p_hourly_limit: limit.limit, p_reserve: limit.reserve } : {}) },
     });

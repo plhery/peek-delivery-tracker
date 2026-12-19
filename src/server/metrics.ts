@@ -43,7 +43,7 @@ export type SyncQueueKind = 'account' | 'lookup' | 'scheduled' | 'release';
 export type SyncQueue = Record<SyncQueueKind, { queued: number; oldestSeconds: number }>;
 
 /** Bump when the series or their labels change, so a hot-reloaded copy does not reuse an older shape. */
-const RUNTIME_VERSION = 29;
+const RUNTIME_VERSION = 30;
 
 interface PrometheusRuntime {
   version: number;
@@ -102,6 +102,8 @@ interface PrometheusRuntime {
   dpdAppSessionTotal: Counter<'outcome' | 'trigger'>;
   routingSignalTotal: Counter<'signal' | 'carrier' | 'subject'>;
   providerBudgetSpentTotal: Counter<'provider'>;
+  providerLimitedTotal: Counter<'provider'>;
+  providerRefusedTotal: Counter<'provider' | 'reason'>;
   syncAnomalyTotal: Counter<'carrier' | 'anomaly'>;
   healthIncidentTotal: Counter<'kind' | 'subject' | 'state'>;
   scheduledRunGaveWayTotal: Counter<'to'>;
@@ -118,6 +120,7 @@ interface PrometheusRuntime {
   scheduledSyncDue: Gauge<'kind'>;
   scheduledSyncOverdue: Gauge<'kind'>;
   scheduledChecksStopped: Gauge<'kind'>;
+  providerHourlyLimit: Gauge<'provider'>;
   /** When a scheduled run last read each kind's backlog, and its parcels it stopped checking (`stopped:<kind>`), in milliseconds. */
   backlogReadAt: Map<string, number>;
   /** Where the sync worker runs, how its queue is read at each scrape, and the read under way. */
@@ -462,6 +465,18 @@ function createRuntime(): PrometheusRuntime {
       labelNames: ['provider'] as const,
       registers: [registry],
     }),
+    providerLimitedTotal: new Counter({
+      name: 'tracking_provider_limited_total',
+      help: 'Lookups a universal provider\'s hourly allowance turned away (provider_limited), by provider: the check or the Add asked the next provider.',
+      labelNames: ['provider'] as const,
+      registers: [registry],
+    }),
+    providerRefusedTotal: new Counter({
+      name: 'tracking_provider_refused_total',
+      help: 'Universal providers\' answers that refused the server, by provider and reason: guest_refused (ParcelsApp on the server\'s own route), challenge or rate_limited (17TRACK), each slowing the provider down for six hours; blocked, a provider found refusing whatever it is asked.',
+      labelNames: ['provider', 'reason'] as const,
+      registers: [registry],
+    }),
     syncAnomalyTotal: new Counter({
       name: 'tracking_sync_anomaly_total',
       help: 'Suspicious decisions of tracking checks, by carrier and anomaly code.',
@@ -553,6 +568,12 @@ function createRuntime(): PrometheusRuntime {
       labelNames: ['kind'] as const,
       registers: [registry],
       collect: () => dropStaleBacklog(),
+    }),
+    providerHourlyLimit: new Gauge({
+      name: 'tracking_provider_hourly_limit',
+      help: 'The hourly limit the latest lease of each universal provider stated, its slowdown after a refusal included (providerPolicy.ts), by provider.',
+      labelNames: ['provider'] as const,
+      registers: [registry],
     }),
     scheduledChecksStopped: new Gauge({
       name: 'scheduled_checks_stopped',
@@ -1108,6 +1129,21 @@ export function recordRoutingSignal(signal: string, carrier: string, subject: st
  */
 export function recordProviderBudgetSpent(provider: string): void {
   count(runtime.providerBudgetSpentTotal, 'tracking_provider_budget_spent_total', { provider });
+}
+
+/** A lookup a universal provider's hourly allowance turned away (`provider_limited`). */
+export function recordProviderLimited(provider: string): void {
+  count(runtime.providerLimitedTotal, 'tracking_provider_limited_total', { provider });
+}
+
+/** A universal provider's answer that refused the server (providerPolicy.ts `providerRefused`), or a block found (`blocked`). */
+export function recordProviderRefused(provider: string, reason: string): void {
+  count(runtime.providerRefusedTotal, 'tracking_provider_refused_total', { provider, reason });
+}
+
+/** The hourly limit a universal provider's lease stated (providerPolicy.ts `providerLimit`). */
+export function recordProviderHourlyLimit(provider: string, limit: number): void {
+  runtime.providerHourlyLimit.set({ provider }, limit);
 }
 
 export function recordSyncAnomaly(carrier: string, anomaly: string): void {

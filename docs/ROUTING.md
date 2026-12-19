@@ -1703,13 +1703,15 @@ which parcel the carrier answered for. A link shows it only where it shows the p
   of its read as budget;
 - an hourly limit per provider, stated with each lease
   ([providerPolicy.ts](../src/server/providerPolicy.ts)): ParcelsApp's well under what it
-  has refused an address for, Ordertracker's below it, Ship24's the highest, the
+  has refused an address for, and with a datacenter pool 15 for each of its proxies when
+  that is more; Ordertracker's below it, Ship24's and 17TRACK's the highest, the other
   browser-service providers' by what their reads cost, none for UPU. The allowance fills at that rate and holds half an hour of
   it, so a quiet provider takes a burst, such as a carrier's outage sending its parcels
   over, up to one and a half times its limit in a clock hour, and a busy one settles at its
   limit. ParcelsApp refuses a few guest lookups (`guest_refused`) for hours before it blocks
-  the server: from the server's first such refusal its limit, and so its allowance, is halved
-  until it has refused none for six hours. A check nobody waits for leaves a third of the
+  the server, and 17TRACK may ask for a verification or answer 429: from the server's first
+  such refusal the provider's limit, and so its allowance, is halved until it has refused
+  none for six hours. A check nobody waits for leaves a third of the
   allowance to the Adds and refreshes someone does wait for. A lookup the allowance refuses
   goes to the next provider and records no cooldown; with no other answer the parcel is
   checked again once the first of them has a lookup, 15 minutes later at the earliest;

@@ -1,9 +1,15 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { BROWSER_SOURCES, UNIVERSAL_SOURCES } from 'universal-parcel-scraper';
-import { PROVIDER_HOURLY_LIMITS, providerAllowed, providerLimit, providerRefusedGuest, reportProviderSetting, unknownProviders } from './providerPolicy';
+import { BROWSER_SOURCES, ChallengeError, IndeterminateError, RateLimitedError, TransportError, UNIVERSAL_SOURCES } from 'universal-parcel-scraper';
+import {
+  PROVIDER_HOURLY_LIMITS, datacenterAddresses, hourlyLimit, providerAllowed, providerLimit, providerRefused, reportProviderSetting, unknownProviders,
+} from './providerPolicy';
 
 const observability = vi.hoisted(() => ({ log: vi.fn(), capture: vi.fn() }));
 vi.mock('./observability', () => ({ logOperationalEvent: observability.log, captureProviderSetting: observability.capture }));
+const metrics = vi.hoisted(() => ({ refused: vi.fn() }));
+vi.mock('./metrics', () => ({ recordProviderRefused: metrics.refused }));
+
+const guestRefused = () => new IndeterminateError('ParcelsApp', 'ParcelsApp refused the lookup', { reason: 'guest_refused' });
 
 describe('provider policy', () => {
   it('allows every provider while the setting is unset or empty', () => {
@@ -33,29 +39,59 @@ describe('hourly limits', () => {
     expect(PROVIDER_HOURLY_LIMITS.Ordertracker).toBeLessThan(PROVIDER_HOURLY_LIMITS.ParcelsApp!);
   });
   it('leave a reserve only on checks nobody waits for, one the database accepts', () => {
-    expect(providerLimit('ParcelsApp', false)).toEqual({ limit: 90, reserve: 0 });
-    expect(providerLimit('ParcelsApp', true)).toEqual({ limit: 90, reserve: 15 });
+    expect(providerLimit('ParcelsApp', false, Date.now(), 0)).toEqual({ limit: 90, reserve: 0 });
+    expect(providerLimit('ParcelsApp', true, Date.now(), 0)).toEqual({ limit: 90, reserve: 15 });
+    expect(providerLimit('17TRACK', true, Date.now(), 0)).toEqual({ limit: 180, reserve: 30 });
     // acquire_tracking_provider refuses a reserve that leaves no lookup in half an hour of the limit.
     for (const provider of Object.keys(PROVIDER_HOURLY_LIMITS)) {
-      const { limit, reserve } = providerLimit(provider, true)!;
-      expect(reserve + 1).toBeLessThanOrEqual(limit / 2);
+      for (const addresses of [0, 13]) {
+        const { limit, reserve } = providerLimit(provider, true, Date.now(), addresses)!;
+        expect(reserve + 1).toBeLessThanOrEqual(limit / 2);
+      }
     }
+  });
+  it('give ParcelsApp fifteen lookups an hour for each address of its datacenter pool, never less than its route\'s', () => {
+    expect(datacenterAddresses(undefined)).toBe(0);
+    expect(datacenterAddresses(' ')).toBe(0);
+    expect(datacenterAddresses('http://a.test:1, http://b.test:2\nhttp://c.test:3,,')).toBe(3);
+    expect(hourlyLimit('ParcelsApp', 0)).toBe(90);
+    expect(hourlyLimit('ParcelsApp', 3)).toBe(90);
+    expect(hourlyLimit('ParcelsApp', 13)).toBe(195);
+    expect(hourlyLimit('17TRACK', 13)).toBe(180);
+    expect(hourlyLimit('UPU', 13)).toBeUndefined();
+    expect(providerLimit('ParcelsApp', true, Date.now(), 13)).toEqual({ limit: 195, reserve: 32 });
   });
   it('halve ParcelsApp\'s from its refusal of a guest lookup until it has refused none for six hours', () => {
     const refused = Date.parse('2026-01-01T02:29:00Z');
-    expect(providerLimit('ParcelsApp', true, refused - 1)).toEqual({ limit: 90, reserve: 15 });
-    providerRefusedGuest('ParcelsApp', refused);
-    providerRefusedGuest('Ship24', refused);
-    expect(providerLimit('ParcelsApp', false, refused)).toEqual({ limit: 45, reserve: 0 });
-    expect(providerLimit('ParcelsApp', true, refused + 60_000)).toEqual({ limit: 45, reserve: 7 });
+    expect(providerLimit('ParcelsApp', true, refused - 1, 0)).toEqual({ limit: 90, reserve: 15 });
+    providerRefused('ParcelsApp', guestRefused(), refused);
+    providerRefused('Ship24', guestRefused(), refused);
+    expect(providerLimit('ParcelsApp', false, refused, 0)).toEqual({ limit: 45, reserve: 0 });
+    expect(providerLimit('ParcelsApp', true, refused + 60_000, 0)).toEqual({ limit: 45, reserve: 7 });
+    expect(providerLimit('ParcelsApp', true, refused + 60_000, 13)).toEqual({ limit: 97, reserve: 16 });
     expect(providerLimit('Ship24', true, refused)).toEqual({ limit: 180, reserve: 30 });
     // A later refusal keeps it slow six hours from then; an earlier one, recorded late, does not shorten that.
-    providerRefusedGuest('ParcelsApp', refused + 60 * 60_000);
-    providerRefusedGuest('ParcelsApp', refused);
-    expect(providerLimit('ParcelsApp', true, refused + 6 * 60 * 60_000)).toEqual({ limit: 45, reserve: 7 });
-    expect(providerLimit('ParcelsApp', true, refused + 7 * 60 * 60_000)).toEqual({ limit: 90, reserve: 15 });
-    const { limit, reserve } = providerLimit('ParcelsApp', true, refused + 60 * 60_000)!;
+    providerRefused('ParcelsApp', guestRefused(), refused + 60 * 60_000);
+    providerRefused('ParcelsApp', guestRefused(), refused);
+    expect(providerLimit('ParcelsApp', true, refused + 6 * 60 * 60_000, 0)).toEqual({ limit: 45, reserve: 7 });
+    expect(providerLimit('ParcelsApp', true, refused + 7 * 60 * 60_000, 0)).toEqual({ limit: 90, reserve: 15 });
+    const { limit, reserve } = providerLimit('ParcelsApp', true, refused + 60 * 60_000, 0)!;
     expect(reserve + 1).toBeLessThanOrEqual(limit / 2);
+  });
+  it('halve 17TRACK\'s from a verification it asks for or a rate limit, and nothing else', () => {
+    metrics.refused.mockReset();
+    const refused = Date.parse('2026-02-01T10:00:00Z');
+    providerRefused('17TRACK', new TransportError('17TRACK', 'Timed out'), refused);
+    providerRefused('17TRACK', guestRefused(), refused);
+    providerRefused('17TRACK', new RateLimitedError('17TRACK', 5_000, 'Paced', { reason: 'self_paced' }), refused);
+    expect(providerLimit('17TRACK', true, refused)).toEqual({ limit: 180, reserve: 30 });
+    expect(metrics.refused).not.toHaveBeenCalled();
+    providerRefused('17TRACK', new ChallengeError('17TRACK', 'Verification required'), refused);
+    expect(providerLimit('17TRACK', true, refused + 60_000)).toEqual({ limit: 90, reserve: 15 });
+    expect(providerLimit('17TRACK', true, refused + 6 * 60 * 60_000 + 1)).toEqual({ limit: 180, reserve: 30 });
+    providerRefused('17TRACK', new RateLimitedError('17TRACK'), refused + 7 * 60 * 60_000);
+    expect(providerLimit('17TRACK', false, refused + 8 * 60 * 60_000)).toEqual({ limit: 90, reserve: 0 });
+    expect(metrics.refused.mock.calls).toEqual([['17TRACK', 'challenge'], ['17TRACK', 'rate_limited']]);
   });
   it('are none for a provider without one', () => {
     expect(providerLimit('UPU', true)).toBeUndefined();

@@ -5860,4 +5860,13 @@ describe('a provider that refuses a guest lookup', () => {
     expect(result.result).toMatchObject({ tracking_provider: 'Ship24' });
     expect(providerLimit('ParcelsApp', false)).toEqual({ limit: 45, reserve: 0 });
   });
+  it('slows 17TRACK down after it asks for a verification', async () => {
+    fixedPlan('17TRACK', 'Ship24');
+    const { router, universal } = setup();
+    universal.mockRejectedValueOnce(new ChallengeError('17TRACK', 'Verification required')).mockResolvedValueOnce(history());
+    expect(providerLimit('17TRACK', false)).toEqual({ limit: 180, reserve: 0 });
+    const result = await router.fetch(parcel(), false);
+    expect(result.result).toMatchObject({ tracking_provider: 'Ship24' });
+    expect(providerLimit('17TRACK', false)).toEqual({ limit: 90, reserve: 0 });
+  });
 });

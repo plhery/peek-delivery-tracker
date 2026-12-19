@@ -759,6 +759,8 @@ what they answer. `metrics.provider_requests_daily` counts each provider's looku
 from the checks' audit rows (`tracking_sync_attempts.lookups`), with how they ended (history,
 none, a failure) and how many brought news, by why the check asked. A lookup brought news when a
 check that changed the parcel stored its history, so one at most per check. A provider lookup our own pacing refused (`paced`) sent nothing and is not counted.
+The row also draws each provider's requests in the last hour against its hourly limit, and
+its refusals and the lookups its allowance turned away, hour by hour.
 
 - `unseen`: the parcel had shown no scan, the kind a wrong number or an order number stays;
 - `no_adapter`: it is filed under no carrier, or under one whose own adapter answered no
@@ -1459,6 +1461,9 @@ own refusal. The dashboard's failure panels leave these answers out.
 | `carrier_refresh_total` (carrier, served_by, outcome) | Who served each refresh: `adapter`, `other_adapter`, `provider` or `none`, and how it ended: `updated` (a new scan or stage), `unchanged`, `waiting`, `error`, `refused` (the number or its details are the owner's to correct) or `superseded`. A `skipped` check asked nobody and is not counted |
 | `tracking_routing_signal_total` (signal, carrier, subject) | Routing signals for the review: `subject` is the carrier the signal is about, `uncatalogued` for a name a provider gave |
 | `tracking_provider_budget_spent_total` (provider) | A universal provider spent its budget of answers without history, at most once in 30 minutes ([ROUTING.md](ROUTING.md)): the budget at work. A provider that finds nothing for hours is **Peek source finding no parcels** |
+| `tracking_provider_limited_total` (provider) | Lookups a universal provider's hourly allowance turned away (`provider_limited`, [ROUTING.md](ROUTING.md)): the check or the Add asked the next provider |
+| `tracking_provider_refused_total` (provider, reason) | A universal provider refused the server: `guest_refused` (ParcelsApp on the server's own route), `challenge` or `rate_limited` (17TRACK), each halving its limit for six hours; `blocked`, a provider found refusing whatever it is asked. **Peek tracker refusing** |
+| `tracking_provider_hourly_limit` (provider) | The hourly limit the latest lease of each provider stated, halved while it slows down after a refusal |
 | `tracking_sync_anomaly_total` (carrier, anomaly) | Suspicious decisions of checks, by anomaly code |
 | `tracking_health_incident_total` (kind, subject, state) | Health incidents that opened or still fail six hours on (`open`), `recovered`, or `closed` with no sample in 24 hours, quiet for 6 hours after an answer, a direct step the carrier has not run for six hours, or direct failures whose checks all answered (a direct failure whose check answered counts toward no incident) |
 | `scheduled_sync_gave_way_total` (to) | Scheduled runs that stopped for an `account`'s or a `lookup`'s check queued ahead of them, with the readers' lane on only one it does not take. Routine while lookups are opened and added: the parcels a stopped run left keep their place in the next, the longest due first. Whether checks fall behind shows in `scheduled_sync_overdue_seconds` |
@@ -1754,6 +1759,9 @@ carrier or provider outage, and a scheduled sync that is missed, fails or passes
   healthy, so a provider that says it has no history for every number opens no incident and
   Sentry stays quiet. Ordinary days never reach it. It fires once for each such carrier or
   provider, labelled `source`, read from `metrics.silent_sources`.
+- **Peek tracker refusing**: a universal provider refused the server 5 times or more in an
+  hour (`tracking_provider_refused_total`). Each refusal already halves its limit for six
+  hours; refusals that go on mean the limit is still too high for it.
 - **Peek carrier estimates unread**: an adapter that reads the delivery estimate apart from
   the history (Chronopost's public page) failed that read 20 times or more in the last 6
   hours, half of its reads or more. The read is its `estimate` step in `carrier_step_total`:

@@ -666,7 +666,7 @@ order by parcels desc, carrier;
 \echo '   way, or delivered by steps written in advance, is only counted. app assistant: a connected assistant says the'
 \echo '   carrier''s own tracking website shows the parcel otherwise.'
 \echo '   Close each one once it is routed or handled:'
-\echo '   ops/review/close-feedback.sql with its id and a review note (docs/OBSERVABILITY.md)'
+\echo '   ops/review/close-feedback.sql with its id, a review note and its outcome (docs/OBSERVABILITY.md)'
 select format('%s right, %s wrong, %s found elsewhere, %s not received', count(*) filter (where answer = 'right'),
          count(*) filter (where answer = 'wrong'), count(*) filter (where answer = 'found_elsewhere'),
          count(*) filter (where answer = 'not_received')) as counts

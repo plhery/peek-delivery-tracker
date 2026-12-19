@@ -703,26 +703,42 @@ fi
 psql "$database_url" -X -v ON_ERROR_STOP=1 \
   -f "$repo_root/supabase/tests/j_and_t_phone_digits.sql"
 
-# Closing a reader's answer marks it reviewed once.
+# Closing a reader's answer marks it reviewed once. An answer other than right closes with an outcome, unless the
+# watcher routes it to a lane, which then gives the outcome.
 feedback_id=$(psql "$database_url" -X -Atq -v ON_ERROR_STOP=1 -c "
   insert into public.parcel_feedback (id, tracking_number, carrier, answer, reasons, asked, via, app, locale, shown)
   values (gen_random_uuid(), 'TEST000000001', 'unknown', 'wrong', '{status}', 'page', 'link', 'web', 'en', '{}')
   returning id")
-closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Routed to the adapters lane" \
-  -f "$repo_root/ops/review/close-feedback.sql")
-[[ "$closed" == "$feedback_id|Routed to the adapters lane|" ]] || { echo "close-feedback.sql did not close the answer: $closed" >&2; exit 1; }
-closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Again" -f "$repo_root/ops/review/close-feedback.sql")
-[[ -z "$closed" ]] || { echo "close-feedback.sql closed an answer twice: $closed" >&2; exit 1; }
+if psql "$database_url" -X -At -v id="$feedback_id" -v note="Routed to the adapters lane" \
+  -f "$repo_root/ops/review/close-feedback.sql" >/dev/null 2>&1; then
+  echo "close-feedback.sql closed an answer other than right without an outcome" >&2; exit 1
+fi
+routed="Routed to the adapters lane by the watcher (07:00): lane checks the reading"
+closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="$routed" -f "$repo_root/ops/review/close-feedback.sql")
+[[ "$closed" == "$feedback_id|$routed|" ]] || { echo "close-feedback.sql did not close the routed answer: $closed" >&2; exit 1; }
+if psql "$database_url" -X -At -v id="$feedback_id" -v note="Again" -f "$repo_root/ops/review/close-feedback.sql" >/dev/null 2>&1; then
+  echo "the lane closed a routed answer without an outcome" >&2; exit 1
+fi
 # Its outcome, once the lane knows it, goes on the closed answer with the note after the first; given again, nothing.
 closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Outcome: the status map was fixed" -v outcome=ours \
   -f "$repo_root/ops/review/close-feedback.sql")
-[[ "$closed" == "$feedback_id|Routed to the adapters lane Outcome: the status map was fixed|ours" ]] \
+[[ "$closed" == "$feedback_id|$routed Outcome: the status map was fixed|ours" ]] \
   || { echo "close-feedback.sql did not record the outcome: $closed" >&2; exit 1; }
 closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Again" -v outcome=ours -f "$repo_root/ops/review/close-feedback.sql")
 [[ -z "$closed" ]] || { echo "close-feedback.sql recorded the same outcome twice: $closed" >&2; exit 1; }
+closed=$(psql "$database_url" -X -At -v id="$feedback_id" -v note="Again" -f "$repo_root/ops/review/close-feedback.sql")
+[[ -z "$closed" ]] || { echo "close-feedback.sql changed an answer that has its outcome: $closed" >&2; exit 1; }
 if psql "$database_url" -X -At -v id="$feedback_id" -v note="Typo" -v outcome=ourz -f "$repo_root/ops/review/close-feedback.sql" >/dev/null 2>&1; then
-  echo "close-feedback.sql took an outcome that is none of the five" >&2; exit 1
+  echo "close-feedback.sql took an outcome that is none of the six" >&2; exit 1
 fi
+# A right answer needs none.
+right_id=$(psql "$database_url" -X -Atq -v ON_ERROR_STOP=1 -c "
+  insert into public.parcel_feedback (id, tracking_number, carrier, answer, asked, via, app, locale, shown)
+  values (gen_random_uuid(), 'TEST000000009', 'unknown', 'right', 'page', 'link', 'web', 'en', '{}')
+  returning id")
+closed=$(psql "$database_url" -X -At -v id="$right_id" -v note="Seen" -f "$repo_root/ops/review/close-feedback.sql")
+[[ "$closed" == "$right_id|Seen|" ]] || { echo "close-feedback.sql did not close a right answer: $closed" >&2; exit 1; }
+psql "$database_url" -X -q -c "delete from public.parcel_feedback where id = '$right_id'"
 # Grafana's weekly counts: one parcel judged and not good, its outcome ours.
 week=$(psql "$database_url" -X -At -c "
   select judged || '|' || not_good || '|' || labelled || '|' || ours from metrics.reader_answer_weeks

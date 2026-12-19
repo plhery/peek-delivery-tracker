@@ -392,20 +392,21 @@ scan delivered the parcel (`page_said = 'delivered'`), which could be Peek's mis
 one on a parcel on its way or delivered by steps written in advance is only counted. An
 open answer comes back every hour until it is closed, so close each one as soon as it is
 routed or handled, with what became of it as its review note. A reader's note can hold
-personal details, so a review note says what was off in other words. Once known, an answer
-also takes an outcome: `ours` (Peek showed it wrong: fixed or to fix), `carrier` (the
+personal details, so a review note says what was off in other words. An answer other than
+`right` closes with an outcome: `ours` (Peek showed it wrong: fixed or to fix), `carrier` (the
 carrier's own tracking said so), `late` (the parcel was simply late), `reader` (the reader's
 mistake), `unclear`, or `stale` (asked before the page caught up with a check on its way, so it
-judged how the parcel stood weeks ago). The same command sets it on an answer closed before,
-appending the note:
+judged how the parcel stood weeks ago). A close without one fails and changes nothing. The same
+command sets another outcome on an answer closed before, appending the note:
 
 ```sh
-psql "$DATABASE_URL" -v id=ID -v note='Routed to the adapters lane: WHY' [-v outcome=ours] -f ops/review/close-feedback.sql
+psql "$DATABASE_URL" -v id=ID -v note='WHAT WAS OFF AND WHAT BECAME OF IT' -v outcome=ours -f ops/review/close-feedback.sql
 ```
 
-An answer closed as routed, by hand or by the watcher, still needs its outcome from the lane it
-went to. `ops/review/missing-outcomes.sql` lists the closed answers other than `right` that have
-none, one line a lane, with the short ids of the oldest.
+Only the watcher's routing ("Routed to LANE by the watcher (…") closes an answer without an
+outcome; the lane it went to closes it again with one. `ops/review/missing-outcomes.sql` lists
+the closed answers other than `right` that have none, one line a lane, with the short ids of the
+oldest.
 
 `metrics.reader_answer_weeks` counts, each UTC week and by parcel, those whose answers judged
 the page (right, wrong or found elsewhere), those with one that was not good (wrong or found

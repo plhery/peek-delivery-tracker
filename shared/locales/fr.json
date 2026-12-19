@@ -428,7 +428,6 @@
   "landing.footer.maker": "Par le créateur de {{horoscope}}, d’{{monkey}} et de {{scootradar}}",
   "landing.footer.androidCredit": "Le robot Android est adapté d’une œuvre de Google, partagée sous {{license}}.",
   "landing.pill.rating": "{{rating}} sur l’App Store",
-  "landing.pill.ai": "Compatible IA",
   "landing.moves.peekAi": "Peek IA estime l’heure",
   "landing.ai.title": "Quand arrivera-t-il vraiment ?",
   "landing.ai.body": "Les transporteurs donnent une date, ou aucune. {{peekAi}} ajoute sa propre estimation quand il y a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui.",

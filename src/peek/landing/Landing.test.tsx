@@ -227,9 +227,6 @@ describe('Landing', () => {
     expect(pictures.map((picture) => [...picture.querySelectorAll('.landing-window__tabs li')].map((tab) => tab.textContent))).toEqual([['Your order has shipped'], ['Claude', 'ChatGPT', 'Gemini']]);
     expect(pictures[0].querySelector('.landing-note')).toHaveTextContent('Added from your emailnowExample Shop · DHL');
     expect(auto().querySelector('.landing-auto__cards')).toHaveAttribute('data-ways', '2');
-    // The hero's pill leads here, and hands the section the focus.
-    expect(auto()).toHaveAttribute('id', 'landing-auto');
-    expect(auto()).toHaveAttribute('tabindex', '-1');
     both.unmount();
 
     // One way alone takes the section, in words of its own.

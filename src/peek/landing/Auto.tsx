@@ -20,9 +20,6 @@ import { JOURNEY_CARRIER } from './journey';
 import { STORE_APP_LABEL } from './storeApps';
 import { useRise } from './useLive';
 
-/** The section's name in the page's address: the hero's third pill leads here. */
-export const AUTO_ID = 'landing-auto';
-
 /** The fictional number the field above shows itself with. */
 const NUMBER = '1234567899';
 /** The parcels of the list below, as an assistant would tell of them: the soonest first. */
@@ -200,7 +197,7 @@ export function Auto() {
   const ways = Number(email) + Number(assistants) + Number(shops.length > 0);
   if (!ways) return null;
   const guide = guides ? href : null;
-  return <section id={AUTO_ID} tabIndex={-1} className="landing-section landing-auto" aria-labelledby="landing-auto-title">
+  return <section id="landing-auto" className="landing-section landing-auto" aria-labelledby="landing-auto-title">
     <div className="landing-auto__intro">
       <h2 id="landing-auto-title">{t('landing.auto.title')}</h2>
       <p>{t(intro(email, assistants, shops.length > 0))}</p>

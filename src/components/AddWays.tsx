@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useI18n } from '../i18n';
 import { trackAction } from '../lib/analytics';
 import { androidAppLink } from '../lib/androidTest';
 import type { AddWay } from '../lib/addWays';
 import { appStoreLink, type AppStoreCampaign } from '../lib/appStore';
 import type { StoreApp } from '../lib/storeApps';
+import { followed, useShown } from '../peek/landing/counts';
 import { useAppStore, useSite } from '../SiteContext';
 import { AppOffer } from './AppOffer';
 import { Icon, type IconName } from './Icon';
@@ -29,29 +30,37 @@ export function useAddWays(): AddWay[] {
  * Under Add's button, or a guest's front door field: "or let Peek add them" and a chip for each way the site offers
  * ([ARCHITECTURE.md](../../docs/ARCHITECTURE.md)). The web reads no shop, so Shops, marked App, shows the apps' links
  * under the chips; Emails and ChatGPT go to `onOpen`, which opens their page, or sign-in for a guest (`signedIn`
- * false). Counted once as it shows, and as a chip is pressed.
+ * false). Counted once as it shows, and as a chip is pressed; on the landing's first screen (`landing`), as the
+ * landing's other parts are.
  */
-export function AddWays({ signedIn, onOpen, className = '' }: {
+export function AddWays({ signedIn, onOpen, className = '', landing = false }: {
   signedIn: boolean;
   onOpen: (way: Exclude<AddWay, 'shops'>) => void;
   className?: string;
+  landing?: boolean;
 }) {
   const { t } = useI18n();
   const ways = useAddWays();
   const [apps, setApps] = useState(false);
+  const row = useRef<HTMLDivElement>(null);
   const shown = ways.length > 0;
-  useEffect(() => { if (shown) trackAction('add-ways-shown'); }, [shown]);
+  useEffect(() => { if (shown && !landing) trackAction('add-ways-shown'); }, [shown, landing]);
+  useShown(row, 'ways', shown && landing);
   if (!shown) return null;
   function press(way: AddWay) {
     if (way === 'shops') {
-      if (!apps) trackAction('add-ways-open', undefined, 'app', 'shops');
+      if (!apps) count(way, 'app');
       setApps(!apps);
       return;
     }
-    trackAction('add-ways-open', undefined, signedIn ? 'page' : 'sign-in', way);
+    count(way, signedIn ? 'page' : 'sign-in');
     onOpen(way);
   }
-  return <div className={`add-ways ${className}`.trim()}>
+  function count(way: AddWay, to: 'app' | 'page' | 'sign-in') {
+    if (landing) followed('ways', way);
+    else trackAction('add-ways-open', undefined, to, way);
+  }
+  return <div ref={row} className={`add-ways ${className}`.trim()}>
     <p className="add-ways__title">{t('add.ways.title')}</p>
     <div className="add-ways__chips">
       {ways.map((way) => <button key={way} type="button" className="add-ways__chip" aria-expanded={way === 'shops' ? apps : undefined}
@@ -59,7 +68,8 @@ export function AddWays({ signedIn, onOpen, className = '' }: {
         <Icon name={ICONS[way]} />{t(`add.ways.${way}`)}{way === 'shops' && <small className="add-ways__tag">{t('add.ways.app')}</small>}
       </button>)}
     </div>
-    {apps && <ShopApps className="add-ways__apps" campaign="web-add-ways" onFollow={(app) => trackAction('add-ways-app-open', undefined, undefined, app)} />}
+    {apps && <ShopApps className="add-ways__apps" campaign={landing ? 'web-landing-ways' : 'web-add-ways'}
+      onFollow={(app) => landing ? followed('ways', app) : trackAction('add-ways-app-open', undefined, undefined, app)} />}
   </div>;
 }
 
@@ -69,7 +79,7 @@ export function AddWays({ signedIn, onOpen, className = '' }: {
  * counts a link followed.
  */
 export function ShopApps({ campaign, className, onFollow }: {
-  campaign: Extract<AppStoreCampaign, 'web-add-ways' | 'web-settings-shops'>;
+  campaign: Extract<AppStoreCampaign, 'web-add-ways' | 'web-landing-ways' | 'web-settings-shops'>;
   className: string;
   onFollow: (app: StoreApp) => void;
 }) {

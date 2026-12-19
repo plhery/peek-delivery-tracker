@@ -428,7 +428,6 @@
   "landing.footer.maker": "Vom Macher von {{horoscope}}, {{monkey}} und {{scootradar}}",
   "landing.footer.androidCredit": "Der Android-Roboter basiert auf einem Werk von Google, lizenziert unter {{license}}.",
   "landing.pill.rating": "{{rating}} im App Store",
-  "landing.pill.ai": "KI-fähig",
   "landing.moves.peekAi": "Peek AI schätzt die Uhrzeit",
   "landing.ai.title": "Wann kommt es wirklich an?",
   "landing.ai.body": "Paketdienste nennen ein Datum oder gar keins. {{peekAi}} ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.",

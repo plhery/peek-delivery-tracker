@@ -345,8 +345,8 @@ Every account can connect Claude, ChatGPT, Gemini or another MCP client to Peek,
 mentions it. [ARCHITECTURE.md](ARCHITECTURE.md) has what is kept and checked.
 
 - **App**: `CANONICAL_ORIGIN` is the OAuth issuer; `<origin>/mcp` is the address assistants
-  connect to, and the landing says so ("AI-ready", and a section that leads to
-  `/assistants`). `ASSISTANTS` is `on` or `off`: `off` turns assistants off, and `on`
+  connect to, and the landing says so (ChatGPT among the chips under its field, and a section
+  that leads to `/assistants`). `ASSISTANTS` is `on` or `off`: `off` turns assistants off, and `on`
   without `CANONICAL_ORIGIN` or any other value stops the server at startup.
   `PERSONAL_TOKENS=on` turns on personal tokens for scripts, which Settings doesn't make.
 - **Directories**: `OPENAI_APPS_CHALLENGE` holds the token OpenAI's dashboard gives to

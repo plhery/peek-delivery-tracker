@@ -428,7 +428,6 @@
   "landing.footer.maker": "Від творця {{horoscope}}, {{monkey}} і {{scootradar}}",
   "landing.footer.androidCredit": "Робота Android адаптовано з матеріалів Google, що поширюються за ліцензією {{license}}.",
   "landing.pill.rating": "{{rating}} в App Store",
-  "landing.pill.ai": "Працює з ШІ",
   "landing.moves.peekAi": "Peek AI оцінить годину доставки",
   "landing.ai.title": "Коли посилка насправді прибуде?",
   "landing.ai.body": "Служби доставки називають дату — або нічого. {{peekAi}} додає власну оцінку, коли має вагому підказку: годину, імовірніший день або те, що сьогодні посилки не буде.",

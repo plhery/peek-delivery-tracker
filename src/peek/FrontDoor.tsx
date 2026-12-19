@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react';
+import { AddWays } from '../components/AddWays';
 import { AndroidTestBanner } from '../components/AndroidTest';
 import { useShopLinkReadingWith } from '../components/shopLink/shopLinkReading';
 import { Icon } from '../components/Icon';
@@ -91,8 +92,9 @@ function orderName(text: string): string | null {
  * link or a pasted message, recognises the carrier, asks for what is missing,
  * and opens the parcel's own page. Right under it stand the parcels this
  * device already looked up. A first visit gets the whole first screen: the
- * field shows what it takes until someone touches it, and Pip opens a sample
- * parcel. Below, three more sections answer what a visitor asks next.
+ * field shows what it takes until someone touches it, the ways Peek adds
+ * parcels by itself stand under it, and Pip opens a sample parcel. Below, more
+ * sections answer what a visitor asks next.
  *
  * The installed app opens as the iPad and Mac apps do, without the site's pitch: a first visit gets the sample parcel's
  * journey across the window under the question and its field (`AppJourney`), and parcels on the device get their list.
@@ -540,8 +542,8 @@ export function FrontDoor({ onTracked, onSample, onSignIn, covered = false }: {
           </form>
           <p className="sr-only" role="status">{opening ? t('door.opening') : ''}</p>
           {linked && written && !app && !opening && <TrackLinkApp className="door-app" text={state.text.trim()} />}
-          {/* A guest's Add: the other ways, once Peek holds their parcels or runs installed; a first visit has the landing's. */}
-          {works && account !== 'signed-in' && (!firstVisit || app) && !opening && <works.AddWays className="door-ways" signedIn={false} onOpen={onSignIn} />}
+          {/* A guest's Add: the other ways, which the server draws with the landing, counted there as its parts are. */}
+          {account !== 'signed-in' && !opening && <AddWays className="door-ways" landing={firstVisit && !app} signedIn={false} onOpen={onSignIn} />}
           {pip && !poster && <HeroPip label={named && carrier ? { carrier, number } : undefined} sample={firstVisit && !written} happy={beat.phase === 'found'}
             hop={answered} named={!covered} onOpening={() => { setUnboxing(true); sample.current = startSample(locale); }}
             onOpen={() => void sample.current?.then(onSample)} />}

@@ -428,7 +428,6 @@
   "landing.footer.maker": "由 {{horoscope}}、{{monkey}} 和 {{scootradar}} 的作者打造",
   "landing.footer.androidCredit": "Android 机器人改编自 Google 的作品，依据 {{license}} 共享。",
   "landing.pill.rating": "App Store 评分 {{rating}}",
-  "landing.pill.ai": "支持 AI",
   "landing.moves.peekAi": "Peek AI 预估几点送达",
   "landing.ai.title": "到底什么时候到？",
   "landing.ai.body": "快递公司会给一个日期，或者干脆不给。{{peekAi}} 在有明确线索时会补上自己的估计：几点送达、更可能是哪一天，或者今天不会到。",

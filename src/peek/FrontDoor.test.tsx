@@ -1816,10 +1816,27 @@ describe('FrontDoor: Add’s other ways for a guest', () => {
     expect(onSignIn).toHaveBeenCalledOnce();
   });
 
-  it('leaves them to the landing on a first visit', async () => {
-    const { field } = door(site);
-    await waitFor(() => expect(field).toBeEnabled());
-    expect(screen.queryByText('or let Peek add them')).not.toBeInTheDocument();
+  it('offers them on a first visit too, under the field and above Pip, as the server draws the landing', () => {
+    const html = renderToString(<SiteProvider site={site}><FrontDoor onTracked={onTracked} onSample={onSample} onSignIn={onSignIn} /></SiteProvider>);
+    expect(html.indexOf('or let Peek add them')).toBeGreaterThan(html.indexOf('door-says'));
+    expect(html.indexOf('or let Peek add them')).toBeLessThan(html.indexOf('door-pip'));
+  });
+
+  it('counts them on a first visit as the landing’s parts are, not as Add’s', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
+    stubIntersections();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    door(site);
+    const ways = document.querySelector<HTMLElement>('.door-ways')!;
+    expect(ways).toHaveTextContent('or let Peek add them');
+    scroll(ways, 1);
+    act(() => { vi.advanceTimersByTime(1_000); });
+    expect(counted).toHaveBeenCalledWith('landing-view', undefined, 'ways');
+    fireEvent.click(within(ways).getByRole('button', { name: 'ChatGPT' }));
+    expect(onSignIn).toHaveBeenCalledOnce();
+    expect(counted).toHaveBeenCalledWith('landing-open', undefined, 'ways', 'chatgpt');
+    expect(counted.mock.calls.map(([name]) => name)).not.toContain('add-ways-shown');
+    expect(counted.mock.calls.map(([name]) => name)).not.toContain('add-ways-open');
   });
 
   it('offers them on the installed app’s first screen, which has no landing, Shops with the phone apps’ links', async () => {
@@ -1860,46 +1877,30 @@ describe('FrontDoor: the landing', () => {
     expect(screen.getAllByRole('heading').filter((heading) => /^H[12]$/.test(heading.tagName)).map((heading) => heading.textContent)).toEqual([
       'Where’s my parcel?', 'Will I know when it moves?', 'When will it really arrive?', 'Following more than one?', 'Who’s behind Peek?',
     ]);
-    // A site that states no rating and opens no assistant to everyone says neither above the title.
+    // A site that states no rating says nothing more above the title.
     expect(document.querySelectorAll('.door-pill')).toHaveLength(1);
     expect(document.querySelector('.door')).toHaveAttribute('data-view', 'first');
     expect(document.title).toBe('Peek — Where’s my parcel? Universal Package & Parcel Tracker');
   });
 
-  it('says more above the title where the site has it: the iPhone app’s rating, and "AI-ready", which leads down the page; each counted as shown and as followed', async () => {
+  it('says the iPhone app’s rating above the title where the site states one, counted as shown and as followed', async () => {
     const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
-    stillMotion(false);
     stubIntersections();
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const scrolled = vi.fn();
-    Element.prototype.scrollIntoView = scrolled;
     door({ ...PEEK_SITE, appStoreRating: 4.8, assistants: true });
-    const [source, rating, ready] = within(document.querySelector<HTMLElement>('.door-pills')!).getAllByRole('link');
+    const [source, rating, ...more] = within(document.querySelector<HTMLElement>('.door-pills')!).getAllByRole('link');
     expect(source).toHaveAccessibleName('Open source 5,500+ carriers');
     expect(rating).toHaveAccessibleName('4.8 on the App Store');
     expect(rating).toHaveAttribute('href', expect.stringContaining('&ct=web-rating&'));
     expect(rating.querySelector('.landing-stars__on')).toHaveStyle({ width: '96%' });
-    expect(ready).toHaveAccessibleName('AI-ready');
-    expect(ready).toHaveAttribute('href', '#landing-auto');
+    // What an assistant does is said under the field, with the other ways.
+    expect(more).toEqual([]);
 
-    // Each counts as shown once it has stayed on screen for a second.
+    // It counts as shown once it has stayed on screen for a second.
     scroll(rating, 1);
-    scroll(ready, 1);
     expect(counted).not.toHaveBeenCalledWith('landing-view', undefined, expect.anything());
     pass(1_000);
     expect(counted).toHaveBeenCalledWith('landing-view', undefined, 'pill-rating');
-    expect(counted).toHaveBeenCalledWith('landing-view', undefined, 'pill-ai');
-
-    // "AI-ready" scrolls to the section that says how, and hands it the focus: the keyboard goes on from there.
-    const section = screen.getByRole('region', { name: 'Do I have to paste every number?' });
-    fireEvent.click(ready);
-    expect(scrolled).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
-    expect(scrolled.mock.contexts).toEqual([section]);
-    expect(section).toHaveFocus();
-    expect(counted).toHaveBeenCalledWith('landing-open', undefined, 'pill-ai');
-    // A click that asks for a new tab is the browser's to follow.
-    expect(fireEvent.click(ready, { metaKey: true })).toBe(true);
-    expect(scrolled).toHaveBeenCalledOnce();
 
     rating.addEventListener('click', (event) => event.preventDefault());
     fireEvent.click(rating);

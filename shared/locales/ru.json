@@ -428,7 +428,6 @@
   "landing.footer.maker": "От создателя {{horoscope}}, {{monkey}} и {{scootradar}}",
   "landing.footer.androidCredit": "Робот Android создан на основе работы Google, которая распространяется по лицензии {{license}}.",
   "landing.pill.rating": "{{rating}} в App Store",
-  "landing.pill.ai": "Работает с ИИ",
   "landing.moves.peekAi": "Peek AI оценит час доставки",
   "landing.ai.title": "Когда посылка придёт на самом деле?",
   "landing.ai.body": "Службы доставки называют дату — или ничего. {{peekAi}} добавляет свою оценку, когда есть веская подсказка: час, более вероятный день или то, что сегодня посылки не будет.",

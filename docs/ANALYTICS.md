@@ -140,6 +140,7 @@ are virtual names, never real URLs.
   shows them (`add-ways-shown`), and as one is pressed (`add-ways-open`), by chip (`reason`: `shops`, `emails` or
   `chatgpt`) and what it did (`spot`: `page`, `sign-in` where a guest signs in first, or `app` where the web shows
   the apps). An app's link under the web's Shops counts `add-ways-app-open` (`reason`: `iphone`, `android` or `mac`).
+  The landing's first screen counts its chips as one of its parts instead (`ways`, under Landing below).
   The web's Settings, a guest's and an account's, show Import from shops, marked App, where the web shows Shops: it
   counts `shop-import-web-shown` once each time Settings show it, `shop-import-web-open` as it opens the apps' links,
   and `shop-import-web-app` as one is followed, with the same `reason`.
@@ -188,7 +189,9 @@ are virtual names, never real URLs.
 - **Landing** (web): each part of the landing as it is shown (`landing-view`), once per page
   load, after half of it has stayed on screen for a second, and each of its links as it is
   followed (`landing-open`). `spot` names the part: above the title, the iPhone app's rating
-  and "AI-ready" (`pill-rating`, `pill-ai`); the sections, each by its title, on a parcel's
+  (`pill-rating`); under the field, Add's other ways (`ways`), each chip pressed naming it as
+  `reason` (`shops`, `emails`, `chatgpt`) and each app's link under Shops the app (`iphone`,
+  `android`, `mac`); the sections, each by its title, on a parcel's
   moves, Peek AI, the reviews, the list an account keeps and who is behind Peek (`moves`,
   `estimate`, `reviews`, `more`, `who`); the cards on forwarding an email, on assistants and
   on importing from shops (`auto-email`, `auto-assistant`, `auto-shops`), the last one's links

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type RefObject } from 'react';
 import { trackAction, type LandingPart } from '../../lib/analytics';
+import type { AddWay } from '../../lib/addWays';
 import type { StoreApp } from '../../lib/storeApps';
 
 /** The parts, and the other things, already counted as shown on this page load. */
@@ -9,10 +10,11 @@ export const SHOWN_AFTER_MS = 1_000;
 
 /**
  * Counts a part of the landing as shown (`landing-view`), once per page load: when half of `target`, a section's title
- * or the part itself, has stayed on screen for a second ([ANALYTICS.md](../../../docs/ANALYTICS.md)).
+ * or the part itself, has stayed on screen for a second ([ANALYTICS.md](../../../docs/ANALYTICS.md)). Not while `shows`
+ * is false.
  */
-export function useShown(target: RefObject<Element | null>, part: LandingPart): void {
-  useSeen(target, part, () => trackAction('landing-view', undefined, part));
+export function useShown(target: RefObject<Element | null>, part: LandingPart, shows = true): void {
+  useSeen(target, part, () => trackAction('landing-view', undefined, part), shows);
 }
 
 /**
@@ -53,9 +55,9 @@ export function seen(part: string, report: () => void): void {
   report();
 }
 
-/** Counts a part's link as followed (`landing-open`), with the app it leads to where it leads to one. */
-export function followed(part: LandingPart, app?: StoreApp): void {
-  if (app) trackAction('landing-open', undefined, part, app);
+/** Counts a part's link as followed (`landing-open`), with the app it leads to, or the chip pressed, where it has one. */
+export function followed(part: LandingPart, reason?: StoreApp | AddWay): void {
+  if (reason) trackAction('landing-open', undefined, part, reason);
   else trackAction('landing-open', undefined, part);
 }
 

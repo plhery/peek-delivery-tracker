@@ -87,8 +87,8 @@ test('asks its questions in order, with the field first and the name, the code a
     'Where’s my parcel?', 'Will I know when it moves?', 'When will it really arrive?', 'Is it any good?', 'Do I have to paste every number?',
     'Following more than one?', 'Who’s behind Peek?',
   ]);
-  // Above the title: the code and the carriers, the iPhone app's rating, and what an assistant can do.
-  await expect(page.locator('.door-pills').getByRole('link')).toHaveText(['Open source 5,500+ carriers', '4.9 on the App Store', 'AI-ready']);
+  // Above the title: the code and the carriers, and the iPhone app's rating.
+  await expect(page.locator('.door-pills').getByRole('link')).toHaveText(['Open source 5,500+ carriers', '4.9 on the App Store']);
   await expect(page.locator('.door-pill--rating')).toHaveAttribute('href', /[?&]ct=web-rating(&|$)/);
   await expect(page.getByRole('img', { name: 'Works with Swiss Post, DHL, UPS, DPD Switzerland, GLS and thousands more carriers' })).toBeVisible();
   const moves = page.getByRole('region', { name: 'Will I know when it moves?' });
@@ -181,18 +181,19 @@ test('asks its questions in order, with the field first and the name, the code a
   await expect(page).toHaveTitle('Peek — Wo ist mein Paket? Universelle Paketverfolgung');
 });
 
-test('"AI-ready" leads down the page to the section that says how, and hands it the keyboard', async ({ page }) => {
+test('under the field, the ways Peek adds parcels by itself: Shops shows the apps in place, ChatGPT asks a guest to sign in', async ({ page }) => {
   await openLanding(page);
-  const auto = page.getByRole('region', { name: 'Do I have to paste every number?' });
-  await expect(auto).not.toBeInViewport();
-  await page.getByRole('link', { name: 'AI-ready' }).click();
-  await expect(auto).toBeFocused();
-  await expect(auto).toBeInViewport();
-  // The address stays the landing's own.
-  expect(page.url()).not.toContain('#');
-  // The next Tab is the section's first link.
-  await page.keyboard.press(test.info().project.use.browserName === 'webkit' ? 'Alt+Tab' : 'Tab');
-  await expect(auto.getByRole('link', { name: 'How it works' })).toBeFocused();
+  const ways = page.locator('.door-ways');
+  await expect(ways.getByText('or let Peek add them')).toBeVisible();
+  await expect(ways.getByRole('button')).toHaveText([/^Shops/, 'Emails', 'ChatGPT']);
+  // Between the field and Pip.
+  const [field, row, box] = await Promise.all([page.locator('.door-field').boundingBox(), ways.boundingBox(), pip(page).boundingBox()]);
+  expect(row!.y).toBeGreaterThan(field!.y + field!.height);
+  expect(box!.y).toBeGreaterThan(row!.y);
+  await ways.getByRole('button', { name: /Shops/ }).click();
+  await expect(ways.getByRole('link', { name: 'iPhone app' })).toHaveAttribute('href', /[?&]ct=web-landing-ways&mt=8$/);
+  await ways.getByRole('button', { name: 'ChatGPT' }).click();
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible();
 });
 
 test('a picture below the screen rises into place when it is scrolled to, and stays there', async ({ page }) => {
@@ -318,11 +319,12 @@ test('everything that can be used is reached by keyboard, and Pip opens with Ent
   }
   expect(reached).not.toContain('INSIDE A PICTURE');
   for (const name of [
-    'Sign in', '4.9 on the App Store', 'AI-ready', 'Paste', 'Open a sample parcel', 'About Peek AI', 'More reviews on the App Store', 'How it works',
+    'Sign in', '4.9 on the App Store', 'Paste', 'ChatGPT', 'Open a sample parcel', 'About Peek AI', 'More reviews on the App Store', 'How it works',
     'Connect an assistant', 'Sign in to keep them all', 'Try the demo', 'View on GitHub', '@plhery on X', 'Privacy', 'Language',
   ]) expect(reached).toContain(name);
-  // The field comes before Pip, and Pip before what the page says below.
-  expect(reached.indexOf('Paste')).toBeLessThan(reached.indexOf('Open a sample parcel'));
+  // The field comes before the other ways, they before Pip, and Pip before what the page says below.
+  expect(reached.indexOf('Paste')).toBeLessThan(reached.indexOf('ChatGPT'));
+  expect(reached.indexOf('ChatGPT')).toBeLessThan(reached.indexOf('Open a sample parcel'));
   expect(reached.indexOf('Open a sample parcel')).toBeLessThan(reached.indexOf('Sign in to keep them all'));
 
   await pip(page).focus();

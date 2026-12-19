@@ -27,14 +27,16 @@ html[data-entry=app][data-entry-frame] .entry-frame { display: block; }
 .entry-frame :is(.app__add-button, .app__navigation button, .delivery-refresh) { opacity: .48; }
 .entry-frame .account-trigger::before { content: var(--entry-initial); }
 html[data-entry-frame]:not([data-entry-frame=""]) .entry-frame .account-trigger svg { display: none; }
-/* At the landing's own address a browser that holds a sign-in is not asked to sign in while the page makes sure. */
+/* At the landing's own address a browser that holds a sign-in is not asked to sign in while the page makes sure, nor
+   offered the other ways, which are a guest's. */
 html[data-entry=account] :is(.door-signin, .door-settings) { visibility: hidden; }
+html[data-entry=account] .door-ways { display: none; }
 /* A visitor with parcels on this device gets them first: until they are in place, only the name stands. */
 html[data-entry=device] .door > :not(.door-header), html[data-entry=device] .door > :not(.door-header) * { visibility: hidden !important; }
 /* "Where's my parcel?": the first section. */
 .door-hero { position: relative; isolation: isolate; }
 .door-body { width: min(100%, 680px); margin: 0 auto; text-align: center; }
-/* Up to three pills above the title, on one row where the page is wide enough: the row may reach past the title's column. */
+/* Up to two pills above the title, on one row where the page is wide enough: the row may reach past the title's column. */
 .door-pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 calc(-1 * max(0px, (min(100vw - 64px, 960px) - 100%) / 2)) 18px; }
 .door-pill { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 13px 0 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--ink); font-size: 12px; font-weight: 550; text-decoration: none; }
 /* A finger gets more than the pill's own height. */
@@ -43,18 +45,16 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 .door-pill__dot { width: 3px; height: 3px; border-radius: 50%; background: var(--ink-soft); }
 .door-pill--rating { gap: 7px; }
 .door-pill--rating .landing-stars svg { width: 12px; height: 12px; }
-.door-pill--ai { gap: 6px; }
-.door-pill--ai .peek-ai-sparkle { width: 13px; height: 13px; }
 .door-body h1 { margin: 0; font-size: clamp(44px, 4.6vw, 66px); line-height: 1.04; letter-spacing: -.039em; font-weight: 650; }
 .door-lead { margin: 16px 0 0; color: var(--ink-soft); font-size: 17px; }
 .door-form { margin-top: 34px; text-align: start; }
-/* On arrival the pills, the title, the line and the field rise one after the other. */
-.door[data-view=first] :is(.door-pill, .door-body h1, .door-lead, .door-form) { animation: door-rise .6s var(--spring) both; }
+/* On arrival the pills, the title, the line, the field and the other ways rise one after the other. */
+.door[data-view=first] :is(.door-pill, .door-body h1, .door-lead, .door-form, .door-ways) { animation: door-rise .6s var(--spring) both; }
 .door[data-view=first] .door-pill:nth-child(2) { animation-delay: .03s; }
-.door[data-view=first] .door-pill:nth-child(3) { animation-delay: .06s; }
 .door[data-view=first] .door-body h1 { animation-delay: .06s; }
 .door[data-view=first] .door-lead { animation-delay: .12s; }
 .door[data-view=first] .door-form { animation-delay: .18s; }
+.door[data-view=first] .door-ways { animation-delay: .24s; }
 
 /* The order whose number the field is for, above it, with the way back to an ordinary lookup. */
 .door-for-order { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 6px 6px 6px 12px; border: 1.5px dashed var(--line); border-radius: 14px; font-size: 13px; color: var(--ink-soft); }
@@ -208,11 +208,13 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 /* Pip waits under the field; once the carrier is known its label prints on Pip's side. */
 .door-pip { width: 320px; max-width: 80%; margin: 20px auto 0; animation: door-in .4s var(--ease-out) both; }
 .door-pip .parcel-illustration__label { animation: door-print .45s var(--ease-out) both; }
-/* On a first visit he drops in under the carrier's line; the top of his frame is empty, so it reaches up beside the line. */
+/* On a first visit he drops in under the carrier's line, or the other ways; the top of his frame is empty, so it reaches
+   up beside them. */
 .door[data-view=first] .door-pip { width: 236px; max-width: 70%; margin-top: -43px; }
 .door[data-view=first]:not([data-engaged]) .door-pip { animation: door-drop .8s var(--spring) .3s both; }
 /* Only the box itself takes a tap: the empty corners of his frame leave what is under them alone. */
-.door-pip__tap { display: block; border-radius: 28px; outline-offset: -8px; pointer-events: none; }
+.door-pip, .door-pip__tap { pointer-events: none; }
+.door-pip__tap { display: block; border-radius: 28px; outline-offset: -8px; }
 /* A link styles its icons: Pip keeps his own size and strokes. */
 .door-pip__tap .parcel-illustration { width: 100%; height: auto; stroke: none; stroke-width: 1; stroke-linecap: butt; stroke-linejoin: miter; }
 .door-pip__tap svg * { pointer-events: auto; }
@@ -388,7 +390,7 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   .door-line__detect.is-busy svg { opacity: .6; }
-  .door[data-view=first] :is(.door-pill, .door-body h1, .door-lead, .door-form, .door-pip, .door-hint) { animation: none; }
+  .door[data-view=first] :is(.door-pill, .door-body h1, .door-lead, .door-form, .door-ways, .door-pip, .door-hint) { animation: none; }
   .door-nextup .door-nextup__canvas { animation: none; }
   .door-pip__tilt, .door-pip__hop { transform: none !important; }
 }
@@ -447,6 +449,14 @@ a.door-pill::after { content: ''; position: absolute; inset: -6px 0; }
   /* With nothing to track yet the field's own Paste leads; the button stays reachable by keyboard. */
   .door[data-view=device] .door-action[data-idle]:not(:focus-within) { opacity: 0; pointer-events: none; }
   .door[data-view=device][data-engaged] .landing-footer { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
+}
+/* On a phone the landing's other ways are a little smaller, so that the three chips fit one row before Pip. */
+@media (max-width: 520px) {
+  .door[data-view=first]:not([data-app]) .door-ways { gap: 6px; margin-top: 10px; }
+  .door[data-view=first]:not([data-app]) .door-ways .add-ways__chips { gap: 6px; }
+  .door[data-view=first]:not([data-app]) .door-ways .add-ways__chip { min-height: 36px; padding: 0 11px; gap: 5px; font-size: 13px; }
+  .door[data-view=first]:not([data-app]) .door-ways .add-ways__chip svg { width: 15px; height: 15px; }
+  .door[data-view=first]:not([data-app]) .door-ways .add-ways__tag { padding: 1px 6px; font-size: 10.5px; }
 }
 /* A narrow phone keeps the rating and what follows it on one row: one whole star says it. */
 @media (max-width: 380px) {

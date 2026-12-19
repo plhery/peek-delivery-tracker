@@ -15,7 +15,7 @@ type Configuration = { endpoint: string; hostname: string; webWebsite: string; i
  * A part of the landing, sent with `landing-view` as it is shown and `landing-open` as its link is followed
  * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
-export type LandingPart = 'pill-rating' | 'pill-ai' | 'moves' | 'estimate' | 'reviews' | 'auto-shops' | 'auto-email' | 'auto-assistant' | 'more' | 'more-rating' | 'who';
+export type LandingPart = 'pill-rating' | 'ways' | 'moves' | 'estimate' | 'reviews' | 'auto-shops' | 'auto-email' | 'auto-assistant' | 'more' | 'more-rating' | 'who';
 /**
  * Where on a screen an invitation stands, when one screen holds it in more than one place, the landing's part an event is
  * about, the kind of notification opened, whether a parcel's card or its page showed it (`card`, `page`), or the note

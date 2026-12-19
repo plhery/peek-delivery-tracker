@@ -1,8 +1,10 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import type { Site } from '../lib/site';
+import { resetShown } from '../peek/landing/counts';
 import { SiteProvider } from '../SiteContext';
+import { scroll, stubIntersections } from '../test/intersections';
 import { PEEK_SITE } from '../test/site';
 import { AddWays } from './AddWays';
 
@@ -83,6 +85,34 @@ describe('Add’s other ways', () => {
     expect(events().filter(([name]) => name === 'add-ways-open')).toEqual([
       ['add-ways-open', undefined, 'page', 'emails'],
       ['add-ways-open', undefined, 'sign-in', 'chatgpt'],
+    ]);
+  });
+
+  it('counts on the landing’s first screen as its other parts: shown after a second on screen, each chip and app link followed', () => {
+    stubIntersections();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    onTestFinished(() => {
+      vi.useRealTimers();
+      vi.unstubAllGlobals();
+      resetShown();
+    });
+    const onOpen = vi.fn();
+    render(<SiteProvider site={EVERY_WAY}><AddWays landing signedIn={false} onOpen={onOpen} /></SiteProvider>);
+    expect(events()).toEqual([]);
+    scroll(document.querySelector('.add-ways')!, 1);
+    act(() => { vi.advanceTimersByTime(1_000); });
+    fireEvent.click(chip(/Emails/));
+    expect(onOpen).toHaveBeenCalledWith('emails');
+    fireEvent.click(chip(/Shops/));
+    const [iphone] = screen.getAllByRole('link');
+    expect(iphone).toHaveAttribute('href', 'https://apps.apple.com/app/apple-store/id6761234567?pt=128000000&ct=web-landing-ways&mt=8');
+    iphone.addEventListener('click', (event) => event.preventDefault());
+    fireEvent.click(iphone);
+    expect(events()).toEqual([
+      ['landing-view', undefined, 'ways', undefined],
+      ['landing-open', undefined, 'ways', 'emails'],
+      ['landing-open', undefined, 'ways', 'shops'],
+      ['landing-open', undefined, 'ways', 'iphone'],
     ]);
   });
 });

@@ -287,4 +287,20 @@ begin
   if counted ? 'unknown' then raise exception 'Parcels filed under no carrier were counted'; end if;
 end;
 $$;
+
+-- The coverage and the provider request counts find the checks that asked a provider through an index of the checks
+-- with a capital letter in a lookup's name: a provider named without one would go uncounted.
+do $$
+declare names text[];
+begin
+  select array_agg(listed[1]) into names
+  from pg_constraint as check_constraint,
+    regexp_matches(pg_get_constraintdef(check_constraint.oid), '''([^'']+)''', 'g') as listed
+  where check_constraint.conrelid = 'public.tracking_provider_health'::regclass
+    and check_constraint.conname = 'tracking_provider_health_provider_check';
+  if names is null or exists (select 1 from unnest(names) as name where name !~ '[A-Z]') then
+    raise exception 'A provider without a capital letter would be missed by the provider checks'' index: %', names;
+  end if;
+end;
+$$;
 rollback;

@@ -43800,8 +43800,19 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "safeway-express-cargo",
       "recognitionRank": 77
     },
-    "trackingUrlTemplate": "https://www.safewayxp.com/track.php?awb={trackingNumber}",
+    "trackingUrlTemplate": "https://www.safewayxp.com/en/track/?no={trackingNumber}",
     "linkRules": [
+      {
+        "domains": [
+          "www.safewayxp.com",
+          "safewayxp.com"
+        ],
+        "pathPattern": "^/(?:en|ar)/track/?$",
+        "params": [
+          "no",
+          "q"
+        ]
+      },
       {
         "domains": [
           "www.safewayxp.com",

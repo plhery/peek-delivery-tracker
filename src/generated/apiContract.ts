@@ -23927,7 +23927,9 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Europe/Sofia",
     "tracking": {
       "mode": "automatic",
-      "adapter": "evropat"
+      "adapter": "evropat",
+      "recognitionRank": 245,
+      "recognitionServedCountriesOnly": true
     },
     "trackingUrlTemplate": "https://evropat.bg/track/?barcode={trackingNumber}",
     "linkRules": [
@@ -23942,7 +23944,13 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^91\\d{8}$",
+        "confidence": "low",
+        "servedCountryLookupsOnly": true
+      }
+    ],
     "trackingSearchUrl": "https://evropat.bg/track/",
     "helpUrl": "https://evropat.bg/%d0%ba%d0%be%d0%bd%d1%82%d0%b0%d0%ba%d1%82%d0%b8/"
   },

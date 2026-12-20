@@ -498,7 +498,7 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://sypost.net/search"
   },
   "hermes": {
-    "displayName": "Hermes Einrichtungs-Service",
+    "displayName": "Hermes Einrichtungs Service",
     "color": "#0091cd",
     "selectable": true,
     "timezone": "Europe/Berlin",
@@ -517,7 +517,8 @@ export const CARRIER_CAPABILITIES = {
     "trackingUrlTemplate": "https://myhes.de/",
     "aliases": [
       "HES",
-      "Hermes Einrichtungsservice"
+      "Hermes Einrichtungsservice",
+      "Hermes Einrichtungs-Service"
     ],
     "countries": [
       "DE"
@@ -1993,7 +1994,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "countries": [
       "FR"
-    ]
+    ],
+    "trackingSearchUrl": "https://ciblex.eu/suivi-colis-express/"
   },
   "paack": {
     "displayName": "Paack",
@@ -5080,7 +5082,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "TH"
     ],
-    "trackingSearchUrl": "https://international.thailandpost.com/track-status/?lang=en",
+    "trackingSearchUrl": "https://track.thailandpost.co.th/",
     "helpUrl": "https://www.thailandpost.co.th/un/contact_thp/un/41"
   },
   "dtdc": {
@@ -6533,7 +6535,8 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "mod7"
       }
     ],
-    "helpUrl": "https://www.sagawa-exp.co.jp/contact/"
+    "helpUrl": "https://www.sagawa-exp.co.jp/contact/",
+    "trackingSearchUrl": "https://www.sagawa-exp.co.jp/howto-search/"
   },
   "speedpak": {
     "displayName": "SpeedPAK",
@@ -7010,9 +7013,9 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.dpd.com/pl/pl/obsluga-klienta/"
   },
   "emile": {
-    "displayName": "Emile",
+    "displayName": "Emile Express",
     "aliases": [
-      "Emile Express"
+      "Emile"
     ],
     "countries": [
       "CA"
@@ -7300,9 +7303,10 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://allegro.pl/pomoc/dla-kupujacych/problemy-transakcyjne/co-mozesz-zrobic-gdy-czekasz-na-przesylke-zbyt-dlugo-xG71gn36qC4"
   },
   "apc-overnight": {
-    "displayName": "APC Overnight",
+    "displayName": "The APC",
     "aliases": [
       "APC",
+      "APC Overnight",
       "APC Overnight Ltd"
     ],
     "countries": [
@@ -12053,7 +12057,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CL"
     ],
-    "color": "#ffb81c",
+    "color": "#ffff00",
     "selectable": true,
     "timezone": "America/Santiago",
     "tracking": {
@@ -14094,10 +14098,10 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.m-o.com/contact"
   },
   "naqel": {
-    "displayName": "Naqel Express",
+    "displayName": "NAQEL Express",
     "aliases": [
       "Naqel",
-      "NAQEL Express",
+      "Naqel Express",
       "ناقل",
       "ناقل إكسبرس"
     ],
@@ -14472,7 +14476,8 @@ export const CARRIER_CAPABILITIES = {
     "linkRules": [],
     "detectionRules": [],
     "trackingSearchUrl": "https://track2.palletways.com/",
-    "helpUrl": "https://www.palletways.com/contact/"
+    "helpUrl": "https://www.palletways.com/contact/",
+    "trackingUrlTemplate": "https://track2.palletways.com/index.php?dc_syscon={trackingNumber}"
   },
   "pecom": {
     "displayName": "PEC",
@@ -15457,7 +15462,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.sendfromchina.com/track",
-    "helpUrl": "https://www.sendfromchina.com/contact-us"
+    "helpUrl": "https://www.sendfromchina.com/contact-us",
+    "trackingUrlTemplate": "https://www.sendfromchina.com/track?tracknumbers={trackingNumber}"
   },
   "shadowfax": {
     "displayName": "Shadowfax",
@@ -15641,7 +15647,8 @@ export const CARRIER_CAPABILITIES = {
         "query": "^(?=(?:[^&]*&)*stid=skynet(?:&|$))(?:[^&]*&)*?cn=([^&]+)"
       }
     ],
-    "detectionRules": []
+    "detectionRules": [],
+    "trackingSearchUrl": "https://tracking.skynetexpress.com/go/plm-tracking_search?stid=skynet"
   },
   "smsa-express": {
     "displayName": "SMSA Express",
@@ -16936,7 +16943,7 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "http://134.175.221.174:8082/trackIndex.htm"
   },
   "tsjy": {
-    "displayName": "TSJY",
+    "displayName": "Tonse Supply Chain",
     "aliases": [
       "TSJY",
       "通世集运",
@@ -18416,7 +18423,9 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^EQK[A-Z]{2}\\d{10}YQ$",
         "confidence": "high"
       }
-    ]
+    ],
+    "trackingUrlTemplate": "http://www.equick.cn/#/support/supportWay?nums={trackingNumber}",
+    "trackingSearchUrl": "http://www.equick.cn/#/support/supportWay"
   },
   "fargo-courier": {
     "displayName": "Fargo Courier",
@@ -20256,7 +20265,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://operation.sundarbancourierltd.com/",
-    "helpUrl": "https://www.sundarbancourierltd.com/Support"
+    "helpUrl": "https://sundarban.com.bd/contact-us"
   },
   "t-cat": {
     "displayName": "T-CAT",
@@ -34944,7 +34953,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "DE"
     ],
-    "color": "#003366",
+    "color": "#94c11f",
     "selectable": true,
     "timezone": "Europe/Berlin",
     "tracking": {
@@ -35409,7 +35418,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "ES"
     ],
-    "color": "#f6851f",
+    "color": "#4de4f7",
     "selectable": true,
     "timezone": "Europe/Madrid",
     "tracking": {
@@ -38859,7 +38868,7 @@ export const CARRIER_CAPABILITIES = {
       "CA",
       "US"
     ],
-    "color": "#34a5d5",
+    "color": "#40fcf5",
     "selectable": true,
     "timezone": "America/Toronto",
     "tracking": {
@@ -41204,7 +41213,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CO"
     ],
-    "color": "#18fb8c",
+    "color": "#ff6a00",
     "selectable": true,
     "timezone": "America/Bogota",
     "tracking": {
@@ -42087,7 +42096,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#2ba0e8",
+    "color": "#0f3864",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -62538,7 +62547,7 @@ export const CARRIER_CAPABILITIES = {
       "CN",
       "ZA"
     ],
-    "color": "#00a98e",
+    "color": "#00b5cb",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -68910,7 +68919,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#ff613e",
+    "color": "#0241cb",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -69018,7 +69027,7 @@ export const CARRIER_CAPABILITIES = {
       "US",
       "CA"
     ],
-    "color": "#f2b02c",
+    "color": "#fdd903",
     "selectable": true,
     "timezone": "America/Denver",
     "tracking": {
@@ -73286,9 +73295,9 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://courier.jomkirim.com/shipment/tracking"
   },
   "next-smart-ship": {
-    "displayName": "Next Smart Ship",
+    "displayName": "NextSmartShip",
     "aliases": [
-      "NextSmartShip",
+      "Next Smart Ship",
       "NSS Standard",
       "NSS Expedited"
     ],
@@ -74879,9 +74888,9 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://exigentexpress.pt/pt/tracking"
   },
   "hainan-airlines-cargo": {
-    "displayName": "Hainan Airlines Cargo",
+    "displayName": "HNA Cargo",
     "aliases": [
-      "HNA Cargo",
+      "Hainan Airlines Cargo",
       "海航货运",
       "海南航空货运"
     ],
@@ -79915,7 +79924,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#01B1EC",
+    "color": "#015ea1",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -80460,7 +80469,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#116699",
+    "color": "#ff0000",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -83091,7 +83100,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#0f6e8c",
+    "color": "#004298",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -84968,9 +84977,10 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "http://www.skuare.com.cn:8082/trackIndex.htm"
   },
   "yatatong": {
-    "displayName": "Yatatong International Logistics",
+    "displayName": "YTT Express",
     "aliases": [
       "YTTGJ",
+      "Yatatong International Logistics",
       "亚塔通国际",
       "深圳市亚塔通国际物流有限公司"
     ],
@@ -85263,7 +85273,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#f08300",
+    "color": "#0387c7",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -89497,7 +89507,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#6a1b9a",
+    "color": "#162a75",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -104361,7 +104371,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#00838f",
+    "color": "#003978",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -110334,7 +110344,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#3949ab",
+    "color": "#d7151c",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -116337,7 +116347,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#00838f",
+    "color": "#102440",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -120637,7 +120647,7 @@ export const CARRIER_CAPABILITIES = {
       "HK",
       "CN"
     ],
-    "color": "#0a4f87",
+    "color": "#1bb888",
     "selectable": true,
     "timezone": "Asia/Hong_Kong",
     "tracking": {
@@ -125276,7 +125286,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#ff6b35",
+    "color": "#25a8b1",
     "selectable": true,
     "timezone": "America/New_York",
     "tracking": {
@@ -137747,7 +137757,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#2c58ab",
+    "color": "#ffe300",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {

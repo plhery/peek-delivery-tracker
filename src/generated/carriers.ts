@@ -1287,7 +1287,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quick-rabbit-tracking",
       "title": "Quick Rabbit tracking: PKG codes, statuses and Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -1671,7 +1671,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pin-ag-tracking",
       "title": "PIN AG tracking: registered letters, parcels and pickup",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -2407,7 +2407,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pigeonship-tracking",
       "title": "PigeonShip tracking — numbers, statuses, and delivery",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",
@@ -4217,7 +4217,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quick-rabbit-sendungsverfolgung",
       "title": "Quick Rabbit Sendungsverfolgung: PKG-Code, Status, Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -4601,7 +4601,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pin-ag-sendungsverfolgung",
       "title": "PIN AG Sendungsverfolgung: Einschreiben, Pakete & Abholung",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -5337,7 +5337,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pigeonship-sendungsverfolgung",
       "title": "PigeonShip Sendungsverfolgung: Nummern, Status & Hilfe",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",
@@ -6699,7 +6699,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-quick-rabbit",
       "title": "Suivi Quick Rabbit\u00a0: codes PKG, statuts et Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -7083,7 +7083,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-pin-ag",
       "title": "Suivi PIN AG\u00a0: recommandés, colis et retrait en dépôt",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -7819,7 +7819,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-pigeonship",
       "title": "Suivi PigeonShip\u00a0: numéros 18 caractères, statuts et aide",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",
@@ -9197,7 +9197,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-quick-rabbit",
       "title": "Tracciamento Quick Rabbit: codici PKG, stati e Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -9581,7 +9581,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-pin-ag",
       "title": "Tracciamento PIN AG: raccomandate, pacchi e ritiro",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -10317,7 +10317,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-pigeonship",
       "title": "Tracciamento PigeonShip: numeri, stati e consegna",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",
@@ -11679,7 +11679,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quick-rabbit-seguimiento",
       "title": "Quick Rabbit seguimiento: código PKG, estados y Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -12063,7 +12063,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-pin-ag",
       "title": "Seguimiento PIN AG: cartas certificadas, paquetes y retiro",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -12799,7 +12799,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-pigeonship",
       "title": "Seguimiento PigeonShip: códigos, estados y entrega",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",
@@ -14193,7 +14193,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-quick-rabbit",
       "title": "Seguimento Quick Rabbit: códigos PKG, estados e Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -14577,7 +14577,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-pin-ag",
       "title": "Seguimento PIN AG: correio registado, encomendas e depósito",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -15313,7 +15313,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreio-pigeonship",
       "title": "Rastreio PigeonShip: códigos, estados e entrega",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",
@@ -16651,7 +16651,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreamento-quick-rabbit",
       "title": "Rastreamento Quick Rabbit: códigos PKG, status e Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -17035,7 +17035,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pin-ag-tracking",
       "title": "Rastreamento PIN AG: cartas registradas, pacotes e retirada",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -17755,7 +17755,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pigeonship-tracking",
       "title": "Rastreamento PigeonShip: códigos, status e entregas",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",
@@ -19125,7 +19125,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-quick-rabbit",
       "title": "Śledzenie Quick Rabbit: kody PKG, statusy i Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -19509,7 +19509,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-pin-ag",
       "title": "Śledzenie PIN AG: listy polecone, paczki i odbiór w bazie",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -20245,7 +20245,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-pigeonship",
       "title": "Śledzenie PigeonShip: 18-znakowe kody, statusy i pomoc",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",
@@ -20991,7 +20991,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pin-ag-otslezhivanie",
       "title": "Отслеживание PIN AG: заказные письма, посылки, статусы",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "rl-carriers",
@@ -22385,7 +22385,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quick-rabbit-wuliu-chaxun",
       "title": "Quick Rabbit 物流查询：PKG 单号、状态与 Citibox",
       "name": "Quick Rabbit",
-      "color": "#f6851f"
+      "color": "#4de4f7"
     },
     {
       "id": "huaya-express",
@@ -22769,7 +22769,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pin-ag-tracking",
       "title": "PIN AG 德国邮政追踪：挂号信、包裹与网点自提指南",
       "name": "PIN AG",
-      "color": "#003366"
+      "color": "#94c11f"
     },
     {
       "id": "pitney-bowes",
@@ -23489,7 +23489,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pigeonship-tracking",
       "title": "PigeonShip 追踪：18 位单号、实时状态与美加末端派送",
       "name": "PigeonShip",
-      "color": "#f2b02c"
+      "color": "#fdd903"
     },
     {
       "id": "seko",

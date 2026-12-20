@@ -28,7 +28,7 @@ export const LANDING_CARRIERS = {
     }
   },
   "gls-de": {
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "names": {
       "en": "GLS"
     }
@@ -88,7 +88,7 @@ export const LANDING_CARRIERS = {
     }
   },
   "mondial-relay": {
-    "color": "#ef3026",
+    "color": "#96154a",
     "names": {
       "en": "Mondial Relay"
     }

@@ -1188,7 +1188,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "gls-ch": {
     "displayName": "GLS Switzerland",
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Zurich",
     "tracking": {
@@ -1388,7 +1388,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "mondial-relay": {
     "displayName": "Mondial Relay",
-    "color": "#ef3026",
+    "color": "#96154a",
     "selectable": true,
     "timezone": "Europe/Paris",
     "tracking": {
@@ -1675,7 +1675,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "gls-fr": {
     "displayName": "GLS France",
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Paris",
     "tracking": {
@@ -2287,7 +2287,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "gls-de": {
     "displayName": "GLS",
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Berlin",
     "tracking": {
@@ -2896,7 +2896,7 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "s10"
       }
     ],
-    "trackingUrlTemplate": "https://www.post.at/v2/tnt/en/track-and-trace",
+    "trackingUrlTemplate": "https://www.post.at/v2/tnt/en/item-details?snr={trackingNumber}",
     "countries": [
       "AT"
     ],
@@ -3112,7 +3112,7 @@ export const CARRIER_CAPABILITIES = {
         "checksum": "gs1"
       }
     ],
-    "trackingUrlTemplate": "https://s.correosexpress.com/",
+    "trackingUrlTemplate": "https://s.correosexpress.com/c?n={trackingNumber}",
     "countries": [
       "ES",
       "PT"
@@ -4865,7 +4865,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingUrlTemplate": "https://www.yto.net.cn/ytoExpress/waybill/search",
+    "trackingUrlTemplate": "https://www.yto.net.cn/ytoExpress/waybill/waybillDetail?mailNo={trackingNumber}",
     "countries": [
       "CN"
     ],
@@ -8106,7 +8106,7 @@ export const CARRIER_CAPABILITIES = {
       "AD",
       "PT"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Madrid",
     "tracking": {
@@ -8181,7 +8181,7 @@ export const CARRIER_CAPABILITIES = {
       "IT",
       "SM"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Rome",
     "tracking": {
@@ -13679,7 +13679,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.jadlog.com.br/jadlog/home",
-    "helpUrl": "https://www.jadlog.com.br/jadlog/atendimento"
+    "helpUrl": "https://www.jadlog.com.br/jadlog/atendimento",
+    "trackingUrlTemplate": "https://www.jadlog.com.br/jadlog/captcha?cte={trackingNumber}"
   },
   "jersey-post": {
     "displayName": "Jersey Post",
@@ -13763,7 +13764,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "KZ"
     ],
-    "color": "#fed201",
+    "color": "#0157a5",
     "selectable": true,
     "timezone": "Asia/Almaty",
     "tracking": {
@@ -25922,7 +25923,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "PL"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Warsaw",
     "tracking": {
@@ -27100,7 +27101,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "AT"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Vienna",
     "tracking": {
@@ -33950,7 +33951,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://www.jtexpress.de/tracking",
-    "helpUrl": "https://www.jtexpress.de/contact"
+    "helpUrl": "https://www.jtexpress.de/get-help"
   },
   "kun-express": {
     "displayName": "Kun Express",
@@ -35043,7 +35044,7 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "topyou",
       "recognitionRank": 58
     },
-    "trackingUrlTemplate": "https://track.szty56.com/",
+    "trackingUrlTemplate": "https://track.szty56.com/?track={trackingNumber}",
     "linkRules": [],
     "detectionRules": [
       {
@@ -56536,7 +56537,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "US"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "America/Los_Angeles",
     "tracking": {
@@ -57497,7 +57498,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://xylships.com/",
-    "helpUrl": "https://xylships.com/"
+    "helpUrl": "https://xylships.com/",
+    "trackingUrlTemplate": "https://xylships.com/?trackNo={trackingNumber}"
   },
   "baikal-service": {
     "displayName": "Baikal Service",
@@ -58726,7 +58728,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CA"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "America/Toronto",
     "tracking": {
@@ -60141,7 +60143,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "NL"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Amsterdam",
     "tracking": {
@@ -66247,7 +66249,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#ff6600",
+    "color": "#044c94",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -66436,7 +66438,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "HU"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Budapest",
     "tracking": {
@@ -66727,6 +66729,7 @@ export const CARRIER_CAPABILITIES = {
   "benben": {
     "displayName": "Benben International",
     "aliases": [
+      "BENBEN",
       "犇犇",
       "犇犇国际",
       "犇犇国际物流"
@@ -73824,7 +73827,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CZ"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Prague",
     "tracking": {
@@ -73900,7 +73903,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "SK"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Bratislava",
     "tracking": {
@@ -74077,7 +74080,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "SI"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Ljubljana",
     "tracking": {
@@ -74543,7 +74546,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "RO"
     ],
-    "color": "#ffdd00",
+    "color": "#061ab1",
     "selectable": true,
     "timezone": "Europe/Bucharest",
     "tracking": {
@@ -76940,6 +76943,7 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "MBE Italy",
     "aliases": [
       "Mail Boxes Etc. Italia",
+      "Mail Boxes Etc. Italy",
       "MBE Italia"
     ],
     "countries": [

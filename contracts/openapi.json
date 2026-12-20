@@ -1193,7 +1193,7 @@
     },
     "gls-ch": {
       "displayName": "GLS Switzerland",
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Zurich",
       "tracking": {
@@ -1393,7 +1393,7 @@
     },
     "mondial-relay": {
       "displayName": "Mondial Relay",
-      "color": "#ef3026",
+      "color": "#96154a",
       "selectable": true,
       "timezone": "Europe/Paris",
       "tracking": {
@@ -1680,7 +1680,7 @@
     },
     "gls-fr": {
       "displayName": "GLS France",
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Paris",
       "tracking": {
@@ -2292,7 +2292,7 @@
     },
     "gls-de": {
       "displayName": "GLS",
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Berlin",
       "tracking": {
@@ -2901,7 +2901,7 @@
           "checksum": "s10"
         }
       ],
-      "trackingUrlTemplate": "https://www.post.at/v2/tnt/en/track-and-trace",
+      "trackingUrlTemplate": "https://www.post.at/v2/tnt/en/item-details?snr={trackingNumber}",
       "countries": [
         "AT"
       ],
@@ -3117,7 +3117,7 @@
           "checksum": "gs1"
         }
       ],
-      "trackingUrlTemplate": "https://s.correosexpress.com/",
+      "trackingUrlTemplate": "https://s.correosexpress.com/c?n={trackingNumber}",
       "countries": [
         "ES",
         "PT"
@@ -4870,7 +4870,7 @@
           "confidence": "high"
         }
       ],
-      "trackingUrlTemplate": "https://www.yto.net.cn/ytoExpress/waybill/search",
+      "trackingUrlTemplate": "https://www.yto.net.cn/ytoExpress/waybill/waybillDetail?mailNo={trackingNumber}",
       "countries": [
         "CN"
       ],
@@ -8111,7 +8111,7 @@
         "AD",
         "PT"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Madrid",
       "tracking": {
@@ -8186,7 +8186,7 @@
         "IT",
         "SM"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Rome",
       "tracking": {
@@ -13684,7 +13684,8 @@
         }
       ],
       "trackingSearchUrl": "https://www.jadlog.com.br/jadlog/home",
-      "helpUrl": "https://www.jadlog.com.br/jadlog/atendimento"
+      "helpUrl": "https://www.jadlog.com.br/jadlog/atendimento",
+      "trackingUrlTemplate": "https://www.jadlog.com.br/jadlog/captcha?cte={trackingNumber}"
     },
     "jersey-post": {
       "displayName": "Jersey Post",
@@ -13768,7 +13769,7 @@
       "countries": [
         "KZ"
       ],
-      "color": "#fed201",
+      "color": "#0157a5",
       "selectable": true,
       "timezone": "Asia/Almaty",
       "tracking": {
@@ -25927,7 +25928,7 @@
       "countries": [
         "PL"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Warsaw",
       "tracking": {
@@ -27105,7 +27106,7 @@
       "countries": [
         "AT"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Vienna",
       "tracking": {
@@ -33955,7 +33956,7 @@
         }
       ],
       "trackingSearchUrl": "https://www.jtexpress.de/tracking",
-      "helpUrl": "https://www.jtexpress.de/contact"
+      "helpUrl": "https://www.jtexpress.de/get-help"
     },
     "kun-express": {
       "displayName": "Kun Express",
@@ -35048,7 +35049,7 @@
         "adapter": "topyou",
         "recognitionRank": 58
       },
-      "trackingUrlTemplate": "https://track.szty56.com/",
+      "trackingUrlTemplate": "https://track.szty56.com/?track={trackingNumber}",
       "linkRules": [],
       "detectionRules": [
         {
@@ -56541,7 +56542,7 @@
       "countries": [
         "US"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "America/Los_Angeles",
       "tracking": {
@@ -57502,7 +57503,8 @@
         }
       ],
       "trackingSearchUrl": "https://xylships.com/",
-      "helpUrl": "https://xylships.com/"
+      "helpUrl": "https://xylships.com/",
+      "trackingUrlTemplate": "https://xylships.com/?trackNo={trackingNumber}"
     },
     "baikal-service": {
       "displayName": "Baikal Service",
@@ -58731,7 +58733,7 @@
       "countries": [
         "CA"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "America/Toronto",
       "tracking": {
@@ -60146,7 +60148,7 @@
       "countries": [
         "NL"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Amsterdam",
       "tracking": {
@@ -66252,7 +66254,7 @@
       "countries": [
         "CN"
       ],
-      "color": "#ff6600",
+      "color": "#044c94",
       "selectable": true,
       "timezone": "Asia/Shanghai",
       "tracking": {
@@ -66441,7 +66443,7 @@
       "countries": [
         "HU"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Budapest",
       "tracking": {
@@ -66732,6 +66734,7 @@
     "benben": {
       "displayName": "Benben International",
       "aliases": [
+        "BENBEN",
         "犇犇",
         "犇犇国际",
         "犇犇国际物流"
@@ -73829,7 +73832,7 @@
       "countries": [
         "CZ"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Prague",
       "tracking": {
@@ -73905,7 +73908,7 @@
       "countries": [
         "SK"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Bratislava",
       "tracking": {
@@ -74082,7 +74085,7 @@
       "countries": [
         "SI"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Ljubljana",
       "tracking": {
@@ -74548,7 +74551,7 @@
       "countries": [
         "RO"
       ],
-      "color": "#ffdd00",
+      "color": "#061ab1",
       "selectable": true,
       "timezone": "Europe/Bucharest",
       "tracking": {
@@ -76945,6 +76948,7 @@
       "displayName": "MBE Italy",
       "aliases": [
         "Mail Boxes Etc. Italia",
+        "Mail Boxes Etc. Italy",
         "MBE Italia"
       ],
       "countries": [

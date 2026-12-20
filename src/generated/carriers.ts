@@ -79,7 +79,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "mondial-relay-tracking",
       "title": "Mondial Relay tracking: statuses in English and pickup",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -87,7 +87,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-tracking-germany",
       "title": "GLS tracking in Germany: statuses, ParcelShops and contact",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -111,7 +111,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-switzerland-tracking",
       "title": "GLS Switzerland tracking: statuses, Swiss Post and contact",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -247,7 +247,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-france-tracking",
       "title": "GLS France tracking: statuses, Relais GLS and contact",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -255,7 +255,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-italy-tracking",
       "title": "GLS Italy tracking: numbers, statuses and missed deliveries",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -359,7 +359,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-spain-tracking",
       "title": "GLS Spain tracking: statuses, Parcel Shops and contact",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -1527,7 +1527,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-austria-tracking",
       "title": "GLS Austria tracking: statuses, Parcel Shops and contact",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -1927,7 +1927,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-us-tracking",
       "title": "GLS US tracking (GSO): numbers, statuses and delivery",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -2031,7 +2031,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-poland-tracking",
       "title": "GLS Poland tracking: statuses, GLS Points, lockers and help",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -2143,7 +2143,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-hungary-tracking",
       "title": "GLS Hungary tracking: parcel numbers, lockers and contacts",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -2479,7 +2479,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "jetspeed-tracking",
       "title": "JETSPEED tracking: JSD numbers, statuses and contact",
       "name": "JETSPEED",
-      "color": "#ff6600"
+      "color": "#044c94"
     },
     {
       "id": "takesend",
@@ -2775,7 +2775,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "kazpost-tracking",
       "title": "Kazpost (QazPost) tracking: KZ S10 numbers and statuses",
       "name": "Kazpost",
-      "color": "#fed201"
+      "color": "#0157a5"
     },
     {
       "id": "whatsship",
@@ -3009,7 +3009,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "mondial-relay-sendungsverfolgung",
       "title": "Mondial Relay Sendungsverfolgung: Status, Vinted & Abholung",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -3017,7 +3017,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-sendungsverfolgung-deutschland",
       "title": "GLS Sendungsverfolgung Deutschland: Status und Paketshop",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -3041,7 +3041,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-schweiz-sendungsverfolgung",
       "title": "GLS Schweiz Sendungsverfolgung: Status, Post und Kontakt",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -3177,7 +3177,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-france-sendungsverfolgung",
       "title": "GLS France Sendungsverfolgung: Status, Relais GLS, Kontakt",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -3185,7 +3185,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-italy-sendungsverfolgung",
       "title": "GLS Italy Sendungsverfolgung: Nummern, Status & Kontakt",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -3289,7 +3289,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-spanien-sendungsverfolgung",
       "title": "GLS Spanien Sendungsverfolgung: Status, Shops & Kontakt",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -4457,7 +4457,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-austria-sendungsverfolgung",
       "title": "GLS Austria Sendungsverfolgung: Status, Shops & Kontakt",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -4857,7 +4857,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-us-sendungsverfolgung",
       "title": "GLS US Sendungsverfolgung (GSO): Nummern, Status & Kontakt",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -4961,7 +4961,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-poland-sendungsverfolgung",
       "title": "GLS Poland Sendungsverfolgung: Status, Points & Locker",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -5073,7 +5073,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-hungary-sendungsverfolgung",
       "title": "GLS Hungary Sendungsverfolgung: Nummern, Locker & Hilfe",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -5491,7 +5491,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "mondial-relay-suivi",
       "title": "Mondial Relay suivi\u00a0: statuts, Point Relais et contact",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -5499,7 +5499,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-allemagne-suivi-colis",
       "title": "GLS Allemagne suivi colis\u00a0: statuts, relais et contact",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -5523,7 +5523,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-suisse-suivi-colis",
       "title": "GLS Suisse suivi colis\u00a0: statuts, La Poste et contact",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -5659,7 +5659,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-france-suivi-colis",
       "title": "GLS France suivi colis\u00a0: statuts, relais et contact",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -5667,7 +5667,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-gls-italy",
       "title": "Suivi GLS Italy\u00a0: numéros, statuts et livraisons manquées",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -5771,7 +5771,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-gls-espagne",
       "title": "Suivi GLS Espagne\u00a0: statuts, Parcel Shops et contact",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -6939,7 +6939,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-gls-austria",
       "title": "Suivi GLS Austria\u00a0: statuts, Parcel Shops et contact",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -7339,7 +7339,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-gls-us",
       "title": "Suivi GLS US (GSO)\u00a0: numéros, statuts et livraison",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -7443,7 +7443,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-gls-poland",
       "title": "Suivi GLS Poland\u00a0: statuts, GLS Points, consignes et aide",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -7555,7 +7555,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-gls-hungary",
       "title": "Suivi GLS Hungary\u00a0: numéros, consignes, délais et aide",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -7891,7 +7891,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-jetspeed",
       "title": "Suivi JETSPEED\u00a0: numéros JSD, statuts et livraison",
       "name": "JETSPEED",
-      "color": "#ff6600"
+      "color": "#044c94"
     },
     {
       "id": "dpd-cn",
@@ -7989,7 +7989,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-mondial-relay",
       "title": "Tracciamento Mondial Relay: stati, Vinted, InPost e ritiro",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -7997,7 +7997,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-gls-germania",
       "title": "Tracciamento GLS Germania: Track-ID, stati e contatti",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -8021,7 +8021,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-svizzera-tracking",
       "title": "GLS Svizzera tracking: stati, Posta Svizzera e contatti",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -8157,7 +8157,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-gls-france",
       "title": "Tracciamento GLS France: stati, Relais GLS e contatti",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -8165,7 +8165,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-italy-tracking",
       "title": "GLS Italy tracking: pacco, stati, giacenza e contatti",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -8269,7 +8269,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-gls-spagna",
       "title": "Tracciamento GLS Spagna: stati, Parcel Shop e contatti",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -9437,7 +9437,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracking-gls-austria",
       "title": "Tracking GLS Austria: stati, Parcel Shop e contatti",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -9837,7 +9837,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracking-gls-us",
       "title": "Tracking GLS US (GSO): numeri, stati e consegne",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -9941,7 +9941,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-gls-poland",
       "title": "Tracciamento GLS Poland: stati, GLS Points, locker e aiuto",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -10053,7 +10053,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-gls-hungary",
       "title": "Tracciamento GLS Hungary: numeri, locker e contatti",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -10471,7 +10471,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "mondial-relay-seguimiento",
       "title": "Mondial Relay seguimiento: estados, Punto Pack e InPost",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -10479,7 +10479,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-gls-alemania",
       "title": "Seguimiento GLS Alemania: Track-ID, estados y contacto",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -10503,7 +10503,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-gls-suiza",
       "title": "Seguimiento GLS Suiza: estados, Swiss Post y contacto",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -10639,7 +10639,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-gls-france",
       "title": "Seguimiento GLS France: estados, Relais GLS y contacto",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -10647,7 +10647,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-gls-italy",
       "title": "Seguimiento GLS Italy: números, estados y entregas",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -10751,7 +10751,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-spain-seguimiento",
       "title": "GLS Spain seguimiento: estados, Parcel Shop y teléfono",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -11919,7 +11919,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-gls-austria",
       "title": "Seguimiento GLS Austria: estados, Parcel Shops y contacto",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -12319,7 +12319,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-gls-us",
       "title": "Seguimiento GLS US (GSO): números, estados y entregas",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -12423,7 +12423,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-gls-poland",
       "title": "Seguimiento GLS Poland: estados, GLS Points y taquillas",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -12535,7 +12535,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-gls-hungary",
       "title": "Seguimiento GLS Hungary: códigos, taquillas y contacto",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -12871,7 +12871,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-jetspeed",
       "title": "Seguimiento JETSPEED: números JSD, estados y entrega",
       "name": "JETSPEED",
-      "color": "#ff6600"
+      "color": "#044c94"
     },
     {
       "id": "dpd-cn",
@@ -12985,7 +12985,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "mondial-relay-rastreio",
       "title": "Mondial Relay rastreio: estados, InPost e levantamento",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -12993,7 +12993,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-gls-alemanha",
       "title": "Seguimento GLS Alemanha: Track-ID, estados e contactos",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -13017,7 +13017,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreio-gls-suica",
       "title": "Rastreio GLS Suíça: estados, Swiss Post e contactos",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -13153,7 +13153,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-gls-france",
       "title": "Seguimento GLS France: estados, Relais GLS e contactos",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -13161,7 +13161,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-gls-italy",
       "title": "Seguimento GLS Italy: números, estados e entregas",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -13265,7 +13265,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-gls-espanha",
       "title": "Seguimento GLS Espanha: estados, Parcel Shops e contacto",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -14433,7 +14433,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-gls-austria",
       "title": "Seguimento GLS Austria: estados, Parcel Shops e contacto",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -14833,7 +14833,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-gls-us",
       "title": "Seguimento GLS US (GSO): números, estados e entregas",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -14937,7 +14937,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreio-gls-poland",
       "title": "Rastreio GLS Poland: estados, GLS Points, cacifos e ajuda",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -15049,7 +15049,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreio-gls-hungary",
       "title": "Rastreio GLS Hungary: números, cacifos e contactos",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -15443,7 +15443,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreamento-mondial-relay",
       "title": "Rastreamento Mondial Relay: status, retirada e contato",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -15451,7 +15451,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreamento-gls-alemanha",
       "title": "Rastreamento GLS Alemanha: status, ParcelShops e contato",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -15475,7 +15475,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-switzerland-tracking",
       "title": "Rastreamento GLS Suíça: status, Swiss Post e contato",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -15611,7 +15611,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreamento-gls-france",
       "title": "Rastreamento GLS France: status, Relais GLS e contato",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -15619,7 +15619,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreamento-gls-italia",
       "title": "Rastreamento GLS Itália: códigos, status e pontos GLS",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -15723,7 +15723,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreamento-gls-espanha",
       "title": "Rastreamento GLS Espanha: status, Parcel Shops e contato",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -16891,7 +16891,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-austria-tracking",
       "title": "Rastreamento GLS Áustria: status, Parcel Shops e contato",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -17291,7 +17291,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-us-tracking",
       "title": "Rastreamento GLS US (GSO): códigos, status e entrega",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -17387,7 +17387,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-poland-tracking",
       "title": "Rastreamento GLS Polônia: status, GLS Points e lockers",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -17499,7 +17499,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-hungary-tracking",
       "title": "Rastreamento GLS Hungria: códigos, lockers e contatos",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -17917,7 +17917,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-mondial-relay",
       "title": "Śledzenie Mondial Relay: statusy, InPost, Vinted i odbiór",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -17925,7 +17925,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-niemcy",
       "title": "Śledzenie GLS Niemcy: numer, Track-ID, statusy i kontakt",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -17949,7 +17949,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-szwajcaria",
       "title": "Śledzenie GLS Szwajcaria: statusy, Swiss Post i kontakt",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -18085,7 +18085,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-france",
       "title": "GLS France śledzenie: statusy, Relais GLS i kontakt",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -18093,7 +18093,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-italy",
       "title": "Śledzenie GLS Italy: numery, statusy i nieudane dostawy",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -18197,7 +18197,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-hiszpania",
       "title": "Śledzenie GLS Hiszpania: statusy, punkty i kontakt",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -19365,7 +19365,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-austria",
       "title": "Śledzenie GLS Austria: statusy, Parcel Shopy i kontakt",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -19765,7 +19765,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-us",
       "title": "Śledzenie GLS US (GSO): numery, statusy i doręczenia",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -19869,7 +19869,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-polska",
       "title": "Śledzenie GLS Polska: statusy, punkty GLS, automaty i pomoc",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -19981,7 +19981,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-gls-hungary",
       "title": "Śledzenie GLS Hungary: numery, automaty i kontakt",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -20351,7 +20351,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-germany-otslezhivanie",
       "title": "Отслеживание GLS Germany: статусы, ParcelShop и контакты",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "hermes-de",
@@ -21111,7 +21111,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "kazpost-tracking",
       "title": "Отслеживание Казпочты (QazPost): трек-номера и статусы",
       "name": "Kazpost",
-      "color": "#fed201"
+      "color": "#0157a5"
     }
   ],
   "zh": [
@@ -21177,7 +21177,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "mondial-relay-tracking",
       "title": "Mondial Relay 物流查询：单号、法语状态与取件点",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "gls-de",
@@ -21185,7 +21185,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-tracking-germany",
       "title": "GLS 德国物流查询：状态、ParcelShop 与客服",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-de",
@@ -21209,7 +21209,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-switzerland-tracking",
       "title": "GLS Switzerland 快递追踪：状态说明、瑞士邮政派送与联系",
       "name": "GLS Switzerland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-ch",
@@ -21345,7 +21345,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-faguo-kuaidi-chaxun",
       "title": "GLS 法国（GLS France）快递查询：单号、状态与自提",
       "name": "GLS France",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "gls-it",
@@ -21353,7 +21353,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-yidali-kuaidi-chaxun",
       "title": "GLS 意大利快递查询：单号、状态、GLS Point 与客服",
       "name": "GLS Italy",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "poczta-polska",
@@ -21457,7 +21457,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-xibanya-kuaidi-chaxun",
       "title": "GLS 西班牙（GLS Spain）查询：单号、邮编与自提点",
       "name": "GLS Spain",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-ecommerce-es",
@@ -22625,7 +22625,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-austria-tracking",
       "title": "GLS 奥地利（GLS Austria）物流查询：状态、自提点与联系方式",
       "name": "GLS Austria",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "india-post",
@@ -23025,7 +23025,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-us-tracking",
       "title": "GLS US（GSO）快递查询：单号、状态与派送指南",
       "name": "GLS US",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "sxw-express",
@@ -23121,7 +23121,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-poland-tracking",
       "title": "GLS 波兰（GLS Poland）物流查询：状态、自提点、快递柜与客服",
       "name": "GLS Poland",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "j-and-t-mx",
@@ -23233,7 +23233,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-hungary-tracking",
       "title": "GLS 匈牙利（GLS Hungary）物流查询：单号、快递柜与客服",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dhl-freight",
@@ -23561,7 +23561,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "jetspeed-jiesuda-wuliu-chaxun",
       "title": "捷速达国际快运（JETSPEED）物流查询：JSD单号与状态",
       "name": "JETSPEED",
-      "color": "#ff6600"
+      "color": "#044c94"
     },
     {
       "id": "takesend",
@@ -23787,7 +23787,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-vidstezhennia-posylky-nimechchyna",
       "title": "GLS відстеження посилки в Німеччині: статуси, ParcelShop",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "hermes-de",
@@ -24453,7 +24453,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "mondial-relay-pakket-volgen",
       "title": "Mondial Relay-pakket volgen: Afhaalpunt, status, klachten",
       "name": "Mondial Relay",
-      "color": "#ef3026"
+      "color": "#96154a"
     },
     {
       "id": "hermes-de",
@@ -25197,7 +25197,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "jetspeed-pakket-volgen",
       "title": "JETSPEED-pakket volgen: JSD-nummers, statussen, hulp",
       "name": "JETSPEED",
-      "color": "#ff6600"
+      "color": "#044c94"
     },
     {
       "id": "yypost",
@@ -29699,7 +29699,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-magyarorszag-csomagkovetes",
       "title": "GLS Hungary csomagkövetés: számok, automaták, segítség",
       "name": "GLS Hungary",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "dpd-hu",
@@ -29749,7 +29749,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "gls-de-urmarire-colet",
       "title": "Urmărire GLS Germania: statusuri, ParcelShop și contact",
       "name": "GLS Germany",
-      "color": "#ffdd00"
+      "color": "#061ab1"
     },
     {
       "id": "hermes-de",

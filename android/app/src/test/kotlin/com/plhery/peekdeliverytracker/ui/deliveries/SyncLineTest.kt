@@ -35,6 +35,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.ClockPreference
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
@@ -285,6 +286,18 @@ class SyncLineTest {
         compose.onNodeWithTag(PAGE_REFRESH).assertIsNotEnabled()
         compose.runOnUiThread { source.muting?.complete(Unit) }
         settle()
+        compose.onNodeWithTag(PAGE_REFRESH).assertIsEnabled()
+    }
+
+    /** A check still running after the refresh's 10 s is no failure: TalkBack hears it still checks, and no alert opens. */
+    @Test
+    fun aRefreshStillCheckingAfterItsWaitIsNoFailure() {
+        show { failure = DeliveryApiError.RefreshTimeout() }
+        open()
+        compose.onNodeWithTag(PAGE_REFRESH).performClick()
+        settle()
+        compose.onNodeWithTag(ACTION_ERROR).assertDoesNotExist()
+        assertEquals(localizer.text("app.refreshTimeout"), deliveries.announcement?.text)
         compose.onNodeWithTag(PAGE_REFRESH).assertIsEnabled()
     }
 

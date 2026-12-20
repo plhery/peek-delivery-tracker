@@ -1784,11 +1784,18 @@ internal class DeliveriesState(
 
     /**
      * The sync line's refresh on the page with `pageId` (`store.refresh(_:)` in the page's `run`): asks the parcel's
-     * carrier again, one change at a time with the bell, the switch and delete; an alert says why it failed.
+     * carrier again, one change at a time with the bell, the switch and delete; an alert says why it failed. A check
+     * still running after 10 s is no failure: TalkBack hears it still checks, as the iPhone app says it, and the parcel
+     * shows its check from there and settles as it lands.
      */
     fun refreshOnPage(pageId: UUID, parcel: Parcel) = workOnPage(pageId) {
         val before = source.parcels.value.filter { it.id == parcel.id }
-        source.refresh(parcel)
+        try {
+            source.refresh(parcel)
+        } catch (_: DeliveryApiError.RefreshTimeout) {
+            announce(text("app.refreshTimeout"))
+            return@workOnPage
+        }
         val after = source.parcels.value.filter { it.id == parcel.id || it.carrierData?.originalPackageId == parcel.id }
         // What the check found, for a reader who can't see the page change, as the web's status line says.
         announce(text(if (Parcel.trackingChanged(before, after)) "app.refreshComplete" else "app.refreshUnchanged"))

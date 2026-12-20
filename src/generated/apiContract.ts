@@ -81196,7 +81196,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "gox"
     },
-    "trackingUrlTemplate": "https://gxgj.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "trackingUrlTemplate": "http://gxgj.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -81209,7 +81209,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://gxgj.kingtrans.net/WebTrack"
+    "trackingSearchUrl": "http://gxgj.kingtrans.net/WebTrack"
   },
   "hst-express": {
     "displayName": "HST Express",
@@ -104667,7 +104667,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "monsoon-logistics"
     },
-    "trackingUrlTemplate": "https://jfgjwl.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
+    "trackingUrlTemplate": "http://jfgjwl.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "linkRules": [
       {
         "domains": [
@@ -104680,7 +104680,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://jfgjwl.kingtrans.net/WebTrack"
+    "trackingSearchUrl": "http://jfgjwl.kingtrans.net/WebTrack"
   },
   "paisibo": {
     "displayName": "Paisibo Supply Chain",
@@ -126168,9 +126168,9 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://szjd.kingtrans.net/WebTrack",
+    "trackingSearchUrl": "http://szjd.kingtrans.net/WebTrack",
     "helpUrl": "http://www.binuologistics.com/zh/about.aspx?classid=0107",
-    "trackingUrlTemplate": "https://szjd.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}"
+    "trackingUrlTemplate": "http://szjd.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}"
   },
   "bluestar-global-logistics": {
     "displayName": "Bluestar Global Logistics",

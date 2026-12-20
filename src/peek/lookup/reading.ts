@@ -44,6 +44,14 @@ const LINK = /https?:\/\/[^\s<>"']+/gi;
  */
 const PERCENT_ESCAPE = /%[0-9A-F]{2}/gi;
 /**
+ * An underscore at a word's edge, as a mail app's plain text marks a link's words ("_1234567890[https://…]") or
+ * italics ("_Sendungsnummer:_"): no part of the number it touches, which only reads as a word of its own once the mark
+ * is gone. One inside a word ("VIR_TR", "utm_source") stays.
+ */
+const EDGE_UNDERSCORE = /(?<![\p{L}\p{N}_])_+(?=[\p{L}\p{N}])|(?<=[\p{L}\p{N}])_+(?![\p{L}\p{N}_])/gu;
+/** A line's words: without its links, and without the underscores that mark its words' edges. */
+const lineWords = (line: string) => line.replace(LINK, ' ').replace(EDGE_UNDERSCORE, (marks) => ' '.repeat(marks.length));
+/**
  * A shop's order label, in the door's languages and a few more: "Order #", "Bestelling", "Bestellnummer:", "N° de
  * commande :", "número de pedido", "nr zamówienia". A number right after one is the order's, whatever carrier its
  * shape fits, as DTDC's "N" and eight digits. "Encomenda" is left out: it names a parcel in Brazil.
@@ -414,7 +422,7 @@ export function numbersInText(text: string): NumberInText[] {
       if (!match.trackingNumber) continue;
       if (match.source === 'link' || (standsInLink(link, match.trackingNumber) && !HOST_NAME.test(match.trackingNumber))) keep(match);
     }
-    const prose = withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' ').replace(PERCENT_ESCAPE, ' ');
+    const prose = withoutBankAccounts(lineWords(line)).replace(SHIPPING_DATE, ' ').replace(PERCENT_ESCAPE, ' ');
     const candidates: { index: number; end: number; text: string; detection: CarrierDetection }[] = [];
     for (const pattern of CANDIDATE_PATTERNS) {
       for (const hit of prose.matchAll(pattern)) {
@@ -455,7 +463,7 @@ const NUMBER_WORDS = new RegExp(rules.numberWords, 'i');
 function uncertainNumberInText(text: string): TrackingInputMatch | null {
   const candidates = new Map<string, { match: TrackingInputMatch; introduced: boolean }>();
   for (const line of text.split(/\r?\n/)) {
-    const prose = withoutOrders(withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' '));
+    const prose = withoutOrders(withoutBankAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
     for (const pattern of TRACKING_CANDIDATE_PATTERNS) {
       for (const hit of prose.matchAll(new RegExp(pattern.source, pattern.flags))) {
         const candidate = hit[0].trim();
@@ -512,7 +520,7 @@ interface LabelRead {
  */
 function* labelReads(text: string): Generator<LabelRead> {
   for (const line of text.split(/\r?\n/)) {
-    let prose = withoutOrders(withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' '));
+    let prose = withoutOrders(withoutBankAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
     for (let label = 0; label < MOST_LABELS_PER_LINE; label += 1) {
       const match = keywordNumberMatchInText(prose);
       if (!match) break;
@@ -666,7 +674,7 @@ export function carrierNumberInText(text: string, carriers: readonly CarrierId[]
   const found = new Map<string, NumberInText>();
   for (const line of text.split(/\r?\n/)) {
     if (PHONE_LINE.test(line)) continue;
-    const prose = withoutOrders(withoutBankAccounts(line).replace(SHIPPING_DATE, ' ').replace(LINK, ' '));
+    const prose = withoutOrders(withoutBankAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
     for (const pattern of CANDIDATE_PATTERNS) {
       for (const hit of prose.matchAll(pattern)) {
         const candidate = hit[0].trim();

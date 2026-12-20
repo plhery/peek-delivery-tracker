@@ -79,6 +79,17 @@ describe('reading the field', () => {
     expect(read('Your parcel 1ZDEMO202600000001, 100% on time')).toEqual([['1ZDEMO202600000001', 'ups']]);
   });
 
+  it('reads a number a mail app’s plain text marks with an underscore, and none inside a word', () => {
+    const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
+    // A forwarded email's plain text writes a link's words as "_words[address]".
+    expect(read('Tracking number: _1ZDEMO202600000001[https://shop.example/_t/c/A1B2]')).toEqual([['1ZDEMO202600000001', 'ups']]);
+    expect(read('_Tracking number:_ _1ZDEMO202600000001_')).toEqual([['1ZDEMO202600000001', 'ups']]);
+    expect(read('Tracking number: __1ZDEMO202600000001__ sent')).toEqual([['1ZDEMO202600000001', 'ups']]);
+    // An underscore inside a word joins it: a file's or a reference's name is no number.
+    expect(read('Attached: SCAN_1ZDEMO202600000001.pdf')).toEqual([]);
+    expect(read('ref 1ZDEMO202600000001_A1')).toEqual([]);
+  });
+
   it('reads no number cut out of a mailing tool\'s encoded value after a tracking word it happens to spell', () => {
     const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
     const value = (tail: string) => `https://shop.example/_t/c/A1234567-1234567B12345678-C12DE345?l=QWxsb3c9dHJ1ZSZhPWIrc0Ruaw+bG9yZW0y+${tail}&c=AB12CD34`;

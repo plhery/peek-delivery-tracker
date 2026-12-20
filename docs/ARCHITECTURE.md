@@ -604,7 +604,8 @@ Key server modules:
     links, not as text: a hand-forwarded email inlines every one, and they would fill the
     text's share before its number. It takes the tracking numbers the Add sheet would, without order
     numbers: those a carrier's shape proves, unless a phone's label stands before one ("T: 0421/38475926", in an
-    address footer, fits a courier's shape). It also takes a number the email's own label
+    address footer, fits a courier's shape). An underscore a plain text puts at a number's edge, marking a link's
+    words or italics ("_1234567899[https://…]"), is no part of it. It also takes a number the email's own label
     calls a tracking number ("Sendungsnummer 1234567899", in bold or italics too), on its line
     or alone on the line above it as a shop's table prints one (values in brackets may follow the number), when its shape fits a carrier
     without proving one, as most couriers' plain digits do; the carriers are then asked. A

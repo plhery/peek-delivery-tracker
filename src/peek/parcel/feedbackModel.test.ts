@@ -6,7 +6,7 @@ import { asksOnReturn, feedbackMemory, heldBack, missingStep, sameUpdate, scanId
 import { FEEDBACK_STORAGE_KEY, linkFeedbackNotes, parcelFeedbackNotes } from './feedbackNotes';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, whatever the catalog gives it.
-vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl']));
+vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../../test/carrierHelp')).withoutPages(await original(), { helpUrl: ['gzyl'] }));
 
 const NOW = Date.parse('2026-10-08T12:00:00.000Z');
 const hoursAgo = (hours: number) => new Date(NOW - hours * 3_600_000).toISOString();

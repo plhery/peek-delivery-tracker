@@ -968,12 +968,13 @@ class PassNotesTest {
         )
     }
 
-    /** A carrier the catalog gives no page: no failure sends the reader to its website. */
+    /** A carrier with no page, as KTD stands for whatever the catalog gives it: no failure sends the reader to its website. */
     @Test
     fun aFailedCheckOfACarrierWithoutAPageDoesntSendTheReaderToItsWebsite() {
         val ktd = CarrierId("ktd")
-        assertFalse(CarrierCatalog.shared.hasWebsite(ktd))
-        show(demo("Kind of Blue") { it.copy(carrier = ktd, carrierData = null).failing("carrier:challenge") })
+        val pageless = pageIdentities(ktd.rawValue to mapOf("trackingUrlTemplate" to null, "trackingSearchUrl" to null, "helpUrl" to null))
+        assertFalse(pageless.catalog.hasWebsite(ktd))
+        show(demo("Kind of Blue") { it.copy(carrier = ktd, carrierData = null).failing("carrier:challenge") }, identities = pageless)
         open(id("Kind of Blue"))
         compose.onNodeWithTag(PAGE_SYNC_ERROR).performScrollTo()
         assertEquals(listOf("Automatic tracking is temporarily blocked. Peek will try again later."), texts(node(PAGE_SYNC_ERROR)))

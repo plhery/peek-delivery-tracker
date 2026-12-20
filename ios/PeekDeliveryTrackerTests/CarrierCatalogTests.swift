@@ -130,13 +130,18 @@ final class CarrierCatalogTests: XCTestCase {
     // Exercise the bundled rules without inheriting a previously cached live catalog.
     private let catalog = CarrierCatalog(cacheURL: nil)
 
-    func testACarrierHasAWebsiteWithATrackingPageASearchPageOrAHelpPage() {
+    func testACarrierHasAWebsiteWithATrackingPageASearchPageOrAHelpPage() throws {
         XCTAssertTrue(catalog.hasWebsite(.swissPost))
-        // Dachser has a help page alone.
-        XCTAssertNil(catalog.info(for: CarrierID(rawValue: "dachser")).trackingURLTemplate)
-        XCTAssertTrue(catalog.hasWebsite(CarrierID(rawValue: "dachser")))
-        // The catalog gives KTD no page at all.
-        XCTAssertFalse(catalog.hasWebsite(CarrierID(rawValue: "ktd")))
+        // A carrier with a help page alone has one; a carrier with no page at all has none. Which pages a live carrier
+        // has is the scraper catalog's to change.
+        let dachser = CarrierID(rawValue: "dachser"), ktd = CarrierID(rawValue: "ktd")
+        let pages = try CarrierCatalog.bundled(pages: [
+            dachser: [.tracking: nil, .search: nil, .help: "https://help.example/"],
+            ktd: [.tracking: nil, .search: nil, .help: nil],
+        ])
+        XCTAssertNil(pages.info(for: dachser).trackingURLTemplate)
+        XCTAssertTrue(pages.hasWebsite(dachser))
+        XCTAssertFalse(pages.hasWebsite(ktd))
     }
 
     func testLinkedGLSParcelKeepsOriginalIdentityAndSwissPostPrimaryLink() throws {
@@ -2474,8 +2479,9 @@ final class CarrierCatalogTests: XCTestCase {
         )
         let link = try XCTUnwrap(catalog.searchLink(for: parcel, language: .fr))
         XCTAssertEqual(link.url.absoluteString, "https://www.post.ch/de/empfangen/sendung-verfolgen?lang=fr")
+        // A carrier with no page to type the number in has no link.
         parcel.carrier = .amazonLogistics
-        XCTAssertNil(catalog.searchLink(for: parcel, language: .fr))
+        XCTAssertNil(try CarrierCatalog.bundled(pages: [.amazonLogistics: [.search: nil]]).searchLink(for: parcel, language: .fr))
     }
 
     func testAQuietParcelLinksItsCarriersHelpAndSaysWhatItsTrackingLeavesOut() throws {
@@ -3437,15 +3443,29 @@ extension CarrierCatalog {
     /// The bundled catalog with these carriers' help pages set (or taken away, for nil): whether a live carrier has one
     /// is the scraper catalog's to change, and a test of a carrier with or without one shouldn't follow it.
     static func bundled(helpPages: [CarrierID: String?]) throws -> CarrierCatalog {
+        try bundled(pages: helpPages.mapValues { [CarrierPage.help: $0] })
+    }
+
+    /// The bundled catalog with these carriers' pages set (or taken away, for nil), as `bundled(helpPages:)`.
+    static func bundled(pages: [CarrierID: [CarrierPage: String?]]) throws -> CarrierCatalog {
         let url = try XCTUnwrap(Bundle.main.url(forResource: "CarrierCatalog", withExtension: "json"))
         var root = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
         var carriers = try XCTUnwrap(root["x-carriers"] as? [String: Any])
-        for (carrier, help) in helpPages {
+        for (carrier, pages) in pages {
             var entry = try XCTUnwrap(carriers[carrier.rawValue] as? [String: Any])
-            if let help { entry["helpUrl"] = help } else { entry.removeValue(forKey: "helpUrl") }
+            for (page, url) in pages {
+                if let url { entry[page.rawValue] = url } else { entry.removeValue(forKey: page.rawValue) }
+            }
             carriers[carrier.rawValue] = entry
         }
         root["x-carriers"] = carriers
         return try CarrierCatalog(data: JSONSerialization.data(withJSONObject: root))
     }
+}
+
+/// A carrier's page in the catalog: its tracking page for a number, its page to type a number in, its help page.
+enum CarrierPage: String {
+    case tracking = "trackingUrlTemplate"
+    case search = "trackingSearchUrl"
+    case help = "helpUrl"
 }

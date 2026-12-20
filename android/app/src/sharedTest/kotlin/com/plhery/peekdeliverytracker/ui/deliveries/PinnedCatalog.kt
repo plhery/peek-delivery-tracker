@@ -28,16 +28,21 @@ internal val guideCatalogData: ByteArray
 /** The bundled catalog's carriers from a server that serves its guides ([guideCatalogData]). */
 internal val guideIdentities: CarrierIdentities by lazy { CarrierIdentities(CarrierCatalog(guideCatalogData)) }
 
+/** The bundled catalog with these carriers' help pages set, or taken away where null ([pageIdentities]). */
+internal fun helpPageIdentities(vararg pages: Pair<String, String?>): CarrierIdentities =
+    pageIdentities(*pages.map { (id, url) -> id to mapOf("helpUrl" to url) }.toTypedArray())
+
 /**
- * The bundled catalog with these carriers' help pages set, or taken away where null: whether a live carrier has one is
- * the scraper catalog's to change, and a test of a carrier with or without one shouldn't follow it.
+ * The bundled catalog with these carriers' pages set by their key (`trackingUrlTemplate`, `trackingSearchUrl`,
+ * `helpUrl`), or taken away where null: which pages a live carrier has is the scraper catalog's to change, and a test
+ * of a carrier with or without one shouldn't follow it.
  */
-internal fun helpPageIdentities(vararg pages: Pair<String, String?>): CarrierIdentities {
+internal fun pageIdentities(vararg pages: Pair<String, Map<String, String?>>): CarrierIdentities {
     val root = JSONObject(SharedResources.text("CarrierCatalog.json"))
     val carriers = root.getJSONObject("x-carriers")
-    for ((id, url) in pages) {
+    for ((id, set) in pages) {
         val entry = carriers.getJSONObject(id)
-        if (url == null) entry.remove("helpUrl") else entry.put("helpUrl", url)
+        for ((key, url) in set) if (url == null) entry.remove(key) else entry.put(key, url)
     }
     return CarrierIdentities(CarrierCatalog(root.toString().toByteArray()))
 }

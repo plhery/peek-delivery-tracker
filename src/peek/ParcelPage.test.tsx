@@ -24,9 +24,10 @@ import { servingGuides } from '../test/guidePages';
 import { resetWrittenAheadShown } from '../lib/writtenAheadShown';
 import { resetPeekAiDoubtShown } from '../lib/peekAiDoubtShown';
 
-// GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
-// catalog gives them.
-vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../test/carrierHelp')).withoutHelpPages(await original(), ['gzyl', 'yunexpress']));
+// GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none and Ciblex for
+// one with no page to type a number in, whatever the catalog gives them.
+vi.mock('universal-parcel-scraper/pages', async (original) => (await import('../test/carrierHelp'))
+  .withoutPages(await original(), { helpUrl: ['gzyl', 'yunexpress'], trackingSearchUrl: ['ciblex'] }));
 
 const mocks = vi.hoisted(() => ({ read: vi.fn(), forget: vi.fn(), addPostcode: vi.fn() }));
 vi.mock('./links', async (original) => ({

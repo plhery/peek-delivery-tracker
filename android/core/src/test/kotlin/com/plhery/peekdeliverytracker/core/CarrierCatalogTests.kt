@@ -13,6 +13,7 @@ import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingProviderCheck
 import com.plhery.peekdeliverytracker.core.api.TrackingProviderCheckOutcome
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.bundledCatalogData
+import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.bundledWithPages
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.futureCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.lastResortCatalogData
 import com.plhery.peekdeliverytracker.core.CarrierCatalogTestFixtures.linkRulesCatalogData
@@ -2503,18 +2504,27 @@ class CarrierCatalogTests {
         val link = catalog.searchLink(parcel, AppLanguage.Fr)
         assertNotNull(link)
         assertEquals("https://www.post.ch/de/empfangen/sendung-verfolgen?lang=fr", link!!.url)
+        // A carrier with no page to type the number in has no link.
         parcel = parcel.copy(carrier = CarrierId.AmazonLogistics)
-        assertNull(catalog.searchLink(parcel, AppLanguage.Fr))
+        assertNull(bundledWithPages(mapOf(CarrierId.AmazonLogistics to mapOf(CarrierPage.Search to null))).searchLink(parcel, AppLanguage.Fr))
     }
 
     @Test
     fun aCarrierHasAWebsiteWithATrackingPageASearchPageOrAHelpPage() {
         assertTrue(catalog.hasWebsite(CarrierId.SwissPost))
-        // Dachser has a help page alone.
-        assertNull(catalog.info(CarrierId("dachser")).trackingUrlTemplate)
-        assertTrue(catalog.hasWebsite(CarrierId("dachser")))
-        // The catalog gives KTD no page at all.
-        assertFalse(catalog.hasWebsite(CarrierId("ktd")))
+        // A carrier with a help page alone has one; a carrier with no page at all has none. Which pages a live carrier
+        // has is the scraper catalog's to change.
+        val dachser = CarrierId("dachser")
+        val ktd = CarrierId("ktd")
+        val pages = bundledWithPages(
+            mapOf(
+                dachser to mapOf(CarrierPage.Tracking to null, CarrierPage.Search to null, CarrierPage.Help to "https://help.example/"),
+                ktd to mapOf(CarrierPage.Tracking to null, CarrierPage.Search to null, CarrierPage.Help to null),
+            ),
+        )
+        assertNull(pages.info(dachser).trackingUrlTemplate)
+        assertTrue(pages.hasWebsite(dachser))
+        assertFalse(pages.hasWebsite(ktd))
     }
 
     @Test
@@ -2530,8 +2540,9 @@ class CarrierCatalogTests {
         val help = catalog.helpLink(parcel, AppLanguage.It)
         assertNotNull(help)
         assertEquals("https://www.post.ch/de/hilfe-und-kontakt/empfangen?lang=it", help!!.url)
+        // A carrier with no help page has no link.
         parcel = parcel.copy(carrier = CarrierId.Yunexpress)
-        assertNull(catalog.helpLink(parcel, AppLanguage.En))
+        assertNull(bundledWithPages(mapOf(CarrierId.Yunexpress to mapOf(CarrierPage.Help to null))).helpLink(parcel, AppLanguage.En))
     }
 
     // The scraper's goldens and the front door's examples.

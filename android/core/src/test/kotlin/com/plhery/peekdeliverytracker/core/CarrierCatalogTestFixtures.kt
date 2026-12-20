@@ -1,9 +1,32 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.CarrierId
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.jsonObject
+
+/** A carrier's page in the catalog: its tracking page for a number, its page to type a number in, its help page. */
+internal enum class CarrierPage(val key: String) { Tracking("trackingUrlTemplate"), Search("trackingSearchUrl"), Help("helpUrl") }
 
 /** The catalogs CarrierCatalogTests.swift builds its dynamic catalogs from, as the same JSON text. */
 internal object CarrierCatalogTestFixtures {
     val bundledCatalogData: ByteArray get() = SharedResources.open("CarrierCatalog.json").use { it.readBytes() }
+
+    /**
+     * The bundled catalog with these carriers' pages set (or taken away, for null): which pages a live carrier has is the
+     * scraper catalog's to change, and a test of a carrier with or without one shouldn't follow it.
+     */
+    fun bundledWithPages(pages: Map<CarrierId, Map<CarrierPage, String?>>): CarrierCatalog {
+        val root = Json.parseToJsonElement(bundledCatalogData.decodeToString()).jsonObject
+        val carriers = root.getValue("x-carriers").jsonObject
+        val changed = pages.entries.associate { (carrier, set) ->
+            val entry = carriers.getValue(carrier.rawValue).jsonObject.toMutableMap()
+            for ((page, url) in set) if (url == null) entry.remove(page.key) else entry[page.key] = JsonPrimitive(url)
+            carrier.rawValue to JsonObject(entry)
+        }
+        return CarrierCatalog(JsonObject(root + ("x-carriers" to JsonObject(carriers + changed))).toString().encodeToByteArray())
+    }
 
     val futureCatalogData: ByteArray = """
     {

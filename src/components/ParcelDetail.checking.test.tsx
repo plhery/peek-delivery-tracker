@@ -109,6 +109,24 @@ describe('a parcel checked with its carrier as the app opens', () => {
     expect(counted()).toEqual(['parcel-checking-shown', 'parcel-checking-no-news']);
   });
 
+  it('counts why the reader waits for the check: a refresh, an opening, or none an older server names', () => {
+    const reasons = () => tracked.mock.calls.filter(([name]) => String(name).startsWith('parcel-checking-')).map((call) => call[3]);
+    const refreshed = render(cardOf({ id: 'refreshed', checkingReason: 'refresh' }));
+    pass(1_000);
+    refreshed.rerender(cardOf({ id: 'refreshed', ...answered(true) }));
+    refreshed.unmount();
+    const opened = render(cardOf({ id: 'opened', checkingReason: 'opened' }));
+    pass(1_000);
+    opened.rerender(cardOf({ id: 'opened', ...answered(false) }));
+    opened.unmount();
+    const older = render(cardOf({ id: 'older' }));
+    pass(1_000);
+    older.rerender(cardOf({ id: 'older', ...answered(false) }));
+    expect(counted()).toEqual(['parcel-checking-shown', 'parcel-checking-news', 'parcel-checking-shown', 'parcel-checking-no-news',
+      'parcel-checking-shown', 'parcel-checking-no-news']);
+    expect(reasons()).toEqual(['refresh', 'refresh', 'opened', 'opened', undefined, undefined]);
+  });
+
   it('gives up after 45 s: the card says when the parcel was last checked, the page that the carrier didn’t answer, and Pip asks', () => {
     const { unmount } = render(cardOf());
     pass(CHECK_GIVE_UP_MS);

@@ -9,3 +9,10 @@ export const CHECK_MIN_SHOWN_MS = 800;
 export const CHECK_SLOW_AFTER_MS = 10_000;
 /** The page stops waiting then, and says the carrier didn't answer. */
 export const CHECK_GIVE_UP_MS = 45_000;
+/**
+ * A refresh waits this long for its checks, then leaves the rest to the parcels' marks: a refresh's parcels take turns,
+ * so a long list's last check can start a minute later.
+ */
+export const REFRESH_HOLD_MS = CHECK_SLOW_AFTER_MS;
+/** How long the list follows a refresh's checks, reading it again as each starts and ends. */
+export const REFRESH_FOLLOW_MS = 120_000;

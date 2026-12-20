@@ -1,6 +1,6 @@
 import { storedPostcodeCountry } from '../lib/postcodeStored';
 import { withDeliveryMark } from '../lib/markedDelivery';
-import { CHECK_GIVE_UP_MS } from '../lib/parcelCheckTimes';
+import { CHECK_GIVE_UP_MS, REFRESH_FOLLOW_MS, REFRESH_HOLD_MS } from '../lib/parcelCheckTimes';
 import { ApiAuthenticationError, authenticatedFetch, CLIENT_INPUTS, type ApiAuth } from '../lib/apiClient';
 import { NoteFileError, uploadProblem, withoutFile } from '../lib/parcelNote';
 import { announceOrders } from '../lib/parcelOrdersApi';
@@ -100,7 +100,10 @@ function parseCachedParcels(serialized: string | null): ParcelWithEvents[] | nul
     });
     if (!valid) return null;
     // A check under way when the list was saved is long over: the saved list shows none (parcelCheck.ts).
-    for (const parcel of value as ParcelWithEvents[]) delete parcel.checkingSince;
+    for (const parcel of value as ParcelWithEvents[]) {
+      delete parcel.checkingSince;
+      delete parcel.checkingReason;
+    }
     return value as ParcelWithEvents[];
   } catch {
     return null;
@@ -225,6 +228,7 @@ function packageParcel(row: ApiPackageRow): ParcelWithEvents {
     lastSyncedAt: row.last_synced_at ?? undefined,
     checkedAt: row.checked_at ?? undefined,
     checkingSince: row.checking_since ?? undefined,
+    checkingReason: row.checking_since ? row.checking_reason ?? undefined : undefined,
     syncStatus: row.sync_status,
     syncError: row.sync_error ?? undefined,
     trackingUrl: row.tracking_url ?? undefined,
@@ -431,8 +435,10 @@ export function createApiRepo(
   let notifySubscriber: (() => void) | null = null;
   const monitoredJobIds = new Set<string>();
   let monitorTask: Promise<void> | null = null;
-  /** The opening checks followed, each until when (followChecks). */
+  /** The checks followed, each until when (followChecks). */
   const followedChecks = new Map<string, number>();
+  /** A refresh's followed checks not seen running yet: the list is read again as each starts, so its parcel shows it. */
+  const awaitingStart = new Set<string>();
   let followTask: Promise<void> | null = null;
   let lifecycle = new AbortController();
   let revision = 0;
@@ -468,11 +474,11 @@ export function createApiRepo(
     signal.addEventListener('abort', onAbort, { once: true });
   });
 
-  async function waitForJobs(jobIds: string[]): Promise<void> {
+  async function waitForJobs(jobIds: string[], timeoutMs = 120_000): Promise<void> {
     if (jobIds.length === 0) return;
     const pending = new Set(jobIds);
     const signal = lifecycle.signal;
-    const deadline = Date.now() + 120_000;
+    const deadline = Date.now() + timeoutMs;
     let interval = Math.max(1_000, jobPollIntervalMs);
     while (Date.now() < deadline) {
       signal.throwIfAborted();
@@ -540,11 +546,16 @@ export function createApiRepo(
   /**
    * Follows the checks an opening of the apps brought forward (the list's `checking`) every two seconds, for at most
    * 45 s, and reads the list again as soon as some have ended, so their parcels settle within about two seconds rather
-   * than at the next poll. Several that end together come in one read.
+   * than at the next poll. A refresh's checks (`refresh`) are followed for 2 minutes, as its parcels take turns, and the
+   * list is read again as each starts too, so its parcel shows it being checked. Several that start or end together
+   * come in one read.
    */
-  function followChecks(jobIds: string[]) {
-    const until = Date.now() + CHECK_GIVE_UP_MS;
-    for (const jobId of jobIds) if (!followedChecks.has(jobId)) followedChecks.set(jobId, until);
+  function followChecks(jobIds: string[], refresh = false) {
+    const until = Date.now() + (refresh ? REFRESH_FOLLOW_MS : CHECK_GIVE_UP_MS);
+    for (const jobId of jobIds) {
+      if (!followedChecks.has(jobId) || refresh) followedChecks.set(jobId, Math.max(until, followedChecks.get(jobId) ?? 0));
+      if (refresh) awaitingStart.add(jobId);
+    }
     if (followTask || followedChecks.size === 0) return;
     const signal = lifecycle.signal;
     followTask = (async () => {
@@ -552,20 +563,27 @@ export function createApiRepo(
         while (followedChecks.size > 0) {
           await wait(CHECK_POLL_MS, signal);
           const now = Date.now();
-          for (const [jobId, end] of followedChecks) if (end <= now) followedChecks.delete(jobId);
+          for (const [jobId, end] of followedChecks) {
+            if (end > now) continue;
+            followedChecks.delete(jobId);
+            awaitingStart.delete(jobId);
+          }
           const ids = [...followedChecks.keys()].slice(0, 20);
           if (ids.length === 0) break;
           const { jobs } = await request<ApiSyncJobListResponse>(`/api/sync/jobs?ids=${ids.map(encodeURIComponent).join(',')}`, auth,
             { signal: AbortSignal.any([signal, AbortSignal.timeout(10_000)]) });
-          const running = new Set((Array.isArray(jobs) ? jobs : [])
-            .filter((job) => job.status === 'queued' || job.status === 'running').map((job) => job.id));
+          const listed = Array.isArray(jobs) ? jobs : [];
+          const running = new Set(listed.filter((job) => job.status === 'queued' || job.status === 'running').map((job) => job.id));
+          const started = listed.filter((job) => job.status === 'running' && awaitingStart.has(job.id)).map((job) => job.id);
           const ended = ids.filter((jobId) => !running.has(jobId));
-          ended.forEach((jobId) => followedChecks.delete(jobId));
-          if (ended.length > 0) notifySubscriber?.();
+          ended.forEach((jobId) => { followedChecks.delete(jobId); awaitingStart.delete(jobId); });
+          started.forEach((jobId) => awaitingStart.delete(jobId));
+          if (ended.length > 0 || started.length > 0) notifySubscriber?.();
         }
       } catch {
         // The normal poll settles them.
         followedChecks.clear();
+        awaitingStart.clear();
       } finally {
         followTask = null;
       }
@@ -806,9 +824,12 @@ export function createApiRepo(
       }
     },
 
+    // A refresh waits for its checks REFRESH_HOLD_MS at most (RefreshTimeoutError), then leaves them to the parcels'
+    // marks: the list is read again as each starts and ends (followChecks).
     async refresh(): Promise<ParcelWithEvents[]> {
       const queued = await request<ApiQueueResponse>('/api/sync', auth, { method: 'POST' });
-      await waitForJobs(queued.jobIds);
+      followChecks(queued.jobIds, true);
+      await waitForJobs(queued.jobIds, REFRESH_HOLD_MS);
       return list();
     },
 
@@ -818,7 +839,8 @@ export function createApiRepo(
         auth,
         { method: 'POST' },
       );
-      await waitForJobs(queued.jobIds);
+      followChecks(queued.jobIds, true);
+      await waitForJobs(queued.jobIds, REFRESH_HOLD_MS);
       const parcels = await list();
       const parcel = parcels.find((candidate) => candidate.id === id || candidate.originalParcelId === id
         || candidate.mergedParcel?.id === id);

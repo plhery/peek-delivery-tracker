@@ -104,8 +104,9 @@ are virtual names, never real URLs.
   A parcel checked with its carrier as the app opens (its status words shimmer) counts `parcel-checking-shown`
   once per check as it shows, and once as it ends: `parcel-checking-news`, `parcel-checking-no-news`, or
   `parcel-checking-no-answer` when the carrier didn't answer in time; a link's page counts the same events for the
-  check its opening queued. The "Checking with the carrier on opening" table counts them per platform, page (a
-  link's or the account's) and week.
+  check its opening queued. A refresh's checks count them too. Each carries why the parcel was checked as its
+  `reason`: `opened` or `refresh`. The "Checking with the carrier on opening or refresh" table counts them per
+  platform, page (a link's or the account's), reason and week.
   A card or a parcel's page that adds the day Peek AI finds likeliest to its estimate ("By the end of next week,
   most likely Thursday") counts `peek-ai-likely-shown` once per parcel and day, on the web and in both apps. The
   "Peek AI's likeliest day" table counts, per platform, the sessions that went on to open what Peek AI expects

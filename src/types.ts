@@ -155,6 +155,8 @@ export interface Parcel {
   checkedAt?: string;
   /** Since when a check the reader waits for has been queued or running (served `checking_since`): the parcel shows it (parcelCheck.ts). */
   checkingSince?: string;
+  /** Why the reader waits for that check (served `checking_reason`): the apps or a link opened, or someone refreshed. */
+  checkingReason?: 'opened' | 'refresh';
   syncStatus: SyncStatus;
   syncError?: string;
   trackingUrl?: string;

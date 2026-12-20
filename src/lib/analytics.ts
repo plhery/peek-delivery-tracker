@@ -46,8 +46,10 @@ export type ShopReason = ShopId | 'other';
  * ([ANALYTICS.md](../../docs/ANALYTICS.md)).
  */
 export type PostcodeAskReason = 'other' | 'own' | 'suggested' | 'refused' | 'unverified' | 'provider';
+/** Why a reader waits for a parcel's check, sent with the `parcel-checking-*` events: the apps or a link opened, or a refresh. */
+export type CheckReason = 'opened' | 'refresh';
 export type AnalyticsReason = AlertsReason | VerificationReason | FileReason | CodeReloadCause | ShopReason | ShopPause | PostcodeAskReason | StoreApp | AddWay
-  | AppFunctionFailure;
+  | AppFunctionFailure | CheckReason;
 type Event = { screen: string; name?: string; outcome?: AnalyticsOutcome; spot?: AnalyticsSpot; reason?: AnalyticsReason; mode: 'demo' | 'account' | 'anonymous' };
 let config: Configuration | null = null;
 let startup: Promise<void> | undefined;

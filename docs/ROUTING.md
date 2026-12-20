@@ -743,6 +743,9 @@ delivery first, then the others on their way, delivered or returned ones last, e
 ([route.ts](../app/api/sync/route.ts)). While one of a refresh's checks runs, every read of the list names it in
 `checking` and marks its parcel's `checking_since`, from when it started, so the parcel shows it being checked as
 above; one waiting its turn shows nothing yet. `checking_reason` says which marked it (`opened` or `refresh`).
+The web and the apps follow a refresh's checks the same way for up to 2 minutes, and reload the list as each starts
+and as each ends. The refresh itself (the pull, the spinner) waits for them 10 seconds at most: if they are not all
+done by then it says "Still checking. Updates will appear here.", and each parcel settles as its own check ends.
 A lookup's link page queues a check of its parcel as it opens when one is due. Until it ends, for up to 10 minutes,
 each read of the link marks the parcel's `checking_since`, reads out of sight included, unless the parcel was never
 checked before; the web page and the apps' link sheets read again from 2 seconds on and show the check as a

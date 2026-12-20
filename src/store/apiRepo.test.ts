@@ -738,7 +738,7 @@ describe('createApiRepo', () => {
     unsubscribe?.();
   });
 
-  it('finishes five slow jobs without exhausting the real read-rate budget', async () => {
+  it('follows five slow jobs past the refresh\'s wait without exhausting the real read-rate budget', async () => {
     const start = Date.now();
     const limiter = new RateLimiter(4_096, () => Date.now() / 1_000);
     const ids = Array.from({ length: 5 }, (_, index) => `job-${index}`);
@@ -748,10 +748,7 @@ describe('createApiRepo', () => {
       if (path.startsWith('/api/sync/jobs?')) {
         reads += 1;
         expect(limiter.retryAfter('reads', { limit: 240, window: 60 })).toBe(0);
-        const requested = new URL(path, 'https://delivery.test').searchParams.get('ids')!.split(',');
-        // The first job finishes immediately and must disappear from later reads.
-        if (reads > 1) expect(requested).not.toContain('job-0');
-        return response({ jobs: requested.map((id) => ({
+        return response({ jobs: new URL(path, 'https://delivery.test').searchParams.get('ids')!.split(',').map((id) => ({
           ...contractFixture.job, id,
           status: id === 'job-0' || Date.now() - start >= 70_000 ? 'succeeded' : 'running',
         })) });
@@ -759,35 +756,95 @@ describe('createApiRepo', () => {
       return response({ packages: [packageRow] });
     });
     vi.stubGlobal('fetch', fetch);
-    const refresh = createApiRepo().refresh();
+    const repo = createApiRepo();
+    const unsubscribe = repo.subscribe!(vi.fn());
+    const refresh = repo.refresh();
+    const settled = expect(refresh).rejects.toBeInstanceOf(RefreshTimeoutError);
     await vi.advanceTimersByTimeAsync(90_000);
-    await expect(refresh).resolves.toHaveLength(1);
-    expect(reads).toBeLessThan(20);
+    await settled;
+    // The follow reads every 2 s until the last ends, beside the refresh's own reads for its first 10 s.
+    expect(reads).toBeLessThan(50);
+    const late = reads;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(reads).toBe(late);
+    unsubscribe();
   });
 
-  it('ends the wait with a timeout error while the jobs keep running', async () => {
+  it('ends the wait with a timeout error after 10 s while the jobs keep running', async () => {
     const fetch = vi.fn(async (path: string) => path === '/api/sync'
       ? response({ jobIds: [contractFixture.job.id] })
       : response({ jobs: [{ ...contractFixture.job, status: 'running' }] }));
     vi.stubGlobal('fetch', fetch);
-    const refresh = createApiRepo().refresh();
+    let ended = false;
+    const refresh = createApiRepo().refresh().finally(() => { ended = true; });
     const settled = expect(refresh).rejects.toBeInstanceOf(RefreshTimeoutError);
-    await vi.advanceTimersByTimeAsync(120_000);
+    await vi.advanceTimersByTimeAsync(9_000);
+    expect(ended).toBe(false);
+    await vi.advanceTimersByTimeAsync(1_000);
     await settled;
   });
 
-  it.each(['12', new Date('2026-09-06T12:00:12Z').toUTCString()])(
+  it('reads the list again as each of a refresh\'s checks starts and ends, after the refresh\'s wait too', async () => {
+    const start = Date.now();
+    const status = () => Date.now() - start < 3_000 ? 'queued' : Date.now() - start < 15_000 ? 'running' : 'succeeded';
+    const fetch = vi.fn(async (path: string) => {
+      if (path === '/api/sync') return response({ jobIds: [contractFixture.job.id] });
+      if (path.startsWith('/api/sync/jobs?')) return response({ jobs: [{ ...contractFixture.job, status: status() }] });
+      return response({ packages: [packageRow] });
+    });
+    vi.stubGlobal('fetch', fetch);
+    // No regular poll in the way.
+    const repo = createApiRepo(600_000);
+    const onChange = vi.fn();
+    const unsubscribe = repo.subscribe!(onChange);
+    const settled = expect(repo.refresh()).rejects.toBeInstanceOf(RefreshTimeoutError);
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(onChange).not.toHaveBeenCalled();
+    // Seen running at 4 s: its parcel shows it being checked.
+    await vi.advanceTimersByTimeAsync(2_000);
+    expect(onChange).toHaveBeenCalledTimes(1);
+    await vi.advanceTimersByTimeAsync(6_000);
+    await settled;
+    expect(onChange).toHaveBeenCalledTimes(1);
+    // Seen ended at 16 s: its parcel settles.
+    await vi.advanceTimersByTimeAsync(6_000);
+    expect(onChange).toHaveBeenCalledTimes(2);
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(onChange).toHaveBeenCalledTimes(2);
+    unsubscribe();
+  });
+
+  it('ends a refresh that queued nothing at once', async () => {
+    const fetch = vi.fn(async (path: string) => path === '/api/sync'
+      ? response({ queued: false, pending: 0, jobIds: [] })
+      : response({ packages: [packageRow] }));
+    vi.stubGlobal('fetch', fetch);
+    await expect(createApiRepo().refresh()).resolves.toHaveLength(1);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(fetch.mock.calls.map(([path]) => path)).toEqual(['/api/sync', '/api/packages?includeArchived=true']);
+  });
+
+  it.each(['6', new Date('2026-09-06T12:00:06Z').toUTCString()])(
     'honors Retry-After %s without re-queueing the job', async (retryAfter) => {
       vi.setSystemTime(new Date('2026-09-06T12:00:00Z'));
-      const fetch = vi.fn()
-        .mockResolvedValueOnce(response({ jobIds: [contractFixture.job.id] }))
-        .mockResolvedValueOnce(response({ error: 'Slow down' }, false, 429, new Headers({ 'Retry-After': retryAfter })))
-        .mockResolvedValueOnce(response({ jobs: [contractFixture.job] }))
-        .mockResolvedValueOnce(response({ packages: [packageRow] }));
+      let jobReads = 0;
+      const fetch = vi.fn(async (path: string) => {
+        if (path === '/api/sync') return response({ jobIds: [contractFixture.job.id] });
+        if (path.startsWith('/api/sync/jobs?')) {
+          jobReads += 1;
+          return jobReads === 1
+            ? response({ error: 'Slow down' }, false, 429, new Headers({ 'Retry-After': retryAfter }))
+            : response({ jobs: [contractFixture.job] });
+        }
+        return response({ packages: [packageRow] });
+      });
       vi.stubGlobal('fetch', fetch);
-      const refresh = createApiRepo().refresh();
-      await vi.advanceTimersByTimeAsync(11_999);
-      expect(fetch).toHaveBeenCalledTimes(2);
+      let ended = false;
+      const refresh = createApiRepo().refresh().finally(() => { ended = true; });
+      await vi.advanceTimersByTimeAsync(5_999);
+      // The follow's own read at 2 s is the only other one.
+      expect(jobReads).toBe(2);
+      expect(ended).toBe(false);
       await vi.advanceTimersByTimeAsync(1);
       await expect(refresh).resolves.toHaveLength(1);
       expect(fetch.mock.calls.filter(([path]) => path === '/api/sync')).toHaveLength(1);

@@ -4,8 +4,8 @@ import type { ParcelWithEvents } from '../types';
 import { CHECK_GIVE_UP_MS, CHECK_MIN_SHOWN_MS, CHECK_SHOW_AFTER_MS, CHECK_SLOW_AFTER_MS } from './parcelCheckTimes';
 
 /**
- * What a parcel shows while the check an opening of the apps brought forward runs (the server's `checking_since`,
- * docs/ROUTING.md): its words shimmer (`checking`), the page says it is still at it from 10 s (`slow`), and a carrier
+ * What a parcel shows while the check an opening of the apps brought forward, or a refresh's, runs (the server's
+ * `checking_since`, docs/ROUTING.md): its words shimmer (`checking`), the page says it is still at it from 10 s (`slow`), and a carrier
  * that didn't answer leaves the check's age said (`failed`). A parcel the server marks no check for shows `none`, as
  * it always has.
  */
@@ -20,6 +20,8 @@ type Outcome = 'news' | 'no-news' | 'no-answer';
 interface Watch {
   /** The server's checking_since. */
   since: string;
+  /** The server's checking_reason, which the counts carry. */
+  reason?: ParcelWithEvents['checkingReason'];
   /** When the mark shows: at once on the first read that has it, a moment later when it starts while the reader looks. */
   show: number;
   /** What the parcel said when the check started, to tell news from none once it ends. */
@@ -41,13 +43,16 @@ let timer: ReturnType<typeof setTimeout> | null = null;
 const at = (iso: string | undefined) => iso ? Date.parse(iso) : Number.NaN;
 
 /** Takes in what a read of the parcel says, at most once per change, and moves its mark on. */
-export function observeParcelCheck(parcel: Pick<ParcelWithEvents, 'id' | 'checkingSince' | 'checkedAt' | 'lastSyncedAt' | 'newsAt'>,
-  now = Date.now()): void {
+export function observeParcelCheck(
+  parcel: Pick<ParcelWithEvents, 'id' | 'checkingSince' | 'checkingReason' | 'checkedAt' | 'lastSyncedAt' | 'newsAt'>,
+  now = Date.now(),
+): void {
   const since = parcel.checkingSince && now - at(parcel.checkingSince) < STALE_MS ? parcel.checkingSince : undefined;
   const watch = watches.get(parcel.id);
   if (since && watch?.since !== since) {
     watches.set(parcel.id, {
-      since, show: known.has(parcel.id) ? now + CHECK_SHOW_AFTER_MS : now, checkedAt: parcel.checkedAt, newsAt: parcel.newsAt,
+      since, reason: parcel.checkingReason, show: known.has(parcel.id) ? now + CHECK_SHOW_AFTER_MS : now,
+      checkedAt: parcel.checkedAt, newsAt: parcel.newsAt,
     });
   } else if (!since && watch && watch.ended === undefined) {
     // Cleared: a source answered once checked_at reaches the check, none did when only last_synced_at does. A check the
@@ -83,8 +88,8 @@ export function parcelCheck(id: string, now = Date.now()): ParcelCheck {
 
 /**
  * Counts each check once as it shows (`parcel-checking-shown`), and once as it ends: with news, without, or with no
- * answer from the carrier (the page gave up, or the server's check heard nothing). Then waits for the next moment a
- * mark changes.
+ * answer from the carrier (the page gave up, or the server's check heard nothing), each with why the reader waits for
+ * it (`reason`: `opened` or `refresh`). Then waits for the next moment a mark changes.
  */
 function tick(now = Date.now()) {
   if (timer !== null) clearTimeout(timer);
@@ -98,11 +103,11 @@ function tick(now = Date.now()) {
     const showed = now >= watch.show && (watch.ended === undefined || watch.ended >= watch.show);
     if (showed && !watch.counted) {
       watch.counted = 'shown';
-      trackAction('parcel-checking-shown');
+      trackAction('parcel-checking-shown', undefined, undefined, watch.reason);
     }
     if (watch.ended !== undefined && watch.counted === 'shown') {
       watch.counted = 'ended';
-      trackAction(`parcel-checking-${watch.outcome}`);
+      trackAction(`parcel-checking-${watch.outcome}`, undefined, undefined, watch.reason);
     }
     // A check that ended with an answer, or never showed, leaves nothing behind once its last moment has passed.
     if (watch.ended !== undefined && watch.outcome !== 'no-answer' && now >= watch.show + CHECK_MIN_SHOWN_MS) {

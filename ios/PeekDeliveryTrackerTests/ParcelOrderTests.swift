@@ -836,7 +836,9 @@ final class ParcelOrderTests: XCTestCase {
 
     /// The cards as drawn: a short name beside the carrier, no taller, while the date keeps its one line; a long name cut
     /// short beside; on Next up, whose NEXT UP never wraps, a short name either whole beside or under the carrier, never
-    /// cut, at every width.
+    /// cut, at every width. The date leaves the pill its room, and its width changes with the day: "Wed 30 Dec" takes
+    /// some 22 pt more than "Fri 1 Jan", enough to send a long name under the carrier at 430 pt. The checks take the
+    /// narrowest date of the days 2 to 6 ahead, whatever day they run, and a Wednesday's apart.
     func testTheCardsPutThePillBesideTheirCarrierOrUnderItNeverCuttingAShortName() throws {
         func render(_ view: some View, name: String, width: CGFloat) throws -> CGImage {
             let renderer = ImageRenderer(content: view.frame(width: width).environmentObject(english))
@@ -848,16 +850,27 @@ final class ParcelOrderTests: XCTestCase {
             add(attachment)
             return image
         }
-        // Expected in three days, between 10:50 and 11:50, with a carrier's long name.
-        var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123790", label: "Desk lamp", carrier: .mondialRelay,
-                            createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
-        parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: parcel.id, stage: .inTransit, description: "In transit",
-                                               occurredAt: "2026-12-02T09:00:00Z")]
+        // Expected some days ahead, between 10:50 and 11:50, with a carrier's long name.
         let calendar = Calendar.current
-        let day = try XCTUnwrap(calendar.date(byAdding: .day, value: 3, to: Date()))
-        let start = try XCTUnwrap(calendar.date(bySettingHour: 10, minute: 50, second: 0, of: day))
-        parcel.carrierData = CarrierData(expectedDeliveryFrom: DateParser.isoString(start))
-        parcel.expectedDelivery = DateParser.isoString(start.addingTimeInterval(3_600))
+        let now = Date()
+        func dated(_ days: Int) throws -> Parcel {
+            var parcel = Parcel(id: UUID(), trackingNumber: "TESTPARCEL123790", label: "Desk lamp", carrier: .mondialRelay,
+                                createdAt: "2026-12-01T09:00:00Z", syncStatus: .ok, notificationsMuted: false)
+            parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: parcel.id, stage: .inTransit, description: "In transit",
+                                                   occurredAt: "2026-12-02T09:00:00Z")]
+            let day = try XCTUnwrap(calendar.date(byAdding: .day, value: days, to: now))
+            let start = try XCTUnwrap(calendar.date(bySettingHour: 10, minute: 50, second: 0, of: day))
+            parcel.carrierData = CarrierData(expectedDeliveryFrom: DateParser.isoString(start))
+            parcel.expectedDelivery = DateParser.isoString(start.addingTimeInterval(3_600))
+            return parcel
+        }
+        // The narrowest date of the days 2 to 6 ahead, never the widest weekday's: over a year it stays under 196 pt, where
+        // "Wed 23 Dec" takes 200.5 and sends a long name under at 430 pt.
+        let caption = UIFont.preferredFont(forTextStyle: .caption1)
+        func dateWidth(_ parcel: Parcel) -> CGFloat {
+            ((english.parcelExpectedDay(parcel) ?? "") as NSString).size(withAttributes: [.font: caption]).width
+        }
+        let parcel = try XCTUnwrap(try (2...6).map { try dated($0) }.min { dateWidth($0) < dateWidth($1) })
         XCTAssertNotNil(english.parcelExpectedDay(parcel), "The card has a date on the right")
 
         // Wide: beside, and no taller than without a shop.
@@ -872,6 +885,24 @@ final class ParcelOrderTests: XCTestCase {
             _ = try render(ParcelListCardPicture(parcel: parcel.with(shop: Self.amazon)), name: "card-dated-amazon-\(Int(width))", width: width)
             _ = try render(ParcelListCardPicture(parcel: parcel.with(shop: long)), name: "card-dated-long-\(Int(width))", width: width)
         }
+
+        // A Wednesday's date, the widest weekday's: a short name still whole beside the carrier at 430 pt; a long one beside
+        // it where the date leaves it room, else under the carrier on a line of its own, as on a card too narrow for it.
+        var gregorian = Calendar(identifier: .gregorian)
+        gregorian.timeZone = calendar.timeZone
+        let wednesdayIn = try XCTUnwrap((2...8).first { days in
+            calendar.date(byAdding: .day, value: days, to: now).map { gregorian.component(.weekday, from: $0) } == 4
+        })
+        let wednesday = try dated(wednesdayIn)
+        let wednesdayPlain = try render(ParcelListCardPicture(parcel: wednesday), name: "card-wednesday-430", width: 430)
+        let wednesdayAmazon = try render(ParcelListCardPicture(parcel: wednesday.with(shop: Self.amazon)),
+                                         name: "card-wednesday-amazon-430", width: 430)
+        XCTAssertEqual(wednesdayAmazon.height, wednesdayPlain.height, "A short name beside the carrier, whole")
+        let wednesdayLong = try render(ParcelListCardPicture(parcel: wednesday.with(shop: long)), name: "card-wednesday-long-430", width: 430)
+        let under = try render(ParcelListCardPicture(parcel: wednesday.with(shop: long)), name: "card-wednesday-long-390", width: 390)
+        XCTAssertGreaterThan(under.height, wednesdayPlain.height, "Under the carrier on a narrower card")
+        XCTAssertTrue([wednesdayPlain.height, under.height].contains(wednesdayLong.height),
+                      "A long name beside, no taller, or whole on its own line under the carrier (\(wednesdayLong.height))")
 
         // Next up: a short name whole beside, or under, never cut; under somewhere as the card narrows.
         var unders: [CGFloat] = []

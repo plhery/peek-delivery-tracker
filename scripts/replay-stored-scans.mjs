@@ -15,6 +15,8 @@
 // reading (a gap note it now reads as a notice) shows as a release's changes do; `--from` may then name this release.
 // `--json <file>` writes the report's counts as one JSON object, with the parcels moved by short id and `holds`, the
 // reasons a person must look before it applies (replayHolds in storedReplay.ts): none lets a timer apply it.
+// It is blind to a clock an adapter chose itself, stored with its offset alone: a release that moves one shows no
+// clock change, and the summary says so under its clocks.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -100,6 +102,8 @@ const titles = { clock: 'Clocks', stage: 'Stages', copy: 'Copies to the minute' 
 for (const kind of ['clock', 'stage', 'copy']) {
   const found = changes.filter((change) => change.kind === kind);
   console.log(`\n${titles[kind]}: ${found.length} rows on ${new Set(found.map((change) => change.parcel)).size} parcels, ${found.filter((change) => change.open).length} of them on open parcels.`);
+  // A clock the adapter chose itself is stored with its offset alone: nothing here reads it again.
+  if (kind === 'clock') console.log('  Only clocks Peek dated on a zone it deduced replay. One the adapter chose itself (CTT\'s, by site) is stored with its offset alone: a release that moves it shows no change here, and a closed parcel keeps the old time.');
   const groups = new Map();
   for (const change of found) {
     const key = kind === 'clock'

@@ -345,4 +345,8 @@ parcel moved, or an open parcel's row restaged, to out for delivery, delivered, 
 pickup, returned or a problem, an open parcel's scan re-dated, or more than 250 rows changed. A replay
 with no holds can be applied by a timer with no one looking. The replay reads each stored row again
 but does not run the adapter's whole answer, so rows a new release holds back, such as a carrier's
-scans entered in one batch, stay stored until a hand fix removes them.
+scans entered in one batch, stay stored until a hand fix removes them. Nor does it read again a clock the adapter chose
+itself, which is stored with its offset alone (CTT's, by site): a release that moves one shows no clock change.
+A parcel still checked moves at its next check, where the scan takes over its row (`rezonedScans` in
+[eventIdentity.ts](../src/server/eventIdentity.ts)) unless its new time is past when the row was stored; a
+closed one keeps the old time until a hand fix moves it.

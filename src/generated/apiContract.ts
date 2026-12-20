@@ -490,7 +490,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "aliases": [
       "SYPost",
-      "SunYou - Sytrack"
+      "SunYou - Sytrack",
+      "顺友物流",
+      "顺友"
     ],
     "countries": [
       "CN"
@@ -3670,7 +3672,8 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.ukrposhta.ua/en/kontakt-tsentr",
     "aliases": [
       "EMS Ukraine",
-      "Ukraine EMS"
+      "Ukraine EMS",
+      "Укрпошта"
     ]
   },
   "usps": {
@@ -4412,7 +4415,11 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "trackingSearchUrl": "https://www.yuntrack.com/"
+    "trackingSearchUrl": "https://www.yuntrack.com/",
+    "aliases": [
+      "云途物流",
+      "云途"
+    ]
   },
   "four-px": {
     "displayName": "4PX",
@@ -4481,7 +4488,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://track.4px.com/",
     "aliases": [
-      "4PX Express"
+      "4PX Express",
+      "递四方速递",
+      "递四方"
     ],
     "helpUrl": "https://track.4px.com/#/help/contact"
   },
@@ -4826,7 +4835,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://web.yundaex.com/infoInquiry",
     "aliases": [
-      "uda International"
+      "uda International",
+      "韵达速递"
     ],
     "helpUrl": "https://www.yundaex.com/cn/about_contact.php"
   },
@@ -4874,7 +4884,10 @@ export const CARRIER_CAPABILITIES = {
       "CN"
     ],
     "trackingSearchUrl": "https://www.yto.net.cn/ytoExpress/waybill/search",
-    "helpUrl": "https://www.ytoglobal.com/rich/question/"
+    "helpUrl": "https://www.ytoglobal.com/rich/question/",
+    "aliases": [
+      "圆通速递"
+    ]
   },
   "zto": {
     "displayName": "ZTO Express",
@@ -5085,7 +5098,10 @@ export const CARRIER_CAPABILITIES = {
       "TH"
     ],
     "trackingSearchUrl": "https://track.thailandpost.co.th/",
-    "helpUrl": "https://www.thailandpost.co.th/un/contact_thp/un/41"
+    "helpUrl": "https://www.thailandpost.co.th/un/contact_thp/un/41",
+    "aliases": [
+      "ไปรษณีย์ไทย"
+    ]
   },
   "dtdc": {
     "displayName": "DTDC",
@@ -5264,7 +5280,11 @@ export const CARRIER_CAPABILITIES = {
       "HK"
     ],
     "trackingSearchUrl": "https://webapp.hongkongpost.hk/en/mail_tracking2/index.html",
-    "helpUrl": "https://www.hongkongpost.hk/en/faq_support/index.html"
+    "helpUrl": "https://www.hongkongpost.hk/en/faq_support/index.html",
+    "aliases": [
+      "香港郵政",
+      "香港邮政"
+    ]
   },
   "pos-malaysia": {
     "displayName": "Pos Malaysia",
@@ -5426,7 +5446,8 @@ export const CARRIER_CAPABILITIES = {
       "China Post Air Mail",
       "China Post Air Parcel",
       "China Post EMS",
-      "China Post Small Packet Plus"
+      "China Post Small Packet Plus",
+      "中国邮政"
     ],
     "helpUrl": "https://english.chinapost.com.cn/en/category/1408/3925-1.htm"
   },
@@ -5838,7 +5859,9 @@ export const CARRIER_CAPABILITIES = {
     ],
     "trackingSearchUrl": "https://www.yw56.com.cn/en/",
     "aliases": [
-      "Yanwen Logistics"
+      "Yanwen Logistics",
+      "燕文物流",
+      "燕文"
     ],
     "helpUrl": "https://www.yw56.com.cn/webfile/ContactUs/"
   },
@@ -8587,6 +8610,11 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^MGR[A-Z]{2}\\d{10}YQ$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^MYCV\\d{9}GB$",
+        "confidence": "low",
+        "checksum": "s10-serial"
       }
     ],
     "trackingSearchUrl": "https://t.meest-group.com/n/",

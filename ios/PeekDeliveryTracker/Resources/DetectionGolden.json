@@ -118606,8 +118606,13 @@
   {
     "input": "MYCV060080099GB",
     "carrier": "unknown",
-    "confidence": "none",
-    "candidates": []
+    "confidence": "low",
+    "candidates": [
+      "meest"
+    ],
+    "asked": [
+      "meest"
+    ]
   },
   {
     "input": "MYEP1020155469",

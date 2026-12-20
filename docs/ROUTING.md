@@ -1232,7 +1232,9 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   new catalog and did not under the one that last routed it: each of its checks notes the
   carriers recognition can ask about the number (`routing.recognizers`). So is one for the
   carrier the new catalog's detection names with high confidence when the one that last routed it
-  named none or another (`routing.detected`), asked before or not. Asking again a
+  named none or another (`routing.detected`), asked before or not. A carrier only universal
+  providers track counts as asked once the detection its last check noted named it: that check
+  asked the providers about it. Asking again a
   carrier it already asked is otherwise left to its schedule, and for a lookup that left the schedule,
   to opening its link: after a release it rarely finds more. A delivered or returned parcel
   filed under no carrier has no next check, so it is read again too, and queued only for a

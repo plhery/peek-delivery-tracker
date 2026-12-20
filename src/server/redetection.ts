@@ -64,7 +64,8 @@ export function rerouteCarrier(parcel: JsonObject, rules = catalogRules(), now =
  * refused the number under an older release, or the answer it gave that was set aside would
  * now be taken; 1, a carrier the parcel never asked, or one the release taught to recognize
  * or detect the number of a parcel filed under no carrier; 2, one a parcel filed under no carrier
- * asks again, the first its recognition would ask, or the filed carrier whose answer on
+ * asks again (a carrier only universal providers track included, once detection named it at its last
+ * check), the first its recognition would ask, or the filed carrier whose answer on
  * local clocks the release may date. A release queues no check of a parcel filed under no
  * carrier at 2: its own schedule asks those again (queueRedetections).
  */
@@ -137,7 +138,13 @@ function rerouteLead(parcel: JsonObject, rules: string, now: number, refused: Re
   // (a rule the release added): that carrier is asked once more, though recognition asked it before. A check that
   // noted nothing (`detected` unset) asks it as before.
   const taughtDetection = unfiled && routing.detected !== undefined && routing.detected !== detected.carrier;
-  if (detected.confidence === 'high' && leads(detected.carrier)) return lead(detected.carrier, taughtDetection ? 1 : undefined);
+  // A carrier only universal providers track, which detection named under those rules too: that check asked the
+  // providers about it, which no failure records, and the parcel's own schedule asks them again. Counted as asked, it
+  // queues no check at every release.
+  const askedProviders = (carrier: string) => unfiled && !directCarrier(carrier) && routing.detected === carrier;
+  if (detected.confidence === 'high' && leads(detected.carrier)) {
+    return lead(detected.carrier, taughtDetection ? 1 : askedProviders(detected.carrier) ? 2 : undefined);
+  }
   if (leads(named) && (named !== routing.discovered_carrier || refusedBefore(named))) return lead(named);
   if (unfiled) {
     // A carrier that recognizes the number under this release and did not under the one

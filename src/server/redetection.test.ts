@@ -87,6 +87,18 @@ it('points a parcel filed under no carrier to a carrier without an adapter of it
     .toBeNull();
 });
 
+it('checks a parcel filed under no carrier for a carrier only providers track once, not at every release', async () => {
+  const unfiled = (detected?: string | null) => parcel({ tracking_number: NO_ADAPTER.number, current_stage: 'pending' },
+    { tracking_provider: undefined, routing: detected === undefined ? {} : { detected } });
+  const lead = (item: JsonObject) => rerouteAskable(item, 'newer', Date.now(), async () => false);
+  // Its last check noted nothing, or detection named another carrier then: the release's check asks the providers about it.
+  expect(await lead(unfiled())).toEqual({ carrier: NO_ADAPTER.id, rank: 1 });
+  expect(await lead(unfiled(null))).toEqual({ carrier: NO_ADAPTER.id, rank: 1 });
+  expect(await lead(unfiled('ups'))).toEqual({ carrier: NO_ADAPTER.id, rank: 1 });
+  // Detection named it then too: that check asked them, and the parcel's own schedule asks them again.
+  expect(await lead(unfiled(NO_ADAPTER.id))).toEqual({ carrier: NO_ADAPTER.id, rank: 2 });
+});
+
 it('points an unknown parcel to the first carrier its check would ask again, asked before or not', () => {
   const now = Date.parse('2026-09-10T12:00:00Z');
   const probe = (retry: string) => ({ count: 3, retry_at: retry });

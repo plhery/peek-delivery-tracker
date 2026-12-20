@@ -18,7 +18,7 @@ DAI Post tracks the numbers shops print on their parcels, so they come in severa
 | `00393580944829103754` | 20 digits starting `0039358094`, ending with a valid check digit: a label barcode that may print as `(00) 3 9358094 482910375 4`. Other carriers use 20 digits too, so Peek checks DAI Post together with them. |
 | `KPR48291037561` | A shop's own reference, letters then digits. Peek doesn't recognise it by its shape alone. |
 
-Peek drops spaces, dots and hyphens (and leading `(00)` brackets on 20-digit barcodes) before checking a number. If one digit of a 20-digit number is wrong, its check digit fails and Peek won't match it to DAI Post automatically: check the number. More in [how to find a tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
+Peek drops spaces, dots and hyphens (and the brackets around a leading `(00)` on 20-digit barcodes) before checking a number. If one digit of a 20-digit number is wrong, its check digit fails and Peek won't match it to DAI Post automatically: check the number. More in [how to find a tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
 ## DAI Post tracking statuses explained
 
@@ -70,7 +70,7 @@ DAI Post's terms add that if you're not there, the parcel may be left in a secur
 
 ## DAI Post tracking not updating, lost or returned
 
-**No new line for days.** DAI Post scans parcels at key points only, and says a parcel still moves between them. On interstate or regional deliveries, it can seem to stand still for days. If the parcel goes four days without a new line at "Label created", "Received by carrier" or "In transit", Peek flags that day ("No tracking update since …"). Past "Label created", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from DAI Post" link to DAI Post's help page, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." See [why tracking stops updating](guide:tracking-not-updating).
+**No new line for days.** DAI Post scans parcels at key points only, and says a parcel still moves between them. On interstate or regional deliveries, it can seem to stand still for days. If the parcel goes four days without a new line at "Label created", "Received by carrier" or "In transit", Peek flags it with "No tracking update since …" and that line's day. Past "Label created", Peek also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from DAI Post" link to DAI Post's help page, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." See [why tracking stops updating](guide:tracking-not-updating).
 
 **Still "Label created".** DAI Post doesn't have the parcel yet. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DAI Post yet." If it stays like this for days, ask the shop whether it really sent it.
 
@@ -80,25 +80,25 @@ DAI Post's terms add that if you're not there, the parcel may be left in a secur
 
 ## DAI Post customer service and contact
 
-As read on `daipost.com/contact` and `daipost.com/help-and-support` on 18 December 2026:
+As read on 18 December 2026, DAI Post's contact and help pages list:
 
-- **Online enquiry form:** the [enquiry form](https://daipost.com/contact). It asks for your first name, last name, phone, email address, tracking number and enquiry reason (additional info is optional).
+- **Online:** the [enquiry form](https://daipost.com/contact). It asks for your first name, last name, phone, email address, tracking number and enquiry reason (additional info is optional).
 - **Email:** `consumercare@daipost.com`.
 
-DAI Post's contact and help pages publish no phone numbers or opening hours, directing recipients to track online or submit an enquiry through the form.
+Neither page lists a phone number or opening hours: a notice on both asks you to track the parcel online or send the enquiry form.
 
 ## Track a DAI Post parcel with Peek
 
 [Peek](/) follows a DAI Post parcel with the number alone: no account or postcode.
 
 - **An `NZC` number (`NZC482910375`, invented).** Peek names DAI Post straight away ("Detected carrier"). Until DAI Post lists a first scan on a parcel filed under DAI Post, Peek shows "Waiting for DAI Post"; after two days unknown, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it.
-- **A 20-digit number starting `0039358094` with a valid check digit (`00393580944829103754`, invented).** Peek asks DAI Post together with [Swiss Post Cargo](carrier:swiss-post-cargo) and [DSV](carrier:dsv) (and [NZ Post](carrier:nz-post) when you look it up from New Zealand). If DAI Post has it, Peek names DAI Post (winning automatically if another carrier answers too). While none lists it yet, Peek shows "Probably DAI Post" and "Waiting for DAI Post’s first scan", keeps its regular pace for 30 days, and after a week says "DAI Post still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
-- **Any other number (`KPR48291037561`, invented).** Typed in the box on this page, Peek asks DAI Post first; anywhere else on Peek, Peek doesn't ask DAI Post automatically on a bare number unless a tracking service names it. To file it under DAI Post yourself, tap "Change" while adding or "Change carrier" on a parcel you've already added (searching `DAI Post` or `Parcel Right` finds it too).
+- **A 20-digit number starting `0039358094` with a valid check digit (`00393580944829103754`, invented).** Peek asks DAI Post together with [Swiss Post Cargo](carrier:swiss-post-cargo) and [DSV](carrier:dsv) (and [NZ Post](carrier:nz-post) when you look it up from New Zealand). If DAI Post has it, Peek names DAI Post (winning automatically if another carrier answers too). While none lists it yet, Peek shows "Probably DAI Post" and "Waiting for DAI Post’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week says "DAI Post still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+- **Any other number (`KPR48291037561`, invented).** Typed in the box on this page, Peek asks DAI Post first, unless the number has another carrier's own format, which Peek names at once; anywhere else on Peek, Peek doesn't ask DAI Post automatically on a bare number unless a tracking service names it. To file it under DAI Post yourself, tap "Change" while adding or "Change carrier" on a parcel you've already added (searching `DAI Post` or `Parcel Right` finds it too).
 - **A link.** Paste a tracking link from `daipost.com`, `parcelright.com.au` or `parcelrig.ht` that carries the number: Peek takes the number and names DAI Post straight away.
 
 Peek can track only 8- to 40-character numbers of letters and digits (with at least one digit) at DAI Post; for any other number it says "DAI Post doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.").
 
-Peek shows the status, each line in DAI Post's words, the town and country of each scan, the expected delivery date when DAI Post gives one, and the delivery time. Peek shows no pickup point, service name, weight or proof of delivery. While DAI Post's tracker answers, "Open the DAI Post website" opens the number on `daipost.com`. In Peek's code, some [Asendia](carrier:asendia) parcels, and some [ePost Global](carrier:epost-global) parcels to New Zealand, reach DAI Post: their tracking shows its scans.
+Peek shows the status, each line in DAI Post's words, the town and country of each scan, the expected delivery date when DAI Post gives one, and the delivery time. Peek shows no pickup point, service name, weight or proof of delivery. While DAI Post's tracker answers, "Open the DAI Post website" opens the number on `daipost.com`, or the DAI Post link you added it from. In Peek's code, some [Asendia](carrier:asendia) parcels, and some [ePost Global](carrier:epost-global) parcels to New Zealand, reach DAI Post: their tracking shows its scans.
 
 While DAI Post's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DAI Post shows the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 
@@ -120,9 +120,9 @@ DAI Post's terms say standard delivery times are estimates, not guarantees. Its 
 
 :::sources
 - [DAI Post: Home](https://daipost.com/) – Melbourne, 2000, parcels from the US, UK, Europe and Asia into Australia, New Zealand and Singapore, Parcel Right
-- [DAI Post: Help and support](https://daipost.com/help-and-support) – coverage, delivery times, no recent updates, notifications, authority to leave, pickup, returns, customs held, proof of delivery
+- [DAI Post: Help and support](https://daipost.com/help-and-support) – `consumercare@daipost.com`, no phone numbers or hours, coverage, delivery times, no recent updates, notifications, authority to leave, pickup, returns, customs held, proof of delivery
 - [DAI Post: Delivery tracking](https://daipost.com/track) – the tracker, up to 10 numbers
-- [DAI Post: Contact](https://daipost.com/contact) – enquiry form and its required fields and reasons, `consumercare@daipost.com`
+- [DAI Post: Contact](https://daipost.com/contact) – enquiry form and its required fields and reasons, `consumercare@daipost.com`, no phone numbers or hours
 - [DAI Post: Terms & conditions](https://daipost.com/terms) – secure location or Collection Point, estimated delivery times, charges
 - [Universal Parcel Scraper: DAI Post](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/dai-post) – names, number shapes, links, wordings and stages, clocks, expected delivery
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – detection, Asendia's and ePost Global's copies of DAI Post's scans

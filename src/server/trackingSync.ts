@@ -2108,6 +2108,32 @@ export function returnAfterDelivery(previousStage: string, selectedStage: string
   return deliveries.length > 0 && deliveries.every((at) => at < answeredAt);
 }
 
+/** How long after its delivery a carrier's scan of the parcel on its way is news rather than the round's own bookkeeping. */
+const MOVED_AFTER_DELIVERY_MS = 3_600_000;
+
+/**
+ * Whether the carrier's own answer takes the parcel back on its way after a delivery it scanned itself: the answer
+ * reads a moving stage and its newest scan (`answeredAt`) came over an hour after every delivery the parcel's rows and
+ * the answer show, one of them the carrier's (`carrierRow`; null for a provider's answer), as a transit scan the evening
+ * after the delivery. The parcel takes the answer's stage, and the checks of a parcel on its way, as the
+ * apps already show its newest scan. A scan within the hour is the round's bookkeeping, and a provider's answer or
+ * another carrier's leaves the delivery as it is.
+ */
+export function movedAfterDelivery(previousStage: string, selectedStage: string | null, rows: readonly JsonObject[],
+  answeredAt: number, carrierRow: ((row: JsonObject) => boolean) | null): boolean {
+  if (previousStage !== 'delivered' || carrierRow === null || !MOVING_STAGES.has(String(selectedStage))) return false;
+  const deliveries = rows.filter((row) => row.stage === 'delivered');
+  return deliveries.some(carrierRow)
+    && deliveries.every((row) => Date.parse(String(row.occurred_at ?? '')) + MOVED_AFTER_DELIVERY_MS <= answeredAt);
+}
+
+/** The rows a carrier's own answer wrote: its scans, and the provider's copies they took over (`heldRows`). Null for a provider's answer. */
+function carrierWrote(parcel: JsonObject, result: CarrierResult, sourceCarrierId: string): ((row: JsonObject) => boolean) | null {
+  if (typeof result.tracking_provider === 'string') return null;
+  const takenOver = heldRows(parcel);
+  return (row) => String(row.provider_event_id ?? '').startsWith(`${sourceCarrierId}:`) || takenOver.has(String(row.provider_event_id ?? ''));
+}
+
 /**
  * Whether the stored rows past an answer of the parcel's own carrier are only a provider's
  * notices of a stage that answer shows: a label printed again at the origin (DPD China's
@@ -2267,6 +2293,8 @@ export function detectSyncAnomalies(
     && selectedStage !== 'exception'
     && !returnAfterDelivery(previousStage, selectedStage, [...storedEventIdentities(parcel), ...events],
       Date.parse(eventTimestamp(result.last_update, timezone) ?? ''))
+    && !movedAfterDelivery(previousStage, selectedStage, [...storedEventIdentities(parcel), ...events],
+      Date.parse(eventTimestamp(result.last_update, timezone) ?? ''), carrierWrote(parcel, result, sourceCarrierId))
   ) {
     anomalies.add('terminal_stage_regression');
   }
@@ -3858,11 +3886,14 @@ export class TrackingSyncService {
         && !dayAloneEnd;
       // A delivered or returned parcel keeps its summary, unless the answer disputes a provider's
       // delivery, reads the delivery's or return's own scans again, brings the return that came after the delivery,
+      // is the carrier's own taking the parcel on its way again well after its delivery (`movedAfterDelivery`),
       // or tells its delivery a hand-over that another source has followed past (`siblingLead`).
       const preserveSummary = keepSaved || olderSnapshot || unprovenUpuSummary || unprovenLocalSummary || unprovenProviderSummary
         || (['delivered', 'returned'].includes(previousStage) && selectedStage !== previousStage && !disputedRows.length && !returnHeld(parcel)
           && !endReread && !(previousStage === 'delivered' && normalized.handedOn)
-          && !returnAfterDelivery(previousStage, selectedStage, [...stored, ...events], returnedEventTime));
+          && !returnAfterDelivery(previousStage, selectedStage, [...stored, ...events], returnedEventTime)
+          && !movedAfterDelivery(previousStage, selectedStage, [...stored, ...events], returnedEventTime,
+            carrierWrote(parcel, result, String(sourceCarrierId))));
       // The steps a carrier plans are routing's to keep (`routing.planned`), never the parcel's data,
       // and the estimate fields an adapter does not read, and their values, are the review's (`unread_delivery_estimate`).
       const carrierData: JsonObject = Object.fromEntries(

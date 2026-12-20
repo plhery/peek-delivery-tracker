@@ -30,6 +30,7 @@ import {
   isTrackingSyncDue,
   isUnannouncedTrackingError,
   MAX_ONE_OFF_PACKAGES_PER_SYNC,
+  movedAfterDelivery,
   providerEventId,
   restagedNews,
   resultHasUpdate,
@@ -2476,6 +2477,55 @@ describe('TrackingSyncService', () => {
       expect(same.anomalies).toContain('terminal_stage_regression');
     });
 
+    it('takes the parcel on its way again once the carrier scans it in transit over an hour after its delivery', async () => {
+      const check = parcel();
+      await check('2026-10-01T18:00:00Z', delivered);
+      // The carrier's own transit scan, the evening after the delivery it scanned itself.
+      const moved = await check('2026-10-02T10:00:00Z', answer('in_transit', 'in_transit',
+        { time: '2026-10-01T23:30:00+02:00', description: 'In transito', stage: 'in_transit' }));
+      expect(moved).toMatchObject({ current_stage: 'in_transit', last_status_text: 'In transito' });
+      expect(moved.stages).toEqual(expect.arrayContaining(['delivered', 'in_transit']));
+      expect(moved.anomalies).not.toContain('terminal_stage_regression');
+      // Checked as a parcel on its way, no longer once a day for the delivery's week.
+      expect(moved.carrier_data).not.toHaveProperty('delivery_followed_until');
+      expect(isOpenedParcelSyncDue(moved, new Date('2026-10-02T12:00:00Z'))).toBe(true);
+      // Its next delivery ends it again.
+      const again = await check('2026-10-03T12:00:00Z', answer('delivered', 'delivered',
+        { time: '2026-10-03T11:00:00+02:00', description: 'Consegnata', stage: 'delivered' },
+        { time: '2026-10-01T23:30:00+02:00', description: 'In transito', stage: 'in_transit' }));
+      expect(again).toMatchObject({ current_stage: 'delivered', last_status_text: 'Consegnata' });
+    });
+
+    it('keeps the delivery over a scan the carrier logged within the hour after it', async () => {
+      const check = parcel();
+      await check('2026-10-01T18:00:00Z', delivered);
+      const logged = await check('2026-10-02T10:00:00Z', answer('in_transit', 'in_transit',
+        { time: '2026-10-01T12:20:00+02:00', description: 'In transito', stage: 'in_transit' }));
+      expect(logged).toMatchObject({ current_stage: 'delivered', last_status_text: 'Consegnata al punto di ritiro' });
+      expect(logged.anomalies).toContain('terminal_stage_regression');
+    });
+
+    it('lets only the carrier that scanned the delivery take the parcel on its way again', () => {
+      const rows = [{ provider_event_id: 'poste-italiane:1', stage: 'delivered', occurred_at: '2026-10-01T09:40:00Z' },
+        { provider_event_id: 'unknown:2', stage: 'delivered', occurred_at: '2026-10-01T09:45:00Z' }];
+      const later = Date.parse('2026-10-01T21:30:00Z');
+      const own = (row: JsonObject) => String(row.provider_event_id).startsWith('poste-italiane:');
+      expect(movedAfterDelivery('delivered', 'in_transit', rows, later, own)).toBe(true);
+      expect(movedAfterDelivery('delivered', 'failed_attempt', rows, later, own)).toBe(true);
+      // A provider's answer, or a carrier that scanned no delivery of the parcel (an earlier leg's).
+      expect(movedAfterDelivery('delivered', 'in_transit', rows, later, null)).toBe(false);
+      expect(movedAfterDelivery('delivered', 'in_transit', rows, later, (row) => String(row.provider_event_id).startsWith('cainiao:'))).toBe(false);
+      // A provider's copy of the delivery within the hour before the scan holds it too.
+      expect(movedAfterDelivery('delivered', 'in_transit', [...rows,
+        { provider_event_id: 'unknown:3', stage: 'delivered', occurred_at: '2026-10-01T21:00:00Z' }], later, own)).toBe(false);
+      // An early stage is a notice, and a return or a problem has its own rule.
+      for (const stage of ['registered', 'accepted', 'returned', 'exception', null]) {
+        expect(movedAfterDelivery('delivered', stage, rows, later, own)).toBe(false);
+      }
+      expect(movedAfterDelivery('returned', 'in_transit', rows, later, own)).toBe(false);
+      expect(movedAfterDelivery('delivered', 'in_transit', [], later, own)).toBe(false);
+    });
+
   describe('a return on its way back', () => {
     // A parcel the carrier could not deliver and sent back; the number, wording and clocks are invented.
     const trip = [
@@ -2628,11 +2678,12 @@ describe('TrackingSyncService', () => {
       expect(reread).toMatchObject({ current_stage: 'failed_attempt', last_status_text: attempt.description });
       expect(reread.stages).not.toContain('delivered');
 
-      // A later scan of another stage leaves the delivery its scan still reads.
+      // A later scan of another stage, logged within the hour, leaves the delivery its scan still reads (one well after
+      // it takes the parcel on its way again: `movedAfterDelivery`).
       const later = parcel();
       await later('2026-10-30T12:00:00Z', answer('delivered'));
       expect(await later('2026-10-31T06:00:00Z', answer('delivered',
-        { time: '2026-10-31T09:00:00+05:30', description: 'In transit', stage: 'in_transit' })))
+        { time: '2026-10-30T15:50:00+05:30', description: 'In transit', stage: 'in_transit' })))
         .toMatchObject({ current_stage: 'delivered', last_status_text: attempt.description });
       // So does an answer that reads it again beside a delivery of its own, or leaves another delivered row out.
       const delivery = { time: '2026-10-30T17:00:00+05:30', description: 'Delivered', stage: 'delivered' };

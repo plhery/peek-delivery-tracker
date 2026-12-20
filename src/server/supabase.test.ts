@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { databaseCall, STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, SupabaseUserClient, TRACKING_FAMILIES } from './supabase';
+import { databaseCall, readerCheck, STORED_EVENT_IDENTITIES, SupabaseError, SupabaseServiceClient, SupabaseUserClient, TRACKING_FAMILIES } from './supabase';
 import { postgrestTables } from '../test/postgrest';
 import { ASSISTANT_NOTE_EMBED, NOTE_EMBED } from './parcelNotes';
 import type { JsonObject } from './types';
@@ -1792,5 +1792,40 @@ describe('how a parcel came in', () => {
     expect(request).toHaveBeenCalledExactlyOnceWith('/rest/v1/packages?id=eq.parcel&one_off=eq.true&carrier_named_by=is.null', {
       method: 'PATCH', body: { carrier_named_by: 'format' }, prefer: 'return=minimal',
     });
+  });
+});
+
+describe('checks a reader waits for', () => {
+  const service = () => new SupabaseServiceClient('https://database.example', 'service-key');
+  const params = (path: string) => new URL(`https://database.example${path}`).searchParams;
+  const queuedAt = '2026-10-02T10:34:00+00:00';
+  const startedAt = '2026-10-02T10:34:30+00:00';
+
+  it('reads an opening\'s check from when it was queued, and a refresh\'s only while it runs, from when it started', () => {
+    expect(readerCheck({ reason: 'opened', state: 'queued', requested_at: queuedAt })).toEqual({ since: queuedAt, reason: 'opened' });
+    expect(readerCheck({ reason: 'opened', state: 'running', requested_at: queuedAt, started_at: startedAt }))
+      .toEqual({ since: queuedAt, reason: 'opened' });
+    expect(readerCheck({ reason: 'refresh', state: 'running', requested_at: queuedAt, started_at: startedAt }))
+      .toEqual({ since: startedAt, reason: 'refresh' });
+    // A refresh's parcels take turns: one waiting its turn shows nothing yet.
+    expect(readerCheck({ reason: 'refresh', state: 'queued', requested_at: queuedAt })).toBeNull();
+    expect(readerCheck({ reason: 'opened', state: 'succeeded', requested_at: queuedAt })).toBeNull();
+    expect(readerCheck({ reason: 'release', state: 'running', requested_at: queuedAt, started_at: startedAt })).toBeNull();
+  });
+
+  it('asks the database for those alone, and reads each as readerCheck does', async () => {
+    const client = service();
+    const request = vi.spyOn(client, 'request').mockImplementation(postgrestTables({ sync_jobs: [
+      { id: 'opened', package_id: 'a', user_id: 'owner', reason: 'opened', state: 'queued', requested_at: queuedAt, started_at: null },
+      { id: 'refresh', package_id: 'b', user_id: 'owner', reason: 'refresh', state: 'running', requested_at: queuedAt, started_at: startedAt },
+    ] }));
+    await expect(client.readerChecksUnderWay('owner', new Date('2026-10-02T10:25:00Z'))).resolves.toEqual([
+      { packageId: 'a', jobId: 'opened', since: queuedAt, reason: 'opened' },
+      { packageId: 'b', jobId: 'refresh', since: startedAt, reason: 'refresh' },
+    ]);
+    const read = params(String(request.mock.calls[0]![0]));
+    expect(read.get('state')).toBe('in.(queued,running)');
+    expect(read.get('or')).toBe('(reason.eq.opened,and(reason.eq.refresh,state.eq.running))');
+    expect(read.get('requested_at')).toBe('gt.2026-10-02T10:25:00.000Z');
   });
 });

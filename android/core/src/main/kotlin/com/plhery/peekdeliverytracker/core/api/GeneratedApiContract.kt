@@ -11432,6 +11432,7 @@ data class Parcel(
     @SerialName("last_synced_at") val lastSyncedAt: String? = null,
     @SerialName("checked_at") val checkedAt: String? = null,
     @SerialName("checking_since") val checkingSince: String? = null,
+    @SerialName("checking_reason") val checkingReason: CheckingReason? = null,
     @SerialName("sync_status") val syncStatus: SyncStatus,
     @SerialName("sync_error") val syncError: String? = null,
     @SerialName("tracking_url") val trackingUrl: String? = null,
@@ -11528,6 +11529,17 @@ data class OpeningCheck(
     val packageId: UUID,
     val jobId: UUID,
 )
+
+@Serializable
+enum class CheckingReason(val rawValue: String) {
+    @SerialName("opened") Opened("opened"),
+    @SerialName("refresh") Refresh("refresh"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): CheckingReason? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
 
 @Serializable
 data class CreatePackageResponse(
@@ -12077,6 +12089,7 @@ data class PublicPackage(
     @SerialName("last_synced_at") val lastSyncedAt: String? = null,
     @SerialName("checked_at") val checkedAt: String? = null,
     @SerialName("checking_since") val checkingSince: String? = null,
+    @SerialName("checking_reason") val checkingReason: CheckingReason? = null,
     @SerialName("sync_status") val syncStatus: SyncStatus,
     @SerialName("sync_error") val syncError: String? = null,
     @SerialName("tracking_url") val trackingUrl: String? = null,

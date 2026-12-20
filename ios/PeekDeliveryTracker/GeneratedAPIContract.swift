@@ -11399,6 +11399,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
     var lastSyncedAt: String? = nil
     var checkedAt: String? = nil
     var checkingSince: String? = nil
+    var checkingReason: CheckingReason? = nil
     var syncStatus: SyncStatus
     var syncError: String? = nil
     var trackingURL: String? = nil
@@ -11444,6 +11445,7 @@ struct Parcel: Codable, Equatable, Hashable, Sendable, Identifiable {
         case lastSyncedAt
         case checkedAt
         case checkingSince
+        case checkingReason
         case syncStatus
         case syncError
         case trackingURL = "trackingUrl"
@@ -11553,6 +11555,13 @@ struct OpeningCheck: Codable, Equatable, Hashable, Sendable {
         case packageID = "packageId"
         case jobID = "jobId"
     }
+}
+
+enum CheckingReason: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case opened
+    case refresh
+
+    var id: String { rawValue }
 }
 
 struct CreatePackageResponse: Codable, Equatable, Hashable, Sendable {
@@ -12161,6 +12170,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
     var lastSyncedAt: String? = nil
     var checkedAt: String? = nil
     var checkingSince: String? = nil
+    var checkingReason: CheckingReason? = nil
     var syncStatus: SyncStatus
     var syncError: String? = nil
     var trackingURL: String? = nil
@@ -12194,6 +12204,7 @@ struct PublicPackage: Codable, Equatable, Hashable, Sendable, Identifiable {
         case lastSyncedAt
         case checkedAt
         case checkingSince
+        case checkingReason
         case syncStatus
         case syncError
         case trackingURL = "trackingUrl"
@@ -13437,6 +13448,7 @@ extension Parcel {
         lastSyncedAt = try values.decodeIfPresent(String.self, forKey: .lastSyncedAt)
         checkedAt = try values.decodeIfPresent(String.self, forKey: .checkedAt)
         checkingSince = try values.decodeIfPresent(String.self, forKey: .checkingSince)
+        checkingReason = try values.decodeIfPresent(CheckingReason.self, forKey: .checkingReason)
         syncStatus = try values.decode(SyncStatus.self, forKey: .syncStatus)
         syncError = try values.decodeIfPresent(String.self, forKey: .syncError)
         trackingURL = try values.decodeIfPresent(String.self, forKey: .trackingURL)
@@ -13530,6 +13542,7 @@ extension PublicPackage {
         lastSyncedAt = try values.decodeIfPresent(String.self, forKey: .lastSyncedAt)
         checkedAt = try values.decodeIfPresent(String.self, forKey: .checkedAt)
         checkingSince = try values.decodeIfPresent(String.self, forKey: .checkingSince)
+        checkingReason = try values.decodeIfPresent(CheckingReason.self, forKey: .checkingReason)
         syncStatus = try values.decode(SyncStatus.self, forKey: .syncStatus)
         syncError = try values.decodeIfPresent(String.self, forKey: .syncError)
         trackingURL = try values.decodeIfPresent(String.self, forKey: .trackingURL)

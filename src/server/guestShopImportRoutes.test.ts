@@ -55,7 +55,7 @@ beforeEach(() => {
   vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
   vi.spyOn(SupabaseServiceClient.prototype, 'updatePackage').mockResolvedValue(undefined);
   vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
-  vi.spyOn(SupabaseServiceClient.prototype, 'openingCheckUnderWay').mockResolvedValue(null);
+  vi.spyOn(SupabaseServiceClient.prototype, 'readerCheckUnderWay').mockResolvedValue(null);
   vi.spyOn(SupabaseServiceClient.prototype, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
   vi.spyOn(SupabaseServiceClient.prototype, 'claimAllowanceReport').mockResolvedValue(true);
 });

@@ -2,31 +2,24 @@ import 'server-only';
 
 import { wakeSyncWorker } from './background';
 import { captureOperationalError } from './observability';
-import { SupabaseError, type SupabaseServiceClient, type SupabaseUserClient } from './supabase';
+import { readerCheck, SupabaseError, type ReaderCheck, type SupabaseServiceClient, type SupabaseUserClient } from './supabase';
 import { accountOnScreen, openingChecks } from './trackingSync';
-
-/** A check an opening of the account's apps queued, or found queued or under way, for one of its parcels. */
-export interface OpeningCheck {
-  packageId: string;
-  jobId: string;
-  /** When it was queued: the parcel's checking_since. */
-  since: string;
-}
 
 /** How long a queued opening check counts as under way. One still waiting by then is left to the scheduled run. */
 export const UNDER_WAY_MS = 10 * 60_000;
 
 /**
- * The checks the account's apps are waiting for: those this read queues (recordOpening), unless it comes from an app
- * or page out of sight, and those an earlier opening queued that are still queued or running. A read out of sight
- * reports these without starting any, so an app can follow them without asking for more. Empty when the read fails.
+ * The checks the account's apps are waiting for (readerCheck): those this read queues (recordOpening), unless it comes
+ * from an app or page out of sight, those an earlier opening queued that are still queued or running, and a refresh's
+ * that is running. A read out of sight reports these without starting any, so an app can follow them without asking
+ * for more. Empty when the read fails.
  */
 export async function openingChecksFor(client: SupabaseUserClient, service: SupabaseServiceClient, userId: string,
-  hidden: boolean, now = new Date()): Promise<OpeningCheck[]> {
+  hidden: boolean, now = new Date()): Promise<ReaderCheck[]> {
   const queued = hidden ? [] : await recordOpening(client, service, userId, now);
-  let underWay: OpeningCheck[] = [];
+  let underWay: ReaderCheck[] = [];
   try {
-    underWay = await service.openingChecksUnderWay(userId, new Date(now.getTime() - UNDER_WAY_MS));
+    underWay = await service.readerChecksUnderWay(userId, new Date(now.getTime() - UNDER_WAY_MS));
   } catch (error) {
     if (!(error instanceof SupabaseError)) throw error;
     captureOperationalError(error, { component: 'packages', operation: 'read_opening_checks' });
@@ -44,7 +37,7 @@ export async function openingChecksFor(client: SupabaseUserClient, service: Supa
  * The parcels are still served when any of this fails.
  */
 export async function recordOpening(client: SupabaseUserClient, service: SupabaseServiceClient, userId: string,
-  now = new Date()): Promise<OpeningCheck[]> {
+  now = new Date()): Promise<ReaderCheck[]> {
   // Read before the opening is recorded, which moves it.
   let openedAt: Date | null | undefined;
   try {
@@ -61,14 +54,14 @@ export async function recordOpening(client: SupabaseUserClient, service: Supabas
   }
   if (openedAt === undefined || accountOnScreen(openedAt, now)) return [];
   try {
-    const checks: OpeningCheck[] = [];
+    const checks: ReaderCheck[] = [];
     for (const parcel of openingChecks(await service.listOpenAccountPackages(userId), now)) {
       const packageId = String(parcel.id);
-      // Queued, or one already queued or under way for the parcel, which a reader can follow alike.
+      // Queued, or one already queued or under way for the parcel, which a reader can follow alike: a refresh's only
+      // once it runs (readerCheck).
       const { row } = await service.enqueueSyncJob({ userId, packageId, reason: 'opened' });
-      if (typeof row.id === 'string') {
-        checks.push({ packageId, jobId: row.id, since: typeof row.requested_at === 'string' ? row.requested_at : now.toISOString() });
-      }
+      const check = readerCheck(row);
+      if (typeof row.id === 'string' && check) checks.push({ packageId, jobId: row.id, ...check });
     }
     if (checks.length > 0) wakeSyncWorker();
     return checks;

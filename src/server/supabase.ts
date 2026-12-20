@@ -171,6 +171,39 @@ export interface LostScheduledRun {
   checkIn: { checkInId: string; monitorSlug: string; startedAt: number };
 }
 
+/** Why a reader waits for a parcel's check: the apps or a link opened (`opened`), or someone refreshed (`refresh`). */
+export type CheckReason = 'opened' | 'refresh';
+
+/** A check a reader waits for, as the parcel's checking_since and checking_reason say. */
+export interface UnderWay {
+  since: string;
+  reason: CheckReason;
+}
+
+/** A check a reader waits for, of one of the account's parcels, with its sync job. */
+export interface ReaderCheck extends UnderWay {
+  packageId: string;
+  jobId: string;
+}
+
+/** The sync jobs readerCheck may read as a check a reader waits for. */
+const UNDER_WAY = { state: 'in.(queued,running)', or: '(reason.eq.opened,and(reason.eq.refresh,state.eq.running))' };
+
+/**
+ * The check a reader waits for that a sync job is, or null: one an opening queued while it is queued or running, since
+ * it was queued, and one a refresh queued while it runs, since it started. A refresh queues each parcel of the list,
+ * which take turns, so only the one under way shows.
+ */
+export function readerCheck(row: JsonObject): UnderWay | null {
+  if (row.reason === 'opened' && (row.state === 'queued' || row.state === 'running') && typeof row.requested_at === 'string') {
+    return { since: row.requested_at, reason: 'opened' };
+  }
+  if (row.reason === 'refresh' && row.state === 'running' && typeof row.started_at === 'string') {
+    return { since: row.started_at, reason: 'refresh' };
+  }
+  return null;
+}
+
 function query(
   entries: ReadonlyArray<readonly [string, string]> | Record<string, string>,
 ): string {
@@ -1636,22 +1669,28 @@ export class SupabaseServiceClient extends SupabaseClient {
       [['user_id', `eq.${userId}`], ['one_off', 'is.false'], ['archived_at', 'is.null']]);
   }
 
-  /** The account's checks an opening queued (openingChecks.ts) that are still queued or running, queued after `since`. */
-  async openingChecksUnderWay(userId: string, since: Date): Promise<{ packageId: string; jobId: string; since: string }[]> {
+  /**
+   * The account's checks a reader waits for (readerCheck), queued after `since`: those an opening queued
+   * (openingChecks.ts) and those a refresh queued that are running.
+   */
+  async readerChecksUnderWay(userId: string, since: Date): Promise<ReaderCheck[]> {
     return rows(await this.request(`/rest/v1/sync_jobs?${query({
-      select: 'id,package_id,requested_at', user_id: `eq.${userId}`, reason: 'eq.opened', state: 'in.(queued,running)',
+      select: 'id,package_id,reason,state,requested_at,started_at', user_id: `eq.${userId}`, ...UNDER_WAY,
       requested_at: `gt.${since.toISOString()}`, order: 'requested_at.desc', limit: '20',
-    })}`)).flatMap((row) => typeof row.id === 'string' && typeof row.package_id === 'string'
-      && typeof row.requested_at === 'string' ? [{ packageId: row.package_id, jobId: row.id, since: row.requested_at }] : []);
+    })}`)).flatMap((row) => {
+      const check = readerCheck(row);
+      return check && typeof row.id === 'string' && typeof row.package_id === 'string'
+        ? [{ packageId: row.package_id, jobId: row.id, ...check }] : [];
+    });
   }
 
-  /** When the parcel's check an opening queued was queued, while it is queued or running and was queued after `since`. */
-  async openingCheckUnderWay(packageId: string, since: Date): Promise<string | null> {
+  /** The parcel's check a reader waits for (readerCheck), queued after `since`, or null when there is none. */
+  async readerCheckUnderWay(packageId: string, since: Date): Promise<UnderWay | null> {
     const row = rows(await this.request(`/rest/v1/sync_jobs?${query({
-      select: 'requested_at', dedupe_key: `eq.package:${packageId}`, reason: 'eq.opened', state: 'in.(queued,running)',
+      select: 'reason,state,requested_at,started_at', dedupe_key: `eq.package:${packageId}`, ...UNDER_WAY,
       requested_at: `gt.${since.toISOString()}`, limit: '1',
     })}`))[0];
-    return typeof row?.requested_at === 'string' ? row.requested_at : null;
+    return row ? readerCheck(row) : null;
   }
 
   /** When the account's apps last read its parcels (record_account_opened), or null if they never did. */
@@ -2945,7 +2984,7 @@ export class SupabaseServiceClient extends SupabaseClient {
 
     const params = query({
       // The reason too: a reader's check takes over one a link queued (below).
-      select: 'id,user_id,package_id,kind,state,priority,requested_at,reason',
+      select: 'id,user_id,package_id,kind,state,priority,requested_at,started_at,reason',
       dedupe_key: `eq.${dedupeKey}`,
       limit: '1',
     });

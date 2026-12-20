@@ -601,6 +601,19 @@ export function isRefreshDue(parcel: JsonObject, now: Date): boolean {
 }
 
 /**
+ * The order a refresh of the whole list queues its parcels in, which take turns as checks of one account: out for
+ * delivery first, then the others on their way, delivered or returned ones last, each the longest unchecked first.
+ */
+export function refreshOrder<Parcel extends JsonObject>(parcels: Parcel[]): Parcel[] {
+  const rank = (parcel: JsonObject) => parcel.current_stage === 'out_for_delivery' ? 0
+    : parcel.current_stage === 'delivered' || parcel.current_stage === 'returned' ? 2 : 1;
+  const checked = (parcel: JsonObject) => Date.parse(String(parcel.last_synced_at ?? '')) || 0;
+  return parcels.map((parcel, index) => ({ parcel, index }))
+    .sort((a, b) => rank(a.parcel) - rank(b.parcel) || checked(a.parcel) - checked(b.parcel) || a.index - b.index)
+    .map(({ parcel }) => parcel);
+}
+
+/**
  * The least interval between two checks of the carrier that paces the parcel (`pacedBy`), after a failed one, and
  * while the parcel is out for delivery.
  */

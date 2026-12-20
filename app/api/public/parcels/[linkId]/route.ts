@@ -19,7 +19,7 @@ import {
 } from '../../../../../src/server/publicParcels';
 import { loadAppNotices, peekApp, servedAppNotice } from '../../../../../src/server/appNotices';
 import { loadCarrierOutages } from '../../../../../src/server/carrierOutages';
-import { SupabaseError } from '../../../../../src/server/supabase';
+import { readerCheck, SupabaseError, type UnderWay } from '../../../../../src/server/supabase';
 import { isOpenedParcelSyncDue, isRefreshDue } from '../../../../../src/server/trackingSync';
 import { UNDER_WAY_MS } from '../../../../../src/server/openingChecks';
 import type { JsonObject } from '../../../../../src/server/types';
@@ -56,10 +56,10 @@ function refreshable(parcel: JsonObject, now: Date): boolean {
  * background does not keep the parcel's checks at the pace of one on screen.
  * The owner's refresh (`refresh=true`) queues a check before it is due, at most
  * every 2 minutes, whatever the carrier's interval between scheduled checks.
- * While the check an opening queued is queued or running, for up to 10 minutes,
- * the parcel carries `checking_since`, on reads out of sight too, and the page
- * shows it being checked. Not before the parcel's first check, which the page
- * shows its own way.
+ * While the check an opening queued is queued or running, or the owner's refresh
+ * runs, for up to 10 minutes, the parcel carries `checking_since` and
+ * `checking_reason`, on reads out of sight too, and the page shows it being
+ * checked. Not before the parcel's first check, which the page shows its own way.
  */
 export const GET = apiRoute<LinkParameters>(async (context) => {
   const { linkId } = await context.route.params;
@@ -82,7 +82,7 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
   // The owner's device says which delivery postcode it keeps, before any check it queues reads it.
   if (found.link.owner === true) await keepDevicePostcode(service, linkId, keyHash, context.request);
   let checkQueued = false;
-  let checkingSince: string | null = null;
+  let checking: UnderWay | null = null;
   const now = new Date();
   const due = !hidden && found.package.one_off === true && isOpenedParcelSyncDue(found.package, now);
   const rechecked = found.package.one_off === true && found.package.last_synced_at != null;
@@ -94,8 +94,8 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
       // Queued, or one already queued or under way for the parcel.
       const { row } = await service.enqueueSyncJob({ packageId: String(found.package.id), reason: forced ? 'refresh' : 'opened' });
       checkQueued = true;
-      if (due && rechecked && row.reason === 'opened' && typeof row.requested_at === 'string'
-        && (row.state === 'queued' || row.state === 'running')) checkingSince = row.requested_at;
+      // The owner's refresh shows once it runs, on a read that follows.
+      if (rechecked) checking = readerCheck(row);
       wakeSyncWorker();
     } catch (error) {
       // The parcel is still readable; the next read asks again.
@@ -103,7 +103,7 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
     }
   } else if (rechecked) {
     try {
-      checkingSince = await service.openingCheckUnderWay(String(found.package.id), new Date(now.getTime() - UNDER_WAY_MS));
+      checking = await service.readerCheckUnderWay(String(found.package.id), new Date(now.getTime() - UNDER_WAY_MS));
     } catch (error) {
       // The parcel reads as if no check were under way.
       if (!(error instanceof SupabaseError)) throw error;
@@ -112,7 +112,8 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
   recordPublicParcelRead('ok');
   const notice = servedAppNotice(app, context.request);
   return json({
-    ...publicParcelResponse(checkingSince ? { ...found, package: { ...found.package, checking_since: checkingSince } } : found,
+    ...publicParcelResponse(checking
+      ? { ...found, package: { ...found.package, checking_since: checking.since, checking_reason: checking.reason } } : found,
       parcelAlerts(service), { inputs: clientInputs(context.request) }),
     ...(checkQueued ? { checkQueued } : {}),
     ...(notice ? { notice } : {}),

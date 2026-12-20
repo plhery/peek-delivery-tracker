@@ -174,7 +174,7 @@ beforeEach(() => {
   wake = vi.spyOn(background, 'wakeSyncWorker').mockImplementation(() => undefined);
   vi.spyOn(SupabaseServiceClient.prototype, 'updatePackage').mockResolvedValue(undefined);
   enqueue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
-  vi.spyOn(SupabaseServiceClient.prototype, 'openingCheckUnderWay').mockResolvedValue(null);
+  vi.spyOn(SupabaseServiceClient.prototype, 'readerCheckUnderWay').mockResolvedValue(null);
   vi.spyOn(SupabaseServiceClient.prototype, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
   vi.spyOn(SupabaseServiceClient.prototype, 'claimAllowanceReport').mockResolvedValue(true);
 });
@@ -774,7 +774,7 @@ describe('reading a parcel link', () => {
     ]) {
       vi.restoreAllMocks();
       vi.spyOn(console, 'log').mockImplementation(() => undefined);
-      vi.spyOn(SupabaseServiceClient.prototype, 'openingCheckUnderWay').mockResolvedValue(null);
+      vi.spyOn(SupabaseServiceClient.prototype, 'readerCheckUnderWay').mockResolvedValue(null);
       const queued = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob');
       find({}, parcel);
       const quiet = await open();
@@ -856,15 +856,23 @@ describe('reading a parcel link', () => {
     const due = await (await open()).json();
     expect(due.checkQueued).toBe(true);
     expect(due.package.checking_since).toBe('2026-10-02T10:34:58+00:00');
+    expect(due.package.checking_reason).toBe('opened');
 
     // Out of sight the read starts nothing, and finds the check under way.
-    const underWay = vi.spyOn(SupabaseServiceClient.prototype, 'openingCheckUnderWay').mockResolvedValue('2026-10-02T10:34:58+00:00');
+    const underWay = vi.spyOn(SupabaseServiceClient.prototype, 'readerCheckUnderWay')
+      .mockResolvedValue({ since: '2026-10-02T10:34:58+00:00', reason: 'opened' });
     const hidden = await (await read(new NextRequest(`https://delivery.example/api/public/parcels/${linkId}?hidden=true`, {
       headers: { 'x-real-ip': nextIp() },
     }), route(linkId))).json();
     expect(underWay).toHaveBeenCalledExactlyOnceWith(packageId, new Date('2026-10-02T10:25:00Z'));
     expect(hidden).not.toHaveProperty('checkQueued');
     expect(hidden.package.checking_since).toBe('2026-10-02T10:34:58+00:00');
+
+    // The owner's refresh shows once it runs, from when it started.
+    find({}, { last_synced_at: '2026-10-02T10:35:00+00:00' });
+    underWay.mockResolvedValue({ since: '2026-10-02T10:34:59+00:00', reason: 'refresh' });
+    const refreshing = await (await open()).json();
+    expect(refreshing.package).toMatchObject({ checking_since: '2026-10-02T10:34:59+00:00', checking_reason: 'refresh' });
 
     // Once it ends, or before the parcel's first check, nothing is marked.
     underWay.mockResolvedValue(null);

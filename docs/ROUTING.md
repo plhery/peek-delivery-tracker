@@ -738,6 +738,11 @@ list names it in `checking` for the apps to follow and marks its parcel's `check
 up to 45 seconds and reload the list as one ends; meanwhile the parcel's status words shimmer, and if its last check
 didn't move, the card says how long ago it was checked and the page that the carrier didn't answer
 ([parcelCheck.ts](../src/lib/parcelCheck.ts), [ParcelChecks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelChecks.kt), [ParcelChecks.swift](../ios/PeekDeliveryTracker/ParcelChecks.swift)). A parcel at any other stage changes over hours, and the next run takes it.
+A refresh of the list queues its parcels in the order its checks take turns, as checks of one account do: out for
+delivery first, then the others on their way, delivered or returned ones last, each the longest unchecked first
+([route.ts](../app/api/sync/route.ts)). While one of a refresh's checks runs, every read of the list names it in
+`checking` and marks its parcel's `checking_since`, from when it started, so the parcel shows it being checked as
+above; one waiting its turn shows nothing yet. `checking_reason` says which marked it (`opened` or `refresh`).
 A lookup's link page queues a check of its parcel as it opens when one is due. Until it ends, for up to 10 minutes,
 each read of the link marks the parcel's `checking_since`, reads out of sight included, unless the parcel was never
 checked before; the web page and the apps' link sheets read again from 2 seconds on and show the check as a
@@ -745,7 +750,8 @@ parcel page does. So do the apps' lists and pages of the parcels followed withou
 again from 2 seconds on while it is checked ([DeviceParcels.swift](../ios/PeekDeliveryTracker/DeviceParcels.swift),
 [DeviceParcels.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/DeviceParcels.kt), [ParcelLinks.swift](../ios/PeekDeliveryTracker/ParcelLinks.swift), [ParcelLinks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelLinks.kt)).
 A lookup's owner refreshing its page (`refresh=true` with the owner key) checks it before it is
-due, once its last check is 2 minutes old, as an account's refresh does.
+due, once its last check is 2 minutes old, as an account's refresh does, and the link's reads mark that check
+while it runs.
 
 **Out for delivery**, the news is the delivery. A carrier's own adapter is cheap and as
 fresh as the carrier, so a parcel it answers for is checked every 2 minutes while it is on

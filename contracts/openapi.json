@@ -167732,7 +167732,11 @@
           "checking_since": {
             "type": "string",
             "format": "date-time",
-            "description": "Set while a check the reader is waiting for is queued or running: the one opening the apps queued for this parcel (the list's checking), only when its shown state is older than its on-screen cadence. When it was queued. Absent otherwise, so a parcel that isn't being re-checked reads as before. Once it clears, checked_at at or after it means a source answered; last_synced_at at or after it with checked_at before it means none did."
+            "description": "Set while a check the reader is waiting for is under way: the one opening the apps queued for this parcel (the list's checking), only when its shown state is older than its on-screen cadence, from when it was queued; or a refresh's, while it runs, from when it started. A refresh queues each parcel of the list, which take turns, so only the one under way is marked. Absent otherwise, so a parcel that isn't being re-checked reads as before. Once it clears, checked_at at or after it means a source answered; last_synced_at at or after it with checked_at before it means none did."
+          },
+          "checking_reason": {
+            "$ref": "#/components/schemas/CheckingReason",
+            "description": "Why the reader waits for the check checking_since marks, present with it: the apps or the link opened (opened), or someone refreshed (refresh). The apps count the checks they show by it."
           },
           "sync_status": {
             "$ref": "#/components/schemas/SyncStatus"
@@ -168525,7 +168529,7 @@
           "checking": {
             "type": "array",
             "maxItems": 20,
-            "description": "The checks the account's apps are waiting for: opened after more than 15 minutes out of sight, they get the parcels out for delivery or expected today that are due for a check checked first, at most five at a time. Each check this read queued, or that an earlier read queued and is still queued or running, on a read with hidden=true too, which starts none. Follow each at GET /api/sync/jobs; its parcel's checking_since is set until it ends. Absent when there is none.",
+            "description": "The checks the account's apps are waiting for: opened after more than 15 minutes out of sight, they get the parcels out for delivery or expected today that are due for a check checked first, at most five at a time. Each check this read queued, or that an earlier read queued and is still queued or running, and a refresh's that is running, on a read with hidden=true too, which starts none. Follow each at GET /api/sync/jobs; its parcel's checking_since is set until it ends. Absent when there is none.",
             "items": {
               "$ref": "#/components/schemas/OpeningCheck"
             }
@@ -168550,6 +168554,14 @@
             "description": "The check's sync job, at GET /api/sync/jobs."
           }
         }
+      },
+      "CheckingReason": {
+        "type": "string",
+        "enum": [
+          "opened",
+          "refresh"
+        ],
+        "description": "Why a reader waits for a parcel's check: the apps or a link opened (opened), or someone refreshed (refresh)."
       },
       "CreatePackageResponse": {
         "type": "object",
@@ -170401,7 +170413,11 @@
           "checking_since": {
             "type": "string",
             "format": "date-time",
-            "description": "Set while the check that opening the link queued is queued or running, for up to 10 minutes, on reads out of sight too: when it was queued. Absent before the parcel's first check, for a wrapped gift, and otherwise, so a parcel that isn't being re-checked reads as before. Once it clears, checked_at at or after it means a source answered; last_synced_at at or after it with checked_at before it means none did."
+            "description": "Set while the check that opening the link queued is queued or running, or the owner's refresh runs, for up to 10 minutes, on reads out of sight too: when it was queued, or when the refresh started. Absent before the parcel's first check, for a wrapped gift, and otherwise, so a parcel that isn't being re-checked reads as before. Once it clears, checked_at at or after it means a source answered; last_synced_at at or after it with checked_at before it means none did."
+          },
+          "checking_reason": {
+            "$ref": "#/components/schemas/CheckingReason",
+            "description": "Why the reader waits for the check checking_since marks, present with it: the apps or the link opened (opened), or someone refreshed (refresh). The apps count the checks they show by it."
           },
           "sync_status": {
             "$ref": "#/components/schemas/SyncStatus"

@@ -11,14 +11,19 @@ vi.mock('./background', () => ({ wakeSyncWorker: vi.fn() }));
 const userId = '5e000000-0000-4000-a000-000000000011';
 const jobId = '5e000000-0000-4000-a000-000000000019';
 const now = new Date('2026-09-09T10:35:00Z');
-// A carrier whose catalog spaces its checks 30 minutes apart, checked 3 minutes ago, 1 minute ago and never.
+// A carrier whose catalog spaces its checks 30 minutes apart, checked 3 minutes ago and 1 minute ago, a parcel never
+// checked, one delivered and one out for delivery.
 const parcels = [
-  { id: '5e000000-0000-4000-a000-000000000012', carrier: 'usps', tracking_number: '9400100000000000000000',
+  { id: '5e000000-0000-4000-a000-000000000012', carrier: 'usps', tracking_number: '9400100000000000000000', current_stage: 'in_transit',
     archived_at: null, last_synced_at: '2026-09-09T10:32:00Z', sync_status: 'ok' },
-  { id: '5e000000-0000-4000-a000-000000000013', carrier: 'usps', tracking_number: '9400100000000000000001',
+  { id: '5e000000-0000-4000-a000-000000000013', carrier: 'usps', tracking_number: '9400100000000000000001', current_stage: 'in_transit',
     archived_at: null, last_synced_at: '2026-09-09T10:34:00Z', sync_status: 'ok' },
-  { id: '5e000000-0000-4000-a000-000000000014', carrier: 'dhl', tracking_number: '1234560891',
+  { id: '5e000000-0000-4000-a000-000000000014', carrier: 'dhl', tracking_number: '1234560891', current_stage: 'pending',
     archived_at: null, last_synced_at: null, sync_status: null },
+  { id: '5e000000-0000-4000-a000-000000000015', carrier: 'dhl', tracking_number: '1234560892', current_stage: 'delivered',
+    archived_at: null, last_synced_at: '2026-09-09T09:00:00Z', sync_status: 'ok' },
+  { id: '5e000000-0000-4000-a000-000000000016', carrier: 'dhl', tracking_number: '1234560893', current_stage: 'out_for_delivery',
+    archived_at: null, last_synced_at: '2026-09-09T10:30:00Z', sync_status: 'ok' },
 ];
 
 function call(handler: typeof refreshOne, url: string, id = '') {
@@ -48,7 +53,8 @@ it('refreshing the list queues every parcel whose last check is 2 minutes old, w
   const response = await call(refreshAll, 'https://delivery.example/api/sync');
   expect(response.status).toBe(202);
   expect(await response.json()).toEqual({ queued: true, pending: 0, jobIds: [jobId] });
-  expect(enqueue.mock.calls.map(([job]) => job.packageId)).toEqual([parcels[0].id, parcels[2].id]);
+  // In the order they take turns: out for delivery, the others on their way, the longest unchecked first, delivered last.
+  expect(enqueue.mock.calls.map(([job]) => job.packageId)).toEqual([parcels[4].id, parcels[2].id, parcels[0].id, parcels[3].id]);
 });
 
 it('refreshing a parcel checked in the last 2 minutes queues nothing', async () => {

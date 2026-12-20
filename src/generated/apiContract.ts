@@ -161893,6 +161893,7 @@ export interface ApiPackageRow {
   "last_synced_at": string | null;
   "checked_at"?: string;
   "checking_since"?: string;
+  "checking_reason"?: ApiCheckingReason;
   "sync_status": ApiSyncStatus;
   "sync_error": string | null;
   "tracking_url": string | null;
@@ -162041,6 +162042,8 @@ export interface ApiOpeningCheck {
   "packageId": string;
   "jobId": string;
 }
+
+export type ApiCheckingReason = "opened" | "refresh";
 
 export interface ApiCreatePackageResponse {
   "package": ApiPackageRow;
@@ -162453,6 +162456,7 @@ export interface ApiPublicPackage {
   "last_synced_at": string | null;
   "checked_at"?: string;
   "checking_since"?: string;
+  "checking_reason"?: ApiCheckingReason;
   "sync_status": ApiSyncStatus;
   "sync_error": string | null;
   "tracking_url": string | null;

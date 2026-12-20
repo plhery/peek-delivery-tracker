@@ -14,7 +14,8 @@ export const runtime = 'nodejs';
  * Lists the account's parcels and records that its apps read them, unless the read comes from an app or page out of
  * sight (`hidden=true`): their parcels are checked at the pace of ones on screen only while someone looks. Opened after
  * a while away, the apps get the parcels out for delivery or expected today checked first: each such check queued or
- * under way is in `checking` and marks its parcel's `checking_since` (openingChecks.ts), on hidden reads too.
+ * under way, and a refresh's while it runs, is in `checking` and marks its parcel's `checking_since` and
+ * `checking_reason` (openingChecks.ts), on hidden reads too.
  */
 export const GET = apiRoute(async (context) => {
   const search = new URL(context.request.url).searchParams;
@@ -29,10 +30,13 @@ export const GET = apiRoute(async (context) => {
     // The parcels are still readable when this fails; the next read records it.
     openingChecksFor(client, service, requireUser(context).id, search.get('hidden') === 'true'),
   ]);
-  const since = new Map(checking.map((check) => [check.packageId, check.since]));
+  const underWay = new Map(checking.map((check) => [check.packageId, check]));
   const inputs = clientInputs(context.request);
-  const served = packages.map((row) => withEventPlaces(withSuggestedInputs(
-    since.has(String(row.id)) ? { ...row, checking_since: since.get(String(row.id)) } : row, inputs), { destination: true }));
+  const served = packages.map((row) => {
+    const check = underWay.get(String(row.id));
+    return withEventPlaces(withSuggestedInputs(
+      check ? { ...row, checking_since: check.since, checking_reason: check.reason } : row, inputs), { destination: true });
+  });
   // With its archived parcels, the list holds every delivery the usual town is worked out from.
   const notice = servedAppNotice(app, context.request);
   return json({

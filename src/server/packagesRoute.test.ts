@@ -35,7 +35,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseServiceClient.prototype, 'markAddedBy').mockResolvedValue(undefined);
   // The account's apps were open a moment ago: the read brings no check forward.
   vi.spyOn(SupabaseServiceClient.prototype, 'accountOpenedAt').mockResolvedValue(new Date());
-  vi.spyOn(SupabaseServiceClient.prototype, 'openingChecksUnderWay').mockResolvedValue([]);
+  vi.spyOn(SupabaseServiceClient.prototype, 'readerChecksUnderWay').mockResolvedValue([]);
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
@@ -113,21 +113,21 @@ describe('opened after a while away', () => {
       .mockResolvedValue([open(parcel.id), open(expectedId, { expected_delivery: deliveryToday(open(expectedId), new Date()) })]);
     const requestedAt = new Date().toISOString();
     const queued = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob')
-      .mockResolvedValue({ row: { id: jobId, requested_at: requestedAt }, queued: true });
+      .mockResolvedValue({ row: { id: jobId, reason: 'opened', state: 'queued', requested_at: requestedAt }, queued: true });
     vi.spyOn(SupabaseUserClient.prototype, 'listPackages').mockResolvedValue([parcel, { ...parcel, id: expectedId }]);
     const answer = await (await list()).json();
     expect(before).toHaveBeenCalledExactlyOnceWith(userId);
     expect(listed).toHaveBeenCalledExactlyOnceWith(userId);
     expect(queued).toHaveBeenCalledExactlyOnceWith({ userId, packageId: expectedId, reason: 'opened' });
     expect(answer.checking).toEqual([{ packageId: expectedId, jobId }]);
-    expect(answer.packages.map((row: { id: string; checking_since?: string }) => [row.id, row.checking_since]))
-      .toEqual([[parcel.id, undefined], [expectedId, requestedAt]]);
+    expect(answer.packages.map((row: { id: string; checking_since?: string; checking_reason?: string }) =>
+      [row.id, row.checking_since, row.checking_reason])).toEqual([[parcel.id, undefined, undefined], [expectedId, requestedAt, 'opened']]);
   });
 
   it('reports the checks an earlier opening queued on a read out of sight, without starting any', async () => {
     const requestedAt = new Date(Date.now() - 20_000).toISOString();
-    const underWay = vi.spyOn(SupabaseServiceClient.prototype, 'openingChecksUnderWay')
-      .mockResolvedValue([{ packageId: parcel.id, jobId, since: requestedAt }]);
+    const underWay = vi.spyOn(SupabaseServiceClient.prototype, 'readerChecksUnderWay')
+      .mockResolvedValue([{ packageId: parcel.id, jobId, since: requestedAt, reason: 'opened' }]);
     const before = vi.spyOn(SupabaseServiceClient.prototype, 'accountOpenedAt').mockClear();
     const queued = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockClear();
     const answer = await (await list('?hidden=true')).json();
@@ -137,6 +137,15 @@ describe('opened after a while away', () => {
     expect(answer.packages[0].checking_since).toBe(requestedAt);
     expect(before).not.toHaveBeenCalled();
     expect(queued).not.toHaveBeenCalled();
+  });
+
+  it('marks the parcel a refresh is checking, from when its check started', async () => {
+    const startedAt = new Date(Date.now() - 3_000).toISOString();
+    vi.spyOn(SupabaseServiceClient.prototype, 'readerChecksUnderWay')
+      .mockResolvedValue([{ packageId: parcel.id, jobId, since: startedAt, reason: 'refresh' }]);
+    const answer = await (await list('?hidden=true')).json();
+    expect(answer.checking).toEqual([{ packageId: parcel.id, jobId }]);
+    expect(answer.packages[0]).toMatchObject({ checking_since: startedAt, checking_reason: 'refresh' });
   });
 
   it('brings no check forward while the apps were on screen, nor for a read out of sight', async () => {
@@ -161,7 +170,7 @@ describe('opened after a while away', () => {
 
   it('still lists the parcels when the checks under way cannot be read', async () => {
     const failure = new SupabaseError('down');
-    vi.spyOn(SupabaseServiceClient.prototype, 'openingChecksUnderWay').mockRejectedValue(failure);
+    vi.spyOn(SupabaseServiceClient.prototype, 'readerChecksUnderWay').mockRejectedValue(failure);
     const report = vi.spyOn(observability, 'captureOperationalError').mockReturnValue(null);
     const answer = await (await list('?hidden=true')).json();
     expect(answer).not.toHaveProperty('checking');

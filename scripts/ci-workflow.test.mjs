@@ -235,6 +235,18 @@ it('fails an Android run on main when one of its jobs failed or was canceled', (
   assert.match(result, /select\(\.value\.result \| IN\("success", "skipped", "abandoned"\) \| not\)/);
 });
 
+// A download that breaks fails the emulator action before the app opens, so a step with tries of its own fetches
+// the emulator and the action's own system image first.
+it('downloads the emulator with three tries before the release build opens on it', () => {
+  const release = job(read('.github/workflows/android.yml'), 'release');
+  const download = step(release, 'Download the emulator and its system image');
+  assert.ok(release.indexOf('- name: Download the emulator') < release.indexOf('- name: Open it on an emulator'));
+  const open = load(release.replace(/^\n {2}release:/, 'release:')).release.steps.find(s => s.name === 'Open it on an emulator');
+  assert.ok(download.includes(`'system-images;android-${open.with['api-level']};${open.with.target};${open.with.arch}'`));
+  assert.match(download, /--install emulator /);
+  assert.match(download, /for try in 1 2 3; do[\s\S]*then\n {14}exit 0[\s\S]*done\n {10}exit 1/);
+});
+
 // GitHub fails a job no runner took (it had no macOS runner free) without starting it. On main its run goes
 // again while it is its workflow's newest; a job that failed after it started keeps the run failed.
 it('re-runs a native run on main whose failed jobs never got a runner', () => {

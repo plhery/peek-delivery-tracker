@@ -45,7 +45,10 @@ export function trackingSupportContext(trackingNumber: string, configuredCarrier
     // tracked it, whether the post its suffix names or a courier that carries such numbers (Matkahuolto).
     reasons.push('generic_postal');
   }
-  if (!['unknown', 'intl-post'].includes(configuredCarrier) && !directCarrier(configuredCarrier)) {
+  // A link-only carrier has no adapter by design: Peek reads its parcels from the shop's link (Amazon's own delivery
+  // through the order's), so none is due.
+  if (!['unknown', 'intl-post'].includes(configuredCarrier) && !directCarrier(configuredCarrier)
+    && CARRIER_DEFINITIONS[configuredCarrier as CarrierId]?.tracking.mode !== 'link-only') {
     reasons.push('no_direct_adapter');
   }
   if (!['unknown', 'intl-post'].includes(configuredCarrier)

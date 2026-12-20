@@ -247,6 +247,10 @@ describe('tracking support context', () => {
     });
   });
 
+  it('records no direct-adapter gap for a link-only carrier, which Peek reads from the shop\'s link by design', () => {
+    expect(trackingSupportContext('PT1234567890', 'amazon-logistics')).toMatchObject({ detection_carrier: 'amazon-logistics', reasons: [] });
+  });
+
   it('records a wrong selected carrier separately from the ambiguous shape', () => {
     expect(trackingSupportContext('HL123456789RV', 'dhl')).toMatchObject({
       detection_candidates: ['chronopost'], reasons: ['ambiguous_shape', 'carrier_mismatch'],

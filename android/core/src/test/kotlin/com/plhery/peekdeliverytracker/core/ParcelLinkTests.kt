@@ -3,6 +3,7 @@ package com.plhery.peekdeliverytracker.core
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.CarrierOutage
+import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsRequest
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsResponse
@@ -621,14 +622,20 @@ class ParcelLinkTests {
                 parcel = it.parcel.copy(syncStatus = SyncStatus.Ok, lastSyncedAt = at(-7_200), checkedAt = at(-7_200), newsAt = at(-10_800)),
             )
         }
-        val checking = settled.copy(checkQueued = true, parcel = settled.parcel.copy(checkingSince = at(0)))
+        val checking = settled.copy(checkQueued = true, parcel = settled.parcel.copy(checkingSince = at(0), checkingReason = CheckingReason.Opened))
         val answered = settled.copy(parcel = settled.parcel.copy(lastSyncedAt = at(4), checkedAt = at(4), newsAt = at(4)))
 
         var clock = start
         val counted = mutableListOf<String>()
+        val reasons = mutableSetOf<String?>()
         var answer: PublicParcelResponse? = checking
         val store = ParcelLinkStore(
-            defaults = MemoryDefaults(), read = { _, _ -> answer }, checks = ParcelChecks { counted += it }, checkNow = { clock },
+            defaults = MemoryDefaults(), read = { _, _ -> answer },
+            checks = ParcelChecks { event, reason ->
+                counted += event
+                reasons += reason
+            },
+            checkNow = { clock },
         )
 
         // Shown on the first read, at once, and still at it from 10 s.
@@ -648,6 +655,8 @@ class ParcelLinkTests {
         assertEquals(ParcelCheck.None, store.check)
         store.load()
         assertEquals(listOf("parcel-checking-shown", "parcel-checking-news"), counted)
+        // Each counted with why the check ran, as the read that started it said.
+        assertEquals(setOf<String?>("opened"), reasons)
 
         // Opened again, a check its carrier never answers gives up at 45 s and says so until a later check answers.
         answer = checking
@@ -687,8 +696,10 @@ class ParcelLinkTests {
 
         // The card reads the mark; the copy this phone keeps of a followed link never does.
         assertEquals(at(0), Parcel(shared = checking.parcel).checkingSince)
+        assertEquals(CheckingReason.Opened, Parcel(shared = checking.parcel).checkingReason)
         assertEquals(at(-7_200), Parcel(shared = checking.parcel).checkedAt)
         assertNull(Parcel(shared = checking.parcel, link = checking.link).checkingSince)
+        assertNull(Parcel(shared = checking.parcel, link = checking.link).checkingReason)
     }
 
     /** The app's API client stands in for `DeliveryAPIClient.publicParcel`, failing as a request to links.test would. */

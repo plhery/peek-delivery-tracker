@@ -9,10 +9,10 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * What a parcel shows while the check an opening of the apps brought forward runs (the list's `checking_since`,
- * docs/ROUTING.md): its words shimmer ([Checking]), the page says it is still at it from 10 s ([Slow]), and a carrier
- * that didn't answer leaves the check's age said ([Failed]). A parcel with no check under way shows [None], as it
- * always has.
+ * What a parcel shows while the check an opening of the apps brought forward, or a refresh by hand, runs (the list's
+ * `checking_since`, docs/ROUTING.md): its words shimmer ([Checking]), the page says it is still at it from 10 s
+ * ([Slow]), and a carrier that didn't answer leaves the check's age said ([Failed]). A parcel with no check under way
+ * shows [None], as it always has.
  */
 enum class ParcelCheck {
     None, Checking, Slow, Failed;
@@ -30,14 +30,18 @@ enum class ParcelCheck {
  * that didn't answer stays said until a later read has another `checked_at`.
  *
  * [count] hears each check once as it shows (`parcel-checking-shown`) and once as it ends: `parcel-checking-news`,
- * `-no-news` or `-no-answer`. A check that ends before it shows counts nothing. Called on the store's thread.
+ * `-no-news` or `-no-answer`, each with why the check ran as the read that started it said (`checking_reason`:
+ * `opened` or `refresh`), or none when it said nothing. A check that ends before it shows counts nothing. Called on
+ * the store's thread.
  */
-class ParcelChecks(private val count: (event: String) -> Unit = {}) {
+class ParcelChecks(private val count: (event: String, reason: String?) -> Unit = { _, _ -> }) {
     private enum class Outcome(val event: String) { News("parcel-checking-news"), NoNews("parcel-checking-no-news"), NoAnswer("parcel-checking-no-answer") }
 
     private class Watch(
         /** The server's `checking_since`. */
         val since: String,
+        /** The server's `checking_reason` as the check started, which its counts carry. */
+        val reason: String?,
         val start: Instant,
         /** When the mark shows. */
         val show: Instant,
@@ -78,7 +82,8 @@ class ParcelChecks(private val count: (event: String) -> Unit = {}) {
         val watch = watches[parcel.id]
         if (since != null && watch?.since != since) {
             watches[parcel.id] = Watch(
-                since, DateParser.date(since)!!, if (parcel.id in known) now.plus(SHOW_AFTER) else now, parcel.checkedAt, parcel.newsAt,
+                since, parcel.checkingReason?.rawValue, DateParser.date(since)!!, if (parcel.id in known) now.plus(SHOW_AFTER) else now,
+                parcel.checkedAt, parcel.newsAt,
             )
         } else if (since == null && watch != null && watch.ended == null) {
             // Cleared: a source answered once checked_at reaches the check, none did when only last_synced_at does. A
@@ -128,12 +133,12 @@ class ParcelChecks(private val count: (event: String) -> Unit = {}) {
             val showed = now >= watch.show && watch.ended.let { it == null || it >= watch.show }
             if (showed && !watch.shownCounted) {
                 watch.shownCounted = true
-                count("parcel-checking-shown")
+                count("parcel-checking-shown", watch.reason)
             }
             val outcome = watch.outcome
             if (watch.ended != null && outcome != null && watch.shownCounted && !watch.endCounted) {
                 watch.endCounted = true
-                count(outcome.event)
+                count(outcome.event, watch.reason)
             }
             // A check that ended with an answer, or never showed, leaves nothing behind once its last moment has passed.
             if (watch.ended != null && outcome != Outcome.NoAnswer && now >= watch.show.plus(MIN_SHOWN)) {
@@ -170,6 +175,15 @@ class ParcelChecks(private val count: (event: String) -> Unit = {}) {
 
         /** How often the store asks after the checks it follows. */
         val POLL: Duration = Duration.ofSeconds(2)
+
+        /**
+         * How long a refresh by hand holds its pull, spinner or button for its checks, from when they were queued: then
+         * it hands over to the parcels' marks, as the slow mark comes.
+         */
+        val REFRESH_HOLD: Duration = SLOW_AFTER
+
+        /** How long the store follows a refresh's checks, reading the list as each starts and ends. */
+        val REFRESH_FOLLOW: Duration = Duration.ofSeconds(120)
 
         /** A mark older than the server keeps one is a stale copy: nothing shows for it. */
         private val STALE: Duration = Duration.ofMinutes(10)

@@ -75,7 +75,7 @@ class FakeParcelLinks(
             reads += id to key
             read(id, key)
         },
-        checks = ParcelChecks { actions += it }, checkNow = { checkNow },
+        checks = ParcelChecks { event, _ -> actions += event }, checkNow = { checkNow },
     )
     override val session = MutableStateFlow(session)
     override val parcels = MutableStateFlow<List<Parcel>>(emptyList())

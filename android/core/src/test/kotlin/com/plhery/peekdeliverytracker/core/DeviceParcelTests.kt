@@ -9,6 +9,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.ChangePackageCarrierRequest
+import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelResult
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelResultOutcome
@@ -1856,7 +1857,9 @@ class DeviceParcelTests {
         storage.keys = mapOf("22222222222A" to key)
         storage.parcels = listOf(parcel("22222222222A", "Trainers", id, date(start.minusSeconds(60))))
         val calls = Calls()
-        val underWay = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(id).copy(checkingSince = "2026-12-12T09:00:00Z"))
+        val underWay = PublicParcelResponse(
+            link = link("22222222222A"), parcel = pkg(id).copy(checkingSince = "2026-12-12T09:00:00Z", checkingReason = CheckingReason.Opened),
+        )
         val answered = PublicParcelResponse(
             link = link("22222222222A"),
             parcel = pkg(id, stage = TrackingStage.OutForDelivery).copy(checkedAt = "2026-12-12T09:00:03Z", newsAt = "2026-12-12T09:00:03Z"),
@@ -1866,14 +1869,20 @@ class DeviceParcelTests {
         val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
         session.showWelcome()
         val counted = mutableListOf<String>()
+        val reasons = mutableSetOf<String?>()
         val store = testParcelStore(
             postcodeConfiguration, session, transport, backgroundScope, device = device, deviceNotifications = quietNotifications(), now = clock,
-            analytics = { event, _ -> if (event.startsWith("parcel-checking")) counted += event },
+            countCheck = { event, reason ->
+                counted += event
+                reasons += reason
+            },
         )
 
         store.readNotifiedLink("22222222222A", opened = true)
         assertEquals("2026-12-12T09:00:00Z", store.parcels.single().checkingSince)
+        assertEquals(CheckingReason.Opened, store.parcels.single().checkingReason)
         assertNull(storage.parcels.single().parcel.checkingSince)
+        assertNull(storage.parcels.single().parcel.checkingReason)
         assertTrue(device.isWaiting)
         // On screen without it before, it shows a moment later.
         advanceTimeBy(301)
@@ -1887,6 +1896,8 @@ class DeviceParcelTests {
         advanceTimeBy(1_000)
         assertEquals(emptyMap<UUID, ParcelCheck>(), store.parcelChecksFlow.value)
         assertEquals(listOf("parcel-checking-shown", "parcel-checking-news"), counted)
+        assertEquals(setOf<String?>("opened"), reasons)
+        assertNull(store.parcels.single().checkingReason)
         assertEquals(listOf("read 22222222222A k", "read 22222222222A k"), calls.all)
     }
 
@@ -1920,7 +1931,9 @@ class DeviceParcelTests {
                     ParcelOrder(id = UUID(0, 2), label = "Tent", note = "Green", createdAt = "2026-12-04T08:00:00Z"),
                 ),
             )
-            val underWay = PublicParcelResponse(link = link("22222222222A"), parcel = pkg(shoes).copy(checkingSince = "2026-12-05T10:00:00Z"))
+            val underWay = PublicParcelResponse(
+                link = link("22222222222A"), parcel = pkg(shoes).copy(checkingSince = "2026-12-05T10:00:00Z", checkingReason = CheckingReason.Opened),
+            )
             val device = device(client(Calls(), read = { linkId -> underWay.takeIf { linkId == "22222222222A" } }), storage, backgroundScope, now = { now }, noteFiles = noteFiles)
             val session = testSessionStore(postcodeConfiguration, backgroundScope, transport = transport)
             session.showWelcome()
@@ -1945,6 +1958,7 @@ class DeviceParcelTests {
             assertEquals("Size 42", first["note"]?.jsonPrimitive?.content)
             assertEquals(Json.parseToJsonElement("""{"id":"amazon","name":"Amazon"}"""), first["fromShop"])
             assertNull(first["checkingSince"])
+            assertNull(first["checkingReason"])
             assertNotNull("The parcel goes under the names the iPhone's file gives it", first["trackingNumber"])
             val listed = first["files"]!!.jsonArray.single().jsonObject
             assertEquals(setOf("name", "type", "size", "added"), listed.keys)

@@ -405,6 +405,7 @@ class AppContainer(
             importCharges = importCharges,
             appNotices = appNotices,
             orders = parcelOrders,
+            countCheck = { event, reason -> analytics.action(event, reason = reason) },
         )
     }
 
@@ -881,8 +882,8 @@ class AppContainer(
         checkScope = scope,
     )
 
-    /** `parcel-checking-shown` and how the check ended, as [ParcelStore] counts the account's. */
-    private fun linkChecks() = ParcelChecks { analytics.action(it) }
+    /** `parcel-checking-shown` and how the check ended, with why it ran, as [ParcelStore] counts the account's. */
+    private fun linkChecks() = ParcelChecks { event, reason -> analytics.action(event, reason = reason) }
 
     companion object {
         private const val DEBUG_IMPORT_CHARGES = "sdt.debug.importCharges"

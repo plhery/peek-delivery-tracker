@@ -7,6 +7,7 @@ import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequest
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestApp
 import com.plhery.peekdeliverytracker.core.api.ParcelFeedbackRequestAsked
 import com.plhery.peekdeliverytracker.core.api.PushSubscriptionKeys
+import com.plhery.peekdeliverytracker.core.api.SyncJobStatus
 import java.io.IOException
 import java.net.SocketTimeoutException
 import java.security.MessageDigest
@@ -689,7 +690,10 @@ class APIClientTests {
             first = jsonResponse(200, """{"queued":true,"pending":1,"jobIds":["${job.uuidString}"]}"""),
         )
         val session = TestSession()
-        client(transport, session).refresh(parcelId)
+        val client = client(transport, session)
+        val queued = client.queueRefresh(parcelId)
+        assertEquals(listOf(job), queued)
+        client.waitForJobs(queued)
         assertEquals(
             listOf(
                 "POST https://peek.example/api/packages/40000000-0000-0000-0000-000000000001/sync",
@@ -707,9 +711,45 @@ class APIClientTests {
         val transport = jobServer(mapOf(jobs[0] to listOf("running")))
         val now = { Instant.ofEpochMilli(currentTime) }
         assertEquals("refreshTimeout", outcome { client(transport, TestSession(), now = now).waitForJobs(listOf(jobs[0])) })
-        // Polled at 0, 1, 2.5, 4.75, 8.125, 13.1875 and 20.78 seconds, then every ten until two minutes have gone.
-        assertEquals(16, transport.requests.size)
+        // Polled at 0, 1, 2.5, 4.75, 8.125, 13.1875 and 20.78 seconds, then every ten, and once more as two minutes run out.
+        assertEquals(17, transport.requests.size)
         assertEquals(120_000L, currentTime)
+    }
+
+    /** A refresh by hand waits 10 s for its checks: they are asked once more as that time runs out. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    @Test
+    fun aShorterWaitTimesOutWhenItRunsOutAndAsksOnceMoreThen() = runTest {
+        val now = { Instant.ofEpochMilli(currentTime) }
+        val running = jobServer(mapOf(jobs[0] to listOf("running")))
+        assertEquals(
+            "refreshTimeout",
+            outcome { client(running, TestSession(), now = now).waitForJobs(listOf(jobs[0]), within = java.time.Duration.ofSeconds(10)) },
+        )
+        // Polled at 0, 1, 2.5, 4.75 and 8.125 seconds, then at 10.
+        assertEquals(6, running.requests.size)
+        assertEquals(10_000L, currentTime)
+
+        // One that ends in the last moments is heard as it ran out.
+        val started = currentTime
+        val late = jobServer(mapOf(jobs[1] to listOf("running", "running", "running", "running", "running", "succeeded")))
+        assertEquals(
+            "ok kotlin.Unit",
+            outcome { client(late, TestSession(), now = now).waitForJobs(listOf(jobs[1]), within = java.time.Duration.ofSeconds(10)) },
+        )
+        assertEquals(10_000L, currentTime - started)
+    }
+
+    /** Where each job stands: queued, running or how it ended. One the server no longer knows is left out. */
+    @Test
+    fun jobStatusesSayWhereEachJobStands() = runTest {
+        val transport = jobServer(mapOf(jobs[0] to listOf("queued"), jobs[1] to listOf("running"), jobs[2] to listOf("failed")))
+        val unknown = UUID.fromString("42000000-0000-0000-0000-000000000009")
+        assertEquals(
+            mapOf(jobs[0] to SyncJobStatus.Queued, jobs[1] to SyncJobStatus.Running, jobs[2] to SyncJobStatus.Failed),
+            client(transport, TestSession()).jobStatuses(jobs + unknown),
+        )
+        assertEquals(listOf(jobs + unknown), transport.requests.map { it.jobIds() })
     }
 
     // Requests without an account

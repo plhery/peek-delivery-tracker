@@ -22,9 +22,11 @@ import com.plhery.peekdeliverytracker.core.api.SameParcelRequestAnswer
 import com.plhery.peekdeliverytracker.core.api.ShareParcelRequest
 import com.plhery.peekdeliverytracker.core.api.ShopPause
 import com.plhery.peekdeliverytracker.core.api.ShopReadingRequest
+import com.plhery.peekdeliverytracker.core.api.SyncJobStatus
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.io.File
+import java.time.Duration
 import java.time.Instant
 import java.time.ZoneId
 import java.util.Locale
@@ -47,6 +49,8 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonArray
@@ -221,6 +225,11 @@ class ParcelStore(
      * with Forget all, and join the account at each start of its list ([ParcelOrdersStore.bringAlong]).
      */
     private val orders: ParcelOrdersStore? = null,
+    /**
+     * Counts the parcels' check marks ([ParcelChecks]) with why each check ran (`opened` or `refresh`), as
+     * `DeliveryAnalytics.shared.action(name, reason:)` does: without it they go to `analytics` without one.
+     */
+    private val countCheck: (event: String, reason: String?) -> Unit = { event, _ -> analytics(event, null) },
 ) {
     sealed class RefreshStart {
         data object Queued : RefreshStart()
@@ -357,8 +366,8 @@ class ParcelStore(
     val frozenFlow: StateFlow<Set<UUID>> = frozenState.asStateFlow()
 
     /**
-     * What each of the account's parcels shows while a check its opening brought forward runs ([ParcelChecks]): only
-     * those that show something.
+     * What each of the account's parcels shows while a check its opening or a refresh by hand brought forward runs
+     * ([ParcelChecks]): only those that show something.
      */
     val parcelChecksFlow: StateFlow<Map<UUID, ParcelCheck>> get() = checks.states
 
@@ -504,11 +513,28 @@ class ParcelStore(
     private var jobMonitoringTask: Job? = null
     private var refreshTask: Job? = null
 
-    /** The checks an opening brought forward, each followed until when, and the read that follows them ([followChecks]). */
-    private val followedChecks = LinkedHashMap<UUID, Instant>()
+    /**
+     * The checks an opening or a refresh by hand brought forward, each followed until when, and the read that follows
+     * them ([followChecks]).
+     */
+    private val followedChecks = LinkedHashMap<UUID, FollowedCheck>()
     private var checkFollowTask: Job? = null
     private var checkTickTask: Job? = null
-    private val checks = ParcelChecks { analytics(it, null) }
+    private val checks = ParcelChecks { event, reason -> countCheck(event, reason) }
+
+    /**
+     * A followed check: until when, and whether a refresh by hand asked for it, whose start is read too (`started` once
+     * it was seen running).
+     */
+    private class FollowedCheck(val until: Instant, val refresh: Boolean) {
+        var started = false
+    }
+
+    /**
+     * The reads the follow of the checks makes and a refresh's own take turns: one started while the other is on its
+     * way would set it aside ([loadAccountParcels]), and the refresh would say it is still checking once all are done.
+     */
+    private val checkReads = Mutex()
 
     /** While the server is down: how many quiet retries ran, the next one, and whether `/maintenance.json` was asked. */
     private var downRetries = 0
@@ -1643,9 +1669,11 @@ class ParcelStore(
 
     /**
      * Asks the service to check every parcel and returns once the check is queued, so pull-to-refresh ends quickly.
-     * `refreshing` stays on until the results are loaded, and `refreshOutcome` then reports how the check ended. Signed
-     * out, the phone reads its parcels, its own lookups asking for a check, waits up to a minute for those checks before
-     * this returns, and reports how that ended too, to a pull made meanwhile.
+     * `refreshing` stays on until the results are loaded, 10 s at most ([ParcelChecks.REFRESH_HOLD]), and
+     * `refreshOutcome` then reports how the check ended: still checking once that time is up. The checks are followed
+     * meanwhile and for two minutes ([followChecks]): the list is read as each starts, so its parcel's mark shows, and as
+     * each ends, so it settles. Signed out, the phone reads its parcels, its own lookups asking for a check, waits up to
+     * a minute for those checks before this returns, and reports how that ended too, to a pull made meanwhile.
      */
     suspend fun refreshAll(): RefreshStart {
         val generation = session.generation
@@ -1699,15 +1727,16 @@ class ParcelStore(
             }
             throw error
         }
+        followChecks(jobIds, ParcelChecks.REFRESH_FOLLOW, refresh = true)
         refreshTask = scope.launch { finishRefresh(jobIds, before, generation) }
         return RefreshStart.Queued
     }
 
     private suspend fun finishRefresh(jobIds: List<UUID>, before: List<Parcel>, generation: UUID) {
         val result: RefreshResult = try {
-            api.waitForJobs(jobIds)
+            api.waitForJobs(jobIds, within = ParcelChecks.REFRESH_HOLD)
             session.checkGeneration(generation)
-            when (val read = loadAccountParcels(showSpinner = false)) {
+            when (val read = checkReads.withLock { loadAccountParcels(showSpinner = false) }) {
                 LoadOutcome.Loaded -> if (Parcel.trackingChanged(before, parcels)) RefreshResult.Updated else RefreshResult.Unchanged
                 // The checks are done but the list could not be read: they are not "no new updates".
                 is LoadOutcome.Failed -> RefreshResult.Failed(read.message)
@@ -1715,7 +1744,7 @@ class ParcelStore(
                 LoadOutcome.Skipped -> RefreshResult.StillChecking
             }
         } catch (_: DeliveryApiError.RefreshTimeout) {
-            // The checks keep running; their results arrive with a later load.
+            // The checks keep running, each parcel's marked while its own does: the follow reads them as they end.
             RefreshResult.StillChecking
         } catch (error: Exception) {
             if (error is CancellationException) return
@@ -1728,6 +1757,11 @@ class ParcelStore(
         refreshOutcome = RefreshOutcome(result)
     }
 
+    /**
+     * Checks the parcel again. An account's check is waited for 10 s at most ([ParcelChecks.REFRESH_HOLD]), then this
+     * throws [DeliveryApiError.RefreshTimeout] while the follow carries on: the parcel's mark shows while its check runs
+     * and it settles as the check ends ([followChecks]).
+     */
     suspend fun refresh(parcel: Parcel) {
         val generation = session.generation
         if (isDemo) {
@@ -1740,9 +1774,12 @@ class ParcelStore(
             // The check it asked for is read as it lands, soon and a few times, as a parcel's first check is.
             if (device.isWaiting) beginDevicePolling()
         } else {
-            askingAgainIfUnanswered { api.refresh(parcel.id) }
+            val jobIds = askingAgainIfUnanswered { api.queueRefresh(parcel.id) }
             session.checkGeneration(generation)
-            load(showSpinner = false)
+            followChecks(jobIds, ParcelChecks.REFRESH_FOLLOW, refresh = true)
+            api.waitForJobs(jobIds, within = ParcelChecks.REFRESH_HOLD)
+            session.checkGeneration(generation)
+            checkReads.withLock { load(showSpinner = false) }
         }
     }
 
@@ -1768,7 +1805,7 @@ class ParcelStore(
     fun deviceExport(): JsonObject {
         val packages = parcels.map { parcel ->
             // A file is no live view: the check under way stays out, and the note's files are named, not their bytes.
-            val shown = exportEncoder.element(Parcel.serializer(), parcel.copy(checkingSince = null, files = null)).jsonObject
+            val shown = exportEncoder.element(Parcel.serializer(), parcel.copy(checkingSince = null, checkingReason = null, files = null)).jsonObject
             val files = parcel.files.orEmpty().map { file ->
                 JsonObject(
                     mapOf(
@@ -2441,13 +2478,24 @@ class ParcelStore(
     }
 
     /**
-     * Follows the checks an opening of the apps brought forward (the list's `checking`) every two seconds, for at most
-     * 45 s, and reads the list again as soon as some have ended, so their parcels settle within about two seconds rather
-     * than at the next poll. Several that end together come in one read. An error stops it: the next poll settles them.
+     * Follows checks every two seconds: those an opening of the apps brought forward (the list's `checking`) for at most
+     * 45 s, those a refresh by hand queued for [within] ([ParcelChecks.REFRESH_FOLLOW]). The list is read again as soon
+     * as some have ended, so their parcels settle within about two seconds rather than at the next poll, and as soon as
+     * a refresh's is first seen running, so its parcel's mark shows: a refresh's checks take turns, and one waits its
+     * turn unmarked. One read a poll at most. An error stops it: the next poll settles them.
      */
-    private fun followChecks(jobIds: List<UUID>) {
-        val until = now().plus(ParcelChecks.GIVE_UP)
-        for (jobId in jobIds) followedChecks.putIfAbsent(jobId, until)
+    private fun followChecks(jobIds: List<UUID>, within: Duration = ParcelChecks.GIVE_UP, refresh: Boolean = false) {
+        val until = now().plus(within)
+        for (jobId in jobIds) {
+            val followed = followedChecks[jobId]
+            when {
+                // A refresh that names a check already followed follows it as its own.
+                followed == null || (refresh && !followed.refresh) -> followedChecks[jobId] =
+                    FollowedCheck(maxOf(until, followed?.until ?: until), refresh).also { it.started = followed?.started == true }
+                // The list names a refresh's check once it runs, and that read marks its parcel.
+                !refresh -> followed.started = true
+            }
+        }
         if (checkFollowTask != null || followedChecks.isEmpty()) return
         val generation = session.generation
         checkFollowTask = scope.launch {
@@ -2455,14 +2503,19 @@ class ParcelStore(
                 while (followedChecks.isNotEmpty()) {
                     delay(ParcelChecks.POLL.toMillis().milliseconds)
                     val current = now()
-                    followedChecks.entries.removeAll { it.value <= current }
+                    followedChecks.entries.removeAll { it.value.until <= current }
                     val ids = followedChecks.keys.take(20)
                     if (ids.isEmpty()) break
-                    val running = api.runningJobs(ids)
+                    val statuses = api.jobStatuses(ids)
                     if (!stillCurrent(generation)) return@launch
-                    val ended = ids.filter { it !in running }
+                    val ended = ids.filter { statuses[it] != SyncJobStatus.Queued && statuses[it] != SyncJobStatus.Running }
+                    val started = ids.filter { id ->
+                        val followed = followedChecks[id]
+                        statuses[id] == SyncJobStatus.Running && followed != null && followed.refresh && !followed.started
+                    }
+                    for (id in started) followedChecks[id]?.started = true
                     followedChecks.keys.removeAll(ended.toSet())
-                    if (ended.isNotEmpty()) loadAccountParcels(showSpinner = false)
+                    if (ended.isNotEmpty() || started.isNotEmpty()) checkReads.withLock { loadAccountParcels(showSpinner = false) }
                 }
             } catch (error: Exception) {
                 if (error is CancellationException || !stillCurrent(generation)) return@launch

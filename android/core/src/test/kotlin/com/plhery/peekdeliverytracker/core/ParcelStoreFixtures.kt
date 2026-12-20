@@ -126,6 +126,7 @@ internal fun testParcelStore(
     now: () -> Instant = Instant::now,
     appNotices: AppNotices? = null,
     orders: ParcelOrdersStore? = null,
+    countCheck: ((String, String?) -> Unit)? = null,
 ): ParcelStore = ParcelStore(
     configuration = configuration,
     session = session,
@@ -134,7 +135,8 @@ internal fun testParcelStore(
     // next round meanwhile.
     api = DeliveryApiClient(
         configuration, session, transport, verificationWithoutAppAttest(), deviceName = "Synthetic phone", region = region,
-        decoding = scope.coroutineContext[ContinuationInterceptor] as? CoroutineDispatcher ?: Dispatchers.Default,
+        // The client times its waits for checks on the store's clock, a test's own when it sets one.
+        now = now, decoding = scope.coroutineContext[ContinuationInterceptor] as? CoroutineDispatcher ?: Dispatchers.Default,
     ),
     device = device,
     defaults = defaults,
@@ -152,5 +154,6 @@ internal fun testParcelStore(
     appNotices = appNotices,
     noteFileContext = scope.coroutineContext[ContinuationInterceptor] ?: Dispatchers.Default,
     orders = orders,
+    countCheck = countCheck ?: { event, _ -> analytics(event, null) },
 )
 

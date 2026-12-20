@@ -63,6 +63,7 @@ import com.plhery.peekdeliverytracker.core.api.SyncJobListResponse
 import com.plhery.peekdeliverytracker.core.api.SyncJobStatus
 import com.plhery.peekdeliverytracker.core.api.UpdateParcelOrderRequest
 import java.io.IOException
+import java.time.Duration
 import java.time.Instant
 import java.util.Locale
 import java.util.UUID
@@ -667,36 +668,47 @@ class DeliveryApiClient(
         request("/api/packages/${id.uuidString}/permanent", OkResponse.serializer(), "DELETE")
     }
 
-    /** Queues a check of every parcel; follow it with `waitForJobs`. */
+    /**
+     * Queues a check of every parcel, in the order they take turns; follow it with `waitForJobs`. None when every parcel
+     * was checked in the last 2 minutes.
+     */
     suspend fun queueRefreshAll(): List<UUID> = request("/api/sync", QueueResponse.serializer(), "POST").jobIds
 
     /** What the edge says of the maintenance under way, asked once something failed ([Maintenance.read]). */
     suspend fun maintenance(): MaintenanceNotice? = Maintenance.read(configuration, transport)
 
-    suspend fun refresh(id: UUID) {
+    /**
+     * Queues a check of the parcel; follow it with `waitForJobs`. None when the parcel was checked in the last 2
+     * minutes.
+     */
+    suspend fun queueRefresh(id: UUID): List<UUID> {
         val generation = session.generation
         val queued = request("/api/packages/${id.uuidString}/sync", QueueResponse.serializer(), "POST")
         session.checkGeneration(generation)
-        waitForJobs(queued.jobIds)
-    }
-
-    /** Which of the jobs, at most twenty, are still queued or running: one the server no longer knows has ended. */
-    suspend fun runningJobs(jobIds: List<UUID>): Set<UUID> {
-        val query = jobIds.take(20).joinToString(",") { it.uuidString }
-        return request("/api/sync/jobs?ids=$query", SyncJobListResponse.serializer()).jobs
-            .filter { it.status == SyncJobStatus.Queued || it.status == SyncJobStatus.Running }.mapTo(HashSet()) { it.id }
+        return queued.jobIds
     }
 
     /**
-     * Polls the jobs until each has succeeded, for two minutes at most. The first twenty still pending are asked each
-     * time: Swift takes them from a Set, in an order of its own each launch, where this keeps the order given.
+     * Where each of the jobs, at most twenty, stands: queued, running, or how it ended. One the server no longer knows
+     * is left out, as one that has ended.
      */
-    suspend fun waitForJobs(jobIds: List<UUID>) {
+    suspend fun jobStatuses(jobIds: List<UUID>): Map<UUID, SyncJobStatus> {
+        val query = jobIds.take(20).joinToString(",") { it.uuidString }
+        return request("/api/sync/jobs?ids=$query", SyncJobListResponse.serializer()).jobs.associate { it.id to it.status }
+    }
+
+    /**
+     * Polls the jobs until each has succeeded, for two minutes at most, or [within]: a refresh by hand waits 10 s for
+     * them ([ParcelChecks.REFRESH_HOLD]). They are asked once more as that time runs out. The first twenty still pending
+     * are asked each time: Swift takes them from a Set, in an order of its own each launch, where this keeps the order
+     * given.
+     */
+    suspend fun waitForJobs(jobIds: List<UUID>, within: Duration = JOBS_WAIT) {
         val generation = session.generation
         val pending = LinkedHashSet(jobIds)
-        val deadline = now().plusSeconds(120)
+        val deadline = now().plus(within)
         var interval = 1.0
-        while (pending.isNotEmpty() && now() < deadline) {
+        while (pending.isNotEmpty()) {
             session.checkGeneration(generation)
             var retryAfter = 0.0
             try {
@@ -716,6 +728,7 @@ class DeliveryApiClient(
                 retryAfter = error.retryAfter
             }
             if (pending.isEmpty()) return
+            if (now() >= deadline) break
             delay(minOf(maxOf(interval, retryAfter), maxOf(0.0, deadline.timeIntervalSince(now()))).seconds)
             interval = minOf(interval * 1.5, 10.0)
         }
@@ -1037,6 +1050,9 @@ class DeliveryApiClient(
     }
 
     companion object {
+        /** How long [waitForJobs] waits for checks by default. */
+        val JOBS_WAIT: Duration = Duration.ofSeconds(120)
+
         /** Asks whether an invitation code leads to someone, and their name. No sign-in. */
         suspend fun invitationPreview(code: String, configuration: AppConfiguration, transport: HttpTransport): String {
             val request = HttpRequest(

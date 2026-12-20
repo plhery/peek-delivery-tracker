@@ -89,7 +89,8 @@ internal class ParcelCache(private val files: ParcelCacheFiles, private val queu
     }
 
     /** A check under way when the list was saved is long over: the saved list shows none ([ParcelChecks]). */
-    private fun withoutCheck(parcel: Parcel): Parcel = if (parcel.checkingSince == null) parcel else parcel.copy(checkingSince = null)
+    private fun withoutCheck(parcel: Parcel): Parcel =
+        if (parcel.checkingSince == null && parcel.checkingReason == null) parcel else parcel.copy(checkingSince = null, checkingReason = null)
 
     /** Notes that the list was read from the server at `at`, on the saved list's own file: it goes with it. */
     fun markRead(userId: UUID, at: Instant) {

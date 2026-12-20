@@ -4,6 +4,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionRequest
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelLink
 import com.plhery.peekdeliverytracker.core.api.CreatePackageRequest
 import com.plhery.peekdeliverytracker.core.api.DeleteParcelAppAlertRequest
@@ -781,10 +782,13 @@ class DeviceParcels(
     private class QueuedCheck(val since: Instant, val synced: String?)
 
     /**
-     * When the check under way as each link was last read started (`checking_since`), which its parcel shows while it
-     * runs ([ParcelChecks]), as an account's list does. Not kept on file: the copy marks no check.
+     * When the check under way as each link was last read started (`checking_since`), and why it ran
+     * (`checking_reason`), which its parcel shows while it runs ([ParcelChecks]), as an account's list does. Not kept on
+     * file: the copy marks no check.
      */
-    private var checkingSince: Map<String, String> = emptyMap()
+    private var checkingSince: Map<String, CheckUnderWay> = emptyMap()
+
+    private class CheckUnderWay(val since: String, val reason: CheckingReason?)
 
     /**
      * The token and language of the last round, which a parcel's notifications turned on again are asked for on. None
@@ -822,7 +826,8 @@ class DeviceParcels(
         note = entry.note?.nonEmpty,
         files = noteFiles?.of(entry.linkId)?.map { it.packageFile }?.ifEmpty { null },
         // The check under way as it was last read, which the saved copy never marks.
-        checkingSince = if (entry.isFrozen) null else checkingSince.keyOf(entry.linkId),
+        checkingSince = if (entry.isFrozen) null else checkingSince.keyOf(entry.linkId)?.since,
+        checkingReason = if (entry.isFrozen) null else checkingSince.keyOf(entry.linkId)?.reason,
     )
 
     /** When the service last answered about one of the parcels: how old what the list shows is at most. */
@@ -849,7 +854,7 @@ class DeviceParcels(
      * last one landed or ran out of time is followed from then. When the one under way started is kept for the list.
      */
     private fun noteCheck(linkId: String, response: PublicParcelResponse) {
-        checkingSince = checkingSince.setting(linkId, response.parcel.checkingSince)
+        checkingSince = checkingSince.setting(linkId, response.parcel.checkingSince?.let { CheckUnderWay(it, response.parcel.checkingReason) })
         val check = queued.keyOf(linkId)
         val synced = response.parcel.lastSyncedAt
         queued = when {

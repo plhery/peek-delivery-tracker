@@ -1,6 +1,7 @@
 package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.SyncStatus
 import java.time.Instant
@@ -15,17 +16,22 @@ class ParcelChecksTests {
     private val start: Instant = Instant.parse("2026-12-12T09:00:00Z")
     private val since = "2026-12-12T09:00:00Z"
     private val counted = mutableListOf<String>()
-    private val checks = ParcelChecks { counted += it }
+    private val reasons = mutableListOf<String?>()
+    private val checks = ParcelChecks { event, reason ->
+        counted += event
+        reasons += reason
+    }
 
     private fun parcel(
         checkingSince: String? = null,
         checkedAt: String? = "2026-12-12T07:00:00Z",
         lastSyncedAt: String? = "2026-12-12T07:00:00Z",
         newsAt: String? = "2026-12-11T18:00:00Z",
+        reason: CheckingReason? = null,
     ) = Parcel(
         id = id, trackingNumber = "TESTPARCEL678", label = "Synthetic parcel", carrier = CarrierId.Dhl,
         createdAt = "2026-12-01T08:00:00Z", syncStatus = SyncStatus.Ok, notificationsMuted = false,
-        checkingSince = checkingSince, checkedAt = checkedAt, lastSyncedAt = lastSyncedAt, newsAt = newsAt,
+        checkingSince = checkingSince, checkingReason = reason, checkedAt = checkedAt, lastSyncedAt = lastSyncedAt, newsAt = newsAt,
     )
 
     private fun at(milliseconds: Long): Instant = start.plusMillis(milliseconds)
@@ -124,6 +130,28 @@ class ParcelChecksTests {
         checks.observe(listOf(parcel("2026-12-12T09:05:00Z")), at(300_000))
         // Read with the old one's mark still on, it shows at once.
         assertEquals(ParcelCheck.Checking, state(300_000))
+    }
+
+    @Test
+    fun eachCountCarriesWhyTheCheckRanAsTheReadThatStartedItSaid() {
+        // A refresh's check, shown and answered with news.
+        checks.observe(listOf(parcel(since, reason = CheckingReason.Refresh)), at(0))
+        checks.observe(listOf(parcel(checkedAt = "2026-12-12T09:00:03Z", lastSyncedAt = "2026-12-12T09:00:03Z", newsAt = "2026-12-12T09:00:03Z")), at(3_000))
+        assertEquals(listOf("parcel-checking-shown", "parcel-checking-news"), counted)
+        assertEquals(listOf<String?>("refresh", "refresh"), reasons)
+
+        // An opening's, given up unanswered.
+        checks.observe(listOf(parcel("2026-12-12T09:01:00Z", reason = CheckingReason.Opened)), at(60_000))
+        checks.tick(at(60_300 + 45_000))
+        assertEquals(listOf<String?>("refresh", "refresh", "opened", "opened"), reasons)
+
+        // A read that says nothing of why counts no reason.
+        counted.clear()
+        reasons.clear()
+        checks.forget()
+        checks.observe(listOf(parcel(since)), at(0))
+        assertEquals(listOf("parcel-checking-shown"), counted)
+        assertEquals(listOf<String?>(null), reasons)
     }
 
     @Test

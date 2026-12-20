@@ -9,6 +9,7 @@ import com.plhery.peekdeliverytracker.core.api.CarrierInputNeededField
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
+import com.plhery.peekdeliverytracker.core.api.CheckingReason
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelResultOutcome
 import com.plhery.peekdeliverytracker.core.api.ClaimParcelsResponse
 import com.plhery.peekdeliverytracker.core.api.EventPlace
@@ -70,6 +71,7 @@ fun Parcel(shared: PublicPackage): Parcel {
         lastSyncedAt = shared.lastSyncedAt,
         checkedAt = shared.checkedAt,
         checkingSince = shared.checkingSince,
+        checkingReason = shared.checkingReason,
         syncStatus = shared.syncStatus,
         syncError = shared.syncError,
         trackingUrl = shared.trackingUrl,
@@ -128,7 +130,7 @@ fun Parcel(shared: PublicPackage): Parcel {
  */
 fun Parcel(shared: PublicPackage, link: ParcelLink): Parcel {
     // The copy this phone keeps marks no check: one under way as it was read is long over when it is next shown.
-    var parcel = Parcel(shared = shared).copy(checkingSince = null)
+    var parcel = Parcel(shared = shared).copy(checkingSince = null, checkingReason = null)
     if (link.role != ParcelLinkRole.Owner) return parcel
     var data = parcel.carrierData ?: CarrierData()
     var routing = data.routing ?: CarrierDataRouting()
@@ -854,7 +856,7 @@ class ParcelLinkStore(
             // is still at it from 10 s, and that the carrier didn't answer from 45 s.
             if (checking) {
                 change { it.copy(checkQueued = true) }
-                changePackage { it.copy(checkingSince = DateParser.isoString(AppClock.now())) }
+                changePackage { it.copy(checkingSince = DateParser.isoString(AppClock.now()), checkingReason = CheckingReason.Opened) }
             }
             val shown = if (variant == "gone") null else response
             val store = ParcelLinkStore(defaults = defaults, read = { _, _ ->

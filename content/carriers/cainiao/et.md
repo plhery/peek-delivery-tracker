@@ -77,7 +77,7 @@ Hispaanias loetleb Ecoscootingu KKK numbrid +34 912 15 93 69, tasuta liini +34 8
 
 ## Jälgi Cainiao pakki Peekiga
 
-[Peek](/) näitab neid pakke nimena „AliExpress / Cainiao“. See tunneb kohe ära DOFR-, CNFR-, CNG- ja AP-numbrid; LP-numbrite ja muude Cainiao viidete nagu CNUSUP, CNBR või CNMEX puhul küsib ta Cainiaolt tõenäoliste vedajate seas. Üksinda sisestatud postisaadetiste numbrid lähevad postile, välja arvatud need, mis lõpevad TY, MI, XX või GO, mille puhul küsib ta ka Cainiaolt. Teiste postisaadetiste numbrite puhul kleebi global.cainiao.com link parameetriga `mailNoList=`, mis jõuab Cainiaoni numbrist olenemata. See ei tunne ära track.cainiao.com ega AliExpressi tellimuste linke.
+[Peek](/) näitab neid pakke nimena „AliExpress / Cainiao“. See tunneb kohe ära DOFR-, CNFR-, CNG-, AP- ja CNBR-numbrid; LP-numbrite ja muude Cainiao viidete nagu CNUSUP või CNMEX puhul küsib ta Cainiaolt tõenäoliste vedajate seas. Üksinda sisestatud postisaadetiste numbrid lähevad postile, välja arvatud need, mis lõpevad TY, MI, XX või GO, mille puhul küsib ta ka Cainiaolt. Teiste postisaadetiste numbrite puhul kleebi global.cainiao.com link parameetriga `mailNoList=`, mis jõuab Cainiaoni numbrist olenemata. See ei tunne ära track.cainiao.com ega AliExpressi tellimuste linke.
 
 AliExpress annab sulle vahel kohaletoimetava vedaja enda numbri, näiteks SDA numbri Itaaliasse mineva paki puhul, samal ajal kui pakk on veel Cainiao käes. Mõne sellise kuju puhul küsib Peek selle vedaja kõrval ka Cainiaolt. Kui mõlemad seda tunnevad, jääb pakk nime AliExpress / Cainiao alla ja tarniva vedaja skaneeringud lisanduvad ajalukku kohe, kui too pakist teatab.
 

@@ -77,7 +77,7 @@ Espanjassa Ecoscootingin UKK listaa numerot +34 912 15 93 69, maksuttoman linjan
 
 ## Seuraa Cainiao-pakettia Peekillä
 
-[Peek](/) näyttää nämä paketit nimellä "AliExpress / Cainiao". Se tunnistaa DOFR-, CNFR-, CNG- ja AP-numerot heti; LP-numeroille ja muille Cainiaon viitteille kuten CNUSUP, CNBR tai CNMEX se kysyy Cainiaolta todennäköisten kuljetusyhtiöiden joukossa. Yksinään kirjoitetut postilähetysnumerot menevät postille, paitsi ne, jotka päättyvät kirjaimiin TY, MI, XX tai GO, joiden osalta se kysyy myös Cainiaolta. Muille postilähetysnumeroille liitä global.cainiao.com-linkki parametrilla `mailNoList=`, joka tavoittaa Cainiaon numerosta riippumatta. Se ei tunnista track.cainiao.com-linkkejä eikä AliExpress-tilausten linkkejä.
+[Peek](/) näyttää nämä paketit nimellä "AliExpress / Cainiao". Se tunnistaa DOFR-, CNFR-, CNG-, AP- ja CNBR-numerot heti; LP-numeroille ja muille Cainiaon viitteille kuten CNUSUP tai CNMEX se kysyy Cainiaolta todennäköisten kuljetusyhtiöiden joukossa. Yksinään kirjoitetut postilähetysnumerot menevät postille, paitsi ne, jotka päättyvät kirjaimiin TY, MI, XX tai GO, joiden osalta se kysyy myös Cainiaolta. Muille postilähetysnumeroille liitä global.cainiao.com-linkki parametrilla `mailNoList=`, joka tavoittaa Cainiaon numerosta riippumatta. Se ei tunnista track.cainiao.com-linkkejä eikä AliExpress-tilausten linkkejä.
 
 AliExpress antaa sinulle joskus jakavan kuljetusyhtiön oman numeron, kuten SDA-numeron Italiaan menevälle paketille, vaikka paketti on yhä Cainiaolla. Joissakin näistä muodoista Peek kysyy Cainiaolta kyseisen kuljetusyhtiön rinnalla. Jos molemmat tuntevat sen, paketti pysyy kohdassa AliExpress / Cainiao, ja jakavan kuljetusyhtiön skannaukset liittyvät historiaan heti kun se ilmoittaa paketin.
 

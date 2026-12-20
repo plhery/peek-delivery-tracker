@@ -77,7 +77,7 @@ Ispanijoje Ecoscooting DUK nurodo +34 912 15 93 69, nemokamą liniją +34 800 00
 
 ## Sekite Cainiao siuntą su Peek
 
-[Peek](/) šias siuntas rodo kaip „AliExpress / Cainiao“. Jis iškart atpažįsta DOFR, CNFR, CNG ir AP numerius; dėl LP numerių ir kitų Cainiao nuorodų, tokių kaip CNUSUP, CNBR ar CNMEX, klausia Cainiao tarp tikėtinų vežėjų. Pašto siuntų numeriai, įvesti be nuorodos, nukreipiami į paštą, išskyrus besibaigiančius TY, MI, XX arba GO, dėl kurių paklausiama ir Cainiao. Kitiems pašto siuntų numeriams įklijuokite global.cainiao.com nuorodą su `mailNoList=`, kuri pasiekia Cainiao nepriklausomai nuo numerio. Jis neatpažįsta nuorodų iš track.cainiao.com ar AliExpress užsakymų.
+[Peek](/) šias siuntas rodo kaip „AliExpress / Cainiao“. Jis iškart atpažįsta DOFR, CNFR, CNG, AP ir CNBR numerius; dėl LP numerių ir kitų Cainiao nuorodų, tokių kaip CNUSUP ar CNMEX, klausia Cainiao tarp tikėtinų vežėjų. Pašto siuntų numeriai, įvesti be nuorodos, nukreipiami į paštą, išskyrus besibaigiančius TY, MI, XX arba GO, dėl kurių paklausiama ir Cainiao. Kitiems pašto siuntų numeriams įklijuokite global.cainiao.com nuorodą su `mailNoList=`, kuri pasiekia Cainiao nepriklausomai nuo numerio. Jis neatpažįsta nuorodų iš track.cainiao.com ar AliExpress užsakymų.
 
 AliExpress kartais pateikia jums paties pristatančio vežėjo numerį, pavyzdžiui, SDA numerį siuntai į Italiją, kol siuntą vis dar turi Cainiao. Kai kurioms iš šių formų Peek klausia Cainiao šalia to vežėjo. Jei jį žino abu, siunta lieka po AliExpress / Cainiao, o pristatančio vežėjo skenavimai prisijungia prie istorijos, kai tik jis praneša apie siuntą.
 

@@ -77,7 +77,7 @@ U Španjolskoj FAQ Ecoscootinga navodi +34 912 15 93 69, besplatnu liniju +34 80
 
 ## Pratite Cainiao pošiljku pomoću Peeka
 
-[Peek](/) prikazuje ove pošiljke kao „AliExpress / Cainiao“. Odmah prepoznaje brojeve DOFR, CNFR, CNG i AP; za brojeve LP i druge reference Cainiaa kao što su CNUSUP, CNBR ili CNMEX pita Cainiao među vjerojatnim dostavljačima. Sami upisani brojevi poštanskih pošiljaka idu pošti, osim onih koji završavaju na TY, MI, XX ili GO, za koje pita i Cainiao. Za ostale brojeve poštanskih pošiljaka zalijepite poveznicu s global.cainiao.com s `mailNoList=`, koja doseže Cainiao bez obzira na broj. Ne prepoznaje poveznice s track.cainiao.com ni narudžbi s AliExpressa.
+[Peek](/) prikazuje ove pošiljke kao „AliExpress / Cainiao“. Odmah prepoznaje brojeve DOFR, CNFR, CNG, AP i CNBR; za brojeve LP i druge reference Cainiaa kao što su CNUSUP ili CNMEX pita Cainiao među vjerojatnim dostavljačima. Sami upisani brojevi poštanskih pošiljaka idu pošti, osim onih koji završavaju na TY, MI, XX ili GO, za koje pita i Cainiao. Za ostale brojeve poštanskih pošiljaka zalijepite poveznicu s global.cainiao.com s `mailNoList=`, koja doseže Cainiao bez obzira na broj. Ne prepoznaje poveznice s track.cainiao.com ni narudžbi s AliExpressa.
 
 AliExpress vam ponekad daje vlastiti broj dostavljača koji dostavlja, primjerice SDA broj za pošiljku u Italiju, dok Cainiao još ima pošiljku. Za neke od tih oblika Peek pita Cainiao uz tog dostavljača. Ako ga poznaju oba, pošiljka ostaje pod AliExpress / Cainiao, a skeniranja dostavljača koji dostavlja dodaju se u povijest čim prijavi pošiljku.
 

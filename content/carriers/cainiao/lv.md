@@ -77,7 +77,7 @@ Spānijā Ecoscooting BUJ norāda +34 912 15 93 69, bezmaksas līniju +34 800 00
 
 ## Izsekojiet Cainiao sūtījumu ar Peek
 
-[Peek](/) šos sūtījumus rāda kā „AliExpress / Cainiao“. Tas uzreiz atpazīst DOFR, CNFR, CNG un AP numurus; LP numuriem un citām Cainiao atsaucēm, piemēram, CNUSUP, CNBR vai CNMEX, tas jautā Cainiao starp ticamākajiem pārvadātājiem. Atsevišķi ievadīti pasta sūtījumu numuri nonāk pie pasta, izņemot tos, kas beidzas ar TY, MI, XX vai GO, par kuriem tas jautā arī Cainiao. Citiem pasta sūtījumu numuriem ielīmējiet global.cainiao.com saiti ar `mailNoList=`, kas sasniedz Cainiao neatkarīgi no numura. Tas neatpazīst saites no track.cainiao.com vai AliExpress pasūtījumiem.
+[Peek](/) šos sūtījumus rāda kā „AliExpress / Cainiao“. Tas uzreiz atpazīst DOFR, CNFR, CNG, AP un CNBR numurus; LP numuriem un citām Cainiao atsaucēm, piemēram, CNUSUP vai CNMEX, tas jautā Cainiao starp ticamākajiem pārvadātājiem. Atsevišķi ievadīti pasta sūtījumu numuri nonāk pie pasta, izņemot tos, kas beidzas ar TY, MI, XX vai GO, par kuriem tas jautā arī Cainiao. Citiem pasta sūtījumu numuriem ielīmējiet global.cainiao.com saiti ar `mailNoList=`, kas sasniedz Cainiao neatkarīgi no numura. Tas neatpazīst saites no track.cainiao.com vai AliExpress pasūtījumiem.
 
 AliExpress reizēm dod jums paša piegādājošā pārvadātāja numuru, piemēram, SDA numuru sūtījumam uz Itāliju, kamēr sūtījums joprojām ir pie Cainiao. Daļai šo formu Peek jautā Cainiao līdzās šim pārvadātājam. Ja abi to pazīst, sūtījums paliek zem AliExpress / Cainiao, un piegādājošā pārvadātāja skenējumi pievienojas vēsturei, tiklīdz tas ziņo par sūtījumu.
 

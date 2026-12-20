@@ -75,7 +75,7 @@ Os telefones publicados no site chinês atendem a China e lojistas. Na Espanha, 
 
 ## Rastrear uma encomenda Cainiao com o Peek
 
-O [Peek](/) exibe essas remessas como "AliExpress / Cainiao". Ele reconhece imediatamente códigos `DOFR`, `CNFR`, `CNG` e `AP`; para códigos `LP` e referências como `CNUSUP`, `CNBR` ou `CNMEX`, consulta a Cainiao entre as transportadoras compatíveis. Códigos postais digitados isoladamente vão ao correio correspondente, exceto os terminados em `TY`, `MI`, `XX` ou `GO`, para os quais a Cainiao também é consultada. Para outros códigos postais, colar o link de `global.cainiao.com` com `mailNoList=` direciona direto à Cainiao (links de `track.cainiao.com` ou páginas de pedido do AliExpress não são reconhecidos).
+O [Peek](/) exibe essas remessas como "AliExpress / Cainiao". Ele reconhece imediatamente códigos `DOFR`, `CNFR`, `CNG`, `AP` e `CNBR`; para códigos `LP` e referências como `CNUSUP` ou `CNMEX`, consulta a Cainiao entre as transportadoras compatíveis. Códigos postais digitados isoladamente vão ao correio correspondente, exceto os terminados em `TY`, `MI`, `XX` ou `GO`, para os quais a Cainiao também é consultada. Para outros códigos postais, colar o link de `global.cainiao.com` com `mailNoList=` direciona direto à Cainiao (links de `track.cainiao.com` ou páginas de pedido do AliExpress não são reconhecidos).
 
 Em alguns envios, o AliExpress informa já o número da transportadora de destino (como um código SDA para a Itália) enquanto o pacote ainda está com a Cainiao. Para alguns desses formatos, o Peek consulta a Cainiao junto com essa transportadora; se as duas conhecem o código, o pacote fica em AliExpress / Cainiao, e as leituras da transportadora de destino entram no histórico assim que ela registra o pacote.
 

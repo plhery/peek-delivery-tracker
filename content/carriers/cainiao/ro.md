@@ -77,7 +77,7 @@ Numerele de pe site-ul său chinez deservesc China și comercianții. Începe cu
 
 ## Urmărește un colet Cainiao cu Peek
 
-[Peek](/) afișează aceste colete ca „AliExpress / Cainiao”. Recunoaște imediat numerele DOFR, CNFR, CNG și AP; pentru numerele LP și alte referințe Cainiao precum CNUSUP, CNBR sau CNMEX întreabă Cainiao printre curierii probabili. Numerele poștale de trimitere tastate singure merg la poștă, cu excepția celor care se termină în TY, MI, XX sau GO, pentru care întreabă și Cainiao. Pentru alte numere poștale de trimitere, lipește linkul de pe global.cainiao.com cu `mailNoList=`, care ajunge la Cainiao indiferent de număr. Nu recunoaște linkuri de pe track.cainiao.com sau comenzi AliExpress.
+[Peek](/) afișează aceste colete ca „AliExpress / Cainiao”. Recunoaște imediat numerele DOFR, CNFR, CNG, AP și CNBR; pentru numerele LP și alte referințe Cainiao precum CNUSUP sau CNMEX întreabă Cainiao printre curierii probabili. Numerele poștale de trimitere tastate singure merg la poștă, cu excepția celor care se termină în TY, MI, XX sau GO, pentru care întreabă și Cainiao. Pentru alte numere poștale de trimitere, lipește linkul de pe global.cainiao.com cu `mailNoList=`, care ajunge la Cainiao indiferent de număr. Nu recunoaște linkuri de pe track.cainiao.com sau comenzi AliExpress.
 
 AliExpress îți oferă uneori propriul număr al curierului care livrează, cum ar fi un număr SDA pentru un colet către Italia, cât timp coletul este încă la Cainiao. Pentru unele dintre aceste forme Peek întreabă Cainiao alături de acel curier. Dacă ambii îl cunosc, coletul rămâne sub AliExpress / Cainiao, iar scanările curierului care livrează se alătură istoricului odată ce acesta raportează coletul.
 

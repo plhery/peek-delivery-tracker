@@ -71,7 +71,7 @@ updated: 2026-11-23
 
 ## 用 Peek 跟踪菜鸟（Cainiao）包裹
 
-在 [Peek](/) 中，这类包裹统一显示为「AliExpress / Cainiao」。粘贴 `DOFR`、`CNFR`、`CNG` 或 `AP` 单号（例如虚构单号 `CNG48291736051428`）时，Peek 会直接自动识别，查询框里会显示 AliExpress / Cainiao 和「识别出的快递公司」；遇到 `LP` 单号或 `CNUSUP`、`CNBR`、`CNMEX` 等菜鸟参考号时，Peek 会在候选承运商中一并询问菜鸟。纯国际邮政单号默认交给国家邮政处理，但以 `TY`、`MI`、`XX` 或 `GO` 结尾的也会同步询问菜鸟；其他邮政单号只要直接粘贴带 `mailNoList=` 参数的 `global.cainiao.com` 链接，就能直接走菜鸟查询（注意 `track.cainiao.com` 和速卖通订单链接无法直接识别）。如需手动调整，点击添加页的「更换」或详情页的「更换快递公司」，详情页亦附有「向 AliExpress / Cainiao 寻求帮助」链接直达官方联系页。
+在 [Peek](/) 中，这类包裹统一显示为「AliExpress / Cainiao」。粘贴 `DOFR`、`CNFR`、`CNG`、`AP` 或 `CNBR` 单号（例如虚构单号 `CNG48291736051428`）时，Peek 会直接自动识别，查询框里会显示 AliExpress / Cainiao 和「识别出的快递公司」；遇到 `LP` 单号或 `CNUSUP`、`CNMEX` 等菜鸟参考号时，Peek 会在候选承运商中一并询问菜鸟。纯国际邮政单号默认交给国家邮政处理，但以 `TY`、`MI`、`XX` 或 `GO` 结尾的也会同步询问菜鸟；其他邮政单号只要直接粘贴带 `mailNoList=` 参数的 `global.cainiao.com` 链接，就能直接走菜鸟查询（注意 `track.cainiao.com` 和速卖通订单链接无法直接识别）。如需手动调整，点击添加页的「更换」或详情页的「更换快递公司」，详情页亦附有「向 AliExpress / Cainiao 寻求帮助」链接直达官方联系页。
 
 有时速卖通在包裹还在菜鸟手中时，就已经把尾程快递单号（例如意大利 SDA 单号）发给了买家。
 

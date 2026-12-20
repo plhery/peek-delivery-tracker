@@ -77,7 +77,7 @@ In Spanje vermeldt de FAQ van Ecoscooting +34 912 15 93 69, het gratis nummer +3
 
 ## Een Cainiao-pakket volgen met Peek
 
-[Peek](/) toont deze pakketten als "AliExpress / Cainiao". Het herkent DOFR-, CNFR-, CNG- en AP-nummers direct; voor LP-nummers en andere Cainiao-referenties zoals CNUSUP, CNBR of CNMEX vraagt het Cainiao naast de waarschijnlijke vervoerders. Los ingetypte internationale postale nummers gaan naar de post, behalve nummers die eindigen op TY, MI, XX of GO, waarvoor Peek ook Cainiao vraagt. Plak voor andere internationale postale nummers de link van global.cainiao.com met `mailNoList=`, die ongeacht het nummer bij Cainiao uitkomt. Peek herkent geen links van track.cainiao.com of AliExpress-bestellingen.
+[Peek](/) toont deze pakketten als "AliExpress / Cainiao". Het herkent DOFR-, CNFR-, CNG-, AP- en CNBR-nummers direct; voor LP-nummers en andere Cainiao-referenties zoals CNUSUP of CNMEX vraagt het Cainiao naast de waarschijnlijke vervoerders. Los ingetypte internationale postale nummers gaan naar de post, behalve nummers die eindigen op TY, MI, XX of GO, waarvoor Peek ook Cainiao vraagt. Plak voor andere internationale postale nummers de link van global.cainiao.com met `mailNoList=`, die ongeacht het nummer bij Cainiao uitkomt. Peek herkent geen links van track.cainiao.com of AliExpress-bestellingen.
 
 AliExpress geeft soms het eigen nummer van de bezorgende vervoerder, zoals een SDA-nummer voor een pakket naar Italië, terwijl Cainiao het pakket nog heeft. Voor sommige van deze vormen vraagt Peek naast die vervoerder ook Cainiao. Als beide het kennen, blijft het pakket onder AliExpress / Cainiao, en komen de scans van de bezorgende vervoerder in de geschiedenis zodra die het pakket meldt.
 

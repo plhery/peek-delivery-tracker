@@ -3207,6 +3207,31 @@ export class SupabaseServiceClient extends SupabaseClient {
     return rows(await this.request(`/rest/v1/sync_jobs?${params}`))[0] ?? null;
   }
 
+  /**
+   * When refreshes by hand checked each parcel in the day before `now`, as epoch milliseconds, newest first: the jobs a
+   * refresh queued that asked about it (`checked`), not those that found it checked a moment before (refreshDueAt).
+   */
+  async refreshChecks(packageIds: string[], now = new Date()): Promise<Map<string, number[]>> {
+    const checks = new Map<string, number[]>();
+    if (packageIds.length === 0) return checks;
+    const params = query({
+      select: 'package_id,completed_at',
+      package_id: `in.(${packageIds.join(',')})`,
+      reason: 'eq.refresh',
+      state: 'eq.succeeded',
+      'result->>checked': 'neq.0',
+      completed_at: `gte.${new Date(now.getTime() - 86_400_000).toISOString()}`,
+      order: 'completed_at.desc',
+      limit: '2000',
+    });
+    for (const row of rows(await this.request(`/rest/v1/sync_jobs?${params}`))) {
+      const at = Date.parse(String(row.completed_at ?? ''));
+      if (typeof row.package_id !== 'string' || !Number.isFinite(at)) continue;
+      checks.set(row.package_id, [...checks.get(row.package_id) ?? [], at]);
+    }
+    return checks;
+  }
+
   async getSyncJobs(jobIds: string[], userId: string): Promise<JsonObject[]> {
     const params = query({
       select: 'id,package_id,state,requested_at,started_at,completed_at,result,last_error',

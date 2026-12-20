@@ -1190,7 +1190,9 @@ Key server modules:
     the carriers a number's shape fits, with the inputs each asks for; it asks no carrier.
   - `check_parcel` queues the check the app's refresh does and waits up to 20 seconds for it,
     then answers the parcel, whether the check ended, failed (as the app reads a refresh that
-    one source answered with an error) or still runs, and whether a scan came. `share_parcel`
+    one source answered with an error) or still runs, and whether a scan came. A parcel the
+    refresh would leave as it is ([ROUTING.md](ROUTING.md)) is answered `held`, with why and
+    when it can be checked again, and nothing is queued. `share_parcel`
     makes or changes the parcel's one link as the share sheet does (`share_account_package`
     over `share_owned_package`): the number shown or not, the name in the link's fragment, or
     wrapped as a gift with its note, sender and whether the note shows before delivery.

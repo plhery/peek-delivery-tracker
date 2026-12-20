@@ -32,6 +32,7 @@ function call(handler: typeof refreshOne, url: string, id = '') {
 }
 
 let enqueue: MockInstance<SupabaseServiceClient['enqueueSyncJob']>;
+let refreshChecks: MockInstance<SupabaseServiceClient['refreshChecks']>;
 beforeEach(() => {
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(now);
@@ -46,13 +47,22 @@ beforeEach(() => {
     .mockImplementation(async (id) => parcels.find((parcel) => parcel.id === id) ?? null);
   enqueue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: jobId }, queued: true });
   vi.spyOn(SupabaseServiceClient.prototype, 'pendingSyncJobCount').mockResolvedValue(0);
+  refreshChecks = vi.spyOn(SupabaseServiceClient.prototype, 'refreshChecks').mockResolvedValue(new Map());
 });
+
+/** `count` refreshes by hand that checked the parcel, a minute apart, the newest `newest` minutes before now. */
+function checkedByHand(count: number, newest: number): number[] {
+  return Array.from({ length: count }, (_, index) => now.getTime() - (newest + index) * 60_000);
+}
 afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllEnvs(); });
 
 it('refreshing the list queues every parcel whose last check is 2 minutes old, whatever its carrier', async () => {
   const response = await call(refreshAll, 'https://delivery.example/api/sync');
   expect(response.status).toBe(202);
-  expect(await response.json()).toEqual({ queued: true, pending: 0, jobIds: [jobId] });
+  expect(await response.json()).toEqual({
+    queued: true, pending: 0, jobIds: [jobId], held: [{ packageId: parcels[1].id, until: '2026-09-09T10:36:00.000Z', reason: 'recent' }],
+  });
+  expect(refreshChecks).toHaveBeenCalledExactlyOnceWith([4, 2, 0, 1, 3].map((index) => parcels[index].id), now);
   // In the order they take turns: out for delivery, the others on their way, the longest unchecked first, delivered last.
   expect(enqueue.mock.calls.map(([job]) => job.packageId)).toEqual([parcels[4].id, parcels[2].id, parcels[0].id, parcels[3].id]);
 });
@@ -60,10 +70,28 @@ it('refreshing the list queues every parcel whose last check is 2 minutes old, w
 it('refreshing a parcel checked in the last 2 minutes queues nothing', async () => {
   const recent = await call(refreshOne, `https://delivery.example/api/packages/${parcels[1].id}/sync`, parcels[1].id);
   expect(recent.status).toBe(202);
-  expect(await recent.json()).toEqual({ queued: false, pending: 0, jobIds: [] });
+  expect(await recent.json()).toEqual({
+    queued: false, pending: 0, jobIds: [], held: [{ packageId: parcels[1].id, until: '2026-09-09T10:36:00.000Z', reason: 'recent' }],
+  });
   expect(enqueue).not.toHaveBeenCalled();
 
   const due = await call(refreshOne, `https://delivery.example/api/packages/${parcels[0].id}/sync`, parcels[0].id);
   expect(await due.json()).toEqual({ queued: true, pending: 0, jobIds: [jobId] });
   expect(enqueue).toHaveBeenCalledExactlyOnceWith({ userId, packageId: parcels[0].id, reason: 'refresh' });
+});
+
+it('spaces a parcel\'s refreshes an hour apart once they checked it 30 times in a day, and says until when', async () => {
+  // 30 refreshes checked the USPS parcel last checked 3 minutes ago, the newest 3 minutes ago: it waits for 11:32.
+  refreshChecks.mockResolvedValue(new Map([[parcels[0].id, checkedByHand(30, 3)]]));
+  const held = await call(refreshOne, `https://delivery.example/api/packages/${parcels[0].id}/sync`, parcels[0].id);
+  expect(await held.json()).toEqual({
+    queued: false, pending: 0, jobIds: [], held: [{ packageId: parcels[0].id, until: '2026-09-09T11:32:00.000Z', reason: 'daily' }],
+  });
+  expect(enqueue).not.toHaveBeenCalled();
+
+  // 29 of them leave it to the 2 minutes; the delivered one, last checked over an hour ago, is checked after 30 too.
+  refreshChecks.mockResolvedValue(new Map([[parcels[0].id, checkedByHand(29, 3)], [parcels[3].id, checkedByHand(40, 90)]]));
+  const list = await call(refreshAll, 'https://delivery.example/api/sync');
+  expect(await list.json()).toMatchObject({ held: [{ packageId: parcels[1].id, reason: 'recent' }] });
+  expect(enqueue.mock.calls.map(([job]) => job.packageId)).toEqual([parcels[4].id, parcels[2].id, parcels[0].id, parcels[3].id]);
 });

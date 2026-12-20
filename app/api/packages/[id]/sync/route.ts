@@ -10,7 +10,8 @@ import {
 } from '../../../../../src/server/api';
 import { wakeSyncWorker } from '../../../../../src/server/background';
 import { checkAccountRequest } from '../../../../../src/server/nativeVerification';
-import { isRefreshDue } from '../../../../../src/server/trackingSync';
+import { recordRefreshHeld } from '../../../../../src/server/metrics';
+import { refreshHold } from '../../../../../src/server/trackingSync';
 
 interface PackageParameters extends RouteParameters {
   id: string;
@@ -28,12 +29,23 @@ export const POST = apiRoute<PackageParameters>(async (context) => {
   if (!parcel) throw new HttpError(404, 'Package not found');
   const service = requireService(context);
   const userId = requireUser(context).id;
-  // A parcel checked in the last 2 minutes is left as that check left it (isRefreshDue): nothing is queued.
-  if (!isRefreshDue({ ...parcel, user_id: userId }, new Date())) {
-    return json({ queued: false, pending: await service.pendingSyncJobCount(userId), jobIds: [] }, 202);
+  // A parcel checked in the last 2 minutes, or the last hour once refreshes used its day's checks, is left as that
+  // check left it (refreshHold): nothing is queued, and the answer says until when.
+  const now = new Date();
+  const packageId = String(parcel.id);
+  const hold = refreshHold({ ...parcel, user_id: userId }, now, (await service.refreshChecks([packageId], now)).get(packageId));
+  if (hold) {
+    const until = Number.isFinite(hold.until) ? new Date(hold.until).toISOString() : null;
+    if (until) recordRefreshHeld('account', hold.reason);
+    return json({
+      queued: false,
+      pending: await service.pendingSyncJobCount(userId),
+      jobIds: [],
+      ...(until ? { held: [{ packageId, until, reason: hold.reason }] } : {}),
+    }, 202);
   }
   // A parcel merged into another still answers to its old id: check the one found.
-  const job = await service.enqueueSyncJob({ userId, packageId: String(parcel.id), reason: 'refresh' });
+  const job = await service.enqueueSyncJob({ userId, packageId, reason: 'refresh' });
   wakeSyncWorker();
   return json({
     queued: job.queued,

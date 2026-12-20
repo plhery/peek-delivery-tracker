@@ -582,22 +582,52 @@ export function isTrackingSyncDue(parcel: JsonObject, now: Date): boolean {
 
 /** The least time between a parcel's last check and the next a refresh by hand makes (refreshDueAt). */
 export const REFRESH_GAP_MS = 2 * 60_000;
+/** The checks a parcel's refreshes by hand make in a day before they space out to REFRESH_SLOW_GAP_MS. */
+export const REFRESH_DAILY_CHECKS = 30;
+/** The least time between a parcel's last check and a refresh by hand once its refreshes used the day's checks. */
+export const REFRESH_SLOW_GAP_MS = 60 * 60_000;
+const DAY_MS = 24 * 3_600_000;
+
+/** Why a refresh by hand leaves a parcel as it is: checked in the last 2 minutes, or, past the day's checks, the last hour. */
+export type RefreshHoldReason = 'recent' | 'daily';
+
+/** A refresh by hand that leaves the parcel as it is until `until` (epoch milliseconds), and why (refreshHold). */
+export interface RefreshHold {
+  until: number;
+  reason: RefreshHoldReason;
+}
+
+/** Whether the parcel's refreshes by hand checked it REFRESH_DAILY_CHECKS times in the day before `now`. */
+function usedDailyChecks(refreshes: readonly number[], now: Date): boolean {
+  const since = now.getTime() - DAY_MS;
+  return refreshes.filter((at) => at > since).length >= REFRESH_DAILY_CHECKS;
+}
 
 /**
  * When a refresh someone asked for checks the parcel, as epoch milliseconds: once its last check, whatever made it, is
- * REFRESH_GAP_MS old. Its carrier's interval between checks, a failed check's longer wait and a wait its routing set
- * space out the checks nobody asked for, not this one: the reader who refreshes knows there is news, and the carrier's
- * own pacing still keeps its total. Infinity when the parcel is never checked (trackingSyncDueAt).
+ * REFRESH_GAP_MS old, or REFRESH_SLOW_GAP_MS once its refreshes checked it REFRESH_DAILY_CHECKS times in the last day
+ * (`refreshes`, when each ran: refreshChecks). Its carrier's interval between checks, a failed check's longer wait and
+ * a wait its routing set space out the checks nobody asked for, not this one: the reader who refreshes knows there is
+ * news, and the carrier's own pacing still keeps its total. The day's checks keep an assistant or a script that asks
+ * every few minutes from asking the carrier as often. Infinity when the parcel is never checked (trackingSyncDueAt).
  */
-export function refreshDueAt(parcel: JsonObject, now = new Date()): number {
+export function refreshDueAt(parcel: JsonObject, now = new Date(), refreshes: readonly number[] = []): number {
   if (trackingSyncDueAt(parcel, now) === Infinity) return Infinity;
   const checked = Date.parse(String(parcel.last_synced_at ?? ''));
-  return Number.isFinite(checked) ? checked + REFRESH_GAP_MS : 0;
+  if (!Number.isFinite(checked)) return 0;
+  return checked + (usedDailyChecks(refreshes, now) ? REFRESH_SLOW_GAP_MS : REFRESH_GAP_MS);
 }
 
 /** Whether a refresh someone asked for checks the parcel now (refreshDueAt). */
-export function isRefreshDue(parcel: JsonObject, now: Date): boolean {
-  return now.getTime() >= refreshDueAt(parcel, now);
+export function isRefreshDue(parcel: JsonObject, now: Date, refreshes: readonly number[] = []): boolean {
+  return now.getTime() >= refreshDueAt(parcel, now, refreshes);
+}
+
+/** Until when a refresh by hand leaves the parcel as it is, and why; null when it checks it now (refreshDueAt). */
+export function refreshHold(parcel: JsonObject, now: Date, refreshes: readonly number[] = []): RefreshHold | null {
+  const until = refreshDueAt(parcel, now, refreshes);
+  if (now.getTime() >= until) return null;
+  return { until, reason: usedDailyChecks(refreshes, now) ? 'daily' : 'recent' };
 }
 
 /**

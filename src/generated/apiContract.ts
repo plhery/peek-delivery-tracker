@@ -162098,6 +162098,13 @@ export interface ApiQueueResponse {
   "queued": boolean;
   "pending": number;
   "jobIds": Array<string>;
+  "held"?: Array<ApiRefreshHold>;
+}
+
+export interface ApiRefreshHold {
+  "packageId": string;
+  "until": string;
+  "reason": "recent" | "daily";
 }
 
 export interface ApiOkResponse {

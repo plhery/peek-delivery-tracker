@@ -641,7 +641,12 @@ fails that way in a run, the run's other checks take the same failure without as
 Cooldowns use the persisted `last_synced_at` and `sync_status`, so restarts don't bypass them.
 A refresh by hand waits for none of them: it checks every parcel whose last check is 2 minutes
 old, whatever its carrier's interval, the wait after a failed check or routing's next check
-(`refreshDueAt`), and leaves one checked more recently as it is. An account asks at most 12
+(`refreshDueAt`), and leaves one checked more recently as it is. Once refreshes checked a parcel 30
+times in 24 hours (its `sync_jobs` with reason `refresh` that `checked` it), they wait for its last
+check to be an hour old instead, so an assistant or a script asking every few minutes does not
+ask the carrier as often; the schedule keeps checking it as before. A refresh's answer lists the
+parcels it left (`held`, with when a refresh checks each again and why: `recent` or `daily`), and
+an assistant's `check_parcel` answers `held` with the same. An account asks at most 12
 refreshes in 5 minutes, and each carrier's own pacing keeps its total. New or reconfigured parcels are checked at once. So, at the
 next run, is a parcel a provider just filed under a carrier with an adapter of its own that
 the check did not ask (an Add preflight's history skips confirming it), or one filed under no
@@ -753,7 +758,7 @@ parcel page does. So do the apps' lists and pages of the parcels followed withou
 again from 2 seconds on while it is checked ([DeviceParcels.swift](../ios/PeekDeliveryTracker/DeviceParcels.swift),
 [DeviceParcels.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/DeviceParcels.kt), [ParcelLinks.swift](../ios/PeekDeliveryTracker/ParcelLinks.swift), [ParcelLinks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelLinks.kt)).
 A lookup's owner refreshing its page (`refresh=true` with the owner key) checks it before it is
-due, once its last check is 2 minutes old, as an account's refresh does, and the link's reads mark that check
+due, once its last check is 2 minutes old (an hour after 30 refreshes in a day), as an account's refresh does, and the link's reads mark that check
 while it runs.
 
 **Out for delivery**, the news is the delivery. A carrier's own adapter is cheap and as

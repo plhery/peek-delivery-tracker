@@ -8,7 +8,7 @@ import {
   type RouteParameters,
 } from '../../../../../src/server/api';
 import { wakeSyncWorker } from '../../../../../src/server/background';
-import { recordParcelShare, recordParcelsForgotten, recordPublicParcelRead } from '../../../../../src/server/metrics';
+import { recordParcelShare, recordParcelsForgotten, recordPublicParcelRead, recordRefreshHeld } from '../../../../../src/server/metrics';
 import {
   isParcelLinkId,
   ownerKeyHash,
@@ -19,8 +19,8 @@ import {
 } from '../../../../../src/server/publicParcels';
 import { loadAppNotices, peekApp, servedAppNotice } from '../../../../../src/server/appNotices';
 import { loadCarrierOutages } from '../../../../../src/server/carrierOutages';
-import { readerCheck, SupabaseError, type UnderWay } from '../../../../../src/server/supabase';
-import { isOpenedParcelSyncDue, isRefreshDue } from '../../../../../src/server/trackingSync';
+import { readerCheck, SupabaseError, type SupabaseServiceClient, type UnderWay } from '../../../../../src/server/supabase';
+import { isOpenedParcelSyncDue, refreshHold } from '../../../../../src/server/trackingSync';
 import { UNDER_WAY_MS } from '../../../../../src/server/openingChecks';
 import type { JsonObject } from '../../../../../src/server/types';
 import { shareSwitches } from '../../../../../src/server/validation';
@@ -41,9 +41,16 @@ const unavailable = () => json(PARCEL_UNAVAILABLE, 404);
 /** Checks a client may ask for by refreshing, across every lookup it holds. */
 const OWNER_REFRESHES = { limit: 10, window: 60, bucket: 'public-parcel-refresh' };
 
-/** Whether the owner's refresh may check the parcel now: it is open and its last check is 2 minutes old (isRefreshDue). */
-function refreshable(parcel: JsonObject, now: Date): boolean {
-  return parcel.archived_at == null && isRefreshDue(parcel, now);
+/**
+ * Whether the owner's refresh may check the parcel now: it is open and its last check is 2 minutes old, or an hour once
+ * refreshes used its day's checks (refreshHold).
+ */
+async function refreshable(service: SupabaseServiceClient, parcel: JsonObject, now: Date): Promise<boolean> {
+  if (parcel.archived_at != null) return false;
+  const id = String(parcel.id);
+  const hold = refreshHold(parcel, now, (await service.refreshChecks([id], now)).get(id));
+  if (hold && Number.isFinite(hold.until)) recordRefreshHeld('link', hold.reason);
+  return hold === null;
 }
 
 /**
@@ -55,7 +62,8 @@ function refreshable(parcel: JsonObject, now: Date): boolean {
  * of sight says so (`hidden=true`): its read does neither, so a tab left in the
  * background does not keep the parcel's checks at the pace of one on screen.
  * The owner's refresh (`refresh=true`) queues a check before it is due, at most
- * every 2 minutes, whatever the carrier's interval between scheduled checks.
+ * every 2 minutes, whatever the carrier's interval between scheduled checks, and
+ * hourly once refreshes made the parcel's day's checks.
  * While the check an opening queued is queued or running, or the owner's refresh
  * runs, for up to 10 minutes, the parcel carries `checking_since` and
  * `checking_reason`, on reads out of sight too, and the page shows it being
@@ -88,7 +96,8 @@ export const GET = apiRoute<LinkParameters>(async (context) => {
   const rechecked = found.package.one_off === true && found.package.last_synced_at != null;
   // Only the owner forces a check, and a client only so often across its lookups.
   const forced = !due && !hidden && query.get('refresh') === 'true' && found.link.owner === true
-    && found.package.one_off === true && refreshable(found.package, now) && !publicRetryAfter(context.request, OWNER_REFRESHES);
+    && found.package.one_off === true && await refreshable(service, found.package, now)
+    && !publicRetryAfter(context.request, OWNER_REFRESHES);
   if (due || forced) {
     try {
       // Queued, or one already queued or under way for the parcel.

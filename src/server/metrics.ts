@@ -111,6 +111,7 @@ interface PrometheusRuntime {
   androidAttestationTotal: Counter<'key' | 'play' | 'mode'>;
   lookupProofTotal: Counter<'kind' | 'proof' | 'client'>;
   assistantToolCallTotal: Counter<'assistant' | 'tool' | 'outcome'>;
+  refreshHeldTotal: Counter<'via' | 'reason'>;
   publicLookupClients: Gauge;
   publicLookupsPerClient: Gauge<'stat'>;
   publicDetectionClients: Gauge;
@@ -519,6 +520,12 @@ function createRuntime(): PrometheusRuntime {
       labelNames: ['assistant', 'tool', 'outcome'] as const,
       registers: [registry],
     }),
+    refreshHeldTotal: new Counter({
+      name: 'refresh_held_total',
+      help: 'Parcels a refresh by hand left as they were, by who asked (account, link, assistant) and why (recent: checked in the last 2 minutes; daily: past the day\'s 30 checks by hand, in the last hour).',
+      labelNames: ['via', 'reason'] as const,
+      registers: [registry],
+    }),
     publicLookupClients: new Gauge({
       name: 'public_lookup_clients',
       help: 'Clients (hashed addresses) that made a lookup without an account yesterday (UTC).',
@@ -841,6 +848,15 @@ export function recordHandoverOriginFinal(carrier: string, partner: string, stag
  */
 export function recordAssistantToolCall(assistant: string, tool: string, outcome: 'ok' | 'refused' | 'scope' | 'failed'): void {
   count(runtime.assistantToolCallTotal, 'assistant_tool_calls_total', { assistant, tool, outcome });
+}
+
+/**
+ * A parcel a refresh by hand left as it was (refreshHold): from the account's apps, a lookup's link or an assistant's
+ * check_parcel, because it was checked in the last 2 minutes (`recent`) or, past the day's checks by hand, the last hour
+ * (`daily`).
+ */
+export function recordRefreshHeld(via: 'account' | 'link' | 'assistant', reason: 'recent' | 'daily'): void {
+  count(runtime.refreshHeldTotal, 'refresh_held_total', { via, reason });
 }
 
 export function recordParcelClaim(outcome: 'kept' | 'already' | 'quota' | 'unavailable'): void {

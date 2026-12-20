@@ -110,6 +110,7 @@ beforeEach(() => {
   vi.spyOn(service, 'clearToVerify').mockResolvedValue(false);
   vi.spyOn(service, 'deletedParcelFacts').mockResolvedValue({ stage: null, addedBy: null, addedByAssistant: null });
   vi.spyOn(service, 'accountPackageShared').mockResolvedValue(false);
+  vi.spyOn(service, 'refreshChecks').mockResolvedValue(new Map());
   // list_parcels lists the account's orders and shop waits too: none unless a test keeps some with orders().
   const request = service.request;
   vi.spyOn(service, 'request').mockImplementation(async function (this: SupabaseServiceClient, path, init) {
@@ -1740,6 +1741,29 @@ describe('the MCP endpoint', () => {
       isError: true, content: [{ text: 'No such parcel in this Peek account.' }],
     });
     expect(enqueue).toHaveBeenCalledTimes(3);
+  });
+
+  it('leaves a parcel checked a moment ago, or within the hour after 30 checks on request in a day, and says until when', async () => {
+    const at = Date.now();
+    const parcel = { ...stored(9, 'in_transit', { trackingNumber: UPS }), last_synced_at: new Date(at - 60_000).toISOString() };
+    ownParcel(parcel).mockResolvedValue(parcel);
+    const enqueue = vi.spyOn(service, 'enqueueSyncJob');
+    const secret = connect(['parcels:read']);
+
+    expect((await call(secret, 'check_parcel', { parcel: parcel.id })).result!.structuredContent).toMatchObject({
+      id: parcel.id, check: 'held', news: false, held: 'Peek checked this parcel less than 2 minutes ago.',
+      checkAgain: new Date(at + 60_000).toISOString(),
+    });
+
+    const checked = { ...parcel, last_synced_at: new Date(at - 20 * 60_000).toISOString() };
+    ownParcel(checked).mockResolvedValue(checked);
+    vi.mocked(service.refreshChecks).mockResolvedValue(new Map([[parcel.id, Array.from({ length: 30 }, (_, index) => at - (20 + index * 30) * 60_000)]]));
+    expect((await call(secret, 'check_parcel', { parcel: parcel.id })).result!.structuredContent).toMatchObject({
+      check: 'held', held: expect.stringContaining('at most once an hour'), checkAgain: new Date(at + 40 * 60_000).toISOString(),
+    });
+    expect(enqueue).not.toHaveBeenCalled();
+    expect(vi.mocked(service.refreshChecks)).toHaveBeenLastCalledWith([parcel.id], expect.any(Date));
+    expect(vi.mocked(recordAssistantToolCall)).toHaveBeenLastCalledWith(expect.any(String), 'check_parcel', 'ok');
   });
 
   it('shares the caller\'s own parcel through one link, changes what it shows, wraps it as a gift, and stops it', async () => {

@@ -50,6 +50,7 @@ beforeEach(() => {
     .mockImplementation(async (id) => (id === staleId || id === keptId ? kept : null));
   vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: '5e000000-0000-4000-a000-000000000004' }, queued: true });
   vi.spyOn(SupabaseServiceClient.prototype, 'pendingSyncJobCount').mockResolvedValue(1);
+  vi.spyOn(SupabaseServiceClient.prototype, 'refreshChecks').mockResolvedValue(new Map());
 });
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllEnvs(); vi.unstubAllGlobals(); });
 

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { NoHistoryError, type CarrierResult } from 'universal-parcel-scraper';
 import type { SupabaseServiceClient } from './supabase';
-import { isRefreshDue, isTrackingSyncDue, refreshDueAt, TrackingSyncService, trackingSyncDueAt } from './trackingSync';
+import { isRefreshDue, isTrackingSyncDue, refreshDueAt, refreshHold, TrackingSyncService, trackingSyncDueAt } from './trackingSync';
 import type { JsonObject } from './types';
 
 // A carrier's catalog limit (tracking.refresh.minMinutes) counts from the parcel's last check, whether or not
@@ -151,6 +151,21 @@ describe('a refresh by hand within a carrier\'s own limit', () => {
     expect(isRefreshDue(parcel, at(1))).toBe(false);
     expect(refreshDueAt(parcel)).toBe(at(2).getTime());
     expect(isRefreshDue({ ...parcel, last_synced_at: null }, at(0))).toBe(true);
+  });
+
+  // An agent that refreshed one parcel every 3 minutes, day and night, asked its carrier as often.
+  it('spaces a parcel\'s refreshes an hour apart once they checked it 30 times in the last day', () => {
+    const at = (minutes: number) => new Date(Date.parse('2026-09-09T10:00:00Z') + minutes * 60_000);
+    const parcel: JsonObject = { carrier: 'fedex', last_synced_at: at(0).toISOString(), sync_status: 'ok' };
+    const everyThree = (count: number, from = 0) => Array.from({ length: count }, (_, index) => at(from - index * 3).getTime());
+    expect(refreshHold(parcel, at(1), everyThree(29))).toEqual({ until: at(2).getTime(), reason: 'recent' });
+    expect(refreshHold(parcel, at(2), everyThree(29))).toBeNull();
+    expect(refreshHold(parcel, at(2), everyThree(30))).toEqual({ until: at(60).getTime(), reason: 'daily' });
+    expect(refreshDueAt(parcel, at(2), everyThree(30))).toBe(at(60).getTime());
+    expect(isRefreshDue(parcel, at(60), everyThree(30))).toBe(true);
+    // Those older than a day no longer count.
+    expect(refreshHold(parcel, at(2), everyThree(30, -24 * 60 - 1))).toBeNull();
+    expect(refreshHold({ ...parcel, last_synced_at: null }, at(2), everyThree(30))).toBeNull();
   });
 });
 

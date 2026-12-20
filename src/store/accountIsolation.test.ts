@@ -51,6 +51,7 @@ it('queues every eligible parcel when refreshing a collection larger than five',
  vi.spyOn(SupabaseUserClient.prototype, 'listActivePackages').mockResolvedValue(Array.from({length:6}, (_,i) => ({id:`parcel-${i}`})));
  const enqueue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockImplementation(async ({packageId}) => ({queued:true,row:{id:`job-${packageId}`}}));
  vi.spyOn(SupabaseServiceClient.prototype,'pendingSyncJobCount').mockResolvedValue(6);
+ vi.spyOn(SupabaseServiceClient.prototype,'refreshChecks').mockResolvedValue(new Map());
  const response = await refreshAll(new NextRequest('https://delivery.example/api/sync', { method:'POST', headers:{Authorization:'Bearer valid'} }), {params:Promise.resolve({})});
  expect(response.status).toBe(202);
  expect(enqueue).toHaveBeenCalledTimes(6);

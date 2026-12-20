@@ -29,7 +29,8 @@ import { HttpError } from '../api';
 import { queueCarrierCheck } from '../carrierCheck';
 import { withEventPlaces } from '../eventPlaces';
 import { wakeAssistantAddedWorker, wakeSyncWorker } from '../background';
-import { recordAssistantToolCall, recordEmailDoubtfulParcel, recordParcelOrder, recordParcelShare, recordProviderInput } from '../metrics';
+import { recordAssistantToolCall, recordEmailDoubtfulParcel, recordParcelOrder, recordParcelShare, recordProviderInput, recordRefreshHeld } from '../metrics';
+import { REFRESH_DAILY_CHECKS, refreshHold } from '../trackingSync';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { keepParcelFeedback } from '../parcelFeedback';
 import { addParcelsFromText, MOST_TEXT_LENGTH, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
@@ -1932,8 +1933,12 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       + 'does in Peek, waits up to 20 seconds for the answer, and gives the parcel as list_parcels does. Peek checks '
       + 'every parcel by itself, often enough for most questions: check one when the user asks for the very latest or '
       + 'a scan seems late. news says whether the check brought a scan Peek did not have. check is "done", "failed" '
-      + 'when the carrier could not be read, or "running" when it takes longer: get_parcel has its news a little later. A carrier '
-      + 'that may be asked only so often is not asked again before its time, and the parcel stays as it was.',
+      + 'when the carrier could not be read, or "running" when it takes longer: get_parcel has its news a little later. It is '
+      + '"held" when Peek checked the parcel less than 2 minutes ago, or less than an hour ago once it was checked on '
+      + `request ${REFRESH_DAILY_CHECKS} times in 24 hours (by this tool, the app's refresh or another assistant): the `
+      + 'parcel is as that check left it, held says why and checkAgain from when. Peek keeps checking every parcel by '
+      + 'itself and notifies the user of its news, so don\'t call this on a timer: get_parcel reads the latest without '
+      + 'asking the carrier.',
     inputSchema: z.object({ parcel: z.string().min(1).max(100).describe('The parcel\'s id from list_parcels, or its tracking number') }),
     annotations: { readOnlyHint: false, destructiveHint: false, idempotentHint: true, openWorldHint: false },
     _meta: security('check_parcel'),
@@ -1941,10 +1946,28 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const row = await ownedRow(service, caller.userId, named);
     if (!row) return refusal(NO_PARCEL);
     const id = String(row.id);
+    // As the app's refresh: a parcel checked a moment ago, or within the hour once refreshes used its day's checks, is
+    // left as it is (refreshHold), and the answer says so.
+    const now = new Date();
+    const hold = refreshHold(row, now, (await service.refreshChecks([id], now)).get(id));
+    if (hold && Number.isFinite(hold.until)) {
+      recordRefreshHeld('assistant', hold.reason);
+      const showPeekAi = await service.accountShowsPeekAi(caller.userId);
+      return answer({
+        ...parcelSummary(asParcel(row), showPeekAi),
+        check: 'held',
+        news: false,
+        held: hold.reason === 'daily'
+          ? `This parcel was checked on request ${REFRESH_DAILY_CHECKS} times in the last 24 hours, so Peek now checks it on `
+            + 'request at most once an hour. It still checks it by itself on its usual schedule.'
+          : 'Peek checked this parcel less than 2 minutes ago.',
+        checkAgain: new Date(hold.until).toISOString(),
+      });
+    }
     const before = new Set(asParcel(row).events.map((event) => event.id));
     let jobId: string | null;
     try {
-      // The app's refresh: a reader's check, in the readers' lane, with each carrier's own spacing (ROUTING.md).
+      // The app's refresh: a reader's check, in the readers' lane (ROUTING.md).
       const job = await service.enqueueSyncJob({ userId: caller.userId, packageId: id, reason: 'refresh' });
       wakeSyncWorker();
       jobId = typeof job.row.id === 'string' ? job.row.id : null;

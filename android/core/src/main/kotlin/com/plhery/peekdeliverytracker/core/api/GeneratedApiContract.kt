@@ -11602,6 +11602,14 @@ data class QueueResponse(
     val queued: Boolean,
     val pending: Int,
     val jobIds: List<UUID>,
+    val held: List<RefreshHold>? = null,
+)
+
+@Serializable
+data class RefreshHold(
+    val packageId: UUID,
+    val until: String,
+    val reason: RefreshHoldReason,
 )
 
 @Serializable
@@ -12987,6 +12995,17 @@ enum class SameParcelRequestAnswer(val rawValue: String) {
 
     companion object {
         fun fromRawValue(rawValue: String): SameParcelRequestAnswer? = entries.firstOrNull { it.rawValue == rawValue }
+    }
+}
+
+@Serializable
+enum class RefreshHoldReason(val rawValue: String) {
+    @SerialName("recent") Recent("recent"),
+    @SerialName("daily") Daily("daily"),
+    ;
+
+    companion object {
+        fun fromRawValue(rawValue: String): RefreshHoldReason? = entries.firstOrNull { it.rawValue == rawValue }
     }
 }
 

@@ -1795,6 +1795,32 @@ describe('how a parcel came in', () => {
   });
 });
 
+describe('the checks refreshes by hand made', () => {
+  it('reads, per parcel and newest first, the day\'s refresh jobs that asked about it', async () => {
+    const client = new SupabaseServiceClient('https://database.example', 'service-key');
+    const request = vi.spyOn(client, 'request').mockResolvedValue([
+      { package_id: 'a', completed_at: '2026-10-02T10:30:00+00:00' },
+      { package_id: 'b', completed_at: '2026-10-02T10:20:00+00:00' },
+      { package_id: 'a', completed_at: '2026-10-02T09:00:00+00:00' },
+      { package_id: 'a', completed_at: null },
+    ]);
+    const now = new Date('2026-10-02T10:35:00Z');
+    await expect(client.refreshChecks(['a', 'b'], now)).resolves.toEqual(new Map([
+      ['a', [Date.parse('2026-10-02T10:30:00Z'), Date.parse('2026-10-02T09:00:00Z')]],
+      ['b', [Date.parse('2026-10-02T10:20:00Z')]],
+    ]));
+    const read = new URL(`https://database.example${String(request.mock.calls[0]![0])}`);
+    expect(read.pathname).toBe('/rest/v1/sync_jobs');
+    expect(Object.fromEntries(read.searchParams)).toMatchObject({
+      package_id: 'in.(a,b)', reason: 'eq.refresh', state: 'eq.succeeded', 'result->>checked': 'neq.0',
+      completed_at: 'gte.2026-10-01T10:35:00.000Z', order: 'completed_at.desc',
+    });
+    // No parcel, no read.
+    await expect(client.refreshChecks([], now)).resolves.toEqual(new Map());
+    expect(request).toHaveBeenCalledOnce();
+  });
+});
+
 describe('checks a reader waits for', () => {
   const service = () => new SupabaseServiceClient('https://database.example', 'service-key');
   const params = (path: string) => new URL(`https://database.example${path}`).searchParams;

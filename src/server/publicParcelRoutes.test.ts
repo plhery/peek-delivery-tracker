@@ -175,6 +175,7 @@ beforeEach(() => {
   vi.spyOn(SupabaseServiceClient.prototype, 'updatePackage').mockResolvedValue(undefined);
   enqueue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
   vi.spyOn(SupabaseServiceClient.prototype, 'readerCheckUnderWay').mockResolvedValue(null);
+  vi.spyOn(SupabaseServiceClient.prototype, 'refreshChecks').mockResolvedValue(new Map());
   vi.spyOn(SupabaseServiceClient.prototype, 'ignoreTypedTrackingSupportCases').mockResolvedValue(0);
   vi.spyOn(SupabaseServiceClient.prototype, 'claimAllowanceReport').mockResolvedValue(true);
 });
@@ -784,7 +785,7 @@ describe('reading a parcel link', () => {
     }
   });
 
-  it('checks the owner\u2019s lookup before it is due when the owner refreshes, at most every 2 minutes', async () => {
+  it('checks the owner\u2019s lookup before it is due when the owner refreshes, at most every 2 minutes, or hourly after 30 a day', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-02T10:35:00Z') });
     const refresh = (key: string | null = ownerKey, ip = nextIp()) => read(new NextRequest(`https://delivery.example/api/public/parcels/${linkId}?refresh=true`, {
       headers: { 'x-real-ip': ip, ...(key ? { 'x-parcel-key': key } : {}) },
@@ -825,6 +826,15 @@ describe('reading a parcel link', () => {
       expect(await (await refresh()).json()).not.toHaveProperty('checkQueued');
     }
     expect(enqueue).not.toHaveBeenCalled();
+
+    // Once refreshes checked it 30 times in a day, the owner's refresh waits for its last check to be an hour old.
+    const refreshChecks = vi.mocked(SupabaseServiceClient.prototype.refreshChecks);
+    refreshChecks.mockResolvedValue(new Map([[packageId, Array.from({ length: 30 }, (_, index) => Date.parse('2026-10-02T10:30:00Z') - index * 120_000)]]));
+    find({ owner: true }, recent);
+    expect(await (await refresh()).json()).not.toHaveProperty('checkQueued');
+    expect(refreshChecks).toHaveBeenLastCalledWith([packageId], new Date('2026-10-02T10:35:00Z'));
+    expect(enqueue).not.toHaveBeenCalled();
+    refreshChecks.mockResolvedValue(new Map());
 
     // A client refreshes ten lookups a minute, whichever: the rest read as usual.
     find({ owner: true }, recent);

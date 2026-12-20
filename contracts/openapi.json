@@ -168799,6 +168799,40 @@
               "type": "string",
               "format": "uuid"
             }
+          },
+          "held": {
+            "type": "array",
+            "description": "The parcels this refresh left as they were, and until when: checked in the last 2 minutes (recent), or, once refreshes by hand checked the parcel 30 times in 24 hours, in the last hour (daily). Missing when it left none.",
+            "items": {
+              "$ref": "#/components/schemas/RefreshHold"
+            }
+          }
+        }
+      },
+      "RefreshHold": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "packageId",
+          "until",
+          "reason"
+        ],
+        "properties": {
+          "packageId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "until": {
+            "type": "string",
+            "format": "date-time",
+            "description": "When a refresh by hand checks the parcel again"
+          },
+          "reason": {
+            "type": "string",
+            "enum": [
+              "recent",
+              "daily"
+            ]
           }
         }
       },

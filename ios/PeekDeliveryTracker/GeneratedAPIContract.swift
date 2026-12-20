@@ -11650,11 +11650,25 @@ struct QueueResponse: Codable, Equatable, Hashable, Sendable {
     var queued: Bool
     var pending: Int
     var jobIDs: [UUID]
+    var held: [RefreshHold]? = nil
 
     private enum CodingKeys: String, CodingKey {
         case queued
         case pending
         case jobIDs = "jobIds"
+        case held
+    }
+}
+
+struct RefreshHold: Codable, Equatable, Hashable, Sendable {
+    var packageID: UUID
+    var until: String
+    var reason: RefreshHoldReason
+
+    private enum CodingKeys: String, CodingKey {
+        case packageID = "packageId"
+        case until
+        case reason
     }
 }
 
@@ -13067,6 +13081,13 @@ enum SameParcelRequestAnswer: String, Codable, CaseIterable, Hashable, Sendable,
     case keepBoth = "keep_both"
     case undo
     case dismiss
+
+    var id: String { rawValue }
+}
+
+enum RefreshHoldReason: String, Codable, CaseIterable, Hashable, Sendable, Identifiable {
+    case recent
+    case daily
 
     var id: String { rawValue }
 }

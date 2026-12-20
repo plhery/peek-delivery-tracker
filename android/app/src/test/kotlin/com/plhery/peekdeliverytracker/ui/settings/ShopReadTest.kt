@@ -270,7 +270,6 @@ class ShopReadTest {
 
         assertTrue(exists(SHOP_READ_PICK))
         assertTrue(shows("3 Amazon packages added"))
-        assertTrue(shows(localizer.text("shopImport.added.line")))
         assertFalse(shows(localizer.text("shopImport.pick.title")))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))
         for (line in listOf(kettle, tea, notebook)) {
@@ -319,7 +318,6 @@ class ShopReadTest {
         }
         assertTrue(exists(SHOP_READ_ALL_IN_PEEK))
         assertTrue(shows("3 Amazon packages added"))
-        assertTrue(shows(localizer.text("shopImport.added.line")))
         assertFalse(shows(localizer.text("shopImport.allInPeek.title")))
         assertFalse(exists(SHOP_READ_ALL))
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-pick-shown"))

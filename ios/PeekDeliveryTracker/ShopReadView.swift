@@ -129,10 +129,10 @@ struct ShopReadSheet: View {
 /// (`ShopRead.partial`: those the orders pages give, each updated as its Track page is read), each sliding in as it
 /// comes, a card waiting for the next (three before the first), and Cancel.
 ///
-/// Once it ends: "3 Amazon packages added" and "Peek follows them now…" where the read added lines by itself, else
-/// "All in Peek already" and why, or "Pick what to follow"; Select all while a line shown can still be added; the
-/// packages on their way, in Peek or not, then the orders not shipped yet, each a card as the parcel list draws it; the
-/// delivered ones not in Peek folded into one row ("12 delivered orders · not added") that shows them, unticked, for Add
+/// Once it ends: "3 Amazon packages added" where the read added lines by itself, else "All in Peek already" and why, or
+/// "Pick what to follow"; Select all while a line shown can still be added; the packages on their way, in Peek or not,
+/// then the orders not shipped yet, each a card as the parcel list draws it; the delivered ones not in Peek folded into
+/// one row ("12 delivered orders · not added") that shows them, unticked, for Add
 /// (`shop-import-delivered-open`, by site); and "Something missing? Send the page to Peek" where the shop takes pages
 /// (`onMissing`). Under it why a line couldn't be added, if one couldn't, then Done (`onDone`) while nothing is ticked,
 /// else Not now and Add n parcels, which shows how far it is while it adds several. Where a line shown can be ticked,
@@ -285,10 +285,9 @@ private struct ShopReadListView: View {
         return localizer.text(allInPeek ? "shopImport.allInPeek.title" : "shopImport.pick.title")
     }
 
-    /// The line under the title: what the read added, or why every line is in Peek.
+    /// The line under "All in Peek already": why every line is there. What a read added needs none.
     private var line: String? {
-        if !read.automatic.isEmpty { return localizer.text("shopImport.added.line") }
-        return allInPeek ? localizer.text("shopImport.allInPeek.line") : nil
+        allInPeek && read.automatic.isEmpty ? localizer.text("shopImport.allInPeek.line") : nil
     }
 
     private var allInPeek: Bool {

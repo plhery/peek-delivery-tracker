@@ -1807,7 +1807,6 @@
   "shopImport.added.one": "{{shop}}: dodano {{count}} przesyłkę",
   "shopImport.added.few": "{{shop}}: dodano {{count}} przesyłki",
   "shopImport.added.many": "{{shop}}: dodano {{count}} przesyłek",
-  "shopImport.added.line": "Peek już je śledzi i sam dodaje nowe zamówienia.",
   "shopImport.review": "Zobacz",
   "shopImport.moreShops": "Więcej sklepów",
   "shopImport.rowInPeek": "{{count}} w Peek · odczyt {{age}}",

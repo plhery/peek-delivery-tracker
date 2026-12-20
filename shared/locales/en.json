@@ -1807,7 +1807,6 @@
   "shopImport.added.one": "{{count}} {{shop}} package added",
   "shopImport.added.few": "{{count}} {{shop}} packages added",
   "shopImport.added.many": "{{count}} {{shop}} packages added",
-  "shopImport.added.line": "Peek follows them now, and adds new orders by itself.",
   "shopImport.review": "Review",
   "shopImport.moreShops": "More shops",
   "shopImport.rowInPeek": "{{count}} in Peek · read {{age}}",

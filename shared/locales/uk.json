@@ -1807,7 +1807,6 @@
   "shopImport.added.one": "Додано {{count}} посилку {{shop}}",
   "shopImport.added.few": "Додано {{count}} посилки {{shop}}",
   "shopImport.added.many": "Додано {{count}} посилок {{shop}}",
-  "shopImport.added.line": "Peek уже відстежує їх і сам додає нові замовлення.",
   "shopImport.review": "Переглянути",
   "shopImport.moreShops": "Інші магазини",
   "shopImport.rowInPeek": "{{count}} у Peek · перевірено {{age}}",

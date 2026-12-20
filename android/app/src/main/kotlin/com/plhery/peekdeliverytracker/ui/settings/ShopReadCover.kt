@@ -390,14 +390,14 @@ private fun ReadBar(name: String, enabled: Boolean, close: () -> Unit, modifier:
  * ([ShopRead.partial]: those the orders pages give, each updated as its Track page is read), each sliding in as it comes,
  * and a card waiting for the next (three before the first).
  *
- * Once it ends: "3 Amazon packages added" and "Peek follows them now…" where the read added lines by itself
- * ([ShopRead.automatic]), else "All in Peek already" and why, or "Pick what to follow"; Select all while a line shown can
- * still be added; the packages on their way, in Peek or not, then the orders not shipped yet ([shopPickSections]), a
- * card for each as the parcel list draws a parcel's; the delivered ones not in Peek folded into one row ("12 delivered
- * orders · not added") that shows them, unticked, for Add ("shop-import-delivered-open", by site); then [under] them.
- * Under it why a line couldn't be added, if one couldn't, then Done ([done]) while nothing is ticked, else Not now and
- * Add n parcels. Where a line shown can be ticked, each card has its tick beside it. A list shown again from the site's
- * last read ([ShopRead.fromKept]) says under its title when that was, with Read again ([onAgain]) in place of why.
+ * Once it ends: "3 Amazon packages added" where the read added lines by itself ([ShopRead.automatic]), else "All in
+ * Peek already" and why, or "Pick what to follow"; Select all while a line shown can still be added; the packages on
+ * their way, in Peek or not, then the orders not shipped yet ([shopPickSections]), a card for each as the parcel list
+ * draws a parcel's; the delivered ones not in Peek folded into one row ("12 delivered orders · not added") that shows
+ * them, unticked, for Add ("shop-import-delivered-open", by site); then [under] them. Under it why a line couldn't be
+ * added, if one couldn't, then Done ([done]) while nothing is ticked, else Not now and Add n parcels. Where a line
+ * shown can be ticked, each card has its tick beside it. A list shown again from the site's last read
+ * ([ShopRead.fromKept]) says under its title when that was, with Read again ([onAgain]) in place of why.
  */
 @Composable
 private fun ReadList(
@@ -457,8 +457,7 @@ private fun ReadList(
                 }
                 when {
                     read.fromKept -> KeptLine(read, source, onAgain)
-                    added > 0 -> Text(localized("shopImport.added.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
-                    allInPeek -> Text(localized("shopImport.allInPeek.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
+                    allInPeek && added == 0 -> Text(localized("shopImport.allInPeek.line"), color = colors.secondaryText, style = type.subheadline.sfLines())
                 }
             }
             if (sections.onTheWay.isNotEmpty()) Section(localized("shopImport.pick.onTheWay"), sections.onTheWay, read, ticks, parcels, orders)

@@ -1807,7 +1807,6 @@
   "shopImport.added.one": "已添加 {{count}} 个 {{shop}} 包裹",
   "shopImport.added.few": "已添加 {{count}} 个 {{shop}} 包裹",
   "shopImport.added.many": "已添加 {{count}} 个 {{shop}} 包裹",
-  "shopImport.added.line": "Peek 正在跟踪它们，也会自动添加新订单。",
   "shopImport.review": "查看",
   "shopImport.moreShops": "更多商店",
   "shopImport.rowInPeek": "Peek 中 {{count}} 个 · {{age}}读取",

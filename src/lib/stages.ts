@@ -117,7 +117,9 @@ const RETURN_HOLDING: ReadonlySet<Stage> = new Set<Stage>(['in_transit', 'custom
  * merely because it has a newer timestamp. An announcement or acceptance after
  * the parcel has moved on is a notice or a reworded scan, not a step back: the
  * scan before it still says where the parcel is. After a problem, a return or
- * a delivery, a new label starts over. A return holds while the scans after it
+ * a delivery, a new label starts over. A delivery holds over the scans on the way
+ * the carrier logs within the hour after it (`deliveryKept`), as the server keeps
+ * the parcel delivered. A return holds while the scans after it
  * only carry the parcel back (`returnUnderWay`). A scan the journal shows as a
  * line under another (`relayOf`) is part of that scan's step, whichever is newer.
  * While the server holds the parcel's return (`returnHeld`), the return stays its
@@ -156,8 +158,11 @@ export function withRelays<T extends Pick<TrackingEvent, 'id' | 'relayOf'>>(even
 }
 
 
+/** A scan as `currentScan` reads it: an app's event (`occurredAt`) or a stored row (`occurred_at`). */
+type CurrentScanInput = { stage?: unknown; occurredAt?: unknown; occurred_at?: unknown };
+
 /** `currentEvent` of a parcel's carrier scans, newest first: the server reads its rows by it too. */
-export function currentScan<T extends { stage?: unknown }>(newestFirst: readonly T[]): T | undefined {
+export function currentScan<T extends CurrentScanInput>(newestFirst: readonly T[]): T | undefined {
   const early = (scan: T) => EARLY_STAGES.indexOf(scan.stage as Stage);
   let current = newestFirst[0];
   if (!current) return undefined;
@@ -170,7 +175,29 @@ export function currentScan<T extends { stage?: unknown }>(newestFirst: readonly
     if (early(event) < 0) break;
     if (early(event) > early(current)) current = event;
   }
-  return returnUnderWay(newestFirst.slice(newestFirst.indexOf(current))) ?? current;
+  const fromCurrent = newestFirst.slice(newestFirst.indexOf(current));
+  return returnUnderWay(fromCurrent) ?? deliveryKept(fromCurrent) ?? current;
+}
+
+/**
+ * How long after its delivery a scan of the parcel on its way is the round's own bookkeeping rather than news: the
+ * carrier's next stop, or the shelf of the point it was dropped at. The server keeps such a parcel delivered
+ * (`movedAfterDelivery`, trackingSync.ts), and the apps read its scans the same way.
+ */
+export const MOVED_AFTER_DELIVERY_MS = 3_600_000;
+
+/**
+ * The delivery that the scans on the way after it, newest first, leave current: the newest of them came within
+ * `MOVED_AFTER_DELIVERY_MS` of it. Undefined when the newest scan is not on the way, when no delivery comes straight
+ * before the scans on the way, or when the newest came an hour or more after it, when the carrier has the parcel on its
+ * way again.
+ */
+function deliveryKept<T extends CurrentScanInput>(newestFirst: readonly T[]): T | undefined {
+  const newest = newestFirst[0];
+  if (!newest || !MOVING_STAGES.has(newest.stage as Stage)) return undefined;
+  const before = newestFirst.find((scan) => !MOVING_STAGES.has(scan.stage as Stage));
+  const at = (scan: T) => Date.parse(String(scan.occurredAt ?? scan.occurred_at ?? ''));
+  return before?.stage === 'delivered' && at(newest) - at(before) < MOVED_AFTER_DELIVERY_MS ? before : undefined;
 }
 
 /** Stages of the scans that carry a parcel back to its sender once its return started. */

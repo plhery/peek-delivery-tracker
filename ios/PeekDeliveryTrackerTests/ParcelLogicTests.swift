@@ -2373,6 +2373,24 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(held([failed, hub]).currentEvent?.id, hub.id)
     }
 
+    /// Which scan is a parcel's current one, as the web (src/lib/currentScan.cases.test.ts) and Android read it
+    /// (shared/current-scan-cases.json): a scan on the way within the hour after a delivery leaves the delivery current.
+    func testTheCurrentScanIsTheWebsAndAndroids() throws {
+        struct Case: Decodable { let name: String; let scans: [[String]]; let current: [String] }
+        struct Cases: Decodable { let cases: [Case] }
+        let url = try XCTUnwrap(Bundle(for: Self.self).url(forResource: "CurrentScanCases", withExtension: "json"))
+        let cases = try JSONDecoder().decode(Cases.self, from: Data(contentsOf: url)).cases
+        XCTAssertFalse(cases.isEmpty)
+        for test in cases {
+            let id = UUID()
+            let events = try test.scans.map { scan in
+                event(id, try XCTUnwrap(TrackingStage(rawValue: scan[0]), test.name), scan[1])
+            }
+            let current = makeParcel(id: id, events: events).currentScan
+            XCTAssertEqual([current?.stage.rawValue ?? "", current?.occurredAt ?? ""], test.current, test.name)
+        }
+    }
+
     func testHeldReturnMatchesWebApp() {
         let id = UUID()
         // Returned, then carried back: held while the server says so.

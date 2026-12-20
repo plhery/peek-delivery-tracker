@@ -7,7 +7,7 @@ import { AMAZON_HISTORY_EXPIRED, requiresAmazonAccount } from '../lib/amazon';
 import { normalizeTrackingNumber } from '../lib/carriers';
 import { isLocale } from '../lib/locale';
 import { carrierAdapter } from './carriers';
-import { currentScan, laterAtOneInstant, type InstantScan } from '../lib/stages';
+import { currentScan, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, type InstantScan } from '../lib/stages';
 
 import { createHash } from 'node:crypto';
 import { DateTime } from 'luxon';
@@ -2107,9 +2107,6 @@ export function returnAfterDelivery(previousStage: string, selectedStage: string
   const deliveries = rows.filter((row) => row.stage === 'delivered').map((row) => Date.parse(String(row.occurred_at ?? '')));
   return deliveries.length > 0 && deliveries.every((at) => at < answeredAt);
 }
-
-/** How long after its delivery a carrier's scan of the parcel on its way is news rather than the round's own bookkeeping. */
-const MOVED_AFTER_DELIVERY_MS = 3_600_000;
 
 /**
  * Whether the carrier's own answer takes the parcel back on its way after a delivery it scanned itself: the answer

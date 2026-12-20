@@ -1,0 +1,70 @@
+{
+  "//": "Which of a parcel's scans is its current one, as the web (src/lib/currentScan.cases.test.ts), the iPhone and Android read it: each case's scans as [stage, when], oldest first, and the scan the three platforms take as current.",
+  "cases": [
+    {
+      "name": "the newest scan on the way",
+      "scans": [["accepted", "2026-03-01T08:00:00Z"], ["in_transit", "2026-03-02T08:00:00Z"]],
+      "current": ["in_transit", "2026-03-02T08:00:00Z"]
+    },
+    {
+      "name": "an acceptance after the parcel moved is a notice",
+      "scans": [["accepted", "2026-03-01T08:00:00Z"], ["in_transit", "2026-03-02T08:00:00Z"], ["accepted", "2026-03-02T09:00:00Z"]],
+      "current": ["in_transit", "2026-03-02T08:00:00Z"]
+    },
+    {
+      "name": "a scan on the way minutes after the delivery leaves the delivery current",
+      "scans": [["out_for_delivery", "2026-03-03T07:00:00Z"], ["delivered", "2026-03-03T10:00:00Z"], ["in_transit", "2026-03-03T10:12:00Z"]],
+      "current": ["delivered", "2026-03-03T10:00:00Z"]
+    },
+    {
+      "name": "the pickup point's shelf scan within the hour after the delivery",
+      "scans": [["delivered", "2026-03-03T09:00:00Z"], ["ready_for_pickup", "2026-03-03T09:59:00Z"]],
+      "current": ["delivered", "2026-03-03T09:00:00Z"]
+    },
+    {
+      "name": "a missed round and a scan on the way within the hour",
+      "scans": [["delivered", "2026-03-03T09:00:00Z"], ["failed_attempt", "2026-03-03T09:10:00Z"], ["in_transit", "2026-03-03T09:40:00Z"]],
+      "current": ["delivered", "2026-03-03T09:00:00Z"]
+    },
+    {
+      "name": "the hour told in the carrier's own offset",
+      "scans": [["delivered", "2026-03-03T11:40:00+02:00"], ["in_transit", "2026-03-03T09:55:00Z"]],
+      "current": ["delivered", "2026-03-03T11:40:00+02:00"]
+    },
+    {
+      "name": "an hour after the delivery, the carrier has the parcel on its way again",
+      "scans": [["delivered", "2026-03-03T10:00:00Z"], ["in_transit", "2026-03-03T11:00:00Z"]],
+      "current": ["in_transit", "2026-03-03T11:00:00Z"]
+    },
+    {
+      "name": "the newest of the scans on the way decides",
+      "scans": [["delivered", "2026-03-03T10:00:00Z"], ["in_transit", "2026-03-03T10:10:00Z"], ["out_for_delivery", "2026-03-04T08:00:00Z"]],
+      "current": ["out_for_delivery", "2026-03-04T08:00:00Z"]
+    },
+    {
+      "name": "a second delivery within the hour of the scan on the way",
+      "scans": [["delivered", "2026-03-03T08:00:00Z"], ["delivered", "2026-03-03T10:00:00Z"], ["in_transit", "2026-03-03T10:30:00Z"]],
+      "current": ["delivered", "2026-03-03T10:00:00Z"]
+    },
+    {
+      "name": "a notice after the scans on the way within the hour",
+      "scans": [["delivered", "2026-03-03T10:00:00Z"], ["in_transit", "2026-03-03T10:20:00Z"], ["accepted", "2026-03-03T15:00:00Z"]],
+      "current": ["delivered", "2026-03-03T10:00:00Z"]
+    },
+    {
+      "name": "a problem after the delivery is news",
+      "scans": [["delivered", "2026-03-03T10:00:00Z"], ["exception", "2026-03-03T10:05:00Z"]],
+      "current": ["exception", "2026-03-03T10:05:00Z"]
+    },
+    {
+      "name": "a new label after the delivery starts over",
+      "scans": [["delivered", "2026-03-03T10:00:00Z"], ["registered", "2026-03-03T10:30:00Z"]],
+      "current": ["registered", "2026-03-03T10:30:00Z"]
+    },
+    {
+      "name": "a return holds while the scans after it carry the parcel back",
+      "scans": [["delivered", "2026-03-03T10:00:00Z"], ["returned", "2026-03-05T10:00:00Z"], ["in_transit", "2026-03-05T10:20:00Z"]],
+      "current": ["returned", "2026-03-05T10:00:00Z"]
+    }
+  ]
+}

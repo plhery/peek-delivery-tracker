@@ -743,7 +743,8 @@ private final class LatestEventCache: @unchecked Sendable {
 
     /// An announcement or acceptance after the parcel has moved on is a notice
     /// or a reworded scan, not a step back: the scan before it still says where
-    /// the parcel is. After a problem, a return or a delivery, a new label starts over.
+    /// the parcel is. After a problem, a return or a delivery, a new label starts over. A delivery holds over the
+    /// scans on the way the carrier logs within the hour after it (`deliveryKept`).
     private static func current(newestFirst carrier: [TrackingEvent]) -> TrackingEvent? {
         guard var current = carrier.first else { return nil }
         for event in carrier.dropFirst() {
@@ -755,7 +756,22 @@ private final class LatestEventCache: @unchecked Sendable {
             guard let earlier = early.firstIndex(of: event.stage) else { break }
             if earlier > rank { current = event }
         }
-        return returnUnderWay(carrier.drop(while: { $0.id != current.id })) ?? current
+        let fromCurrent = carrier.drop(while: { $0.id != current.id })
+        return returnUnderWay(fromCurrent) ?? deliveryKept(fromCurrent) ?? current
+    }
+
+    /// How long after its delivery a scan of the parcel on its way is the round's own bookkeeping rather than news: the
+    /// carrier's next stop, or the shelf of the point it was dropped at (`MOVED_AFTER_DELIVERY_MS`, `src/lib/stages.ts`).
+    private static let movedAfterDelivery: TimeInterval = 3_600
+
+    /// The delivery that the scans on the way after it, newest first, leave current: the newest of them came within
+    /// `movedAfterDelivery` of it, and the server keeps such a parcel delivered (`src/lib/stages.ts`).
+    private static func deliveryKept(_ newestFirst: ArraySlice<TrackingEvent>) -> TrackingEvent? {
+        guard let newest = newestFirst.first, moving.contains(newest.stage),
+              let before = newestFirst.first(where: { !moving.contains($0.stage) }), before.stage == .delivered,
+              let newestAt = DateParser.date(newest.occurredAt), let deliveredAt = DateParser.date(before.occurredAt)
+        else { return nil }
+        return newestAt.timeIntervalSince(deliveredAt) < movedAfterDelivery ? before : nil
     }
 
     /// The scan that returned the parcel to its sender, while the scans after it only carry the

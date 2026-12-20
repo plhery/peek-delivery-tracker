@@ -912,7 +912,7 @@ private object LatestEventCache {
     /**
      * An announcement or acceptance after the parcel has moved on is a notice or a reworded scan, not a step back:
      * the scan before it still says where the parcel is. After a problem, a return or a delivery, a new label starts
-     * over.
+     * over. A delivery holds over the scans on the way the carrier logs within the hour after it ([deliveryKept]).
      */
     private fun current(newestFirst: List<TrackingEvent>): TrackingEvent? {
         var current = newestFirst.firstOrNull() ?: return null
@@ -927,7 +927,26 @@ private object LatestEventCache {
             if (earlier < 0) break
             if (earlier > rank) current = event
         }
-        return returnUnderWay(newestFirst.subList(newestFirst.indexOf(current), newestFirst.size)) ?: current
+        val fromCurrent = newestFirst.subList(newestFirst.indexOf(current), newestFirst.size)
+        return returnUnderWay(fromCurrent) ?: deliveryKept(fromCurrent) ?: current
+    }
+
+    /**
+     * How long after its delivery a scan of the parcel on its way is the round's own bookkeeping rather than news: the
+     * carrier's next stop, or the shelf of the point it was dropped at (`MOVED_AFTER_DELIVERY_MS`, `src/lib/stages.ts`).
+     */
+    private val movedAfterDelivery: Duration = Duration.ofHours(1)
+
+    /**
+     * The delivery that the scans on the way after it, newest first, leave current: the newest of them came within
+     * [movedAfterDelivery] of it, and the server keeps such a parcel delivered (`src/lib/stages.ts`).
+     */
+    private fun deliveryKept(newestFirst: List<TrackingEvent>): TrackingEvent? {
+        val newest = newestFirst.firstOrNull()?.takeIf { it.stage in moving } ?: return null
+        val before = newestFirst.firstOrNull { it.stage !in moving }?.takeIf { it.stage == TrackingStage.Delivered } ?: return null
+        val newestAt = DateParser.date(newest.occurredAt) ?: return null
+        val deliveredAt = DateParser.date(before.occurredAt) ?: return null
+        return before.takeIf { Duration.between(deliveredAt, newestAt) < movedAfterDelivery }
     }
 
     /** Stages of the scans that carry a parcel back to its sender once its return started. */

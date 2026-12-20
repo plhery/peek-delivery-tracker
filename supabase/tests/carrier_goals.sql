@@ -516,6 +516,30 @@ begin
 end;
 $$;
 
+-- phone: routing filed La Poste's failure under transport, but its read asked for the reader's phone digits.
+insert into public.packages (id, user_id, one_off, tracking_number, carrier, current_stage, sync_status, created_at, last_synced_at, carrier_data)
+values
+  ('f4000000-0000-4000-8000-000000000101', 'f4000000-0000-4000-8000-000000000001', false, 'GOALS0037', 'la-poste',
+    'in_transit', 'ok', now() - interval '1 hour', now() - interval '6 minutes',
+    '{"tracking_provider": "ParcelsApp", "routing": {"failures": {"la-poste": {"kind": "transport", "count": 1}}}}');
+insert into public.tracking_sync_attempts (id, package_id, trigger, configured_carrier, source_carrier, outcome, lookups, started_at, completed_at)
+values
+  ('f4000000-0000-4000-8000-0000000000c9', 'f4000000-0000-4000-8000-000000000101', 'added', 'la-poste', 'unknown',
+    'updated', '{"la-poste": "error", "ParcelsApp": "success"}', now() - interval '6 minutes', now() - interval '6 minutes');
+insert into public.tracking_sync_steps (attempt_id, sequence, step, status, details)
+values ('f4000000-0000-4000-8000-0000000000c9', 3, 'fetch', 'succeeded', '{"direct_reason": "phone_required"}');
+
+-- An input the carrier asks of the reader is a refusal, whatever kind routing filed it under.
+do $$
+begin
+  if (select row(why, reason, lane)::text from private.tracking_gaps where tracking_number = 'GOALS0037')
+      is distinct from row('adapter input_required', 'adapter refuses', 'adapters')::text then
+    raise exception 'A carrier asking for the reader''s phone was misread: %',
+      (select row(why, reason, lane)::text from private.tracking_gaps where tracking_number = 'GOALS0037');
+  end if;
+end;
+$$;
+
 -- Grafana's role reads the counts, not the parcels behind them.
 set local role metrics_reader;
 select day, parcels, stale_parcels from metrics.goals_daily order by day desc limit 1;

@@ -294,37 +294,61 @@ fun shopShares(parcel: ShopReaderParcel, key: String, shop: String, inPeek: Set<
 private val ENDED = setOf(TrackingStage.Delivered, TrackingStage.Returned)
 
 /**
- * Whether [this], a parcel added from a shop by its share link, waits for its carrier's number: Peek's server follows it
- * from the link, whose page names the outside carrier that has it but never its number, and the server holds none yet
- * (`delivery_tracking_number`), nor followed the parcel to that carrier. A read then opens its Track page again, and
- * gives the server the number the page shows ([shopNumberRequest]).
+ * Whether [this], a parcel added from a shop by its share link, is still to come: Peek's server follows it from the link,
+ * whose page says little of a package the shop delivers itself, so a read opens its Track page again and sends the
+ * server what it said, shown among the parcel's updates ([shopNumberRequest]).
+ */
+val Parcel.readsShopPage: Boolean
+    get() = carrier == CarrierId.AmazonOrder && shop != null && !isArchived && currentStage !in ENDED
+
+/**
+ * Whether [this], a parcel added from a shop by its share link ([readsShopPage]), waits for its carrier's number: the
+ * link's page names the outside carrier that has it but never its number, and the server holds none yet
+ * (`delivery_tracking_number`), nor followed the parcel to that carrier. A read gives the server the number its Track
+ * page shows ([shopNumberRequest]).
  */
 val Parcel.waitsForShopNumber: Boolean
     get() {
         val data = carrierData ?: return false
         val partner = data.deliveryCarrier ?: return false
-        return carrier == CarrierId.AmazonOrder && shop != null && !isArchived && currentStage !in ENDED &&
-            !partner.rawValue.startsWith("amazon") && data.deliveryTrackingNumber.isNullOrEmpty() && data.originalCarrier == null
+        return readsShopPage && !partner.rawValue.startsWith("amazon") && data.deliveryTrackingNumber.isNullOrEmpty() &&
+            data.originalCarrier == null
     }
 
 /**
  * The site's lines added as parcels that wait for their carrier's number ([waitsForShopNumber], among [parcels]), by
  * key: a read opens their Track pages again, though Peek follows them without the phone ([shopSettled]).
  */
-fun shopNumberWaits(added: Map<String, ShopImport>, parcels: List<Parcel>): Map<String, UUID> {
-    val waiting = parcels.filter { it.waitsForShopNumber }.map { it.id }.toSet()
-    return added.mapNotNull { (key, line) -> line.parcelId?.takeIf { it in waiting }?.let { key to it } }.toMap()
+fun shopNumberWaits(added: Map<String, ShopImport>, parcels: List<Parcel>): Map<String, UUID> = shopLines(added, parcels) { it.waitsForShopNumber }
+
+/**
+ * The site's lines added as parcels by their share links that are still to come ([readsShopPage], among [parcels]), by
+ * key: a read opens their Track pages again, though Peek follows them without the phone ([shopSettled]).
+ */
+fun shopPageReads(added: Map<String, ShopImport>, parcels: List<Parcel>): Map<String, UUID> = shopLines(added, parcels) { it.readsShopPage }
+
+private fun shopLines(added: Map<String, ShopImport>, parcels: List<Parcel>, kept: (Parcel) -> Boolean): Map<String, UUID> {
+    val ids = parcels.filter(kept).map { it.id }.toSet()
+    return added.mapNotNull { (key, line) -> line.parcelId?.takeIf { it in ids }?.let { key to it } }.toMap()
 }
 
 /**
- * What a read tells the server of a parcel that waits for its carrier's number ([waitsForShopNumber]): the [number] its
- * Track page or its orders page shows, with what its Track page said where it was read ([pick]). Null where the page
- * shows no number the server takes, or the shop's own (the page naming the shop as its carrier).
+ * What a read tells the server of a parcel added by its share link that is still to come ([readsShopPage]): what its
+ * Track page said where it was read ([pick]), with its updates, and, where the parcel [waits] for its carrier's number
+ * ([waitsForShopNumber]), the [number] its Track page or its orders page shows, unless the page names the shop as its
+ * carrier. Null where it has neither a number the server takes nor an update.
  */
-fun shopNumberRequest(number: String?, pick: ShopPick?, site: String, rulesVersion: String, readAt: Instant): ShopReadingRequest? {
-    if (pick?.byShop == true) return null
-    val written = number?.let(::shopNumber)?.takeIf { it.length in 4..40 } ?: return null
+fun shopNumberRequest(
+    number: String?,
+    pick: ShopPick?,
+    site: String,
+    rulesVersion: String,
+    readAt: Instant,
+    waits: Boolean = true,
+): ShopReadingRequest? {
+    val written = number?.takeIf { waits && pick?.byShop != true }?.let(::shopNumber)?.takeIf { it.length in 4..40 }
     val read = pick?.let { shopReadingRequest(it, site, rulesVersion, readAt) }
+    if (written == null) return read?.takeIf { it.updates.orEmpty().isNotEmpty() }
     return (read ?: ShopReadingRequest(site = site, rulesVersion = rulesVersion, readAt = readAt.toString())).copy(number = written)
 }
 

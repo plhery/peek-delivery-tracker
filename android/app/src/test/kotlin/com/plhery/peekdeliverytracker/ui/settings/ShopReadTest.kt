@@ -426,6 +426,34 @@ class ShopReadTest {
         assertTrue(source.shopImportFake.readings.isEmpty())
     }
 
+    /**
+     * The tea, added by its share link, is still to come: the next read opens its Track page again and sends what it
+     * said, which the server shows among the parcel's updates, without Amazon's own number; counted.
+     */
+    @Test
+    fun aParcelAddedByItsShareLinkIsSentWhatItsTrackPageSaysAtTheNextRead() {
+        ShopRead.links.clear()
+        read(FakeShop.pages()) {
+            shopPages.sharing = { """{"schema":1,"page":"track","understood":true,"share":true}""" }
+            shopPages.shared = { url -> if (url == track(KETTLE, "S2")) """{"link":"https://amzn.eu/d/synthTea"}""" else null }
+            shopLinkAnswer = ShopLinkResponse(
+                links = 1, unresolved = emptyList(),
+                parcels = listOf(ShopLinkParcel(trackingNumber = "synth-tea", trackingUrl = SHARE_URL, carrier = "amazon-order", confidence = ShopLinkParcelConfidence.High)),
+            )
+        }
+        assertTrue(source.shopImportFake.readings.isEmpty())
+        press(SHOP_READ_DONE)
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        val byLink = source.parcels.value.single { it.trackingUrl == SHARE_URL }.id
+        val (id, reading) = source.shopImportFake.readings.single()
+        assertEquals(byLink, id)
+        assertNull(reading.number)
+        assertEquals(1, reading.updates?.size)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-share-read"))
+        assertTrue(counted("shop-import-share-numbered").isEmpty())
+    }
+
     /** The shop gives no link: counted, and the read adds the tea by its number, followed from the phone. */
     @Test
     fun aShareLinkTheShopDoesntGiveIsCountedAndTheParcelAddedByItsNumber() {

@@ -492,6 +492,67 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertNil(ShopReading.numberRequest("AB1", pick: nil, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: readAt))
     }
 
+    /// A parcel added by Amazon's share link that is still to come has its Track page read again, whoever delivers it:
+    /// the share page says little of a package Amazon delivers itself, so the server is sent the updates the Track page
+    /// shows, without a number; one delivered, returned or archived isn't read again.
+    func testAParcelAddedByItsShareLinkStillToComeSendsWhatItsTrackPageSaid() throws {
+        let id = UUID(uuidString: "00000000-0000-4000-8000-0000000000b1")!
+        func parcel(_ data: CarrierData, carrier: CarrierID = .amazonOrder, stage: TrackingStage = .inTransit) -> Parcel {
+            var parcel = Parcel(id: id, trackingNumber: "SYNTHSHARETOKEN0000000000000002", label: "Lampe", carrier: carrier,
+                                createdAt: "2026-12-12T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+            parcel.shop = ParcelShop(site: "amazon.fr")
+            parcel.carrierData = data
+            parcel.trackingEvents = [TrackingEvent(id: UUID(), packageID: id, stage: stage, description: "", occurredAt: "2026-12-14T10:00:00Z")]
+            return parcel
+        }
+        let byAmazon = parcel(CarrierData(deliveryCarrier: .amazonLogistics))
+        XCTAssertTrue(byAmazon.readsShopPage)
+        XCTAssertFalse(byAmazon.waitsForShopNumber)
+        XCTAssertTrue(parcel(CarrierData()).readsShopPage)
+        XCTAssertTrue(parcel(CarrierData(deliveryCarrier: .laPoste)).readsShopPage)
+        XCTAssertFalse(parcel(CarrierData(), stage: .delivered).readsShopPage)
+        XCTAssertFalse(parcel(CarrierData(), stage: .returned).readsShopPage)
+        var archived = parcel(CarrierData())
+        archived.archivedAt = "2026-12-15T08:00:00Z"
+        XCTAssertFalse(archived.readsShopPage)
+        var shopless = parcel(CarrierData())
+        shopless.shop = nil
+        XCTAssertFalse(shopless.readsShopPage)
+        XCTAssertFalse(parcel(CarrierData(), carrier: .amazonLogistics).readsShopPage)
+
+        let lamp = ShopReading.trackPages(orders)[2].key
+        let other = UUID(uuidString: "00000000-0000-4000-8000-0000000000b2")!
+        var delivered = parcel(CarrierData(), stage: .delivered)
+        delivered.id = other
+        let added = [lamp: ShopImport(parcel: id), "x/": ShopImport(parcel: other)]
+        let reads = ShopReading.pageReads(added, parcels: [byAmazon, delivered])
+        XCTAssertEqual(reads, [lamp: id])
+        XCTAssertEqual(ShopReading.numberWaits(added, parcels: [byAmazon, delivered]), [:])
+        // Its Track page is one more a read opens: two before, three now.
+        XCTAssertEqual(ShopReading.trackPages(orders, settled: ShopReading.settled(added, followed: [])).count, 2)
+        XCTAssertEqual(ShopReading.trackPages(orders, settled: ShopReading.settled(added, followed: []).subtracting(reads.keys)).count, 3)
+
+        let readAt = Date(timeIntervalSince1970: 1_797_325_200)
+        let onItsWay = Self.notShipped.replacingOccurrences(of: #""stage":"registered""#, with: #""stage":"in_transit""#)
+            .replacingOccurrences(of: #""number":null,"carrier":null"#, with: #""number":null,"carrier":"Amazon""#)
+            .replacingOccurrences(of: #""updates":[]"#, with: #""updates":[{"at":"2026-12-14T18:40:00+01:00","text":"Colis arrivé au centre de tri","place":"Exempleville"},{"at":"2026-12-14T09:05:00+01:00","text":"Colis expédié","place":null,"stage":"in_transit"}]"#)
+        let pick = try XCTUnwrap(ShopReading.pickList(orders, readings: readings(Self.amazonDelivered, Self.upsOutForDelivery, onItsWay),
+                                                      inPeek: [], shop: "Amazon", added: added).picks.first { $0.key == lamp })
+        XCTAssertTrue(pick.byShop)
+        let request = try XCTUnwrap(ShopReading.numberRequest(pick.number, pick: pick, site: "amazon.fr", rulesVersion: "2026-12-13.2",
+                                                              readAt: readAt, waits: false))
+        XCTAssertNil(request.number)
+        XCTAssertEqual(request.updates?.map(\.text), ["Colis arrivé au centre de tri", "Colis expédié"])
+        XCTAssertEqual(request.status?.stage, .inTransit)
+        // Amazon's own number is never given, though the parcel waited for an outside carrier's.
+        XCTAssertNil(try XCTUnwrap(ShopReading.numberRequest("TBA312345678901", pick: pick, site: "amazon.fr", rulesVersion: "2026-12-13.2",
+                                                             readAt: readAt)).number)
+        // A page with no update, and no number to give, sends nothing.
+        let quiet = try XCTUnwrap(ShopReading.pickList(orders, readings: readings(Self.amazonDelivered, Self.upsOutForDelivery, Self.notShipped),
+                                                       inPeek: [], shop: "Amazon", added: added).picks.first { $0.key == lamp })
+        XCTAssertNil(ShopReading.numberRequest(nil, pick: quiet, site: "amazon.fr", rulesVersion: "2026-12-13.2", readAt: readAt, waits: false))
+    }
+
     func testWhatALineBecameAndTheLinesShownAreKeptByAccountAndSite() throws {
         let suite = "ShopReadingTests.\(UUID().uuidString)"
         let defaults = try XCTUnwrap(UserDefaults(suiteName: suite))

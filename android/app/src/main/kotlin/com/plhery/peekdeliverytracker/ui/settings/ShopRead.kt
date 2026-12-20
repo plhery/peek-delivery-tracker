@@ -54,6 +54,7 @@ import com.plhery.peekdeliverytracker.core.shopNumber
 import com.plhery.peekdeliverytracker.core.shopNumberRequest
 import com.plhery.peekdeliverytracker.core.shopNumberWaits
 import com.plhery.peekdeliverytracker.core.shopNumbering
+import com.plhery.peekdeliverytracker.core.shopPageReads
 import com.plhery.peekdeliverytracker.core.shopPageSample
 import com.plhery.peekdeliverytracker.core.shopParcel
 import com.plhery.peekdeliverytracker.core.shopPickList
@@ -333,9 +334,11 @@ internal class ShopRead(
         val added = imports.of(account, site.site)
         became.putAll(added)
         val followed = source.parcels.value.filter { it.syncStatus == SyncStatus.Unsupported && it.shop?.site == site.site }.map { it.id }.toSet()
-        // A parcel added by its share link that an outside carrier has now has its Track page read again, for the number.
+        // A parcel added by its share link and still to come has its Track page read again: the server shows what it
+        // says, and takes the number it shows where an outside carrier has the parcel now.
         val numberWaits = shopNumberWaits(added, source.parcels.value)
-        val tracks = trackPages(orders, shopSettled(added, followed) - numberWaits.keys)
+        val pageReads = shopPageReads(added, source.parcels.value) + numberWaits
+        val tracks = trackPages(orders, shopSettled(added, followed) - pageReads.keys)
         val readings = mutableMapOf<String, ShopReaderParcel>()
         val shares = mutableMapOf<String, String>()
         var asked = 0
@@ -379,7 +382,7 @@ internal class ShopRead(
             }
         }
         refresh(source, list)
-        giveNumbers(source, list, orders, numberWaits)
+        sendShared(source, list, orders, pageReads, numberWaits.keys)
         describe(source, list, added)
         // The server hears what the list was before the read added to it: a read that found lines to add has read.
         val found = listed(list) is ShopReadState.Picking
@@ -504,20 +507,28 @@ internal class ShopRead(
     }
 
     /**
-     * Gives each parcel of [numberWaits] (by line) that waits for its carrier's number the one its Track page shows, else its
-     * line of the orders page ([orders]): Peek's server asks that carrier with it at once, and follows the parcel there
-     * once it has scanned it. Counted as the server takes it ("shop-import-share-numbered", by site); one that doesn't
-     * reach the server waits for the next read.
+     * Sends each parcel of [reads] (by line), added by its share link and still to come, what its Track page said: Peek's
+     * server shows its updates among the parcel's. One that waits for its carrier's number ([waiting]) is given the one
+     * its Track page shows, else its line of the orders page ([orders]): the server asks that carrier with it at once,
+     * and follows the parcel there once it has scanned it. Counted as the server takes it ("shop-import-share-numbered"
+     * with a number, else "shop-import-share-read", by site); one that doesn't reach the server waits for the next read.
      */
-    private suspend fun giveNumbers(source: DeliveriesSource, list: ShopPickList, orders: List<ShopReaderOrder>, numberWaits: Map<String, UUID>) {
-        if (numberWaits.isEmpty()) return
+    private suspend fun sendShared(
+        source: DeliveriesSource,
+        list: ShopPickList,
+        orders: List<ShopReaderOrder>,
+        reads: Map<String, UUID>,
+        waiting: Set<String>,
+    ) {
+        if (reads.isEmpty()) return
         val said = orders.flatMap { it.packages.orEmpty() }.associateBy { it.key }
-        for ((key, id) in numberWaits) {
+        for ((key, id) in reads) {
             val pick = list.picks.firstOrNull { it.key == key }
-            val request = shopNumberRequest(pick?.number ?: said[key]?.number, pick, site.site, rules.version, readAt) ?: continue
+            val number = pick?.number ?: said[key]?.number
+            val request = shopNumberRequest(number, pick, site.site, rules.version, readAt, waits = key in waiting) ?: continue
             try {
                 source.shopImportClient.reading(id, request)
-                source.action("shop-import-share-numbered", reason = site.site)
+                source.action(if (request.number != null) "shop-import-share-numbered" else "shop-import-share-read", reason = site.site)
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {

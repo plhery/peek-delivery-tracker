@@ -673,6 +673,57 @@ class ShopReadingTests {
         assertNull(shopNumberRequest(pick.number, pick.copy(byShop = true), "amazon.fr", "2026-12-13.2", readAt))
     }
 
+    /**
+     * A parcel added by Amazon's share link that is still to come has its Track page read again, whoever delivers it: the
+     * share page says little of a package Amazon delivers itself, so the server is sent the updates the Track page shows,
+     * without a number; one delivered, returned or archived isn't read again.
+     */
+    @Test
+    fun aParcelAddedByItsShareLinkStillToComeSendsWhatItsTrackPageSaid() {
+        val id = UUID.fromString("00000000-0000-4000-8000-0000000000b1")
+        fun parcel(data: CarrierData, carrier: CarrierId = CarrierId.AmazonOrder, stage: TrackingStage = TrackingStage.InTransit) =
+            makeParcel(id, events = listOf(event(id, stage, "2026-12-14T10:00:00Z")))
+                .copy(carrier = carrier, shop = ParcelShop(site = "amazon.fr"), carrierData = data)
+        val byAmazon = parcel(CarrierData(deliveryCarrier = CarrierId.AmazonLogistics))
+        assertTrue(byAmazon.readsShopPage)
+        assertFalse(byAmazon.waitsForShopNumber)
+        assertTrue(parcel(CarrierData()).readsShopPage)
+        assertTrue(parcel(CarrierData(deliveryCarrier = CarrierId.ColisPrive)).readsShopPage)
+        assertFalse(parcel(CarrierData(), stage = TrackingStage.Delivered).readsShopPage)
+        assertFalse(parcel(CarrierData(), stage = TrackingStage.Returned).readsShopPage)
+        assertFalse(parcel(CarrierData()).copy(archivedAt = "2026-12-15T08:00:00Z").readsShopPage)
+        assertFalse(parcel(CarrierData()).copy(shop = null).readsShopPage)
+        assertFalse(parcel(CarrierData(), carrier = CarrierId.AmazonLogistics).readsShopPage)
+
+        val lamp = trackPages(orders)[2].key
+        val other = UUID.fromString("00000000-0000-4000-8000-0000000000b2")
+        val delivered = parcel(CarrierData(), stage = TrackingStage.Delivered).copy(id = other)
+        val added = mapOf(lamp to ShopImport(parcel = id.toString()), "x/" to ShopImport(parcel = other.toString()))
+        val reads = shopPageReads(added, listOf(byAmazon, delivered))
+        assertEquals(mapOf(lamp to id), reads)
+        assertEquals(emptyMap<String, UUID>(), shopNumberWaits(added, listOf(byAmazon, delivered)))
+        // Its Track page is one more a read opens: two before, three now.
+        assertEquals(2, trackPages(orders, shopSettled(added, emptySet())).size)
+        assertEquals(3, trackPages(orders, shopSettled(added, emptySet()) - reads.keys).size)
+
+        val readAt = Instant.parse("2026-12-15T09:00:00Z")
+        val onItsWay = notShipped.replace("\"stage\":\"registered\"", "\"stage\":\"in_transit\"")
+            .replace("\"number\":null,\"carrier\":null", "\"number\":null,\"carrier\":\"Amazon\"")
+            .replace("\"updates\":[]", "\"updates\":[{\"at\":\"2026-12-14T18:40:00+01:00\",\"text\":\"Colis arrivé au centre de tri\",\"place\":\"Exempleville\"}," +
+                "{\"at\":\"2026-12-14T09:05:00+01:00\",\"text\":\"Colis expédié\",\"place\":null,\"stage\":\"in_transit\"}]")
+        val pick = shopPickList(orders, readings(amazonDelivered, upsOutForDelivery, onItsWay), emptySet(), "Amazon", added).picks.single { it.key == lamp }
+        assertTrue(pick.byShop)
+        val request = shopNumberRequest(pick.number, pick, "amazon.fr", "2026-12-13.2", readAt, waits = false)!!
+        assertNull(request.number)
+        assertEquals(listOf("Colis arrivé au centre de tri", "Colis expédié"), request.updates?.map { it.text })
+        assertEquals(TrackingStage.InTransit, request.status?.stage)
+        // Amazon's own number is never given, though the parcel waited for an outside carrier's.
+        assertNull(shopNumberRequest("TBA312345678901", pick, "amazon.fr", "2026-12-13.2", readAt)!!.number)
+        // A page with no update, and no number to give, sends nothing.
+        val quiet = shopPickList(orders, readings(amazonDelivered, upsOutForDelivery, notShipped), emptySet(), "Amazon", added).picks.single { it.key == lamp }
+        assertNull(shopNumberRequest(null, quiet, "amazon.fr", "2026-12-13.2", readAt, waits = false))
+    }
+
     @Test
     fun aPackageNotReadThisTimeWaitsForTheNextRead() {
         val list = shopPickList(orders, readings(amazonDelivered), inPeek = emptySet(), shop = "Amazon")

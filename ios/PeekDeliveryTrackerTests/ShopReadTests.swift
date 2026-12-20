@@ -148,6 +148,7 @@ final class ShopReadTests: XCTestCase {
         var shared: [String] = []
         var shareFailed: [String] = []
         var shareNumbered: [String] = []
+        var shareRead: [String] = []
         /// The parcels described, what was written on them, the sites counted; a failure each describing throws.
         var descriptions: [(parcel: Parcel, change: ShopDescription)] = []
         var describedSites: [String] = []
@@ -181,6 +182,7 @@ final class ShopReadTests: XCTestCase {
                 },
                 shared: { [self] site in shared.append(site) },
                 shareNumbered: { [self] site in shareNumbered.append(site) },
+                shareRead: { [self] site in shareRead.append(site) },
                 shareFailed: { [self] why in shareFailed.append(why) },
                 describe: { [self] parcel, change in
                     if let describeFailure { throw describeFailure }
@@ -685,6 +687,29 @@ final class ShopReadTests: XCTestCase {
         let settled = AnswerPage(Self.pages())
         _ = await self.read(settled).run(ShopRead.Holding(added: [lamp: ShopImport(parcel: shared)]), with: Added().adder)
         XCTAssertFalse(settled.loads.contains { $0.query?.contains("SynthShip03") == true })
+    }
+
+    /// The lamp, added by its share link and still to come, which Amazon delivers itself, has its Track page read again
+    /// though Peek follows it without the phone: the server is sent what the page said, without Amazon's own number, counted.
+    func testAParcelAddedByItsShareLinkIsSentWhatItsTrackPageSays() async throws {
+        let onItsWay = ShopReadingTests.notShipped.replacingOccurrences(of: #""stage":"registered""#, with: #""stage":"in_transit""#)
+            .replacingOccurrences(of: #""number":null,"carrier":null"#, with: #""number":"TBA312345678903","carrier":"Amazon""#)
+            .replacingOccurrences(of: #""updates":[]"#, with: #""updates":[{"at":"2026-12-14T09:05:00+01:00","text":"Colis expédié","place":null}]"#)
+        let pages = Self.pages()
+        let page = AnswerPage { url in (url.query ?? "").contains("SynthShip03") ? onItsWay : pages(url) }
+        let read = read(page)
+        let lamp = ShopReading.trackPages(try XCTUnwrap(ShopReaderAnswer.of(ShopReadingTests.ordersJSON)?.orders))[2].key
+        let shared = UUID()
+        let added = Added()
+        let outcome = await read.run(ShopRead.Holding(added: [lamp: ShopImport(parcel: shared)], pageReads: [lamp: shared]),
+                                     with: added.adder)
+        XCTAssertEqual(outcome, .read)
+        XCTAssertTrue(page.loads.contains { $0.query?.contains("SynthShip03") == true })
+        XCTAssertEqual(added.readings.map(\.0), [shared])
+        XCTAssertNil(added.readings.first?.1.number)
+        XCTAssertEqual(added.readings.first?.1.updates?.map(\.text), ["Colis expédié"])
+        XCTAssertEqual(added.shareRead, ["amazon.fr"])
+        XCTAssertEqual(added.shareNumbered, [])
     }
 
     func testAnOrderThatCantBeNumberedWaitsForTheNextRead() async throws {

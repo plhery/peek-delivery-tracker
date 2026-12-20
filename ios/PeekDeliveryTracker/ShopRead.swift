@@ -178,6 +178,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var waiting: [ParcelOrder] = []
         /// The site's lines added as parcels that wait for their carrier's number, by key (`ShopReading.numberWaits`).
         var numberWaits: [String: UUID] = [:]
+        /// The site's lines added as parcels by their share links that are still to come, by key (`ShopReading.pageReads`).
+        var pageReads: [String: UUID] = [:]
         /// The parcels in Peek, which a read describes (`ShopReading.description`).
         var parcels: [Parcel] = []
     }
@@ -224,9 +226,11 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
             more = answer.next
         }
         let pages = opened.count
-        // A parcel added by its share link that an outside carrier has now has its Track page read again, for the number.
+        // A parcel added by its share link and still to come has its Track page read again: the server shows what it
+        // says, and takes the number it shows where an outside carrier has the parcel now.
+        let pageReads = holding.pageReads.merging(holding.numberWaits) { read, _ in read }
         let settled = ShopReading.settled(holding.added, followed: Set(holding.followed.values))
-            .subtracting(holding.numberWaits.keys)
+            .subtracting(pageReads.keys)
         let tracks = ShopReading.trackPages(orders, settled: settled)
         var readings: [String: ShopReaderParcel] = [:]
         var shares: [String: String] = [:]
@@ -269,7 +273,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         if let adder {
             await follow(list, holding.followed, adder)
             await number(list, holding, adder)
-            await giveNumbers(list, orders, holding.numberWaits, adder)
+            await sendShared(list, orders, pageReads, waiting: Set(holding.numberWaits.keys), adder)
             await describe(list, holding, adder)
         }
         // The server hears what the list was before the read added to it: a read that found lines to add has read.
@@ -386,23 +390,26 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
     }
 
-    /// Gives each parcel of `waiting` (by line) that waits for its carrier's number the one its Track page shows, else its
-    /// line of the orders page (`orders`): Peek's server asks that carrier with it at once, and follows the parcel there
-    /// once it has scanned it. Counted as the server takes it (`shop-import-share-numbered`, by site); one that doesn't
-    /// reach the server waits for the next read.
-    private func giveNumbers(_ list: ShopPickList, _ orders: [ShopReaderOrder], _ waiting: [String: UUID],
-                             _ adder: Adder) async {
-        guard !waiting.isEmpty else { return }
+    /// Sends each parcel of `reads` (by line), added by its share link and still to come, what its Track page said:
+    /// Peek's server shows its updates among the parcel's. One that waits for its carrier's number (`waiting`) is given
+    /// the one its Track page shows, else its line of the orders page (`orders`): the server asks that carrier with it at
+    /// once, and follows the parcel there once it has scanned it. Counted as the server takes it
+    /// (`shop-import-share-numbered` with a number, else `shop-import-share-read`, by site); one that doesn't reach the
+    /// server waits for the next read.
+    private func sendShared(_ list: ShopPickList, _ orders: [ShopReaderOrder], _ reads: [String: UUID],
+                            waiting: Set<String>, _ adder: Adder) async {
+        guard !reads.isEmpty else { return }
         var said: [String: ShopReaderPackage] = [:]
         for box in orders.flatMap({ $0.packages ?? [] }) where said[box.key] == nil { said[box.key] = box }
-        for (key, parcel) in waiting.sorted(by: { $0.key < $1.key }) {
+        for (key, parcel) in reads.sorted(by: { $0.key < $1.key }) {
             let pick = list.picks.first { $0.key == key }
             guard let request = ShopReading.numberRequest(pick?.number ?? said[key]?.number, pick: pick, site: site.site,
-                                                          rulesVersion: rules.version, readAt: readAt)
+                                                          rulesVersion: rules.version, readAt: readAt,
+                                                          waits: waiting.contains(key))
             else { continue }
             do {
                 try await adder.reading(parcel, request)
-                adder.shareNumbered(site.site)
+                if request.number != nil { adder.shareNumbered(site.site) } else { adder.shareRead(site.site) }
             } catch {}
         }
     }
@@ -615,6 +622,10 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var shareNumbered: @MainActor (_ site: String) -> Void = {
             DeliveryAnalytics.shared.action("shop-import-share-numbered", reason: $0)
         }
+        /// A parcel added by its share link was sent what its Track page said, on a site.
+        var shareRead: @MainActor (_ site: String) -> Void = {
+            DeliveryAnalytics.shared.action("shop-import-share-read", reason: $0)
+        }
         /// A share link didn't come (`unasked`, `refused`, `timeout`), or Peek couldn't read it (`unresolved`).
         var shareFailed: @MainActor (_ why: String) -> Void = {
             DeliveryAnalytics.shared.action("shop-import-share-failed", reason: $0)
@@ -667,7 +678,8 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         let added = imports.of(account, site: site)
         return Holding(inPeek: Set(parcels.parcels.map { ShopReading.number($0.trackingNumber) }), followed: followed,
                        added: added, waiting: parcels.orders,
-                       numberWaits: ShopReading.numberWaits(added, parcels: parcels.parcels), parcels: parcels.parcels)
+                       numberWaits: ShopReading.numberWaits(added, parcels: parcels.parcels),
+                       pageReads: ShopReading.pageReads(added, parcels: parcels.parcels), parcels: parcels.parcels)
     }
 
     /// The read ended with `outcome`: the server hears it (through `client`, `report`), and the site's connection on

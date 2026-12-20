@@ -15,7 +15,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quickpac-tracking",
       "title": "Quickpac tracking: 18-digit number, statuses and contact",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "planzer",
@@ -1407,7 +1407,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sending-tracking",
       "title": "Sending tracking in Spain: number, statuses and phone",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -2831,7 +2831,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pwb-tracking",
       "title": "PWB (Paiwanbang) tracking: PWB…CN numbers & help",
       "name": "PWB",
-      "color": "#2da0f8"
+      "color": "#ff0000"
     },
     {
       "id": "yypost",
@@ -2945,7 +2945,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quickpac-tracking",
       "title": "Quickpac Tracking: Paket verfolgen und Status verstehen",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "planzer",
@@ -4337,7 +4337,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sending-sendungsverfolgung",
       "title": "Sending Sendungsverfolgung: Nummer, Status und Telefon",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -5427,7 +5427,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quickpac-tracking",
       "title": "Quickpac tracking\u00a0: suivi du colis, statuts et contact",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "planzer",
@@ -6819,7 +6819,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "suivi-sending",
       "title": "Suivi Sending en Espagne\u00a0: numéro, statuts et téléphone",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -7925,7 +7925,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quickpac-tracking",
       "title": "Quickpac tracking: segui il pacco e capisci gli stati",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "planzer",
@@ -9317,7 +9317,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-sending",
       "title": "Tracciamento Sending in Spagna: numero, stati e telefono",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -10397,7 +10397,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "tracciamento-pwb",
       "title": "Tracciamento PWB (Paiwanbang): numeri PWB…CN e stati",
       "name": "PWB",
-      "color": "#2da0f8"
+      "color": "#ff0000"
     }
   ],
   "es": [
@@ -10407,7 +10407,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimiento-quickpac",
       "title": "Seguimiento Quickpac: número de 18 dígitos y contacto",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "planzer",
@@ -11799,7 +11799,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sending-seguimiento",
       "title": "Sending seguimiento: número, estados y teléfono",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -12921,7 +12921,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-quickpac",
       "title": "Seguimento Quickpac: número de 18 dígitos e contacto",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "planzer",
@@ -14313,7 +14313,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "seguimento-sending",
       "title": "Seguimento Sending: número, estados e contacto telefónico",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -16771,7 +16771,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "rastreamento-sending",
       "title": "Rastreamento Sending na Espanha: código, status e contato",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -17853,7 +17853,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-quickpac",
       "title": "Śledzenie Quickpac: 18-cyfrowy numer, statusy i kontakt",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "planzer",
@@ -19245,7 +19245,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sledzenie-sending",
       "title": "Sending śledzenie w Hiszpanii: numer, statusy i telefon",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -22505,7 +22505,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "sending-kuaidi-chaxun",
       "title": "Sending 西班牙快递查询：12 位单号、状态与电话",
       "name": "Sending",
-      "color": "#e52021"
+      "color": "#003c81"
     },
     {
       "id": "hywl",
@@ -23713,7 +23713,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "pwb-paiwanbang-wuliu-chaxun",
       "title": "派万邦（PWB）单号查询：PWB…CN 格式、状态与说明",
       "name": "PWB",
-      "color": "#2da0f8"
+      "color": "#ff0000"
     },
     {
       "id": "yypost",
@@ -27823,7 +27823,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quickpac-tracking",
       "title": "Sledování Quickpac: 18místné číslo, stavy a kontakt",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "brt",
@@ -32349,7 +32349,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "slug": "quickpac-tracking",
       "title": "Sledenje Quickpac: 18-mestna številka, statusi in kontakt",
       "name": "Quickpac",
-      "color": "#ed1c24"
+      "color": "#34a02e"
     },
     {
       "id": "brt",

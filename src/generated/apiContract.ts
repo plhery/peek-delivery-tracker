@@ -99,7 +99,7 @@ export const CARRIER_CAPABILITIES = {
   },
   "quickpac": {
     "displayName": "Quickpac",
-    "color": "#ed1c24",
+    "color": "#34a02e",
     "selectable": true,
     "timezone": "Europe/Zurich",
     "tracking": {
@@ -8353,7 +8353,7 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       }
     ],
-    "trackingSearchUrl": "https://www.pasts.lv/izsekot-sutijumu",
+    "trackingSearchUrl": "https://pasts.lv/izsekot-sutijumu",
     "helpUrl": "https://pasts.lv/klientu-atbalsts"
   },
   "loomis-express": {
@@ -9619,9 +9619,9 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://cdldelivers.com/contact"
   },
   "dao": {
-    "displayName": "DAO",
+    "displayName": "dao",
     "aliases": [
-      "dao",
+      "DAO",
       "Dansk Avis Omdeling",
       "DAO365"
     ],
@@ -11236,7 +11236,8 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       }
     ],
-    "helpUrl": "https://www.andreani.com/preguntas-frecuentes"
+    "helpUrl": "https://www.andreani.com/preguntas-frecuentes",
+    "trackingUrlTemplate": "https://www.andreani.com/envio/{trackingNumber}"
   },
   "anjun": {
     "displayName": "Anjun Logistics",
@@ -12747,7 +12748,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://www.deppon.com/orderTrack"
+    "trackingSearchUrl": "https://www.deppon.com/orderTrack",
+    "trackingUrlTemplate": "https://www.deppon.com/orderTrack?value=%5B%22{trackingNumber}%22%5D"
   },
   "dhl-freight": {
     "displayName": "DHL Freight",
@@ -15330,7 +15332,7 @@ export const CARRIER_CAPABILITIES = {
       "PT",
       "AD"
     ],
-    "color": "#e52021",
+    "color": "#003c81",
     "selectable": true,
     "timezone": "Europe/Madrid",
     "tracking": {
@@ -19675,7 +19677,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://promptxpress.lk/TrackItem.aspx",
+    "trackingSearchUrl": "https://web.promptxpress.lk/PublicTracking/TrackingStatus",
     "trackingUrlTemplate": "https://web.promptxpress.lk/PublicTracking/TrackingStatus?trackingNo={trackingNumber}",
     "helpUrl": "https://promptxpress.lk/ContactUs.aspx"
   },
@@ -25165,7 +25167,14 @@ export const CARRIER_CAPABILITIES = {
         }
       ]
     },
-    "linkRules": [],
+    "linkRules": [
+      {
+        "domains": [
+          "track.relaytech.co"
+        ],
+        "path": "^/orders/([^/?#]+)(?:/enter-pcv)?/?$"
+      }
+    ],
     "detectionRules": [
       {
         "pattern": "^RELR[A-Z0-9]{8}$",
@@ -25173,7 +25182,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://relaytech.co/track-order",
-    "helpUrl": "https://www.relaytech.co/track-order-contact-form"
+    "helpUrl": "https://www.relaytech.co/track-order-contact-form",
+    "trackingUrlTemplate": "https://track.relaytech.co/orders/{trackingNumber}"
   },
   "dpd-nl": {
     "displayName": "DPD Netherlands",
@@ -29516,9 +29526,9 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.trans-mission.nl/nl/onze-vestigingen"
   },
   "xlcourier": {
-    "displayName": "XLCourier",
+    "displayName": "XL Courier",
     "aliases": [
-      "XL Courier",
+      "XLCourier",
       "XLC"
     ],
     "countries": [
@@ -43910,12 +43920,12 @@ export const CARRIER_CAPABILITIES = {
     "helpUrl": "https://www.wwwexpress.com.ph/contact-us/"
   },
   "e24metro-ca": {
-    "displayName": "E24",
+    "displayName": "Metro Supply Chain",
     "aliases": [
       "Metro E24",
       "Metro E24 Solutions",
       "e24 Metro",
-      "Metro Supply Chain",
+      "E24",
       "Metro Supply Chain Group"
     ],
     "countries": [
@@ -64757,7 +64767,7 @@ export const CARRIER_CAPABILITIES = {
     "countries": [
       "CN"
     ],
-    "color": "#2da0f8",
+    "color": "#ff0000",
     "selectable": true,
     "timezone": "Asia/Shanghai",
     "tracking": {
@@ -138403,7 +138413,6 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "helpUrl": "https://www.haotuguojiwuliu.com/p-contact.html",
     "trackingUrlTemplate": "https://haotu.kingtrans.net/WebTrack?action=list&language=en&istrack=false&bills={trackingNumber}",
     "trackingSearchUrl": "https://haotu.kingtrans.net/WebTrack"
   },

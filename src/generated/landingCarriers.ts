@@ -94,7 +94,7 @@ export const LANDING_CARRIERS = {
     }
   },
   "quickpac": {
-    "color": "#ed1c24",
+    "color": "#34a02e",
     "names": {
       "en": "Quickpac"
     }

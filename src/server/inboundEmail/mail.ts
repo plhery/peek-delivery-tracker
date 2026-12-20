@@ -78,6 +78,17 @@ const FORWARDED_HEADER_SUBJECT = /^[\s>*]*(?:subject|betreff|objet|onderwerp|ogg
 /** Those headers: From, Date or Sent, To, Cc and Subject, in any order. */
 const FORWARDED_HEADER_LINES = 6;
 /**
+ * The line a mail app quotes a forwarded message under when it forwards it as a reply quotes one, with no From line:
+ * when, then who wrote it ("On Sat, Dec 19, 2026 at 9:52 PM Example Shop <notice@example-shop.com> wrote:", "Le … à
+ * 21:52, Example Shop <…> a écrit :", "Am … um 21:52 Uhr schrieb Example Shop <…>:"). The writer's words and address,
+ * and the verb after them, when it comes there.
+ */
+const QUOTED_SENDER = /^[\s>*]*(?:on|le|el|il|em|am|op)\s+([^<>()[\]@]{4,160}?)\s*[<([]{1,2}\s*(?:mailto:)?([^\s<>()[\]@]+@[^\s<>()[\]@]+)\s*[>)\]]{1,2}\s*(wrote|a\s+écrit|escribió|ha\s+scritto|escreveu)?\s*:\s*$/i;
+/** The verb that comes before the writer's name instead, in German and Dutch. */
+const QUOTED_SENDER_VERB = /\b(?:schrieb|schreef)\b/i;
+/** What comes before the writer's name on that line: its date's commas, its time with its zone, and that verb. */
+const QUOTED_SENDER_BEFORE = /,|\b(?:schrieb|schreef)\b|\d{1,2}[:.]\d{2}(?:[:.]\d{2})?(?:\s*[ap]\.?\s?m\b\.?)?(?:\s*uhr\b)?(?:\s*(?:gmt|utc)(?:[+-]\d{1,2}(?::?\d{2})?)?)?/i;
+/**
  * The line some mail apps open a message forwarded whole with, under its own subject: its date and time, on a 24- or
  * 12-hour clock, then its sender ("22.11.2026 17:43:04 Example Shop <notice@example-shop.com>:"), or its address alone
  * when the message named none ("22.11.2026 17:43:04 notice@example-shop.com:").
@@ -285,6 +296,17 @@ function senderOfLine(line: string): { name: string; address: string } {
   return bare ? { name: domainName(bare[0]), address: bare[0].toLowerCase() } : { name: cleanLabel(value), address: '' };
 }
 
+/**
+ * The writer a forward's quote line names (`QUOTED_SENDER`), a line wrapped onto a second read as one: the words after
+ * its date and time, and its address.
+ */
+function quotedSender(line: string): { name: string; address: string } | null {
+  const found = QUOTED_SENDER.exec(line.slice(0, MOST_LINE_LENGTH));
+  if (!found || !(found[3] || QUOTED_SENDER_VERB.test(found[1]!))) return null;
+  const name = found[1]!.split(QUOTED_SENDER_BEFORE).at(-1)!.trim();
+  return senderOfLine(name ? `${name} <${found[2]!}>` : found[2]!);
+}
+
 /** Whether the forwarded message whose From line is at `index` was itself a forward, by its own subject line. */
 function forwardedAgain(lines: readonly string[], index: number): boolean {
   for (const line of lines.slice(index + 1, index + FORWARDED_HEADER_LINES)) {
@@ -316,6 +338,11 @@ function senderOf(email: Email, text: string): { name: string; address: string }
       outer ??= sender;
     }
     if (outer) return outer;
+    const own = mailbox(email.from)?.address.trim().toLowerCase();
+    for (const [index, line] of lines.entries()) {
+      const sender = quotedSender(line) ?? quotedSender(`${line} ${lines[index + 1] ?? ''}`);
+      if (sender?.name && sender.address !== own) return sender;
+    }
   }
   const from = mailbox(email.from);
   const opening = text.split('\n', MOST_FORWARD_LINES).filter((line) => line.trim()).slice(0, DATED_SENDER_LINES);

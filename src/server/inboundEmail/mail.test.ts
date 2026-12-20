@@ -95,6 +95,30 @@ describe('reading a forwarded shipping email', () => {
   });
 
   it.each([
+    ['Gmail', 'Fwd: Shipped', 'On Sat, Dec 19, 2026 at 9:52 PM Example Shop <notice@example-shop.com> wrote:'],
+    ['Gmail, wrapped', 'Fwd: Shipped', 'On Sat, Dec 19, 2026 at 9:52 PM Example Shop <notice@example-shop.com>\nwrote:'],
+    ['a phone app', 'Fw: Shipped', 'Sent from my phone.\n\n-------- Original Message --------\nOn Saturday, 19/12/26 at 21:52, Example Shop <notice@example-shop.com> wrote:'],
+    ['Yahoo', 'Fw: Shipped', 'On Saturday, December 19, 2026, 09:52:00 PM GMT+1, Example Shop <notice@example-shop.com> wrote:'],
+    ['French', 'TR: Expédié', 'Le sam. 19 déc. 2026 à 21:52, Example Shop <notice@example-shop.com> a écrit :'],
+    ['German', 'WG: Versendet', 'Am Sa., 19. Dez. 2026 um 21:52 Uhr schrieb Example Shop <notice@example-shop.com>:'],
+    ['Spanish', 'RV: Enviado', 'El sáb, 19 dic 2026 a las 21:52, Example Shop (<notice@example-shop.com>) escribió:'],
+    ['Dutch', 'Doorst: Onderweg', 'Op za 19 dec. 2026 om 21:52 schreef Example Shop <notice@example-shop.com>:'],
+  ])('labels a message forwarded by hand in %s under a quote line, with no From line, with the shop that wrote it', async (_, subject, quote) => {
+    const mail = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: subject }, `${quote}\n\n> Your parcel ${UPS} is on its way.`));
+    expect(mail.sender).toBe('Example Shop');
+    expect(mail.origin).toBe('notice@example-shop.com');
+  });
+
+  it.each([
+    ['names the forwarder', 'Fwd: Shipped', 'On Sat, Dec 19, 2026 at 9:52 PM Alex <ALEX@example.com> wrote:'],
+    ['is a reply\'s', 'Re: Shipped', 'On Sat, Dec 19, 2026 at 9:52 PM Example Shop <notice@example-shop.com> wrote:'],
+    ['has no verb', 'Fwd: Shipped', 'On Sat, Dec 19, 2026 at 9:52 PM Example Shop <notice@example-shop.com>:'],
+  ])('keeps the From\'s name when a quote line %s', async (_, subject, quote) => {
+    const mail = await readInboundMail(mime({ From: 'Alex <alex@example.com>', Subject: subject }, `${quote}\n\n> Your parcel ${UPS} is on its way.`));
+    expect(mail.sender).toBe('Alex');
+  });
+
+  it.each([
     ['on a 24-hour clock', '01.11.2026 09:15:42'],
     ['on a 12-hour clock', '11/01/2026 9:15:42 PM'],
     ['on a 12-hour clock without seconds', '11/01/2026 9:15 a.m.'],

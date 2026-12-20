@@ -30593,7 +30593,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^TE\\d{16}NGUS$",
+        "pattern": "^[A-Z]{2}\\d{16}NGUS$",
         "confidence": "high"
       }
     ],

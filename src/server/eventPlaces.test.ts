@@ -416,6 +416,12 @@ describe('withEventPlaces', () => {
     expect(stages([moving, retimed])).toEqual({ 1: 'in_transit', 5: 'delivered' });
     expect(JSON.stringify(serve([moving, retimed]))).not.toContain('retimed_from');
     expect(JSON.stringify(withoutEventSources({ id: 'parcel', tracking_events: [retimed] }))).not.toContain('retimed_from');
+    // Nor does one its provider dated before the check that stored it, its wall clock read again in another zone.
+    const misread = stored('6', 'delivered', '2026-11-19T21:00:00+00:00', { provider_time_iso: '2026-11-19T16:00:00+08:00' });
+    expect(stages([moving, misread])).toEqual({ 1: 'in_transit', 6: 'delivered' });
+    expect(stages([moving, { ...misread, provider_time_iso: '2026-11-20T16:00:00+08:00' }])).toEqual({ 1: 'in_transit', 6: 'pending' });
+    expect(JSON.stringify(serve([moving, misread]))).not.toContain('provider_time_iso');
+    expect(JSON.stringify(withoutEventSources({ id: 'parcel', tracking_events: [misread] }))).not.toContain('provider_time_iso');
   });
 
   it('serves any scan stored over an hour before its own time in no stage, once its time has passed too', () => {

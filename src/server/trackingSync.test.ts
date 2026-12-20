@@ -1417,6 +1417,36 @@ describe('status observation collection', () => {
     expect(await check()).toEqual({ stage: 'in_transit', line: departure.description, watermark: '2026-10-30T10:53:06.000Z' });
   });
 
+  it('lets a scan dated hours after its check take the stage once its time has passed, when its provider dated it before', async () => {
+    // A provider's wall clocks read again in the zone of the scans' place, 13 hours later than the provider dated
+    // them: the round and the delivery had happened, but the delivery comes out after the check.
+    const scan = (time: string, own: string | undefined, description: string, stage: string) => ({ time, description, stage,
+      ...own ? { provider_time_iso: own } : {}, time_provenance: 'provider_inferred', time_zone_basis: 'place' });
+    for (const own of [true, false]) {
+      const store = eventStore();
+      const round = scan('2026-12-15T00:10:00Z', own ? '2026-12-14T19:10:00+08:00' : undefined, 'Synthetic round', 'out_for_delivery');
+      const delivery = scan('2026-12-15T10:34:00Z', own ? '2026-12-15T05:34:00+08:00' : undefined, 'Synthetic delivery', 'delivered');
+      const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'delivered', current_stage: 'delivered', current_stage_source: 'carrier_map',
+        last_status_text: delivery.description, last_update: delivery.time, events: [delivery, round] }),
+      fetchUniversal: vi.fn().mockRejectedValue(new Error('not asked')) };
+      let now = new Date('2026-12-15T07:14:00Z');
+      const service = new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => now);
+      let parcel: JsonObject = { id: 'ahead', carrier: 'ctt', tracking_number: 'TEST1234', current_stage: 'in_transit' };
+      const check = async () => {
+        await service.syncPackage({ ...parcel, [STORED_EVENT_IDENTITIES]: store.identities() }, { trigger: 'scheduled' });
+        parcel = { ...parcel, ...store.client.updatePackage.mock.calls.at(-1)![1] };
+        for (const row of store.rows.values()) row.created_at ??= now.toISOString();
+        return { stage: parcel.current_stage, line: parcel.last_status_text };
+      };
+      expect(await check()).toEqual({ stage: 'out_for_delivery', line: round.description });
+      // Once the delivery's time has passed, the provider's own instant before the check that stored it shows a scan
+      // that had happened; without it, the row is a step written ahead and stays out.
+      now = new Date('2026-12-15T13:14:00Z');
+      expect(await check()).toEqual(own ? { stage: 'delivered', line: delivery.description }
+        : { stage: 'out_for_delivery', line: round.description });
+    }
+  });
+
   it('gives up the line of a scan dated ahead when an answer set aside as older keeps the saved summary', async () => {
     const store = eventStore();
     // A delivery partner's notice on the sender's clock, five hours ahead, beside its own earlier scan; the

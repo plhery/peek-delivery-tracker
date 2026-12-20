@@ -17,7 +17,7 @@ import { servedCarrierOutage } from './carrierOutages';
 import { passedEstimateDay } from './passedEstimate';
 import { deliveryRound } from './deliveryRound';
 import { noteShownEstimate, peekAiCall, type PeekAiCall } from './peekAi';
-import { datedAfterCheck } from './futureScans';
+import { storedAhead as storedAheadOf } from './futureScans';
 import { checkedAt } from './checkedAt';
 import { destinationPlace } from './destinationPlace';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps, writtenDeliveryChecksStop } from './plannedSteps';
@@ -50,6 +50,7 @@ function served(event: JsonObject, relayOf?: string, firstOfRun?: string, words:
   delete rest.provider_event_id;
   delete rest.stored_at;
   delete rest.retimed_from;
+  delete rest.provider_time_iso;
   delete rest.universal_provider;
   delete rest.stage_source;
   delete rest.kept_stage;
@@ -224,12 +225,11 @@ const EARLY_SIGHTINGS: ReadonlySet<string> = new Set(['registered', 'accepted'])
 const PASSED_BY: ReadonlySet<string> = new Set(['accepted', 'in_transit', 'customs']);
 
 /**
- * Whether a row was stored over an hour before its own time, and no carrier re-dated it (`retimed_from`): a step
- * written ahead, or a clock read in the wrong zone. It never set the parcel's stage, then or once its time passed
- * (futureScans.ts).
+ * Whether a row was stored over an hour before its own time (`storedAhead` in futureScans.ts): a step written ahead,
+ * or a clock read in the wrong zone. It never set the parcel's stage, then or once its time passed.
  */
 function storedAhead(event: JsonObject): boolean {
-  return !event.retimed_from && typeof event.stored_at === 'string' && datedAfterCheck(event.occurred_at, 'UTC', new Date(event.stored_at));
+  return storedAheadOf(event, event.stored_at);
 }
 
 /**
@@ -308,6 +308,7 @@ export function withoutEventSources(row: JsonObject): JsonObject {
       delete rest.provider_event_id;
       delete rest.stored_at;
       delete rest.retimed_from;
+      delete rest.provider_time_iso;
       delete rest.universal_provider;
       delete rest.stage_source;
       delete rest.kept_stage;

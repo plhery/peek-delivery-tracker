@@ -1601,7 +1601,8 @@ status line or stage, then or once its time has passed: the sync stores and flag
 waits for its first scan, and one on its way keeps its own. Such a row, whatever its stage (a
 step written ahead, a clock read in the wrong zone), is served in its words but in no stage, so no
 app takes it for the parcel's current step or its delivery ([eventPlaces.ts](../src/server/eventPlaces.ts)). A stored row the carrier re-dated later
-(`retimed_from`) is not such a scan. Nor does it hold the watermark: one it set,
+(`retimed_from`) is not such a scan, nor one its provider dated by the check that stored it (17TRACK's `provider_time_iso`)
+before the scraper read its wall clock again in the zone of the scan's place: the scan had happened, and it counts once its time has passed. Nor does it hold the watermark: one it set,
 capped at the check, or at its own time once that has passed, comes back to the newest other scan.
 An answer set aside as older (a delivery partner's own newest scan before the earlier carrier's) keeps
 the saved summary, but not that scan's words: the status line becomes the newest other stored scan's.

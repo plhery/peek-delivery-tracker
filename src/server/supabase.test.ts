@@ -221,7 +221,7 @@ describe('guarded tracking writes', () => {
       + 'notifications_muted,email_muted,seen_at,shop_name,shop_site,shop_read_at,shop_paused,shop_updates,shop_wait_id,shop_stage,shop_stage_at,tracking_events(id,package_id,stage,description,location,occurred_at,stored_at:created_at,provider_event_id,point:raw_data->point,'
       + 'time:raw_data->>time,local_time:raw_data->>local_time,observed:raw_data->observed_without_provider_timestamp,universal_provider:raw_data->>universal_provider,'
       + 'recipient_action:raw_data->>recipient_action,tie_order:raw_data->tie_order,stage_source:raw_data->>stage_source,kept_stage:raw_data->kept_stage,'
-      + 'retimed_from:raw_data->>retimed_from,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
+      + 'retimed_from:raw_data->>retimed_from,provider_time_iso:raw_data->>provider_time_iso,provider_code:raw_data->>provider_code,written_at:raw_data->>written_at)';
     // The owner's own reads add whether the parcel is to verify (toVerify.ts), and its private note and its files; the
     // service role's never do.
     const ownerShape = `${apiShape},verify_until,${NOTE_EMBED}`;

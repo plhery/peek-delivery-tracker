@@ -15,6 +15,10 @@ describe('scans dated after the check', () => {
       created_at: '2026-10-30T06:38:00Z' };
     expect(storedAheadOfCheck([row])).toEqual(new Set([scanKey(row.time, row.description)]));
     expect(storedAheadOfCheck([{ ...row, retimed_from: '2026-10-29T23:35:00-07:00' }])).toEqual(new Set());
+    // A provider that dated the scan before the check (its wall clock read again in the zone of the scan's place).
+    expect(storedAheadOfCheck([{ ...row, provider_time_iso: '2026-10-30T01:01:00-05:00' }])).toEqual(new Set());
+    expect(storedAheadOfCheck([{ ...row, provider_time_iso: '2026-10-30T08:01:00Z' }])).toEqual(new Set([scanKey(row.time, row.description)]));
+    expect(storedAheadOfCheck([{ ...row, provider_time_iso: 'not a time' }])).toEqual(new Set([scanKey(row.time, row.description)]));
   });
 
   it('takes the summary from the newest scan before the check, and leaves a summary no future scan gave', () => {

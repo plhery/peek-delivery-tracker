@@ -3560,7 +3560,7 @@ export class TrackingSyncService {
       const normalized = await audit.step('normalize', () => {
         const normalizedEvents = buildEvents(parcel, result!, sourceCarrierId!, now);
         const normalizedReportedStage = resultStage(result!);
-        // A scan dated hours after the check that returned it sets no stage, then or later.
+        // A scan dated hours after the check that returned it sets no stage, then or later (`storedAhead`).
         const storedAhead = storedAheadOfCheck(storedEventIdentities(parcel));
         const newestEvents = normalizedEvents.filter((event) => !datedAfterCheck(event.occurred_at, 'UTC', now)
           && !storedAhead.has(scanKey(isRecord(event.raw_data) ? event.raw_data.time : undefined, event.description))).sort(newestScanFirst);

@@ -37,7 +37,7 @@ export function plannedClocks(result: CarrierResult, now: Date): string[] {
  * is still stored and flagged, but it can't become the parcel's latest status,
  * then or once its time has passed: a stored row (`stored`, with `time`,
  * `description`, `occurred_at` and `created_at`) dated over an hour after it
- * was first stored keeps it out.
+ * was first stored keeps it out (`storedAhead`).
  */
 export function withoutFutureSummary(result: CarrierResult, carrierId: string, now: Date,
   stored: readonly JsonObject[] = []): CarrierResult {
@@ -108,13 +108,24 @@ export function insteadOfAheadLine(line: unknown, stored: readonly JsonObject[],
 }
 
 /**
- * The stored rows dated over an hour after they were first stored, by `scanKey`. Not a row a later
- * scan moved on purpose (`retimed_from`, a carrier re-dating its scan, see eventIdentity.ts): its
- * clock was read right, the carrier gave it a later time.
+ * The stored rows dated over an hour after they were first stored (`storedAhead`), by `scanKey`.
  */
 export function storedAheadOfCheck(stored: readonly JsonObject[]): Set<string> {
-  return new Set(stored.filter((row) => !row.retimed_from && datedAfterCheck(row.occurred_at, 'UTC', new Date(String(row.created_at))))
-    .map((row) => scanKey(row.time, row.description)));
+  return new Set(stored.filter((row) => storedAhead(row, row.created_at)).map((row) => scanKey(row.time, row.description)));
+}
+
+/**
+ * Whether a stored row is dated over an hour after the check that first stored it (`storedAt`). Not a row a later
+ * scan moved on purpose (`retimed_from`, a carrier re-dating its scan, see eventIdentity.ts): its clock was read
+ * right, the carrier gave it a later time. Nor one whose provider dated it by then (17TRACK's `provider_time_iso`,
+ * which the scraper read again in the zone of the scan's place): the scan had happened, and its wall clock was
+ * read in a zone it isn't on (a carrier's home clock on a scan abroad), so it counts once its time has passed.
+ */
+export function storedAhead(row: JsonObject, storedAt: unknown): boolean {
+  if (row.retimed_from || typeof storedAt !== 'string') return false;
+  const check = new Date(storedAt);
+  const ownInstant = Date.parse(typeof row.provider_time_iso === 'string' ? row.provider_time_iso : '');
+  return datedAfterCheck(row.occurred_at, 'UTC', check) && !(ownInstant <= check.getTime() + FUTURE_SCAN_MS);
 }
 
 /**

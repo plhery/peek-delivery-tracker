@@ -13516,6 +13516,10 @@ export const CARRIER_CAPABILITIES = {
       {
         "pattern": "^KW\\d{13}BR$",
         "confidence": "low"
+      },
+      {
+        "pattern": "^SE[A-Z]{2}\\d{10}YQ$",
+        "confidence": "low"
       }
     ],
     "trackingSearchUrl": "https://www.imile.com/en/track",

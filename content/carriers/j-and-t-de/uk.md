@@ -85,7 +85,7 @@ J&T Express Germany (J&T Express Germany GmbH, Франкфурт-на-Майн�
 
 ## Служба підтримки та контакти J&T Express Germany
 
-Канали зв’язку J&T Express Germany за даними [її сторінки контактів](https://www.jtexpress.de/contact) станом на 14 листопада 2026 року:
+Канали зв’язку J&T Express Germany за даними [її сторінки контактів](https://www.jtexpress.de/get-help) станом на 14 листопада 2026 року:
 
 - **Телефон:** +49 6931090650 (069 31090650 у межах Німеччини), з понеділка по п’ятницю з 8:00 до 20:00, у святкові дні не працює.
 - **Електронна пошта:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Peek показує статус, кожне сканування з точни�
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – трекер, до 10 номерів, мови, перезавантаження сканувань, повідомлення про відсутність записів, дані сусіда за поштовим індексом, п’ять спроб
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – номери JTDE і де їх знайти, доставлено але не отримано, неправильна адреса, онлайн-чат; відсутність строків доставки, кількості спроб і правил претензій
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – посилання в листі-повідомленні, перевірка індексу, способи з підписом і без нього, ризик у вибраному місці, менше повторних і помилкових доставок, використання даних лише для цієї доставки
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – телефон, години роботи, чат, електронна пошта, адреса офісу
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – телефон, години роботи, чат, електронна пошта, адреса офісу
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Франкфурт-на-Майні
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – фото доставки, шість місяців, скарги, контакт із захисту даних
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – франчайзингові партнери по всій Німеччині для доставки на останній милі та забору

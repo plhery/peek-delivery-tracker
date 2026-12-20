@@ -85,7 +85,7 @@ updated: 2026-11-28
 
 ## Εξυπηρέτηση πελατών και επικοινωνία J&T Express Germany
 
-Τα κανάλια επικοινωνίας της J&T Express Germany, όπως αναγράφονταν στη [σελίδα επικοινωνίας](https://www.jtexpress.de/contact) στις 14 Νοεμβρίου 2026:
+Τα κανάλια επικοινωνίας της J&T Express Germany, όπως αναγράφονταν στη [σελίδα επικοινωνίας](https://www.jtexpress.de/get-help) στις 14 Νοεμβρίου 2026:
 
 - **Τηλέφωνο:** +49 6931090650 (069 31090650 από Γερμανία), Δευτέρα έως Παρασκευή 8:00 έως 20:00, κλειστά τις αργίες.
 - **Email:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ updated: 2026-11-28
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – εντοπισμός, έως 10 κωδικοί, γλώσσες, επαναφόρτωση σαρώσεων, μήνυμα χωρίς εγγραφές, στοιχεία γείτονα πίσω από ΤΚ, πέντε προσπάθειες
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – κωδικοί JTDE και πού θα τους βρείτε, παραδομένο αλλά μη ληφθέν, λάθος διεύθυνση, ζωντανή συνομιλία· χωρίς χρόνους παράδοσης, προσπάθειες ή κανόνες αποζημίωσης
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – σύνδεσμος στο email ειδοποίησης, έλεγχος ΤΚ, τρόποι με και χωρίς υπογραφή, κίνδυνος σε επιλεγμένο σημείο, λιγότερες δεύτερες και λανθασμένες παραδόσεις, χρήση στοιχείων μόνο για τη συγκεκριμένη παράδοση
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – τηλέφωνο, ωράριο, chat, email, διεύθυνση γραφείου
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – τηλέφωνο, ωράριο, chat, email, διεύθυνση γραφείου
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Φρανκφούρτη
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – φωτογραφίες παράδοσης, έξι μήνες, παράπονα, επικοινωνία προστασίας δεδομένων
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – συνεργάτες franchise σε όλη τη Γερμανία για παράδοση και παραλαβή τελευταίου μιλίου

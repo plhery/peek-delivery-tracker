@@ -85,7 +85,7 @@ J&T Express Germany (J&T Express Germany GmbH, Франкфурт на Майн)
 
 ## Обслужване на клиенти и контакти на J&T Express Germany
 
-Каналите за контакт на J&T Express Germany, прочетени на [страницата за контакти](https://www.jtexpress.de/contact) на 14 ноември 2026 г.:
+Каналите за контакт на J&T Express Germany, прочетени на [страницата за контакти](https://www.jtexpress.de/get-help) на 14 ноември 2026 г.:
 
 - **Телефон:** +49 6931090650 (069 31090650 от Германия), от понеделник до петък 8:00 до 20:00 ч., затворено на официални празници.
 - **Имейл:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Peek показва статуса, всяко сканиране с точни�
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – тракер, до 10 номера, езици, презареждане на сканирания, съобщение без записи, данни за съсед зад пощенския код, пет опита
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – номера JTDE и къде да ги намерите, доставена но неполучена, грешен адрес, чат на живо; без срокове, брой опити или правила за рекламации
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – връзка в имейла за известие, проверка на пощенски код, методи със и без подпис, риск на избрано място, по-малко повторни и грешни доставки, данните се ползват само за тази доставка
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – телефон, работно време, чат, имейл, адрес на офиса
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – телефон, работно време, чат, имейл, адрес на офиса
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Франкфурт на Майн
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – снимки при доставка, шест месеца, жалби, контакт за защита на данните
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – франчайз партньори в цяла Германия за доставка и събиране

@@ -83,7 +83,7 @@ Il corriere l'ha scelto il negozio, quindi per un ordine online il primo a cui r
 
 ## J&T Express Germany: servizio clienti e contatti
 
-I canali di J&T Express Germany, come li riportava la sua [pagina contatti](https://www.jtexpress.de/contact) il 14 novembre 2026:
+I canali di J&T Express Germany, come li riportava la sua [pagina contatti](https://www.jtexpress.de/get-help) il 14 novembre 2026:
 
 - **Telefono:** +49 6931090650 (069 31090650 dalla Germania), dal lunedì al venerdì dalle 8:00 alle 20:00, chiuso nei giorni festivi.
 - **E-mail:** de-jtservice@jtexpress.de.
@@ -129,7 +129,7 @@ Chiama il +49 6931090650 (dal lunedì al venerdì, dalle 8:00 alle 20:00), usa l
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – tracking, fino a 10 numeri, lingue del sito, scansioni ricaricate, risposta senza risultati, dati del vicino dopo la verifica del CAP, cinque tentativi
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – numeri JTDE e dove trovarli, consegnato ma non ricevuto, indirizzo sbagliato, chat; niente tempi di consegna, tentativi o regole sui reclami
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – link nell'e-mail di avviso, verifica del CAP, modi di consegna con e senza firma, rischio nel posto scelto, meno seconde consegne e consegne sbagliate, dati usati solo per quella consegna
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefono, orari, chat, e-mail, indirizzo dell'ufficio
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefono, orari, chat, e-mail, indirizzo dell'ufficio
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Francoforte sul Meno
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – foto di consegna, sei mesi, reclami, contatto per la privacy
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – partner in franchising in tutta la Germania per consegne e ritiri dell'ultimo miglio

@@ -85,7 +85,7 @@ Butiken valde J&T, så vid en onlinebeställning är butiken din första kontakt
 
 ## J&T Express Germany kundtjänst och kontakt
 
-J&T Express Germanys kanaler enligt [dess kontaktsida](https://www.jtexpress.de/contact) den 14 november 2026:
+J&T Express Germanys kanaler enligt [dess kontaktsida](https://www.jtexpress.de/get-help) den 14 november 2026:
 
 - **Telefon:** +49 6931090650 (069 31090650 inom Tyskland), måndag till fredag 8:00–20:00, stängt på helgdagar.
 - **E-post:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Ring +49 6931090650 (måndag till fredag 8:00–20:00), använd livechatten på 
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – spårning, upp till 10 nummer, språk, omladdade skanningar, meddelande utan poster, grannuppgifter bakom postnumret, fem försök
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE-nummer och var de finns, levererat ej mottaget, fel adress, livechatt; inga leveranstider, försök eller reklamationsregler
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – länk i aviseringsmejlet, postnummerkontroll, metoder med och utan kvittens, risk på vald plats, färre omleveranser och felleveranser, uppgifter används bara för den leveransen
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefon, tider, chatt, e-post, kontorsadress
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefon, tider, chatt, e-post, kontorsadress
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt am Main
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – leveransfoton, sex månader, reklamationer, kontakt för dataskydd
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franchisepartners i hela Tyskland för leverans och upphämtning

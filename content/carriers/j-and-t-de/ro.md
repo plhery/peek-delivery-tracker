@@ -83,7 +83,7 @@ Magazinul a ales J&T, așa că la o comandă online te adresezi întâi lui. Pot
 
 ## Contact J&T Express Germany
 
-Canalele J&T Express Germany, așa cum apăreau pe [pagina de contact](https://www.jtexpress.de/contact) la 14 noiembrie 2026:
+Canalele J&T Express Germany, așa cum apăreau pe [pagina de contact](https://www.jtexpress.de/get-help) la 14 noiembrie 2026:
 
 - **Telefon:** +49 6931090650 (069 31090650 din Germania), de luni până vineri, între 8:00 și 20:00, închis în zilele de sărbătoare legală.
 - **Email:** de-jtservice@jtexpress.de.
@@ -129,7 +129,7 @@ Sună la +49 6931090650 (de luni până vineri, între 8:00 și 20:00), scrie pe
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – trackerul, până la 10 numere, limbile site-ului, scanări reîncărcate, răspunsul fără rezultate, datele vecinului după codul poștal, cinci încercări
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – numerele JTDE și unde le găsești, livrat dar neprimit, adresă greșită, chat; fără termene de livrare, încercări sau reguli de reclamație
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – linkul din email, verificarea codului poștal, moduri de livrare cu și fără semnătură, riscul la locul ales, mai puține livrări repetate și greșite, date folosite doar pentru livrarea respectivă
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefon, program, chat, email, adresa biroului
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefon, program, chat, email, adresa biroului
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt pe Main
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – fotografia de livrare, șase luni, reclamații, contact pentru date personale
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – parteneri în franciză în toată Germania pentru livrări și ridicări pe ultima milă

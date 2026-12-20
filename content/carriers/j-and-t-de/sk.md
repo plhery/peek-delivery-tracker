@@ -85,7 +85,7 @@ Obchod si vybral J&T, takže pri online objednávke je obchod váš prvý kontak
 
 ## Zákaznícky servis a kontakt J&T Express Germany
 
-Kanály J&T Express Germany podľa [jeho kontaktnej stránky](https://www.jtexpress.de/contact) zo 14. novembra 2026:
+Kanály J&T Express Germany podľa [jeho kontaktnej stránky](https://www.jtexpress.de/get-help) zo 14. novembra 2026:
 
 - **Telefón:** +49 6931090650 (z Nemecka 069 31090650), pondelok až piatok 8:00 až 20:00, cez sviatky zatvorené.
 - **E-mail:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Zavolajte na +49 6931090650 (pondelok až piatok, 8:00 až 20:00), použite živ
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – sledovanie, až 10 čísel, jazyky, opätovné načítanie skenov, hlásenie bez záznamov, údaje o susedovi za PSČ, päť pokusov
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – čísla JTDE a kde ich nájsť, doručené ale nedorazilo, nesprávna adresa, živý chat; bez dodacích lehôt, počtu pokusov a reklamačných pravidiel
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – odkaz v oznamovacom e-maile, kontrola PSČ, spôsoby s podpisom aj bez podpisu, riziko na zvolenom mieste, menej opakovaných a chybných doručení, údaje použité iba pre toto doručenie
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefón, prevádzková doba, chat, e-mail, adresa kancelárie
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefón, prevádzková doba, chat, e-mail, adresa kancelárie
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt nad Mohanom
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – fotografie z doručenia, šesť mesiacov, reklamácie, kontakt na ochranu údajov
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franšízoví partneri po celom Nemecku na doručovanie a zvoz na poslednej míli

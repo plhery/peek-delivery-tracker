@@ -85,7 +85,7 @@ Prodavnica je izabrala J&T, pa je za online porudžbinu prodavnica vaš prvi kon
 
 ## Korisnička podrška i kontakt J&T Express Germany
 
-Kanali kompanije J&T Express Germany, prema [njenoj stranici za kontakt](https://www.jtexpress.de/contact) pročitanoj 14. novembra 2026:
+Kanali kompanije J&T Express Germany, prema [njenoj stranici za kontakt](https://www.jtexpress.de/get-help) pročitanoj 14. novembra 2026:
 
 - **Telefon:** +49 6931090650 (069 31090650 unutar Nemačke), od ponedeljka do petka od 8:00 do 20:00, zatvoreno državnim praznicima.
 - **E-pošta:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Pozovite +49 6931090650 (od ponedeljka do petka, 8:00 do 20:00), koristite čet 
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – tragač, do 10 brojeva, jezici, ponovno učitavanje skeniranja, poruka bez zapisa, podaci o komšiji iza poštanskog broja, pet pokušaja
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE brojevi i gde ih pronaći, dostavljeno ali nije primljeno, pogrešna adresa, čet uživo; bez rokova dostave, broja pokušaja ili pravila reklamacije
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – link u e-poruci obaveštenja, provera poštanskog broja, načini sa potpisom i bez njega, rizik na izabranom mestu, manje ponovljenih i pogrešnih dostava, podaci korišćeni samo za tu dostavu
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefon, radno vreme, čet, e-pošta, adresa kancelarije
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefon, radno vreme, čet, e-pošta, adresa kancelarije
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt na Majni
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – fotografije dostave, šest meseci, prigovori, kontakt za zaštitu podataka
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franšizni partneri širom Nemačke za dostavu na poslednjoj milji i preuzimanje

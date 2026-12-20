@@ -85,7 +85,7 @@ Den Auftrag an J&T hat der Shop erteilt, bei einem Online-Kauf ist er also deine
 
 ## J&T Kontakt und Kundenservice
 
-So stand es am 14. November 2026 auf der [Kontaktseite von J&T](https://www.jtexpress.de/contact):
+So stand es am 14. November 2026 auf der [Kontaktseite von J&T](https://www.jtexpress.de/get-help):
 
 - **Hotline:** +49 6931090650 (aus Deutschland 069 31090650), Mo. – Fr. 8:00 bis 20:00 Uhr, an Feiertagen geschlossen.
 - **Live-Chat:** „Chat starten“ auf der Kontakt- und der FAQ-Seite.
@@ -131,7 +131,7 @@ Ruf +49 6931090650 an (Mo. – Fr. 8:00 bis 20:00 Uhr), nutze den Live-Chat auf 
 - [J&T Express: Sendungsverfolgung](https://www.jtexpress.de/tracking) – Abfrage, bis zu 10 Nummern, Sprachen, Scans neu laden, Meldung ohne Ergebnis, Nachbardetails mit Postleitzahl, fünf Versuche
 - [J&T Express: Häufig gestellte Fragen](https://www.jtexpress.de/faq) – JTDE-Nummern und wo sie stehen, zugestellt aber nicht erhalten, falsche Adresse, Live-Chat; keine Laufzeiten, Zustellversuche oder Schadensregeln
 - [J&T Express: Zustellpräferenzen festlegen](https://www.jtexpress.de/delivery-preference) – Link in der Versandbenachrichtigung, Postleitzahl, Zustellarten mit und ohne Unterschrift, Verlustrisiko, weniger Zweit- und Fehlzustellungen, Angaben nur für diese Zustellung
-- [J&T Express: Kontaktieren Sie uns](https://www.jtexpress.de/contact) – Hotline, Servicezeiten, Chat, E-Mail, Büroadresse
+- [J&T Express: Kontaktieren Sie uns](https://www.jtexpress.de/get-help) – Hotline, Servicezeiten, Chat, E-Mail, Büroadresse
 - [J&T Express: Impressum](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt am Main
 - [J&T Express: POD Datenschutzerklärung](https://www.jtexpress.de/pod-policy) – Zustellfoto, 6 Monate, Reklamation, Datenschutzkontakt
 - [J&T Express: Werden Sie unser Partner](https://www.jtexpress.de/career) – Franchise-Partner in ganz Deutschland für Zustellung und Abholung auf der letzten Meile

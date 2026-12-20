@@ -85,7 +85,7 @@ Przewoźnika wybrał sklep, dlatego przy zamówieniu internetowym pierwszym kont
 
 ## J&T Express Germany: obsługa klienta i kontakt
 
-Kanały kontaktu J&T Express Germany odczytane na [stronie kontaktowej przewoźnika](https://www.jtexpress.de/contact) 16 listopada 2026 r.:
+Kanały kontaktu J&T Express Germany odczytane na [stronie kontaktowej przewoźnika](https://www.jtexpress.de/get-help) 16 listopada 2026 r.:
 
 - **Telefon:** +49 6931090650 (069 31090650 z terenu Niemiec), od poniedziałku do piątku w godz. 8:00–20:00, nieczynne w dni świąteczne.
 - **E-mail:** `de-jtservice@jtexpress.de`.
@@ -131,7 +131,7 @@ Zadzwoń pod numer +49 6931090650 (od poniedziałku do piątku, 8:00–20:00), s
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – wyszukiwarka śledzenia, limit 10 numerów, wersje językowe strony i przeładowanie skanów, komunikat o braku wyników, dane sąsiada po weryfikacji kodu pocztowego i limit pięciu prób
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – prefiks JTDE i gdzie szukać numeru, paczka oznaczona jako doręczona lecz nieotrzymana, błędny adres, czat; brak publikowanych czasów dostawy, liczby prób i zasad reklamacji
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – link w wiadomości o dostawie, weryfikacja kodu pocztowego, opcje z podpisem i bez podpisu, przejście ryzyka przy zostawieniu bez podpisu, mniej powtórnych i błędnych doręczeń, użycie danych tylko do tej dostawy
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – infolinia, godziny pracy, czat na żywo, e-mail i adres biura w Nieder-Olm
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – infolinia, godziny pracy, czat na żywo, e-mail i adres biura w Nieder-Olm
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, siedziba we Frankfurcie nad Menem
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – zdjęcia potwierdzające doręczenie, automatyczne zamazywanie osób postronnych, usunięcie po 6 miesiącach, reklamacje i kontakt ds. ochrony danych
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – poszukiwanie partnerów franczyzowych w całych Niemczech do doręczeń i odbiorów ostatniej mili

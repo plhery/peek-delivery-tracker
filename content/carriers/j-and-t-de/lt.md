@@ -85,7 +85,7 @@ J&T pasirinko parduotuvė, todėl dėl internetinio užsakymo pirmiausia kreipki
 
 ## J&T Express Germany klientų aptarnavimas ir kontaktai
 
-J&T Express Germany kanalai, perskaityti [jos kontaktų puslapyje](https://www.jtexpress.de/contact) 2026 m. lapkričio 14 d.:
+J&T Express Germany kanalai, perskaityti [jos kontaktų puslapyje](https://www.jtexpress.de/get-help) 2026 m. lapkričio 14 d.:
 
 - **Telefonas:** +49 6931090650 (iš Vokietijos 069 31090650), pirmadieniais–penktadieniais 8:00–20:00, švenčių dienomis nedirba.
 - **El. paštas:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Skambinkite telefonu +49 6931090650 (pirmadieniais–penktadieniais, 8:00–20:0
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – sekimo sistema, iki 10 numerių, kalbos, skenavimų perkrovimas, pranešimas be įrašų, kaimyno duomenys po pašto kodu, penki bandymai
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE numeriai ir kur juos rasti, pristatyta bet negauta, neteisingas adresas, tiesioginis pokalbis; nėra pristatymo terminų, bandymų skaičiaus ar pretenzijų taisyklių
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – nuoroda pranešimo el. laiške, pašto kodo patikra, būdai su parašu ir be jo, rizika pasirinktoje vietoje, mažiau pakartotinių ir klaidingų pristatymų, duomenys tik tam pristatymui
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefonas, darbo valandos, pokalbis, el. paštas, biuro adresas
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefonas, darbo valandos, pokalbis, el. paštas, biuro adresas
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurtas prie Maino
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – pristatymo nuotraukos, šeši mėnesiai, skundai, duomenų apsaugos kontaktas
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franšizės partneriai visoje Vokietijoje paskutinės mylios pristatymui ir surinkimui

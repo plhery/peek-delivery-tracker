@@ -85,7 +85,7 @@ C'est la boutique qui a choisi J&T : pour une commande en ligne, le vendeur rest
 
 ## Service client et contact J&T Express Germany
 
-Les canaux de J&T Express Germany, tels que lus sur [sa page de contact](https://www.jtexpress.de/contact) le 16 novembre 2026 :
+Les canaux de J&T Express Germany, tels que lus sur [sa page de contact](https://www.jtexpress.de/get-help) le 16 novembre 2026 :
 
 - **Téléphone :** +49 6931090650 (069 31090650 depuis l'Allemagne), du lundi au vendredi de 8 h 00 à 20 h 00, fermé les jours fériés.
 - **E-mail :** `de-jtservice@jtexpress.de`.
@@ -131,7 +131,7 @@ Appelle le +49 6931090650 (du lundi au vendredi, de 8 h 00 à 20 h 00), utilise 
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – suivi, jusqu'à 10 numéros, langues du site et rechargement des scans, message sans résultat, coordonnées du voisin après vérification du code postal et cinq essais
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – numéros JTDE et où les trouver, colis marqué livré mais non reçu, adresse erronée, chat en direct ; aucun délai, nombre de tentatives ni barème de réclamation
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – lien dans l'e-mail de notification, contrôle du code postal, modes avec et sans signature, transfert du risque au lieu désigné, moins de secondes livraisons et d'erreurs, données utilisées uniquement pour cette livraison
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – téléphone, horaires, chat en direct, e-mail et adresse du bureau à Nieder-Olm
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – téléphone, horaires, chat en direct, e-mail et adresse du bureau à Nieder-Olm
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Francfort-sur-le-Main
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – photos de livraison, floutage automatique, suppression au bout de 6 mois, réclamations et contact protection des données
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – partenaires franchisés dans toute l'Allemagne pour la livraison et la collecte du dernier kilomètre

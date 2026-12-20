@@ -85,7 +85,7 @@ Como a loja contratou a J&T, em compras online a loja é sempre seu primeiro pon
 
 ## Atendimento ao cliente da J&T Express Alemanha
 
-Os canais oficiais divulgados na [página de contato da J&T Express Germany](https://www.jtexpress.de/contact) são:
+Os canais oficiais divulgados na [página de contato da J&T Express Germany](https://www.jtexpress.de/get-help) são:
 
 - **Telefone:** `+49 6931090650` (`069 31090650` dentro da Alemanha), de segunda a sexta, das `8:00` às `20:00` (fechado em feriados).
 - **E-mail:** `de-jtservice@jtexpress.de`.
@@ -131,7 +131,7 @@ Ligue para `+49 6931090650` (segunda a sexta, das `8:00` às `20:00`), use o cha
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – rastreador, até 10 códigos, idiomas, mensagem sem registros e consulta de vizinho protegida por CEP (5 tentativas)
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – códigos `JTDE`, onde encontrar, entregue não recebido, endereço incorreto e chat online
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – link no e-mail de aviso, confirmação de CEP, opções com e sem assinatura e risco em local escolhido
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – `+49 6931090650`, horários, chat, `de-jtservice@jtexpress.de` e escritório em Nieder-Olm
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – `+49 6931090650`, horários, chat, `de-jtservice@jtexpress.de` e escritório em Nieder-Olm
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – *J&T Express Germany GmbH*, Frankfurt am Main
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – fotos de entrega, retenção por 6 meses, reclamações e `de-dpo@jtexpress.de`
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – parceiros franqueados para entrega e coleta em toda a Alemanha

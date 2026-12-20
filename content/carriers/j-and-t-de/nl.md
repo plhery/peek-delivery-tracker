@@ -85,7 +85,7 @@ De winkel koos J&T, dus voor een online bestelling is de winkel je eerste aanspr
 
 ## J&T Express Germany klantenservice en contact
 
-De kanalen van J&T Express Germany zoals gelezen op [de contactpagina](https://www.jtexpress.de/contact) op 14 november 2026:
+De kanalen van J&T Express Germany zoals gelezen op [de contactpagina](https://www.jtexpress.de/get-help) op 14 november 2026:
 
 - **Telefoon:** +49 6931090650 (069 31090650 binnen Duitsland), maandag tot en met vrijdag 8:00 tot 20:00, gesloten op feestdagen.
 - **E-mail:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Bel +49 6931090650 (maandag tot en met vrijdag 8:00 tot 20:00), gebruik de livec
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – tracker, tot 10 nummers, talen, herladen scans, geen-resultatenmelding, burengegevens achter de postcode, vijf pogingen
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE-nummers en waar je ze vindt, bezorgd niet ontvangen, fout adres, livechat; geen levertijden, pogingen of claimregels
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – link in de meldingsmail, postcodecontrole, methoden met en zonder handtekening, risico op gekozen plek, minder tweede bezorgingen en foutbezorgingen, gegevens alleen voor die bezorging gebruikt
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefoon, openingstijden, chat, e-mail, kantooradres
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefoon, openingstijden, chat, e-mail, kantooradres
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt am Main
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – bezorgfoto's, zes maanden, klachten, contact gegevensbescherming
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franchisepartners in heel Duitsland voor bezorging en ophaling

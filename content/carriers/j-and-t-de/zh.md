@@ -65,7 +65,7 @@ J&T Express Germany（极兔德国，*J&T Express Germany GmbH*，注册地位�
 
 ## 极兔德国官方客服与联系方式
 
-以下信息发布于[极兔德国联系我们页面](https://www.jtexpress.de/contact)：
+以下信息发布于[极兔德国联系我们页面](https://www.jtexpress.de/get-help)：
 
 - **客服电话：** `+49 6931090650`（德国境内 `069 31090650`），周一至周五 `08:00–20:00`（法定节假日休息）。
 - **客服邮箱：** `de-jtservice@jtexpress.de`。
@@ -107,7 +107,7 @@ Peek 展示当前阶段、精确到分钟的每条扫描（自动换算为你的
 - [J&T Express Germany: 运单查询](https://www.jtexpress.de/tracking) – 单次 10 单查询、多语言切换与邮编查看邻居代收（限试 5 次）
 - [J&T Express Germany: 常见问题](https://www.jtexpress.de/faq) – `JTDE` 单号查找、未收到与改址指引
 - [J&T Express Germany: 派送偏好](https://www.jtexpress.de/delivery-preference) – 邮编验证、签收/无签收选项与留置风险提示
-- [J&T Express Germany: 联系我们](https://www.jtexpress.de/contact) – `+49 6931090650`、`de-jtservice@jtexpress.de`、在线聊天与 Nieder-Olm 办公地址
+- [J&T Express Germany: 联系我们](https://www.jtexpress.de/get-help) – `+49 6931090650`、`de-jtservice@jtexpress.de`、在线聊天与 Nieder-Olm 办公地址
 - [J&T Express Germany: 法律声明](https://www.jtexpress.de/legal-statement) – *J&T Express Germany GmbH* 法兰克福注册地址
 - [J&T Express Germany: POD 签收隐私声明](https://www.jtexpress.de/pod-policy) – 签收照片、6 个月保留期与 `de-dpo@jtexpress.de`
 - [J&T Express Germany: 加盟合作伙伴](https://www.jtexpress.de/career) – 全德末端派送加盟网络

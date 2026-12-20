@@ -85,7 +85,7 @@ A J&T-t a webáruház választotta, ezért online rendelésnél a webáruház az
 
 ## J&T Express Germany ügyfélszolgálat és elérhetőség
 
-A J&T Express Germany elérhetőségei a [kapcsolati oldalán](https://www.jtexpress.de/contact) 2026. november 14-én olvasottak szerint:
+A J&T Express Germany elérhetőségei a [kapcsolati oldalán](https://www.jtexpress.de/get-help) 2026. november 14-én olvasottak szerint:
 
 - **Telefon:** +49 6931090650 (Németországból 069 31090650), hétfőtől péntekig 8:00 és 20:00 között, ünnepnapokon zárva.
 - **E-mail:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Hívd a +49 6931090650 számot (hétfőtől péntekig 8:00 és 20:00 között), 
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – nyomkövető, legfeljebb 10 szám, nyelvek, szkennelések újratöltése, nincs-adat üzenet, szomszéd adatai irányítószám mögött, öt próbálkozás
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE számok és hol találhatók, kézbesítve de nem érkezett meg, hibás cím, élő chat; nincsenek szállítási idők, kísérletszámok vagy reklamációs szabályok
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – link az értesítő e-mailben, irányítószám-ellenőrzés, aláírásos és aláírás nélküli módok, kockázat a választott helyen, kevesebb második és téves kézbesítés, az adatok csak az adott kézbesítéshez
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefon, nyitvatartás, chat, e-mail, irodai cím
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefon, nyitvatartás, chat, e-mail, irodai cím
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt am Main
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – kézbesítési fotók, hat hónap, panaszok, adatvédelmi elérhetőség
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franchise-partnerek Németország-szerte utolsó kilométeres kézbesítéshez és begyűjtéshez

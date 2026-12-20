@@ -85,7 +85,7 @@ Obchod si vybral J&T, takže u internetové objednávky je prvním kontaktem obc
 
 ## Zákaznická podpora a kontakty J&T Express Germany
 
-Kanály J&T Express Germany podle údajů z [jeho kontaktní stránky](https://www.jtexpress.de/contact) ze dne 14. listopadu 2026:
+Kanály J&T Express Germany podle údajů z [jeho kontaktní stránky](https://www.jtexpress.de/get-help) ze dne 14. listopadu 2026:
 
 - **Telefon:** +49 6931090650 (z Německa 069 31090650), pondělí až pátek 8:00 až 20:00, o svátcích zavřeno.
 - **E-mail:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Zavolejte na +49 6931090650 (pondělí až pátek, 8:00 až 20:00), použijte ž
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – sledování, až 10 čísel, jazyky, opětovné načtení skenů, zpráva bez záznamů, údaje o sousedovi za PSČ, pět pokusů
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – čísla JTDE a kde je najít, doručeno ale nedorazilo, chybná adresa, živý chat; bez dodacích lhůt, počtu pokusů a reklamačních pravidel
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – odkaz v oznamovacím e-mailu, kontrola PSČ, způsoby s podpisem a bez podpisu, riziko na zvoleném místě, méně opakovaných a chybných doručení, údaje použity jen pro toto doručení
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefon, provozní doba, chat, e-mail, adresa kanceláře
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefon, provozní doba, chat, e-mail, adresa kanceláře
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt nad Mohanem
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – fotografie z doručení, šest měsíců, reklamace, kontakt na ochranu osobních údajů
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franšízoví partneři po celém Německu pro rozvoz a svoz na poslední míli

@@ -83,7 +83,7 @@ Prijevoznika J&T odabrala je trgovina, pa ti je kod narudžbe preko interneta up
 
 ## J&T Express Germany: služba za korisnike i kontakt
 
-Kanali J&T Express Germany kako ih je 14. studenoga 2026. navodila njegova [stranica za kontakt](https://www.jtexpress.de/contact):
+Kanali J&T Express Germany kako ih je 14. studenoga 2026. navodila njegova [stranica za kontakt](https://www.jtexpress.de/get-help):
 
 - **Telefon:** +49 6931090650 (iz Njemačke 069 31090650), od ponedjeljka do petka od 8 do 20 sati, blagdanima ne radi.
 - **E-pošta:** de-jtservice@jtexpress.de.
@@ -129,7 +129,7 @@ Nazovi +49 6931090650 (od ponedjeljka do petka od 8 do 20 sati), piši u chat na
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – stranica za praćenje, do 10 brojeva, jezici stranice, ponovno učitana skeniranja, odgovor bez rezultata, podaci o susjedu uz poštanski broj, pet pokušaja
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE brojevi i gdje ih naći, dostavljeno a nije primljeno, pogrešna adresa, chat; bez rokova dostave, pokušaja i pravila za reklamacije
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – poveznica u e-poruci, provjera poštanskog broja, načini dostave uz potpis i bez njega, rizik na odabranom mjestu, manje ponovljenih i pogrešnih dostava, podaci samo za tu dostavu
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefon, radno vrijeme, chat, e-pošta, adresa ureda
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefon, radno vrijeme, chat, e-pošta, adresa ureda
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt na Majni
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – fotografija dostave, šest mjeseci, reklamacije, kontakt za zaštitu podataka
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franšizni partneri u cijeloj Njemačkoj za dostavu i preuzimanje na posljednjoj milji

@@ -85,7 +85,7 @@ J&T valis pood, nii et veebitellimuse puhul on pood sinu esimene kontakt. Saksam
 
 ## J&T Express Germany klienditeenindus ja kontakt
 
-J&T Express Germany kanalid, nagu need loeti [selle kontaktlehelt](https://www.jtexpress.de/contact) 14. novembril 2026:
+J&T Express Germany kanalid, nagu need loeti [selle kontaktlehelt](https://www.jtexpress.de/get-help) 14. novembril 2026:
 
 - **Telefon:** +49 6931090650 (Saksamaalt 069 31090650), esmaspäevast reedeni 8.00–20.00, riigipühadel suletud.
 - **E-post:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Helista numbril +49 6931090650 (esmaspäevast reedeni 8.00–20.00), kasuta reaa
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – jälgimine, kuni 10 numbrit, keeled, skännide uuesti laadimine, kirjeteta teade, naabri andmed sihtnumbri taga, viis katset
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE numbrid ja kust neid leida, kohale toimetatud kuid saamata, vale aadress, reaalajas vestlus; puuduvad tarneajad, katsete arv ja nõudereeglid
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – link teavituskirjas, sihtnumbri kontroll, allkirjaga ja allkirjata viisid, risk valitud kohas, vähem korduvaid ja valesid tarneid, andmed ainult selleks tarneks
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefon, lahtiolekuajad, vestlus, e-post, kontori aadress
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefon, lahtiolekuajad, vestlus, e-post, kontori aadress
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt am Main
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – tarnefotod, kuus kuud, kaebused, andmekaitsekontakt
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – frantsiisipartnerid üle Saksamaa viimase miili tarneteks ja korjeteks

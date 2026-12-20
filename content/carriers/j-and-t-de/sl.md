@@ -85,7 +85,7 @@ Trgovina je izbrala J&T, zato je pri spletnem naročilu trgovina vaš prvi stik.
 
 ## Podpora strankam in stik J&T Express Germany
 
-Kanali J&T Express Germany, kot so bili prebrani na [njegovi kontaktni strani](https://www.jtexpress.de/contact) dne 14. novembra 2026:
+Kanali J&T Express Germany, kot so bili prebrani na [njegovi kontaktni strani](https://www.jtexpress.de/get-help) dne 14. novembra 2026:
 
 - **Telefon:** +49 6931090650 (iz Nemčije 069 31090650), od ponedeljka do petka med 8:00 in 20:00, ob praznikih zaprto.
 - **E-pošta:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Pokličite +49 6931090650 (od ponedeljka do petka, 8:00 do 20:00), uporabite kle
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – sledilnik, do 10 številk, jeziki, ponovno nalaganje skenov, sporočilo brez zapisov, podatki o sosedu za poštno številko, pet poskusov
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – številke JTDE in kje jih najti, dostavljeno a ne prejeto, napačen naslov, klepet v živo; brez rokov dostave, števila poskusov ali pravil za reklamacije
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – povezava v obvestilni e-pošti, preverjanje poštne številke, načini s podpisom in brez podpisa, tveganje na izbranem mestu, manj ponovnih in napačnih dostav, podatki samo za to dostavo
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – telefon, delovni čas, klepet, e-pošta, naslov pisarne
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – telefon, delovni čas, klepet, e-pošta, naslov pisarne
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt ob Majni
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – fotografije dostave, šest mesecev, reklamacije, stik za varstvo podatkov
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franšizni partnerji po vsej Nemčiji za dostavo in prevzem na zadnjem kilometru

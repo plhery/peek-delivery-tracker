@@ -85,7 +85,7 @@ Kauppa valitsi J&T:n, joten verkkokauppatilauksessa kauppa on ensisijainen yhtey
 
 ## J&T Express Germanyn asiakaspalvelu ja yhteystiedot
 
-J&T Express Germanyn yhteyskanavat sellaisina kuin ne luettiin [sen yhteystietosivulta](https://www.jtexpress.de/contact) 14. marraskuuta 2026:
+J&T Express Germanyn yhteyskanavat sellaisina kuin ne luettiin [sen yhteystietosivulta](https://www.jtexpress.de/get-help) 14. marraskuuta 2026:
 
 - **Puhelin:** +49 6931090650 (Saksasta 069 31090650), maanantaista perjantaihin klo 8.00–20.00, suljettu pyhäpäivinä.
 - **Sähköposti:** de-jtservice@jtexpress.de.
@@ -131,7 +131,7 @@ Soita numeroon +49 6931090650 (maanantaista perjantaihin klo 8.00–20.00), käy
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – seuranta, enintään 10 numeroa, kielet, tapahtumien uudelleenlataus, ei-tietoja-viesti, naapurin tiedot postinumeron takana, viisi yritystä
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE-numerot ja mistä ne löytyvät, merkitty toimitetuksi mutta ei saapunut, väärä osoite, live-chat; ei toimitusaikoja, yritysmääriä tai korvaussääntöjä
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – linkki ilmoitussähköpostissa, postinumerotarkistus, tavat kuittauksella ja ilman, riski valitussa paikassa, vähemmän uusintatoimituksia ja virhetoimituksia, tiedot vain kyseiseen toimitukseen
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – puhelin, aukioloajat, chat, sähköposti, toimipaikan osoite
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – puhelin, aukioloajat, chat, sähköposti, toimipaikan osoite
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurt am Main
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – toimituskuvat, kuusi kuukautta, reklamaatiot, tietosuojan yhteystieto
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franchising-kumppanit kaikkialta Saksasta viimeisen kilometrin jakeluun ja noutoon

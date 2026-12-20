@@ -85,7 +85,7 @@ Veikals izvēlējās J&T, tāpēc tiešsaistes pasūtījumam veikals ir tavs pir
 
 ## J&T Express Germany klientu apkalpošana un kontakti
 
-J&T Express Germany kanāli, kā izlasīts [tā kontaktu lapā](https://www.jtexpress.de/contact) 2026. gada 14. novembrī:
+J&T Express Germany kanāli, kā izlasīts [tā kontaktu lapā](https://www.jtexpress.de/get-help) 2026. gada 14. novembrī:
 
 - **Tālrunis:** `+49 6931090650` (`069 31090650` Vācijas iekšienē), no pirmdienas līdz piektdienai 8:00–20:00, slēgts svētku dienās.
 - **E-pasts:** `de-jtservice@jtexpress.de`.
@@ -131,7 +131,7 @@ Zvani `+49 6931090650` (no pirmdienas līdz piektdienai, 8:00–20:00), izmanto 
 - [J&T Express Germany: Track & Trace](https://www.jtexpress.de/tracking) – izsekošana, līdz 10 numuriem, valodas, atkārtoti ielādētas skenēšanas, paziņojums bez ierakstiem, kaimiņa ziņas aiz pasta indeksa, pieci mēģinājumi
 - [J&T Express Germany: Frequently Asked Questions](https://www.jtexpress.de/faq) – JTDE numuri un kur tos atrast, piegādāts bet nav saņemts, nepareiza adrese, tiešsaistes tērzēšana; nav piegādes laiku, mēģinājumu vai pretenziju noteikumu
 - [J&T Express Germany: Delivery Preferences](https://www.jtexpress.de/delivery-preference) – saite paziņojuma e-pastā, pasta indeksa pārbaude, veidi ar un bez paraksta, risks izvēlētajā vietā, mazāk atkārtotu un nepareizu piegāžu, dati izmantoti tikai šai piegādei
-- [J&T Express Germany: Contact Us](https://www.jtexpress.de/contact) – tālrunis, darba laiks, tērzēšana, e-pasts, biroja adrese
+- [J&T Express Germany: Contact Us](https://www.jtexpress.de/get-help) – tālrunis, darba laiks, tērzēšana, e-pasts, biroja adrese
 - [J&T Express Germany: Legal notice](https://www.jtexpress.de/legal-statement) – J&T Express Germany GmbH, Frankfurte pie Mainas
 - [J&T Express Germany: POD Privacy Policy](https://www.jtexpress.de/pod-policy) – piegādes foto, seši mēneši, sūdzības, datu aizsardzības kontakts
 - [J&T Express Germany: Become Our Partner](https://www.jtexpress.de/career) – franšīzes partneri visā Vācijā pēdējās jūdzes piegādei un savākšanai

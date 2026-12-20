@@ -553,8 +553,10 @@ final class DeviceParcels {
     /// every parcel again anyway.
     private var checking: Set<String> = []
     /// When the check under way as each link was last read started (`checking_since`), which its parcel shows while it
-    /// runs (`ParcelChecks`), as an account's list does. Not kept on file either: the copy marks no check.
+    /// runs (`ParcelChecks`), as an account's list does, and what started it (`checking_reason`). Not kept on file
+    /// either: the copy marks no check.
     private var checkingSince: [String: String] = [:]
+    private var checkingReason: [String: CheckingReason] = [:]
     private var savedForgetting: [String: String]
     private var unqueuedForgetIDs: Set<String>
     /// The tokens and languages rounds of notification requests are under way for.
@@ -633,6 +635,7 @@ final class DeviceParcels {
     private func noteCheck(_ linkID: String, _ response: PublicParcelResponse?) {
         if response?.checkQueued == true { checking.insert(linkID) } else { checking.remove(linkID) }
         checkingSince[linkID] = response?.package.checkingSince
+        checkingReason[linkID] = response?.package.checkingReason
     }
 
     /// `lookupCountry`: a country picked for this number, in place of the device's.
@@ -1649,6 +1652,7 @@ final class DeviceParcels {
         parcel.markedDeliveredAt = entry.markedDeliveredAt
         // The check under way as it was last read, which the saved copy never marks.
         parcel.checkingSince = entry.isFrozen ? nil : checkingSince[entry.linkID]
+        parcel.checkingReason = entry.isFrozen ? nil : checkingReason[entry.linkID]
         // Without an account, the device keeps what was seen: the news it had when the parcel was last opened here.
         parcel.seenAt = entry.openedNews ?? parcel.newsAt
         // Its bell shows whether it was turned off here.

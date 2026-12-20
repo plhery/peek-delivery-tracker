@@ -496,20 +496,20 @@ final class DeliveryAPIClient {
         )
     }
 
-    /// Queues a check of every parcel; follow it with `waitForJobs`.
+    /// Queues a check of every parcel due one, in the order they take turns; the store follows them (`jobs`). None when
+    /// every parcel was just checked.
     func queueRefreshAll() async throws -> [UUID] {
         let queued: QueueResponse = try await request("/api/sync", method: "POST")
         return queued.jobIDs
     }
 
-    func refresh(id: UUID) async throws {
-        let generation = session.generation
+    /// Queues a check of the parcel; the store follows it (`jobs`). None when it was just checked.
+    func queueRefresh(id: UUID) async throws -> [UUID] {
         let queued: QueueResponse = try await request(
             "/api/packages/\(id.uuidString)/sync",
             method: "POST"
         )
-        try session.checkGeneration(generation)
-        try await waitForJobs(queued.jobIDs)
+        return queued.jobIDs
     }
 
     func waitForJobs(_ jobIds: [UUID]) async throws {
@@ -545,11 +545,11 @@ final class DeliveryAPIClient {
         if !pending.isEmpty { throw DeliveryAPIError.refreshTimeout }
     }
 
-    /// Which of the jobs, at most twenty, are still queued or running: one the server no longer knows has ended.
-    func runningJobs(_ jobIDs: [UUID]) async throws -> Set<UUID> {
+    /// What the server says of the jobs, at most twenty: queued, running or ended. One it no longer knows is left out.
+    func jobs(_ jobIDs: [UUID]) async throws -> [SyncJobResponse] {
         let query = jobIDs.prefix(20).map(\.uuidString).joined(separator: ",")
         let response: SyncJobListResponse = try await request("/api/sync/jobs?ids=\(query)")
-        return Set(response.jobs.filter { $0.status == .queued || $0.status == .running }.map(\.id))
+        return response.jobs
     }
 
     func notificationPreferences() async throws -> NotificationPreferences {

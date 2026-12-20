@@ -1,7 +1,7 @@
 import Foundation
 
-/// What a parcel shows while the check an opening of the apps brought forward runs (the list's `checking_since`,
-/// docs/ROUTING.md): its words shimmer (`checking`), the page says it is still at it from 10 s (`slow`), and a carrier
+/// What a parcel shows while the check an opening of the apps brought forward, or a refresh by hand, runs (the list's
+/// `checking_since`, docs/ROUTING.md): its words shimmer (`checking`), the page says it is still at it from 10 s (`slow`), and a carrier
 /// that didn't answer leaves the check's age said (`failed`). A parcel with no check under way has none, and shows as it
 /// always has.
 enum ParcelCheck: Equatable, Sendable {
@@ -18,19 +18,25 @@ enum ParcelCheck: Equatable, Sendable {
 /// news when its `news_at` moved. A carrier that didn't answer stays said until a later read has another `checked_at`.
 ///
 /// `count` hears each check once as it shows (`parcel-checking-shown`) and once as it ends: `parcel-checking-news`,
-/// `-no-news` or `-no-answer`. A check that ends before it shows counts nothing. Every moment is given, never read off a
+/// `-no-news` or `-no-answer`, each with what started the check as the read that first marked it said
+/// (`checking_reason`: an opening or a refresh), or none when it said nothing. A check that ends before it shows counts
+/// nothing. Every moment is given, never read off a
 /// clock, so the same reads at the same moments always show the same.
 struct ParcelChecks {
     /// A check that starts while the reader looks shows only after this, so a quick one never flashes.
     static let showAfter: TimeInterval = 0.3
     /// Once shown, the mark stays at least this long, so it never blinks.
     static let minShown: TimeInterval = 0.8
-    /// From then the page says it is still checking.
+    /// From then the page says it is still checking. A refresh by hand waits this long for its checks too, then leaves
+    /// them to their parcels' marks.
     static let slowAfter: TimeInterval = 10
     /// Then the app stops waiting, and says the carrier didn't answer.
     static let giveUp: TimeInterval = 45
     /// How often the store asks after the checks it follows.
     static let poll: TimeInterval = 2
+    /// How long the store follows a refresh by hand's checks, which take turns: the follow of an opening's gives up
+    /// with its marks.
+    static let followRefresh: TimeInterval = 120
     /// A mark older than the server keeps one is a stale copy: nothing shows for it.
     private static let stale: TimeInterval = 10 * 60
 
@@ -41,6 +47,8 @@ struct ParcelChecks {
     private struct Watch {
         /// The server's `checking_since`.
         let since: String
+        /// What started the check, as the read that first marked it said.
+        let reason: CheckingReason?
         let start: Date
         /// When the mark shows.
         let show: Date
@@ -53,7 +61,7 @@ struct ParcelChecks {
         var endCounted = false
     }
 
-    private let count: (String) -> Void
+    private let count: (_ event: String, _ reason: CheckingReason?) -> Void
     private var watches: [UUID: Watch] = [:]
     /// Parcels read without a check under way: a check that starts later starts while the reader looks.
     private var known = Set<UUID>()
@@ -61,7 +69,7 @@ struct ParcelChecks {
     /// Each parcel's mark, for those that show one, as of the last `observe` or `tick`.
     private(set) var states: [UUID: ParcelCheck] = [:]
 
-    init(count: @escaping (String) -> Void = { _ in }) {
+    init(count: @escaping (_ event: String, _ reason: CheckingReason?) -> Void = { _, _ in }) {
         self.count = count
     }
 
@@ -80,7 +88,7 @@ struct ParcelChecks {
         let watch = watches[parcel.id]
         if let started, watch?.since != started.since {
             watches[parcel.id] = Watch(
-                since: started.since, start: started.at,
+                since: started.since, reason: parcel.checkingReason, start: started.at,
                 show: known.contains(parcel.id) ? now.addingTimeInterval(Self.showAfter) : now,
                 checkedAt: parcel.checkedAt, newsAt: parcel.newsAt
             )
@@ -130,11 +138,11 @@ struct ParcelChecks {
             let showed = now >= watch.show && watch.ended.map { $0 >= watch.show } ?? true
             if showed, !watch.shownCounted {
                 watch.shownCounted = true
-                count("parcel-checking-shown")
+                count("parcel-checking-shown", watch.reason)
             }
             if watch.ended != nil, let outcome = watch.outcome, watch.shownCounted, !watch.endCounted {
                 watch.endCounted = true
-                count(outcome.rawValue)
+                count(outcome.rawValue, watch.reason)
             }
             // A check that ended with an answer, or never showed, leaves nothing behind once its last moment has passed.
             if watch.ended != nil, watch.outcome != .noAnswer, now >= watch.show.addingTimeInterval(Self.minShown) {
@@ -171,11 +179,13 @@ extension Parcel {
     /// answer says (`check.checkedAgo`).
     var answeredAt: String? { checkedAt ?? lastSyncedAt }
 
-    /// The parcel without the check under way as it was read: a saved list shows none (`ParcelChecks`).
+    /// The parcel without the check under way as it was read, nor what started it: a saved list shows none
+    /// (`ParcelChecks`).
     var withoutCheck: Parcel {
-        guard checkingSince != nil else { return self }
+        guard checkingSince != nil || checkingReason != nil else { return self }
         var parcel = self
         parcel.checkingSince = nil
+        parcel.checkingReason = nil
         return parcel
     }
 }

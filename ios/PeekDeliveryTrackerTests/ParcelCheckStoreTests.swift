@@ -1,9 +1,10 @@
 import XCTest
 @testable import PeekDeliveryTracker
 
-/// The checks an opening brought forward, as the store follows them: the list's `checking` asked after every 2 s, the
-/// list read again once one ends, its parcel's mark set and counted, and nothing of it kept in the saved list. The
-/// store's clock is moved by hand.
+/// The checks an opening or a refresh by hand brought forward, as the store follows them: the list's `checking`, or the
+/// refresh's jobs, asked after every 2 s, the list read again once one ends, or a refresh's starts, its parcel's mark set
+/// and counted with what started it, and nothing of it kept in the saved list. A refresh waits 10 s at most for its
+/// checks. The store's clock is moved by hand.
 @MainActor
 final class ParcelCheckStoreTests: XCTestCase {
     private let start = DateParser.date("2026-12-12T09:00:00Z")!
@@ -24,9 +25,13 @@ final class ParcelCheckStoreTests: XCTestCase {
         }
     }
 
-    private final class Counted { var events: [String] = [] }
+    private final class Counted {
+        var events: [String] = []
+        var reasons: [CheckingReason?] = []
+    }
 
-    private func signedIn() async throws -> Signed {
+    /// `opening`: the first read of the list names a check an opening brought forward.
+    private func signedIn(opening: Bool = true) async throws -> Signed {
         let transport = CheckTestURLProtocol.transport()
         let configuration = AppConfiguration(
             mode: .api, apiBaseURL: URL(string: "https://checks.test")!, supabaseURL: URL(string: "https://checks.test")!,
@@ -39,6 +44,7 @@ final class ParcelCheckStoreTests: XCTestCase {
             expiresAt: Int(Date().timeIntervalSince1970) + 3600, refreshToken: "refresh", user: user
         ))
         let server = CheckServer(parcel: UUID(), job: UUID())
+        server.opening = opening
         CheckTestURLProtocol.handler = { request in
             request.url?.path == "/auth/v1/verify" ? (200, signedIn) : server.answer(request)
         }
@@ -49,7 +55,7 @@ final class ParcelCheckStoreTests: XCTestCase {
             configuration: configuration, session: session, localizer: Localizer(), transport: transport,
             device: DeviceParcels(client: .api(configuration: configuration, transport: transport), storage: CheckTestStorage()),
             deviceNotifications: DeviceNotificationAccess(status: { .denied }, request: {}, register: {}, token: { nil }),
-            checks: ParcelChecks { counted.events.append($0) },
+            checks: ParcelChecks { counted.events.append($0); counted.reasons.append($1) },
             checkClock: ParcelCheckClock(now: { clock.now }, sleep: { try await clock.sleep(until: $0) })
         )
         try await session.verifyCode(email: "reader@example.test", code: "123456")
@@ -58,6 +64,7 @@ final class ParcelCheckStoreTests: XCTestCase {
     }
 
     private func at(_ seconds: Int) -> Date { start.addingTimeInterval(TimeInterval(seconds)) }
+    private func at(_ seconds: Double) -> Date { start.addingTimeInterval(seconds) }
 
     /// Waits, a few seconds at most, for what the store does once the clock moved.
     private func eventually(_ what: String, file: StaticString = #filePath, line: UInt = #line, _ done: () -> Bool) async {
@@ -92,6 +99,8 @@ final class ParcelCheckStoreTests: XCTestCase {
             signed.server.listReads == 2 && signed.store.parcelChecks.isEmpty
                 && signed.counted.events == ["parcel-checking-shown", "parcel-checking-news"]
         }
+        // Each counted with what started the check, as the list said.
+        XCTAssertEqual(signed.counted.reasons, [.opened, .opened])
         // The read that settles it is no look at the parcels, which would record an opening.
         XCTAssertEqual(signed.server.listHidden, [false, true])
 
@@ -145,6 +154,163 @@ final class ParcelCheckStoreTests: XCTestCase {
         XCTAssertEqual(signed.server.listReads, 1)
     }
 
+    func testARefreshWhoseCheckEndsWithinTenSecondsEndsAsBeforeAndItsParcelShowsTheCheck() async throws {
+        let signed = try await signedIn(opening: false)
+        defer { signed.close() }
+        await signed.store.load()
+        XCTAssertEqual(signed.store.parcelChecks, [:])
+        let start = try await signed.store.refreshAll()
+        XCTAssertEqual(start, .queued)
+        XCTAssertTrue(signed.store.refreshing)
+        await eventually("follows its job from 2 s, and waits for it 10 s") {
+            signed.clock.waits(at: at(2)) && signed.clock.waits(at: at(10))
+        }
+        XCTAssertEqual(signed.server.refreshAsks, ["/api/sync"])
+
+        // Waiting its turn: nothing to read.
+        signed.clock.advance(to: at(2))
+        await eventually("asked once") { signed.server.jobAsks.count == 1 && signed.clock.waits(at: at(4)) }
+        XCTAssertEqual(signed.server.jobAsks, [signed.server.refreshJob.uuidString])
+        XCTAssertEqual(signed.server.listReads, 1)
+
+        // Its check starts: the list is read again, and the parcel shows it a moment later.
+        signed.server.refresh = .running
+        signed.clock.advance(to: at(4))
+        await eventually("reads the list as the check starts") { signed.server.listReads == 2 && signed.clock.waits(at: at(6)) }
+        signed.clock.advance(to: at(4.3))
+        await eventually("the mark shows") { signed.store.parcelChecks == [signed.parcel: .checking] }
+        XCTAssertTrue(signed.store.refreshing)
+
+        // It ends: one read, the parcel settles with its news, and the refresh ends as it always has.
+        signed.server.refresh = .succeeded
+        signed.clock.advance(to: at(6))
+        await eventually("the refresh ends") { !signed.store.refreshing }
+        XCTAssertEqual(signed.store.refreshOutcome?.result, .updated)
+        XCTAssertEqual(signed.server.listReads, 3)
+        XCTAssertEqual(signed.server.listHidden, [false, true, true])
+        await eventually("the parcel settles") { signed.store.parcelChecks.isEmpty }
+        XCTAssertEqual(signed.counted.events, ["parcel-checking-shown", "parcel-checking-news"])
+        XCTAssertEqual(signed.counted.reasons, [.refresh, .refresh])
+        await eventually("nothing more is followed or waited for") { signed.clock.idle }
+    }
+
+    func testARefreshStillCheckingAfterTenSecondsEndsThereAndTheFollowCarriesOn() async throws {
+        let signed = try await signedIn(opening: false)
+        defer { signed.close() }
+        await signed.store.load()
+        _ = try await signed.store.refreshAll()
+        await eventually("follows its job from 2 s, and waits for it 10 s") {
+            signed.clock.waits(at: at(2)) && signed.clock.waits(at: at(10))
+        }
+        // Its turn doesn't come within 10 s.
+        for ask in 1...4 {
+            signed.clock.advance(to: at(2 * ask))
+            let next = 2 * ask + 2
+            await eventually("ask \(ask)") {
+                signed.server.jobAsks.count == ask && signed.clock.waiting(at: at(next)) == (next == 10 ? 2 : 1)
+            }
+        }
+        XCTAssertTrue(signed.store.refreshing)
+        XCTAssertEqual(signed.server.listReads, 1)
+
+        signed.clock.advance(to: at(10))
+        await eventually("the refresh ends, still checking") { !signed.store.refreshing }
+        XCTAssertEqual(signed.store.refreshOutcome?.result, .stillChecking)
+        XCTAssertNil(signed.store.errorMessage)
+        await eventually("the follow goes on") { signed.server.jobAsks.count == 5 && signed.clock.waits(at: at(12)) }
+
+        // The check starts: the list is read again, and the parcel shows it.
+        signed.server.refresh = .running
+        signed.clock.advance(to: at(12))
+        await eventually("reads the list as the check starts") { signed.server.listReads == 2 && signed.clock.waits(at: at(14)) }
+        signed.clock.advance(to: at(12.3))
+        await eventually("the mark shows") { signed.store.parcelChecks == [signed.parcel: .checking] }
+        signed.clock.advance(to: at(14))
+        await eventually("asked again") { signed.server.jobAsks.count == 7 && signed.clock.waits(at: at(16)) }
+        XCTAssertEqual(signed.server.listReads, 2, "A check seen running again is not read again")
+
+        // It ends: the list is read again and the parcel settles.
+        signed.server.refresh = .succeeded
+        signed.clock.advance(to: at(16))
+        await eventually("reads the list as the check ends") {
+            signed.server.listReads == 3 && signed.store.parcelChecks.isEmpty
+                && signed.counted.events == ["parcel-checking-shown", "parcel-checking-news"]
+        }
+        XCTAssertEqual(signed.counted.reasons, [.refresh, .refresh])
+        XCTAssertEqual(signed.server.listHidden, [false, true, true])
+        await eventually("nothing more is followed") { signed.clock.idle }
+    }
+
+    func testARefreshWithNothingDueEndsAtOnce() async throws {
+        let signed = try await signedIn(opening: false)
+        defer { signed.close() }
+        signed.server.refreshQueues = false
+        await signed.store.load()
+        _ = try await signed.store.refreshAll()
+        await eventually("the refresh ends") { !signed.store.refreshing }
+        XCTAssertEqual(signed.store.refreshOutcome?.result, .unchanged)
+        XCTAssertEqual(signed.server.listReads, 2)
+        XCTAssertEqual(signed.server.jobAsks, [])
+        XCTAssertTrue(signed.clock.idle)
+    }
+
+    func testARefreshWhoseCheckFailsWithinTenSecondsFails() async throws {
+        let signed = try await signedIn(opening: false)
+        defer { signed.close() }
+        await signed.store.load()
+        _ = try await signed.store.refreshAll()
+        await eventually("follows its job from 2 s") { signed.clock.waits(at: at(2)) }
+        signed.server.refresh = .failed
+        signed.clock.advance(to: at(2))
+        await eventually("the refresh ends") { !signed.store.refreshing }
+        guard case .failed = signed.store.refreshOutcome?.result else {
+            return XCTFail("Expected a failed refresh, got \(String(describing: signed.store.refreshOutcome?.result))")
+        }
+        XCTAssertEqual(signed.server.listReads, 2)
+        await eventually("nothing more is followed or waited for") { signed.clock.idle }
+    }
+
+    func testAParcelPagesRefreshStillCheckingAfterTenSecondsSaysSoAndItsParcelCarriesOn() async throws {
+        let signed = try await signedIn(opening: false)
+        defer { signed.close() }
+        await signed.store.load()
+        let parcel = try XCTUnwrap(signed.store.parcels.first)
+        let refresh = Task { try await signed.store.refresh(parcel) }
+        await eventually("follows its job from 2 s, and waits for it 10 s") {
+            signed.clock.waits(at: at(2)) && signed.clock.waits(at: at(10))
+        }
+        XCTAssertEqual(signed.server.refreshAsks, ["/api/packages/\(parcel.id.uuidString)/sync"])
+
+        signed.server.refresh = .running
+        signed.clock.advance(to: at(2))
+        await eventually("reads the list as the check starts") { signed.server.listReads == 2 && signed.clock.waits(at: at(4)) }
+        for ask in 2...4 {
+            signed.clock.advance(to: at(2 * ask))
+            let next = 2 * ask + 2
+            await eventually("ask \(ask)") {
+                signed.server.jobAsks.count == ask && signed.clock.waiting(at: at(next)) == (next == 10 ? 2 : 1)
+            }
+        }
+        XCTAssertEqual(signed.store.parcelChecks, [signed.parcel: .checking])
+
+        signed.clock.advance(to: at(10))
+        do {
+            try await refresh.value
+            XCTFail("Expected the refresh to stop waiting")
+        } catch DeliveryAPIError.refreshTimeout {}
+        XCTAssertEqual(signed.store.parcelChecks, [signed.parcel: .checking])
+        await eventually("the follow goes on") { signed.server.jobAsks.count == 5 && signed.clock.waits(at: at(12)) }
+        XCTAssertEqual(signed.server.listReads, 2)
+
+        signed.server.refresh = .succeeded
+        signed.clock.advance(to: at(12))
+        await eventually("reads the list as the check ends") {
+            signed.server.listReads == 3 && signed.store.parcelChecks.isEmpty
+                && signed.counted.events == ["parcel-checking-shown", "parcel-checking-news"]
+        }
+        XCTAssertEqual(signed.counted.reasons, [.refresh, .refresh])
+    }
+
     func testTheSavedListKeepsNoCheck() async throws {
         let signed = try await signedIn()
         defer { signed.close() }
@@ -156,17 +322,24 @@ final class ParcelCheckStoreTests: XCTestCase {
         let saved = try Data(contentsOf: file)
         XCTAssertTrue(String(decoding: saved, as: UTF8.self).contains("TESTPARCEL678"))
         XCTAssertFalse(String(decoding: saved, as: UTF8.self).contains("checkingSince"))
+        XCTAssertFalse(String(decoding: saved, as: UTF8.self).contains("checkingReason"))
         XCTAssertNil(try JSONDecoder.deliveryTracker.decode([Parcel].self, from: saved).first?.checkingSince)
     }
 }
 
-/// The account's side: its parcel, the check under way until `answered`, and the job asked after.
+/// The account's side: its parcel, the check an opening brought forward under way until `answered`, the job asked after,
+/// and a refresh by hand's job, as `refresh` says it is once one was asked for.
 private final class CheckServer: @unchecked Sendable {
     let parcel: UUID
     let job: UUID
+    let refreshJob = UUID()
     private let lock = NSLock()
+    private var _opening = true
     private var _answered = false
     private var _failing = false
+    private var _refresh: SyncJobStatus?
+    private var _refreshQueues = true
+    private var _refreshAsks: [String] = []
     private var _jobAsks: [String] = []
     private var _listReads = 0
     private var _listHidden: [Bool] = []
@@ -176,6 +349,11 @@ private final class CheckServer: @unchecked Sendable {
         self.job = job
     }
 
+    /// The list names a check an opening brought forward, until `answered`.
+    var opening: Bool {
+        get { lock.withLock { _opening } }
+        set { lock.withLock { _opening = newValue } }
+    }
     var answered: Bool {
         get { lock.withLock { _answered } }
         set { lock.withLock { _answered = newValue } }
@@ -184,36 +362,74 @@ private final class CheckServer: @unchecked Sendable {
         get { lock.withLock { _failing } }
         set { lock.withLock { _failing = newValue } }
     }
+    /// The refresh's job: queued as it is asked for, running from 09:00:03 on the parcel's mark, then ended.
+    var refresh: SyncJobStatus? {
+        get { lock.withLock { _refresh } }
+        set { lock.withLock { _refresh = newValue } }
+    }
+    /// A refresh queues a check; otherwise the parcel was just checked, and none is.
+    var refreshQueues: Bool {
+        get { lock.withLock { _refreshQueues } }
+        set { lock.withLock { _refreshQueues = newValue } }
+    }
+    var refreshAsks: [String] { lock.withLock { _refreshAsks } }
     var jobAsks: [String] { lock.withLock { _jobAsks } }
     var listReads: Int { lock.withLock { _listReads } }
     /// Whether each list read said it was out of sight (`hidden=true`).
     var listHidden: [Bool] { lock.withLock { _listHidden } }
 
-    private func current(answered: Bool) -> Parcel {
-        Parcel(id: parcel, trackingNumber: "TESTPARCEL678", label: "Synthetic parcel", carrier: .dhl, createdAt: "2026-12-01T08:00:00Z",
-               lastSyncedAt: answered ? "2026-12-12T09:00:03Z" : "2026-12-12T07:00:00Z",
-               checkedAt: answered ? "2026-12-12T09:00:03Z" : "2026-12-12T07:00:00Z",
-               checkingSince: answered ? nil : "2026-12-12T09:00:00Z", syncStatus: .ok, notificationsMuted: false,
-               newsAt: answered ? "2026-12-12T09:00:03Z" : "2026-12-11T18:00:00Z")
+    private func current() -> Parcel {
+        let opened = _opening && !_answered
+        let refreshing = _refresh == .running
+        let refreshed = _refresh == .succeeded || _refresh == .failed
+        let answered = (_opening && _answered) || refreshed
+        let answeredAt = refreshed ? "2026-12-12T09:01:00Z" : "2026-12-12T09:00:03Z"
+        // A refresh's check finds a new scan.
+        return Parcel(id: parcel, trackingNumber: "TESTPARCEL678", label: "Synthetic parcel", carrier: .dhl, createdAt: "2026-12-01T08:00:00Z",
+                      lastStatusText: refreshed ? "Sorted at the local depot" : nil,
+                      lastSyncedAt: answered ? answeredAt : "2026-12-12T07:00:00Z",
+                      checkedAt: answered ? answeredAt : "2026-12-12T07:00:00Z",
+                      checkingSince: opened ? "2026-12-12T09:00:00Z" : refreshing ? "2026-12-12T09:00:03Z" : nil,
+                      checkingReason: opened ? .opened : refreshing ? .refresh : nil,
+                      syncStatus: .ok, notificationsMuted: false,
+                      newsAt: answered ? answeredAt : "2026-12-11T18:00:00Z")
     }
 
     func answer(_ request: URLRequest) -> (Int, Data) {
         lock.withLock {
-            switch request.url?.path {
-            case "/api/packages":
+            let path = request.url?.path ?? ""
+            switch (request.httpMethod, path) {
+            case ("POST", "/api/sync"), ("POST", "/api/packages/\(parcel.uuidString)/sync"):
+                _refreshAsks.append(path)
+                if _refreshQueues { _refresh = .queued }
+                let queued = QueueResponse(queued: _refreshQueues, pending: _refreshQueues ? 1 : 0,
+                                           jobIDs: _refreshQueues ? [refreshJob] : [])
+                return (202, try! JSONEncoder.deliveryTracker.encode(queued))
+            case (_, "/api/packages"):
                 _listReads += 1
                 _listHidden.append(URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?
                     .queryItems?.contains { $0.name == "hidden" && $0.value == "true" } == true)
-                let list = PackageListResponse(packages: [current(answered: _answered)],
-                                               checking: _answered ? nil : [OpeningCheck(packageID: parcel, jobID: job)])
+                // The list names a check under way, an opening's or a refresh's that runs.
+                let checking = (_opening && !_answered ? [OpeningCheck(packageID: parcel, jobID: job)] : [])
+                    + (_refresh == .running ? [OpeningCheck(packageID: parcel, jobID: refreshJob)] : [])
+                let list = PackageListResponse(packages: [current()], checking: checking.isEmpty ? nil : checking)
                 return (200, try! JSONEncoder.deliveryTracker.encode(list))
-            case "/api/sync/jobs":
-                _jobAsks.append(URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?
-                    .queryItems?.first { $0.name == "ids" }?.value ?? "")
+            case (_, "/api/sync/jobs"):
+                let ids = URLComponents(url: request.url!, resolvingAgainstBaseURL: false)?
+                    .queryItems?.first { $0.name == "ids" }?.value ?? ""
+                _jobAsks.append(ids)
                 if _failing { return (500, Data(#"{"error":"unavailable"}"#.utf8)) }
-                let jobs = SyncJobListResponse(jobs: [SyncJobResponse(id: job, status: _answered ? .succeeded : .running,
-                                                                      packageID: parcel, requestedAt: "2026-12-12T09:00:00Z")])
-                return (200, try! JSONEncoder.deliveryTracker.encode(jobs))
+                let jobs = ids.split(separator: ",").compactMap { UUID(uuidString: String($0)) }.compactMap { id -> SyncJobResponse? in
+                    if id == job {
+                        return SyncJobResponse(id: job, status: _answered ? .succeeded : .running, packageID: parcel,
+                                               requestedAt: "2026-12-12T09:00:00Z")
+                    }
+                    guard id == refreshJob, let status = _refresh else { return nil }
+                    return SyncJobResponse(id: refreshJob, status: status, packageID: parcel, requestedAt: "2026-12-12T09:00:00Z",
+                                           result: status == .failed ? SyncSummary(errors: 1) : nil,
+                                           error: status == .failed ? "The carrier could not be reached" : nil)
+                }
+                return (200, try! JSONEncoder.deliveryTracker.encode(SyncJobListResponse(jobs: jobs)))
             default:
                 return (404, Data(#"{"error":"not_found"}"#.utf8))
             }

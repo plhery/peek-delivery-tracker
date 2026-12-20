@@ -69,8 +69,8 @@ final class ParcelStore: ObservableObject {
     /// When the list shown was last read from the server: saved beside the account's saved list, and a guest's
     /// parcels' last answer. Nil when this device never read it.
     @Published private(set) var listReadAt: Date?
-    /// What each of the account's parcels shows while a check its opening brought forward runs (`ParcelChecks`): only
-    /// those that show something.
+    /// What each of the account's parcels shows while a check its opening or a refresh by hand brought forward runs
+    /// (`ParcelChecks`): only those that show something.
     @Published private(set) var parcelChecks: [UUID: ParcelCheck] = [:]
     @Published private(set) var notificationEnableInProgress = false
     @Published private(set) var notificationStateLoaded = false
@@ -177,9 +177,11 @@ final class ParcelStore: ObservableObject {
     private var pollingTask: Task<Void, Never>?
     private var jobMonitoringTask: Task<Void, Never>?
     private var refreshTask: Task<Void, Never>?
-    /// The checks an opening brought forward, each followed until when, and the read that follows them (`followChecks`).
-    private var followedChecks: [(job: UUID, until: Date)] = []
+    /// The checks an opening or a refresh by hand brought forward, and the read that follows them (`followChecks`).
+    private var followedChecks: [FollowedCheck] = []
     private var checkFollowTask: Task<Void, Never>?
+    /// The refreshes by hand waiting for their checks, which the follow tells as they end (`awaitRefresh`).
+    private var refreshWaits: [RefreshWait] = []
     private var checkTickTask: Task<Void, Never>?
     private var checks: ParcelChecks
     private let checkClock: ParcelCheckClock
@@ -244,14 +246,15 @@ final class ParcelStore: ObservableObject {
     /// Each server knows this device by its own id (`AppConfiguration.storageSuffix`).
     static let installationIDKey = "sdt.installationID.v1"
 
-    /// `checks` and `checkClock`: what counts the checks an opening brought forward and times them, which a test gives.
+    /// `checks` and `checkClock`: what counts the checks an opening or a refresh brought forward and times them, which a
+    /// test gives.
     init(configuration: AppConfiguration = .current, session: SessionStore, localizer: Localizer, transport: URLSession = .shared,
          device: DeviceParcels? = nil, deviceOrders: DeviceOrders? = nil, deviceNotifications: DeviceNotificationAccess = .system,
          checks: ParcelChecks? = nil, checkClock: ParcelCheckClock = ParcelCheckClock(),
          shopImportDefaults: UserDefaults = .standard) {
         self.configuration = configuration
         self.shopImportDefaults = shopImportDefaults
-        self.checks = checks ?? ParcelChecks { DeliveryAnalytics.shared.action($0) }
+        self.checks = checks ?? ParcelChecks { DeliveryAnalytics.shared.action($0, reason: $1?.rawValue) }
         self.checkClock = checkClock
         self.deviceNotifications = deviceNotifications
         self.session = session
@@ -335,6 +338,9 @@ final class ParcelStore: ObservableObject {
         checkTickTask?.cancel()
         checkTickTask = nil
         followedChecks.removeAll()
+        // A refresh waiting for its checks stops: its account is gone.
+        for wait in refreshWaits { wait.finish() }
+        refreshWaits.removeAll()
         notifiedReads.removeAll()
         checks.forget()
         parcelChecks = [:]
@@ -1857,7 +1863,8 @@ final class ParcelStore: ObservableObject {
 
     /// Asks the service to check every parcel and returns once the check is queued,
     /// so pull-to-refresh ends quickly. `refreshing` stays on until the results
-    /// are loaded, and `refreshOutcome` then reports how the check ended.
+    /// are loaded, 10 s at most (`awaitRefresh`), and `refreshOutcome` then reports how the check ended: still
+    /// checking once that wait is over, the parcels being checked then saying so themselves.
     @discardableResult
     func refreshAll() async throws -> RefreshStart {
         let generation = session.generation
@@ -1915,9 +1922,12 @@ final class ParcelStore: ObservableObject {
     private func finishRefresh(_ jobIDs: [UUID], since before: [Parcel], generation: UUID) async {
         let result: RefreshResult
         do {
-            try await api.waitForJobs(jobIDs)
+            let read: LoadOutcome
+            // Nothing was due: the list is read at once.
+            if jobIDs.isEmpty { read = await loadAccountParcels(showSpinner: false) }
+            else { read = try await awaitRefresh(jobIDs, generation: generation) }
             try session.checkGeneration(generation)
-            switch await loadAccountParcels(showSpinner: false) {
+            switch read {
             case .loaded: result = Parcel.trackingChanged(from: before, to: parcels) ? .updated : .unchanged
             // The checks are done but the list could not be read: they are not "no new updates".
             case .failed(let message): result = .failed(message)
@@ -1925,7 +1935,7 @@ final class ParcelStore: ObservableObject {
             case .skipped: result = .stillChecking
             }
         } catch DeliveryAPIError.refreshTimeout {
-            // The checks keep running; their results arrive with a later load.
+            // The checks keep running, followed: each parcel shows its own and settles as it lands.
             result = .stillChecking
         } catch {
             guard !error.isCancellation else { return }
@@ -1938,6 +1948,8 @@ final class ParcelStore: ObservableObject {
         refreshOutcome = RefreshOutcome(result: result)
     }
 
+    /// A parcel page's refresh by hand. For an account's parcel it waits for the check 10 s at most, as the list's
+    /// refresh does, then throws `refreshTimeout`: the parcel says it is still checking from there.
     func refresh(_ parcel: Parcel) async throws {
         let generation = session.generation
         if isDemo {
@@ -1950,9 +1962,13 @@ final class ParcelStore: ObservableObject {
             // The check it queued shows as it lands, while the arrow turns; one that takes longer comes with the list.
             _ = try? await followDeviceChecks(generation: generation)
         } else {
-            try await askingAgainIfUnanswered { try await api.refresh(id: parcel.id) }
+            let jobIDs = try await askingAgainIfUnanswered { try await api.queueRefresh(id: parcel.id) }
             try session.checkGeneration(generation)
-            await load(showSpinner: false)
+            // Checked a moment ago: the list is read at once. Otherwise the follow read it as the check ended.
+            if jobIDs.isEmpty { await load(showSpinner: false); return }
+            _ = try await awaitRefresh(jobIDs, generation: generation)
+            // As `load` tells them.
+            if session.isAuthenticated { await device.tellForgotten() }
         }
     }
 
@@ -2522,14 +2538,56 @@ final class ParcelStore: ObservableObject {
         }
     }
 
-    /// Follows the checks an opening of the apps brought forward (the list's `checking`) every two seconds, for at most
-    /// 45 s, and reads the list again as soon as some have ended, so their parcels settle within about two seconds rather
-    /// than at the next poll. Several that end together come in one read. An error stops it: the next poll settles them.
-    /// That read is no look at the parcels (`hidden`): the read that named the checks was one already, or, from the Mac's
-    /// menu bar, was none.
-    private func followChecks(_ jobIDs: [UUID]) {
-        let until = checkClock.now().addingTimeInterval(ParcelChecks.giveUp)
-        for job in jobIDs where !followedChecks.contains(where: { $0.job == job }) { followedChecks.append((job, until)) }
+    /// A check the store follows (`followChecks`): until when, and whether a refresh by hand queued it and was seen
+    /// starting.
+    private struct FollowedCheck {
+        let job: UUID
+        var until: Date
+        var refresh = false
+        var started = false
+    }
+
+    /// A refresh by hand waiting for its checks (`awaitRefresh`): those not seen ending yet, the first trouble one
+    /// ended with, and how the read after the last one went.
+    @MainActor private final class RefreshWait {
+        var jobs: Set<UUID>
+        var trouble: Error?
+        var read: LoadOutcome?
+        private var finished = false
+        private var waiting: CheckedContinuation<Void, Never>?
+
+        init(jobs: Set<UUID>) { self.jobs = jobs }
+
+        func wait() async {
+            guard !finished else { return }
+            await withCheckedContinuation { waiting = $0 }
+        }
+
+        func finish() {
+            guard !finished else { return }
+            finished = true
+            waiting?.resume()
+            waiting = nil
+        }
+    }
+
+    /// Follows the checks an opening of the apps brought forward (the list's `checking`), or a refresh by hand queued,
+    /// every two seconds: an opening's for at most 45 s, a refresh's for `ParcelChecks.followRefresh`, as they take
+    /// turns. It reads the list again as soon as some have ended, so their parcels settle within about two seconds rather
+    /// than at the next poll, and as soon as a refresh's is first seen running, so its parcel shows it is being checked.
+    /// One read a poll at most. An error stops it: the next poll settles them. That read is no look at the parcels
+    /// (`hidden`): the read that named the checks, or the refresh, was one already, or, from the Mac's menu bar, was none.
+    private func followChecks(_ jobIDs: [UUID], for span: TimeInterval = ParcelChecks.giveUp, refresh: Bool = false) {
+        let until = checkClock.now().addingTimeInterval(span)
+        for job in jobIDs {
+            if let index = followedChecks.firstIndex(where: { $0.job == job }) {
+                guard refresh else { continue }
+                followedChecks[index].refresh = true
+                followedChecks[index].until = max(followedChecks[index].until, until)
+            } else {
+                followedChecks.append(FollowedCheck(job: job, until: until, refresh: refresh))
+            }
+        }
         guard checkFollowTask == nil, !followedChecks.isEmpty else { return }
         let generation = session.generation
         let clock = checkClock
@@ -2541,20 +2599,91 @@ final class ParcelStore: ObservableObject {
                     self.followedChecks.removeAll { $0.until <= now }
                     let ids = self.followedChecks.prefix(20).map(\.job)
                     if ids.isEmpty { break }
-                    let running = try await self.api.runningJobs(ids)
+                    let jobs: [SyncJobResponse]
+                    do {
+                        jobs = try await self.api.jobs(ids)
+                    } catch DeliveryAPIError.rateLimited {
+                        // Asked again at the next poll.
+                        try self.session.checkGeneration(generation)
+                        continue
+                    }
                     try self.session.checkGeneration(generation)
-                    let ended = Set(ids.filter { !running.contains($0) })
-                    self.followedChecks.removeAll { ended.contains($0.job) }
-                    if !ended.isEmpty { await self.loadAccountParcels(showSpinner: false, hidden: true) }
+                    await self.noteJobs(ids, jobs)
                 }
             } catch {
                 guard let self, !error.isCancellation, generation == self.session.generation else { return }
                 self.followedChecks.removeAll()
+                // A refresh waiting for its checks fails as the follow does.
+                for wait in self.refreshWaits {
+                    wait.trouble = wait.trouble ?? error
+                    wait.finish()
+                }
             }
             // A follow a sign-out cancelled leaves the next one's handle alone.
             guard let self, generation == self.session.generation, !Task.isCancelled else { return }
             self.checkFollowTask = nil
         }
+    }
+
+    /// Takes in what the server says of the jobs asked after: one it no longer knows has ended. Reads the list again once
+    /// one ended or a refresh's started, then tells the refreshes whose checks have all ended, or one failed, how.
+    private func noteJobs(_ asked: [UUID], _ jobs: [SyncJobResponse]) async {
+        let answers = Dictionary(jobs.map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
+        var read = false
+        for id in asked {
+            let job = answers[id]
+            if let status = job?.status, status == .queued || status == .running {
+                if status == .running, let index = followedChecks.firstIndex(where: { $0.job == id }),
+                   followedChecks[index].refresh, !followedChecks[index].started {
+                    followedChecks[index].started = true
+                    read = true
+                }
+                continue
+            }
+            read = true
+            followedChecks.removeAll { $0.job == id }
+            for wait in refreshWaits where wait.jobs.contains(id) {
+                wait.jobs.remove(id)
+                // A check that failed, or whose source failed, fails the refresh, as it says why.
+                if wait.trouble == nil, let job, job.status == .failed || (job.result?.errors ?? 0) > 0 {
+                    wait.trouble = job.error.map(DeliveryAPIError.service) ?? DeliveryAPIError.refreshFailed
+                }
+            }
+        }
+        guard read else { return }
+        let outcome = await loadAccountParcels(showSpinner: false, hidden: true)
+        for wait in refreshWaits where wait.jobs.isEmpty || wait.trouble != nil {
+            wait.read = wait.read ?? outcome
+            wait.finish()
+        }
+    }
+
+    /// Follows a refresh by hand's checks (`followChecks`) and waits for them, `ParcelChecks.slowAfter` from its ask at
+    /// most: says how the read after the last one ended went. Throws the trouble a check ended with, or
+    /// `refreshTimeout` once that wait is over: the checks go on, their parcels show it, and the follow reads the list
+    /// as each starts and ends.
+    private func awaitRefresh(_ jobIDs: [UUID], generation: UUID) async throws -> LoadOutcome {
+        let clock = checkClock
+        let deadline = clock.now().addingTimeInterval(ParcelChecks.slowAfter)
+        let wait = RefreshWait(jobs: Set(jobIDs))
+        refreshWaits.append(wait)
+        defer { refreshWaits.removeAll { $0 === wait } }
+        followChecks(jobIDs, for: ParcelChecks.followRefresh, refresh: true)
+        let hold = Task {
+            guard (try? await clock.sleep(deadline)) != nil else { return }
+            wait.finish()
+        }
+        defer { hold.cancel() }
+        await withTaskCancellationHandler {
+            await wait.wait()
+        } onCancel: {
+            Task { @MainActor in wait.finish() }
+        }
+        try Task.checkCancellation()
+        try session.checkGeneration(generation)
+        if let trouble = wait.trouble { throw trouble }
+        guard let read = wait.read else { throw DeliveryAPIError.refreshTimeout }
+        return read
     }
 
     private func upsert(_ parcel: Parcel) {
@@ -3124,6 +3253,7 @@ struct DeviceExport: Encodable {
             var shown = parcel
             // A file is no live view: the check under way stays out, and the note's files are named, not their bytes.
             shown.checkingSince = nil
+            shown.checkingReason = nil
             shown.files = nil
             try shown.encode(to: encoder)
             var container = encoder.container(keyedBy: Keys.self)

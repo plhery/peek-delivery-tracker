@@ -1237,7 +1237,14 @@ struct ParcelDetailView: View {
                 Button {
                     run {
                         let before = store.parcels.filter { $0.id == parcel.id }
-                        try await store.refresh(parcel)
+                        do {
+                            try await store.refresh(parcel)
+                        } catch DeliveryAPIError.refreshTimeout {
+                            // Still checking after 10 s: no failure. The parcel says so from here, and settles as its check
+                            // lands.
+                            AccessibilityNotification.Announcement(localizer.text("app.refreshTimeout")).post()
+                            return
+                        }
                         let after = store.parcels.filter { $0.id == parcel.id || $0.carrierData?.originalPackageID == parcel.id }
                         // What the check found, for a reader who can't see the page change, as the web's status line says.
                         AccessibilityNotification.Announcement(localizer.text(Parcel.trackingChanged(from: before, to: after)

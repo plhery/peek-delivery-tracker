@@ -5243,7 +5243,8 @@ extension SessionIsolationTests {
         let start = try await store.refreshAll()
         XCTAssertEqual(start, .queued)
         XCTAssertTrue(store.refreshing)
-        await fulfillment(of: [jobsRequested], timeout: 2)
+        // The refresh's job is first asked after 2 s.
+        await fulfillment(of: [jobsRequested], timeout: 5)
         XCTAssertTrue(store.refreshing)
         let finished = expectation(description: "Refresh finished")
         let observation = store.$refreshOutcome.dropFirst().sink { if $0 != nil { finished.fulfill() } }
@@ -5344,7 +5345,8 @@ extension SessionIsolationTests {
         defer { observation.cancel() }
         let start = try await store.refreshAll()
         XCTAssertEqual(start, .queued)
-        await fulfillment(of: [refreshRead], timeout: 2)
+        // The refresh's job is first asked after 2 s, and the list read as it ended.
+        await fulfillment(of: [refreshRead], timeout: 5)
         // A poll reads the list meanwhile and lands first.
         await store.load()
         completeRefreshRead?(.success((200, list)))

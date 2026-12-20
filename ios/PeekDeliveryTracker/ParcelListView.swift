@@ -1570,8 +1570,9 @@ private struct DeliveryListView: View {
         }
     }
 
-    /// Holds the pull open until every parcel has been checked, then shows the
-    /// result on the seal before letting go, as the web app does.
+    /// Holds the pull open until every parcel has been checked, 10 s at most (the
+    /// parcels still being checked then say so themselves), then shows the result
+    /// on the seal before letting go, as the web app does.
     private func refreshFromPull() async {
         pull.begin(label: localizer.text("app.refreshing"))
         let started = ContinuousClock.now

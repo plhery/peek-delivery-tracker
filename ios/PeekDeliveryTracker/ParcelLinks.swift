@@ -19,6 +19,7 @@ extension Parcel {
             lastSyncedAt: package.lastSyncedAt,
             checkedAt: package.checkedAt,
             checkingSince: package.checkingSince,
+            checkingReason: package.checkingReason,
             syncStatus: package.syncStatus,
             syncError: package.syncError,
             trackingURL: package.trackingURL,
@@ -75,6 +76,7 @@ extension Parcel {
         self.init(shared: package)
         // The copy this iPhone keeps marks no check: one under way as it was read is long over when it is next shown.
         checkingSince = nil
+        checkingReason = nil
         guard link.role == .owner else { return }
         if let given = link.postcode, let postcode = given.postcode.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
             dpdPostcode = postcode
@@ -345,7 +347,7 @@ final class ParcelLinkStore: ObservableObject {
          checks: ParcelChecks? = nil, checkClock: ParcelCheckClock = ParcelCheckClock()) {
         self.defaults = defaults
         self.now = now
-        self.checks = checks ?? ParcelChecks { DeliveryAnalytics.shared.action($0) }
+        self.checks = checks ?? ParcelChecks { DeliveryAnalytics.shared.action($0, reason: $1?.rawValue) }
         self.checkClock = checkClock
         if let read {
             self.read = read

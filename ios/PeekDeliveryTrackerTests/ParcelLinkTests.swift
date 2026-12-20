@@ -434,6 +434,7 @@ final class ParcelLinkTests: XCTestCase {
         var checking = settled
         checking.checkQueued = true
         checking.package.checkingSince = at(0)
+        checking.package.checkingReason = .opened
         var answered = settled
         answered.package.lastSyncedAt = at(4)
         answered.package.checkedAt = at(4)
@@ -441,10 +442,11 @@ final class ParcelLinkTests: XCTestCase {
 
         let clock = LinkCheckClock(start)
         var counted: [String] = []
+        var reasons: [CheckingReason?] = []
         var answer = checking
         // Time moves only as the link is read: the store's own waits never end.
         let store = ParcelLinkStore(defaults: defaults, read: { _, _ in answer },
-                                    checks: ParcelChecks { counted.append($0) },
+                                    checks: ParcelChecks { counted.append($0); reasons.append($1) },
                                     checkClock: ParcelCheckClock(now: { clock.now }, sleep: { _ in throw CancellationError() }))
 
         // Shown on the first read, at once, and still at it from 10 s.
@@ -464,6 +466,8 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertNil(store.check)
         await store.load()
         XCTAssertEqual(counted, ["parcel-checking-shown", "parcel-checking-news"])
+        // Each with what started the check, as the read said.
+        XCTAssertEqual(reasons, [.opened, .opened])
 
         // Opened again, a check its carrier never answers gives up at 45 s and says so until a later check answers.
         answer = checking
@@ -498,6 +502,8 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertEqual(Parcel(shared: checking.package).checkingSince, at(0))
         XCTAssertEqual(Parcel(shared: checking.package).checkedAt, at(-7_200))
         XCTAssertNil(Parcel(shared: checking.package, link: checking.link).checkingSince)
+        XCTAssertEqual(Parcel(shared: checking.package).checkingReason, .opened)
+        XCTAssertNil(Parcel(shared: checking.package, link: checking.link).checkingReason)
     }
 
     @MainActor func testTheSheetIsCatchingUpWhileTheCheckOpeningTheLinkQueuedIsOnItsWay() async throws {

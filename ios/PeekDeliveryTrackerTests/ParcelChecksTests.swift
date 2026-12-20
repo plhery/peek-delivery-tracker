@@ -1,25 +1,32 @@
 import XCTest
 @testable import PeekDeliveryTracker
 
-/// The marks a check an opening brought forward leaves on its parcel, as the web's parcelCheck.ts sets them.
+/// The marks a check an opening or a refresh brought forward leaves on its parcel, as the web's parcelCheck.ts sets them.
 @MainActor
 final class ParcelChecksTests: XCTestCase {
     private let id = UUID(uuidString: "00000000-0000-4000-8000-000000000678")!
     private let start = DateParser.date("2026-12-12T09:00:00Z")!
     private let since = "2026-12-12T09:00:00Z"
     private let counted = Counted()
-    private lazy var checks = ParcelChecks { [counted = self.counted] in counted.events.append($0) }
+    private lazy var checks = ParcelChecks { [counted = self.counted] in
+        counted.events.append($0)
+        counted.reasons.append($1)
+    }
 
-    private final class Counted { var events: [String] = [] }
+    private final class Counted {
+        var events: [String] = []
+        var reasons: [CheckingReason?] = []
+    }
 
     private func parcel(
         _ checkingSince: String? = nil,
+        reason: CheckingReason? = nil,
         checkedAt: String? = "2026-12-12T07:00:00Z",
         lastSyncedAt: String? = "2026-12-12T07:00:00Z",
         newsAt: String? = "2026-12-11T18:00:00Z"
     ) -> Parcel {
         Parcel(id: id, trackingNumber: "TESTPARCEL678", label: "Synthetic parcel", carrier: .dhl, createdAt: "2026-12-01T08:00:00Z",
-               lastSyncedAt: lastSyncedAt, checkedAt: checkedAt, checkingSince: checkingSince, syncStatus: .ok,
+               lastSyncedAt: lastSyncedAt, checkedAt: checkedAt, checkingSince: checkingSince, checkingReason: reason, syncStatus: .ok,
                notificationsMuted: false, newsAt: newsAt)
     }
 
@@ -117,6 +124,27 @@ final class ParcelChecksTests: XCTestCase {
         XCTAssertEqual(state(300_000), .checking)
     }
 
+    func testEachCountCarriesWhatStartedTheCheckAsTheReadThatFirstMarkedItSaid() {
+        _ = checks.observe([parcel(since, reason: .refresh)], now: at(0))
+        // A later read saying otherwise of the same check changes nothing.
+        _ = checks.observe([parcel(since, reason: .opened)], now: at(2_000))
+        _ = checks.observe([parcel(checkedAt: "2026-12-12T09:00:03Z", lastSyncedAt: "2026-12-12T09:00:03Z")], now: at(3_000))
+        XCTAssertEqual(counted.events, ["parcel-checking-shown", "parcel-checking-no-news"])
+        XCTAssertEqual(counted.reasons, [.refresh, .refresh])
+
+        // The next check, an opening's, counts its own.
+        _ = checks.observe([parcel("2026-12-12T09:01:00Z", reason: .opened)], now: at(60_000))
+        _ = checks.tick(now: at(60_300))
+        XCTAssertEqual(counted.reasons, [.refresh, .refresh, .opened])
+    }
+
+    func testACheckWhoseReadSaidNothingOfWhatStartedItCountsNoReason() {
+        _ = checks.observe([parcel(since)], now: at(0))
+        _ = checks.tick(now: at(45_000))
+        XCTAssertEqual(counted.events, ["parcel-checking-shown", "parcel-checking-no-answer"])
+        XCTAssertEqual(counted.reasons, [nil, nil])
+    }
+
     func testForgettingClearsEveryMark() {
         _ = checks.observe([parcel(since)], now: at(0))
         checks.forget()
@@ -125,8 +153,9 @@ final class ParcelChecksTests: XCTestCase {
     }
 
     func testTheSavedListKeepsNoCheck() throws {
-        let saved = try JSONEncoder.deliveryTracker.encode([parcel(since)].map(\.withoutCheck))
+        let saved = try JSONEncoder.deliveryTracker.encode([parcel(since, reason: .refresh)].map(\.withoutCheck))
         XCTAssertFalse(String(decoding: saved, as: UTF8.self).contains("checkingSince"))
+        XCTAssertFalse(String(decoding: saved, as: UTF8.self).contains("checkingReason"))
         XCTAssertEqual(parcel().withoutCheck, parcel())
     }
 }

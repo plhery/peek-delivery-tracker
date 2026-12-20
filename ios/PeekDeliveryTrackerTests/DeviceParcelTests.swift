@@ -1142,7 +1142,10 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k"])
     }
 
-    private final class Counted { var events: [String] = [] }
+    private final class Counted {
+        var events: [String] = []
+        var reasons: [CheckingReason?] = []
+    }
 
     /// Waits, a few seconds at most, for what the store does in its own time.
     private func eventually(_ what: String, file: StaticString = #filePath, line: UInt = #line, _ done: () -> Bool) async {
@@ -1167,6 +1170,7 @@ final class DeviceParcelTests: XCTestCase {
         let since = DateParser.isoString(Date())
         var underWay = package(id)
         underWay.checkingSince = since
+        underWay.checkingReason = .opened
         var answered = package(id, stage: .outForDelivery)
         answered.checkedAt = DateParser.isoString(Date().addingTimeInterval(1))
         answered.newsAt = answered.checkedAt
@@ -1181,12 +1185,14 @@ final class DeviceParcelTests: XCTestCase {
         session.showWelcome()
         let counted = Counted()
         let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport, device: device,
-                                deviceNotifications: quietNotifications(), checks: ParcelChecks { counted.events.append($0) })
+                                deviceNotifications: quietNotifications(), checks: ParcelChecks { counted.events.append($0); counted.reasons.append($1) })
         XCTAssertNil(store.parcelChecks[id])
 
         await store.readNotifiedLink("22222222222A", opened: true)
         XCTAssertEqual(store.parcels.first { $0.id == id }?.checkingSince, since)
+        XCTAssertEqual(store.parcels.first { $0.id == id }?.checkingReason, .opened)
         XCTAssertNil(storage.parcels.first?.parcel.checkingSince)
+        XCTAssertNil(storage.parcels.first?.parcel.checkingReason)
         XCTAssertTrue(device.isWaiting)
         // On screen without it before, it shows a moment later.
         await eventually("the check shows") { store.parcelChecks[id] == .checking }
@@ -1194,8 +1200,11 @@ final class DeviceParcelTests: XCTestCase {
 
         try await store.refresh(try XCTUnwrap(store.parcels.first { $0.id == id }))
         XCTAssertNil(store.parcels.first { $0.id == id }?.checkingSince)
+        XCTAssertNil(store.parcels.first { $0.id == id }?.checkingReason)
         XCTAssertFalse(device.isWaiting)
         await eventually("the check ends with news") { counted.events == ["parcel-checking-shown", "parcel-checking-news"] }
+        // Each counted with what started the check, as its read said.
+        XCTAssertEqual(counted.reasons, [.opened, .opened])
         await eventually("the mark goes") { store.parcelChecks[id] == nil }
         XCTAssertEqual(calls.all.filter { $0.hasPrefix("read") }, ["read 22222222222A k", "read 22222222222A k by hand"])
     }
@@ -1225,6 +1234,7 @@ final class DeviceParcelTests: XCTestCase {
         let added = try files.add(PreparedNoteFile(data: pdf, name: "Receipt.pdf", type: .applicationPdf), to: "22222222222A")
         var underWay = package(id)
         underWay.checkingSince = DateParser.isoString(Date())
+        underWay.checkingReason = .opened
         let answer = PublicParcelResponse(link: link("22222222222A"), package: underWay)
         let device = DeviceParcels(client: client(Calls(), read: { $0 == "22222222222A" ? answer : nil }), storage: storage, noteFiles: files)
         let orders = DeviceOrders(defaults: defaults)
@@ -1255,6 +1265,7 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(first["note"] as? String, "Size 42")
         XCTAssertEqual(first["fromShop"] as? [String: String], ["id": "amazon", "name": "Amazon"])
         XCTAssertNil(first["checkingSince"])
+        XCTAssertNil(first["checkingReason"])
         let listed = try XCTUnwrap(first["files"] as? [[String: Any]])
         XCTAssertEqual(listed.count, 1)
         XCTAssertEqual(listed.first?["name"] as? String, "Receipt.pdf")

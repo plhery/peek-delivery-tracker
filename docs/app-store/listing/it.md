@@ -37,10 +37,10 @@ SAPRÒ QUANDO SI MUOVE?
 Sì, con o senza account. Accedi per scegliere quanto ti dice Peek (ogni scansione, i passaggi importanti o solo la consegna) e per ricevere un’e-mail quando arriva.
 
 QUANDO ARRIVA DAVVERO?
-I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà. Ci prende almeno 7 volte su 10, altrimenti non dice niente.
+I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà.
 
 DEVO INCOLLARE OGNI NUMERO?
-Con un account no: inoltra l’e-mail di spedizione al tuo indirizzo Peek e Peek aggiunge il pacco, oppure lascia fare a Claude, ChatGPT o Gemini.
+No. Collega Amazon, Temu, AliExpress, eBay o Shein una volta sola e i tuoi ordini si aggiungono da soli. Accedi direttamente sulla pagina del negozio, e Peek non vede mai la tua password. Con un account puoi anche inoltrare l’e-mail di spedizione al tuo indirizzo Peek, oppure lasciar fare a Claude, ChatGPT o Gemini.
 
 NE SEGUI PIÙ DI UNO?
 Stanno tutti in una lista sola: in cima il prossimo ad arrivare, in viaggio sulla sua mappa. Con un account ritrovi la stessa lista sul tuo iPhone e sul web, su peektracker.com.
@@ -60,7 +60,7 @@ NELLA SCATOLA TROVI ANCHE
 PRIVATO E OPEN SOURCE
 Niente pubblicità e nessun dato venduto. Peek disegna da sé le sue mappe: nessun servizio di mappe vede il viaggio dei tuoi pacchi. Senza account, un pacco viene dimenticato 30 giorni dopo l’arrivo. Ogni riga di codice è su GitHub: github.com/plhery/peek-delivery-tracker
 
-Peek è indipendente dai corrieri che consulta e dagli assistenti con cui funziona. I loro nomi appartengono ai rispettivi proprietari.
+Peek è indipendente dai corrieri e dai negozi che consulta e dagli assistenti con cui funziona. I loro nomi appartengono ai rispettivi proprietari.
 ```
 
 ## Keywords

@@ -37,10 +37,10 @@ No hace falta cuenta. Sin anuncios.
 Sí, con cuenta o sin ella. Inicia sesión para elegir cuánto te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
 
 ¿CUÁNDO LLEGARÁ DE VERDAD?
-Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 7 de cada 10 veces, o no dice nada.
+Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará.
 
 ¿TENGO QUE PEGAR CADA NÚMERO?
-Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga Claude, ChatGPT o Gemini.
+No. Conecta Amazon, Temu, AliExpress, eBay o Shein una sola vez y tus pedidos se añaden solos. Inicias sesión en la página de la propia tienda y Peek nunca ve tu contraseña. Con una cuenta, también puedes reenviar el correo de envío a tu dirección de Peek o dejar que Claude, ChatGPT o Gemini se encarguen.
 
 ¿SIGUES MÁS DE UNO?
 Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu iPhone y en la web, en peektracker.com.
@@ -60,7 +60,7 @@ TAMBIÉN VIENE EN LA CAJA
 PRIVADO Y DE CÓDIGO ABIERTO
 Ni anuncios ni venta de datos. Peek dibuja sus propios mapas: ningún servicio de mapas ve el trayecto de tus paquetes. Sin cuenta, un paquete se olvida 30 días después de llegar. Todo el código está en GitHub: github.com/plhery/peek-delivery-tracker
 
-Peek es independiente de los transportistas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
+Peek es independiente de los transportistas y las tiendas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
 ## Keywords

@@ -31,10 +31,10 @@ CZY DOWIEM SIĘ, GDY RUSZY?
 Tak, z kontem i bez: powie ci o tym powiadomienie Windows, a znaczek na ikonie Peeka na pasku zadań poczeka, aż zajrzysz. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko doręczenie), i dostać e-mail, gdy paczka dotrze.
 
 KIEDY NAPRAWDĘ DOTRZE?
-Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 7 razy na 10 albo nic nie mówi.
+Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze.
 
 CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
-Nie, jeśli masz konto. Przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to swojemu asystentowi AI. Z kontem i bez możesz udostępnić Peekowi numer lub link śledzenia z innej aplikacji albo kliknąć prawym przyciskiem myszy ikonę Peeka na pasku zadań, żeby dodać przesyłkę lub wkleić numer śledzenia.
+Nie, jeśli masz konto. Połącz swoje sklepy w aplikacji Peek na telefonie, a zamówienia pojawią się też tutaj. Możesz też przekazać e-mail o wysyłce na swój adres Peek albo zostawić to swojemu asystentowi AI. Z kontem i bez możesz udostępnić Peekowi numer lub link śledzenia z innej aplikacji albo kliknąć prawym przyciskiem myszy ikonę Peeka na pasku zadań, żeby dodać przesyłkę lub wkleić numer śledzenia.
 
 ŚLEDZISZ WIĘCEJ NIŻ JEDNĄ?
 Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na komputerze, na telefonie i w przeglądarce. Zaloguj się przez Google, Apple albo kodem wysłanym e-mailem.
@@ -53,10 +53,10 @@ W PACZCE ZNAJDZIESZ TEŻ
 PRYWATNIE I Z OTWARTYM KODEM
 Bez reklam i bez sprzedawania danych. Peek sam rysuje swoje mapy: żaden serwis z mapami nie widzi, którędy jadą twoje paczki. O paczce śledzonej bez konta Peek zapomina 30 dni po jej doręczeniu. Każda linijka kodu jest publiczna.
 
-Peek jest niezależny od przewoźników, których dane odczytuje, i od asystentów, z którymi współpracuje. Ich nazwy należą do odpowiednich właścicieli.
+Peek jest niezależny od przewoźników i sklepów, których dane odczytuje, i od asystentów, z którymi współpracuje. Ich nazwy należą do odpowiednich właścicieli.
 ```
 
-(2518 characters)
+(2516 characters)
 
 ## Product features
 

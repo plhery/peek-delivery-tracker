@@ -1,0 +1,23 @@
+Dov’è il mio pacco?
+
+Incolla un numero di tracciamento, un link del corriere o un’intera e-mail di spedizione. Peek trova quale degli oltre 5.500 corrieri ha il pacco e ti mostra il suo viaggio su una mappa, ogni scansione e il giorno in cui dovrebbe arrivare.
+
+Non serve un account. Niente pubblicità.
+
+Saprò quando si muove? Sì, con o senza account. Questa versione non contiene librerie di Google: con un’app UnifiedPush come ntfy sul telefono, le notifiche passano da lì; senza, Peek controlla le novità circa ogni 15 minuti. In Impostazioni › Notifiche vedi quale dei due sistemi è in uso. Accedi con Google o con un codice ricevuto via e-mail per scegliere quanto ti dice Peek e per ricevere un’e-mail quando arriva.
+
+Quando arriva davvero? I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà.
+
+Devo incollare ogni numero? No. Collega Amazon, Temu, AliExpress, eBay o Shein una volta sola e i tuoi ordini si aggiungono da soli. Accedi direttamente sulla pagina del negozio, e Peek non vede mai la tua password. Con un account puoi anche inoltrare l’e-mail di spedizione al tuo indirizzo Peek, oppure lasciar fare a Claude, ChatGPT o Gemini.
+
+Ne segui più di uno? Stanno tutti in una lista sola: in cima il prossimo ad arrivare, in viaggio sulla sua mappa. Con un account ritrovi la stessa lista sul tuo telefono e sul web, su peektracker.com. Un widget mostra le tue consegne nella schermata Home.
+
+Lo aspetta qualcun altro? Condividi la pagina del pacco con un link: per aprirla non servono né app né account. Incartalo come regalo e quello che c’è dentro resta una sorpresa fino all’arrivo.
+
+Con un account, ogni consegna conta nel tuo passaporto, e alcune valgono un francobollo. Confronta i passaporti con gli amici; i tuoi pacchi restano privati.
+
+Niente pubblicità e nessun dato venduto. Peek disegna da sé le sue mappe: nessun servizio di mappe vede il viaggio dei tuoi pacchi. Senza account, un pacco viene dimenticato 30 giorni dopo l’arrivo.
+
+La versione di Google Play può anche scansionare il codice a barre di un’etichetta; questa non ha uno scanner e non chiede l’accesso alla fotocamera.
+
+Peek è indipendente dai corrieri e dai negozi che consulta e dagli assistenti con cui funziona. I loro nomi appartengono ai rispettivi proprietari.

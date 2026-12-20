@@ -31,10 +31,10 @@ EST-CE QUE JE SAURAI QUAND IL BOUGE ?
 Oui, avec ou sans compte : une notification Windows te prévient, et une pastille sur l’icône de Peek dans la barre des tâches attend que tu regardes. Connecte-toi pour choisir quand Peek te prévient (à chaque scan, aux étapes importantes ou seulement à la livraison) et pour recevoir un e-mail à son arrivée.
 
 QUAND ARRIVERA-T-IL VRAIMENT ?
-Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui. Il voit juste au moins 7 fois sur 10, ou il ne dit rien.
+Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui.
 
 FAUT-IL COLLER CHAQUE NUMÉRO ?
-Pas si tu as un compte : transfère l’e-mail d’expédition à ton adresse Peek et Peek ajoute le colis, ou laisse faire ton assistant IA. Avec ou sans compte, partage un numéro ou un lien de suivi avec Peek depuis une autre app, ou fais un clic droit sur Peek dans la barre des tâches pour ajouter un colis ou coller un numéro de suivi.
+Pas si tu as un compte : connecte tes boutiques dans l’app Peek de ton téléphone et tes commandes apparaissent ici aussi, transfère l’e-mail d’expédition à ton adresse Peek, ou laisse faire ton assistant IA. Avec ou sans compte, partage un numéro ou un lien de suivi avec Peek depuis une autre app, ou fais un clic droit sur Peek dans la barre des tâches pour ajouter un colis ou coller un numéro de suivi.
 
 TU EN SUIS PLUSIEURS ?
 Ils sont tous dans une seule liste, le prochain à arriver tout en haut, sur sa carte. Avec un compte, tu retrouves la même liste sur ton PC, sur ton téléphone et sur le web. Connecte-toi avec Google, Apple ou un code reçu par e-mail.
@@ -53,7 +53,7 @@ AUSSI DANS LE COLIS
 VIE PRIVÉE ET OPEN SOURCE
 Pas de pub, et aucune donnée vendue. Peek dessine ses propres cartes : aucun service de cartographie ne voit le trajet de tes colis. Sans compte, un colis est oublié 30 jours après son arrivée. Chaque ligne de code est publique.
 
-Peek est indépendant des transporteurs qu’il consulte et des assistants avec lesquels il fonctionne. Leurs noms appartiennent à leurs propriétaires respectifs.
+Peek est indépendant des transporteurs et des boutiques qu’il consulte et des assistants avec lesquels il fonctionne. Leurs noms appartiennent à leurs propriétaires respectifs.
 ```
 
 (2706 characters)

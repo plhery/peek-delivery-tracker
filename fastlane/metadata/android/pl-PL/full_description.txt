@@ -1,0 +1,23 @@
+Gdzie jest moja paczka?
+
+Wklej numer przesyłki, link od przewoźnika albo cały e-mail o wysyłce. Peek ustali, który z ponad 5500 przewoźników ma paczkę, i pokaże jej podróż na mapie, każdy skan i dzień, w którym powinna dotrzeć.
+
+Bez konta. Bez reklam.
+
+Czy dowiem się, gdy ruszy? Tak, z kontem i bez. Ta wersja nie zawiera bibliotek Google: jeśli masz na telefonie aplikację UnifiedPush, taką jak ntfy, powiadomienia przychodzą przez nią; bez niej Peek sprawdza nowości mniej więcej co 15 minut. W sekcji Ustawienia › Powiadomienia widać, który sposób jest używany. Zaloguj się przez Google albo kodem wysłanym e-mailem, żeby wybrać, o czym Peek cię powiadamia, i dostać e-mail, gdy paczka dotrze.
+
+Kiedy naprawdę dotrze? Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze.
+
+Czy muszę wklejać każdy numer? Nie. Wystarczy raz połączyć Amazon, Temu, AliExpress, eBay lub Shein, a zamówienia będą się dodawać same. Logujesz się bezpośrednio na stronie sklepu, a Peek nigdy nie widzi twojego hasła. Z kontem możesz też przekazać e-mail o wysyłce na swój adres Peek albo zostawić to Claude, ChatGPT lub Gemini.
+
+Śledzisz więcej niż jedną? Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na telefonie i w przeglądarce, pod adresem peektracker.com. Widżet pokazuje twoje dostawy na ekranie głównym.
+
+Ktoś jeszcze na nią czeka? Udostępnij link do strony paczki. Żeby ją otworzyć, nie trzeba aplikacji ani konta. Zapakuj ją na prezent, a to, co jest w środku, pozostanie niespodzianką aż do doręczenia.
+
+Z kontem każda dostawa liczy się w twoim paszporcie, a za niektóre dostajesz znaczek. Porównuj paszporty ze znajomymi; twoje paczki pozostają prywatne.
+
+Bez reklam i bez sprzedawania danych. Peek sam rysuje swoje mapy: żaden serwis z mapami nie widzi, którędy jadą twoje paczki. O paczce śledzonej bez konta Peek zapomina 30 dni po jej doręczeniu.
+
+Wersja z Google Play potrafi też zeskanować kod kreskowy z etykiety; ta nie ma skanera i nie prosi o dostęp do aparatu.
+
+Peek jest niezależny od przewoźników i sklepów, których dane odczytuje, i od asystentów, z którymi współpracuje. Ich nazwy należą do odpowiednich właścicieli.

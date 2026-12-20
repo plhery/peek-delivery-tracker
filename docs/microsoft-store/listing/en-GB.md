@@ -31,10 +31,10 @@ WILL I KNOW WHEN IT MOVES?
 Yes, account or not: a Windows notification tells you, and a badge on Peek’s taskbar icon waits until you look. Sign in to choose how much Peek tells you (every scan, the important steps or delivery only) and to get an email when it arrives.
 
 WHEN WILL IT REALLY ARRIVE?
-Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen. Right at least 7 times in 10, or it says nothing.
+Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen.
 
 DO I HAVE TO PASTE EVERY NUMBER?
-Not with an account: forward the shipping email to your Peek address and Peek adds the parcel, or leave it to your AI assistant. Account or not, share a number or a tracking link to Peek from another app, or right-click Peek on the taskbar to add a parcel or paste a tracking number.
+Not with an account: connect your shops in Peek’s phone app and your orders show up here too, forward the shipping email to your Peek address, or leave it to your AI assistant. Account or not, share a number or a tracking link to Peek from another app, or right-click Peek on the taskbar to add a parcel or paste a tracking number.
 
 TRACKING MORE THAN ONE?
 Your parcels and orders share one list, the next to arrive on top, riding on its map. With an account, the same list is on your PC, on your phone and on the web. Sign in with Google, Apple or a code sent by email.
@@ -53,10 +53,10 @@ ALSO IN THE BOX
 PRIVATE AND OPEN SOURCE
 No ads, and no data sold. Peek draws its own maps, so no map service sees where your parcels travel. A parcel followed without an account is forgotten 30 days after it arrives. Every line of code is public.
 
-Peek is independent of the carriers it reads and the assistants it works with. Their names belong to their owners.
+Peek is independent of the carriers and shops it reads and the assistants it works with. Their names belong to their owners.
 ```
 
-(2373 characters)
+(2363 characters)
 
 ## Product features
 

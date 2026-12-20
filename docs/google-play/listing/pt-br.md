@@ -31,10 +31,10 @@ VOU SABER QUANDO ELA SE MEXER?
 Sim, com ou sem conta. Entre para escolher o quanto o Peek avisa (cada movimentação, as etapas importantes ou só a entrega) e para receber um e-mail quando ela chegar.
 
 QUANDO CHEGA DE VERDADE?
-As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega. Acerta pelo menos 7 em cada 10 vezes, ou não diz nada.
+As transportadoras dão uma data, ou nenhuma. O Peek IA adiciona a própria estimativa quando tem uma pista forte: um horário, um dia mais provável ou que hoje não chega.
 
 TENHO QUE COLAR CADA CÓDIGO?
-Com uma conta, não: encaminhe o e-mail de envio para o seu endereço Peek e o Peek adiciona a encomenda, ou deixe isso com o Claude, o ChatGPT ou o Gemini.
+Não. Conecte Amazon, Temu, AliExpress, eBay ou Shein uma só vez, e seus pedidos entram na lista sozinhos. Você faz login na página da própria loja, e o Peek nunca vê sua senha. Com uma conta, você também pode encaminhar o e-mail de envio para o seu endereço Peek ou deixar isso com o Claude, o ChatGPT ou o Gemini.
 
 RASTREANDO MAIS DE UMA?
 Todas ficam numa só lista, com a próxima a chegar no topo, seguindo no mapa. Com uma conta, a mesma lista aparece no seu celular e na web, em peektracker.com.
@@ -54,7 +54,7 @@ TAMBÉM VEM NA CAIXA
 PRIVADO E DE CÓDIGO ABERTO
 Sem anúncios e sem venda de dados. O Peek desenha os próprios mapas, então nenhum serviço de mapas vê por onde suas encomendas passam. Uma encomenda acompanhada sem conta é esquecida 30 dias depois de chegar. Cada linha de código está no GitHub: github.com/plhery/peek-delivery-tracker
 
-O Peek é independente das transportadoras que consulta e dos assistentes com os quais funciona. Os nomes pertencem aos respectivos donos.
+O Peek é independente das transportadoras e das lojas que consulta e dos assistentes com os quais funciona. Os nomes pertencem aos respectivos donos.
 ```
 
-(2464 characters)
+(2581 characters)

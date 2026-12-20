@@ -31,10 +31,10 @@ ERFAHRE ICH, WENN SICH ETWAS TUT?
 Ja, mit oder ohne Konto: Eine Windows-Benachrichtigung sagt es dir, und eine Markierung am Peek-Symbol in der Taskleiste wartet, bis du nachschaust. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur die Zustellung), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
 
 WANN KOMMT ES WIRKLICH AN?
-Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 7 von 10 Fällen richtig oder sagt gar nichts.
+Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.
 
 MUSS ICH JEDE NUMMER EINFÜGEN?
-Nicht mit Konto: Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es deinem KI-Assistenten. Mit oder ohne Konto kannst du eine Nummer oder einen Tracking-Link aus einer anderen App mit Peek teilen oder mit der rechten Maustaste auf Peek in der Taskleiste klicken, um ein Paket hinzuzufügen oder eine Sendungsnummer einzufügen.
+Nicht mit Konto: Verbinde deine Shops in der Peek-App auf deinem Smartphone, und deine Bestellungen erscheinen auch hier. Du kannst auch die Versandmail an deine Peek-Adresse weiterleiten oder es deinem KI-Assistenten überlassen. Mit oder ohne Konto kannst du eine Nummer oder einen Tracking-Link aus einer anderen App mit Peek teilen oder mit der rechten Maustaste auf Peek in der Taskleiste klicken, um ein Paket hinzuzufügen oder eine Sendungsnummer einzufügen.
 
 MEHR ALS EIN PAKET UNTERWEGS?
 Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem PC, deinem Smartphone und im Web. Melde dich mit Google, Apple oder einem Code per E-Mail an.
@@ -53,10 +53,10 @@ AUSSERDEM IM PAKET
 PRIVAT UND OPEN SOURCE
 Keine Werbung, kein Verkauf von Daten. Die Karten zeichnet Peek selbst, also sieht kein Kartendienst, wohin deine Pakete reisen. Ohne Konto wird ein Paket 30 Tage nach der Ankunft vergessen. Jede Zeile Code ist öffentlich.
 
-Peek ist unabhängig von den Paketdiensten, deren Sendungsverfolgung die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
+Peek ist unabhängig von den Paketdiensten und Shops, deren Daten die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
 ```
 
-(2862 characters)
+(2841 characters)
 
 ## Product features
 

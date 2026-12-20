@@ -39,10 +39,10 @@ EST-CE QUE JE SAURAI QUAND IL BOUGE ?
 Oui, avec ou sans compte. Connecte-toi pour choisir quand Peek te prévient (à chaque scan, aux étapes importantes ou seulement à la livraison) et pour recevoir un e-mail à son arrivée.
 
 QUAND ARRIVERA-T-IL VRAIMENT ?
-Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui. Il voit juste au moins 7 fois sur 10, ou il ne dit rien.
+Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui.
 
 FAUT-IL COLLER CHAQUE NUMÉRO ?
-Pas si tu as un compte : transfère l’e-mail d’expédition à ton adresse Peek et Peek ajoute le colis, ou laisse faire Claude, ChatGPT ou Gemini.
+Non. Connecte une fois Amazon, Temu, AliExpress, eBay ou Shein, et tes commandes s’ajoutent toutes seules. Tu t’identifies directement sur la page de la boutique, et Peek ne voit jamais ton mot de passe. Avec un compte, tu peux aussi transférer l’e-mail d’expédition à ton adresse Peek, ou laisser faire Claude, ChatGPT ou Gemini.
 
 TU EN SUIS PLUSIEURS ?
 Ils sont tous dans une seule liste, le prochain à arriver tout en haut, sur sa carte. Avec un compte, tu retrouves la même liste sur ton iPhone et sur le web, à l’adresse peektracker.com.
@@ -62,7 +62,7 @@ AUSSI DANS LE COLIS
 VIE PRIVÉE ET OPEN SOURCE
 Pas de pub, et aucune donnée vendue. Peek dessine ses propres cartes : aucun service de cartographie ne voit le trajet de tes colis. Sans compte, un colis est oublié 30 jours après son arrivée. Chaque ligne de code est sur GitHub : github.com/plhery/peek-delivery-tracker
 
-Peek est indépendant des transporteurs qu’il consulte et des assistants avec lesquels il fonctionne. Leurs noms appartiennent à leurs propriétaires respectifs.
+Peek est indépendant des transporteurs et des boutiques qu’il consulte et des assistants avec lesquels il fonctionne. Leurs noms appartiennent à leurs propriétaires respectifs.
 ```
 
 ## Keywords

@@ -31,10 +31,10 @@ CZY DOWIEM SIĘ, GDY RUSZY?
 Tak, z kontem i bez. Zaloguj się, żeby wybrać, o czym Peek cię powiadamia (każdy skan, ważne etapy albo tylko doręczenie), i dostać e-mail, gdy paczka dotrze.
 
 KIEDY NAPRAWDĘ DOTRZE?
-Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze. Trafia co najmniej 7 razy na 10 albo nic nie mówi.
+Przewoźnicy podają datę albo nie podają żadnej. Peek AI dodaje własną prognozę, gdy ma mocną wskazówkę: godzinę, bardziej prawdopodobny dzień albo to, że dziś nie dotrze.
 
 CZY MUSZĘ WKLEJAĆ KAŻDY NUMER?
-Nie, jeśli masz konto. Przekaż e-mail o wysyłce na swój adres Peek, a Peek doda przesyłkę. Możesz też zostawić to Claude, ChatGPT lub Gemini.
+Nie. Wystarczy raz połączyć Amazon, Temu, AliExpress, eBay lub Shein, a zamówienia będą się dodawać same. Logujesz się bezpośrednio na stronie sklepu, a Peek nigdy nie widzi twojego hasła. Z kontem możesz też przekazać e-mail o wysyłce na swój adres Peek albo zostawić to Claude, ChatGPT lub Gemini.
 
 ŚLEDZISZ WIĘCEJ NIŻ JEDNĄ?
 Wszystkie trafiają na jedną listę: najbliższa jest na górze i podróżuje na swojej mapie. Z kontem masz tę samą listę na telefonie i w przeglądarce, pod adresem peektracker.com.
@@ -54,7 +54,7 @@ W PACZCE ZNAJDZIESZ TEŻ
 PRYWATNIE I Z OTWARTYM KODEM
 Bez reklam i bez sprzedawania danych. Peek sam rysuje swoje mapy: żaden serwis z mapami nie widzi, którędy jadą twoje paczki. O paczce śledzonej bez konta Peek zapomina 30 dni po jej doręczeniu. Każda linijka kodu jest na GitHubie: github.com/plhery/peek-delivery-tracker
 
-Peek jest niezależny od przewoźników, których dane odczytuje, i od asystentów, z którymi współpracuje. Ich nazwy należą do odpowiednich właścicieli.
+Peek jest niezależny od przewoźników i sklepów, których dane odczytuje, i od asystentów, z którymi współpracuje. Ich nazwy należą do odpowiednich właścicieli.
 ```
 
-(2302 characters)
+(2419 characters)

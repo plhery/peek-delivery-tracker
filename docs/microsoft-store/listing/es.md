@@ -31,10 +31,10 @@ No hace falta cuenta. Sin anuncios.
 Sí, con cuenta o sin ella: te avisa una notificación de Windows, y un distintivo en el icono de Peek en la barra de tareas espera a que lo mires. Inicia sesión para elegir cuánto te avisa Peek (cada escaneo, los pasos importantes o solo la entrega) y para recibir un correo cuando llegue.
 
 ¿CUÁNDO LLEGARÁ DE VERDAD?
-Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará. Acierta al menos 7 de cada 10 veces, o no dice nada.
+Los transportistas dan una fecha, o ninguna. Peek IA añade su propia estimación cuando tiene una pista clara: una hora, un día más probable o que hoy no llegará.
 
 ¿TENGO QUE PEGAR CADA NÚMERO?
-Con una cuenta, no. Reenvía el correo de envío a tu dirección de Peek y Peek añade el paquete, o deja que lo haga tu asistente de IA. Con cuenta o sin ella, comparte un número o un enlace de seguimiento con Peek desde otra app, o haz clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento.
+Con una cuenta, no. Conecta tus tiendas en la app Peek de tu móvil y tus pedidos aparecerán también aquí, reenvía el correo de envío a tu dirección de Peek o deja que se encargue tu asistente de IA. Con cuenta o sin ella, comparte un número o un enlace de seguimiento con Peek desde otra app, o haz clic derecho en Peek en la barra de tareas para añadir un paquete o pegar un número de seguimiento.
 
 ¿SIGUES MÁS DE UNO?
 Van todos en una sola lista, con el siguiente en llegar arriba y su viaje en el mapa. Con una cuenta tienes la misma lista en tu PC, en tu móvil y en la web. Inicia sesión con Google, Apple o un código que te llega por correo.
@@ -53,10 +53,10 @@ TAMBIÉN VIENE EN LA CAJA
 PRIVADO Y DE CÓDIGO ABIERTO
 Ni anuncios ni venta de datos. Peek dibuja sus propios mapas: ningún servicio de mapas ve el trayecto de tus paquetes. Sin cuenta, un paquete se olvida 30 días después de llegar. Todo el código es público.
 
-Peek es independiente de los transportistas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
+Peek es independiente de los transportistas y las tiendas que consulta y de los asistentes con los que funciona. Sus nombres pertenecen a sus respectivos propietarios.
 ```
 
-(2587 characters)
+(2581 characters)
 
 ## Product features
 

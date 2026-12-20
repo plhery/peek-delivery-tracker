@@ -37,10 +37,10 @@ ERFAHRE ICH, WENN SICH ETWAS TUT?
 Ja, mit oder ohne Konto. Melde dich an, um zu wählen, wie viel Peek dir meldet (jeden Scan, wichtige Schritte oder nur die Zustellung), und um eine E-Mail zu bekommen, wenn das Paket angekommen ist.
 
 WANN KOMMT ES WIRKLICH AN?
-Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird. Peek AI liegt in mindestens 7 von 10 Fällen richtig oder sagt gar nichts.
+Paketdienste nennen ein Datum oder gar keins. Peek AI ergänzt eine eigene Schätzung, wenn es einen starken Hinweis gibt: eine Uhrzeit, einen wahrscheinlicheren Tag oder dass es heute nichts wird.
 
 MUSS ICH JEDE NUMMER EINFÜGEN?
-Nicht mit Konto. Leite die Versandmail an deine Peek-Adresse weiter, und Peek fügt das Paket hinzu. Oder überlass es Claude, ChatGPT oder Gemini.
+Nein. Verbinde Amazon, Temu, AliExpress, eBay oder Shein einmal, und deine Bestellungen kommen von selbst dazu. Du meldest dich direkt auf der Seite des Shops an, und Peek sieht dein Passwort nie. Mit Konto kannst du auch die Versandmail an deine Peek-Adresse weiterleiten oder es Claude, ChatGPT oder Gemini überlassen.
 
 MEHR ALS EIN PAKET UNTERWEGS?
 Alle stehen in einer Liste. Was als Nächstes ankommt, steht ganz oben und reist auf seiner eigenen Karte. Mit einem Konto hast du dieselbe Liste auf deinem iPhone und im Web unter peektracker.com.
@@ -60,7 +60,7 @@ AUSSERDEM IM PAKET
 PRIVAT UND OPEN SOURCE
 Keine Werbung, kein Verkauf von Daten. Die Karten zeichnet Peek selbst, also sieht kein Kartendienst, wohin deine Pakete reisen. Ohne Konto wird ein Paket 30 Tage nach der Ankunft vergessen. Jede Zeile Code liegt auf GitHub: github.com/plhery/peek-delivery-tracker
 
-Peek ist unabhängig von den Paketdiensten, deren Sendungsverfolgung die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
+Peek ist unabhängig von den Paketdiensten und Shops, deren Daten die App abfragt, und von den Assistenten, mit denen sie zusammenarbeitet. Die Namen gehören den jeweiligen Inhabern.
 ```
 
 ## Keywords

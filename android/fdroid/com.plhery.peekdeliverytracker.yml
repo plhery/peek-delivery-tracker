@@ -27,6 +27,8 @@ Description: |-
 
   Will I know when it arrives? Peek notifies you when a package moves. This build has no Google libraries: with a UnifiedPush distributor such as ntfy on the phone, notifications come through it; without one, Peek checks for news about every 15 minutes. Settings › Notifications says which one is in use. Sign in with Google or a code sent to your email, and an email can tell you it has arrived too.
 
+  Do I have to paste every number? No. Connect Amazon, Temu, AliExpress, eBay, or Shein once, and your orders add themselves. You sign in on the shop’s own page, and Peek never sees your password. With an account, you can also forward the shipping email to your Peek address.
+
   Running your own copy of Peek's server? Choose it in Settings › Account & data › Advanced › Server, or under the sign-in.
 
   Following more than one? They share one list, the next to arrive on top, riding on its map. With an account, the same list is on your phone and on the web at peektracker.com. A widget keeps your deliveries on the home screen.
@@ -39,4 +41,4 @@ Description: |-
 
   The Google Play build can also scan the barcode on a label; this one has no scanner and asks for no camera.
 
-  Peek is independent of the carriers it reads. Their names belong to their owners.
+  Peek is independent of the carriers and shops it reads. Their names belong to their owners.

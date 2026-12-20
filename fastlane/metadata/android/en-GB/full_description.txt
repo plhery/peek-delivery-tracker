@@ -1,0 +1,23 @@
+Where’s my parcel?
+
+Paste a tracking number, a carrier link or a whole shipping email. Peek figures out which of 5,500+ carriers has the parcel and shows its journey on a map, every scan and the day it should arrive.
+
+No account needed. No ads.
+
+Will I know when it moves? Yes, account or not. This build has no Google libraries: with a UnifiedPush distributor such as ntfy on the phone, notifications come through it; without one, Peek checks for news about every 15 minutes. Settings › Notifications says which one is in use. Sign in with Google or a code sent to your email to choose how much Peek tells you, and to get an email when it arrives.
+
+When will it really arrive? Carriers give a date, or none. Peek AI adds its own estimate when it has a strong hint: an hour, a likelier day, or that today won’t happen.
+
+Do I have to paste every number? No. Connect Amazon, Temu, AliExpress, eBay or Shein once, and your orders add themselves. You sign in on the shop’s own page, and Peek never sees your password. With an account, you can also forward the shipping email to your Peek address, or leave it to Claude, ChatGPT or Gemini.
+
+Following more than one? They share one list, the next to arrive on top, riding on its map. With an account, the same list is on your phone and on the web at peektracker.com. A widget keeps your deliveries on the home screen.
+
+Someone else waiting for it? Share the parcel’s page with a link. They need no app and no account. Wrap it as a gift, and what’s inside stays a surprise until it arrives.
+
+With an account, every delivery counts in your passport, and some earn a stamp. Compare passports with friends; your parcels stay private.
+
+Peek shows no ads and sells no data. It draws its own maps, so no map service sees where your parcels travel. A parcel followed without an account is forgotten 30 days after it arrives.
+
+The Google Play build can also scan the barcode on a label; this one has no scanner and asks for no camera.
+
+Peek is independent of the carriers and shops it reads and the assistants it works with. Their names belong to their owners.

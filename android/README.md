@@ -278,8 +278,10 @@ own scripts carry. The build is reproducible: the catalog ships the APK on GitHu
 copied over. So an installation from the catalog and one from this repository update from each other, and the APK the
 script publishes has to be that build: a clean checkout of the commit, built with JDK 21 by the command above, which
 adds only the upload key's properties, or the catalog skips the release. The script puts it on GitHub before it pushes the source tag the
-catalog follows. The catalog's listing is in the repository's `fastlane/metadata/android/en-US`, where each release
-adds what is new in `changelogs/<versionCode>.txt`. The same build here:
+catalog follows. The catalog's listing is in the repository's `fastlane/metadata/android`, in each of the app's
+languages, with the phone pictures Google Play shows. Each release adds what is new to
+`en-US/changelogs/<versionCode>.txt`. The script puts the same texts and pictures in this repository's index.
+The same build here:
 
 ```sh
 ./gradlew :app:assembleFdroidRelease -Ppeek.releaseXcconfig=fdroid/release.xcconfig

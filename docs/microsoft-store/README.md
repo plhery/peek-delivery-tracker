@@ -37,8 +37,11 @@ sharing from other apps and a widget, and no URL, which the description can't ho
 says “package”, `en-GB.md` “parcel”. The title, Peek: Package Delivery Tracker, is the name
 reserved in Partner Center, the same in every language, and the package's display name.
 
-The screenshots, 1920 × 1080, are the demo with its bar hidden, six in each language: the list, a
-parcel's page, the opened map, Peek AI, the passport and the Add sheet.
+The screenshots, 1920 × 1080, are store frames as on the other stores, eight in each language: a
+headline above the app's window, which shows the demo with its bar hidden. They are the first
+screen, the list, the Add sheet, Peek AI, the notifications, the passport, the map and the widget.
+The window's frame and the notifications are drawn. The English (United States) ones say “package”
+where the English (United Kingdom) ones say “parcel”.
 
 ## App details
 

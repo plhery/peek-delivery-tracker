@@ -78,6 +78,17 @@ fi
 mkdir -p "$dir/metadata/$app/en-US" "$dir/older" "$dir/config"
 cp "$android/../public/icons/icon-512.png" "$dir/icon.png"
 cp "$android/../public/icons/icon-512.png" "$dir/metadata/$app/en-US/icon.png"
+# The catalog's listing in each language too, its pictures included. English keeps the entry's own text, which says which
+# older copies to uninstall first.
+for listing in "$android"/../fastlane/metadata/android/*/; do
+  locale=$(basename "$listing")
+  mkdir -p "$dir/metadata/$app/$locale"
+  if [ "$locale" != en-US ]; then
+    cp "$listing"/*.txt "$dir/metadata/$app/$locale/"
+  fi
+  rm -rf "${dir:?}/metadata/$app/$locale/phoneScreenshots" "${dir:?}/repo/$app/$locale/phoneScreenshots"
+  cp -R "$listing/images/phoneScreenshots" "$dir/metadata/$app/$locale/"
+done
 find "$dir/repo" -maxdepth 1 -name "${app}_*.apk" ! -name "${app}_$code.apk" -exec mv {} "$dir/older/" \;
 cp "$apk" "$dir/repo/${app}_$code.apk"
 cp "$android/fdroid/$app.yml" "$dir/metadata/$app.yml"

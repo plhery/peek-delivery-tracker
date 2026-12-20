@@ -31,10 +31,10 @@ SAPRÒ QUANDO SI MUOVE?
 Sì, con o senza account: te lo dice una notifica di Windows, e un badge sull’icona di Peek nella barra delle applicazioni aspetta che tu dia un’occhiata. Accedi per scegliere quanto ti dice Peek (ogni scansione, i passaggi importanti o solo la consegna) e per ricevere un’e-mail quando arriva.
 
 QUANDO ARRIVA DAVVERO?
-I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà. Ci prende almeno 7 volte su 10, altrimenti non dice niente.
+I corrieri danno una data, o nessuna. Peek IA aggiunge la sua stima quando c’è un indizio solido: un’ora, un giorno più probabile, o che oggi non arriverà.
 
 DEVO INCOLLARE OGNI NUMERO?
-Con un account no: inoltra l’e-mail di spedizione al tuo indirizzo Peek e Peek aggiunge il pacco, oppure lascia fare al tuo assistente IA. Con o senza account, condividi con Peek un numero o un link di tracciamento da un’altra app, oppure fai clic destro su Peek nella barra delle applicazioni per aggiungere un pacco o incollare un numero di tracciamento.
+Con un account no: collega i tuoi negozi nell’app Peek sul telefono e i tuoi ordini compaiono anche qui, inoltra l’e-mail di spedizione al tuo indirizzo Peek, oppure lascia fare al tuo assistente IA. Con o senza account, condividi con Peek un numero o un link di tracciamento da un’altra app, oppure fai clic destro su Peek nella barra delle applicazioni per aggiungere un pacco o incollare un numero di tracciamento.
 
 NE SEGUI PIÙ DI UNO?
 Stanno tutti in una lista sola: in cima il prossimo ad arrivare, in viaggio sulla sua mappa. Con un account ritrovi la stessa lista sul tuo PC, sul tuo telefono e sul web. Accedi con Google, Apple o un codice ricevuto via e-mail.
@@ -53,10 +53,10 @@ NELLA SCATOLA TROVI ANCHE
 PRIVATO E OPEN SOURCE
 Niente pubblicità e nessun dato venduto. Peek disegna da sé le sue mappe: nessun servizio di mappe vede il viaggio dei tuoi pacchi. Senza account, un pacco viene dimenticato 30 giorni dopo l’arrivo. Ogni riga di codice è pubblica.
 
-Peek è indipendente dai corrieri che consulta e dagli assistenti con cui funziona. I loro nomi appartengono ai rispettivi proprietari.
+Peek è indipendente dai corrieri e dai negozi che consulta e dagli assistenti con cui funziona. I loro nomi appartengono ai rispettivi proprietari.
 ```
 
-(2543 characters)
+(2530 characters)
 
 ## Product features
 

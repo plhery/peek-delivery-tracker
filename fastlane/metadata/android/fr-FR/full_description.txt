@@ -1,0 +1,23 @@
+Où est mon colis ?
+
+Colle un numéro de suivi, un lien de transporteur ou tout un e-mail d’expédition. Peek trouve quel transporteur a le colis parmi plus de 5 500, et te montre son trajet sur une carte, chaque scan et le jour où il devrait arriver.
+
+Pas besoin de compte. Pas de pub.
+
+Est-ce que je saurai quand il bouge ? Oui, avec ou sans compte. Cette version ne contient aucune bibliothèque Google : avec une app UnifiedPush comme ntfy sur le téléphone, les notifications passent par elle ; sans elle, Peek vérifie les nouvelles environ toutes les 15 minutes. Réglages › Notifications indique ce qui est utilisé. Connecte-toi avec Google ou un code reçu par e-mail pour choisir quand Peek te prévient, et pour recevoir un e-mail à son arrivée.
+
+Quand arrivera-t-il vraiment ? Les transporteurs donnent une date, ou aucune. Peek IA ajoute sa propre estimation quand il a un indice solide : une heure, un jour plus probable, ou que ce ne sera pas aujourd’hui.
+
+Faut-il coller chaque numéro ? Non. Connecte une fois Amazon, Temu, AliExpress, eBay ou Shein, et tes commandes s’ajoutent toutes seules. Tu t’identifies directement sur la page de la boutique, et Peek ne voit jamais ton mot de passe. Avec un compte, tu peux aussi transférer l’e-mail d’expédition à ton adresse Peek, ou laisser faire Claude, ChatGPT ou Gemini.
+
+Tu en suis plusieurs ? Ils sont tous dans une seule liste, le prochain à arriver tout en haut, sur sa carte. Avec un compte, tu retrouves la même liste sur ton téléphone et sur le web, à l’adresse peektracker.com. Un widget affiche tes livraisons sur l’écran d’accueil.
+
+Quelqu’un d’autre l’attend ? Partage la page du colis avec un lien : pas besoin d’app ni de compte pour l’ouvrir. Emballe-le en cadeau, et son contenu reste une surprise jusqu’à son arrivée.
+
+Avec un compte, chaque livraison compte dans ton passeport, et certaines te rapportent un timbre. Compare ton passeport avec tes amis ; tes colis restent privés.
+
+Pas de pub, et aucune donnée vendue. Peek dessine ses propres cartes : aucun service de cartographie ne voit le trajet de tes colis. Sans compte, un colis est oublié 30 jours après son arrivée.
+
+La version Google Play peut aussi scanner le code-barres d’une étiquette ; celle-ci n’a pas de scanner et ne demande pas l’accès à l’appareil photo.
+
+Peek est indépendant des transporteurs et des boutiques qu’il consulte et des assistants avec lesquels il fonctionne. Leurs noms appartiennent à leurs propriétaires respectifs.

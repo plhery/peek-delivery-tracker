@@ -32,7 +32,7 @@ Deppon's tracker returns Chinese scan descriptions alongside operation codes (su
 | `您的订单已被收件员揽收` | Courier collected your parcel at the named Deppon branch. | "Received by carrier" |
 | `库存中` | Held in branch inventory between legs or awaiting dispatch or delivery. | "In transit" |
 | `清关中` | Undergoing customs clearance on cross-border shipments. | "At customs" |
-| `快件交给…，今日将为您派送` (`SENT_SCAN`, `MANAGER_ASSIGN`) | Handed to the local Deppon courier for delivery today. | "Out for delivery" |
+| `快件交给…，今日将为您派送` (`MANAGER_ASSIGN`) | Handed to the local Deppon courier for delivery today. | "Out for delivery" |
 | `已签收` / `代收点签收` | Signed for by the recipient or a collection point. | "Delivered" |
 
 **Times and omitted details.** Deppon returns timestamps with China time or local wall-clock times. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. For privacy, Peek strips everything after `签收人:`, `收件人:` and `联系电话:` as well as Chinese 11-digit mobile numbers. When Deppon supplies a delivery forecast, Peek shows it as the expected delivery date (and drops it once delivered or returned); Peek shows no weight, dimensions or pickup point.
@@ -63,9 +63,9 @@ As read on 18 December 2026, Deppon's [homepage](https://www.deppon.com/) and [O
 ## Track a Deppon parcel with Peek
 
 - **A `DPK` waybill:** Paste your 15-character code (for example `DPK482917360514`, invented) into [Peek](/). Peek shows "Detected carrier" for Deppon straight away and queries Deppon directly.
-- **Another 8–20 character Deppon waybill:** Paste it into Peek, tap "Change" (or "Change carrier" once added) and choose **Deppon** (searching `德邦` or `Deppon Express` also finds it). Peek can track 8 to 20 letters and digits at Deppon; for any other number it says "Deppon doesn’t issue numbers like this one". Peek has no dedicated Deppon link pattern, though a link carrying a `DPK` number still fills in that number — otherwise paste the waybill number alone.
+- **Another 8–20 character Deppon waybill:** Paste it into Peek, tap "Change" (or "Change carrier" once added) and choose **Deppon** (searching `德邦` or `Deppon Express` also finds it). Peek can track 8 to 20 letters and digits at Deppon; for any other number it says "Deppon doesn’t issue numbers like this one". A link from any site that carries a `DPK` number fills that number in; a link to any other Deppon waybill doesn't, so paste that number alone.
 
-Peek queries Deppon directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), newest-first Chinese scan events, and the expected delivery date when Deppon gives a forecast, while stripping personal names and Chinese mobile numbers for privacy. Peek shows no weight, dimensions or pickup point, and while Deppon's own tracker answers there is no "Open the Deppon website" button or "Get help from Deppon" link — you can look up your waybill directly on [deppon.com/orderTrack](https://www.deppon.com/orderTrack).
+Peek queries Deppon directly and shows the stage ("Label created", "Received by carrier", "In transit", "At customs", "Out for delivery", "Delivered"), newest-first Chinese scan events, and the expected delivery date when Deppon gives a forecast, while stripping personal names and Chinese mobile numbers for privacy. Peek shows no weight, dimensions or pickup point. While Deppon's own tracker answers, the parcel's page offers "Open the Deppon website" under the number; Peek has no "Get help from Deppon" link.
 
 While Deppon has no scans for your waybill yet, Peek shows "Waiting for Deppon". If Deppon still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Deppon yet."
 

@@ -750,7 +750,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "dao-tracking",
       "title": "DAO tracking: statuses, daoSHOP and missed deliveries",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -2366,7 +2366,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "e24metro-ca-tracking",
       "title": "E24 (Metro Supply Chain) tracking: numbers, statuses & help",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -3680,7 +3680,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "dao-sendungsverfolgung",
       "title": "DAO Sendungsverfolgung: Status, daoSHOP & Kontakt",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -5296,7 +5296,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "e24metro-ca-sendungsverfolgung",
       "title": "E24 (Metro Supply Chain) Sendungsverfolgung & Kontakt",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -6162,7 +6162,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "suivi-dao",
       "title": "Suivi DAO\u00a0: statuts, daoSHOP et livraisons manquées",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -7778,7 +7778,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "suivi-e24metro-ca",
       "title": "Suivi E24 (Metro Supply Chain)\u00a0: colis au Canada et aide",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -8660,7 +8660,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "tracciamento-dao",
       "title": "Tracciamento DAO: stati, daoSHOP e consegne mancate",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -10276,7 +10276,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "tracciamento-e24metro-ca",
       "title": "Tracciamento E24 (Metro Supply Chain): Canada e aiuto",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -11142,7 +11142,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "seguimiento-dao",
       "title": "Seguimiento DAO: estados, daoSHOP y entregas fallidas",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -12758,7 +12758,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "seguimiento-e24metro-ca",
       "title": "Seguimiento E24 (Metro Supply Chain): Canadá y ayuda",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -13656,7 +13656,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "seguimento-dao",
       "title": "Seguimento DAO: estados, daoSHOP e entregas falhadas",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -15272,7 +15272,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "rastreio-e24metro-ca",
       "title": "Rastreio E24 (Metro Supply Chain): Canadá e contactos",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -16114,7 +16114,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "dao-tracking",
       "title": "Rastreamento DAO: status, daoSHOP e entregas não realizadas",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -17722,7 +17722,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "e24metro-ca-tracking",
       "title": "Rastreamento E24 (Metro Supply Chain): entrega no Canadá",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -18588,7 +18588,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "sledzenie-dao",
       "title": "Śledzenie DAO: statusy, daoSHOP i nieudane doręczenia",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -20204,7 +20204,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "sledzenie-e24metro-ca",
       "title": "Śledzenie E24 (Metro Supply Chain): Kanada i kontakt",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -21848,7 +21848,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "dao-tracking",
       "title": "丹麦 DAO 物流查询：状态含义、daoSHOP 取件与派送未成功",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -23456,7 +23456,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "e24metro-ca",
       "slug": "e24metro-ca-tracking",
       "title": "E24（Metro Supply Chain）快递追踪：加拿大末端派送与客服",
-      "name": "E24",
+      "name": "Metro Supply Chain",
       "color": "#545859"
     },
     {
@@ -24700,7 +24700,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "dao-pakket-volgen",
       "title": "DAO pakket volgen: statussen, daoSHOP en gemiste bezorging",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -26096,7 +26096,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "dao-spor-pakke",
       "title": "DAO Track & Trace: find din pakke, daoSHOP og natlevering",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {
@@ -29956,7 +29956,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "catalog": "dao",
       "slug": "dao-urmarire-colet",
       "title": "Urmărire DAO Danemarca: coduri, statusuri și daoSHOP",
-      "name": "DAO",
+      "name": "dao",
       "color": "#e30613"
     },
     {

@@ -268,7 +268,7 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^CNBR\\d{11}$",
-        "confidence": "low"
+        "confidence": "high"
       },
       {
         "pattern": "^CNMEX\\d{10}$",

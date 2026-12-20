@@ -100180,34 +100180,25 @@
   },
   {
     "input": "CNBR00073258992",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "aliexpress",
+    "confidence": "high",
     "candidates": [
-      "aliexpress"
-    ],
-    "asked": [
       "aliexpress"
     ]
   },
   {
     "input": "CNBR00119503956",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "aliexpress",
+    "confidence": "high",
     "candidates": [
-      "aliexpress"
-    ],
-    "asked": [
       "aliexpress"
     ]
   },
   {
     "input": "CNBR00121186607",
-    "carrier": "unknown",
-    "confidence": "low",
+    "carrier": "aliexpress",
+    "confidence": "high",
     "candidates": [
-      "aliexpress"
-    ],
-    "asked": [
       "aliexpress"
     ]
   },

@@ -22345,7 +22345,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Bangkok",
     "tracking": {
       "mode": "automatic",
-      "adapter": "spx-th"
+      "adapter": "spx-th",
+      "recognitionRank": 594
     },
     "trackingUrlTemplate": "https://spx.co.th/track?{trackingNumber}",
     "linkRules": [
@@ -72367,9 +72368,7 @@ export const CARRIER_CAPABILITIES = {
         "pattern": "^XSECN\\d{10}YQ$",
         "confidence": "high"
       }
-    ],
-    "trackingUrlTemplate": "http://tms.xs-exp.com:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://tms.xs-exp.com:8082/trackIndex.htm"
+    ]
   },
   "zxsy": {
     "displayName": "ZXSY",

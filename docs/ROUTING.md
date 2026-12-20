@@ -601,7 +601,7 @@ and providers scan parcels across every time zone.
 | A universal provider alone answers for it (its carrier's own adapter did not answer beside it) | hourly, whoever waits for it; every 3 h once its newest scan is a day old; out for delivery today, every 15 min |
 | A universal provider answers beside the carrier's own partial answer, label or local clocks | the carrier's cadence; the providers every 15 min at most, an hour after a round that brought nothing new and 6 h after a second, every 3 h once its newest scan is a day old and the carrier's answer stays the same (below) |
 | PostNL | every 30 min, also after a failure and out for delivery |
-| A carrier whose catalog entry sets a refresh limit (`tracking.refresh`): after a handoff, the one it went to; else the stricter of the carrier filed and an earlier leg that answered last, as a check may ask both | no more often than its interval, counted from the run of its last check, out for delivery and on a manual refresh too: a refresh within it asks nothing; when it sets a shorter interval out for delivery (`outForDeliveryMinutes`: Poste Italiane's 10 minutes beside its 30), that one holds for a parcel out for delivery today; when it also sets a wait after a failure, that wait follows a failed check, counted the same way |
+| A carrier whose catalog entry sets a refresh limit (`tracking.refresh`): after a handoff, the one it went to; else the stricter of the carrier filed and an earlier leg that answered last, as a check may ask both | no more often than its interval, counted from the run of its last check, out for delivery too (a refresh by hand does not wait for it, below); when it sets a shorter interval out for delivery (`outForDeliveryMinutes`: Poste Italiane's 10 minutes beside its 30), that one holds for a parcel out for delivery today; when it also sets a wait after a failure, that wait follows a failed check, counted the same way |
 | Registered or accepted, no new event for 12 h (from when it was added) | hourly around the clock; manual refresh still allowed |
 | No new event for 48 h (from when it was added) | hourly around the clock; manual refresh still allowed |
 | Pending or registered, no new event for 7 days (from when it was added), or after 12 failed checks in a row (`consecutive_failures`), whether a source answered for it before or not, not expected today | every 6 h, whoever waits for it; opening a link checks it hourly; manual refresh still allowed |
@@ -638,8 +638,11 @@ ask it for all of its parcels at once. Copies of one number open together and sh
 as Royal Mail, fails every parcel alike while that browser is down or times out: once it
 fails that way in a run, the run's other checks take the same failure without asking it.
 
-Cooldowns use the persisted `last_synced_at` and `sync_status`, so restarts and repeated
-Refresh taps don't bypass them. New or reconfigured parcels are checked at once. So, at the
+Cooldowns use the persisted `last_synced_at` and `sync_status`, so restarts don't bypass them.
+A refresh by hand waits for none of them: it checks every parcel whose last check is 2 minutes
+old, whatever its carrier's interval, the wait after a failed check or routing's next check
+(`refreshDueAt`), and leaves one checked more recently as it is. An account asks at most 12
+refreshes in 5 minutes, and each carrier's own pacing keeps its total. New or reconfigured parcels are checked at once. So, at the
 next run, is a parcel a provider just filed under a carrier with an adapter of its own that
 the check did not ask (an Add preflight's history skips confirming it), or one filed under no
 carrier whose provider relays only a label naming such a carrier, when that carrier needs no
@@ -742,7 +745,7 @@ parcel page does. So do the apps' lists and pages of the parcels followed withou
 again from 2 seconds on while it is checked ([DeviceParcels.swift](../ios/PeekDeliveryTracker/DeviceParcels.swift),
 [DeviceParcels.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/DeviceParcels.kt), [ParcelLinks.swift](../ios/PeekDeliveryTracker/ParcelLinks.swift), [ParcelLinks.kt](../android/core/src/main/kotlin/com/plhery/peekdeliverytracker/core/ParcelLinks.kt)).
 A lookup's owner refreshing its page (`refresh=true` with the owner key) checks it before it is
-due, once its last check is 2 minutes old and its carrier's spacing allows.
+due, once its last check is 2 minutes old, as an account's refresh does.
 
 **Out for delivery**, the news is the delivery. A carrier's own adapter is cheap and as
 fresh as the carrier, so a parcel it answers for is checked every 2 minutes while it is on

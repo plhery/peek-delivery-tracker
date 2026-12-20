@@ -784,7 +784,7 @@ describe('reading a parcel link', () => {
     }
   });
 
-  it('checks the owner\u2019s lookup before it is due when the owner refreshes, as often as allowed', async () => {
+  it('checks the owner\u2019s lookup before it is due when the owner refreshes, at most every 2 minutes', async () => {
     vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-10-02T10:35:00Z') });
     const refresh = (key: string | null = ownerKey, ip = nextIp()) => read(new NextRequest(`https://delivery.example/api/public/parcels/${linkId}?refresh=true`, {
       headers: { 'x-real-ip': ip, ...(key ? { 'x-parcel-key': key } : {}) },
@@ -800,13 +800,24 @@ describe('reading a parcel link', () => {
     expect(wake).toHaveBeenCalledOnce();
     expect((await asked.json()).checkQueued).toBe(true);
 
-    // Not a viewer, nor within two minutes of the last check, nor while the carrier spaces its checks out, nor archived.
+    // While its carrier spaces out the checks nobody asked for, or its routing waits, the owner's refresh checks it all the same.
+    for (const parcel of [
+      { ...recent, carrier: 'usps' },
+      { ...recent, carrier_data: { routing: { version: 1, configured_carrier: 'dhl', next_check_at: '2026-10-02T10:50:00.000Z' } } },
+    ]) {
+      enqueue.mockClear();
+      find({ owner: true }, parcel);
+      expect((await (await refresh()).json()).checkQueued).toBe(true);
+      expect(enqueue).toHaveBeenCalledExactlyOnceWith({ packageId, reason: 'refresh' });
+    }
+
+    // Not a viewer, nor within two minutes of the last check, nor archived.
     enqueue.mockClear();
     find({ owner: false }, recent);
     expect(await (await refresh(null)).json()).not.toHaveProperty('checkQueued');
     for (const parcel of [
       { ...recent, last_synced_at: '2026-10-02T10:34:00+00:00' },
-      { ...recent, carrier_data: { routing: { version: 1, configured_carrier: 'dhl', next_check_at: '2026-10-02T10:50:00.000Z' } } },
+      { ...recent, carrier: 'usps', last_synced_at: '2026-10-02T10:33:30+00:00' },
       { ...recent, archived_at: '2026-10-02T08:00:00+00:00' },
       { ...recent, one_off: false, user_id: '51000000-0000-4000-a000-000000000005' },
     ]) {

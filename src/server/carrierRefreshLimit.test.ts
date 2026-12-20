@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { describe, expect, it, vi } from 'vitest';
 import { NoHistoryError, type CarrierResult } from 'universal-parcel-scraper';
 import type { SupabaseServiceClient } from './supabase';
-import { TrackingSyncService, trackingSyncDueAt } from './trackingSync';
+import { isRefreshDue, isTrackingSyncDue, refreshDueAt, TrackingSyncService, trackingSyncDueAt } from './trackingSync';
 import type { JsonObject } from './types';
 
 // A carrier's catalog limit (tracking.refresh.minMinutes) counts from the parcel's last check, whether or not
@@ -120,24 +120,37 @@ describe('a carrier asking for at most one check an hour, on the hourly cadences
   });
 });
 
-// A refresh by hand keeps the limit too, as it did for a carrier that also sets a wait after a failure: a Royal Mail
-// parcel refreshed 25 minutes after its last check asked Royal Mail again.
+// A refresh by hand asks the carrier once the parcel's last check is 2 minutes old, whatever the carrier's limit: a
+// USPS parcel refreshed 12 minutes after its last check, as USPS texted its owner a new scan, asked nothing until the
+// carrier's 30 minutes were up. Its limit spaces out the checks nobody asked for.
 describe('a refresh by hand within a carrier\'s own limit', () => {
-  it.each([['royal-mail', 60], ['china-post', 60], ['spring-gds', 30]])('does not ask %s again within its %i minutes', async (carrier, minutes) => {
+  it.each([['royal-mail', 60], ['china-post', 60], ['spring-gds', 30], ['usps', 30]])('asks %s again within its %i minutes, 2 minutes after the last check', async (carrier) => {
     const last = Date.parse('2026-09-09T10:00:00Z');
     const parcel: JsonObject = { id: 'refreshed', user_id: 'owner', carrier, tracking_number: 'LZ123456785CN', current_stage: 'in_transit',
       created_at: '2026-09-08T08:00:00Z', last_synced_at: new Date(last).toISOString(), sync_status: 'ok', archived_at: null,
       carrier_data: { last_update: '2026-09-09T09:00:00Z', routing: { version: 1, configured_carrier: carrier, last_event_at: '2026-09-09T09:00:00Z' } } };
-    const refresh = async (after: number) => {
+    const refresh = async (after: number, trigger: 'refresh' | 'opened' = 'refresh', checked: JsonObject = parcel) => {
       const fetch = vi.fn(async (): Promise<CarrierResult> => ({ status: 'in_transit', current_stage: 'in_transit', last_update: '2026-09-09T09:00:00Z' }));
-      const summary = await new TrackingSyncService(client([parcel]) as unknown as SupabaseServiceClient, { fetch }, null,
-        () => new Date(last + after * 60_000)).syncPackage(parcel, { trigger: 'refresh' });
+      const summary = await new TrackingSyncService(client([checked]) as unknown as SupabaseServiceClient, { fetch }, null,
+        () => new Date(last + after * 60_000)).syncPackage(checked, { trigger });
       return { checked: summary.checked, asked: fetch.mock.calls.length };
     };
-    expect(await refresh(minutes / 2)).toEqual({ checked: 0, asked: 0 });
-    expect(await refresh(minutes - 6)).toEqual({ checked: 0, asked: 0 });
-    // Counted from the run that made the last check, which lands a little into it, as a scheduled check counts it.
-    expect(await refresh(minutes - 5)).toEqual({ checked: 1, asked: 1 });
+    expect(await refresh(1.9)).toEqual({ checked: 0, asked: 0 });
+    expect(await refresh(2)).toEqual({ checked: 1, asked: 1 });
+    expect(await refresh(12)).toEqual({ checked: 1, asked: 1 });
+    // After a failed check, which waits longer still on the schedule.
+    expect(await refresh(2, 'refresh', { ...parcel, sync_status: 'error' })).toEqual({ checked: 1, asked: 1 });
+    // A check nobody asked for keeps the carrier's limit.
+    expect(await refresh(12, 'opened')).toEqual({ checked: 0, asked: 0 });
+  });
+
+  it('keeps 2 minutes between checks of a carrier that sets no limit, and asks a parcel never checked at once', async () => {
+    const at = (minutes: number) => new Date(Date.parse('2026-09-09T10:00:00Z') + minutes * 60_000);
+    const parcel: JsonObject = { carrier: 'fedex', last_synced_at: at(0).toISOString(), sync_status: 'ok' };
+    expect(isTrackingSyncDue(parcel, at(1))).toBe(true);
+    expect(isRefreshDue(parcel, at(1))).toBe(false);
+    expect(refreshDueAt(parcel)).toBe(at(2).getTime());
+    expect(isRefreshDue({ ...parcel, last_synced_at: null }, at(0))).toBe(true);
   });
 });
 

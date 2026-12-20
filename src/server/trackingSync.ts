@@ -580,6 +580,26 @@ export function isTrackingSyncDue(parcel: JsonObject, now: Date): boolean {
   return now.getTime() >= trackingSyncDueAt(parcel, now);
 }
 
+/** The least time between a parcel's last check and the next a refresh by hand makes (refreshDueAt). */
+export const REFRESH_GAP_MS = 2 * 60_000;
+
+/**
+ * When a refresh someone asked for checks the parcel, as epoch milliseconds: once its last check, whatever made it, is
+ * REFRESH_GAP_MS old. Its carrier's interval between checks, a failed check's longer wait and a wait its routing set
+ * space out the checks nobody asked for, not this one: the reader who refreshes knows there is news, and the carrier's
+ * own pacing still keeps its total. Infinity when the parcel is never checked (trackingSyncDueAt).
+ */
+export function refreshDueAt(parcel: JsonObject, now = new Date()): number {
+  if (trackingSyncDueAt(parcel, now) === Infinity) return Infinity;
+  const checked = Date.parse(String(parcel.last_synced_at ?? ''));
+  return Number.isFinite(checked) ? checked + REFRESH_GAP_MS : 0;
+}
+
+/** Whether a refresh someone asked for checks the parcel now (refreshDueAt). */
+export function isRefreshDue(parcel: JsonObject, now: Date): boolean {
+  return now.getTime() >= refreshDueAt(parcel, now);
+}
+
 /**
  * The least interval between two checks of the carrier that paces the parcel (`pacedBy`), after a failed one, and
  * while the parcel is out for delivery.
@@ -638,8 +658,8 @@ function handedTo(parcel: JsonObject): string | null {
 /**
  * When the persisted cooldown lets the parcel be checked again, as epoch
  * milliseconds: a routing deferral or the carrier's refresh interval, which holds
- * for every check, a manual refresh's too. Zero when nothing holds it back,
- * infinity when it is never checked.
+ * for every check but a refresh by hand (refreshDueAt). Zero when nothing holds it
+ * back, infinity when it is never checked.
  */
 export function trackingSyncDueAt(parcel: JsonObject, now = new Date()): number {
   // A review demo parcel's scans are written in Peek: no carrier or provider is ever asked (reviewDemo.ts).
@@ -2588,8 +2608,8 @@ export class TrackingSyncService {
       if (account) context = { ...context, onSchedule: true };
     }
     const userId = typeof parcel.user_id === 'string' ? parcel.user_id : null;
-    // Manual refreshes share the persisted cooldown with scheduled checks.
-    const due = isTrackingSyncDue(parcel, this.now());
+    // A refresh by hand waits for the last check to be 2 minutes old, every other check for the persisted cooldown.
+    const due = context.trigger === 'refresh' ? isRefreshDue(parcel, this.now()) : isTrackingSyncDue(parcel, this.now());
     // A check of the same number under way, such as the scheduled run's: this one waits for it and takes its answers
     // rather than asking again. One of the same parcel stands in for this one, which only waits for it to end.
     const joined = due ? this.#holds.holder(numberKey(parcel)) : undefined;

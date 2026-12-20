@@ -9161,7 +9161,7 @@ describe('TrackingSyncService', () => {
     expect(isOpenedParcelSyncDue(delivering, new Date('2026-09-09T11:00:00Z'))).toBe(true);
   });
 
-  it.each(['ok', 'error'])('checks PostNL every thirty minutes after %s checks, a refresh by hand too', async (syncStatus) => {
+  it.each(['ok', 'error'])('checks PostNL every thirty minutes after %s checks, a refresh by hand after two', async (syncStatus) => {
     const parcel = {
       id: 'postnl', carrier: 'spring-gds', tracking_number: 'LX999999987NL',
       current_stage: 'in_transit',
@@ -9169,7 +9169,7 @@ describe('TrackingSyncService', () => {
     };
     const client = fakeClient([parcel]);
     const adapter = { fetch: vi.fn().mockResolvedValue({ status: 'in_transit' }) };
-    let now = new Date('2026-09-09T10:02:00Z');
+    let now = new Date('2026-09-09T10:01:00Z');
     const service = new TrackingSyncService(client as unknown as SupabaseServiceClient,
       adapter, null, () => now);
     await expect(service.sync()).resolves.toMatchObject({ checked: 0 });
@@ -9179,6 +9179,11 @@ describe('TrackingSyncService', () => {
     now = new Date('2026-09-09T10:30:00Z');
     await expect(service.sync()).resolves.toMatchObject({ checked: 1, unchanged: 1 });
     expect(adapter.fetch.mock.calls.filter(([carrier]) => carrier === 'spring-gds')).toHaveLength(1);
+    // A refresh by hand asks once the last check is two minutes old.
+    now = new Date('2026-09-09T10:32:00Z');
+    await expect(service.syncPackage({ ...parcel, last_synced_at: '2026-09-09T10:30:00Z' }, { trigger: 'refresh' }))
+      .resolves.toMatchObject({ checked: 1 });
+    expect(adapter.fetch.mock.calls.filter(([carrier]) => carrier === 'spring-gds')).toHaveLength(2);
   });
 
   it('filters cooldowns before the per-owner quota without delaying other carriers', async () => {

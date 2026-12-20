@@ -275,7 +275,7 @@ Key server modules:
     minute at most, so the check's result shows as it lands rather than 30 s later. The iPhone
     and Android apps' link sheets do the same, also until the parcel's first check lands.
     The owner's refresh (`refresh=true`, with the owner key) queues one before it is due, at
-    most every 2 minutes, as often as the carrier allows and up to 10 times a minute per client.
+    most every 2 minutes, whatever the carrier, and up to 10 times a minute per client.
     The Android app's list without an account asks for it from a parcel's page, and reads a
     parcel whose check is on its way again soon, until the check lands or a minute has passed.
     The iPhone app's does the same from a parcel's page and from the list's refresh, which waits

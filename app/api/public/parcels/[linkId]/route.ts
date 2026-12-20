@@ -20,7 +20,7 @@ import {
 import { loadAppNotices, peekApp, servedAppNotice } from '../../../../../src/server/appNotices';
 import { loadCarrierOutages } from '../../../../../src/server/carrierOutages';
 import { SupabaseError } from '../../../../../src/server/supabase';
-import { isOpenedParcelSyncDue, isTrackingSyncDue } from '../../../../../src/server/trackingSync';
+import { isOpenedParcelSyncDue, isRefreshDue } from '../../../../../src/server/trackingSync';
 import { UNDER_WAY_MS } from '../../../../../src/server/openingChecks';
 import type { JsonObject } from '../../../../../src/server/types';
 import { shareSwitches } from '../../../../../src/server/validation';
@@ -38,16 +38,12 @@ export const runtime = 'nodejs';
 /** One answer for every link that cannot be shown, whatever the reason. */
 const unavailable = () => json(PARCEL_UNAVAILABLE, 404);
 
-/** The least time between two checks a lookup's owner asks for by refreshing. */
-const OWNER_REFRESH_MS = 2 * 60_000;
 /** Checks a client may ask for by refreshing, across every lookup it holds. */
 const OWNER_REFRESHES = { limit: 10, window: 60, bucket: 'public-parcel-refresh' };
 
-/** Whether the owner's refresh may check the parcel now: the carrier's own pacing allows it, and the last check is not that recent. */
+/** Whether the owner's refresh may check the parcel now: it is open and its last check is 2 minutes old (isRefreshDue). */
 function refreshable(parcel: JsonObject, now: Date): boolean {
-  const checked = Date.parse(String(parcel.last_synced_at ?? ''));
-  return parcel.archived_at == null && isTrackingSyncDue(parcel, now)
-    && !(now.getTime() - checked < OWNER_REFRESH_MS);
+  return parcel.archived_at == null && isRefreshDue(parcel, now);
 }
 
 /**
@@ -59,7 +55,7 @@ function refreshable(parcel: JsonObject, now: Date): boolean {
  * of sight says so (`hidden=true`): its read does neither, so a tab left in the
  * background does not keep the parcel's checks at the pace of one on screen.
  * The owner's refresh (`refresh=true`) queues a check before it is due, at most
- * every 2 minutes and as often as the carrier allows.
+ * every 2 minutes, whatever the carrier's interval between scheduled checks.
  * While the check an opening queued is queued or running, for up to 10 minutes,
  * the parcel carries `checking_since`, on reads out of sight too, and the page
  * shows it being checked. Not before the parcel's first check, which the page

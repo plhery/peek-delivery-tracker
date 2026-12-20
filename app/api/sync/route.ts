@@ -7,6 +7,7 @@ import {
 } from '../../../src/server/api';
 import { wakeSyncWorker } from '../../../src/server/background';
 import { checkAccountRequest } from '../../../src/server/nativeVerification';
+import { isRefreshDue } from '../../../src/server/trackingSync';
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -18,8 +19,11 @@ export const POST = apiRoute(async (context) => {
   await checkAccountRequest(context.request, service, new Uint8Array(), 'account_refresh');
   const jobIds: string[] = [];
   let queued = false;
+  const now = new Date();
   for (const parcel of await requireUserClient(context).listActivePackages()) {
     if (typeof parcel.id !== 'string') continue;
+    // A parcel checked in the last 2 minutes is left as that check left it (isRefreshDue).
+    if (!isRefreshDue(parcel, now)) continue;
     const job = await service.enqueueSyncJob({ userId, packageId: parcel.id, reason: 'refresh' });
     queued ||= job.queued;
     if (typeof job.row.id === 'string' && !jobIds.includes(job.row.id)) jobIds.push(job.row.id);

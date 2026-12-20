@@ -1,0 +1,63 @@
+import { NextRequest } from 'next/server';
+import { afterEach, beforeEach, expect, it, type MockInstance, vi } from 'vitest';
+import { POST as refreshOne } from '../../app/api/packages/[id]/sync/route';
+import { POST as refreshAll } from '../../app/api/sync/route';
+import { SupabaseAuthenticator } from './auth';
+import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
+
+vi.mock('./background', () => ({ wakeSyncWorker: vi.fn() }));
+
+// Synthetic identifiers only.
+const userId = '5e000000-0000-4000-a000-000000000011';
+const jobId = '5e000000-0000-4000-a000-000000000019';
+const now = new Date('2026-09-09T10:35:00Z');
+// A carrier whose catalog spaces its checks 30 minutes apart, checked 3 minutes ago, 1 minute ago and never.
+const parcels = [
+  { id: '5e000000-0000-4000-a000-000000000012', carrier: 'usps', tracking_number: '9400100000000000000000',
+    archived_at: null, last_synced_at: '2026-09-09T10:32:00Z', sync_status: 'ok' },
+  { id: '5e000000-0000-4000-a000-000000000013', carrier: 'usps', tracking_number: '9400100000000000000001',
+    archived_at: null, last_synced_at: '2026-09-09T10:34:00Z', sync_status: 'ok' },
+  { id: '5e000000-0000-4000-a000-000000000014', carrier: 'dhl', tracking_number: '1234560891',
+    archived_at: null, last_synced_at: null, sync_status: null },
+];
+
+function call(handler: typeof refreshOne, url: string, id = '') {
+  return handler(new NextRequest(url, { method: 'POST', headers: { Authorization: 'Bearer synthetic-token' } }),
+    { params: Promise.resolve({ id }) });
+}
+
+let enqueue: MockInstance<SupabaseServiceClient['enqueueSyncJob']>;
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(now);
+  vi.stubEnv('SUPABASE_URL', 'https://database.example');
+  vi.stubEnv('SUPABASE_PUBLISHABLE_KEY', 'public-key');
+  vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'service-key');
+  vi.spyOn(console, 'log').mockImplementation(() => undefined);
+  vi.spyOn(console, 'error').mockImplementation(() => undefined);
+  vi.spyOn(SupabaseAuthenticator.prototype, 'validate').mockResolvedValue({ id: userId, email: null, authenticatedAt: null, sessionId: null });
+  vi.spyOn(SupabaseUserClient.prototype, 'listActivePackages').mockResolvedValue(parcels);
+  vi.spyOn(SupabaseUserClient.prototype, 'getPackage')
+    .mockImplementation(async (id) => parcels.find((parcel) => parcel.id === id) ?? null);
+  enqueue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: jobId }, queued: true });
+  vi.spyOn(SupabaseServiceClient.prototype, 'pendingSyncJobCount').mockResolvedValue(0);
+});
+afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllEnvs(); });
+
+it('refreshing the list queues every parcel whose last check is 2 minutes old, whatever its carrier', async () => {
+  const response = await call(refreshAll, 'https://delivery.example/api/sync');
+  expect(response.status).toBe(202);
+  expect(await response.json()).toEqual({ queued: true, pending: 0, jobIds: [jobId] });
+  expect(enqueue.mock.calls.map(([job]) => job.packageId)).toEqual([parcels[0].id, parcels[2].id]);
+});
+
+it('refreshing a parcel checked in the last 2 minutes queues nothing', async () => {
+  const recent = await call(refreshOne, `https://delivery.example/api/packages/${parcels[1].id}/sync`, parcels[1].id);
+  expect(recent.status).toBe(202);
+  expect(await recent.json()).toEqual({ queued: false, pending: 0, jobIds: [] });
+  expect(enqueue).not.toHaveBeenCalled();
+
+  const due = await call(refreshOne, `https://delivery.example/api/packages/${parcels[0].id}/sync`, parcels[0].id);
+  expect(await due.json()).toEqual({ queued: true, pending: 0, jobIds: [jobId] });
+  expect(enqueue).toHaveBeenCalledExactlyOnceWith({ userId, packageId: parcels[0].id, reason: 'refresh' });
+});

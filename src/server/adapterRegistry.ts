@@ -38,6 +38,30 @@ function hostFetcher(env: Record<string, string | undefined>): typeof fetch | un
   return fetchers.get(key);
 }
 
+/** An HTTP(S) proxy origin, the only form the browser service takes for a read's proxy. */
+function browserProxyOrigin(value: string): boolean {
+  try {
+    const url = new URL(value);
+    return ['http:', 'https:'].includes(url.protocol) && !!url.hostname && ['', '/'].includes(url.pathname) && !url.search && !url.hash;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * The process environment with Correios' second browser window. The Correios adapter reads in the browser service
+ * through `CORREIOS_BROWSER_PROXY_URL` when the service's own window for Correios has no turn free, so the service
+ * reads Correios twice as often. Unset, it takes the first address of the datacenter plan
+ * (`TRACKING_DATACENTER_PROXY_URLS`), billed flat, so no proxy is set twice; `CORREIOS_DATACENTER_EXIT=off` leaves
+ * Correios one window. The address carries only those browser reads: the adapter sends its own requests and its
+ * service's own window from the server.
+ */
+export function withCorreiosBrowserProxy(env: Record<string, string | undefined>): Record<string, string | undefined> {
+  if (env.CORREIOS_BROWSER_PROXY_URL?.trim() || env.CORREIOS_DATACENTER_EXIT?.trim().toLowerCase() === 'off') return env;
+  const exit = (env.TRACKING_DATACENTER_PROXY_URLS ?? '').split(/[\s,]+/).find(browserProxyOrigin);
+  return exit ? { ...env, CORREIOS_BROWSER_PROXY_URL: exit } : env;
+}
+
 /**
  * The environment this server hands to every carrier adapter: the private
  * browser service and local Chromium when configured, the telemetry sinks,
@@ -53,7 +77,7 @@ export function hostAdapterEnvironment(env: Record<string, string | undefined> =
     trawl: trawlUrl ? new HostTrawlClient(trawlUrl) : null,
     browserExecutablePath: env.TRACKING_CHROMIUM_CDP_URL?.trim() || env.TRACKING_CHROMIUM_PATH?.trim() || null,
     recorder: hostStepRecorder(),
-    env,
+    env: withCorreiosBrowserProxy(env),
   };
 }
 

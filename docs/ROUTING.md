@@ -97,6 +97,9 @@ that has waited longest. A proxy ParcelsApp refuses rests for 6 hours, one that 
 and each takes at most 24 lookups without history in 30 minutes, under ParcelsApp's limit per
 address; a lookup no proxy can take, or one a proxy failed, reads on the route. Only the universal
 providers get that pool.
+Correios' browser reads take the pool's first address as a second window: when the browser service's own
+window for Correios has no turn free, the read goes through that address (`CORREIOS_BROWSER_PROXY_URL` names
+another; `CORREIOS_DATACENTER_EXIT=off` leaves Correios one window).
 `TRACKING_US_PROXY_URL` with `TRACKING_US_PROXY_HOSTS` remains supported; the two settings must
 name separate hosts. Configured destinations require HTTPS, except La Poste Tunisienne's tracker,
 whose certificate chain is incomplete and which its adapter reads over plain HTTP. Credentials stay in runtime

@@ -51,6 +51,23 @@ it('constructs an independent host-owned datacenter route for FedEx\'s retry, an
   expect(hostAdapterEnvironment({ FLARESOLVERR_URL: 'http://primary.test' }).trawlRoutes).toBeUndefined();
 });
 
+it('gives Correios\' browser reads the first datacenter address as a second window, unless set or turned off', () => {
+  const pool = 'ftp://fixture.test, http://fixture:example@one.test:8080,http://two.test:8080';
+  expect(hostAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: pool }).env.CORREIOS_BROWSER_PROXY_URL)
+    .toBe('http://fixture:example@one.test:8080');
+  expect(hostAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: pool, CORREIOS_BROWSER_PROXY_URL: 'http://own.test:3128' })
+    .env.CORREIOS_BROWSER_PROXY_URL).toBe('http://own.test:3128');
+  expect(hostAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: pool, CORREIOS_DATACENTER_EXIT: 'off' })
+    .env.CORREIOS_BROWSER_PROXY_URL).toBeUndefined();
+  expect(hostAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: 'socks5://fixture.test:1080' }).env.CORREIOS_BROWSER_PROXY_URL)
+    .toBeUndefined();
+  expect(hostAdapterEnvironment({}).env.CORREIOS_BROWSER_PROXY_URL).toBeUndefined();
+  // The process's own environment is left as it is.
+  const env = { TRACKING_DATACENTER_PROXY_URLS: pool };
+  hostAdapterEnvironment(env);
+  expect(env).toEqual({ TRACKING_DATACENTER_PROXY_URLS: pool });
+});
+
 it('hands the universal providers the datacenter pool, once for the process, and the carriers none', () => {
   const env = { TRACKING_DATACENTER_PROXY_URLS: 'http://fixture:example@datacenter.test:8080' };
   const pool = universalAdapterEnvironment(env).egressPools?.datacenter;

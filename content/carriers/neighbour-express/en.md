@@ -24,7 +24,7 @@ Peek drops spaces, dots and hyphens from every tracking number before checking i
 
 ## Neighbour Express tracking statuses explained
 
-Neighbour Express returns English status milestones with numeric status codes (`1`, `2`, `3`, `4`, `10`, `100`, `203`, `360`, `405`, `515`, `520`, `900`), Canadian city/province locations (on outbound shipments) and each scan's time-zone offset. Peek maps each code to a standard stage:
+Neighbour Express returns English status milestones with numeric status codes (`1`, `2`, `3`, `4`, `10`, `100`, `203`, `360`, `405`, `515`, `520`, `900`), Canadian city/province locations (on outbound shipments) and scans' time-zone offsets. Peek maps each code to a standard stage:
 
 | Neighbour Express shows | What it means for you | Peek shows |
 | --- | --- | --- |
@@ -34,7 +34,7 @@ Neighbour Express returns English status milestones with numeric status codes (`
 | `the shipment is out for delivery` (`520`) | With the courier for delivery today. | "Out for delivery" |
 | `Delivered` (`10`, `203` or `900`) | Delivered to the recipient address or completed at the return warehouse. | "Delivered" |
 
-**Times and omitted details.** Neighbour Express supplies each scan's time-zone offset (such as `UTC-05:00` or `UTC-08:00`), so Peek shows each scan's time in your device's time zone, beside its Canadian city and province; the history ends with "Times are in your time zone: …". Peek omits recipient details, street addresses, free-form notes, delivery photos and signatures, and shows no expected delivery date.
+**Times and omitted details.** Neighbour Express supplies each scan's time-zone offset (such as `UTC-05:00` or `UTC-08:00`; when a first notice has none, Peek reads it on its city's clock or, without a city, on Toronto's), so Peek shows each scan's time in your device's time zone, beside its Canadian city and province; the history ends with "Times are in your time zone: …". Peek omits recipient details, street addresses, free-form notes, delivery photos and signatures, and shows no expected delivery date.
 
 ## Delivery services, PUDO stations and return refund timelines
 

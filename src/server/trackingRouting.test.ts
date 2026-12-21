@@ -741,6 +741,38 @@ describe('persistent tracking routing', () => {
     expect(provided.failures['spring-gds']).not.toHaveProperty('passing');
   });
   it.each([
+    ['asks for it again', 'input_required', () => new InputRequiredError('PostNL', 'postcode')],
+    ['finds it invalid', 'invalid_input', () => new InvalidInputError('PostNL', 'PostNL takes a Dutch delivery postcode')],
+  ])('asks the filed carrier again at the next check when it %s once after answering with it', async (_label, kind, refusal) => {
+    // It answered with that very postcode hours before: one refusal after it says nothing of the postcode.
+    const number = '3SABCD826405193';
+    const moving = (routing: JsonObject, postcode = '1234 AB') => parcel({ carrier: 'spring-gds', tracking_number: number,
+      dpd_postcode: postcode, current_stage: 'in_transit', last_synced_at: '2026-09-10T11:45:00Z',
+      carrier_data: { routing: state({ configured_carrier: 'spring-gds', confirmed_carrier: 'spring-gds', confirmed_number: number,
+        confirmed_postcode: '1234 AB', last_success_at: '2026-09-10T08:00:00Z', ...routing }) } });
+    const check = async (at: Date, routing: JsonObject, postcode?: string) => {
+      const run = setup(at);
+      run.direct.mockRejectedValue(refusal());
+      run.universal.mockRejectedValue(new NoHistoryError('ParcelsApp'));
+      const outcome = await run.router.fetch(moving(routing, postcode), false)
+        .catch((error: { routing: JsonObject }) => ({ result: { routing: error.routing } }));
+      return outcome.result.routing as JsonObject & { failures: Record<string, JsonObject> };
+    };
+    const first = await check(time, {});
+    expect(first.failures['spring-gds']).toMatchObject({ count: 1, kind, passing: true, retry_at: '2026-09-10T12:15:00.000Z' });
+    expect(first.direct_retry_at).toBe('2026-09-10T12:15:00.000Z');
+    expect(first).not.toHaveProperty('postcode_refused');
+    // A second refusal in a row is one, told to the owner.
+    const second = await check(new Date('2026-09-10T12:20:00Z'), first);
+    expect(second.failures['spring-gds']).toMatchObject({ count: 2, kind });
+    expect(second.failures['spring-gds']).not.toHaveProperty('passing');
+    expect(second).toMatchObject({ postcode_refused: { carrier: 'spring-gds' } });
+    // So is the first refusal of a postcode it never answered with: the owner changed it since.
+    const changed = await check(time, {}, '5678 CD');
+    expect(changed.failures['spring-gds']).not.toHaveProperty('passing');
+    expect(changed).toMatchObject({ postcode_refused: { carrier: 'spring-gds' } });
+  });
+  it.each([
     ['no field for the number', 'fedex', '999999999999', ['2026-09-10T18:00:00.000Z', '2026-09-11T00:00:00.000Z', '2026-09-11T12:00:00.000Z', '2026-09-11T12:00:00.000Z']],
     ['a field the owner can fill', 'heppner', 'TEST1234', ['2026-09-10T12:15:00.000Z', '2026-09-10T12:30:00.000Z', '2026-09-10T13:00:00.000Z', '2026-09-10T14:00:00.000Z']],
   ])('waits for a carrier asking for an input with %s', async (_label, carrier, number, waits) => {

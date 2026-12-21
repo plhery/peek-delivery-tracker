@@ -1048,6 +1048,8 @@ the carriers checked. A failed request does not manufacture a queried-carrier li
   A postcode stored for it that it refuses, asking for it again or finding it invalid, or
   finding no parcel with it while the parcel is past its label, is flagged to the owner as DPD's
   own refusal is, until the carrier answers or the owner changes the postcode (`routing.postcode_refused`).
+  Its first refusal in a row of the postcode it answered with for the number is a passing one: it is
+  asked again in 15 minutes and nothing is flagged. A second in a row is flagged.
   Before the parcel's first scan the list then says it wasn't found with that postcode, not that it waits for the carrier.
   A carrier that finds the parcel by its number alone and only shows more with the postcode
   (DPD) finding no parcel has lost the number, which is no refusal. A lookup without an account shows the request
@@ -1298,6 +1300,7 @@ A parcel often changes carrier at the border. The origin history is always kept.
   never the origin's postal number. A partner of the origin's own brand is the exception: it
   receives the parcel's postcode, when the parcel holds one, at the confirmation and at every
   later check (DPD Belgium and the Netherlands hand Swiss deliveries to DPD Switzerland).
+  So does the carrier the parcel is filed under once it was handed to it, as any filed carrier.
   PostNL is the other: under a number its domestic tracker holds (a 3S barcode, or a postal
   item from abroad), an account's parcel is asked there with the postcode its owner typed for
   that leg (`universal_input`) or for the parcel, else with the account's (the Settings one

@@ -517,12 +517,16 @@ function previousDeliveryProbe(parcel: JsonObject, carrier: string, number: stri
  * The parcel's delivery postcode for the carrier it is handed to, when that carrier takes one and
  * is a unit of the filed carrier's brand: DPD Belgium and the Netherlands, which take none, hand a
  * Swiss delivery to DPD Switzerland, which unlocks its verified scans with it. Another brand's
- * carrier is never sent it.
+ * carrier is never sent it. The parcel filed under the carrier it was handed to is that carrier's
+ * own: it is sent the postcode its owner gave for it, as any filed carrier is (Relay's tracker opens
+ * nothing without it, and its adapter then refuses the lookup before asking anything). A carrier that
+ * takes the account's postcode (wantsHandoffPostcode) is sent the parcel's own that way instead.
  */
 function handoffPostcode(parcel: JsonObject, carrier: string, partner: string, number: string): string | null {
   const postcode = typeof parcel.dpd_postcode === 'string' ? parcel.dpd_postcode.trim() : '';
   const brand = carrierBrand(carrier);
-  return postcode && brand && carrierBrand(partner) === brand
+  return postcode && ((partner === carrier && !wantsHandoffPostcode(parcel, partner, number))
+    || (brand && carrierBrand(partner) === brand))
     && activeRequirements(partner, number).some(({ field }) => field === 'postcode') ? postcode : null;
 }
 
@@ -4502,8 +4506,8 @@ export class TrackingSyncService {
   }
 
   /**
-   * The lookup of the carrier a parcel is handed to: with the parcel's postcode when that carrier is a unit
-   * of the filed carrier's brand (handoffPostcode), else, for an account's parcel at PostNL, with the one its
+   * The lookup of the carrier a parcel is handed to: with the parcel's postcode when that carrier is the filed
+   * one or a unit of the filed carrier's brand (handoffPostcode), else, for an account's parcel at PostNL, with the one its
    * owner typed for it or the account's, and for a guest's, the one they typed or their device's (accountPostcode.ts). Whether that postcode found the parcel goes to
    * `keep`, and a refused one is not the owner's to fix: nothing asks them.
    */

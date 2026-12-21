@@ -1303,9 +1303,19 @@ export class TrackingRouter {
       // load balancer's empty reply between full ones (DHL eCommerce Iberia's). It waits 15 minutes rather than an
       // hour and says nothing about the number, its postcode or what the carrier plans. A second in a row is a "not
       // found" as usual.
-      const passing = !universalSource && kind === 'not_found' && !previous && recent()
+      const notFoundPassing = !universalSource && kind === 'not_found' && !previous && recent()
         && typeof metadata.tracking_provider !== 'string'
         && state.confirmed_carrier === provider && state.confirmed_number === number;
+      // So is the filed carrier refusing the very postcode it answered with for the number, the first time in a row,
+      // however long ago it answered: having taken it, it shows no sign the postcode is wrong. It is asked again in 15
+      // minutes and nothing is flagged to the owner. A second refusal in a row is one as usual, and so is the first
+      // of a postcode it never answered with.
+      const refusedOnce = !universalSource && provider === declared && Boolean(postcode)
+        && (kind === 'input_required' || kind === 'invalid_input')
+        && previous?.kind !== 'input_required' && previous?.kind !== 'invalid_input'
+        && state.confirmed_carrier === provider && state.confirmed_number === number
+        && typeof state.confirmed_postcode === 'string' && state.confirmed_postcode.trim() === postcode;
+      const passing = notFoundPassing || refusedOnce;
       // A carrier asking for what no reader can give for the number (no field its catalog lists)
       // answers the same until it scans the parcel: 6 h, then daily.
       const unanswerable = !universalSource && kind === 'input_required' && AUTOMATIC_CARRIER_IDS.has(provider)
@@ -1322,7 +1332,7 @@ export class TrackingRouter {
       const refused = universalSource && kind === 'invalid_input' && previous?.kind === 'invalid_input' && !providerPostcode && count > 3;
       const userError = trackingFailureCode(error);
       const wait = unanswered ? UNANSWERED_PROVIDER_WAITS[Math.min(count, UNANSWERED_PROVIDER_WAITS.length) - 1]!
-        : refused ? DAY : Math.min(daily || unanswerable || withheld ? DAY : 6 * HOUR, base * 2 ** (count - 1));
+        : refused ? DAY : refusedOnce ? 15 * 60_000 : Math.min(daily || unanswerable || withheld ? DAY : 6 * HOUR, base * 2 ** (count - 1));
       const retryAt = now().getTime() + Math.max(retryAfterMs, wait);
       const unseen = kind === 'no_history' || (kind === 'not_found' && !daily);
       // An ID of letters alone that no carrier's rule claims, filed under no carrier (`unrecognizedTrackingNumber`), is

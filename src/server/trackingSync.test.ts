@@ -6890,6 +6890,19 @@ describe('TrackingSyncService', () => {
     expect(posti.fetch.mock.calls[1]).toEqual(['posti', parcel.tracking_number, null, null, null]);
   });
 
+  it('sends the parcel\'s postcode to the carrier it is filed under after a handover', async () => {
+    // The owner typed it for that carrier: Relay's tracker opens nothing without it, and its adapter asks nothing then.
+    const number = 'RELR00000001';
+    const parcel = { id: 'relay-handover', carrier: 'relaytech', tracking_number: number, dpd_postcode: 'SW1A 1AA',
+      current_stage: 'in_transit', carrier_data: { original_carrier: 'speedpak', original_tracking_number: 'SP000000000001',
+        active_tracking_carrier: 'relaytech', active_tracking_number: number } };
+    const delivery: CarrierResult = { status: 'in_transit', last_update: '2026-01-12T08:00:00Z',
+      events: [{ time: '2026-01-12T08:00:00Z', description: 'In transit', stage: 'in_transit' }] };
+    const adapter = { fetch: vi.fn().mockResolvedValue(delivery) };
+    await new TrackingSyncService(fakeClient() as unknown as SupabaseServiceClient, adapter, null).syncPackage(parcel);
+    expect(adapter.fetch).toHaveBeenCalledExactlyOnceWith('relaytech', number, null, 'SW1A 1AA', null);
+  });
+
   describe('PostNL asked with a postcode nobody gave it', () => {
     const number = '3SABCD000000001';
     const parcel = { id: 'postnl-handoff', user_id: 'owner', carrier: 'aliexpress', tracking_number: 'LP00012345678901',

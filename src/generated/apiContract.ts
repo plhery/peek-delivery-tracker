@@ -3791,7 +3791,9 @@ export const CARRIER_CAPABILITIES = {
         ],
         "params": [
           "searchFor"
-        ]
+        ],
+        "path": "^/track-reperage/(?:en|fr)/details/([A-Za-z0-9]{11,16})/?$",
+        "fragment": "^/details/([A-Za-z0-9]{11,16})/?$"
       }
     ],
     "detectionRules": [

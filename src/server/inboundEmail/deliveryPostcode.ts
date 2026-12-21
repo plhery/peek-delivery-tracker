@@ -5,8 +5,9 @@ import 'server-only';
  * Belgium's GLS parcels): its delivery address, under a label such as "Delivery address", "Leveradres" or "Adresse de
  * livraison", or under the recipient's heading a carrier's notice prints beside the sender's ("Empfänger"); or, in an email forwarded by hand, the address in the signature of the reader who forwarded it, when it
  * names its country ("(BE)", "Belgium", "B-1000"). A business forwarding its supplier's notice has its goods delivered
- * there. The sender's own address, in its footer, is never read: a shop's email names it under no delivery label, and
- * a forwarder's signature stands above the forwarded part. Null when the email gives none, or two that differ.
+ * there. The sender's own address, in its footer, is never read: a shop's email names it under no delivery label (a
+ * sentence that says "delivered to the address you gave us" heads no address), and a forwarder's signature stands above
+ * the forwarded part. Null when the email gives none, or two that differ.
  */
 export interface DeliveryPostcode {
   postcode: string;
@@ -123,6 +124,16 @@ function single(found: readonly DeliveryPostcode[]): DeliveryPostcode | null {
   return found.find(({ country }) => country) ?? found[0]!;
 }
 
+/**
+ * Whether a delivery label heads the lines under it: it ends its line, opens it, or stands before a colon or a comma
+ * that leads on ("will be delivered to the following address:", "delivered to Alex Example,"). In a sentence of its own,
+ * as "Your parcel will be delivered to the address you gave us.", only its own line can hold the address: the lines
+ * below may be the shop's footer.
+ */
+function headsLines(before: string, after: string): boolean {
+  return !after.trim() || /:|,\s*$/.test(after) || (!/\p{L}/u.test(before) && !/[.!?]\s*$/.test(after));
+}
+
 /** The postcodes of the delivery addresses under their labels. */
 function labelledPostcodes(lines: readonly string[]): DeliveryPostcode[] {
   const found: DeliveryPostcode[] = [];
@@ -131,7 +142,8 @@ function labelledPostcodes(lines: readonly string[]): DeliveryPostcode[] {
     const label = DELIVERY_LABEL.exec(folded) ?? RECIPIENT_LABEL.exec(folded);
     if (!label) return;
     // The label's line after it, then the lines below, until another address's label.
-    const block = [line.slice(label.index + label[0].length), ...lines.slice(index + 1, index + ADDRESS_LINES)];
+    const after = line.slice(label.index + label[0].length);
+    const block = [after, ...headsLines(folded.slice(0, label.index), after) ? lines.slice(index + 1, index + ADDRESS_LINES) : []];
     for (const [offset, candidate] of block.entries()) {
       const next = fold(candidate);
       if (offset > 0 && (OTHER_LABEL.test(next) || DELIVERY_LABEL.test(next) || RECIPIENT_LABEL.test(next))) break;

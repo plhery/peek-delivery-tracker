@@ -52,6 +52,21 @@ describe('deliveryPostcode', () => {
       'Example Wholesale NV', 'Industrieweg 9, 3000 Leuven, Belgium', 'VAT BE0123456789'))).toBeNull();
   });
 
+  it('reads no shop\'s address below a sentence that says "delivered to", and the address such a sentence leads on to', () => {
+    const footer = ['Example Shop GmbH', 'Musterstrasse 1, 10115 Berlin, Germany'];
+    for (const sentence of ['Your parcel will be delivered to the address you gave us.', 'Ihr Paket wird an die angegebene Lieferadresse geliefert.',
+      'Votre colis sera livré à votre domicile', 'Delivery address changes are free of charge.']) {
+      expect(deliveryPostcode(email('Your order has shipped', sentence, 'Track it on our site', ...footer)), sentence).toBeNull();
+    }
+    for (const sentence of ['Your parcel will be delivered to the following address:', 'We will deliver your order, delivered to Alex Example,',
+      'Your parcel will be delivered to', 'Delivery address for your order']) {
+      expect(deliveryPostcode(email('Your order has shipped', sentence, 'Beispielweg 5', '20095 Hamburg', 'Germany', ...footer)), sentence)
+        .toEqual({ postcode: '20095', country: 'DE' });
+    }
+    expect(deliveryPostcode(email('Your order has shipped', 'It will be delivered to Beispielweg 5, 20095 Hamburg, Germany.', ...footer)))
+      .toEqual({ postcode: '20095', country: 'DE' });
+  });
+
   it('reads the signature of the reader who forwarded a shop\'s email, when it names its country', () => {
     const signature = ['Kind regards,', 'The Example team', 'EXAMPLE DESIGN BV', 'Voorbeeldstraat 12 bus 3 - 8500 Kortrijk (BE)',
       'Showroom open Tue-Thu 9.00 - 17.00'];

@@ -33,7 +33,7 @@ import { recordAssistantToolCall, recordEmailDoubtfulParcel, recordParcelOrder, 
 import { REFRESH_DAILY_CHECKS, refreshHold } from '../trackingSync';
 import { captureOperationalError, errorType, logOperationalEvent } from '../observability';
 import { keepParcelFeedback } from '../parcelFeedback';
-import { addParcelsFromText, MOST_TEXT_LENGTH, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
+import { addParcelsFromText, MOST_TEXT_LENGTH, parcelNumbersInText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { storedFile } from '../parcelFiles';
 import { assistantNote, MAX_PARCEL_FILES, type AssistantNote } from '../parcelNotes';
 import { accountOrders, createOrder, findOrder, ORDER_STAGES, orderNumber, removeOrder, setOrderArchived, updateOrder } from '../parcelOrders';
@@ -606,7 +606,15 @@ export async function numberOrder(
   if (named && !VALID_CARRIER_IDS.has(named)) return { refusal: NO_CARRIER };
   const carriers = named ? [named as CarrierId] : [];
   const trust = named ? 'named' : 'sent';
-  const read = trackingNumbersInText(number, carriers, trust);
+  let read = trackingNumbersInText(number, carriers, trust);
+  if (!read.length) {
+    // A shop's link names the parcel on its page, opened as add_parcels opens it.
+    const linked = await parcelNumbersInText(caller.userId, number, carriers, { trust });
+    if (!linked.numbers.length && linked.unresolved.some(({ reason }) => reason === 'no_tracking_yet')) {
+      return { refusal: 'The shop\'s page names no parcel yet, as before it ships: give the number, or the link again, once it does.' };
+    }
+    read = linked.numbers;
+  }
   if (!read.length) return { refusal: 'No tracking number found: give the number the shop or the carrier sent. An order number is never one.' };
   if (read.length > 1) return { refusal: 'An order takes one tracking number: give one number a call.' };
   const additions = await addParcelsFromText(service, caller.userId, number, label.trim(), carriers, {
@@ -650,6 +658,7 @@ const ORDER_STAGE = z.enum(ORDER_STAGES).describe('How far the order has gone, a
  */
 async function listedOrders(service: SupabaseServiceClient, userId: string, { status, search }: ParcelQuery) {
   const words = search?.trim().toLocaleLowerCase() ?? '';
+  const numberWords = orderNumberKey(words);
   const wanted = status ?? (words ? 'all' : 'active');
   const done = (order: ApiParcelOrder) => order.stage === 'delivered' || order.stage === 'cancelled';
   return (await accountOrders(service, userId, { archived: wanted === 'all' || wanted === 'archived' || wanted === 'delivered' }))
@@ -657,15 +666,18 @@ async function listedOrders(service: SupabaseServiceClient, userId: string, { st
       ? wanted === 'archived' || (wanted === 'delivered' && done(order))
       : done(order) ? wanted === 'delivered' : wanted === 'active'))
     .filter((order) => !words || [order.label, order.note ?? '', order.from_shop?.name ?? '']
-      .some((text) => text.toLocaleLowerCase().includes(words)))
+      .some((text) => text.toLocaleLowerCase().includes(words)) || (/\d/.test(numberWords) && orderNumberKey(order.shop_order ?? '').includes(numberWords)))
     .map(orderSummary);
 }
 
-/** A shop wait as a tool describes it: the shop and its platform, its title, and until when Peek asks, or when it stopped. */
+/**
+ * A shop wait as a tool describes it: the shop and its platform, its title, and until when Peek asks, or when it stopped.
+ * One an order stands for is asked as long as the order is kept: the day its row gives is for older apps alone.
+ */
 function waitSummary(wait: ApiShopWait) {
   return {
     id: wait.id, shop: wait.shop_name, via: wait.platform_name, title: wait.label,
-    ...wait.expired_at ? { ranOut: wait.expired_at } : { until: wait.expires_at },
+    ...wait.expired_at ? { ranOut: wait.expired_at } : wait.order_id ? {} : { until: wait.expires_at },
   };
 }
 
@@ -899,7 +911,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
     const onWaiting = (kept: ApiShopWait[]) => { waits.push(...kept); };
     const addedBy = { by: 'assistant', assistant: caller.assistant } as const;
     const shop = shopName(bought ?? '');
-    const options = { onWaiting, addedBy, ...postcode ? { postcode } : {}, ...shop ? { shop } : {} };
+    const options = { onWaiting, addedBy, ...postcode ? { postcode } : {}, ...shop ? { shop } : {}, ...note ? { orderNote: note } : {} };
     const additions = carrier
       ? await addParcelsFromText(service, caller.userId, text, label, [carrier as CarrierId], { trust: 'named', ...options })
       : await addParcelsFromText(service, caller.userId, text, label, [], { trust: 'sent', ...options });
@@ -917,7 +929,8 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
       const waiting = waits.map(waitSummary);
       const shops = [...new Set(waits.map((wait) => wait.shop_name ?? 'The shop'))].join(', ');
       return answer({ parcels: [], waiting }, `${shops}: the shop's tracking page names no parcel yet, as before it ships. `
-        + 'Peek waits for it in the user\'s deliveries, asks again every few hours for up to 14 days, and adds the parcel '
+        // A link an order stands for is asked as long as the order is kept (keepShopWaits).
+        + `Peek waits for it in the user's deliveries, asks again every few hours${waits.some((wait) => !wait.order_id) ? ' for up to 14 days' : ''}, and adds the parcel `
         + `once a carrier and number appear, so it needs no keep_order.\n\n${JSON.stringify({ parcels: [], waiting })}`);
     }
     if (!additions.length) {
@@ -990,6 +1003,7 @@ export function assistantServer(service: SupabaseServiceClient, caller: Assistan
         ...number && !kept.shop_order ? { shop_order: number } : {},
         ...ordered && ordered !== kept.ordered_on ? { ordered_on: ordered } : {},
         ...stage && stage !== kept.stage ? { stage } : {},
+        ...note?.trim() && !kept.note ? { note } : {},
       };
       let order = kept;
       if (Object.keys(changes).length) {

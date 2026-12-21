@@ -27,7 +27,8 @@ import { SupabaseAuthenticator } from './auth';
 import { HttpError } from './api';
 import { downloadedFile } from './assistants/noteFile';
 import { recordAssistantToolCall, recordEmailDoubtfulParcel, recordParcelOrder, recordParcelShare } from './metrics';
-import { addParcelsFromText } from './parcelsFromText';
+import { addParcelsFromText, trackingNumbersInText } from './parcelsFromText';
+import * as shopLinks from './shopLinks';
 import { SupabaseError, SupabaseServiceClient, type AssistantGrant, type AssistantTokenOwner } from './supabase';
 
 vi.mock('./metrics', async (importOriginal) => ({
@@ -1005,6 +1006,20 @@ describe('the MCP endpoint', () => {
     expect(JSON.stringify(answer)).not.toContain('orderNo');
   });
 
+  it('keeps the note given with a shop\'s link that names no parcel yet, and sets the order\'s wait no end', async () => {
+    vi.mocked(addParcelsFromText).mockImplementation(async (_service, _user, _text, _label, _carriers, options) => {
+      options?.onWaiting?.([{
+        id: '7d000000-0000-4000-a000-0000000000ae', platform: 'parcellab', platform_name: 'parcelLab', shop_name: 'H&M', order_id: SHOES.id,
+        label: 'Coat', created_at: '2026-11-26T00:00:00.000Z', expires_at: '2026-12-10T00:00:00.000Z', expired_at: null,
+      }]);
+      return [];
+    });
+    const answer = (await call(connect(['parcels:write']), 'add_parcels', { text: 'https://hm.delivery-status.com/?orderNo=x', name: 'Coat', note: ' Size 42 ' })).result!;
+    expect(vi.mocked(addParcelsFromText).mock.calls[0]![5]).toMatchObject({ orderNote: 'Size 42' });
+    expect(answer.structuredContent).toEqual({ parcels: [], waiting: [{ id: '7d000000-0000-4000-a000-0000000000ae', shop: 'H&M', via: 'parcelLab', title: 'Coat' }] });
+    expect(answer.content![0]!.text).not.toContain('14 days');
+  });
+
   it('adds a number whose carrier Peek can\'t tell, and says it is looking for the carrier', async () => {
     vi.mocked(addParcelsFromText).mockResolvedValue([
       { trackingNumber: 'SYNTHETIC8', carrier: 'unknown', outcome: 'added', packageId: '7d000000-0000-4000-a000-0000000000ac', jobId: null },
@@ -1038,6 +1053,15 @@ describe('the MCP endpoint', () => {
     const reader = await call(connect(['parcels:read']), 'keep_order', { title: 'Lamp' });
     expect(reader.result).toMatchObject({ isError: true });
     expect(request.mock.calls.filter(([path]) => path === '/rest/v1/rpc/keep_account_order')).toHaveLength(1);
+  });
+
+  it('gives an order kept without a note the one given with its title again, and leaves a note it has', async () => {
+    orders({ ...SHOES, note: null });
+    const writer = connect(['parcels:write']);
+    const given = await call(writer, 'keep_order', { title: SHOES.label, note: 'Gift for Sam' });
+    expect(given.result!.structuredContent).toMatchObject({ order: { id: SHOES.id, note: 'Gift for Sam' }, outcome: 'updated' });
+    const again = await call(writer, 'keep_order', { title: SHOES.label, note: 'Another note' });
+    expect(again.result!.structuredContent).toMatchObject({ order: { id: SHOES.id, note: 'Gift for Sam' }, outcome: 'known' });
   });
 
   it('keeps an order with its shop, the day it was ordered and its stage, and moves its stage along', async () => {
@@ -1146,6 +1170,24 @@ describe('the MCP endpoint', () => {
       content: [{ text: `No one order is "Boots". The user's orders without a tracking number: "${SHOES.label}" (${SHOES.id}).` }],
       structuredContent: { orders: [{ id: SHOES.id, title: SHOES.label, note: 'Size 42' }] },
     });
+    expect(addParcelsFromText).not.toHaveBeenCalled();
+  });
+
+  it('gives an order the one number a shop\'s link leads to, as add_parcels reads it', async () => {
+    orders({ ...SHOES });
+    const writer = connect(['parcels:write']);
+    const link = 'https://hm.delivery-status.com/pl/?orderNo=9900000000001&s=0000aaaa1111bbbb2222cccc3333dddd';
+    const [number] = trackingNumbersInText(UPS);
+    const page = vi.spyOn(shopLinks, 'shopLinkNumbers').mockResolvedValue({ numbers: [number!], unresolved: [] });
+    vi.mocked(addParcelsFromText).mockResolvedValue([{ trackingNumber: UPS, carrier: 'ups', outcome: 'added', packageId: ADDED_ID, jobId: null, order: SHOES.id }]);
+    expect((await call(writer, 'add_order_number', { order: SHOES.label, trackingNumber: link })).result!.structuredContent)
+      .toMatchObject({ parcel: { outcome: 'added' }, order: { filled: true } });
+    expect(vi.mocked(addParcelsFromText).mock.lastCall![2]).toBe(link);
+    // Not shipped yet: the order stays, and no second one is kept for the link.
+    vi.mocked(addParcelsFromText).mockClear();
+    page.mockResolvedValue({ numbers: [], unresolved: [{ platform: 'parcellab', shop: 'hm', reason: 'no_tracking_yet', link: { platform: 'parcellab', shop: 'hm', url: link } }] });
+    expect((await call(writer, 'add_order_number', { order: SHOES.label, trackingNumber: link })).result)
+      .toMatchObject({ isError: true, content: [{ text: expect.stringContaining('names no parcel yet') }] });
     expect(addParcelsFromText).not.toHaveBeenCalled();
   });
 
@@ -1439,6 +1481,11 @@ describe('the MCP endpoint', () => {
     // A search finds an order by its title or its note; a list of parcels delivered or archived has none.
     expect((await call(secret, 'list_parcels', { search: 'size 42' })).result!.structuredContent).toMatchObject({ total: 0, orders: [{ id: SHOES.id }] });
     expect((await call(secret, 'list_parcels', { search: 'lamp' })).result!.structuredContent).not.toHaveProperty('orders');
+    // The shop's number for it finds it too, however it is written.
+    orders({ ...SHOES, shop_order: '402-0000000-0000081' });
+    expect((await call(secret, 'list_parcels', { search: '402 0000000 0000081' })).result!.structuredContent).toMatchObject({ orders: [{ id: SHOES.id }] });
+    expect((await call(secret, 'list_parcels', { search: '402-0000000-0000099' })).result!.structuredContent).not.toHaveProperty('orders');
+    orders({ ...SHOES });
     expect((await call(secret, 'list_parcels', { status: 'delivered' })).result!.structuredContent).not.toHaveProperty('orders');
 
     // No parcel answers to the order's id or title, so the order takes the change.

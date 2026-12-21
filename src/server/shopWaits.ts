@@ -155,13 +155,19 @@ function keptOrderNumber(value: string | undefined): string | null {
   return number && number.length <= 40 && /\d/.test(number) && (number.match(/[A-Za-z0-9]/g)?.length ?? 0) >= 4 ? number : null;
 }
 
+/** What whoever sends a link says of the order that stands for it: a private note, and its shop when the link names none. */
+export interface SaidOfOrder {
+  note?: string;
+  shop?: string;
+}
+
 /**
  * Keeps an order for a link that names no parcel yet, named `label`, else after its shop or platform, with the shop's
- * number and stage for it when the platform said them. An order the account keeps under that number already is that
- * one (keep_account_order). Null when the account holds as many parcels and orders as it may.
+ * number and stage for it when the platform said them, and what its sender said of it. An order the account keeps under
+ * that number already is that one (keep_account_order). Null when the account holds as many parcels and orders as it may.
  */
-async function keepLinkOrder(service: SupabaseServiceClient, userId: string, link: WaitLink, label: string): Promise<ApiParcelOrder | null> {
-  const shop = shopDisplayName(link.shop);
+async function keepLinkOrder(service: SupabaseServiceClient, userId: string, link: WaitLink, label: string, said: SaidOfOrder): Promise<ApiParcelOrder | null> {
+  const shop = shopDisplayName(link.shop) || said.shop;
   const number = keptOrderNumber(link.order?.number);
   let kept: unknown;
   try {
@@ -169,7 +175,7 @@ async function keepLinkOrder(service: SupabaseServiceClient, userId: string, lin
       method: 'POST',
       body: {
         p_user_id: userId, p_label: label || shop || shopPlatformName(link.platform), p_shop_name: shop ? shopName(shop) : null,
-        p_stage: link.order?.stage ?? null, ...number ? { p_shop_order: number } : {},
+        p_stage: link.order?.stage ?? null, ...number ? { p_shop_order: number } : {}, ...said.note ? { p_note: said.note } : {},
       },
     });
   } catch (error) {
@@ -205,7 +211,7 @@ export async function keepShopWaits(
   userId: string,
   asked: readonly WaitLink[],
   label: string,
-  { soon = false, now = Date.now(), addedBy }: { soon?: boolean; now?: number; addedBy?: AddedBy } = {},
+  { soon = false, now = Date.now(), addedBy, said = {} }: { soon?: boolean; now?: number; addedBy?: AddedBy; said?: SaidOfOrder } = {},
 ): Promise<KeptWaits> {
   const links = asked.filter(({ platform }) => waitsFor(platform));
   if (!links.length) return { waits: [], orders: [] };
@@ -220,7 +226,7 @@ export async function keepShopWaits(
       continue;
     }
     if (room <= 0 || link.url.length > 2048) continue;
-    const order = await keepLinkOrder(service, userId, link, name);
+    const order = await keepLinkOrder(service, userId, link, name, said);
     try {
       const created = waitRows(await service.request('/rest/v1/shop_waits', {
         method: 'POST',

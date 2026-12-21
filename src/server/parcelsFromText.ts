@@ -502,6 +502,8 @@ export interface AddingOptions {
    * then waits for. A text's links wait only when `addNew` holds.
    */
   onWaiting?: (waits: ApiShopWait[]) => void;
+  /** The private note that comes with the text, kept with the order that stands for such a link. */
+  orderNote?: string;
   /**
    * An email's mailing-tool redirects worded like tracking or like viewing the order (InboundMail.redirectLinks),
    * followed to the carrier's or the shop platform's link when the text names no parcel with a sure carrier.
@@ -881,7 +883,8 @@ export async function addParcelsFromText(
   const waiting = options.addNew !== false && !numbers.length ? waitableLinks(unresolved) : [];
   if (waiting.length) {
     try {
-      options.onWaiting?.((await keepShopWaits(service, userId, waiting, label, options.addedBy ? { addedBy: options.addedBy } : {})).waits);
+      const said = { ...options.orderNote ? { note: options.orderNote } : {}, ...options.shop ? { shop: options.shop } : {} };
+      options.onWaiting?.((await keepShopWaits(service, userId, waiting, label, { ...options.addedBy ? { addedBy: options.addedBy } : {}, said })).waits);
     } catch (error) {
       captureOperationalError(error, { component: 'shop_links', operation: 'keep_wait' });
     }

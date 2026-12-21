@@ -1240,7 +1240,7 @@ Key server modules:
     title as they take a parcel, and `delete_parcel` needs no number for one; `remove_order` deletes one too.
     Deleting an order answers all it held (title, note, shop, day and stage) for `keep_order` to keep it
     again, and `list_parcels` lists archived orders with the archived parcels. `keep_order`
-    given a title kept already sets the shop, day and stage it is given that differ, one given an order number
+    given a title kept already sets the shop, day and stage it is given that differ, and the note when it has none, one given an order number
     kept already answers that order with what it lacked, and
     `update_order` changes an order's title, note and number too and forgets its shop, day, stage or number
     when told to (`forget`).

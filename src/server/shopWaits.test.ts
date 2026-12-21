@@ -145,6 +145,16 @@ describe('an order for a link that names no parcel yet', () => {
     expect(JSON.stringify(kept)).not.toContain('orderNo');
   });
 
+  it('keeps the note given with the link, and the shop given when the link names none', async () => {
+    const keep = async (shop?: string) => {
+      const { client, calls } = service((call) => call.method === 'GET' ? [] : call.path.includes('rpc/') ? [{ id: 'o3', label: 'x', note: null, created_at: '2026-11-26T01:00:00Z' }] : [{ ...row('w7') }]);
+      await keepShopWaits(client, USER, [{ platform: 'shopify', url: SHOPIFY, ...shop ? { shop } : {} }], 'Coat', { now: NOW, said: { note: 'Size 42', shop: 'Corner Shop' } });
+      return calls.find(({ path }) => path.includes('rpc/'))?.body;
+    };
+    expect(await keep()).toMatchObject({ p_label: 'Coat', p_shop_name: 'Corner Shop', p_note: 'Size 42' });
+    expect(await keep('example-shop')).toMatchObject({ p_shop_name: 'Example Shop', p_note: 'Size 42' });
+  });
+
   it('is named after the reader\'s name for it, else the shop, else the platform', async () => {
     const answered = (label: string) => ({ id: 'o2', label, note: null, created_at: '2026-11-26T01:00:00Z' });
     const keep = async (label: string, shop?: string) => {

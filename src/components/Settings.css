@@ -43,7 +43,7 @@
 .settings-postcode__forget svg { width: 16px; height: 16px; }
 .settings-postcode__forget:disabled { opacity: .5; cursor: default; }
 .settings-postcode__note { color: var(--ink-soft); font-size: 11px; }
-.refined-settings .language-control--account select { background: transparent; color: var(--ink-soft); padding-right: 0; font-size: 12px; max-width: 60%; }
+.refined-settings .language-control--account select { background: transparent; color: var(--ink-soft); padding-right: 0; font-size: 12px; max-width: 76%; text-overflow: ellipsis; }
 .settings-back { display: flex; gap: 6px; align-items: center; background: transparent; color: var(--ink-soft); padding: 0; min-height: 44px; font-size: 12px; }
 .settings-back > span { font-size: 23px; font-weight: 300; }
 .settings-description { font-size: 12px; color: var(--ink-soft); margin-bottom: 24px; overflow-wrap: anywhere; }

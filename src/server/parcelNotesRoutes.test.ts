@@ -427,7 +427,9 @@ describe('the account export', () => {
     vi.spyOn(SupabaseServiceClient.prototype, 'accountLastOpened').mockResolvedValue(null);
     vi.spyOn(SupabaseServiceClient.prototype, 'twinNumbers').mockResolvedValue([]);
     vi.spyOn(shopWaits, 'accountShopWaits').mockResolvedValue([]);
-    vi.spyOn(parcelOrders, 'accountOrders').mockResolvedValue([]);
+    const archivedOrder = { id: '7b000000-0000-4000-d000-000000000001', label: 'Boots', archived_at: '2026-12-15T08:00:00+00:00' };
+    vi.spyOn(parcelOrders, 'accountOrders')
+      .mockImplementation(async (_service, _user, { archived = false } = {}) => (archived ? [archivedOrder as never] : []));
     const response = await exportAccount(authorized('/api/account/export', { method: 'GET' }), { params: Promise.resolve({}) });
     expect(response.status).toBe(200);
     const exported = await response.json();
@@ -435,6 +437,8 @@ describe('the account export', () => {
       note: 'Size 42', files: [{ name: 'Receipt.jpg', content_type: 'image/jpeg', size: 1_024, created_at: '2026-11-25T08:00:00.000Z' }],
       email_note: { items: [], order: 'EX-4821', return_days: 30 },
     });
+    // Archived orders are the account's data too, as its archived parcels are.
+    expect(exported.orders).toEqual([archivedOrder]);
     expect(JSON.stringify(exported)).not.toMatch(/api\/files|thumbnail_url|package_notes|package_files/);
   });
 });

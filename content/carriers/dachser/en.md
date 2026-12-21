@@ -87,7 +87,6 @@ Dachser lists no customer line for recipients. As read on 18 December 2026 on it
 - **Spain:** DACHSER Spain, S.A., Zubieta (Guipúzcoa): +34 916 60 65 78, dachser-spain.iberia@dachser.com. No hours or call cost are given.
 - **Portugal:** DACHSER Portugal, Vila do Conde: +351 221 210 500 (a national landline call), the same email address. No hours are given.
 - **Forms and branches:** dachser.es and dachser.pt each have a contact form, and dachser.es has a branch finder.
-- **Complaints in Portugal:** dachser.pt links the official complaints book, the Livro de Reclamações.
 - **Germany:** DACHSER SE, Kempten: +49 831 5916 0, info@dachser.com.
 
 ## Tracking a Dachser delivery with Peek
@@ -96,11 +95,11 @@ Dachser lists no customer line for recipients. As read on 18 December 2026 on it
 
 Filed under Dachser before its first scan, a shipment shows "Waiting for Dachser". If Dachser still doesn't know the shipment two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Dachser yet."
 
-Peek reads the Customer Iberia page only, so it covers Dachser deliveries in Spain and Portugal. It shows the status, the history and the expected delivery day until the parcel is out for delivery. Each step appears in Peek's own words, such as "Shipment information received", "Shipment collected", "Shipment arrived at a Dachser facility", "Out for delivery", "Delivery appointment updated" or "Delivered"; Dachser's own text isn't kept. Times are read in the time zone Dachser gives, else as Madrid time, and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Dachser gives no places, so there's little to pin on the map. The sender, your contact details and the signature are left out.
+Peek reads the Customer Iberia page only, so it covers Dachser deliveries in Spain and Portugal. It shows the status, the history and the expected delivery day until the parcel is out for delivery. Each step appears in Peek's own words, such as "Shipment registered by Dachser", "Shipment accepted by Dachser", "Shipment arrived at a Dachser facility", "Out for delivery", "Delivery appointment updated" or "Delivered"; Dachser's own text isn't kept. Times are read in the time zone Dachser gives, else as Madrid time, and shown in your device's time zone; the history ends with "Times are in your time zone:" and its name. Dachser gives no places, so there's little to pin on the map. The sender, your contact details and the signature are left out.
 
 While Dachser's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Dachser shows the shipment out for delivery, from 6 a.m. Madrid time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 
-After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the shipment is out for delivery. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the shipment is out for delivery, while you have it open or its notifications on. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
 
 After four days without a new scan on a shipment at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day ("No tracking update since …"). Past "Label created", it also shows "Parcels often go quiet on long flights, at customs or over a weekend." and a "Get help from Dachser" link; after three weeks without a new scan, "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." Peek can notify you of "Every scan", "Important steps" or "Delivery only". An unknown shipment or a broken link may show as not found or as a failed check.
 
@@ -129,12 +128,12 @@ Sometimes. If the Customer Iberia page shows the "Arrange date." button, pick a 
 - [DACHSER Spain: Contacto](https://www.dachser.es/es/contacto) – contact form
 - [DACHSER Portugal: Contacto](https://www.dachser.pt/pt/contacto) – contact form
 - [DACHSER Spain: Home](https://www.dachser.es/es/) – Track & Trace opens shipmentpointer
-- [DACHSER Portugal: Home](https://www.dachser.pt/pt/) – Track & Trace, Livro de Reclamações
+- [DACHSER Portugal: Home](https://www.dachser.pt/pt/) – Track & Trace
 - [Dachser Customer Iberia: public shipment page](https://customeriberia.dachser.com/customerarea/utilidades/seguimiento-publico/detalle) – the page the link opens
 - [Dachser Customer Iberia: English page texts](https://customeriberia.dachser.com/customerarea/assets/i18n/common/en.json) – search keys, history table, Arrange delivery date
 - [Dachser Customer Iberia: Spanish page texts](https://customeriberia.dachser.com/customerarea/assets/i18n/common/es.json) – N.º Único, Historial de Incidencias
 - [Dachser: shipmentpointer help (English)](https://elogistics.dachser.com/help/en/shp.html) – English status texts
 - [Dachser: shipmentpointer, ayuda](https://elogistics.dachser.com/help/es/shp.html) – status examples, tracking link
-- [Dachser: Company](https://www.dachser.com/en/about-us/corporate-dachser) – Kempten, 1930, family-owned
+- [Dachser: Company history](https://www.dachser.com/en/about-us/corporate-dachser/company-history) – Thomas Dachser, Kempten, 1930, family-owned
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads and shows
 :::

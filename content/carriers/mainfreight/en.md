@@ -14,7 +14,7 @@ With invented digits:
 
 | Number (invented) | What it is |
 | --- | --- |
-| `48291736542` | 11 digits: a road consignment in New Zealand, Australia or the United States, the one shape Peek recognises for Mainfreight. |
+| `48291736542` | 11 digits: a road consignment in New Zealand, Australia or the United States, the one shape that makes Peek ask Mainfreight while you add it. |
 | Letters and digits | A job number, a house bill or the sender's own reference. Peek asks Mainfreight with 4 to 40 letters and digits once you pick it. |
 | A master bill | An air waybill's 11 digits or an ocean master bill of lading: Peek finds the air or ocean job, if only one job carries it. |
 
@@ -106,7 +106,7 @@ Ask whoever booked the freight first: the shop or supplier for an order, the sen
 
 ## Track a Mainfreight consignment with Peek
 
-When you look up an 11-digit number from New Zealand, Australia or the United States, Peek asks Mainfreight while you add it, together with GLS France, GLS Germany, GLS Switzerland and PostLogistics ("Checking tracking services…"), and names Mainfreight when only its tracker has the shipment; if several have it, Peek asks you to choose. Outside those countries, typing a number in the box on this page still asks Mainfreight first when it doesn't belong to another carrier by its shape; on Peek's main page, pick Mainfreight as below.
+When you look up an 11-digit number from New Zealand, Australia or the United States that isn't another carrier's by its shape (some starting 072, 777, 778 or 780 are Old Dominion's), Peek asks Mainfreight while you add it, together with GLS France, GLS Germany, GLS Switzerland and PostLogistics ("Checking tracking services…"), and names Mainfreight when only its tracker has the shipment; if several have it, Peek asks you to choose. Outside those countries, typing a number in the box on this page still asks Mainfreight first when it doesn't belong to another carrier by its shape; on Peek's main page, pick Mainfreight as below.
 
 Any other number doesn't tell Peek it's Mainfreight. Paste it all the same: Peek follows more than 5,500 carriers. Then tap "Change" and pick Mainfreight: for 11 digits it's under "Fits this number"; otherwise, search for it by name. On a shipment you've already added, use "Change carrier". Peek can track 4 to 40 letters and digits at Mainfreight; for any other number it says "Mainfreight doesn’t issue numbers like this one". Tracking links from mainfreight.com that carry the number name Mainfreight straight away ("Detected carrier").
 
@@ -118,7 +118,7 @@ Road steps that name a New Zealand, Australian or US time zone (`NZDT`, `AEST`, 
 
 While Mainfreight's own tracker answers, Peek checks up to every 10 minutes while you have the shipment open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Mainfreight scans the shipment out for delivery, from 6 a.m. on the clock of Mainfreight's latest scan, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 
-After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the shipment is out for delivery. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Mainfreight for you, book a delivery or file a claim.
+After two days without news (12 hours while the shipment still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the shipment is out for delivery, while you have it open or its notifications on. When the shipment's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". Peek can't contact Mainfreight for you, book a delivery or file a claim.
 
 ## Questions about Mainfreight tracking
 

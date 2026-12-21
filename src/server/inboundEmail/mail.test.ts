@@ -50,6 +50,16 @@ describe('reading a forwarded shipping email', () => {
     expect(mail.text).toBe(`Shipped\nYour parcel ${UPS} is on its way.\nhttps://carrier.example/t/abc`);
   });
 
+  it('reads the HTML\'s text when the text part names no parcel and the HTML does', async () => {
+    const from = { From: 'Example Shop <orders@example-shop.com>', Subject: 'Shipped' };
+    const stub = 'Your email app shows no HTML. Please open this email in your browser.';
+    const printed = await readInboundMail(alternative(from, stub, `<p>Your parcel is on its way.</p><p>Tracking number: ${UPS}</p>`));
+    expect(printed.text).toBe(`Shipped\nYour parcel is on its way.\nTracking number: ${UPS}`);
+    // Neither names one: the text part stays.
+    const none = await readInboundMail(alternative(from, stub, '<p>Your parcel is on its way.</p>'));
+    expect(none.text).toBe(`Shipped\n${stub}`);
+  });
+
   it('names a sender without a display name by its domain, without the mail system\'s part', async () => {
     const mail = await readInboundMail(mime({ From: 'shipment-tracking@email.example-shop.co.uk', Subject: 'Shipped' }, UPS));
     expect(mail.sender).toBe('example-shop.co.uk');

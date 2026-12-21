@@ -4,6 +4,7 @@ import { decodeHTMLStrict } from 'entities';
 import { Parser } from 'htmlparser2';
 import PostalMime, { type Address, type Email } from 'postal-mime';
 import { carriedLink, shopTrackingLink, type ShopTrackingLink } from 'universal-parcel-scraper';
+import { trackingNumbersInText } from '../parcelsFromText';
 import { MOST_SHOP_LINKS } from '../shopLinks';
 import { carrierLink } from './carrierSender';
 import { parcelDeliveryData, type ParcelDeliveryData } from './parcelDelivery';
@@ -437,6 +438,19 @@ function airmeeShortLink(link: string): boolean {
 }
 
 /**
+ * The email's text that is read: its text part, else its HTML's text. A text part may say no more than "open this email in
+ * your browser": when it names no parcel, nor does a link (`linked`), and the HTML's text does, the HTML's is read.
+ */
+function bodyText(plain: string | null, html: string, linked: boolean): string {
+  const fromHtml = () => withoutPadding(htmlText(html));
+  if (!plain) return fromHtml();
+  const text = withoutPadding(plain);
+  if (linked || !html || trackingNumbersInText(text.slice(0, BODY_SHARE)).length) return text;
+  const shown = fromHtml();
+  return trackingNumbersInText(shown.slice(0, BODY_SHARE)).length ? shown : text;
+}
+
+/**
  * Reads an email. `inbox` says whether an address is a Peek address: an email written to one by hand, or forwarded to
  * it with no other sender found, is the reader's own (`byReader`), as is one the mailbox that forwards to Peek by a rule
  * wrote itself. `onAirmeeShortLink` hears of each Airmee short link
@@ -449,7 +463,6 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
   const html = email.html ?? '';
   // A mailing tool may write HTML's entities into the plain part too.
   const plain = email.text?.trim() ? withoutAddresses(decodeEntities(email.text.slice(0, MOST_HTML_LENGTH))) : null;
-  const body = withoutPadding(plain ? plain.text : htmlText(html));
   const written = htmlLinks(html);
   for (const [link, said] of plain?.links ?? []) addWords(written, link, said);
   // A link that writes the address it opens into itself, as Amazon SES' and DHL eCommerce's `/lnk/` links do, is read
@@ -478,6 +491,7 @@ export async function readInboundMail(raw: Uint8Array, inbox: (address: string) 
     room -= link.length + 1;
   }
   const subject = (email.subject ?? '').slice(0, MOST_SUBJECT_LENGTH);
+  const body = bodyText(plain?.text ?? null, html, carriers.size > 0);
   const text = [subject, body.slice(0, BODY_SHARE), ...read].join('\n');
   const sender = senderOf(email, body);
   const from = mailbox(email.from)?.address.trim().toLowerCase() ?? '';

@@ -601,7 +601,8 @@ Key server modules:
     subject, forwarded by hand too; a shop delivering through Uber Direct writes from its own
     domain and is read. A run of ignored emails is one entry of the log, the newest. They still
     count against the allowance of emails received, which is claimed before an email is parsed.
-  - The server reads the subject, the text part (else the HTML's text) and the links of
+  - The server reads the subject, the text part (else the HTML's text, as when the text part
+    only says to open the email in a browser) and the links of
     both, a carrier's site first, never an attachment. The text part's addresses are read as
     links, not as text: a hand-forwarded email inlines every one, and they would fill the
     text's share before its number. It takes the tracking numbers the Add sheet would, without order

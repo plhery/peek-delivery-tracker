@@ -18,9 +18,9 @@ The 14-digit number is in the shop's and DPD's messages and under the QR code on
 | `01505482917360A` | The same plus the check character DPD prints after it on labels and cards. |
 | `05284829173604` | Another 14-digit parcel number DPD Germany's tracking accepts. |
 | `05284829173604W` | The same plus its check character. |
-| `MPS0150548291736020261118` | 25-character shipment barcode (`MPS`, `EXP` or `B2C`, the 14-digit parcel number and a date). |
+| `MPS0150548291736020261118` | 25-character shipment ID (`MPS`, `EXP` or `B2C`, the 14-digit parcel number and a date). |
 
-Not found? DPD names three reasons: a wrong number, one over 180 days old (archived) or a parcel not yet handed over. Fourteen digits also fit [DPD Switzerland](carrier:dpd-ch), [DPD France](carrier:dpd-fr), [DPD UK](carrier:dpd-uk), [SEUR](carrier:seur) and [BRT](carrier:brt), so check which carrier the shop's email names.
+Not found? DPD names three reasons: a wrong number, one over 180 days old (archived) or a parcel not yet handed over. Fourteen digits also fit other DPD networks and carriers, such as [DPD Switzerland](carrier:dpd-ch), [DPD France](carrier:dpd-fr), [DPD UK](carrier:dpd-uk), [SEUR](carrier:seur) and [BRT](carrier:brt), so check which carrier the shop's email names.
 
 ## What DPD's tracking statuses mean
 
@@ -68,9 +68,9 @@ The sender holds the contract, so refunds, missing parcels and damage go through
 
 As listed on DPD Germany's pages on 18 December 2026:
 
-- **Hotline:** **06021-150415** (**+49 6021 150 415** from abroad).
+- **Hotline:** 06021-150415 (+49 6021 150 415 from abroad).
 - **Form:** on [DPD's contact page](https://www.dpd.com/de/en/support/kontakt/), with your parcel number; DPD replies by email.
-- **Email:** **info@dpd.de**.
+- **Email:** info@dpd.de.
 - **App:** "More", then "Chat / Help / Contact".
 
 06021 8430 is the head office.
@@ -79,23 +79,23 @@ As listed on DPD Germany's pages on 18 December 2026:
 
 ## Tracking a DPD Germany parcel with Peek
 
-[Peek](/) takes DPD's 14-digit number (with or without its check character) and asks the likely carriers. You see "DPD Germany has this parcel" only while DPD places the parcel in Germany. A 14-digit number starting `0101`–`0199` (with or without check character) prefers DPD Germany: if none of the asked carriers knows it yet, the parcel shows "Probably DPD Germany" and "Waiting for DPD Germany’s first scan", keeps checking on its regular pace for up to 30 days, and after a week without a scan says "DPD Germany still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
+[Peek](/) takes DPD's 14-digit number (with or without its check character) and asks the likely carriers. You see "DPD Germany has this parcel" only while DPD places the parcel in Germany. A 14-digit number starting `0101`–`0199` (with or without check character) is in DPD Germany's own range: Peek asks DPD Germany first, with the other likely carriers. While no carrier or tracking service lists it yet, Peek shows "Probably DPD Germany" and "Waiting for DPD Germany’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week the parcel's page says "DPD Germany still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
 
-A 25-character `MPS`, `EXP` or `B2C` shipment barcode asks DPD Germany alone and, if not found yet, shows "Probably DPD Germany" and "Waiting for DPD Germany’s first scan", keeps checking on its regular pace for up to 30 days, and after a week says "DPD Germany still doesn’t list it after a week. Check the number with the sender, or choose another carrier." Numbers starting `10` are routed to [DPD France](carrier:dpd-fr) and [BRT](carrier:brt) (plus [SEUR](carrier:seur) when you look them up from Spain or Portugal) without asking DPD Germany, so pick DPD Germany via "Change" (or "Change carrier" once added) or type the number in the box on this page; numbers starting `1550` prefer [DPD UK](carrier:dpd-uk) while still asking DPD Germany too.
+A 25-character `MPS`, `EXP` or `B2C` shipment ID asks DPD Germany alone; while nothing lists it, Peek shows the same "Probably DPD Germany" notes. 14-digit numbers starting `10` (without the check character) go to [DPD France](carrier:dpd-fr), [BRT](carrier:brt) and, from Spain, Portugal or an unknown country, [SEUR](carrier:seur); Peek doesn't ask DPD Germany about them by the number alone, so pick DPD Germany via "Change" (or "Change carrier" once added) or type the number in the box on this page; for 14-digit numbers starting `1550` or `1597`, Peek asks [DPD UK](carrier:dpd-uk) first and DPD Germany too.
 
-Peek can track 14 digits (with or without a valid check character) or a 25-character `MPS`, `EXP` or `B2C` barcode at DPD Germany; for any other number it says "DPD Germany doesn’t issue numbers like this one". Tracking links from `tracking.dpd.de`, `my.dpd.de` and German `dpd.com` or `dpdgroup.com` pages work too. While DPD Germany's own tracker answers, "Open the DPD Germany website" opens the parcel on `tracking.dpd.de`.
+Peek can track 14 digits (with or without a valid check character) or a 25-character `MPS`, `EXP` or `B2C` shipment ID at DPD Germany; for any other number it says "DPD Germany doesn’t issue numbers like this one". Tracking links that carry the number from tracking.dpd.de, my.dpd.de and German dpd.com or dpdgroup.com pages work too. While DPD Germany's own tracker answers, "Open the DPD Germany website" opens the parcel on tracking.dpd.de, or on the DPD link you added it from.
 
-An optional "Delivery postcode" (5 digits) goes to DPD and, when needed, to tracking services. Peek reads DPD's German app first (with or without the postcode, falling back to DPD's group tracking when the app session isn't ready): scans with their town, weight, size, the expected day or delivery window, and the Pickup parcelshop or station's name and address while the parcel waits.
+An optional "Delivery postcode" (5 digits) goes to DPD and, when needed, to tracking services. Without it, Peek reads DPD's German app: scans with their town, weight, size, the expected day or delivery window, and the Pickup parcelshop or station's name and address while the parcel waits. With it, Peek reads DPD's verified tracking first: the sender's name, but no size or Pickup address.
 
-When DPD returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link); when DPD gives a destination address alongside a destination country or a placed scan, your own map can end at the destination town (hidden on shared links). Peek shows no full street address or proof of delivery. If DPD rejects the postcode, Peek looks up the parcel without it and says so: "DPD Germany didn’t accept postcode …, so it shows fewer details."
+When DPD returns the recipient's name, it shows under "Recipient" on your own parcel page when you are signed in (never without an account or on a shared link). Peek shows no full street address or proof of delivery. If DPD rejects the postcode, Peek looks up the parcel without it and says so: "DPD Germany didn’t accept postcode …, so it shows fewer details."
 
 Filed under DPD Germany, a parcel not yet listed shows "Waiting for DPD Germany" while Peek keeps checking; if DPD Germany still doesn't know the number two days later and nothing else answers for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.", checking daily, and then weekly once a week has passed since you added it. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DPD Germany yet."
 
 When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from DPD Germany" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-While DPD Germany's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DPD scans the parcel out for delivery, from 6 a.m. local time (with a delivery window, from 30 minutes before it opens), those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
+While DPD Germany's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day DPD scans the parcel out for delivery, from 6 a.m. local time (with a delivery window, from 30 minutes before it opens), those 10-minute checks speed up to every 2 minutes, slowing, on a round without a delivery window, to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours.
 
-After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), those 10-minute checks slow to hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, Peek checks hourly, every 3 hours after a quiet day, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks every 6 hours, even out for delivery.
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Statuses stay in DPD's English; a scan naming who received the parcel reads "Delivery update". DPD's times carry no time zone: Peek dates them on German time, and scans abroad on their country's time. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Once DPD places the parcel in another country, Peek keeps following it under DPD Germany, from DPD's group-wide tracking and, where it can, from that country's DPD.
 
@@ -148,5 +148,5 @@ DPD tells you the shop's name and address when it leaves your parcel there. Its 
 - [DPD: Sicherheit](https://www.dpd.com/de/de/sicherheit/) – SMS +49 177 1787807, email info@dpd.de
 - [DPD: Phishing warning](https://www.dpd.com/de/de/news/warnung-vor-phishing-mails-und-sms-im-namen-von-dpd/) – fake fees
 - [DPD: Home](https://www.dpd.com/de/de/) – Geopost, more than 12,000 Pickup points
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – 14-digit, `0101`–`0199` preferred and `MPS`/`EXP`/`B2C` 25-char rules, `tracking.dpd.de`/`my.dpd.de`/`dpd.com` links, German app + group tracking, recipient name/address on own page, postcode verification and abroad tracking
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – what Peek reads: number rules, links, DPD's app and group tracking, postcode check, tracking abroad
 :::

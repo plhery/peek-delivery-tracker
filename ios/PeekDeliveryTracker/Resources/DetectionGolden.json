@@ -5936,6 +5936,14 @@
     ]
   },
   {
+    "input": "010541288500452621221234567890",
+    "carrier": "bpost",
+    "confidence": "high",
+    "candidates": [
+      "bpost"
+    ]
+  },
+  {
     "input": "010583070304",
     "carrier": "unknown",
     "confidence": "low",

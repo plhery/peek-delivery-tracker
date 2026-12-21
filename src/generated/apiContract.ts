@@ -2812,7 +2812,7 @@ export const CARRIER_CAPABILITIES = {
       "mode": "automatic",
       "adapter": "bpost",
       "recognitionRank": 810,
-      "recognitionPattern": "^(?:3232\\d{14}|(?:3232|3299)\\d{20}|(?!U)[A-Z]{2}\\d{9}BE|JJBE[A-Z]\\d{18}(?:\\d{4})?)$"
+      "recognitionPattern": "^(?:3232\\d{14}|(?:3232|3299)\\d{20}|(?!U)[A-Z]{2}\\d{9}BE|JJBE[A-Z]\\d{18}(?:\\d{4})?|010541288500452621\\d{12})$"
     },
     "linkRules": [
       {
@@ -2854,6 +2854,10 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^JJBE[A-Z]\\d{18}(?:\\d{4})?$",
+        "confidence": "high"
+      },
+      {
+        "pattern": "^010541288500452621\\d{12}$",
         "confidence": "high"
       }
     ],
@@ -3806,7 +3810,10 @@ export const CARRIER_CAPABILITIES = {
       "CA"
     ],
     "trackingSearchUrl": "https://www.canadapost-postescanada.ca/track-reperage/en/search",
-    "helpUrl": "https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/tracking-status-not-updating.page"
+    "helpUrl": "https://www.canadapost-postescanada.ca/cpc/en/support/kb/tracking/tracking-status-not-updating.page",
+    "aliases": [
+      "Postes Canada"
+    ]
   },
   "purolator": {
     "displayName": "Purolator",
@@ -4527,7 +4534,10 @@ export const CARRIER_CAPABILITIES = {
       "IN"
     ],
     "trackingSearchUrl": "https://www.bluedart.com/tracking",
-    "helpUrl": "https://www.bluedart.com/call-us"
+    "helpUrl": "https://www.bluedart.com/call-us",
+    "aliases": [
+      "Blue Dart Express"
+    ]
   },
   "delhivery": {
     "displayName": "Delhivery",
@@ -5069,7 +5079,9 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "South Korea Post",
       "ePOST (인터넷우체국)",
-      "ePOST (인터넷우체국)(Domestic)"
+      "ePOST (인터넷우체국)(Domestic)",
+      "우체국택배",
+      "우정사업본부"
     ],
     "helpUrl": "https://www.epost.go.kr/bbs.RetrieveBbsMain.comm"
   },
@@ -11391,7 +11403,7 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://anteraja.id/id/tracking",
-    "helpUrl": "https://blog.anteraja.id/nomor-cs-anteraja-resmi/"
+    "helpUrl": "https://anteraja.id/id/help"
   },
   "apc-postal-logistics": {
     "displayName": "APC Postal Logistics",
@@ -15187,7 +15199,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://freight.rrts.com/Tools/Tracking/Pages/default.aspx",
-    "helpUrl": "https://www.shiproadrunnerfreight.com/contact/"
+    "helpUrl": "https://www.roadrunnerltl.com/contact/"
   },
   "saudi-post": {
     "displayName": "Saudi Post",
@@ -99619,7 +99631,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingSearchUrl": "https://associatedlogisticsgroup.hyperiontms.com/shipmenttracking",
-    "helpUrl": "https://associatedlogisticsgroup.com/"
+    "helpUrl": "https://associatedlogistics.com/contact/"
   },
   "changxing-freight": {
     "displayName": "Changxing Freight Forwarding",

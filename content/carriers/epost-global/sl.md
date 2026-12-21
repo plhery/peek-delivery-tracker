@@ -71,7 +71,7 @@ ePost Global navaja, da njegovi odnosi s poštami in dostavljavci zadnjega kilom
 
 ## Paket ePost Global se ne posodablja, je izgubljen ali vrnjen
 
-**Še nič.** Kadar sledilnik ePost Global za številko nima nobene posodobitve, Peek prikaže "Waiting for ePost Global" in še naprej preverja. Preverite številko: EPG in 10 do 15 števk. Če ePost Global po dveh dneh številke še vedno ne pozna in je ne najde niti nobena sledilna storitev, Peek zapiše: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Če po nekaj dneh ni ničesar, vprašajte trgovino, ali je bil paket res poslan.
+**Še nič.** Kadar sledilnik ePost Global za številko nima nobene posodobitve, Peek prikaže "Waiting for ePost Global" in še naprej preverja. Preverite številko: EPG in 10 do 15 števk. Če ePost Global po dveh dneh številke še vedno ne pozna in je ne najde niti nobena sledilna storitev, Peek to sporoči in doda, da se paket iz tujine lahko pojavi šele čez nekaj dni. Če po nekaj dneh ni ničesar, vprašajte trgovino, ali je bil paket res poslan.
 
 **Nič novega po predaji.** Paket ima partner in njegovo lastno sledenje je lahko pred ePost Globalom. Peek paketu sledi tam, kadar lahko (glejte spodaj). Sicer poiščite ime in številko partnerja v vrstici o predaji.
 

@@ -65,7 +65,7 @@ Pēdējam posmam ECMS norāda, ka sadarbojas „ar uzticamiem vietējiem pārvad
 
 ## ECMS Express sūtījums nenāk vai izsekošana apstājusies
 
-**„We could not find a shipment for this tracking number.“** ECMS izsekotājs nepazīst šo numuru: drukas kļūda vai veikals vēl nav nosūtījis datus uz ECMS. Peek rāda „Waiting for ECMS Express“ un turpina pārbaudīt. Pārbaudi numuru; ja pēc dažām dienām nekas neparādās, pajautā pārdevējam, vai sūtījums patiešām ir izsūtīts. Ja pēc divām dienām ECMS joprojām nepazīst numuru un to neatrod arī neviens izsekošanas serviss, Peek raksta: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**„We could not find a shipment for this tracking number.“** ECMS izsekotājs nepazīst šo numuru: drukas kļūda vai veikals vēl nav nosūtījis datus uz ECMS. Peek rāda „Waiting for ECMS Express“ un turpina pārbaudīt. Pārbaudi numuru; ja pēc dažām dienām nekas neparādās, pajautā pārdevējam, vai sūtījums patiešām ir izsūtīts. Ja pēc divām dienām ECMS joprojām nepazīst numuru un to neatrod arī neviens izsekošanas serviss, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām.
 
 **Iestrēdzis pie `Virtual Manifest has been received`.** ECMS ir dati, bet vēl nav sūtījuma. Pajautā veikalam, kad tas nodeva sūtījumu.
 

@@ -67,7 +67,7 @@ Nas encomendas económicas e nos volumes pequenos até 4,5 kg por ar ou mar, a J
 
 Os clientes da Jifan são as empresas expedidoras na China continental, não os destinatários: em caso de atraso, extravio, dano ou devolução, fala primeiro com o vendedor ou plataforma de compra.
 
-**`查询不到` (não encontrado).** Confirma se há algum erro de escrita, digita o número em maiúsculas sem espaços e pergunta ao vendedor se continuar sem aparecer. O Peek mostra «À espera de Jifan» e continua a verificar. Se dois dias depois a Jifan ainda não conhecer o número e nenhum outro serviço tiver respondido, o Peek apresenta: «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.»
+**`查询不到` (não encontrado).** Confirma se há algum erro de escrita, digita o número em maiúsculas sem espaços e pergunta ao vendedor se continuar sem aparecer. O Peek mostra «À espera de Jifan» e continua a verificar. Se dois dias depois a Jifan ainda não conhecer o número e nenhum outro serviço tiver respondido, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer.
 
 **Apenas `Order information received`.** A Jifan recebeu os dados eletrónicos, ainda não o pacote físico. Se nada mudar durante vários dias, pergunta ao vendedor se entregou a encomenda.
 

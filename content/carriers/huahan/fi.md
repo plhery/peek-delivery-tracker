@@ -104,7 +104,7 @@ Tilan `Has been given to local carrier` jälkeen kohdemaan kuljetusyhtiö toimit
 
 ## HuaHan-paketti ei saavu tai seuranta on jumissa
 
-**Numeroa ei löydy.** Kun HuaHanilla ei ole merkintää numerosta, sen seuranta vastaa 没有找到记录 ("merkintää ei löytynyt"), ja Peek näyttää "Waiting for HuaHan Logistics" ja jatkaa tarkistamista. Jos HuaHan ei edelleenkään tunne numeroa kahden päivän kuluttua eikä mikään muu ole vastannut siihen, Peek näyttää "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.". Tarkista numero myyjän viestistä merkki merkiltä: HHW, kaksi kirjainta, kymmenen numeroa, YQ. Jos muutaman päivän jälkeen ei näy mitään, kysy myyjältä, lähetettiinkö paketti todella.
+**Numeroa ei löydy.** Kun HuaHanilla ei ole merkintää numerosta, sen seuranta vastaa 没有找到记录 ("merkintää ei löytynyt"), ja Peek näyttää "Waiting for HuaHan Logistics" ja jatkaa tarkistamista. Jos HuaHan ei edelleenkään tunne numeroa kahden päivän kuluttua eikä mikään muu ole vastannut siihen, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Tarkista numero myyjän viestistä merkki merkiltä: HHW, kaksi kirjainta, kymmenen numeroa, YQ. Jos muutaman päivän jälkeen ei näy mitään, kysy myyjältä, lähetettiinkö paketti todella.
 
 **Jumissa tilassa `Shipment information received`.** Kauppa on varannut lähetyksen, mutta HuaHan ei ole vielä skannannut pakettia. Kysy kaupalta, milloin se luovutti paketin.
 

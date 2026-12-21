@@ -81,7 +81,7 @@ Pristatymo bandymai, pranešimai ir atsiėmimo punktai atitinka vietinio kurjeri
 
 ## JS Express siunta neatvyksta arba sekimas įstrigo
 
-**„未获取到任何数据,请提供有效单号!“** JS Express angliškas puslapis taip kiniškai atsako nežinomam numeriui: „duomenų nerasta, nurodykite galiojantį važtaraščio numerį“. `No track data for now!` reiškia, kad skenų dar nėra. Peek abiem atvejais rodo „Waiting for JS Express“ ir tikrina toliau. Jei po dviejų dienų JS Express vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek rodo „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Patikrinkite numerį simbolis po simbolio; jei po kelių dienų nieko neatsiranda, paklauskite pardavėjo, ar siunta išsiųsta.
+**„未获取到任何数据,请提供有效单号!“** JS Express angliškas puslapis taip kiniškai atsako nežinomam numeriui: „duomenų nerasta, nurodykite galiojantį važtaraščio numerį“. `No track data for now!` reiškia, kad skenų dar nėra. Peek abiem atvejais rodo „Waiting for JS Express“ ir tikrina toliau. Jei po dviejų dienų JS Express vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Patikrinkite numerį simbolis po simbolio; jei po kelių dienų nieko neatsiranda, paklauskite pardavėjo, ar siunta išsiųsta.
 
 **Įstrigo ties `Electronic notification of order creation received.`** JS Express dar nepaėmė siuntos. Paklauskite parduotuvės, kada ji buvo perduota.
 

@@ -67,7 +67,7 @@ Na de invoerdouane draagt 17FEIA het pakket over aan een vervoerder die het verd
 
 17FEIA werkt voor degene die de zending heeft geboekt: de verkoper of de doorstuurservice die je hebt gebruikt. Neem bij een vertraagd, kwijtgeraakt, beschadigd of geretourneerd pakket eerst contact met hen op.
 
-**Nummer niet gevonden.** Voor een nummer dat de tracker van 17FEIA niet kent, toont hij geen voortgang. Het pakket toont "Waiting for 17FEIA" en Peek blijft controleren. Als 17FEIA het nummer na twee dagen nog steeds niet kent en niets anders ervoor heeft geantwoord, toont Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Controleer het nummer aan de hand van het verzendbericht: FEI, twee letters, tien cijfers, YQ.
+**Nummer niet gevonden.** Voor een nummer dat de tracker van 17FEIA niet kent, toont hij geen voortgang. Het pakket toont "Waiting for 17FEIA" en Peek blijft controleren. Als 17FEIA het nummer na twee dagen nog steeds niet kent en niets anders ervoor heeft geantwoord, meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen. Controleer het nummer aan de hand van het verzendbericht: FEI, twee letters, tien cijfers, YQ.
 
 **Vast op `The order has information pending customer confirmation.`** Als je een doorstuurservice hebt gebruikt, controleer daar dan je account of berichten. Vraag het anders aan de verkoper.
 

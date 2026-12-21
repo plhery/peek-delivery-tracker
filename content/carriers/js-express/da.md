@@ -81,7 +81,7 @@ Leveringsforsøg, afhentningskort og udleveringssteder følger den lokale kurers
 
 ## JS Express-pakke kommer ikke frem eller sporing står stille
 
-**"未获取到任何数据,请提供有效单号!"** JS Express' engelske side svarer dette på kinesisk ved et ukendt nummer: "ingen data fundet, angiv et gyldigt fragtbrevsnummer". `No track data for now!` betyder endnu ingen skanninger. Peek viser "Waiting for JS Express" for begge og bliver ved med at tjekke. Hvis JS Express to dage senere stadig ikke kender nummeret, og intet andet har svaret, viser Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Tjek nummeret tegn for tegn; hvis der intet sker efter nogle dage, så spørg sælgeren, om pakken er afsendt.
+**"未获取到任何数据,请提供有效单号!"** JS Express' engelske side svarer dette på kinesisk ved et ukendt nummer: "ingen data fundet, angiv et gyldigt fragtbrevsnummer". `No track data for now!` betyder endnu ingen skanninger. Peek viser "Waiting for JS Express" for begge og bliver ved med at tjekke. Hvis JS Express to dage senere stadig ikke kender nummeret, og intet andet har svaret, gør Peek opmærksom på det og tilføjer, at en pakke fra udlandet kan være flere dage om at dukke op. Tjek nummeret tegn for tegn; hvis der intet sker efter nogle dage, så spørg sælgeren, om pakken er afsendt.
 
 **Fast på `Electronic notification of order creation received.`** JS Express har endnu ikke afhentet pakken. Spørg butikken, hvornår den blev overdraget.
 

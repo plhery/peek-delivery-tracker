@@ -67,7 +67,7 @@ Jifan publiceert geen regels voor ontvangers over bezorgpogingen, niet-thuisbrie
 
 De klanten van Jifan zijn de bedrijven die pakketten met Jifan versturen, niet jij. Neem bij een vertraagd, kwijtgeraakt, beschadigd of geretourneerd pakket eerst contact op met de verkoper of de marktplaats.
 
-**`查询不到` (niet gevonden).** Controleer het nummer op een typefout, typ het in hoofdletters en vraag de verkoper als het nog steeds niet werkt. Het pakket toont "Waiting for Jifan" en Peek blijft controleren. Als Jifan het nummer twee dagen later nog steeds niet kent en niemand anders erop heeft gereageerd, toont Peek: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (niet gevonden).** Controleer het nummer op een typefout, typ het in hoofdletters en vraag de verkoper als het nog steeds niet werkt. Het pakket toont "Waiting for Jifan" en Peek blijft controleren. Als Jifan het nummer twee dagen later nog steeds niet kent en niemand anders erop heeft gereageerd, meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen.
 
 **Alleen `Order information received`.** Jifan heeft de bestelgegevens, niet het pakket. Als er enkele dagen niets nieuws komt, vraag de verkoper dan of het pakket al is overgedragen.
 

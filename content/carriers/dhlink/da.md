@@ -64,7 +64,7 @@ Når du kender fragtfirmaet og dets nummer, har dets egen sporing de lokale deta
 
 ## DHLink-pakke opdateres ikke, forsvundet eller leveret men mangler
 
-**Ikke fundet.** Tjek nummeret på din DHgate-ordre, og prøv sporingsnummeret frem for DHLink-nummeret. Et lokalt leveringsnummer finder intet på DHLinks side: tjek det hos det pågældende fragtfirma. Hvis du har valgt DHLink med "Change" for et nummer, DHLink ikke kender, viser Peek "Waiting for DHLink" og fortsætter med at tjekke. Hvis DHLink to dage senere stadig ikke kender nummeret, og intet andet har svaret på det, viser Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**Ikke fundet.** Tjek nummeret på din DHgate-ordre, og prøv sporingsnummeret frem for DHLink-nummeret. Et lokalt leveringsnummer finder intet på DHLinks side: tjek det hos det pågældende fragtfirma. Hvis du har valgt DHLink med "Change" for et nummer, DHLink ikke kender, viser Peek "Waiting for DHLink" og fortsætter med at tjekke. Hvis DHLink to dage senere stadig ikke kender nummeret, og intet andet har svaret på det, gør Peek opmærksom på det og tilføjer, at en pakke fra udlandet kan være flere dage om at dukke op.
 
 **Sidder fast efter flyveturen eller tolden.** Led efter et "Last Leg No." og tjek det hos det fragtfirma, hvis skanninger kan være nyere end DHLinks. Mere i [hvorfor sporing stopper med at opdatere](guide:tracking-not-updating) og [sporing af en pakke fra Kina](guide:tracking-from-china) (på engelsk).
 

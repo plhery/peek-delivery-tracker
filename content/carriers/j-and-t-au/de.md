@@ -63,7 +63,7 @@ Da der Shop J&T beauftragt hat, wende dich bei Online-Käufen zuerst an den Hän
 
 **Keine neuen Scans seit vier Tagen.** Steht ein Paket vier Tage lang ohne neuen Eintrag auf „Beim Paketdienst eingegangen“ oder „Unterwegs“, zeigt Peek „Seit vier Tagen keine Aktualisierung“ samt Link „Hol dir Hilfe bei J&T Express Australia“ ([Warum sich das Tracking nicht aktualisiert](guide:tracking-not-updating)).
 
-**Noch kein Verlauf.** Für eine J&T noch unbekannte Nummer zeigt Peek „Warten auf J&T Express Australia“. Bleibt sie zwei Tage lang überall unbekannt, erscheint „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“ und Peek prüft danach täglich bzw. nach einer Woche wöchentlich.
+**Noch kein Verlauf.** Für eine J&T noch unbekannte Nummer zeigt Peek „Warten auf J&T Express Australia“. Bleibt sie zwei Tage lang überall unbekannt, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet.
 
 **Zugestellt gemeldet, verloren oder beschädigt.** Öffne den Foto-Link aus J&Ts SMS, prüfe Ablageort, Haushalt und Nachbarn und informiere anschließend Shop und J&T: J&T nutzt die Zustelldaten zur Klärung fehlender, beschädigter oder falsch zugestellter Pakete, veröffentlicht aber kein eigenes Erstattungsverfahren für Empfänger – fordere Rückzahlung oder Ersatz beim Shop oder Marktplatz an ([Zugestellt, aber nicht erhalten](guide:delivered-not-received), [Paket verloren](guide:lost-parcel), [Paket beschädigt](guide:damaged-parcel)).
 

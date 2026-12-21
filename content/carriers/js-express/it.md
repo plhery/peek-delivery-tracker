@@ -79,7 +79,7 @@ Tentativi di consegna, avvisi di giacenza e punti di ritiro seguono le regole de
 
 ## Pacco JS Express bloccato, in dogana o non arrivato
 
-**`未获取到任何数据,请提供有效单号!`** La pagina inglese di JS Express risponde con questa frase in cinese quando non conosce il codice («nessun dato trovato, fornisci un numero valido»). `No track data for now!` significa che non ci sono ancora scansioni. In entrambi i casi Peek mostra «In attesa di JS Express» e continua a controllare. Se dopo due giorni JS Express continua a non riconoscere il codice e nessun altro servizio risponde, compare «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.» Confronta il codice carattere per carattere con quello ricevuto dal negozio; se dopo qualche giorno non compare nulla, chiedi al venditore se ha davvero affidato il pacco.
+**`未获取到任何数据,请提供有效单号!`** La pagina inglese di JS Express risponde con questa frase in cinese quando non conosce il codice («nessun dato trovato, fornisci un numero valido»). `No track data for now!` significa che non ci sono ancora scansioni. In entrambi i casi Peek mostra «In attesa di JS Express» e continua a controllare. Se dopo due giorni JS Express continua a non riconoscere il codice e nessun altro servizio risponde, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire. Confronta il codice carattere per carattere con quello ricevuto dal negozio; se dopo qualche giorno non compare nulla, chiedi al venditore se ha davvero affidato il pacco.
 
 **Fermo su `Electronic notification of order creation received.`** JS Express non ha ancora preso in carico il pacco in magazzino. Chiedi al negozio quando lo ha consegnato allo spedizioniere.
 

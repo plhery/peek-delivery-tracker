@@ -77,7 +77,7 @@ Die Scans von WanbExpress begleiten das Paket aus China durch den Zoll bis zu ei
 
 ## WanbExpress-Paket kommt nicht an oder Status steht still
 
-**Nummer nicht gefunden.** Kennt der Tracker von WanbExpress die Nummer noch nicht, zeigt Peek „Warten auf WanbExpress“ und fragt weiter nach. Kennt WanbExpress sie zwei Tage später noch immer nicht und hat auch sonst kein Dienst geantwortet, zeigt Peek „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“ Vergleiche jedes Zeichen mit der Nachricht des Shops: `WNB`, zwei Buchstaben, zehn Ziffern, `YQ`. Tut sich nach einigen Tagen nichts, frag beim Shop nach, ob wirklich verschickt wurde.
+**Nummer nicht gefunden.** Kennt der Tracker von WanbExpress die Nummer noch nicht, zeigt Peek „Warten auf WanbExpress“ und fragt weiter nach. Kennt WanbExpress sie zwei Tage später noch immer nicht und hat auch sonst kein Dienst geantwortet, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Vergleiche jedes Zeichen mit der Nachricht des Shops: `WNB`, zwei Buchstaben, zehn Ziffern, `YQ`. Tut sich nach einigen Tagen nichts, frag beim Shop nach, ob wirklich verschickt wurde.
 
 **Hängt bei `Shipping Order Created.` oder `Parcel Data Received`.** Der Shop hat die Sendung angemeldet, WanbExpress hat das Paket aber noch nicht gescannt. Frag den Shop, wann es übergeben wurde.
 

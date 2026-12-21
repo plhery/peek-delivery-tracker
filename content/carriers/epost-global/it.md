@@ -76,7 +76,7 @@ ePost Global collabora con oltre 100 poste e corrieri di ultimo miglio su sei co
 
 ## Pacco ePost Global fermo, smarrito o restituito
 
-**«In attesa di ePost Global».** Quando `epgtrack.com` risponde `We haven't received any tracking updates`, Peek mostra «In attesa di ePost Global» e continua a controllare. Verifica che il codice sia composto da `EPG` e da 10 a 15 cifre; se dopo due giorni ePost Global non riconosce ancora il numero e nessun servizio di tracciamento lo trova, Peek mostra: «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.»
+**«In attesa di ePost Global».** Quando `epgtrack.com` risponde `We haven't received any tracking updates`, Peek mostra «In attesa di ePost Global» e continua a controllare. Verifica che il codice sia composto da `EPG` e da 10 a 15 cifre; se dopo due giorni ePost Global non riconosce ancora il numero e nessun servizio di tracciamento lo trova, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire.
 
 **Nessuna novità dopo `In transit to …`.** Il pacco è passato al partner, il cui tracciamento diretto può essere più avanti. Se Peek non è ancora passato automaticamente a quel vettore, copia il codice dopo `tracking #:` e aggiungilo in Peek.
 

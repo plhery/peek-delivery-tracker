@@ -106,7 +106,7 @@ HuaHan richtet sich an Online-Händler und gibt auf seinen Seiten nicht an, ob d
 
 ## HuaHan-Paket kommt nicht an oder Tracking hängt
 
-**Nummer nicht gefunden (`没有找到记录`).** Kennt HuaHan eine Sendungsnummer noch nicht, antwortet der Tracker mit `没有找到记录` („kein Eintrag gefunden“); Peek zeigt „Warten auf HuaHan Logistics“ und fragt weiter nach. Ist die Nummer auch nach zwei Tagen weder bei HuaHan noch bei einem anderen Dienst bekannt, erscheint auf der Website „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“ Vergleiche die Nummer Zeichen für Zeichen (`HHW`, zwei Buchstaben, zehn Ziffern, `YQ`) mit der Nachricht des Verkäufers.
+**Nummer nicht gefunden (`没有找到记录`).** Kennt HuaHan eine Sendungsnummer noch nicht, antwortet der Tracker mit `没有找到记录` („kein Eintrag gefunden“); Peek zeigt „Warten auf HuaHan Logistics“ und fragt weiter nach. Ist die Nummer auch nach zwei Tagen weder bei HuaHan noch bei einem anderen Dienst bekannt, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Vergleiche die Nummer Zeichen für Zeichen (`HHW`, zwei Buchstaben, zehn Ziffern, `YQ`) mit der Nachricht des Verkäufers.
 
 **Hängt auf `Shipment information received`.** Der Shop hat den Versand angemeldet, das Paket aber noch nicht bei HuaHan eingeliefert. Frag beim Verkäufer nach dem Übergabedatum.
 

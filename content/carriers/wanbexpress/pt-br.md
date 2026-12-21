@@ -75,7 +75,7 @@ Os registros da WanbExpress acompanham o pacote na saída da China, na alfândeg
 
 ## Pacote WanbExpress atrasado ou rastreamento parado
 
-**Código não encontrado.** Se o rastreador da WanbExpress não reconhecer o código, o Peek mostra "Aguardando WanbExpress" e continua tentando. Se depois de dois dias a WanbExpress continuar sem reconhecer o código e nenhum outro serviço tiver retorno, o Peek exibe "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." Revise o código caractere por caractere na mensagem do vendedor: `WNB`, duas letras, dez dígitos e `YQ`. Se nada aparecer após alguns dias, confirme com o vendedor se o envio foi realmente feito.
+**Código não encontrado.** Se o rastreador da WanbExpress não reconhecer o código, o Peek mostra "Aguardando WanbExpress" e continua tentando. Se depois de dois dias a WanbExpress continuar sem reconhecer o código e nenhum outro serviço tiver retorno, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Revise o código caractere por caractere na mensagem do vendedor: `WNB`, duas letras, dez dígitos e `YQ`. Se nada aparecer após alguns dias, confirme com o vendedor se o envio foi realmente feito.
 
 **Parado em `Shipping Order Created.` ou `Parcel Data Received`.** A loja reservou o envio, mas a WanbExpress ainda não registrou a entrada física do pacote. Pergunte à loja quando ele foi entregue à transportadora.
 

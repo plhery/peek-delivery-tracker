@@ -73,7 +73,7 @@ DayOne publishes no rules for delivery attempts, notice cards or pickup points: 
 
 DayOne sends you to the shop. Its tracker says: "For all package logistics, lost items, refunds, and resending related issues, please contact the customer service of the ordering store."
 
-**`Not found`.** DayOne has nothing under the number yet. Check the number: `DOT` and 16 digits. If it's right, the order may not have been sent yet. Peek shows "Waiting for DayOne" and keeps checking. If DayOne still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and from then on checks it daily, and then weekly once a week has passed since you added it. If nothing comes after a few days, ask the shop.
+**`Not found`.** DayOne has nothing under the number yet. Check the number: `DOT` and 16 digits. If it's right, the order may not have been sent yet. Peek shows "Waiting for DayOne" and keeps checking. If DayOne still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. If nothing comes after a few days, ask the shop.
 
 **Only `Info received` or `Order processed by shipper`.** Nobody has scanned the parcel yet. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to DayOne yet." If it stays like that for several days, ask the shop when it was sent.
 

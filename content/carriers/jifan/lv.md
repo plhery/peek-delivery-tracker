@@ -67,7 +67,7 @@ Jifan nepublicē saņēmējiem noteikumus par piegādes mēģinājumiem, paziņo
 
 Jifan klienti ir uzņēmumi, kas ar to sūta pakas, nevis jūs. Par kavētu, nozaudētu, bojātu vai atgrieztu paku vispirms sazinieties ar pārdevēju vai tirdzniecības platformu.
 
-**`查询不到` (nevar atrast).** Pārbaudiet numuru, vai nav drukas kļūdas, ierakstiet to ar lielajiem burtiem un jautājiet pārdevējam, ja tas joprojām neizdodas. Paka rāda "Waiting for Jifan", un Peek turpina pārbaudīt. Ja pēc divām dienām Jifan joprojām nepazīst numuru un nekas cits uz to nav atbildējis, Peek rāda: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (nevar atrast).** Pārbaudiet numuru, vai nav drukas kļūdas, ierakstiet to ar lielajiem burtiem un jautājiet pārdevējam, ja tas joprojām neizdodas. Paka rāda "Waiting for Jifan", un Peek turpina pārbaudīt. Ja pēc divām dienām Jifan joprojām nepazīst numuru un nekas cits uz to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām.
 
 **Tikai `Order information received`.** Jifan ir pasūtījuma dati, nevis paka. Ja vairākas dienas nekas jauns neparādās, jautājiet pārdevējam, vai paka tika nodota.
 

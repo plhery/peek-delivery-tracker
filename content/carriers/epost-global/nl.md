@@ -71,7 +71,7 @@ ePost Global zegt dat zijn relaties met postbedrijven en last-mile vervoerders z
 
 ## Pakket van ePost Global werkt niet bij, is kwijt of teruggestuurd
 
-**Nog niets.** Wanneer de tracker van ePost Global geen update voor het nummer heeft, toont Peek "Waiting for ePost Global" en blijft het controleren. Controleer het nummer: EPG en 10 tot 15 cijfers. Als ePost Global het nummer na twee dagen nog steeds niet kent en geen enkele trackingdienst het vindt, zegt Peek: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Komt er na een paar dagen nog niets, vraag de winkel dan of het pakket echt is verzonden.
+**Nog niets.** Wanneer de tracker van ePost Global geen update voor het nummer heeft, toont Peek "Waiting for ePost Global" en blijft het controleren. Controleer het nummer: EPG en 10 tot 15 cijfers. Als ePost Global het nummer na twee dagen nog steeds niet kent en geen enkele trackingdienst het vindt, meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen. Komt er na een paar dagen nog niets, vraag de winkel dan of het pakket echt is verzonden.
 
 **Niets nieuws na de overdracht.** De partner heeft het pakket en zijn eigen tracking kan voorlopen op die van ePost Global. Peek volgt het pakket daar zodra het kan (zie hieronder). Zo niet, zoek dan de naam en het nummer van de partner in de overdrachtsregel.
 

@@ -65,7 +65,7 @@ Für die letzte Meile (*Final Mile Delivery*) arbeitet ECMS laut seiner Seite *P
 
 ## ECMS-Express-Paket kommt nicht an oder Tracking hängt
 
-**„We could not find a shipment for this tracking number.“** Der ECMS-Tracker kennt die Nummer noch nicht – wegen eines Tippfehlers oder weil der Händler die Daten noch nicht übermittelt hat. Peek zeigt „Warten auf ECMS Express“ und fragt weiter nach. Kennt ECMS die Nummer auch nach zwei Tagen noch nicht und findet kein Tracking-Dienst etwas, meldet Peek: „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“
+**„We could not find a shipment for this tracking number.“** Der ECMS-Tracker kennt die Nummer noch nicht – wegen eines Tippfehlers oder weil der Händler die Daten noch nicht übermittelt hat. Peek zeigt „Warten auf ECMS Express“ und fragt weiter nach. Kennt ECMS die Nummer auch nach zwei Tagen noch nicht und findet kein Tracking-Dienst etwas, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 
 **Steht bei `Virtual Manifest has been received`.** ECMS hat erst die elektronischen Daten, noch nicht das Paket. Frag beim Shop nach, wann es übergeben wurde.
 

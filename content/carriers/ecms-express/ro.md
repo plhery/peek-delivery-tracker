@@ -65,7 +65,7 @@ Pentru ultima etapă, ECMS spune că are parteneriate „cu transportatori local
 
 ## Coletul ECMS Express nu sosește sau urmărirea s-a blocat
 
-**„We could not find a shipment for this tracking number.”** Urmărirea ECMS nu cunoaște numărul: o greșeală de tastare sau magazinul nu a trimis încă detaliile la ECMS. Peek afișează „Waiting for ECMS Express” și continuă să verifice. Verifică numărul; dacă nu apare nimic după câteva zile, întreabă vânzătorul dacă coletul a fost trimis cu adevărat. Dacă după două zile ECMS tot nu cunoaște numărul și niciun serviciu de urmărire nu îl găsește, Peek spune: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.”
+**„We could not find a shipment for this tracking number.”** Urmărirea ECMS nu cunoaște numărul: o greșeală de tastare sau magazinul nu a trimis încă detaliile la ECMS. Peek afișează „Waiting for ECMS Express” și continuă să verifice. Verifică numărul; dacă nu apare nimic după câteva zile, întreabă vânzătorul dacă coletul a fost trimis cu adevărat. Dacă după două zile ECMS tot nu cunoaște numărul și niciun serviciu de urmărire nu îl găsește, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile.
 
 **Blocat pe `Virtual Manifest has been received`.** ECMS are detaliile, nu și coletul. Întreabă magazinul când a predat coletul.
 

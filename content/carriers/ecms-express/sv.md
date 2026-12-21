@@ -65,7 +65,7 @@ För sista sträckan säger ECMS att företaget samarbetar "med pålitliga lokal
 
 ## ECMS Express-paket kommer inte fram eller spårningen står stilla
 
-**"We could not find a shipment for this tracking number."** ECMS spårning känner inte igen numret: ett skrivfel, eller så har butiken ännu inte skickat uppgifterna till ECMS. Peek visar "Waiting for ECMS Express" och fortsätter kontrollera. Kontrollera numret; om inget dyker upp efter några dagar, fråga säljaren om paketet verkligen har skickats. Om ECMS fortfarande inte känner igen numret efter två dagar och ingen spårningstjänst heller hittar det, skriver Peek: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**"We could not find a shipment for this tracking number."** ECMS spårning känner inte igen numret: ett skrivfel, eller så har butiken ännu inte skickat uppgifterna till ECMS. Peek visar "Waiting for ECMS Express" och fortsätter kontrollera. Kontrollera numret; om inget dyker upp efter några dagar, fråga säljaren om paketet verkligen har skickats. Om ECMS fortfarande inte känner igen numret efter två dagar och ingen spårningstjänst heller hittar det, meddelar Peek detta och tillägger att det kan dröja flera dagar innan ett paket från utlandet dyker upp.
 
 **Fast på `Virtual Manifest has been received`.** ECMS har uppgifterna, men inte paketet. Fråga butiken när den lämnade över paketet.
 

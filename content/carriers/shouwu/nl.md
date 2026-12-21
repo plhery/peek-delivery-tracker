@@ -104,7 +104,7 @@ De tracker van Shouwu geeft geen naam of nummer van de koerier, behalve wat er e
 
 ## Shouwu-pakket komt niet aan of tracking zit vast
 
-**`Not Found`.** Shouwu geeft vier redenen: het heeft het pakket nog niet aangenomen, nog niet gescand, het nummer is onjuist, of het pakket is zo lang geleden verzonden dat de tracking verdwenen is. Verwerking duurt volgens Shouwu meestal enkele dagen. Peek toont "Waiting for Shouwu International" en blijft controleren. Als Shouwu het nummer twee dagen later nog steeds niet kent en niets anders heeft geantwoord, toont Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Controleer het nummer teken voor teken; verschijnt er na enkele dagen nog niets, vraag dan de verkoper.
+**`Not Found`.** Shouwu geeft vier redenen: het heeft het pakket nog niet aangenomen, nog niet gescand, het nummer is onjuist, of het pakket is zo lang geleden verzonden dat de tracking verdwenen is. Verwerking duurt volgens Shouwu meestal enkele dagen. Peek toont "Waiting for Shouwu International" en blijft controleren. Als Shouwu het nummer twee dagen later nog steeds niet kent en niets anders heeft geantwoord, meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen. Controleer het nummer teken voor teken; verschijnt er na enkele dagen nog niets, vraag dan de verkoper.
 
 **Blijft hangen op `Preparing`, `Shipment information received` of `Carrier received the shipment`.** Shouwu heeft het pakket nog niet, of heeft het nog niet vanuit zijn magazijn verzonden. Vraag de verkoper wanneer het is afgegeven.
 

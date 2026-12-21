@@ -71,7 +71,7 @@ ePost Global ütleb, et tema posti- ja viimase miili vedajate võrgustik hõlmab
 
 ## ePost Globali pakk ei uuene, on kadunud või tagastatud
 
-**Pole veel midagi.** Kui ePost Globali jälgijas pole numbri kohta uuendust, näitab Peek "Waiting for ePost Global" ja jätkab kontrollimist. Kontrolli numbrit: EPG ja 10–15 numbrit. Kui ePost Global ei tunne numbrit ka kahe päeva pärast ja ükski jälgimisteenus seda samuti ei leia, ütleb Peek: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Kui paari päeva pärast midagi ei ilmu, küsi poest, kas pakk pandi tõesti teele.
+**Pole veel midagi.** Kui ePost Globali jälgijas pole numbri kohta uuendust, näitab Peek "Waiting for ePost Global" ja jätkab kontrollimist. Kontrolli numbrit: EPG ja 10–15 numbrit. Kui ePost Global ei tunne numbrit ka kahe päeva pärast ja ükski jälgimisteenus seda samuti ei leia, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast. Kui paari päeva pärast midagi ei ilmu, küsi poest, kas pakk pandi tõesti teele.
 
 **Pärast üleandmist pole uudiseid.** Pakk on partneri käes ja tema enda jälgimine võib olla ePost Globalist ees. Peek jälgib pakki seal, kui saab (vaata allpool). Muul juhul leia partneri nimi ja number üleandmisrealt.
 

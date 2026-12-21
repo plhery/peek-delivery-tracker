@@ -79,7 +79,7 @@ Quando aggiungi un invio Ukrposhta nel Regno Unito, Peek interroga con lo stesso
 
 ### Perché il mio numero di tracciamento Ukrposhta non funziona?
 
-Controllalo carattere per carattere con quello del mittente. I codici a 13 cifre terminano con una cifra di controllo e Peek non propone Ukrposhta se è errata. Se il codice è giusto, Ukrposhta potrebbe non averlo ancora registrato: sotto Ukrposhta mostra «In attesa di Ukrposhta» mentre Peek continua a verificare. Se due giorni dopo non lo conosce ancora e nessun altro ha risposto, Peek mostra «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.», passando poi a controlli giornalieri e, dopo una settimana, settimanali. Se nulla cambia dopo vari giorni, chiedi al mittente.
+Controllalo carattere per carattere con quello del mittente. I codici a 13 cifre terminano con una cifra di controllo e Peek non propone Ukrposhta se è errata. Se il codice è giusto, Ukrposhta potrebbe non averlo ancora registrato: sotto Ukrposhta mostra «In attesa di Ukrposhta» mentre Peek continua a verificare. Se due giorni dopo non lo conosce ancora e nessun altro ha risposto, Peek lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire. In un account Peek, il numero viene poi ricontrollato solo 3 e 7 giorni dopo l’aggiunta, e non più dopo 14 giorni, a meno che non si aggiorni il pacco manualmente o non se ne apra il link. Se nulla cambia dopo vari giorni, chiedi al mittente.
 
 ### Come traccio un pacco spedito dall’estero verso l’Ucraina?
 

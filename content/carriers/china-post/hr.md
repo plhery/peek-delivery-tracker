@@ -71,7 +71,7 @@ Pokušaji dostave, obavijesti i vrijeme čekanja paketa u poštanskom uredu slij
 
 ## Praćenje China Post se ne ažurira, paket je izgubljen ili vraćen
 
-**Još nema skenova.** China Post ne prikazuje ništa dok ne skenira paket; prije toga trgovina je samo izradila naljepnicu. Pitajte trgovinu kad je predala paket. Peek u međuvremenu prikazuje „Waiting for China Post“. Ako China Post ni dva dana poslije ne prikazuje ništa za taj broj i ništa drugo nije odgovorilo za njega, Peek prikazuje „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Još nema skenova.** China Post ne prikazuje ništa dok ne skenira paket; prije toga trgovina je samo izradila naljepnicu. Pitajte trgovinu kad je predala paket. Peek u međuvremenu prikazuje „Waiting for China Post“. Ako China Post ni dva dana poslije ne prikazuje ništa za taj broj i ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da se paket iz inozemstva može pojaviti tek za nekoliko dana.
 
 **Tišina nakon napuštanja Kine.** Između leta i prvog skena vaše pošte mogu proći dani bez novosti. Provjerite praćenje svoje pošte s istim brojem. Broj koji počinje slovom U možda nikad neće dobiti skenove u vašoj državi. Više u [zašto se praćenje prestaje ažurirati](guide:tracking-not-updating) i [praćenje paketa iz Kine](guide:tracking-from-china).
 

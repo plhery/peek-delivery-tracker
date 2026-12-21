@@ -71,7 +71,7 @@ ePost Global sanoo posti- ja jakelukumppanuuksiensa ulottuvan kuudelle mantereel
 
 ## ePost Global -paketti ei päivity, on kadonnut tai palautettu
 
-**Ei vielä mitään.** Kun ePost Globalin seurannassa ei ole päivitystä numerolle, Peek näyttää "Waiting for ePost Global" ja jatkaa tarkistamista. Tarkista numero: EPG ja 10–15 numeroa. Jos ePost Global ei vieläkään tunne numeroa kahden päivän jälkeen eikä mikään seurantapalvelukaan löydä sitä, Peek sanoo: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Jos muutaman päivän jälkeen ei kuulu mitään, kysy kaupalta, lähetettiinkö paketti todella.
+**Ei vielä mitään.** Kun ePost Globalin seurannassa ei ole päivitystä numerolle, Peek näyttää "Waiting for ePost Global" ja jatkaa tarkistamista. Tarkista numero: EPG ja 10–15 numeroa. Jos ePost Global ei vieläkään tunne numeroa kahden päivän jälkeen eikä mikään seurantapalvelukaan löydä sitä, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Jos muutaman päivän jälkeen ei kuulu mitään, kysy kaupalta, lähetettiinkö paketti todella.
 
 **Ei uutta luovutuksen jälkeen.** Paketti on kumppanilla, ja sen oma seuranta voi olla edellä ePost Globalia. Peek seuraa pakettia siellä, kun pystyy (katso alta). Muutoin etsi kumppanin nimi ja numero luovutusriviltä.
 

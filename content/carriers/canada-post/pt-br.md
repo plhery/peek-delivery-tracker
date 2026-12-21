@@ -116,7 +116,7 @@ Voos longos, alfândega e fins de semana costumam gerar intervalos entre leitura
 
 ### Por que o Peek não encontra meu código Canada Post?
 
-A Canada Post retorna a mesma resposta tanto para códigos inexistentes quanto ainda não escaneados ou expirados, então o Peek exibe "Aguardando Canada Post" até o primeiro registro. Se dois dias depois a resposta continuar igual e nada mais responder, mostra "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." e passa a verificar diariamente e, após uma semana, semanalmente. Motivos comuns segundo o Track: pacote ainda não entregue à Canada Post ou ainda no exterior, enviado há mais de um ano ou sem rastreamento. Confira todos os dígitos: nos de 16 dígitos o último é verificador, e nos postais o último antes de `CA`.
+A Canada Post retorna a mesma resposta tanto para códigos inexistentes quanto ainda não escaneados ou expirados, então o Peek exibe "Aguardando Canada Post" até o primeiro registro. Se dois dias depois a resposta continuar igual e nada mais responder, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Em uma conta Peek, o código só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de ser verificado após 14 dias, a menos que a encomenda seja atualizada manualmente ou o link dela seja aberto. Motivos comuns segundo o Track: pacote ainda não entregue à Canada Post ou ainda no exterior, enviado há mais de um ano ou sem rastreamento. Confira todos os dígitos: nos de 16 dígitos o último é verificador, e nos postais o último antes de `CA`.
 
 ### Posso rastrear um envio Canada Post pelo número do cartão de aviso?
 

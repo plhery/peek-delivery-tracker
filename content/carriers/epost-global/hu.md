@@ -71,7 +71,7 @@ Az ePost Global közlése szerint postai és utolsó mérföldes futárkapcsolat
 
 ## Nem frissülő, elveszett vagy visszaküldött ePost Global csomag
 
-**Még semmi.** Ha az ePost Global követőjében nincs frissítés a számhoz, a Peek "Waiting for ePost Global" üzenetet mutat és tovább ellenőriz. Ellenőrizd a számot: EPG és 10–15 számjegy. Ha két nap után az ePost Global még mindig nem ismeri a számot és egyetlen követőszolgáltatás sem találja, a Peek ezt írja: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Ha néhány nap múlva sem érkezik semmi, kérdezd meg a webáruházat, valóban feladták-e a csomagot.
+**Még semmi.** Ha az ePost Global követőjében nincs frissítés a számhoz, a Peek "Waiting for ePost Global" üzenetet mutat és tovább ellenőriz. Ellenőrizd a számot: EPG és 10–15 számjegy. Ha két nap után az ePost Global még mindig nem ismeri a számot és egyetlen követőszolgáltatás sem találja, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik. Ha néhány nap múlva sem érkezik semmi, kérdezd meg a webáruházat, valóban feladták-e a csomagot.
 
 **Semmi új az átadás után.** A csomag már a partnernél van, és annak saját követése előrébb járhat az ePost Globalénál. A Peek ott követi a csomagot, amikor tudja (lásd alább). Egyébként keresd meg a partner nevét és számát az átadási sorban.
 

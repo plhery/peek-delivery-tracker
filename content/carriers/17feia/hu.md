@@ -67,7 +67,7 @@ Az importvámkezelés után a 17FEIA átadja a csomagot egy fuvarozónak, amely 
 
 A 17FEIA annak dolgozik, aki megrendelte a szállítást: az eladónak vagy az általad használt csomagtovábbítónak. Késő, elveszett, sérült vagy visszaküldött csomag esetén először velük vedd fel a kapcsolatot.
 
-**A szám nem található.** Ismeretlen számra a 17FEIA követője nem mutat előrehaladást. A csomagnál "Waiting for 17FEIA" jelenik meg, és a Peek tovább ellenőrzi. Ha a 17FEIA két nap múlva sem ismeri a számot, és semmi más sem válaszolt rá, a Peek ezt írja: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Ellenőrizd a számot a szállítási üzenet alapján: FEI, két betű, tíz számjegy, YQ.
+**A szám nem található.** Ismeretlen számra a 17FEIA követője nem mutat előrehaladást. A csomagnál "Waiting for 17FEIA" jelenik meg, és a Peek tovább ellenőrzi. Ha a 17FEIA két nap múlva sem ismeri a számot, és semmi más sem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik. Ellenőrizd a számot a szállítási üzenet alapján: FEI, két betű, tíz számjegy, YQ.
 
 **Elakadt a `The order has information pending customer confirmation.` soron.** Ha csomagtovábbítót használtál, nézd meg ott a fiókodat vagy az üzeneteidet. Különben kérdezd meg az eladót.
 

@@ -77,7 +77,7 @@ Skany WanbExpress śledzą paczkę z Chin, przez odprawę celną, aż do lokalne
 
 ## Paczka WanbExpress utknęła lub nie dociera
 
-**Nie znaleziono numeru.** Jeśli śledzenie WanbExpress nie zna numeru, Peek pokazuje „Oczekiwanie na przewoźnika WanbExpress” i nadal pyta. Gdy po dwóch dniach WanbExpress wciąż go nie rozpoznaje, a żadne inne źródło nie odpowiedziało, Peek wyświetla „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.” Porównaj numer znak po znaku z wiadomością od sprzedawcy: `WNB`, dwie litery, dziesięć cyfr, `YQ`. Jeśli po kilku dniach nadal nic nie ma, zapytaj sprzedawcę, czy paczka naprawdę została wysłana.
+**Nie znaleziono numeru.** Jeśli śledzenie WanbExpress nie zna numeru, Peek pokazuje „Oczekiwanie na przewoźnika WanbExpress” i nadal pyta. Gdy po dwóch dniach WanbExpress wciąż go nie rozpoznaje, a żadne inne źródło nie odpowiedziało, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Porównaj numer znak po znaku z wiadomością od sprzedawcy: `WNB`, dwie litery, dziesięć cyfr, `YQ`. Jeśli po kilku dniach nadal nic nie ma, zapytaj sprzedawcę, czy paczka naprawdę została wysłana.
 
 **Stoi na `Shipping Order Created.` lub `Parcel Data Received`.** Sklep zgłosił wysyłkę, ale WanbExpress nie zeskanował jeszcze paczki. Zapytaj sklep, kiedy przekazał ją przewoźnikowi.
 

@@ -71,7 +71,7 @@ ePost Global teigia, kad jos ryšiai su paštais ir paskutinės mylios vežėjai
 
 ## ePost Global siunta neatnaujinama, dingo arba grąžinta
 
-**Dar nieko.** Kai ePost Global sekiklyje nėra atnaujinimo numeriui, Peek rodo "Waiting for ePost Global" ir toliau tikrina. Patikrinkite numerį: EPG ir 10–15 skaitmenų. Jei po dviejų dienų ePost Global vis dar nežino numerio ir jo neranda nė viena sekimo paslauga, Peek sako: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Jei po kelių dienų nieko neatsiranda, pasiteiraukite parduotuvės, ar siunta tikrai buvo išsiųsta.
+**Dar nieko.** Kai ePost Global sekiklyje nėra atnaujinimo numeriui, Peek rodo "Waiting for ePost Global" ir toliau tikrina. Patikrinkite numerį: EPG ir 10–15 skaitmenų. Jei po dviejų dienų ePost Global vis dar nežino numerio ir jo neranda nė viena sekimo paslauga, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Jei po kelių dienų nieko neatsiranda, pasiteiraukite parduotuvės, ar siunta tikrai buvo išsiųsta.
 
 **Nieko naujo po perdavimo.** Siuntą turi partneris, o jo paties sekimas gali lenkti ePost Global. Peek seka siuntą ten, kai gali (žr. žemiau). Kitu atveju partnerio pavadinimą ir numerį rasite perdavimo eilutėje.
 

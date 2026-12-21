@@ -75,7 +75,7 @@ Scanările WanbExpress urmăresc coletul din China, prin vamă și mai departe c
 
 ## Colet WanbExpress care nu ajunge sau urmărire blocată
 
-**Număr negăsit.** Dacă sistemul WanbExpress nu cunoaște numărul, Peek afișează „Waiting for WanbExpress” și continuă să verifice. Dacă WanbExpress tot nu cunoaște numărul după două zile și nimic altceva nu a răspuns pentru el, Peek afișează „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Verifică numărul față de mesajul vânzătorului caracter cu caracter: WNB, două litere, zece cifre, YQ. Dacă nu apare nimic după câteva zile, întreabă vânzătorul dacă a fost trimis într-adevăr coletul.
+**Număr negăsit.** Dacă sistemul WanbExpress nu cunoaște numărul, Peek afișează „Waiting for WanbExpress” și continuă să verifice. Dacă WanbExpress tot nu cunoaște numărul după două zile și nimic altceva nu a răspuns pentru el, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile. Verifică numărul față de mesajul vânzătorului caracter cu caracter: WNB, două litere, zece cifre, YQ. Dacă nu apare nimic după câteva zile, întreabă vânzătorul dacă a fost trimis într-adevăr coletul.
 
 **Blocat la `Shipping Order Created.` sau `Parcel Data Received`.** Magazinul a rezervat expedierea, dar WanbExpress nu a scanat încă coletul. Întreabă magazinul când a predat coletul.
 

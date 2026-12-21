@@ -71,7 +71,7 @@ Pristatymo bandymai, pranešimų lapeliai ir saugojimo trukmė pašto skyriuje p
 
 ## China Post sekimas neatnaujinamas, siunta dingo arba grąžinta
 
-**Dar nėra skenavimų.** China Post nieko nerodo, kol nenuskenuoja siuntos; prieš tai parduotuvė tik sukūrė etiketę. Paklausk parduotuvės, kada perdavė siuntą. Tuo metu Peek rodo „Waiting for China Post“. Jei po dviejų dienų China Post vis dar nieko nerodo ir niekas kitas neatsakė, Peek rodo „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Dar nėra skenavimų.** China Post nieko nerodo, kol nenuskenuoja siuntos; prieš tai parduotuvė tik sukūrė etiketę. Paklausk parduotuvės, kada perdavė siuntą. Tuo metu Peek rodo „Waiting for China Post“. Jei po dviejų dienų China Post vis dar nieko nerodo ir niekas kitas neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų.
 
 **Tyla palikus Kiniją.** Tarp skrydžio ir pirmojo tavo pašto skenavimo gali praeiti kelios dienos be žinių. Patikrink savo pašto sekimą tuo pačiu numeriu. Numeris, prasidedantis `U`, tavo šalyje gali niekada negauti skenavimų. Daugiau žr. [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating) (anglų kalba) ir [siuntos iš Kinijos sekimas](guide:tracking-from-china) (anglų kalba).
 

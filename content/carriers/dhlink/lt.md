@@ -64,7 +64,7 @@ Kai žinote vežėją ir jo numerį, jo paties sekimas pateikia vietines detales
 
 ## DHLink siunta neatnaujinama, dingo arba pažymėta kaip pristatyta, bet jos nėra
 
-**Nerasta.** Patikrinkite numerį savo DHgate užsakyme ir bandykite sekimo numerį vietoj DHLink numerio. Paskutinės atkarpos numeris DHLink puslapyje nieko neranda: tikrinkite jį pas tą vežėją. Jei su „Change“ pasirinkote DHLink numeriui, kurio DHLink nežino, Peek rodo „Waiting for DHLink“ ir toliau tikrina. Jei po dviejų dienų DHLink vis dar nežino numerio ir niekas kitas už jį neatsakė, Peek rodo „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Nerasta.** Patikrinkite numerį savo DHgate užsakyme ir bandykite sekimo numerį vietoj DHLink numerio. Paskutinės atkarpos numeris DHLink puslapyje nieko neranda: tikrinkite jį pas tą vežėją. Jei su „Change“ pasirinkote DHLink numeriui, kurio DHLink nežino, Peek rodo „Waiting for DHLink“ ir toliau tikrina. Jei po dviejų dienų DHLink vis dar nežino numerio ir niekas kitas už jį neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų.
 
 **Įstrigo po skrydžio ar muitinės.** Ieškokite „Last Leg No.“ ir tikrinkite jį pas tą vežėją, kurio skenavimai gali būti naujesni nei DHLink. Daugiau skyriuose [kodėl sekimas nustoja atsinaujinti](guide:tracking-not-updating) ir [siuntos iš Kinijos sekimas](guide:tracking-from-china).
 

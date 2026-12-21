@@ -79,7 +79,7 @@ Når du tilføjer en Ukrposhta `UA`-forsendelse i Storbritannien, spørger Peek 
 
 ### Hvorfor virker mit Ukrposhta-sporingsnummer ikke?
 
-Tjek det mod det nummer, afsenderen gav dig, tegn for tegn. Et 13-cifret nummer ender med et kontrolciffer, og Peek tilbyder ikke Ukrposhta et nummer, hvis kontrolciffer er forkert. Hvis nummeret er rigtigt, kender Ukrposhta det måske ikke endnu: en pakke under Ukrposhta viser så "Waiting for Ukrposhta", mens Peek bliver ved med at tjekke. Hvis Ukrposhta stadig ikke kender nummeret to dage senere, og intet andet har svaret for det, viser Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." og tjekker derefter dagligt, og ugentligt når der er gået en uge, siden du tilføjede det. Hvis intet ændrer sig i flere dage, spørg afsenderen.
+Tjek det mod det nummer, afsenderen gav dig, tegn for tegn. Et 13-cifret nummer ender med et kontrolciffer, og Peek tilbyder ikke Ukrposhta et nummer, hvis kontrolciffer er forkert. Hvis nummeret er rigtigt, kender Ukrposhta det måske ikke endnu: en pakke under Ukrposhta viser så "Waiting for Ukrposhta", mens Peek bliver ved med at tjekke. Hvis Ukrposhta stadig ikke kender nummeret to dage senere, og intet andet har svaret for det, gør Peek opmærksom på det og tilføjer, at en pakke fra udlandet kan være flere dage om at dukke op. På en Peek-konto tjekkes nummeret derefter kun 3 og 7 dage efter tilføjelsen og efter 14 dage slet ikke mere, medmindre pakken opdateres manuelt, eller dens link åbnes. Hvis intet ændrer sig i flere dage, spørg afsenderen.
 
 ### Hvordan sporer jeg en pakke sendt til Ukraine fra udlandet?
 

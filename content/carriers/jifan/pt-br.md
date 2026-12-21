@@ -67,7 +67,7 @@ A Jifan não publica regras para destinatários sobre tentativas de entrega, avi
 
 Os clientes da Jifan são as empresas que despacham os pacotes, não o comprador. Em caso de atraso, extravio, dano ou devolução, fale primeiro com o vendedor ou com o marketplace.
 
-**`查询不到` (não encontrado).** Confira se houve erro de digitação, digite em maiúsculas e pergunte ao vendedor se continuar sem retorno. A encomenda fica como "Aguardando Jifan" e o Peek continua verificando. Se dois dias depois a Jifan ainda não reconhecer o código e nenhum outro serviço responder, o Peek exibe: "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda."
+**`查询不到` (não encontrado).** Confira se houve erro de digitação, digite em maiúsculas e pergunte ao vendedor se continuar sem retorno. A encomenda fica como "Aguardando Jifan" e o Peek continua verificando. Se dois dias depois a Jifan ainda não reconhecer o código e nenhum outro serviço responder, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer.
 
 **Apenas `Order information received`.** A Jifan recebeu os dados do pedido, não o pacote. Se nada mudar em vários dias, pergunte ao vendedor se o pacote já foi entregue à transportadora.
 

@@ -104,7 +104,7 @@ Pagina de urmărire Shouwu nu afișează numele sau numărul curierului, dincolo
 
 ## Coletul Shouwu nu ajunge sau urmărirea s-a blocat
 
-**`Not Found`.** Shouwu indică patru motive: nu a acceptat încă coletul, nu l-a scanat încă, numărul este greșit sau coletul a fost expediat demult și datele de urmărire au expirat. Procesarea durează de obicei câteva zile. Peek afișează „Waiting for Shouwu International” și continuă verificările. Dacă Shouwu nu cunoaște numărul nici după două zile și nimic altceva nu a răspuns pentru el, Peek afișează „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Verifică numărul caracter cu caracter; dacă după câteva zile nu apare nimic, întreabă vânzătorul.
+**`Not Found`.** Shouwu indică patru motive: nu a acceptat încă coletul, nu l-a scanat încă, numărul este greșit sau coletul a fost expediat demult și datele de urmărire au expirat. Procesarea durează de obicei câteva zile. Peek afișează „Waiting for Shouwu International” și continuă verificările. Dacă Shouwu nu cunoaște numărul nici după două zile și nimic altceva nu a răspuns pentru el, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile. Verifică numărul caracter cu caracter; dacă după câteva zile nu apare nimic, întreabă vânzătorul.
 
 **Blocat la `Preparing`, `Shipment information received` sau `Carrier received the shipment`.** Shouwu nu are încă coletul sau nu l-a expediat din depozit. Întreabă vânzătorul când l-a predat.
 

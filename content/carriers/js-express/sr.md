@@ -81,7 +81,7 @@ Pokušaji dostave, obaveštenja i mesta za preuzimanje prate pravila lokalnog ku
 
 ## JS Express pošiljka ne stiže ili je praćenje zastalo
 
-**„未获取到任何数据,请提供有效单号!”** Engleska stranica JS Express-a ovako na kineskom odgovara na nepoznat broj: „podaci nisu pronađeni, unesite važeći broj tovarnog lista”. `No track data for now!` znači da još nema skeniranja. Peek za oba prikazuje „Waiting for JS Express” i nastavlja da proverava. Ako JS Express ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek prikazuje „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Proverite broj znak po znak; ako posle nekoliko dana nema ničeg, pitajte prodavca da li je pošiljka poslata.
+**„未获取到任何数据,请提供有效单号!”** Engleska stranica JS Express-a ovako na kineskom odgovara na nepoznat broj: „podaci nisu pronađeni, unesite važeći broj tovarnog lista”. `No track data for now!` znači da još nema skeniranja. Peek za oba prikazuje „Waiting for JS Express” i nastavlja da proverava. Ako JS Express ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da paket iz inostranstva može da se pojavi tek za nekoliko dana. Proverite broj znak po znak; ako posle nekoliko dana nema ničeg, pitajte prodavca da li je pošiljka poslata.
 
 **Zastoj na `Electronic notification of order creation received.`** JS Express još nije preuzeo pošiljku. Pitajte prodavnicu kada je predata.
 

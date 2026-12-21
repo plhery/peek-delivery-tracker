@@ -65,7 +65,7 @@ Paskutinei atkarpai ECMS teigia bendradarbiaujanti „su patikimais vietiniais v
 
 ## ECMS Express siunta neatvyksta arba sekimas sustojo
 
-**„We could not find a shipment for this tracking number.“** ECMS sekimo įrankis nežino šio numerio: tai rašybos klaida arba parduotuvė dar neperdavė duomenų ECMS. Peek rodo „Waiting for ECMS Express“ ir toliau tikrina. Patikrinkite numerį; jei po kelių dienų nieko neatsiranda, paklauskite pardavėjo, ar siunta tikrai buvo išsiųsta. Jei po dviejų dienų ECMS vis dar nežino numerio ir nė viena sekimo tarnyba jo neranda, Peek rašo: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**„We could not find a shipment for this tracking number.“** ECMS sekimo įrankis nežino šio numerio: tai rašybos klaida arba parduotuvė dar neperdavė duomenų ECMS. Peek rodo „Waiting for ECMS Express“ ir toliau tikrina. Patikrinkite numerį; jei po kelių dienų nieko neatsiranda, paklauskite pardavėjo, ar siunta tikrai buvo išsiųsta. Jei po dviejų dienų ECMS vis dar nežino numerio ir nė viena sekimo tarnyba jo neranda, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų.
 
 **Užstrigo ties `Virtual Manifest has been received`.** ECMS turi duomenis, bet ne pačią siuntą. Paklauskite parduotuvės, kada ji perdavė siuntą.
 

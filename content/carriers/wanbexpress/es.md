@@ -77,7 +77,7 @@ Los escaneos de WanbExpress siguen el envío fuera de China, por la aduana y has
 
 ## Paquete WanbExpress retrasado o seguimiento parado
 
-**Número no encontrado.** Si el rastreador de WanbExpress no conoce el número, Peek muestra «Esperando a WanbExpress» y sigue consultando. Si tras dos días WanbExpress sigue sin reconocerlo y ninguna otra fuente ha respondido, Peek muestra «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.» Revisa el código carácter por carácter frente al correo de la tienda: `WNB`, dos letras, diez cifras, `YQ`. Si pasan varios días sin novedades, pregunta al vendedor si llegó a enviarlo.
+**Número no encontrado.** Si el rastreador de WanbExpress no conoce el número, Peek muestra «Esperando a WanbExpress» y sigue consultando. Si tras dos días WanbExpress sigue sin reconocerlo y ninguna otra fuente ha respondido, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. Revisa el código carácter por carácter frente al correo de la tienda: `WNB`, dos letras, diez cifras, `YQ`. Si pasan varios días sin novedades, pregunta al vendedor si llegó a enviarlo.
 
 **Parado en `Shipping Order Created.` o `Parcel Data Received`.** La tienda ha reservado el envío, pero WanbExpress aún no ha escaneado el paquete. Pregunta al vendedor cuándo lo entregó al transportista.
 

@@ -119,7 +119,7 @@ Long flights, CBSA customs reviews and weekends often leave gaps between scans, 
 
 ### Why can't Canada Post or Peek find my tracking number?
 
-Canada Post gives the same answer whether a number is unknown, not scanned yet, still abroad, over a year old or untracked, so Peek shows "Waiting for Canada Post" while waiting for the first scan. If Canada Post still gives that answer two days later and nothing else has answered, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Check every digit: in a 16-digit number the last one is a check digit, and in a postal number the last digit before `CA` is.
+Canada Post gives the same answer whether a number is unknown, not scanned yet, still abroad, over a year old or untracked, so Peek shows "Waiting for Canada Post" while waiting for the first scan. If Canada Post still gives that answer two days later and nothing else has answered, Peek says so and adds that a parcel from abroad can take days to show up. Check every digit: in a 16-digit number the last one is a check digit, and in a postal number the last digit before `CA` is.
 
 ### How long does Canada Post hold a parcel after a Delivery Notice Card or in a locker?
 

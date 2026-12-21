@@ -73,7 +73,7 @@ A DayOne não publica regras sobre tentativas de entrega, avisos nem pontos de l
 
 A DayOne remete-te para a loja. O seguimento indica que para questões logísticas, perdas, reembolsos ou reenvios deves contactar o apoio ao cliente da loja onde compraste.
 
-**`Not found`.** A DayOne ainda não tem dados para esse número. Confirma o formato: DOT e 16 dígitos. Se estiver certo, o pedido pode ainda não ter sido enviado. O Peek mostra «À espera de DayOne» e continua a verificar. Se dois dias depois a DayOne continuar sem reconhecer o número e ninguém mais responder, o Peek mostra «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.» e passa a verificar diariamente, e semanalmente após uma semana desde que a adicionaste. Se após alguns dias nada aparecer, pergunta à loja.
+**`Not found`.** A DayOne ainda não tem dados para esse número. Confirma o formato: DOT e 16 dígitos. Se estiver certo, o pedido pode ainda não ter sido enviado. O Peek mostra «À espera de DayOne» e continua a verificar. Se dois dias depois a DayOne continuar sem reconhecer o número e ninguém mais responder, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Numa conta Peek, o número só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de o ser ao fim de 14 dias, salvo se a encomenda for atualizada manualmente ou a sua ligação for aberta. Se após alguns dias nada aparecer, pergunta à loja.
 
 **Apenas `Info received` ou `Order processed by shipper`.** Ainda ninguém registou o volume. Se permanecer assim durante vários dias, pergunta à loja quando saiu.
 

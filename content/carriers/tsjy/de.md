@@ -86,7 +86,7 @@ Bei TSJY bist normalerweise du selbst der Auftraggeber, denn du hast den Versand
 
 **Waren noch nicht im Lager.** Bevor deine Artikel bei TSJY eintreffen, laufen sie mit den chinesischen Paketdiensten der Shops: Verfolge sie dort, wo du eingekauft hast. Laut TSJYs Website beginnt das Tracking, sobald ein Paket im Lager eingeht, und läuft bis zur Quittierung.
 
-**Kein Treffer für die Nummer.** Kennt TSJY eine Nummer nicht, zeigt die mobile Ergebnisseite `未找到相关的轨迹信息。` (keine Tracking-Informationen gefunden). Prüfe auf Tippfehler. Das Paket zeigt „Warten auf TSJY“ und Peek prüft weiter. Kennt TSJY die Nummer zwei Tage später immer noch nicht und hat kein anderer Dienst geantwortet, zeigt Peek „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“ und prüft ab dann täglich, und nach einer Woche ab dem Hinzufügen wöchentlich.
+**Kein Treffer für die Nummer.** Kennt TSJY eine Nummer nicht, zeigt die mobile Ergebnisseite `未找到相关的轨迹信息。` (keine Tracking-Informationen gefunden). Prüfe auf Tippfehler. Das Paket zeigt „Warten auf TSJY“ und Peek prüft weiter. Kennt TSJY die Nummer zwei Tage später immer noch nicht und hat kein anderer Dienst geantwortet, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet.
 
 **Im Lager stecken geblieben.** Stehen TSJYs eigene Schritte mehrere Tage still, frag den Kundenservice.
 

@@ -65,7 +65,7 @@ Pre posledný úsek ECMS uvádza, že spolupracuje „so spoľahlivými miestnym
 
 ## Zásielka ECMS Express neprichádza alebo sledovanie stojí
 
-**„We could not find a shipment for this tracking number.“** Sledovanie ECMS toto číslo nepozná: preklep, alebo obchod ešte neposlal údaje do ECMS. Peek zobrazuje „Waiting for ECMS Express“ a ďalej kontroluje. Skontrolujte číslo; ak po niekoľkých dňoch nič nepríde, opýtajte sa predajcu, či bol balík skutočne odoslaný. Ak ECMS číslo ani po dvoch dňoch nepozná a nenájde ho ani žiadna sledovacia služba, Peek hlási: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**„We could not find a shipment for this tracking number.“** Sledovanie ECMS toto číslo nepozná: preklep, alebo obchod ešte neposlal údaje do ECMS. Peek zobrazuje „Waiting for ECMS Express“ a ďalej kontroluje. Skontrolujte číslo; ak po niekoľkých dňoch nič nepríde, opýtajte sa predajcu, či bol balík skutočne odoslaný. Ak ECMS číslo ani po dvoch dňoch nepozná a nenájde ho ani žiadna sledovacia služba, Peek na to upozorní a dodá, že sa zásielka zo zahraničia môže objaviť až po niekoľkých dňoch.
 
 **Zaseknuté na `Virtual Manifest has been received`.** ECMS má údaje, ale nie samotný balík. Opýtajte sa obchodu, kedy balík odovzdal.
 

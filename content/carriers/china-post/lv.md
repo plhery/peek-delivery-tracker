@@ -71,7 +71,7 @@ Piegādes mēģinājumi, paziņojumi un pakas glabāšanas laiks pasta nodaļā 
 
 ## China Post izsekošana neatjauninās, paka pazudusi vai atgriezta
 
-**Vēl nav skenējumu.** China Post nerāda neko, kamēr nav noskenējis paku; pirms tam veikals ir tikai izveidojis etiķeti. Pajautājiet veikalam, kad tas nodeva paku. Peek tikmēr rāda „Waiting for China Post“. Ja China Post arī pēc divām dienām neko nerāda par šo numuru un nekas cits par to nav atbildējis, Peek rāda „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Vēl nav skenējumu.** China Post nerāda neko, kamēr nav noskenējis paku; pirms tam veikals ir tikai izveidojis etiķeti. Pajautājiet veikalam, kad tas nodeva paku. Peek tikmēr rāda „Waiting for China Post“. Ja China Post arī pēc divām dienām neko nerāda par šo numuru un nekas cits par to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām.
 
 **Klusums pēc izbraukšanas no Ķīnas.** Starp lidojumu un jūsu pasta pirmo skenējumu var paiet dienas bez jaunumiem. Pārbaudiet sava pasta izsekošanu ar to pašu numuru. Numurs, kas sākas ar U, jūsu valstī var nekad nesaņemt skenējumus. Vairāk sadaļās [kāpēc izsekošana pārstāj atjaunināties](guide:tracking-not-updating) un [pakas izsekošana no Ķīnas](guide:tracking-from-china).
 

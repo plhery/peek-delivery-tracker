@@ -67,7 +67,7 @@ Jifan nezveřejňuje pro příjemce žádná pravidla o pokusech o doručení, o
 
 Zákazníky Jifan jsou firmy, které přes něj posílají balíky, nikoli vy. U zpožděného, ztraceného, poškozeného nebo vráceného balíku kontaktujte nejprve prodejce nebo tržiště.
 
-**`查询不到` (nelze najít).** Zkontrolujte číslo kvůli překlepu, zadejte ho velkými písmeny a pokud stále nefunguje, zeptejte se prodejce. Balík ukazuje "Waiting for Jifan" a Peek pokračuje v kontrolách. Pokud Jifan číslo nezná ani po dvou dnech a neodpověděl na něj nikdo jiný, Peek zobrazí: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (nelze najít).** Zkontrolujte číslo kvůli překlepu, zadejte ho velkými písmeny a pokud stále nefunguje, zeptejte se prodejce. Balík ukazuje "Waiting for Jifan" a Peek pokračuje v kontrolách. Pokud Jifan číslo nezná ani po dvou dnech a neodpověděl na něj nikdo jiný, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech.
 
 **Jen `Order information received`.** Jifan má údaje objednávky, ne balík. Pokud několik dní nepřijde nic nového, zeptejte se prodejce, zda byl balík předán.
 

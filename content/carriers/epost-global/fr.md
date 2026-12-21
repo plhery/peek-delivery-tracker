@@ -76,7 +76,7 @@ ePost Global s'appuie sur des partenaires postaux et des transporteurs du dernie
 
 ## Colis ePost Global bloqué, en retard ou introuvable
 
-**« En attente de ePost Global ».** Quand `epgtrack.com` répond `We haven't received any tracking updates`, Peek affiche « En attente de ePost Global » et continue de vérifier. Vérifie que le code compte bien `EPG` et 10 à 15 chiffres ; si ePost Global ne connaît toujours pas ce numéro après deux jours et qu'aucun service de suivi ne le trouve non plus, Peek affiche : « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. »
+**« En attente de ePost Global ».** Quand `epgtrack.com` répond `We haven't received any tracking updates`, Peek affiche « En attente de ePost Global » et continue de vérifier. Vérifie que le code compte bien `EPG` et 10 à 15 chiffres ; si ePost Global ne connaît toujours pas ce numéro après deux jours et qu'aucun service de suivi ne le trouve non plus, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître.
 
 **Plus rien après `In transit to …`.** Le partenaire a pris le relais et son propre suivi est souvent plus détaillé. Si Peek n'y a pas encore basculé automatiquement, copie le numéro inscrit après `tracking #:` et ajoute-le dans Peek.
 

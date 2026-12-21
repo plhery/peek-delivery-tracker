@@ -73,7 +73,7 @@ Peek associa direttamente tre codici fornitore di CNE quando sono accompagnati d
 
 I clienti di CNE sono i venditori: per ritardi, smarrimenti, danni o resi contatta per primo il negozio o il marketplace.
 
-**«In attesa di CNE Express».** Finché CNE risponde che l'ordine non esiste (`订单不存在`), Peek mostra «In attesa di CNE Express»; se dopo due giorni CNE non riconosce ancora il numero e nessun servizio di tracciamento risponde, Peek avvisa: «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.» Con `Not delivered` (`未发送`) o `Parcel Infomation Received`, chiedi al venditore se resta fermo per alcuni giorni.
+**«In attesa di CNE Express».** Finché CNE risponde che l'ordine non esiste (`订单不存在`), Peek mostra «In attesa di CNE Express»; se dopo due giorni CNE non riconosce ancora il numero e nessun servizio di tracciamento risponde, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire. Con `Not delivered` (`未发送`) o `Parcel Infomation Received`, chiedi al venditore se resta fermo per alcuni giorni.
 
 **Quattro giorni senza aggiornamenti.** Dopo quattro giorni senza nuove righe in viaggio, Peek segnala il giorno dell'ultima riga («Nessun aggiornamento da lun 12 ott») con la nota su voli lunghi, dogana e fine settimana (dopo tre settimane senza novità, la nota consiglia invece di contattare il venditore) e il link «Chiedi aiuto a CNE Express» verso la pagina contatti di CNE. Un pacco ancora su «Etichetta creata» non riceve né la nota né il link: Peek scrive «Il mittente non l’ha ancora affidato a CNE Express.» Leggi [perché il tracciamento non si aggiorna](guide:tracking-not-updating) e [tracciare pacchi dalla Cina](guide:tracking-from-china).
 

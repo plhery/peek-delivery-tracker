@@ -67,7 +67,7 @@ Jifan publishes no rules for recipients on delivery attempts, notice cards or pi
 
 Jifan's customers are the businesses that send parcels with it, not you. For a late, lost, damaged or returned parcel, contact the seller or marketplace first.
 
-**`查询不到` (can't be found).** Check the number for a typo, type it in capitals, and ask the seller if it still fails. The parcel shows "Waiting for Jifan" and Peek keeps checking. If Jifan still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (can't be found).** Check the number for a typo, type it in capitals, and ask the seller if it still fails. The parcel shows "Waiting for Jifan" and Peek keeps checking. If Jifan still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up.
 
 **Only `Order information received`.** Jifan has the order's data, not the parcel. Once that line is a day old and the parcel is still at "Label created", Peek says "The sender hasn’t handed it to Jifan yet." (it does not show the four-day quiet note below until Jifan has the parcel). If nothing new comes for several days, ask the seller whether the parcel was handed over.
 

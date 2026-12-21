@@ -71,7 +71,7 @@ A kézbesítési kísérletek, az értesítők és az, hogy meddig vár a csomag
 
 ## A China Post követése nem frissül, elveszett vagy visszaküldték
 
-**Még nincs szkennelés.** A China Post semmit nem mutat, amíg be nem szkennelte a csomagot; előtte az üzlet csak címkét készített. Kérdezd meg az üzletet, mikor adta át a csomagot. A Peek addig „Waiting for China Post” üzenetet mutat. Ha a China Post két nappal később sem mutat semmit a számhoz és semmi más nem válaszolt rá, a Peek ezt mutatja: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.”
+**Még nincs szkennelés.** A China Post semmit nem mutat, amíg be nem szkennelte a csomagot; előtte az üzlet csak címkét készített. Kérdezd meg az üzletet, mikor adta át a csomagot. A Peek addig „Waiting for China Post” üzenetet mutat. Ha a China Post két nappal később sem mutat semmit a számhoz és semmi más nem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik.
 
 **Csend, miután elhagyta Kínát.** A repülés és a saját postád első szkennelése között napok telhetnek el hír nélkül. Ellenőrizd a saját postád követését ugyanazzal a számmal. Az U betűvel kezdődő szám lehet, hogy soha nem kap szkennelést az országodban. Bővebben: [miért áll le a csomagkövetés frissülése](guide:tracking-not-updating) és [csomagkövetés Kínából](guide:tracking-from-china).
 

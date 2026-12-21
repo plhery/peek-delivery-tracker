@@ -58,7 +58,7 @@ Le site de SXW Express annonce des livraisons porte-à-porte `DDU/DDP` et du der
 
 **Uniquement `Parcel Data Received` ou `The electronic cargo information has been received`.** Le vendeur a enregistré l'expédition, mais aucun colis n'a encore été scanné. Si rien ne suit après quelques jours, demandez au vendeur s'il l'a réellement remis.
 
-**« En attente de SXW Express ».** Tant que SXW répertorie la commande sans scan réel (ou uniquement avec des étapes écrites à l'avance) et que les services de suivi n'ont rien non plus, Peek conserve « En attente de SXW Express ». En revanche, si le traceur de SXW répond qu'il ne connaît pas du tout ce numéro et qu'aucun service de suivi ne le trouve, Peek affiche après deux jours : « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. »
+**« En attente de SXW Express ».** Tant que SXW répertorie la commande sans scan réel (ou uniquement avec des étapes écrites à l'avance) et que les services de suivi n'ont rien non plus, Peek conserve « En attente de SXW Express ». En revanche, si le traceur de SXW répond qu'il ne connaît pas du tout ce numéro et qu'aucun service de suivi ne le trouve, Peek l'indique après deux jours et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître.
 
 **`Customs declaration completed`.** Il s'agit de la déclaration d'exportation en Chine avant l'avion (« En transit »), et non d'un blocage douanier à l'arrivée.
 

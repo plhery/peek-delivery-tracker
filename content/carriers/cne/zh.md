@@ -66,7 +66,7 @@ CNE 查件页会在轨迹上方显示汇总状态（对应中文与 Peek 阶段�
 
 递一的签约客户是发货卖家，遇延误、丢件、破损或退件请优先找卖家或平台处理：
 
-- **查无记录或显示 `Not delivered`（未发送）。** `Not delivered` 仅表示包裹尚未发出，并非派送失败。CNE 还查不到单号时，包裹显示「等待 CNE Express 更新」，Peek 会继续查询；两天后 CNE 与第三方服务仍查不到，Peek 会显示「请检查运单号」并提示「两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。」请核对 13 位 `3A5V` 单号。
+- **查无记录或显示 `Not delivered`（未发送）。** `Not delivered` 仅表示包裹尚未发出，并非派送失败。CNE 还查不到单号时，包裹显示「等待 CNE Express 更新」，Peek 会继续查询；两天后 CNE 与第三方服务仍查不到，Peek 会说明这一点，并提示境外包裹可能要过几天才会显示。请核对 13 位 `3A5V` 单号。
 - **扣关或清关停滞：** 出现 `Customs inspection`（扣关）时 CNE 依据卖家申报资料清关，滞留多日请第一时间联系卖家核实申报。另见 [物流为什么停止更新](guide:tracking-not-updating)（英文）和 [中国直邮包裹跟踪指南](guide:tracking-from-china)（英文）。
 - **遗失、销毁、错址或退回：** 看到 `Lost`、`Destroyed`、`Invalid address` 或 `Returned` 请立刻联系卖家退款或重发。参见 [包裹丢失怎么办](guide:lost-parcel)（英文）和 [包裹退回寄件人](guide:returned-to-sender)（英文）。
 - **显示已签收却没收到：** 在 CNE 追踪页看到 `View POD` 按钮时，输入收件人姓名或邮编可查看签收凭证或照片；核查周围与邻居后再联系卖家。见 [显示已签收但未收到](guide:delivered-not-received)（英文）。

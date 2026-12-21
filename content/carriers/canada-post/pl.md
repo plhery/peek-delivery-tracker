@@ -86,7 +86,7 @@ Gdy masz otwartą kartę paczki lub w dniu doręczenia przy włączonych powiado
 
 ### Dlaczego Peek pokazuje „Oczekiwanie na przewoźnika Canada Post”?
 
-Canada Post zwraca identyczną odpowiedź dla numeru jeszcze nieskanowanego, błędnego i wygasłego (starszego niż rok). Jeśli po dwóch dniach żadne źródło nie odpowie, Peek wyświetla „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.” i przechodzi na sprawdzanie raz dziennie, a po tygodniu od dodania – raz w tygodniu. Sprawdź ostatnią cyfrę kontrolną (lub cyfrę przed `CA`).
+Canada Post zwraca identyczną odpowiedź dla numeru jeszcze nieskanowanego, błędnego i wygasłego (starszego niż rok). Jeśli po dwóch dniach żadne źródło nie odpowie, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Na koncie Peek numer jest potem sprawdzany ponownie tylko 3 i 7 dni po dodaniu, a po 14 dniach już nie, chyba że przesyłka zostanie odświeżona lub ktoś otworzy jej link. Sprawdź ostatnią cyfrę kontrolną (lub cyfrę przed `CA`).
 
 ### Kto w Polsce doręcza paczkę wysłaną przez Canada Post?
 

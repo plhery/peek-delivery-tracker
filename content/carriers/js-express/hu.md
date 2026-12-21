@@ -81,7 +81,7 @@ A kézbesítési kísérletek, értesítők és átvételi pontok a helyi futár
 
 ## Nem érkezik meg a JS Express csomag, vagy elakadt a követés
 
-**„未获取到任何数据,请提供有效单号!”** A JS Express angol oldala ezt válaszolja kínaiul egy ismeretlen számra: „nincs adat, adj meg érvényes fuvarlevélszámot”. A `No track data for now!` azt jelenti, hogy még nincs szkennelés. A Peek mindkettőre „Waiting for JS Express” állapotot mutat, és tovább ellenőriz. Ha a JS Express két nap múlva sem ismeri a számot és más forrás sem válaszolt rá, a Peek ezt írja: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Ellenőrizd a számot karakterről karakterre; ha néhány nap után sincs semmi, kérdezd meg az eladót, valóban feladta-e a csomagot.
+**„未获取到任何数据,请提供有效单号!”** A JS Express angol oldala ezt válaszolja kínaiul egy ismeretlen számra: „nincs adat, adj meg érvényes fuvarlevélszámot”. A `No track data for now!` azt jelenti, hogy még nincs szkennelés. A Peek mindkettőre „Waiting for JS Express” állapotot mutat, és tovább ellenőriz. Ha a JS Express két nap múlva sem ismeri a számot és más forrás sem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik. Ellenőrizd a számot karakterről karakterre; ha néhány nap után sincs semmi, kérdezd meg az eladót, valóban feladta-e a csomagot.
 
 **Elakadt az `Electronic notification of order creation received.` státuszon.** A JS Express még nem vette át a csomagot. Kérdezd meg a webáruházat, mikor adta át.
 

@@ -67,7 +67,7 @@ Pärast imporditolli annab 17FEIA paki üle vedajale, kes viib selle sinuni. Pee
 
 17FEIA töötab selle jaoks, kes saadetise tellis: müüja või edasisaatja, keda kasutasid. Hilinenud, kadunud, kahjustatud või tagastatud paki korral võta esmalt ühendust nendega.
 
-**Numbrit ei leitud.** Numbri puhul, mida ta ei tunne, ei näita 17FEIA jälgija mingit edenemist. Pakk näitab "Waiting for 17FEIA" ja Peek jätkab kontrollimist. Kui 17FEIA ei tunne numbrit ka kahe päeva pärast ja miski muu pole selle kohta vastanud, kuvab Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Kontrolli numbrit saatmisteate põhjal: FEI, kaks tähte, kümme numbrit, YQ.
+**Numbrit ei leitud.** Numbri puhul, mida ta ei tunne, ei näita 17FEIA jälgija mingit edenemist. Pakk näitab "Waiting for 17FEIA" ja Peek jätkab kontrollimist. Kui 17FEIA ei tunne numbrit ka kahe päeva pärast ja miski muu pole selle kohta vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast. Kontrolli numbrit saatmisteate põhjal: FEI, kaks tähte, kümme numbrit, YQ.
 
 **Kinni real `The order has information pending customer confirmation.`** Kui kasutasid edasisaatjat, kontrolli seal oma kontot või sõnumeid. Vastasel juhul küsi müüjalt.
 

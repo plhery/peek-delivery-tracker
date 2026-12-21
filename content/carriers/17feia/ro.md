@@ -67,7 +67,7 @@ După vama de import, 17FEIA predă coletul unui curier care îl duce mai depart
 
 17FEIA lucrează pentru cel care a comandat expedierea: vânzătorul sau intermediarul pe care l-ai folosit. Pentru un colet întârziat, pierdut, deteriorat sau returnat, contactează-i pe ei mai întâi.
 
-**Număr negăsit.** Pentru un număr pe care nu îl cunoaște, sistemul de urmărire 17FEIA nu arată niciun progres. Coletul afișează "Waiting for 17FEIA", iar Peek continuă să verifice. Dacă 17FEIA tot nu cunoaște numărul două zile mai târziu și nimic altceva nu a răspuns pentru el, Peek afișează "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Verifică numărul comparându-l cu mesajul de expediere: FEI, două litere, zece cifre, YQ.
+**Număr negăsit.** Pentru un număr pe care nu îl cunoaște, sistemul de urmărire 17FEIA nu arată niciun progres. Coletul afișează "Waiting for 17FEIA", iar Peek continuă să verifice. Dacă 17FEIA tot nu cunoaște numărul două zile mai târziu și nimic altceva nu a răspuns pentru el, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile. Verifică numărul comparându-l cu mesajul de expediere: FEI, două litere, zece cifre, YQ.
 
 **Blocat pe `The order has information pending customer confirmation.`** Dacă ai folosit un intermediar, verifică-ți contul sau mesajele acolo. Altfel, întreabă vânzătorul.
 

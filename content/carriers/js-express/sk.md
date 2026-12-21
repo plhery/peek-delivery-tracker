@@ -81,7 +81,7 @@ Pokusy o doručenie, oznámenia a výdajné miesta sa riadia pravidlami miestneh
 
 ## Zásielka JS Express nedorazila alebo sledovanie uviazlo
 
-**„未获取到任何数据,请提供有效单号!“** Anglická stránka JS Express týmto po čínsky odpovedá na neznáme číslo: „nenašli sa žiadne údaje, zadajte platné číslo nákladného listu“. `No track data for now!` znamená zatiaľ žiadne skeny. Peek pri oboch zobrazí „Waiting for JS Express“ a pokračuje v kontrole. Ak JS Express číslo stále nepozná ani po dvoch dňoch a nič iné naň neodpovedalo, Peek zobrazí „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Skontrolujte číslo znak po znaku; ak po niekoľkých dňoch nič nepríde, opýtajte sa predajcu, či bola zásielka odoslaná.
+**„未获取到任何数据,请提供有效单号!“** Anglická stránka JS Express týmto po čínsky odpovedá na neznáme číslo: „nenašli sa žiadne údaje, zadajte platné číslo nákladného listu“. `No track data for now!` znamená zatiaľ žiadne skeny. Peek pri oboch zobrazí „Waiting for JS Express“ a pokračuje v kontrole. Ak JS Express číslo stále nepozná ani po dvoch dňoch a nič iné naň neodpovedalo, Peek na to upozorní a dodá, že sa zásielka zo zahraničia môže objaviť až po niekoľkých dňoch. Skontrolujte číslo znak po znaku; ak po niekoľkých dňoch nič nepríde, opýtajte sa predajcu, či bola zásielka odoslaná.
 
 **Uviaznuté na `Electronic notification of order creation received.`** JS Express ešte zásielku nevyzdvihlo. Opýtajte sa obchodu, kedy bola odovzdaná.
 

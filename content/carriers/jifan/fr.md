@@ -67,7 +67,7 @@ Pour les petits paquets économiques et ceux jusqu'à 4,5 kg par air ou par mer,
 
 Les clients de Jifan sont les entreprises expéditrices en Chine continentale, pas les destinataires : en cas de retard, de perte, d'avarie ou de retour, contacte d'abord le vendeur ou la plateforme d'achat.
 
-**`查询不到` (introuvable).** Vérifie l'orthographe du code, tape-le en majuscules sur le site de Jifan et contacte le vendeur s'il reste inconnu. Peek affiche « En attente de Jifan » et continue d'interroger le traceur. Si Jifan ne connaît toujours pas ce numéro après deux jours et qu'aucun autre service n'a répondu, Peek affiche : « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. »
+**`查询不到` (introuvable).** Vérifie l'orthographe du code, tape-le en majuscules sur le site de Jifan et contacte le vendeur s'il reste inconnu. Peek affiche « En attente de Jifan » et continue d'interroger le traceur. Si Jifan ne connaît toujours pas ce numéro après deux jours et qu'aucun autre service n'a répondu, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître.
 
 **Seulement `Order information received`.** Jifan a reçu les données de la commande, pas encore le colis physique. Sans évolution après plusieurs jours, demande au vendeur si le colis a bien été remis.
 

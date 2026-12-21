@@ -65,7 +65,7 @@ Para el tramo final (*Final Mile Delivery*), ECMS señala en su página *Parcel 
 
 ## Paquete de ECMS Express parado, no encontrado o devuelto
 
-**«We could not find a shipment for this tracking number.»** El localizador de ECMS no reconoce aún el código (error al teclearlo o envío todavía no comunicado por la tienda): Peek muestra «Esperando a ECMS Express» y sigue comprobando. Si tras dos días ECMS sigue sin conocer el número y ningún servicio de seguimiento lo encuentra, Peek muestra: «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.»
+**«We could not find a shipment for this tracking number.»** El localizador de ECMS no reconoce aún el código (error al teclearlo o envío todavía no comunicado por la tienda): Peek muestra «Esperando a ECMS Express» y sigue comprobando. Si tras dos días ECMS sigue sin conocer el número y ningún servicio de seguimiento lo encuentra, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer.
 
 **Parado en `Virtual Manifest has been received`.** ECMS tiene los datos electrónicos, no la caja física. Pregunta al vendedor cuándo entregó el paquete.
 

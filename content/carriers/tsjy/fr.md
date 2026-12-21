@@ -86,7 +86,7 @@ Avec TSJY, tu es généralement le client : c’est toi qui as réservé l’env
 
 **Articles pas encore arrivés à l’entrepôt.** Avant d’atteindre TSJY, tes achats voyagent avec les transporteurs chinois des boutiques : suis-les là où tu les as achetés. Le site de TSJY indique que son suivi commence à l’arrivée dans son entrepôt et court jusqu’à la signature à la livraison.
 
-**Rien sous ce numéro.** Pour un numéro inconnu, la page de résultats de TSJY sur téléphone affiche `未找到相关的轨迹信息。` (aucune information de suivi trouvée). Vérifie s’il y a une faute de frappe. Le colis affiche « En attente de TSJY » et Peek continue de vérifier. Si TSJY ne connaît toujours pas le numéro deux jours plus tard et qu’aucun autre suivi n’a répondu, Peek affiche « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. » et vérifie ensuite chaque jour, puis une fois par semaine après sept jours.
+**Rien sous ce numéro.** Pour un numéro inconnu, la page de résultats de TSJY sur téléphone affiche `未找到相关的轨迹信息。` (aucune information de suivi trouvée). Vérifie s’il y a une faute de frappe. Le colis affiche « En attente de TSJY » et Peek continue de vérifier. Si TSJY ne connaît toujours pas le numéro deux jours plus tard et qu’aucun autre suivi n’a répondu, Peek l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître. Dans un compte Peek, le numéro n’est ensuite revérifié que 3 et 7 jours après son ajout, et plus du tout après 14 jours, sauf si le colis est actualisé manuellement ou son lien ouvert.
 
 **Bloqué à l’entrepôt.** Si les étapes propres de TSJY n’avancent plus pendant plusieurs jours, demande à son service client.
 

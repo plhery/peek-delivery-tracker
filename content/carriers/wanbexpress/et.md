@@ -75,7 +75,7 @@ WanbExpressi skaneeringud jälgivad pakki Hiinast välja, läbi tolli ja kohalik
 
 ## WanbExpressi pakk ei saabu või jälgimine seisab
 
-**Numbrit ei leitud.** Kui WanbExpressi jälgija numbrit ei tunne, näitab Peek „Waiting for WanbExpress“ ja jätkab kontrollimist. Kui WanbExpress numbrit ka kaks päeva hiljem ei tunne ja keegi teine pole selle kohta vastanud, näitab Peek „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Kontrolli numbrit müüja sõnumist märk haaval: WNB, kaks tähte, kümme numbrit, YQ. Kui mõne päeva järel midagi ei ilmu, küsi müüjalt, kas pakk tõesti saadeti.
+**Numbrit ei leitud.** Kui WanbExpressi jälgija numbrit ei tunne, näitab Peek „Waiting for WanbExpress“ ja jätkab kontrollimist. Kui WanbExpress numbrit ka kaks päeva hiljem ei tunne ja keegi teine pole selle kohta vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast. Kontrolli numbrit müüja sõnumist märk haaval: WNB, kaks tähte, kümme numbrit, YQ. Kui mõne päeva järel midagi ei ilmu, küsi müüjalt, kas pakk tõesti saadeti.
 
 **Kinni olekus `Shipping Order Created.` või `Parcel Data Received`.** Pood broneeris saadetise, aga WanbExpress pole pakki veel skaneerinud. Küsi poest, millal nad paki üle andsid.
 

@@ -81,7 +81,7 @@ Leveransförsök, avier och utlämningsställen följer den lokala kurirens regl
 
 ## JS Express-paket kommer inte fram eller spårningen har fastnat
 
-**"未获取到任何数据,请提供有效单号!"** JS Express engelska sida svarar detta på kinesiska för ett nummer den inte känner igen: "inga data hittades, ange ett giltigt fraktsedelsnummer". `No track data for now!` betyder inga skanningar ännu. Peek visar "Waiting for JS Express" för båda och fortsätter kontrollera. Om JS Express fortfarande inte känner till numret två dagar senare och inget annat svarat på det visar Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Kontrollera numret tecken för tecken; om inget dyker upp efter några dagar, fråga säljaren om paketet har skickats.
+**"未获取到任何数据,请提供有效单号!"** JS Express engelska sida svarar detta på kinesiska för ett nummer den inte känner igen: "inga data hittades, ange ett giltigt fraktsedelsnummer". `No track data for now!` betyder inga skanningar ännu. Peek visar "Waiting for JS Express" för båda och fortsätter kontrollera. Om JS Express fortfarande inte känner till numret två dagar senare och inget annat svarat på det, meddelar Peek detta och tillägger att det kan dröja flera dagar innan ett paket från utlandet dyker upp. Kontrollera numret tecken för tecken; om inget dyker upp efter några dagar, fråga säljaren om paketet har skickats.
 
 **Fastnat på `Electronic notification of order creation received.`** JS Express har inte hämtat paketet än. Fråga butiken när det lämnades över.
 

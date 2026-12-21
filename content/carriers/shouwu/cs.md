@@ -104,7 +104,7 @@ Sledování Shouwu neposkytuje jméno ani číslo kurýra nad rámec toho, co m�
 
 ## Balík Shouwu nepřichází nebo sledování stojí
 
-**`Not Found`.** Shouwu uvádí čtyři důvody: balík ještě nepřevzalo, ještě ho nenaskenovalo, číslo je chybné nebo byl balík podán tak dávno, že jeho sledování zmizelo. Podle Shouwu zpracování obvykle trvá několik dní. Peek zobrazuje „Waiting for Shouwu International“ a dál kontroluje. Pokud Shouwu číslo nezná ani po dvou dnech a nic jiného na něj neodpovědělo, Peek ukáže „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Zkontrolujte číslo znak po znaku; pokud ani po několika dnech nic nepřijde, zeptejte se prodejce.
+**`Not Found`.** Shouwu uvádí čtyři důvody: balík ještě nepřevzalo, ještě ho nenaskenovalo, číslo je chybné nebo byl balík podán tak dávno, že jeho sledování zmizelo. Podle Shouwu zpracování obvykle trvá několik dní. Peek zobrazuje „Waiting for Shouwu International“ a dál kontroluje. Pokud Shouwu číslo nezná ani po dvou dnech a nic jiného na něj neodpovědělo, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech. Zkontrolujte číslo znak po znaku; pokud ani po několika dnech nic nepřijde, zeptejte se prodejce.
 
 **Zaseknuto na `Preparing`, `Shipment information received` nebo `Carrier received the shipment`.** Shouwu balík ještě nemá nebo ho ještě neodeslalo ze skladu. Zeptejte se prodejce, kdy byl předán.
 

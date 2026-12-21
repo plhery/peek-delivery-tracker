@@ -65,7 +65,7 @@ Na ostatnim odcinku (*Final Mile Delivery*) ECMS deklaruje na stronie *Parcel De
 
 ## Paczka ECMS Express stoi w miejscu, nie ma jej w systemie lub wraca
 
-**„We could not find a shipment for this tracking number.”** Wyszukiwarka ECMS nie zna jeszcze tego numeru (literówka albo sklep nie przesłał jeszcze danych): Peek pokazuje „Oczekiwanie na przewoźnika ECMS Express” i sprawdza dalej. Jeśli po dwóch dniach ECMS nadal nie zna numeru i żaden serwis śledzenia go nie odnajduje, Peek wyświetla: „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.”
+**„We could not find a shipment for this tracking number.”** Wyszukiwarka ECMS nie zna jeszcze tego numeru (literówka albo sklep nie przesłał jeszcze danych): Peek pokazuje „Oczekiwanie na przewoźnika ECMS Express” i sprawdza dalej. Jeśli po dwóch dniach ECMS nadal nie zna numeru i żaden serwis śledzenia go nie odnajduje, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 **Zatrzymana na `Virtual Manifest has been received`.** ECMS ma tylko elektroniczną zapowiedź, a nie fizyczną paczkę. Zapytaj sklep, kiedy przekazał przesyłkę kurierowi.
 

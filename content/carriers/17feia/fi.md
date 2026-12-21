@@ -67,7 +67,7 @@ Tuontitullauksen jälkeen 17FEIA luovuttaa paketin kuljetusyhtiölle, joka vie s
 
 17FEIA työskentelee sille, joka tilasi lähetyksen: myyjälle tai käyttämällesi huolintapalvelulle. Jos paketti on myöhässä, kadonnut, vaurioitunut tai palautettu, ota ensin yhteyttä heihin.
 
-**Numeroa ei löydy.** Tuntemattomalle numerolle 17FEIA:n seuranta ei näytä etenemistä. Paketti näyttää "Waiting for 17FEIA" ja Peek jatkaa tarkistamista. Jos 17FEIA ei vieläkään tunne numeroa kahden päivän kuluttua eikä mikään muukaan ole vastannut sille, Peek näyttää "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Tarkista numero lähetysviestistä: FEI, kaksi kirjainta, kymmenen numeroa, YQ.
+**Numeroa ei löydy.** Tuntemattomalle numerolle 17FEIA:n seuranta ei näytä etenemistä. Paketti näyttää "Waiting for 17FEIA" ja Peek jatkaa tarkistamista. Jos 17FEIA ei vieläkään tunne numeroa kahden päivän kuluttua eikä mikään muukaan ole vastannut sille, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Tarkista numero lähetysviestistä: FEI, kaksi kirjainta, kymmenen numeroa, YQ.
 
 **Jumissa tilassa `The order has information pending customer confirmation.`** Jos käytit huolintapalvelua, tarkista tilisi tai viestisi siellä. Muutoin kysy myyjältä.
 

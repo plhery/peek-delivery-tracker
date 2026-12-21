@@ -73,7 +73,7 @@ DayOne veröffentlicht keine Regeln für Zustellversuche, Benachrichtigungskarte
 
 DayOne verweist an den Shop. Im Tracker heißt es sinngemäß, dass man sich bei allen Fragen zu Logistik, Verlust, Erstattung oder Neuversand an den Kundenservice des bestellenden Shops wenden soll.
 
-**`Not found`.** DayOne hat unter dieser Nummer noch nichts. Prüfe die Eingabe: DOT und 16 Ziffern. Stimmt sie, wurde das Paket vielleicht noch nicht verschickt. Peek zeigt „Warten auf DayOne“ und prüft weiter. Kennt DayOne die Nummer zwei Tage später immer noch nicht und hat auch kein anderer Dienst geantwortet, zeigt Peek „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“ und prüft ab dann täglich, und nach einer Woche seit dem Hinzufügen wöchentlich. Kommt nach einigen Tagen nichts, frag beim Shop nach.
+**`Not found`.** DayOne hat unter dieser Nummer noch nichts. Prüfe die Eingabe: DOT und 16 Ziffern. Stimmt sie, wurde das Paket vielleicht noch nicht verschickt. Peek zeigt „Warten auf DayOne“ und prüft weiter. Kennt DayOne die Nummer zwei Tage später immer noch nicht und hat auch kein anderer Dienst geantwortet, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet. Kommt nach einigen Tagen nichts, frag beim Shop nach.
 
 **Nur `Info received` oder `Order processed by shipper`.** Noch niemand hat das Paket gescannt. Bleibt das über mehrere Tage so, frag den Shop, wann es verschickt wurde.
 

@@ -71,7 +71,7 @@ Tarnekatsed, teatekaardid ja paki hoiuaeg postkontoris järgivad sinu posti reeg
 
 ## China Posti jälgimine ei uuene, pakk kadunud või tagastatud
 
-**Skänne pole veel.** China Post ei näita midagi enne, kui on paki skänninud; enne seda on pood teinud vaid sildi. Küsi poelt, millal ta paki üle andis. Peek näitab vahepeal „Waiting for China Post“. Kui China Post ei näita numbri kohta midagi ka kahe päeva pärast ja miski muu pole selle kohta vastanud, näitab Peek „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Skänne pole veel.** China Post ei näita midagi enne, kui on paki skänninud; enne seda on pood teinud vaid sildi. Küsi poelt, millal ta paki üle andis. Peek näitab vahepeal „Waiting for China Post“. Kui China Post ei näita numbri kohta midagi ka kahe päeva pärast ja miski muu pole selle kohta vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast.
 
 **Vaikus pärast Hiinast lahkumist.** Lennu ja sinu posti esimese skänni vahele võib jääda uudisteta päevi. Kontrolli oma posti jälgimist sama numbriga. U-ga algav number ei pruugi sinu riigis kunagi skänne saada. Rohkem juhendites [miks jälgimine lakkab uuenemast](guide:tracking-not-updating) ja [Hiinast saadetud paki jälgimine](guide:tracking-from-china).
 

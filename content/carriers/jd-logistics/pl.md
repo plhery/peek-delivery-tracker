@@ -64,7 +64,7 @@ Zgodnie z regulaminem międzynarodowych przesyłek ekspresowych JD Logistics nad
 
 ## Paczka JD Logistics nie aktualizuje się, spóźnia się lub wraca
 
-**Brak wpisów pod numerem.** Jeśli wyszukiwarka JD nie znajduje jeszcze przesyłki, potwierdź numer u sprzedawcy. Peek wyświetla „Oczekiwanie na przewoźnika JD Logistics” i sprawdza dalej; jeśli po dwóch dniach numer nadal nie jest znany, pojawia się komunikat „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.”.
+**Brak wpisów pod numerem.** Jeśli wyszukiwarka JD nie znajduje jeszcze przesyłki, potwierdź numer u sprzedawcy. Peek wyświetla „Oczekiwanie na przewoźnika JD Logistics” i sprawdza dalej; jeśli po dwóch dniach numer nadal nie jest znany, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 **Brak aktualizacji od kilku dni.** Gdy przesyłka w statusie „Zarejestrowana”, „Przyjęta przez przewoźnika” lub „W transporcie” nie ma nowego skanu od czterech dni, Peek pokazuje dzień ostatniego skanu („Brak aktualizacji od pon 12 paź”), przypomina, że paczki często milkną podczas długich lotów, w urzędzie celnym lub w weekend (po trzech tygodniach bez skanu radzi zamiast tego zapytać sprzedawcę), i udostępnia link „Poproś przewoźnika JD Logistics o pomoc” do strony kontaktowej JD (albo do lokalnego przewoźnika, gdy doręczenie przejął np. GOFO). Przesyłka, która nadal widnieje jako „Zarejestrowana”, nie dostaje żadnego z tych dwóch komunikatów: Peek pokazuje „Nadawca nie przekazał jej jeszcze przewoźnikowi JD Logistics.” Zobacz [dlaczego śledzenie się nie aktualizuje](guide:tracking-not-updating) oraz [śledzenie paczek z Chin](guide:tracking-from-china).
 

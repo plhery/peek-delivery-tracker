@@ -64,7 +64,7 @@ Kada znate kurira i njegov broj, njegovo sopstveno praćenje daje lokalne detalj
 
 ## DHLink pošiljka se ne ažurira, izgubljena je ili označena kao isporučena, a nema je
 
-**Nije pronađeno.** Proverite broj u svojoj DHgate porudžbini i probajte broj za praćenje umesto DHLink broja. Broj za poslednju deonicu ne pronalazi ništa na stranici DHLinka: proverite ga kod tog kurira. Ako ste izabrali DHLink pomoću „Change” za broj koji DHLink ne poznaje, Peek prikazuje „Waiting for DHLink” i nastavlja da proverava. Ako DHLink ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek prikazuje „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.”
+**Nije pronađeno.** Proverite broj u svojoj DHgate porudžbini i probajte broj za praćenje umesto DHLink broja. Broj za poslednju deonicu ne pronalazi ništa na stranici DHLinka: proverite ga kod tog kurira. Ako ste izabrali DHLink pomoću „Change” za broj koji DHLink ne poznaje, Peek prikazuje „Waiting for DHLink” i nastavlja da proverava. Ako DHLink ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da paket iz inostranstva može da se pojavi tek za nekoliko dana.
 
 **Zaglavljena posle leta ili carine.** Potražite „Last Leg No.” i proverite ga kod tog kurira, čija skeniranja mogu biti novija od DHLinkovih. Više u [zašto praćenje prestaje da se ažurira](guide:tracking-not-updating) i [praćenje pošiljke iz Kine](guide:tracking-from-china).
 

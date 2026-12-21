@@ -104,7 +104,7 @@ Pärast rida `Has been given to local carrier` toimetab paki kohale sihtriigi ve
 
 ## HuaHani pakk ei saabu või jälgimine seisab
 
-**Numbrit ei leitud.** Kui HuaHanil pole numbri kohta kirjet, vastab tema jälgija `没有找到记录` („kirjet ei leitud“), ja Peek näitab „Waiting for HuaHan Logistics“ ning jätkab kontrollimist. Kui HuaHan ei tunne numbrit ka kaks päeva hiljem ja keegi teine pole selle kohta vastanud, näitab Peek „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Kontrolli numbrit müüja sõnumiga märk-märgilt: `HHW`, kaks tähte, kümme numbrit, `YQ`. Kui mõne päeva pärast midagi ei ilmu, küsi müüjalt, kas pakk tõesti saadeti teele.
+**Numbrit ei leitud.** Kui HuaHanil pole numbri kohta kirjet, vastab tema jälgija `没有找到记录` („kirjet ei leitud“), ja Peek näitab „Waiting for HuaHan Logistics“ ning jätkab kontrollimist. Kui HuaHan ei tunne numbrit ka kaks päeva hiljem ja keegi teine pole selle kohta vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast. Kontrolli numbrit müüja sõnumiga märk-märgilt: `HHW`, kaks tähte, kümme numbrit, `YQ`. Kui mõne päeva pärast midagi ei ilmu, küsi müüjalt, kas pakk tõesti saadeti teele.
 
 **Seisab real `Shipment information received`.** Pood on saatmise broneerinud, kuid HuaHan ei ole pakki veel skaneerinud. Küsi poelt, millal see üle anti.
 

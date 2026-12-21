@@ -86,7 +86,7 @@ Con TSJY in genere il cliente sei tu perché hai prenotato la spedizione. Per un
 
 **Articoli non ancora in magazzino.** Prima di arrivare da TSJY, gli acquisti viaggiano con i corrieri cinesi dei negozi: tracciali sul sito in cui li hai comprati. Il sito TSJY indica che il suo tracciamento inizia all’ingresso in magazzino e prosegue fino alla firma di consegna.
 
-**Nessun risultato per il numero.** Per un codice sconosciuto la pagina mobile TSJY dice `未找到相关的轨迹信息。` (nessuna informazione di tracciamento trovata). Controlla eventuali refusi. Il pacco mostra «In attesa di TSJY» e Peek continua a controllare. Se dopo due giorni TSJY non riconosce ancora il numero e nessun altro ha risposto, Peek mostra «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.» e passa a controlli giornalieri, poi settimanali trascorsa una settimana dall’aggiunta.
+**Nessun risultato per il numero.** Per un codice sconosciuto la pagina mobile TSJY dice `未找到相关的轨迹信息。` (nessuna informazione di tracciamento trovata). Controlla eventuali refusi. Il pacco mostra «In attesa di TSJY» e Peek continua a controllare. Se dopo due giorni TSJY non riconosce ancora il numero e nessun altro ha risposto, Peek lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire. In un account Peek, il numero viene poi ricontrollato solo 3 e 7 giorni dopo l’aggiunta, e non più dopo 14 giorni, a meno che non si aggiorni il pacco manualmente o non se ne apra il link.
 
 **Fermo in magazzino.** Se i passaggi interni di TSJY restano fermi per diversi giorni, chiedi alla sua assistenza clienti.
 

@@ -77,7 +77,7 @@ Os registos da WanbExpress acompanham a encomenda desde a China, pela alfândega
 
 ## Encomenda WanbExpress atrasada ou seguimento parado
 
-**Número não encontrado.** Se o rastreio da WanbExpress não reconhece o número, o Peek mostra «À espera de WanbExpress» e continua a verificar. Se ao fim de dois dias a WanbExpress continuar sem reconhecer o número e nenhuma outra fonte tiver respondido, o Peek mostra «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.» Confere o número carácter a carácter com a mensagem do vendedor: `WNB`, duas letras, dez algarismos, `YQ`. Se nada surgir após alguns dias, pergunta ao vendedor se a encomenda foi mesmo enviada.
+**Número não encontrado.** Se o rastreio da WanbExpress não reconhece o número, o Peek mostra «À espera de WanbExpress» e continua a verificar. Se ao fim de dois dias a WanbExpress continuar sem reconhecer o número e nenhuma outra fonte tiver respondido, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Confere o número carácter a carácter com a mensagem do vendedor: `WNB`, duas letras, dez algarismos, `YQ`. Se nada surgir após alguns dias, pergunta ao vendedor se a encomenda foi mesmo enviada.
 
 **Parada em `Shipping Order Created.` ou `Parcel Data Received`.** A loja reservou o envio, mas a WanbExpress ainda não leu a encomenda. Pergunta à loja quando a entregou à transportadora.
 

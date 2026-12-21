@@ -104,7 +104,7 @@ Depois de `Has been given to local carrier`, uma transportadora do país de dest
 
 ## Pacote HuaHan atrasado ou rastreamento parado
 
-**Código não encontrado.** Quando a HuaHan não encontra registro, seu rastreador responde 没有找到记录 ("nenhum registro encontrado"), e o Peek exibe "Aguardando HuaHan Logistics" enquanto continua verificando. Se após dois dias a HuaHan ainda não reconhecer o número e nenhum outro serviço responder, o Peek mostra "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." Confira o número caractere por caractere na mensagem do vendedor: `HHW`, duas letras, dez dígitos e `YQ`. Se nada aparecer após alguns dias, confirme com o vendedor se o pacote foi enviado.
+**Código não encontrado.** Quando a HuaHan não encontra registro, seu rastreador responde 没有找到记录 ("nenhum registro encontrado"), e o Peek exibe "Aguardando HuaHan Logistics" enquanto continua verificando. Se após dois dias a HuaHan ainda não reconhecer o número e nenhum outro serviço responder, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Confira o número caractere por caractere na mensagem do vendedor: `HHW`, duas letras, dez dígitos e `YQ`. Se nada aparecer após alguns dias, confirme com o vendedor se o pacote foi enviado.
 
 **Parado em `Shipment information received`.** A loja reservou o envio, mas a HuaHan ainda não bipou o pacote. Pergunte à loja quando ele foi entregue à transportadora.
 

@@ -104,7 +104,7 @@ Na `Has been given to local carrier` bezorgt een vervoerder in het land van best
 
 ## HuaHan-pakket komt niet aan of tracking staat stil
 
-**Nummer niet gevonden.** Wanneer HuaHan geen gegevens over het nummer heeft, antwoordt de tracker 没有找到记录 ("geen gegevens gevonden"), en toont Peek "Waiting for HuaHan Logistics" terwijl het blijft controleren. Als HuaHan het nummer twee dagen later nog steeds niet kent en niets anders ervoor heeft geantwoord, toont Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Controleer het nummer teken voor teken aan de hand van het bericht van de verkoper: HHW, twee letters, tien cijfers, YQ. Komt er na een paar dagen niets, vraag dan aan de verkoper of het pakket echt is verstuurd.
+**Nummer niet gevonden.** Wanneer HuaHan geen gegevens over het nummer heeft, antwoordt de tracker 没有找到记录 ("geen gegevens gevonden"), en toont Peek "Waiting for HuaHan Logistics" terwijl het blijft controleren. Als HuaHan het nummer twee dagen later nog steeds niet kent en niets anders ervoor heeft geantwoord, meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen. Controleer het nummer teken voor teken aan de hand van het bericht van de verkoper: HHW, twee letters, tien cijfers, YQ. Komt er na een paar dagen niets, vraag dan aan de verkoper of het pakket echt is verstuurd.
 
 **Blijft hangen op `Shipment information received`.** De webshop heeft de zending aangemeld, maar HuaHan heeft het pakket nog niet gescand. Vraag de webshop wanneer het pakket is afgegeven.
 

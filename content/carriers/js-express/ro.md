@@ -81,7 +81,7 @@ Pagina JS Express listează fiecare scanare cu ora, locul între 【paranteze】
 
 ## Coletul JS Express nu ajunge sau urmărirea s-a blocat
 
-**„未获取到任何数据,请提供有效单号!”** Pagina în engleză a JS Express răspunde astfel, în chineză, la un număr necunoscut: „nu s-au găsit date, introduceți un număr de AWB valid”. `No track data for now!` înseamnă că nu există încă scanări. Pentru ambele, Peek afișează „Waiting for JS Express” și continuă verificările. Dacă JS Express tot nu cunoaște numărul după două zile și nimic altceva nu a răspuns pentru el, Peek afișează „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Verifică numărul caracter cu caracter; dacă după câteva zile nu apare nimic, întreabă vânzătorul dacă a fost expediat coletul.
+**„未获取到任何数据,请提供有效单号!”** Pagina în engleză a JS Express răspunde astfel, în chineză, la un număr necunoscut: „nu s-au găsit date, introduceți un număr de AWB valid”. `No track data for now!` înseamnă că nu există încă scanări. Pentru ambele, Peek afișează „Waiting for JS Express” și continuă verificările. Dacă JS Express tot nu cunoaște numărul după două zile și nimic altceva nu a răspuns pentru el, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile. Verifică numărul caracter cu caracter; dacă după câteva zile nu apare nimic, întreabă vânzătorul dacă a fost expediat coletul.
 
 **Blocat la `Electronic notification of order creation received.`** JS Express nu a preluat încă coletul. Întreabă magazinul când l-a predat.
 

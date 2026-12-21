@@ -86,7 +86,7 @@ Na TSJY, normalmente você mesmo é o cliente contratante do envio. Por isso, em
 
 **Produtos ainda não chegaram ao armazém.** Antes de chegarem à TSJY, as compras viajam com transportadoras domésticas chinesas: acompanhe no site onde comprou. Segundo a TSJY, o rastreamento dela começa quando o pacote entra no armazém e vai até a assinatura na entrega.
 
-**Nada encontrado para o código.** Para códigos desconhecidos, a página móvel de resultados da TSJY exibe `未找到相关的轨迹信息。` (nenhuma informação de rastreamento encontrada). Confira se houve erro de digitação. O pacote mostra "Aguardando TSJY" enquanto o Peek continua consultando. Se a TSJY ainda não reconhecer o código dois dias depois e nenhuma outra fonte responder, o Peek mostra "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." e passa a consultar diariamente — e semanalmente após uma semana da adição.
+**Nada encontrado para o código.** Para códigos desconhecidos, a página móvel de resultados da TSJY exibe `未找到相关的轨迹信息。` (nenhuma informação de rastreamento encontrada). Confira se houve erro de digitação. O pacote mostra "Aguardando TSJY" enquanto o Peek continua consultando. Se a TSJY ainda não reconhecer o código dois dias depois e nenhuma outra fonte responder, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Em uma conta Peek, o código só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de ser verificado após 14 dias, a menos que a encomenda seja atualizada manualmente ou o link dela seja aberto.
 
 **Parada no armazém.** Se as etapas internas da TSJY pararem por vários dias, procure o atendimento ao cliente dela.
 

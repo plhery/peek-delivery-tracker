@@ -104,7 +104,7 @@ Pēc `Has been given to local carrier` paku piegādā pārvadātājs galamērķa
 
 ## HuaHan sūtījums nepienāk vai izsekošana iestrēgusi
 
-**Numurs nav atrasts.** Kad HuaHan nav ieraksta par numuru, tās izsekotājs atbild 没有找到记录 („ieraksts nav atrasts“), un Peek rāda „Waiting for HuaHan Logistics“ un turpina pārbaudīt. Ja divas dienas vēlāk HuaHan joprojām nepazīst numuru un nekas cits uz to nav atbildējis, Peek rāda „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“. Pārbaudi numuru pēc pārdevēja ziņas rakstzīmi pa rakstzīmei: HHW, divi burti, desmit cipari, YQ. Ja pēc dažām dienām nekas neparādās, pajautā pārdevējam, vai paka tiešām tika nosūtīta.
+**Numurs nav atrasts.** Kad HuaHan nav ieraksta par numuru, tās izsekotājs atbild 没有找到记录 („ieraksts nav atrasts“), un Peek rāda „Waiting for HuaHan Logistics“ un turpina pārbaudīt. Ja divas dienas vēlāk HuaHan joprojām nepazīst numuru un nekas cits uz to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām. Pārbaudi numuru pēc pārdevēja ziņas rakstzīmi pa rakstzīmei: HHW, divi burti, desmit cipari, YQ. Ja pēc dažām dienām nekas neparādās, pajautā pārdevējam, vai paka tiešām tika nosūtīta.
 
 **Iestrēdzis pie `Shipment information received`.** Veikals pieteica sūtījumu, bet HuaHan vēl nav noskenējis paku. Pajautā veikalam, kad tas nodeva paku.
 

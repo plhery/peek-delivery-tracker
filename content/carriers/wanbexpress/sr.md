@@ -75,7 +75,7 @@ Skeniranja WanbExpressa prate paket iz Kine, kroz carinu i do lokalnog prevoznik
 
 ## WanbExpress paket ne stiže ili je praćenje zaglavljeno
 
-**Broj nije pronađen.** Ako praćenje WanbExpressa ne poznaje broj, Peek prikazuje „Waiting for WanbExpress” i nastavlja da proverava. Ako WanbExpress broj ne poznaje ni dva dana kasnije, a ništa drugo nije odgovorilo za njega, Peek prikazuje „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Proverite broj prema poruci prodavca znak po znak: WNB, dva slova, deset cifara, YQ. Ako posle nekoliko dana nema ničega, pitajte prodavca da li je paket zaista poslat.
+**Broj nije pronađen.** Ako praćenje WanbExpressa ne poznaje broj, Peek prikazuje „Waiting for WanbExpress” i nastavlja da proverava. Ako WanbExpress broj ne poznaje ni dva dana kasnije, a ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da paket iz inostranstva može da se pojavi tek za nekoliko dana. Proverite broj prema poruci prodavca znak po znak: WNB, dva slova, deset cifara, YQ. Ako posle nekoliko dana nema ničega, pitajte prodavca da li je paket zaista poslat.
 
 **Zaglavljeno na `Shipping Order Created.` ili `Parcel Data Received`.** Prodavnica je rezervisala slanje, ali WanbExpress još nije skenirao paket. Pitajte prodavnicu kada je predala paket.
 

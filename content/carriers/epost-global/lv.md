@@ -71,7 +71,7 @@ ePost Global norāda, ka tā pasta un pēdējās jūdzes pārvadātāju attiecī
 
 ## ePost Global paka neatjauninās, ir pazudusi vai atgriezta
 
-**Vēl nekā.** Kad ePost Global izsekotājam nav atjauninājumu numuram, Peek rāda "Waiting for ePost Global" un turpina pārbaudīt. Pārbaudiet numuru: EPG un 10 līdz 15 cipari. Ja pēc divām dienām ePost Global joprojām nepazīst numuru un to neatrod arī neviens izsekošanas serviss, Peek saka: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Ja pēc dažām dienām nekas neparādās, jautājiet veikalam, vai paka tiešām tika nosūtīta.
+**Vēl nekā.** Kad ePost Global izsekotājam nav atjauninājumu numuram, Peek rāda "Waiting for ePost Global" un turpina pārbaudīt. Pārbaudiet numuru: EPG un 10 līdz 15 cipari. Ja pēc divām dienām ePost Global joprojām nepazīst numuru un to neatrod arī neviens izsekošanas serviss, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām. Ja pēc dažām dienām nekas neparādās, jautājiet veikalam, vai paka tiešām tika nosūtīta.
 
 **Nekā jauna pēc nodošanas.** Paka ir pie partnera, un tā paša izsekošana var būt priekšā ePost Global. Peek seko pakai tur, kad var (skatiet zemāk). Citādi atrodiet partnera nosaukumu un numuru nodošanas rindā.
 

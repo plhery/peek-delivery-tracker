@@ -63,7 +63,7 @@ Avendo il negozio scelto J&T, per gli acquisti online contatta anzitutto il vend
 
 **Nessuna nuova scansione da quattro giorni.** Un pacco «Preso in carico» o «In transito» fermo da quattro giorni riceve in Peek l'avviso «Nessun aggiornamento da quattro giorni» e il link «Chiedi aiuto a J&T Express Australia» ([perché il tracciamento non si aggiorna](guide:tracking-not-updating)).
 
-**Nessun tracciamento per ora.** Per un codice che J&T non conosce ancora, Peek mostra «In attesa di J&T Express Australia». Se dopo due giorni nessun corriere risponde, compare «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.» con controlli giornalieri e, passata una settimana, settimanali.
+**Nessun tracciamento per ora.** Per un codice che J&T non conosce ancora, Peek mostra «In attesa di J&T Express Australia». Se dopo due giorni nessun corriere risponde, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire. In un account Peek, il numero viene poi ricontrollato solo 3 e 7 giorni dopo l'aggiunta, e non più dopo 14 giorni, a meno che non si aggiorni il pacco manualmente o non se ne apra il link.
 
 **Consegnato ma non c'è, smarrito o danneggiato.** Apri il link della foto nell'SMS di J&T, controlla ingresso, familiari e vicini, poi avvisa il negozio e J&T (che usa le registrazioni di consegna per verificare smarrimenti, danni o recapiti errati, pur non pubblicando una procedura di rimborso diretta per i destinatari): chiedi rimborso o sostituzione al venditore o marketplace ([consegnato ma non ricevuto](guide:delivered-not-received), [pacco smarrito](guide:lost-parcel), [pacco danneggiato](guide:damaged-parcel)).
 

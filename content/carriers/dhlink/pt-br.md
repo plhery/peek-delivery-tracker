@@ -64,7 +64,7 @@ Quando você souber a transportadora local e o número dela, o rastreamento dela
 
 ## Pacote DHLink sem atualizar, perdido ou entregue sem chegar
 
-**Não encontrado.** Confira o código no pedido do DHgate e tente o Tracking No. em vez do DHLink No. Um código de última milha não retorna nada na página da DHLink: consulte na transportadora local. Se você escolheu DHLink em "Trocar" para um número que ela não conhece, o Peek mostra "Aguardando DHLink" e continua tentando. Se após dois dias a DHLink ainda não reconhecer e nenhum outro serviço responder, o Peek mostra "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda."
+**Não encontrado.** Confira o código no pedido do DHgate e tente o Tracking No. em vez do DHLink No. Um código de última milha não retorna nada na página da DHLink: consulte na transportadora local. Se você escolheu DHLink em "Trocar" para um número que ela não conhece, o Peek mostra "Aguardando DHLink" e continua tentando. Se após dois dias a DHLink ainda não reconhecer e nenhum outro serviço responder, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer.
 
 **Parado após o voo ou a alfândega.** Procure um "Last Leg No." e consulte na transportadora correspondente, cujo rastreamento pode estar mais adiantado que o da DHLink. Mais em [por que o rastreamento para de atualizar](guide:tracking-not-updating) e [como rastrear encomendas da China](guide:tracking-from-china).
 

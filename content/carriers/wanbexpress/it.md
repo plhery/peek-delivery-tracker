@@ -77,7 +77,7 @@ Le scansioni di WanbExpress seguono il pacco fuori dalla Cina, attraverso la dog
 
 ## Pacco WanbExpress bloccato o che non arriva
 
-**Codice non trovato.** Se il tracciamento di WanbExpress non conosce il codice, Peek mostra «In attesa di WanbExpress» e continua a verificare. Se due giorni dopo WanbExpress non lo riconosce ancora e nessun'altra fonte ha risposto, Peek mostra «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.» Controlla il codice carattere per carattere rispetto al messaggio del venditore: `WNB`, due lettere, dieci cifre, `YQ`. Se dopo qualche giorno non compare nulla, chiedi al venditore se il pacco è stato davvero spedito.
+**Codice non trovato.** Se il tracciamento di WanbExpress non conosce il codice, Peek mostra «In attesa di WanbExpress» e continua a verificare. Se due giorni dopo WanbExpress non lo riconosce ancora e nessun'altra fonte ha risposto, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire. Controlla il codice carattere per carattere rispetto al messaggio del venditore: `WNB`, due lettere, dieci cifre, `YQ`. Se dopo qualche giorno non compare nulla, chiedi al venditore se il pacco è stato davvero spedito.
 
 **Fermo su `Shipping Order Created.` o `Parcel Data Received`.** Il negozio ha prenotato la spedizione, ma WanbExpress non ha ancora scansionato il pacco. Chiedi al venditore quando lo ha consegnato al corriere.
 

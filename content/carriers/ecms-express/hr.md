@@ -65,7 +65,7 @@ Za završni dio puta ECMS navodi da surađuje „s pouzdanim lokalnim dostavlja�
 
 ## Paket ECMS Express ne stiže ili je praćenje stalo
 
-**„We could not find a shipment for this tracking number.“** Alat za praćenje ECMS-a ne poznaje broj: tipfeler ili trgovina još nije poslala podatke ECMS-u. Peek prikazuje „Waiting for ECMS Express“ i nastavlja provjeravati. Provjerite broj; ako se nakon nekoliko dana ništa ne pojavi, pitajte prodavača je li paket zaista poslan. Ako ECMS ni nakon dva dana ne poznaje broj, a ne pronađe ga ni jedan servis za praćenje, Peek navodi: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**„We could not find a shipment for this tracking number.“** Alat za praćenje ECMS-a ne poznaje broj: tipfeler ili trgovina još nije poslala podatke ECMS-u. Peek prikazuje „Waiting for ECMS Express“ i nastavlja provjeravati. Provjerite broj; ako se nakon nekoliko dana ništa ne pojavi, pitajte prodavača je li paket zaista poslan. Ako ECMS ni nakon dva dana ne poznaje broj, a ne pronađe ga ni jedan servis za praćenje, Peek to javlja i dodaje da se paket iz inozemstva može pojaviti tek za nekoliko dana.
 
 **Zapelo na `Virtual Manifest has been received`.** ECMS ima podatke, ali ne i paket. Pitajte trgovinu kada je predala paket.
 

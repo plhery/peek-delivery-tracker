@@ -64,7 +64,7 @@ Jakmile znáte dopravce a jeho číslo, podrobnosti v cílové zemi najdete v je
 
 ## Balík DHLink se neaktualizuje, ztratil se nebo je označen jako doručený, ale chybí
 
-**Nenalezeno.** Zkontrolujte číslo ve své objednávce DHgate a zkuste sledovací číslo místo čísla DHLink. Číslo poslední míle na stránce DHLink nic nenajde: ověřte jej u daného dopravce. Pokud jste vybrali DHLink přes „Change“ u čísla, které DHLink nezná, Peek ukazuje „Waiting for DHLink“ a dál kontroluje. Pokud DHLink číslo nezná ani o dva dny později a neodpověděl nikdo jiný, Peek zobrazí „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Nenalezeno.** Zkontrolujte číslo ve své objednávce DHgate a zkuste sledovací číslo místo čísla DHLink. Číslo poslední míle na stránce DHLink nic nenajde: ověřte jej u daného dopravce. Pokud jste vybrali DHLink přes „Change“ u čísla, které DHLink nezná, Peek ukazuje „Waiting for DHLink“ a dál kontroluje. Pokud DHLink číslo nezná ani o dva dny později a neodpověděl nikdo jiný, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech.
 
 **Zaseknuté po letu nebo celnici.** Hledejte „Last Leg No.“ a ověřte jej u tohoto dopravce, jehož skeny mohou být novější než u DHLink. Více v [proč se sledování přestává aktualizovat](guide:tracking-not-updating) a [sledování balíku z Číny](guide:tracking-from-china).
 

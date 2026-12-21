@@ -65,7 +65,7 @@ Voor het laatste stuk zegt ECMS samen te werken "met betrouwbare lokale vervoerd
 
 ## ECMS Express-pakket komt niet aan of tracking staat stil
 
-**"We could not find a shipment for this tracking number."** De tracker van ECMS kent het nummer niet: een typfout, of de winkel heeft de gegevens nog niet naar ECMS gestuurd. Peek toont "Waiting for ECMS Express" en blijft controleren. Controleer het nummer; komt er na een paar dagen nog niets, vraag de verkoper dan of het pakket echt is verzonden. Kent ECMS het nummer na twee dagen nog steeds niet en vindt geen enkele trackingdienst het, dan meldt Peek: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**"We could not find a shipment for this tracking number."** De tracker van ECMS kent het nummer niet: een typfout, of de winkel heeft de gegevens nog niet naar ECMS gestuurd. Peek toont "Waiting for ECMS Express" en blijft controleren. Controleer het nummer; komt er na een paar dagen nog niets, vraag de verkoper dan of het pakket echt is verzonden. Kent ECMS het nummer na twee dagen nog steeds niet en vindt geen enkele trackingdienst het, dan meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen.
 
 **Blijft hangen op `Virtual Manifest has been received`.** ECMS heeft de gegevens, maar nog niet het pakket. Vraag de winkel wanneer het pakket is afgegeven.
 

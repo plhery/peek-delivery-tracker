@@ -104,7 +104,7 @@ Shouwu jälgimine ei anna kulleri nime ega numbrit peale selle, mida skänni sõ
 
 ## Shouwu pakk ei saabu või jälgimine on kinni
 
-**`Not Found`.** Shouwu annab neli põhjust: ta pole pakki veel vastu võtnud, pole seda veel skänninud, number on vale või saadeti pakk nii ammu, et jälgimine on kadunud. Tema sõnul võtab töötlemine tavaliselt paar päeva. Peek näitab „Waiting for Shouwu International“ ja kontrollib edasi. Kui Shouwu ei tunne numbrit ka kahe päeva pärast ja miski muu pole sellele vastanud, näitab Peek „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Kontrolli number märk-märgilt üle; kui mõne päeva järel midagi ei tule, küsi müüjalt.
+**`Not Found`.** Shouwu annab neli põhjust: ta pole pakki veel vastu võtnud, pole seda veel skänninud, number on vale või saadeti pakk nii ammu, et jälgimine on kadunud. Tema sõnul võtab töötlemine tavaliselt paar päeva. Peek näitab „Waiting for Shouwu International“ ja kontrollib edasi. Kui Shouwu ei tunne numbrit ka kahe päeva pärast ja miski muu pole sellele vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast. Kontrolli number märk-märgilt üle; kui mõne päeva järel midagi ei tule, küsi müüjalt.
 
 **Kinni olekul `Preparing`, `Shipment information received` või `Carrier received the shipment`.** Shouwul pole pakki veel käes või pole seda oma laost teele pannud. Küsi müüjalt, millal see üle anti.
 

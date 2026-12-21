@@ -78,6 +78,8 @@ SEUR:n asiakaspalveluun pääset miSEUR:n tukiosion kautta osoitteessa seur.com.
 
 Peek näyttää tilan, historian ja painon. SEUR ei anna skannauksilleen sijaintia, joten kartalla ei näy mitään. Tilat pysyvät SEUR:n espanjankielisinä; toimitetut näytetään muodossa "Delivered". Peek jättää pois pakettien määrän, lähettäjän, vastaanottajan sekä toimitus-PIN-koodin ja QR-koodin. SEUR:n skannausajoissa ei ole luotettavaa aikavyöhykettä, joten Peek lukee ne Madridin ajassa ja näyttää SEUR:n oman historian. Monipakettilähetyksiä seurataan vain muiden seurantapalveluiden kautta. Voit saada ilmoituksen, kun tila muuttuu.
 
+SEUR:lle merkitty paketti näyttää ennen ensimmäistä skannausta "Waiting for SEUR". Jos SEUR ei tunne numeroa kahden päivän kuluttuakaan eikä mikään muu ole vastannut siitä, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Peek-tilillä numero tarkistetaan sen jälkeen uudelleen vain 3 ja 7 päivän kuluttua lisäämisestä eikä enää 14 päivän jälkeen, ellei pakettia päivitetä manuaalisesti tai sen linkkiä avata.
+
 ## Kysymyksiä SEUR-seurannasta
 
 ### Miksi SEUR-seuranta ei toimi?

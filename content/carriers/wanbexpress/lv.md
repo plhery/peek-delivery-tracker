@@ -75,7 +75,7 @@ WanbExpress skenējumi seko pakai ārā no Ķīnas, caur muitu un tālāk pie vi
 
 ## WanbExpress paka nepienāk vai izsekošana iestrēgusi
 
-**Numurs nav atrasts.** Ja WanbExpress izsekotājs nezina numuru, Peek rāda „Waiting for WanbExpress“ un turpina pārbaudīt. Ja WanbExpress joprojām nezina numuru divas dienas vēlāk un neviens cits par to nav atbildējis, Peek rāda „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Pārbaudiet numuru pārdevēja ziņā rakstzīmi pa rakstzīmei: WNB, divi burti, desmit cipari, YQ. Ja pēc dažām dienām nekas neparādās, jautājiet pārdevējam, vai paka tiešām tika nosūtīta.
+**Numurs nav atrasts.** Ja WanbExpress izsekotājs nezina numuru, Peek rāda „Waiting for WanbExpress“ un turpina pārbaudīt. Ja WanbExpress joprojām nezina numuru divas dienas vēlāk un neviens cits par to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām. Pārbaudiet numuru pārdevēja ziņā rakstzīmi pa rakstzīmei: WNB, divi burti, desmit cipari, YQ. Ja pēc dažām dienām nekas neparādās, jautājiet pārdevējam, vai paka tiešām tika nosūtīta.
 
 **Iestrēgusi pie `Shipping Order Created.` vai `Parcel Data Received`.** Veikals pieteica sūtījumu, bet WanbExpress vēl nav noskenējis paku. Pajautājiet veikalam, kad tas nodeva paku.
 

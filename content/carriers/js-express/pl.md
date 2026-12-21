@@ -79,7 +79,7 @@ Próby doręczenia, awiza oraz terminy odbioru w punkcie lub placówce zależą 
 
 ## Przesyłka JS Express stoi w miejscu, utknęła na cle albo nie dotarła
 
-**`未获取到任何数据,请提供有效单号!`** Angielska strona JS Express odpowiada tym zdaniem po chińsku, gdy nie zna numeru („nie pobrano żadnych danych, podaj prawidłowy numer listu przewozowego”). `No track data for now!` oznacza brak skanów. W obu sytuacjach Peek pokazuje „Oczekiwanie na przewoźnika JS Express” i sprawdza dalej. Jeśli po dwóch dniach JS Express nadal nie rozpoznaje numeru i żaden inny serwis go nie potwierdzi, pojawia się komunikat „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.” Porównaj numer znak po znaku z wiadomością ze sklepu; jeśli po kilku dniach nic się nie pojawi, zapytaj sprzedawcę, czy na pewno nadał paczkę.
+**`未获取到任何数据,请提供有效单号!`** Angielska strona JS Express odpowiada tym zdaniem po chińsku, gdy nie zna numeru („nie pobrano żadnych danych, podaj prawidłowy numer listu przewozowego”). `No track data for now!` oznacza brak skanów. W obu sytuacjach Peek pokazuje „Oczekiwanie na przewoźnika JS Express” i sprawdza dalej. Jeśli po dwóch dniach JS Express nadal nie rozpoznaje numeru i żaden inny serwis go nie potwierdzi, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Porównaj numer znak po znaku z wiadomością ze sklepu; jeśli po kilku dniach nic się nie pojawi, zapytaj sprzedawcę, czy na pewno nadał paczkę.
 
 **Zatrzymana na `Electronic notification of order creation received.`** JS Express nie odebrał jeszcze paczki od nadawcy. Zapytaj sklep, kiedy przekazał ją do magazynu.
 

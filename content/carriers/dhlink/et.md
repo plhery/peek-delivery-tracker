@@ -64,7 +64,7 @@ Kui tead vedajat ja selle numbrit, annab tema enda jälgimine kohalikud üksikas
 
 ## DHLinki pakk ei uuene, kadus või on märgitud kohaletoimetatuks, kuid puudub
 
-**Ei leitud.** Kontrolli numbrit oma DHgate'i tellimuses ja proovi DHLinki numbri asemel jälgimisnumbrit. Viimase etapi number ei leia DHLinki lehelt midagi: kontrolli seda vastava vedaja juures. Kui valisid „Change“ kaudu DHLinki numbrile, mida DHLink ei tunne, näitab Peek „Waiting for DHLink“ ja jätkab kontrollimist. Kui DHLink ei tunne numbrit ka kaks päeva hiljem ja keegi teine pole selle kohta vastanud, näitab Peek „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Ei leitud.** Kontrolli numbrit oma DHgate'i tellimuses ja proovi DHLinki numbri asemel jälgimisnumbrit. Viimase etapi number ei leia DHLinki lehelt midagi: kontrolli seda vastava vedaja juures. Kui valisid „Change“ kaudu DHLinki numbrile, mida DHLink ei tunne, näitab Peek „Waiting for DHLink“ ja jätkab kontrollimist. Kui DHLink ei tunne numbrit ka kaks päeva hiljem ja keegi teine pole selle kohta vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast.
 
 **Jäi pärast lendu või tolli seisma.** Otsi välja „Last Leg No.“ ja kontrolli seda tolle vedaja juures, kelle skaneeringud võivad olla DHLinki omadest uuemad. Rohkem lehtedel [miks jälgimine enam ei uuene](guide:tracking-not-updating) ja [paki jälgimine Hiinast](guide:tracking-from-china).
 

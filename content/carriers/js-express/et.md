@@ -81,7 +81,7 @@ Tarnekatsed, teated ja väljastuspunktid järgivad kohaliku kulleri reegleid: JS
 
 ## JS Expressi pakk ei saabu või jälgimine seisab
 
-**„未获取到任何数据,请提供有效单号!“** JS Expressi ingliskeelne leht vastab nii hiina keeles numbrile, mida ta ei tunne: „andmeid ei leitud, sisesta kehtiv saatelehe number“. `No track data for now!` tähendab, et skanne veel pole. Peek näitab mõlemal juhul „Waiting for JS Express“ ja kontrollib edasi. Kui JS Express ei tunne numbrit ka kaks päeva hiljem ja ükski teine pole sellele vastanud, näitab Peek „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Kontrolli number märk-märgilt üle; kui mõne päeva järel midagi ei ilmu, küsi müüjalt, kas pakk on teele pandud.
+**„未获取到任何数据,请提供有效单号!“** JS Expressi ingliskeelne leht vastab nii hiina keeles numbrile, mida ta ei tunne: „andmeid ei leitud, sisesta kehtiv saatelehe number“. `No track data for now!` tähendab, et skanne veel pole. Peek näitab mõlemal juhul „Waiting for JS Express“ ja kontrollib edasi. Kui JS Express ei tunne numbrit ka kaks päeva hiljem ja ükski teine pole sellele vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast. Kontrolli number märk-märgilt üle; kui mõne päeva järel midagi ei ilmu, küsi müüjalt, kas pakk on teele pandud.
 
 **Kinni real `Electronic notification of order creation received.`** JS Express ei ole pakki veel peale korjanud. Küsi poelt, millal see üle anti.
 

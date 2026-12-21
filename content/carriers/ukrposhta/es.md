@@ -79,7 +79,7 @@ Al añadir un envío de Ukrposhta desde el Reino Unido, Peek consulta también a
 
 ### ¿Por qué no funciona mi número de seguimiento de Ukrposhta?
 
-Compáralo carácter por carácter con el del remitente. Los números de 13 dígitos llevan un dígito de control y Peek no propone Ukrposhta si falla. Si es correcto, quizá Ukrposhta aún no lo registre: bajo Ukrposhta mostrará «Esperando a Ukrposhta» mientras Peek sigue probando. Si dos días después sigue sin reconocerlo y ningún otro transportista respondió, Peek muestra «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.» y pasa a comprobar a diario, y semanalmente tras una semana. Si nada cambia en varios días, pregunta al remitente.
+Compáralo carácter por carácter con el del remitente. Los números de 13 dígitos llevan un dígito de control y Peek no propone Ukrposhta si falla. Si es correcto, quizá Ukrposhta aún no lo registre: bajo Ukrposhta mostrará «Esperando a Ukrposhta» mientras Peek sigue probando. Si dos días después sigue sin reconocerlo y ningún otro transportista respondió, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. En una cuenta de Peek, el número solo se vuelve a comprobar 3 y 7 días después de añadirlo, y deja de comprobarse a los 14 días, salvo que se actualice el paquete manualmente o se abra su enlace. Si nada cambia en varios días, pregunta al remitente.
 
 ### ¿Cómo sigo un paquete enviado a Ucrania desde el extranjero?
 

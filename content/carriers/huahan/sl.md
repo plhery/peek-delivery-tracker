@@ -104,7 +104,7 @@ Po `Has been given to local carrier` paket dostavi prevoznik v ciljni državi, s
 
 ## Paket HuaHan ne prispe ali sledenje stoji
 
-**Številka ni najdena.** Ko HuaHan nima zapisa o številki, njegovo sledenje odgovori 没有找到记录 (»zapis ni najden«), Peek pa prikaže »Waiting for HuaHan Logistics« in še naprej preverja. Če HuaHan številke še vedno ne pozna dva dni kasneje in zanjo ni odgovoril nihče drug, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.«. Preveri številko po sporočilu prodajalca znak za znakom: HHW, dve črki, deset števk, YQ. Če se po nekaj dneh nič ne pojavi, vprašaj prodajalca, ali je bil paket res poslan.
+**Številka ni najdena.** Ko HuaHan nima zapisa o številki, njegovo sledenje odgovori 没有找到记录 (»zapis ni najden«), Peek pa prikaže »Waiting for HuaHan Logistics« in še naprej preverja. Če HuaHan številke še vedno ne pozna dva dni kasneje in zanjo ni odgovoril nihče drug, Peek to sporoči in doda, da se paket iz tujine lahko pojavi šele čez nekaj dni. Preveri številko po sporočilu prodajalca znak za znakom: HHW, dve črki, deset števk, YQ. Če se po nekaj dneh nič ne pojavi, vprašaj prodajalca, ali je bil paket res poslan.
 
 **Zastoj na `Shipment information received`.** Trgovina je naročila pošiljko, vendar HuaHan paketa še ni poskeniral. Vprašaj trgovino, kdaj ga je predala.
 

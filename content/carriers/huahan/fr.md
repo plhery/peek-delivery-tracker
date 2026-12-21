@@ -106,7 +106,7 @@ HuaHan s’adresse aux vendeurs e-commerce et ses pages publiques ne précisent 
 
 ## Colis HuaHan en retard, bloqué ou introuvable
 
-**Numéro introuvable (`没有找到记录`).** Tant que HuaHan ne connaît pas le numéro, son suivi répond `没有找到记录` (« aucun enregistrement trouvé ») ; Peek affiche « En attente de HuaHan Logistics » et continue de vérifier. Si HuaHan ne reconnaît toujours pas le numéro après deux jours et qu’aucune autre source n’a répondu, Peek affiche « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. » Vérifiez chaque caractère (`HHW`, deux lettres, dix chiffres, `YQ`) auprès du vendeur.
+**Numéro introuvable (`没有找到记录`).** Tant que HuaHan ne connaît pas le numéro, son suivi répond `没有找到记录` (« aucun enregistrement trouvé ») ; Peek affiche « En attente de HuaHan Logistics » et continue de vérifier. Si HuaHan ne reconnaît toujours pas le numéro après deux jours et qu’aucune autre source n’a répondu, Peek l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître. Vérifiez chaque caractère (`HHW`, deux lettres, dix chiffres, `YQ`) auprès du vendeur.
 
 **Bloqué sur `Shipment information received`.** Le vendeur a créé l’expédition, mais HuaHan n’a pas encore scanné le colis en entrepôt. Demandez au vendeur quand il a remis la marchandise.
 

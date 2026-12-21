@@ -104,7 +104,7 @@ Sledilnik Shouwu ne daje imena ali številke kurirja onkraj tega, kar morebiti p
 
 ## Paket Shouwu ne prispe ali sledenje stoji
 
-**`Not Found`.** Shouwu navaja štiri razloge: paketa še ni prevzel, še ga ni skeniral, številka je napačna ali pa je bil paket poslan tako dolgo nazaj, da je sledenje izginilo. Obdelava po njegovih besedah običajno traja nekaj dni. Peek prikazuje »Waiting for Shouwu International« in še naprej preverja. Če Shouwu številke ne pozna niti po dveh dneh in nanjo ne odgovori nobena druga storitev, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« Preverite številko znak za znakom; če po nekaj dneh ni ničesar, vprašajte prodajalca.
+**`Not Found`.** Shouwu navaja štiri razloge: paketa še ni prevzel, še ga ni skeniral, številka je napačna ali pa je bil paket poslan tako dolgo nazaj, da je sledenje izginilo. Obdelava po njegovih besedah običajno traja nekaj dni. Peek prikazuje »Waiting for Shouwu International« in še naprej preverja. Če Shouwu številke ne pozna niti po dveh dneh in nanjo ne odgovori nobena druga storitev, Peek to sporoči in doda, da se paket iz tujine lahko pojavi šele čez nekaj dni. Preverite številko znak za znakom; če po nekaj dneh ni ničesar, vprašajte prodajalca.
 
 **Obstalo na `Preparing`, `Shipment information received` ali `Carrier received the shipment`.** Shouwu paketa še nima ali ga še ni odposlal iz skladišča. Vprašajte prodajalca, kdaj je bil oddan.
 

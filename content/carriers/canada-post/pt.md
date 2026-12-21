@@ -86,7 +86,7 @@ Enquanto tens a encomenda aberta no ecrã ou no dia da entrega com as notificaç
 
 ### Porque é que o Peek mostra «À espera de Canada Post»?
 
-A Canada Post devolve a mesma resposta quer um código ainda não tenha primeira leitura, quer não exista ou tenha expirado (mais de um ano). Se passarem dois dias sem resposta de nenhuma fonte, o Peek mostra «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.» e passa a verificar uma vez por dia, e semanalmente após uma semana desde que a adicionaste. Confirma o dígito de controlo no fim dos 16 algarismos ou antes de `CA`.
+A Canada Post devolve a mesma resposta quer um código ainda não tenha primeira leitura, quer não exista ou tenha expirado (mais de um ano). Se passarem dois dias sem resposta de nenhuma fonte, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Numa conta Peek, o número só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de o ser ao fim de 14 dias, salvo se a encomenda for atualizada manualmente ou a sua ligação for aberta. Confirma o dígito de controlo no fim dos 16 algarismos ou antes de `CA`.
 
 ### Quem entrega em Portugal uma encomenda enviada pela Canada Post?
 

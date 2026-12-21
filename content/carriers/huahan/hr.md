@@ -104,7 +104,7 @@ Nakon `Has been given to local carrier` paket dostavlja dostavljač u odredišno
 
 ## Paket HuaHana ne stiže ili praćenje stoji
 
-**Broj nije pronađen.** Kada HuaHan nema zapis o broju, njegovo praćenje odgovara 没有找到记录 („zapis nije pronađen“), a Peek prikazuje „Waiting for HuaHan Logistics“ i nastavlja provjeravati. Ako HuaHan ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek prikazuje „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“. Provjeri broj prema poruci prodavatelja znak po znak: HHW, dva slova, deset znamenki, YQ. Ako nakon nekoliko dana nema ničega, pitaj prodavatelja je li paket zaista poslan.
+**Broj nije pronađen.** Kada HuaHan nema zapis o broju, njegovo praćenje odgovara 没有找到记录 („zapis nije pronađen“), a Peek prikazuje „Waiting for HuaHan Logistics“ i nastavlja provjeravati. Ako HuaHan ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da se paket iz inozemstva može pojaviti tek za nekoliko dana. Provjeri broj prema poruci prodavatelja znak po znak: HHW, dva slova, deset znamenki, YQ. Ako nakon nekoliko dana nema ničega, pitaj prodavatelja je li paket zaista poslan.
 
 **Zastao na `Shipment information received`.** Trgovina je najavila pošiljku, ali HuaHan još nije skenirao paket. Pitaj trgovinu kada je predala paket.
 

@@ -64,7 +64,7 @@ Une fois le transporteur local et son numéro identifiés, son propre suivi donn
 
 ## Colis DHLink bloqué, introuvable ou marqué livré sans rien recevoir
 
-**Numéro introuvable.** Vérifie le numéro dans ta commande DHgate et essaie le numéro de suivi (*Tracking No.*) plutôt que le numéro `FC` de DHLink. Un numéro du transporteur final ne donne rien sur le site de DHLink : cherche-le directement chez ce transporteur. Si tu as choisi DHLink avec « Changer » pour un numéro que DHLink ne connaît pas, Peek affiche « En attente de DHLink » et continue de demander. Si deux jours plus tard DHLink ne connaît toujours pas le numéro et qu'aucune autre source ne répond pour lui, Peek affiche « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. »
+**Numéro introuvable.** Vérifie le numéro dans ta commande DHgate et essaie le numéro de suivi (*Tracking No.*) plutôt que le numéro `FC` de DHLink. Un numéro du transporteur final ne donne rien sur le site de DHLink : cherche-le directement chez ce transporteur. Si tu as choisi DHLink avec « Changer » pour un numéro que DHLink ne connaît pas, Peek affiche « En attente de DHLink » et continue de demander. Si deux jours plus tard DHLink ne connaît toujours pas le numéro et qu'aucune autre source ne répond pour lui, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître.
 
 **Suivi figé après le vol ou la douane.** Regarde si un « Last Leg No. » est apparu et interroge le suivi du transporteur local, souvent plus à jour que celui de DHLink. Voir aussi [pourquoi un suivi ne bouge plus](guide:tracking-not-updating) et [suivre un colis venu de Chine](guide:tracking-from-china).
 

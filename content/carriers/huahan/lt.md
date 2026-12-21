@@ -104,7 +104,7 @@ Po `Has been given to local carrier` siuntą pristato vežėjas paskirties šaly
 
 ## HuaHan siunta neatvyksta arba sekimas užstrigo
 
-**Numeris nerastas.** Kai HuaHan neturi įrašo apie numerį, jos sekiklis atsako 没有找到记录 („įrašas nerastas“), o Peek rodo „Waiting for HuaHan Logistics“ ir toliau tikrina. Jei po dviejų dienų HuaHan vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek rodo „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“. Patikrink numerį pagal pardavėjo žinutę simbolis po simbolio: HHW, dvi raidės, dešimt skaitmenų, YQ. Jei po kelių dienų nieko neatsiranda, paklausk pardavėjo, ar siunta tikrai buvo išsiųsta.
+**Numeris nerastas.** Kai HuaHan neturi įrašo apie numerį, jos sekiklis atsako 没有找到记录 („įrašas nerastas“), o Peek rodo „Waiting for HuaHan Logistics“ ir toliau tikrina. Jei po dviejų dienų HuaHan vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Patikrink numerį pagal pardavėjo žinutę simbolis po simbolio: HHW, dvi raidės, dešimt skaitmenų, YQ. Jei po kelių dienų nieko neatsiranda, paklausk pardavėjo, ar siunta tikrai buvo išsiųsta.
 
 **Užstrigo ties `Shipment information received`.** Parduotuvė užsakė siuntimą, bet HuaHan siuntos dar nenuskenavo. Paklausk parduotuvės, kada ji perdavė siuntą.
 

@@ -67,7 +67,7 @@ Po dovozním celním řízení předá 17FEIA balík dopravci, který ho doveze 
 
 17FEIA pracuje pro toho, kdo zásilku objednal: prodejce nebo přeposílací službu, kterou jste použili. U zpožděného, ztraceného, poškozeného nebo vráceného balíku kontaktujte nejprve je.
 
-**Číslo nenalezeno.** U čísla, které nezná, sledování 17FEIA neukazuje žádný průběh. Balík ukazuje "Waiting for 17FEIA" a Peek pokračuje v kontrole. Pokud 17FEIA číslo stále nezná ani po dvou dnech a nic jiného na něj neodpovědělo, Peek zobrazí "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Zkontrolujte číslo podle zprávy o odeslání: FEI, dvě písmena, deset číslic, YQ.
+**Číslo nenalezeno.** U čísla, které nezná, sledování 17FEIA neukazuje žádný průběh. Balík ukazuje "Waiting for 17FEIA" a Peek pokračuje v kontrole. Pokud 17FEIA číslo stále nezná ani po dvou dnech a nic jiného na něj neodpovědělo, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech. Zkontrolujte číslo podle zprávy o odeslání: FEI, dvě písmena, deset číslic, YQ.
 
 **Zaseknuto na `The order has information pending customer confirmation.`** Pokud jste použili přeposílací službu, zkontrolujte tam svůj účet nebo zprávy. Jinak se zeptejte prodejce.
 

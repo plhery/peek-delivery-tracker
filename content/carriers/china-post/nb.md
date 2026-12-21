@@ -71,7 +71,7 @@ Leveringsforsøk, hentemeldinger og hvor lenge en pakke blir liggende på postko
 
 ## China Post-sporing oppdateres ikke, tapt eller returnert
 
-**Ingen skanninger ennå.** China Post viser ingenting før de har skannet pakken; før det har butikken bare laget en etikett. Spør butikken når den leverte inn pakken. Peek viser «Waiting for China Post» i mellomtiden. Hvis China Post fortsatt ikke viser noe for nummeret to dager senere og ingenting annet har svart på det, viser Peek «After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.»
+**Ingen skanninger ennå.** China Post viser ingenting før de har skannet pakken; før det har butikken bare laget en etikett. Spør butikken når den leverte inn pakken. Peek viser «Waiting for China Post» i mellomtiden. Hvis China Post fortsatt ikke viser noe for nummeret to dager senere og ingenting annet har svart på det, sier Peek fra og legger til at en pakke fra utlandet kan bruke flere dager på å dukke opp.
 
 **Stille etter at den forlot Kina.** Mellom flyreisen og den første skanningen hos ditt postvesen kan det gå dager uten nytt. Sjekk sporingen hos ditt eget postvesen med det samme nummeret. Et nummer som begynner på U får kanskje aldri skanninger i ditt land. Mer i [hvorfor sporing stopper å oppdatere](guide:tracking-not-updating) og [spore en pakke fra Kina](guide:tracking-from-china).
 

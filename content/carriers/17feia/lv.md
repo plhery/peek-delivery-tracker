@@ -67,7 +67,7 @@ Pēc importa muitas 17FEIA nodod paku pārvadātājam, kurš to nogādā jums. P
 
 17FEIA strādā tam, kurš pasūtīja sūtījumu: pārdevējam vai pārsūtīšanas starpniekam, ko izmantojāt. Kavētas, pazudušas, bojātas vai atgrieztas pakas gadījumā vispirms sazinieties ar viņiem.
 
-**Numurs nav atrasts.** Nezināmam numuram 17FEIA izsekotājs nerāda nekādu virzību. Paka rāda "Waiting for 17FEIA", un Peek turpina pārbaudīt. Ja pēc divām dienām 17FEIA joprojām nezina numuru un nekas cits uz to nav atbildējis, Peek rāda "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Pārbaudiet numuru pēc nosūtīšanas ziņojuma: FEI, divi burti, desmit cipari, YQ.
+**Numurs nav atrasts.** Nezināmam numuram 17FEIA izsekotājs nerāda nekādu virzību. Paka rāda "Waiting for 17FEIA", un Peek turpina pārbaudīt. Ja pēc divām dienām 17FEIA joprojām nezina numuru un nekas cits uz to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām. Pārbaudiet numuru pēc nosūtīšanas ziņojuma: FEI, divi burti, desmit cipari, YQ.
 
 **Iestrēgusi uz `The order has information pending customer confirmation.`** Ja izmantojāt starpnieku, pārbaudiet savu kontu vai ziņas tur. Citādi jautājiet pārdevējam.
 

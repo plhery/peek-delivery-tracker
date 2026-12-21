@@ -86,7 +86,7 @@ Con TSJY normalmente el cliente eres tú porque contrataste el envío. Así que 
 
 **Productos aún no llegados al almacén.** Antes de llegar a TSJY, tus compras viajan con mensajerías chinas de cada tienda: síguelas donde las compraste. La web de TSJY indica que su seguimiento empieza cuando el paquete entra en su almacén y dura hasta que se firma la entrega.
 
-**Sin resultados para el número.** Si no reconoce un número, la página móvil de TSJY muestra `未找到相关的轨迹信息。` (no se encontró información de seguimiento). Revisa posibles errores. El paquete muestra «Esperando a TSJY» y Peek sigue comprobando. Si dos días después TSJY sigue sin conocer el número y nadie más ha respondido, Peek muestra «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.» y pasa a comprobar a diario, y semanalmente cuando pasa una semana desde que lo añadiste.
+**Sin resultados para el número.** Si no reconoce un número, la página móvil de TSJY muestra `未找到相关的轨迹信息。` (no se encontró información de seguimiento). Revisa posibles errores. El paquete muestra «Esperando a TSJY» y Peek sigue comprobando. Si dos días después TSJY sigue sin conocer el número y nadie más ha respondido, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. En una cuenta de Peek, el número solo se vuelve a comprobar 3 y 7 días después de añadirlo, y deja de comprobarse a los 14 días, salvo que se actualice el paquete manualmente o se abra su enlace.
 
 **Parado en el almacén.** Si los pasos propios de TSJY no avanzan durante varios días, pregunta a su atención al cliente.
 

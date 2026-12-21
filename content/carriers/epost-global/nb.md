@@ -71,7 +71,7 @@ ePost Global opplyser at selskapets samarbeid med post- og sluttleveringstranspo
 
 ## ePost Global-pakke oppdateres ikke, tapt eller returnert
 
-**Ingenting ennå.** Når ePost Globals sporing ikke har noen oppdatering for nummeret, viser Peek «Waiting for ePost Global» og fortsetter å sjekke. Sjekk nummeret: EPG og 10 til 15 sifre. Hvis ePost Global fortsatt ikke kjenner nummeret etter to dager og ingen sporingstjeneste finner det heller, sier Peek: «After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.» Hvis ingenting dukker opp etter noen dager, spør butikken om pakken faktisk ble sendt.
+**Ingenting ennå.** Når ePost Globals sporing ikke har noen oppdatering for nummeret, viser Peek «Waiting for ePost Global» og fortsetter å sjekke. Sjekk nummeret: EPG og 10 til 15 sifre. Hvis ePost Global fortsatt ikke kjenner nummeret etter to dager og ingen sporingstjeneste finner det heller, sier Peek fra og legger til at en pakke fra utlandet kan bruke flere dager på å dukke opp. Hvis ingenting dukker opp etter noen dager, spør butikken om pakken faktisk ble sendt.
 
 **Ingenting nytt etter overleveringen.** Partneren har pakken, og dens egen sporing kan ligge foran ePost Globals. Peek følger pakken der når den kan (se nedenfor). Ellers finner du partnerens navn og nummer i overleveringslinjen.
 

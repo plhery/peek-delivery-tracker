@@ -104,7 +104,7 @@ Shouwu sekimo sistema nepateikia kurjerio pavadinimo ar numerio, išskyrus tai, 
 
 ## Shouwu siunta neatvyksta arba sekimas sustojo
 
-**`Not Found`.** Shouwu nurodo keturias priežastis: ji dar nepriėmė siuntos, dar jos nenuskanavo, numeris neteisingas arba siunta buvo išsiųsta taip seniai, kad jos sekimo duomenys dingo. Pasak Shouwu, apdorojimas paprastai užtrunka kelias dienas. Peek rodo „Waiting for Shouwu International“ ir toliau tikrina. Jei po dviejų dienų Shouwu vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek parodo „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Patikrinkite numerį simbolis po simbolio; jei po kelių dienų niekas neatsiranda, paklauskite pardavėjo.
+**`Not Found`.** Shouwu nurodo keturias priežastis: ji dar nepriėmė siuntos, dar jos nenuskanavo, numeris neteisingas arba siunta buvo išsiųsta taip seniai, kad jos sekimo duomenys dingo. Pasak Shouwu, apdorojimas paprastai užtrunka kelias dienas. Peek rodo „Waiting for Shouwu International“ ir toliau tikrina. Jei po dviejų dienų Shouwu vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Patikrinkite numerį simbolis po simbolio; jei po kelių dienų niekas neatsiranda, paklauskite pardavėjo.
 
 **Užstrigo ties `Preparing`, `Shipment information received` arba `Carrier received the shipment`.** Shouwu dar neturi siuntos arba dar neišsiuntė jos iš sandėlio. Paklauskite pardavėjo, kada ji buvo perduota.
 

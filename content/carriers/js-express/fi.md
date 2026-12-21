@@ -81,7 +81,7 @@ Toimitusyritykset, saapumisilmoitukset ja noutopisteet noudattavat paikallisen k
 
 ## JS Express -paketti ei saavu tai seuranta on jumissa
 
-**"未获取到任何数据,请提供有效单号!"** JS Expressin englanninkielinen sivu vastaa näin kiinaksi tuntemattomaan numeroon: "tietoja ei löytynyt, anna kelvollinen rahtikirjanumero". `No track data for now!` tarkoittaa, ettei skannauksia vielä ole. Peek näyttää molemmille "Waiting for JS Express" ja jatkaa tarkistamista. Jos JS Express ei edelleenkään tunne numeroa kahden päivän kuluttua eikä mikään muu ole vastannut siihen, Peek näyttää "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Tarkista numero merkki merkiltä; jos mitään ei ilmesty muutamassa päivässä, kysy myyjältä, onko paketti lähetetty.
+**"未获取到任何数据,请提供有效单号!"** JS Expressin englanninkielinen sivu vastaa näin kiinaksi tuntemattomaan numeroon: "tietoja ei löytynyt, anna kelvollinen rahtikirjanumero". `No track data for now!` tarkoittaa, ettei skannauksia vielä ole. Peek näyttää molemmille "Waiting for JS Express" ja jatkaa tarkistamista. Jos JS Express ei edelleenkään tunne numeroa kahden päivän kuluttua eikä mikään muu ole vastannut siihen, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Tarkista numero merkki merkiltä; jos mitään ei ilmesty muutamassa päivässä, kysy myyjältä, onko paketti lähetetty.
 
 **Jumissa rivillä `Electronic notification of order creation received.`** JS Express ei ole vielä noutanut pakettia. Kysy kaupalta, milloin se luovutettiin.
 

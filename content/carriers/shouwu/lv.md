@@ -104,7 +104,7 @@ Shouwu izsekošana nedod kurjera nosaukumu vai numuru, izņemot to, ko var minē
 
 ## Shouwu sūtījums nepienāk vai izsekošana ir iestrēgusi
 
-**`Not Found`.** Shouwu min četrus iemeslus: tas vēl nav pieņēmis sūtījumu, vēl nav to noskenējis, numurs ir nepareizs vai sūtījums nosūtīts tik sen, ka tā izsekošana zudusi. Tas norāda, ka apstrāde parasti aizņem dažas dienas. Peek rāda „Waiting for Shouwu International“ un turpina pārbaudīt. Ja divas dienas vēlāk Shouwu joprojām nepazīst numuru un nekas cits uz to nav atbildējis, Peek parāda „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Pārbaudiet numuru rakstzīmi pa rakstzīmei; ja pēc dažām dienām nekā nav, jautājiet pārdevējam.
+**`Not Found`.** Shouwu min četrus iemeslus: tas vēl nav pieņēmis sūtījumu, vēl nav to noskenējis, numurs ir nepareizs vai sūtījums nosūtīts tik sen, ka tā izsekošana zudusi. Tas norāda, ka apstrāde parasti aizņem dažas dienas. Peek rāda „Waiting for Shouwu International“ un turpina pārbaudīt. Ja divas dienas vēlāk Shouwu joprojām nepazīst numuru un nekas cits uz to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām. Pārbaudiet numuru rakstzīmi pa rakstzīmei; ja pēc dažām dienām nekā nav, jautājiet pārdevējam.
 
 **Iestrēdzis pie `Preparing`, `Shipment information received` vai `Carrier received the shipment`.** Shouwu vēl nav sūtījuma vai tas vēl nav izsūtīts no noliktavas. Jautājiet pārdevējam, kad tas tika nodots.
 

@@ -76,7 +76,7 @@ ePost Global współpracuje z ponad 100 operatorami pocztowymi i kurierskimi na 
 
 ## Paczka ePost Global nie aktualizuje się, zaginęła lub wraca
 
-**„Oczekiwanie na przewoźnika ePost Global”.** Gdy `epgtrack.com` zwraca `We haven't received any tracking updates`, Peek wyświetla „Oczekiwanie na przewoźnika ePost Global” i sprawdza dalej. Upewnij się, że numer składa się z `EPG` i 10–15 cyfr; jeśli po dwóch dniach ePost Global nadal go nie rozpoznaje i żaden serwis śledzenia go nie znajduje, Peek pokazuje: „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.”
+**„Oczekiwanie na przewoźnika ePost Global”.** Gdy `epgtrack.com` zwraca `We haven't received any tracking updates`, Peek wyświetla „Oczekiwanie na przewoźnika ePost Global” i sprawdza dalej. Upewnij się, że numer składa się z `EPG` i 10–15 cyfr; jeśli po dwóch dniach ePost Global nadal go nie rozpoznaje i żaden serwis śledzenia go nie znajduje, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 **Cisza po komunikacie `In transit to …`.** Przesyłkę przejął partner doręczający, którego własny system śledzenia bywa dokładniejszy. Jeśli Peek nie przełączył się jeszcze automatycznie, skopiuj numer widoczny po `tracking #:` i dodaj go w Peek osobno.
 

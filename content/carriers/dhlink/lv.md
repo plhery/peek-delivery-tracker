@@ -64,7 +64,7 @@ Kad zināt pārvadātāju un tā numuru, tā paša izsekošana sniedz vietējās
 
 ## DHLink sūtījums neatjaunojas, pazudis vai atzīmēts kā piegādāts, bet sūtījuma nav
 
-**Nav atrasts.** Pārbaudiet numuru savā DHgate pasūtījumā un izmēģiniet izsekošanas numuru DHLink numura vietā. Pēdējā posma numurs DHLink lapā neko neatrod: pārbaudiet to pie attiecīgā pārvadātāja. Ja ar „Change“ izvēlējāties DHLink numuram, kuru DHLink nepazīst, Peek rāda „Waiting for DHLink“ un turpina pārbaudīt. Ja DHLink arī pēc divām dienām numuru nepazīst un nekas cits par to nav atbildējis, Peek rāda „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Nav atrasts.** Pārbaudiet numuru savā DHgate pasūtījumā un izmēģiniet izsekošanas numuru DHLink numura vietā. Pēdējā posma numurs DHLink lapā neko neatrod: pārbaudiet to pie attiecīgā pārvadātāja. Ja ar „Change“ izvēlējāties DHLink numuram, kuru DHLink nepazīst, Peek rāda „Waiting for DHLink“ un turpina pārbaudīt. Ja DHLink arī pēc divām dienām numuru nepazīst un nekas cits par to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām.
 
 **Iestrēdzis pēc lidojuma vai muitas.** Meklējiet „Last Leg No.“ un pārbaudiet to pie šī pārvadātāja, kura skenējumi var būt jaunāki par DHLink skenējumiem. Vairāk sadaļās [kāpēc izsekošana pārstāj atjaunoties](guide:tracking-not-updating) un [sūtījuma izsekošana no Ķīnas](guide:tracking-from-china).
 

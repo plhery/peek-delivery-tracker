@@ -73,7 +73,7 @@ DayOne nie publikuje zasad prób doręczenia, awiz ani punktów odbioru — usta
 
 DayOne odsyła do sklepu. Na stronie śledzenia widnieje komunikat, że w sprawach logistyki, zagubionych paczek, zwrotów i ponownej wysyłki należy kontaktować się z obsługą klienta sklepu, w którym złożono zamówienie.
 
-**`Not found`.** DayOne nie ma jeszcze danych pod tym numerem. Sprawdź zapis: DOT i 16 cyfr. Jeśli się zgadza, zamówienie mogło jeszcze nie zostać wysłane. Peek wyświetla „Oczekiwanie na przewoźnika DayOne” i sprawdza dalej. Jeśli po dwóch dniach DayOne nadal nie zna numeru i żaden inny system nie odpowiedział, Peek pokazuje „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.” i od tego czasu sprawdza raz dziennie, a po tygodniu od dodania raz w tygodniu. Jeśli po kilku dniach nic się nie pojawi, zapytaj sklep.
+**`Not found`.** DayOne nie ma jeszcze danych pod tym numerem. Sprawdź zapis: DOT i 16 cyfr. Jeśli się zgadza, zamówienie mogło jeszcze nie zostać wysłane. Peek wyświetla „Oczekiwanie na przewoźnika DayOne” i sprawdza dalej. Jeśli po dwóch dniach DayOne nadal nie zna numeru i żaden inny system nie odpowiedział, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Na koncie Peek numer jest potem sprawdzany ponownie tylko 3 i 7 dni po dodaniu, a po 14 dniach już nie, chyba że przesyłka zostanie odświeżona lub ktoś otworzy jej link. Jeśli po kilku dniach nic się nie pojawi, zapytaj sklep.
 
 **Tylko `Info received` lub `Order processed by shipper`.** Nikt jeszcze nie zeskanował paczki. Jeśli utrzymuje się to przez kilka dni, zapytaj sklep, kiedy ją nadał.
 

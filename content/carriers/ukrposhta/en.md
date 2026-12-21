@@ -81,7 +81,7 @@ When you add a Ukrposhta `UA` item in the UK, Peek also asks [Royal Mail](carrie
 
 ### Why is my Ukrposhta tracking number not working?
 
-Check it against the one the sender gave you, character by character. A 13-digit number ends in a check digit, and Peek doesn't offer Ukrposhta one whose check digit is wrong. If the number is right, Ukrposhta may not know it yet: a parcel filed under Ukrposhta then shows "Waiting for Ukrposhta" while Peek keeps checking. If Ukrposhta still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and from then on checks it daily, and weekly once a week has passed since you added it. If nothing changes for several days, ask the sender.
+Check it against the one the sender gave you, character by character. A 13-digit number ends in a check digit, and Peek doesn't offer Ukrposhta one whose check digit is wrong. If the number is right, Ukrposhta may not know it yet: a parcel filed under Ukrposhta then shows "Waiting for Ukrposhta" while Peek keeps checking. If Ukrposhta still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. If nothing changes for several days, ask the sender.
 
 ### How do I track a parcel sent to Ukraine from abroad?
 

@@ -76,7 +76,7 @@ ePost Global arbeitet auf sechs Kontinenten mit über 100 Post- und Zustelldiens
 
 ## ePost-Global-Paket hängt fest, kommt nicht an oder ist unbekannt
 
-**„Warten auf ePost Global“.** Meldet `epgtrack.com` `We haven't received any tracking updates`, zeigt Peek „Warten auf ePost Global“ und prüft weiter. Kontrolliere, ob die Nummer aus `EPG` und 10 bis 15 Ziffern besteht; kennt ePost Global sie auch nach zwei Tagen noch nicht und findet kein Tracking-Dienst etwas, zeigt Peek: „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“
+**„Warten auf ePost Global“.** Meldet `epgtrack.com` `We haven't received any tracking updates`, zeigt Peek „Warten auf ePost Global“ und prüft weiter. Kontrolliere, ob die Nummer aus `EPG` und 10 bis 15 Ziffern besteht; kennt ePost Global sie auch nach zwei Tagen noch nicht und findet kein Tracking-Dienst etwas, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 
 **Keine Updates nach `In transit to …`.** Dann hat der Partner übernommen, dessen eigenes Tracking oft weiter ist. Falls Peek noch nicht dorthin gewechselt hat, kopiere die Nummer hinter `tracking #:` und füge sie separat in Peek ein.
 

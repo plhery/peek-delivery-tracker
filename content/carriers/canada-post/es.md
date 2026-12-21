@@ -86,7 +86,7 @@ Mientras mantienes el paquete abierto o el día de entrega con notificaciones ac
 
 ### ¿Por qué Peek muestra «Esperando a Canada Post» con mi número?
 
-Canada Post devuelve la misma respuesta cuando un código aún no se ha escaneado, no existe o caducó (más de un año). Si pasan dos días sin respuesta de ninguna fuente, Peek muestra «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.» y pasa a comprobarlo a diario, y semanalmente tras una semana desde que lo añadiste. Revisa el dígito de control al final de las 16 cifras o antes de `CA`.
+Canada Post devuelve la misma respuesta cuando un código aún no se ha escaneado, no existe o caducó (más de un año). Si pasan dos días sin respuesta de ninguna fuente, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. En una cuenta de Peek, el número solo se vuelve a comprobar 3 y 7 días después de añadirlo, y deja de comprobarse a los 14 días, salvo que se actualice el paquete manualmente o se abra su enlace. Revisa el dígito de control al final de las 16 cifras o antes de `CA`.
 
 ### ¿Quién entrega un paquete de Canada Post en España?
 

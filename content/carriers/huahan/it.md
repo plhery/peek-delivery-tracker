@@ -106,7 +106,7 @@ HuaHan opera per i venditori e-commerce e le sue pagine non specificano se gli o
 
 ## Pacco HuaHan in ritardo, fermo o non trovato
 
-**Codice non trovato (`没有找到记录`).** Se HuaHan non ha ancora registrato il numero, il suo tracker risponde `没有找到记录` («nessun record trovato»); Peek mostra «In attesa di HuaHan Logistics» e continua a verificare. Se dopo due giorni né HuaHan né altre fonti riconoscono il codice, compare «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.» Confronta ogni carattere (`HHW`, due lettere, dieci cifre, `YQ`) con il messaggio del venditore.
+**Codice non trovato (`没有找到记录`).** Se HuaHan non ha ancora registrato il numero, il suo tracker risponde `没有找到记录` («nessun record trovato»); Peek mostra «In attesa di HuaHan Logistics» e continua a verificare. Se dopo due giorni né HuaHan né altre fonti riconoscono il codice, Peek lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire. Confronta ogni carattere (`HHW`, due lettere, dieci cifre, `YQ`) con il messaggio del venditore.
 
 **Fermo su `Shipment information received`.** Il negozio ha prenotato la spedizione, ma HuaHan non ha ancora scansionato il pacco in magazzino. Chiedi al venditore quando lo ha consegnato al corriere.
 

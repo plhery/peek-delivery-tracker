@@ -75,7 +75,7 @@ De scans van WanbExpress volgen het pakket vanuit China door de douane naar een 
 
 ## WanbExpress-pakket komt niet aan of tracking staat stil
 
-**Nummer niet gevonden.** Kent de tracker van WanbExpress het nummer nog niet, dan toont Peek "Waiting for WanbExpress" en blijft het controleren. Weet WanbExpress het na twee dagen nog steeds niet en antwoordt geen enkele andere dienst, dan toont Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Controleer het nummer teken voor teken met het bericht van de verkoper: `WNB`, twee letters, tien cijfers, `YQ`.
+**Nummer niet gevonden.** Kent de tracker van WanbExpress het nummer nog niet, dan toont Peek "Waiting for WanbExpress" en blijft het controleren. Weet WanbExpress het na twee dagen nog steeds niet en antwoordt geen enkele andere dienst, dan meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen. Controleer het nummer teken voor teken met het bericht van de verkoper: `WNB`, twee letters, tien cijfers, `YQ`.
 
 **Blijft hangen op `Shipping Order Created.` of `Parcel Data Received`.** De winkel heeft de zending aangemeld, maar WanbExpress heeft het pakket nog niet gescand. Vraag de webshop wanneer het pakket fysiek is overgedragen.
 

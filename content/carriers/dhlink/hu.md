@@ -64,7 +64,7 @@ Amint tudod, melyik fuvarozó kézbesít és mi a száma, a saját nyomkövetés
 
 ## DHLink csomag nem frissül, elveszett vagy kézbesítettként jelzett, de hiányzik
 
-**Nem található.** Ellenőrizd a számot a DHgate-rendelésednél, és a DHLink-szám helyett próbáld a nyomkövetési számot. Az utolsó szakaszos szám nem ad találatot a DHLink oldalán: azt annál a fuvarozónál ellenőrizd. Ha a „Change” gombbal a DHLinket választottad olyan számhoz, amelyet a DHLink nem ismer, a Peek a „Waiting for DHLink” üzenetet mutatja, és tovább ellenőrzi. Ha a DHLink két nappal később sem ismeri a számot, és más sem válaszolt rá, a Peek ezt írja ki: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.”
+**Nem található.** Ellenőrizd a számot a DHgate-rendelésednél, és a DHLink-szám helyett próbáld a nyomkövetési számot. Az utolsó szakaszos szám nem ad találatot a DHLink oldalán: azt annál a fuvarozónál ellenőrizd. Ha a „Change” gombbal a DHLinket választottad olyan számhoz, amelyet a DHLink nem ismer, a Peek a „Waiting for DHLink” üzenetet mutatja, és tovább ellenőrzi. Ha a DHLink két nappal később sem ismeri a számot, és más sem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik.
 
 **Elakadt a repülőút vagy a vám után.** Keress egy „Last Leg No.” számot, és ellenőrizd annál a fuvarozónál, amelynek a szkennelései frissebbek lehetnek a DHLinkénél. További részletek: [miért nem frissül a nyomkövetés](guide:tracking-not-updating) és [csomag nyomon követése Kínából](guide:tracking-from-china).
 

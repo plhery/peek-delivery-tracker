@@ -65,7 +65,7 @@ Az utolsó szakaszra az ECMS azt mondja, hogy „megbízható helyi fuvarozókka
 
 ## Nem érkezik meg az ECMS Express csomag vagy elakadt a követés
 
-**„We could not find a shipment for this tracking number.”** Az ECMS követője nem ismeri a számot: elírás történt, vagy a webshop még nem küldte el az adatokat az ECMS-nek. A Peek „Waiting for ECMS Express” üzenetet mutat, és tovább ellenőriz. Ellenőrizd a számot; ha néhány nap múlva sem jelenik meg semmi, kérdezd meg az eladót, valóban feladták-e a csomagot. Ha az ECMS két nap után sem ismeri a számot, és egyetlen követőszolgáltatás sem találja meg, a Peek ezt írja: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.”
+**„We could not find a shipment for this tracking number.”** Az ECMS követője nem ismeri a számot: elírás történt, vagy a webshop még nem küldte el az adatokat az ECMS-nek. A Peek „Waiting for ECMS Express” üzenetet mutat, és tovább ellenőriz. Ellenőrizd a számot; ha néhány nap múlva sem jelenik meg semmi, kérdezd meg az eladót, valóban feladták-e a csomagot. Ha az ECMS két nap után sem ismeri a számot, és egyetlen követőszolgáltatás sem találja meg, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik.
 
 **Elakadt a `Virtual Manifest has been received` ponton.** Az ECMS megkapta az adatokat, magát a csomagot még nem. Kérdezd meg a webshoptól, mikor adta át a csomagot.
 

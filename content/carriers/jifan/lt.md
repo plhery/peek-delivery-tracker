@@ -67,7 +67,7 @@ Jifan neskelbia gavėjams taisyklių dėl pristatymo bandymų, pranešimo lapeli
 
 Jifan klientai yra verslai, siunčiantys per ją siuntas, o ne jūs. Dėl vėluojančios, dingusios, sugadintos ar grąžintos siuntos pirmiausia susisiekite su pardavėju arba prekyviete.
 
-**`查询不到` (nerasta).** Patikrinkite, ar numeryje nėra rašybos klaidos, įveskite jį didžiosiomis raidėmis ir paklauskite pardavėjo, jei vis tiek nepavyksta. Siunta rodo "Waiting for Jifan", o Peek toliau tikrina. Jei po dviejų dienų Jifan vis dar nežino numerio ir niekas kitas dėl jo neatsakė, Peek rodo: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (nerasta).** Patikrinkite, ar numeryje nėra rašybos klaidos, įveskite jį didžiosiomis raidėmis ir paklauskite pardavėjo, jei vis tiek nepavyksta. Siunta rodo "Waiting for Jifan", o Peek toliau tikrina. Jei po dviejų dienų Jifan vis dar nežino numerio ir niekas kitas dėl jo neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų.
 
 **Tik `Order information received`.** Jifan turi užsakymo duomenis, bet ne pačią siuntą. Jei kelias dienas nieko naujo neatsiranda, paklauskite pardavėjo, ar siunta buvo perduota.
 

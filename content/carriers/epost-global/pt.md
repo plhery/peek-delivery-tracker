@@ -76,7 +76,7 @@ A ePost Global trabalha com mais de 100 operadores postais e de última milha em
 
 ## Encomenda ePost Global parada, perdida ou devolvida
 
-**«À espera de ePost Global».** Quando `epgtrack.com` devolve `We haven't received any tracking updates`, o Peek mostra «À espera de ePost Global» e continua a verificar. Confirma que o número tem `EPG` e entre 10 e 15 algarismos; se ao fim de dois dias a ePost Global continuar sem reconhecer o código e nenhum serviço de seguimento o encontrar, o Peek avisa: «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.»
+**«À espera de ePost Global».** Quando `epgtrack.com` devolve `We haven't received any tracking updates`, o Peek mostra «À espera de ePost Global» e continua a verificar. Confirma que o número tem `EPG` e entre 10 e 15 algarismos; se ao fim de dois dias a ePost Global continuar sem reconhecer o código e nenhum serviço de seguimento o encontrar, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer.
 
 **Sem novidades após `In transit to …`.** A encomenda já passou ao parceiro, cujo seguimento próprio pode estar mais adiantado. Se o Peek ainda não tiver mudado automaticamente para lá, procura o código depois de `tracking #:` e adiciona-o também ao Peek.
 

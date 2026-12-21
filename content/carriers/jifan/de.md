@@ -67,7 +67,7 @@ Für Economy-Sendungen sowie Luft- und Seepakete bis 4,5 kg gilt laut Jifan ein 
 
 Jifans Vertragspartner sind die versendenden Unternehmen in Festlandchina, nicht die Empfänger: Wende dich bei Verspätung, Verlust, Beschädigung oder Rücksendung zuerst an den Verkäufer oder Marktplatz.
 
-**`查询不到` (nicht auffindbar).** Prüfe die Nummer auf Tippfehler, gib sie in Großbuchstaben ein und frag beim Händler nach, falls sie unbekannt bleibt. Peek zeigt „Warten auf Jifan“ und fragt weiter ab. Kennt Jifan die Nummer auch nach zwei Tagen noch nicht und hat kein anderer Dienst geantwortet, meldet Peek: „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“
+**`查询不到` (nicht auffindbar).** Prüfe die Nummer auf Tippfehler, gib sie in Großbuchstaben ein und frag beim Händler nach, falls sie unbekannt bleibt. Peek zeigt „Warten auf Jifan“ und fragt weiter ab. Kennt Jifan die Nummer auch nach zwei Tagen noch nicht und hat kein anderer Dienst geantwortet, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 
 **Nur `Order information received`.** Jifan hat erst die elektronischen Daten, noch nicht das Paket. Tut sich mehrere Tage nichts, frag den Verkäufer, ob die Ware übergeben wurde.
 

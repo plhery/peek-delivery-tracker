@@ -81,7 +81,7 @@ Bezorgpogingen, niet-thuisberichten en afhaalpunten volgen de regels van de loka
 
 ## JS Express-pakket komt niet aan of tracking staat stil
 
-**"未获取到任何数据,请提供有效单号!"** De Engelse pagina van JS Express antwoordt dit in het Chinees voor een onbekend nummer: "geen gegevens gevonden, geef een geldig vrachtbriefnummer op". `No track data for now!` betekent dat er nog geen scans zijn. Voor beide toont Peek "Waiting for JS Express" en blijft het controleren. Kent JS Express het nummer twee dagen later nog steeds niet en heeft niets anders ervoor geantwoord, dan toont Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Controleer het nummer teken voor teken; verschijnt er na een paar dagen nog niets, vraag de verkoper of het pakket wel is verzonden.
+**"未获取到任何数据,请提供有效单号!"** De Engelse pagina van JS Express antwoordt dit in het Chinees voor een onbekend nummer: "geen gegevens gevonden, geef een geldig vrachtbriefnummer op". `No track data for now!` betekent dat er nog geen scans zijn. Voor beide toont Peek "Waiting for JS Express" en blijft het controleren. Kent JS Express het nummer twee dagen later nog steeds niet en heeft niets anders ervoor geantwoord, dan meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen. Controleer het nummer teken voor teken; verschijnt er na een paar dagen nog niets, vraag de verkoper of het pakket wel is verzonden.
 
 **Blijft op `Electronic notification of order creation received.`** JS Express heeft het pakket nog niet opgehaald. Vraag de webshop wanneer het is overgedragen.
 

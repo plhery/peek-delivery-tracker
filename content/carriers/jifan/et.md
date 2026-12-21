@@ -67,7 +67,7 @@ Jifan ei avalda saajatele reegleid tarnekatsete, teatiste ega väljastuspunktide
 
 Jifani kliendid on ettevõtted, kes sellega pakke saadavad, mitte sina. Hilinenud, kadunud, kahjustatud või tagastatud paki korral võta esmalt ühendust müüja või turuplatsiga.
 
-**`查询不到` (ei leitud).** Kontrolli numbrit kirjavigade suhtes, sisesta see suurtähtedega ja küsi müüjalt, kui otsing ikka ei õnnestu. Pakk näitab "Waiting for Jifan" ja Peek jätkab kontrollimist. Kui Jifan ei tunne numbrit ka kaks päeva hiljem ja keegi teine pole selle kohta vastanud, kuvab Peek: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (ei leitud).** Kontrolli numbrit kirjavigade suhtes, sisesta see suurtähtedega ja küsi müüjalt, kui otsing ikka ei õnnestu. Pakk näitab "Waiting for Jifan" ja Peek jätkab kontrollimist. Kui Jifan ei tunne numbrit ka kaks päeva hiljem ja keegi teine pole selle kohta vastanud, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast.
 
 **Ainult `Order information received`.** Jifanil on tellimuse andmed, mitte pakk. Kui mitu päeva ei tule midagi uut, küsi müüjalt, kas pakk anti üle.
 

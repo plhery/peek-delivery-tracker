@@ -67,7 +67,7 @@ Jifan ei julkaise vastaanottajille sääntöjä toimitusyrityksistä, noutoilmoi
 
 Jifanin asiakkaita ovat yritykset, jotka lähettävät paketteja sen kautta, et sinä. Myöhästyneen, kadonneen, vahingoittuneen tai palautetun paketin kohdalla ota ensin yhteyttä myyjään tai kauppapaikkaan.
 
-**`查询不到` (ei löydy).** Tarkista numero kirjoitusvirheiden varalta, kirjoita se isoilla kirjaimilla ja kysy myyjältä, jos haku ei silti onnistu. Paketti näyttää "Waiting for Jifan" ja Peek jatkaa tarkistamista. Jos Jifan ei edelleenkään tunne numeroa kahden päivän kuluttua eikä mikään muu palvelu ole vastannut sille, Peek näyttää: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (ei löydy).** Tarkista numero kirjoitusvirheiden varalta, kirjoita se isoilla kirjaimilla ja kysy myyjältä, jos haku ei silti onnistu. Paketti näyttää "Waiting for Jifan" ja Peek jatkaa tarkistamista. Jos Jifan ei edelleenkään tunne numeroa kahden päivän kuluttua eikä mikään muu palvelu ole vastannut sille, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa.
 
 **Vain `Order information received`.** Jifanilla on tilauksen tiedot, ei pakettia. Jos useaan päivään ei tule uutta, kysy myyjältä, onko paketti luovutettu kuljetukseen.
 

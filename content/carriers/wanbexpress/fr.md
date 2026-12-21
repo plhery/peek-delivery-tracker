@@ -77,7 +77,7 @@ Les scans de WanbExpress suivent le colis hors de Chine, à travers la douane, p
 
 ## Colis WanbExpress bloqué ou introuvable
 
-**Numéro introuvable.** Si le suivi de WanbExpress ne connaît pas le numéro, Peek affiche « En attente de WanbExpress » et continue d'interroger le suivi. Si WanbExpress ne le connaît toujours pas au bout de deux jours et qu'aucune autre source n'a répondu, Peek affiche « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. » Compare le numéro caractère par caractère avec le message du vendeur : `WNB`, deux lettres, dix chiffres, `YQ`. Si rien n'apparaît après quelques jours, demande au vendeur si le colis a bien été expédié.
+**Numéro introuvable.** Si le suivi de WanbExpress ne connaît pas le numéro, Peek affiche « En attente de WanbExpress » et continue d'interroger le suivi. Si WanbExpress ne le connaît toujours pas au bout de deux jours et qu'aucune autre source n'a répondu, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître. Compare le numéro caractère par caractère avec le message du vendeur : `WNB`, deux lettres, dix chiffres, `YQ`. Si rien n'apparaît après quelques jours, demande au vendeur si le colis a bien été expédié.
 
 **Bloqué sur `Shipping Order Created.` ou `Parcel Data Received`.** La boutique a réservé l'envoi, mais WanbExpress n'a pas encore scanné le colis. Demande au vendeur quand il l'a remis au transporteur.
 

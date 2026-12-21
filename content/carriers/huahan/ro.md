@@ -104,7 +104,7 @@ După `Has been given to local carrier`, un curier din țara de destinație livr
 
 ## Colet HuaHan care nu ajunge sau urmărire blocată
 
-**Număr negăsit.** Când HuaHan nu are nicio înregistrare pentru număr, trackerul său răspunde 没有找到记录 („nicio înregistrare găsită”), iar Peek afișează „Waiting for HuaHan Logistics” și continuă să verifice. Dacă HuaHan tot nu cunoaște numărul două zile mai târziu și nimic altceva nu a răspuns pentru el, Peek afișează „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Verifică numărul față de mesajul vânzătorului, caracter cu caracter: HHW, două litere, zece cifre, YQ. Dacă nu apare nimic după câteva zile, întreabă vânzătorul dacă pachetul a fost expediat într-adevăr.
+**Număr negăsit.** Când HuaHan nu are nicio înregistrare pentru număr, trackerul său răspunde 没有找到记录 („nicio înregistrare găsită”), iar Peek afișează „Waiting for HuaHan Logistics” și continuă să verifice. Dacă HuaHan tot nu cunoaște numărul două zile mai târziu și nimic altceva nu a răspuns pentru el, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile. Verifică numărul față de mesajul vânzătorului, caracter cu caracter: HHW, două litere, zece cifre, YQ. Dacă nu apare nimic după câteva zile, întreabă vânzătorul dacă pachetul a fost expediat într-adevăr.
 
 **Blocat pe `Shipment information received`.** Magazinul a rezervat expedierea, dar HuaHan nu a scanat încă coletul. Întreabă magazinul când l-a predat.
 

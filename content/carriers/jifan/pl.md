@@ -67,7 +67,7 @@ Dla paczek ekonomicznych oraz małych paczek do 4,5 kg drogą lotniczą lub mors
 
 Klientami Jifan są firmy nadające towar w Chinach kontynentalnych, a nie kupujący — w sprawie opóźnienia, zaginięcia, uszkodzenia lub zwrotu skontaktuj się najpierw ze sprzedawcą lub platformą zakupową.
 
-**`查询不到` (nie znaleziono).** Sprawdź numer pod kątem literówki, wpisz go wielkimi literami bez spacji i zapytaj sprzedawcę, jeśli nadal nie działa. Peek pokazuje „Oczekiwanie na przewoźnika Jifan” i sprawdza dalej. Jeżeli po dwóch dniach Jifan wciąż nie zna numeru i żaden inny serwis nie odpowiedział, Peek wyświetla: „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.”
+**`查询不到` (nie znaleziono).** Sprawdź numer pod kątem literówki, wpisz go wielkimi literami bez spacji i zapytaj sprzedawcę, jeśli nadal nie działa. Peek pokazuje „Oczekiwanie na przewoźnika Jifan” i sprawdza dalej. Jeżeli po dwóch dniach Jifan wciąż nie zna numeru i żaden inny serwis nie odpowiedział, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 **Tylko `Order information received`.** Jifan ma dane zamówienia, lecz jeszcze nie fizyczną paczkę. Gdy przez kilka dni nic się nie zmienia, zapytaj sprzedawcę, czy przekazał przesyłkę.
 

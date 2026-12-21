@@ -102,7 +102,7 @@ Bei einer internationalen Postnummer auf `CA` die Post deines Landes: DHL, die �
 
 ### Warum findet Peek meine Canada-Post-Nummer nicht?
 
-Canada Post gibt dieselbe Antwort, wenn eine Nummer unbekannt, noch nicht gescannt oder abgelaufen ist. Peek zeigt dann „Warten auf Canada Post“. Gibt Canada Post diese Antwort auch zwei Tage später noch und antwortet sonst niemand für die Nummer, steht dort „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“, und Peek fragt nur noch täglich nach, eine Woche nach dem Hinzufügen nur noch wöchentlich. Prüf jede Ziffer: Bei 16-stelligen Nummern ist die letzte eine Prüfziffer, bei Postnummern die letzte vor `CA`.
+Canada Post gibt dieselbe Antwort, wenn eine Nummer unbekannt, noch nicht gescannt oder abgelaufen ist. Peek zeigt dann „Warten auf Canada Post“. Gibt Canada Post diese Antwort auch zwei Tage später noch und antwortet sonst niemand für die Nummer, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet. Prüf jede Ziffer: Bei 16-stelligen Nummern ist die letzte eine Prüfziffer, bei Postnummern die letzte vor `CA`.
 
 ### Was bedeutet „Item processed“ bei Canada Post?
 

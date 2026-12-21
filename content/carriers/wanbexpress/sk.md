@@ -75,7 +75,7 @@ Skeny WanbExpress sledujú balík z Číny, cez colnicu a k miestnemu dopravcovi
 
 ## Balík WanbExpress neprišiel alebo sledovanie zamrzlo
 
-**Číslo nenájdené.** Ak sledovanie WanbExpress číslo nepozná, Peek zobrazí „Waiting for WanbExpress“ a ďalej kontroluje. Ak WanbExpress číslo nepozná ani o dva dni neskôr a neodpovedal nikto iný, Peek zobrazí „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Skontrolujte číslo podľa správy od predajcu znak po znaku: WNB, dve písmená, desať číslic, YQ. Ak po niekoľkých dňoch nič nepríde, opýtajte sa predajcu, či bol balík naozaj odoslaný.
+**Číslo nenájdené.** Ak sledovanie WanbExpress číslo nepozná, Peek zobrazí „Waiting for WanbExpress“ a ďalej kontroluje. Ak WanbExpress číslo nepozná ani o dva dni neskôr a neodpovedal nikto iný, Peek na to upozorní a dodá, že sa zásielka zo zahraničia môže objaviť až po niekoľkých dňoch. Skontrolujte číslo podľa správy od predajcu znak po znaku: WNB, dve písmená, desať číslic, YQ. Ak po niekoľkých dňoch nič nepríde, opýtajte sa predajcu, či bol balík naozaj odoslaný.
 
 **Zaseknuté na `Shipping Order Created.` alebo `Parcel Data Received`.** Obchod zásielku objednal, ale WanbExpress balík ešte nenaskenoval. Opýtajte sa obchodu, kedy balík odovzdal.
 

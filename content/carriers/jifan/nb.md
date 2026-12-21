@@ -67,7 +67,7 @@ Jifan publiserer ingen regler for mottakere om leveringsforsøk, hentelapper ell
 
 Jifans kunder er bedriftene som sender pakker med dem, ikke du. Ved forsinket, tapt, skadet eller returnert pakke kontakter du selgeren eller markedsplassen først.
 
-**`查询不到` (kan ikke finnes).** Sjekk nummeret for skrivefeil, skriv det med store bokstaver, og spør selgeren hvis det fortsatt ikke går. Pakken viser "Waiting for Jifan", og Peek fortsetter å sjekke. Hvis Jifan fortsatt ikke kjenner nummeret to dager senere og ingen andre har svart for det, viser Peek: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (kan ikke finnes).** Sjekk nummeret for skrivefeil, skriv det med store bokstaver, og spør selgeren hvis det fortsatt ikke går. Pakken viser "Waiting for Jifan", og Peek fortsetter å sjekke. Hvis Jifan fortsatt ikke kjenner nummeret to dager senere og ingen andre har svart for det, sier Peek fra og legger til at en pakke fra utlandet kan bruke flere dager på å dukke opp.
 
 **Bare `Order information received`.** Jifan har ordredataene, ikke pakken. Hvis det ikke kommer noe nytt på flere dager, spør selgeren om pakken er levert inn.
 

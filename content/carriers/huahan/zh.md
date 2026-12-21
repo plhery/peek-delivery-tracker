@@ -84,7 +84,7 @@ Peek 识别的华翰物流标准单号为 `HHW` + 2 位字母 + 10 位数字 + `
 
 ## 华翰物流包裹不更新、查不到或丢失怎么办
 
-- **提示「没有找到记录」。** 说明华翰系统尚未收录该单号，Peek 会显示「等待 HuaHan Logistics 更新」并继续查询。若两天后仍查不到，Peek 会提示「两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。」，请核对 17 位 `HHW…YQ` 单号。
+- **提示「没有找到记录」。** 说明华翰系统尚未收录该单号，Peek 会显示「等待 HuaHan Logistics 更新」并继续查询。若两天后仍查不到，Peek 会说明这一点，并提示境外包裹可能要过几天才会显示。请核对 17 位 `HHW…YQ` 单号。
 - **一直停在 `Shipment information received`。** 卖家已下单但华翰还未扫入实件，请询问卖家交货日期。
 - **卡在 `Import Customs clearance started`。** 包裹正在目的国海关清关，收到缴税通知见 [包裹海关扣留与清关指南](guide:customs)，长期滞留请通知卖家。
 - **停在 `Has been given to local carrier` 后没更新。** 包裹已交给当地快递，请查看华翰追踪页或 Peek 卡片里提取出的尾程单号去当地快递查件，或向卖家索取尾程信息。更多见 [物流为什么停止更新](guide:tracking-not-updating) 和 [中国直邮包裹跟踪指南](guide:tracking-from-china)。

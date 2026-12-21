@@ -64,7 +64,7 @@ Kun tiedät kuljetusyhtiön ja sen numeron, sen oma seuranta sisältää paikall
 
 ## DHLink-paketti ei päivity, kadonnut tai merkitty toimitetuksi puuttuvana
 
-**Ei löydy.** Tarkista numero DHgate-tilauksestasi ja kokeile mieluummin seurantakoodia kuin DHLink-numeroa. Viimeisen mailin numero ei löydä mitään DHLinkin sivulta: tarkista se tuolta kuljetusyhtiöltä. Jos valitsit DHLinkin "Change"-valinnalla numerolle, jota DHLink ei tunne, Peek näyttää "Waiting for DHLink" ja jatkaa tarkistamista. Jos DHLink ei kahden päivän kuluttua edelleenkään tunne numeroa eikä mikään muu ole vastannut sille, Peek näyttää "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**Ei löydy.** Tarkista numero DHgate-tilauksestasi ja kokeile mieluummin seurantakoodia kuin DHLink-numeroa. Viimeisen mailin numero ei löydä mitään DHLinkin sivulta: tarkista se tuolta kuljetusyhtiöltä. Jos valitsit DHLinkin "Change"-valinnalla numerolle, jota DHLink ei tunne, Peek näyttää "Waiting for DHLink" ja jatkaa tarkistamista. Jos DHLink ei kahden päivän kuluttua edelleenkään tunne numeroa eikä mikään muu ole vastannut sille, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa.
 
 **Jumiutunut lennon tai tullin jälkeen.** Etsi "Last Leg No." ja tarkista se kyseiseltä kuljetusyhtiöltä, jonka skannaukset voivat olla uudempia kuin DHLinkin. Lisää oppaissa [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating) ja [paketin seuranta Kiinasta](guide:tracking-from-china).
 

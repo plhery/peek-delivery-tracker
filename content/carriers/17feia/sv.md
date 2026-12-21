@@ -67,7 +67,7 @@ Efter importtullen lämnar 17FEIA paketet till ett fraktbolag som tar det vidare
 
 17FEIA arbetar för den som beställde sändningen: säljaren, eller den vidarebefordrare du använde. Vid försenat, försvunnet, skadat eller returnerat paket, kontakta dem först.
 
-**Numret hittas inte.** För ett nummer den inte känner till visar 17FEIA:s spårning inga framsteg. Paketet visar "Waiting for 17FEIA" och Peek fortsätter kontrollera. Om 17FEIA fortfarande inte känner till numret efter två dagar och inget annat har svarat på det heller visar Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Kontrollera numret mot leveransmeddelandet: FEI, två bokstäver, tio siffror, YQ.
+**Numret hittas inte.** För ett nummer den inte känner till visar 17FEIA:s spårning inga framsteg. Paketet visar "Waiting for 17FEIA" och Peek fortsätter kontrollera. Om 17FEIA fortfarande inte känner till numret efter två dagar och inget annat har svarat på det heller, meddelar Peek detta och tillägger att det kan dröja flera dagar innan ett paket från utlandet dyker upp. Kontrollera numret mot leveransmeddelandet: FEI, två bokstäver, tio siffror, YQ.
 
 **Fast på `The order has information pending customer confirmation.`** Om du använde en vidarebefordrare, kontrollera ditt konto eller dina meddelanden där. Fråga annars säljaren.
 

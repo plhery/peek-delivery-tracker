@@ -75,7 +75,7 @@ WanbExpressin skannaukset seuraavat pakettia ulos Kiinasta, tullin läpi ja edel
 
 ## WanbExpress-paketti ei saavu tai seuranta on jumissa
 
-**Numeroa ei löydy.** Jos WanbExpressin seuranta ei tunne numeroa, Peek näyttää "Waiting for WanbExpress" ja jatkaa tarkistamista. Jos WanbExpress ei kahden päivän kuluttua edelleenkään tunne numeroa eikä mikään muu ole vastannut sille, Peek näyttää "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Tarkista numero myyjän viestistä merkki merkiltä: WNB, kaksi kirjainta, kymmenen numeroa, YQ. Jos muutaman päivän kuluttua ei tule mitään, kysy myyjältä lähetettiinkö paketti todella.
+**Numeroa ei löydy.** Jos WanbExpressin seuranta ei tunne numeroa, Peek näyttää "Waiting for WanbExpress" ja jatkaa tarkistamista. Jos WanbExpress ei kahden päivän kuluttua edelleenkään tunne numeroa eikä mikään muu ole vastannut sille, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Tarkista numero myyjän viestistä merkki merkiltä: WNB, kaksi kirjainta, kymmenen numeroa, YQ. Jos muutaman päivän kuluttua ei tule mitään, kysy myyjältä lähetettiinkö paketti todella.
 
 **Jumiutunut tilaan `Shipping Order Created.` tai `Parcel Data Received`.** Kauppa on varannut lähetyksen, mutta WanbExpress ei ole vielä skannannut pakettia. Kysy kaupalta milloin se luovutti paketin.
 

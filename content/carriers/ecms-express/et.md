@@ -65,7 +65,7 @@ Viimase etapi jaoks ütleb ECMS, et teeb koostööd „usaldusväärsete kohalik
 
 ## ECMS Expressi pakk ei jõua kohale või jälgimine seisab
 
-**„We could not find a shipment for this tracking number.“** ECMS-i jälgija seda numbrit ei tunne: trükiviga või ei ole pood veel ECMS-ile andmeid saatnud. Peek näitab „Waiting for ECMS Express“ ja jätkab kontrollimist. Kontrolli numbrit; kui mõne päeva pärast midagi ei ilmu, küsi müüjalt, kas pakk tõesti saadeti. Kui ECMS ei tunne numbrit ka pärast kahte päeva ega leia seda ka ükski jälgimisteenus, ütleb Peek: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**„We could not find a shipment for this tracking number.“** ECMS-i jälgija seda numbrit ei tunne: trükiviga või ei ole pood veel ECMS-ile andmeid saatnud. Peek näitab „Waiting for ECMS Express“ ja jätkab kontrollimist. Kontrolli numbrit; kui mõne päeva pärast midagi ei ilmu, küsi müüjalt, kas pakk tõesti saadeti. Kui ECMS ei tunne numbrit ka pärast kahte päeva ega leia seda ka ükski jälgimisteenus, annab Peek sellest teada ja lisab, et välismaalt saadetud pakk võib ilmuda alles mõne päeva pärast.
 
 **Seisab real `Virtual Manifest has been received`.** ECMS-il on andmed, mitte pakk. Küsi poelt, millal see paki üle andis.
 

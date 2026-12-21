@@ -105,7 +105,7 @@ HuaHan świadczy usługi dla sprzedawców internetowych, a jego strony nie rozst
 
 ## Paczka HuaHan nie dociera albo śledzenie utknęło
 
-**Nie znaleziono numeru (`没有找到记录`).** Gdy HuaHan nie ma jeszcze numeru w bazie, jego strona zwraca komunikat `没有找到记录` („nie znaleziono wpisu”); Peek wyświetla „Oczekiwanie na przewoźnika HuaHan Logistics” i ponawia zapytania. Jeśli po dwóch dniach ani HuaHan, ani inne źródło nadal nie rozpoznaje numeru, pojawia się komunikat „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.” Porównaj dokładnie każdy znak (`HHW`, dwie litery, dziesięć cyfr, `YQ`) z wiadomością od sprzedawcy.
+**Nie znaleziono numeru (`没有找到记录`).** Gdy HuaHan nie ma jeszcze numeru w bazie, jego strona zwraca komunikat `没有找到记录` („nie znaleziono wpisu”); Peek wyświetla „Oczekiwanie na przewoźnika HuaHan Logistics” i ponawia zapytania. Jeśli po dwóch dniach ani HuaHan, ani inne źródło nadal nie rozpoznaje numeru, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Porównaj dokładnie każdy znak (`HHW`, dwie litery, dziesięć cyfr, `YQ`) z wiadomością od sprzedawcy.
 
 **Zatrzymana na `Shipment information received`.** Sklep utworzył zlecenie wysyłki, lecz HuaHan nie zeskanował jeszcze paczki w swoim magazynie. Zapytaj sprzedawcę, kiedy fizycznie przekazał przesyłkę.
 

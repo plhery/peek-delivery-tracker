@@ -62,7 +62,7 @@ Inne powody nieudanej próby wpisywane przez kurierów obok `User not at home`: 
 
 ## Paczka iMile nie aktualizuje się, zaginęła lub wraca
 
-**Jeszcze bez historii.** Dopóki widnieje tylko `Order submitted, pending to receive.`, sprzedawca wygenerował zlecenie, ale mógł jeszcze nie przekazać paczki. Zapytaj sklep, kiedy ją nadał. Jeśli dla numeru nieznanego jeszcze w iMile wybierzesz iMile przyciskiem „Zmień”, Peek pokaże „Oczekiwanie na przewoźnika iMile”; gdy po dwóch dniach iMile nadal nie zna numeru i żadne inne źródło dla niego nie odpowiada, Peek wyświetli „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.” i będzie sprawdzał paczkę raz dziennie, a po tygodniu od dodania – raz w tygodniu.
+**Jeszcze bez historii.** Dopóki widnieje tylko `Order submitted, pending to receive.`, sprzedawca wygenerował zlecenie, ale mógł jeszcze nie przekazać paczki. Zapytaj sklep, kiedy ją nadał. Jeśli dla numeru nieznanego jeszcze w iMile wybierzesz iMile przyciskiem „Zmień”, Peek pokaże „Oczekiwanie na przewoźnika iMile”; gdy po dwóch dniach iMile nadal nie zna numeru i żadne inne źródło dla niego nie odpowiada, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Na koncie Peek numer jest potem sprawdzany ponownie tylko 3 i 7 dni po dodaniu, a po 14 dniach już nie, chyba że przesyłka zostanie odświeżona lub ktoś otworzy jej link.
 
 **Brak zmian przez kilka dni.** Przesyłki z Chin często milkną między wylotem, odprawą celną a pierwszym centrum w Polsce. Wyjaśniamy to w poradnikach [śledzenie paczki z Chin](guide:tracking-from-china) oraz [śledzenie się nie aktualizuje](guide:tracking-not-updating).
 

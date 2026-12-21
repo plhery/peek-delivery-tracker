@@ -81,7 +81,7 @@ Piegādes mēģinājumi, paziņojumi un saņemšanas punkti atbilst vietējā ku
 
 ## JS Express sūtījums nepienāk vai izsekošana iestrēgusi
 
-**„未获取到任何数据,请提供有效单号!“** JS Express angļu lapa tā atbild ķīniski nezināmam numuram: „dati nav atrasti, lūdzu, ievadiet derīgu pavadzīmes numuru“. `No track data for now!` nozīmē, ka skenu vēl nav. Peek abos gadījumos rāda „Waiting for JS Express“ un turpina pārbaudīt. Ja pēc divām dienām JS Express numuru joprojām nepazīst un nekas cits uz to nav atbildējis, Peek rāda „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Pārbaudiet numuru rakstzīmi pa rakstzīmei; ja pēc dažām dienām nekas neparādās, jautājiet pārdevējam, vai sūtījums tiešām nosūtīts.
+**„未获取到任何数据,请提供有效单号!“** JS Express angļu lapa tā atbild ķīniski nezināmam numuram: „dati nav atrasti, lūdzu, ievadiet derīgu pavadzīmes numuru“. `No track data for now!` nozīmē, ka skenu vēl nav. Peek abos gadījumos rāda „Waiting for JS Express“ un turpina pārbaudīt. Ja pēc divām dienām JS Express numuru joprojām nepazīst un nekas cits uz to nav atbildējis, Peek par to informē un piebilst, ka sūtījums no ārvalstīm var parādīties tikai pēc vairākām dienām. Pārbaudiet numuru rakstzīmi pa rakstzīmei; ja pēc dažām dienām nekas neparādās, jautājiet pārdevējam, vai sūtījums tiešām nosūtīts.
 
 **Iestrēdzis pie `Electronic notification of order creation received.`** JS Express vēl nav paņēmis sūtījumu. Jautājiet veikalam, kad tas nodots.
 

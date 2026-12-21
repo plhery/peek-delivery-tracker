@@ -73,7 +73,7 @@ DayOne ne publie aucune règle sur les tentatives de livraison, les avis de pass
 
 DayOne te renvoie vers la boutique. Son suivi précise que pour tout problème de logistique, perte, remboursement ou renvoi, il faut contacter le service client du magasin où la commande a été passée.
 
-**`Not found`.** DayOne n’a encore rien sous ce numéro. Vérifie le format : DOT et 16 chiffres. S’il est correct, la commande n’est peut-être pas encore partie. Peek affiche « En attente de DayOne » et continue de vérifier. Si DayOne ne connaît toujours pas le numéro deux jours plus tard et qu’aucun autre suivi n’a répondu, Peek affiche « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. » et vérifie dès lors une fois par jour, puis une fois par semaine après sept jours. Si rien ne bouge au bout de quelques jours, demande à la boutique.
+**`Not found`.** DayOne n’a encore rien sous ce numéro. Vérifie le format : DOT et 16 chiffres. S’il est correct, la commande n’est peut-être pas encore partie. Peek affiche « En attente de DayOne » et continue de vérifier. Si DayOne ne connaît toujours pas le numéro deux jours plus tard et qu’aucun autre suivi n’a répondu, Peek l’indique et précise qu’un colis venu de l’étranger peut mettre plusieurs jours à apparaître. Dans un compte Peek, le numéro n’est ensuite revérifié que 3 et 7 jours après son ajout, et plus du tout après 14 jours, sauf si le colis est actualisé manuellement ou son lien ouvert. Si rien ne bouge au bout de quelques jours, demande à la boutique.
 
 **Uniquement `Info received` ou `Order processed by shipper`.** Personne n’a encore scanné le colis. Si la situation dure plusieurs jours, demande à la boutique quand il a été expédié.
 

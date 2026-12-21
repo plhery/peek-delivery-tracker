@@ -79,7 +79,7 @@ Wenn du eine Ukrposhta-Sendung im Vereinigten Königreich hinzufügst, fragt Pee
 
 ### Warum funktioniert meine Ukrposhta-Sendungsnummer nicht?
 
-Prüfe sie Zeichen für Zeichen mit der Angabe des Absenders. Eine 13-stellige Nummer endet mit einer Prüfziffer, und bei falscher Prüfziffer bietet Peek Ukrposhta nicht an. Stimmt die Nummer, kennt Ukrposhta sie vielleicht noch nicht: Unter Ukrposhta abgelegt zeigt sie „Warten auf Ukrposhta“, während Peek weiter fragt. Kennt Ukrposhta die Nummer auch zwei Tage später nicht und hat sonst niemand geantwortet, meldet Peek „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“ und prüft ab dann täglich, nach einer Woche wöchentlich. Melde dich nach mehreren ruhigen Tagen beim Absender.
+Prüfe sie Zeichen für Zeichen mit der Angabe des Absenders. Eine 13-stellige Nummer endet mit einer Prüfziffer, und bei falscher Prüfziffer bietet Peek Ukrposhta nicht an. Stimmt die Nummer, kennt Ukrposhta sie vielleicht noch nicht: Unter Ukrposhta abgelegt zeigt sie „Warten auf Ukrposhta“, während Peek weiter fragt. Kennt Ukrposhta die Nummer auch zwei Tage später nicht und hat sonst niemand geantwortet, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. In einem Peek-Konto wird die Nummer danach nur noch 3 und 7 Tage nach dem Hinzufügen erneut geprüft und nach 14 Tagen gar nicht mehr, es sei denn, das Paket wird manuell aktualisiert oder sein Link geöffnet. Melde dich nach mehreren ruhigen Tagen beim Absender.
 
 ### Wie verfolge ich ein aus dem Ausland in die Ukraine gesendetes Paket?
 

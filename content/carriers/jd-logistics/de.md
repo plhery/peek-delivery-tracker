@@ -65,7 +65,7 @@ Für seinen internationalen Expressversand ab **Festlandchina** hält JD Logisti
 
 ## JD Logistics Paket aktualisiert sich nicht, ist verspätet oder geht zurück
 
-**Noch kein Eintrag.** Findet JDs Tracker unter der Nummer noch nichts, prüfe sie beim Verkäufer. Peek zeigt „Warten auf JD Logistics“ und fragt weiter nach; bleibt die Nummer zwei Tage lang unbekannt, erscheint „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“.
+**Noch kein Eintrag.** Findet JDs Tracker unter der Nummer noch nichts, prüfe sie beim Verkäufer. Peek zeigt „Warten auf JD Logistics“ und fragt weiter nach; bleibt die Nummer zwei Tage lang unbekannt, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 
 **Tagelang kein neuer Scan.** Bleibt ein Paket auf „Etikett erstellt“, „Beim Paketdienst eingegangen“ oder „Unterwegs“ vier Tage ohne neuen Scan, zeigt Peek den Tag des letzten Scans („Keine Aktualisierung seit Mo 12. Okt“), weist darauf hin, dass Sendungen auf Langstreckenflügen, beim Zoll oder am Wochenende oft ruhen (nach drei Wochen ohne Scan rät es stattdessen, beim Verkäufer nachzufragen), und blendet den Link „Hol dir Hilfe bei JD Logistics“ zu JDs Kontaktseite ein (beziehungsweise zum lokalen Zusteller, sobald etwa GOFO übernommen hat). Eine Sendung, die noch auf „Etikett erstellt“ steht, bekommt keinen der beiden Hinweise: Peek schreibt „Der Absender hat es noch nicht an JD Logistics übergeben.“ Mehr unter [Sendungsverfolgung aktualisiert sich nicht](guide:tracking-not-updating) und [Paket aus China verfolgen](guide:tracking-from-china).
 

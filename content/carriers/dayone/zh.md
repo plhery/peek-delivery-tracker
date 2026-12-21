@@ -73,7 +73,7 @@ DayOne 未公布派送尝试、通知卡或自提点规则，这些均遵循末�
 
 DayOne 指引买家联系下单商家，其追踪页提示：“For all package logistics, lost items, refunds, and resending related issues, please contact the customer service of the ordering store.”（一切物流、丢件、退款与补发问题请联系下单网店客服）。
 
-**显示 `Not found`。** DayOne 尚未录入该单号。请核对是否为 `DOT` + 16 位数字；确认无误则可能是尚未发运。Peek 会显示“等待 DayOne 更新”并持续查询。若两天后 DayOne 仍查无记录且其他服务也无结果，Peek 会提示“两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。”此后改为每日查询一次，满一周后每周一次。如数日无动静，请向商家确认。
+**显示 `Not found`。** DayOne 尚未录入该单号。请核对是否为 `DOT` + 16 位数字；确认无误则可能是尚未发运。Peek 会显示“等待 DayOne 更新”并持续查询。若两天后 DayOne 仍查无记录且其他服务也无结果，Peek 会说明这一点，并提示境外包裹可能要过几天才会显示。在 Peek 账号中，此后只会在添加后第 3 天和第 7 天再次查询，满 14 天后不再查询，除非刷新包裹或打开其链接。如数日无动静，请向商家确认。
 
 **仅显示 `Info received` 或 `Order processed by shipper`。** 尚未有任何实物扫描；若维持多日，请向商家核实发货时间。
 

@@ -71,7 +71,7 @@ Bezorgpogingen, niet-thuisberichten en hoe lang een pakket op het postkantoor wa
 
 ## China Post-tracking werkt niet bij, pakket kwijt of retour
 
-**Nog geen scans.** China Post toont niets zolang het pakket nog niet is gescand; daarvoor heeft de winkel alleen een verzendlabel aangemaakt. Vraag de winkel wanneer het pakket is afgegeven. Ondertussen toont Peek "Waiting for China Post". Als China Post het nummer na twee dagen nog steeds niet kent en geen enkele andere dienst heeft geantwoord, toont Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**Nog geen scans.** China Post toont niets zolang het pakket nog niet is gescand; daarvoor heeft de winkel alleen een verzendlabel aangemaakt. Vraag de winkel wanneer het pakket is afgegeven. Ondertussen toont Peek "Waiting for China Post". Als China Post het nummer na twee dagen nog steeds niet kent en geen enkele andere dienst heeft geantwoord, meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen.
 
 **Stil na vertrek uit China.** Tussen de vlucht en de eerste scan van je eigen postbedrijf kunnen dagen zonder nieuws voorbijgaan. Controleer de tracking van je eigen post met hetzelfde nummer. Een nummer dat met U begint krijgt mogelijk nooit scans in je land. Meer in [waarom tracking stopt met bijwerken (in het Engels)](guide:tracking-not-updating) en [een pakket uit China volgen (in het Engels)](guide:tracking-from-china).
 

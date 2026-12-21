@@ -104,7 +104,7 @@ Po stavu `Has been given to local carrier` doručuje zásilku místní dopravce 
 
 ## Zásilka HuaHan nedorazila nebo se sledování nehýbe
 
-**Číslo nenalezeno.** Pokud HuaHan o čísle žádný záznam nemá, jeho sledování odpoví `没有找到记录` („záznam nenalezen“) a Peek zobrazí „Waiting for HuaHan Logistics“ a kontroluje dál. Pokud HuaHan číslo nezná ani po dvou dnech a nic jiného na něj neodpovědělo, Peek zobrazí „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Zkontroluj číslo znak po znaku podle zprávy od prodejce: `HHW`, dvě písmena, deset číslic, `YQ`. Pokud se ani po pár dnech nic neobjeví, zeptej se prodejce, zda balík skutečně odeslal.
+**Číslo nenalezeno.** Pokud HuaHan o čísle žádný záznam nemá, jeho sledování odpoví `没有找到记录` („záznam nenalezen“) a Peek zobrazí „Waiting for HuaHan Logistics“ a kontroluje dál. Pokud HuaHan číslo nezná ani po dvou dnech a nic jiného na něj neodpovědělo, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech. Zkontroluj číslo znak po znaku podle zprávy od prodejce: `HHW`, dvě písmena, deset číslic, `YQ`. Pokud se ani po pár dnech nic neobjeví, zeptej se prodejce, zda balík skutečně odeslal.
 
 **Zaseknuto na `Shipment information received`.** Obchod zásilku zaregistroval, ale HuaHan ji ještě nenaskenoval. Zeptej se obchodu, kdy balík předal.
 

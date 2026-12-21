@@ -105,7 +105,7 @@ HuaHan trabaja para vendedores online y sus páginas no detallan si los tributos
 
 ## Paquete de HuaHan que no llega o seguimiento parado
 
-**Número no encontrado (`没有找到记录`).** Si HuaHan no tiene registro del código, su web responde `没有找到记录` («no se encontraron registros»); Peek muestra «Esperando a HuaHan Logistics» y sigue consultando. Si pasados dos días ni HuaHan ni otra fuente reconocen el número, aparece «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.» Revisa carácter por carácter (`HHW`, dos letras, diez dígitos, `YQ`) frente al mensaje del vendedor.
+**Número no encontrado (`没有找到记录`).** Si HuaHan no tiene registro del código, su web responde `没有找到记录` («no se encontraron registros»); Peek muestra «Esperando a HuaHan Logistics» y sigue consultando. Si pasados dos días ni HuaHan ni otra fuente reconocen el número, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. Revisa carácter por carácter (`HHW`, dos letras, diez dígitos, `YQ`) frente al mensaje del vendedor.
 
 **Parado en `Shipment information received`.** El comercio generó el envío, pero HuaHan aún no ha escaneado la mercancía en su almacén. Pregunta al vendedor cuándo la entregó.
 

@@ -75,7 +75,7 @@ A WanbExpress leolvasásai Kínából kifelé, a vámon át egy helyi fuvarozói
 
 ## A WanbExpress csomag nem érkezik meg vagy elakadt a követés
 
-**A szám nem található.** Ha a WanbExpress követője nem ismeri a számot, a Peek a „Waiting for WanbExpress” üzenetet mutatja és tovább ellenőriz. Ha a WanbExpress két nappal később sem ismeri a számot és más sem válaszolt rá, a Peek a következőt mutatja: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Ellenőrizd a számot az eladó üzenete alapján karakterről karakterre: WNB, két betű, tíz számjegy, YQ. Ha néhány nap után sem történik semmi, kérdezd meg az eladót, valóban feladta-e a csomagot.
+**A szám nem található.** Ha a WanbExpress követője nem ismeri a számot, a Peek a „Waiting for WanbExpress” üzenetet mutatja és tovább ellenőriz. Ha a WanbExpress két nappal később sem ismeri a számot és más sem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik. Ellenőrizd a számot az eladó üzenete alapján karakterről karakterre: WNB, két betű, tíz számjegy, YQ. Ha néhány nap után sem történik semmi, kérdezd meg az eladót, valóban feladta-e a csomagot.
 
 **Elakadt a `Shipping Order Created.` vagy a `Parcel Data Received` állapotnál.** A webáruház lefoglalta a küldeményt, de a WanbExpress még nem olvasta le a csomagot. Kérdezd meg a boltot, mikor adta át a csomagot.
 

@@ -105,7 +105,7 @@ A HuaHan presta serviços aos vendedores online e as suas páginas não indicam 
 
 ## Encomenda HuaHan atrasada, parada ou não encontrada
 
-**Número não encontrado (`没有找到记录`).** Enquanto a HuaHan não tiver registo do código, o seu rastreador responde `没有找到记录` («nenhum registo encontrado»); o Peek mostra «À espera de HuaHan Logistics» e continua a verificar. Se ao fim de dois dias nem a HuaHan nem outra fonte reconhecerem o número, surge «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.» Confirme cada carácter (`HHW`, duas letras, dez algarismos, `YQ`) na mensagem do vendedor.
+**Número não encontrado (`没有找到记录`).** Enquanto a HuaHan não tiver registo do código, o seu rastreador responde `没有找到记录` («nenhum registo encontrado»); o Peek mostra «À espera de HuaHan Logistics» e continua a verificar. Se ao fim de dois dias nem a HuaHan nem outra fonte reconhecerem o número, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Confirme cada carácter (`HHW`, duas letras, dez algarismos, `YQ`) na mensagem do vendedor.
 
 **Parada em `Shipment information received`.** A loja registou o envio, mas a HuaHan ainda não leu fisicamente a encomenda no armazém. Pergunte ao vendedor quando entregou o pacote.
 

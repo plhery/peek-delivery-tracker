@@ -81,7 +81,7 @@ Tentativas de entrega, avisos de ausência e pontos de retirada seguem as regras
 
 ## Pacote da JS Express que não chega ou rastreamento parado
 
-**"未获取到任何数据,请提供有效单号!"** A página em inglês da JS Express responde essa frase em chinês quando não reconhece o código ("nenhum dado encontrado, informe um número de rastreamento válido"). `No track data for now!` significa que ainda não há leituras. O Peek mostra "Aguardando JS Express" em ambos os casos e segue verificando. Se a JS Express continuar sem reconhecer o código após dois dias e nenhuma outra fonte responder por ele, o Peek exibe "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." Revise o código caractere por caractere; se nada surgir após alguns dias, pergunte ao vendedor se o pacote foi mesmo postado.
+**"未获取到任何数据,请提供有效单号!"** A página em inglês da JS Express responde essa frase em chinês quando não reconhece o código ("nenhum dado encontrado, informe um número de rastreamento válido"). `No track data for now!` significa que ainda não há leituras. O Peek mostra "Aguardando JS Express" em ambos os casos e segue verificando. Se a JS Express continuar sem reconhecer o código após dois dias e nenhuma outra fonte responder por ele, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Revise o código caractere por caractere; se nada surgir após alguns dias, pergunte ao vendedor se o pacote foi mesmo postado.
 
 **Parado em `Electronic notification of order creation received.`** A JS Express ainda não coletou o pacote. Pergunte à loja quando ele foi entregue à transportadora.
 

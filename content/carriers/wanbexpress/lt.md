@@ -75,7 +75,7 @@ WanbExpress nuskaitymai seka siuntą iš Kinijos, per muitinę ir iki vietinio v
 
 ## WanbExpress siunta neatvyksta arba sekimas sustojo
 
-**Numeris nerastas.** Jei WanbExpress sekimo sistema nežino numerio, Peek rodo „Waiting for WanbExpress“ ir toliau tikrina. Jei po dviejų dienų WanbExpress vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek rodo „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Patikrinkite numerį pagal pardavėjo žinutę simbolis po simbolio: WNB, dvi raidės, dešimt skaitmenų, YQ. Jei po kelių dienų nieko neatsiranda, paklauskite pardavėjo, ar siunta tikrai buvo išsiųsta.
+**Numeris nerastas.** Jei WanbExpress sekimo sistema nežino numerio, Peek rodo „Waiting for WanbExpress“ ir toliau tikrina. Jei po dviejų dienų WanbExpress vis dar nežino numerio ir niekas kitas į jį neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Patikrinkite numerį pagal pardavėjo žinutę simbolis po simbolio: WNB, dvi raidės, dešimt skaitmenų, YQ. Jei po kelių dienų nieko neatsiranda, paklauskite pardavėjo, ar siunta tikrai buvo išsiųsta.
 
 **Užstrigo ties `Shipping Order Created.` arba `Parcel Data Received`.** Parduotuvė užregistravo siuntą, bet WanbExpress jos dar nenuskaitė. Paklauskite parduotuvės, kada ji perdavė siuntą vežėjui.
 

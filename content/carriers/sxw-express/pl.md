@@ -58,7 +58,7 @@ Strona SXW Express wymienia dostawy od drzwi do drzwi `DDU/DDP` oraz lokalne dor
 
 **Widnieje tylko `Parcel Data Received` albo `The electronic cargo information has been received`.** Sprzedawca utworzył zlecenie, ale paczka nie została jeszcze zeskanowana. Jeśli przez kilka dni nic się nie zmienia, zapytaj sprzedawcę, czy faktycznie przekazał towar.
 
-**„Oczekiwanie na przewoźnika SXW Express”.** Dopóki SXW wykazuje zamówienie bez realnych skanów (albo wyłącznie z etapami zapisanymi z wyprzedzeniem) i usługi śledzenia również nic nie zwracają, Peek utrzymuje status „Oczekiwanie na przewoźnika SXW Express”. Jeżeli natomiast strona SXW odpowiada, że w ogóle nie zna takiego numeru, i żaden serwis śledzenia go nie odnajduje, po dwóch dniach Peek wyświetla: „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.”
+**„Oczekiwanie na przewoźnika SXW Express”.** Dopóki SXW wykazuje zamówienie bez realnych skanów (albo wyłącznie z etapami zapisanymi z wyprzedzeniem) i usługi śledzenia również nic nie zwracają, Peek utrzymuje status „Oczekiwanie na przewoźnika SXW Express”. Jeżeli natomiast strona SXW odpowiada, że w ogóle nie zna takiego numeru, i żaden serwis śledzenia go nie odnajduje, po dwóch dniach Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 **`Customs declaration completed`.** To odprawa eksportowa w Chinach przed wylotem samolotu („W transporcie”), a nie zatrzymanie na granicy w twoim kraju.
 

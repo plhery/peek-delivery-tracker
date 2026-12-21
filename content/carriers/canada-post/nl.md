@@ -116,7 +116,7 @@ Lange vluchten, controles door de CBSA-douane en weekenden laten vaak pauzes tus
 
 ### Waarom kunnen Canada Post of Peek mijn trackingnummer niet vinden?
 
-Canada Post geeft hetzelfde antwoord of een nummer nu onbekend, nog niet gescand, nog in het buitenland, ouder dan een jaar of zonder tracking is, dus Peek toont "Waiting for Canada Post" terwijl het wacht op de eerste scan. Geeft Canada Post twee dagen later nog steeds dat antwoord en heeft geen andere bron geantwoord, dan toont Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Controleer elk cijfer: bij een 16-cijferig nummer is het laatste cijfer een controlecijfer, en bij een postnummer is dat het laatste cijfer vóór `CA`.
+Canada Post geeft hetzelfde antwoord of een nummer nu onbekend, nog niet gescand, nog in het buitenland, ouder dan een jaar of zonder tracking is, dus Peek toont "Waiting for Canada Post" terwijl het wacht op de eerste scan. Geeft Canada Post twee dagen later nog steeds dat antwoord en heeft geen andere bron geantwoord, dan meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen. Controleer elk cijfer: bij een 16-cijferig nummer is het laatste cijfer een controlecijfer, en bij een postnummer is dat het laatste cijfer vóór `CA`.
 
 ### Hoe lang bewaart Canada Post een pakket na een afhaalbericht of in een pakketkluis?
 

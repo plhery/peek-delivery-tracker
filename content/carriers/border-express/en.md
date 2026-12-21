@@ -46,7 +46,7 @@ This page gives no rules for delivery attempts, cards, safe drop, collecting fro
 
 ## Border Express parcel not updating, lost or delivered but not received
 
-**Number not found.** Until Border Express's tracker lists the number, a parcel filed under Border Express shows "Waiting for Border Express", and Peek keeps checking. If Border Express still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and Peek from then on checks it daily, and weekly once a week has passed since you added it. Check the number against the shop's email: 8 digits, or 4 letters and 5 to 8 digits. If nothing comes after a few days, ask the shop whether the parcel was really sent.
+**Number not found.** Until Border Express's tracker lists the number, a parcel filed under Border Express shows "Waiting for Border Express", and Peek keeps checking. If Border Express still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link. Check the number against the shop's email: 8 digits, or 4 letters and 5 to 8 digits. If nothing comes after a few days, ask the shop whether the parcel was really sent.
 
 **Stuck on "Label created".** Border Express has the parcel's details but no dated scan yet. Its tracker may show `Picked Up` without a time, which Peek leaves out, so look there first. If it still says only `Shipment Data Received`, ask the shop when it handed the parcel over.
 

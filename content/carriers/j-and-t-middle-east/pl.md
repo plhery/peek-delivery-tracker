@@ -36,7 +36,7 @@ Oto nagłówki rozpoznawane bezpośrednio przez Peek:
 | `Abnormal Parcel` | Bezpośrednio po `Delivering` oznacza nieudaną próbę doręczenia na tej trasie; w innym miejscu sygnalizuje problem, którego powód widnieje w zdaniu poniżej w wyszukiwarce J&T. | „Próba doręczenia” po `Delivering`, inaczej „Wymaga uwagi” |
 | `Signed` | Skan podpisu po trasie kuriera: doręczono pod wskazany adres (zdanie pod spodem w serwisie J&T podaje, kto podpisał odbiór). | „Dostarczona” |
 
-Pozostałe nagłówki Peek przypisuje na podstawie słów (np. próbę doręczenia jako „Próba doręczenia”, zwrot jako „Zwrócona nadawcy”); nagłówek, którego Peek nie umie przypisać, zostawia paczkę na już osiągniętym etapie. Dopóki J&T nie zna numeru lub zwraca go bez skanów, widać „Oczekiwanie na przewoźnika J&T Express Middle East”; jeśli po dwóch dniach J&T nadal nie zna numeru i żaden inny przewoźnik nie odpowie, Peek wyświetli: „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.”
+Pozostałe nagłówki Peek przypisuje na podstawie słów (np. próbę doręczenia jako „Próba doręczenia”, zwrot jako „Zwrócona nadawcy”); nagłówek, którego Peek nie umie przypisać, zostawia paczkę na już osiągniętym etapie. Dopóki J&T nie zna numeru lub zwraca go bez skanów, widać „Oczekiwanie na przewoźnika J&T Express Middle East”; jeśli po dwóch dniach J&T nadal nie zna numeru i żaden inny przewoźnik nie odpowie, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 
 ## Doręczenie J&T w Arabii Saudyjskiej, ZEA i Kuwejcie
 

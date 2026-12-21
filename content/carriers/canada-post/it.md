@@ -91,7 +91,7 @@ Mentre tieni il pacco aperto sullo schermo o nel giorno di consegna con notifich
 
 ### Perché Peek mostra «In attesa di Canada Post»?
 
-Canada Post restituisce la stessa risposta sia per un numero non ancora scansionato sia per uno inesistente o scaduto (oltre un anno). Se dopo due giorni nessuna fonte risponde, Peek mostra «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.» e passa a controllare una volta al giorno, poi una volta a settimana trascorsa una settimana dall'aggiunta. Controlla la cifra di controllo finale (o quella prima di `CA`).
+Canada Post restituisce la stessa risposta sia per un numero non ancora scansionato sia per uno inesistente o scaduto (oltre un anno). Se dopo due giorni nessuna fonte risponde, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire. In un account Peek, il numero viene poi ricontrollato solo 3 e 7 giorni dopo l'aggiunta, e non più dopo 14 giorni, a meno che non si aggiorni il pacco manualmente o non se ne apra il link. Controlla la cifra di controllo finale (o quella prima di `CA`).
 
 ### Chi consegna in Italia o in Svizzera un pacco partito con Canada Post?
 

@@ -104,7 +104,7 @@ A Shouwu követője nem adja meg a futár nevét vagy számát azon túl, ami es
 
 ## A Shouwu csomag nem érkezik meg vagy elakadt a követés
 
-**`Not Found`.** A Shouwu négy okot ad: még nem vette át a csomagot, még nem olvasta be, rossz a szám, vagy a csomagot olyan régen adták fel, hogy a követése már eltűnt. Közlése szerint a feldolgozás általában néhány napot vesz igénybe. A Peek „Waiting for Shouwu International” feliratot mutat és tovább ellenőriz. Ha két nappal később a Shouwu még mindig nem ismeri a számot és semmi más nem válaszolt rá, a Peek ezt írja: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.” Ellenőrizd a számot karakterről karakterre; ha néhány nap múlva sem jelenik meg semmi, kérdezd az eladót.
+**`Not Found`.** A Shouwu négy okot ad: még nem vette át a csomagot, még nem olvasta be, rossz a szám, vagy a csomagot olyan régen adták fel, hogy a követése már eltűnt. Közlése szerint a feldolgozás általában néhány napot vesz igénybe. A Peek „Waiting for Shouwu International” feliratot mutat és tovább ellenőriz. Ha két nappal később a Shouwu még mindig nem ismeri a számot és semmi más nem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik. Ellenőrizd a számot karakterről karakterre; ha néhány nap múlva sem jelenik meg semmi, kérdezd az eladót.
 
 **Elakadt a `Preparing`, `Shipment information received` vagy `Carrier received the shipment` lépésnél.** A Shouwunál még nincs a csomag, vagy még nem indította el a raktárából. Kérdezd az eladót, mikor adta át.
 

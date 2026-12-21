@@ -65,7 +65,7 @@ Viimeistä osuutta varten ECMS kertoo tekevänsä yhteistyötä "luotettavien pa
 
 ## ECMS Express -paketti ei saavu tai seuranta on jumissa
 
-**"We could not find a shipment for this tracking number."** ECMS:n seuranta ei tunne numeroa: syynä on näppäilyvirhe tai se, ettei kauppa ole vielä lähettänyt tietoja ECMS:lle. Peek näyttää "Waiting for ECMS Express" ja jatkaa tarkistamista. Tarkista numero; jos mitään ei tule muutaman päivän kuluttua, kysy myyjältä, onko paketti varmasti lähetetty. Jos ECMS ei vieläkään tunne numeroa kahden päivän jälkeen eikä yksikään seurantapalvelu löydä sitä, Peek sanoo: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**"We could not find a shipment for this tracking number."** ECMS:n seuranta ei tunne numeroa: syynä on näppäilyvirhe tai se, ettei kauppa ole vielä lähettänyt tietoja ECMS:lle. Peek näyttää "Waiting for ECMS Express" ja jatkaa tarkistamista. Tarkista numero; jos mitään ei tule muutaman päivän kuluttua, kysy myyjältä, onko paketti varmasti lähetetty. Jos ECMS ei vieläkään tunne numeroa kahden päivän jälkeen eikä yksikään seurantapalvelu löydä sitä, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa.
 
 **Jumissa tilassa `Virtual Manifest has been received`.** ECMS:llä on tiedot, muttei pakettia. Kysy kaupalta, milloin se luovutti paketin.
 

@@ -86,7 +86,7 @@ Com a TSJY és normalmente tu o cliente, pois reservaste o envio. Assim, em caso
 
 **Artigos ainda não chegados ao armazém.** Antes de chegarem à TSJY, as compras viajam com as transportadoras chinesas das lojas: acompanha-as onde compraste. O site da TSJY diz que o seguimento começa quando o volume entra no armazém e decorre até ser assinado.
 
-**Nada para este número.** Para um código desconhecido, a página móvel da TSJY mostra `未找到相关的轨迹信息。` (sem informação de seguimento encontrada). Confirma se há erro de escrita. Aparece «À espera de TSJY» e o Peek continua a verificar. Se dois dias depois a TSJY continuar sem conhecer o número e nada mais responder, o Peek mostra «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.» e passa a verificar diariamente, e semanalmente após uma semana desde que a adicionaste.
+**Nada para este número.** Para um código desconhecido, a página móvel da TSJY mostra `未找到相关的轨迹信息。` (sem informação de seguimento encontrada). Confirma se há erro de escrita. Aparece «À espera de TSJY» e o Peek continua a verificar. Se dois dias depois a TSJY continuar sem conhecer o número e nada mais responder, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Numa conta Peek, o número só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de o ser ao fim de 14 dias, salvo se a encomenda for atualizada manualmente ou a sua ligação for aberta.
 
 **Parada no armazém.** Se os passos internos da TSJY pararem durante vários dias, pergunta ao apoio ao cliente.
 

@@ -81,7 +81,7 @@ Los intentos de entrega, avisos y puntos de recogida siguen las normas del trans
 
 ## Paquete de JS Express parado, en aduanas o que no llega
 
-**`未获取到任何数据,请提供有效单号!`** La página inglesa de JS Express responde esta frase en chino cuando no reconoce el código («no se han obtenido datos, facilite un número válido»). `No track data for now!` indica que aún no hay escaneos. En ambos casos, Peek muestra «Esperando a JS Express» y sigue comprobando. Si pasados dos días JS Express sigue sin conocer el número y ningún otro servicio responde por él, aparece «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.» Revisa el código carácter por carácter con el de la tienda; si en unos días no cambia nada, pregunta al vendedor si llegó a entregarlo.
+**`未获取到任何数据,请提供有效单号!`** La página inglesa de JS Express responde esta frase en chino cuando no reconoce el código («no se han obtenido datos, facilite un número válido»). `No track data for now!` indica que aún no hay escaneos. En ambos casos, Peek muestra «Esperando a JS Express» y sigue comprobando. Si pasados dos días JS Express sigue sin conocer el número y ningún otro servicio responde por él, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer. Revisa el código carácter por carácter con el de la tienda; si en unos días no cambia nada, pregunta al vendedor si llegó a entregarlo.
 
 **Parado en `Electronic notification of order creation received.`** JS Express aún no ha recogido el paquete en su almacén. Pregunta a la tienda cuándo lo entregó.
 

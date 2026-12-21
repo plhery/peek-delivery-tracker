@@ -64,7 +64,7 @@ Zodra je de vervoerder en zijn nummer kent, heeft zijn eigen tracking de lokale 
 
 ## DHLink-pakket wordt niet bijgewerkt, kwijt of bezorgd maar niet ontvangen
 
-**Niet gevonden.** Controleer het nummer bij je DHgate-bestelling en probeer het trackingnummer in plaats van het DHLink-nummer. Een lokaal nummer vindt niets op de pagina van DHLink: controleer dat bij die vervoerder. Heb je DHLink gekozen via "Change" voor een nummer dat DHLink niet kent, dan toont Peek "Waiting for DHLink" en blijft het controleren. Kent DHLink het nummer twee dagen later nog steeds niet en heeft niets anders ervoor geantwoord, dan toont Peek "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**Niet gevonden.** Controleer het nummer bij je DHgate-bestelling en probeer het trackingnummer in plaats van het DHLink-nummer. Een lokaal nummer vindt niets op de pagina van DHLink: controleer dat bij die vervoerder. Heb je DHLink gekozen via "Change" voor een nummer dat DHLink niet kent, dan toont Peek "Waiting for DHLink" en blijft het controleren. Kent DHLink het nummer twee dagen later nog steeds niet en heeft niets anders ervoor geantwoord, dan meldt Peek dat, met de toevoeging dat een pakket uit het buitenland er dagen over kan doen om te verschijnen.
 
 **Blijft hangen na de vlucht of douane.** Zoek naar een "Last Leg No." en controleer dat nummer bij die vervoerder, wiens scans mogelijk nieuwer zijn dan die van DHLink. Meer in [waarom tracking stopt met updaten](guide:tracking-not-updating) en [een pakket uit China volgen](guide:tracking-from-china) (in het Engels).
 

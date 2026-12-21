@@ -64,7 +64,7 @@ Odată ce cunoști curierul și numărul său, propria lui urmărire oferă deta
 
 ## Colet DHLink care nu se actualizează, pierdut sau marcat livrat dar lipsă
 
-**Negăsit.** Verifică numărul din comanda ta DHgate și încearcă numărul de urmărire în locul numărului DHLink. Un număr de ultim segment nu găsește nimic pe pagina DHLink: verifică-l la acel curier. Dacă ai ales DHLink cu „Change” pentru un număr pe care DHLink nu îl cunoaște, Peek arată „Waiting for DHLink” și continuă să verifice. Dacă DHLink tot nu cunoaște numărul două zile mai târziu și nimic altceva nu a răspuns pentru el, Peek afișează „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.”
+**Negăsit.** Verifică numărul din comanda ta DHgate și încearcă numărul de urmărire în locul numărului DHLink. Un număr de ultim segment nu găsește nimic pe pagina DHLink: verifică-l la acel curier. Dacă ai ales DHLink cu „Change” pentru un număr pe care DHLink nu îl cunoaște, Peek arată „Waiting for DHLink” și continuă să verifice. Dacă DHLink tot nu cunoaște numărul două zile mai târziu și nimic altceva nu a răspuns pentru el, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile.
 
 **Blocat după zbor sau vamă.** Caută un „Last Leg No.” și verifică-l la acel curier, ale cărui scanări pot fi mai noi decât ale DHLink. Mai multe în [de ce urmărirea nu se mai actualizează](guide:tracking-not-updating) și [urmărirea unui colet din China](guide:tracking-from-china).
 

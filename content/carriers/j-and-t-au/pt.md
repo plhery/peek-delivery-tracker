@@ -63,7 +63,7 @@ Como a loja escolheu a J&T, numa compra online contacta primeiro o vendedor.
 
 **Sem novas leituras há quatro dias.** Uma encomenda em «Aceite pela transportadora» ou «Em trânsito» sem novidades durante quatro dias recebe no Peek o aviso «Sem atualizações há quatro dias» e a ligação «Pede ajuda a J&T Express Australia» ([porque é que o seguimento não atualiza](guide:tracking-not-updating)).
 
-**Ainda sem seguimento.** Um código que a J&T ainda não conhece mostra «À espera de J&T Express Australia». Se ao fim de dois dias nada tiver respondido, o Peek apresenta «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.» e passa a verificar diariamente e, após uma semana, semanalmente.
+**Ainda sem seguimento.** Um código que a J&T ainda não conhece mostra «À espera de J&T Express Australia». Se ao fim de dois dias nada tiver respondido, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer. Numa conta Peek, o número só volta a ser verificado 3 e 7 dias depois de adicionado, e deixa de o ser ao fim de 14 dias, salvo se a encomenda for atualizada manualmente ou a sua ligação for aberta.
 
 **Dada como entregue mas ausente, perdida ou danificada.** Abre a ligação da fotografia no SMS da J&T, verifica a entrada, familiares e vizinhos e avisa a loja e a J&T (que utiliza estes registos para averiguar pacotes extraviados, danificados ou entregues por engano, embora o site não defina indemnizações diretas para destinatários): pede reembolso ou reenvio à loja ou marketplace ([entregue mas não recebida](guide:delivered-not-received), [encomenda perdida](guide:lost-parcel), [encomenda danificada](guide:damaged-parcel)).
 

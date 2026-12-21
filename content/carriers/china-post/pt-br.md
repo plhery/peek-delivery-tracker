@@ -71,7 +71,7 @@ Tentativas de entrega, avisos de retirada e prazo de guarda na agência seguem a
 
 ## Rastreamento China Post parado, perdido ou devolvido
 
-**Sem movimentações ainda.** A China Post não exibe histórico antes da primeira leitura física; antes disso, a loja apenas gerou o código. Pergunte ao vendedor quando a postagem foi entregue. Enquanto isso, o Peek exibe "Aguardando China Post". Se após dois dias a China Post ainda não reconhecer o código e nenhum outro serviço responder, o Peek mostra "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda."
+**Sem movimentações ainda.** A China Post não exibe histórico antes da primeira leitura física; antes disso, a loja apenas gerou o código. Pergunte ao vendedor quando a postagem foi entregue. Enquanto isso, o Peek exibe "Aguardando China Post". Se após dois dias a China Post ainda não reconhecer o código e nenhum outro serviço responder, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer.
 
 **Sem atualização após sair da China.** Entre o embarque aéreo e a primeira leitura do correio nacional podem passar vários dias sem novidades. Consulte o mesmo código no correio do seu país. Códigos iniciados por `U` podem não receber leituras no país de destino. Veja [por que o rastreamento para de atualizar](guide:tracking-not-updating) e [como rastrear encomendas da China](guide:tracking-from-china).
 

@@ -64,7 +64,7 @@ As regras do serviço expresso internacional da JD Logistics a partir da **China
 
 ## Encomenda da JD Logistics sem atualização, atrasada ou devolvida
 
-**Ainda sem resultados.** Se o rastreador da JD ainda não encontrar nada sob o número, confirma-o com o vendedor. O Peek mostra «À espera de JD Logistics» e continua a verificar; se ao fim de dois dias continuar desconhecido, surge «Ao fim de dois dias, a transportadora ainda não reconhece este número. Verifica-o, escolhe outra transportadora ou elimina a encomenda.».
+**Ainda sem resultados.** Se o rastreador da JD ainda não encontrar nada sob o número, confirma-o com o vendedor. O Peek mostra «À espera de JD Logistics» e continua a verificar; se ao fim de dois dias continuar desconhecido, o Peek indica-o e acrescenta que uma encomenda do estrangeiro pode demorar dias a aparecer.
 
 **Sem atualizações durante vários dias.** Quando uma encomenda em «Etiqueta criada», «Aceite pela transportadora» ou «Em trânsito» passa quatro dias sem novas leituras, o Peek assinala o dia da última leitura («Sem atualizações desde seg 12 out»), lembra que é habitual ficar sem novidades em voos longos, na alfândega ou ao fim de semana (ao fim de três semanas sem leituras, aconselha antes a falar com o vendedor) e mostra uma ligação «Pede ajuda a JD Logistics» para a página de contactos da JD (ou para a transportadora local quando uma parceira como a GOFO já assumiu a entrega). Uma encomenda que continua em «Etiqueta criada» não recebe nenhuma das duas notas: o Peek mostra «O remetente ainda não a entregou a JD Logistics.» Mais informações em [porque é que o seguimento não atualiza](guide:tracking-not-updating) e [seguir encomendas vindas da China](guide:tracking-from-china).
 

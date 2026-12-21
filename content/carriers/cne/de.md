@@ -73,7 +73,7 @@ Drei Subunternehmer-Codes von CNE ordnet Peek samt Transfernummer direkt einem P
 
 CNEs Auftraggeber sind die Händler: Kontaktiere bei Verspätung, Verlust, Schaden oder Rücksendung zuerst den Shop oder Marktplatz.
 
-**„Warten auf CNE Express“.** Meldet CNE, dass der Auftrag nicht existiert (`订单不存在`), zeigt Peek „Warten auf CNE Express“; kennt CNE die Nummer auch nach zwei Tagen nicht und antwortet kein Tracking-Dienst, erscheint: „Auch nach zwei Tagen kennt der Paketdienst diese Nummer nicht. Prüfe sie, wähle einen anderen Paketdienst oder lösche das Paket.“ Bei `Not delivered` (`未发送`) oder `Parcel Infomation Received` frag nach einigen Tagen beim Händler nach.
+**„Warten auf CNE Express“.** Meldet CNE, dass der Auftrag nicht existiert (`订单不存在`), zeigt Peek „Warten auf CNE Express“; kennt CNE die Nummer auch nach zwei Tagen nicht und antwortet kein Tracking-Dienst, weist Peek darauf hin und ergänzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht. Bei `Not delivered` (`未发送`) oder `Parcel Infomation Received` frag nach einigen Tagen beim Händler nach.
 
 **Vier Tage ohne Update.** Hat ein Paket unterwegs vier Tage keinen neuen Eintrag, nennt Peek den Tag des letzten Eintrags („Keine Aktualisierung seit Mo 12. Okt“) und zeigt den Hinweis auf Flüge, Zoll und Wochenenden (nach über drei Wochen ohne Neues rät er stattdessen, beim Verkäufer nachzufragen) sowie den Link „Hol dir Hilfe bei CNE Express“ zu CNEs Kontaktseite. Ein Paket, das noch auf „Etikett erstellt“ steht, bekommt weder den Hinweis noch den Link: Peek schreibt „Der Absender hat es noch nicht an CNE Express übergeben.“ Siehe [Warum sich das Tracking nicht aktualisiert](guide:tracking-not-updating) und [Pakete aus China verfolgen](guide:tracking-from-china).
 

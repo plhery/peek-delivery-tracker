@@ -62,7 +62,7 @@ Web SXW uvádza, že ponúka doručenie od dverí k dverám („DDU/DDP door-to-
 
 **Len `Parcel Data Received` alebo `货物电子信息已经收到`.** Predajca vytvoril zásielku, ale balík ešte nikto neoskenoval. Ak sa po niekoľkých dňoch nič nezmení, spýtaj sa predajcu, či ju naozaj odoslal.
 
-**„Waiting for SXW Express“.** Peek zatiaľ nemá potvrdený krok pre tvoje číslo: tracker SXW ho nepozná, nemá k nemu skenovania alebo drží len kroky zapísané vopred, a ani sledovacie služby nič nenašli. Peek ďalej kontroluje. Ak SXW zásielku eviduje bez skenovania alebo len s krokmi zapísanými vopred, ostáva „Waiting for SXW Express“. Ak číslo nepozná ani SXW, ani sledovacie služby, po dvoch dňoch sa zobrazí „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“ Porovnaj číslo so správou od predajcu: `SXW` a dvanásť číslic.
+**„Waiting for SXW Express“.** Peek zatiaľ nemá potvrdený krok pre tvoje číslo: tracker SXW ho nepozná, nemá k nemu skenovania alebo drží len kroky zapísané vopred, a ani sledovacie služby nič nenašli. Peek ďalej kontroluje. Ak SXW zásielku eviduje bez skenovania alebo len s krokmi zapísanými vopred, ostáva „Waiting for SXW Express“. Ak číslo nepozná ani SXW, ani sledovacie služby, Peek na to po dvoch dňoch upozorní a dodá, že sa zásielka zo zahraničia môže objaviť až po niekoľkých dňoch. Porovnaj číslo so správou od predajcu: `SXW` a dvanásť číslic.
 
 **`Customs declaration completed`.** Ide o vývozné vyhlásenie v Číne pred odletom, nie o slovenskú colnicu. Zásielka nie je zadržaná, preto Peek ukazuje „In transit“. Ak ťa neskôr vyzvú zaplatiť dovozné poplatky, pozri sprievodcu o [zásielkach na colnici](guide:customs) (po anglicky).
 

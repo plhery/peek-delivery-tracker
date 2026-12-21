@@ -65,7 +65,7 @@ Za zadnji del poti ECMS pravi, da sodeluje »z zanesljivimi lokalnimi prevozniki
 
 ## Paket ECMS Express ne prispe ali sledenje stoji
 
-**»We could not find a shipment for this tracking number.«** Sledenje ECMS te številke ne pozna: zatipk ali trgovina podatkov še ni poslala ECMS-u. Peek prikaže »Waiting for ECMS Express« in preverja naprej. Preverite številko; če po nekaj dneh ni ničesar, vprašajte prodajalca, ali je bil paket res poslan. Če ECMS po dveh dneh še vedno ne pozna številke in je ne najde niti nobena sledilna storitev, Peek zapiše: »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.«
+**»We could not find a shipment for this tracking number.«** Sledenje ECMS te številke ne pozna: zatipk ali trgovina podatkov še ni poslala ECMS-u. Peek prikaže »Waiting for ECMS Express« in preverja naprej. Preverite številko; če po nekaj dneh ni ničesar, vprašajte prodajalca, ali je bil paket res poslan. Če ECMS po dveh dneh še vedno ne pozna številke in je ne najde niti nobena sledilna storitev, Peek to sporoči in doda, da se paket iz tujine lahko pojavi šele čez nekaj dni.
 
 **Obstalo na `Virtual Manifest has been received`.** ECMS ima podatke, ne pa tudi paketa. Vprašajte trgovino, kdaj je predala paket.
 

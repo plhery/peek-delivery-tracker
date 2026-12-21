@@ -67,7 +67,7 @@ Jifan za prejemnike ne objavlja pravil o poskusih dostave, obvestilih ali prevze
 
 Stranke Jifana so podjetja, ki z njim pošiljajo pakete, ne vi. Pri zamujenem, izgubljenem, poškodovanem ali vrnjenem paketu se najprej obrnite na prodajalca ali spletno tržnico.
 
-**`查询不到` (ni mogoče najti).** Preverite številko zaradi tipkarske napake, vnesite jo z velikimi črkami in vprašajte prodajalca, če še vedno ne uspe. Paket prikazuje "Waiting for Jifan", Peek pa še naprej preverja. Če Jifan številke po dveh dneh še vedno ne pozna in zanjo ni odgovoril nihče drug, Peek prikaže: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (ni mogoče najti).** Preverite številko zaradi tipkarske napake, vnesite jo z velikimi črkami in vprašajte prodajalca, če še vedno ne uspe. Paket prikazuje "Waiting for Jifan", Peek pa še naprej preverja. Če Jifan številke po dveh dneh še vedno ne pozna in zanjo ni odgovoril nihče drug, Peek to sporoči in doda, da se paket iz tujine lahko pojavi šele čez nekaj dni.
 
 **Samo `Order information received`.** Jifan ima podatke o naročilu, ne pa paketa. Če nekaj dni ni ničesar novega, vprašajte prodajalca, ali je bil paket predan.
 

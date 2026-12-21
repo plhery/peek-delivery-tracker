@@ -67,7 +67,7 @@ Per i pacchi economici e i piccoli colli fino a 4,5 kg via aerea o via mare, Jif
 
 I clienti di Jifan sono le aziende mittenti nella Cina continentale, non i destinatari: per ritardi, smarrimenti, danni o resi contatta per primo il venditore o il marketplace.
 
-**`查询不到` (impossibile trovare).** Controlla eventuali errori di battitura, inserisci il numero in maiuscolo senza spazi e chiedi al venditore se continua a non comparire. Peek mostra «In attesa di Jifan» e prosegue le verifiche. Se dopo due giorni Jifan non riconosce ancora il numero e nessun altro servizio ha risposto, Peek avvisa: «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.»
+**`查询不到` (impossibile trovare).** Controlla eventuali errori di battitura, inserisci il numero in maiuscolo senza spazi e chiedi al venditore se continua a non comparire. Peek mostra «In attesa di Jifan» e prosegue le verifiche. Se dopo due giorni Jifan non riconosce ancora il numero e nessun altro servizio ha risposto, Peek lo segnala e aggiunge che un pacco dall'estero può impiegare giorni a comparire.
 
 **Solo `Order information received`.** Jifan ha ricevuto i dati dell'ordine ma non ancora il pacco fisico. Se non cambia nulla per diversi giorni, chiedi al venditore se ha consegnato la merce al corriere.
 

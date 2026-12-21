@@ -104,7 +104,7 @@ A `Has been given to local carrier` után a célország egyik szállítója kéz
 
 ## A HuaHan csomag nem érkezik meg vagy elakadt a követés
 
-**A szám nem található.** Amikor a HuaHannál nincs adat a számról, a nyomkövetője 没有找到记录 („nem található rekord”) választ ad, a Peek pedig „Waiting for HuaHan Logistics” feliratot mutat és tovább ellenőriz. Ha a HuaHan két nappal később sem ismeri a számot, és semmi más nem válaszolt rá, a Peek ezt mutatja: „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.”. Ellenőrizd a számot az eladó üzenete alapján karakterről karakterre: HHW, két betű, tíz számjegy, YQ. Ha néhány nap után sem jelenik meg semmi, kérdezd meg az eladót, valóban feladták-e a csomagot.
+**A szám nem található.** Amikor a HuaHannál nincs adat a számról, a nyomkövetője 没有找到记录 („nem található rekord”) választ ad, a Peek pedig „Waiting for HuaHan Logistics” feliratot mutat és tovább ellenőriz. Ha a HuaHan két nappal később sem ismeri a számot, és semmi más nem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik. Ellenőrizd a számot az eladó üzenete alapján karakterről karakterre: HHW, két betű, tíz számjegy, YQ. Ha néhány nap után sem jelenik meg semmi, kérdezd meg az eladót, valóban feladták-e a csomagot.
 
 **Elakadt a `Shipment information received` állapotnál.** A webáruház lefoglalta a szállítást, de a HuaHan még nem szkennelte be a csomagot. Kérdezd meg a webáruházat, mikor adta át a csomagot.
 

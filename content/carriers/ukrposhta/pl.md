@@ -79,7 +79,7 @@ Gdy dodasz przesyłkę Ukrposhta w Wielkiej Brytanii, Peek pyta pod tym samym nu
 
 ### Dlaczego mój numer śledzenia Ukrposhta nie działa?
 
-Porównaj go znak po znaku z numerem od nadawcy. 13-cyfrowe numery kończą się cyfrą kontrolną i Peek nie podpowiada Ukrposhta przy błędnej cyfrze. Jeśli numer jest poprawny, Ukrposhta może go jeszcze nie widzieć: pod Ukrposhta zobaczysz „Oczekiwanie na przewoźnika Ukrposhta”, podczas gdy Peek sprawdza dalej. Jeśli po dwóch dniach nadal go nie zna i nikt inny nie odpowiedział, Peek pokazuje „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.”, sprawdzając następnie raz dziennie, a po tygodniu raz w tygodniu. Jeśli przez kilka dni nic się nie zmienia, zapytaj nadawcę.
+Porównaj go znak po znaku z numerem od nadawcy. 13-cyfrowe numery kończą się cyfrą kontrolną i Peek nie podpowiada Ukrposhta przy błędnej cyfrze. Jeśli numer jest poprawny, Ukrposhta może go jeszcze nie widzieć: pod Ukrposhta zobaczysz „Oczekiwanie na przewoźnika Ukrposhta”, podczas gdy Peek sprawdza dalej. Jeśli po dwóch dniach nadal go nie zna i nikt inny nie odpowiedział, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Na koncie Peek numer jest potem sprawdzany ponownie tylko 3 i 7 dni po dodaniu, a po 14 dniach już nie, chyba że przesyłka zostanie odświeżona lub ktoś otworzy jej link. Jeśli przez kilka dni nic się nie zmienia, zapytaj nadawcę.
 
 ### Jak śledzić paczkę wysłaną na Ukrainę z zagranicy?
 

@@ -104,7 +104,7 @@ Shouwun seuranta ei anna kuriirin nimeä eikä numeroa sen lisäksi, mitä yksit
 
 ## Shouwu-paketti ei saavu tai seuranta jumissa
 
-**`Not Found`.** Shouwu antaa neljä syytä: se ei ole vielä vastaanottanut pakettia, ei ole vielä skannannut sitä, numero on väärä, tai paketti lähetettiin niin kauan sitten, että sen seuranta on poistunut. Käsittely kestää sen mukaan yleensä muutaman päivän. Peek näyttää "Waiting for Shouwu International" ja jatkaa tarkistamista. Jos Shouwu ei vieläkään tunne numeroa kahden päivän kuluttua eikä mikään muu palvelu ole vastannut siihen, Peek näyttää "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Tarkista numero merkki merkiltä; jos muutaman päivän jälkeen ei näy mitään, kysy myyjältä.
+**`Not Found`.** Shouwu antaa neljä syytä: se ei ole vielä vastaanottanut pakettia, ei ole vielä skannannut sitä, numero on väärä, tai paketti lähetettiin niin kauan sitten, että sen seuranta on poistunut. Käsittely kestää sen mukaan yleensä muutaman päivän. Peek näyttää "Waiting for Shouwu International" ja jatkaa tarkistamista. Jos Shouwu ei vieläkään tunne numeroa kahden päivän kuluttua eikä mikään muu palvelu ole vastannut siihen, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Tarkista numero merkki merkiltä; jos muutaman päivän jälkeen ei näy mitään, kysy myyjältä.
 
 **Jumissa tilassa `Preparing`, `Shipment information received` tai `Carrier received the shipment`.** Shouwulla ei vielä ole pakettia, tai se ei ole lähtenyt varastosta. Kysy myyjältä, milloin paketti luovutettiin.
 

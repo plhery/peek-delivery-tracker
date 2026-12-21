@@ -67,7 +67,7 @@ Nakon uvozne carine 17FEIA predaje paket prijevozniku koji ga vozi do vas. Peek 
 
 17FEIA radi za onoga tko je naručio pošiljku: prodavatelja ili posrednika kojeg ste koristili. Za paket koji kasni, izgubljen je, oštećen ili vraćen najprije se obratite njima.
 
-**Broj nije pronađen.** Za broj koji ne poznaje alat za praćenje 17FEIA ne prikazuje napredak. Paket prikazuje "Waiting for 17FEIA" i Peek nastavlja provjeravati. Ako 17FEIA ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek prikazuje "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Provjerite broj prema poruci o otpremi: FEI, dva slova, deset znamenki, YQ.
+**Broj nije pronađen.** Za broj koji ne poznaje alat za praćenje 17FEIA ne prikazuje napredak. Paket prikazuje "Waiting for 17FEIA" i Peek nastavlja provjeravati. Ako 17FEIA ni dva dana kasnije ne poznaje broj i ništa drugo nije odgovorilo za njega, Peek to javlja i dodaje da se paket iz inozemstva može pojaviti tek za nekoliko dana. Provjerite broj prema poruci o otpremi: FEI, dva slova, deset znamenki, YQ.
 
 **Zapelo na `The order has information pending customer confirmation.`** Ako ste koristili posrednika, provjerite svoj račun ili poruke ondje. Inače pitajte prodavatelja.
 

@@ -71,7 +71,7 @@ A ePost Global afirma manter parcerias postais e de última milha em seis contin
 
 ## Encomenda da ePost Global parada, extraviada ou devolvida
 
-**Nada ainda.** Quando o rastreador da ePost Global ainda não traz atualizações para o código, o Peek exibe "Aguardando ePost Global" e continua consultando. Confira o código: `EPG` mais 10 a 15 dígitos. Se após dois dias a ePost Global continuar sem reconhecer o código e nenhum serviço de rastreamento encontrá-lo, o Peek informa: "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." Se nada aparecer após alguns dias, confirme com a loja se o pacote realmente foi postado.
+**Nada ainda.** Quando o rastreador da ePost Global ainda não traz atualizações para o código, o Peek exibe "Aguardando ePost Global" e continua consultando. Confira o código: `EPG` mais 10 a 15 dígitos. Se após dois dias a ePost Global continuar sem reconhecer o código e nenhum serviço de rastreamento encontrá-lo, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Se nada aparecer após alguns dias, confirme com a loja se o pacote realmente foi postado.
 
 **Sem novidades após a transferência.** O parceiro já está com a encomenda e o rastreamento próprio dele pode estar mais adiantado que o da ePost Global. O Peek acompanha a encomenda por lá quando possível (veja abaixo); caso contrário, busque o nome e o código do parceiro na linha de transferência.
 

@@ -104,7 +104,7 @@ After `Has been given to local carrier`, a carrier in the destination country de
 
 ## HuaHan parcel not arriving or tracking stuck
 
-**Number not found.** When HuaHan has no record of the number, its tracker answers 没有找到记录 ("no record found"), and Peek shows "Waiting for HuaHan Logistics" and keeps checking. If HuaHan still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Check the number against the seller's message, character by character: HHW, two letters, ten digits, YQ. If nothing comes after a few days, ask the seller whether the parcel was really sent.
+**Number not found.** When HuaHan has no record of the number, its tracker answers 没有找到记录 ("no record found"), and Peek shows "Waiting for HuaHan Logistics" and keeps checking. If HuaHan still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. Check the number against the seller's message, character by character: HHW, two letters, ten digits, YQ. If nothing comes after a few days, ask the seller whether the parcel was really sent.
 
 **Stuck on `Shipment information received`.** The shop has booked the shipment, but HuaHan hasn't scanned the parcel yet. Ask the shop when it handed the parcel over.
 

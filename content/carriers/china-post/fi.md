@@ -71,7 +71,7 @@ Toimitusyritykset, noutoilmoitukset ja se, kuinka kauan paketti odottaa postitoi
 
 ## China Post -seuranta ei päivity, paketti kadonnut tai palautettu
 
-**Ei skannauksia vielä.** China Post ei näytä mitään ennen kuin se on skannannut paketin; sitä ennen kauppa on vasta tehnyt osoitekortin. Kysy kaupalta, milloin se luovutti paketin. Peek näyttää sillä välin "Waiting for China Post". Jos China Post ei näytä numerolle vieläkään mitään kahden päivän kuluttua eikä mikään muu ole vastannut siitä, Peek näyttää "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**Ei skannauksia vielä.** China Post ei näytä mitään ennen kuin se on skannannut paketin; sitä ennen kauppa on vasta tehnyt osoitekortin. Kysy kaupalta, milloin se luovutti paketin. Peek näyttää sillä välin "Waiting for China Post". Jos China Post ei näytä numerolle vieläkään mitään kahden päivän kuluttua eikä mikään muu ole vastannut siitä, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa.
 
 **Hiljaista Kiinasta lähdön jälkeen.** Lennon ja oman postisi ensimmäisen skannauksen välillä voi kulua päiviä ilman uutisia. Tarkista oman postisi seuranta samalla numerolla. U-kirjaimella alkava numero ei välttämättä koskaan saa skannauksia maassasi. Lisää oppaissa [miksi seuranta lakkaa päivittymästä](guide:tracking-not-updating) ja [paketin seuranta Kiinasta](guide:tracking-from-china).
 

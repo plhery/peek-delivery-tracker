@@ -64,7 +64,7 @@ Ko poznate dostavljavca in njegovo številko, ima njegovo lastno sledenje lokaln
 
 ## Pošiljka DHLink se ne posodablja, je izgubljena ali označena kot dostavljena, a manjka
 
-**Ni najdeno.** Preverite številko pri naročilu na DHgate in poskusite s številko za sledenje namesto številke DHLink. Številka zadnjega dela poti na strani DHLinka ne najde ničesar: preverite jo pri tem dostavljavcu. Če ste s »Change« izbrali DHLink za številko, ki je DHLink ne pozna, Peek prikaže »Waiting for DHLink« in preverja naprej. Če DHLink številke ne pozna niti dva dni pozneje in zanjo ni odgovoril nihče drug, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.«
+**Ni najdeno.** Preverite številko pri naročilu na DHgate in poskusite s številko za sledenje namesto številke DHLink. Številka zadnjega dela poti na strani DHLinka ne najde ničesar: preverite jo pri tem dostavljavcu. Če ste s »Change« izbrali DHLink za številko, ki je DHLink ne pozna, Peek prikaže »Waiting for DHLink« in preverja naprej. Če DHLink številke ne pozna niti dva dni pozneje in zanjo ni odgovoril nihče drug, Peek to sporoči in doda, da se paket iz tujine lahko pojavi šele čez nekaj dni.
 
 **Zataknjena po letu ali carini.** Poiščite »Last Leg No.« in jo preverite pri tem dostavljavcu, katerega skeniranja so lahko novejša od DHLinkovih. Več v [zakaj se sledenje neha posodabljati](guide:tracking-not-updating) in [sledenje pošiljke iz Kitajske](guide:tracking-from-china).
 

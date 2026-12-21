@@ -67,7 +67,7 @@ En su línea económica y en los paquetes pequeños de hasta 4,5 kg por aire o m
 
 Los clientes de Jifan son las empresas remitentes en China continental, no quien compra: ante retrasos, pérdidas, daños o devoluciones, acude primero al vendedor o a la plataforma donde hiciste el pedido.
 
-**`查询不到` (no se encuentra).** Comprueba que no haya erratas, escríbelo en mayúsculas y pregunta al vendedor si sigue fallando. Peek muestra «Esperando a Jifan» y continúa consultando. Si pasados dos días Jifan sigue sin reconocerlo y ningún otro servicio ha respondido, Peek avisa: «Tras dos días, el transportista sigue sin reconocer este número. Revísalo, elige otro transportista o elimina el paquete.»
+**`查询不到` (no se encuentra).** Comprueba que no haya erratas, escríbelo en mayúsculas y pregunta al vendedor si sigue fallando. Peek muestra «Esperando a Jifan» y continúa consultando. Si pasados dos días Jifan sigue sin reconocerlo y ningún otro servicio ha respondido, Peek lo indica y añade que un paquete del extranjero puede tardar días en aparecer.
 
 **Solo `Order information received`.** Jifan recibió los datos del envío, todavía no el paquete físico. Si pasan varios días sin novedades, consulta al vendedor si llegó a entregarlo.
 

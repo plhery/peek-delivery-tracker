@@ -86,7 +86,7 @@ W TSJY to zazwyczaj ty jesteś klientem, bo zleciłeś wysyłkę. Przy opóźnie
 
 **Towary jeszcze poza magazynem.** Zanim zakupy dotrą do TSJY, jadą z chińskimi kurierami sklepów: śledź je tam, gdzie kupiłeś. Strona TSJY podaje, że jej śledzenie zaczyna się po przyjęciu paczki w magazynie i trwa do podpisania odbioru.
 
-**Brak danych dla numeru.** Dla nieznanego numeru strona mobilna TSJY wyświetla `未找到相关的轨迹信息。` (nie znaleziono informacji o śledzeniu). Sprawdź literówki. Paczka pokazuje „Oczekiwanie na przewoźnika TSJY”, a Peek sprawdza dalej. Jeśli po dwóch dniach TSJY nadal nie zna numeru i nikt inny nie odpowiedział, Peek pokazuje „Po dwóch dniach przewoźnik nadal nie zna tego numeru. Sprawdź go, wybierz innego przewoźnika lub usuń przesyłkę.” i sprawdza odtąd codziennie, a po tygodniu od dodania raz w tygodniu.
+**Brak danych dla numeru.** Dla nieznanego numeru strona mobilna TSJY wyświetla `未找到相关的轨迹信息。` (nie znaleziono informacji o śledzeniu). Sprawdź literówki. Paczka pokazuje „Oczekiwanie na przewoźnika TSJY”, a Peek sprawdza dalej. Jeśli po dwóch dniach TSJY nadal nie zna numeru i nikt inny nie odpowiedział, Peek o tym informuje i dodaje, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach. Na koncie Peek numer jest potem sprawdzany ponownie tylko 3 i 7 dni po dodaniu, a po 14 dniach już nie, chyba że przesyłka zostanie odświeżona lub ktoś otworzy jej link.
 
 **Utknęła w magazynie.** Jeśli własne kroki TSJY zatrzymają się na kilka dni, zapytaj obsługę klienta.
 

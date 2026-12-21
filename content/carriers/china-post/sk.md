@@ -71,7 +71,7 @@ Pokusy o doručenie, oznámenia a dĺžka uloženia na pošte sa riadia pravidla
 
 ## Sledovanie China Post sa neaktualizuje, zásielka sa stratila alebo vrátila
 
-**Zatiaľ žiadne skeny.** China Post nezobrazí nič, kým zásielku nenaskenuje; predtým obchod iba vytvoril štítok. Opýtajte sa obchodu, kedy ju odovzdal. Peek medzitým zobrazuje „Waiting for China Post“. Ak China Post ani po dvoch dňoch k číslu nič neukáže a nič iné naň neodpovedalo, Peek zobrazí „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.“
+**Zatiaľ žiadne skeny.** China Post nezobrazí nič, kým zásielku nenaskenuje; predtým obchod iba vytvoril štítok. Opýtajte sa obchodu, kedy ju odovzdal. Peek medzitým zobrazuje „Waiting for China Post“. Ak China Post ani po dvoch dňoch k číslu nič neukáže a nič iné naň neodpovedalo, Peek na to upozorní a dodá, že sa zásielka zo zahraničia môže objaviť až po niekoľkých dňoch.
 
 **Ticho po odchode z Číny.** Medzi letom a prvým skenom vašej pošty môžu bez noviniek uplynúť celé dni. Skontrolujte sledovanie svojej pošty pod tým istým číslom. Číslo začínajúce na `U` nemusí vo vašej krajine získať žiadne skeny. Viac v [why tracking stops updating](guide:tracking-not-updating) a [tracking a parcel from China](guide:tracking-from-china) (v angličtine).
 

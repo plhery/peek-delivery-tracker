@@ -73,7 +73,7 @@ DayOne non pubblica regole per tentativi di consegna, avvisi o punti di ritiro: 
 
 DayOne rimanda al negozio. Il tracker avvisa che per logistica, smarrimenti, rimborsi e rispedizioni devi rivolgerti all’assistenza clienti del negozio da cui hai ordinato.
 
-**`Not found`.** DayOne non ha ancora nulla per quel numero. Verifica il codice: DOT e 16 cifre. Se è giusto, l’ordine potrebbe non essere ancora partito. Peek mostra «In attesa di DayOne» e continua a controllare. Se dopo due giorni DayOne non riconosce ancora il numero e nessun altro ha risposto, Peek mostra «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.» e da quel momento controlla una volta al giorno, poi una volta a settimana trascorsa una settimana dall’aggiunta. Se dopo qualche giorno non compare nulla, chiedi al negozio.
+**`Not found`.** DayOne non ha ancora nulla per quel numero. Verifica il codice: DOT e 16 cifre. Se è giusto, l’ordine potrebbe non essere ancora partito. Peek mostra «In attesa di DayOne» e continua a controllare. Se dopo due giorni DayOne non riconosce ancora il numero e nessun altro ha risposto, Peek lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire. In un account Peek, il numero viene poi ricontrollato solo 3 e 7 giorni dopo l’aggiunta, e non più dopo 14 giorni, a meno che non si aggiorni il pacco manualmente o non se ne apra il link. Se dopo qualche giorno non compare nulla, chiedi al negozio.
 
 **Solo `Info received` o `Order processed by shipper`.** Nessuno ha ancora scansionato il pacco. Se resta così per giorni, chiedi al negozio quando è partito.
 

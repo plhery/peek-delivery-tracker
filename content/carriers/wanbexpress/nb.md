@@ -75,7 +75,7 @@ WanbExpress' skanninger følger pakken ut av Kina, gjennom tollen og videre til 
 
 ## WanbExpress-pakke kommer ikke frem eller sporing står fast
 
-**Nummer ikke funnet.** Hvis WanbExpress' sporing ikke kjenner nummeret, viser Peek «Waiting for WanbExpress» og fortsetter å sjekke. Hvis WanbExpress fortsatt ikke kjenner nummeret to dager senere og ingenting annet har svart for det, viser Peek «After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.» Sjekk nummeret mot selgerens melding tegn for tegn: WNB, to bokstaver, ti sifre, YQ. Hvis ingenting kommer etter noen dager, spør selgeren om pakken virkelig ble sendt.
+**Nummer ikke funnet.** Hvis WanbExpress' sporing ikke kjenner nummeret, viser Peek «Waiting for WanbExpress» og fortsetter å sjekke. Hvis WanbExpress fortsatt ikke kjenner nummeret to dager senere og ingenting annet har svart for det, sier Peek fra og legger til at en pakke fra utlandet kan bruke flere dager på å dukke opp. Sjekk nummeret mot selgerens melding tegn for tegn: WNB, to bokstaver, ti sifre, YQ. Hvis ingenting kommer etter noen dager, spør selgeren om pakken virkelig ble sendt.
 
 **Står fast på `Shipping Order Created.` eller `Parcel Data Received`.** Butikken har bestilt sendingen, men WanbExpress har ikke skannet pakken ennå. Spør butikken når den leverte fra seg pakken.
 

@@ -65,7 +65,7 @@ Para o trecho final, a ECMS diz trabalhar com transportadoras locais confiáveis
 
 ## Pacote ECMS Express atrasado ou rastreamento parado
 
-**"We could not find a shipment for this tracking number."** O rastreador da ECMS não conhece o número: erro de digitação ou a loja ainda não enviou os dados. O Peek mostra "Aguardando ECMS Express" e continua verificando. Confira o número; se nada surgir após alguns dias, confirme com o vendedor se o envio foi feito. Se depois de dois dias a ECMS continuar sem reconhecer e nenhum serviço de rastreamento encontrar, o Peek exibe: "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda."
+**"We could not find a shipment for this tracking number."** O rastreador da ECMS não conhece o número: erro de digitação ou a loja ainda não enviou os dados. O Peek mostra "Aguardando ECMS Express" e continua verificando. Confira o número; se nada surgir após alguns dias, confirme com o vendedor se o envio foi feito. Se depois de dois dias a ECMS continuar sem reconhecer e nenhum serviço de rastreamento encontrar, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer.
 
 **Parado em `Virtual Manifest has been received`.** A ECMS tem apenas os dados, não o pacote. Pergunte à loja quando ela entregou o pacote à ECMS.
 

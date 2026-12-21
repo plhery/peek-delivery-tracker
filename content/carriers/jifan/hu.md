@@ -67,7 +67,7 @@ A Jifan nem tesz közzé szabályokat a címzettek számára a kézbesítési k�
 
 A Jifan ügyfelei azok a vállalkozások, amelyek csomagot adnak fel vele, nem Ön. Késő, elveszett, sérült vagy visszaküldött csomag esetén először az eladóval vagy a piactérrel vegye fel a kapcsolatot.
 
-**`查询不到` (nem található).** Ellenőrizze a számot elírás szempontjából, írja be nagybetűkkel, és kérdezze meg az eladót, ha továbbra sem működik. A csomag a "Waiting for Jifan" állapotot mutatja, és a Peek tovább ellenőrzi. Ha a Jifan két nappal később sem ismeri a számot, és más sem válaszolt rá, a Peek ezt jeleníti meg: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**`查询不到` (nem található).** Ellenőrizze a számot elírás szempontjából, írja be nagybetűkkel, és kérdezze meg az eladót, ha továbbra sem működik. A csomag a "Waiting for Jifan" állapotot mutatja, és a Peek tovább ellenőrzi. Ha a Jifan két nappal később sem ismeri a számot, és más sem válaszolt rá, a Peek ezt jelzi, és hozzáteszi, hogy egy külföldről érkező csomagnál napokba telhet, mire megjelenik.
 
 **Csak `Order information received`.** A Jifannál a rendelés adatai vannak meg, nem maga a csomag. Ha több napig nem érkezik új bejegyzés, kérdezze meg az eladót, átadták-e a csomagot.
 

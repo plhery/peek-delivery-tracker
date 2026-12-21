@@ -67,7 +67,7 @@ Po importo muitinės 17FEIA perduoda siuntą vežėjui, kuris ją pristato jums.
 
 17FEIA dirba tam, kas užsakė siuntimą: pardavėjui arba tarpininkui, kuriuo naudojotės. Dėl vėluojančios, dingusios, sugadintos ar grąžintos siuntos pirmiausia susisiekite su jais.
 
-**Numeris nerastas.** Nežinomam numeriui 17FEIA sekimo sistema nerodo jokios eigos. Siunta rodo "Waiting for 17FEIA", o Peek toliau tikrina. Jei po dviejų dienų 17FEIA vis dar nežino numerio ir niekas kitas dėl jo neatsakė, Peek parodo "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Patikrinkite numerį pagal išsiuntimo pranešimą: FEI, dvi raidės, dešimt skaitmenų, YQ.
+**Numeris nerastas.** Nežinomam numeriui 17FEIA sekimo sistema nerodo jokios eigos. Siunta rodo "Waiting for 17FEIA", o Peek toliau tikrina. Jei po dviejų dienų 17FEIA vis dar nežino numerio ir niekas kitas dėl jo neatsakė, Peek apie tai praneša ir priduria, kad siunta iš užsienio gali pasirodyti tik po kelių dienų. Patikrinkite numerį pagal išsiuntimo pranešimą: FEI, dvi raidės, dešimt skaitmenų, YQ.
 
 **Užstrigo ties `The order has information pending customer confirmation.`** Jei naudojotės tarpininku, patikrinkite savo paskyrą arba žinutes ten. Kitu atveju paklauskite pardavėjo.
 

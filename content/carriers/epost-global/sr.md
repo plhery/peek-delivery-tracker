@@ -71,7 +71,7 @@ ePost Global navodi da njegovi odnosi sa poštama i kuririma poslednje milje obu
 
 ## Paket ePost Global se ne ažurira, izgubljen je ili vraćen
 
-**Još ništa.** Kada alat za praćenje ePost Globala nema ažuriranja za broj, Peek prikazuje "Waiting for ePost Global" i nastavlja da proverava. Proverite broj: EPG i 10 do 15 cifara. Ako ePost Global ni posle dva dana ne poznaje broj i nijedan servis za praćenje ga takođe ne pronađe, Peek kaže: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Ako ništa ne stigne posle nekoliko dana, pitajte prodavnicu da li je paket zaista poslat.
+**Još ništa.** Kada alat za praćenje ePost Globala nema ažuriranja za broj, Peek prikazuje "Waiting for ePost Global" i nastavlja da proverava. Proverite broj: EPG i 10 do 15 cifara. Ako ePost Global ni posle dva dana ne poznaje broj i nijedan servis za praćenje ga takođe ne pronađe, Peek to javlja i dodaje da paket iz inostranstva može da se pojavi tek za nekoliko dana. Ako ništa ne stigne posle nekoliko dana, pitajte prodavnicu da li je paket zaista poslat.
 
 **Ništa novo posle primopredaje.** Partner ima paket i njegovo sopstveno praćenje može biti ispred ePost Globala. Peek tamo prati paket kad može (pogledajte ispod). Inače pronađite naziv i broj partnera u redu primopredaje.
 

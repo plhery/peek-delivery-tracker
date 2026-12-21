@@ -86,7 +86,7 @@ TSJY:n kohdalla asiakas olet yleensä sinä itse, koska varasit kuljetuksen. Ota
 
 **Tavarat eivät ole vielä varastolla.** Ennen kuin tavarasi saapuvat TSJY:lle, ne kulkevat verkkokauppojen käyttämien kiinalaisten kuriirien mukana: seuraa niitä siellä, mistä ostit ne. TSJY:n verkkosivuston mukaan sen seuranta alkaa, kun paketti saapuu sen varastoon, ja jatkuu siihen asti, kunnes se on kuitattu vastaanotetuksi.
 
-**Numerolle ei löydy tietoja.** Jos TSJY ei tunne numeroa, sen mobiilitulossivulla lukee `未找到相关的轨迹信息。` (seurantatietoja ei löytynyt). Tarkista kirjoitusvirheiden varalta. Paketin tilana näkyy "Waiting for TSJY", ja Peek jatkaa tarkistamista. Jos TSJY ei vieläkään tunne numeroa kahden päivän kuluttua eikä mikään muu palvelu ole vastannut siihen, Peek näyttää "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." ja tarkistaa paketin siitä eteenpäin päivittäin sekä viikoittain, kun lisäämisestä on kulunut viikko.
+**Numerolle ei löydy tietoja.** Jos TSJY ei tunne numeroa, sen mobiilitulossivulla lukee `未找到相关的轨迹信息。` (seurantatietoja ei löytynyt). Tarkista kirjoitusvirheiden varalta. Paketin tilana näkyy "Waiting for TSJY", ja Peek jatkaa tarkistamista. Jos TSJY ei vieläkään tunne numeroa kahden päivän kuluttua eikä mikään muu palvelu ole vastannut siihen, Peek kertoo siitä ja lisää, että voi kestää päiviä, ennen kuin ulkomailta tuleva paketti näkyy seurannassa. Peek-tilillä numero tarkistetaan sen jälkeen uudelleen vain 3 ja 7 päivän kuluttua lisäämisestä eikä enää 14 päivän jälkeen, ellei pakettia päivitetä manuaalisesti tai sen linkkiä avata.
 
 **Jumissa varastolla.** Jos TSJY:n omat vaiheet pysähtyvät useaksi päiväksi, ota yhteyttä sen asiakaspalveluun.
 

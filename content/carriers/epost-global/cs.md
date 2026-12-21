@@ -71,7 +71,7 @@ ePost Global uvádí, že jeho vztahy s poštami a dopravci poslední míle pokr
 
 ## Balík ePost Global se neaktualizuje, je ztracený nebo vrácený
 
-**Zatím nic.** Když sledování ePost Global k číslu nemá žádnou aktualizaci, Peek zobrazuje "Waiting for ePost Global" a dál kontroluje. Zkontrolujte číslo: EPG a 10 až 15 číslic. Pokud ePost Global číslo nezná ani po dvou dnech a nenajde ho žádná sledovací služba, Peek napíše: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Pokud ani po několika dnech nic nepřijde, zeptejte se obchodu, zda byl balík skutečně odeslán.
+**Zatím nic.** Když sledování ePost Global k číslu nemá žádnou aktualizaci, Peek zobrazuje "Waiting for ePost Global" a dál kontroluje. Zkontrolujte číslo: EPG a 10 až 15 číslic. Pokud ePost Global číslo nezná ani po dvou dnech a nenajde ho žádná sledovací služba, Peek na to upozorní a dodá, že se zásilka ze zahraničí může objevit až po několika dnech. Pokud ani po několika dnech nic nepřijde, zeptejte se obchodu, zda byl balík skutečně odeslán.
 
 **Nic nového po předání.** Balík má partner a jeho vlastní sledování může být před ePost Global napřed. Peek tam balík sleduje, kdykoli může (viz níže). Jinak najděte název a číslo partnera na řádku o předání.
 

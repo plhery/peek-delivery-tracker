@@ -104,7 +104,7 @@ Etter `Has been given to local carrier` leverer en transportør i mottakerlandet
 
 ## HuaHan-pakke kommer ikke frem eller sporingen står fast
 
-**Nummer ikke funnet.** Når HuaHan ikke har noen registrering for nummeret, svarer sporeren 没有找到记录 («ingen registrering funnet»), og Peek viser «Waiting for HuaHan Logistics» og fortsetter å sjekke. Hvis HuaHan fremdeles ikke kjenner nummeret to dager senere og ingenting annet har svart for det, viser Peek «After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.». Sjekk nummeret mot selgerens melding tegn for tegn: HHW, to bokstaver, ti sifre, YQ. Hvis ingenting dukker opp etter noen dager, spør selgeren om pakken virkelig ble sendt.
+**Nummer ikke funnet.** Når HuaHan ikke har noen registrering for nummeret, svarer sporeren 没有找到记录 («ingen registrering funnet»), og Peek viser «Waiting for HuaHan Logistics» og fortsetter å sjekke. Hvis HuaHan fremdeles ikke kjenner nummeret to dager senere og ingenting annet har svart for det, sier Peek fra og legger til at en pakke fra utlandet kan bruke flere dager på å dukke opp. Sjekk nummeret mot selgerens melding tegn for tegn: HHW, to bokstaver, ti sifre, YQ. Hvis ingenting dukker opp etter noen dager, spør selgeren om pakken virkelig ble sendt.
 
 **Står fast på `Shipment information received`.** Butikken har bestilt forsendelsen, men HuaHan har ikke skannet pakken ennå. Spør butikken når den leverte pakken fra seg.
 

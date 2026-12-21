@@ -65,7 +65,7 @@ Pour le dernier kilomètre (*Final Mile Delivery*), ECMS indique sur sa page *Pa
 
 ## Colis ECMS Express bloqué, en retard ou non reçu
 
-**« We could not find a shipment for this tracking number. »** Le traceur d'ECMS ne connaît pas encore ce numéro (erreur de saisie ou commande pas encore transmise par le marchand) : Peek affiche « En attente de ECMS Express » et continue de vérifier. Si ECMS ne reconnaît toujours pas le numéro au bout de deux jours et qu'aucun service de suivi ne le trouve non plus, Peek affiche : « Après deux jours, le transporteur ne connaît toujours pas ce numéro. Vérifie-le, choisis un autre transporteur ou supprime le colis. »
+**« We could not find a shipment for this tracking number. »** Le traceur d'ECMS ne connaît pas encore ce numéro (erreur de saisie ou commande pas encore transmise par le marchand) : Peek affiche « En attente de ECMS Express » et continue de vérifier. Si ECMS ne reconnaît toujours pas le numéro au bout de deux jours et qu'aucun service de suivi ne le trouve non plus, Peek l'indique et précise qu'un colis venu de l'étranger peut mettre plusieurs jours à apparaître.
 
 **Bloqué sur `Virtual Manifest has been received`.** ECMS a reçu l'annonce électronique, pas le colis physique. Demande à la boutique quand elle a remis ta commande.
 

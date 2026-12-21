@@ -71,7 +71,7 @@ ePost Global says its postal and final-mile carrier relationships span six conti
 
 ## ePost Global parcel not updating, lost or returned
 
-**Nothing yet.** When ePost Global's tracker has no update for the number, Peek shows "Waiting for ePost Global" and keeps checking. Check the number: EPG and 10 to 15 digits. If ePost Global still doesn't know the number after two days and no tracking service finds it either, Peek says: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." If nothing comes after a few days, ask the shop whether the parcel was really sent.
+**Nothing yet.** When ePost Global's tracker has no update for the number, Peek shows "Waiting for ePost Global" and keeps checking. Check the number: EPG and 10 to 15 digits. If ePost Global still doesn't know the number after two days and no tracking service finds it either, Peek says so and adds that a parcel from abroad can take days to show up. If nothing comes after a few days, ask the shop whether the parcel was really sent.
 
 **Nothing new after the handover.** The partner has the parcel, and its own tracking may be ahead of ePost Global's. Peek follows the parcel there when it can (see below). Otherwise, find the partner's name and number in the handover line.
 

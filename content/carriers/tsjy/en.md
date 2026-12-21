@@ -86,7 +86,7 @@ With TSJY you are usually the customer: you booked the shipment. So for a late, 
 
 **Goods not at the warehouse yet.** Before your goods reach TSJY, they travel with the shops' couriers in China: track them where you bought them. TSJY's tracking starts when a parcel reaches its warehouse, its site says, and runs until it is signed for.
 
-**Nothing for the number.** For a number it doesn't know, TSJY's results page on a phone says `未找到相关的轨迹信息。` (no tracking information found). Check for a typo. The parcel shows "Waiting for TSJY" and Peek keeps checking. If TSJY still doesn't know the number two days later and nothing else has answered for it, Peek shows "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." and Peek from then on checks it daily, and weekly once a week has passed since you added it.
+**Nothing for the number.** For a number it doesn't know, TSJY's results page on a phone says `未找到相关的轨迹信息。` (no tracking information found). Check for a typo. The parcel shows "Waiting for TSJY" and Peek keeps checking. If TSJY still doesn't know the number two days later and nothing else has answered for it, Peek says so and adds that a parcel from abroad can take days to show up. In a Peek account, the number is then checked again 3 and 7 days after it was added; checks stop after 14 days unless you refresh the parcel or open its link.
 
 **Stuck in the warehouse.** If TSJY's own steps stop for several days, ask its customer service.
 

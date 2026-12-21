@@ -65,7 +65,7 @@ For the last leg, ECMS says it partners "with trusted local carriers". Its track
 
 ## ECMS Express parcel not arriving or tracking stuck
 
-**"We could not find a shipment for this tracking number."** ECMS's tracker doesn't know the number: a typo, or the shop hasn't sent ECMS the details yet. Peek shows "Waiting for ECMS Express" and keeps checking. Check the number; if nothing comes after a few days, ask the seller whether the parcel was really sent. If ECMS still doesn't know the number after two days and no tracking service finds it either, Peek says: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."
+**"We could not find a shipment for this tracking number."** ECMS's tracker doesn't know the number: a typo, or the shop hasn't sent ECMS the details yet. Peek shows "Waiting for ECMS Express" and keeps checking. Check the number; if nothing comes after a few days, ask the seller whether the parcel was really sent. If ECMS still doesn't know the number after two days and no tracking service finds it either, Peek says so and adds that a parcel from abroad can take days to show up.
 
 **Stuck on `Virtual Manifest has been received`.** ECMS has the details, not the parcel. Ask the shop when it handed the parcel over.
 

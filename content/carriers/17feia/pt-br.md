@@ -67,7 +67,7 @@ Após o desembaraço aduaneiro de importação, a 17FEIA repassa o volume à tra
 
 A 17FEIA presta serviço a quem contratou o frete: o vendedor ou seu redirecionador. Em caso de atraso, extravio, dano ou devolução, fale com eles primeiro.
 
-**Código não encontrado.** Quando não conhece o número, o rastreador da 17FEIA não mostra histórico. O pacote fica em "Aguardando 17FEIA" e o Peek continua verificando. Se após dois dias nem a 17FEIA nem outro serviço responderem, o Peek avisa: "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." Confira o formato na mensagem de envio: `FEI`, duas letras, dez dígitos e `YQ`.
+**Código não encontrado.** Quando não conhece o número, o rastreador da 17FEIA não mostra histórico. O pacote fica em "Aguardando 17FEIA" e o Peek continua verificando. Se após dois dias nem a 17FEIA nem outro serviço responderem, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Confira o formato na mensagem de envio: `FEI`, duas letras, dez dígitos e `YQ`.
 
 **Parado em `The order has information pending customer confirmation.`** Se você usou um redirecionador, confira sua conta ou mensagens por lá; caso contrário, fale com o vendedor.
 

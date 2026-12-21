@@ -65,7 +65,7 @@ Le condizioni di servizio dell’espresso internazionale di JD Logistics dalla *
 
 ## Pacco JD Logistics fermo, in ritardo o restituito
 
-**Ancora nessun risultato.** Se il tracker di JD non trova ancora nulla sotto il codice, verificalo con il venditore. Peek mostra «In attesa di JD Logistics» e continua a controllare; se dopo due giorni il numero resta sconosciuto, compare «Dopo due giorni il corriere non riconosce ancora questo numero. Controllalo, scegli un altro corriere o elimina il pacco.».
+**Ancora nessun risultato.** Se il tracker di JD non trova ancora nulla sotto il codice, verificalo con il venditore. Peek mostra «In attesa di JD Logistics» e continua a controllare; se dopo due giorni il numero resta sconosciuto, Peek lo segnala e aggiunge che un pacco dall’estero può impiegare giorni a comparire.
 
 **Nessuna novità da giorni.** Quando una spedizione ancora su «Etichetta creata», «Preso in carico» o «In transito» non riceve scansioni da quattro giorni, Peek segnala il giorno dell'ultima scansione («Nessun aggiornamento da lun 12 ott»), ricorda che le pause sono frequenti sui voli intercontinentali, in dogana o nel fine settimana (dopo tre settimane senza scansioni consiglia invece di contattare il venditore) e aggiunge il link «Chiedi aiuto a JD Logistics» verso la pagina contatti di JD (oppure verso il corriere locale quando un partner come GOFO è già subentrato). Una spedizione ancora su «Etichetta creata» non riceve nessuno dei due messaggi: Peek scrive «Il mittente non l’ha ancora affidato a JD Logistics.» Vedi [perché il tracciamento non si aggiorna](guide:tracking-not-updating) e [tracciare un pacco dalla Cina](guide:tracking-from-china).
 

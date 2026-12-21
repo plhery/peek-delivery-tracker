@@ -104,7 +104,7 @@ O rastreador da Shouwu não exibe o nome nem o código da transportadora final a
 
 ## Encomenda Shouwu que não chega ou rastreamento parado
 
-**`Not Found`.** A Shouwu cita quatro motivos: ainda não recebeu o pacote, ainda não o escaneou, o código está errado ou o envio é tão antigo que o rastreamento expirou. Ela diz que o processamento costuma levar alguns dias. O Peek exibe "Aguardando Shouwu International" e continua verificando. Se dois dias depois a Shouwu ainda não reconhecer o código e nenhum outro serviço responder, o Peek exibe: "Depois de dois dias, a transportadora ainda não reconhece este código. Confira o código, escolha outra transportadora ou exclua a encomenda." Confira caractere por caractere; se nada surgir após alguns dias, fale com o vendedor.
+**`Not Found`.** A Shouwu cita quatro motivos: ainda não recebeu o pacote, ainda não o escaneou, o código está errado ou o envio é tão antigo que o rastreamento expirou. Ela diz que o processamento costuma levar alguns dias. O Peek exibe "Aguardando Shouwu International" e continua verificando. Se dois dias depois a Shouwu ainda não reconhecer o código e nenhum outro serviço responder, o Peek avisa e acrescenta que uma encomenda do exterior pode levar dias para aparecer. Confira caractere por caractere; se nada surgir após alguns dias, fale com o vendedor.
 
 **Parada em `Preparing`, `Shipment information received` ou `Carrier received the shipment`.** A Shouwu ainda não está com o pacote ou não o despachou do armazém. Pergunte ao vendedor quando foi entregue.
 

@@ -75,7 +75,7 @@ Skeniranja WanbExpressa spremljajo paket iz Kitajske, skozi carino in do lokalne
 
 ## Paket WanbExpress ne pride ali se je sledenje ustavilo
 
-**Številka ni najdena.** Če sledilnik WanbExpressa številke ne pozna, Peek prikaže »Waiting for WanbExpress« in preverja naprej. Če WanbExpress številke še vedno ne pozna dva dni pozneje in zanjo ni odgovoril nihče drug, Peek prikaže »After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.« Preverite številko v sporočilu prodajalca znak za znakom: WNB, dve črki, deset števk, YQ. Če po nekaj dneh ni ničesar, vprašajte prodajalca, ali je bil paket res poslan.
+**Številka ni najdena.** Če sledilnik WanbExpressa številke ne pozna, Peek prikaže »Waiting for WanbExpress« in preverja naprej. Če WanbExpress številke še vedno ne pozna dva dni pozneje in zanjo ni odgovoril nihče drug, Peek to sporoči in doda, da se paket iz tujine lahko pojavi šele čez nekaj dni. Preverite številko v sporočilu prodajalca znak za znakom: WNB, dve črki, deset števk, YQ. Če po nekaj dneh ni ničesar, vprašajte prodajalca, ali je bil paket res poslan.
 
 **Ustavljeno pri `Shipping Order Created.` ali `Parcel Data Received`.** Trgovina je naročila pošiljko, toda WanbExpress paketa še ni skeniral. Vprašajte trgovino, kdaj je paket predala.
 

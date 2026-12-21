@@ -69,7 +69,7 @@ updated: 2026-11-23
 
 ## 万邦速达包裹不更新、卡关或没收到怎么办
 
-- **查不到单号。** 如果万邦系统暂无记录，Peek 会显示「等待 WanbExpress 更新」并继续查询；若两天后仍查不到，Peek 会提示「两天过去了，快递公司仍查不到这个单号。请检查单号、更换快递公司，或删除这个包裹。」，请核对 17 位 `WNB…YQ` 单号。
+- **查不到单号。** 如果万邦系统暂无记录，Peek 会显示「等待 WanbExpress 更新」并继续查询；若两天后仍查不到，Peek 会说明这一点，并提示境外包裹可能要过几天才会显示。请核对 17 位 `WNB…YQ` 单号。
 - **一直停在 `Shipping Order Created.` 或 `Parcel Data Received`。** 卖家已下单但万邦还没扫入实件，请向卖家确认交货时间。
 - **停在 `Parcel arrives at Airport, Parcel Arrival` 之后。** 可能正在目的国进口清关。根据 [欧盟委员会海关改革说明](https://taxation-customs.ec.europa.eu/customs/eu-customs-reform_en)，发往德国、意大利等欧盟国家的境外网购包裹，自 2026 年 7 月 1 日起对 150 欧元以内包裹按每类商品收 3 欧元关税，自 2026 年 11 月 1 日起无论价值多少均按每类商品另收 2 欧元欧盟统一处理费。如收到缴税通知，请参阅 [包裹海关扣留与清关指南](guide:customs)；长时间停滞请告知卖家，另见 [物流为什么停止更新](guide:tracking-not-updating)。
 - **在 `Custom clearance completed` 后没下文。** 包裹已移交或正移交当地尾程快递，当地快递网站可能更新更快。请去 `tracking.wanbexpress.com` 查尾程快递与单号，或直接问卖家。

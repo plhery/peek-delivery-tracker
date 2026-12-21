@@ -71,7 +71,7 @@ ePost Global spune că relațiile sale cu poștele și curierii de livrare final
 
 ## Colet ePost Global fără actualizări, pierdut sau returnat
 
-**Încă nimic.** Când trackerul ePost Global nu are nicio actualizare pentru număr, Peek afișează "Waiting for ePost Global" și continuă verificările. Verifică numărul: EPG și 10 până la 15 cifre. Dacă ePost Global tot nu cunoaște numărul după două zile și niciun serviciu de urmărire nu îl găsește, Peek spune: "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel." Dacă nu apare nimic după câteva zile, întreabă magazinul dacă coletul a fost expediat cu adevărat.
+**Încă nimic.** Când trackerul ePost Global nu are nicio actualizare pentru număr, Peek afișează "Waiting for ePost Global" și continuă verificările. Verifică numărul: EPG și 10 până la 15 cifre. Dacă ePost Global tot nu cunoaște numărul după două zile și niciun serviciu de urmărire nu îl găsește, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile. Dacă nu apare nimic după câteva zile, întreabă magazinul dacă coletul a fost expediat cu adevărat.
 
 **Nimic nou după predare.** Partenerul are coletul, iar propria lui urmărire poate fi înaintea celei a ePost Global. Peek urmărește coletul acolo când poate (vezi mai jos). Altfel, caută numele și numărul partenerului în linia de predare.
 

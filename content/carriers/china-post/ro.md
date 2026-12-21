@@ -71,7 +71,7 @@ Tentativele de livrare, avizele și cât timp așteaptă un colet la oficiul po�
 
 ## Urmărire China Post blocată, colet pierdut sau returnat
 
-**Încă fără scanări.** China Post nu arată nimic până nu scanează coletul; înainte de asta, magazinul a creat doar eticheta. Întreabă magazinul când a predat coletul. Între timp Peek arată „Waiting for China Post”. Dacă China Post tot nu arată nimic pentru acest număr după două zile și nicio altă sursă nu a răspuns, Peek afișează „After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.”
+**Încă fără scanări.** China Post nu arată nimic până nu scanează coletul; înainte de asta, magazinul a creat doar eticheta. Întreabă magazinul când a predat coletul. Între timp Peek arată „Waiting for China Post”. Dacă China Post tot nu arată nimic pentru acest număr după două zile și nicio altă sursă nu a răspuns, Peek anunță acest lucru și adaugă că un colet din străinătate poate apărea abia după câteva zile.
 
 **Liniște după ce a plecat din China.** Între zbor și prima scanare a poștei tale pot trece zile fără noutăți. Verifică urmărirea propriei tale poște cu același număr. Un număr care începe cu U este posibil să nu primească niciodată scanări în țara ta. Mai multe în [de ce se oprește urmărirea din actualizare (în engleză)](guide:tracking-not-updating) și [urmărirea unui colet din China (în engleză)](guide:tracking-from-china).
 

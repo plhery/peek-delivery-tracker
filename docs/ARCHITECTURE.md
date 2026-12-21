@@ -616,7 +616,8 @@ Key server modules:
     DHL eCommerce", "expédiée par Mondial Relay") files a number under it when its shape fits that carrier among others
     and the line names no other carrier and no group ("GLS", "DPD"); a carrier's own email keeps its own. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
     it and in one case, so no run cut out of a mailing tool's encoded value is one, and a host name after a tracking
-    word (a mailing tool's click domain) is none. A link whose number is part of a number the text prints, or holds
+    word (a mailing tool's click domain) is none, nor is a help page's name at a link's end ("track-your-parcel-2"), in a
+    text the server reads. A link whose number is part of a number the text prints, or holds
     it, names that parcel and adds none (Planzer prints `reference.shipment` and links the shipment): the printed
     number is read, with the link's carrier when the text named none. A line that opens with a long run of
     digits, or of capitals and digits ending in a digit (UPS's), glued to a capitalised word, as a pasted table's cells

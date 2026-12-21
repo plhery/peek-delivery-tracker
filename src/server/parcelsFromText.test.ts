@@ -21,6 +21,14 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read('Tracking ID: AB12CD34EF')).toEqual([]);
   });
 
+  it('reads no number from a help page\'s name after a tracking word in a link', () => {
+    expect(read('Questions ?\nhttps://www.example-post.be/fr/faq/tracking-de-votre-recommande-0?utm_source=mail', ['bpost'])).toEqual([]);
+    expect(read('Help: https://www.example.com/help/track-your-parcel-2')).toEqual([]);
+    expect(read('https://www.example.com/fr/tracking-de-votre-colis-12?x=1', ['bpost'])).toEqual([]);
+    // A carrier's number in its own tracking link is still read.
+    expect(read(`https://www.ups.com/track?tracknum=${UPS}`)).toEqual([`${UPS} ups`]);
+  });
+
   it('takes a labelled number as short as an order\'s from a shop\'s email only when it names a courier the number fits', () => {
     // Eight digits fit some couriers' shapes, and a shop's own shipment or order number.
     expect(read('Your pre-order has arrived and we have processed your order.\nShipment Number: 48291736')).toEqual([]);

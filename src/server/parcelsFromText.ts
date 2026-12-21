@@ -68,6 +68,12 @@ export type ParcelAddition =
  * ("01234567890128Example Shop", "1Z999AA10123456784Example Shop"). The number is read on its own line.
  */
 const GLUED_CELL = /^([ \t]*(?=(?:[A-Z]*\d){8})[0-9A-Z]{9,39}\d)(?=\p{Lu}\p{Ll}{2})/gmu;
+/**
+ * A page's name at a link's end, which the parser reads as a number after a tracking word in it: "your-parcel-2" in a
+ * carrier's help page "…/help/track-your-parcel-2". Words in small letters joined by hyphens, then a short number: no
+ * carrier writes its number so.
+ */
+const PAGE_NAME = /^\p{Ll}+(?:-\p{Ll}+)*-\d{1,3}$/u;
 /** A label that ends its line, as an email's plain text prints a table: "Sendungsnummer:" and the number below. */
 const LABEL_ENDING_ITS_LINE = /:[ \t]*(?:\r?\n[ \t]*){1,2}(?=\S)/g;
 /**
@@ -86,11 +92,11 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
 
 /**
  * The tracking numbers a text names: those a carrier claims with certainty, read as the Add sheet reads a pasted
- * message (`numbersInText`) with its guard that a shop's order number is never one, and after them those the
- * text's own label calls a tracking number though their shape proves no carrier (`labelledNumbersInText`). Each
- * once, at most MOST_NUMBERS_PER_TEXT, from the first MOST_TEXT_LENGTH of the text. A label alone on its line
- * names the number on the next, and a number glued to the next cell's words stands on its own (GLUED_CELL). A link
- * that names a printed number's parcel by another value adds nothing (`linkedNumbersOnce`).
+ * message (`numbersInText`) with its guards that a shop's order number is never one, nor a page's name a link ends
+ * with (PAGE_NAME), and after them those the text's own label calls a tracking number though their shape proves no
+ * carrier (`labelledNumbersInText`). Each once, at most MOST_NUMBERS_PER_TEXT, from the first MOST_TEXT_LENGTH of the
+ * text. A label alone on its line names the number on the next, and a number glued to the next cell's words stands on
+ * its own (GLUED_CELL). A link that names a printed number's parcel by another value adds nothing (`linkedNumbersOnce`).
  *
  * `carriers` are those the text's writer is, when it is a carrier's own email: a number whose shape proved no
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
@@ -102,7 +108,8 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  */
 export function trackingNumbersInText(text: string, carriers: readonly CarrierId[] = [], trust?: TextTrust): NumberInText[] {
   const read = readPart(text);
-  const certain = numbersInText(read).filter(({ normalized }) => nonTrackingShape(normalized)?.kind !== 'order');
+  const certain = numbersInText(read)
+    .filter(({ normalized, match }) => nonTrackingShape(normalized)?.kind !== 'order' && !PAGE_NAME.test(match.trackingNumber));
   const named = new Set(certain.map(({ normalized }) => normalized));
   const labelled = labelledNumbersInText(labelsJoined(read), trust)
     .filter((number) => trust || carriers.length || !unnamedShortNumber(number, read));

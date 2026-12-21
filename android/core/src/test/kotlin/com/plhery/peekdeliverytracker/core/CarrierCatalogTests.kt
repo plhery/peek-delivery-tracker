@@ -2,8 +2,10 @@ package com.plhery.peekdeliverytracker.core
 
 import com.plhery.peekdeliverytracker.core.api.ApiJson
 import com.plhery.peekdeliverytracker.core.api.CarrierData
+import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.CarrierPostcodeRefused
 import com.plhery.peekdeliverytracker.core.api.NumberRefusalRequest
 import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.PostcodeCountry
@@ -120,6 +122,30 @@ class CarrierCatalogTests {
             "https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=121239999999",
             catalog.trackingLinks(parcel, AppLanguage.Fr).first().url,
         )
+    }
+
+    @Test
+    fun carrierLinkFillsInTheDeliveryPostcodeWherePageReadsIt() {
+        // Synthetic number and postcodes.
+        fun link(postcode: String?, carrierData: CarrierData? = null) = catalog.trackingLinks(
+            parcel("12345678", "Example", CarrierId.MondialRelay, "2026-09-10T12:00:00Z", dpdPostcode = postcode, carrierData = carrierData),
+            AppLanguage.Fr,
+        ).first().url
+        val plain = "https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678"
+        assertEquals("$plain&codePostal=75001", link(" 75001 "))
+        assertEquals("$plain&codePostal=1234%20AB", link("1234 AB"))
+        assertEquals(plain, link(null))
+        // Not a postcode the carrier refused.
+        assertEquals(plain, link("75001", CarrierData(dpdPostcodeVerified = false)))
+        assertEquals(
+            plain,
+            link("75001", CarrierData(routing = CarrierDataRouting(postcodeRefused = CarrierPostcodeRefused(CarrierId.MondialRelay)))),
+        )
+        // Not under another number.
+        assertEquals(plain.replace("12345678", "87654321"), link("75001", CarrierData(activeTrackingNumber = "87654321")))
+        // A page that reads no postcode gets none.
+        val swiss = parcel("RA999999987CH", "Example", CarrierId.SwissPost, "2026-09-10T12:00:00Z", dpdPostcode = "8000")
+        assertFalse(catalog.trackingLinks(swiss, AppLanguage.En).first().url.contains("8000"))
     }
 
     @Test

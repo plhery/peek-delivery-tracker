@@ -118,6 +118,12 @@ extension Parcel {
         return dpdPostcode?.nonEmpty
     }
 
+    /// The postcode a link to the parcel's carrier fills in, where its page reads one: none once the carrier refused it.
+    var linkPostcode: String? {
+        guard carrierData?.dpdPostcodeVerified != false, refusedPostcode == nil else { return nil }
+        return dpdPostcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+    }
+
     /// The parcel's own postcode a tracking provider was sent and asked for one all the same (ParcelsApp's request),
     /// which its owner is asked to check; nil once they have changed it, until the next check answers.
     var providerRefusedPostcode: String? {

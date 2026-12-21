@@ -1397,11 +1397,14 @@ class CarrierCatalog private constructor(
                 carrier = parcel.activeTrackingCarrier,
                 trackingNumber = data.activeTrackingNumber?.nonEmpty ?: parcel.trackingNumber,
                 carrierData = null,
+                dpdPostcode = parcel.linkPostcode,
             )
             if (delivery.carrier != parcel.carrier || delivery.trackingNumber != parcel.trackingNumber) {
-                delivery = delivery.copy(trackingUrl = null)
+                delivery = delivery.copy(trackingUrl = null, dpdPostcode = null)
             }
-            val original = delivery.copy(carrier = originalCarrier, trackingNumber = originalNumber, trackingUrl = data.originalTrackingUrl)
+            val original = delivery.copy(
+                carrier = originalCarrier, trackingNumber = originalNumber, trackingUrl = data.originalTrackingUrl, dpdPostcode = null,
+            )
             val history = trackingLinks(original, language).map { it.copy(role = ParcelTrackingLink.Role.History) }
             return trackingLinks(delivery, language) + history
         }
@@ -1418,7 +1421,11 @@ class CarrierCatalog private constructor(
             val savedUrl = if (requiresAmazonAccount(carrier, number) || carrier == CarrierId.InternationalPost ||
                 obsoletePostNLLink || carrier != parcel.carrier || number != parcel.trackingNumber
             ) null else parcel.trackingUrl
-            val raw = savedUrl ?: renderTrackingUrl(definition.trackingUrlTemplate, carrier, number) ?: return emptyList()
+            // The postcode is the parcel's carrier's, for the parcel's own number.
+            val postcode = if (carrier == parcel.carrier && number == parcel.trackingNumber) parcel.linkPostcode else null
+            val raw = savedUrl
+                ?: renderTrackingUrl(definition.trackingUrlTemplate, carrier, number, definition.postcodeTrackingUrlTemplate, postcode)
+                ?: return emptyList()
             val url = localizedUrl(raw, carrier, language) ?: return emptyList()
             return listOf(
                 ParcelTrackingLink(carrier, definition.trackingSiteName ?: definition.displayName, url, ParcelTrackingLink.Role.Active),
@@ -2556,7 +2563,17 @@ class CarrierCatalog private constructor(
 
         private fun urlEncode(value: String): String = value.addingPercentEncoding(UrlComponents.URL_QUERY_ALLOWED)
 
-        private fun renderTrackingUrl(template: String?, carrier: CarrierId, trackingNumber: String): String? {
+        /** A postcode as `encodeURIComponent` writes it, so that it stays one value of the link. */
+        private val POSTCODE_ALLOWED = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.!~*'()".toSet()
+
+        /** The carrier's page for the number; with a postcode, the page that has it filled in, where the carrier has one. */
+        private fun renderTrackingUrl(
+            template: String?,
+            carrier: CarrierId,
+            trackingNumber: String,
+            postcodeTemplate: String? = null,
+            postcode: String? = null,
+        ): String? {
             if (carrier == CarrierId.AmazonLogistics) return amazonOrdersUrl(trackingNumber)
             if (carrier == CarrierId.AmazonShipping) return amazonShippingUrl(trackingNumber)
             val normalized = normalize(trackingNumber)
@@ -2613,7 +2630,9 @@ class CarrierCatalog private constructor(
             ) {
                 return "https://inpost.co.uk/tracking/result?parcel_code=${urlEncode(normalized)}"
             }
-            return template.replace("{trackingNumber}", urlEncode(linkNumber))
+            val code = postcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
+            val page = code?.let { postcodeTemplate?.replace("{postcode}", it.addingPercentEncoding(POSTCODE_ALLOWED)) } ?: template
+            return page.replace("{trackingNumber}", urlEncode(linkNumber))
         }
 
         private fun bundledDefinitions(): Map<CarrierId, CarrierDefinition> = try {

@@ -168,6 +168,8 @@ data class CarrierDefinition(
     val timezone: String,
     val tracking: Tracking,
     val trackingUrlTemplate: String? = null,
+    /** `trackingUrlTemplate` with the delivery postcode filled in as well, at `{postcode}`, where the page reads it. */
+    val postcodeTrackingUrlTemplate: String? = null,
     /** The carrier's page for typing a number in, linked when a parcel link hides the number. */
     val trackingSearchUrl: String? = null,
     /** The carrier's own help and contact page for someone receiving a parcel, linked once it stops moving. */

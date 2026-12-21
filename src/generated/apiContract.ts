@@ -1470,7 +1470,8 @@ export const CARRIER_CAPABILITIES = {
       "Punto Pack",
       "PuntoPack"
     ],
-    "helpUrl": "https://www.mondialrelay.fr/nous-contacter/"
+    "helpUrl": "https://www.mondialrelay.fr/nous-contacter/",
+    "postcodeTrackingUrlTemplate": "https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition={trackingNumber}&codePostal={postcode}"
   },
   "relais-colis": {
     "displayName": "Relais Colis",
@@ -5450,6 +5451,11 @@ export const CARRIER_CAPABILITIES = {
       },
       {
         "pattern": "^PH\\d{11}$",
+        "confidence": "low",
+        "checksum": "s10-serial"
+      },
+      {
+        "pattern": "^XA\\d{11}$",
         "confidence": "low",
         "checksum": "s10-serial"
       },

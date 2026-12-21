@@ -38,6 +38,35 @@ final class CarrierCatalogTests: XCTestCase {
             "https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=121239999999")
     }
 
+    func testCarrierLinkFillsInTheDeliveryPostcodeWherePageReadsIt() throws {
+        // Synthetic number and postcodes.
+        let base = Parcel(id: UUID(), trackingNumber: "12345678", label: "Example", carrier: .mondialRelay,
+            createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        func link(_ change: (inout Parcel) -> Void) throws -> String {
+            var parcel = base
+            change(&parcel)
+            return try XCTUnwrap(catalog.trackingLinks(for: parcel, language: .fr).first).url.absoluteString
+        }
+        let plain = "https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678"
+        XCTAssertEqual(try link { $0.dpdPostcode = " 75001 " }, "\(plain)&codePostal=75001")
+        XCTAssertEqual(try link { $0.dpdPostcode = "1234 AB" }, "\(plain)&codePostal=1234%20AB")
+        XCTAssertEqual(try link { _ in }, plain)
+        // Not a postcode the carrier refused.
+        XCTAssertEqual(try link { $0.dpdPostcode = "75001"; $0.carrierData = CarrierData(dpdPostcodeVerified: false) }, plain)
+        XCTAssertEqual(try link {
+            $0.dpdPostcode = "75001"
+            $0.carrierData = CarrierData(routing: CarrierDataRouting(postcodeRefused: CarrierPostcodeRefused(carrier: .mondialRelay)))
+        }, plain)
+        // Not under another number.
+        XCTAssertEqual(try link { $0.dpdPostcode = "75001"; $0.carrierData = CarrierData(activeTrackingNumber: "87654321") },
+            plain.replacingOccurrences(of: "12345678", with: "87654321"))
+        // A page that reads no postcode gets none.
+        var swiss = Parcel(id: UUID(), trackingNumber: "RA999999987CH", label: "Example", carrier: .swissPost,
+            createdAt: "2026-09-10T12:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        swiss.dpdPostcode = "8000"
+        XCTAssertFalse(try XCTUnwrap(catalog.trackingLinks(for: swiss, language: .en).first).url.absoluteString.contains("8000"))
+    }
+
     func testInPostUKNumbersOpenInPostUK() throws {
         func link(_ number: String) throws -> String {
             let parcel = Parcel(id: UUID(), trackingNumber: number, label: "Example", carrier: .inpost,

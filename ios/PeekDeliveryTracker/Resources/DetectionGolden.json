@@ -135357,6 +135357,19 @@
     ]
   },
   {
+    "input": "XA19999999980",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "la-poste",
+      "china-post"
+    ],
+    "asked": [
+      "china-post",
+      "la-poste"
+    ]
+  },
+  {
     "input": "XA547564856FR",
     "carrier": "la-poste",
     "confidence": "high",

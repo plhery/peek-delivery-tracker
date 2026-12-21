@@ -222,6 +222,8 @@ struct CarrierDefinition: Codable, Sendable {
     let timezone: String
     let tracking: Tracking
     let trackingURLTemplate: String?
+    /// `trackingURLTemplate` with the delivery postcode filled in as well, at `{postcode}`, where the page reads it.
+    var postcodeTrackingURLTemplate: String? = nil
     /// The carrier's page for typing a number in, linked when a parcel link hides the number.
     var trackingSearchURL: String? = nil
     /// The carrier's own help and contact page for someone receiving a parcel, linked once it stops moving.
@@ -235,6 +237,7 @@ struct CarrierDefinition: Codable, Sendable {
         case displayName, displayNames, aliases, countries, trackingSiteName, color, selectable, timezone, tracking
         case linkRules, detectionRules, hidesDestinationLeg
         case trackingURLTemplate = "trackingUrlTemplate"
+        case postcodeTrackingURLTemplate = "postcodeTrackingUrlTemplate"
         case trackingSearchURL = "trackingSearchUrl"
         case helpURL = "helpUrl"
     }
@@ -2041,11 +2044,16 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
             delivery.carrier = parcel.activeTrackingCarrier
             delivery.trackingNumber = parcel.carrierData?.activeTrackingNumber?.nonEmpty ?? parcel.trackingNumber
             delivery.carrierData = nil
-            if delivery.carrier != parcel.carrier || delivery.trackingNumber != parcel.trackingNumber { delivery.trackingURL = nil }
+            delivery.dpdPostcode = parcel.linkPostcode
+            if delivery.carrier != parcel.carrier || delivery.trackingNumber != parcel.trackingNumber {
+                delivery.trackingURL = nil
+                delivery.dpdPostcode = nil
+            }
             var original = delivery
             original.carrier = originalCarrier
             original.trackingNumber = originalNumber
             original.trackingURL = parcel.carrierData?.originalTrackingURL
+            original.dpdPostcode = nil
             let history = trackingLinks(for: original, language: language).map {
                 ParcelTrackingLink(carrier: $0.carrier, name: $0.name, url: $0.url, role: .history)
             }
@@ -2062,11 +2070,15 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
                 && savedPostNLURL?.path.hasPrefix("/details/") == true
             let savedURL = requiresAmazonAccount(carrier, trackingNumber: number) || carrier == .internationalPost || obsoletePostNLLink || carrier != parcel.carrier
                 || number != parcel.trackingNumber ? nil : parcel.trackingURL
+            // The postcode is the parcel's carrier's, for the parcel's own number.
+            let postcode = carrier == parcel.carrier && number == parcel.trackingNumber ? parcel.linkPostcode : nil
             guard let raw = savedURL
                     ?? Self.renderTrackingURL(
                         definition.trackingURLTemplate,
+                        postcodeTemplate: definition.postcodeTrackingURLTemplate,
                         carrier: carrier,
-                        trackingNumber: number
+                        trackingNumber: number,
+                        postcode: postcode
                     ),
                   let url = localizedURL(raw, carrier: carrier, language: language) else { return [] }
             return [ParcelTrackingLink(
@@ -3691,10 +3703,19 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         value.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed) ?? value
     }
 
+    /// A postcode as `encodeURIComponent` writes it, so that it stays one value of the link.
+    private static func postcodeEncode(_ value: String) -> String {
+        let kept = CharacterSet(charactersIn: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_.!~*'()")
+        return value.addingPercentEncoding(withAllowedCharacters: kept) ?? value
+    }
+
+    /// The carrier's page for the number; with a postcode, the page that has it filled in, where the carrier has one.
     private static func renderTrackingURL(
         _ template: String?,
+        postcodeTemplate: String? = nil,
         carrier: CarrierID,
-        trackingNumber: String
+        trackingNumber: String,
+        postcode: String? = nil
     ) -> String? {
         if carrier == .amazonLogistics { return amazonOrdersURL(trackingNumber).absoluteString }
         if carrier == .amazonShipping { return amazonShippingURL(trackingNumber).absoluteString }
@@ -3751,7 +3772,9 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
            normalized.range(of: "^(J?JD[0-9]{16}|8YDR[0-9]{9}|[0-9]{2}[A-Z]{3}[0-9]{7}A[0-9]{3})$", options: .regularExpression) != nil {
             return "https://inpost.co.uk/tracking/result?parcel_code=\(urlEncode(normalized))"
         }
-        return template.replacingOccurrences(
+        let code = postcode?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+        let page = code.flatMap { code in postcodeTemplate?.replacingOccurrences(of: "{postcode}", with: postcodeEncode(code)) } ?? template
+        return page.replacingOccurrences(
             of: "{trackingNumber}",
             with: urlEncode(linkNumber)
         )

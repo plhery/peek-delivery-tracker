@@ -848,6 +848,11 @@ describe('carrier detection', () => {
     expect(carrierRequirements('mondial-relay', barcode)).toEqual([]);
     expect(parcelTrackingLinks({ carrier: 'mondial-relay', trackingNumber: barcode })[0].url)
       .toBe('https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=121239999999');
+    // Its page fills in the parcel's delivery postcode, unless Mondial Relay refused it (synthetic number and postcode).
+    const eight = { carrier: 'mondial-relay' as const, trackingNumber: '12345678', dpdPostcode: '75001' };
+    expect(parcelTrackingLinks(eight)[0].url).toBe('https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678&codePostal=75001');
+    expect(parcelTrackingLinks({ ...eight, postcodeRefused: true })[0].url)
+      .toBe('https://www.mondialrelay.fr/suivi-de-colis/?numeroExpedition=12345678');
     expect(detectCarrierMatch('0'.repeat(26)).carrier).not.toBe('mondial-relay');
     for (const number of [barcode.slice(0, -1) + '5', barcode.slice(0, 14) + '1' + barcode.slice(15)]) {
       expect(detectCarrierMatch(number).carrier).not.toBe('mondial-relay');

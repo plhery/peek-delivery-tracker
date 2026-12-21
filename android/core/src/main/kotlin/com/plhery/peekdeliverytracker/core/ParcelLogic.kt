@@ -141,6 +141,13 @@ val Parcel.refusedPostcode: String?
         return dpdPostcode?.nonEmpty
     }
 
+/** The postcode a link to the parcel's carrier fills in, where its page reads one: none once the carrier refused it. */
+val Parcel.linkPostcode: String?
+    get() {
+        if (carrierData?.dpdPostcodeVerified == false || refusedPostcode != null) return null
+        return dpdPostcode?.trimmingWhitespacesAndNewlines()?.nonEmpty
+    }
+
 /**
  * The parcel's own postcode a tracking provider was sent and asked for one all the same (ParcelsApp's request), which
  * its owner is asked to check; null once they have changed it, until the next check answers.

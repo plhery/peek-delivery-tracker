@@ -112,6 +112,18 @@ describe('the shop a carrier\'s email names', () => {
     expect(shopNamedIn('Info', 'VOTRE COLIS EST EN ROUTE ET SERA LIVRÉ DEMAIN', post)).toBe('');
   });
 
+  it('reads a name on the next line where the text wraps, and none past a blank line or from a question', () => {
+    expect(shopNamedIn('Info', 'Bonjour,\nVotre colis\nExample Shop est en chemin.')).toBe('Example Shop');
+    expect(shopNamedIn('Info', 'Hello,\nYour parcel from\nExample Shop is on its way.')).toBe('Example Shop');
+    // A help section under a heading: what starts the next paragraph, or asks a question, names nobody.
+    expect(shopNamedIn('Info', 'Questions fréquentes sur votre colis\n\n\nQuand mon colis arrive-t-il ?\n\nSous 2 jours.', ['bpost'])).toBe('');
+    expect(shopNamedIn('Info', 'Le suivi de votre colis\n\nExample Point est ouvert le dimanche.')).toBe('');
+    expect(shopNamedIn('Info', 'Track your parcel\n\nExample Point is open on Sundays.')).toBe('');
+    expect(shopNamedIn('Info', 'Questions sur votre colis\nQuand mon colis arrive-t-il ?')).toBe('');
+    expect(shopNamedIn('Info', 'Help with your parcel\nWhen will my parcel arrive?')).toBe('');
+    expect(shopNamedIn('Info', 'Ihre Sendung\nWann kommt sie an?')).toBe('');
+  });
+
   it('reads the shop between the parcel the text calls yours and its number', () => {
     const notice = (line: string) => `Livraison de votre colis\nBonjour,\n${line}\nRéférence expéditeur\nExampleref`;
     expect(shopNamedIn('Livraison de votre colis EXAMPLE SHOP', notice('Votre colis EXAMPLE SHOP n° 09912345678901 est en route !'), ['DPD']))

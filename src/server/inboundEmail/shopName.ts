@@ -26,22 +26,28 @@ const YOUR_WORDS = String.raw`your|ihre?|votre|il\s+tuo|la\s+tua|tu|uw|deine?`;
 const PARCEL_FROM = new RegExp(String.raw`(?<![\p{L}])(?:${PARCEL_WORDS})\s+(?:${FROM_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /** "Your X shipment", "Ihre X-Sendung". */
 const YOUR_PARCEL = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}}?)[\s-]+(?:${PARCEL_WORDS})(?![\p{L}])`, 'giu');
+/**
+ * The space before a name in an email's text: a line break where the text wraps, but no blank line. A blank line ends
+ * a paragraph, and what starts the next one is no name ("Questions about your parcel", then "When will my parcel
+ * arrive?" under it).
+ */
+const SAME_PARAGRAPH = String.raw`(?=\s)[^\S\n]*\n?[^\S\n]*`;
 /** "Ihre Sendung von X ist unterwegs": in the email's text only a parcel called yours names its shop. */
-const YOUR_PARCEL_FROM = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?:${FROM_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+const YOUR_PARCEL_FROM = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?:${FROM_WORDS})${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /** "1234567890 von X wurde zugestellt": the shop right after the parcel's number. */
-const NUMBER_FROM = new RegExp(String.raw`\d{6,}\s+(?:${FROM_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
+const NUMBER_FROM = new RegExp(String.raw`\d{6,}\s+(?:${FROM_WORDS})${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}})`, 'giu');
 /**
  * "Votre colis X n° 12345678901234 est en route": the shop between the parcel and its number sign. Only "n°": before
  * "Nr." or "number" stands the number's own name ("Ihre Sendung Waybill Nr.").
  */
-const YOUR_PARCEL_NUMBER = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?!\s)(.{1,${MOST_NAME_LENGTH}}?)`
+const YOUR_PARCEL_NUMBER = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})${SAME_PARAGRAPH}(?!\s)(.{1,${MOST_NAME_LENGTH}}?)`
   + String.raw`\s+n[°º]\s*\p{N}`, 'giu');
 /**
  * "Votre colis Example est en chemin": the shop right after the parcel the text calls yours, before what the parcel
  * does. No digit between them: "Your shipment number 123 is on its way" names nobody.
  */
-const YOUR_PARCEL_DOES = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})\s+(?!\s)([^\d\n]{1,${MOST_NAME_LENGTH}}?)`
-  + String.raw`\s+(?:est|sera|a|n['’]a|arrive|arrivera|is|was|will|has|ist|wird|wurde|kommt|hat|è|sarà|ha|está|será|foi|wordt|komt)(?![\p{L}])`, 'giu');
+const YOUR_PARCEL_DOES = new RegExp(String.raw`(?<![\p{L}])(?:${YOUR_WORDS})\s+(?:${PARCEL_WORDS})${SAME_PARAGRAPH}(?!\s)([^\d\n]{1,${MOST_NAME_LENGTH}}?)`
+  + String.raw`${SAME_PARAGRAPH}(?:est|sera|a|n['’]a|arrive|arrivera|is|was|will|has|ist|wird|wurde|kommt|hat|è|sarà|ha|está|será|foi|wordt|komt)(?![\p{L}])`, 'giu');
 /** Words before a sender's label that make it a code's, not a name's: "Référence expéditeur", "N° de l'expéditeur". */
 const CODE_WORDS = String.raw`r[eé]f[eé]rence|r[eé]f\.?|referenz|referencia|refer[eê]ncia|riferimento|referentie|num[eé]ro|n[°º]|nr\.?|nummer|number`
   + String.raw`|code|codice|c[oó]digo|compte|konto|account|id`;
@@ -99,8 +105,13 @@ const AFTER_NAME = new Set([
   'ist', 'wird', 'wurde', 'wurden', 'hat', 'kommt', 'geht', 'durch', 'unterwegs', 'zugestellt', 'verzögert', 'inh', 'inhaber', 'inhaberin',
   'est', 'sera', 'a', 'arrive', 'livré', 'livrée', 'en', 'è', 'sarà', 'in', 'está', 'será', 'ha', 'foi', 'wordt', 'komt',
 ]);
-/** A first word that names nobody: "Paket von Ihrem Händler", "Colis de votre commande", "von Montag bis Freitag". */
+/**
+ * A first word that names nobody: "Paket von Ihrem Händler", "Colis de votre commande", "von Montag bis Freitag", and a
+ * question's, as a help section asks "When will my parcel arrive?" on the line under "Questions about your parcel".
+ */
 const NOT_A_NAME = new RegExp('^(?:ihr\\p{L}*|dein\\p{L}*|unser\\p{L}*|votre|vos|notre|nos|your|our|einem|einer|un|une|uno|una|an?|uns|ihnen|dir|vous|nous|you|us'
+  + '|quand|pourquoi|comment|combien|when|where|why|how|what|wann|warum|wieso|wie|wo|cu[aá]ndo|d[oó]nde|c[oó]mo|quando|perch[eé]'
+  + '|wanneer|waarom|hoe|kiedy|dlaczego|gdzie'
   + '|montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag|lundi|mardi|mercredi|jeudi|vendredi|samedi|dimanche'
   + '|monday|tuesday|wednesday|thursday|friday|saturday|sunday|heute|morgen|today|tomorrow)$', 'iu');
 /** A company's legal form, which nobody says: "Example Shop AG", "Example S.L.", "Example GmbH & Co. KG". */

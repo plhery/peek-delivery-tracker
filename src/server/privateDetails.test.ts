@@ -34,6 +34,23 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerScan(sorted, values)).toBe(sorted);
   });
 
+  it('leaves a phone number out of a scan\'s words, never a number that can be the parcel\'s', () => {
+    const read = (words: string) => viewerScan(scan('out_for_delivery', words))?.description;
+    for (const [words, shown] of [
+      ['快件正在派送中（快递员：张三，联系电话：13800000000）', '快件正在派送中（快递员：张三）'],
+      ['The courier is 【Jane Example，500000000】, please be patient.', 'The courier is 【Jane Example】, please be patient.'],
+      ['El mensajero Juan Ejemplo (5500000000) va en camino', 'El mensajero Juan Ejemplo va en camino'],
+      ['Kurir Budi 081200000000 sedang mengantar paket', 'Kurir Budi sedang mengantar paket'],
+      ['Courier Jane, phone +44 7700 900000, is on the way', 'Courier Jane, is on the way'],
+      ['Zustellung durch Max, Tel. (030) 1234567', 'Zustellung durch Max'],
+    ]) expect(read(words!)).toBe(shown);
+    for (const words of ['Handed to DHL 00340000000000000000', 'DPD 05000000000000 received', 'Order 123456789012 packed', 'AWB 176-12345675',
+      'Planned for 02.04.2026 10:00', 'Arrived 2026-04-02 18:00', 'Hotline 95311']) expect(read(words)).toBe(words);
+    // Words that were a number alone say nothing; the owner reads them.
+    expect(viewerScan(scan('out_for_delivery', 'Contact number: 09170000000'))).toBeNull();
+    expect(viewerStatusText('Out for delivery, 010-0000-0000', 'out_for_delivery')).toBe('Out for delivery');
+  });
+
   it('replaces a delivery\'s words without the common scan they were, which a reader of another language reads instead', () => {
     const template = { id: 'delivered_mailbox', language: 'de' };
     const reworded = viewerScan({ ...scan('delivered', 'Paket wurde hinterlegt in: Briefkasten'), template });

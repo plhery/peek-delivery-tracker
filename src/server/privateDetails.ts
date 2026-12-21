@@ -68,6 +68,27 @@ export function namesRecipient(text: string, values: readonly string[]): boolean
   return values.some((value) => lower.includes(value));
 }
 
+/** So many digits, together or in groups, that are the whole number. */
+const digits = (least: number, most: number) => String.raw`\d(?:[\s.-]?\d){${least - 1},${most - 1}}(?![\p{L}\d])`;
+/** The words that say a phone number follows, in the languages couriers' scans name one in. */
+const PHONE_LABEL = String.raw`(?:(?:联系|聯繫|聯絡)?(?:电话|電話|手机|手機)(?:号码|號碼)?`
+  + String.raw`|(?<!\p{L})(?:contact|(?:tele)?phone|mobile|cell|tel|telefon[oeu]?|tel[eé]fono|t[eé]l[eé]phone|tél|celular|m[oó]vil|handy|whats ?app|(?:no\.? ?)?hp)\.?(?:\s+(?:number|no\.?))?)`;
+/**
+ * A phone number in a scan's words: after such a word, with a country's prefix or an area's zero, a Chinese mobile, or
+ * the last thing in brackets. A longer number, or one with none of these, can be the parcel's.
+ */
+const PHONES = new RegExp([
+  String.raw`${PHONE_LABEL}\s*[:：]?\s*(?:\(\+?\d{1,4}\)\s?${digits(5, 12)}|\+?${digits(8, 15)})`,
+  String.raw`(?<![\p{L}\d.-])(?:\+${digits(8, 15)}|(?=\(?0[1-9])(?!\d\d[.-]\d{1,2}[.-](?:19|20)\d\d)(?:\(0\d{1,4}\)\s?${digits(5, 9)}|${digits(9, 12)})|1[3-9]\d{9}(?!\d))`,
+  String.raw`(?<=[(（【][^()（）【】]{0,60})(?<!\d)\d{9,11}(?=\s*[)）】])`,
+].map((phone) => String.raw`[\s,，;；:：]*${phone}`).join('|'), 'giu');
+
+/** Words without the phone numbers they give: a courier's or a pickup point's keeper's, which the parcel's owner can call. */
+function withoutPhones(text: string): string {
+  const cut = text.replace(PHONES, '');
+  return cut === text ? text : cut.replace(/\s*[(（【]\s*[)）】]/g, '').replace(/\s+(?=[.,，。])/g, '').trim();
+}
+
 /** A postcode no other country writes so, which names a street or a few doors: "ZZ9 9ZZ" in Britain, "X9X 9X9" in Canada. */
 const STREET_POSTCODE = /(?<![A-Z\d])(?:[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}|[A-Z]\d[A-Z] ?\d[A-Z]\d)(?![A-Z\d])/gi;
 /** Those whose shape another country's place can share, read only where the scan is in that country. */
@@ -125,7 +146,8 @@ export function withoutTemplate<T extends { template?: unknown }>(scan: T): T {
  * A scan as someone other than the parcel's owner reads it, as a shared link's viewers do. A delivery reads
  * VIEWER_DELIVERY_DESCRIPTION, since carriers word it with who took the parcel, where it was left or the
  * code it took; the common scan its words were (`template`) goes with them. Any other scan that names the recipient
- * or such a detail (`namesRecipient`) is left out, and so is a place that does, with the point it was found at. A
+ * or such a detail (`namesRecipient`) is left out, and so is a place that does, with the point it was found at. One
+ * that gives a phone number, as a courier's, loses the number (`withoutPhones`). A
  * place loses the postcode that leads to the recipient's street, and names the town (`withoutStreetPostcode`). The
  * owner reads every scan as the carrier wrote it.
  */
@@ -135,10 +157,12 @@ export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = 
   const shown = scan.location === null ? null : viewerPlace(scan.location, scan.place ?? null, values);
   const moved = shown !== null && shown.location !== scan.location;
   const reworded = delivered && scan.description !== VIEWER_DELIVERY_DESCRIPTION;
-  if (!reworded && !moved) return scan;
+  const description = delivered ? VIEWER_DELIVERY_DESCRIPTION : withoutPhones(scan.description);
+  if (!description) return null;
+  if (description === scan.description && !moved) return scan;
   return {
     ...(reworded ? withoutTemplate(scan) : scan),
-    ...(reworded ? { description: VIEWER_DELIVERY_DESCRIPTION } : {}),
+    description,
     ...(moved ? { location: shown.location, ...('place' in scan ? { place: shown.place } : {}) } : {}),
   };
 }
@@ -158,7 +182,7 @@ export function redactedScans<T extends Scan>(scans: readonly T[], stageWords: (
     ?? { ...withoutTemplate(scan), description: stageWords(scan.stage), location: null, ...('place' in scan ? { place: null } : {}) });
 }
 
-/** A carrier's status line as a viewer reads it: none for a delivered parcel, or one that names the recipient. */
+/** A carrier's status line as a viewer reads it: none for a delivered parcel, or one that names the recipient; without a phone number. */
 export function viewerStatusText(text: string | null, stage: unknown, values: readonly string[] = []): string | null {
-  return text === null || stage === 'delivered' || namesRecipient(text, values) ? null : text;
+  return text === null || stage === 'delivered' || namesRecipient(text, values) ? null : withoutPhones(text) || null;
 }

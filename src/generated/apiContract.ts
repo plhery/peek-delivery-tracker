@@ -33924,7 +33924,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       },
       {
-        "pattern": "^JCE[A-Z]{2}\\d{10}YQ$",
+        "pattern": "^JC(?:E[A-Z]{2}|B)\\d{10}YQ$",
         "confidence": "high"
       },
       {
@@ -65918,7 +65918,8 @@ export const CARRIER_CAPABILITIES = {
     "timezone": "Asia/Bangkok",
     "tracking": {
       "mode": "automatic",
-      "adapter": "lex-th"
+      "adapter": "lex-th",
+      "recognitionRank": 114
     },
     "trackingUrlTemplate": "https://lex.th/tracking?references={trackingNumber}",
     "linkRules": [

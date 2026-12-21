@@ -60,6 +60,25 @@ describe('an order’s page', () => {
     expect(page.textContent).not.toMatch(/unknown|error|fail/i);
   });
 
+  it('closes its menu, then a name being typed, before the page on Escape, and gives the keyboard back', async () => {
+    const { user, page, onClose, onRename } = open();
+    const menu = within(page).getByLabelText('Order actions');
+    await user.click(menu);
+    await user.keyboard('{Escape}');
+    expect(menu.closest('details')).not.toHaveAttribute('open');
+    expect(menu).toHaveFocus();
+
+    const name = () => within(page).getByRole('button', { name: 'Shoes from the shop' });
+    await user.click(name());
+    await user.keyboard(' for Ann{Escape}');
+    expect(name()).toHaveFocus();
+    expect(onRename).not.toHaveBeenCalled();
+    expect(onClose).not.toHaveBeenCalled();
+
+    await user.keyboard('{Escape}');
+    await waitFor(() => expect(onClose).toHaveBeenCalled());
+  });
+
   it('gives its field the keyboard when the card’s "Add number" opened it, and not otherwise', () => {
     expect(open().field).not.toHaveFocus();
     cleanup();

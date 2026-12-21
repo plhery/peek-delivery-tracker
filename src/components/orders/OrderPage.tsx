@@ -3,6 +3,7 @@ import type { ApiParcelOrder, ApiStage } from '../../generated/apiContract';
 import { useI18n, type MessageKey } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
 import type { CardOrigin } from '../../lib/cardTransition';
+import { useFocusBack } from '../../lib/focusBack';
 import { localizedCalendarDate } from '../../lib/format';
 import { openShopPage, shopPageReason } from '../../lib/shopPage';
 import { userErrorMessage } from '../../lib/userMessages';
@@ -62,6 +63,7 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
   const fieldId = useId();
   const errorId = useId();
   const [editingTitle, setEditingTitle] = useState(false);
+  const titleButton = useFocusBack<HTMLButtonElement>(editingTitle);
   const [title, setTitle] = useState(order.label);
   const [savingTitle, setSavingTitle] = useState(false);
   const [titleError, setTitleError] = useState<string | null>(null);
@@ -193,7 +195,8 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
     <section className="detail__hero">
       <div className="detail__hero-meta"><span className="detail__carrier"><OrderMark order={order} /></span></div>
       {editingTitle ? (
-        <form className="detail__title-form" onSubmit={(event) => void saveTitle(event)}>
+        <form className="detail__title-form" data-escape="own" onSubmit={(event) => void saveTitle(event)}
+          onKeyDown={(event) => { if (event.key === 'Escape' && !savingTitle) setEditingTitle(false); }}>
           <input className="detail__title-input" type="text" aria-label={t('design.parcelTitle')} value={title} maxLength={80} autoFocus
             onChange={(event) => setTitle(event.target.value)} />
           {titleError && <p className="detail__title-error" role="alert">{titleError}</p>}
@@ -204,7 +207,7 @@ export function OrderPage({ order, origin, forNumber = false, lock, busy = false
         </form>
       ) : (
         <div className="detail__title-row">
-          <h1 className="detail__title"><button type="button" className="detail__title-button" title={t('order.rename')} onClick={beginTitleEdit}>{order.label}</button></h1>
+          <h1 className="detail__title"><button ref={titleButton} type="button" className="detail__title-button" title={t('order.rename')} onClick={beginTitleEdit}>{order.label}</button></h1>
         </div>
       )}
       <p className="detail__state">{orderStatus(order, t)}</p>

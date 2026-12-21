@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useI18n } from '../i18n';
 import { useCardDialog } from '../lib/cardDialog';
 import type { CardOrigin } from '../lib/cardTransition';
+import { closeMenu } from '../lib/modal';
 
 /**
  * The page of something that is not a parcel yet, an order or a wait for a shop, drawn as a parcel's page is: it grows
@@ -64,10 +65,10 @@ export function CardPage({ name, title, style, origin, findCard, menuLabel, menu
             {t('detail.back')}
           </button>
           <span>{title}</span>
-          <details className="detail__actions-menu" ref={actions} onToggle={(event) => { if (event.currentTarget.open) onMenuOpen?.(); }}>
+          <details className="detail__actions-menu" data-menu ref={actions} onToggle={(event) => { if (event.currentTarget.open) onMenuOpen?.(); }}>
             <summary ref={menuButton} aria-label={menuLabel}><span aria-hidden="true">•••</span></summary>
             <div onClick={(event) => {
-              if (event.target instanceof Element && event.target.closest('button') && actions.current) actions.current.open = false;
+              if (event.target instanceof Element && event.target.closest('button')) closeMenu(actions.current);
             }}>{menu}</div>
           </details>
         </header>

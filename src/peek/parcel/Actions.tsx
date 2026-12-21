@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent, type RefObject } from 'rea
 import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n';
 import { trackAction } from '../../lib/analytics';
+import { useFocusBack } from '../../lib/focusBack';
 import { MAX_NAME_LENGTH } from '../recents';
 import { Glyph } from './glyphs';
 
@@ -98,13 +99,7 @@ export function Actions({ name, ping, onHave, onCalendar, onShare, onRename, onN
   const { t } = useI18n();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState('');
-  const nameButton = useRef<HTMLButtonElement>(null);
-  const edited = useRef(false);
-  // The form takes the button's place: when it closes, the keyboard is back where it was.
-  useEffect(() => {
-    if (editing) edited.current = true;
-    else if (edited.current) nameButton.current?.focus({ preventScroll: true });
-  }, [editing]);
+  const nameButton = useFocusBack<HTMLButtonElement>(editing);
   function edit() {
     setDraft(name ?? '');
     setEditing(true);

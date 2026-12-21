@@ -67,6 +67,8 @@ import { awaitingHandover, currentEvent, heldReturn } from '../lib/stages';
 import { parcelAttention } from '../lib/parcelPriority';
 import { isBackSwipe, type TouchPoint } from '../lib/swipe';
 import { useCardDialog } from '../lib/cardDialog';
+import { useFocusBack } from '../lib/focusBack';
+import { closeMenu } from '../lib/modal';
 import { RefreshTimeoutError, type CarrierId, type ParcelCarrierInput, type ParcelWithEvents, type SameParcelAnswer } from '../types';
 import { ChangeCarrierSheet } from './ChangeCarrierSheet';
 import { DeleteDialog } from './DeleteDialog';
@@ -319,6 +321,7 @@ export function ParcelDetail({
   const swipeStart = useRef<TouchPoint | null>(null);
   const backdropPress = useRef(false);
   const [editingTitle, setEditingTitle] = useState(false);
+  const titleButton = useFocusBack<HTMLButtonElement>(editingTitle);
   const [editingCarrier, setEditingCarrier] = useState(false);
   // The carrier sheet opens on a recognized carrier when the prompt below asks for its input.
   const [carrierSheetInitial, setCarrierSheetInitial] = useState<CarrierId>();
@@ -663,7 +666,7 @@ export function ParcelDetail({
           {t('detail.back')}
         </button>
         <span>{t('detail.label')}</span>
-        <details className="detail__actions-menu" ref={actionsMenu} onToggle={(event) => {
+        <details className="detail__actions-menu" data-menu ref={actionsMenu} onToggle={(event) => {
           // Counted each time the menu opens offering the mark.
           if (event.currentTarget.open && canMark && !parcel.markedDeliveredAt) trackAction('parcel-mark-delivered-menu-shown');
           if (event.currentTarget.open && shopPage) trackAction('shop-page-shown', undefined, 'parcel', shopPageReason(shop));
@@ -673,44 +676,44 @@ export function ParcelDetail({
           </summary>
           <div>
             <button type="button" onClick={() => {
-              if (actionsMenu.current) actionsMenu.current.open = false;
+              closeMenu(actionsMenu.current);
               beginTitleEdit();
             }}>{t('detail.editTitle')}</button>
             {noteStore && <button type="button" onClick={() => {
-              if (actionsMenu.current) actionsMenu.current.open = false;
+              closeMenu(actionsMenu.current);
               setEditingNote(true);
             }}>{t(hasNote(parcel) ? 'note.edit' : 'note.add')}</button>}
             {canShare && <button type="button" onClick={() => {
-              if (actionsMenu.current) actionsMenu.current.open = false;
+              closeMenu(actionsMenu.current);
               setSharing(true);
             }}>{t('link.share')}</button>}
             <button
               type="button"
               disabled={deleting}
               onClick={() => {
-                if (actionsMenu.current) actionsMenu.current.open = false;
+                closeMenu(actionsMenu.current);
                 setEditingCarrier(true);
               }}
             >
               {t('detail.changeCarrier')}
             </button>
             {help && <a href={help.href} target="_blank" rel="noopener noreferrer" onClick={() => {
-              if (actionsMenu.current) actionsMenu.current.open = false;
+              closeMenu(actionsMenu.current);
               trackAction('parcel-carrier-help');
             }}>{t('detail.contactCarrier', { carrier: help.name })}</a>}
             {shopPage && <button type="button" onClick={() => {
-              if (actionsMenu.current) actionsMenu.current.open = false;
+              closeMenu(actionsMenu.current);
               setCheckError(null);
               void openShopPage(() => shopPageUrl({ packageId: parcel.id }, shopPage), 'parcel', shop)
                 .catch(() => setCheckError(t('shopPage.failed')));
             }}>{shop ? t('shopPage.open', { shop: shop.name }) : t('shopPage.openPlain')}</button>}
             {/* The question its reader answered waits for the next update: here it can be opened again. */}
             {feedback.held && <button type="button" onClick={() => {
-              if (actionsMenu.current) actionsMenu.current.open = false;
+              closeMenu(actionsMenu.current);
               feedback.reopen();
             }}>{t('feedback.report')}</button>}
             {canMark && <button type="button" disabled={marking || deleting} onClick={() => {
-              if (actionsMenu.current) actionsMenu.current.open = false;
+              closeMenu(actionsMenu.current);
               void (parcel.markedDeliveredAt ? markDelivered(false, 'parcel-mark-delivered-undo') : markDelivered(true, 'parcel-mark-delivered-menu'));
             }}>{t(parcel.markedDeliveredAt ? 'parcel.unmarkDelivered' : 'parcel.markDelivered')}</button>}
             {!parcel.archivedAt && (
@@ -718,7 +721,7 @@ export function ParcelDetail({
                 type="button"
                 disabled={archiving || deleting}
                 onClick={() => {
-                  if (actionsMenu.current) actionsMenu.current.open = false;
+                  closeMenu(actionsMenu.current);
                   void archiveNow();
                 }}
               >
@@ -731,7 +734,7 @@ export function ParcelDetail({
                 className="detail__actions-menu-danger"
                 disabled={archiving || deleting}
                 onClick={() => {
-                  if (actionsMenu.current) actionsMenu.current.open = false;
+                  closeMenu(actionsMenu.current);
                   setCheckError(null);
                   setConfirmingDelete(true);
                 }}
@@ -823,7 +826,8 @@ export function ParcelDetail({
           </div>
         )}
         {editingTitle ? (
-          <form className="detail__title-form" onSubmit={handleTitleSubmit}>
+          <form className="detail__title-form" data-escape="own" onSubmit={handleTitleSubmit}
+            onKeyDown={(event) => { if (event.key === 'Escape' && !savingTitle) cancelTitleEdit(); }}>
             <input
               className="detail__title-input"
               type="text"
@@ -858,7 +862,7 @@ export function ParcelDetail({
         ) : (
           <div className="detail__title-row">
             {/* The name is pressed to change it, as the ••• menu's item does. */}
-            <h1 className="detail__title"><button type="button" className="detail__title-button" title={t('detail.editTitle')} onClick={beginTitleEdit}>
+            <h1 className="detail__title"><button ref={titleButton} type="button" className="detail__title-button" title={t('detail.editTitle')} onClick={beginTitleEdit}>
               {parcel.label || t('common.parcel')}
             </button></h1>
             <ParcelStamp parcel={parcel} />

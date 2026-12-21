@@ -6,6 +6,17 @@ export function focusClickedButton(event: MouseEvent<HTMLElement>) {
   if (target && !target.matches(':disabled')) target.focus({ preventScroll: true });
 }
 
+/**
+ * Closes a page's ••• menu, a `<details data-menu>`. A keyboard that was in it goes to the menu's button, so that the
+ * sheet a choice opens gives it back there.
+ */
+export function closeMenu(menu: HTMLDetailsElement | null) {
+  if (!menu?.open) return;
+  const inside = menu.contains(document.activeElement);
+  menu.open = false;
+  if (inside) menu.querySelector('summary')?.focus({ preventScroll: true });
+}
+
 const FOCUSABLE = [
   'a[href]',
   'button:not([disabled])',
@@ -135,6 +146,12 @@ export function useModalDialog<T extends HTMLElement>(
       if (event.key === 'Escape' && event.target instanceof Element && event.target.closest('[data-escape="own"]')) return;
       if (event.key === 'Escape') {
         event.preventDefault();
+        // An open ••• menu closes alone.
+        const menu = active.querySelector<HTMLDetailsElement>('details[data-menu][open]');
+        if (menu) {
+          closeMenu(menu);
+          return;
+        }
         if (active instanceof HTMLDialogElement) active.dispatchEvent(new Event('cancel', { cancelable: true }));
         else closeRef.current();
         return;

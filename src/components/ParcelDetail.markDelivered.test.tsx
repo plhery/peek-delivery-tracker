@@ -55,6 +55,15 @@ describe('marking an account’s parcel as delivered', () => {
     await waitFor(() => expect(screen.queryByText('Marked as delivered by you')).toBeNull());
   });
 
+  it('leaves the keyboard on the menu’s button', async () => {
+    const user = userEvent.setup();
+    renderOnPeek(<Page start={parcel} mark={async () => undefined} />);
+    await user.click(screen.getByLabelText('Parcel actions'));
+    await user.click(screen.getByRole('button', { name: 'Mark as delivered' }));
+    expect(await screen.findByText('Marked as delivered by you')).toBeVisible();
+    expect(screen.getByLabelText('Parcel actions')).toHaveFocus();
+  });
+
   it('says so when the mark could not be saved', async () => {
     const user = userEvent.setup();
     renderOnPeek(<Page start={parcel} mark={async () => { throw new Error('offline'); }} />);

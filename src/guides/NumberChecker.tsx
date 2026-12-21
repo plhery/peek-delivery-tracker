@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { CarrierSwatch } from '../carriers/CarrierIndex';
 import { carrierPath } from '../carriers/paths';
 import { CARRIER_LINKS } from '../generated/carriers';
+import { trackAction } from '../lib/analytics';
 import { carrierHandoffLanding, writeCarrierHandoff } from '../lib/carrierHandoff';
 import type { Locale } from '../lib/locale';
 import type { OrderShop } from '../peek/lookup/reading';
@@ -73,6 +74,8 @@ export function NumberChecker({ locale, words, carrier }: { locale: Locale; word
       document.getElementById('number-checker')?.focus();
       return;
     }
+    // Counted here, before the page goes, with nothing typed in it, as a carrier's page counts its own.
+    trackAction('guide-lookup');
     writeCarrierHandoff(text, Date.now(), { carrier: ORDER_NUMBER.test(text) ? undefined : carrier });
     window.location.assign(landing);
   }

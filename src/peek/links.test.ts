@@ -18,7 +18,7 @@ import {
   parcelLinkView,
   type ParcelLinkErrorKind,
 } from './links';
-import type { ApiParcelFeedbackRequest, ApiPublicParcelResponse } from '../generated/apiContract';
+import type { ApiParcelAlerts, ApiParcelFeedbackRequest, ApiPublicParcelResponse } from '../generated/apiContract';
 import { testParcel, testView } from '../test/parcelLinks';
 import type { TrackingEvent } from '../types';
 
@@ -100,6 +100,20 @@ describe('parcel link model', () => {
     expect(answer({ alerts: { available: false, vapidPublicKey: null, email: true } }).alerts).toEqual({ available: false, vapidPublicKey: null, email: true });
     expect(answer({ alerts: { available: true, vapidPublicKey: 'BPublicKey', email: false } }).alerts).toEqual({ available: true, vapidPublicKey: 'BPublicKey' });
     expect(answer({ alerts: { available: true, vapidPublicKey: 'BPublicKey', email: 'yes' } }).alerts).not.toHaveProperty('email');
+  });
+
+  it('keeps everything the server says about alerts, the iPhone app included', async () => {
+    // Every field of the server's answer: one it gains stands here before the types pass.
+    const alerts: Required<ApiParcelAlerts> = { available: true, vapidPublicKey: 'BPublicKey', email: true, app: true, appOrigin: 'https://old.example' };
+    const { links } = api(json({ ...viewer, link: { ...viewer.link, alerts } }));
+    expect(await links.readParcelLink(ID)).toMatchObject({ link: { alerts } });
+    const read = (answer: object) => parcelLinkView({ ...viewer, link: { ...viewer.link, alerts: { ...alerts, ...answer } } } as ApiPublicParcelResponse).link.alerts;
+    // A site with one address opens the app by its own scheme; a server without the app says nothing of either.
+    expect(read({ appOrigin: null })).toMatchObject({ app: true, appOrigin: null });
+    expect(read({ appOrigin: undefined })).toMatchObject({ app: true, appOrigin: null });
+    for (const app of [false, undefined, 'yes']) {
+      expect(read({ app })).toEqual({ available: true, vapidPublicKey: 'BPublicKey', email: true });
+    }
   });
 
   it('tells a gift still on its way to someone else from one its owner sees, and from one that arrived', () => {

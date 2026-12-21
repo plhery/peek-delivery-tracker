@@ -341,16 +341,19 @@ path, such as `/front-door`, or an action:
    carrier page can come first. `welcome` is no step: the web never shows it, and on the
    iPhone it stands for the launch.
 2. **Lookup**: on the web `parcel-lookup`, and a `door-*` action for each notice that stops
-   it; on the iPhone `add-parcel`. Someone signed in who adds a parcel counts `parcel-add`.
-   A carrier page's own field counts `carrier-page-lookup` as it hands the number to the
-   landing, whose lookup then counts `parcel-lookup`.
+   it; on the iPhone `add-parcel`. A number this browser already follows opens its parcel
+   without a lookup and counts `parcel-lookup-existing` instead. Someone signed in who adds a parcel counts `parcel-add`.
+   A carrier page's own field counts `carrier-page-lookup`, and a guide's number checker
+   `guide-lookup`, as it hands the number to the landing, which then counts one of the two.
 3. **Parcel**: `parcel-link` for a parcel's page, `parcel` for one opened from the deliveries.
 4. **Account**: `parcel-link-sign-in` (and `parcel-link-email`), the sign-in actions and
    `sign-in-complete`, then `parcel-link-keep` as the parcel joins the account.
 5. **Alerts**: `notifications-enable` and `email-offer-accept`; on the web also a parcel
    page's `parcel-link-alerts-open` and `parcel-link-alerts`. Where the alerts offer the Peek
-   app on an iPhone, `parcel-link-app-get` follows its App Store link (campaign `web-notify`)
-   and `parcel-link-app-open`, offered once that link was followed, opens the parcel in the app.
+   app on an iPhone, `parcel-link-app-shown` counts the offer, `parcel-link-app-get` follows its
+   App Store link (campaign `web-notify`) and `parcel-link-app-open`, offered once that link was
+   followed, opens the parcel in the app; the usage dashboard's "Peek app offered in Notify me"
+   panel shows them per week.
    Settings and the deliveries' invitation offer the app to an account in Safari outside the
    Home Screen: `notifications-app-get` (campaigns `web-settings` and `web-invite`, screens
    `notifications` and `deliveries`).

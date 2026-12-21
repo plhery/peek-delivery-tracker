@@ -13,7 +13,7 @@ import { GuidePage } from './GuidePage';
 import { parseGuide } from './markdown';
 import { pickCandidate, pressEnter } from '../test/inputMethod';
 
-const analytics = vi.hoisted(() => ({ trackScreen: vi.fn(), startAnalytics: vi.fn(async () => undefined) }));
+const analytics = vi.hoisted(() => ({ trackScreen: vi.fn(), trackAction: vi.fn(), startAnalytics: vi.fn(async () => undefined) }));
 vi.mock('../lib/analytics', () => analytics);
 
 const t = (locale: Locale, messages: Messages): Translate => (key, variables) => translateMessage(locale, key, variables, messages);
@@ -33,6 +33,7 @@ const assign = vi.fn();
 
 beforeEach(() => {
   assign.mockClear();
+  analytics.trackAction.mockClear();
   vi.stubGlobal('location', { ...window.location, assign });
 });
 afterEach(() => {
@@ -144,8 +145,12 @@ describe('the number checker in a guide', () => {
     await user.click(screen.getByRole('button', { name: de['sample.yours.action'] }));
     expect(assign).not.toHaveBeenCalled();
     expect(field).toHaveFocus();
-    await user.type(field, '1Z999AA10123456784{Enter}');
+    await user.type(field, '1Z999AA10123456784');
+    expect(analytics.trackAction).not.toHaveBeenCalled();
+    await user.type(field, '{Enter}');
     expect(assign).toHaveBeenCalledExactlyOnceWith('/de');
+    // Counted once as it is sent, with nothing typed in it.
+    expect(analytics.trackAction).toHaveBeenCalledExactlyOnceWith('guide-lookup');
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).toMatchObject({ text: '1Z999AA10123456784' });
     expect(JSON.parse(sessionStorage.getItem(CARRIER_HANDOFF_STORAGE_KEY)!)).not.toHaveProperty('carrier');
     // Without a script, the form opens the landing alone: the field has no name to send.

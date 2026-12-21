@@ -24,6 +24,8 @@ function signedIn() {
     onAuthStateChange: vi.fn().mockReturnValue({ data: { subscription: { unsubscribe: vi.fn() } } }),
     refreshSession: vi.fn().mockResolvedValue({ data: { session: SESSION }, error: null }),
     signOut: vi.fn().mockResolvedValue({ error: null }),
+    // A second after signing in, the account's language is saved: a slow run is still here then.
+    updateUser: vi.fn().mockResolvedValue({ data: { user: null }, error: null }),
   };
   return { auth } as unknown as { auth: GoTrueClient };
 }

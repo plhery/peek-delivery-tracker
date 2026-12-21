@@ -97,6 +97,11 @@ export function AlertsSheet({ linkId, ownerKey, name = null, alerts, initialPres
   const [visited, setVisited] = useState(appStoreVisited);
   const on = noted ?? null;
   const demo = !!alerts?.available && !alerts.vapidPublicKey;
+  // The server offers the app only where the site has one.
+  const app = support === 'install' && alerts?.app === true ? appStore : null;
+  const appOffered = app !== null;
+
+  useEffect(() => { if (appOffered) trackAction('parcel-link-app-shown'); }, [appOffered]);
 
   useEffect(() => {
     let disposed = false;
@@ -170,8 +175,6 @@ export function AlertsSheet({ linkId, ownerKey, name = null, alerts, initialPres
     // An app's own browser gets one line about Safari in place of the steps, and nothing before it.
     const safari = homeScreenPath() === 'safari';
     const intro = safari ? undefined : t('alerts.iphone.body');
-    // The server offers the app only where the site has one.
-    const app = alerts?.app === true ? appStore : null;
     const appRow = app && <AppOffer body={t('alerts.app.body')}>
       {visited
         ? <a href={appParcelURL(linkId, { key: ownerKey, name, origin: alerts?.appOrigin })}

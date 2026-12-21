@@ -1637,6 +1637,7 @@ describe('FrontDoor: on this device', () => {
   });
 
   it('opens the link of a number the device already follows instead of spending a lookup', async () => {
+    const counted = vi.spyOn(await import('../lib/analytics'), 'trackAction');
     rememberParcel({ id: LINK_ID, key: OWNER_KEY, view: testView({ parcel: { trackingNumber: UPS, carrier: 'ups' } }), now: Date.now() });
     const { user, field } = door();
     await user.type(field, '1z demo 2026 0000 0001');
@@ -1645,6 +1646,9 @@ describe('FrontDoor: on this device', () => {
     expect(location.pathname).toBe(`/p/${LINK_ID}`);
     expect(mocks.lookup).not.toHaveBeenCalled();
     expect(onTracked).not.toHaveBeenCalled();
+    // Counted apart from a lookup, as none was made.
+    expect(counted.mock.calls.filter(([name]) => name.startsWith('parcel-lookup'))).toEqual([['parcel-lookup-existing']]);
+    counted.mockRestore();
   });
 
   it('brings stale parcels up to date quietly, keeps their order, and drops one the server no longer has', async () => {

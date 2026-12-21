@@ -3712,6 +3712,80 @@
       "interval": "1d"
     },
     {
+      "type": "table",
+      "id": 153,
+      "title": "Peek app offered in Notify me, per week",
+      "description": "A parcel link's Notify me sheet on an iPhone or iPad that can't notify from its browser offers the Peek app first. Each week (from Monday, UTC), the sessions it was shown to, those that followed Get to the App Store and those that then opened the parcel in the app with Open. Got of shown is the share of sessions shown that followed Get. From Umami's parcel-link-app-shown, parcel-link-app-get and parcel-link-app-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 127,
+        "w": 8,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with e as (\n  select date_trunc('week', created_at)::date as week, session_id, event_name\n  from website_event\n  where website_id = '1802c52e-466b-47e6-ac7f-f5a497655b1b' and event_type = 2\n    and event_name in ('parcel-link-app-shown', 'parcel-link-app-get', 'parcel-link-app-open')\n    and $__timeFilter(created_at)\n), s as (\n  select week, session_id, bool_or(event_name = 'parcel-link-app-shown') as shown,\n    bool_or(event_name = 'parcel-link-app-get') as got, bool_or(event_name = 'parcel-link-app-open') as opened\n  from e\n  group by 1, 2\n)\nselect week as \"Week\", count(*) filter (where shown) as \"Shown\", count(*) filter (where got) as \"Get\",\n  count(*) filter (where opened) as \"Open\",\n  round(100.0 * count(*) filter (where shown and got) / nullif(count(*) filter (where shown), 0), 1) as \"Got of shown\"\nfrom s\ngroup by 1\norder by 1 desc"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Got of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
+    },
+    {
       "type": "row",
       "id": 36,
       "title": "Carrier pages",

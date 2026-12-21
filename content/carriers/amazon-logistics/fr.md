@@ -3,8 +3,10 @@ title: Amazon Logistics suivi : où suivre ton colis et que faire
 description: Suivi colis Amazon Logistics (numéro FR, BE ou TBA) : où suivre dans Vos commandes, différence avec Amazon Shipping, Amazon Locker (3 j) et service client.
 slug: amazon-logistics-suivi
 published: 2026-10-11
-updated: 2026-11-27
+updated: 2026-12-21
 ---
+
+Un numéro Amazon Logistics en `FR` ne se suit en général que dans le compte Amazon qui a passé la commande : ouvre Vos commandes, ou, si quelqu'un d'autre a commandé, demande-lui de partager le suivi depuis l'app Amazon. Peek peut suivre ce lien.
 
 Amazon Logistics est le réseau de livraison d'Amazon : en France, des entreprises de livraison indépendantes livrent depuis les agences de livraison de proximité d'Amazon (en plus du groupe [La Poste](carrier:la-poste) et d'autres transporteurs) ; en Belgique, des partenaires locaux livrent notamment depuis l'agence d'Anvers aux côtés de [bpost](carrier:bpost). Amazon Logistics n'a pas de page de suivi publique. Selon ce que tu as en main :
 

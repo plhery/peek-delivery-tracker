@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import contractFixture from '../../../contracts/fixtures/delivery-api.json';
 import { SiteProvider } from '../../SiteContext';
 import { PEEK_SITE, renderOnPeek } from '../../test/site';
 import userEvent from '@testing-library/user-event';
@@ -6,10 +7,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   IPHONE_CHROME, IPHONE_FACEBOOK, IPHONE_LINKEDIN, IPHONE_SAFARI, IPHONE_SAFARI_27, IPHONE_X, restoreAlertBrowser, stubAlertBrowser, TEST_PUSH_ENDPOINT, TEST_PUSH_KEY,
 } from '../../test/alertBrowser';
+import type { ApiPublicParcelResponse } from '../../generated/apiContract';
 import { LINK_ID, OWNER_KEY } from '../../test/parcelLinks';
 import { alertsForAll, setAlertsForAll } from '../alertsForAll';
 import { forgetAllLinkNotes, linkNote, noteLink } from '../deviceNotes';
-import { ParcelLinkError, type ParcelAlerts } from '../links';
+import { ParcelLinkError, parcelLinkView, type ParcelAlerts } from '../links';
 import { AlertsSheet } from './AlertsSheet';
 
 const mocks = vi.hoisted(() => ({ set: vi.fn(), remove: vi.fn(), track: vi.fn() }));
@@ -369,6 +371,16 @@ describe('the Notify me sheet', () => {
       expect(within(sheet).getAllByRole('listitem')).toHaveLength(3);
       expect(within(sheet).queryByRole('button', { name: 'Show the steps' })).toBeNull();
       expect(screen.getByRole('button', { name: 'Or add to calendar' })).toBeVisible();
+      // Counted once as it shows, whatever is opened in the sheet after.
+      expect(mocks.track.mock.calls).toEqual([['parcel-link-app-shown']]);
+    });
+
+    it('offers the app from the answer the server sends for the link', () => {
+      stubAlertBrowser({ userAgent: IPHONE_SAFARI });
+      const answer = contractFixture.publicParcel as ApiPublicParcelResponse;
+      open({ alerts: parcelLinkView({ ...answer, link: { ...answer.link, alerts: APP } }).link.alerts });
+      expect(screen.getByText('Notifications in the Peek app')).toBeVisible();
+      expect(screen.getByRole('link', { name: 'Get' })).toHaveAttribute('href', expect.stringContaining('ct=web-notify'));
     });
 
     it('offers no app on a site with none on the App Store, whatever the server says', () => {
@@ -391,6 +403,7 @@ describe('the Notify me sheet', () => {
       const sheet = screen.getByRole('dialog', { name: 'Notifications on iPhone' });
       expect(within(sheet).queryByText('Notifications in the Peek app')).toBeNull();
       expect(within(sheet).queryByRole('link', { name: /^(Get|Open)$/ })).toBeNull();
+      expect(mocks.track).not.toHaveBeenCalled();
       expect(within(sheet).getByText('An email when it arrives')).toBeVisible();
       expect(within(sheet).getAllByRole('listitem')).toHaveLength(3);
     });

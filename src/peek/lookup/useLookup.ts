@@ -120,6 +120,8 @@ export function useLookup(
       working.current?.stop();
       working.current = null;
       if (job?.type === 'open') {
+        // No lookup: the number was typed again, on the door or a carrier's page, to see the parcel it follows here.
+        trackAction('parcel-lookup-existing');
         live.current.onOpened?.(job.id);
         openParcelLink(job.id);
         dispatch({ type: 'done' });

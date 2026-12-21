@@ -268,10 +268,12 @@ export function parcelLinkView(response: ApiPublicParcelResponse): ParcelLinkVie
           ? { inputSuggested: { carrier: link.inputSuggested.carrier, field: link.inputSuggested.field } } : {}),
       // Only a link that says it was stopped is: an answer from before sharing could be stopped is a shared one.
       shared: link.shared !== false,
-      // A browser can only subscribe with the server's key. Whether the server emails accounts is said only when it does.
+      // A browser can only subscribe with the server's key. Whether the server emails accounts, and whether the iPhone
+      // app notifies for a link, is said only when it does.
       alerts: {
         available: link.alerts?.available === true && vapidPublicKey !== null, vapidPublicKey,
         ...(link.alerts?.email === true ? { email: true } : {}),
+        ...(link.alerts?.app === true ? { app: true, appOrigin: typeof link.alerts.appOrigin === 'string' ? link.alerts.appOrigin : null } : {}),
       },
     },
     // A link shows two things of its routing state among the carrier details: its likely carrier, and whether the

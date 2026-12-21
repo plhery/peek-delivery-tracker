@@ -2868,7 +2868,8 @@ export const CARRIER_CAPABILITIES = {
     "trackingSearchUrl": "https://track.bpost.cloud/",
     "helpUrl": "https://www.bpost.be/nl/faq/mijn-pakje-lijkt-ergens-vast-te-zitten-het-beweegt-al-een-tijdje-niet-meer-op-track-trace",
     "aliases": [
-      "Belgium Post - Bpost"
+      "Belgium Post - Bpost",
+      "Bpost International"
     ]
   },
   "austrian-post": {
@@ -21623,7 +21624,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://mylerz.net/track"
+    "trackingSearchUrl": "https://mylerz.net/track",
+    "helpUrl": "https://www.mylerz.com/contact"
   },
   "ncs-courier": {
     "displayName": "NCS Kurir",
@@ -66507,7 +66509,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://www.jch-exp.com:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://www.jch-exp.com:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://www.jch-exp.com:8082/trackIndex.htm",
+    "helpUrl": "http://www.jch-exp.com/contact.html"
   },
   "ywbz": {
     "displayName": "YWBZ Express",
@@ -104479,7 +104482,9 @@ export const CARRIER_CAPABILITIES = {
     "displayName": "Lianyu International",
     "aliases": [
       "LYGJ Wuliu",
-      "Shenzhen Lianyu International Freight Forwarding"
+      "Shenzhen Lianyu International Freight Forwarding",
+      "联域国际",
+      "深圳市联域国际货运代理有限公司"
     ],
     "countries": [
       "CN"

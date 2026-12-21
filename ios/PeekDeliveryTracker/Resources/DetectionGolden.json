@@ -32008,6 +32008,26 @@
     ]
   },
   {
+    "input": "2000269532",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "dhl",
+      "mondial-relay",
+      "relais-colis",
+      "estafeta",
+      "packeta",
+      "box-now",
+      "dhl-ecommerce-es",
+      "dhl-freight",
+      "dpd-ie",
+      "dpd-uk"
+    ],
+    "asked": [
+      "packeta"
+    ]
+  },
+  {
     "input": "20006501",
     "carrier": "unknown",
     "confidence": "low",
@@ -135672,6 +135692,17 @@
     ]
   },
   {
+    "input": "XS999999999996",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
+      "chronopost"
+    ]
+  },
+  {
     "input": "XSECN2201403703YQ",
     "carrier": "xs-express",
     "confidence": "high",
@@ -135818,6 +135849,17 @@
     "carrier": "chronopost",
     "confidence": "high",
     "candidates": [
+      "chronopost"
+    ]
+  },
+  {
+    "input": "XW999999999996",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "chronopost"
+    ],
+    "asked": [
       "chronopost"
     ]
   },

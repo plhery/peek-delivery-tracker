@@ -1651,6 +1651,10 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
+        "pattern": "^(?:XS\\d{12}[0-9A-Z]?|XW\\d{12})$",
+        "confidence": "low"
+      },
+      {
         "pattern": "^GC\\d{9}FR$",
         "confidence": "low"
       },

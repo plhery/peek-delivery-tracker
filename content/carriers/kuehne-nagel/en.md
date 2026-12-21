@@ -12,7 +12,7 @@ Public tracking on myKN covers shipments started within the last 90 days. Becaus
 
 ## Kuehne+Nagel tracking number formats
 
-Peek takes Kuehne+Nagel references of 6 to 35 letters and digits, with at least one digit, and removes spaces, dots and hyphens. myKN looks up Kuehne+Nagel's own tracking numbers, waybills and bookings in the same search as customer references. Peek recognises these shapes (examples invented):
+Peek takes Kuehne+Nagel references of 6 to 35 letters and digits, with at least one digit, and removes spaces, dots and hyphens. myKN looks up Kuehne+Nagel's own tracking numbers, waybills and bookings in the same search as customer references. Peek recognises the first two shapes below as Kuehne+Nagel's and asks Kuehne+Nagel about the other two (examples invented):
 
 - **`RWM` followed by 9 digits** (12 characters total, such as `RWM482917360`) — a Kuehne+Nagel road shipment's tracking number, which Peek recognises as Kuehne+Nagel's alone.
 - **`RAPI` followed by 8 digits** (12 characters total, such as `RAPI48291736`) — a Kuehne+Nagel tracking number, which Peek also recognises as Kuehne+Nagel's alone.
@@ -55,11 +55,11 @@ Planned milestone dates shown on myKN are forecasts rather than achieved scans. 
 
 ## Tracking Kuehne+Nagel with Peek
 
-When you paste a `RWM` or `RAPI` number or a tracking link from `mykn.kuehne-nagel.com` that carries the reference into [Peek](/), Peek recognises Kuehne+Nagel straight away. For an `NTG` number followed by 9 digits, Peek asks Kuehne+Nagel together with [TNT Australia](carrier:tnt-au) and [Purolator](carrier:purolator), with Kuehne+Nagel winning automatically if more than one answers, and shows "Kuehne+Nagel has this parcel." when Kuehne+Nagel answers. If none of them knows it yet, Peek shows "Probably Kuehne+Nagel" and "Waiting for Kuehne+Nagel’s first scan", keeping up its regular checks for up to 30 days and changing after a week without a scan to "Kuehne+Nagel still doesn’t list it after a week. Check the number with the sender, or choose another carrier." For a `26A` number (2 digits, `A` and 9 digits), Peek checks Kuehne+Nagel, then tracking services, and checks [Australia Post](carrier:australia-post) if neither finds it.
+When you paste `RWM` and 9 digits, `RAPI` and 8 digits, or a tracking link from `mykn.kuehne-nagel.com` that carries the reference into [Peek](/), Peek recognises Kuehne+Nagel straight away. For an `NTG` number followed by 9 digits, Peek asks Kuehne+Nagel together with [TNT Australia](carrier:tnt-au) and [Purolator](carrier:purolator), and shows "Kuehne+Nagel has this parcel." when Kuehne+Nagel knows it, even if another knows it too. If neither they nor a tracking service knows it yet, Peek shows "Probably Kuehne+Nagel" and "Waiting for Kuehne+Nagel’s first scan", keeps its regular pace for 30 days on a parcel in a Peek account, and after a week without a scan the parcel's page says "Kuehne+Nagel still doesn’t list it after a week. Check the number with the sender, or choose another carrier." For a number of 2 digits, `A` and 9 digits, Peek checks Kuehne+Nagel, then tracking services, and checks [Australia Post](carrier:australia-post) if neither finds it.
 
 For a waybill or customer reference without these shapes, pick Kuehne+Nagel using "Change" while adding or "Change carrier" on a parcel already added. Peek can track only references of 6 to 35 letters and digits with at least one digit at Kuehne+Nagel; for any other number it says "Kuehne+Nagel doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.").
 
-Until Kuehne+Nagel lists a first achieved milestone on a shipment filed under Kuehne+Nagel, Peek shows "Waiting for Kuehne+Nagel" while keeping up checks daily, and then weekly once a week has passed since you added it (and after two days with no record, "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."). Once a shipment is filed under Kuehne+Nagel, tap "Open the Kuehne+Nagel website" to view it on `mykn.kuehne-nagel.com`.
+Until Kuehne+Nagel lists a first achieved milestone on a shipment filed under Kuehne+Nagel, Peek shows "Waiting for Kuehne+Nagel" while it keeps checking. If Kuehne+Nagel still doesn't know the number two days later and nothing else answers for it, Peek shows "The carrier doesn’t know this number yet. A parcel from abroad can take days to show up." It then checks a parcel in a Peek account again only 3 and 7 days after you added it, or when you refresh it or open its link. While Kuehne+Nagel's own tracker answers, "Open the Kuehne+Nagel website" opens the shipment on `mykn.kuehne-nagel.com`.
 
 Peek reads Kuehne+Nagel's public shipment search, route milestones and transport notices directly. It records achieved milestones only (ignoring planned forecast dates) and reads the total weight in kilograms and the destination country when returned. When Kuehne+Nagel returns a destination address alongside a destination country or a placed scan, your own map can end at the destination town (hidden on shared links).
 
@@ -69,9 +69,9 @@ Peek maps Kuehne+Nagel milestones into clear stages: "Label created" for booking
 
 After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Kuehne+Nagel yet." When the newest scan is four days old and the parcel is still at "Label created", "Received by carrier" or "In transit", Peek flags it with that scan's day, such as "No tracking update since Mon 12 Oct". Past "Label created", the parcel's page also says "Parcels often go quiet on long flights, at customs or over a weekend." After three weeks with no new scan, that note reads "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
-While Kuehne+Nagel's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Kuehne+Nagel shows the shipment out for delivery (`In delivery` or truck `Arrival` at the delivery address), from 6 a.m. on the newest scan's clock, Peek checks up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery.
+While Kuehne+Nagel's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Kuehne+Nagel shows the shipment out for delivery (`In delivery` or truck `Arrival` at the delivery address), from 6 a.m. on the newest scan's clock, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
 
-After 12 hours with only "Label created" or "Received by carrier", or two days without news, it checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+After 12 hours with only "Label created" or "Received by carrier", or two days without news, Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
 
 You can choose notification alerts for "Every scan", "Important steps", or "Delivery only" from the parcel settings.
 
@@ -82,7 +82,8 @@ As read on 18 December 2026, Kuehne+Nagel's site offers a location finder and a 
 - **Global website and tracking portal:** [kuehne-nagel.com](https://www.kuehne-nagel.com/) and [myKN Public Tracking](https://mykn.kuehne-nagel.com/public-tracking/)
 - **Local office directory:** [Kuehne+Nagel locations worldwide](https://www.kuehne-nagel.com/company/locations) to locate the nearest country or branch desk
 - **Online inquiry form:** [Talk to an expert](https://www.kuehne-nagel.com/contact/talk-to-an-expert) to get a tailored solution by email
-- **Other freight networks:** if your order was split across carriers, compare [DHL Freight](carrier:dhl-freight) and [DSV](carrier:dsv).
+
+If your order was split across carriers, compare [DHL Freight](carrier:dhl-freight) and [DSV](carrier:dsv) too.
 
 ## Frequently asked questions
 
@@ -107,5 +108,5 @@ Public tracking on `mykn.kuehne-nagel.com` covers shipments that started in the 
 - [myKN Public Tracking](https://mykn.kuehne-nagel.com/public-tracking/) – public shipment tracking for shipments started within the last 90 days
 - [Kuehne+Nagel locations worldwide](https://www.kuehne-nagel.com/company/locations) – country and branch office directory
 - [Kuehne+Nagel Talk to an expert](https://www.kuehne-nagel.com/contact/talk-to-an-expert) – online inquiry form for tailored logistics solutions
-- [Universal Parcel Scraper: kuehne-nagel](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel) – `RWM`, `RAPI`, `NTG` and `26A` detection, `mykn.kuehne-nagel.com` links, milestone mapping, clocks, destination town and omitted fields
+- [Universal Parcel Scraper: kuehne-nagel](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/kuehne-nagel) – `RWM`, `RAPI`, `NTG` and 2-digits-`A` detection, `mykn.kuehne-nagel.com` links, milestone mapping, clocks, destination town and omitted fields
 :::

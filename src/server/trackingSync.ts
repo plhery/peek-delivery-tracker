@@ -2124,6 +2124,30 @@ export function movedAfterDelivery(previousStage: string, selectedStage: string 
     && deliveries.every((row) => Date.parse(String(row.occurred_at ?? '')) + MOVED_AFTER_DELIVERY_MS <= answeredAt);
 }
 
+/**
+ * Whether the carrier's own answer delivers abroad a parcel it returned at the origin: the answer reads as delivered,
+ * every return the parcel's rows and the answer show is placed in the country of the parcel's first scan past its label,
+ * and the carrier scanned a delivery after them in another country (DHL Express's return at the origin, then its
+ * delivery at the destination a day later). A delivery back to the sender is in the sender's country, so this one is
+ * the recipient's and takes the return's place. A delivery in that country or with no place, a return placed abroad or
+ * nowhere, and a provider's answer (`carrierRow` null) leave the return.
+ */
+export function deliveredAfterReturn(previousStage: string, selectedStage: string | null, rows: readonly JsonObject[],
+  carrierRow: ((row: JsonObject) => boolean) | null): boolean {
+  if (previousStage !== 'returned' || selectedStage !== 'delivered' || carrierRow === null) return false;
+  const at = (row: JsonObject) => Date.parse(String(row.occurred_at ?? ''));
+  const country = (row: JsonObject) => typeof row.location === 'string' && row.location.trim()
+    ? trackingPlace(row.location).country ?? null : null;
+  const first = rows.filter((row) => Number.isFinite(at(row)) && !['pending', 'registered'].includes(String(row.stage)))
+    .reduce<JsonObject | null>((earliest, row) => (earliest === null || at(row) < at(earliest) ? row : earliest), null);
+  const origin = first ? country(first) : null;
+  const returns = rows.filter((row) => row.stage === 'returned');
+  if (origin === null || !returns.length || returns.some((row) => country(row) !== origin)) return false;
+  const returnedAt = Math.max(...returns.map(at));
+  return rows.some((row) => row.stage === 'delivered' && carrierRow(row) && at(row) > returnedAt
+    && country(row) !== null && country(row) !== origin);
+}
+
 /** The rows a carrier's own answer wrote: its scans, and the provider's copies they took over (`heldRows`). Null for a provider's answer. */
 function carrierWrote(parcel: JsonObject, result: CarrierResult, sourceCarrierId: string): ((row: JsonObject) => boolean) | null {
   if (typeof result.tracking_provider === 'string') return null;
@@ -2292,6 +2316,8 @@ export function detectSyncAnomalies(
       Date.parse(eventTimestamp(result.last_update, timezone) ?? ''))
     && !movedAfterDelivery(previousStage, selectedStage, [...storedEventIdentities(parcel), ...events],
       Date.parse(eventTimestamp(result.last_update, timezone) ?? ''), carrierWrote(parcel, result, sourceCarrierId))
+    && !deliveredAfterReturn(previousStage, selectedStage, [...storedEventIdentities(parcel), ...events],
+      carrierWrote(parcel, result, sourceCarrierId))
   ) {
     anomalies.add('terminal_stage_regression');
   }
@@ -3884,12 +3910,15 @@ export class TrackingSyncService {
       // A delivered or returned parcel keeps its summary, unless the answer disputes a provider's
       // delivery, reads the delivery's or return's own scans again, brings the return that came after the delivery,
       // is the carrier's own taking the parcel on its way again well after its delivery (`movedAfterDelivery`),
+      // is the carrier's own delivery abroad after a return at the origin (`deliveredAfterReturn`),
       // or tells its delivery a hand-over that another source has followed past (`siblingLead`).
       const preserveSummary = keepSaved || olderSnapshot || unprovenUpuSummary || unprovenLocalSummary || unprovenProviderSummary
         || (['delivered', 'returned'].includes(previousStage) && selectedStage !== previousStage && !disputedRows.length && !returnHeld(parcel)
           && !endReread && !(previousStage === 'delivered' && normalized.handedOn)
           && !returnAfterDelivery(previousStage, selectedStage, [...stored, ...events], returnedEventTime)
           && !movedAfterDelivery(previousStage, selectedStage, [...stored, ...events], returnedEventTime,
+            carrierWrote(parcel, result, String(sourceCarrierId)))
+          && !deliveredAfterReturn(previousStage, selectedStage, [...stored, ...events],
             carrierWrote(parcel, result, String(sourceCarrierId))));
       // The steps a carrier plans are routing's to keep (`routing.planned`), never the parcel's data,
       // and the estimate fields an adapter does not read, and their values, are the review's (`unread_delivery_estimate`).

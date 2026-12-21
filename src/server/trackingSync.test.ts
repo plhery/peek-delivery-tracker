@@ -29,6 +29,7 @@ import {
   isOpenedParcelSyncDue,
   isTrackingSyncDue,
   isUnannouncedTrackingError,
+  deliveredAfterReturn,
   MAX_ONE_OFF_PACKAGES_PER_SYNC,
   movedAfterDelivery,
   providerEventId,
@@ -2555,6 +2556,77 @@ describe('TrackingSyncService', () => {
       expect(movedAfterDelivery('returned', 'in_transit', rows, later, own)).toBe(false);
       expect(movedAfterDelivery('delivered', 'in_transit', [], later, own)).toBe(false);
     });
+
+  describe('a delivery after the return', () => {
+    // A DHL Express parcel the carrier marked returned at the origin, then delivered at the destination; the number,
+    // places, wording and clocks are invented.
+    const leg = [
+      { time: '2026-10-04T11:00:00+08:00', description: 'Returned to shipper', stage: 'returned', location: 'SHENZHEN - CHINA MAINLAND' },
+      { time: '2026-10-01T14:00:00+08:00', description: 'Clearance delay', stage: 'exception', location: 'SHENZHEN - CHINA MAINLAND' },
+      { time: '2026-10-01T10:00:00+08:00', description: 'Shipment picked up', stage: 'accepted', location: 'SHENZHEN - CHINA MAINLAND' }];
+    const answer = (stage: string, ...newer: Array<{ time: string; description: string; stage: string; location: string }>): CarrierResult => {
+      const events = [...newer, ...leg];
+      return { status: stage === 'delivered' ? 'delivered' : 'exception', current_stage: stage,
+        last_status_text: events[0]!.description, last_update: events[0]!.time, events };
+    };
+    const parcel = () => {
+      const store = eventStore();
+      const client = Object.assign(store.client, {
+        acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+        finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
+      let saved: JsonObject = { id: 'delivered-after-all', carrier: 'dhl-express', tracking_number: '4820193755',
+        current_stage: 'pending', created_at: '2026-10-01T03:00:00Z' };
+      return async (at: string, carrier: CarrierResult) => {
+        const adapter = { fetch: vi.fn().mockResolvedValue(carrier), fetchUniversal: vi.fn().mockRejectedValue(new Error('not asked')) };
+        await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+          .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+        saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
+        const attempt = client.completeSyncAttempt.mock.calls.at(-1)![1] as JsonObject;
+        return { ...saved, anomalies: attempt.anomaly_codes } as JsonObject;
+      };
+    };
+
+    it('takes the carrier\'s delivery in another country than the return at the origin', async () => {
+      const check = parcel();
+      expect(await check('2026-10-04T06:00:00Z', answer('returned'))).toMatchObject({ current_stage: 'returned' });
+      const delivered = await check('2026-10-05T06:00:00Z', answer('delivered',
+        { time: '2026-10-05T13:00:00+11:00', description: 'Delivered', stage: 'delivered', location: 'MELBOURNE - AUSTRALIA' }));
+      expect(delivered).toMatchObject({ current_stage: 'delivered', last_status_text: 'Delivered' });
+      expect(delivered.anomalies).not.toContain('terminal_stage_regression');
+    });
+
+    it('stays returned for a delivery in the origin\'s country, the delivery back to the sender', async () => {
+      const check = parcel();
+      await check('2026-10-04T06:00:00Z', answer('returned'));
+      const back = await check('2026-10-05T06:00:00Z', answer('delivered',
+        { time: '2026-10-05T10:00:00+08:00', description: 'Delivered', stage: 'delivered', location: 'SHENZHEN - CHINA MAINLAND' }));
+      expect(back).toMatchObject({ current_stage: 'returned', last_status_text: 'Returned to shipper' });
+      expect(back.anomalies).toContain('terminal_stage_regression');
+    });
+
+    it('lets only the carrier\'s own placed delivery abroad, after returns at the origin, end the return', () => {
+      const origin = { provider_event_id: 'dhl-express:1', stage: 'accepted', occurred_at: '2026-10-01T02:00:00Z', location: 'Shenzhen, China' };
+      const returned = { provider_event_id: 'dhl-express:2', stage: 'returned', occurred_at: '2026-10-04T03:00:00Z', location: 'Shenzhen, China' };
+      const abroad = { provider_event_id: 'dhl-express:3', stage: 'delivered', occurred_at: '2026-10-05T02:00:00Z', location: 'Melbourne, Australia' };
+      const own = (row: JsonObject) => String(row.provider_event_id).startsWith('dhl-express:');
+      expect(deliveredAfterReturn('returned', 'delivered', [origin, returned, abroad], own)).toBe(true);
+      // A provider's answer, or a delivery another source scanned.
+      expect(deliveredAfterReturn('returned', 'delivered', [origin, returned, abroad], null)).toBe(false);
+      expect(deliveredAfterReturn('returned', 'delivered', [origin, returned, { ...abroad, provider_event_id: 'unknown:3' }], own)).toBe(false);
+      // A delivery with no place, or before the return.
+      expect(deliveredAfterReturn('returned', 'delivered', [origin, returned, { ...abroad, location: null }], own)).toBe(false);
+      expect(deliveredAfterReturn('returned', 'delivered', [origin, returned, { ...abroad, occurred_at: '2026-10-03T02:00:00Z' }], own)).toBe(false);
+      // A return placed abroad or nowhere: the delivery may be the one back to the sender.
+      expect(deliveredAfterReturn('returned', 'delivered', [origin, { ...returned, location: 'Melbourne, Australia' },
+        { ...abroad, location: 'Shenzhen, China' }], own)).toBe(false);
+      expect(deliveredAfterReturn('returned', 'delivered', [origin, { ...returned, location: null }, abroad], own)).toBe(false);
+      // A first scan with no place tells no origin.
+      expect(deliveredAfterReturn('returned', 'delivered', [{ ...origin, location: null }, returned, abroad], own)).toBe(false);
+      // Only a delivery over a saved return.
+      expect(deliveredAfterReturn('delivered', 'delivered', [origin, returned, abroad], own)).toBe(false);
+      expect(deliveredAfterReturn('returned', 'in_transit', [origin, returned, abroad], own)).toBe(false);
+    });
+  });
 
   describe('a return on its way back', () => {
     // A parcel the carrier could not deliver and sent back; the number, wording and clocks are invented.

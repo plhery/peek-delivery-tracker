@@ -978,7 +978,27 @@ describe('a scan its source rewords', () => {
     expect(rewordedScans([out, reworded, delivered], stored, new Map([['dpd-uk:missed-reworded', 'dpd-uk:elsewhere']])).size).toBe(0);
   });
 
-  it('leaves universal and app rows, observations and scans dated by their day alone', () => {
+  it('takes over a scan that gains a note after its words, by its day alone or beside another of its minute', () => {
+    const noted = (row: JsonObject, note: string) => ({ ...row, provider_event_id: `${String(row.provider_event_id)}-noted`, description: `${String(row.description)} (${note})` });
+    const day = (row: JsonObject) => ({ ...row, occurred_at: '2026-10-27T00:00:00.000Z', raw_data: { time: '2026-10-27' } });
+    const rows = [day(missed), day(out)];
+    expect(pairs(rewordedScans([day(noted(missed, 'Nobody home')), rows[1]!], rows))).toEqual([['dpd-uk:missed-noted', 'dpd-uk:missed']]);
+    expect(withIdentities([day(noted(missed, 'Nobody home'))], rewordedScans([day(noted(missed, 'Nobody home'))], rows), rows)[0])
+      .toMatchObject({ provider_event_id: 'dpd-uk:missed', description: 'We were unable to deliver your parcel today (Nobody home)' });
+    // The day's order gave the stored row, or the scan, a time of that day.
+    expect(rewordedScans([day(noted(missed, 'Nobody home'))], [{ ...day(missed), occurred_at: '2026-10-27T09:12:01.000Z' }]).size).toBe(1);
+    // Two attempts of one minute that both gain one.
+    const second = { ...missed, provider_event_id: 'dpd-uk:second', description: 'Calling card left' };
+    expect(pairs(rewordedScans([noted(missed, 'Nobody home'), noted(second, 'Front door')], [missed, second])))
+      .toEqual([['dpd-uk:missed-noted', 'dpd-uk:missed'], ['dpd-uk:second-noted', 'dpd-uk:second']]);
+    // The answer still lists the words without the note, or they only begin alike.
+    expect(rewordedScans([day(noted(missed, 'Nobody home')), day(missed)], rows).size).toBe(0);
+    expect(rewordedScans([day({ ...second, provider_event_id: 'dpd-uk:cards', description: 'Calling cards left' })], [day({ ...second, description: 'Calling card' })]).size).toBe(0);
+    // One day's scan is not the scan at that day's midnight.
+    expect(rewordedScans([day(noted(missed, 'Nobody home'))], [{ ...missed, occurred_at: '2026-10-27T00:00:00.000Z', raw_data: { time: '2026-10-27T00:00:00Z' } }]).size).toBe(0);
+  });
+
+  it('leaves universal and app rows and observations, and a scan dated by its day alone in other words', () => {
     const universal = (row: JsonObject) => ({ ...row, provider_event_id: String(row.provider_event_id).replace('dpd-uk:', 'unknown:') });
     expect(rewordedScans([universal(out), universal(reworded)], [universal(out), universal(missed)]).size).toBe(0);
     expect(rewordedScans([out, { ...reworded, observed_without_provider_timestamp: true }], stored).size).toBe(0);

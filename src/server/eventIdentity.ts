@@ -1354,11 +1354,14 @@ function rereadClock(scan: JsonObject, row: JsonObject): boolean {
  * logistics centre, stored in English as a transit scan, then in Polish as the acceptance a
  * newer release reads that code as), with codes that agree when both carry one, and no scan of
  * the answer carries it.
- * Scans and rows another rule matched, observations, scans dated by their day alone and
- * universal or app rows are left out, and the match is one to one: two new scans, or two rows,
- * of one instant and stage are scans of their own, unless each of those scans then takes the one
- * row left there in its own words, whatever the place (a release renamed the pickup point of
- * DPD France's SMS and email notices of one minute).
+ * Scans and rows another rule matched, observations and universal or app rows are left out, and
+ * the match is one to one: two new scans, or two rows, of one instant and stage are scans of
+ * their own, unless each of those scans then takes the one row left there in its own words,
+ * whatever the place (a release renamed the pickup point of DPD France's SMS and email notices of
+ * one minute), or the one whose words it opens with (`addsToWording`: "Delivered", then "Delivered
+ * (Front porch)" once a release reads the courier's note). A scan dated by its day alone takes
+ * a row of that day only that last way: it shares the day with others, and its order in the day
+ * gives it its instant (`afterSameDayScans`).
  */
 export function rewordedScans(
   events: readonly JsonObject[],
@@ -1369,15 +1372,16 @@ export function rewordedScans(
   const own = (row: JsonObject) => {
     const source = sourceOf(identity(row));
     return source !== '' && source !== UNIVERSAL && source !== 'app' && stageOf(row) !== ''
-      && !observedOnly(row) && !dayAlone(row) && Number.isFinite(instantOf(row));
+      && !observedOnly(row) && Number.isFinite(instantOf(row));
   };
   const storedIds = new Set(stored.map(identity));
   const listed = new Set([...events.map(identity), ...matched.values()]);
   const scans = events.filter((scan) => own(scan) && !storedIds.has(identity(scan)) && !matched.has(identity(scan)));
   const rows = stored.filter((row) => own(row) && !listed.has(identity(row)));
-  const alike = (scan: JsonObject, row: JsonObject) => sourceOf(identity(scan)) === sourceOf(identity(row))
-    && instantOf(scan) === instantOf(row) && codesAgree(scan, row)
+  const sameStep = (scan: JsonObject, row: JsonObject) => sourceOf(identity(scan)) === sourceOf(identity(row)) && codesAgree(scan, row)
     && (stageOf(scan) === stageOf(row) || stageless(row) || (providerCode(scan) !== '' && providerCode(scan) === providerCode(row)));
+  const alike = (scan: JsonObject, row: JsonObject) => !dayAlone(scan) && !dayAlone(row)
+    && instantOf(scan) === instantOf(row) && sameStep(scan, row);
   const pair = (matches: (scan: JsonObject, row: JsonObject) => boolean) => {
     const taken = new Set(reworded.values());
     const left = scans.filter((scan) => !reworded.has(identity(scan)));
@@ -1391,7 +1395,14 @@ export function rewordedScans(
   };
   pair(alike);
   pair((scan, row) => alike(scan, row) && wordingOf(scan) !== '' && wordingOf(scan) === wordingOf(row));
+  pair((scan, row) => dayOf(scan) === dayOf(row) && (dayAlone(scan) || instantOf(scan) === instantOf(row))
+    && sameStep(scan, row) && addsToWording(wordingOf(scan), wordingOf(row)));
   return reworded;
+}
+
+/** Whether a wording is another one with more after its last word: "Delivered (Front porch)" for "Delivered". */
+function addsToWording(longer: string, shorter: string): boolean {
+  return shorter !== '' && longer.startsWith(shorter) && /^[^\p{L}\p{N}]+[\p{L}\p{N}]/u.test(longer.slice(shorter.length));
 }
 
 /**

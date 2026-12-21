@@ -17,7 +17,7 @@ import { ALERT_PRESET_STAGES } from '../lib/notificationPresets';
 import type { PushKind } from '../lib/pushKinds';
 import { romanisesPlace } from '../lib/scanPlace';
 import { capitalized } from '../peek/parcel/summary';
-import { namesRecipient, PRIVATE_CARRIER_DATA, privateValues } from './privateDetails';
+import { PRIVATE_CARRIER_DATA, privateValues, viewerLocation } from './privateDetails';
 import { FCMAuthError, FcmClient, FCMError, fcmTokenGone } from './fcm';
 import { parcelNumberMask } from './hiddenNumbers';
 import { NonPublicAddressError, postToPublicEndpoint, type AddressLookup } from './publicAddress';
@@ -1428,22 +1428,22 @@ export class ParcelLinkAlertService {
 
   /**
    * The scan as the alert may tell it: for a viewer, without a delivery's place or a place that names a signatory,
-   * a code, a door or a recipient detail its parcel holds (`namesRecipient`), as its page leaves it out; for a viewer
-   * of a link that hides its number, its place with the parcel's numbers masked as its page masks them
+   * a code, a door or a recipient detail its parcel holds, and without a street's postcode in any other
+   * (`viewerLocation`), as its page leaves them out; for a viewer of a link that hides its number, its place with the parcel's numbers masked as its page masks them
    * (`parcelNumberMask`). Without its place when either could not be read.
    */
   viewerScan(row: JsonObject, hiding: ReadonlyMap<string, JsonObject> | null,
     recipients: ReadonlyMap<string, JsonObject> | null = new Map()): JsonObject {
     if (row.owner === true || typeof row.location !== 'string') return row;
     // A delivery's place can be the recipient's door; the page names it only when it names nobody's details.
-    if (hiding === null || recipients === null || row.stage === 'delivered'
-      || namesRecipient(row.location, privateValues(recipients.get(stringField(row, 'link_id'))))) return { ...row, location: null };
+    if (hiding === null || recipients === null || row.stage === 'delivered') return { ...row, location: null };
+    const location = viewerLocation(row.location, privateValues(recipients.get(stringField(row, 'link_id'))));
     const parcel = hiding.get(stringField(row, 'link_id'));
-    if (!parcel) return row;
+    if (location === null || !parcel) return location === row.location ? row : { ...row, location };
     const events = Array.isArray(parcel.tracking_events) ? parcel.tracking_events.filter(isRecord) : [];
     // As the link's page masks it: with the numbers every scan, planned or written step and worded field names.
     const mask = parcelNumberMask(parcel, [...events, ...servedPlannedSteps(parcel, []), ...servedWrittenSteps(parcel, []), row]);
-    return { ...row, location: mask(row.location) };
+    return { ...row, location: mask(location) };
   }
 
   /** A gift that has not arrived, for everyone but the lookup's owner. */

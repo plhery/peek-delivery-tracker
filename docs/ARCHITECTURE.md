@@ -245,6 +245,7 @@ Key server modules:
     that names one is left out, and so are a place and a status line that do. A text names one
     when the scraper's `hasPrivateDeliveryDetails` matches it or it contains the signatory,
     recipient name, address or pickup code the parcel's carrier data holds (`privateDetails.ts`).
+    A place loses a postcode that leads to a street, as Britain's do, and names its town instead.
     Nor does a viewer get the town the parcel is addressed to that the owner's map heads for,
     or the town the owner's parcels are usually delivered to; emails draw neither.
     A viewer's delivery alert names no place, and another alert no place that names one (with

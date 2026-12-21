@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { privateValues, redactedScans, VIEWER_DELIVERY_DESCRIPTION, viewerScan, viewerStatusText } from './privateDetails';
+import { privateValues, redactedScans, VIEWER_DELIVERY_DESCRIPTION, viewerLocation, viewerScan, viewerStatusText } from './privateDetails';
 
 describe('a scan as a viewer reads it', () => {
   const scan = (stage: string, description: string, location: string | null = 'Example Town') => ({ stage, description, location, place: { name: 'x' } });
@@ -36,6 +36,38 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerScan(scan('delivered', 'Delivered', '12 Example Street, Example Town'), values))
       .toEqual({ stage: 'delivered', description: 'Delivered', location: null, place: null });
     expect(viewerScan({ stage: 'in_transit', description: 'Sorted', location: 'Door no 3' })).toEqual({ stage: 'in_transit', description: 'Sorted', location: null });
+  });
+
+  it('names the town of a delivery, without the postcode of its street', () => {
+    const point = { latitude: 53.5, longitude: -2.3, precision: 'city', country: 'GB', name: 'Manchester' };
+    const delivery = (location: string, place: unknown = point) => viewerScan({ stage: 'delivered', description: 'Delivered', location, place });
+    // The postcode alone: the town and its own point, not the postcode's.
+    for (const location of ['M1 1AE', 'M1 1AE, GB']) {
+      expect(delivery(location)).toMatchObject({ location: 'Manchester, GB', place: { precision: 'city', country: 'GB', name: 'Manchester' } });
+      expect(delivery(location)?.place).not.toEqual(point);
+    }
+    // A town beside it stays, with its point.
+    expect(delivery('Example Town, ZZ9 9ZZ')).toEqual({ stage: 'delivered', description: 'Delivered', location: 'Example Town', place: point });
+    expect(delivery('Example Post Office [ZZ9 9ZZ]')?.location).toBe('Example Post Office');
+    // One nobody can place names nothing.
+    expect(delivery('ZZ9 9ZZ', null)).toMatchObject({ location: null, place: null });
+  });
+
+  it('reads another country\'s postcode only where the scan is in that country', () => {
+    const located = (location: string, country: string) => viewerScan({ stage: 'in_transit', description: 'Sorted', location,
+      place: { latitude: 1, longitude: 1, precision: 'city', country, name: 'Example Town' } })?.location;
+    expect(located('Example Town, 9999 ZZ', 'NL')).toBe('Example Town');
+    expect(located('Example Town, 9999-999', 'PT')).toBe('Example Town');
+    expect(located('Example Town, XX 99999-9999', 'US')).toBe('Example Town, XX 99999');
+    // A Swiss canton, and a postcode that is a whole town's.
+    expect(located('Example Town 9999 ZH', 'CH')).toBe('Example Town 9999 ZH');
+    expect(located('99999 Example Town', 'DE')).toBe('99999 Example Town');
+  });
+
+  it('gives an alert the place alone, as a viewer reads it', () => {
+    expect(viewerLocation('Example Town, ZZ9 9ZZ')).toBe('Example Town');
+    expect(viewerLocation('Example Town')).toBe('Example Town');
+    expect(viewerLocation('12 Example Street, Example Town', values)).toBeNull();
   });
 
   it('keeps a scan it would leave out in words of its stage, without its place, for an assistant', () => {

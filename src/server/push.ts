@@ -1324,6 +1324,7 @@ export class ParcelLinkAlertService {
     }
     const summary = emptySummary();
     let failed = 0;
+    const sendErrors: string[] = [];
     // Only an owner's own alerts are held back by the archive (`putAway`). When it cannot be read, theirs wait for
     // the next dispatch, which fails with the lookup, and the people the parcel was shared with are still told.
     const owned = batchParcels([...grouped.values()].filter((events) => events[0]!.owner === true));
@@ -1394,10 +1395,12 @@ export class ParcelLinkAlertService {
           // No device or browser is at fault: the alert keeps its count, or every alert of the channel would go after
           // three scans.
           failed += 1;
+          sendErrors.push(linkAlertFailure(error, transport));
           recordParcelAlertSent('failed', channel);
           await settle(failures);
         } else {
           failed += 1;
+          sendErrors.push(linkAlertFailure(error, transport));
           recordParcelAlertSent('failed', channel);
           if (failures + 1 >= MAX_LINK_ALERT_FAILURES) await remove('failed');
           else await settle(failures + 1);
@@ -1409,7 +1412,7 @@ export class ParcelLinkAlertService {
       recordParcelAlertSent('sent', channel);
       summary.sent += 1;
     }
-    if (failed > 0) logOperationalEvent('parcel_link_alerts_failed', { failed }, 'error');
+    if (failed > 0) logOperationalEvent('parcel_link_alerts_failed', { failed, errors: countedFailures(sendErrors) }, 'error');
     if ('error' in archive) throw new PushDispatchError([archive.error], summary);
     return summary;
   }
@@ -2093,6 +2096,47 @@ function logDeliveryFailure(channel: 'web' | 'native', error: unknown, transport
       ? error.reason || null : error instanceof NonPublicAddressError ? 'non_public_address' : null,
     error_type: errorType(error),
   }, 'warning');
+}
+
+/** A send error's own code (`ECONNRESET`, `UND_ERR_CONNECT_TIMEOUT`), else its cause's. */
+function errorCode(error: unknown): string | null {
+  for (const candidate of [error, error instanceof Error ? error.cause : undefined]) {
+    const code = typeof candidate === 'object' && candidate !== null && 'code' in candidate ? candidate.code : undefined;
+    if (typeof code === 'string' && /^[A-Z][A-Z0-9_]{1,40}$/.test(code)) return code;
+  }
+  return null;
+}
+
+/**
+ * One failed link alert's send, for the pass's log line: its transport, the status and reason the push service
+ * answered, the error's code and type, and its message. Our own push errors name no endpoint or token, but a network
+ * or library error may name the visitor's push endpoint, so addresses, host names, tokens (a link's id among them)
+ * and long numbers are taken out of the message.
+ */
+export function linkAlertFailure(error: unknown, transport: 'web' | NativeTransport): string {
+  const status = typeof error === 'object' && error !== null && 'statusCode' in error ? Number(error.statusCode) : 0;
+  const reason = error instanceof APNsError || error instanceof FCMError || error instanceof FCMAuthError
+    || error instanceof UnifiedPushError ? error.reason : error instanceof NonPublicAddressError ? 'non_public_address' : '';
+  const message = errorMessage(error)
+    .replace(/\b[a-z][a-z0-9+.-]*:\/\/\S*/gi, '<url>')
+    .replace(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g, '<ip>')
+    .replace(/\b[0-9a-f]{1,4}(?::[0-9a-f]{0,4}){2,7}\b/gi, '<ip>')
+    .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b/gi, '<host>')
+    .replace(/[A-Za-z0-9_-]{24,}/g, '<token>')
+    .replace(/\b(?=[A-Za-z0-9]*\d)(?=[A-Za-z0-9]*[a-z])(?=[A-Za-z0-9]*[A-Z])[A-Za-z0-9]{10,}\b/g, '<token>')
+    .replace(/\d{9,}/g, '<num>')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 160);
+  return [transport, Number.isFinite(status) && status > 0 ? String(status) : '', reason, errorCode(error) ?? '',
+    `${errorType(error)}: ${message}`].filter(Boolean).join(' ');
+}
+
+/** Alike failures once each, with their number: `web 400 Error: Received unexpected response code x2 | …`. */
+function countedFailures(failures: readonly string[]): string {
+  const counts = new Map<string, number>();
+  for (const failure of failures) counts.set(failure, (counts.get(failure) ?? 0) + 1);
+  return [...counts].map(([failure, count]) => (count > 1 ? `${failure} x${count}` : failure)).join(' | ');
 }
 
 /** Carries what was delivered when a channel, or a part of one, failed. */

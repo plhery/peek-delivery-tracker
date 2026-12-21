@@ -18,13 +18,16 @@ import {
   APNsError,
   CompositePushNotificationService,
   FcmPushNotificationService,
+  linkAlertFailure,
   NativePushNotificationService,
   ParcelLinkAlertService,
   PushDispatchError,
   pushServices,
+  UnifiedPushError,
   WebPushNotificationService,
 } from './push';
 import { FCMAuthError, FCMError } from './fcm';
+import { NonPublicAddressError } from './publicAddress';
 import { messagesFor } from './requestLocale';
 import { SupabaseServiceClient } from './supabase';
 import type { JsonObject } from './types';
@@ -761,17 +764,24 @@ describe('when an alert ends', () => {
       expect(failures).toHaveBeenCalledExactlyOnceWith('alert-1', before + 1);
       expect(removed).not.toHaveBeenCalled();
       expect(sent).toHaveBeenCalledExactlyOnceWith('failed', 'web');
-      expect(logged).toHaveBeenCalledExactlyOnceWith('parcel_link_alerts_failed', { failed: 1 }, 'error');
+      expect(logged).toHaveBeenCalledExactlyOnceWith('parcel_link_alerts_failed', {
+        failed: 1, errors: `web ${failure.statusCode} Error: Received unexpected response code`,
+      }, 'error');
       expect(report).not.toHaveBeenCalled();
       for (const [, details] of logged.mock.calls) expect(JSON.stringify(details)).not.toMatch(/synthetic|k7Qm2xHd9RtW/);
     },
   );
 
   it.each([
-    ['the network', new Error('socket hang up')], ['VAPID settings it cannot sign with', new Error('Vapid private key should be 32 bytes long when decoded.')],
-    ['an outage', refused(503)], ['a limit', refused(429)], ['its VAPID signature', refused(401)], ['its VAPID key', refused(403)],
-    ['a notice too large', refused(413)],
-  ])('does not repeat a send that failed on the server\'s side (%s), nor count it', async (_, failure) => {
+    ['the network', new Error('socket hang up'), 'Error: socket hang up'],
+    ['VAPID settings it cannot sign with', new Error('Vapid private key should be 32 bytes long when decoded.'),
+      'Error: Vapid private key should be 32 bytes long when decoded.'],
+    ['an outage', refused(503), '503 Error: Received unexpected response code'],
+    ['a limit', refused(429), '429 Error: Received unexpected response code'],
+    ['its VAPID signature', refused(401), '401 Error: Received unexpected response code'],
+    ['its VAPID key', refused(403), '403 Error: Received unexpected response code'],
+    ['a notice too large', refused(413), '413 Error: Received unexpected response code'],
+  ])('does not repeat a send that failed on the server\'s side (%s), nor count it', async (_, failure, error) => {
     pending([row({ failures: 2 }), row({ alert_id: 'alert-2', endpoint: `${endpoint}-2` })]);
     send.mockRejectedValue(failure);
     const sent = vi.spyOn(metrics, 'recordParcelAlertSent');
@@ -784,7 +794,38 @@ describe('when an alert ends', () => {
     expect(handled).toHaveBeenCalledWith('alert-1', ['event-1']);
     expect(handled).toHaveBeenCalledWith('alert-2', ['event-1']);
     expect(sent.mock.calls).toEqual([['failed', 'web'], ['failed', 'web']]);
-    expect(logged).toHaveBeenCalledExactlyOnceWith('parcel_link_alerts_failed', { failed: 2 }, 'error');
+    // The two alike failures are one error, counted twice.
+    expect(logged).toHaveBeenCalledExactlyOnceWith('parcel_link_alerts_failed', { failed: 2, errors: `web ${error} x2` }, 'error');
+  });
+
+  it('names each failure of the pass in its log line, without the endpoint, its host or the link', async () => {
+    pending([row(), row({ alert_id: 'alert-2', endpoint: `${endpoint}-2` }), row({ alert_id: 'alert-3', endpoint: `${endpoint}-3` })]);
+    send
+      .mockRejectedValueOnce(refused(400))
+      .mockRejectedValueOnce(new TypeError('fetch failed', {
+        cause: Object.assign(new Error('connect ECONNREFUSED 203.0.113.7:443'), { code: 'ECONNREFUSED' }),
+      }))
+      .mockRejectedValueOnce(Object.assign(new Error(`getaddrinfo ENOTFOUND fcm.googleapis.com for ${endpoint}-3 (${linkId})`), {
+        code: 'ENOTFOUND',
+      }));
+    const logged = vi.spyOn(observability, 'logOperationalEvent');
+    await alerts.dispatch();
+    expect(logged).toHaveBeenCalledExactlyOnceWith('parcel_link_alerts_failed', {
+      failed: 3,
+      errors: 'web 400 Error: Received unexpected response code | web ECONNREFUSED TypeError: fetch failed'
+        + ' | web ENOTFOUND Error: getaddrinfo ENOTFOUND <host> for <url> (<token>)',
+    }, 'error');
+    for (const [, details] of logged.mock.calls) expect(JSON.stringify(details)).not.toMatch(/synthetic|k7Qm2xHd9RtW|203\.0\.113/);
+  });
+
+  it('names what an app\'s push service answered', () => {
+    expect(linkAlertFailure(new APNsError(400, 'BadDeviceToken'), 'apns')).toBe('apns 400 BadDeviceToken APNsError: BadDeviceToken');
+    expect(linkAlertFailure(new UnifiedPushError(413), 'unifiedpush'))
+      .toBe('unifiedpush 413 payload_too_large UnifiedPushError: The UnifiedPush endpoint returned HTTP 413');
+    expect(linkAlertFailure(new NonPublicAddressError(), 'unifiedpush'))
+      .toBe('unifiedpush non_public_address NonPublicAddressError: The push endpoint does not resolve to public addresses only');
+    expect(linkAlertFailure(new Error(`Device ${'Fc_m-'.repeat(10)} at 2001:db8::7 refused RR123456789FR`), 'fcm'))
+      .toBe('fcm Error: Device <token> at <ip> refused RR<num>FR');
   });
 
   it('is removed after three failed sends in a row, and starts over after one that worked', async () => {

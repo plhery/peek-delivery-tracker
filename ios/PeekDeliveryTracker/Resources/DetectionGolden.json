@@ -106484,6 +106484,14 @@
     "candidates": []
   },
   {
+    "input": "F100C99999980",
+    "carrier": "poste-italiane",
+    "confidence": "high",
+    "candidates": [
+      "poste-italiane"
+    ]
+  },
+  {
     "input": "F100D99999980",
     "carrier": "poste-italiane",
     "confidence": "high",

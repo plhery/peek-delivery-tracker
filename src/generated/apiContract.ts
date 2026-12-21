@@ -3436,7 +3436,7 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       },
       {
-        "pattern": "^F\\d{3}D\\d{8}$",
+        "pattern": "^F\\d{3}[CD]\\d{8}$",
         "confidence": "high"
       },
       {

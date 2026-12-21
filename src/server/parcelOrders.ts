@@ -8,7 +8,7 @@ import { recordParcelOrder, type ParcelOrderSource } from './metrics';
 import { appPlatform } from './nativeVerification';
 import { SupabaseError, type SupabaseServiceClient } from './supabase';
 import type { JsonObject } from './types';
-import { packageLabel, packageNote } from './validation';
+import { DELIVERIES_FULL_MESSAGE, packageLabel, packageNote } from './validation';
 
 /**
  * An order the reader keeps before it has a tracking number ("Shoes from Zalando"): a title and a note, and the shop
@@ -181,7 +181,7 @@ export async function createOrder(
     });
   } catch (error) {
     if (error instanceof SupabaseError && error.code === 'P0001') {
-      throw new HttpError(409, 'Your delivery box has reached its parcel limit', undefined, { cause: error });
+      throw new HttpError(409, DELIVERIES_FULL_MESSAGE, undefined, { cause: error });
     }
     if (error instanceof SupabaseError && error.code === '42501') {
       throw new HttpError(403, 'Sign in with an account to keep an order', undefined, { cause: error });
@@ -246,7 +246,7 @@ export async function setOrderArchived(
     });
   } catch (error) {
     if (error instanceof SupabaseError && error.code === 'P0001') {
-      throw new HttpError(409, 'Your delivery box has reached its parcel limit', undefined, { cause: error });
+      throw new HttpError(409, DELIVERIES_FULL_MESSAGE, undefined, { cause: error });
     }
     throw error;
   }

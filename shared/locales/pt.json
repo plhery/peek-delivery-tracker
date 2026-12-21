@@ -222,6 +222,7 @@
   "detail.renameFailed": "Não foi possível guardar o nome. Tenta novamente.",
   "detail.restore": "Restaurar encomenda",
   "detail.restoreFailed": "Não foi possível restaurar a encomenda. Tenta novamente.",
+  "detail.restoreFull": "As tuas entregas estão cheias. Arquiva ou elimina algumas encomendas e depois tenta novamente.",
   "detail.saveCarrier": "Guardar transportadora",
   "detail.saveTitle": "Guardar nome",
   "detail.saving": "A guardar…",

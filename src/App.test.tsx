@@ -1412,6 +1412,21 @@ describe('App', () => {
     expect(sheet).toBeInTheDocument();
   });
 
+  it('says in the add sheet that the account is full', async () => {
+    const base = createDemoRepo(window.localStorage);
+    const user = userEvent.setup();
+    renderApp({ ...base, add: vi.fn().mockRejectedValue(new Error('Your delivery box has reached its parcel limit')) });
+    await screen.findByText('Coffee beans ☕');
+
+    await user.click(screen.getByRole('button', { name: /add a parcel/i }));
+    const sheet = screen.getByRole('dialog', { name: /add a parcel/i });
+    await user.type(within(sheet).getByLabelText(/tracking number/i), 'ZZ127456');
+    await user.click(within(sheet).getByRole('button', { name: /add parcel/i }));
+
+    expect(await within(sheet).findByRole('alert'))
+      .toHaveTextContent('Your deliveries are full. Archive or delete a few parcels, then add this one.');
+  });
+
   it('links a duplicate tracking number to its existing parcel', async () => {
     const user = userEvent.setup();
     renderApp();
@@ -1680,6 +1695,25 @@ describe('App', () => {
 
     expect(await screen.findByText('Coffee beans ☕')).toBeInTheDocument();
     expect(within(screen.getByRole('region', { name: 'Archived' })).queryByText('Coffee beans ☕')).not.toBeInTheDocument();
+  });
+
+  it('says why a parcel stays archived when the account is full', async () => {
+    const base = createDemoRepo(window.localStorage);
+    const user = userEvent.setup();
+    renderApp({ ...base, restore: vi.fn().mockRejectedValue(new Error('Your delivery box has reached its parcel limit')) });
+    await user.click(await screen.findByText('Coffee beans ☕'));
+    await user.click(screen.getByLabelText('Parcel actions'));
+    await user.click(screen.getByRole('button', { name: /archive parcel/i }));
+    await user.click(screen.getByRole('button', { name: 'Undo' }));
+    const full = 'Your deliveries are full. Archive or delete a few parcels, then try again.';
+    expect(await screen.findByText(full)).toBeInTheDocument();
+
+    const archived = screen.getByRole('region', { name: 'Archived' });
+    if (!within(archived).queryByText('Coffee beans ☕')) await user.click(within(archived).getByRole('button', { name: /archived/i }));
+    await user.click(within(archived).getByText('Coffee beans ☕'));
+    const page = screen.getByRole('dialog', { name: 'Coffee beans ☕' });
+    await user.click(within(page).getByRole('button', { name: 'Restore parcel' }));
+    expect(await within(page).findByRole('alert')).toHaveTextContent(full);
   });
 
   it('archives a parcel with a long swipe to the left', async () => {

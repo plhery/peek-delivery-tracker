@@ -12,6 +12,7 @@ import { keptByOwner } from '../../../../../src/server/toVerify';
 import { servedOwnParcel } from '../../../../../src/server/usualPlace';
 import { clientInputs } from '../../../../../src/server/suggestedInputs';
 import { SupabaseError } from '../../../../../src/server/supabase';
+import { DELIVERIES_FULL_MESSAGE } from '../../../../../src/server/validation';
 
 interface PackageParameters extends RouteParameters {
   id: string;
@@ -31,7 +32,7 @@ export const POST = apiRoute<PackageParameters>(async (context) => {
     await client.restorePackage(packageId);
   } catch (error) {
     if (error instanceof SupabaseError && error.code === 'P0001') {
-      throw new HttpError(409, 'Your delivery box has reached its parcel limit', undefined, {
+      throw new HttpError(409, DELIVERIES_FULL_MESSAGE, undefined, {
         cause: error,
       });
     }

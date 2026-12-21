@@ -28,6 +28,12 @@ import { MOST_SHOP_NAME_LENGTH, shopName } from '../lib/shops';
 const VALID_CARRIERS = new Set<string>(CARRIER_IDS);
 /** Why a placeholder or a phone number is refused; clients show their own wording for it (userErrorKey). */
 export const PLACEHOLDER_MESSAGE = 'This is not a real tracking number: enter the one from your order';
+/**
+ * Why an account with all the open parcels it can hold is refused one more, added or restored; clients know it by these
+ * words and show their own (userErrorKey, and the apps' Localizer). It carries no `code`: a released app that doesn't
+ * know a code reads none of the answer, its words included.
+ */
+export const DELIVERIES_FULL_MESSAGE = 'Your delivery box has reached its parcel limit';
 const NOTIFICATION_STAGES = new Set<string>(ALL_NOTIFICATION_STAGES);
 const PUSH_ENDPOINT_HOSTS = new Set([
   'android.googleapis.com',

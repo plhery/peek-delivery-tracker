@@ -222,6 +222,7 @@
   "detail.renameFailed": "无法保存名称，请重试。",
   "detail.restore": "恢复包裹",
   "detail.restoreFailed": "无法恢复这个包裹，请重试。",
+  "detail.restoreFull": "你的包裹列表已满。请先归档或删除几个包裹，然后重试。",
   "detail.saveCarrier": "保存快递公司",
   "detail.saveTitle": "保存名称",
   "detail.saving": "正在保存…",

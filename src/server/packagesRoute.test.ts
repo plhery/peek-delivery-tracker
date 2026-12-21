@@ -234,6 +234,14 @@ it('suggests the phone digits for a JT number nobody knew only to the apps that 
   expect(await suggested({})).toEqual([null, null]);
 });
 
+it('answers 409 in the words the clients know when the account holds all the open parcels it can', async () => {
+  vi.spyOn(SupabaseServiceClient.prototype, 'claimAccountTracking').mockResolvedValue({ allowed: true, scope: null, overallUsed: 1 });
+  vi.spyOn(SupabaseServiceClient.prototype, 'createAccountPackage').mockRejectedValue(new SupabaseError('Parcel limit reached', 400, 'P0001'));
+  const response = await add();
+  expect(response.status).toBe(409);
+  expect(await response.json()).toEqual({ error: 'Your delivery box has reached its parcel limit' });
+});
+
 it('answers 409 with the parcel when a second add of it races the first', async () => {
   // The routes' database client may come from another bundle, with its own copy of the error class.
   vi.resetModules();

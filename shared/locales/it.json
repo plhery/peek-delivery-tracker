@@ -222,6 +222,7 @@
   "detail.renameFailed": "Impossibile salvare il nome. Riprova.",
   "detail.restore": "Ripristina pacco",
   "detail.restoreFailed": "Impossibile ripristinare il pacco. Riprova.",
+  "detail.restoreFull": "Le tue consegne sono piene. Archivia o elimina qualche pacco, poi riprova.",
   "detail.saveCarrier": "Salva corriere",
   "detail.saveTitle": "Salva nome",
   "detail.saving": "Salvataggio…",

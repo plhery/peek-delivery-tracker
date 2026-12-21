@@ -213,7 +213,7 @@ describe('an order’s page', () => {
     // A restore past the account's parcel limit is said as a parcel's is.
     onRestore.mockRejectedValueOnce(new OrderRequestError('Your delivery box has reached its parcel limit', 409));
     await user.click(within(foot).getByRole('button', { name: 'Restore order' }));
-    expect(await within(page).findByRole('alert')).toHaveTextContent('Couldn’t restore this order. Try again.');
+    expect(await within(page).findByRole('alert')).toHaveTextContent('Your deliveries are full. Archive or delete a few parcels, then try again.');
     await user.click(within(foot).getByRole('button', { name: 'Restore order' }));
     expect(onRestore).toHaveBeenCalledTimes(2);
     await user.click(within(foot).getByRole('button', { name: 'Delete permanently' }));

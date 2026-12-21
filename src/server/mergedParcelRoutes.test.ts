@@ -10,7 +10,7 @@ import { DELETE as stopSharing, GET as readShare, PUT as share } from '../../app
 import { POST as refresh } from '../../app/api/packages/[id]/sync/route';
 import { SupabaseAuthenticator } from './auth';
 import * as metrics from './metrics';
-import { SupabaseServiceClient, SupabaseUserClient } from './supabase';
+import { SupabaseError, SupabaseServiceClient, SupabaseUserClient } from './supabase';
 
 vi.mock('./background', () => ({ wakeSyncWorker: vi.fn() }));
 
@@ -70,6 +70,13 @@ it('renames, archives, restores and deletes the parcel a stale id was merged int
   expect(restored).toHaveBeenCalledExactlyOnceWith(keptId);
   expect((await call(deleteForever, 'DELETE', undefined, staleId, '/permanent')).status).toBe(200);
   expect(deleted).toHaveBeenCalledExactlyOnceWith(keptId);
+});
+
+it('refuses a restore in the words the clients know when the account holds all the open parcels it can', async () => {
+  vi.spyOn(SupabaseUserClient.prototype, 'restorePackage').mockRejectedValue(new SupabaseError('Parcel limit reached', 400, 'P0001'));
+  const response = await call(restore, 'POST', undefined, keptId, '/restore');
+  expect(response.status).toBe(409);
+  expect(await response.json()).toEqual({ error: 'Your delivery box has reached its parcel limit' });
 });
 
 it('marks as delivered, and unmarks, the parcel a stale id was merged into', async () => {

@@ -1,6 +1,7 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import { I18nProvider, localizedEventDescription, useI18n, type Translate } from '../i18n';
+import { DELIVERIES_FULL_MESSAGE } from '../server/validation';
 import { userErrorMessage } from './userMessages';
 
 const keyOnly = ((key: string) => key) as Translate;
@@ -22,6 +23,16 @@ it.each([
   [new Error('Use a complete tracking link'), 'error.trackingLink'],
 ])('gives a useful localized next step for %s', (error, key) => {
   expect(userErrorMessage(error, keyOnly)).toBe(key);
+});
+
+it('says an account is full where a parcel is added, and otherwise where one is restored', () => {
+  const full = new Error(DELIVERIES_FULL_MESSAGE);
+  expect(DELIVERIES_FULL_MESSAGE).toBe('Your delivery box has reached its parcel limit');
+  expect(userErrorMessage(full, keyOnly, 'add.failed')).toBe('linkapp.full');
+  expect(userErrorMessage(full, keyOnly, 'order.failed')).toBe('linkapp.full');
+  expect(userErrorMessage(full, keyOnly, 'detail.restoreFailed')).toBe('detail.restoreFull');
+  expect(userErrorMessage(full, keyOnly, 'order.restoreFailed')).toBe('detail.restoreFull');
+  expect(userErrorMessage(new Error('private diagnostics'), keyOnly, 'detail.restoreFailed')).toBe('detail.restoreFailed');
 });
 
 describe('localized app messages', () => {

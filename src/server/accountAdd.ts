@@ -20,7 +20,7 @@ import { siteShop } from './shopImport/rules';
 import { clientInputs } from './suggestedInputs';
 import { SupabaseError } from './supabase';
 import { servedOwnParcel } from './usualPlace';
-import { newPackageValues } from './validation';
+import { DELIVERIES_FULL_MESSAGE, newPackageValues } from './validation';
 
 /**
  * Adds the parcel a request's body names to the signed-in account, as Add does: the browser check, the daily
@@ -60,7 +60,7 @@ export async function addAccountParcel(context: ApiContext, orderId?: string): P
       : await service.createAccountPackage(userId, ...input);
   } catch (error) {
     if (error instanceof SupabaseError && error.code === 'P0001') {
-      throw new HttpError(409, 'Your delivery box has reached its parcel limit', undefined, {
+      throw new HttpError(409, DELIVERIES_FULL_MESSAGE, undefined, {
         cause: error,
       });
     }

@@ -222,6 +222,7 @@
   "detail.renameFailed": "No se ha podido guardar el nombre. Inténtalo de nuevo.",
   "detail.restore": "Restaurar paquete",
   "detail.restoreFailed": "No se ha podido restaurar el paquete. Inténtalo de nuevo.",
+  "detail.restoreFull": "Tus entregas están llenas. Archiva o elimina algunos paquetes y luego inténtalo de nuevo.",
   "detail.saveCarrier": "Guardar transportista",
   "detail.saveTitle": "Guardar nombre",
   "detail.saving": "Guardando…",

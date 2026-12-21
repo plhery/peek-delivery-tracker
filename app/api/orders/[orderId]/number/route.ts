@@ -4,6 +4,7 @@ import { withPeekToken } from '../../../../../src/server/assistants/tokenRoute';
 import { numberOrder } from '../../../../../src/server/assistants/tools';
 import { findOrder } from '../../../../../src/server/parcelOrders';
 import type { JsonObject } from '../../../../../src/server/types';
+import { DELIVERIES_FULL_MESSAGE } from '../../../../../src/server/validation';
 
 interface OrderParameters extends RouteParameters {
   orderId: string;
@@ -48,7 +49,7 @@ export const POST = withPeekToken(apiRoute<OrderParameters>(async (context) => {
       error: 'This tracking number is already in your delivery box', ...addition.packageId ? { packageId: addition.packageId } : {},
     }, 409);
     case 'refused': throw new HttpError(400, addition.reason);
-    case 'full': throw new HttpError(409, 'Your delivery box has reached its parcel limit');
+    case 'full': throw new HttpError(409, DELIVERIES_FULL_MESSAGE);
     case 'limited': throw new HttpError(429, 'Today\'s allowance of new parcels is used up', addition.retryAfter
       ? { 'Retry-After': String(addition.retryAfter) } : undefined);
     case 'unavailable': throw new HttpError(503, 'Parcel eligibility is temporarily unavailable');

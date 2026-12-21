@@ -222,6 +222,7 @@
   "detail.renameFailed": "Nie udało się zapisać nazwy. Spróbuj ponownie.",
   "detail.restore": "Przywróć przesyłkę",
   "detail.restoreFailed": "Nie udało się przywrócić przesyłki. Spróbuj ponownie.",
+  "detail.restoreFull": "Lista dostaw jest pełna. Zarchiwizuj lub usuń kilka przesyłek, a potem spróbuj ponownie.",
   "detail.saveCarrier": "Zapisz przewoźnika",
   "detail.saveTitle": "Zapisz nazwę",
   "detail.saving": "Zapisywanie…",

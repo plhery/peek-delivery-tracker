@@ -222,6 +222,7 @@
   "detail.renameFailed": "Der Name konnte nicht gespeichert werden. Versuche es erneut.",
   "detail.restore": "Paket wiederherstellen",
   "detail.restoreFailed": "Das Paket konnte nicht wiederhergestellt werden. Versuche es erneut.",
+  "detail.restoreFull": "Deine Sendungen sind voll. Archiviere oder lösche ein paar Pakete und versuche es dann erneut.",
   "detail.saveCarrier": "Paketdienst speichern",
   "detail.saveTitle": "Namen speichern",
   "detail.saving": "Wird gespeichert…",

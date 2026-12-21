@@ -222,6 +222,7 @@
   "detail.renameFailed": "Couldn’t save the name. Try again.",
   "detail.restore": "Restore parcel",
   "detail.restoreFailed": "Couldn’t restore this parcel. Try again.",
+  "detail.restoreFull": "Your deliveries are full. Archive or delete a few parcels, then try again.",
   "detail.saveCarrier": "Save carrier",
   "detail.saveTitle": "Save name",
   "detail.saving": "Saving…",

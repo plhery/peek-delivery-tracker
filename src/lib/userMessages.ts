@@ -42,6 +42,7 @@ export function userErrorKey(error: unknown): MessageKey | null {
   if (/amazon logistics.*amazon account/.test(message)) return 'add.amazonAccount';
   if (/postcode|postal code/.test(message)) return 'error.postcode';
   if (/tracking.*(?:url|link)|complete.*link/.test(message)) return 'error.trackingLink';
+  if (/reached its parcel limit/.test(message)) return 'linkapp.full';
   if (/not a real tracking number/.test(message)) return 'tracking.failure.placeholderNumber';
   if (/tracking (?:number|input)|parcel number/.test(message)) return 'error.trackingNumber';
   if (/80 characters|label.*long/.test(message)) return 'error.nameTooLong';
@@ -52,7 +53,11 @@ export function userErrorKey(error: unknown): MessageKey | null {
   return null;
 }
 
+/** What a failed restore says; a full account's then has nothing to "add". */
+const RESTORE_FAILURES: ReadonlySet<MessageKey> = new Set(['detail.restoreFailed', 'order.restoreFailed']);
+
 /** Keep service diagnostics out of UI copy; known validation failures still get a useful next step. */
 export function userErrorMessage(error: unknown, t: Translate, fallback: MessageKey = 'error.generic'): string {
-  return t(userErrorKey(error) ?? fallback);
+  const key = userErrorKey(error) ?? fallback;
+  return t(key === 'linkapp.full' && RESTORE_FAILURES.has(fallback) ? 'detail.restoreFull' : key);
 }

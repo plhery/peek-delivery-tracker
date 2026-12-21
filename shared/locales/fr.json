@@ -222,6 +222,7 @@
   "detail.renameFailed": "Impossible d’enregistrer le nom. Réessaie.",
   "detail.restore": "Restaurer le colis",
   "detail.restoreFailed": "Impossible de restaurer ce colis. Réessaie.",
+  "detail.restoreFull": "Tes livraisons sont pleines. Archive ou supprime quelques colis, puis réessaie.",
   "detail.saveCarrier": "Enregistrer",
   "detail.saveTitle": "Enregistrer le nom",
   "detail.saving": "Enregistrement…",

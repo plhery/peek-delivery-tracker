@@ -3,7 +3,7 @@ title: HYWL tracking: Huiyi Logistics TRK numbers and scans
 description: Track an HYWL (Huiyi Logistics, 汇一物流) parcel from China: what its TRK numbers look like, what its English and Chinese scans mean and who to ask.
 slug: hywl-tracking
 published: 2026-10-31
-updated: 2026-11-20
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) is 深圳市汇一物流有限公司, a logistics company in Shenzhen, China, that ships parcels abroad for online sellers. If a shop sent your order with HYWL, your number is TRK and twelve more characters, or four letters, two digits, D, four digits and four letters: paste it in the box above. HYWL's own tracker is on its website, in Chinese, and its steps come in English, Chinese or both. HYWL doesn't name the company that delivers in your country.
@@ -14,15 +14,15 @@ HYWL's numbers come in two layouts, both 15 characters long. With invented chara
 
 | Number | What it is |
 | --- | --- |
-| `TRK000000000000` | TRK and twelve characters, each a digit or a letter from A to F: the layout HYWL's website gives as its example. |
-| `AAAA00D0000AAAA` | Four letters, two digits, D, four digits and four letters: HYWL's other layout. |
-| `TRK00000000000` | Only eleven characters after TRK: not HYWL's layout. Check for a missing character. |
+| `TRK4829173605AF` | `TRK` and twelve characters, each a digit or a letter from `A` to `F`. |
+| `KLPQ26D4829MNRT` | Four letters, two digits, `D`, four digits and four letters: HYWL's other layout. |
+| `TRK4829173605A` | Only eleven characters after `TRK`: not HYWL's layout. Check for a missing character. |
 
-No other carrier in Peek's catalog uses either layout, but both are only weak matches, so Peek checks with HYWL's tracker before it counts a number as HYWL's (more below). Spaces, dashes and lower case don't matter in Peek. HYWL's own tracker reads the number exactly as typed, so type it there in capitals.
+No other carrier in Peek's catalog uses either layout, and both shapes need confirmation from HYWL's tracker before Peek counts a number as HYWL's (more below). Spaces, dashes and lower case don't matter in Peek. HYWL's own tracker reads the number exactly as typed, so type it there in capitals.
 
 **Where to find it.** The seller books the parcel with HYWL and passes the number on, in its shipping email or on your order page. If you can't find it, see [how to find your tracking number](guide:find-tracking-number).
 
-**A tracking link.** A link to HYWL's tracker that ends in `?number=` or `?trackingNumber=` and a number opens that one parcel. Paste the whole link into Peek: it reads the number and files the parcel under Huiyi Logistics straight away.
+**A tracking link.** A tracking link from HYWL's tracking page on `szhywl.it.com` that carries the number opens that one parcel. Paste the whole link into Peek: it reads the number and files the parcel under Huiyi Logistics straight away.
 
 ## HYWL tracking statuses explained
 
@@ -55,7 +55,7 @@ The wordings say more. In the order a parcel gets them:
 | `Dispatching`, `出门投递` | Out for delivery. | "Out for delivery" |
 | `Delivered`, `已妥投` | Delivered. | "Delivered" |
 
-**Places.** HYWL's steps in your country name your town and postcode, and its first step a town and an office code. Peek gives each step the town alone as its place, but the step's wording keeps the postcode and any name after "signed by" or 签收人, as HYWL writes them. A shared link shows the delivery as "Delivered" and leaves out the other steps that name your town and postcode.
+**Places.** HYWL's steps in your country name your town and postcode, and its first step a town and an office code. Peek gives each step the town alone as its place, while the step's wording keeps the postcode and any name after "signed by" or `签收人` on your own page. A shared link leaves out the street postcode and personal delivery details.
 
 **Steps in two languages.** When HYWL writes a step in English and then in Chinese with the same place (`Dispatching`, then `出门投递`, for example), Peek keeps only the English half, with the place in square brackets.
 
@@ -91,15 +91,19 @@ The seller booked the parcel with HYWL and is the one to ask about your order, a
 
 ## Track an HYWL parcel with Peek
 
-[Peek](/) can't be sure of an HYWL number by its shape alone. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek asks HYWL's tracker ("Checking tracking services…") and shows "Huiyi Logistics has this parcel." when the tracker knows the number. Otherwise press "Change" and pick Huiyi Logistics under "Fits this number" (typing HYWL or 汇一物流 finds it too), or use "Change carrier" on a parcel you've already added.
+[Peek](/) asks HYWL's tracker automatically for numbers in either shape above (and for any valid HYWL number typed in the box on this page), showing "Huiyi Logistics has this parcel." when the tracker knows the number. Otherwise press "Change" and pick Huiyi Logistics under "Fits this number" (typing `HYWL` or `汇一物流` finds it too), or use "Change carrier" on a parcel you've already added. Peek can track only `TRK` followed by 12 hexadecimal characters, or four letters, two digits, `D`, four digits and four letters, at Huiyi Logistics; for any other number it says "Huiyi Logistics doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier.").
 
-If you add a TRK number without picking a carrier and HYWL doesn't list it yet, Peek shows "Probably Huiyi Logistics" and "Waiting for Huiyi Logistics’s first scan", and keeps asking. After a week, it asks you to check the number or choose another carrier.
+If you add a number in either shape without picking a carrier and HYWL doesn't list it yet, Peek shows "Probably Huiyi Logistics" and "Waiting for Huiyi Logistics’s first scan", keeping its regular checks for up to 30 days on a parcel in a Peek account and changing after a week without a scan to "Huiyi Logistics still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
 
-Peek shows the status, each step with its place, and the destination country when HYWL's record gives it. It reads steps in China on Beijing time, works out the others' clock from their place or from the leg the parcel was on, and shows every time in your device's time zone, newest first; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. It leaves out the origin country. While the parcel is on its way, your own map's route can end at your town; shared links don't show it. HYWL gives no expected delivery date, weight, delivering company or its number, sender or recipient name, or proof of delivery, so Peek shows none of them.
+Peek shows the status, each step with its place, and the destination country when HYWL's record gives it. It reads steps in China on Beijing time and works out the others' clock from their place or from the leg the parcel was on. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. While the parcel is on its way, your own map's route can end at your town; shared links don't show it. Peek shows no origin country, expected delivery date, weight, delivering company or its number, sender or recipient name, or proof of delivery. While Huiyi Logistics' own tracker answers, "Open the Huiyi Logistics website" opens the parcel on `szhywl.it.com`.
 
 When HYWL's tracker can't be reached, Peek asks tracking services instead and shows the history they hold, in their words. Their copies can show steps dated ahead, but a step dated more than an hour after Peek's check never becomes the parcel's status. So check each step's time.
 
-Peek stays with HYWL's tracker: if the seller gives you the delivering company's number, add it as a parcel of its own. While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes. With `Dispatching` or `出门投递`, the parcel shows "Out for delivery", and under the same conditions Peek checks up to every 2 minutes, but only while HYWL's own tracker answers, on that step's day and from 6am local time; while tracking services answer, it's hourly, every 3 hours after a quiet day, and up to every 15 minutes on that day, only while you have the parcel open or notifications on. Otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of every scan, important steps only or the delivery only: "Important steps" covers `Dispatching` and `Delivered`, not HYWL's export customs or sorting. Peek can't contact HYWL or the seller for you.
+While Huiyi Logistics' own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day HYWL shows the parcel out for delivery (`Dispatching` or `出门投递`), from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend.", changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact HYWL or the seller for you.
 
 ## Questions about HYWL tracking
 

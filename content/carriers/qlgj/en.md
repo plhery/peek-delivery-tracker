@@ -3,10 +3,10 @@ title: Qilin International (QLGJ) tracking: QL…YQ numbers & help
 description: Track a Qilin International (QLGJ / 琪林国际物流) parcel from China: 17-character QL…YQ format, scan meanings, DHL European hand-offs and contact guide.
 slug: qilin-international-tracking
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-21
 ---
 
-Track a **Qilin International** (QLGJ / Guangzhou Qilin International Logistics Co., Ltd. / 广州市琪林国际物流有限公司) cross-border parcel by pasting its 17-character `QL…YQ` tracking number in the box above. Qilin International is a Chinese cross-border e-commerce logistics provider handling small parcels, international express, air-plus-delivery lines, land freight, FBA DDP shipments and warehousing alongside postal channels such as China Post (registered, ordinary, ePacket/EUB, EMS) and PostNL small packets. Peek queries Qilin International's tracking system directly (`http://www.qlgj168.com:8082/`), shows in English the Chinese lines it knows and follows the carrying partner's tracking number when Qilin International gives one Peek recognises.
+Track a **Qilin International** (QLGJ / Guangzhou Qilin International Logistics Co., Ltd. / 广州市琪林国际物流有限公司) cross-border parcel by pasting its 17-character `QL…YQ` tracking number in the box above. Qilin International is a Chinese cross-border e-commerce logistics company handling small parcels, international express, air-plus-delivery lines, land freight, FBA DDP shipments and warehousing alongside postal channels such as China Post (registered, ordinary, ePacket/EUB, EMS) and PostNL small packets. Peek queries Qilin International's tracking system directly (`http://www.qlgj168.com:8082/`), shows in English the Chinese lines it knows and follows the carrying partner's tracking number when Qilin International gives one Peek recognises.
 
 ## Qilin International tracking number: what it looks like
 
@@ -20,7 +20,7 @@ Qilin International waybills are 17 characters long: `QL`, thirteen digits and `
 
 | Number | What it is | How Peek recognises it |
 | --- | --- | --- |
-| `QL4829173605142YQ` | 17 characters: `QL`, thirteen digits and `YQ`. | Detected automatically as Qilin International at high confidence. |
+| `QL4829173605142YQ` | 17 characters: `QL`, thirteen digits and `YQ`. | Recognised as Qilin International straight away. |
 | `QL482917360514YQ` | Only 12 digits between `QL` and `YQ`. | Doesn't match Qilin International's 17-character format. |
 
 Spaces, hyphens and lowercase letters don't matter when you paste into Peek.
@@ -29,7 +29,7 @@ Spaces, hyphens and lowercase letters don't matter when you paste into Peek.
 
 ## What Qilin International tracking statuses mean
 
-Qilin International's Hualei feed combines English sorting and flight updates with Chinese transit notices and relayed [DHL](carrier:dhl) scans on European routes. Peek shows in English the Chinese lines it knows and maps every scan to its standard stages:
+Qilin International's tracking feed combines English sorting and flight updates with Chinese transit notices and relayed [DHL](carrier:dhl) scans on European routes. Peek shows in English the Chinese lines it knows and maps every scan to its standard stages:
 
 | Qilin International shows | What it means for your parcel | Peek shows |
 | --- | --- | --- |
@@ -42,7 +42,7 @@ Qilin International's Hualei feed combines English sorting and flight updates wi
 
 Forecast lines naming a booked flight's planned day — `Estimated departure is …` and `Estimated arrival date is …` — are forecasts rather than physical movements, so Peek displays them in the timeline without changing your parcel's current stage.
 
-**Scan clocks.** Rows placed in China (a place written in Chinese, or Shenzhen, Shanghai, Guangzhou, China or `CN`) or without a place are read on Beijing time (`Asia/Shanghai`) and converted to your local time. Rows recorded abroad (such as destination airports) keep their local wall clock because no timezone offset is supplied. Rows copied from [DHL](carrier:dhl) are read on the clock of the town they name, else of Germany or the destination country, and converted to your local time.
+**Scan clocks.** Rows placed in China, without a place, or written abroad before that place's clock would allow are read on Beijing time (`Asia/Shanghai`). Rows copied from [DHL](carrier:dhl) are read on the clock of the town they name, else of Germany or the destination country, while other rows placed abroad keep the clock the tracker gives because no time zone is stated. Dated times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name.
 
 ## Services, European hand-offs and customs
 
@@ -65,9 +65,17 @@ Qilin International's corporate site (`http://www.qlgj168.com/`) serves commerci
 
 ## Tracking Qilin International with Peek
 
-Peek queries Qilin International's Hualei tracker directly (`qlgj168.com:8082`) and displays the current stage, scan history with locations, destination country, canonical tracking number and — when Qilin International supplies one Peek recognises — the delivery partner and onward tracking number. The card then says "Delivery with DHL", or "Announced to DHL, not received yet" while DHL lists the parcel without a scan of its own. Peek discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details, and shows no expected delivery date because Qilin International's tracker provides none.
+Peek queries Qilin International's tracker directly (`qlgj168.com:8082`) and displays the current stage, scan history with locations, destination country, canonical tracking number and — when Qilin International supplies one Peek recognises — the delivery partner and onward tracking number. The card then says "Delivery with DHL", or "Announced to DHL, not received yet" while DHL lists the parcel without a scan of its own. A tracking link from `qlgj168.com` that carries the number goes straight to Qilin International.
 
-While Qilin International doesn't list scans for your number yet, Peek shows "Waiting for Qilin International" and keeps checking; after two days not found, Peek shows "Check the tracking number". Peek checks up to every 10 minutes while you have the parcel open or on delivery day with notifications on, and hourly otherwise. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Through tracking services alone, it checks hourly, every 3 hours after a quiet day and up to every 15 minutes on the delivery day. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. If a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags the last scan's date — such as "No tracking update since Mon 12 Oct" — and shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Qilin International" link to Qilin International's customer-service page ("Get help from DHL" once Peek follows DHL) After more than three weeks without updates, Peek shows "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." A shipment still on "Label created" gets neither note: Peek says "The sender hasn’t handed it to Qilin International yet."
+For another reference typed in the box on this page, Peek asks Qilin International directly; from Peek's main page, pick Qilin International with "Change" while adding or "Change carrier" on a parcel already added. Peek can track only numbers of 6 to 40 letters and digits at Qilin International; for any other number it says "Qilin International doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). Peek shows no expected delivery date and discards parcel count, weight, customer reference, sender/recipient details, postcodes, signatory, proof of delivery and payment details. While Qilin International's own tracker answers, "Open the Qilin International website" opens the parcel on `qlgj168.com`.
+
+While Qilin International doesn't list scans for your number yet, Peek shows "Waiting for Qilin International" and keeps checking; after two days not found, Peek shows "Check the tracking number".
+
+While Qilin International's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Qilin International shows the parcel out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". Once DHL takes over the delivery, Peek follows DHL's pace. When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Qilin International yet." When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Qilin International" link ("Get help from DHL" once Peek follows DHL), changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller."
 
 You can choose alerts for "Every scan", "Important steps" or "Delivery only". Peek monitors tracking status only and can't redirect your parcel or contact Qilin International for you.
 
@@ -96,5 +104,5 @@ Qilin International's site gives one number, its nationwide customer-service lin
 :::sources
 - [Qilin International: Home](http://www.qlgj168.com/) – legal name `广州市琪林国际物流有限公司` (`粤ICP备2021045176号`), FBA DDP, international express, dedicated lines, China Post and PostNL small packets, nationwide customer-service line `13622809342`
 - [Qilin International: Company Profile](http://www.qlgj168.com/about.aspx) – integrated cross-border e-commerce small parcels, express, air-plus-delivery, land transport, warehousing and in-house logistics system
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `^QL\d{13}YQ$` high-confidence detection rule, Hualei tracker (`qlgj168.com:8082`), Chinese-to-English scan map, non-movement booked-flight notices, unlabelled DHL partner hand-off, Beijing vs local wall clock rules and discarded fields
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – `QL…YQ` number shape, tracker lookup, Chinese-to-English scan map, non-movement booked-flight notices, DHL partner hand-off, clock rules and discarded fields
 :::

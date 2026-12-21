@@ -3,7 +3,7 @@ title: Ozon tracking: order numbers and statuses in English
 description: Track an Ozon (Ozon Rocket) order in English: dashed order numbers, Russian delivery and customs statuses translated, pickup points and tracking.ozon.ru.
 slug: ozon-tracking
 published: 2026-11-02
-updated: 2026-11-27
+updated: 2026-12-21
 ---
 
 Track an Ozon (Ozon Rocket / Ozon Доставка) order in Russia, Belarus or Kazakhstan by pasting your order number **with its dashes** (three digit groups like 8-4-1 or 10-4-1, or a `PL-` code) in the box above or on tracking.ozon.ru. Peek reads Ozon's tracker directly without an account, shows English status labels alongside Ozon's Russian steps, and the tables below explain Ozon's delivery, pickup-point (`Заказ в пункте выдачи`) and customs steps.
@@ -16,9 +16,9 @@ Peek knows two shapes for Ozon, and both are written with dashes. The dashes mat
 | --- | --- |
 | `48291057-0362-1` | 8 digits, 4 digits and 1 digit, joined by dashes. Peek names Ozon from this shape at once. |
 | `4829105736-2841-2` | The same with 10 digits at the start. Peek names Ozon too. |
-| `4829105703621` | The first number without its dashes, or with spaces instead of dashes. DPD France, Ukrposhta and other carriers have 13-digit numbers, so the digits alone don't tell Peek it's Ozon. Added from Russia, Belarus or Kazakhstan, Peek asks Ozon first whether it knows the number; from elsewhere it asks Ozon last, once the other carriers and the tracking services haven't found it. Type the dashes back in, or pick Ozon yourself (below). The same goes for 15 digits, a length FedEx and others use. |
-| `PL-482910-57362` | PL, 6 digits, then more letters or digits, with dashes. Peek names Ozon. |
-| `PL-482910-5736` | PL with exactly 10 digits is also the shape of Amazon's numbers. Peek takes it for an [Amazon](carrier:amazon-logistics) number and doesn't let you pick Ozon for it, so it can't follow it with Ozon. |
+| `4829105703621` | The first number without its dashes, or with spaces instead of dashes. Other carriers also use 13 digits, so the digits alone don't name Ozon straight away. When the middle four digits start with `0`, Peek asks Ozon together with matching carriers if you look it up from Russia, Belarus or Kazakhstan (or in the box on this page), and asks Ozon last from elsewhere. Type the dashes back in, or pick Ozon yourself (below). The same goes for 15 digits. |
+| `PL-482910-57362` | `PL`, 6 digits, then more letters or digits, with dashes. Peek names Ozon. |
+| `PL-482910-5736` | `PL` with 10 digits also fits [Amazon Logistics](carrier:amazon-logistics), so Peek doesn't name Ozon from the shape alone. Ozon's own tracker accepts only 13- or 15-digit posting numbers, so Peek relies on tracking services for `PL-` numbers. |
 
 Lower case doesn't matter: `pl-` works like `PL-`. Can't find your number? See [how to find your tracking number](guide:find-tracking-number) and [tracking number formats](guide:tracking-number-formats).
 
@@ -98,18 +98,24 @@ For an order you bought on Ozon, contact Ozon about it. For an order from anothe
 [Peek](/) follows an Ozon number with the number alone: no account, no phone number and no code.
 
 - **With its dashes.** Peek names Ozon at once ("Detected carrier") and files the parcel under Ozon.
-- **Without its dashes.** Peek can't tell the carrier by the digits alone. Paste it all the same: Peek follows more than 5,500 carriers. While it asks the carriers whose numbers have this shape, and tracking services, it shows "Checking tracking services…". Added from Russia, Belarus or Kazakhstan, Ozon is the first of them; from elsewhere, Peek asks Ozon last, once the other carriers and the tracking services haven't found the number. If the tracking services name Ozon, with dated steps, Peek files the parcel under Ozon by itself. Or press "Change" and search for Ozon. On a parcel you've already added, use "Change carrier".
-- **A link.** Paste a tracking.ozon.ru link with the number in it (`track=`), or a rocket.ozon.ru tracking link (`SearchId=`), and Peek tracks that number with Ozon.
+- **Without its dashes.** Peek can't tell the carrier by the digits alone. When the middle four digits start with `0`, Peek asks Ozon alongside matching carriers when you look it up from Russia, Belarus or Kazakhstan (or in the box on this page); from elsewhere, Peek asks Ozon last, once other carriers and tracking services haven't found the number. Otherwise press "Change" while adding and pick Ozon, or use "Change carrier" on a parcel you've already added.
+- **A link.** Paste a `tracking.ozon.ru` or `rocket.ozon.ru` tracking link that carries the number, and Peek tracks that number with Ozon.
 
-**Where the steps come from.** Peek reads Ozon's tracker and shows each step in Ozon's Russian words, as in the tables above, with its time, and Ozon's expected delivery dates. Peek keeps the time zone Ozon gives with a time, reads a time without one as Moscow time, and shows them in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Ozon gives no place for a step, so there's no map. Until Ozon's tracker knows the number, Peek shows "Waiting for Ozon", or "No tracking history yet" for a number added without a carrier. When Ozon's tracker doesn't answer Peek, Peek asks tracking services instead, ParcelsApp, Ship24 and 17TRACK in turn, and shows the history of the first one that has the parcel, in that service's words, which can be behind tracking.ozon.ru. Peek's Ozon lookup doesn't take a `PL-` number: Peek shows "Check the tracking number" for it until a tracking service has the parcel.
+Peek can track only 13- or 15-digit Ozon posting numbers directly at Ozon; for any other number it says "Ozon doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). For a `PL-` number, Ozon's own tracker doesn't accept it, so tracking services fill in when one has the parcel.
 
-**The link on the parcel's page.** "Open the Ozon website" opens the number on Ozon's tracker. If a tracking service filled in, the link opens that service instead, such as "Open the ParcelsApp website".
+**Where the steps come from.** Peek reads Ozon's tracker and shows each step in Ozon's Russian words, as in the tables above, with its time, and Ozon's expected delivery dates. Peek keeps the time zone Ozon gives with a time and reads a time without one as Moscow time. Times show in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no scan places, map, weight or service name.
 
-**Another carrier's parcel.** Peek keeps Ozon's number without its dashes. Until Ozon's tracker has shown the parcel, a check that gets nothing from it also asks, in the parcel's first 30 days and before the tracking services, some carriers whose numbers have as many digits, such as Ukrposhta and Delhivery for 13, or Hermes Germany and BRT for 15. If one of them shows the parcel moving, Peek moves the parcel there and shows "Swapped automatically from Ozon".
+Until Ozon's tracker knows the number, Peek shows "Waiting for Ozon", or "No tracking history yet" for a number added without a carrier. When Ozon's tracker doesn't answer Peek, Peek asks tracking services instead and shows the history of the first one that has the parcel, in that service's words, which can lag behind `tracking.ozon.ru`.
+
+**The link on the parcel's page.** While Ozon's own tracker answers, "Open the Ozon website" opens the number on `tracking.ozon.ru`. If a tracking service filled in instead, the link opens that service.
 
 **Another carrier delivering.** If a tracking service names another carrier for your parcel, with that carrier's number, and Peek reads that carrier's own tracking, Peek asks it too. Once it shows a scan at least as recent as the service's latest, Peek follows the parcel there.
 
-**Checks and alerts.** While you have the parcel open, or on its delivery day with notifications on, and Ozon's tracker answers, Peek checks up to every 10 minutes; otherwise, and after two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), hourly. While a tracking service has the parcel, Peek checks it hourly, and up to every 15 minutes on the day it is out for delivery while you have it open or notifications are on. Once a day passes without a new step, it checks every 3 hours. In either case, it checks every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can notify you of "Every scan", "Important steps" or "Delivery only". For a pickup point, choose "Important steps": "Delivery only" doesn't tell you when the order is ready to collect. Peek can't contact Ozon or the seller for you.
+**Checks and alerts.** While Ozon's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Ozon shows the order out for delivery, from 6 a.m. local time, those 10-minute checks speed up to every 2 minutes while Ozon answers without Peek opening its website in a browser, and to every 5 minutes after a check that had to open it or once Peek has stored no new scan for 4 hours, returning to the regular pace after 8 hours without a new scan. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Ozon yet." When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Ozon" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only". For a pickup point, choose "Important steps": "Delivery only" doesn't tell you when the order is ready to collect. Peek can't contact Ozon or the seller for you.
 
 ## Questions about Ozon tracking
 
@@ -135,5 +141,5 @@ Yes. Paste the dashed order number into Peek to see English stage labels ("In tr
 
 :::sources
 - [Universal Parcel Scraper: Ozon](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/ozon-logistics) – names, countries, the two number shapes and their dashes, tracking.ozon.ru and rocket.ozon.ru links, what Peek reads from tracking.ozon.ru and leaves out, the Russian steps of Ozon's tracker and their meaning, the courier's call, collection at a pickup point or post office
-- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the carriers sharing 13 and 15 digits, Amazon's numbers, the order of tracking services, carriers asked in a parcel's first 30 days, hand-overs a tracking service names
+- [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – the carriers sharing 13 and 15 digits, Amazon's `PL-` overlap, and hand-overs a tracking service names
 :::

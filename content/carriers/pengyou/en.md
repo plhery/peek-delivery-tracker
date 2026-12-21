@@ -3,7 +3,7 @@ title: Pengyou tracking: PY numbers, scans and who to ask
 description: Track a Pengyou (捧友) parcel from Shenzhen: what its PY number looks like, where its tracker is, why some steps are written in advance and who to ask.
 slug: pengyou-tracking
 published: 2026-10-28
-updated: 2026-11-29
+updated: 2026-12-21
 ---
 
 Pengyou (捧友, 深圳市捧友供应链有限公司), which writes its English name as Shenzhen Pony Supply Chain Co., Ltd, is a Shenzhen forwarder whose lines carry parcels by air to Europe and the United States for exporters, other forwarders and online sellers. To track a parcel, type its number in the 运单查询 (waybill lookup) box on Pengyou's site, szpy56.com, or in the box above. The shop that sent your order gives the number with its shipping details.
@@ -14,10 +14,11 @@ Pengyou publishes no number format, and no public page shows a whole Pengyou num
 
 | Number | What it is |
 | --- | --- |
-| `ZZZ999999980PY` | Three letters, nine digits and PY: the main layout Peek links to Pengyou. |
-| `ZZZ00000001PY` | Only eight digits: not that layout. Check for a missing digit. |
-| `AMS482917367YQ` | AMS, nine digits (with check digit) and YQ: another layout Peek checks at Pengyou. |
-| `RR482910576PY` | Two letters, nine digits and PY: an international postal number, not Pengyou's. |
+| `ZXA482917367PY` | `ZXA`, nine digits with a valid check digit, and `PY`: a Pengyou series Peek recognises straight away. |
+| `KLP482917362PY` | Three other letters, nine digits and `PY`: another layout Peek checks at Pengyou. |
+| `KLP48291736PY` | Only eight digits: not that layout. Check for a missing digit. |
+| `AMS482917367YQ` | `AMS`, nine digits with a valid check digit, and `YQ`: another layout Peek checks at Pengyou. |
+| `RR482910576PY` | Two letters, nine digits and `PY`: an international postal number, not Pengyou's. |
 
 Lower case and spaces don't matter when you paste the number into Peek.
 
@@ -68,13 +69,19 @@ Pengyou lists no email address and no street address. For anything about your or
 
 ## Track a Pengyou parcel with Peek
 
-[Peek](/) names Pengyou straight away for a number that starts with ZXA, a series Pengyou's own tracker answers. With other letters, or with `AMS`, nine digits (passing the check digit) and `YQ`, it can't be sure of a Pengyou number by its shape alone: both are only weak matches. Paste it all the same: Peek follows more than 5,500 carriers. While you add it, Peek asks Pengyou's tracker ("Checking tracking services…") and shows "Pengyou has this parcel." when the tracker knows the number. Otherwise press "Change" and pick Pengyou (typing 捧友 finds it too), or use "Change carrier" on a parcel you already added. Do the same for a seller's reference: Peek then shows the order's own tracking number too. There's no Pengyou tracking link to paste, as its tracker takes a form.
+[Peek](/) names Pengyou straight away for a number starting `ZXA`, followed by nine digits with a valid check digit and `PY` (`ZXA482917367PY`, invented). For three other letters, nine digits and `PY` (`KLP482917362PY`), or `AMS`, nine digits with a valid check digit and `YQ` (`AMS482917367YQ`), Peek asks Pengyou's tracker and shows "Pengyou has this parcel." when Pengyou knows it; if Pengyou doesn't list it yet, Peek shows "Probably Pengyou" and "Waiting for Pengyou’s first scan", keeping its regular checks for up to 30 days on a parcel in a Peek account and changing after a week without a scan to "Pengyou still doesn’t list it after a week. Check the number with the sender, or choose another carrier."
 
-Peek reads Pengyou's own tracker and shows the status, each scan with its place, and the destination country when Pengyou's record gives it. Scans show as Pengyou writes them, city in brackets included, except that a `Delivered` line followed by a town shows as `Delivered`, with the town as its place and without the postcode. `Shenzhen Processing Center has received it` counts as received by the carrier. Scan times are read on Beijing time and shown in your device's time zone. Peek leaves out the names, address, postcodes, weight, fees and signature Pengyou's record can hold, and shows no expected delivery date: Pengyou gives none.
+A tracking link from Pengyou's tracking page that carries the number goes straight to Pengyou too. For a seller's reference or a `ZXA…PY` number whose check digit fails, Peek asks Pengyou directly when you type it in the box on this page; from Peek's main page, press "Change" and pick Pengyou (typing `捧友` finds it too), or use "Change carrier" on a parcel you already added. Peek can track only numbers of 6 to 40 letters and digits at Pengyou; for any other number it says "Pengyou doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). While Pengyou's own tracker answers, "Open the Pengyou website" opens the parcel on Pengyou's tracker.
 
-Peek holds back a step written more than twelve hours before the time it carries, or more than six hours before it in the same second as such a step, and any step dated after the moment it checks, on Beijing time. On an order with steps written ahead, it holds back `Delivered` too, even one written on its own day: Pengyou's platform adds that step in an evening batch. When the tracker's data interface has no steps for a number, Peek reads Pengyou's tracking page instead; that page doesn't show when a step was written, so there Peek holds back every `Delivered`. It also sets aside the copies tracking services make of those steps, and goes by the scans it keeps, not by the record's summary status. An order whose steps are all written ahead has no history in Peek yet. Peek then shows "Waiting for Pengyou", with no request to check the number: it counts steps written ahead as Pengyou having the order, as it does a shipment Pengyou lists without a scan yet, and keeps asking Pengyou's tracker. Until the parcel is delivered or returned, Peek opens its tracking history with "Pengyou’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." and lists the steps it held back under "Show them", greyed, each with "Predicted for" and its day while that day is ahead, "Written in advance for" once it has passed. Such a step never counts as a scan: it changes no status and sends no alert. If one of them is a delivery whose time has come and no scan says the parcel was delivered or returned, Peek adds under the status: "Pengyou shows estimates rather than real scans. If you have any questions, contact the seller or Pengyou."
+Peek reads Pengyou's own tracker and shows the status, each scan with its place, and the destination country when Pengyou's record gives it. Scans show as Pengyou writes them, except that a `Delivered` line followed by a town shows as `Delivered`, with the town as its place and without the postcode. `Shenzhen Processing Center has received it` counts as received by the carrier. Scan times are read on Beijing time and shown in your device's time zone, and the history ends with "Times are in your time zone:" and its name. Peek shows no expected delivery date and leaves out names, address, postcodes, weight, fees and signature.
 
-While you have the parcel open, or on its delivery day with notifications on, Peek checks up to every 10 minutes; otherwise hourly. It can notify you of every scan, important steps only or "Delivery only". After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. It can't contact Pengyou or the seller for you.
+Peek holds back a step written more than twelve hours before the time it carries, or more than six hours before it in the same second as such a step, and any step dated after the moment it checks, on Beijing time. On an order with steps written ahead, it holds back `Delivered` too, even one written on its own day: Pengyou's platform adds that step in an evening batch. When the tracker's data interface has no steps for a number, Peek reads Pengyou's tracking page instead; that page doesn't show when a step was written, so there Peek holds back every `Delivered`. It also sets aside the copies tracking services make of those steps, and goes by the scans it keeps, not by the record's summary status.
+
+An order whose steps are all written ahead has no real scan yet: Peek counts steps written ahead as Pengyou having the order and keeps asking Pengyou's tracker. Until the parcel is delivered or returned, Peek opens its tracking history with "Pengyou’s site lists the whole route in advance, delivery included. Those steps aren’t real scans." and shows the steps it held back greyed and apart from the scans, each labelled "Written in advance for" once its day has passed. Such a step changes no status and sends no alert. Under the status, Peek names how far Pengyou's pre-written route goes ("Pengyou’s plan: … Written when the order was made, not a scan."), or says "Pengyou posts a pre-written timeline, not real scans" before any written step has passed, adding "If you have any questions, contact the seller or Pengyou." once that plan includes delivery.
+
+While Pengyou's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on. After two days without news (12 hours while the parcel still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the parcel's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery.
+
+When a parcel on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Pengyou" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only", and can't contact Pengyou or the seller for you.
 
 ## Questions about Pengyou tracking
 
@@ -84,7 +91,7 @@ It is 深圳市捧友供应链有限公司, Shenzhen Pony Supply Chain Co., Ltd 
 
 ### Why does Pengyou's tracker show steps that Peek doesn't?
 
-Because Pengyou's platform can write a parcel's whole timeline in advance, up to the delivery. Those steps are a forecast, not scans, so Peek keeps them out of the scans, `Delivered` included, and lists them, greyed, under "Show them".
+Because Pengyou's platform can write a parcel's whole timeline in advance, up to the delivery. Those steps are a forecast, not scans, so Peek keeps them apart from the scans, `Delivered` included, and shows them greyed under the pre-written timeline note.
 
 ### Where can I track a Pengyou parcel?
 

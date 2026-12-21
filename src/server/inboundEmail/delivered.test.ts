@@ -268,6 +268,46 @@ describe('a subject that says its parcel was delivered', () => {
     }
   });
 
+  it('reads a parcel handed to its courier as on its way, and one its courier delivered as delivered', () => {
+    for (const subject of [
+      'Il tuo ordine è stato consegnato al corriere',
+      'Il tuo pacco è stato consegnato a BRT',
+      'Tu pedido ha sido entregado al transportista',
+      'Tu pedido ha sido entregado a la agencia de transporte',
+      'Pedido entregado a SEUR',
+      'O seu pedido foi entregue à transportadora',
+      'Pedido entregue aos Correios',
+      'Votre commande a été livrée au transporteur',
+      'Your order has been delivered to our courier',
+      'Your parcel was delivered to the carrier',
+      'Ihre Bestellung wurde an DHL ausgeliefert',
+      'Ihre Bestellung wurde an den Versanddienstleister geliefert',
+      'Je bestelling is geleverd aan PostNL',
+      'Je bestelling is aan de vervoerder geleverd',
+      'Paczka dostarczona do sortowni',
+      'Заказ вручен курьеру',
+      'Посилку доставлено до сортувального центру',
+    ]) expect(deliveredSubject(subject), subject).toBe(false);
+    for (const subject of [
+      'Il tuo pacco è stato consegnato dal corriere',
+      'Il tuo pacco è stato consegnato a Milano',
+      'Tu pedido ha sido entregado por SEUR',
+      'Tu paquete ha sido entregado a tu vecino',
+      'A sua encomenda foi entregue pelos CTT',
+      'Votre colis a été livré par notre transporteur',
+      'Votre colis a été livré à la gardienne',
+      'Your parcel was delivered by our courier',
+      'Your parcel was delivered to your neighbour',
+      'Ihr Paket wurde von DHL zugestellt',
+      'Ihr Paket wurde an einen Nachbarn zugestellt',
+      'Je pakket is bezorgd door PostNL',
+      'Je pakket is aan de buren geleverd',
+      'Paczka dostarczona przez kuriera',
+      'Посылка доставлена курьером',
+      "Посилку доставлено кур'єром",
+    ]) expect(deliveredSubject(subject), subject).toBe(true);
+  });
+
   it('reads a shipping subject as on its way', () => {
     for (const subject of ['Your order has shipped', 'Ihre Bestellung wurde versandt', 'Votre colis est en route', '']) {
       expect(deliveredSubject(subject)).toBe(false);

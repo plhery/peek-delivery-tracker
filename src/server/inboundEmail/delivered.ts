@@ -8,9 +8,9 @@ import 'server-only';
  * "could not be delivered" and "nicht zugestellt" of one that is not there, and "delivered in 2 days" is a promise. A
  * parcel delivered to a pickup point or a locker waits to be collected, so it counts as on its way too, and so does a
  * subject that also says the parcel shipped, arrives today or the order was confirmed ("Shipped – delivered by DPD",
- * "Arriving today – delivered by DPD"). A subject that
- * says less than that is read as on its way: adding a delivered parcel costs less than missing one. A post's notice
- * may name the delivery as done rather than the parcel as delivered ("Distribution effectuée: colis de …"), and a
+ * "Arriving today – delivered by DPD"), or that names the courier it was delivered to ("consegnato al corriere"). A
+ * subject that says less than that is read as on its way: adding a delivered parcel costs less than missing one. A
+ * post's notice may name the delivery as done rather than the parcel as delivered ("Distribution effectuée: colis de …"), and a
  * carrier may thank the reader for collecting it ("Thanks for collecting your parcel") or name the collection as done
  * ("Retrait effectué: colis de …").
  *
@@ -31,75 +31,85 @@ interface Wording {
   transit: string;
 }
 
+/**
+ * Whom a shop hands a parcel to on the day it ships, in the words it says "delivered" in: "consegnato al corriere",
+ * "entregado a SEUR". A name goes with its language's "to" alone: "delivered by DHL" is the parcel at the reader's door.
+ */
+const CARRIERS = String.raw`(?:dhl|dpd|gls|ups|usps|fedex|tnt|hermes|evri|royal\s+mail|brt|sda|poste\s+italiane|seur|mrw|correos|ctt|correios|postnl|bpost|inpost|colissimo|chronopost|mondial\s+relay)`;
+const AN_DEN_BOTEN = String.raw`an\s+(?:${CARRIERS}|(?:(?:den|die|das|unseren?|einen?)\s+)?(?:kurier\p{L}*|versanddienst\p{L}*|versandpartner|paketdienst\p{L}*|spedition|transporteur|transportunternehmen|post))`;
+const AAN_DE_BEZORGER = String.raw`aan\s+(?:${CARRIERS}|(?:(?:de|onze|een)\s+)?(?:bezorger|bezorgdienst|vervoerder|koerier\p{L}*|transporteur))`;
+/** Russian's and Ukrainian's together: both say "вручен", so a subject in one is read in both. */
+const HANDED_IN_CYRILLIC = String.raw`курьеру|перевозчику|транспортной\s+компании|в\s+(?:службу\s+доставки|сортировочн\p{L}*)|на\s+(?:склад|сортировк\p{L}*)|кур['’ʼ]?єр(?:у|ові)|перевізник(?:у|ові)|транспортній\s+компанії|до\s+(?:служби\s+доставки|сортувальн\p{L}*)|на\s+(?:сортуванн\p{L}*)`;
+
 const WORDINGS: Record<string, Wording> = {
   en: {
     // A parcel the reader collected is there too; "has been collected" alone may be a courier's collection from the sender.
     done: String.raw`delivered|delivery\s+(?:completed|successful)|thanks?\s+(?:you\s+)?for\s+collecting|you(?:['’]ve|\s+have)\s+collected`,
     before: String.raw`will|would|shall|should|could|can|cannot|may|might|must|to|be|being|not|never|yet|soon|almost|\p{L}+n['’]t|expected|estimated|scheduled|get|gets|getting|want|wants|choose|how`,
-    after: String.raw`in\s+\d+\p{L}*|within|between|before|by\s+\d+\p{L}*|tomorrow|next|free|fast|quickly|(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)day`,
+    after: String.raw`in\s+\d+\p{L}*|within|between|before|by\s+\d+\p{L}*|tomorrow|next|free|fast|quickly|(?:on\s+)?(?:mon|tues|wednes|thurs|fri|satur|sun)day|to\s+(?:(?:the|our|your|a)\s+)?(?:couriers?|carriers?|(?:delivery|shipping)\s+(?:partner|company|service)|${CARRIERS})`,
     pickup: String.raw`ready\s+to\s+collect|collection|post\s+office|depot`,
     transit: String.raw`shipped|dispatched|on\s+(?:its|the)\s+way|in\s+transit|out\s+for\s+delivery|order\s+confirm\p{L}*|arriving|arrives|coming\s+(?:today|tomorrow)|due\s+(?:today|tomorrow|on)`,
   },
   de: {
     done: String.raw`zugestellt|geliefert|ausgeliefert|zustellung\s+erfolgt|zustellung\s+erfolgreich|abgelegt|liegt\s+am\s+(?:gew[üu]nschten\s+|vereinbarten\s+)?ablageort`,
-    before: String.raw`wird|werden|wirst|würde|soll|sollte|sollen|kann|konnte|könnte|können|nicht|kein|keine|nie|bald|voraussichtlich|morgen|kostenlos|schnell`,
-    after: String.raw`werden|in\s+\d+\p{L}*|innerhalb|zwischen|morgen|bis`,
+    before: String.raw`wird|werden|wirst|würde|soll|sollte|sollen|kann|konnte|könnte|können|nicht|kein|keine|nie|bald|voraussichtlich|morgen|kostenlos|schnell|${AN_DEN_BOTEN}`,
+    after: String.raw`werden|in\s+\d+\p{L}*|innerhalb|zwischen|morgen|bis|${AN_DEN_BOTEN}`,
     pickup: String.raw`filiale|postfiliale|abholstation|paketstation|abholung|abholpunkt|paketbox`,
     transit: String.raw`unterwegs|versandt|verschickt|versendet|in\s+zustellung|auf\s+dem\s+weg|bestellbestätigung|bestellung\s+bestätigt|kommt\s+(?:heute|morgen)`,
   },
   fr: {
     done: String.raw`livrée?s?|distribuée?s?|(?:livraison|distribution)\s+(?:effectu[ée]e|r[ée]ussie)|retrait\s+effectu[ée]e?`,
     before: String.raw`sera|seront|serait|va|vont|être|pas|jamais|doit|doivent|devrait|peut|pourra|bientôt|prochainement`,
-    after: String.raw`en\s+\d+\p{L}*|sous\s+\d+\p{L}*|demain|entre|d['’]ici|gratuitement|offerte?`,
+    after: String.raw`en\s+\d+\p{L}*|sous\s+\d+\p{L}*|demain|entre|d['’]ici|gratuitement|offerte?|(?:au|à\s+(?:la|notre|votre))\s+(?:transporteur|coursier|poste)|(?:à|chez)\s+${CARRIERS}`,
     pickup: String.raw`relais|point\s+(?:de\s+)?retrait|consigne|bureau\s+de\s+poste|casier|point\s+colis`,
     transit: String.raw`expédiée?s?|en\s+cours\s+de\s+livraison|en\s+cours\s+d['’]acheminement|en\s+route|en\s+chemin|commande\s+confirmée|confirmation\s+de\s+(?:votre\s+)?commande|arrive(?:nt)?\s+(?:aujourd['’]hui|demain)|arrivera|arriveront`,
   },
   it: {
     done: String.raw`consegnat[oaie]|recapitat[oaie]|(?:consegna|distribuzione)\s+effettuata`,
     before: String.raw`sarà|saranno|verrà|verranno|viene|vengono|non|essere|può|potrebbe|deve|dovrebbe|presto|domani`,
-    after: String.raw`in\s+\d+\p{L}*|entro|tra|fra|domani|gratis|gratuitamente`,
+    after: String.raw`in\s+\d+\p{L}*|entro|tra|fra|domani|gratis|gratuitamente|al\s+(?:nostro\s+)?(?:corriere|vettore|trasportatore)|allo\s+spedizioniere|a(?:lle)?\s+${CARRIERS}`,
     pickup: String.raw`punto\s+(?:di\s+)?ritiro|ufficio\s+postale|punto\s+poste|edicola|tabaccheria`,
     transit: String.raw`spedit[oaie]|in\s+consegna|in\s+transito|in\s+viaggio|ordine\s+confermato|conferma\s+(?:dell['’]\s*|d['’]\s*)ordine|arriva(?:no)?\s+(?:oggi|domani)|arriverà|arriveranno|in\s+arrivo`,
   },
   es: {
     done: String.raw`entregad[oa]s?|entrega\s+(?:realizada|efectuada|completada)`,
     before: String.raw`será|serán|sería|va|van|ser|siendo|no|puede|podrá|debe|debería|pronto|mañana`,
-    after: String.raw`en\s+\d+\p{L}*|entre|mañana|gratis|antes`,
+    after: String.raw`en\s+\d+\p{L}*|entre|mañana|gratis|antes|a(?:l|\s+la|\s+nuestr[oa])\s+(?:transportista|repartidor|mensajer[oa]|mensajería|courier|(?:agencia|empresa)\s+de\s+(?:transportes?|mensajería))|a\s+${CARRIERS}`,
     pickup: String.raw`punto\s+(?:de\s+)?recogida|punto\s+pack|oficina|taquilla|consigna`,
     transit: String.raw`enviad[oa]s?|en\s+reparto|en\s+camino|en\s+tránsito|pedido\s+confirmado|confirmación\s+(?:de(?:l)?\s+)?pedido|llega(?:n)?\s+(?:hoy|mañana)|llegará|llegarán`,
   },
   pt: {
     done: String.raw`entregues?|entrega\s+(?:efetuada|realizada|conclu[íi]da)`,
     before: String.raw`será|serão|seria|vai|vão|ser|sendo|não|pode|poderá|deve|deverá|breve|amanhã`,
-    after: String.raw`em\s+\d+\p{L}*|entre|amanhã|grátis|até`,
+    after: String.raw`em\s+\d+\p{L}*|entre|amanhã|grátis|até|(?:à|ao|aos)\s+(?:noss[oa]\s+)?(?:transportadora?|estafeta|courier|empresa\s+de\s+transportes?|${CARRIERS})`,
     pickup: String.raw`ponto\s+(?:de\s+)?(?:recolha|retirada)|cacifo|loja|ag[eê]ncia`,
     transit: String.raw`enviad[oa]s?|expedid[oa]s?|em\s+trânsito|a\s+caminho|em\s+distribuição|saiu\s+para\s+entrega|pedido\s+confirmado|chega(?:m)?\s+(?:hoje|amanhã)|chegará|chegarão`,
   },
   nl: {
     done: String.raw`bezorgd|geleverd|afgeleverd`,
-    before: String.raw`wordt|worden|zal|zullen|zou|kan|kon|konden|moet|niet|geen|nooit|binnenkort|morgen|gratis`,
-    after: String.raw`worden|wordt|in\s+\d+\p{L}*|binnen|tussen|morgen`,
+    before: String.raw`wordt|worden|zal|zullen|zou|kan|kon|konden|moet|niet|geen|nooit|binnenkort|morgen|gratis|${AAN_DE_BEZORGER}`,
+    after: String.raw`worden|wordt|in\s+\d+\p{L}*|binnen|tussen|morgen|${AAN_DE_BEZORGER}`,
     pickup: String.raw`afhaalpunt|servicepunt|pakketpunt|ophaalpunt|postnl-punt|pakketautomaat`,
     transit: String.raw`verzonden|onderweg|verstuurd|bestelling\s+bevestigd|orderbevestiging`,
   },
   pl: {
     done: String.raw`doręczon[aye]|doręczono|dostarczon[aye]|dostarczono`,
     before: String.raw`zostanie|zostaną|będzie|będą|nie|zostać|może|mogła|mógł|ma|mają|wkrótce|powinna|powinien|jutro`,
-    after: String.raw`w\s+\d+\p{L}*|w\s+ciągu|jutro|między|do\s+\d+\p{L}*`,
+    after: String.raw`w\s+\d+\p{L}*|w\s+ciągu|jutro|między|do\s+\d+\p{L}*|do\s+(?:sortowni|kuriera|przewoźnika|magazynu|centrum\s+logistycznego|${CARRIERS})`,
     pickup: String.raw`automat\p{L}*|punkt\p{L}*|odbioru|placówk\p{L}*`,
     transit: String.raw`wysłan[aeyo]|w\s+drodze|nadan[aeyo]|potwierdzenie\s+zamówienia`,
   },
   ru: {
     done: String.raw`доставлен[аоы]?|вручен[аоы]?|вручён`,
     before: String.raw`будет|будут|не|быть|может|могут|скоро|должен|должна|должно|завтра`,
-    after: String.raw`за\s+\d+\p{L}*|в\s+течение|завтра|через|до\s+\d+\p{L}*`,
+    after: String.raw`за\s+\d+\p{L}*|в\s+течение|завтра|через|до\s+\d+\p{L}*|${HANDED_IN_CYRILLIC}`,
     pickup: String.raw`пункт\p{L}*|постамат\p{L}*|почтомат\p{L}*|пвз|отделени\p{L}*|выдач\p{L}*`,
     transit: String.raw`отправлен[аоы]?|в\s+пути|передан[аоы]?\s+в\s+доставку|подтвержд\p{L}*`,
   },
   uk: {
     done: String.raw`доставлен(?:[аоіе]|ий)?|вручен(?:[аоіе]|ий)?`,
     before: String.raw`буде|будуть|не|бути|може|можуть|скоро|незабаром|має|мають|повинна|повинен|завтра`,
-    after: String.raw`за\s+\d+\p{L}*|протягом|завтра|через|до\s+\d+\p{L}*`,
+    after: String.raw`за\s+\d+\p{L}*|протягом|завтра|через|до\s+\d+\p{L}*|${HANDED_IN_CYRILLIC}`,
     pickup: String.raw`пункт\p{L}*|поштомат\p{L}*|відділенн\p{L}*|видач\p{L}*`,
     transit: String.raw`відправлен(?:[аоі]|ий)|надіслан(?:[аоі]|ий)|[ву]\s+дорозі|передан(?:[аоі]|ий)\s+(?:кур\p{L}*|на\s+доставку)|підтвердж\p{L}*`,
   },

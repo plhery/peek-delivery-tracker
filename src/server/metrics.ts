@@ -69,6 +69,7 @@ interface PrometheusRuntime {
   peekAiServedTotal: Counter<'says'>;
   placeCountryImplausibleTotal: Counter<'carrier'>;
   restDeferredTotal: Counter<'carrier'>;
+  rateLimitAwaitedTotal: Counter<'carrier' | 'check'>;
   handoverOriginFinalTotal: Counter<'carrier' | 'partner' | 'stage' | 'outcome'>;
   parcelClaimTotal: Counter<'outcome'>;
   parcelForgottenTotal: Counter<'kind' | 'reason'>;
@@ -266,6 +267,12 @@ function createRuntime(): PrometheusRuntime {
       name: 'rest_deferred_checks_total',
       help: 'Scheduled checks of a parcel whose own carrier was resting from a spell of refusals, deferred to the rest\'s end without asking the universal providers, by carrier.',
       labelNames: ['carrier'] as const,
+      registers: [registry],
+    }),
+    rateLimitAwaitedTotal: new Counter({
+      name: 'carrier_rate_limit_waits_total',
+      help: 'Checks that left a parcel\'s carrier unasked for the parcel\'s own wait after that carrier\'s rate limit, by carrier and check (scheduled or asked: opened, added, refreshed).',
+      labelNames: ['carrier', 'check'] as const,
       registers: [registry],
     }),
     handoverOriginFinalTotal: new Counter({
@@ -830,6 +837,14 @@ export function recordPlaceCountryImplausible(carrier: string): void {
 /** A scheduled check deferred to the end of its carrier's rest, with no universal provider asked (carrierRests.ts). */
 export function recordRestDeferred(carrier: string): void {
   count(runtime.restDeferredTotal, 'rest_deferred_checks_total', { carrier });
+}
+
+/**
+ * A check that left a carrier unasked for the parcel's own wait after the carrier's rate limit (`rate_limit_awaited`):
+ * `scheduled`, or `asked` for one someone asked for (opened, added, refreshed).
+ */
+export function recordRateLimitAwaited(carrier: string, scheduled: boolean): void {
+  count(runtime.rateLimitAwaitedTotal, 'carrier_rate_limit_waits_total', { carrier, check: scheduled ? 'scheduled' : 'asked' });
 }
 
 /**

@@ -2,7 +2,7 @@
 // after five lookups in a row end without its answer, and wait for the rest's end without asking the universal providers.
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ChallengeError, IndeterminateError, NoHistoryError, NotFoundError, RateLimitedError, TransportError, type CarrierResult } from 'universal-parcel-scraper';
-import { CarrierRests, carrierRests, REST_AFTER, REST_MS } from './carrierRests';
+import { CarrierRests, carrierRests, RATE_REST_MAX_MS, RATE_REST_MS, REST_AFTER, REST_MS } from './carrierRests';
 import * as metrics from './metrics';
 import * as monitoring from './observability';
 import { RoutingDeferred, TrackingRouter } from './trackingRouting';
@@ -73,6 +73,46 @@ describe('a carrier\'s rest', () => {
     const rests = new CarrierRests();
     for (let index = 0; index < 20; index++) rests.noteLookup('ups', challenge(), start);
     expect(rests.rests('ups', start)).toBe(false);
+  });
+});
+
+// Royal Mail's API turns away a share of every caller's reads in its busy hours: its 429 is the carrier's state, so
+// each one rests it a moment, rather than growing the wait of the parcel that met it.
+describe('a carrier\'s rest after its own rate limit', () => {
+  const limited = (retryAfterMs?: number) => new RateLimitedError('Royal Mail', retryAfterMs);
+
+  it('rests Royal Mail two minutes after one 429, or for the wait it names, a quarter of an hour at most', () => {
+    expect(RATE_REST_MS).toBe(2 * 60_000);
+    expect(RATE_REST_MAX_MS).toBe(15 * 60_000);
+    for (const [retryAfter, rest] of [[undefined, RATE_REST_MS], [30_000, RATE_REST_MS], [5 * 60_000, 5 * 60_000],
+      [60 * 60_000, RATE_REST_MAX_MS]] as const) {
+      const rests = new CarrierRests();
+      rests.noteLookup('royal-mail', limited(retryAfter), start);
+      expect(rests.until('royal-mail', start)).toBe(start + rest);
+      expect(rests.rests('royal-mail', start + rest)).toBe(false);
+    }
+    expect(monitoring.logOperationalEvent).toHaveBeenCalledWith('carrier_rest_started',
+      { carrier: 'royal-mail', reason: 'rate_limited', rest_ms: RATE_REST_MS });
+  });
+
+  it('keeps the later end when 429s overlap, and an answer meanwhile does not end it', () => {
+    const rests = new CarrierRests();
+    rests.noteLookup('royal-mail', limited(10 * 60_000), start);
+    rests.noteLookup('royal-mail', limited(), start + 60_000);
+    rests.noteLookup('royal-mail', undefined, start + 2 * 60_000);
+    expect(rests.until('royal-mail', start + 2 * 60_000)).toBe(start + 10 * 60_000);
+    expect(monitoring.logOperationalEvent).toHaveBeenCalledOnce();
+  });
+
+  it('rests it for no other failure, nor for our own pacing, and rests no carrier whose 429 limits the number asked', () => {
+    const rests = new CarrierRests();
+    for (const error of [challenge(), new TransportError('Royal Mail', 'socket hang up'),
+      new RateLimitedError('Royal Mail', 60_000, 'Paced', { reason: 'self_paced' })]) {
+      rests.noteLookup('royal-mail', error, start);
+    }
+    expect(rests.rests('royal-mail', start)).toBe(false);
+    rests.noteLookup('dpd-uk', new RateLimitedError('DPD UK'), start);
+    expect(rests.rests('dpd-uk', start)).toBe(false);
   });
 });
 

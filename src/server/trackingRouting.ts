@@ -16,7 +16,7 @@ import { isCarrierFeedName, isKnownCarrierName, statusMapAnswer } from 'universa
 import { brandCarrierIds, carrierBrand, carrierIdFromName, universalCarrierHints } from 'universal-parcel-scraper/app';
 import { errorType, raiseProviderBlock, reportRoutingEvent, reportTrackingRecognition, type UnreadEstimateValue } from './observability';
 import { markLookup, unmarkLookups } from './stepRecorder';
-import { recordChecksumRejection, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRestDeferred } from './metrics';
+import { recordChecksumRejection, recordProviderBudgetSpent, recordProviderInput, recordProviderLimited, recordProviderRefused, recordRateLimitAwaited, recordRestDeferred } from './metrics';
 import { CarrierError, carrierErrorKind, CARRIER_DEFINITIONS, deliveryHandoff, IndeterminateError, NoHistoryError, RateLimitedError, retryAfterMsOf, withoutWrittenAhead, writtenAheadClocks } from 'universal-parcel-scraper';
 import { BLOCK_PAUSE_MS, type ProviderRefusals } from './providerRefusals';
 import type { ProviderMisses } from './providerMisses';
@@ -1290,8 +1290,14 @@ export class TrackingRouter {
       const firstScanAwaited = universalSource && kind === 'no_history' && !state.last_success_at && !state.last_event_at;
       // Filed under a carrier the providers alone track, the parcel keeps the usual waits.
       const unanswered = firstScanAwaited && (['unknown', 'intl-post'].includes(declared) || directCarrier(declared));
+      // A carrier's own rate limit is the carrier's state, not the parcel's: it turns away a share of every caller's reads
+      // for a while (Royal Mail's API in its busy hours), and the carrier rests meanwhile (carrierRests.ts). The parcel
+      // waits 15 minutes, or the carrier's Retry-After, however many failures it had, and its count does not grow with
+      // it: a spell of 429s no longer leaves it unasked for hours once the spell is over.
+      const carrierLimited = !universalSource && kind === 'rate_limited';
       // Waits for a first scan count the answers without history in a row: a lost connection before them answered nothing.
-      const count = firstScanAwaited && previous?.kind !== 'no_history' ? 1 : Math.min(20, (previous?.count ?? 0) + 1);
+      const count = carrierLimited ? previous?.count ?? 1
+        : firstScanAwaited && previous?.kind !== 'no_history' ? 1 : Math.min(20, (previous?.count ?? 0) + 1);
       // A provider's "not found" holds for a day. A carrier often doesn't know a
       // label before its first scan, so its own "not found" is asked again within hours.
       // A carrier a provider named for the number, while that provider tracks it, holds its own for a
@@ -1332,7 +1338,8 @@ export class TrackingRouter {
       const refused = universalSource && kind === 'invalid_input' && previous?.kind === 'invalid_input' && !providerPostcode && count > 3;
       const userError = trackingFailureCode(error);
       const wait = unanswered ? UNANSWERED_PROVIDER_WAITS[Math.min(count, UNANSWERED_PROVIDER_WAITS.length) - 1]!
-        : refused ? DAY : refusedOnce ? 15 * 60_000 : Math.min(daily || unanswerable || withheld ? DAY : 6 * HOUR, base * 2 ** (count - 1));
+        : refused ? DAY : refusedOnce || carrierLimited ? 15 * 60_000
+        : Math.min(daily || unanswerable || withheld ? DAY : 6 * HOUR, base * 2 ** (count - 1));
       const retryAt = now().getTime() + Math.max(retryAfterMs, wait);
       const unseen = kind === 'no_history' || (kind === 'not_found' && !daily);
       // An ID of letters alone that no carrier's rule claims, filed under no carrier (`unrecognizedTrackingNumber`), is
@@ -1511,6 +1518,8 @@ export class TrackingRouter {
       } };
     };
     const attemptedDirect = new Set<string>();
+    // The carriers this check left unasked for the parcel's wait after their rate limit (limitAwaited).
+    const limitWaits = new Set<string>();
     // Carriers whose own lookup answered not found or without history for the number in this check.
     const emptyDirect = new Set<string>();
     // Candidates whose probe found the parcel held behind an input the catalog lists as optional,
@@ -1612,6 +1621,16 @@ export class TrackingRouter {
     // named took over: the filed carrier's lookup asks that carrier, as after any handoff.
     const handedOver = metadata.original_carrier === declared && typeof metadata.active_tracking_carrier === 'string'
       && directCarrier(metadata.active_tracking_carrier);
+    // The parcel's own wait after a carrier's rate limit leaves the carrier unasked: logged and counted once a check,
+    // since nothing else shows a carrier a check did not ask.
+    const limitAwaited = (carrier: string, until = millis(state.failures[carrier]?.retry_at)) => {
+      const failure = state.failures[carrier];
+      if (failure?.kind !== 'rate_limited' || millis(failure.retry_at) <= now().getTime() || until > millis(failure.retry_at)
+        || limitWaits.has(carrier)) return;
+      limitWaits.add(carrier);
+      report('rate_limit_awaited', carrier, 'rate_limited');
+      recordRateLimitAwaited(carrier, scheduled);
+    };
     const tryDirect = async (carrier: string, candidate = false, terminalStage?: string, probe = false, provider?: CarrierResult): Promise<RoutedResult | null> => {
       signal?.throwIfAborted();
       if (!(directCarrier(carrier) || (handedOver && carrier === declared)) || attemptedDirect.has(carrier)) return null;
@@ -1622,7 +1641,10 @@ export class TrackingRouter {
       if (candidate && !ownInputs && requiredRequirements(carrier, number).length) {
         report('carrier_input_required', carrier); return null;
       }
-      if (millis(state.failures[carrier]?.retry_at) > now().getTime()) return null;
+      if (millis(state.failures[carrier]?.retry_at) > now().getTime()) {
+        limitAwaited(carrier);
+        return null;
+      }
       // A carrier resting from a spell of refusals (carrierRests.ts) is not asked. The check's first ask of the parcel's
       // own carrier defers the check to the rest's end with no provider asked meanwhile: its news waits for the carrier's
       // own reads, and it comes back at a turn of its own, as a check our own pacing deferred. A candidate stays
@@ -1910,7 +1932,7 @@ export class TrackingRouter {
         return persistResult({ ...filed, preserveHistory: true }, primary);
       }
       if (value && !partialDirect) return persistResult(value, primary);
-    }
+    } else limitAwaited(primary, millis(state.direct_retry_at));
     // The carrier that answers for the parcel failed in passing: a scheduled check asks no provider in its
     // place and comes back at the carrier's retry time, an hour at most: a longer wait, such as a maintenance
     // page's Retry-After, leaves the next check to the providers. The providers are asked once the parcel would

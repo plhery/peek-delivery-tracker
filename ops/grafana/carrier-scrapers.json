@@ -1115,7 +1115,7 @@
       "type": "timeseries",
       "id": 114,
       "title": "Checks a carrier's rest kept from the providers, per day",
-      "description": "Scheduled checks of a parcel whose own carrier was resting after a spell of refusals (USPS, src/server/carrierRests.ts), each UTC day, from Prometheus (rest_deferred_checks_total). Each was deferred to the rest's end and asked no universal provider, where it asked them before: a round of provider requests not sent, the parcel's news waiting for the carrier's own reads. The counters restart with each deploy.",
+      "description": "Scheduled checks of a parcel whose own carrier was resting after a spell of refusals (USPS) or after its own 429 (Royal Mail, src/server/carrierRests.ts), each UTC day, from Prometheus (rest_deferred_checks_total). Each was deferred to the rest's end and asked no universal provider, where it asked them before: a round of provider requests not sent, the parcel's news waiting for the carrier's own reads. The counters restart with each deploy.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
       "gridPos": {"x": 0, "y": 57, "w": 12, "h": 8},
       "interval": "1d",
@@ -1214,7 +1214,7 @@
       "title": "Provider refusals and lookups their allowance turned away, hourly",
       "description": "Each hour, the answers in which a universal provider refused the server (tracking_provider_refused_total): guest_refused (ParcelsApp on the server's own route), challenge or rate_limited (17TRACK), each halving its limit for six hours, and blocked, a provider found refusing whatever it is asked. Beside them, the lookups a provider's hourly allowance turned away (tracking_provider_limited_total): the check or the Add asked the next provider. Five refusals in an hour fire Peek tracker refusing. The counters restart with each deploy.",
       "datasource": {"type": "prometheus", "uid": "${datasource}"},
-      "gridPos": {"x": 0, "y": 65, "w": 24, "h": 8},
+      "gridPos": {"x": 0, "y": 65, "w": 12, "h": 8},
       "interval": "1h",
       "targets": [
         {
@@ -1267,6 +1267,39 @@
             "properties": [{"id": "custom.fillOpacity", "value": 35}]
           }
         ]
+      },
+      "options": {
+        "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},
+        "tooltip": {"mode": "multi", "sort": "desc"}
+      }
+    },
+    {
+      "type": "timeseries",
+      "id": 121,
+      "title": "Checks a carrier's 429 left it unasked, hourly",
+      "description": "Each hour, the checks that left a parcel's own carrier unasked because the parcel was still waiting after that carrier's 429: 15 minutes, or the longer wait the carrier named (carrier_rate_limit_waits_total, logged as rate_limit_awaited). scheduled for the schedule's checks, asked for one someone asked for (opened, added, refreshed). The checks Royal Mail's rest after a 429 deferred are in \"Checks a carrier's rest kept from the providers, per day\". The counters restart with each deploy.",
+      "datasource": {"type": "prometheus", "uid": "${datasource}"},
+      "gridPos": {"x": 12, "y": 65, "w": 12, "h": 8},
+      "interval": "1h",
+      "targets": [
+        {
+          "datasource": {"type": "prometheus", "uid": "${datasource}"},
+          "refId": "A",
+          "expr": "sum by (carrier, check) (increase(carrier_rate_limit_waits_total[1h]))",
+          "legendFormat": "{{carrier}} ({{check}})",
+          "range": true
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "decimals": 0,
+          "min": 0,
+          "noValue": "None",
+          "custom": {"drawStyle": "bars", "lineWidth": 1, "fillOpacity": 80, "showPoints": "never", "axisSoftMin": 0, "barAlignment": -1, "stacking": {"mode": "normal", "group": "A"}},
+          "color": {"mode": "palette-classic"}
+        },
+        "overrides": []
       },
       "options": {
         "legend": {"showLegend": true, "displayMode": "list", "placement": "bottom"},

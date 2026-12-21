@@ -242,6 +242,58 @@ describe('persistent tracking routing', () => {
     expect(result.result.routing).toMatchObject({ preferred_provider: 'ParcelsApp', failures: { 'royal-mail': { kind: 'transport' } } });
     expect(result.result.tracking_provider).toBe('ParcelsApp');
   });
+  // Royal Mail's API turns away a share of every caller's reads in its busy hours: the 429 is the carrier's state, so a
+  // parcel that meets one waits a quarter of an hour, whatever it met before, and the next check after that asks again.
+  it('waits 15 minutes after each of a carrier\'s own 429s, however many came before, or the longer wait it names', async () => {
+    fixedPlan('ParcelsApp');
+    let routing: JsonObject = state({ configured_carrier: 'royal-mail', confirmed_carrier: 'royal-mail', confirmed_number: 'TEST1234',
+      failures: { 'royal-mail': { kind: 'transport', count: 2, retry_at: '2026-09-10T11:00:00.000Z' } } });
+    // A 429 an hour through a busy afternoon: the wait does not grow (15 min, 30 min, 1 h, 2 h, 4 h before).
+    for (let hour = 0; hour < 5; hour++) {
+      const at = new Date(time.getTime() + hour * 3_600_000);
+      const { router, direct } = setup(at);
+      direct.mockRejectedValue(new RateLimitedError('Royal Mail'));
+      const result = await router.fetch(parcel({ carrier: 'royal-mail', carrier_data: { routing } }), true);
+      expect(direct).toHaveBeenCalledOnce();
+      routing = result.result.routing as JsonObject;
+      const retryAt = new Date(at.getTime() + 15 * 60_000).toISOString();
+      expect(routing).toMatchObject({ direct_retry_at: retryAt, failures: { 'royal-mail': { kind: 'rate_limited', count: 2, retry_at: retryAt } } });
+    }
+    // A longer Retry-After holds; a first 429 counts one failure.
+    const { router, direct } = setup();
+    direct.mockRejectedValue(new RateLimitedError('Royal Mail', 40 * 60_000));
+    const named = await router.fetch(parcel({ carrier: 'royal-mail' }), true);
+    expect(named.result.routing).toMatchObject({ failures: { 'royal-mail': { kind: 'rate_limited', count: 1,
+      retry_at: new Date(time.getTime() + 40 * 60_000).toISOString() } } });
+  });
+  it('logs and counts once a check that leaves the carrier unasked for the parcel\'s wait after its 429', async () => {
+    fixedPlan('ParcelsApp');
+    const awaited = vi.spyOn(metrics, 'recordRateLimitAwaited').mockImplementation(() => undefined);
+    // Served by a provider meanwhile, or not yet.
+    const waiting = (kind: string, served = true) => parcel({ carrier: 'royal-mail', carrier_data: { routing: state({
+      configured_carrier: 'royal-mail', confirmed_carrier: 'royal-mail', confirmed_number: 'TEST1234',
+      ...(served ? { preferred_provider: 'ParcelsApp', preferred_number: 'TEST1234' } : {}), direct_retry_at: '2026-09-10T12:10:00.000Z',
+      failures: { 'royal-mail': { kind, count: 1, retry_at: '2026-09-10T12:10:00.000Z' } } }) } });
+    for (const [scheduled, served] of [[true, true], [false, true], [true, false]]) {
+      const { router, direct, universal } = setup();
+      await router.fetch(waiting('rate_limited', served), scheduled);
+      expect(direct).not.toHaveBeenCalled();
+      expect(universal).toHaveBeenCalled();
+    }
+    expect(awaited.mock.calls).toEqual([['royal-mail', true], ['royal-mail', false], ['royal-mail', true]]);
+    expect(vi.mocked(monitoring.reportRoutingEvent).mock.calls.filter(([code]) => code === 'rate_limit_awaited'))
+      .toEqual(Array(3).fill(['rate_limit_awaited', expect.objectContaining({ provider: 'royal-mail', category: 'rate_limited' })]));
+    // A later wait (a provider's answer set 6 h) is not the rate limit's.
+    awaited.mockClear();
+    const later = waiting('rate_limited');
+    ((later.carrier_data as JsonObject).routing as JsonObject).direct_retry_at = '2026-09-10T18:00:00.000Z';
+    await setup().router.fetch(later, true);
+    expect(awaited).not.toHaveBeenCalled();
+    // Another failure's wait is no rate limit's.
+    awaited.mockClear();
+    await setup().router.fetch(waiting('transport'), true);
+    expect(awaited).not.toHaveBeenCalled();
+  });
   it('discovers in default order and remembers the working provider across instances', async () => {
     const first = setup();
     first.universal.mockRejectedValueOnce(new Error('down'));

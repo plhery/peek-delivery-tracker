@@ -16,7 +16,7 @@ import { captureOperationalError, errorType, logOperationalEvent } from '../obse
 import { addNumbersToAccount, addParcelsFromText, trackingNumbersInText, type ParcelAddition } from '../parcelsFromText';
 import { nextLinkOutcome } from '../shopLinks';
 import type { InboundMailResult, SupabaseServiceClient } from '../supabase';
-import { carrierNames, carriersNamed, carriersOfAddress, site } from './carrierSender';
+import { carrierNames, carriersNamed, carriersOfAddress, helpDeskAddress, site } from './carrierSender';
 import { deliveredSubject } from './delivered';
 import { deliveryPostcode, type DeliveryPostcode } from './deliveryPostcode';
 import { emailNoteOf, mergeEmailNotes, storedEmailNote } from './emailNote';
@@ -242,7 +242,7 @@ export function mailReading(mail: InboundMail): MailReading {
   const linksOnly = !own.length && !delivered && !shippingSubject(mail.subject);
   const carriers = own.length ? own : carriersByTheirName(mail, linksOnly);
   const written = carriers.length ? shopNamedIn(mail.subject, mail.text, carrierNames(carriers))
-    : mail.byReader ? '' : senderShop(mail);
+    : mail.byReader || helpDeskAddress(mail.origin) ? '' : senderShop(mail);
   const said = written ? undefined : parcelDeliveryShop(mail.parcelDelivery);
   const label = written || said || '';
   const shop = mail.byReader ? null : shopId(site(mail.origin.split('@')[1] ?? '')?.name) ?? shopId(label);

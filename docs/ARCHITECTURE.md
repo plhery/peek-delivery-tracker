@@ -743,7 +743,8 @@ Key server modules:
     another country's ending when the name is one company's, not a word several posts or
     other sites use ("courier", "app") (`inboundEmail/carrierSender.ts`); a shop that also delivers stays a shop, and so does a
     person writing from free mail on a carrier's domain or name ("yandex.ru", "skynet.be").
-    A page on a hosting platform is not a carrier's site. An email from another domain is the
+    A page on a hosting platform or a help desk (Zendesk) is not a carrier's site, and a shop's support reply from a
+    help desk takes no name from its sender, who is the person answering. An email from another domain is the
     carrier's when its sender goes by one of the carrier's names, written however, and every
     number it holds is that carrier's, as a carrier's mailing tool sends it. A group's name
     ("DPD", as a marketplace relays the carrier's email) stands for its units whose numbers the

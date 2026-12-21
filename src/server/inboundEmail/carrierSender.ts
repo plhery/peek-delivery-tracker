@@ -23,11 +23,16 @@ const SHORTEST_SHARED_NAME = 3;
 const COMMON_NAMES = new Set(['app', 'log', 'courier', 'logistics', 'parcel', 'express', 'post', 'track', 'tracking',
   'delivery', 'cargo', 'mail', 'shop']);
 /**
- * Sites that show other companies' pages under their own name: a carrier's page there is not its own site. Paxi's
- * tracking page is on Firebase's web.app, which "web.de" would otherwise share a name with.
+ * Help desks: they host a carrier's help pages as they do any shop's, and send a shop's support replies from their own
+ * domain under the name of whoever answers ("Alex"), not the shop's.
+ */
+const HELP_DESKS = new Set(['zendesk.com', 'freshdesk.com', 'zohodesk.com', 'intercom.help', 'helpscoutdocs.com']);
+/**
+ * Sites that show other companies' pages under their own name, as help desks do: a carrier's page there is not its
+ * own site. Paxi's tracking page is on Firebase's web.app, which "web.de" would otherwise share a name with.
  */
 const PLATFORMS = new Set(['web.app', 'firebaseapp.com', 'github.io', 'herokuapp.com', 'azurewebsites.net', 'vercel.app',
-  'netlify.app', 'pages.dev', '17track.net', 'parcelsapp.com']);
+  'netlify.app', 'pages.dev', '17track.net', 'parcelsapp.com', ...HELP_DESKS]);
 /**
  * Free mail whose addresses are people's though a carrier goes by its domain or its name: Yandex's mail is on Yandex
  * Delivery's domain, Belgium's Skynet is an internet provider. A carrier's mail comes from a host under it, if any.
@@ -100,6 +105,12 @@ export function carriersOfAddress(address: string): readonly CarrierId[] {
   if (exact) return exact;
   const named = found.name.length >= SHORTEST_SHARED_NAME && !COMMON_NAMES.has(found.name) ? known.byName.get(found.name) ?? [] : [];
   return known.domains.get(found.name)?.size === 1 || new Set(named.map((carrier) => carrier.split('-')[0])).size === 1 ? named : [];
+}
+
+/** Whether an email address is a help desk's (HELP_DESKS), whose sender's name is the person answering for a shop. */
+export function helpDeskAddress(address: string): boolean {
+  const found = site((address.split('@')[1] ?? '').toLowerCase());
+  return !!found && HELP_DESKS.has(found.domain);
 }
 
 /** The carriers whose own site a link leads to, as their emails' addresses do (carriersOfAddress): a parcel's page there. */

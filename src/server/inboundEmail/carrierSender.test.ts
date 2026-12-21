@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { trackingNumbersInText } from '../parcelsFromText';
 import { carrierNames, carriersNamed, carriersOfAddress, carriersOfLink, shortCodeCarriersNamed } from './carrierSender';
 import { readInboundMail } from './mail';
+import { mailReading, readText } from './receive';
 import { shopNamedIn } from './shopName';
 
 describe('the carriers a sender goes by the name of', () => {
@@ -65,6 +66,21 @@ describe('the carriers an email address writes for', () => {
     expect(carriersOfAddress('info@post.ee')).toEqual([]);
     expect(carriersOfAddress('info@ems.fr')).toEqual([]);
     expect(carriersOfAddress('info@hacienda.gob.mx')).toEqual([]);
+  });
+
+  it('takes a help desk a carrier keeps its help pages on for no carrier, as a shop answers from it too', async () => {
+    for (const desk of ['zendesk.com', 'freshdesk.com']) {
+      expect(carriersOfAddress(`support@example-shop.${desk}`)).toEqual([]);
+      expect(carriersOfLink(`https://example-shop.${desk}/hc/en-us`)).toEqual([]);
+    }
+    // A shop's support reply is signed by whoever answers, who is no shop: its parcel takes no name from them.
+    const text = 'Hi, your order has shipped. Tracking number: 1Z999AA10123456784\nKind regards, Alex';
+    const mail = await readInboundMail(new TextEncoder().encode(['MIME-Version: 1.0', 'Content-Type: text/plain; charset=utf-8',
+      'From: Alex <support@example-shop.zendesk.com>', 'Subject: Re: Shipping information', '', ...text.split('\n')].join('\r\n')));
+    const reading = mailReading(mail);
+    expect(reading.carriers).toEqual([]);
+    expect(reading.label).toBe('');
+    expect(trackingNumbersInText(readText(mail, reading), reading.carriers)[0]?.match.carrier).toBe('ups');
   });
 
   it('takes a common word a carrier\'s site is named after for that carrier on its own domain only', () => {

@@ -88,7 +88,18 @@ const EMPHASIS = /(?<![\p{L}\p{N}*_])([*_]{1,2})(?=[^\s*_])([^*_\n]{1,80}?)(?<=[
  * then "12345678901 ( ) (Z1AB2C34)"). It is joined as a colon would join it; the label reader still decides whether the
  * words label a tracking number, so an order's, a phone's or a sentence's line stays unread.
  */
-const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?:\r?\n[ \t]*){1,2}(?=(?=[A-Za-z0-9 -]*\d)[A-Za-z0-9][A-Za-z0-9 -]{5,40}(?:[ \t]*\([^()\n]{0,40}\))*[ \t]*(?:\r?\n|$))/gmu;
+const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?:\r?\n[ \t]*){1,2}(?=[A-Za-z0-9 -]*\d)([A-Za-z0-9][A-Za-z0-9 -]{5,40})(?=(?:[ \t]*\([^()\n]{0,40}\))*[ \t]*(?:\r?\n|$))/gmu;
+/** What a table's first columns hold beside a tracking number: the order's or the invoice's number, the article, the carrier. */
+const OTHER_COLUMN = /order|invoice|reference|item|carrier|courier|commande|facture|référence|transporteur|bestell|auftrag|rechnung|artikel|versand(?:art|dienst)|ordine|fattura|corriere|pedido|factura|encomenda|fatura|zam[óo]wien|faktur|factuur|vervoerder/iu;
+/**
+ * The value under a table's last column, for a row that prints several: "1001234567 GLS 52817394603" under "Order number
+ * Carrier Tracking number" is an order's number and a parcel's, not one number written in groups ("1234 5678 99").
+ */
+function underLastColumn(header: string, row: string): string {
+  const cells = row.trim().split(/ +/);
+  const numbers = cells.filter((cell) => /\d/.test(cell)).map((cell) => cell.length).sort((left, right) => right - left);
+  return numbers.length > 1 && numbers[0]! >= 8 && numbers[1]! >= 4 && OTHER_COLUMN.test(header) ? cells.at(-1)! : row;
+}
 
 /**
  * The tracking numbers a text names: those a carrier claims with certainty, read as the Add sheet reads a pasted
@@ -274,7 +285,8 @@ const QUOTE_MARKS = /^[ \t]*(?:>[ \t]?)+/gm;
 const readPart = (text: string) => text.slice(0, MOST_TEXT_LENGTH).replace(QUOTE_MARKS, '').replace(GLUED_CELL, '$1\n');
 
 /** A text as the label reader reads it: without bold marks, and with a label that ends its line joined to its number. */
-const labelsJoined = (read: string) => read.replace(EMPHASIS, '$2').replace(LABEL_ENDING_ITS_LINE, ': ').replace(LABEL_LINE_ABOVE_NUMBER, '$1: ');
+const labelsJoined = (read: string) => read.replace(EMPHASIS, '$2').replace(LABEL_ENDING_ITS_LINE, ': ')
+  .replace(LABEL_LINE_ABOVE_NUMBER, (_, label: string, row: string) => `${label}: ${underLastColumn(label, row)}`);
 
 /**
  * The codes a text's tracking and parcel labels stand before, whatever their shape, read where `trackingNumbersInText`

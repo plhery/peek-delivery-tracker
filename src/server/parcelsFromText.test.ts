@@ -104,6 +104,15 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     ]) expect(read(text), text).toEqual([]);
   });
 
+  it('reads the last column of a table whose other column is the order\'s number, not both numbers as one', () => {
+    for (const text of ['Order number Tracking number\n1001234567 52817394603', 'Order number   Tracking number\n\n1001234567   52817394603\n',
+      'Order number Carrier Tracking number\n1001234567 GLS 52817394603', 'Bestellnummer Sendungsnummer\n1001234567 52817394603']) {
+      expect(read(text), text).toEqual(['52817394603 unknown']);
+    }
+    // A label alone still takes the whole line: a number written in groups is one number.
+    expect(read('Tracking number\n5281 7394 603')).toEqual(['52817394603 unknown']);
+  });
+
   it('reads a pasted table\'s number glued to the next cell\'s words, under the carrier\'s name', () => {
     const row = (number: string, glue: string) => `1234567\nIN12345678 / LE12345678\nDPD\n${number}${glue}Example Shop BV\nAlex Example\n6.90\n`;
     const numbers = ['01234567890128', '01234567890135'];

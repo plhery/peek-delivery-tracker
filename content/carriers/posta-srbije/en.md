@@ -3,7 +3,7 @@ title: Pošta Srbije: Serbian Post tracking, statuses and help
 description: Track a Pošta Srbije (Serbian Post) or Post Express parcel: RS/PE tracking numbers, English statuses, post office and paketomat pickup deadlines and contacts.
 slug: posta-srbije-serbian-post-tracking
 published: 2026-10-13
-updated: 2026-11-27
+updated: 2026-12-21
 ---
 
 Pošta Srbije (the Post of Serbia) is Serbia's national post, alongside its next-day courier service Post Express. Track an item for free on posta.rs's [Track and Trace](https://www.posta.rs/eng/alati/pracenje-posiljke.aspx), in the Post of Serbia app, or by pasting the number in the box above: an item posted in Serbia has a number ending in `RS` (`PE…RS` for Post Express), and an item from abroad keeps the foreign post's number.
@@ -31,10 +31,12 @@ Posta.rs has Cyrillic, Latin and English versions. The table mixes the short Eng
 
 | Pošta Srbije's status | What it means for you |
 | --- | --- |
+| `Electronically arrived` | The sender sent the item's details electronically before counter handover. |
 | `Receipt` | Accepted and weighed at the counter. The site's list calls it `Reception`. |
 | `Dispatch` | Sent on to the next office, also by a post abroad. |
 | `Transport` | Handed to transport abroad at the office of exchange. |
 | `Arrived` | Arrived at an office, in Serbia or abroad. |
+| `In charge of home delivery` | Assigned to a postman for home delivery at the delivering office. |
 | `Notified` | You've been notified of its arrival; the step names the post office holding it. |
 | `In charge of delivery at post office` | Ready to collect at the counter of the post office that notified you. |
 | `Neuspešan pokušaj uručenja` | A post abroad tried and failed to hand it over. |
@@ -57,7 +59,7 @@ You can ask in writing at any post office to keep it up to 30 days, or to forwar
 
 **Post Express** brings items to the address by 19:00 the next working day, with a free SMS on arrival. If the sender chose it, you collect at one of 1,100 post offices with ID and the SMS.
 
-**Parcel lockers** (*Poštin paketomat*): the notice comes by Viber or SMS. Open the locker 24/7 with the link in the message, the Direct4.me app, or by calling the number given. The locker site says 48 hours in the locker, the posta.rs FAQ 2 working days: count on the shorter. Then it waits out the storage period at the locker's post office. To have a parcel go to a locker instead, reply positively to Pošta Srbije's Viber or SMS question by 17:00.
+**Parcel lockers** (*Poštin paketomat*): the notice comes by Viber or SMS with instructions for opening the locker (24/7). The [paketomat site](https://paketomat.posta.rs/primite-posiljku/) says a parcel waits 2 days in the locker (the posta.rs FAQ says 2 working days); if uncollected, you receive a Viber or SMS naming the post office where it waits out the storage period (5 working days for domestic items). To have a parcel go to a locker instead, reply positively to Pošta Srbije's Viber or SMS message by 17:00.
 
 ## Serbian Post parcel delayed or lost
 
@@ -69,7 +71,7 @@ Pošta Srbije guarantees no deadlines abroad and expects international parcels t
 
 ## Pošta Srbije contact and call centre
 
-Pošta Srbije's channels, as posta.rs lists them:
+Pošta Srbije's channels, as read on 21 December 2026 on its [Contact Center](https://www.posta.rs/eng/korisnicki-servis/kontakt-centar.aspx), [Post Express](https://www.posta.rs/eng/stanovnistvo/usluga.aspx?usluga=postal-services%2Fexpress-services-serbia%2Fpost-express), [FAQ](https://www.posta.rs/eng/korisnicki-servis/najcesca-pitanja.aspx) and [Claims](https://www.posta.rs/eng/korisnicki-servis/reklamacije.aspx) pages:
 
 - **Contact Centre:** 0700 100 300 from Telekom Srbija landlines; 011 3607 788 from other landlines and mobiles (+381 11 3607 788 from abroad). Weekdays 08:00 to 20:00, Saturdays and Sundays 08:00 to 15:00.
 - **Post Express Contact Centre:** 0800 100 808 or +381 11 3607 607, weekdays 8:00 to 18:00, Saturdays 8:00 to 15:00.
@@ -81,11 +83,19 @@ Pošta Srbije's channels, as posta.rs lists them:
 
 ## Tracking Pošta Srbije with Peek
 
-[Peek](/) names Pošta Srbije straight away for a number starting `C`, `E`, `L` or `R`, ending `RS` and with a valid check digit. For other letters, such as `PE` or `V`, the shape names no carrier, so Peek asks Pošta Srbije, M-ONE and [Chronopost](carrier:chronopost), and shows "Pošta Srbije has this parcel." when Pošta Srbije knows the number. If not yet, you see "Not found at … yet. Peek will keep checking after you add it." With a wrong check digit no carrier is asked: compare the number with your shipping message, as Pošta Srbije won't track it even if you pick it with "Change". Posta.rs tracking links can be pasted too and always name Pošta Srbije; from a postexpress.rs link, Peek reads the number as if you'd typed it.
+[Peek](/) names Pošta Srbije straight away for a valid international postal number ending `RS` that starts with `C`, `E`, `L`, `R`, `PE`, `PM` or `PX`. Numbers ending `RS` that start with `PZ`, `XR`, `XT`, `XU`, `XW` or `XY` go straight to [Chronopost](carrier:chronopost). For other starting letters, such as `V…RS`, Peek asks Pošta Srbije (choosing it automatically if more than one answers), [Chronopost](carrier:chronopost) and [M-ONE](carrier:m-one), and shows "Pošta Srbije has this parcel." when Pošta Srbije knows the number.
 
-Peek follows an item from abroad at its own post first. When that post says the item is going to Serbia (or names no destination and you follow it from Serbia), Peek also asks Pošta Srbije with the same number. Once Pošta Srbije shows a scan at least as new as the post abroad's newest, Peek follows the item there; the earlier history stays. Pošta Srbije's lookup takes any postal number: to follow one there straight away, pick "Pošta Srbije" with "Change", or paste a posta.rs link.
+Peek tracks only valid 13-character international postal numbers at Pošta Srbije; for any other number (or a wrong check digit) it says "Pošta Srbije doesn’t issue numbers like this one" (or on a saved parcel, "This carrier doesn’t issue tracking numbers like this one. Check the number, or choose another carrier."). `posta.rs` tracking links carrying the number always name Pošta Srbije; from a `postexpress.rs` link, Peek reads the number as if you'd typed it.
 
-Peek reads the same service as Pošta Srbije's app. While you have the parcel open, or on its delivery day with notifications on, it checks up to every 10 minutes (through tracking services alone, hourly, and every 3 hours after a quiet day); otherwise hourly. It can notify you when the status changes; no Pošta Srbije status says an item is out for delivery, so there are no faster delivery-day checks. When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. After two days without news (12 hours while the item still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When the item's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. Each step goes on a map with its Serbian post office (only the country for a step abroad), with the weight and the time it was delivered. Times in Serbia are read on Belgrade time and a step abroad on that country's clock, and shown in your device's time zone; on peektracker.com and in the iPhone and Android apps, the history ends with "Times are in your time zone:" and its name. Pošta Srbije gives no expected arrival day and names no pickup point. Who signed, postcodes and payment details are left out. Statuses keep Pošta Srbije's wording, except `Delivered`, shown in Peek's own words.
+Peek follows an item from abroad at its own post first. When that post says the item is going to Serbia (or names no destination and you follow it from Serbia), Peek also asks Pošta Srbije with the same number. Once Pošta Srbije shows a scan at least as new as the post abroad's newest, Peek follows the item there; the earlier history stays. Pošta Srbije's lookup takes any valid international postal number: to follow one there straight away, pick "Pošta Srbije" with "Change", or paste a `posta.rs` link.
+
+Peek reads the same service as Pošta Srbije's app. Each step goes on a map with its Serbian post office (only the country for a step abroad), with the weight and the time it was delivered. Times in Serbia are read on Belgrade time and a step abroad on that country's clock when settled, and shown in your device's time zone; the history ends with "Times are in your time zone:" and its name. Pošta Srbije gives no expected arrival day and names no pickup point. Who signed, postcodes and payment details are left out. Statuses keep Pošta Srbije's wording, except `Delivered`, shown in Peek's own words.
+
+While Pošta Srbije's own tracker answers, Peek checks up to every 10 minutes while you have the parcel open in Peek or on its delivery day with notifications on, and hourly otherwise. On the day Pošta Srbije shows `In charge of home delivery`, from 6 a.m. Belgrade time, those 10-minute checks speed up to every 2 minutes, slowing to every 5 minutes once Peek has stored no new scan for 4 hours, and to the regular pace after 8 hours. Through tracking services alone, it checks hourly, every 3 hours once the newest scan is a day old, and up to every 15 minutes on the day the parcel is out for delivery while you have it open or its notifications on.
+
+After two days without news (12 hours while the item still shows "Label created" or "Received by carrier"), Peek checks hourly, and every 6 hours after seven days without news at "Label created". When another carrier takes over the delivery, Peek follows the pace of the carrier delivering the parcel. When the item's notifications are off and nobody has opened Peek or its link for an hour, Peek checks it every 6 hours, even out for delivery. After 24 hours at "Label created" with nothing past it, Peek says "The sender hasn’t handed it to Pošta Srbije yet."
+
+When an item on "Label created", "Received by carrier" or "In transit" goes four days without a new scan, Peek flags that date ("No tracking update since Mon 12 Oct"), and past "Label created" it also shows "Parcels often go quiet on long flights, at customs or over a weekend." with a "Get help from Pošta Srbije" link, changing after three weeks without news to "Nothing new for over three weeks. If it still hasn’t arrived, ask the seller." It can notify you of "Every scan", "Important steps" or "Delivery only".
 
 ## Questions about Serbian Post tracking
 
@@ -99,7 +109,7 @@ A Post Express number starts with `PE` and ends in `RS`. Track it in the box abo
 
 ### How long does Pošta Srbije hold a parcel at the post office or paketomat?
 
-Most items wait 5 working days at the post office and items from abroad wait 20 days, counted from the day after the notice (extendable in writing up to 30 days). A Poštin paketomat locker holds parcels for 48 hours (2 working days per posta.rs FAQ) before moving them to the locker's post office.
+Most items wait 5 working days at the post office and items from abroad wait 20 days, counted from the day after the notice (extendable in writing up to 30 days). A Poštin paketomat locker holds parcels for 2 days (2 working days per posta.rs FAQ) before moving them to the locker's post office.
 
 ### What is Pošta Srbije's contact number and email address?
 
@@ -117,7 +127,7 @@ No. Pošta Srbije warns of fake SMS about unpaid customs or address updates link
 - [Pošta Srbije: Korisnički servis - Kontakt centar](https://www.posta.rs/lat/korisnicki-servis/kontakt-centar.aspx) – same numbers and hours
 - [Pošta Srbije: Post Express – courier service](https://www.posta.rs/eng/stanovnistvo/usluga.aspx?usluga=postal-services%2Fexpress-services-serbia%2Fpost-express) – next day by 19:00, SMS, 1,100 post offices, Post Express contact centre, app tracking
 - [Pošta Srbije: Slanje paketa u Srbiji](https://www.posta.rs/lat/stanovnistvo/usluga.aspx?usluga=postanske-usluge/paketske-usluge-srbija/slanje-paketa-u-srbiji) – up to 5 working days, SMS to the recipient
-- [Pošta Srbije: Poštin paketomat](https://paketomat.posta.rs/) – locker notice, three ways to open, 24/7, 48 hours, redirect by 17:00
+- [Pošta Srbije: Poštin paketomat](https://paketomat.posta.rs/) and [Ako primate pošiljku](https://paketomat.posta.rs/primite-posiljku/) – 24/7 lockers, Viber/SMS notice, 2 days in the locker then 5 working days at the post office, redirect by 17:00
 - [Pošta Srbije: Customer Service - Claims](https://www.posta.rs/eng/korisnicki-servis/reklamacije.aspx) – claims form, handling hours, Takovska 2
 - [Pošta Srbije: Customer Service - Ask a Question](https://www.posta.rs/eng/korisnicki-servis/postavite-pitanje.aspx) – question form
 - [Pošta Srbije: Upozorenje na nove pokušaje prevare putem lažnih SMS poruka](https://www.posta.rs/lat/info/vest-detaljnije.aspx?ID=17516) – fake SMS warning, verified SMS and Viber

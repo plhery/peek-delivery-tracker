@@ -21,13 +21,44 @@ interface Scan {
 
 /**
  * What tells a viewer's text apart from the owner's: the recipient details the parcel's carrier data holds,
- * each of three characters or more, found whatever their case.
+ * each of three characters or more, found whatever their case. Of an address, only its street
+ * (`streetLines`): a viewer reads the scans made in its town.
  */
 export function privateValues(carrierData: unknown): string[] {
   if (!isRecord(carrierData)) return [];
-  return PRIVATE_CARRIER_DATA.map((key) => carrierData[key])
-    .filter((value): value is string => typeof value === 'string' && value.trim().length >= 3)
-    .map((value) => value.trim().toLocaleLowerCase());
+  return PRIVATE_CARRIER_DATA.flatMap((key) => {
+    const value = carrierData[key];
+    if (typeof value !== 'string') return [];
+    return key === 'receiver_address' ? streetLines(value) : [value];
+  }).map((value) => value.trim().toLocaleLowerCase()).filter((value) => value.length >= 3);
+}
+
+/**
+ * An address without its town: the street comes first and the postcode and town last, on their own line, or on one line
+ * with the street, whose last parts are cut while each is a town, its postcode, its state or its country. A town nobody
+ * can place stays in that line.
+ */
+function streetLines(address: string): string[] {
+  const lines = address.split('\n').map((line) => line.trim()).filter(Boolean);
+  if (lines.length > 1) return lines.slice(0, -1);
+  const parts = (lines[0] ?? '').split(/(,|\s-\s)/);
+  let after = '';
+  while (parts.length > 0 && isTownPart(parts.at(-1)!, after)) after = `, ${parts.splice(-2).at(-1)!.trim()}${after}`;
+  return parts.length > 0 ? [parts.join('')] : [];
+}
+
+/**
+ * Whether a part of an address is a town, a postcode that is a whole town's or that a viewer never reads
+ * (STREET_POSTCODE), a state or a country. The parts after it tell which town of that name it is.
+ */
+function isTownPart(part: string, after: string): boolean {
+  const words = part.replace(STREET_POSTCODE, '').replace(/(?<![\p{L}\d-])\d{4,6}(?![\p{L}\d-])/gu, '').replace(/\s+/g, ' ').trim();
+  if (!words || /^[A-Z]{2,3}$/.test(words)) return true;
+  const read = trackingPlace(words);
+  if (read.country && !read.place) return true;
+  // The town's name and nothing else: "London Road" is placed in London too.
+  const place = locatePlace(words + after);
+  return place?.precision === 'city' && place.name.toLocaleLowerCase() === words.toLocaleLowerCase();
 }
 
 /** Whether a text names the recipient or what lets someone else collect the parcel or find its door. */

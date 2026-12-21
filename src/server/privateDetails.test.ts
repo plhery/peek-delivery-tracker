@@ -10,6 +10,19 @@ describe('a scan as a viewer reads it', () => {
     expect(privateValues(null)).toEqual([]);
   });
 
+  it('takes the street of an address, not the town a viewer reads', () => {
+    const street = (address: string) => privateValues({ receiver_address: address });
+    expect(street('12 Example Street\nFlat 3\nM1 1AE Manchester')).toEqual(['12 example street', 'flat 3']);
+    expect(street('12 Example Street, M1 1AE Manchester')).toEqual(['12 example street']);
+    for (const town of ['Manchester', 'M1 1AE', '28001 Madrid', 'Madrid, ES', 'Springfield, IL 62701', 'São Paulo - SP', 'Lyon, France']) {
+      expect(street(town)).toEqual([]);
+    }
+    // A street named after a town, and a line nobody can place.
+    for (const line of ['London Road', 'Calle Madrid 5', 'Example Street']) expect(street(line)).toEqual([line.toLowerCase()]);
+    expect(viewerScan(scan('in_transit', 'Sorted', 'Manchester'), street('12 Example Street\nManchester'))?.location).toBe('Manchester');
+    expect(viewerScan(scan('in_transit', 'Sorted', '12 Example Street'), street('12 Example Street\nManchester'))?.location).toBeNull();
+  });
+
   it('reads every delivery as a delivery, and leaves out any other scan that names the recipient or a code', () => {
     expect(viewerScan(scan('delivered', 'DELIVERED TO RECEPTION'))).toEqual(scan('delivered', VIEWER_DELIVERY_DESCRIPTION));
     const delivered = scan('delivered', VIEWER_DELIVERY_DESCRIPTION);

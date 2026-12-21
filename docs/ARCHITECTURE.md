@@ -244,7 +244,7 @@ Key server modules:
     word it with who took the parcel, and a delivered parcel has no status line. Another scan
     that names one is left out, and so are a place and a status line that do. A text names one
     when the scraper's `hasPrivateDeliveryDetails` matches it or it contains the signatory,
-    recipient name, address or pickup code the parcel's carrier data holds (`privateDetails.ts`).
+    recipient name, street or pickup code the parcel's carrier data holds (`privateDetails.ts`).
     A place loses a postcode that leads to a street, as Britain's do, and names its town instead.
     Nor does a viewer get the town the parcel is addressed to that the owner's map heads for,
     or the town the owner's parcels are usually delivered to; emails draw neither.

@@ -662,6 +662,8 @@ const SETTLED_STAGES: ReadonlySet<string> = new Set(['delivered', 'returned']);
  * When its owner marked the parcel as delivered, or null: a mark is served while what its carrier said last neither
  * delivers nor returns the parcel and is no newer than the mark. The database takes a mark away as such a row is
  * stored (20261215180000_marked_delivered.sql); a mark made after it is left out here. Peek's own rows say nothing.
+ * Nor does a scan stored before the mark that a clock read ahead dates after it: its owner marked the parcel over it,
+ * and the database keeps the mark, with the parcel off the schedule.
  */
 export function servedMark(row: JsonObject, shown: readonly JsonObject[]): string | null {
   const mark = typeof row.marked_delivered_at === 'string' ? row.marked_delivered_at : null;
@@ -670,7 +672,7 @@ export function servedMark(row: JsonObject, shown: readonly JsonObject[]): strin
   let last: JsonObject | null = null;
   for (const event of shown) {
     if (isOwnRow(event)) continue;
-    if (Date.parse(String(event.occurred_at)) > at) return null;
+    if (Date.parse(String(event.occurred_at)) > at && !(Date.parse(String(event.stored_at)) <= at)) return null;
     if (!last || Date.parse(String(event.occurred_at)) >= Date.parse(String(last.occurred_at))) last = event;
   }
   return last && SETTLED_STAGES.has(String(last.stage)) ? null : mark;

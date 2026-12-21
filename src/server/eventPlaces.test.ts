@@ -1818,4 +1818,11 @@ describe('a parcel its owner marked as delivered', () => {
     expect(servedMark({ marked_delivered_at: 'not a time' }, [])).toBeNull();
     expect(servedMark({}, [])).toBeNull();
   });
+
+  it('keeps a mark made over a scan already stored that its carrier dates ahead, as the database does', () => {
+    const ahead = (storedAt: string) => ({ ...scan('2', 'out_for_delivery', '2026-12-10T12:30:00+00:00'), stored_at: storedAt });
+    expect(served([scan('1', 'in_transit', '2026-12-05T08:00:00+00:00'), ahead('2026-12-10T11:55:00+00:00')]).marked_delivered_at).toBe(MARK);
+    // Stored after the mark, it is what its carrier said since.
+    expect(served([ahead('2026-12-10T12:05:00+00:00')])).not.toHaveProperty('marked_delivered_at');
+  });
 });

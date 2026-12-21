@@ -68,6 +68,15 @@ it('gives Correios\' browser reads the first datacenter address as a second wind
   expect(env).toEqual({ TRACKING_DATACENTER_PROXY_URLS: pool });
 });
 
+it('gives Temu\'s shared pages the last datacenter address, unless set', () => {
+  const pool = 'http://one.test:8080, http://fixture:example@two.test:8080,ftp://fixture.test';
+  expect(hostAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: pool }).env.TEMU_ORDER_BROWSER_PROXY_URL)
+    .toBe('http://fixture:example@two.test:8080');
+  expect(hostAdapterEnvironment({ TRACKING_DATACENTER_PROXY_URLS: pool, TEMU_ORDER_BROWSER_PROXY_URL: 'http://own.test:3128' })
+    .env.TEMU_ORDER_BROWSER_PROXY_URL).toBe('http://own.test:3128');
+  expect(hostAdapterEnvironment({}).env.TEMU_ORDER_BROWSER_PROXY_URL).toBeUndefined();
+});
+
 it('hands the universal providers the datacenter pool, once for the process, and the carriers none', () => {
   const env = { TRACKING_DATACENTER_PROXY_URLS: 'http://fixture:example@datacenter.test:8080' };
   const pool = universalAdapterEnvironment(env).egressPools?.datacenter;

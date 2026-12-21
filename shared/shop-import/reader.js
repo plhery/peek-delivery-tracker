@@ -12,9 +12,9 @@
  * shapes, without its words. `{ sample: true }` in `options`, for a reader who chose to send the page, masks the page
  * in place (every word and number turns into its shape, pictures turn grey) and answers its layout as `sample`, or
  * `sample: null` on a page with a password field, a check or a page off the site. `{ share: true }` on a Track page
- * asks the shop for the parcel's share link, as its Share button does, where the rules say how (`read.track.share`):
- * `share` says whether it asked, and the shop's answer comes into `window.peekShare`. A shop whose rules say nothing of
- * it answers no `share`.
+ * asks the shop for the parcel's share link, as its Share button does, where the rules say how (`read.track.share`), and
+ * `{ share: { order, shipment } }` on the orders page for that package's (`read.orders.share`): `share` says whether it
+ * asked, and the shop's answer comes into `window.peekShare`. A shop whose rules say nothing of it answers no `share`.
  */
 // eslint-disable-next-line @typescript-eslint/no-unused-expressions -- the apps evaluate this file as an expression.
 (function peekShopReader(doc, url, rules, siteName, now, options) {
@@ -1064,54 +1064,62 @@
   }
 
   /**
-   * Asks the shop for the parcel's share link, as its Share button does (`read.track.share`, Amazon's): a POST of the
-   * form the rules name to a path under the Track page's, with the page's own token (`token`, the first group of a
-   * pattern over its inline scripts) and the parcel's order, shipment and package. Its answer lands in `peekShare` on
-   * the reader's window: `{ done: true, link }`, the link where the shop's JSON answer says it worked (`ok`) and gives
-   * an https address (`link`), else null. Answers whether it asked.
+   * Asks the shop for a parcel's share link, as its Share button does: by `read.track.share` on its Track page
+   * (Amazon's), whose path is under the Track page's, or by `read.orders.share` on the orders page (Temu's), whose path
+   * names a share. A POST of the form (`form`) or the JSON (`json`) the rules name, filled with the parcel's order,
+   * shipment and package and, where the rules ask for it, the page's own token (`token`, the first group of a pattern
+   * over its inline scripts). Its answer lands in `peekShare` on the reader's window: `{ done: true, link }`, the link
+   * where the shop's JSON answer says it worked (`ok`) and gives an https address (`link`), else null. Answers whether
+   * it asked.
    */
-  function share(parcel) {
-    var rule = (read.track || {}).share || {};
+  function share(rule, parcel, allowed) {
     var view = doc.defaultView;
-    if (!view || !view.XMLHttpRequest || !here || typeof rule.path !== 'string' || !under(rule.path, paths.track)) return false;
+    if (!view || !view.XMLHttpRequest || !here || typeof rule.path !== 'string' || !allowed(rule.path)) return false;
     var token = null;
-    try {
-      var pattern = new RegExp(rule.token);
-      select(doc, 'script:not([src])').some(function (script) {
-        var found = pattern.exec(script.textContent || '');
-        token = found && found[1] ? found[1] : null;
-        return token !== null;
-      });
-    } catch {
-      return false;
+    if (rule.token !== undefined) {
+      try {
+        var pattern = new RegExp(rule.token);
+        select(doc, 'script:not([src])').some(function (script) {
+          var found = pattern.exec(script.textContent || '');
+          token = found && found[1] ? found[1] : null;
+          return token !== null;
+        });
+      } catch {
+        return false;
+      }
+      if (token === null) return false;
     }
+    var fields = rule.json || rule.form || {};
     var form = {};
-    var missing = false;
-    Object.keys(rule.form || {}).forEach(function (name) {
-      var from = rule.form[name];
+    var missing = !Object.keys(fields).length;
+    Object.keys(fields).forEach(function (name) {
+      var from = fields[name];
       var value = from === 'token' ? token : Object.prototype.hasOwnProperty.call(parcel, from) ? parcel[from] : null;
       if (typeof value === 'string' && value) form[name] = value;
       else missing = true;
     });
-    if (missing || token === null) return false;
+    if (missing) return false;
     Object.keys(rule.fixed || {}).forEach(function (name) {
       if (typeof rule.fixed[name] === 'string') form[name] = rule.fixed[name];
     });
-    var body = Object.keys(form).map(function (name) {
+    var body = rule.json ? JSON.stringify(form) : Object.keys(form).map(function (name) {
       return encodeURIComponent(name) + '=' + encodeURIComponent(form[name]);
     }).join('&');
     var request = new view.XMLHttpRequest();
     var ended = function (link) { view.peekShare = { done: true, link: link }; };
     view.peekShare = { done: false };
     request.open('POST', here.origin + rule.path);
-    request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
-    request.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+    if (rule.json) request.setRequestHeader('Content-Type', 'application/json; charset=UTF-8');
+    else {
+      request.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded; charset=UTF-8');
+      request.setRequestHeader('X-Requested-With', 'XMLHttpRequest');
+    }
     request.timeout = 8000;
     request.onload = function () {
       var link = null;
       try {
         var answer = JSON.parse(request.responseText);
-        link = answer && answer[rule.ok] === true ? clean(answer[rule.link], 300) : null;
+        link = at(answer, rule.ok) === true ? clean(at(answer, rule.link), 300) : null;
       } catch {
         link = null;
       }
@@ -1494,7 +1502,13 @@
   if (answer.understood !== true || options.sample === true) answer.census = census(answer.page);
   if (options.sample === true) answer.sample = sample(answer);
   if (options.share === true && (read.track || {}).share) {
-    answer.share = answer.page === 'track' && answer.understood === true && share(answer.parcel);
+    answer.share = answer.page === 'track' && answer.understood === true && share(read.track.share, answer.parcel, function (to) {
+      return under(to, paths.track);
+    });
+  } else if (options.share && typeof options.share === 'object' && (read.orders || {}).share) {
+    answer.share = answer.page === 'orders' && answer.understood === true && share(read.orders.share, options.share, function (to) {
+      return /^\/(?:[\w-]+\/)*share\/[\w/-]+$/.test(to);
+    });
   }
   return answer;
 })

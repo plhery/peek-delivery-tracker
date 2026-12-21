@@ -22,7 +22,14 @@ import kotlinx.serialization.encoding.Encoder
 
 /** What a line of the pick list became in Peek: the parcel added, or the order kept until a number comes. */
 @Serializable
-data class ShopImport(val parcel: String? = null, val order: String? = null) {
+data class ShopImport(
+    val parcel: String? = null,
+    val order: String? = null,
+    /** When the shop gave the share link the parcel is followed by, asked for on the orders page ([shopListedShares]). */
+    @Serializable(with = IsoInstantSerializer::class) val linkedAt: Instant? = null,
+    /** When a read last asked for that link in vain, or couldn't give it to the parcel. */
+    @Serializable(with = IsoInstantSerializer::class) val triedAt: Instant? = null,
+) {
     val parcelId: UUID? get() = parcel?.let(::uuid)
     val orderId: UUID? get() = order?.let(::uuid)
 }
@@ -82,8 +89,12 @@ class ShopImports(private val defaults: UserDefaults) {
         emptyMap()
     }
 
-    /** The line [key] of [site] became the parcel [id]. */
-    fun parcel(account: UUID, site: String, key: String, id: UUID) = put(account, site, key, ShopImport(parcel = id.toString()))
+    /**
+     * The line [key] of [site] became the parcel [id], followed since [linkedAt] by a share link of the orders page's, if
+     * it is, and asked for one in vain at [triedAt], if it was.
+     */
+    fun parcel(account: UUID, site: String, key: String, id: UUID, linkedAt: Instant? = null, triedAt: Instant? = null) =
+        put(account, site, key, ShopImport(parcel = id.toString(), linkedAt = linkedAt, triedAt = triedAt))
 
     /** The line [key] of [site] was kept as the order [id], until its number comes. */
     fun order(account: UUID, site: String, key: String, id: UUID) = put(account, site, key, ShopImport(order = id.toString()))

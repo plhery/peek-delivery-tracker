@@ -23,7 +23,9 @@ Shein (issue #96) on fr.shein.com; I'm signed in with a shipped order."
   gives a package's number, carrier and stage, take them from there: the apps then open no
   Track page for it. `read.orders.next` (a link) or `read.orders.more` (a token in the page's
   state) gives the next orders page; `read.track.share` says how the Track page's Share
-  button asks the shop for a share link, for a shop whose share links Peek's server follows.
+  button asks the shop for a share link, for a shop whose share links Peek's server follows;
+  `read.orders.share` says it for the packages the orders page lists with their numbers, and
+  goes with `shareCarrier`, the carrier that follows them by the link.
   `"computer": true` opens the shop as a computer's browser at a phone's width, for a shop
   whose phone pages can't be read (AliExpress sends a phone to an orders page that names no
   order; Shein's phone pages have no `gbRawData`). Compare with the other shops' files:

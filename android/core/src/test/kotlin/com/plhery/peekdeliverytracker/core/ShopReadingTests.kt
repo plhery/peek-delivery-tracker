@@ -5,6 +5,7 @@ import com.plhery.peekdeliverytracker.core.ParcelLogicTestFixtures.makeParcel
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
 import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.api.ParcelOrder
 import com.plhery.peekdeliverytracker.core.api.ParcelShop
 import com.plhery.peekdeliverytracker.core.api.ShopId
@@ -532,6 +533,16 @@ class ShopReadingTests {
         // A line added again keeps what it became last.
         imports.order(one, "amazon.fr", "a/b/0", order)
         assertEquals(ShopImport(order = order.toString()), imports.of(one, "amazon.fr").getValue("a/b/0"))
+        // When its share link was given is kept with it.
+        val given = Instant.parse("2026-12-20T10:00:00Z")
+        imports.parcel(one, "temu.com", "e/f/", parcel, linkedAt = given)
+        assertEquals(ShopImport(parcel = parcel.toString(), linkedAt = given), ShopImports(defaults).of(one, "temu.com").getValue("e/f/"))
+        // And when a read last asked for one in vain.
+        imports.parcel(one, "temu.com", "e/f/", parcel, linkedAt = given, triedAt = given.plusSeconds(60))
+        assertEquals(
+            ShopImport(parcel = parcel.toString(), linkedAt = given, triedAt = given.plusSeconds(60)),
+            ShopImports(defaults).of(one, "temu.com").getValue("e/f/"),
+        )
         // What can't be read is nothing.
         defaults.set("{\"amazon.fr\":", forKey = "sdt.shopImports.v1.$two")
         assertEquals(emptyMap<String, ShopImport>(), imports.of(two, "amazon.fr"))
@@ -874,6 +885,81 @@ class ShopReadingTests {
 
         val again = shopPickList(orders, emptyMap(), inPeek = setOf("SY000000003FR"), shop = "Temu")
         assertEquals(ShopPick.Kind.InPeek, again.onTheWay.single().picks.single().kind)
+    }
+
+    /**
+     * Where the shop's rules name the carrier that follows a parcel by its share link, the orders page is asked for the
+     * link of each package it names the number of, still to come: one to add, or in Peek by its number alone. A parcel
+     * under the link's carrier takes another once its link is ten days old, unless its delivery carrier follows it; one
+     * past its road, archived, or moved to another carrier since keeps what it has.
+     */
+    @Test
+    fun theOrdersPageIsAskedForTheLinksOfThePackagesItNumbers() {
+        val orders = ShopReaderAnswer.of(numberedJson)!!.orders!!
+        val temu = CarrierId("temu-order")
+        val now = Instant.parse("2026-12-20T10:00:00Z")
+        val socks = "PO-211-00000000000000002/SynthPkg02/"
+        fun asked(parcel: Parcel? = null, added: Map<String, ShopImport> = emptyMap()) =
+            shopListedShares(orders, temu, added, listOfNotNull(parcel), now)
+
+        val new = asked().single()
+        assertEquals(socks, new.listed.key)
+        assertNull(new.parcel)
+        // Added before and removed from Peek since: left alone.
+        assertTrue(asked(added = mapOf(socks to ShopImport(parcel = UUID.randomUUID().toString()))).isEmpty())
+        assertEquals(1, asked(added = mapOf(socks to ShopImport(order = UUID.randomUUID().toString()))).size)
+
+        val byNumber = makeParcel(trackingNumber = "SY 000000003 FR").copy(createdAt = "2026-12-01T10:00:00Z")
+        fun line(linkedAt: String?) = mapOf(socks to ShopImport(parcel = byNumber.id.toString(), linkedAt = linkedAt?.let(Instant::parse)))
+        assertEquals(byNumber, asked(byNumber).single().parcel)
+        assertEquals(byNumber, asked(byNumber, line(null)).single().parcel)
+        assertTrue(asked(byNumber, line("2026-12-01T10:00:00Z")).isEmpty())
+        assertTrue(asked(byNumber.copy(archivedAt = "2026-12-19T10:00:00Z")).isEmpty())
+        for (stage in listOf(TrackingStage.OutForDelivery, TrackingStage.Delivered)) {
+            assertTrue(asked(byNumber.copy(trackingEvents = listOf(event(byNumber.id, stage, "2026-12-19T10:00:00Z")))).isEmpty())
+        }
+
+        // Its link didn't come: a day until the next try.
+        fun tried(at: String) = mapOf(socks to ShopImport(parcel = byNumber.id.toString(), triedAt = Instant.parse(at)))
+        assertTrue(asked(byNumber, tried("2026-12-19T10:00:01Z")).isEmpty())
+        assertEquals(byNumber, asked(byNumber, tried("2026-12-19T10:00:00Z")).single().parcel)
+
+        val byLink = byNumber.copy(carrier = temu)
+        assertTrue(asked(byLink, line("2026-12-10T10:00:01Z")).isEmpty())
+        assertEquals(byLink, asked(byLink, line("2026-12-10T10:00:00Z")).single().parcel)
+        // Added from another device: its link is as old as the parcel.
+        assertEquals(byLink, asked(byLink).single().parcel)
+        assertTrue(asked(byLink.copy(createdAt = "2026-12-15T10:00:00Z")).isEmpty())
+        assertTrue(asked(byLink.copy(carrierData = CarrierData(originalCarrier = temu)), line("2026-12-01T10:00:00Z")).isEmpty())
+
+        // A guest's parcel would lose its scans: only one without any is given a link.
+        fun guest(parcel: Parcel) = shopListedShares(orders, temu, emptyMap(), listOf(parcel), now, guest = true).map { it.parcel }
+        val scanned = byNumber.copy(trackingEvents = listOf(event(byNumber.id, TrackingStage.InTransit, "2026-12-19T10:00:00Z")))
+        assertEquals(listOf<Parcel?>(byNumber), guest(byNumber))
+        assertTrue(guest(scanned).isEmpty())
+        assertEquals(scanned, asked(scanned).single().parcel)
+        assertEquals(1, guest(scanned.copy(carrier = temu)).size)
+
+        // Left out of a list the reader was shown; an order kept from it is theirs to follow.
+        val seen = setOf(socks)
+        assertTrue(shopListedShares(orders, temu, emptyMap(), emptyList(), now, seen).isEmpty())
+        assertEquals(1, shopListedShares(orders, temu, mapOf(socks to ShopImport(order = UUID.randomUUID().toString())), emptyList(), now, seen).size)
+        assertEquals(1, shopListedShares(orders, temu, emptyMap(), listOf(byNumber), now, seen).size)
+
+        val script = shopListedShareScript("(function(){})", "{}", "temu.com", new.listed)
+        assertTrue(script, script.contains(""",{"share":{"order":"PO-211-00000000000000002","shipment":"SynthPkg02"}})""") && script.contains("\"temu.com\""))
+    }
+
+    /** At most ten links a read, the packages to add before the parcels in Peek. */
+    @Test
+    fun aReadAsksTheOrdersPageForTenLinksAtMostThoseToAddFirst() {
+        val packages = (1..12).map { ShopReaderPackage(order = "PO-$it", shipment = "S$it", number = "SY00000000${it}FR") }
+        val orders = packages.map { ShopReaderOrder(order = it.order, packages = listOf(it)) }
+        val known = makeParcel(trackingNumber = packages.first().number!!)
+        val asked = shopListedShares(orders, CarrierId("temu-order"), emptyMap(), listOf(known), Instant.parse("2026-12-20T10:00:00Z"))
+        assertEquals((2..11).map { "PO-$it/S$it/" }, asked.map { it.listed.key })
+        val two = shopListedShares(orders.take(2), CarrierId("temu-order"), emptyMap(), listOf(known), Instant.parse("2026-12-20T10:00:00Z"))
+        assertEquals(listOf(null, known), two.map { it.parcel })
     }
 
     // What goes to Peek

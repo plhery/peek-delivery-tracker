@@ -12758,6 +12758,7 @@ data class ShopImportRules(
     val enabled: Boolean,
     val samples: Boolean? = null,
     val computer: Boolean? = null,
+    val shareCarrier: String? = null,
     val reason: String? = null,
     val paths: ShopImportRulesPaths? = null,
     val codes: Map<String, TrackingStage>,

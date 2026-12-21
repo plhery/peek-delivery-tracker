@@ -17,9 +17,12 @@ const SAME_STEP_MS = 12 * 60 * 60 * 1000;
 /** Who follows a parcel the phone added from a shop. */
 export type ShopFollow = 'phone' | 'server' | 'carrier';
 
+/** The carriers that follow a shop's parcel by the share link the shop gives for it. */
+const SHARE_LINK_CARRIERS: ReadonlySet<string> = new Set(['amazon-order', 'temu-order']);
+
 export function shopFollow(parcel: { carrier?: unknown; tracking_number?: unknown }): ShopFollow {
   const carrier = String(parcel.carrier ?? '');
-  if (carrier === 'amazon-order') return 'server';
+  if (SHARE_LINK_CARRIERS.has(carrier)) return 'server';
   return requiresAmazonAccount(carrier, String(parcel.tracking_number ?? '')) ? 'phone' : 'carrier';
 }
 

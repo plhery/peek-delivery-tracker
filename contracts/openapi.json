@@ -172802,6 +172802,10 @@
             "type": "boolean",
             "description": "True: the apps open the shop's site as a computer's browser, at a phone's size, where the site a phone's browser gets can't be read."
           },
+          "shareCarrier": {
+            "type": "string",
+            "description": "The carrier id (such as temu-order) that follows a package by the share link the shop's orders page gives, under the package's own number, until its delivery carrier scans it. Absent: the shop gives none there."
+          },
           "reason": {
             "type": "string"
           },

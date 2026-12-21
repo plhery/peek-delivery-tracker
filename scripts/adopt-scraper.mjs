@@ -389,6 +389,7 @@ export const INPUT_FIXTURES = [
   { carrier: 'steadfast', number: steadfastToken.toUpperCase(), link: `https://steadfast.com.bd/tl/${steadfastToken}?utm_source=sms` },
   { carrier: 'steadfast', number: steadfastToken.toUpperCase(), typed: steadfastToken },
   { carrier: 'pickup-mtaani', number: 'PUM-ZZZ-ZZZ-AB1CD', link: 'https://new.pickupmtaani.com/track-package?package=PUM-ZZZ-ZZZ-Ab1cD' },
+  { carrier: 'temu-order', number: 'NG020000006117', link: 'https://share.temu.com/aB3dE5gH7j?from=share' },
   { carrier: '7hours-express', number: 'XY7KP2QR9T', link: 'https://api.7hoursexpress.com/tracking/?objectId=Xy7Kp2Qr9T&utm_source=sms' },
   { carrier: '7hours-express', number: 'XY7KP2QR9T', typed: 'Xy7Kp2Qr9T' },
   { carrier: 'trusk', number: 'AB3DE5GH7J', link: 'https://track.trusk.com/fr/aB3dE5gH7j/' },

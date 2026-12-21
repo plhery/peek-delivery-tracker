@@ -1,6 +1,7 @@
 import { createPublicKey, verify } from 'node:crypto';
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { CARRIER_DEFINITIONS } from 'universal-parcel-scraper';
 import { describe, expect, it } from 'vitest';
 import { HttpError } from '../api';
 import { SettingError } from '../settingError';
@@ -78,6 +79,22 @@ describe('the rules', () => {
     expect(() => checkShopRules(withShare({ path: '/gp/your-account/order-history' }))).toThrow('read.track.share.path');
     expect(() => checkShopRules(withShare({ path: '/progress-tracker/packages' }))).toThrow('read.track.share.path');
     expect(() => checkShopRules(withShare({ token: '(' }))).toThrow('read.track.share.token');
+    // One the orders page gives is asked of a path that names a share, and followed by a carrier Peek knows.
+    const withListed = (changed: Record<string, unknown>) => {
+      const share = (orders as unknown as { share: Record<string, unknown> }).share;
+      return { ...temu, read: { ...temu.read as object, orders: { ...orders, share: { ...share, ...changed } } } };
+    };
+    expect(() => checkShopRules(withListed({}))).not.toThrow();
+    for (const path of ['/api/bg-euler/order/cancel', '/api/share', '/api/share/../cancel', 'https://www.temu.com/share/link', undefined]) {
+      expect(() => checkShopRules(withListed({ path }))).toThrow('read.orders.share.path');
+    }
+    expect(() => checkShopRules(withListed({ token: '(' }))).toThrow('read.orders.share.token');
+    expect(() => checkShopRules({ ...temu, shareCarrier: undefined })).toThrow('go together');
+    expect(() => checkShopRules({ ...amazon, shareCarrier: 'amazon-order' })).toThrow('go together');
+    expect(() => checkShopRules({ ...temu, shareCarrier: 'Temu order' })).toThrow('shareCarrier');
+    for (const { shareCarrier } of SHOP_RULES) {
+      if (shareCarrier !== undefined) expect(Object.keys(CARRIER_DEFINITIONS)).toContain(shareCarrier);
+    }
   });
 
   it('hold only regular expressions that compile, of 300 characters at most', () => {
@@ -246,8 +263,9 @@ describe('a parcel from a shop, as served', () => {
   const id = '5c000000-0000-4000-a000-0000000000aa';
   const shared = { id, carrier: 'amazon-order', tracking_number: 'AMZORDERTEST1' };
 
-  it('is followed by its carrier, by the server from Amazon\'s link, or by the phone alone', () => {
+  it('is followed by its carrier, by the server from the shop\'s share link, or by the phone alone', () => {
     expect(shopFollow({ carrier: 'amazon-order', tracking_number: 'X' })).toBe('server');
+    expect(shopFollow({ carrier: 'temu-order', tracking_number: 'NG020000006117' })).toBe('server');
     expect(shopFollow({ carrier: 'amazon-logistics', tracking_number: 'TBA730194826553' })).toBe('phone');
     expect(shopFollow({ carrier: 'colissimo', tracking_number: '6A12345678901' })).toBe('carrier');
   });

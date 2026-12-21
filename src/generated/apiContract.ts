@@ -163129,6 +163129,7 @@ export interface ApiShopImportRules {
   "enabled": boolean;
   "samples"?: boolean;
   "computer"?: boolean;
+  "shareCarrier"?: string;
   "reason"?: string;
   "paths"?: {
   "signIn": Array<string>;

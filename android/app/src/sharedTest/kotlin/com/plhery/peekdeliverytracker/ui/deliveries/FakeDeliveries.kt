@@ -541,6 +541,7 @@ class FakeDeliveries(
     ) {
         changing?.await()
         failure?.let { throw it }
+        if (trackingUrl != null) linkFailure?.let { throw it }
         carrierChanges += parcel.id to carrier
         carrierRequests += CarrierChangeRequest(parcel.id, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, providerPostcode, phoneDigits)
         parcels.value = parcels.value.map {
@@ -571,6 +572,9 @@ class FakeDeliveries(
 
     /** The id the next parcel added takes, else a random one. */
     var addedId: UUID? = null
+
+    /** What an addition or a change of carrier by a link fails with, while set. */
+    var linkFailure: Exception? = null
 
     /** What each addition sent. */
     val additions = mutableListOf<AdditionRequest>()
@@ -615,6 +619,7 @@ class FakeDeliveries(
         adding?.await()
         verification?.token(VERIFICATION_PAGE)
         failure?.let { throw it }
+        if (trackingUrl != null) linkFailure?.let { throw it }
         additions += AdditionRequest(trackingNumber, label, carrier, trackingUrl, dpdPostcode, dpdPostcodeCountry, phoneDigits, lookupCountry, order, asTyped)
         carriersFrom += carrierFrom
         shopSites += shopSite

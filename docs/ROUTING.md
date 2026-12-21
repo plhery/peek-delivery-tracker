@@ -99,7 +99,9 @@ address; a lookup no proxy can take, or one a proxy failed, reads on the route. 
 providers get that pool.
 Correios' browser reads take the pool's first address as a second window: when the browser service's own
 window for Correios has no turn free, the read goes through that address (`CORREIOS_BROWSER_PROXY_URL` names
-another; `CORREIOS_DATACENTER_EXIT=off` leaves Correios one window).
+another; `CORREIOS_DATACENTER_EXIT=off` leaves Correios one window). Temu's shared parcel pages take its last
+address (`TEMU_ORDER_BROWSER_PROXY_URL` names another) once Temu asks the server's own for its puzzle, and the
+lookups of the next 6 hours start there.
 `TRACKING_US_PROXY_URL` with `TRACKING_US_PROXY_HOSTS` remains supported; the two settings must
 name separate hosts. Configured destinations require HTTPS, except La Poste Tunisienne's tracker,
 whose certificate chain is incomplete and which its adapter reads over plain HTTP. Credentials stay in runtime

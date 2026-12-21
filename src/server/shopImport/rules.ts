@@ -53,7 +53,7 @@ const PATTERN_LENGTH = 300;
 
 /**
  * The regular expressions in a rules file, by path: `paths.language`, `read.orders.nothingToSend`,
- * `read.track.share.token` and every `…Pattern`.
+ * `read.track.share.token`, `read.orders.share.token` and every `…Pattern`.
  */
 function patterns(value: unknown, at = ''): [string, unknown][] {
   if (Array.isArray(value)) return value.flatMap((entry, index) => patterns(entry, `${at}[${index}]`));
@@ -61,7 +61,7 @@ function patterns(value: unknown, at = ''): [string, unknown][] {
   return Object.entries(value).flatMap(([key, entry]) => {
     const where = at ? `${at}.${key}` : key;
     const pattern = key.endsWith('Pattern') || where === 'paths.language' || where === 'read.orders.nothingToSend'
-      || where === 'read.track.share.token';
+      || where === 'read.track.share.token' || where === 'read.orders.share.token';
     return pattern ? [[where, entry] as [string, unknown]] : patterns(entry, where);
   });
 }
@@ -80,6 +80,9 @@ export function checkShopRules(rules: unknown): ShopRules {
   if (typeof value.enabled !== 'boolean') fail('enabled must be true or false');
   if (value.samples !== undefined && typeof value.samples !== 'boolean') fail('samples must be true or false');
   if (value.computer !== undefined && typeof value.computer !== 'boolean') fail('computer must be true or false');
+  if (value.shareCarrier !== undefined && !(typeof value.shareCarrier === 'string' && /^[a-z0-9-]{2,64}$/.test(value.shareCarrier))) {
+    fail('shareCarrier must be a carrier\'s id');
+  }
   const codes = value.codes;
   if (!codes || typeof codes !== 'object' || Object.values(codes).some((stage) => typeof stage !== 'string' || !STAGES.has(stage))) {
     fail('codes must map each code to a stage');
@@ -115,12 +118,18 @@ export function checkShopRules(rules: unknown): ShopRules {
   if (stageCodes((state?.package as { stage?: unknown } | undefined)?.stage).some((stage) => typeof stage !== 'string' || !STAGES.has(stage))) {
     fail('read.orders.state.package.stage.codes must map each code to a stage');
   }
-  // A share link is asked of the shop by a POST under its Track pages' path, as their Share button does.
+  // A share link is asked of the shop by a POST, as its Share button does: under its Track pages' path from one of them,
+  // and to a path that names a share from the orders page, whose links one carrier follows.
   const share = (value.read as { track?: { share?: { path?: unknown } } } | undefined)?.track?.share;
   const track = (value.paths as { track?: unknown } | undefined)?.track;
   if (share && (typeof share.path !== 'string' || typeof track !== 'string' || !share.path.startsWith(`${track.replace(/\/$/, '')}/`))) {
     fail('read.track.share.path must be under paths.track');
   }
+  const listed = (value.read as { orders?: { share?: { path?: unknown } } } | undefined)?.orders?.share;
+  if (listed && (typeof listed.path !== 'string' || !/^\/(?:[\w-]+\/)*share\/[\w/-]+$/.test(listed.path))) {
+    fail('read.orders.share.path must name a share');
+  }
+  if (Boolean(listed) !== (value.shareCarrier !== undefined)) fail('read.orders.share and shareCarrier go together');
   for (const [where, pattern] of patterns(value)) {
     if (typeof pattern !== 'string' || pattern.length > PATTERN_LENGTH) fail(`${where} must be a regular expression of at most ${PATTERN_LENGTH} characters`);
     try {

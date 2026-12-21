@@ -169,7 +169,7 @@ enum ShopImportResponseReader {
     private struct Shop: Decodable {
         let rules: ShopImportRules
 
-        private enum Keys: String, CodingKey { case shop, name, schema, version, enabled, samples, computer, reason, paths, codes, sites }
+        private enum Keys: String, CodingKey { case shop, name, schema, version, enabled, samples, computer, shareCarrier, reason, paths, codes, sites }
 
         init(from decoder: any Decoder) throws {
             let container = try decoder.container(keyedBy: Keys.self)
@@ -187,6 +187,7 @@ enum ShopImportResponseReader {
                 enabled: try container.decode(Bool.self, forKey: .enabled),
                 samples: (try? container.decodeIfPresent(Bool.self, forKey: .samples)) ?? nil,
                 computer: (try? container.decodeIfPresent(Bool.self, forKey: .computer)) ?? nil,
+                shareCarrier: (try? container.decodeIfPresent(String.self, forKey: .shareCarrier)) ?? nil,
                 reason: try container.decodeIfPresent(String.self, forKey: .reason),
                 paths: try container.decodeIfPresent(ShopImportRulesPaths.self, forKey: .paths),
                 codes: codes.compactMapValues(\.value),

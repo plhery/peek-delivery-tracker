@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
+import com.plhery.peekdeliverytracker.core.LISTED_SHARE_AGAIN
+import com.plhery.peekdeliverytracker.core.LISTED_SHARE_PAUSE
 import com.plhery.peekdeliverytracker.core.MOST_ORDERS_PAGES
 import com.plhery.peekdeliverytracker.core.MOST_SHARES
 import com.plhery.peekdeliverytracker.core.MOST_SHOP_SAMPLE_PICTURE
@@ -18,6 +20,7 @@ import com.plhery.peekdeliverytracker.core.SHOP_PAGE_MASKED
 import com.plhery.peekdeliverytracker.core.SHOP_SHARED
 import com.plhery.peekdeliverytracker.core.SHOP_SAMPLE_QUALITY
 import com.plhery.peekdeliverytracker.core.SHOP_SAMPLE_WIDTH
+import com.plhery.peekdeliverytracker.core.ShopListedShare
 import com.plhery.peekdeliverytracker.core.ShopPick
 import com.plhery.peekdeliverytracker.core.ShopPickList
 import com.plhery.peekdeliverytracker.core.ShopPickOrder
@@ -57,6 +60,8 @@ import com.plhery.peekdeliverytracker.core.shopNumberTakes
 import com.plhery.peekdeliverytracker.core.shopNumberWaits
 import com.plhery.peekdeliverytracker.core.shopNumbering
 import com.plhery.peekdeliverytracker.core.shopPageReads
+import com.plhery.peekdeliverytracker.core.shopListedShareScript
+import com.plhery.peekdeliverytracker.core.shopListedShares
 import com.plhery.peekdeliverytracker.core.shopPageSample
 import com.plhery.peekdeliverytracker.core.shopParcel
 import com.plhery.peekdeliverytracker.core.shopPickList
@@ -164,7 +169,9 @@ internal sealed interface ShopSendState {
  * packages (at most ten) but those added as parcels Peek follows without the phone, each read by the shop reader
  * ([reader], with the shop's rules as served, [served]) once it has loaded, and given up after [PAGE_TIMEOUT]. Where the
  * rules say how, the shop is asked for the share link of a package still to come, shipped or not, that only the phone
- * could follow (at most five), which Peek's server follows once it is added. A parcel added by its share link that an
+ * could follow (at most five), which Peek's server follows once it is added; or, on the orders page, for those of the
+ * packages it lists with their numbers (at most ten, [shopListedShares]), which tell the shop's own steps before the
+ * carrier's first scan, for a package to add and for a parcel already in Peek. A parcel added by its share link that an
  * outside carrier has now has its Track page read again, and the server is given the carrier's number it shows. A
  * sign-in or check page stops it. A read adds by itself the packages on their way and the orders not shipped yet that
  * this device never showed the reader ([automatic]). It ends with the list of what it found, or why there is none
@@ -347,11 +354,28 @@ internal class ShopRead(
         var asked = 0
         var sharing = true
         readAt = now()
+        // The shop is asked for the links its orders page gives, from the page the read is on.
+        val carrier = rules.shareCarrier?.let(::CarrierId)
+        val asking = carrier?.let {
+            shopListedShares(orders, it, added, source.parcels.value, readAt, imports.seen(account, site.site), source.isGuest)
+        }.orEmpty()
+        val steps = pages + asking.size + tracks.size
         // The list as far as the read has come, once the orders pages are read, then as each Track page is.
         val fill = { partial = shopPickList(orders, readings, inPeek, rules.name, added, shares) }
         fill()
+        for ((index, wanted) in asking.withIndex()) {
+            progress = (pages + index).toFloat() / steps
+            if (index > 0) delay(LISTED_SHARE_PAUSE)
+            val key = wanted.listed.key
+            val script = shopListedShareScript(reader, served, site.site, wanted.listed)
+            when (val shared = share(page, key, script, since = readAt - LISTED_SHARE_AGAIN)) {
+                is Shared.Link -> shares[key] = shared.link
+                Shared.None -> break
+                is Shared.Failed -> source.action("shop-import-share-failed", reason = shared.why)
+            }
+        }
         tracks.forEachIndexed { index, box ->
-            progress = (pages + index).toFloat() / (pages + tracks.size)
+            progress = (pages + asking.size + index).toFloat() / steps
             val answer = box.track?.let { open(page, it) } ?: return@forEachIndexed
             stopped(answer)?.let { return it }
             val parcel = answer.parcel
@@ -359,7 +383,7 @@ internal class ShopRead(
             readings[box.key] = parcel
             if (sharing && asked < MOST_SHARES && shopShares(parcel, box.key, rules.name, inPeek, added)) {
                 asked++
-                when (val shared = share(page, box.key)) {
+                when (val shared = share(page, box.key, shareScript)) {
                     is Shared.Link -> shares[box.key] = shared.link
                     Shared.None -> sharing = false
                     is Shared.Failed -> source.action("shop-import-share-failed", reason = shared.why)
@@ -395,6 +419,7 @@ internal class ShopRead(
         // The server hears what the list was before the read added to it: a read that found lines to add has read.
         val found = listed(list) is ShopReadState.Picking
         addAutomatic(source, list)
+        if (carrier != null) link(source, asking, shares, carrier)
         return end(listed(list), if (found) ShopReadResultRequestOutcome.Read else ShopReadResultRequestOutcome.Nothing)
     }
 
@@ -547,6 +572,46 @@ internal class ShopRead(
     }
 
     /**
+     * Gives each parcel in Peek of [asking] the share link the shop gave for it ([shares], by line), under the [carrier]
+     * that follows it: Peek's server then shows the shop's own steps, and asks the parcel's delivery carrier as before.
+     * Counted ("shop-import-linked", by site). One the shop gave no link for, or that can't be given it, waits a day
+     * ([LISTED_SHARE_AGAIN]).
+     */
+    private suspend fun link(source: DeliveriesSource, asking: List<ShopListedShare>, shares: Map<String, String>, carrier: CarrierId) {
+        for ((wanted, parcel) in asking) {
+            if (parcel == null) continue
+            val link = shares[wanted.key]
+            val given = link != null && try {
+                paced(source) { source.changeCarrier(parcel, carrier, trackingUrl = link) }
+                true
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: DeviceLookupsSpent) {
+                // The rest would fail alike: the next read gives them theirs.
+                return
+            } catch (_: Exception) {
+                source.action("shop-import-share-failed", reason = "unresolved")
+                false
+            }
+            if (given) {
+                keep(wanted.key, parcel.id, linkedAt = readAt)
+                source.action("shop-import-linked", reason = site.site)
+            } else {
+                keep(wanted.key, parcel.id, linkedAt = became[wanted.key]?.linkedAt, triedAt = readAt)
+            }
+        }
+    }
+
+    /**
+     * The line [key] is the parcel [id] in Peek, followed since [linkedAt] by a share link of the orders page's, if it
+     * is, and asked for one in vain at [triedAt], if it was.
+     */
+    private fun keep(key: String, id: UUID, linkedAt: Instant? = null, triedAt: Instant? = null) {
+        imports.parcel(account, site.site, key, id, linkedAt, triedAt)
+        became[key] = ShopImport(parcel = id.toString(), linkedAt = linkedAt, triedAt = triedAt)
+    }
+
+    /**
      * The lines of this read's list it adds by itself, against the lines the reader was shown ([seen]), that it couldn't
      * add: what a read on opening tells of where it added nothing.
      */
@@ -568,13 +633,14 @@ internal class ShopRead(
     }
 
     /**
-     * Asks the shop for the share link of the package whose Track page [page] shows ([key]), as its Share button does,
-     * and waits for it, at most [SHARE_TIMEOUT]. A link the shop gave before on this device isn't asked for again.
+     * Asks the shop for the share link of a package ([key]) with the script [asked] on the page that shows it, its Track
+     * page or the orders page, as its Share button does, and waits for it, at most [SHARE_TIMEOUT]. A link the shop gave
+     * on this device after [since] isn't asked for again.
      */
-    private suspend fun share(page: ShopWebPage, key: String): Shared {
+    private suspend fun share(page: ShopWebPage, key: String, asked: String, since: Instant = Instant.MIN): Shared {
         val saved = "${site.site} $key"
-        links[saved]?.let { return Shared.Link(it) }
-        when (read(page, shareScript)?.share) {
+        links[saved]?.let { (link, at) -> if (at > since) return Shared.Link(link) }
+        when (read(page, asked)?.share) {
             null -> return Shared.None
             false -> return Shared.Failed("unasked")
             true -> Unit
@@ -588,7 +654,7 @@ internal class ShopRead(
             shared
         } ?: return Shared.Failed("timeout")
         val link = answer.link ?: return Shared.Failed("refused")
-        links[saved] = link
+        links[saved] = link to readAt
         return Shared.Link(link)
     }
 
@@ -806,32 +872,47 @@ internal class ShopRead(
     }
 
     /**
-     * Adds [pick] of [order]: by its share link where the shop gave one Peek reads, else its number, as a parcel, which
-     * takes the place of the order [kept] waiting for it, named [label] (its items where none), and described as a parcel
-     * found in Peek is ([describe]); without either, an order. This device keeps what it became.
+     * Adds [pick] of [order]: by its share link where the shop gave one Peek reads, under its own number where the rules
+     * name the carrier that follows it (`shareCarrier`), else by its number, as a parcel, which takes the place of the
+     * order [kept] waiting for it, named [label] (its items where none), and described as a parcel found in Peek is
+     * ([describe]); without either, an order. This device keeps what it became.
      */
     private suspend fun addOne(source: DeliveriesSource, pick: ShopPick, order: ShopPickOrder, label: String? = null, kept: UUID? = null) {
         val name = label ?: shopLabel(pick, order, rules.name, source.localizer)
+        val number = pick.number
         val share = pick.share
+        var triedAt: Instant? = null
         if (share != null) {
-            val found = linked(source, share)
+            val follower = rules.shareCarrier
+            val found = if (follower != null && number != null) {
+                Followed(number, CarrierId(follower), share, linkedAt = readAt)
+            } else {
+                linked(source, share)
+            }
             if (found != null) {
-                val parcel = paced(source) {
-                    source.add(
-                        found.first, name, CarrierId.AmazonOrder, trackingUrl = found.second, dpdPostcode = null, dpdPostcodeCountry = null,
-                        order = kept, shopSite = site.site,
-                    )
+                val parcel = try {
+                    paced(source) {
+                        source.add(
+                            found.number, name, found.carrier, trackingUrl = found.link, dpdPostcode = null, dpdPostcodeCountry = null,
+                            order = kept, shopSite = site.site,
+                        )
+                    }
+                } catch (error: DeliveryApiError.Service) {
+                    // The server refused it, as it does a link it can't read: the number still tells what its carrier knows.
+                    if (found.linkedAt == null) throw error
+                    triedAt = readAt
+                    null
                 }
-                imports.parcel(account, site.site, pick.key, parcel.id)
-                became[pick.key] = ShopImport(parcel = parcel.id.toString())
-                if (kept != null) source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, kept) }
-                source.action("shop-import-shared", reason = site.site)
-                describe(source, parcel, pick)
-                return
+                if (parcel != null) {
+                    keep(pick.key, parcel.id, linkedAt = found.linkedAt)
+                    if (kept != null) source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, kept) }
+                    source.action("shop-import-shared", reason = site.site)
+                    describe(source, parcel, pick)
+                    return
+                }
             }
             source.action("shop-import-share-failed", reason = "unresolved")
         }
-        val number = pick.number
         if (number == null) {
             // An order kept already waits on for its number.
             if (kept != null) throw IllegalStateException("No number yet")
@@ -849,8 +930,7 @@ internal class ShopRead(
                 order = kept, shopSite = site.site,
             )
         }
-        imports.parcel(account, site.site, pick.key, parcel.id)
-        became[pick.key] = ShopImport(parcel = parcel.id.toString())
+        keep(pick.key, parcel.id, triedAt = triedAt)
         // The order became this parcel: its card goes, and the orders are read again.
         if (kept != null) source.scope.launch { source.parcelOrders.numbered(source.session.value.ordersOwner, kept) }
         describe(source, parcel, pick)
@@ -878,14 +958,17 @@ internal class ShopRead(
         }
     }
 
+    /** A parcel to add by a share link: its number, the carrier that follows it by [link], and when an orders page gave that. */
+    private class Followed(val number: String, val carrier: CarrierId, val link: String, val linkedAt: Instant? = null)
+
     /**
-     * The number and link of the parcel a shop's share [link] names, as Peek reads it: the catalog's where it knows the
-     * link, else Peek's server's; null where it names none Peek follows by its link.
+     * The parcel a shop's share [link] names, as Peek reads it: the catalog's where it knows the link, else Peek's
+     * server's; null where it names none Peek follows by its link.
      */
-    private suspend fun linked(source: DeliveriesSource, link: String): Pair<String, String>? {
+    private suspend fun linked(source: DeliveriesSource, link: String): Followed? {
         val read = CarrierCatalog.shared.readTrackingInput(link)
         val url = read.trackingUrl
-        if (read.source == TrackingInputMatch.Source.Link && read.carrier == CarrierId.AmazonOrder && url != null) return read.trackingNumber to url
+        if (read.source == TrackingInputMatch.Source.Link && read.carrier == CarrierId.AmazonOrder && url != null) return Followed(read.trackingNumber, CarrierId.AmazonOrder, url)
         val parcel = try {
             shopSharedParcel(source.readShopLink(link))
         } catch (error: CancellationException) {
@@ -893,12 +976,15 @@ internal class ShopRead(
         } catch (_: Exception) {
             null
         } ?: return null
-        return parcel.trackingNumber to (parcel.trackingUrl ?: return null)
+        return Followed(parcel.trackingNumber, CarrierId.AmazonOrder, parcel.trackingUrl ?: return null)
     }
 
     internal companion object {
-        /** The share links the shops gave on this device, by site and package: a package's link is asked for once. */
-        val links = mutableMapOf<String, String>()
+        /**
+         * The share links the shops gave on this device and when, by site and package: a package's link is asked for
+         * once, one of the orders page's once a day ([LISTED_SHARE_AGAIN]).
+         */
+        val links = mutableMapOf<String, Pair<String, Instant>>()
 
         /** How often a share link asked for is looked for. */
         const val SHARE_AGAIN = 250L

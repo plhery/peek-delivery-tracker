@@ -225,6 +225,102 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(again.onTheWay.first?.picks.first?.kind, .inPeek)
     }
 
+    /// Where the shop's rules name the carrier that follows a parcel by its share link, the orders page is asked for the
+    /// link of each package it names the number of, still to come: one to add, or in Peek by its number alone. A parcel
+    /// under the link's carrier takes another once its link is ten days old, unless its delivery carrier follows it; one
+    /// past its road, archived, or moved to another carrier since keeps what it has.
+    func testTheOrdersPageIsAskedForTheLinksOfThePackagesItNumbers() throws {
+        let orders = try XCTUnwrap(ShopReaderAnswer.of(Self.numberedJSON)?.orders)
+        let temu = CarrierID(rawValue: "temu-order")
+        let now = try XCTUnwrap(DateParser.date("2026-12-20T10:00:00Z"))
+        let socks = "PO-211-00000000000000002/SynthPkg02/"
+        func asked(_ parcel: Parcel? = nil, _ added: [String: ShopImport] = [:]) -> [ShopReading.ListedShare] {
+            ShopReading.listedShares(orders, carrier: temu, added: added, parcels: [parcel].compactMap(\.self), now: now)
+        }
+
+        let new = try XCTUnwrap(asked().first)
+        XCTAssertEqual(asked().count, 1)
+        XCTAssertEqual(new.package.key, socks)
+        XCTAssertNil(new.parcel)
+        // Added before and removed from Peek since: left alone.
+        XCTAssertEqual(asked(nil, [socks: ShopImport(parcel: UUID())]), [])
+        XCTAssertEqual(asked(nil, [socks: ShopImport(order: UUID())]).count, 1)
+
+        let byNumber = Parcel(id: UUID(), trackingNumber: "SY 000000003 FR", label: "Socks", carrier: .laPoste,
+                              createdAt: "2026-12-01T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        func line(_ linkedAt: String?) -> [String: ShopImport] {
+            [socks: ShopImport(parcel: byNumber.id, linkedAt: linkedAt.flatMap(DateParser.date))]
+        }
+        func with(_ parcel: Parcel, _ change: (inout Parcel) -> Void) -> Parcel {
+            var parcel = parcel
+            change(&parcel)
+            return parcel
+        }
+        XCTAssertEqual(asked(byNumber).map(\.parcel), [byNumber])
+        XCTAssertEqual(asked(byNumber, line(nil)).map(\.parcel), [byNumber])
+        XCTAssertEqual(asked(byNumber, line("2026-12-01T10:00:00Z")), [])
+        XCTAssertEqual(asked(with(byNumber) { $0.archivedAt = "2026-12-19T10:00:00Z" }), [])
+        for stage in [TrackingStage.outForDelivery, .delivered] {
+            XCTAssertEqual(asked(with(byNumber) {
+                $0.trackingEvents = [TrackingEvent(id: UUID(), packageID: $0.id, stage: stage, description: "",
+                                                   occurredAt: "2026-12-19T10:00:00Z")]
+            }), [])
+        }
+
+        // Its link didn't come: a day until the next try.
+        let tried = { (at: String) in [socks: ShopImport(parcel: byNumber.id, triedAt: DateParser.date(at))] }
+        XCTAssertEqual(asked(byNumber, tried("2026-12-19T10:00:01Z")), [])
+        XCTAssertEqual(asked(byNumber, tried("2026-12-19T10:00:00Z")).map(\.parcel), [byNumber])
+
+        let byLink = with(byNumber) { $0.carrier = temu }
+        XCTAssertEqual(asked(byLink, line("2026-12-10T10:00:01Z")), [])
+        XCTAssertEqual(asked(byLink, line("2026-12-10T10:00:00Z")).map(\.parcel), [byLink])
+        // Added from another device: its link is as old as the parcel.
+        XCTAssertEqual(asked(byLink).map(\.parcel), [byLink])
+        XCTAssertEqual(asked(with(byLink) { $0.createdAt = "2026-12-15T10:00:00Z" }), [])
+        XCTAssertEqual(asked(with(byLink) { $0.carrierData = CarrierData(originalCarrier: temu) }, line("2026-12-01T10:00:00Z")), [])
+
+        // A guest's parcel would lose its scans: only one without any is given a link.
+        func guest(_ parcel: Parcel) -> [Parcel?] {
+            ShopReading.listedShares(orders, carrier: temu, added: [:], parcels: [parcel], guest: true, now: now).map(\.parcel)
+        }
+        let scanned = with(byNumber) {
+            $0.trackingEvents = [TrackingEvent(id: UUID(), packageID: $0.id, stage: .inTransit, description: "",
+                                               occurredAt: "2026-12-19T10:00:00Z")]
+        }
+        XCTAssertEqual(guest(byNumber), [byNumber])
+        XCTAssertEqual(guest(scanned), [])
+        XCTAssertEqual(asked(scanned).map(\.parcel), [scanned])
+        XCTAssertEqual(guest(with(scanned) { $0.carrier = temu }).count, 1)
+
+        // Left out of a list the reader was shown; an order kept from it is theirs to follow.
+        XCTAssertEqual(ShopReading.listedShares(orders, carrier: temu, added: [:], seen: [socks], parcels: [], now: now), [])
+        XCTAssertEqual(ShopReading.listedShares(orders, carrier: temu, added: [socks: ShopImport(order: UUID())], seen: [socks],
+                                                parcels: [], now: now).count, 1)
+        XCTAssertEqual(ShopReading.listedShares(orders, carrier: temu, added: [:], seen: [socks], parcels: [byNumber], now: now).count, 1)
+
+        let script = ShopReading.shareScript(source: "(function(){})", rules: "{}", site: "temu.com", of: new.package)
+        for part in [#""temu.com""#, ",{share:{", #""order":"PO-211-00000000000000002""#, #""shipment":"SynthPkg02""#] {
+            XCTAssertTrue(script.contains(part), part)
+        }
+    }
+
+    /// At most ten links a read, the packages to add before the parcels in Peek.
+    func testAReadAsksTheOrdersPageForTenLinksAtMostThoseToAddFirst() throws {
+        let rows = (1...12).map {
+            #"{"order":"PO-\#($0)","packages":[{"order":"PO-\#($0)","shipment":"S\#($0)","number":"SY00000000\#($0)FR"}]}"#
+        }
+        let json = #"{"schema":1,"page":"orders","understood":true,"orders":[\#(rows.joined(separator: ","))]}"#
+        let orders = try XCTUnwrap(ShopReaderAnswer.of(json)?.orders)
+        let known = Parcel(id: UUID(), trackingNumber: "SY000000001FR", label: "Known", carrier: .laPoste,
+                           createdAt: "2026-12-18T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+        let asked = { (orders: [ShopReaderOrder]) in
+            ShopReading.listedShares(orders, carrier: CarrierID(rawValue: "temu-order"), added: [:], parcels: [known], now: Date())
+        }
+        XCTAssertEqual(asked(orders).map(\.package.key), (2...11).map { "PO-\($0)/S\($0)/" })
+        XCTAssertEqual(asked(Array(orders.prefix(2))).map(\.parcel), [nil, known])
+    }
+
     func testAnOrderKeptWithoutANumberSaysItsShopDayAndStage() throws {
         let waiting = ShopReaderOrder(order: "402-0000000-0000007", placed: "2026-12-13", items: ["Tapis de yoga"], packages: [], nothing: false)
         let order = try XCTUnwrap(ShopReading.pickList([waiting], readings: [:], inPeek: [], shop: "Amazon").onTheWay.first)

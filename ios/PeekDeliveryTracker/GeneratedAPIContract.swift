@@ -12847,6 +12847,7 @@ struct ShopImportRules: Codable, Equatable, Hashable, Sendable {
     var enabled: Bool
     var samples: Bool? = nil
     var computer: Bool? = nil
+    var shareCarrier: String? = nil
     var reason: String? = nil
     var paths: ShopImportRulesPaths? = nil
     var codes: [String: TrackingStage]

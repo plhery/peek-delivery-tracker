@@ -231,7 +231,7 @@ class FakeShopWebPage(
         const val SAMPLE = "{\"sample\":true}"
 
         /** What the reader is called with to ask for a share link. */
-        const val SHARE = "{\"share\":true}"
+        const val SHARE = ",{\"share\":"
         const val PICTURE_WIDTH = 360
         const val PICTURE_HEIGHT = 640
     }

@@ -63,6 +63,16 @@ export function withCorreiosBrowserProxy(env: Record<string, string | undefined>
 }
 
 /**
+ * The environment with the address the Temu adapter opens a shared page through once Temu asks the server's own for its
+ * puzzle (`TEMU_ORDER_BROWSER_PROXY_URL`): unset, the last address of the datacenter plan, away from Correios' first.
+ */
+export function withTemuBrowserProxy(env: Record<string, string | undefined>): Record<string, string | undefined> {
+  if (env.TEMU_ORDER_BROWSER_PROXY_URL?.trim()) return env;
+  const exit = (env.TRACKING_DATACENTER_PROXY_URLS ?? '').split(/[\s,]+/).filter(browserProxyOrigin).pop();
+  return exit ? { ...env, TEMU_ORDER_BROWSER_PROXY_URL: exit } : env;
+}
+
+/**
  * The environment this server hands to every carrier adapter: the private
  * browser service and local Chromium when configured, the telemetry sinks,
  * and the process environment for provider-specific flags. Adapters never
@@ -77,7 +87,7 @@ export function hostAdapterEnvironment(env: Record<string, string | undefined> =
     trawl: trawlUrl ? new HostTrawlClient(trawlUrl) : null,
     browserExecutablePath: env.TRACKING_CHROMIUM_CDP_URL?.trim() || env.TRACKING_CHROMIUM_PATH?.trim() || null,
     recorder: hostStepRecorder(),
-    env: withCorreiosBrowserProxy(env),
+    env: withTemuBrowserProxy(withCorreiosBrowserProxy(env)),
   };
 }
 

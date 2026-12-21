@@ -79,7 +79,7 @@ final class ShopReadTests: XCTestCase {
                 if answers.count > 1 { shared[part]?.removeFirst() }
                 return first
             }
-            if script.contains("{share:true}"), let sharing { return sharing(current) }
+            if script.contains(",{share:"), let sharing { return sharing(current) }
             if script.contains("{sample:true}"), let sampled {
                 samples += 1
                 return sampled(current)
@@ -142,6 +142,8 @@ final class ShopReadTests: XCTestCase {
         var unsupported: Set<String> = []
         var keepFailure: Error?
         var addFailure: Error?
+        /// A failure whatever is added or followed by a link throws.
+        var linkFailure: Error?
         /// The parcels share links name, by link; the links read; parcels added by them, by site; links that failed.
         var links: [String: ShopLinkOutcome.Found] = [:]
         var linksRead: [String] = []
@@ -149,6 +151,9 @@ final class ShopReadTests: XCTestCase {
         var shareFailed: [String] = []
         var shareNumbered: [String] = []
         var shareRead: [String] = []
+        /// The parcels in Peek given a share link, with the carrier that follows it, and the sites counted.
+        var followed: [(parcel: Parcel, carrier: CarrierID, link: String)] = []
+        var linked: [String] = []
         /// The parcels described, what was written on them, the sites counted; a failure each describing throws.
         var descriptions: [(parcel: Parcel, change: ShopDescription)] = []
         var describedSites: [String] = []
@@ -160,6 +165,7 @@ final class ShopReadTests: XCTestCase {
             ShopRead.Adder(
                 add: { [self] number, label, carrier, site, order, url in
                     if let addFailure { throw addFailure }
+                    if url != nil, let linkFailure { throw linkFailure }
                     let parcel = Parcel(id: UUID(), trackingNumber: number, label: label, carrier: carrier,
                                         createdAt: "2026-12-13T10:00:00Z",
                                         syncStatus: unsupported.contains(number) ? .unsupported : .pending,
@@ -183,6 +189,11 @@ final class ShopReadTests: XCTestCase {
                 shared: { [self] site in shared.append(site) },
                 shareNumbered: { [self] site in shareNumbered.append(site) },
                 shareRead: { [self] site in shareRead.append(site) },
+                follow: { [self] parcel, carrier, link in
+                    if let linkFailure { throw linkFailure }
+                    followed.append((parcel, carrier, link))
+                },
+                linked: { [self] site in linked.append(site) },
                 shareFailed: { [self] why in shareFailed.append(why) },
                 describe: { [self] parcel, change in
                     if let describeFailure { throw describeFailure }
@@ -976,6 +987,153 @@ final class ShopReadTests: XCTestCase {
         _ = await next.run(inPeek: [])
         XCTAssertFalse(again.scripts.contains { $0.contains("{share:true}") })
         XCTAssertEqual(try self.list(next).onTheWay[0].picks[0].share, "https://amzn.eu/d/synthKettle")
+    }
+
+    /// Temu's orders, the socks' and the bell's, as its orders page names them.
+    private static let temuSocks = #"""
+        {"order":"PO-211-01","placed":"2026-12-10","items":["Wool socks"],"packages":[
+          {"order":"PO-211-01","shipment":"SynthPkg01","items":["Wool socks"],"status":"In transit","number":"NG020000006117","carrier":"Speedaf"}]}
+        """#
+    private static let temuBell = #"""
+        {"order":"PO-211-02","placed":"2026-12-09","items":["Bike bell"],"packages":[
+          {"order":"PO-211-02","shipment":"SynthPkg02","items":["Bike bell"],"status":"In transit","number":"SY000000004FR","carrier":"Speedaf"}]}
+        """#
+
+    /// The bell in Peek, added by its number alone.
+    private let bell = Parcel(id: UUID(), trackingNumber: "SY000000004FR", label: "Bell", carrier: .laPoste,
+                              createdAt: "2026-12-13T10:00:00Z", syncStatus: .ok, notificationsMuted: false)
+
+    /// Reads temu.com at `now` by its own rules: its orders page shows `orders`, and answers `links` in turn when asked
+    /// for a share link. Answers the page, for what it was asked.
+    @discardableResult
+    private func readTemu(_ orders: [String], links: [String?], _ holding: ShopRead.Holding, _ added: Added,
+                          _ imports: ShopImports, at now: Date = Date()) async throws -> AnswerPage {
+        let served = try String(contentsOf: URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent()
+            .deletingLastPathComponent().appendingPathComponent("shared/shop-import/temu.json"), encoding: .utf8)
+        let rules = Self.rules(served)
+        let page = AnswerPage { _ in
+            #"{"schema":1,"page":"orders","understood":true,"orders":[\#(orders.joined(separator: ","))]}"#
+        }
+        page.sharing = { _ in #"{"schema":1,"page":"orders","understood":true,"share":true}"# }
+        page.shared = ["bgt_orders": links.map { link in link.map { #"{"link":"\#($0)"}"# } ?? #"{"link":null}"# }]
+        let read = ShopRead(rules: rules, site: try XCTUnwrap(rules.sites.first), account: account, served: served,
+                            reader: "(function () { return {}; })", imports: imports, pageTimeout: .seconds(5), now: { now })
+        page.owner = read
+        read.page = page
+        _ = await read.run(holding, with: added.adder)
+        return page
+    }
+
+    /// How many share links `page` was asked for.
+    private func asked(_ page: AnswerPage) -> Int { page.scripts.filter { $0.contains(",{share:{") }.count }
+
+    /// Temu's orders page names its packages' numbers and gives their share links: the read asks for each one's, a second
+    /// apart, and opens no Track page. It adds the package it finds under its own number, followed by the link, and gives
+    /// the parcel in Peek, added by its number alone, its link; both counted. The next read asks for neither again.
+    func testTheLinksAnOrdersPageGivesFollowItsPackagesAndTheParcelsInPeek() async throws {
+        ShopRead.links = [:]
+        let imports = ShopImports(defaults: defaults())
+        let added = Added()
+        let links = ["https://share.temu.com/synthSocks1", "https://share.temu.com/synthBell2"]
+        let page = try await readTemu([Self.temuSocks, Self.temuBell], links: links,
+                                      ShopRead.Holding(inPeek: [bell.trackingNumber], parcels: [bell]), added, imports)
+
+        XCTAssertEqual(page.loads.map(\.path), ["/bgt_orders.html"])
+        XCTAssertEqual(asked(page), 2)
+        XCTAssertEqual(added.parcels.map(\.number), ["NG020000006117"])
+        XCTAssertEqual(added.parcels.map(\.parcel.carrier), [CarrierID(rawValue: "temu-order")])
+        XCTAssertEqual(added.parcels.map(\.url), [links[0]])
+        XCTAssertEqual(added.followed.map(\.parcel), [bell])
+        XCTAssertEqual(added.followed.map(\.carrier), [CarrierID(rawValue: "temu-order")])
+        XCTAssertEqual(added.followed.map(\.link), [links[1]])
+        XCTAssertEqual(added.shared, ["temu.com"])
+        XCTAssertEqual(added.linked, ["temu.com"])
+        XCTAssertEqual(added.shareFailed, [])
+        XCTAssertEqual(added.linksRead, [], "Nothing to look the link up for: the orders page named the number")
+
+        var moved = bell
+        moved.carrier = CarrierID(rawValue: "temu-order")
+        let parcels = [moved] + added.parcels.map(\.parcel)
+        let again = try await readTemu([Self.temuSocks, Self.temuBell], links: links,
+                                       ShopRead.Holding(inPeek: Set(parcels.map(\.trackingNumber)),
+                                                        added: imports.of(account, site: "temu.com"), parcels: parcels),
+                                       added, imports)
+        XCTAssertEqual(asked(again), 0)
+        XCTAssertEqual(added.parcels.count, 1)
+        XCTAssertEqual(added.followed.count, 1)
+    }
+
+    /// A link Peek's server refuses: counted, and the package is added by its number, its link asked for again a day
+    /// later. One that didn't reach the server says nothing of the link: the package waits in the list.
+    func testAPackageWhoseLinkTheServerRefusesIsAddedByItsNumber() async throws {
+        ShopRead.links = [:]
+        let imports = ShopImports(defaults: defaults())
+        let link = "https://share.temu.com/synthSocks1"
+        let offline = Added()
+        offline.linkFailure = URLError(.notConnectedToInternet)
+        try await readTemu([Self.temuSocks], links: [link], ShopRead.Holding(), offline, imports)
+        XCTAssertEqual(offline.parcels.map(\.number), [])
+        XCTAssertEqual(offline.shareFailed, [])
+
+        let refused = Added()
+        refused.linkFailure = DeliveryAPIError.service("Enter the tracking link")
+        let now = Date(timeIntervalSince1970: 1_797_800_000)
+        try await readTemu([Self.temuSocks], links: [link], ShopRead.Holding(), refused, imports, at: now)
+        XCTAssertEqual(refused.parcels.map(\.number), ["NG020000006117"])
+        XCTAssertEqual(refused.parcels.map(\.url), [nil])
+        XCTAssertNotEqual(refused.parcels.map(\.parcel.carrier), [CarrierID(rawValue: "temu-order")])
+        XCTAssertEqual(refused.shareFailed, ["unresolved"])
+        XCTAssertEqual(refused.shared, [])
+        XCTAssertEqual(imports.of(account, site: "temu.com")["PO-211-01/SynthPkg01/"],
+                       ShopImport(parcel: refused.parcels.first?.parcel.id, triedAt: now))
+    }
+
+    /// A parcel in Peek whose link the shop refuses, or Peek's server does: counted, and left as it is for a day, after
+    /// which a read asks for a new one.
+    func testAParcelInPeekWhoseLinkDoesntComeIsAskedForAgainADayLater() async throws {
+        ShopRead.links = [:]
+        let imports = ShopImports(defaults: defaults())
+        let added = Added()
+        let start = Date(timeIntervalSince1970: 1_797_800_000)
+        let hour: TimeInterval = 60 * 60
+        func read(after hours: Double, _ link: String?) async throws -> Int {
+            asked(try await readTemu([Self.temuBell], links: [link],
+                                     ShopRead.Holding(inPeek: [bell.trackingNumber], added: imports.of(account, site: "temu.com"),
+                                                      parcels: [bell]),
+                                     added, imports, at: start.addingTimeInterval(hours * hour)))
+        }
+        let refused = try await read(after: 0, nil)
+        XCTAssertEqual(refused, 1)
+        XCTAssertEqual(added.shareFailed, ["refused"])
+        let soon = try await read(after: 23, "https://share.temu.com/synthBell2")
+        XCTAssertEqual(soon, 0)
+
+        added.linkFailure = DeliveryAPIError.service("Enter the tracking link")
+        let turnedAway = try await read(after: 24, "https://share.temu.com/synthBell2")
+        XCTAssertEqual(turnedAway, 1)
+        XCTAssertEqual(added.shareFailed, ["refused", "unresolved"])
+        added.linkFailure = nil
+        let waiting = try await read(after: 47, "https://share.temu.com/synthBell3")
+        XCTAssertEqual(waiting, 0)
+        XCTAssertTrue(added.followed.isEmpty)
+
+        let given = try await read(after: 48, "https://share.temu.com/synthBell3")
+        XCTAssertEqual(given, 1)
+        XCTAssertEqual(added.followed.map(\.link), ["https://share.temu.com/synthBell3"])
+        XCTAssertEqual(added.linked, ["temu.com"])
+        XCTAssertEqual(imports.of(account, site: "temu.com")["PO-211-02/SynthPkg02/"],
+                       ShopImport(parcel: bell.id, linkedAt: start.addingTimeInterval(48 * hour)))
+    }
+
+    /// The reader left the socks out of the list they were shown: the shop isn't asked for their link.
+    func testAPackageLeftOutIsNotAskedFor() async throws {
+        ShopRead.links = [:]
+        let imports = ShopImports(defaults: defaults())
+        imports.saw(account, site: "temu.com", keys: ["PO-211-01/SynthPkg01/"])
+        let added = Added()
+        let page = try await readTemu([Self.temuSocks], links: ["https://share.temu.com/synthSocks1"], ShopRead.Holding(), added, imports)
+        XCTAssertEqual(asked(page), 0)
+        XCTAssertTrue(added.parcels.isEmpty)
     }
 
     /// No share link: the shop gave none, the reader couldn't ask, nothing came in time, or Peek couldn't read the

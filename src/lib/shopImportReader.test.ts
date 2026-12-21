@@ -12,7 +12,7 @@ import temu from '../../shared/shop-import/temu.json';
  * The shop reader the apps run in a shop's web view (shared/shop-import/reader.js), with each shop's rules, on pages
  * written by hand with made-up orders (shared/shop-import/fixtures/<shop>). Nothing here comes from a real account.
  */
-type Reader = (doc: Document, url: string, rules: unknown, site: string, now: number, options?: { sample?: boolean; share?: boolean }) => Record<string, unknown>;
+type Reader = (doc: Document, url: string, rules: unknown, site: string, now: number, options?: { sample?: boolean; share?: boolean | { order: unknown; shipment: unknown } }) => Record<string, unknown>;
 
 const shared = join(__dirname, '..', '..', 'shared', 'shop-import');
 const reader = runInThisContext(readFileSync(join(shared, 'reader.js'), 'utf8')) as Reader;
@@ -513,7 +513,7 @@ describe('the shop reader on Amazon', () => {
   });
 });
 
-describe('the shop reader asked for a parcel\'s share link on Amazon\'s Track page', () => {
+describe('the shop reader asked for a parcel\'s share link', () => {
   /** XMLHttpRequest as the page's window holds it: what the reader asked, answered by the test. */
   class Request {
     static made: Request[] = [];
@@ -536,7 +536,7 @@ describe('the shop reader asked for a parcel\'s share link on Amazon\'s Track pa
   const view = window as unknown as { XMLHttpRequest: unknown; peekShare?: Shared };
   const token = '<script>window.ue_csm = window; var csrfToken = \'SynthToken0000000000\';</script>';
   /** The Track page in the window's own document, as the apps' web views hold it, with its token or without. */
-  const asked = (html: string, options: { share?: boolean } = { share: true }, url = track) => {
+  const asked = (html: string, options: { share?: boolean | typeof wanted } = { share: true }, url = track) => {
     document.body.innerHTML = html;
     return reader(document, url, amazon, 'amazon.fr', now, options);
   };
@@ -607,6 +607,52 @@ describe('the shop reader asked for a parcel\'s share link on Amazon\'s Track pa
     delete silent.read.track.share;
     document.body.innerHTML = fixture('track-amazon.html') + token;
     expect(reader(document, track, silent, 'amazon.fr', now, { share: true })).not.toHaveProperty('share');
+    expect(Request.made).toEqual([]);
+  });
+
+  /** Temu's orders page in the window's own document, asked for the link of `share`'s package. */
+  const askedTemu = (share: true | { order: unknown; shipment: unknown }, rules: unknown = temu, name = 'orders-mobile.html') => {
+    const shown = new DOMParser().parseFromString(readFileSync(join(shared, 'fixtures', 'temu', name), 'utf8'), 'text/html');
+    document.body.replaceChildren(...[...shown.querySelectorAll('script')].map((script) => document.importNode(script, true)));
+    return reader(document, 'https://www.temu.com/bgt_orders.html', rules, 'temu.com', now, { share });
+  };
+  const wanted = { order: 'PO-211-00000000000000002', shipment: 'SynthPkg02' };
+
+  it('posts a package\'s order and number as Temu\'s orders page does, and keeps the link its answer holds', () => {
+    expect(askedTemu(wanted)).toMatchObject({ page: 'orders', understood: true, share: true });
+    expect(Request.made).toHaveLength(1);
+    const [request] = Request.made;
+    expect(request).toMatchObject({
+      method: 'POST', url: 'https://www.temu.com/api/bg-euler/share/generate_url', timeout: 8000,
+      headers: { 'Content-Type': 'application/json; charset=UTF-8' },
+    });
+    expect(JSON.parse(request!.body)).toEqual({ parent_order_sn: wanted.order, package_sn: wanted.shipment, share_platform: 'copy_link' });
+
+    request!.responseText = '{"success":true,"result":{"share_url":"https://share.temu.com/SynthLink01"}}';
+    request!.onload!();
+    expect(view.peekShare).toEqual({ done: true, link: 'https://share.temu.com/SynthLink01' });
+
+    // Asked again too soon, Temu refuses.
+    for (const refused of ['{"success":false,"errorMsg":"Idempotent"}', '{"success":true,"result":null}']) {
+      askedTemu(wanted);
+      const again = Request.made.at(-1)!;
+      again.responseText = refused;
+      again.onload!();
+      expect(view.peekShare, refused).toEqual({ done: true, link: null });
+    }
+  });
+
+  it('asks nothing on an orders page without the package, the page\'s orders or the rules to', () => {
+    expect(askedTemu({ order: wanted.order, shipment: null }).share).toBe(false);
+    expect(askedTemu({ order: '', shipment: wanted.shipment }).share).toBe(false);
+    expect(askedTemu(true)).not.toHaveProperty('share');
+    expect(asked(fixture('orders-mobile.html') + token, { share: wanted }, orders)).not.toHaveProperty('share');
+    const elsewhere = structuredClone(temu);
+    elsewhere.read.orders.share.path = '/api/bg-euler/order/cancel';
+    expect(askedTemu(wanted, elsewhere).share).toBe(false);
+    document.body.innerHTML = '';
+    expect(reader(document, 'https://www.temu.com/bgt_orders.html', temu, 'temu.com', now, { share: wanted }))
+      .toMatchObject({ understood: false, share: false });
     expect(Request.made).toEqual([]);
   });
 });

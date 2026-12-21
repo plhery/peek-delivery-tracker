@@ -17,6 +17,7 @@ import com.plhery.peekdeliverytracker.core.AppClock
 import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthUser
 import com.plhery.peekdeliverytracker.core.AuthenticationState
+import com.plhery.peekdeliverytracker.core.DeliveryApiError
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.OrdersOwner
 import com.plhery.peekdeliverytracker.core.ShopConnections
@@ -186,6 +187,9 @@ class ShopReadTest {
     private companion object {
         const val KETTLE_NAME = "Synthetic kettle, 1.7 litres, brushed steel with a blue light"
         const val TEA = "Loose-leaf tea, 100 g"
+
+        /** What the reader is called with to ask an orders page for a package's share link. */
+        const val SHARE_ASKED = """,{"share":{"""
         const val SHARE_URL = "https://www.amazon.fr/progress-tracker/package/share/?shareToken=synth-tea&vt=SHARED_PACKAGE_TRACKING"
     }
 
@@ -508,6 +512,127 @@ class ShopReadTest {
         assertEquals(listOf<String?>("refused"), counted("shop-import-share-failed"))
         assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
         assertEquals(1, source.shopImportFake.readings.size)
+    }
+
+    /** The lamp in Peek, added by its number alone. */
+    private val lampInPeek = DemoCards.parcels().first().copy(
+        id = UUID(0, 99), trackingNumber = LAMP_NUMBER, carrier = CarrierId("speedaf"), trackingUrl = null, carrierData = null,
+        markedDeliveredAt = null, archivedAt = null, trackingEvents = emptyList(),
+    )
+
+    /**
+     * Reads a shop whose orders page names its packages' numbers and gives their share links, as Temu's: the packages of
+     * [orders], as order to shipment and number, whose links are [links], by shipment.
+     */
+    private fun readNumbered(orders: List<Triple<String, String, String>>, links: Map<String, String?>, prepare: FakeDeliveries.() -> Unit = {}) {
+        ShopRead.links.clear()
+        val page = orders.joinToString(",", """{"schema":1,"page":"orders","understood":true,"orders":[""", "]}") { (order, shipment, number) ->
+            """{"order":"$order","placed":"2026-12-10","items":["Wool socks"],"nothing":false,"packages":[{"order":"$order",""" +
+                """"shipment":"$shipment","items":["Wool socks"],"status":"In transit","number":"$number","carrier":"Speedaf"}]}"""
+        }
+        read(mapOf(ORDERS to page)) {
+            shopImportFake.offer = offer(amazon().copy(shareCarrier = "temu-order"))
+            shopPages.sharing = { """{"schema":1,"page":"orders","understood":true,"share":true}""" }
+            shopPages.shared = {
+                val asked = shopPages.made.last().scripts.last { it.contains(SHARE_ASKED) }
+                val link = links.entries.single { (shipment) -> asked.contains(""""shipment":"$shipment"""") }.value
+                if (link == null) """{"link":null}""" else """{"link":"$link"}"""
+            }
+            prepare()
+        }
+    }
+
+    /** How many share links the shop was asked for, by every read so far. */
+    private fun asked() = source.shopPages.made.sumOf { page -> page.scripts.count { it.contains(SHARE_ASKED) } }
+
+    private fun readAgain() {
+        press(if (exists(SHOP_READ_DONE)) SHOP_READ_DONE else SHOP_READ_NOT_NOW)
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+    }
+
+    /**
+     * The read asks for each package's link, a second apart, and opens no Track page. It adds the package it finds under
+     * its own number, followed by the link, and gives the parcel in Peek, added by its number alone, its link; both
+     * counted. The next read asks for neither again.
+     */
+    @Test
+    fun theLinksAnOrdersPageGivesFollowItsPackagesAndTheParcelsInPeek() {
+        val links = mapOf("S1" to "https://share.temu.com/synthSocks1", "S4" to "https://share.temu.com/synthSocks4")
+        readNumbered(listOf(Triple(KETTLE, "S1", "NG020000006117"), Triple(LAMP, "S4", LAMP_NUMBER)), links) {
+            parcels.value = parcels.value + lampInPeek
+        }
+        assertEquals(listOf(ORDERS), source.shopPages.made.single().loads)
+        val added = source.additions.single()
+        assertEquals("NG020000006117", added.trackingNumber)
+        assertEquals(CarrierId("temu-order"), added.carrier)
+        assertEquals(links["S1"], added.trackingUrl)
+        val moved = source.carrierRequests.single()
+        assertEquals(lampInPeek.id, moved.parcelId)
+        assertEquals(CarrierId("temu-order"), moved.carrier)
+        assertEquals(links["S4"], moved.trackingUrl)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-shared"))
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-linked"))
+        assertTrue(counted("shop-import-share-failed").isEmpty())
+        assertTrue(source.shopLinkReads.isEmpty())
+
+        readAgain()
+        assertEquals(2, asked())
+        assertEquals(1, source.additions.size)
+        assertEquals(1, source.carrierRequests.size)
+    }
+
+    /** A link Peek's server refuses: counted, and the package is added by its number, its link asked for again a day later. */
+    @Test
+    fun aPackageWhoseLinkTheServerRefusesIsAddedByItsNumber() {
+        readNumbered(listOf(Triple(KETTLE, "S1", "NG020000006117")), mapOf("S1" to "https://share.temu.com/synthSocks1")) {
+            linkFailure = DeliveryApiError.Service("Enter the tracking link")
+        }
+        val added = source.additions.single()
+        assertEquals("NG020000006117", added.trackingNumber)
+        assertNull(added.trackingUrl)
+        assertFalse(added.carrier == CarrierId("temu-order"))
+        assertEquals(listOf<String?>("unresolved"), counted("shop-import-share-failed"))
+        assertTrue(counted("shop-import-shared").isEmpty())
+        val line = source.shopImports.of(account, "amazon.fr").getValue("$KETTLE/S1/")
+        assertNull(line.linkedAt)
+        assertNotNull(line.triedAt)
+
+        readAgain()
+        assertEquals(1, asked())
+    }
+
+    /** A link that didn't reach the server says nothing of the link: the package waits in the list, added by no number. */
+    @Test
+    fun aPackageWhoseLinkDoesntReachTheServerWaitsInTheList() {
+        readNumbered(listOf(Triple(KETTLE, "S1", "NG020000006117")), mapOf("S1" to "https://share.temu.com/synthSocks1")) {
+            linkFailure = IOException("Offline")
+        }
+        assertTrue(source.additions.isEmpty())
+        assertTrue(counted("shop-import-share-failed").isEmpty())
+        assertEquals(ToggleableState.On, tick(shopReadPickTag("$KETTLE/S1/")))
+    }
+
+    /** A parcel in Peek whose link the shop refuses: counted, and left as it is for a day, after which a read asks again. */
+    @Test
+    fun aParcelInPeekWhoseLinkDoesntComeIsAskedForAgainADayLater() {
+        val start = Instant.parse("2026-12-14T09:00:00Z")
+        AppClock.source = { start }
+        val links = mutableMapOf<String, String?>("S4" to null)
+        readNumbered(listOf(Triple(LAMP, "S4", LAMP_NUMBER)), links) { parcels.value = parcels.value + lampInPeek }
+        assertEquals(1, asked())
+        assertEquals(listOf<String?>("refused"), counted("shop-import-share-failed"))
+        assertTrue(source.carrierRequests.isEmpty())
+
+        links["S4"] = "https://share.temu.com/synthSocks4"
+        AppClock.source = { start.plus(Duration.ofHours(23)) }
+        readAgain()
+        assertEquals(1, asked())
+        AppClock.source = { start.plus(Duration.ofHours(24)) }
+        readAgain()
+        assertEquals(2, asked())
+        assertEquals(links["S4"], source.carrierRequests.single().trackingUrl)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-linked"))
     }
 
     /** A link Peek can't read: counted, and the tea is added by its number. */

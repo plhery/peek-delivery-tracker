@@ -2,8 +2,9 @@
   "shop": "temu",
   "name": "Temu",
   "schema": 1,
-  "version": "2026-12-16.1",
+  "version": "2026-12-21.1",
   "enabled": true,
+  "shareCarrier": "temu-order",
   "paths": {
     "signIn": ["/login.html"],
     "checks": [],
@@ -48,6 +49,13 @@
       "params": {
         "order": ["parent_order_sn"],
         "shipment": ["package_sn"]
+      },
+      "share": {
+        "path": "/api/bg-euler/share/generate_url",
+        "json": { "parent_order_sn": "order", "package_sn": "shipment" },
+        "fixed": { "share_platform": "copy_link" },
+        "ok": "success",
+        "link": "result.share_url"
       }
     },
     "track": {}

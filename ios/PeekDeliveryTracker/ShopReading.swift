@@ -23,8 +23,9 @@ struct ShopReaderAnswer: Decodable, Equatable {
     /// The page masked, asked with `{sample: true}`: nil where it refused (a sign-in or check page, a page off the site
     /// or with a password field).
     var sample: ShopReaderSample?
-    /// Whether it asked the shop for the parcel's share link, asked with `{share: true}` on a Track page: its answer
-    /// comes in later (`ShopReading.shared`). Nil where the shop's rules have no way to ask.
+    /// Whether it asked the shop for a parcel's share link, asked with `{share: true}` on its Track page or with its
+    /// order and shipment on the orders page: its answer comes in later (`ShopReading.shared`). Nil where the shop's
+    /// rules have no way to ask.
     var share: Bool?
 
     private var pageCensus: Lenient<ShopPageCensus>?
@@ -151,8 +152,8 @@ struct ShopPick: Equatable, Identifiable {
     let items: [String]
     /// Its Track page, as read, for the parcels the phone follows.
     let reading: ShopReaderParcel?
-    /// The share link the shop gave for it (Amazon's own delivery): the parcel is added by it, and Peek's server follows
-    /// it.
+    /// The share link the shop gave for it (Amazon's own delivery, Temu's packages): the parcel is added by it, and
+    /// Peek's server follows it.
     var share: String? = nil
 
     var id: String { key }
@@ -223,6 +224,15 @@ enum ShopReading {
     /// The most share links one read asks the shop for, and how long each is waited for: past the reader's own wait.
     static let mostShares = 5
     static let shareTimeout: Duration = .seconds(10)
+    /// The most share links one read asks the orders page for (`listedShares`), and how long it waits before the next:
+    /// Temu refuses one asked right after another.
+    static let mostListedShares = 10
+    static let listedSharePause: Duration = .seconds(1)
+    /// How old a parcel's share link from the orders page is when a read gives it another: Temu's opens for 15 days.
+    static let listedShareAge: TimeInterval = 10 * 24 * 60 * 60
+    /// How long a parcel in Peek whose link didn't come, or couldn't be given to it, waits before a read asks for one
+    /// again; and how long a link the shop gave is as good as a new one.
+    static let listedShareAgain: TimeInterval = 24 * 60 * 60
     /// How many of a Track page's updates the server takes.
     static let mostReadingUpdates = 50
     /// How long the name of a parcel added from a read's list may be, in characters, and how much of it comes before a
@@ -273,6 +283,17 @@ enum ShopReading {
             + "catch(e){return null;}})()"
     }
 
+    /// The script that asks the shop for the share link of `package` on the orders page that lists it (the reader with
+    /// its order and shipment as `share`), whose answer `shared` then reads.
+    static func shareScript(source: String, rules: String, site: String, of package: ShopReaderPackage) -> String {
+        struct Wanted: Encodable { let order, shipment: String? }
+        let json = { (value: any Encodable) in (try? JSONEncoder().encode(value)).flatMap { String(data: $0, encoding: .utf8) } }
+        let name = json(site) ?? "\"\""
+        let wanted = json(Wanted(order: package.order, shipment: package.shipment)) ?? "{}"
+        return "(function(){try{return JSON.stringify((\(source))(document,location.href,\(rules),\(name),Date.now(),{share:\(wanted)}));}"
+            + "catch(e){return null;}})()"
+    }
+
     /// Answers the shop's answer to `shareScript` once it has come, `{"link": …}` (null where it gave none), else null.
     static let shared = "(function(){var s=window.peekShare;return s&&s.done===true?"
         + "JSON.stringify({link:typeof s.link==='string'?s.link:null}):null;})()"
@@ -298,6 +319,57 @@ enum ShopReading {
 
     /// The stages a package has come to its end in.
     private static let ended: Set<TrackingStage?> = [.delivered, .returned]
+
+    /// The stages a parcel in Peek takes a share link in: before its delivery round, the shop's own steps still tell
+    /// where it is.
+    private static let onItsWay: Set<TrackingStage?> = [nil, .pending, .registered, .accepted, .inTransit, .customs]
+
+    /// The stages of a parcel no carrier has scanned yet; none before its first update.
+    private static let unscanned: Set<TrackingStage?> = [nil, .pending, .registered]
+
+    /// A package whose share link a read asks the orders page for, and the parcel it is in Peek, if it is there.
+    struct ListedShare: Equatable {
+        let package: ShopReaderPackage
+        let parcel: Parcel?
+    }
+
+    /// The packages of `orders` whose share link a read asks the orders page for, where the shop's rules name the
+    /// `carrier` that follows a parcel by it (Temu's), at most `mostListedShares`: those with a number still to come that
+    /// aren't in Peek, newest first, which are added by it, but none the reader left out of a list they were shown
+    /// (`seen`, by key); then the parcels in Peek (`parcels`) on their way that came by their number alone, from an email
+    /// or an earlier version, or whose link is `listedShareAge` old at `now` with no delivery carrier to follow them yet.
+    /// One given a link (`added`, by key) that is under another carrier since was moved there, and stays; one whose link
+    /// didn't come waits `listedShareAgain`. A `guest`'s parcel starts over under another carrier, without the scans it
+    /// has: only one with none yet is given a link.
+    static func listedShares(_ orders: [ShopReaderOrder], carrier: CarrierID, added: [String: ShopImport],
+                             seen shown: Set<String> = [], parcels: [Parcel], guest: Bool = false,
+                             now: Date) -> [ListedShare] {
+        var seen: Set<String> = []
+        let packages = orders.flatMap { $0.packages ?? [] }.filter { package in
+            package.order != nil && package.shipment != nil && package.said.map { !ended.contains($0.trackingStage) } == true
+                && seen.insert(package.key).inserted
+        }
+        let wanted = packages.compactMap { package -> ListedShare? in
+            let line = added[package.key]
+            let number = package.number.map(Self.number)
+            let parcel = parcels.first { $0.id == line?.parcel } ?? parcels.first { Self.number($0.trackingNumber) == number }
+            guard let parcel else {
+                let leftOut = line == nil && shown.contains(package.key)
+                return line?.parcel == nil && !leftOut ? ListedShare(package: package, parcel: nil) : nil
+            }
+            guard !parcel.isArchived, onItsWay.contains(parcel.currentStage), parcel.carrierData?.originalCarrier == nil else { return nil }
+            if let tried = line?.triedAt, now.timeIntervalSince(tried) < listedShareAgain { return nil }
+            let linked = parcel.carrier == carrier
+            if guest, !linked, !unscanned.contains(parcel.currentStage) { return nil }
+            let given = line?.linkedAt ?? (linked ? DateParser.date(parcel.createdAt) : nil)
+            let old = given.map { now.timeIntervalSince($0) >= listedShareAge }
+            guard linked ? old != false : given == nil else { return nil }
+            return ListedShare(package: package, parcel: parcel)
+        }
+        let adding = wanted.filter { $0.parcel == nil }
+        let inPeek = wanted.filter { $0.parcel != nil }
+        return Array((adding + inPeek).prefix(mostListedShares))
+    }
 
     /// The site's lines added as parcels that take the number their Track pages show (`Parcel.takesShopNumber`, among
     /// `parcels`), by key.
@@ -683,6 +755,11 @@ struct ShopReadKept: Codable, Equatable {
 struct ShopImport: Codable, Equatable {
     var parcel: UUID? = nil
     var order: UUID? = nil
+    /// When the shop gave the share link the parcel is followed by, asked for on the orders page
+    /// (`ShopReading.listedShares`).
+    var linkedAt: Date? = nil
+    /// When a read last asked for that link in vain, or couldn't give it to the parcel.
+    var triedAt: Date? = nil
 }
 
 /// What the lines of an account's pick lists became in Peek, by site and by the line's key (`ShopPick.key`), the lines
@@ -706,9 +783,10 @@ struct ShopImports {
         all(account)[site] ?? [:]
     }
 
-    /// The line `key` of `site` became the parcel `id`.
-    func parcel(_ account: UUID, site: String, key: String, id: UUID) {
-        put(account, site, key, ShopImport(parcel: id))
+    /// The line `key` of `site` became the parcel `id`, followed since `linkedAt` by a share link of the orders page's,
+    /// if it is, and asked for one in vain at `triedAt`, if it was.
+    func parcel(_ account: UUID, site: String, key: String, id: UUID, linkedAt: Date? = nil, triedAt: Date? = nil) {
+        put(account, site, key, ShopImport(parcel: id, linkedAt: linkedAt, triedAt: triedAt))
     }
 
     /// The line `key` of `site` was kept as the order `id`, until its number comes.

@@ -17,6 +17,7 @@ import com.plhery.peekdeliverytracker.core.api.ShopReadingRequestStatus
 import com.plhery.peekdeliverytracker.core.api.ShopReadingUpdate
 import com.plhery.peekdeliverytracker.core.api.TrackingStage
 import java.text.Normalizer
+import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.util.Base64
@@ -48,8 +49,8 @@ data class ShopReaderAnswer(
     /** The page masked, where it was asked to mask it; null where it refused (a sign-in or check page, one off the site). */
     val sample: ShopReaderSample? = null,
     /**
-     * Whether it asked the shop for the parcel's share link, asked to on a Track page: the shop's answer comes in later
-     * ([SHOP_SHARED]). Null where the shop's rules have no way to ask.
+     * Whether it asked the shop for a parcel's share link, asked to on its Track page, or on the orders page with its
+     * order and shipment: the shop's answer comes in later ([SHOP_SHARED]). Null where the shop's rules have no way to ask.
      */
     val share: Boolean? = null,
 ) {
@@ -164,6 +165,16 @@ fun shopReaderScript(source: String, rules: String, site: String, sample: Boolea
     return "(function(){try{var a=$call,{\"sample\":true});$SHOP_PAGE_WATCH;return a;}catch(e){return null;}})()"
 }
 
+/**
+ * The script that asks the shop for the share link of [wanted] on the orders page that lists it (the reader with its
+ * order and shipment as `share`), whose answer [SHOP_SHARED] then reads.
+ */
+fun shopListedShareScript(source: String, rules: String, site: String, wanted: ShopReaderPackage): String {
+    val share = JsonObject(listOfNotNull(wanted.order?.let { "order" to JsonPrimitive(it) }, wanted.shipment?.let { "shipment" to JsonPrimitive(it) }).toMap())
+    return "(function(){try{return ($source)(document,location.href,$rules,${JsonPrimitive(site)},Date.now(),{\"share\":$share});}" +
+        "catch(e){return null;}})()"
+}
+
 /** Answers the shop's answer to a share link asked for once it has come, `{"link": …}` (null where it gave none), else null. */
 const val SHOP_SHARED =
     "(function(){var s=window.peekShare;return s&&s.done===true?{link:typeof s.link==='string'?s.link:null}:null;})()"
@@ -252,6 +263,22 @@ const val MOST_SHARES = 5
 const val SHARE_TIMEOUT = 10_000L
 
 /**
+ * The most share links one read asks the orders page for ([shopListedShares]), and how long it waits before the next, in
+ * milliseconds: Temu refuses one asked right after another.
+ */
+const val MOST_LISTED_SHARES = 10
+const val LISTED_SHARE_PAUSE = 1_000L
+
+/** How old a parcel's share link from the orders page is when a read gives it another: Temu's opens for 15 days. */
+val LISTED_SHARE_AGE: Duration = Duration.ofDays(10)
+
+/**
+ * How long a parcel in Peek whose link didn't come, or couldn't be given to it, waits before a read asks for one again;
+ * and how long a link the shop gave is as good as a new one.
+ */
+val LISTED_SHARE_AGAIN: Duration = Duration.ofDays(1)
+
+/**
  * The packages of [orders] whose Track page a read opens: on the site, at most [MOST_TRACK_PAGES], newest first, and none
  * whose number the orders page names, nor one added as a parcel Peek follows without the phone ([settled]).
  */
@@ -293,6 +320,57 @@ fun shopShares(parcel: ShopReaderParcel, key: String, shop: String, inPeek: Set<
 
 /** The stages a package has come to its end in. */
 private val ENDED = setOf(TrackingStage.Delivered, TrackingStage.Returned)
+
+/** The stages a parcel in Peek takes a share link in: before its delivery round, the shop's own steps still tell where it is. */
+private val ON_ITS_WAY =
+    setOf(null, TrackingStage.Pending, TrackingStage.Registered, TrackingStage.Accepted, TrackingStage.InTransit, TrackingStage.Customs)
+
+/** The stages of a parcel no carrier has scanned yet; none before its first update. */
+private val UNSCANNED = setOf(null, TrackingStage.Pending, TrackingStage.Registered)
+
+/** A package ([listed]) whose share link a read asks the orders page for, and the [parcel] it is in Peek, if it is there. */
+data class ShopListedShare(val listed: ShopReaderPackage, val parcel: Parcel?)
+
+/**
+ * The packages of [orders] whose share link a read asks the orders page for, where the shop's rules name the [carrier]
+ * that follows a parcel by it (Temu's), at most [MOST_LISTED_SHARES]: those with a number still to come that aren't in
+ * Peek, newest first, which are added by it, but none the reader left out of a list they were shown ([seen], by key);
+ * then the parcels in Peek ([parcels]) on their way that came by their number alone, from an email or an earlier version,
+ * or whose link is [LISTED_SHARE_AGE] old at [now] with no delivery carrier to follow them yet. One given a link
+ * ([added], by key) that is under another carrier since was moved there, and stays; one whose link didn't come waits
+ * [LISTED_SHARE_AGAIN]. A [guest]'s parcel starts over under another carrier, without the scans it has: only one with
+ * none yet is given a link.
+ */
+fun shopListedShares(
+    orders: List<ShopReaderOrder>,
+    carrier: CarrierId,
+    added: Map<String, ShopImport>,
+    parcels: List<Parcel>,
+    now: Instant,
+    seen: Set<String> = emptySet(),
+    guest: Boolean = false,
+): List<ShopListedShare> {
+    val packages = orders.flatMap { it.packages.orEmpty() }
+        .filter { listed -> listed.order != null && listed.shipment != null && listed.said?.let { it.trackingStage !in ENDED } == true }
+        .distinctBy { it.key }
+    val wanted = packages.mapNotNull { listed ->
+        val line = added[listed.key]
+        val number = listed.number?.let(::shopNumber)
+        val parcel = parcels.firstOrNull { it.id == line?.parcelId } ?: parcels.firstOrNull { shopNumber(it.trackingNumber) == number }
+        if (parcel == null) {
+            val leftOut = line == null && listed.key in seen
+            return@mapNotNull if (line?.parcelId == null && !leftOut) ShopListedShare(listed, null) else null
+        }
+        if (parcel.isArchived || parcel.currentStage !in ON_ITS_WAY || parcel.carrierData?.originalCarrier != null) return@mapNotNull null
+        if (line?.triedAt?.let { Duration.between(it, now) < LISTED_SHARE_AGAIN } == true) return@mapNotNull null
+        val linked = parcel.carrier == carrier
+        if (guest && !linked && parcel.currentStage !in UNSCANNED) return@mapNotNull null
+        val given = line?.linkedAt ?: if (linked) DateParser.date(parcel.createdAt) else null
+        val due = if (linked) given == null || Duration.between(given, now) >= LISTED_SHARE_AGE else given == null
+        if (due) ShopListedShare(listed, parcel) else null
+    }
+    return wanted.sortedBy { it.parcel != null }.take(MOST_LISTED_SHARES)
+}
 
 /**
  * Whether [this], a parcel added from a shop by its share link, is still to come: Peek's server follows it from the link,
@@ -387,7 +465,10 @@ data class ShopPick(
     val items: List<String>,
     /** Its Track page, as read, for the parcels the phone follows. */
     val reading: ShopReaderParcel?,
-    /** The share link the shop gave for it (Amazon's own delivery): the parcel is added by it, and Peek's server follows it. */
+    /**
+     * The share link the shop gave for it (Amazon's own delivery, Temu's packages): the parcel is added by it, and
+     * Peek's server follows it.
+     */
     val share: String? = null,
 ) {
     enum class Kind {

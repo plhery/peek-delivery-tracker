@@ -990,6 +990,20 @@ Key server modules:
     asked once per device. Such a package is added by its link, as an `amazon-order` parcel
     the server follows; where none came or the server can't read it, by its number, else as
     an order.
+  - A delivery carrier shows nothing of a Temu package before its own first scan, while Temu's
+    shared page tells its road from the warehouse. So where the rules' `read.orders.share` says
+    how and `shareCarrier` names the carrier that follows such a link (`temu-order`), a read asks
+    the orders page for the link of each package it lists with its number, still to come: one to
+    add, then a parcel in Peek on its way that came by its number alone (at most ten a read, a
+    second apart, as Temu refuses two at once). The parcel keeps its number and goes under
+    `shareCarrier` with the link (counted `shop-import-shared` for one added, `shop-import-linked`
+    for one in Peek, by site); the server shows the shared page's steps, asks the delivery carrier
+    too, and moves the parcel there at its first scan ([ROUTING.md](ROUTING.md)). Temu's links
+    open for 15 days, so a parcel no delivery carrier has taken after 10 is given another. A
+    package the reader left out of a list isn't asked for, nor a guest's parcel in Peek with
+    scans already, which would lose them under another carrier. Where the server refuses the link
+    of a package to add, its number adds it; a parcel in Peek whose link didn't come, or was
+    refused, waits a day for the next try (`shop-import-share-failed`, by reason).
   - Every read, in Settings or out of sight, adds by itself the packages on their way and the
     orders not shipped yet that this device never showed the reader, nor their order's own
     line (`ShopReading.automatic`), counted one by one (`shop-import-auto-add`, by site). A
@@ -1052,8 +1066,8 @@ Key server modules:
     "From Amazon, with DPD."), several say how many ("2 new parcels from Amazon") with their
     names under it. An order not shipped yet notifies nothing. The iPhone reads only in front.
   - A parcel added from a shop (`addedBy: shop`, `packages.shop_site`) is followed by its
-    carrier when it has a carrier's number, by the server when it is Amazon's share link
-    (`amazon-order`), and otherwise by the phone, the only one that can read Amazon's own
+    carrier when it has a carrier's number, by the server when it has a share link
+    (`amazon-order`, `temu-order`), and otherwise by the phone, the only one that can read Amazon's own
     deliveries. Amazon's shared page names the outside carrier that takes a package once it
     ships (`delivery_carrier`) but never that carrier's number. While such a parcel is still
     to come, each read opens its Track page again and sends what it said (counted,

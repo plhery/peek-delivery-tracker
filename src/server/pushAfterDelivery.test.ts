@@ -1,0 +1,65 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { WebPushNotificationService } from './push';
+import { SupabaseServiceClient } from './supabase';
+
+// A carrier often logs a scan on the way minutes after its delivery. The parcel's page keeps the delivery
+// (`currentScan`), and so does its notification. Synthetic scans only.
+
+beforeEach(() => {
+  vi.spyOn(SupabaseServiceClient.prototype, 'relayScans').mockResolvedValue([]);
+  vi.spyOn(SupabaseServiceClient.prototype, 'providerCopyScans').mockResolvedValue([]);
+  vi.spyOn(SupabaseServiceClient.prototype, 'archivedPackageIds').mockResolvedValue(new Set());
+});
+afterEach(() => vi.restoreAllMocks());
+
+interface Scan { id: string; stage: string; at: string; stored: string }
+const round: Scan = { id: 'round', stage: 'out_for_delivery', at: '2026-11-05T07:10:00Z', stored: '2026-11-05T08:00:00Z' };
+const delivery: Scan = { id: 'delivery', stage: 'delivered', at: '2026-11-05T10:40:00Z', stored: '2026-11-05T10:45:00Z' };
+const closing: Scan = { id: 'closing', stage: 'in_transit', at: '2026-11-05T10:52:00Z', stored: '2026-11-05T10:55:00Z' };
+
+/** The scans told when those named are pending, the parcel holding all of `scans`; and those recorded as handled. */
+async function told(scans: readonly Scan[], pending: readonly string[]) {
+  const client = new SupabaseServiceClient('https://example.test', 'test');
+  const service = new WebPushNotificationService(client, '', '', '', () => Date.parse('2026-11-05T13:00:00Z'));
+  const sent: string[] = [];
+  vi.spyOn(service, 'send').mockImplementation(async (row) => { sent.push(`${String(row.event_id)}: ${String(service.payload(row).title)}`); });
+  const recorded = vi.spyOn(client, 'recordPushDeliveries').mockResolvedValue();
+  vi.spyOn(client, 'updatePushSubscription').mockResolvedValue();
+  vi.spyOn(client, 'packageJoinTimes').mockResolvedValue(new Map([['pkg', '2026-11-01T08:00:00Z']]));
+  const newestFirst = [...scans].sort((a, b) => b.at.localeCompare(a.at));
+  vi.spyOn(client, 'recentScans').mockResolvedValue(new Map([['pkg', newestFirst.map(({ id, stage, at, stored }) => ({
+    id, stage: stage as 'delivered', occurredAt: at, storedAt: stored, stageSource: 'carrier_map', description: id, location: '', source: 'royal-mail',
+  }))]]));
+  vi.spyOn(client, 'latestScanTimes').mockResolvedValue(new Map([['pkg', newestFirst[0]!.at]]));
+  vi.spyOn(client, 'listPendingPushNotifications').mockResolvedValue(scans.filter(({ id }) => pending.includes(id)).map(({ id, stage, at, stored }) => ({
+    subscription_id: 'sub', package_id: 'pkg', event_id: id, stage, occurred_at: at, event_created_at: stored, event_has_time: true, locale: 'en',
+    label: 'Shoes', package_stage: 'delivered',
+  })));
+  await service.dispatch();
+  return { sent, handled: recorded.mock.calls.flatMap(([, ids]) => ids).sort() };
+}
+
+describe('a scan on the way within the hour after the delivery', () => {
+  it('leaves the delivery the news when one check brings both', async () => {
+    expect(await told([round, { ...delivery, stored: closing.stored }, closing], ['delivery', 'closing']))
+      .toEqual({ sent: ['delivery: It’s arrived'], handled: ['closing', 'delivery'] });
+  });
+
+  it('is no news once the delivery was told', async () => {
+    expect(await told([round, delivery, closing], ['closing'])).toEqual({ sent: [], handled: ['closing'] });
+  });
+
+  it('does not make the delivery old news when the carrier publishes it last', async () => {
+    expect((await told([round, { ...delivery, stored: '2026-11-05T11:30:00Z' }, closing], ['delivery'])).sent).toEqual(['delivery: It’s arrived']);
+  });
+
+  it('is news an hour after it, when the carrier has the parcel on its way again', async () => {
+    const again: Scan = { ...closing, id: 'again', at: '2026-11-05T11:40:00Z', stored: '2026-11-05T11:45:00Z' };
+    expect((await told([round, delivery, again], ['again'])).sent).toEqual(['again: On its way']);
+  });
+
+  it('is news when it makes the parcel ready for pickup: its reader has to fetch it', async () => {
+    const shelf: Scan = { ...closing, id: 'shelf', stage: 'ready_for_pickup' };
+    expect((await told([round, delivery, shelf], ['shelf'])).sent).toEqual(['shelf: Ready for pickup']);
+  });
+});

@@ -415,6 +415,15 @@ describe('deliveryEmailContent for a parcel picked up from its pickup point', ()
     expect(sentence(email.text)).toBe(english('email.delivered.by.today', { carrier: 'DHL', time: '14:12' }));
   });
 
+  it('reads how it was delivered from the scans before the delivery, not from what the carrier logs after it', async () => {
+    const [accepted, ready, delivered] = collected().parcel.tracking_events!;
+    const closed = await deliveryEmailContent(collected({}, { tracking_events: [accepted!, ready!, delivered!, event('in_transit', '2026-10-03T12:24:00+00:00')] }));
+    expect(closed.subject).toBe(english('email.collected.subject', { name: 'New sneakers' }));
+    const door = await deliveryEmailContent(collected({}, { tracking_events: [accepted!, event('out_for_delivery', '2026-10-03T07:00:00+00:00'), delivered!,
+      event('ready_for_pickup', '2026-10-03T12:24:00+00:00')] }));
+    expect(door.subject).toBe(english('email.delivered.subject', { name: 'New sneakers' }));
+  });
+
   it('is delivered, as before, for a parcel that never waited at its pickup point', async () => {
     // The carrier may name a pickup point for a parcel it brought to the door.
     expect(row().carrier_data).toHaveProperty('pickup_point');

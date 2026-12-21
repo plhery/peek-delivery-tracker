@@ -286,6 +286,15 @@ export function collectedFromPickupPoint(events: readonly OrderedScan[]): boolea
   return moved ? moved.stage === 'ready_for_pickup' : null;
 }
 
+/**
+ * The scans up to the parcel's newest delivery, newest first, and all of them while none is a delivery. What the
+ * carrier logs after a delivery (its closing scan, the point's shelf) does not say how the parcel was delivered.
+ */
+export function scansToDelivery<T extends OrderedScan>(events: readonly T[]): T[] {
+  const newestFirst = sortEventsDesc(events);
+  return newestFirst.slice(Math.max(0, newestFirst.findIndex((event) => event.stage === 'delivered')));
+}
+
 export function currentStage(events: TrackingEvent[], returnHeld = false): Stage | null {
   return currentEvent(events, returnHeld)?.stage ?? null;
 }

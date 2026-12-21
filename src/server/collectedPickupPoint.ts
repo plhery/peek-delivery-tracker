@@ -1,4 +1,4 @@
-import { collectedFromPickupPoint } from '../lib/stages';
+import { collectedFromPickupPoint, scansToDelivery } from '../lib/stages';
 import type { Stage } from '../types';
 import { isRecord, type JsonObject } from './types';
 
@@ -45,8 +45,8 @@ export function collectedPickupPoint(
   const point = saved.pickup_point;
   if (stage !== 'delivered' || named(data.pickup_point) || !named(point)) return undefined;
   if (deliveringCarrier(saved, String(parcel.carrier ?? '')) !== deliveringCarrier(data, carrier)) return undefined;
-  const collected = collectedFromPickupPoint(scans.map((scan) => ({
+  const collected = collectedFromPickupPoint(scansToDelivery(scans.map((scan) => ({
     id: String(scan.provider_event_id ?? ''), stage: String(scan.stage ?? '') as Stage, occurredAt: String(scan.occurred_at ?? ''),
-  })));
+  }))));
   return (collected ?? parcel.current_stage === 'ready_for_pickup') ? point : undefined;
 }

@@ -3652,13 +3652,19 @@ export class TrackingSyncService {
         const lead = earlierLead(fetched.earlierFollowUp ? earlierEvents : storedEarlier, partnerAt, normalizedSelectedStage, now, storedAhead);
         // A return holds while the scans after it only carry the parcel back, as the apps read it
         // (`currentScan`): a summary in transit, at customs or of a problem then brings no delivery.
-        const back = RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage))
+        const current = RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage)) || MOVING_STAGES.has(String(normalizedSelectedStage))
           ? currentScan(newestEvents.filter((event) => event.stage !== 'pending')) : undefined;
-        const returned = back?.stage === 'returned' ? back : undefined;
+        const returned = current?.stage === 'returned' && RETURN_HOLDING_SUMMARIES.has(String(normalizedSelectedStage)) ? current : undefined;
+        // So does a delivery the carrier's own answer brings with the scan on the way it logs within the hour after it,
+        // as a parcel already saved delivered stays (`movedAfterDelivery`). A provider's answer could never take the
+        // delivery back, and a parcel ready for pickup within the hour still waits for its reader.
+        const closed = current?.stage === 'delivered' && normalizedSelectedStage !== 'ready_for_pickup'
+          && typeof result!.tracking_provider !== 'string'
+          && partnerAt - Date.parse(String(current.occurred_at)) < MOVED_AFTER_DELIVERY_MS ? current : undefined;
         // An answer's delivery that another source's later scan on the way tells was a hand-over (`siblingLead`).
-        const sibling = lead || normalizedSelectedStage !== 'delivered' ? null
+        const sibling = lead || (normalizedSelectedStage !== 'delivered' && !closed) ? null
           : siblingLead(normalizedEvents, storedEventIdentities(parcel), earlierId, now, storedAhead);
-        const selected = lead ?? sibling ?? returned;
+        const selected = lead ?? sibling ?? returned ?? closed;
         return {
           events: [...earlierEvents, ...normalizedEvents],
           relays: relayedScans(earlierEvents, normalizedEvents),

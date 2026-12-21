@@ -1,5 +1,5 @@
 import { generatedScans } from '../lib/generatedTrack';
-import { carriesBack, collectedFromPickupPoint, laterAtOneInstant, returnUnderWay } from '../lib/stages';
+import { carriesBack, collectedFromPickupPoint, currentScan, laterAtOneInstant, MOVED_AFTER_DELIVERY_MS, returnUnderWay, sortEventsDesc } from '../lib/stages';
 import 'server-only';
 
 import { connect, constants as http2Constants } from 'node:http2';
@@ -966,10 +966,20 @@ function copiedScans(rows: readonly JsonObject[]): [scan: string, copy: string][
  * recent scans and their notices.
  */
 /**
+ * Whether a scan of this stage, this long after a delivery, is the round's own bookkeeping, which leaves the parcel
+ * delivered (`MOVED_AFTER_DELIVERY_MS`). One that makes it ready for pickup tells its reader where to fetch it.
+ */
+function closesDelivery(stage: unknown, after: number): boolean {
+  return CLOSING_STAGES.has(stage) && after >= 0 && after < MOVED_AFTER_DELIVERY_MS;
+}
+const CLOSING_STAGES: ReadonlySet<unknown> = new Set(['in_transit', 'customs', 'out_for_delivery', 'failed_attempt']);
+
+/**
  * A source's scans stored after a newer scan of that source had reached the parcel: older news than it already had
  * (`lateScans`' rule, for every source: a carrier that publishes a scan an hour late). Scans one check stored never
  * make each other late. The newer scan counts only as news of its own: not the app's, not pending, no notice, not
- * dated after it was stored (a forecast). A late scan that tells a problem the newer one doesn't stays news.
+ * dated after it was stored (a forecast). A late scan that tells a problem the newer one doesn't stays news, and so
+ * does a delivery published after the scan on the way that followed it within the hour (`closesDelivery`).
  */
 export function storedLate(scans: readonly RecentScan[], notices: ReadonlySet<string> = new Set()): string[] {
   const dated = scans.flatMap((scan) => {
@@ -979,7 +989,8 @@ export function storedLate(scans: readonly RecentScan[], notices: ReadonlySet<st
   });
   const news = dated.filter(({ scan, at, stored }) => scan.stage !== 'pending' && !notices.has(scan.id) && at <= stored);
   return dated.filter((late) => news.some((newer) => newer.scan.source === late.scan.source && newer.stored < late.stored
-    && newer.at > late.at && !copyTellsProblem({ stage: late.scan.stage }, { stage: newer.scan.stage })))
+    && newer.at > late.at && !copyTellsProblem({ stage: late.scan.stage }, { stage: newer.scan.stage })
+    && !(late.scan.stage === 'delivered' && closesDelivery(newer.scan.stage, newer.at - late.at))))
     .map(({ scan }) => scan.id);
 }
 
@@ -1049,13 +1060,24 @@ async function parcelTimes(
  * that reached the parcel second, which repeats news the parcel already had,
  * an earlier carrier's scan that reached it after a later one, which is older
  * news, and a universal copy of a carrier's scan, which the timeline leaves
- * out. None when that is all the batch holds.
+ * out. None when that is all the batch holds. A scan on the way within the
+ * hour after the parcel's delivery is no news either, as its page keeps it
+ * delivered (`currentScan`): the batch then announces the delivery it holds,
+ * or nothing once that was told.
  */
 function announcedScan(
-  events: readonly JsonObject[], { known }: Pick<ParcelTimes, 'known'>, batch: readonly JsonObject[] = events,
+  events: readonly JsonObject[], { known, recent }: Pick<ParcelTimes, 'known' | 'recent'>, batch: readonly JsonObject[] = events,
 ): JsonObject | undefined {
   const told = known(batch);
-  return events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents)[0];
+  const news = events.filter((event) => !told.has(stringField(event, 'event_id'))).sort(compareNotificationEvents);
+  const newest = news[0];
+  if (!newest || !CLOSING_STAGES.has(newest.stage)) return newest;
+  const at = Date.parse(stringField(newest, 'occurred_at'));
+  const before = (recent.get(stringField(newest, 'package_id')) ?? []).filter((scan) => scan.stage !== 'pending' && scan.source !== 'app'
+    && Date.parse(scan.occurredAt) <= at);
+  const delivery = currentScan(sortEventsDesc(before));
+  if (delivery?.stage !== 'delivered') return newest;
+  return news.find((event) => event.stage === 'delivered' && closesDelivery(newest.stage, at - Date.parse(stringField(event, 'occurred_at'))));
 }
 
 /**

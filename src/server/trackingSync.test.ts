@@ -2533,7 +2533,28 @@ describe('TrackingSyncService', () => {
       const logged = await check('2026-10-02T10:00:00Z', answer('in_transit', 'in_transit',
         { time: '2026-10-01T12:20:00+02:00', description: 'In transito', stage: 'in_transit' }));
       expect(logged).toMatchObject({ current_stage: 'delivered', last_status_text: 'Consegnata al punto di ritiro' });
-      expect(logged.anomalies).toContain('terminal_stage_regression');
+      expect(logged.anomalies).not.toContain('terminal_stage_regression');
+    });
+
+    it('takes the delivery when one check brings it with a scan the carrier logged within the hour after it', async () => {
+      const closing = (stage: string, time = '2026-10-01T12:20:00+02:00') => answer('in_transit', stage, { time, description: 'In giacenza', stage });
+      const first = async (carrier: CarrierResult) => (await parcel()('2026-10-01T18:00:00Z', carrier));
+      expect(await first(closing('in_transit'))).toMatchObject({ current_stage: 'delivered', last_status_text: 'Consegnata al punto di ritiro' });
+      // Over an hour after it, or waiting for its reader, the parcel takes the newer scan's stage.
+      expect(await first(closing('in_transit', '2026-10-01T12:40:00+02:00'))).toMatchObject({ current_stage: 'in_transit' });
+      expect(await first(closing('ready_for_pickup'))).toMatchObject({ current_stage: 'ready_for_pickup' });
+    });
+
+    it('keeps the pickup point of a parcel collected before the carrier logged one more scan', async () => {
+      const check = parcel();
+      const ready = { time: '2026-10-01T10:00:00+02:00', description: 'Disponibile per il ritiro', stage: 'ready_for_pickup' };
+      const [collected, ...before] = delivery;
+      const result = (stage: string, ...events: typeof delivery): CarrierResult => ({ status: stage === 'delivered' ? 'delivered' : 'in_transit',
+        current_stage: stage, last_status_text: events[0]!.description, last_update: events[0]!.time, events });
+      await check('2026-10-01T08:30:00Z', { ...result('ready_for_pickup', ready, ...before), pickup_point: 'Example Kiosk, Samplestrasse 1' });
+      const saved = await check('2026-10-01T11:00:00Z', result('in_transit',
+        { time: '2026-10-01T12:20:00+02:00', description: 'In transito', stage: 'in_transit' }, collected!, ready, ...before));
+      expect(saved).toMatchObject({ current_stage: 'delivered', carrier_data: { pickup_point: 'Example Kiosk, Samplestrasse 1' } });
     });
 
     it('lets only the carrier that scanned the delivery take the parcel on its way again', () => {

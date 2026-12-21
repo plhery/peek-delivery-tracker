@@ -284,12 +284,15 @@ function unaliased(name: string, address: string): { name: string; address: stri
   return { name, address };
 }
 
-/** "Name <address>" or a bare address, as a forwarded message's From line writes it. */
+/**
+ * "Name <address>" or a bare address, as a forwarded message's From line writes it. Gmail's plain text marks the name
+ * bold with stars ("From: *Example Shop* <orders@example-shop.com>"), which are no part of it.
+ */
 function senderOfLine(line: string): { name: string; address: string } {
   const value = line.slice(0, MOST_LINE_LENGTH).replace(/^[\s*]+|[\s*]+$/g, '');
   const named = /^(.*?)\s*[<[]\s*(?:mailto:)?([^\s<>[\]]+@[^\s<>[\]]+)\s*[>\]]\s*$/.exec(value);
   if (named) {
-    const { name, address } = unaliased(named[1]!, named[2]!);
+    const { name, address } = unaliased(named[1]!.replace(/^[\s*]+|[\s*]+$/g, ''), named[2]!);
     return { name: senderName(name, address), address: address.toLowerCase() };
   }
   const bare = /^[^\s@]+@[^\s@]+$/.exec(value.trim());

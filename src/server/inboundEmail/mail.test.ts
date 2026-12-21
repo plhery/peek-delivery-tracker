@@ -67,6 +67,7 @@ describe('reading a forwarded shipping email', () => {
 
   it.each([
     ['Gmail', 'Fwd: Your order has shipped', '---------- Forwarded message ---------\nFrom: Example Shop <orders@example-shop.com>\nDate: Mon, 2 Nov 2026'],
+    ['Gmail\'s plain text, its name in bold', 'Fwd: Your order has shipped', '---------- Forwarded message ---------\nFrom: *Example Shop* <orders@example-shop.com>\nDate: Mon, 2 Nov 2026'],
     ['Apple Mail', 'Fwd: Shipped', 'Begin forwarded message:\n\nFrom: "Example Shop" <orders@example-shop.com>\nSubject: Shipped'],
     ['Outlook in French', 'TR: Expédié', '________________________________\nDe : Example Shop <orders@example-shop.com>\nEnvoyé : lundi'],
     ['Outlook in German', 'WG: Versendet', 'Von: Example Shop [mailto:orders@example-shop.com]\nGesendet: Montag'],

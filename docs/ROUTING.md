@@ -288,10 +288,11 @@ for an input: the missed checks then show that request. The status line names th
 for ("Waiting for DHL"), as it does for a parcel without scans whose carrier could not be reached,
 which shows no error chip either. Two days after its own carrier first said it has not found the
 number or has no history for it (`routing.unknown_since`, which any answer clears, its listing of the
-shipment without a scan yet or of steps it wrote ahead of their time included, and a change of carrier starts again), the check stores `carrier:number_unknown`: the parcel asks its owner to check
-the number, choose another carrier or delete it. A carrier whose last answer holds the number but withholds its
+shipment without a scan yet or of steps it wrote ahead of their time included, and a change of carrier starts again), the check stores `carrier:number_unknown`: the parcel tells its owner
+the carrier doesn't know the number yet, and that a parcel from abroad can take days to show up, with the change of
+carrier and the delete at hand. A carrier whose last answer holds the number but withholds its
 scans (`tracking_withheld`) stores `carrier:tracking_withheld` instead, which says the carrier shows no tracking for
-the number and asks the same. A check that cannot reach the carrier keeps that,
+the number and asks its owner to check it, choose another carrier or delete it. A check that cannot reach the carrier keeps that,
 and it is scheduled as a number nobody has seen (Refresh cadence, below). The first such check of a parcel that
 showed its label carries the `scans_withdrawn` signal ([OBSERVABILITY.md](OBSERVABILITY.md)), once a source whose
 row showed the label answered without history in that check: one the check did not ask withdrew nothing. A provider resting on a rate limit was

@@ -1887,8 +1887,8 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertEqual(scanned.attention(now: now), .syncError)
     }
 
-    /// Two days on, a carrier that still doesn't know its number asks its owner to check it, choose another carrier or
-    /// delete the parcel: no failed update, and no carrier waited for.
+    /// Two days on, a parcel whose carrier still doesn't know its number says the carrier doesn't know it yet: a number to
+    /// check, no failed update, and no carrier waited for.
     @MainActor
     func testANumberItsCarrierHasNotKnownForTwoDaysIsOneToCheck() {
         let now = DateParser.date("2026-08-09T12:00:00Z")!
@@ -1909,8 +1909,9 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(parcel.notice(now: now))
         XCTAssertFalse(parcel.updateFailed)
         XCTAssertEqual(localizer.trackingFailureMessage(Parcel.numberUnknown),
-                       "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.")
-        // A carrier holding the number but showing no tracking for it says so in words of its own, and asks the same.
+                       "The carrier doesn’t know this number yet. A parcel from abroad can take days to show up.")
+        // A carrier holding the number but showing no tracking for it says so in words of its own, and asks the owner to
+        // check it, choose another carrier or delete the parcel.
         parcel.syncError = Parcel.trackingWithheld
         XCTAssertEqual(Parcel.trackingWithheld, "carrier:tracking_withheld")
         XCTAssertTrue(parcel.stoppedWaiting)

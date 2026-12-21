@@ -1000,7 +1000,7 @@ class PassNotesTest {
         open(gift)
         compose.onNodeWithTag(PAGE_SYNC_ERROR).performScrollTo()
         assertEquals(
-            listOf("After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel."),
+            listOf("The carrier doesn’t know this number yet. A parcel from abroad can take days to show up."),
             texts(node(PAGE_SYNC_ERROR)),
         )
         assertEquals(0, buttons("Update tracking details"))

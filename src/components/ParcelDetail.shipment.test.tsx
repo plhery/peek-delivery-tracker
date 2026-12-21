@@ -367,7 +367,7 @@ describe('shipment details', () => {
   });
 
   it('offers to change the carrier or delete a parcel whose carrier has not known its number for two days', async () => {
-    const notice = () => screen.getByText('After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.')
+    const notice = () => screen.getByText('The carrier doesn’t know this number yet. A parcel from abroad can take days to show up.')
       .closest('.detail__sync-error') as HTMLElement;
     const view = show({ syncStatus: 'error', syncError: 'carrier:number_unknown' });
     expect(screen.getByText('Check the tracking number')).toBeInTheDocument();

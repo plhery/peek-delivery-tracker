@@ -1929,8 +1929,8 @@ class ParcelLogicTests {
     }
 
     /**
-     * Two days on, a carrier that still doesn't know its number asks its owner to check it, choose another carrier or
-     * delete the parcel: no failed update, and no carrier waited for.
+     * Two days on, a parcel whose carrier still doesn't know its number says the carrier doesn't know it yet: a number to
+     * check, no failed update, and no carrier waited for.
      */
     @Test
     fun aNumberItsCarrierHasNotKnownForTwoDaysIsOneToCheck() {
@@ -1947,10 +1947,11 @@ class ParcelLogicTests {
         assertNull(parcel.notice(now))
         assertFalse(parcel.updateFailed)
         assertEquals(
-            "After two days, the carrier still doesn’t know this number. Check it, choose another carrier or delete the parcel.",
+            "The carrier doesn’t know this number yet. A parcel from abroad can take days to show up.",
             localizer.trackingFailureMessage("carrier:number_unknown"),
         )
-        // A carrier holding the number but showing no tracking for it says so in words of its own, and asks the same.
+        // A carrier holding the number but showing no tracking for it says so in words of its own, and asks the owner to
+        // check it, choose another carrier or delete the parcel.
         val withheld = parcel.copy(syncError = "carrier:tracking_withheld")
         assertTrue(withheld.stoppedWaiting)
         assertTrue(withheld.numberToCheck)

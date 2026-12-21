@@ -4764,7 +4764,13 @@ export const CARRIER_CAPABILITIES = {
       "HK"
     ],
     "trackingSearchUrl": "https://htm.sf-express.com/tw/en/dynamic_function/waybill/",
-    "helpUrl": "https://www.sf-international.com/cn/en/about/contact"
+    "helpUrl": "https://www.sf-international.com/cn/en/about/contact",
+    "aliases": [
+      "顺丰速运",
+      "順豐速運",
+      "顺丰",
+      "順豐"
+    ]
   },
   "sto": {
     "displayName": "STO Express",
@@ -5706,7 +5712,10 @@ export const CARRIER_CAPABILITIES = {
       "JO"
     ],
     "trackingSearchUrl": "https://www.aramex.com/us/en/track/shipments",
-    "helpUrl": "https://www.aramex.com/us/en/support/help-center"
+    "helpUrl": "https://www.aramex.com/us/en/support/help-center",
+    "aliases": [
+      "أرامكس"
+    ]
   },
   "tnt": {
     "displayName": "TNT",
@@ -8785,7 +8794,8 @@ export const CARRIER_CAPABILITIES = {
       "Posta Srbije",
       "Serbian Post",
       "Serbia Post",
-      "Post Express"
+      "Post Express",
+      "Пошта Србије"
     ],
     "countries": [
       "RS"
@@ -9094,7 +9104,8 @@ export const CARRIER_CAPABILITIES = {
     "aliases": [
       "Speedy AD",
       "Speedy Bulgaria",
-      "Speedy (DPD)"
+      "Speedy (DPD)",
+      "Спиди"
     ],
     "countries": [
       "BG",
@@ -11741,7 +11752,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://tracking.bettertrucks.com/"
+    "trackingSearchUrl": "https://tracking.bettertrucks.com/",
+    "helpUrl": "https://bettertruckslastmiledelivery.zendesk.com/hc/en-us/"
   },
   "bex-express": {
     "displayName": "BEX Express",
@@ -15320,7 +15332,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.sekologistics.com/en/track/"
+    "trackingSearchUrl": "https://www.sekologistics.com/en/track/",
+    "helpUrl": "https://www.sekologistics.com/en/contact-us/"
   },
   "sendex": {
     "displayName": "Sendex",
@@ -15685,7 +15698,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://tracking.skynetexpress.com/go/plm-tracking_search?stid=skynet"
+    "trackingSearchUrl": "https://tracking.skynetexpress.com/go/plm-tracking_search?stid=skynet",
+    "helpUrl": "https://www.skynetexpress.com/contactus"
   },
   "smsa-express": {
     "displayName": "SMSA Express",
@@ -18464,7 +18478,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://www.equick.cn/#/support/supportWay?nums={trackingNumber}",
-    "trackingSearchUrl": "http://www.equick.cn/#/support/supportWay"
+    "trackingSearchUrl": "http://www.equick.cn/#/support/supportWay",
+    "helpUrl": "http://www.equick.cn/#/about?type=1"
   },
   "fargo-courier": {
     "displayName": "Fargo Courier",
@@ -18571,7 +18586,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.flashexpress.ph/fle/tracking"
+    "trackingSearchUrl": "https://www.flashexpress.ph/fle/tracking",
+    "helpUrl": "https://www.flashexpress.ph/fle/contact-us"
   },
   "gs-postbox": {
     "displayName": "GS Postbox",
@@ -20851,7 +20867,8 @@ export const CARRIER_CAPABILITIES = {
       "Algerie Poste",
       "EMS Champion Post Algérie",
       "EMS Champion Post Algeria",
-      "EMS Algeria Post"
+      "EMS Algeria Post",
+      "بريد الجزائر"
     ],
     "countries": [
       "DZ"
@@ -24610,7 +24627,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://rastreae.com.br/busca"
+    "trackingSearchUrl": "https://rastreae.com.br/busca",
+    "helpUrl": "https://mandaenuvemenvio.zendesk.com/hc/pt-br/sections/34305957068180-Informa%C3%A7%C3%B5es-para-o-destinat%C3%A1rio"
   },
   "messenger-cz": {
     "displayName": "Messenger",
@@ -29927,7 +29945,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://mydelivery.atuhoraexpress.com/"
+    "trackingSearchUrl": "https://mydelivery.atuhoraexpress.com/",
+    "helpUrl": "https://atuhoraexpress.com/#contactar"
   },
   "chronodiali": {
     "displayName": "Chronodiali",
@@ -30950,7 +30969,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://tracking.dobropost.com/"
+    "trackingSearchUrl": "https://tracking.dobropost.com/",
+    "helpUrl": "https://dobropost.com/support"
   },
   "flippost": {
     "displayName": "Flip Post",
@@ -38724,7 +38744,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.rincos.co.kr/tracking/tracking?lang=en"
+    "trackingSearchUrl": "https://www.rincos.co.kr/tracking/tracking?lang=en",
+    "helpUrl": "https://www.rincos.co.kr/board/qnaList?lang=en"
   },
   "ams-egroup": {
     "displayName": "AMS eGroup",
@@ -42167,7 +42188,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://106.52.159.115:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://106.52.159.115:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://106.52.159.115:8082/trackIndex.htm",
+    "helpUrl": "http://www.sptexp.com/col.jsp?id=101"
   },
   "superb-express": {
     "displayName": "Superb Express",
@@ -42842,7 +42864,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.geswl.com/"
+    "trackingSearchUrl": "https://www.geswl.com/",
+    "helpUrl": "https://www.geswl.com/about/contact"
   },
   "fastwl": {
     "displayName": "Fast World Logistic",
@@ -43799,7 +43822,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://kmgj.rtb56.com/track_query.aspx",
-    "trackingSearchUrl": "http://kmgj.rtb56.com/track_query.aspx"
+    "trackingSearchUrl": "http://kmgj.rtb56.com/track_query.aspx",
+    "helpUrl": "http://www.komonexpress.com/aboutus/contact"
   },
   "pago": {
     "displayName": "PAGO Logistics",
@@ -45946,7 +45970,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingSearchUrl": "https://tms.cmtexpress.com.cn/en/trackIndex.htm",
-    "trackingUrlTemplate": "https://tms.cmtexpress.com.cn/en/trackIndex.htm?documentCode={trackingNumber}"
+    "trackingUrlTemplate": "https://tms.cmtexpress.com.cn/en/trackIndex.htm?documentCode={trackingNumber}",
+    "helpUrl": "https://www.cmtexpress.com.cn/kfzx.html"
   },
   "kuayuan-express": {
     "displayName": "Kuayuan Express",
@@ -56460,7 +56485,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.jygjgyl.com/"
+    "trackingSearchUrl": "https://www.jygjgyl.com/",
+    "helpUrl": "https://www.jygjgyl.com/assets/12791/index.html"
   },
   "msg-post": {
     "displayName": "MSG Post & Koeriers",
@@ -66385,7 +66411,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://www.pduni.com/MV/en/customer-services/waybill-inquiry"
+    "trackingSearchUrl": "https://www.pduni.com/MV/en/customer-services/waybill-inquiry",
+    "helpUrl": "https://www.pduni.com/MV/en/customer-services/online-service"
   },
   "byt": {
     "displayName": "BYT",
@@ -68998,7 +69025,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://ytgyl.rtb56.com/track_query.aspx",
-    "trackingSearchUrl": "http://ytgyl.rtb56.com/track_query.aspx"
+    "trackingSearchUrl": "http://ytgyl.rtb56.com/track_query.aspx",
+    "helpUrl": "http://www.ytgyl.com/Contact.aspx?ClassID=23"
   },
   "yuanpeng": {
     "displayName": "Yuanpeng Supply Chain",
@@ -70089,7 +70117,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://81.71.24.16:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://81.71.24.16:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://81.71.24.16:8082/trackIndex.htm",
+    "helpUrl": "http://www.hygjlog.com/contact.asp"
   },
   "emo-trans": {
     "displayName": "EMO Trans",
@@ -70986,7 +71015,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://szprd.rtb56.com/track_query.aspx"
+    "trackingSearchUrl": "https://szprd.rtb56.com/track_query.aspx",
+    "helpUrl": "https://www.primexpslogistics.com/contact.html"
   },
   "china-airlines-cargo": {
     "displayName": "China Airlines Cargo",
@@ -71159,7 +71189,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingUrlTemplate": "http://gti568.com:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://gti568.com:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://gti568.com:8082/trackIndex.htm",
+    "helpUrl": "http://www.gti56.com/contact/"
   },
   "yji": {
     "displayName": "YJI",
@@ -71943,7 +71974,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://www.xchcrd.com:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://www.xchcrd.com:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://www.xchcrd.com:8082/trackIndex.htm",
+    "helpUrl": "http://www.xchcrd.com/chatus.html"
   },
   "hdgj": {
     "displayName": "Bright East International",
@@ -72013,7 +72045,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "trackingUrlTemplate": "http://szhhh.rtb56.com/track_query.aspx",
-    "trackingSearchUrl": "http://szhhh.rtb56.com/track_query.aspx"
+    "trackingSearchUrl": "http://szhhh.rtb56.com/track_query.aspx",
+    "helpUrl": "http://www.szhhh56.com/contact/"
   },
   "hjyt": {
     "displayName": "Hengjie Yutong",
@@ -72724,7 +72757,8 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [],
     "trackingUrlTemplate": "http://182.254.152.160:8082/trackIndex.htm?documentCode={trackingNumber}",
-    "trackingSearchUrl": "http://182.254.152.160:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://182.254.152.160:8082/trackIndex.htm",
+    "helpUrl": "https://sdh-express.com/home/pages/detail.html?id=2"
   },
   "sdk-express": {
     "displayName": "SDK Express",
@@ -73389,7 +73423,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://fulfillship.nextsmartship.com/track"
+    "trackingSearchUrl": "https://fulfillship.nextsmartship.com/track",
+    "helpUrl": "https://www.nextsmartship.com/contact-us/"
   },
   "fst-express": {
     "displayName": "FST Express",
@@ -74981,7 +75016,8 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       }
     ],
-    "trackingSearchUrl": "https://www.hnacargo.com/Portal2/AwbSearch.aspx"
+    "trackingSearchUrl": "https://www.hnacargo.com/Portal2/AwbSearch.aspx",
+    "helpUrl": "https://www.hnacargo.com/Portal2/Contact.aspx"
   },
   "ran-express": {
     "displayName": "RAN Express",
@@ -76701,7 +76737,8 @@ export const CARRIER_CAPABILITIES = {
       }
     ],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.geis.pl/pl/sledzenie-przesylki"
+    "trackingSearchUrl": "https://www.geis.pl/pl/sledzenie-przesylki",
+    "helpUrl": "https://www.geis.pl/pl/najczesciej-zadawane-pytania"
   },
   "globalexp": {
     "displayName": "Global Express",
@@ -79999,7 +80036,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://yinghui.kingtrans.net/WebTrack"
+    "trackingSearchUrl": "https://yinghui.kingtrans.net/WebTrack",
+    "helpUrl": "https://www.yinghuiguoji.com/lianxiwomen/"
   },
   "ahgbwl": {
     "displayName": "Shunshanfa Logistics",
@@ -81348,7 +81386,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "https://hwyx.kingtrans.net/WebTrack"
+    "trackingSearchUrl": "https://hwyx.kingtrans.net/WebTrack",
+    "helpUrl": "https://www.huawei138.cn/lianxi/"
   },
   "jkj-express": {
     "displayName": "JKJ Express",
@@ -82065,7 +82104,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "https://api.szhydo.cn/index/tracknumber/track"
+    "trackingSearchUrl": "https://api.szhydo.cn/index/tracknumber/track",
+    "helpUrl": "https://www.szhydo.cn/sy#llzx"
   },
   "reliable-logistics": {
     "displayName": "Reliable Logistics",
@@ -85073,7 +85113,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "http://www.yttgj.com:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://www.yttgj.com:8082/trackIndex.htm",
+    "helpUrl": "http://www.yttgj.com/contact.html"
   },
   "zhichu": {
     "displayName": "Zhichu Supply Chain",
@@ -124499,7 +124540,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "low"
       }
     ],
-    "trackingSearchUrl": "http://120.76.43.89:8480/track"
+    "trackingSearchUrl": "http://120.76.43.89:8480/track",
+    "helpUrl": "https://www.jsxguoji.com/lxwm.html"
   },
   "doordash": {
     "displayName": "DoorDash",
@@ -124572,7 +124614,8 @@ export const CARRIER_CAPABILITIES = {
         "confidence": "high"
       }
     ],
-    "trackingSearchUrl": "http://106.55.233.167:8082/trackIndex.htm"
+    "trackingSearchUrl": "http://106.55.233.167:8082/trackIndex.htm",
+    "helpUrl": "https://www.ysdpost.com/web/index.html#contact"
   },
   "purolator-international": {
     "displayName": "Purolator International",
@@ -126808,7 +126851,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.cma-cgm.com/ebusiness/tracking"
+    "trackingSearchUrl": "https://www.cma-cgm.com/ebusiness/tracking",
+    "helpUrl": "https://mycustomerservice.cma-cgm.com/s/contact-support-guest?language=en_US"
   },
   "cnor": {
     "displayName": "CNOR",
@@ -135910,7 +135954,8 @@ export const CARRIER_CAPABILITIES = {
         "preferred": true
       }
     ],
-    "trackingSearchUrl": "https://www.turkishcargo.com/en/cargo-tracking"
+    "trackingSearchUrl": "https://www.turkishcargo.com/en/cargo-tracking",
+    "helpUrl": "https://www.turkishcargo.com/en/contact-us"
   },
   "abeexp": {
     "displayName": "AbeExp",
@@ -155460,7 +155505,8 @@ export const CARRIER_CAPABILITIES = {
     },
     "linkRules": [],
     "detectionRules": [],
-    "trackingSearchUrl": "https://www.nca.aero/icargoportal/portal/trackshipments"
+    "trackingSearchUrl": "https://www.nca.aero/icargoportal/portal/trackshipments",
+    "helpUrl": "https://www.nca.aero/e/contact/"
   },
   "nordwind-airlines-cargo": {
     "displayName": "Nordwind Airlines Cargo",

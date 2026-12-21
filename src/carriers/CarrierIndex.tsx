@@ -1,4 +1,5 @@
 import type { CarrierLink } from '../generated/carriers';
+import { withEmails } from '../guides/emails';
 import type { Locale, PageLanguage } from '../lib/locale';
 import type { Translate } from '../lib/messages';
 import { carrierPath } from './paths';
@@ -14,7 +15,7 @@ export function CarrierCard({ link, description, locale }: { link: CarrierLink; 
     <a className="guide-card carrier-card" href={carrierPath(locale, link.slug)}>
       <span className="carrier-card__name"><CarrierSwatch color={link.color} />{link.name}</span>
       <strong>{link.title}</strong>
-      <span>{description}</span>
+      <span>{withEmails(description)}</span>
     </a>
   </li>;
 }

@@ -1,6 +1,7 @@
 import type { GuideLink } from '../generated/guides';
 import type { GuideLanguage } from '../lib/locale';
 import type { Translate } from '../lib/messages';
+import { withEmails } from './emails';
 import { guidePath } from './paths';
 import { GuideScene } from './scenes';
 
@@ -10,7 +11,7 @@ export function GuideCard({ link, description, locale }: { link: GuideLink; desc
     <a className="guide-card" href={guidePath(locale, link.slug)}>
       <span className="guide-card__picture"><GuideScene id={link.id} /></span>
       <strong>{link.title}</strong>
-      <span>{description}</span>
+      <span>{withEmails(description)}</span>
     </a>
   </li>;
 }

@@ -1,5 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import de from '../../shared/locales/de.json';
 import en from '../../shared/locales/en.json';
@@ -95,6 +96,11 @@ describe('the carriers’ own page', () => {
     expect(cards.map((card) => card.getAttribute('href'))).toEqual(CARRIER_LINKS.en.map(({ slug }) => `/carriers/${slug}`));
     expect(within(cards[0]).getByText(carrier.title)).toBeVisible();
     expect(within(cards[0]).getByText(`About ${carrier.id}.`)).toBeVisible();
+  });
+
+  it('keeps an address a card names out of Cloudflare\'s email obfuscation, which would show "[email protected]" for it', () => {
+    const markup = renderToStaticMarkup(<CarrierIndex locale="en" t={t('en', en)} carriers={[{ link: carrier, description: 'Write to help@post.example.' }]} />);
+    expect(markup).toContain('Write to <span><!--email_off-->help@post.example<!--/email_off--></span>.');
   });
 
   it('has no list where its language has no carrier yet', () => {

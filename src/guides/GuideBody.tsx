@@ -5,6 +5,7 @@ import type { GuideLink } from '../generated/guides';
 import { appStorePageId } from '../lib/appStore';
 import { documentLanguage, guideLanguage, languagePath, type Locale, type PageLanguage } from '../lib/locale';
 import { AppStorePageLink } from './AppStorePageLink';
+import { withEmails } from './emails';
 import type { Block, Inline, JourneyIcon } from './markdown';
 import { NumberChecker, type CheckerWords } from './NumberChecker';
 import { guidePath } from './paths';
@@ -24,27 +25,6 @@ const JOURNEY_PATHS: Record<JourneyIcon, string> = {
   locker: 'M4 3h16v18H4V3Zm8 0v18M4 9h8m0 6h8M8 6h.01M16 9h.01M8 15h.01M16 18h.01',
   home: 'm3 11 9-8 9 8v10h-6v-6H9v6H3V11Z',
 };
-
-/** An email address in a page's text. Its letters hold nothing HTML would read as markup. */
-const EMAIL = /[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}/g;
-
-/**
- * Text with each email address in it between `email_off` comments, which Cloudflare's email obfuscation
- * leaves alone: it would make the address a link to /cdn-cgi/l/email-protection, which answers crawlers
- * with a 404. The address stays text, as the page writes it.
- */
-function withEmails(text: string): ReactNode {
-  const parts: ReactNode[] = [];
-  let from = 0;
-  for (const { 0: email, index } of text.matchAll(EMAIL)) {
-    if (index > from) parts.push(text.slice(from, index));
-    parts.push(<span key={index} dangerouslySetInnerHTML={{ __html: `<!--email_off-->${email}<!--/email_off-->` }} />);
-    from = index + email.length;
-  }
-  if (from === 0) return text;
-  if (from < text.length) parts.push(text.slice(from));
-  return parts;
-}
 
 function JourneyGlyph({ name }: { name: JourneyIcon }) {
   return <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={JOURNEY_PATHS[name]} /></svg>;

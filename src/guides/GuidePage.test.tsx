@@ -114,6 +114,9 @@ describe('a guide’s page', () => {
       + '<code><span><!--email_off-->fraud.desk+sms@mail.post-example.co.uk<!--/email_off--></span></code>; not to post@ nor @post.example.');
     render(<GuidePage guide={mail} id="customs" locale="en" t={t('en', en)} links={links} others={[]} />);
     expect(document.querySelector('.guide-lead')).toHaveTextContent('Write to help@post.example or fraud.desk+sms@mail.post-example.co.uk; not to post@ nor @post.example.');
+    // A card says what its page answers in the page's own words, which can name an address too.
+    const cards = renderToStaticMarkup(<GuideIndex locale="en" t={t('en', en)} guides={[{ link: links[0]!, description: 'Write to help@post.example.' }]} />);
+    expect(cards).toContain('Write to <span><!--email_off-->help@post.example<!--/email_off--></span>.');
   });
 
   it('lets a carrier\'s wording and its long event codes wrap in a table, and keeps a number whole', () => {

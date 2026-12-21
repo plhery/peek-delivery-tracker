@@ -74,9 +74,10 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• ¿Has añadido un paquete o un pedido desde el enlace de seguimiento de una tienda? Desde su menú ••• ahora puedes ver el pedido en la página de la tienda. Hasta que el transportista escanee el paquete, o si la tienda cancela el pedido, una línea bajo su estado muestra lo que indica la tienda, como «enviado» o «cancelado».
-• Con el enlace de una tienda a un pedido aún no enviado, Peek ahora crea ese pedido al momento, y sus paquetes se añaden a él cuando la tienda los envía.
-• La primera pantalla ahora ofrece, debajo de «Pegar y seguir», las demás formas de añadir paquetes: «Tiendas», «Correos» y «ChatGPT».
-• Un paquete añadido por correo ahora muestra en su nota el día de entrega previsto en el correo, hasta que el transportista indique una fecha.
-• «Importar desde tiendas» ahora cuenta en cada tienda los pedidos y paquetes que la mencionan, como los añadidos por correo o por un asistente. Un pedido añadido tanto aquí como por un asistente ya solo aparece una vez, y el nombre de un paquete con varios artículos indica cuántos lleva, como en «3 artículos: Esterilla de yoga».
+• Un paquete de Amazon que «Importar desde tiendas» ha añadido con su enlace para compartir ahora muestra las novedades de la propia Amazon, como «El paquete ha llegado a la estación de entrega final», y el ID de seguimiento que Amazon le asigna.
+• Un pedido guardado por ChatGPT o en otro dispositivo ahora pasa a ser el paquete correspondiente en cuanto «Importar desde tiendas» ve que se ha enviado, en lugar de aparecer dos veces.
+• Si escribes en «Añadir un paquete» un número que ya sigues, Peek ahora te lo indica y abre ese paquete.
+• Actualizar el seguimiento ahora tarda 10 segundos como máximo: los paquetes que aún se están comprobando lo indican en su propia tarjeta.
+• Un paquete entregado ahora sigue como entregado cuando el transportista registra justo después otro escaneo en ruta, como el de la estantería del punto de recogida.
+• Con un número que el transportista aún no reconoce, Peek ahora avisa de que un paquete del extranjero puede tardar días en aparecer.
 ```

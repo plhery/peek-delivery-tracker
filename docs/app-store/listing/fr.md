@@ -76,9 +76,10 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Tu as ajouté un colis ou une commande depuis le lien de suivi d’une boutique ? Son menu ••• permet désormais de voir la commande sur le site de la boutique. Tant que le transporteur n’a pas scanné le colis, ou si la boutique annule la commande, une ligne sous son statut reprend ce qu’indique la boutique, comme « expédié » ou « annulé ».
-• Le lien d’une boutique vers une commande pas encore expédiée crée désormais aussitôt cette commande, et ses colis la rejoignent quand la boutique les expédie.
-• Le premier écran propose désormais, sous « Coller et suivre », les autres façons d’ajouter des colis : « Boutiques », « E-mails » et « ChatGPT ».
-• Un colis ajouté par e-mail affiche désormais dans sa note le jour de livraison prévu par l’e-mail, jusqu’à ce que le transporteur donne une date.
-• « Importer depuis les boutiques » compte désormais, sous chaque boutique, les commandes et les colis qui la mentionnent, comme ceux ajoutés par e-mail ou par un assistant. Une commande ajoutée à la fois ici et par un assistant n’apparaît plus qu’une fois, et le nom d’un colis de plusieurs articles indique leur nombre, comme « 3 articles : Tapis de yoga ».
+• Un colis Amazon ajouté par « Importer depuis les boutiques » via son lien de partage affiche désormais les mises à jour d’Amazon elle-même, comme « Le colis est arrivé à la station de livraison finale », et l’ID de suivi qu’Amazon lui attribue.
+• Une commande enregistrée par ChatGPT ou sur un autre appareil devient désormais le colis correspondant dès que « Importer depuis les boutiques » la voit expédiée, au lieu d’apparaître deux fois.
+• Si tu saisis dans « Ajouter un colis » un numéro que tu suis déjà, Peek te le dit désormais et ouvre ce colis.
+• Une actualisation prend désormais 10 secondes au plus : les colis encore en cours de vérification l’indiquent alors sur leur propre carte.
+• Un colis livré reste désormais livré quand le transporteur enregistre juste après un scan de plus en cours d’acheminement, comme la mise en rayon au point relais.
+• Pour un numéro que le transporteur ne connaît pas encore, Peek précise désormais qu’un colis venant de l’étranger peut mettre plusieurs jours à apparaître.
 ```

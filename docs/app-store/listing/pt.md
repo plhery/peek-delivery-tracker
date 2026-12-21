@@ -74,9 +74,10 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Adicionaste uma encomenda ou um pedido a partir da ligação de seguimento de uma loja? O menu ••• permite agora ver o pedido no site da loja. Enquanto a transportadora não registar a encomenda, ou se a loja cancelar o pedido, uma linha por baixo do estado mostra o que a loja indica, como «enviada» ou «cancelada».
-• Com a ligação de uma loja para um pedido ainda não enviado, o Peek cria agora esse pedido de imediato, e as encomendas juntam-se a ele quando a loja as envia.
-• O primeiro ecrã mostra agora, por baixo de «Colar e seguir», as outras formas de adicionar encomendas: «Lojas», «E-mails» e «ChatGPT».
-• Uma encomenda adicionada por e-mail mostra agora na nota o dia de entrega previsto no e-mail, até a transportadora indicar uma data.
-• «Importar de lojas» conta agora, em cada loja, os pedidos e as encomendas que a referem, como os adicionados por e-mail ou por um assistente. Um pedido adicionado aqui e também por um assistente aparece só uma vez, e o nome de uma encomenda com vários artigos indica quantos são, como em «3 artigos: Tapete de ioga».
+• Uma encomenda da Amazon adicionada por «Importar de lojas» através da ligação de partilha mostra agora as atualizações da própria Amazon, como «A encomenda chegou à estação de entrega final», e o ID de seguimento que a Amazon lhe atribui.
+• Um pedido guardado pelo ChatGPT ou noutro dispositivo passa agora a ser a respetiva encomenda assim que «Importar de lojas» vê que foi enviado, em vez de aparecer duas vezes.
+• Se escreveres em «Adicionar uma encomenda» um número que já estás a seguir, o Peek avisa agora e abre essa encomenda.
+• A atualização do seguimento demora agora 10 segundos no máximo: as encomendas que ainda estão a ser verificadas indicam-no no próprio cartão.
+• Uma encomenda entregue continua agora entregue quando a transportadora regista logo a seguir mais uma leitura em trânsito, como a da prateleira do ponto de levantamento.
+• Para um número que a transportadora ainda não reconhece, o Peek diz agora que uma encomenda do estrangeiro pode demorar dias a aparecer.
 ```

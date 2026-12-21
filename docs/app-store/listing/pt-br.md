@@ -74,9 +74,10 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Adicionou uma encomenda ou um pedido pelo link de rastreamento de uma loja? No menu •••, agora dá para ver o pedido no site da loja. Até a transportadora registrar a primeira movimentação da encomenda, ou se a loja cancelar o pedido, uma linha abaixo da situação da encomenda mostra o que a loja informa, como “enviada” ou “cancelada”.
-• Com o link de uma loja para um pedido ainda não enviado, o Peek agora cria esse pedido na hora, e as encomendas entram nele quando a loja as envia.
-• A primeira tela agora mostra, abaixo de “Colar e rastrear”, as outras formas de adicionar encomendas: “Lojas”, “E-mails” e “ChatGPT”.
-• Uma encomenda adicionada por e-mail agora mostra na anotação o dia de entrega previsto no e-mail, até a transportadora informar uma data.
-• “Importar de lojas” agora conta, em cada loja, os pedidos e as encomendas que a citam, como os adicionados por e-mail ou por um assistente. Um pedido adicionado aqui e também por um assistente aparece só uma vez, e o nome de uma encomenda com vários itens traz a quantidade deles, como em “3 itens: Tapete de yoga”.
+• Uma encomenda da Amazon adicionada por “Importar de lojas” pelo link de compartilhamento agora mostra as atualizações da própria Amazon, como “O pacote chegou à estação de entrega final”, e o ID de rastreamento que a Amazon dá a ela.
+• Um pedido guardado pelo ChatGPT ou em outro aparelho agora vira a encomenda correspondente assim que “Importar de lojas” vê que ele foi enviado, em vez de aparecer duas vezes.
+• Ao digitar em “Adicionar encomenda” um código que você já está rastreando, o Peek agora avisa e abre essa encomenda.
+• A atualização do rastreamento agora leva no máximo 10 segundos: as encomendas que ainda estão sendo verificadas mostram isso no próprio cartão.
+• Uma encomenda entregue agora continua entregue quando a transportadora registra logo depois mais uma movimentação no caminho, como a da prateleira do ponto de retirada.
+• Para um código que a transportadora ainda não reconhece, o Peek agora avisa que uma encomenda do exterior pode levar dias para aparecer.
 ```

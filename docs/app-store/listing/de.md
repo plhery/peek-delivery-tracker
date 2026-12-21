@@ -74,9 +74,10 @@ pakete,paketverfolgung,tracker,tracking,verfolgen,sendung,lieferung,post,versand
 ## What's new
 
 ```text
-• Ein Paket oder eine Bestellung über den Tracking-Link eines Shops hinzugefügt? Im •••-Menü kannst du die Bestellung jetzt auf der Seite des Shops ansehen. Bis der Paketdienst das Paket scannt oder falls der Shop die Bestellung storniert, zeigt eine Zeile unter dem Status, was der Shop meldet, etwa „verschickt“ oder „storniert“.
-• Bei einem Shop-Link zu einer noch nicht versandten Bestellung legt Peek die Bestellung jetzt sofort an, und ihre Pakete kommen dazu, sobald der Shop sie verschickt.
-• Der erste Bildschirm bietet jetzt unter „Einfügen und verfolgen“ die anderen Wege an, Pakete hinzuzufügen: „Shops“, „E-Mails“ und „ChatGPT“.
-• Ein per E-Mail hinzugefügtes Paket zeigt jetzt in seiner Notiz den voraussichtlichen Zustelltag aus der E-Mail, bis der Paketdienst ein Datum nennt.
-• „Aus Shops importieren“ zählt jetzt bei jedem Shop die Bestellungen und Pakete, bei denen er angegeben ist, etwa die per E-Mail oder von einem Assistenten hinzugefügten. Eine Bestellung, die sowohl hier als auch von einem Assistenten hinzugefügt wurde, erscheint nur noch einmal, und ein Paket mit mehreren Artikeln trägt deren Anzahl im Namen, etwa „3 Artikel: Yogamatte“.
+• Ein Amazon-Paket, das „Aus Shops importieren“ über seinen Link zum Teilen hinzugefügt hat, zeigt jetzt Amazons eigene Meldungen wie „Paket ist an der letzten Zustellstation angekommen“ und die Tracking-ID, die Amazon ihm gibt.
+• Eine Bestellung, die über ChatGPT oder auf einem anderen Gerät gespeichert wurde, wird jetzt zu ihrem Paket, sobald „Aus Shops importieren“ sie als verschickt erkennt, statt doppelt zu erscheinen.
+• Gibst du unter „Paket hinzufügen“ eine Nummer ein, die du schon verfolgst, sagt Peek dir das jetzt und öffnet dieses Paket.
+• Das Aktualisieren der Sendungen dauert jetzt höchstens 10 Sekunden: Pakete, die dann noch geprüft werden, zeigen das auf ihrer eigenen Karte.
+• Ein zugestelltes Paket bleibt jetzt zugestellt, wenn der Paketdienst kurz danach noch einen Scan unterwegs erfasst, etwa beim Einräumen ins Regal der Abholstelle.
+• Bei einer Nummer, die der Paketdienst noch nicht kennt, steht jetzt, dass es bei einem Paket aus dem Ausland Tage dauern kann, bis es auftaucht.
 ```

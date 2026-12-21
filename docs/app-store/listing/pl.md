@@ -74,9 +74,10 @@ paczka,paczki,paczek,przesyłka,przesyłki,kurier,poczta,tracking,status,dostawa
 ## What's new
 
 ```text
-• Przy przesyłce lub zamówieniu dodanym z linku śledzenia od sklepu w menu ••• można teraz zobaczyć zamówienie na stronie sklepu. Dopóki przewoźnik nie zeskanuje przesyłki albo gdy sklep anuluje zamówienie, pod statusem widnieje linijka z tym, co podaje sklep, na przykład „wysłana” lub „anulowana”.
-• Gdy link sklepu prowadzi do zamówienia, które nie zostało jeszcze wysłane, Peek teraz od razu dodaje to zamówienie, a jego przesyłki dołączą do niego, gdy sklep je wyśle.
-• Pierwszy ekran proponuje teraz pod przyciskiem „Wklej i śledź” inne sposoby dodawania przesyłek: „Sklepy”, „E-maile” i „ChatGPT”.
-• Przesyłka dodana e-mailem pokazuje teraz w notatce dzień dostawy przewidziany w e-mailu, dopóki przewoźnik nie poda daty.
-• „Import ze sklepów” liczy teraz przy każdym sklepie zamówienia i przesyłki z jego nazwą, na przykład dodane e-mailem lub przez asystenta. Zamówienie dodane zarówno tutaj, jak i przez asystenta pojawia się już tylko raz, a przesyłka z kilkoma produktami ma w nazwie ich liczbę, na przykład „3 produkty: Mata do jogi”.
+• Przesyłka z Amazona dodana przez „Import ze sklepów” z linku do udostępniania pokazuje teraz komunikaty samego Amazona, na przykład „Paczka dotarła do końcowej stacji doręczeń”, oraz ID śledzenia od Amazona.
+• Zamówienie zapisane przez ChatGPT lub na innym urządzeniu zamienia się teraz w przesyłkę, gdy tylko „Import ze sklepów” zobaczy, że zostało wysłane, zamiast pojawiać się dwa razy.
+• Po wpisaniu w „Dodaj przesyłkę” numeru, który jest już śledzony, Peek teraz o tym informuje i otwiera tę przesyłkę.
+• Odświeżanie trwa teraz najwyżej 10 sekund: przesyłki, które są jeszcze sprawdzane, pokazują to wtedy na swojej karcie.
+• Doręczona przesyłka pozostaje teraz doręczona, gdy przewoźnik zaraz potem zarejestruje jeszcze jeden skan w drodze, na przykład odłożenie na półkę w punkcie odbioru.
+• Przy numerze, którego przewoźnik jeszcze nie zna, Peek mówi teraz, że przesyłka z zagranicy może pojawić się dopiero po kilku dniach.
 ```

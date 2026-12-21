@@ -74,9 +74,10 @@ pacco,spedizione,spedizioni,tracking,traccia,tracciare,consegna,segui,ordine,pos
 ## What's new
 
 ```text
-• Hai aggiunto un pacco o un ordine dal link di tracciamento di un negozio? Dal suo menu ••• ora puoi vedere l’ordine sulla pagina del negozio. Finché il corriere non scansiona il pacco, o se il negozio annulla l’ordine, una riga sotto il suo stato riporta ciò che indica il negozio, come «spedito» o «annullato».
-• Con il link di un negozio per un ordine non ancora spedito, Peek ora crea subito quell’ordine, e i suoi pacchi vi si aggiungono quando il negozio li spedisce.
-• La prima schermata ora propone, sotto «Incolla e traccia», gli altri modi per aggiungere pacchi: «Negozi», «Email» e «ChatGPT».
-• Un pacco aggiunto via e-mail ora mostra nella sua nota il giorno di consegna previsto dall’e-mail, finché il corriere non indica una data.
-• «Importa dai negozi» ora conta, sotto ogni negozio, gli ordini e i pacchi che lo nominano, come quelli aggiunti via e-mail o da un assistente. Un ordine aggiunto sia qui sia da un assistente compare una sola volta, e il nome di un pacco con più articoli ne riporta il numero, come in «3 articoli: Tappetino da yoga».
+• Un pacco Amazon aggiunto da «Importa dai negozi» tramite il suo link di condivisione ora mostra gli aggiornamenti di Amazon stessa, come «Il pacco è arrivato alla stazione di consegna finale», e l’ID di tracciamento che Amazon gli assegna.
+• Un ordine salvato da ChatGPT o su un altro dispositivo ora diventa il pacco corrispondente non appena «Importa dai negozi» lo vede spedito, invece di comparire due volte.
+• Se digiti in «Aggiungi un pacco» un numero che stai già seguendo, Peek ora te lo dice e apre quel pacco.
+• L’aggiornamento del tracciamento ora dura al massimo 10 secondi: i pacchi ancora in verifica lo indicano poi sulla propria scheda.
+• Un pacco consegnato ora resta consegnato quando il corriere registra subito dopo un’altra scansione in transito, come quella dello scaffale del punto di ritiro.
+• Per un numero che il corriere non riconosce ancora, Peek ora spiega che un pacco dall’estero può impiegare giorni a comparire.
 ```

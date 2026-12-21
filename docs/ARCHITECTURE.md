@@ -1050,11 +1050,17 @@ Key server modules:
     deliveries. Amazon's shared page names the outside carrier that takes a package once it
     ships (`delivery_carrier`) but never that carrier's number. While such a parcel is still
     to come, each read opens its Track page again and sends what it said (counted,
-    `shop-import-share-read`, by site), and until the server has the outside carrier's number,
+    `shop-import-share-read`, by site), and until the server lists a delivery number for it,
     the number it shows (`number`, kept in `packages.shop_number`; counted
-    `shop-import-share-numbered` instead), never the shop's own. The server checks the parcel at once,
-    asks that carrier with the number as the parcel's delivery partner, and follows the
-    parcel there once the carrier has scanned it. On Android, the parcel's push (it shipped)
+    `shop-import-share-numbered` instead). The server checks the parcel at once for a number
+    it doesn't hold yet. An outside carrier's number makes that carrier the parcel's delivery
+    partner, asked with it, which takes the parcel over once it has scanned it. Where the
+    shared page names no carrier, the number's shape names it: Amazon's own number (Amazon
+    Logistics, which only the account follows) is listed beside the link, and never given to
+    an outside carrier a page names. A reading with no updates keeps those kept before.
+    Orders the account keeps under the shop's order number (`shop_order`, from an assistant
+    or another device) are numbered by the package of that order as the read's own kept
+    orders are, instead of a second parcel. On Android, the parcel's push (it shipped)
     also starts a read of its site while Peek is closed, where the reader allows background
     reads and the site wasn't read in the last 30 minutes. A parcel the phone follows has its
     readings (`POST /api/packages/{id}/shop-reading`) as its scans, status and expected day,

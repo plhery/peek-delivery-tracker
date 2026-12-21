@@ -83,6 +83,7 @@ import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelLookupCountry
 import com.plhery.peekdeliverytracker.core.SharedParcelDraft
 import com.plhery.peekdeliverytracker.core.TrackingLocation
+import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionResponse
@@ -1487,6 +1488,48 @@ class AddParcelTest {
         assertTrue(exists(ADD_AMAZON_SHARE))
         assertFalse(exists(ADD_AMAZON_GUIDE))
         node(ADD_SAVE).assertIsNotEnabled()
+    }
+
+    /**
+     * A number only an Amazon account follows that a parcel in Peek holds already, here as the delivery number the server
+     * lists for a parcel added by Amazon's share link, since archived: Add says the parcel is tracked already in place of
+     * the account's note and ways, counted once for the number however often Add draws it again, and stays off; its
+     * button opens that parcel, counted.
+     */
+    @Test
+    fun anAmazonNumberAlreadyInPeekSaysSoAndOpensItsParcel() {
+        val number = "FR9999999980"
+        val shared = lamp.copy(
+            id = UUID.fromString("00000000-0000-4000-8000-000000000702"), trackingNumber = "SYNTHSHARETOKEN0000000000000001",
+            label = "Loose-leaf tea", carrier = CarrierId.AmazonOrder, archivedAt = DateParser.isoString(CAPTURED.minus(Duration.ofMinutes(30))),
+            carrierData = CarrierData(deliveryCarrier = CarrierId.AmazonLogistics, deliveryTrackingNumber = number),
+        )
+        show(list = listOf(lamp, shared)) {
+            shopImportFake.offer = ShopImportFixtures.offer()
+            shopImportFake.served = mapOf("amazon" to FakeShop.SERVED)
+            detections[number] = CarrierDetectionResponse(number, carrier = CarrierId.AmazonLogistics)
+        }
+        open()
+        type(number)
+        settle()
+        node(ADD_EXISTING).assertTextEquals(text("add.alreadyExists"))
+        node(ADD_EXISTING_OPEN).assertTextEquals(text("add.openExisting"))
+        assertFalse(exists(ADD_HINT))
+        assertFalse(exists(ADD_AMAZON_SHARE))
+        assertFalse(exists(ADD_SHOP_IMPORT))
+        assertFalse(exists(ADD_AMAZON_ORDERS))
+        node(ADD_SAVE).assertIsNotEnabled()
+        // Counted once for the number, however often Add draws it again.
+        type("$number ")
+        settle()
+        assertEquals(listOf("add-existing-shown"), source.actions.filter { it == "add-existing-shown" })
+        assertTrue(source.actions.none { it == "add-existing-open" || it == "shop-import-offer-shown" })
+
+        node(ADD_EXISTING_OPEN).performClick()
+        settle()
+        assertClosed()
+        assertEquals(shared.id, deliveries.navigator.navigation.shown)
+        assertEquals(listOf("add-existing-open"), source.actions.filter { it == "add-existing-open" })
     }
 
     // Import from shops, offered for the shop a number belongs to

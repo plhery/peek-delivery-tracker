@@ -49,9 +49,11 @@ import com.plhery.peekdeliverytracker.core.ordersUrl
 import com.plhery.peekdeliverytracker.core.shopAutomatic
 import com.plhery.peekdeliverytracker.core.shopCarrier
 import com.plhery.peekdeliverytracker.core.shopDescription
+import com.plhery.peekdeliverytracker.core.shopKeptByNumber
 import com.plhery.peekdeliverytracker.core.shopLabel
 import com.plhery.peekdeliverytracker.core.shopNumber
 import com.plhery.peekdeliverytracker.core.shopNumberRequest
+import com.plhery.peekdeliverytracker.core.shopNumberTakes
 import com.plhery.peekdeliverytracker.core.shopNumberWaits
 import com.plhery.peekdeliverytracker.core.shopNumbering
 import com.plhery.peekdeliverytracker.core.shopPageReads
@@ -335,8 +337,9 @@ internal class ShopRead(
         became.putAll(added)
         val followed = source.parcels.value.filter { it.syncStatus == SyncStatus.Unsupported && it.shop?.site == site.site }.map { it.id }.toSet()
         // A parcel added by its share link and still to come has its Track page read again: the server shows what it
-        // says, and takes the number it shows where an outside carrier has the parcel now.
+        // says, and takes the number it shows while it holds none, an outside carrier's or the shop's own.
         val numberWaits = shopNumberWaits(added, source.parcels.value)
+        val numberTakes = shopNumberTakes(added, source.parcels.value)
         val pageReads = shopPageReads(added, source.parcels.value) + numberWaits
         val tracks = trackPages(orders, shopSettled(added, followed) - pageReads.keys)
         val readings = mutableMapOf<String, ShopReaderParcel>()
@@ -368,7 +371,12 @@ internal class ShopRead(
         imports.keep(account, site.site, ShopReadKept(readAt, orders, readings, shares))
         val list = shopPickList(orders, readings, inPeek, rules.name, added, shares)
         val waiting = source.session.value.ordersOwner?.let { owner -> source.parcelOrders.orders(owner) }.orEmpty()
-        val kept = added.mapNotNull { (key, line) -> line.orderId?.let { id -> waiting.firstOrNull { it.id == id } }?.let { key to it.id } }.toMap()
+        // The orders this device kept from a list, then those kept elsewhere (the assistant, another device) under the
+        // shop's order number of one of the list's: the package shipped gives each its number, not a parcel beside it.
+        val kept = shopKeptByNumber(
+            list, waiting, rules.name,
+            added.mapNotNull { (key, line) -> line.orderId?.let { id -> waiting.firstOrNull { it.id == id } }?.let { key to it.id } }.toMap(),
+        )
         for ((pick, order, id) in shopNumbering(list, kept)) {
             numbering += pick.key
             try {
@@ -382,7 +390,7 @@ internal class ShopRead(
             }
         }
         refresh(source, list)
-        sendShared(source, list, orders, pageReads, numberWaits.keys)
+        sendShared(source, list, orders, pageReads, numberTakes.keys)
         describe(source, list, added)
         // The server hears what the list was before the read added to it: a read that found lines to add has read.
         val found = listed(list) is ShopReadState.Picking
@@ -508,10 +516,12 @@ internal class ShopRead(
 
     /**
      * Sends each parcel of [reads] (by line), added by its share link and still to come, what its Track page said: Peek's
-     * server shows its updates among the parcel's. One that waits for its carrier's number ([waiting]) is given the one
-     * its Track page shows, else its line of the orders page ([orders]): the server asks that carrier with it at once,
-     * and follows the parcel there once it has scanned it. Counted as the server takes it ("shop-import-share-numbered"
-     * with a number, else "shop-import-share-read", by site); one that doesn't reach the server waits for the next read.
+     * server shows its updates among the parcel's. One that takes a number ([waiting],
+     * [com.plhery.peekdeliverytracker.core.takesShopNumber]) is given the one its Track page shows, else its line of the
+     * orders page ([orders]): an outside carrier's, which the server asks that carrier with at once and follows the parcel
+     * there once it has scanned it, or the shop's own, which it lists as the parcel's delivery number. Counted as the
+     * server takes it ("shop-import-share-numbered" with a number, else "shop-import-share-read", by site); one that
+     * doesn't reach the server waits for the next read.
      */
     private suspend fun sendShared(
         source: DeliveriesSource,

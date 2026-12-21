@@ -15,9 +15,9 @@ import type { ShopRules } from './rules';
  * - a parcel the server follows from a link with no places (Amazon's share link): its check keeps the stage, status
  *   line and expected day, and the phone's updates are kept beside its rows (`packages.shop_updates`) and shown in
  *   their place when the parcel is served (`withShopReading`), so they notify nothing and the check never meets them.
- *   The carrier's number the page shows once an outside carrier has the parcel (`number`), which the shared page never
- *   names, is kept too (`packages.shop_number`): the check asks that carrier with it, as the parcel's delivery partner,
- *   and follows the parcel there once it has scanned it;
+ *   The number the page shows (`number`), which the shared page never names, is kept too (`packages.shop_number`): an
+ *   outside carrier's makes the check ask that carrier with it, as the parcel's delivery partner, and follow the parcel
+ *   there once it has scanned it; the shop's own (Amazon Logistics') is listed beside the link;
  * - a parcel the server follows from a carrier's number: the carrier gives the scans, and a reading is refused.
  */
 
@@ -155,11 +155,14 @@ export function shopEventRows(reading: ShopReading): JsonObject[] {
 
 /**
  * A reading's updates as a parcel the server follows keeps them (`packages.shop_updates`): each with when Peek first
- * had it, from the updates kept before (`stored`) or the reading's time for a new one.
+ * had it, from the updates kept before (`stored`) or the reading's time for a new one. A reading with none, such as
+ * one that gives only the number, leaves those kept before.
  */
 export function keptShopUpdates(reading: ShopReading, stored: unknown): ShopUpdate[] {
+  const kept = Array.isArray(stored) ? stored.filter(isRecord) : [];
+  if (!reading.updates.length) return kept as unknown as ShopUpdate[];
   const seen = new Map<string, string>();
-  for (const update of Array.isArray(stored) ? stored.filter(isRecord) : []) {
+  for (const update of kept) {
     if (typeof update.id === 'string' && typeof update.seen_at === 'string') seen.set(update.id, update.seen_at);
   }
   return reading.updates.map((update) => ({ ...update, seen_at: seen.get(update.id) ?? reading.readAt }));

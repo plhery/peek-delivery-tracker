@@ -80,6 +80,7 @@ export function AddParcelSheet({
   onKeepOrder,
   pasteOnOpen = false,
   onWay,
+  heldNumbers,
 }: {
   onAdd: (input: NewParcelInput) => Promise<{ id: string } | void>;
   onClose: () => void;
@@ -102,6 +103,11 @@ export function AddParcelSheet({
   pasteOnOpen?: boolean;
   /** Add's other ways, under its button: Emails or ChatGPT pressed closes Add and opens their page. Absent, none show. */
   onWay?: (way: Exclude<AddWay, 'shops'>) => void;
+  /**
+   * The reader's parcels by each of their numbers (`parcelNumbers`): a number only Amazon's account follows that one of
+   * them holds, as Import from shops lists Amazon's own number beside a share link, opens it instead of Amazon's note.
+   */
+  heldNumbers?: ReadonlyMap<string, string>;
 }) {
   const { locale, languageTag, t } = useI18n();
   const [label, setLabel] = useState(order?.label ?? initialLabel);
@@ -259,6 +265,15 @@ export function AddParcelSheet({
   // The note for a number only an Amazon account follows: an Amazon number waits for Amazon's answer where it is
   // asked, and a placeholder or a check that couldn't answer says so instead, as on the front door.
   const accountNote = accountRequired && !(amazonNumber && (placeholder || lookingUp || amazonUnavailable));
+  // Unless a parcel the reader has holds it already: Add opens that one instead.
+  const existingId = accountNote ? heldNumbers?.get(normalizedNumber) ?? null : null;
+  const accountAdvice = accountNote && !existingId;
+  const existingCounted = useRef<string | null>(null);
+  useEffect(() => {
+    if (!existingId || existingCounted.current === normalizedNumber) return;
+    existingCounted.current = normalizedNumber;
+    trackAction('add-existing-shown');
+  }, [existingId, normalizedNumber]);
   // An ID no carrier's rule recognises is added all the same: with automatic detection, the line says so once typing
   // pauses, and the picker stays one tap away.
   const unrecognizedNotice = selectedCarrier === 'auto' && parsedTracking.unrecognized === true
@@ -645,13 +660,31 @@ export function AddParcelSheet({
                       </button>
                     </div>
                   )}
-                  {(shippingConfirmed || requiresCarrierConfirmation || accountNote || (!accountRequired && !tracksAutomatically(carrier.id))) && (
+                  {existingId ? (
+                    <div>
+                      <p className="add-parcel-carrier__hint">{t('add.alreadyExists')}</p>
+                      {onOpenParcel && (
+                        <a
+                          className="add-parcel-carrier__account-link"
+                          href={`/?parcel=${encodeURIComponent(existingId)}`}
+                          onClick={(event) => {
+                            event.preventDefault();
+                            trackAction('add-existing-open');
+                            onClose();
+                            onOpenParcel(existingId);
+                          }}
+                        >
+                          {t('add.openExisting')}
+                        </a>
+                      )}
+                    </div>
+                  ) : (shippingConfirmed || requiresCarrierConfirmation || accountNote || (!accountRequired && !tracksAutomatically(carrier.id))) && (
                     <p className="add-parcel-carrier__hint">{carrierHint}</p>
                   )}
                   {/* Amazon's app shares a parcel it delivers itself as a link Peek follows without the account. */}
-                  {accountNote && <p className="add-parcel-carrier__hint">{t('add.amazonShare')}</p>}
+                  {accountAdvice && <p className="add-parcel-carrier__hint">{t('add.amazonShare')}</p>}
                   {/* The apps import the reader's Amazon orders, this parcel's among them. */}
-                  {accountNote && <ShopImportOffer className="add-parcel-carrier__app" shop="amazon" spot="account" number={normalizedNumber} />}
+                  {accountAdvice && <ShopImportOffer className="add-parcel-carrier__app" shop="amazon" spot="account" number={normalizedNumber} />}
                   {unrecognizedNotice && <p className="add-parcel-carrier__hint" role="status">{t('add.unrecognized')}</p>}
                   {knownElsewhere && (
                     <div>
@@ -675,7 +708,7 @@ export function AddParcelSheet({
                       <button type="button" className="add-parcel-carrier__account-link" onClick={() => { setVerifiedCarrier(undefined); setLookupAttempt((attempt) => attempt + 1); }}>{t('add.amazonRetry')}</button>
                     </div>
                   )}
-                  {(accountNote || amazonUnavailable) && (
+                  {(accountAdvice || amazonUnavailable) && (
                     <a className="add-parcel-carrier__account-link" href={amazonOrdersUrl(normalizedNumber)} target="_blank" rel="noopener noreferrer">
                       {t('add.openAmazonOrders')}
                     </a>

@@ -271,6 +271,25 @@ describe('Import from shops', () => {
       expect((await post({ ...reading, number: 'n°?' })).status).toBe(400);
     });
 
+    it('checks a parcel Peek follows from Amazon\'s link again only for a number it doesn\'t hold yet, and keeps its updates', async () => {
+      const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyShopReading').mockResolvedValue(true);
+      const queue = vi.spyOn(SupabaseServiceClient.prototype, 'enqueueSyncJob').mockResolvedValue({ row: { id: 'job' }, queued: true });
+      const kept = [{ id: 'kept', text: 'Shipped', seen_at: '2026-12-11T09:00:00.000Z' }];
+      // The number it holds already, as the phone read it or as the parcel lists it, is written but not checked again.
+      stored({ tracking_number: 'AMZORDERTEST1', carrier: 'amazon-order', shop_site: 'amazon.fr', shop_number: 'FR9999999980', shop_updates: kept });
+      expect((await post({ ...reading, number: 'FR9999999980' })).status).toBe(200);
+      stored({ tracking_number: 'AMZORDERTEST1', carrier: 'amazon-order', shop_site: 'amazon.fr',
+        carrier_data: { delivery_tracking_number: 'FR9999999980' } });
+      expect((await post({ ...reading, number: 'FR9999999980' })).status).toBe(200);
+      expect(apply.mock.calls.map((call) => call[3].values)).toEqual([{ shop_number: 'FR9999999980' }, { shop_number: 'FR9999999980' }]);
+      expect(queue).not.toHaveBeenCalled();
+      // A reading with no update leaves those kept before.
+      stored({ tracking_number: 'AMZORDERTEST1', carrier: 'amazon-order', shop_site: 'amazon.fr', shop_updates: kept });
+      expect((await post({ site: reading.site, rulesVersion: reading.rulesVersion, number: 'FR9999999981' })).status).toBe(200);
+      expect(apply.mock.calls[2]![3].updates).toEqual(kept);
+      expect(queue).toHaveBeenCalledTimes(1);
+    });
+
     it('is refused for a parcel its carrier follows, one not added from a shop, and while its site is paused', async () => {
       const apply = vi.spyOn(SupabaseServiceClient.prototype, 'applyShopReading').mockResolvedValue(true);
       stored({ tracking_number: '6A12345678901', carrier: 'colissimo', shop_site: 'amazon.fr' });

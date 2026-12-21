@@ -9847,6 +9847,80 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 152,
+      "title": "Add: a number only Amazon's account follows that a parcel holds already, shown and opened per week",
+      "description": "Add's note that a parcel in Peek holds the typed number already, in place of Amazon's account note for a number only Amazon's account follows (as Import from shops lists Amazon's own number beside a share link): how many sessions it showed in, how many opened that parcel from it, and the share of the sessions shown that opened it, each week (from Monday, UTC) on the web, in the iPhone, iPad and Mac app and in the Android app. The apps count from their release that shows it. From Umami's add-existing-shown and add-existing-open events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 609,
+        "w": 24,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Opened of shown"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), sessions as (\n  select date_trunc('week', e.created_at)::date as week, s.platform, e.session_id,\n    bool_or(e.event_name = 'add-existing-shown') as shown,\n    bool_or(e.event_name = 'add-existing-open') as opened\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('add-existing-shown', 'add-existing-open')\n  group by 1, 2, 3\n)\nselect week as \"Week\", substr(platform, 3) as \"Platform\",\n  count(*) filter (where shown) as \"Sessions shown\",\n  count(*) filter (where opened) as \"Sessions that opened the parcel\",\n  round(100.0 * count(*) filter (where shown and opened) / nullif(count(*) filter (where shown), 0), 1) as \"Opened of shown\"\nfrom sessions\ngroup by week, platform\norder by week desc, platform"
+        }
+      ]
     }
   ]
 }

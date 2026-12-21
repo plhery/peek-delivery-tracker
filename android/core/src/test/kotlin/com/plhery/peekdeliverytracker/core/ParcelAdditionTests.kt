@@ -1,5 +1,6 @@
 package com.plhery.peekdeliverytracker.core
 
+import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggested
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionInputSuggestedField
 import com.plhery.peekdeliverytracker.core.api.CarrierDetectionRequest
@@ -445,6 +446,37 @@ class ParcelAdditionTests {
         assertNull(form.copy(verifiedCarrier = confirmed.verifiedCarrier!!.copy(trackingNumber = "DE4829173650")).currentVerification)
         // The demo asks Amazon nothing.
         assertNull(form.copy(demo = true).lookupTrackingNumber)
+    }
+
+    /**
+     * A number only an Amazon account follows that is in Peek already, as a parcel's own number or the delivery number
+     * the server lists for a parcel added by Amazon's share link, on the list or archived: Add says so and opens it.
+     */
+    @Test
+    fun anAmazonNumberOnlyAnAccountFollowsFindsTheParcelItIsAlready() {
+        val number = "FR9999999980"
+        val form = addition(number)
+        val accountOnly = form.copy(verifiedCarrier = CarrierDetectionResponse(number, CarrierDetectionResponseAmazonShippingStatus.NotFound, CarrierId.AmazonLogistics))
+        assertTrue(accountOnly.accountNote)
+        val other = ParcelLogicTestFixtures.makeParcel()
+        val shared = ParcelLogicTestFixtures.makeParcel(trackingNumber = "SYNTHSHARETOKEN0000000000000001").copy(
+            carrier = CarrierId.AmazonOrder, carrierData = CarrierData(deliveryCarrier = CarrierId.AmazonLogistics, deliveryTrackingNumber = "fr 9999999980"),
+        )
+        assertEquals(shared, accountOnly.trackedAlready(listOf(other, shared)))
+        val own = ParcelLogicTestFixtures.makeParcel(trackingNumber = "FR-9999999980").copy(carrier = CarrierId.AmazonLogistics)
+        assertEquals(own, accountOnly.trackedAlready(listOf(own)))
+        // Archived, it is found all the same, after one on the list.
+        val archived = own.copy(archivedAt = "2026-12-15T08:00:00Z")
+        assertEquals(archived, accountOnly.trackedAlready(listOf(archived)))
+        assertEquals(shared, accountOnly.trackedAlready(listOf(archived, shared)))
+        assertNull(accountOnly.trackedAlready(listOf(other)))
+        // Not while Amazon's answer is awaited, nor for a number Add takes.
+        assertNull(form.trackedAlready(listOf(own)))
+        val confirmed = form.copy(
+            verifiedCarrier = CarrierDetectionResponse(number, CarrierDetectionResponseAmazonShippingStatus.Available, CarrierId.AmazonShipping),
+        )
+        assertNull(confirmed.trackedAlready(listOf(own)))
+        assertNull(addition("1Z999AA10123456784").trackedAlready(listOf(other)))
     }
 
     @Test

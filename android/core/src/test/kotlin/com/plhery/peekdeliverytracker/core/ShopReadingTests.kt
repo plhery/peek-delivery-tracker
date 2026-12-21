@@ -633,7 +633,7 @@ class ShopReadingTests {
 
     /**
      * A parcel added by Amazon's share link that the share page says an outside carrier has, with no number yet, waits
-     * for it: a read opens its Track page again, and gives the server the number it shows, the shop's own never.
+     * for it: a read opens its Track page again, and gives the server the number it shows.
      */
     @Test
     fun aParcelAddedByItsShareLinkWaitsForTheOutsideCarriersNumber() {
@@ -670,7 +670,7 @@ class ShopReadingTests {
             shopNumberRequest("cp 1234-5678 fr", null, "amazon.fr", "2026-12-13.2", readAt))
         assertNull(shopNumberRequest(null, null, "amazon.fr", "2026-12-13.2", readAt))
         assertNull(shopNumberRequest("AB1", null, "amazon.fr", "2026-12-13.2", readAt))
-        assertNull(shopNumberRequest(pick.number, pick.copy(byShop = true), "amazon.fr", "2026-12-13.2", readAt))
+        assertNull(shopNumberRequest("A".repeat(41), null, "amazon.fr", "2026-12-13.2", readAt))
     }
 
     /**
@@ -713,15 +713,115 @@ class ShopReadingTests {
                 "{\"at\":\"2026-12-14T09:05:00+01:00\",\"text\":\"Colis expédié\",\"place\":null,\"stage\":\"in_transit\"}]")
         val pick = shopPickList(orders, readings(amazonDelivered, upsOutForDelivery, onItsWay), emptySet(), "Amazon", added).picks.single { it.key == lamp }
         assertTrue(pick.byShop)
+        // A parcel that takes no number (the server holds one) is sent the page's updates alone.
         val request = shopNumberRequest(pick.number, pick, "amazon.fr", "2026-12-13.2", readAt, waits = false)!!
         assertNull(request.number)
         assertEquals(listOf("Colis arrivé au centre de tri", "Colis expédié"), request.updates?.map { it.text })
         assertEquals(TrackingStage.InTransit, request.status?.stage)
-        // Amazon's own number is never given, though the parcel waited for an outside carrier's.
-        assertNull(shopNumberRequest("TBA312345678901", pick, "amazon.fr", "2026-12-13.2", readAt)!!.number)
+        assertNull(shopNumberRequest("FR9999999980", pick, "amazon.fr", "2026-12-13.2", readAt, waits = false)!!.number)
         // A page with no update, and no number to give, sends nothing.
         val quiet = shopPickList(orders, readings(amazonDelivered, upsOutForDelivery, notShipped), emptySet(), "Amazon", added).picks.single { it.key == lamp }
         assertNull(shopNumberRequest(null, quiet, "amazon.fr", "2026-12-13.2", readAt, waits = false))
+    }
+
+    /**
+     * A parcel added by Amazon's share link and still to come takes the number its Track page shows while the server holds
+     * none, whoever's it is: an outside carrier's, or Amazon's own where Amazon delivers it itself, which the server lists
+     * as its delivery number. Not once it holds one, nor where the server followed the parcel to another carrier.
+     */
+    @Test
+    fun aParcelAddedByItsShareLinkTakesTheNumberItsTrackPageShowsWhoeversItIs() {
+        val id = UUID.fromString("00000000-0000-4000-8000-0000000000c1")
+        fun parcel(data: CarrierData?, stage: TrackingStage = TrackingStage.InTransit) =
+            makeParcel(id, events = listOf(event(id, stage, "2026-12-14T10:00:00Z")))
+                .copy(carrier = CarrierId.AmazonOrder, shop = ParcelShop(site = "amazon.fr"), carrierData = data)
+        val byAmazon = parcel(CarrierData(deliveryCarrier = CarrierId.AmazonLogistics))
+        assertTrue(byAmazon.takesShopNumber)
+        assertFalse(byAmazon.waitsForShopNumber)
+        val colisPrive = parcel(CarrierData(deliveryCarrier = CarrierId.ColisPrive))
+        assertTrue(colisPrive.takesShopNumber)
+        assertTrue(colisPrive.waitsForShopNumber)
+        assertTrue(parcel(CarrierData()).takesShopNumber)
+        assertTrue(parcel(null).takesShopNumber)
+        assertTrue(parcel(CarrierData(deliveryCarrier = CarrierId.AmazonLogistics, deliveryTrackingNumber = "")).takesShopNumber)
+        assertFalse(parcel(CarrierData(deliveryCarrier = CarrierId.AmazonLogistics, deliveryTrackingNumber = "FR9999999980")).takesShopNumber)
+        assertFalse(parcel(CarrierData(deliveryCarrier = CarrierId.ColisPrive, originalCarrier = CarrierId.AmazonOrder)).takesShopNumber)
+        assertFalse(parcel(CarrierData(), stage = TrackingStage.Delivered).takesShopNumber)
+        assertFalse(byAmazon.copy(archivedAt = "2026-12-15T08:00:00Z").takesShopNumber)
+        assertFalse(byAmazon.copy(carrier = CarrierId.AmazonLogistics).takesShopNumber)
+
+        val lamp = trackPages(orders)[2].key
+        val other = UUID.fromString("00000000-0000-4000-8000-0000000000c2")
+        val numbered = parcel(CarrierData(deliveryCarrier = CarrierId.AmazonLogistics, deliveryTrackingNumber = "FR9999999980")).copy(id = other)
+        val added = mapOf(lamp to ShopImport(parcel = id.toString()), "x/" to ShopImport(parcel = other.toString()))
+        assertEquals(mapOf(lamp to id), shopNumberTakes(added, listOf(byAmazon, numbered)))
+        assertEquals(emptyMap<String, UUID>(), shopNumberWaits(added, listOf(byAmazon, numbered)))
+        assertEquals(mapOf(lamp to id, "x/" to other), shopPageReads(added, listOf(byAmazon, numbered)))
+
+        // Amazon's Track page names Amazon as the carrier, with its own number: it goes with the page's updates.
+        val readAt = Instant.parse("2026-12-15T09:00:00Z")
+        val byShop = notShipped.replace("\"stage\":\"registered\"", "\"stage\":\"in_transit\"")
+            .replace("\"number\":null,\"carrier\":null", "\"number\":\"FR 9999999980\",\"carrier\":\"Amazon\"")
+            .replace("\"updates\":[]", "\"updates\":[{\"at\":\"2026-12-14T09:05:00+01:00\",\"text\":\"Colis expédié\",\"place\":null,\"stage\":\"in_transit\"}]")
+        val pick = shopPickList(orders, readings(amazonDelivered, upsOutForDelivery, byShop), emptySet(), "Amazon", added).picks.single { it.key == lamp }
+        assertTrue(pick.byShop)
+        assertEquals("FR9999999980", pick.number)
+        val request = shopNumberRequest(pick.number, pick, "amazon.fr", "2026-12-13.2", readAt, waits = true)!!
+        assertEquals("FR9999999980", request.number)
+        assertEquals(listOf("Colis expédié"), request.updates?.map { it.text })
+        // Once the server holds a number, the page's updates go alone.
+        assertNull(shopNumberRequest(pick.number, pick, "amazon.fr", "2026-12-13.2", readAt, waits = false)!!.number)
+        // An outside carrier's number goes as before.
+        val outside = pick.copy(byShop = false, carrier = "Colis Privé", number = "12345678901234567")
+        assertEquals("12345678901234567", shopNumberRequest(outside.number, outside, "amazon.fr", "2026-12-13.2", readAt)!!.number)
+    }
+
+    /**
+     * An order kept in Peek elsewhere (by the assistant, another device) under the shop's order number takes the first
+     * package of the list's order of that number that ships, rather than the read adding it as a parcel beside it: the
+     * same number written as capitals, letters and digits only, of the same shop or none, and not archived.
+     */
+    @Test
+    fun anOrderKeptElsewhereUnderTheShopsOrderNumberTakesItsShippedPackage() {
+        val mat = "402-1234567-1234567"
+        val shipped = ShopReaderOrder(
+            order = mat, placed = "2026-12-14", items = listOf("Tapis de yoga"), nothing = false,
+            packages = listOf(
+                ShopReaderPackage(
+                    order = mat, shipment = "SynthShip09", index = "0",
+                    track = "https://www.amazon.fr/progress-tracker/package?orderId=$mat&shipmentId=SynthShip09&packageIndex=0",
+                    number = "1Z999AA10123456784", carrier = "UPS", stage = "in_transit",
+                ),
+            ),
+        )
+        val list = shopPickList(orders + shipped, read, emptySet(), "Amazon")
+        val id = UUID.fromString("00000000-0000-4000-8000-0000000000d1")
+        val other = UUID.fromString("00000000-0000-4000-8000-0000000000d2")
+        fun kept(number: String?, shop: String? = "Amazon", archived: String? = null, order: UUID = id) = ParcelOrder(
+            id = order, label = "Tapis de yoga", createdAt = "2026-12-14T10:00:00Z", fromShop = shop?.let { FromShop(name = it) },
+            shopOrder = number, archivedAt = archived,
+        )
+        val byNumber = shopKeptByNumber(list, listOf(kept(mat)), "Amazon")
+        assertEquals(mapOf(shopOrderKey(mat) to id), byNumber)
+        assertEquals(listOf("$mat/SynthShip09/0" to id), shopNumbering(list, byNumber).map { it.first.key to it.third })
+        // The same number written otherwise, an order of no shop, or the shop's name in other capitals.
+        assertEquals(byNumber, shopKeptByNumber(list, listOf(kept(" 402 1234567 1234567 ")), "Amazon"))
+        assertEquals(byNumber, shopKeptByNumber(list, listOf(kept(mat, shop = null)), "Amazon"))
+        assertEquals(byNumber, shopKeptByNumber(list, listOf(kept(mat, shop = "AMAZON")), "Amazon"))
+        // Another shop's order, an archived one, one without the shop's number or with another: none.
+        assertEquals(emptyMap<String, UUID>(), shopKeptByNumber(list, listOf(kept(mat, shop = "Fnac")), "Amazon"))
+        assertEquals(emptyMap<String, UUID>(), shopKeptByNumber(list, listOf(kept(mat, archived = "2026-12-15T08:00:00Z")), "Amazon"))
+        assertEquals(emptyMap<String, UUID>(), shopKeptByNumber(list, listOf(kept(null)), "Amazon"))
+        assertEquals(emptyMap<String, UUID>(), shopKeptByNumber(list, listOf(kept("402-1234567-7654321")), "Amazon"))
+        // An order kept already, under any line, isn't put under another; nor is a line kept already given another order.
+        val fromLine = mapOf("$mat/SynthShip09/0" to id)
+        assertEquals(fromLine, shopKeptByNumber(list, listOf(kept(mat)), "Amazon", fromLine))
+        val keptAlready = mapOf(shopOrderKey(mat) to other)
+        assertEquals(keptAlready, shopKeptByNumber(list, listOf(kept(mat)), "Amazon", keptAlready))
+        // Two orders of the list each take their own.
+        val kettle = "402-0000000-0000001"
+        val both = shopKeptByNumber(list, listOf(kept(mat), kept(kettle, order = other)), "Amazon")
+        assertEquals(mapOf(shopOrderKey(mat) to id, shopOrderKey(kettle) to other), both)
     }
 
     @Test

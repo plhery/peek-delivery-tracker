@@ -176,7 +176,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         var added: [String: ShopImport] = [:]
         /// The orders kept without a number, waiting for one.
         var waiting: [ParcelOrder] = []
-        /// The site's lines added as parcels that wait for their carrier's number, by key (`ShopReading.numberWaits`).
+        /// The site's lines added as parcels that take the number their Track pages show, by key (`ShopReading.numberWaits`).
         var numberWaits: [String: UUID] = [:]
         /// The site's lines added as parcels by their share links that are still to come, by key (`ShopReading.pageReads`).
         var pageReads: [String: UUID] = [:]
@@ -227,7 +227,7 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
         let pages = opened.count
         // A parcel added by its share link and still to come has its Track page read again: the server shows what it
-        // says, and takes the number it shows where an outside carrier has the parcel now.
+        // says, and takes the number it shows until it lists one.
         let pageReads = holding.pageReads.merging(holding.numberWaits) { read, _ in read }
         let settled = ShopReading.settled(holding.added, followed: Set(holding.followed.values))
             .subtracting(pageReads.keys)
@@ -372,13 +372,18 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
         }
     }
 
-    /// Gives the orders kept without a number from earlier lists, and still waiting, the first number their packages
-    /// show (`ShopReading.numbering`): each becomes that parcel, counted (`shop-import-numbered`, by site), and leaves
-    /// the list as Already in Peek. One that can't be numbered waits for the next read.
+    /// Gives the orders kept without a number from earlier lists, or kept elsewhere under the shop's number for the
+    /// order (`ShopReading.keptByNumber`), and still waiting, the first number their packages show
+    /// (`ShopReading.numbering`): each becomes that parcel, counted (`shop-import-numbered`, by site), and leaves the
+    /// list as Already in Peek. One that can't be numbered waits for the next read.
     private func number(_ list: ShopPickList, _ holding: Holding, _ adder: Adder) async {
         var kept: [String: UUID] = [:]
         for (key, line) in holding.added {
             if let id = line.order, holding.waiting.contains(where: { $0.id == id }) { kept[key] = id }
+        }
+        for (key, id) in ShopReading.keptByNumber(list, waiting: holding.waiting, shop: rules.name)
+        where kept[key] == nil && !kept.values.contains(id) {
+            kept[key] = id
         }
         for (pick, order, id) in ShopReading.numbering(list, kept: kept) {
             numbering.insert(pick.key)
@@ -391,9 +396,9 @@ final class ShopRead: ObservableObject, Identifiable, ShopPageOwner {
     }
 
     /// Sends each parcel of `reads` (by line), added by its share link and still to come, what its Track page said:
-    /// Peek's server shows its updates among the parcel's. One that waits for its carrier's number (`waiting`) is given
-    /// the one its Track page shows, else its line of the orders page (`orders`): the server asks that carrier with it at
-    /// once, and follows the parcel there once it has scanned it. Counted as the server takes it
+    /// Peek's server shows its updates among the parcel's. One that takes a number (`waiting`) is given the one its Track
+    /// page shows, else its line of the orders page (`orders`): the server asks an outside carrier with it at once, and
+    /// follows the parcel there once it has scanned it, or lists the shop's own beside the link. Counted as the server takes it
     /// (`shop-import-share-numbered` with a number, else `shop-import-share-read`, by site); one that doesn't reach the
     /// server waits for the next read.
     private func sendShared(_ list: ShopPickList, _ orders: [ShopReaderOrder], _ reads: [String: UUID],

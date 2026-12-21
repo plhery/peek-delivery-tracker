@@ -532,6 +532,21 @@ data class ParcelAddition(
         }
 
     /**
+     * The parcel of [parcels], on the list or archived, that a number only an Amazon account follows ([accountNote]) is
+     * already: by its own number, or by the delivery number the server lists for it (`delivery_tracking_number`, Amazon's
+     * own for a parcel added by its share link), compared as capitals, letters and digits only; one on the list before
+     * one archived. Add then says the parcel is tracked already and opens it, in place of the account's note and ways.
+     * None for any other number.
+     */
+    fun trackedAlready(parcels: List<Parcel>): Parcel? {
+        if (!accountNote) return null
+        val number = shopNumber(parsed.trackingNumber).takeIf { it.isNotEmpty() } ?: return null
+        return parcels.filter { parcel ->
+            shopNumber(parcel.trackingNumber) == number || parcel.carrierData?.deliveryTrackingNumber?.let(::shopNumber) == number
+        }.minByOrNull { it.isArchived }
+    }
+
+    /**
      * For a carrier picked by hand that the number cannot belong to (a forwarder such as Asendia for a DPD number), the
      * carrier recognition found stays a hint.
      */

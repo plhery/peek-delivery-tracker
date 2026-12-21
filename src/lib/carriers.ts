@@ -300,6 +300,33 @@ function namedDelivery(parcel: Parameters<typeof displayedCarrierId>[0] & NamedD
   return { carrier, number: number && number !== parcel.trackingNumber ? number : undefined };
 }
 
+/** A parcel's numbers that Add knows it by (`parcelNumbers`). */
+interface HeldNumbers {
+  id: string;
+  trackingNumber: string;
+  activeTrackingNumber?: string;
+  originalTrackingNumber?: string;
+  deliveryTrackingNumber?: string;
+  canonicalTrackingNumber?: string;
+}
+
+/**
+ * The parcels by each number they go by, as `normalizeTrackingNumber` writes it: their own, the carrier's they were
+ * handed to and the one they were added under, the number the carrier named as delivering gave them, and the one their
+ * carrier tracks them by. The first parcel listed keeps a number two share.
+ */
+export function parcelNumbers(parcels: readonly HeldNumbers[]): Map<string, string> {
+  const held = new Map<string, string>();
+  for (const parcel of parcels) {
+    for (const number of [parcel.trackingNumber, parcel.activeTrackingNumber, parcel.originalTrackingNumber,
+      parcel.deliveryTrackingNumber, parcel.canonicalTrackingNumber]) {
+      const key = number ? normalizeTrackingNumber(number) : '';
+      if (key && !held.has(key)) held.set(key, parcel.id);
+    }
+  }
+  return held;
+}
+
 /** Who delivers when it isn't the carrier shown: the one the parcel was handed to, else the one its carrier names. */
 export function deliveringCarrierId(parcel: Parameters<typeof namedDelivery>[0]): CarrierId | null {
   const active = activeTrackingCarrierId(parcel);

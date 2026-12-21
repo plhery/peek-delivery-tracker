@@ -23,7 +23,11 @@ import com.plhery.peekdeliverytracker.core.ShopConnections
 import com.plhery.peekdeliverytracker.core.ShopImports
 import com.plhery.peekdeliverytracker.core.api.OrderStage
 import com.plhery.peekdeliverytracker.core.SHOP_SHARED
+import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierId
+import com.plhery.peekdeliverytracker.core.api.FromShop
+import com.plhery.peekdeliverytracker.core.api.ParcelOrder
+import com.plhery.peekdeliverytracker.core.api.ShopId
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcel
 import com.plhery.peekdeliverytracker.core.api.ShopLinkParcelConfidence
 import com.plhery.peekdeliverytracker.core.api.ShopLinkResponse
@@ -40,6 +44,7 @@ import com.plhery.peekdeliverytracker.ui.deliveries.FakeDeliveries
 import com.plhery.peekdeliverytracker.ui.deliveries.GUEST_SHOP_OWNER
 import com.plhery.peekdeliverytracker.ui.deliveries.LocalDeliveriesState
 import com.plhery.peekdeliverytracker.ui.deliveries.MemoryDefaults
+import com.plhery.peekdeliverytracker.ui.deliveries.ParcelOrderFixtures
 import com.plhery.peekdeliverytracker.ui.deliveries.waitsForMaps
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.AMAZON_NUMBER
 import com.plhery.peekdeliverytracker.ui.settings.FakeShop.CARRIER_NUMBER
@@ -426,7 +431,8 @@ class ShopReadTest {
 
     /**
      * The tea, added by its share link, is still to come: the next read opens its Track page again and sends what it
-     * said, which the server shows among the parcel's updates, without Amazon's own number; counted.
+     * said, which the server shows among the parcel's updates, with Amazon's own number, which the server lists as the
+     * parcel's delivery number; counted. Once the server holds it, a read sends the page's updates alone.
      */
     @Test
     fun aParcelAddedByItsShareLinkIsSentWhatItsTrackPageSaysAtTheNextRead() {
@@ -446,10 +452,48 @@ class ShopReadTest {
         val byLink = source.parcels.value.single { it.trackingUrl == SHARE_URL }.id
         val (id, reading) = source.shopImportFake.readings.single()
         assertEquals(byLink, id)
-        assertNull(reading.number)
+        assertEquals(AMAZON_NUMBER, reading.number)
         assertEquals(1, reading.updates?.size)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-share-numbered"))
+        assertTrue(counted("shop-import-share-read").isEmpty())
+
+        // The server lists it as the tea's delivery number.
+        source.parcels.value = source.parcels.value.map {
+            if (it.id == byLink) it.copy(carrierData = CarrierData(deliveryCarrier = CarrierId.AmazonLogistics, deliveryTrackingNumber = AMAZON_NUMBER)) else it
+        }
+        press(SHOP_READ_DONE)
+        tap(SHOP_IMPORT_READ_NOW)
+        repeat(10) { settle() }
+        val (again, updates) = source.shopImportFake.readings.last()
+        assertEquals(2, source.shopImportFake.readings.size)
+        assertEquals(byLink, again)
+        assertNull(updates.number)
+        assertEquals(1, updates.updates?.size)
         assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-share-read"))
-        assertTrue(counted("shop-import-share-numbered").isEmpty())
+    }
+
+    /**
+     * The kettle's order was kept elsewhere (by the assistant, another device) under Amazon's order number, written
+     * otherwise: the read gives it the number of its first package shipped, which becomes that order with its name,
+     * counted, rather than a parcel beside it. The tea, the order's other package, is added by itself.
+     */
+    @Test
+    fun anOrderKeptElsewhereUnderItsOrderNumberTakesItsShippedPackage() {
+        val kept = ParcelOrder(
+            id = UUID(0, 50), label = "Kettle for the office", createdAt = ParcelOrderFixtures.CREATED_AT,
+            fromShop = FromShop(id = ShopId.Amazon, name = "Amazon"), shopOrder = "171 0000001 0000001",
+        )
+        read(FakeShop.pages()) {
+            parcelOrdersClient.orders = listOf(kept)
+            addedStatus = { if (it == AMAZON_NUMBER) SyncStatus.Unsupported else SyncStatus.Pending }
+        }
+        assertEquals(listOf(CARRIER_NUMBER, AMAZON_NUMBER), source.additions.map { it.trackingNumber })
+        val numbered = source.additions.first()
+        assertEquals(kept.id, numbered.order)
+        assertEquals("Kettle for the office", numbered.label)
+        assertNull(source.additions.last().order)
+        assertEquals(listOf<String?>("amazon.fr"), counted("shop-import-numbered"))
+        assertEquals(List<String?>(2) { "amazon.fr" }, counted("shop-import-auto-add"))
     }
 
     /** The shop gives no link: counted, and the read adds the tea by its number, followed from the phone. */

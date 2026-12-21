@@ -85,7 +85,9 @@ are virtual names, never real URLs.
   usage dashboard's "Order-number notes" table counts them by shop, with what the session did
   next. Add's note that it doesn't recognize an ID of letters alone counts `add-unrecognized-shown`
   once per ID as it shows, and `parcel-add-unrecognized` as such an ID is added, on the web and in
-  both apps.
+  both apps. Add's note that a parcel in Peek holds a number only Amazon's account follows already
+  (in place of Amazon's account note) counts `add-existing-shown` once per number as it shows, and
+  `add-existing-open` as it opens that parcel, on the web and in both apps.
   A guest's list and a link's page count the same events as an account's: the list refreshed by its button or a
   pull (`parcels-refresh`, outcome `error` when it fails), a parcel's Check now (`parcel-refresh`), a card swiped
   away (`parcel-archive`) and brought back by its Undo (`parcel-restore`), a rename, the carrier's support opened

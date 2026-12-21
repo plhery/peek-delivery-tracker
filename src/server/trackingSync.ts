@@ -14,6 +14,7 @@ import { DateTime } from 'luxon';
 import { STAGES } from '../generated/apiContract';
 import { normalizeCarrierResult, type CarrierResult } from 'universal-parcel-scraper';
 import { deliveryHandoff, hasDirectHandoffAdapter, noHistoryHandoff, type DeliveryHandoff } from 'universal-parcel-scraper';
+import { detectCarrierMatch } from 'universal-parcel-scraper';
 import {
   activeRequirements,
   AUTOMATIC_CARRIER_IDS,
@@ -4925,13 +4926,21 @@ function providerIdentification(
 }
 
 /**
- * `result` with the carrier's number the phone read on the shop's page for a parcel followed from Amazon's share link
- * (`shop_number`, shopImport/readings.ts): the shared page names the carrier that delivers it but never its number, so
- * the number makes that carrier the parcel's delivery partner, asked as any other and following it once it scans.
+ * `result` with the number the phone read on the shop's page for a parcel followed from Amazon's share link
+ * (`shop_number`, shopImport/readings.ts). The shared page names the outside carrier that delivers it but never its
+ * number, so the number makes that carrier the parcel's delivery partner, asked as any other and following it once it
+ * scans. Where the page names none, the number's shape names its carrier (Amazon Logistics for a package Amazon
+ * delivers itself), and the parcel lists it beside the link. A number only Amazon's account follows is never given to
+ * the outside carrier a page names.
  */
 function withShopNumber<T extends CarrierResult | JsonObject>(result: T, parcel: JsonObject, carrierId: string): T {
   const number = parcel.shop_number;
   if (carrierId !== 'amazon-order' || typeof number !== 'string' || !number || result.delivery_tracking_number) return result;
+  const match = detectCarrierMatch(number);
+  const shaped = match.confidence === 'high' && match.carrier !== 'unknown' ? match.carrier : null;
+  const named = typeof result.delivery_carrier === 'string' && result.delivery_carrier ? result.delivery_carrier : null;
+  if (!named) return { ...result, delivery_tracking_number: number, ...shaped ? { delivery_carrier: shaped } : {} };
+  if (shaped && shaped !== named && requiresAmazonAccount(shaped, number)) return result;
   return { ...result, delivery_tracking_number: number };
 }
 

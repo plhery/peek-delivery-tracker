@@ -282,7 +282,8 @@ const val SHOP_WAIT_DAYS = 14L
  * Whether a read asks the shop for the share link of a package whose Track page it read ([parcel], by [key]): one still
  * to come, shipped or not, not in Peek yet, that the shop delivers itself ([shop] being its name) or whose page names no
  * carrier's number yet, so that only the phone could follow it. Peek's server follows it from its share link: it sees
- * the package ship, and the outside carrier that takes it, whose number a later read gives it ([waitsForShopNumber]).
+ * the package ship, and the outside carrier that takes it, whose number a later read gives it, or the shop's own
+ * ([takesShopNumber]).
  */
 fun shopShares(parcel: ShopReaderParcel, key: String, shop: String, inPeek: Set<String>, added: Map<String, ShopImport>): Boolean {
     if (added[key]?.parcel != null || parcel.trackingStage in ENDED) return false
@@ -316,10 +317,22 @@ val Parcel.waitsForShopNumber: Boolean
     }
 
 /**
+ * Whether [this], a parcel added from a shop by its share link ([readsShopPage]), takes the number its Track page shows,
+ * whoever's it is: the outside carrier's that the share page names but never numbers, or the shop's own where it
+ * delivers the parcel itself. The server holds no delivery number for it yet (`delivery_tracking_number`), nor followed
+ * the parcel to another carrier. A read gives the server the number ([shopNumberRequest]).
+ */
+val Parcel.takesShopNumber: Boolean
+    get() = readsShopPage && carrierData?.deliveryTrackingNumber.isNullOrEmpty() && carrierData?.originalCarrier == null
+
+/**
  * The site's lines added as parcels that wait for their carrier's number ([waitsForShopNumber], among [parcels]), by
  * key: a read opens their Track pages again, though Peek follows them without the phone ([shopSettled]).
  */
 fun shopNumberWaits(added: Map<String, ShopImport>, parcels: List<Parcel>): Map<String, UUID> = shopLines(added, parcels) { it.waitsForShopNumber }
+
+/** The site's lines added as parcels that take the number their Track page shows ([takesShopNumber], among [parcels]), by key. */
+fun shopNumberTakes(added: Map<String, ShopImport>, parcels: List<Parcel>): Map<String, UUID> = shopLines(added, parcels) { it.takesShopNumber }
 
 /**
  * The site's lines added as parcels by their share links that are still to come ([readsShopPage], among [parcels]), by
@@ -334,9 +347,10 @@ private fun shopLines(added: Map<String, ShopImport>, parcels: List<Parcel>, kep
 
 /**
  * What a read tells the server of a parcel added by its share link that is still to come ([readsShopPage]): what its
- * Track page said where it was read ([pick]), with its updates, and, where the parcel [waits] for its carrier's number
- * ([waitsForShopNumber]), the [number] its Track page or its orders page shows, unless the page names the shop as its
- * carrier. Null where it has neither a number the server takes nor an update.
+ * Track page said where it was read ([pick]), with its updates, and, where the parcel [waits] for a number
+ * ([takesShopNumber]), the [number] its Track page or its orders page shows, of 4 to 40 letters and digits: an outside
+ * carrier's, or the shop's own where the page names the shop as its carrier, which the server lists as the parcel's
+ * delivery number. Null where it has neither a number the server takes nor an update.
  */
 fun shopNumberRequest(
     number: String?,
@@ -346,7 +360,7 @@ fun shopNumberRequest(
     readAt: Instant,
     waits: Boolean = true,
 ): ShopReadingRequest? {
-    val written = number?.takeIf { waits && pick?.byShop != true }?.let(::shopNumber)?.takeIf { it.length in 4..40 }
+    val written = number?.takeIf { waits }?.let(::shopNumber)?.takeIf { it.length in 4..40 }
     val read = pick?.let { shopReadingRequest(it, site, rulesVersion, readAt) }
     if (written == null) return read?.takeIf { it.updates.orEmpty().isNotEmpty() }
     return (read ?: ShopReadingRequest(site = site, rulesVersion = rulesVersion, readAt = readAt.toString())).copy(number = written)
@@ -576,6 +590,30 @@ fun shopNumbering(list: ShopPickList, kept: Map<String, UUID>): List<Triple<Shop
             Triple(pick, order, id)
         }
     }
+}
+
+/**
+ * [kept] (the order's id by the key of the line it was kept from, for the orders still waiting) with the orders of
+ * [list] that an order waiting in Peek ([waiting], not archived) holds under the same shop's order number, kept
+ * elsewhere (by the assistant, another device): the same number as capitals, letters and digits only, as the server
+ * compares them, of the same shop ([shop], its name) or none. Each is put under its order's own line ([shopOrderKey]),
+ * so the first package shipped gives that order its number ([shopNumbering]) rather than becoming a parcel beside it;
+ * never over a line kept already, nor an order kept already under another line.
+ */
+fun shopKeptByNumber(list: ShopPickList, waiting: List<ParcelOrder>, shop: String, kept: Map<String, UUID> = emptyMap()): Map<String, UUID> {
+    val result = kept.toMutableMap()
+    val open = waiting.filter { order ->
+        !order.isArchived && order.fromShop?.name?.let { fold(it) == fold(shop) } != false &&
+            order.shopOrder?.let(::shopNumber)?.isNotEmpty() == true
+    }
+    for (order in list.orders) {
+        val number = order.order?.let(::shopNumber)?.takeIf { it.isNotEmpty() } ?: continue
+        val key = shopOrderKey(order.order)
+        if (key in result) continue
+        val match = open.firstOrNull { it.shopOrder?.let(::shopNumber) == number && it.id !in result.values } ?: continue
+        result[key] = match.id
+    }
+    return result
 }
 
 /** A tracking number as the pick list compares it with Peek's: capitals, without spaces or dashes. */

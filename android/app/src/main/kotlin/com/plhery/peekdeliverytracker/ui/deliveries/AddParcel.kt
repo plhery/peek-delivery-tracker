@@ -308,6 +308,7 @@ internal class AddForm(
     unrecognizedShown: String? = null,
     shopImportShown: String? = null,
     waysShown: Boolean = false,
+    existingShown: String? = null,
 ) {
     var label by mutableStateOf(label)
     var trackingInput by mutableStateOf(trackingInput)
@@ -356,6 +357,9 @@ internal class AddForm(
 
     /** Whether Add's other ways were counted as they showed in this opening (`add-ways-shown`). */
     var waysShown = waysShown
+
+    /** The number whose parcel in Peek already was last counted as Add showed it (`add-existing-shown`). */
+    var existingShown = existingShown
 
     /**
      * The field's text as a paste, a scan, a share or a fill put it there, whose shop links are read at once; typed,
@@ -412,6 +416,7 @@ internal class AddForm(
                     it.unrecognizedShown ?: NONE,
                     it.shopImportShown ?: NONE,
                     it.waysShown,
+                    it.existingShown ?: NONE,
                 )
             },
             restore = {
@@ -438,6 +443,7 @@ internal class AddForm(
                     if (it.size > 29) kept(29) else null,
                     if (it.size > 30) kept(30) else null,
                     it.size > 31 && it[31] as Boolean,
+                    if (it.size > 32) kept(32) else null,
                 )
             },
         )
@@ -541,6 +547,15 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
         form.unrecognizedShown = number
         source.action("add-unrecognized-shown")
     }
+    // A number only Amazon's account follows that is a parcel in Peek already says so in place of Amazon's ways, counted
+    // once for each number as it shows.
+    val listed by source.parcels.collectAsState()
+    val existing = addition.trackedAlready(listed)?.id
+    LaunchedEffect(existing, number) {
+        if (existing == null || form.existingShown == number) return@LaunchedEffect
+        form.existingShown = number
+        source.action("add-existing-shown")
+    }
     // Amazon numbers are verified before they can be added, a moment after the number stops changing, given as typed
     // when it is asked, as the carriers' question is; once, through a window made again.
     val lookup = addition.lookupTrackingNumber
@@ -642,7 +657,6 @@ private fun AddParcelView(state: DeliveriesState, request: AddRequest, form: Add
     // With no number at all, an account, or a guest on this phone while it has room, keeps the order by its name until
     // the shop sends one (the web's `keepingOrder`); not where Add gives an order its number.
     // Both fields are then optional, and Add is off only while both are empty.
-    val listed by source.parcels.collectAsState()
     val ordersHere by source.parcelOrders.deviceFlow.collectAsState()
     val optionalNumber = !demo && request.order == null &&
         source.parcelOrders.keepsOrders(session.ordersOwner, parcels = listed.size, orders = ordersHere.size)
@@ -1464,7 +1478,8 @@ private fun TintedButton(text: AnnotatedString, onClick: () -> Unit, tag: String
  * `carrierFeedback`: the carrier line, and the number found in a link or a text, or the choice between several numbers;
  * how the carrier tracks, or what Amazon said; a carrier that knows the number better than the one picked by hand, or
  * that may have it with the postcode when the one picked refuses it; Amazon's check to ask again; and, where only an
- * account follows the parcel, Amazon's share, Import from Amazon where it is offered and Amazon's orders.
+ * account follows the parcel, Amazon's share, Import from Amazon where it is offered and Amazon's orders, or, where the
+ * parcel is in Peek already ([ParcelAddition.trackedAlready]), that it is, and a button that opens it.
  */
 @Composable
 private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, form: AddForm, actions: AddActions) {
@@ -1501,9 +1516,26 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
         } else {
             NumberChoice(state, addition, actions)
         }
-        addition.hint(localizer)?.let { Text(it, Modifier.testTag(ADD_HINT), color = colors.secondaryText, style = type.caption.sfLines()) }
+        // A number only Amazon's account follows that is a parcel in Peek already: that parcel, opened as a number in the
+        // box already is, in place of the account's note and ways.
+        val parcels by state.source.parcels.collectAsState()
+        val existing = addition.trackedAlready(parcels)
+        if (existing != null) {
+            Text(localized("add.alreadyExists"), Modifier.testTag(ADD_EXISTING), color = colors.secondaryText, style = type.caption.sfLines())
+            TintedButton(
+                AnnotatedString(localized("add.openExisting")),
+                {
+                    state.source.action("add-existing-open")
+                    state.openExisting(existing.id)
+                },
+                ADD_EXISTING_OPEN,
+            )
+        } else {
+            addition.hint(localizer)?.let { Text(it, Modifier.testTag(ADD_HINT), color = colors.secondaryText, style = type.caption.sfLines()) }
+        }
         // Amazon's app shares a parcel it delivers itself as a link Peek follows without the account.
-        if (addition.accountNote) {
+        val accountWays = addition.accountNote && existing == null
+        if (accountWays) {
             Text(localized("add.amazonShare"), Modifier.testTag(ADD_AMAZON_SHARE), color = colors.secondaryText, style = type.caption.sfLines())
             ShopImportOffer(state, form, OrderShop.Amazon.rawValue, addition.parsed.trackingNumber, SHOP_IMPORT_OFFER_ACCOUNT)
         }
@@ -1535,7 +1567,7 @@ private fun CarrierFeedback(state: DeliveriesState, addition: ParcelAddition, fo
                 ADD_AMAZON_RETRY,
             )
         }
-        if (addition.accountNote || addition.amazonCheckUnavailable) AmazonOrdersLink(addition.parsed.trackingNumber)
+        if (accountWays || addition.amazonCheckUnavailable) AmazonOrdersLink(addition.parsed.trackingNumber)
     }
 }
 
@@ -2510,6 +2542,8 @@ internal const val ADD_PHONE_DIGITS = "addParcel.phoneDigits"
 internal const val ADD_PHONE_DIGITS_PRIVATE = "addParcel.phoneDigitsPrivate"
 internal const val ADD_ERROR = "addParcel.error"
 internal const val ADD_OPEN_EXISTING = "addParcel.openExisting"
+internal const val ADD_EXISTING = "addParcel.existing"
+internal const val ADD_EXISTING_OPEN = "addParcel.existingOpen"
 internal const val ADD_PICKER = "addParcel.picker"
 internal const val ADD_PICKER_CANCEL = "addParcel.picker.cancel"
 

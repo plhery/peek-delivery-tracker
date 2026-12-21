@@ -5,7 +5,7 @@ import { HttpError, json, noContent } from '../api';
 import { wakeSyncWorker } from '../background';
 import { recordShopImportRead, recordShopImportReading, recordShopImportSettings } from '../metrics';
 import { appBuild, appPlatform, type NativePlatform } from '../nativeVerification';
-import type { JsonObject } from '../types';
+import { isRecord, type JsonObject } from '../types';
 import type { ShopImportWho } from './access';
 import { keptShopUpdates, readShopReading, shopEventRows } from './readings';
 import { SHOP_RULES_SCHEMA, servedShopRules, shopRulesTag, shopSiteEnabled, siteShop, type ShopRules } from './rules';
@@ -104,8 +104,9 @@ export interface CheckedShopReading {
   follow: ShopFollow;
   write: ShopReadingWrite;
   /**
-   * The carrier's number the reading gives a parcel the server follows from a share link: once written, the parcel is
-   * checked at once, which asks that carrier with it. The apps send it while the parcel shows no delivery number.
+   * The number the reading gives a parcel the server follows from a share link, where the parcel doesn't hold it yet:
+   * once written, the parcel is checked at once, which asks that carrier with it, or lists it where only the shop's
+   * account follows it. The apps send it while the parcel shows no delivery number.
    */
   number: string | null;
   /** Counts how the write ended: stored, or not found when the parcel went in between. */
@@ -136,8 +137,10 @@ export function checkedShopReading(parcel: JsonObject | null, settings: ShopImpo
     throw new HttpError(409, 'Import from that site is paused', undefined, { code: 'shop_paused' });
   }
   const reading = readShopReading(body, rules, site);
-  // Only a parcel the server follows from a share link takes a number.
+  // Only a parcel the server follows from a share link takes a number, checked at once where it is new to the parcel.
   const number = follow === 'server' ? reading.number : null;
+  const listed = isRecord(parcel.carrier_data) ? parcel.carrier_data.delivery_tracking_number : null;
+  const fresh = number && number !== parcel.shop_number && number !== listed ? number : null;
   const write: ShopReadingWrite = follow === 'phone' ? {
     readAt: reading.readAt,
     values: {
@@ -151,7 +154,7 @@ export function checkedShopReading(parcel: JsonObject | null, settings: ShopImpo
     readAt: reading.readAt, values: number ? { shop_number: number } : {}, events: [],
     updates: keptShopUpdates(reading, parcel.shop_updates) as unknown as Array<Record<string, string>>,
   };
-  return { rules, site, follow, write, number, count: (outcome) => recordShopImportReading(rules.shop, site, follow, outcome, who) };
+  return { rules, site, follow, write, number: fresh, count: (outcome) => recordShopImportReading(rules.shop, site, follow, outcome, who) };
 }
 
 /**

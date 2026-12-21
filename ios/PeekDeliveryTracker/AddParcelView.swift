@@ -75,6 +75,8 @@ struct AddParcelView: View {
     @State private var asTyped: String?
     /// The ID no carrier recognises whose note was last counted as it showed (`add-unrecognized-shown`).
     @State private var unrecognizedShown: String?
+    /// The number a parcel in Peek holds whose note was last counted as it showed (`add-existing-shown`).
+    @State private var existingShown: String?
     /// The number chosen among several in one text.
     @State private var pick: String?
     /// The number and spot Import from shops' offer was last counted for as it showed (`shop-import-offer-shown`).
@@ -598,6 +600,7 @@ struct AddParcelView: View {
     private var carrierFeedback: some View {
         let definition = catalog.info(for: resolvedCarrier, language: localizer.language)
         let automatic = catalog.tracksAutomatically(resolvedCarrier)
+        let existing = accountNote ? existingParcelID : nil
 
         return VStack(alignment: .leading, spacing: 10) {
             if several.isEmpty {
@@ -615,8 +618,12 @@ struct AddParcelView: View {
                 numberChoice
             }
 
+            // A number only an Amazon account follows that a parcel in Peek holds already opens that parcel.
+            if let existing {
+                ExistingParcelNote(number: normalizedNumber, open: { openExisting(existing) }, shown: existingNoteShown)
+            }
             // A number only an Amazon account follows says first why Add stays off, then how to follow it all the same.
-            if shippingConfirmed || accountNote || (!automatic && !accountRequired) {
+            if existing == nil, shippingConfirmed || accountNote || (!automatic && !accountRequired) {
                 Text(localizer.text(shippingConfirmed ? (currentVerification?.amazonShippingStatus == .expired ? "add.amazonHistoryExpired" : "add.amazonShippingConfirmed") : accountNote ? "add.amazonAccountOnly" : catalog.trackingHintKey(for: resolvedCarrier), ["carrier": definition.displayName]))
                     .font(.caption)
                     .foregroundStyle(Brand.secondaryText)
@@ -671,12 +678,37 @@ struct AddParcelView: View {
                 }.font(.subheadline)
                 OutLink(url: CarrierCatalog.amazonOrdersURL(parsed.trackingNumber), key: "add.openAmazonOrders")
             }
-            if accountNote {
+            if accountNote, existing == nil {
                 shopImportOffer("amazon", spot: "account")
                 OutLink(url: CarrierCatalog.amazonOrdersURL(parsed.trackingNumber), key: "add.openAmazonOrders")
             }
         }
         .foregroundStyle(Brand.ink)
+    }
+
+    /// The parcel in Peek that holds a number only an Amazon account follows, as one of its own numbers or the delivery
+    /// number listed beside a share link (Import from shops reads it on Amazon's Track page). Its id only: Add's views are
+    /// built deep on the main thread's stack, and a whole parcel in their frames overflows it.
+    private var existingParcelID: UUID? {
+        guard accountRequired, !normalizedNumber.isEmpty else { return nil }
+        return store.parcels.first { parcel in
+            CarrierCatalog.normalize(parcel.carrierData?.deliveryTrackingNumber ?? "") == normalizedNumber
+                || parcel.trackingNumbers.contains { CarrierCatalog.normalize($0.number) == normalizedNumber }
+        }?.id
+    }
+
+    /// Add opens the parcel in Peek that holds the number, counted as it does (`add-existing-open`).
+    private func openExisting(_ id: UUID) {
+        DeliveryAnalytics.shared.action("add-existing-open")
+        dismiss()
+        onOpenParcel(id)
+    }
+
+    /// Counts the note for a number a parcel in Peek holds once for each number as it shows (`add-existing-shown`).
+    private func existingNoteShown() {
+        guard existingShown != normalizedNumber else { return }
+        existingShown = normalizedNumber
+        DeliveryAnalytics.shared.action("add-existing-shown")
     }
 
     /// Under each refusal of a number Amazon delivers itself: Amazon's app shares the parcel as a link Peek follows
@@ -2662,5 +2694,27 @@ struct AddWayChips: View {
                 .accessibilityIdentifier("add.ways.\(way.rawValue)")
             }
         }
+    }
+}
+
+/// In place of Amazon's account note, for a number a parcel in Peek holds already: says so, and opens that parcel. Its
+/// own view, so Add's notes don't nest one level deeper.
+private struct ExistingParcelNote: View {
+    @EnvironmentObject private var localizer: Localizer
+    let number: String
+    let open: () -> Void
+    let shown: () -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text(localizer.text("add.alreadyExists"))
+                .font(.caption)
+                .foregroundStyle(Brand.secondaryText)
+                .fixedSize(horizontal: false, vertical: true)
+            Button(localizer.text("add.openExisting"), action: open)
+                .font(.subheadline)
+                .accessibilityIdentifier("add.openExisting")
+        }
+        .task(id: number) { shown() }
     }
 }

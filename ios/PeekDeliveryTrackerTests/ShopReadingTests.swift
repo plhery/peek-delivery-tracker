@@ -442,9 +442,31 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertEqual(ShopReading.numbering(with, kept: [ShopReading.orderKey("402-0000000-0000002"): kept]).map(\.pick.key), [lamp])
     }
 
-    /// A parcel added by Amazon's share link that the share page says an outside carrier has, with no number yet, waits
-    /// for it: a read opens its Track page again, and gives the server the number it shows, the shop's own never.
-    func testAParcelAddedByItsShareLinkWaitsForTheOutsideCarriersNumber() throws {
+    /// An order the account keeps under the shop's number for it, from an assistant or another device, is numbered by
+    /// its package as one this device kept is: by its number in letters and digits, from that shop or none, still out.
+    func testAnOrderKeptElsewhereUnderTheShopsNumberIsNumberedByItsPackage() throws {
+        let lamp = ShopReading.trackPages(orders)[2].key
+        let shippedReadings = readings(Self.amazonDelivered, Self.upsOutForDelivery,
+                                       Self.notShipped.replacingOccurrences(of: #""stage":"registered""#, with: #""stage":"in_transit""#))
+        let list = ShopReading.pickList(orders, readings: shippedReadings, inPeek: [], shop: "Amazon", shares: [lamp: "https://amzn.eu/d/synthLink"])
+        let id = UUID(uuidString: "00000000-0000-4000-8000-0000000000c1")!
+        func order(_ number: String?, shop: String? = "Amazon", archived: Bool = false) -> ParcelOrder {
+            ParcelOrder(id: id, label: "Lampe et bougies", createdAt: "2026-12-12T10:00:00Z", fromShop: shop.map { FromShop(name: $0) },
+                        shopOrder: number, archivedAt: archived ? "2026-12-13T10:00:00Z" : nil)
+        }
+        let key = ShopReading.orderKey("402-0000000-0000002")
+        XCTAssertEqual(ShopReading.keptByNumber(list, waiting: [order("402 0000000 0000002")], shop: "Amazon"), [key: id])
+        XCTAssertEqual(ShopReading.keptByNumber(list, waiting: [order("402-0000000-0000002", shop: nil)], shop: "Amazon"), [key: id])
+        XCTAssertEqual(ShopReading.numbering(list, kept: ShopReading.keptByNumber(list, waiting: [order("40200000000000002")], shop: "Amazon"))
+            .map(\.pick.key), [lamp])
+        XCTAssertEqual(ShopReading.keptByNumber(list, waiting: [order("402-0000000-0000002", shop: "Temu")], shop: "Amazon"), [:])
+        XCTAssertEqual(ShopReading.keptByNumber(list, waiting: [order("402-0000000-0000002", archived: true)], shop: "Amazon"), [:])
+        XCTAssertEqual(ShopReading.keptByNumber(list, waiting: [order(nil), order("402-0000000-0000003")], shop: "Amazon"), [:])
+    }
+
+    /// A parcel added by Amazon's share link that the share page says an outside carrier has, with no number yet, takes
+    /// it: a read opens its Track page again, and gives the server the number it shows.
+    func testAParcelAddedByItsShareLinkTakesTheOutsideCarriersNumber() throws {
         let id = UUID(uuidString: "00000000-0000-4000-8000-0000000000a1")!
         func parcel(_ data: CarrierData, carrier: CarrierID = .amazonOrder, shop: ParcelShop? = ParcelShop(site: "amazon.fr")) -> Parcel {
             var parcel = Parcel(id: id, trackingNumber: "SYNTHSHARETOKEN0000000000000001", label: "Lampe", carrier: carrier,
@@ -455,17 +477,15 @@ final class ShopReadingTests: XCTestCase {
         }
         let laPoste = CarrierData(deliveryCarrier: .laPoste)
         let waits = parcel(laPoste)
-        XCTAssertTrue(waits.waitsForShopNumber)
+        XCTAssertTrue(waits.takesShopNumber)
         var numbered = laPoste
         numbered.deliveryTrackingNumber = "6A00000000014"
-        XCTAssertFalse(parcel(numbered).waitsForShopNumber)
+        XCTAssertFalse(parcel(numbered).takesShopNumber)
         var handedOver = laPoste
         handedOver.originalCarrier = .amazonOrder
-        XCTAssertFalse(parcel(handedOver).waitsForShopNumber)
-        XCTAssertFalse(parcel(CarrierData(deliveryCarrier: .amazonLogistics)).waitsForShopNumber)
-        XCTAssertFalse(parcel(CarrierData()).waitsForShopNumber)
-        XCTAssertFalse(parcel(laPoste, shop: nil).waitsForShopNumber)
-        XCTAssertFalse(parcel(laPoste, carrier: .laPoste).waitsForShopNumber)
+        XCTAssertFalse(parcel(handedOver).takesShopNumber)
+        XCTAssertFalse(parcel(laPoste, shop: nil).takesShopNumber)
+        XCTAssertFalse(parcel(laPoste, carrier: .laPoste).takesShopNumber)
 
         let lamp = ShopReading.trackPages(orders)[2].key
         let other = UUID(uuidString: "00000000-0000-4000-8000-0000000000a2")!
@@ -494,7 +514,7 @@ final class ShopReadingTests: XCTestCase {
 
     /// A parcel added by Amazon's share link that is still to come has its Track page read again, whoever delivers it:
     /// the share page says little of a package Amazon delivers itself, so the server is sent the updates the Track page
-    /// shows, without a number; one delivered, returned or archived isn't read again.
+    /// shows, and Amazon's own number until the server lists it; one delivered, returned or archived isn't read again.
     func testAParcelAddedByItsShareLinkStillToComeSendsWhatItsTrackPageSaid() throws {
         let id = UUID(uuidString: "00000000-0000-4000-8000-0000000000b1")!
         func parcel(_ data: CarrierData, carrier: CarrierID = .amazonOrder, stage: TrackingStage = .inTransit) -> Parcel {
@@ -507,7 +527,9 @@ final class ShopReadingTests: XCTestCase {
         }
         let byAmazon = parcel(CarrierData(deliveryCarrier: .amazonLogistics))
         XCTAssertTrue(byAmazon.readsShopPage)
-        XCTAssertFalse(byAmazon.waitsForShopNumber)
+        XCTAssertTrue(byAmazon.takesShopNumber)
+        XCTAssertTrue(parcel(CarrierData()).takesShopNumber)
+        XCTAssertFalse(parcel(CarrierData(deliveryCarrier: .amazonLogistics, deliveryTrackingNumber: "FR9999999980")).takesShopNumber)
         XCTAssertTrue(parcel(CarrierData()).readsShopPage)
         XCTAssertTrue(parcel(CarrierData(deliveryCarrier: .laPoste)).readsShopPage)
         XCTAssertFalse(parcel(CarrierData(), stage: .delivered).readsShopPage)
@@ -527,7 +549,7 @@ final class ShopReadingTests: XCTestCase {
         let added = [lamp: ShopImport(parcel: id), "x/": ShopImport(parcel: other)]
         let reads = ShopReading.pageReads(added, parcels: [byAmazon, delivered])
         XCTAssertEqual(reads, [lamp: id])
-        XCTAssertEqual(ShopReading.numberWaits(added, parcels: [byAmazon, delivered]), [:])
+        XCTAssertEqual(ShopReading.numberWaits(added, parcels: [byAmazon, delivered]), [lamp: id])
         // Its Track page is one more a read opens: two before, three now.
         XCTAssertEqual(ShopReading.trackPages(orders, settled: ShopReading.settled(added, followed: [])).count, 2)
         XCTAssertEqual(ShopReading.trackPages(orders, settled: ShopReading.settled(added, followed: []).subtracting(reads.keys)).count, 3)
@@ -544,9 +566,9 @@ final class ShopReadingTests: XCTestCase {
         XCTAssertNil(request.number)
         XCTAssertEqual(request.updates?.map(\.text), ["Colis arrivé au centre de tri", "Colis expédié"])
         XCTAssertEqual(request.status?.stage, .inTransit)
-        // Amazon's own number is never given, though the parcel waited for an outside carrier's.
-        XCTAssertNil(try XCTUnwrap(ShopReading.numberRequest("TBA312345678901", pick: pick, site: "amazon.fr", rulesVersion: "2026-12-13.2",
-                                                             readAt: readAt)).number)
+        // Amazon's own number goes with them while the parcel takes one.
+        XCTAssertEqual(try XCTUnwrap(ShopReading.numberRequest("TBA312345678901", pick: pick, site: "amazon.fr", rulesVersion: "2026-12-13.2",
+                                                               readAt: readAt)).number, "TBA312345678901")
         // A page with no update, and no number to give, sends nothing.
         let quiet = try XCTUnwrap(ShopReading.pickList(orders, readings: readings(Self.amazonDelivered, Self.upsOutForDelivery, Self.notShipped),
                                                        inPeek: [], shop: "Amazon", added: added).picks.first { $0.key == lamp })

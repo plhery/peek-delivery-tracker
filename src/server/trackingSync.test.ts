@@ -8147,6 +8147,36 @@ describe('TrackingSyncService', () => {
     expect(saved.carrier).toBe('amazon-order');
   });
 
+  it('lists Amazon\'s own number the phone read beside a share link, and gives none to an outside carrier', async () => {
+    const store = eventStore();
+    // A package Amazon delivers itself: its shared page names no carrier, and its Track page shows Amazon's own number.
+    // Numbers, links, wording and clocks are invented.
+    const shared: CarrierResult = { status: 'in_transit', current_stage: 'in_transit', current_stage_source: 'carrier_map',
+      last_status_text: 'Arriving today', provider_code: 'IN_TRANSIT', summary_only: true, last_update: null, events: [] };
+    const adapter = { fetch: vi.fn<(carrierId: string) => Promise<CarrierResult>>(async () => shared) };
+    let saved: JsonObject = { id: 'own-number', carrier: 'amazon-order', tracking_number: 'SYNTHSHARETOKEN2',
+      tracking_url: 'https://www.amazon.fr/progress-tracker/package/share/?unique=synthshare2', current_stage: 'in_transit',
+      created_at: '2026-12-20T15:00:00Z', one_off: true, shop_number: 'FR9999999980' };
+    const check = async (at: string) => {
+      await new TrackingSyncService(store.client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
+        .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
+      saved = { ...saved, ...store.client.applyTrackingSync.mock.calls.at(-1)![1] };
+      return saved.carrier_data as JsonObject;
+    };
+    // Amazon Logistics delivers it under that number, which only Amazon's account follows: no one else is asked.
+    let data = await check('2026-12-21T06:00:00Z');
+    expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['amazon-order']);
+    expect(data).toMatchObject({ delivery_carrier: 'amazon-logistics', delivery_tracking_number: 'FR9999999980' });
+    expect(data.delivery_probe).toBeUndefined();
+    expect(saved.carrier).toBe('amazon-order');
+    // Where the shared page names an outside carrier, Amazon's own number isn't that carrier's.
+    shared.delivery_carrier = 'colis-prive';
+    data = await check('2026-12-21T09:00:00Z');
+    expect(adapter.fetch.mock.calls.map((call) => call[0])).toEqual(['amazon-order', 'amazon-order']);
+    expect(data.delivery_carrier).toBe('colis-prive');
+    expect(data.delivery_tracking_number).toBeUndefined();
+  });
+
   it('asks the delivery carrier a provider names while the carrier the parcel is filed under does not know the number', async () => {
     vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['ParcelsApp'], carrier: null, tier: () => 'unknown', rank: () => 0 });
     const store = eventStore();

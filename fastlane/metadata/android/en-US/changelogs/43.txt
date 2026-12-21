@@ -1,0 +1,6 @@
+Parcels from Amazon share links show Amazon’s own number and updates.
+An order kept on another device takes its package once it ships.
+Adding an Amazon number already in Peek opens its parcel.
+A refresh marks each parcel as it checks it.
+A delivered parcel no longer turns back to in transit.
+An unknown number says a parcel from abroad can take days to appear.

@@ -3,7 +3,7 @@ title: HYWL csomagkövetés: Huiyi Logistics TRK-számok és skenek
 description: Kövesse HYWL (Huiyi Logistics, 汇一物流) csomagját Kínából: hogyan néznek ki a TRK-számok, mit jelentenek az angol és kínai skenek és kihez forduljon.
 slug: hywl-csomagkovetes
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 A Huiyi Logistics (HYWL, 汇一物流) a 深圳市汇一物流有限公司, egy sencseni székhelyű kínai logisztikai vállalat, amely webáruházak csomagjait szállítja külföldre. Ha egy üzlet HYWL-lel küldte a rendelését, a száma TRK és tizenkét további karakter, vagy négy betű, két számjegy, egy D, négy számjegy és négy betű: illessze be a fenti mezőbe. A HYWL saját nyomkövetője a weboldalán található kínai nyelven, a lépések pedig angolul, kínaiul vagy mindkét nyelven jelennek meg. A HYWL nem nevezi meg az Ön országában kézbesítő vállalatot.
@@ -33,8 +33,8 @@ A HYWL nyilvántartása minden lépéshez egy státuszt és egy szöveget rendel
 | `Picked Up` | A csomag már a HYWL-nél van. | „Received by carrier” |
 | `In Transit` | Minden a HYWL kínai felvételi pontjának elhagyásától az Ön országán belüli útig. | „In transit” |
 | `Customs` | Vámlépés. A Peek kódjában szereplők azt jelzik, hogy a kínai kiviteli vámkezelés lezárult. | „In transit” ezeknél, „At customs” minden másnál |
-| `Out for Delivery` | Kiszállítás alatt. | „Out for delivery” |
-| `Delivered` | Kézbesítve. | „Delivered” |
+| `Out for Delivery` | Kiszállítás alatt. | „In transit” |
+| `Delivered` | Kézbesítve. | „In transit” |
 
 A szövegek többet árulnak el. Abban a sorrendben, ahogyan egy csomag megkapja őket:
 
@@ -52,8 +52,8 @@ A szövegek többet árulnak el. Abban a sorrendben, ahogyan egy csomag megkapja
 | `Arrival at` | Megérkezett a célországba, amelynek kódja zárójelben szerepel. | „In transit” |
 | `邮件在该国内转运中` | A célországon belül mozog. | „In transit” |
 | `Arrival at Processing Center`, `Departure from Processing Center` | Feldolgozóközpontban az Ön országában, majd annak elhagyása, az Ön városával zárójelben. | „In transit” |
-| `Dispatching`, `出门投递` | Kiszállítás alatt. | „Out for delivery” |
-| `Delivered`, `已妥投` | Kézbesítve. | „Delivered” |
+| `Dispatching`, `出门投递` | Kiszállítás alatt. | „In transit” |
+| `Delivered`, `已妥投` | Kézbesítve. | „In transit” |
 
 **Helyszínek.** A HYWL lépései az Ön országában a városát és irányítószámát adják meg, az első lépés pedig egy várost és irodakódot. A Peek minden lépésnél csak a várost adja meg helyként, a lépés szövege viszont megtartja az irányítószámot és a „signed by” vagy 签收人 utáni nevet, ahogy a HYWL írja. A megosztott link a kézbesítést „Delivered” felirattal mutatja, és kihagyja a többi lépést, amely az Ön városát és irányítószámát nevezi meg.
 
@@ -61,7 +61,7 @@ A szövegek többet árulnak el. Abban a sorrendben, ahogyan egy csomag megkapja
 
 **Időpontok.** A HYWL nyomkövetője időzóna nélkül írja ki az időpontokat. Azok a lépések, amelyeknek helyszíne kínaiul szerepel, vagy Sencsen, Kanton, Tungkuan, Hujcsou illetve Hongkong, pekingi idő szerint értendők: télen az ottani 20:00 Londonban déli 12 óra, New Yorkban pedig reggel 7 óra.
 
-**Előre dátumozott lépések.** A HYWL nyomkövető oldala közli, hogy munkatársai belső háttérrendszerben hozzák létre a rendeléseket és kezelik azok követését. A nyilvántartás tartalmazhat a megtekintés pillanatánál későbbre dátumozott lépéseket, amelyeket a HYWL oldala ettől függetlenül megjelenít, olyan státusz alatt, amely szintén előrébb járhat. A Peek visszatart minden ilyen lépést a HYWL nyomkövetőjéről addig, amíg az ideje el nem múlik: a kínai lépéseket pekingi idő szerint, minden mást UTC-ként olvasva. A Peek a megtartott lépésekhez igazodik, nem a HYWL státuszához. Az előre dátumozott lépés még nem történt meg, még a `Delivered` sem.
+**Előre dátumozott lépések.** A HYWL nyomkövető oldala közli, hogy munkatársai belső háttérrendszerben hozzák létre a rendeléseket és kezelik azok követését. A nyilvántartás tartalmazhat a megtekintés pillanatánál későbbre dátumozott lépéseket, amelyeket a HYWL oldala ettől függetlenül megjelenít, olyan státusz alatt, amely szintén előrébb járhat. A Peek visszatart minden ilyen lépést a HYWL nyomkövetőjéről addig, amíg az ideje el nem múlik: a kínai lépéseket pekingi idő szerint, minden mást UTC-ként olvasva. A Peek a megtartott lépésekhez igazodik, nem a HYWL státuszához. Az előre dátumozott lépés még nem történt meg, még a `Delivered` sem. A HYWL a `Dispatching` és a `Delivered` lépést a tervezett útvonal alapján írja be, így egyik sem szkennelés, akkor sem, ha az ideje már elmúlt. A Peek nem számítja be őket a csomag állapotába, és nem küld róluk értesítést.
 
 ## Ki kézbesíti a HYWL csomagokat
 
@@ -99,8 +99,6 @@ A Peek megmutatja a státuszt, minden lépést a helyével együtt, valamint a c
 
 Amikor a HYWL nyomkövetője nem elérhető, a Peek nyomkövető szolgáltatásokat kérdez helyette, és az általuk tárolt előzményeket mutatja, az ő megfogalmazásukkal. A másolataikban szerepelhetnek előre dátumozott lépések, de a Peek ellenőrzésénél több mint egy órával későbbre dátumozott lépés soha nem válik a csomag státuszává. Ezért ellenőrizze minden lépés időpontját.
 
-A Peek a HYWL nyomkövetőjénél marad: ha az eladó megadja a kézbesítő cég számát, vegye fel külön csomagként. Amíg a csomag nyitva van, vagy a kézbesítés napján bekapcsolt értesítésekkel, a Peek akár 10 percenként ellenőriz. `Dispatching` vagy `出门投递` esetén a csomag „Out for delivery” állapotot mutat, és ugyanezekkel a feltételekkel a Peek akár 2 percenként ellenőriz, de csak amíg a HYWL saját nyomkövetője válaszol, az adott lépés napján és helyi idő szerint reggel 6:00-tól; amíg nyomkövető szolgáltatások válaszolnak, óránként, egy csendes nap után 3 óránként, azon a napon pedig akár 15 percenként csak akkor, ha a csomag nyitva van vagy be vannak kapcsolva az értesítések. Egyébként, illetve két napnyi változatlanság után (12 óra után, amíg a csomag még „Label created” vagy „Received by carrier” állapotú) a Peek óránként ellenőriz. Ha hét napja nincs újdonság, és a csomag még „Label created” állapotú, 6 óránként ellenőriz. Ha a csomag értesítései ki vannak kapcsolva, és az elmúlt órában senki sem nyitotta meg a Peeket vagy a csomag linkjét, a Peek 6 óránként ellenőrzi, akkor is, ha a csomag már kézbesítés alatt van. Értesítheti minden beolvasásról, csak a fontos lépésekről vagy csak a kézbesítésről: az „Important steps” a `Dispatching` és `Delivered` lépésekre vonatkozik, a HYWL kiviteli vámjára vagy válogatására nem. A Peek nem tud kapcsolatba lépni Ön helyett a HYWL-lel vagy az eladóval.
-
 ## Kérdések a HYWL csomagkövetésről
 
 ### Mi az a HYWL (汇一物流)?
@@ -113,7 +111,7 @@ A fenti mezőben, vagy a HYWL kínai nyelvű nyomkövetőjén a szhywl.it.com ol
 
 ### Mit jelent a 出门投递 és a 已妥投 a HYWL követésében?
 
-A 出门投递 kiszállítás alatti állapotot jelent, a HYWL angol szövegében `Dispatching`. A 已妥投 jelentése kézbesítve: `Delivered`. Ellenőrizze a lépés idejét: a HYWL nyomkövetője előre dátumozott lépéseket is mutat, amelyek még nem történtek meg.
+A 出门投递 kiszállítás alatti állapotot jelent, a HYWL angol szövegében `Dispatching`. A 已妥投 jelentése kézbesítve: `Delivered`. Ellenőrizze a lépés idejét: a HYWL nyomkövetője előre dátumozott lépéseket is mutat, amelyek még nem történtek meg. A HYWL a `Dispatching` és a `Delivered` lépést a tervezett útvonal alapján írja be, így egyik sem szkennelés, akkor sem, ha az ideje már elmúlt.
 
 ### Ki kézbesíti a HYWL csomagokat az én országomban?
 

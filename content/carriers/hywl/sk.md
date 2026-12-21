@@ -3,7 +3,7 @@ title: Sledovanie HYWL: TRK čísla a skeny Huiyi Logistics
 description: Sledujte balík HYWL (Huiyi Logistics, 汇一物流) z Číny: ako vyzerajú čísla TRK, čo znamenajú anglické a čínske skeny a na koho sa obrátiť.
 slug: hywl-sledovanie-zasielok
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) je 深圳市汇一物流有限公司, logistická spoločnosť v Šen-čene v Číne, ktorá posiela balíky do zahraničia pre internetových predajcov. Ak obchod poslal vašu objednávku cez HYWL, vaše číslo tvorí TRK a dvanásť ďalších znakov, alebo štyri písmená, dve číslice, D, štyri číslice a štyri písmená: vložte ho do poľa vyššie. Vlastné sledovanie HYWL je na jej webe v čínštine a jednotlivé kroky sa zobrazujú v angličtine, čínštine alebo oboch jazykoch. HYWL neuvádza spoločnosť, ktorá doručuje vo vašej krajine.
@@ -33,8 +33,8 @@ Záznam HYWL dáva každému kroku status aj text. Jej sledovanie zobrazuje navr
 | `Picked Up` | Balík má HYWL. | „Received by carrier“ |
 | `In Transit` | Čokoľvek od odchodu z miesta prevzatia HYWL v Číne až po cestu vnútri vašej krajiny. | „In transit“ |
 | `Customs` | Colný krok. Tie v kóde Peeku znamenajú dokončenie čínskeho vývozného colného konania. | „In transit“ pre tieto, „At customs“ pre všetky ostatné |
-| `Out for Delivery` | Na ceste k doručeniu. | „Out for delivery“ |
-| `Delivered` | Doručené. | „Delivered“ |
+| `Out for Delivery` | Na ceste k doručeniu. | „In transit“ |
+| `Delivered` | Doručené. | „In transit“ |
 
 Texty hovoria viac. V poradí, v akom ich balík dostáva:
 
@@ -52,8 +52,8 @@ Texty hovoria viac. V poradí, v akom ich balík dostáva:
 | `Arrival at` | Dorazil do cieľovej krajiny, uvedenej jej kódom v zátvorke. | „In transit“ |
 | `邮件在该国内转运中` | Pohybuje sa vnútri cieľovej krajiny. | „In transit“ |
 | `Arrival at Processing Center`, `Departure from Processing Center` | V spracovateľskom centre vo vašej krajine a potom odchod z neho, s vaším mestom v zátvorke. | „In transit“ |
-| `Dispatching`, `出门投递` | Na ceste k doručeniu. | „Out for delivery“ |
-| `Delivered`, `已妥投` | Doručené. | „Delivered“ |
+| `Dispatching`, `出门投递` | Na ceste k doručeniu. | „In transit“ |
+| `Delivered`, `已妥投` | Doručené. | „In transit“ |
 
 **Miesta.** Kroky HYWL vo vašej krajine uvádzajú vaše mesto a PSČ, a prvý krok mesto a kód pobočky. Ako miesto každého kroku uvádza Peek iba mesto, text kroku si však ponecháva PSČ aj meno za „signed by“ alebo 签收人 tak, ako ich píše HYWL. Zdieľaný odkaz ukáže doručenie ako „Delivered“ a vynechá ostatné kroky, ktoré uvádzajú vaše mesto a PSČ.
 
@@ -61,7 +61,7 @@ Texty hovoria viac. V poradí, v akom ich balík dostáva:
 
 **Časy.** Sledovanie HYWL vypisuje každý čas bez časového pásma. Kroky, ktorých miesto je napísané po čínsky alebo leží v Šen-čene, Kantone, Tung-kuane, Chuej-čou či Hongkongu, sú v pekinskom čase: v zime je 20:00 tam poludnie v Londýne a 7:00 ráno v New Yorku.
 
-**Kroky datované dopredu.** Sledovacia stránka HYWL uvádza, že jej pracovníci zakladajú objednávky a udržiavajú sledovanie v internom systéme. Záznam môže obsahovať kroky s dátumom neskorším než okamih, keď sa pozeráte, a sledovanie HYWL ich aj tak zobrazuje, pod statusom, ktorý môže byť tiež popredu. Peek každý takýto krok zo sledovania HYWL zadrží, kým jeho čas neuplynie: krok v Číne podľa pekinského času, akýkoľvek iný čítaný ako UTC. Peek sa riadi krokmi, ktoré ponechá, nie statusom HYWL. Krok datovaný dopredu sa ešte nestal, ani `Delivered`.
+**Kroky datované dopredu.** Sledovacia stránka HYWL uvádza, že jej pracovníci zakladajú objednávky a udržiavajú sledovanie v internom systéme. Záznam môže obsahovať kroky s dátumom neskorším než okamih, keď sa pozeráte, a sledovanie HYWL ich aj tak zobrazuje, pod statusom, ktorý môže byť tiež popredu. Peek každý takýto krok zo sledovania HYWL zadrží, kým jeho čas neuplynie: krok v Číne podľa pekinského času, akýkoľvek iný čítaný ako UTC. Peek sa riadi krokmi, ktoré ponechá, nie statusom HYWL. Krok datovaný dopredu sa ešte nestal, ani `Delivered`. HYWL zapisuje `Dispatching` a `Delivered` podľa plánovanej trasy, takže ani jeden z týchto krokov nie je sken, ani keď jeho čas už uplynul. Peek ich do stavu balíka nezapočítava a neposiela k nim upozornenia.
 
 ## Kto doručuje balíky HYWL
 
@@ -99,8 +99,6 @@ Peek ukazuje status, každý krok s jeho miestom a cieľovú krajinu, keď ju z�
 
 Keď nie je sledovanie HYWL dostupné, spýta sa Peek namiesto toho sledovacích služieb a zobrazí históriu, ktorú majú uloženú, ich slovami. Ich kópie môžu obsahovať kroky datované dopredu, ale krok datovaný viac než hodinu po kontrole Peeku sa nikdy nestane statusom balíka. Skontrolujte preto čas každého kroku.
 
-Peek zostáva pri sledovaní HYWL: ak vám predajca dá číslo doručujúcej spoločnosti, pridajte ho ako samostatný balík. Kým máte balík otvorený alebo v deň doručenia so zapnutými notifikáciami, kontroluje Peek až každých 10 minút. So záznamom `Dispatching` alebo `出门投递` ukazuje balík „Out for delivery“ a za rovnakých podmienok kontroluje Peek až každé 2 minúty, ale len kým odpovedá vlastné sledovanie HYWL, v deň tohto kroku a od 6:00 miestneho času; kým odpovedajú sledovacie služby, je to každú hodinu, po dni ticha každé 3 hodiny a v ten deň až každých 15 minút len vtedy, keď máte balík otvorený alebo zapnuté notifikácie. Inak, a po dvoch dňoch bez správ (po 12 hodinách, kým balík stále ukazuje „Label created“ alebo „Received by carrier“), kontroluje Peek každú hodinu a po siedmich dňoch bez správ v stave „Label created“ raz za 6 hodín. Keď má balík vypnuté oznámenia a nikto za poslednú hodinu neotvoril Peek ani odkaz balíka, Peek ho kontroluje každých 6 hodín, aj keď je balík v rozvoze. Môže upozorňovať na každý sken, len na dôležité kroky alebo len na doručenie: „Important steps“ zahŕňa `Dispatching` a `Delivered`, nie vývozné colné konanie či triedenie HYWL. Peek nemôže za vás kontaktovať HYWL ani predajcu.
-
 ## Otázky o sledovaní HYWL
 
 ### Čo je HYWL (汇一物流)?
@@ -113,7 +111,7 @@ V poli vyššie, alebo na sledovaní HYWL na szhywl.it.com v čínštine: zadajt
 
 ### Čo znamenajú 出门投递 a 已妥投 v sledovaní HYWL?
 
-出门投递 znamená na ceste k doručeniu, v anglickom znení HYWL `Dispatching`. 已妥投 znamená doručené: `Delivered`. Skontrolujte čas kroku: sledovanie HYWL zobrazuje aj kroky datované dopredu, a tie sa ešte nestali.
+出门投递 znamená na ceste k doručeniu, v anglickom znení HYWL `Dispatching`. 已妥投 znamená doručené: `Delivered`. Skontrolujte čas kroku: sledovanie HYWL zobrazuje aj kroky datované dopredu, a tie sa ešte nestali. HYWL zapisuje `Dispatching` a `Delivered` podľa plánovanej trasy, takže ani jeden z týchto krokov nie je sken, ani keď jeho čas už uplynul.
 
 ### Kto doručuje balíky HYWL v mojej krajine?
 

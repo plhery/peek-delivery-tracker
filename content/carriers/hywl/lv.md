@@ -3,7 +3,7 @@ title: HYWL izsekošana: Huiyi Logistics TRK numuri un skenējumi
 description: Izsekojiet HYWL (Huiyi Logistics, 汇一物流) sūtījumu no Ķīnas: kā izskatās TRK numuri, ko nozīmē angļu un ķīniešu valodas skenējumi un pie kā vērsties.
 slug: hywl-sutijuma-sekosana
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) ir 深圳市汇一物流有限公司 – loģistikas uzņēmums Šeņdžeņā, Ķīnā, kas sūta pakas uz ārzemēm tiešsaistes pārdevējiem. Ja veikals nosūtīja Jūsu pasūtījumu ar HYWL, Jūsu numurs ir TRK un vēl divpadsmit rakstzīmes vai četri burti, divi cipari, D, četri cipari un četri burti: ielīmējiet to lodziņā augstāk. Paša HYWL izsekošanas rīks atrodas tā vietnē ķīniešu valodā, un tā soļi parādās angļu, ķīniešu vai abās valodās. HYWL nenosauc uzņēmumu, kas piegādā sūtījumu Jūsu valstī.
@@ -33,8 +33,8 @@ HYWL ieraksts katram solim piešķir statusu un formulējumu. Tā izsekošanas r
 | `Picked Up` | Sūtījums ir pie HYWL. | „Received by carrier“ |
 | `In Transit` | Viss no izbraukšanas no HYWL pieņemšanas punkta Ķīnā līdz ceļam Jūsu valsts iekšienē. | „In transit“ |
 | `Customs` | Muitas solis. Tie, kas ir Peek kodā, nozīmē, ka Ķīnas eksporta muita ir pabeigta. | „In transit“ tiem, „At customs“ jebkuram citam |
-| `Out for Delivery` | Nodots piegādei. | „Out for delivery“ |
-| `Delivered` | Piegādāts. | „Delivered“ |
+| `Out for Delivery` | Nodots piegādei. | „In transit“ |
+| `Delivered` | Piegādāts. | „In transit“ |
 
 Formulējumi pasaka vairāk. Secībā, kādā sūtījums tos saņem:
 
@@ -52,8 +52,8 @@ Formulējumi pasaka vairāk. Secībā, kādā sūtījums tos saņem:
 | `Arrival at` | Ieradies galamērķa valstī, kas norādīta ar tās kodu iekavās. | „In transit“ |
 | `邮件在该国内转运中` | Pārvietojas galamērķa valsts iekšienē. | „In transit“ |
 | `Arrival at Processing Center`, `Departure from Processing Center` | Šķirošanas centrā Jūsu valstī, pēc tam izbraukšana no tā, iekavās norādot Jūsu pilsētu. | „In transit“ |
-| `Dispatching`, `出门投递` | Nodots piegādei. | „Out for delivery“ |
-| `Delivered`, `已妥投` | Piegādāts. | „Delivered“ |
+| `Dispatching`, `出门投递` | Nodots piegādei. | „In transit“ |
+| `Delivered`, `已妥投` | Piegādāts. | „In transit“ |
 
 **Vietas.** HYWL soļos Jūsu valstī ir norādīta Jūsu pilsēta un pasta indekss, bet pirmajā solī – pilsēta un nodaļas kods. Kā katra soļa vietu Peek norāda tikai pilsētu, taču soļa formulējumā saglabājas pasta indekss un jebkurš vārds aiz „signed by“ vai 签收人, kā tos raksta HYWL. Kopīgotā saitē piegāde redzama kā „Delivered“, bet pārējie soļi, kuros minēta Jūsu pilsēta un pasta indekss, netiek rādīti.
 
@@ -61,7 +61,7 @@ Formulējumi pasaka vairāk. Secībā, kādā sūtījums tos saņem:
 
 **Laiki.** HYWL izsekošanas rīks rāda katru laiku bez laika joslas. Soļi, kuru vieta norādīta ķīniešu valodā vai Šeņdžeņā, Guandžou, Dungguāņā, Huidžou vai Honkongā, ir pēc Pekinas laika: ziemā 20:00 tur atbilst 12:00 Londonā un 7:00 Ņujorkā.
 
-**Soļi ar nākotnes datumu.** HYWL izsekošanas lapā teikts, ka tā darbinieki izveido pasūtījumus un uztur to izsekošanu iekšējā sistēmā. Ierakstā var būt soļi, kas datēti vēlāk nekā brīdis, kad skatāties, un HYWL izsekošanas rīks tos tik un tā rāda zem statusa, kurš arī var būt priekšā laikam. Peek aiztur katru šādu soli no HYWL izsekošanas rīka, līdz tā laiks ir pagājis: soļiem Ķīnā – pēc Pekinas laika, jebkuram citam – lasot tā laiku kā UTC. Peek vadās pēc soļiem, kurus patur, nevis pēc HYWL statusa. Solis ar nākotnes datumu vēl nav noticis, pat `Delivered`.
+**Soļi ar nākotnes datumu.** HYWL izsekošanas lapā teikts, ka tā darbinieki izveido pasūtījumus un uztur to izsekošanu iekšējā sistēmā. Ierakstā var būt soļi, kas datēti vēlāk nekā brīdis, kad skatāties, un HYWL izsekošanas rīks tos tik un tā rāda zem statusa, kurš arī var būt priekšā laikam. Peek aiztur katru šādu soli no HYWL izsekošanas rīka, līdz tā laiks ir pagājis: soļiem Ķīnā – pēc Pekinas laika, jebkuram citam – lasot tā laiku kā UTC. Peek vadās pēc soļiem, kurus patur, nevis pēc HYWL statusa. Solis ar nākotnes datumu vēl nav noticis, pat `Delivered`. HYWL soļus `Dispatching` un `Delivered` ieraksta pēc plānotā maršruta, tāpēc neviens no tiem nav skenējums, pat ja tā laiks jau ir pagājis. Peek tos neņem vērā sūtījuma statusā un nesūta par tiem paziņojumus.
 
 ## Kas piegādā HYWL sūtījumus
 
@@ -99,8 +99,6 @@ Peek rāda statusu, katru soli ar tā vietu un galamērķa valsti, kad HYWL iera
 
 Kad HYWL izsekošanas rīks nav sasniedzams, Peek tā vietā jautā izsekošanas servisiem un rāda to rīcībā esošo vēsturi to pašu vārdiem. To kopijās var būt soļi ar nākotnes datumu, bet solis, kas datēts vairāk nekā stundu pēc Peek pārbaudes, nekad nekļūst par sūtījuma statusu. Tāpēc pārbaudiet katra soļa laiku.
 
-Peek paliek pie HYWL izsekošanas rīka: ja pārdevējs iedod Jums piegādātājuzņēmuma numuru, pievienojiet to kā atsevišķu sūtījumu. Kamēr sūtījums Jums ir atvērts vai tā piegādes dienā ar ieslēgtiem paziņojumiem, Peek pārbauda līdz reizei ik pēc 10 minūtēm. Ar `Dispatching` vai `出门投递` sūtījums rāda „Out for delivery“, un tādos pašos apstākļos Peek pārbauda līdz reizei ik pēc 2 minūtēm, taču tikai kamēr atbild paša HYWL izsekošanas rīks, tajā soļa dienā un no 6:00 pēc vietējā laika; kamēr atbild izsekošanas servisi – reizi stundā, pēc klusas dienas ik pēc 3 stundām un līdz reizei ik pēc 15 minūtēm tajā dienā, tikai kamēr sūtījums ir atvērts vai paziņojumi ir ieslēgti. Citādi un pēc divām dienām bez jaunumiem (12 stundām, kamēr sūtījums joprojām rāda „Label created“ vai „Received by carrier“) Peek pārbauda reizi stundā, un ik pēc 6 stundām pēc septiņām dienām bez jaunumiem pie „Label created“. Kad pakas paziņojumi ir izslēgti un pēdējās stundas laikā neviens nav atvēris Peek vai pakas saiti, Peek to pārbauda ik pēc 6 stundām, arī tad, kad paka jau ir nodota piegādei. Tas var Jums paziņot par katru skenējumu, tikai par svarīgākajiem soļiem vai tikai par piegādi: „Important steps“ aptver `Dispatching` un `Delivered`, bet ne HYWL eksporta muitu vai šķirošanu. Peek nevar Jūsu vietā sazināties ar HYWL vai pārdevēju.
-
 ## Jautājumi par HYWL izsekošanu
 
 ### Kas ir HYWL (汇一物流)?
@@ -113,7 +111,7 @@ Lodziņā augstāk vai HYWL izsekošanas rīkā vietnē szhywl.it.com ķīniešu
 
 ### Ko HYWL izsekošanā nozīmē 出门投递 un 已妥投?
 
-出门投递 ir nodots piegādei – HYWL angļu valodas formulējumā `Dispatching`. 已妥投 ir piegādāts: `Delivered`. Pārbaudiet soļa laiku: HYWL izsekošanas rīks rāda arī soļus ar nākotnes datumu, un tie vēl nav notikuši.
+出门投递 ir nodots piegādei – HYWL angļu valodas formulējumā `Dispatching`. 已妥投 ir piegādāts: `Delivered`. Pārbaudiet soļa laiku: HYWL izsekošanas rīks rāda arī soļus ar nākotnes datumu, un tie vēl nav notikuši. HYWL soļus `Dispatching` un `Delivered` ieraksta pēc plānotā maršruta, tāpēc neviens no tiem nav skenējums, pat ja tā laiks jau ir pagājis.
 
 ### Kas piegādā HYWL sūtījumus manā valstī?
 

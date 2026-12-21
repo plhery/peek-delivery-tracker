@@ -2861,7 +2861,7 @@ export const CARRIER_LINKS: Record<PageLanguage, readonly CarrierLink[]> = {
       "id": "qlgj",
       "catalog": "qlgj",
       "slug": "qilin-international-tracking",
-      "title": "Qilin International (QLGJ) tracking: QL…YQ numbers & help",
+      "title": "Qilin International (QLGJ) tracking: QL…YQ numbers",
       "name": "Qilin International",
       "color": "#1F6BD6"
     },

@@ -3,7 +3,7 @@ title: HYWL jälgimine: Huiyi Logistics TRK-numbrid ja skaneeringud
 description: Jälgi HYWL (Huiyi Logistics, 汇一物流) pakki Hiinast: millised on TRK-numbrid, mida tähendavad inglise- ja hiinakeelsed skaneeringud ning kelle poole pöörduda.
 slug: hywl-paki-jalgimine
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) on 深圳市汇一物流有限公司, logistikaettevõte Shenzhenis Hiinas, mis saadab veebimüüjate pakke välismaale. Kui pood pani su tellimuse teele HYWL-iga, koosneb su number tähtedest TRK ja veel kaheteistkümnest märgist või neljast tähest, kahest numbrist, tähest D, neljast numbrist ja neljast tähest: kleebi see ülalolevasse kasti. HYWL-i enda jälgimisleht on selle veebisaidil hiina keeles ning selle sammud tulevad inglise, hiina või mõlemas keeles. HYWL ei nimeta ettevõtet, mis paki sinu riigis kohale toimetab.
@@ -33,8 +33,8 @@ HYWL-i kirje annab igale sammule staatuse ja sõnastuse. Selle jälgimisleht nä
 | `Picked Up` | Pakk on HYWL-i käes. | „Received by carrier“ |
 | `In Transit` | Kõik alates HYWL-i vastuvõtupunktist lahkumisest Hiinas kuni teekonnani sinu riigis. | „In transit“ |
 | `Customs` | Tollisamm. Need, mis on Peeki koodis, tähendavad, et Hiina eksporditoll on tehtud. | „In transit“ nende puhul, „At customs“ kõigi teiste puhul |
-| `Out for Delivery` | Kohaletoimetamisel. | „Out for delivery“ |
-| `Delivered` | Kohale toimetatud. | „Delivered“ |
+| `Out for Delivery` | Kohaletoimetamisel. | „In transit“ |
+| `Delivered` | Kohale toimetatud. | „In transit“ |
 
 Sõnastused annavad rohkem infot. Järjekorras, kuidas pakk need saab:
 
@@ -52,8 +52,8 @@ Sõnastused annavad rohkem infot. Järjekorras, kuidas pakk need saab:
 | `Arrival at` | Saabus sihtriiki, mis on märgitud riigikoodiga sulgudes. | „In transit“ |
 | `邮件在该国内转运中` | Liigub sihtriigi sees. | „In transit“ |
 | `Arrival at Processing Center`, `Departure from Processing Center` | Sorteerimiskeskuses sinu riigis, seejärel sealt lahkumine, sulgudes sinu linn. | „In transit“ |
-| `Dispatching`, `出门投递` | Kohaletoimetamisel. | „Out for delivery“ |
-| `Delivered`, `已妥投` | Kohale toimetatud. | „Delivered“ |
+| `Dispatching`, `出门投递` | Kohaletoimetamisel. | „In transit“ |
+| `Delivered`, `已妥投` | Kohale toimetatud. | „In transit“ |
 
 **Kohad.** HYWL-i sammud sinu riigis nimetavad su linna ja postiindeksit, esimene samm aga linna ja kontori koodi. Iga sammu kohaks märgib Peek ainult linna, kuid sammu sõnastus säilitab postiindeksi ja iga nime pärast „signed by“ või 签收人 nii, nagu HYWL need kirjutab. Jagatud lingil kuvatakse tarne kujul „Delivered“ ning ülejäänud samme, mis nimetavad su linna ja postiindeksit, ei näidata.
 
@@ -61,7 +61,7 @@ Sõnastused annavad rohkem infot. Järjekorras, kuidas pakk need saab:
 
 **Kellaajad.** HYWL-i jälgimisleht kuvab iga kellaaja ilma ajavööndita. Sammud, mille koht on hiina keeles või Shenzhenis, Guangzhous, Dongguanis, Huizhous või Hongkongis, on Pekingi aja järgi: talvel on sealne 20:00 Londonis keskpäev ja New Yorgis kell 7 hommikul.
 
-**Ette dateeritud sammud.** HYWL-i jälgimislehel öeldakse, et selle töötajad loovad tellimused ja haldavad nende jälgimist sisemises taustasüsteemis. Kirjes võib olla samme, mille kuupäev on hilisem kui vaatamise hetk, ja HYWL-i jälgimisleht näitab neid sellegipoolest staatuse all, mis võib samuti ajast ees olla. Peek hoiab iga sellise HYWL-i jälgimislehe sammu kinni, kuni selle aeg on kätte jõudnud: Hiinas toimunud sammu puhul Pekingi aja järgi, kõigi teiste puhul lugedes aega UTC-na. Peek lähtub sammudest, mille ta alles jätab, mitte HYWL-i staatusest. Ette dateeritud samm ei ole veel toimunud, isegi mitte `Delivered`.
+**Ette dateeritud sammud.** HYWL-i jälgimislehel öeldakse, et selle töötajad loovad tellimused ja haldavad nende jälgimist sisemises taustasüsteemis. Kirjes võib olla samme, mille kuupäev on hilisem kui vaatamise hetk, ja HYWL-i jälgimisleht näitab neid sellegipoolest staatuse all, mis võib samuti ajast ees olla. Peek hoiab iga sellise HYWL-i jälgimislehe sammu kinni, kuni selle aeg on kätte jõudnud: Hiinas toimunud sammu puhul Pekingi aja järgi, kõigi teiste puhul lugedes aega UTC-na. Peek lähtub sammudest, mille ta alles jätab, mitte HYWL-i staatusest. Ette dateeritud samm ei ole veel toimunud, isegi mitte `Delivered`. HYWL kirjutab sammud `Dispatching` ja `Delivered` kavandatud marsruudi põhjal, seega pole kumbki skannimine, isegi kui selle kellaaeg on möödas. Peek ei võta neid paki olekus arvesse ega saada nende kohta teavitusi.
 
 ## Kes toimetab HYWL pakid kohale
 
@@ -99,8 +99,6 @@ Peek näitab staatust, iga sammu koos selle kohaga ning sihtriiki, kui HYWL-i ki
 
 Kui HYWL-i jälgimislehele ei pääse ligi, küsib Peek selle asemel jälgimisteenustelt ja näitab nende hoitavat ajalugu nende endi sõnadega. Nende koopiad võivad näidata ette dateeritud samme, kuid samm, mille aeg on üle tunni hilisem kui Peeki kontroll, ei saa kunagi paki staatuseks. Seega kontrolli iga sammu kellaaega.
 
-Peek jääb HYWL-i jälgimislehe juurde: kui müüja annab sulle kohaletoimetava ettevõtte numbri, lisa see eraldi pakina. Kui hoiad pakki lahti või selle tarnepäeval sisselülitatud teavitustega, kontrollib Peek kuni iga 10 minuti järel. Sammuga `Dispatching` või `出门投递` näitab pakk „Out for delivery“ ja samadel tingimustel kontrollib Peek kuni iga 2 minuti järel, kuid ainult seni, kuni vastab HYWL-i enda jälgimisleht, selle sammu päeval ja alates kella 6-st kohaliku aja järgi; kui vastavad jälgimisteenused, siis kord tunnis, pärast vaikset päeva iga 3 tunni järel ja sel päeval kuni iga 15 minuti järel, ainult kui hoiad pakki lahti või teavitused on sisse lülitatud. Muul ajal ja pärast kaht uudisteta päeva (12 tundi, kui pakk näitab endiselt „Label created“ või „Received by carrier“) kontrollib Peek kord tunnis ja pärast seitset uudisteta päeva staatuses „Label created“ iga 6 tunni järel. Kui paki teavitused on välja lülitatud ja keegi pole viimase tunni jooksul Peeki ega paki linki avanud, kontrollib Peek seda iga 6 tunni järel, ka siis, kui pakk on juba kulleri käes. See võib sind teavitada igast skaneeringust, ainult olulistest sammudest või ainult tarnest: „Important steps“ katab `Dispatching` ja `Delivered`, mitte HYWL-i eksporditolli ega sorteerimist. Peek ei saa sinu eest HYWL-i ega müüjaga ühendust võtta.
-
 ## Küsimused HYWL jälgimise kohta
 
 ### Mis on HYWL (汇一物流)?
@@ -113,7 +111,7 @@ Peek jääb HYWL-i jälgimislehe juurde: kui müüja annab sulle kohaletoimetava
 
 ### Mida tähendavad 出门投递 ja 已妥投 HYWL jälgimises?
 
-出门投递 tähendab kohaletoimetamisel – HYWL-i ingliskeelses sõnastuses `Dispatching`. 已妥投 tähendab kohale toimetatud: `Delivered`. Kontrolli sammu kellaaega: HYWL-i jälgimisleht näitab ka ette dateeritud samme, mis ei ole veel toimunud.
+出门投递 tähendab kohaletoimetamisel – HYWL-i ingliskeelses sõnastuses `Dispatching`. 已妥投 tähendab kohale toimetatud: `Delivered`. Kontrolli sammu kellaaega: HYWL-i jälgimisleht näitab ka ette dateeritud samme, mis ei ole veel toimunud. HYWL kirjutab sammud `Dispatching` ja `Delivered` kavandatud marsruudi põhjal, seega pole kumbki skannimine, isegi kui selle kellaaeg on möödas.
 
 ### Kes toimetab HYWL pakid minu riigis kohale?
 

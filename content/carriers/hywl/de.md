@@ -3,7 +3,7 @@ title: HYWL Sendungsverfolgung: Huiyi Logistics TRK & Status
 description: HYWL-Paket (Huiyi Logistics, 汇一物流) aus China verfolgen: TRK-Nummern, was englische und chinesische Scans bedeuten, vorauseilende Daten und wer hilft.
 slug: hywl-sendungsverfolgung
 published: 2026-11-28
-updated: 2026-11-28
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) ist 深圳市汇一物流有限公司, ein Logistikunternehmen in Shenzhen, China, das Pakete für Onlinehändler ins Ausland verschickt. Hat ein Shop deine Bestellung mit HYWL versendet, besteht deine Nummer aus `TRK` und zwölf weiteren Zeichen — oder aus vier Buchstaben, zwei Ziffern, einem `D`, vier Ziffern und vier Buchstaben: Füge sie im Feld oben ein. HYWLs eigener Tracker auf seiner Website ist auf Chinesisch, und seine Schritte erscheinen auf Englisch, Chinesisch oder in beiden Sprachen. HYWL nennt das Unternehmen, das in Deutschland, Österreich oder der Schweiz zustellt, nicht.
@@ -33,8 +33,8 @@ HYWLs Datensatz gibt jedem Schritt einen Status und einen Wortlaut. Der Tracker 
 | `Picked Up` | HYWL hat das Paket. | „Beim Paketdienst eingegangen“ |
 | `In Transit` | Alles vom Verlassen der HYWL-Annahmestelle in China bis zum Weg in deinem Land. | „Unterwegs“ |
 | `Customs` | Ein Zolldurchlauf. Die im Peek-Code bekannten Einträge bedeuten, dass der chinesische Ausfuhrzoll abgeschlossen ist. | „Unterwegs“ für diese, „Beim Zoll“ für alle anderen |
-| `Out for Delivery` | In Zustellung. | „In Zustellung“ |
-| `Delivered` | Zugestellt. | „Zugestellt“ |
+| `Out for Delivery` | In Zustellung. | „Unterwegs“ |
+| `Delivered` | Zugestellt. | „Unterwegs“ |
 
 Die Wortlaute verraten mehr — in der Reihenfolge, in der ein Paket sie durchläuft:
 
@@ -52,8 +52,8 @@ Die Wortlaute verraten mehr — in der Reihenfolge, in der ein Paket sie durchl�
 | `Arrival at` | Im Zielland angekommen, das per Ländercode in Klammern steht. | „Unterwegs“ |
 | `邮件在该国内转运中` | Unterwegs im Zielland. | „Unterwegs“ |
 | `Arrival at Processing Center`, `Departure from Processing Center` | In einem Bearbeitungszentrum in deinem Land eingetroffen, dann dort abgegangen, mit deiner Stadt in Klammern. | „Unterwegs“ |
-| `Dispatching`, `出门投递` | In Zustellung. | „In Zustellung“ |
-| `Delivered`, `已妥投` | Zugestellt. | „Zugestellt“ |
+| `Dispatching`, `出门投递` | In Zustellung. | „Unterwegs“ |
+| `Delivered`, `已妥投` | Zugestellt. | „Unterwegs“ |
 
 **Orte.** HYWLs Schritte in deinem Land nennen Stadt und Postleitzahl, der erste Schritt eine Stadt und ein Bürokürzel. Als Ort jedes Schritts nimmt Peek nur die Stadt, der Wortlaut des Schritts behält aber die Postleitzahl und einen Namen nach `signed by` oder `签收人`, wie HYWL sie schreibt. Ein geteilter Link zeigt die Zustellung als „Zugestellt“ und lässt die übrigen Schritte weg, die deine Stadt und Postleitzahl nennen.
 
@@ -61,7 +61,7 @@ Die Wortlaute verraten mehr — in der Reihenfolge, in der ein Paket sie durchl�
 
 **Uhrzeiten.** HYWLs Tracker druckt jede Uhrzeit ohne Zeitzone. Schritte mit chinesischem Ortsnamen oder in Shenzhen, Guangzhou, Dongguan, Huizhou oder Hongkong gelten nach Pekinger Zeit: Im Winter ist 20:00 Uhr dort 13:00 Uhr in Deutschland, Österreich und der Schweiz (im Sommer 14:00 Uhr).
 
-**Vorausdatierte Schritte.** Laut HYWLs Tracking-Seite legen seine Mitarbeiter die Aufträge an und pflegen die Verläufe in einem internen Backoffice. Ein Datensatz kann Schritte enthalten, deren Zeitpunkt noch vor dir liegt, und HYWLs Tracker zeigt sie trotzdem an — unter einem Status, der ebenfalls voraus sein kann. Peek hält jeden solchen Schritt aus HYWLs Tracker zurück, bis seine Zeit verstrichen ist: bei Schritten in China nach Pekinger Zeit, bei allen anderen gelesen als UTC. Peek richtet sich nach den behaltenen Schritten, nicht nach HYWLs Gesamtstatus. Ein vorausdatierter Schritt hat noch nicht stattgefunden, selbst wenn dort `Delivered` steht.
+**Vorausdatierte Schritte.** Laut HYWLs Tracking-Seite legen seine Mitarbeiter die Aufträge an und pflegen die Verläufe in einem internen Backoffice. Ein Datensatz kann Schritte enthalten, deren Zeitpunkt noch vor dir liegt, und HYWLs Tracker zeigt sie trotzdem an — unter einem Status, der ebenfalls voraus sein kann. Peek hält jeden solchen Schritt aus HYWLs Tracker zurück, bis seine Zeit verstrichen ist: bei Schritten in China nach Pekinger Zeit, bei allen anderen gelesen als UTC. Peek richtet sich nach den behaltenen Schritten, nicht nach HYWLs Gesamtstatus. Ein vorausdatierter Schritt hat noch nicht stattgefunden, selbst wenn dort `Delivered` steht. HYWL schreibt `Dispatching` und `Delivered` nach der geplanten Route: Beides sind keine Scans, auch wenn ihre Zeit schon vorbei ist. Peek zählt sie nicht zum Status des Pakets und schickt dafür keine Benachrichtigung.
 
 ## Wer HYWL-Pakete zustellt
 
@@ -99,8 +99,6 @@ Peek zeigt den Status, jeden Schritt mit seinem Ort und das Zielland, wenn HYWLs
 
 Ist HYWLs Tracker nicht erreichbar, fragt Peek stattdessen Tracking-Dienste ab und zeigt deren Verlauf in deren Wortlaut. Deren Kopien können vorausdatierte Schritte enthalten, aber ein Schritt, der mehr als eine Stunde nach Peeks Abfrage datiert ist, wird nie zum Paketstatus. Prüfe also die Uhrzeit jedes Schritts.
 
-Peek bleibt bei HYWLs Tracker: Nennt dir der Verkäufer die Nummer des zustellenden Unternehmens, füge sie als eigenes Paket hinzu. Solange du das Paket geöffnet hast — oder am Zustelltag mit aktivierten Benachrichtigungen — prüft Peek bis zu alle 10 Minuten. Bei `Dispatching` oder `出门投递` zeigt das Paket „In Zustellung“, und unter denselben Bedingungen prüft Peek bis zu alle 2 Minuten, allerdings nur solange HYWLs eigener Tracker antwortet, am Tag dieses Schritts und ab 6:00 Uhr Ortszeit; antworten stattdessen Tracking-Dienste, prüft Peek stündlich, nach einem ruhigen Tag alle 3 Stunden und an diesem Tag bis zu alle 15 Minuten, nur solange du das Paket geöffnet hast oder Benachrichtigungen an sind. Sonst sowie nach zwei Tagen ohne Neuigkeiten (12 Stunden, solange das Paket noch „Etikett erstellt“ oder „Beim Paketdienst eingegangen“ zeigt) prüft Peek stündlich, bei „Etikett erstellt“ nach sieben Tagen ohne Neuigkeiten alle 6 Stunden. Sind die Benachrichtigungen für das Paket aus und hat seit einer Stunde niemand Peek oder den Link zum Paket geöffnet, prüft Peek es alle 6 Stunden, auch wenn es in Zustellung ist. Benachrichtigungen gibt es für „Jeden Scan“, „Wichtige Schritte“ oder „Nur die Zustellung“: „Wichtige Schritte“ umfasst `Dispatching` und `Delivered`, nicht HYWLs Ausfuhrzoll oder Sortierung. Peek kann weder HYWL noch den Verkäufer für dich kontaktieren.
-
 ## Fragen zur HYWL-Sendungsverfolgung
 
 ### Was ist HYWL (汇一物流)?
@@ -113,7 +111,7 @@ Im Feld oben oder im chinesischsprachigen HYWL-Tracker auf szhywl.it.com: Gib di
 
 ### Was bedeuten 出门投递 und 已妥投 beim HYWL-Tracking?
 
-`出门投递` bedeutet in Zustellung — `Dispatching` in HYWLs englischem Wortlaut. `已妥投` bedeutet zugestellt (`Delivered`). Prüfe die Uhrzeit des Schritts: HYWLs Tracker zeigt auch vorausdatierte Schritte an, die noch nicht stattgefunden haben.
+`出门投递` bedeutet in Zustellung — `Dispatching` in HYWLs englischem Wortlaut. `已妥投` bedeutet zugestellt (`Delivered`). Prüfe die Uhrzeit des Schritts: HYWLs Tracker zeigt auch vorausdatierte Schritte an, die noch nicht stattgefunden haben. HYWL schreibt `Dispatching` und `Delivered` nach der geplanten Route: Beides sind keine Scans, auch wenn ihre Zeit schon vorbei ist.
 
 ### Wer stellt HYWL-Pakete in Deutschland, Österreich und der Schweiz zu?
 

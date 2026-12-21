@@ -3,7 +3,7 @@ title: Śledzenie Delivengo: paczka La Poste wysłana z Francji
 description: Jak śledzić przesyłkę Delivengo nadaną z Francji: numer z końcówką FR, etapy La Poste, doręczenie przez Pocztę Polską, prawa kupującego i kontakt.
 slug: delivengo-tracking
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-21
 ---
 
 Delivengo to usługa eksportowa francuskiej poczty [La Poste](carrier:la-poste) przeznaczona dla drobnych przesyłek międzynarodowych. Gdy francuski sklep internetowy wysyła zamówienie przez Delivengo, przesyłka opuszcza Francję z La Poste, a ostatni odcinek w Twoim kraju realizuje lokalny operator pocztowy – w Polsce [Poczta Polska](carrier:poczta-polska). Paczkę sprawdzisz w śledzeniu La Poste na `laposte.fr` po numerze od sprzedawcy albo wklejając go w pole powyżej.
@@ -59,7 +59,7 @@ W pierwszej kolejności skontaktuj się ze sklepem, który nadał paczkę ze swo
 ## Kontakt w sprawie Delivengo
 
 - **Najpierw sklep**: to on jest właścicielem konta MyDelivengo i stroną umowy z La Poste.
-- **La Poste (reklamacje)**: według francuskiego regulatora pocztowego Arcep reklamację do La Poste można złożyć telefonicznie pod numerem `36 31` (poniedziałek–piątek 8:30–19:00, sobota 8:30–13:00) albo pod numerem `+33 810 821 821` (poniedziałek–piątek 8:00–19:00 czasu francuskiego), przez stronę internetową, listownie lub w punkcie pocztowym; Arcep zaznacza, że uprawnienia nadawcy i adresata nie są identyczne i nie wyszczególnia osobno usługi Delivengo.
+- **La Poste (reklamacje)**: według [strony kontaktowej La Poste dla paczek](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) (stan na 21 grudnia 2026) z Francji dzwoni się pod `36 31` (poniedziałek–piątek 8:30–19:00, sobota 8:30–13:00), a z zagranicy pod `+33 810 821 821` (poniedziałek–piątek 8:30–19:00 czasu francuskiego, po francusku lub angielsku, 0,06 € za minutę plus koszt połączenia). Według francuskiego regulatora pocztowego Arcep reklamację można też złożyć przez stronę internetową La Poste, listownie lub w punkcie pocztowym; Arcep zaznacza, że uprawnienia nadawcy i adresata nie są identyczne i nie wyszczególnia osobno usługi Delivengo.
 - **[Poczta Polska](carrier:poczta-polska)**, gdy przesyłka dotrze już do Polski (pod tym samym numerem `…FR`).
 
 ## Śledzenie przesyłek Delivengo w Peek
@@ -90,6 +90,7 @@ Do sklepu internetowego, w którym złożono zamówienie – to on nadał przesy
 - [Unia Europejska: Unia celna UE w działaniu](https://european-union.europa.eu/priorities-and-actions/actions-topic/customs_pl) – brak ceł w obrocie towarowym między państwami UE
 - [Komisja Europejska: Territorial scope of EU VAT and customs](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en) – status celny i VAT francuskich terytoriów zamorskich
 - [Your Europe: Wysyłka i dostawa](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_pl.htm) – odpowiedzialność sprzedawcy do chwili odbioru oraz 30-dniowy termin dostawy
-- [Arcep: La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – składanie reklamacji w La Poste (36 31, +33 810 821 821 i godziny pracy)
+- [Arcep: La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – składanie reklamacji w La Poste
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – 36 31 i numer z zagranicy, godziny i koszt
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – zakres danych odczytywanych przez Peek
 :::

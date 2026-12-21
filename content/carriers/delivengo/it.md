@@ -3,7 +3,7 @@ title: Tracking Delivengo: segui un pacco La Poste dalla Francia
 description: Segui una spedizione Delivengo partita dalla Francia: codice in FR, stati di La Poste, consegna con Poste Italiane o Posta Svizzera e contatti.
 slug: delivengo-tracking
 published: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-21
 ---
 
 Delivengo è il servizio export di [La Poste](carrier:la-poste) francese dedicato ai piccoli pacchi internazionali. Se un negozio francese ha spedito il tuo ordine con Delivengo, il pacco lascia la Francia con La Poste e la posta del tuo Paese cura il recapito finale — in Italia [Poste Italiane](carrier:poste-italiane), nel Canton Ticino e nel resto della Confederazione la [Posta Svizzera](carrier:swiss-post). Puoi seguirlo sul tracking di La Poste su `laposte.fr` con il codice fornito dal venditore oppure incollandolo nel campo qui sopra.
@@ -59,7 +59,7 @@ Rivolgiti per prima cosa al negozio online, titolare del contratto Delivengo.
 ## Contatti Delivengo
 
 - **Prima il negozio**: ha spedito il pacco dal proprio account MyDelivengo.
-- **La Poste, per un reclamo**: secondo l'Arcep (il regolatore postale francese), un reclamo a La Poste può essere presentato al numero `36 31` (lunedì–venerdì 8:30–19:00, sabato 8:30–13:00) oppure al `+33 810 821 821` (lunedì–venerdì 8:00–19:00 ora francese), sul sito web, per posta o in un punto postale; l'Arcep precisa che i diritti di mittente e destinatario non coincidono del tutto e non indica se questi canali trattino specificamente Delivengo.
+- **La Poste, per un reclamo**: secondo [la sua pagina di contatto per i pacchi](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) (letta il 21 dicembre 2026), dalla Francia si chiama il `36 31` (lunedì–venerdì 8:30–19:00, sabato 8:30–13:00), dall'estero il `+33 810 821 821` (lunedì–venerdì 8:30–19:00 ora francese, in francese o inglese, 0,06 € al minuto più il costo della chiamata). Secondo l'Arcep, il regolatore postale francese, un reclamo si può presentare anche sul sito di La Poste, per posta o in un punto postale; l'Arcep precisa che i diritti di mittente e destinatario non coincidono del tutto e non indica se questi canali trattino specificamente Delivengo.
 - **La tua posta locale** quando il pacco è arrivato nel tuo Paese, con lo stesso numero `…FR`.
 
 ## Seguire un pacco Delivengo con Peek
@@ -91,6 +91,7 @@ Al negozio da cui hai acquistato, titolare dell'account MyDelivengo e, nell'UE, 
 - [Commissione europea: Territorial scope of EU VAT and customs](https://taxation-customs.ec.europa.eu/taxation/vat/vat-directive/how-does-vat-work/territorial-scope_en) – regime di Livigno, Campione d'Italia e dipartimenti francesi d'oltremare
 - [UDSC (BAZG): Ricevere lettere e pacchi](https://www.bazg.admin.ch/it/ricevere-lettere-e-pacchi) – IVA svizzera 8,1 % / 2,6 % e franchigia di 5 CHF
 - [Your Europe: Spedizione e consegna](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_it.htm) – responsabilità del venditore fino alla consegna e termine di 30 giorni
-- [Arcep: La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – reclami a La Poste (36 31, +33 810 821 821, orari e diritti)
+- [Arcep: La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – reclami a La Poste e diritti
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – 36 31 e numero dall'estero, orari e costo
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – dati letti e mostrati da Peek
 :::

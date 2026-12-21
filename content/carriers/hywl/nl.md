@@ -3,7 +3,7 @@ title: HYWL volgen: Huiyi Logistics TRK-nummers en scans
 description: Volg een HYWL-pakket (Huiyi Logistics, 汇一物流) uit China: hoe TRK-nummers eruitzien, wat Engelse en Chinese scans betekenen en wie je moet vragen.
 slug: hywl-pakket-volgen
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) is 深圳市汇一物流有限公司, een logistiek bedrijf in Shenzhen, China, dat pakketten voor webverkopers naar het buitenland verzendt. Als een webshop je bestelling met HYWL heeft verstuurd, bestaat je nummer uit TRK gevolgd door twaalf tekens, of uit vier letters, twee cijfers, een D, vier cijfers en vier letters: plak het in het vak hierboven. De eigen tracker van HYWL staat op zijn website in het Chinees, en de stappen verschijnen in het Engels, Chinees of allebei. HYWL noemt het bedrijf dat in jouw land bezorgt niet.
@@ -33,8 +33,8 @@ Het overzicht van HYWL geeft elke stap een status en een tekst. De tracker toont
 | `Picked Up` | HYWL heeft het pakket. | "Received by carrier" |
 | `In Transit` | Alles vanaf het vertrek bij het innamepunt van HYWL in China tot de rit binnen jouw land. | "In transit" |
 | `Customs` | Een douanestap. De varianten in de code van Peek geven aan dat de Chinese uitvoerinklaring klaar is. | "In transit" voor die stappen, "At customs" voor elke andere |
-| `Out for Delivery` | Onderweg voor bezorging. | "Out for delivery" |
-| `Delivered` | Bezorgd. | "Delivered" |
+| `Out for Delivery` | Onderweg voor bezorging. | "In transit" |
+| `Delivered` | Bezorgd. | "In transit" |
 
 De teksten vertellen meer. In de volgorde waarin een pakket ze krijgt:
 
@@ -52,8 +52,8 @@ De teksten vertellen meer. In de volgorde waarin een pakket ze krijgt:
 | `Arrival at` | Aangekomen in het land van bestemming, aangeduid met de landcode tussen haakjes. | "In transit" |
 | `邮件在该国内转运中` | Onderweg binnen het land van bestemming. | "In transit" |
 | `Arrival at Processing Center`, `Departure from Processing Center` | Bij een verwerkingscentrum in jouw land en daarna vertrokken, met jouw plaatsnaam tussen haakjes. | "In transit" |
-| `Dispatching`, `出门投递` | Onderweg voor bezorging. | "Out for delivery" |
-| `Delivered`, `已妥投` | Bezorgd. | "Delivered" |
+| `Dispatching`, `出门投递` | Onderweg voor bezorging. | "In transit" |
+| `Delivered`, `已妥投` | Bezorgd. | "In transit" |
 
 **Plaatsen.** Stappen van HYWL in jouw land noemen je woonplaats en postcode, en de eerste stap noemt een plaatsnaam en kantoorcode. Als plaats van elke stap neemt Peek alleen de plaatsnaam, maar de tekst van de stap behoudt de postcode en elke naam achter "signed by" of 签收人, zoals HYWL ze schrijft. Een gedeelde link toont de bezorging als "Delivered" en laat de andere stappen weg die je woonplaats en postcode noemen.
 
@@ -61,7 +61,7 @@ De teksten vertellen meer. In de volgorde waarin een pakket ze krijgt:
 
 **Tijden.** De tracker van HYWL drukt elke tijd af zonder tijdzone. Stappen met een plaatsnaam in het Chinees, of in Shenzhen, Guangzhou, Dongguan, Huizhou of Hongkong, staan op Peking-tijd: in de winter is 20:00 daar 12:00 in Londen en 7:00 's ochtends in New York.
 
-**Vooruitgedateerde stappen.** De trackingpagina van HYWL vermeldt dat medewerkers de zendingen aanmaken en de tracking bijhouden in een interne backoffice. Het overzicht kan stappen bevatten met een tijdstip later dan het moment waarop je kijkt, en de tracker van HYWL toont ze toch, onder een status die ook vooruit kan lopen. Peek houdt elke vooruitgedateerde stap uit de tracker van HYWL tegen tot het tijdstip is verstreken: een stap in China volgens Peking-tijd, elke andere gelezen als UTC. Peek baseert zich op de stappen die het behoudt, niet op de status van HYWL. Een vooruitgedateerde stap is nog niet gebeurd, zelfs `Delivered` niet.
+**Vooruitgedateerde stappen.** De trackingpagina van HYWL vermeldt dat medewerkers de zendingen aanmaken en de tracking bijhouden in een interne backoffice. Het overzicht kan stappen bevatten met een tijdstip later dan het moment waarop je kijkt, en de tracker van HYWL toont ze toch, onder een status die ook vooruit kan lopen. Peek houdt elke vooruitgedateerde stap uit de tracker van HYWL tegen tot het tijdstip is verstreken: een stap in China volgens Peking-tijd, elke andere gelezen als UTC. Peek baseert zich op de stappen die het behoudt, niet op de status van HYWL. Een vooruitgedateerde stap is nog niet gebeurd, zelfs `Delivered` niet. HYWL schrijft `Dispatching` en `Delivered` volgens de geplande route, dus geen van beide is een scan, ook niet als het tijdstip voorbij is. Peek telt ze niet mee in de status van het pakket en stuurt er geen melding over.
 
 ## Wie bezorgt HYWL-pakketten
 
@@ -99,8 +99,6 @@ Peek toont de status, elke stap met bijbehorende plaats en het land van bestemmi
 
 Wanneer de tracker van HYWL niet bereikbaar is, vraagt Peek in plaats daarvan trackingdiensten en toont het de geschiedenis die zij bewaren, in hun bewoordingen. Hun kopieën kunnen vooruitgedateerde stappen bevatten, maar een stap die meer dan een uur na het controlemoment van Peek ligt wordt nooit de status van het pakket. Controleer dus het tijdstip van elke stap.
 
-Peek blijft bij de tracker van HYWL: geeft de verkoper je het nummer van het lokale bezorgbedrijf, voeg dat dan als apart pakket toe. Zolang je het pakket open hebt, of op de bezorgdag met meldingen aan, controleert Peek tot elke 10 minuten. Bij `Dispatching` of `出门投递` toont het pakket "Out for delivery", en onder dezelfde voorwaarden controleert Peek tot elke 2 minuten, maar alleen zolang de eigen tracker van HYWL antwoordt, op de dag van die stap en vanaf 6:00 lokale tijd; zolang trackingdiensten antwoorden is dat elk uur, elke 3 uur na een stille dag, en op die dag tot elke 15 minuten alleen terwijl je het pakket open hebt of meldingen aan staan. Anders, en na twee dagen zonder nieuws (12 uur zolang het pakket nog "Label created" of "Received by carrier" toont), controleert Peek elk uur, en elke 6 uur na zeven dagen zonder nieuws op "Label created". Staan de meldingen voor het pakket uit en heeft niemand het afgelopen uur Peek of de link van het pakket geopend, dan controleert Peek het elke 6 uur, ook als het uit voor bezorging is. Je kunt meldingen krijgen bij elke scan, alleen belangrijke stappen of alleen bezorging: "Important steps" omvat `Dispatching` en `Delivered`, niet de exportdouane of sortering van HYWL. Peek kan geen contact opnemen met HYWL of de verkoper namens jou.
-
 ## Vragen over HYWL-tracking
 
 ### Wat is HYWL (汇一物流)?
@@ -113,7 +111,7 @@ In het vak hierboven, of op de tracker van HYWL op szhywl.it.com in het Chinees:
 
 ### Wat betekenen 出门投递 en 已妥投 bij HYWL-tracking?
 
-出门投递 betekent onderweg voor bezorging, `Dispatching` in de Engelse tekst van HYWL. 已妥投 betekent bezorgd: `Delivered`. Controleer het tijdstip van de stap: de tracker van HYWL toont ook vooruitgedateerde stappen, en die hebben nog niet plaatsgevonden.
+出门投递 betekent onderweg voor bezorging, `Dispatching` in de Engelse tekst van HYWL. 已妥投 betekent bezorgd: `Delivered`. Controleer het tijdstip van de stap: de tracker van HYWL toont ook vooruitgedateerde stappen, en die hebben nog niet plaatsgevonden. HYWL schrijft `Dispatching` en `Delivered` volgens de geplande route, dus geen van beide is een scan, ook niet als het tijdstip voorbij is.
 
 ### Wie bezorgt HYWL-pakketten in mijn land?
 

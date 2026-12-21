@@ -3,7 +3,7 @@ title: Śledzenie HYWL: numery TRK Huiyi Logistics i skany
 description: Śledź przesyłkę HYWL (Huiyi Logistics, 汇一物流) z Chin: jak wyglądają numery TRK, co znaczą angielskie i chińskie skany oraz kogo zapytać.
 slug: sledzenie-hywl
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) to 深圳市汇一物流有限公司, firma logistyczna z Shenzhen w Chinach, która wysyła paczki za granicę dla sprzedawców internetowych. Jeśli sklep wysłał Twoje zamówienie przez HYWL, numer składa się z TRK i dwunastu kolejnych znaków albo z czterech liter, dwóch cyfr, D, czterech cyfr i czterech liter: wklej go w polu powyżej. Własne śledzenie HYWL działa na stronie firmy po chińsku, a jego etapy pojawiają się po angielsku, po chińsku lub w obu językach. HYWL nie podaje nazwy firmy doręczającej w Twoim kraju.
@@ -33,8 +33,8 @@ Zapis HYWL przypisuje każdemu etapowi status oraz opis. Śledzenie pokazuje sta
 | `Picked Up` | HYWL ma paczkę. | „Przyjęta przez przewoźnika“ |
 | `In Transit` | Wszystko od opuszczenia punktu odbioru HYWL w Chinach po podróż wewnątrz Twojego kraju. | „W transporcie“ |
 | `Customs` | Etap celny. Te zawarte w kodzie Peek oznaczają zakończenie odprawy eksportowej w Chinach. | „W transporcie“ dla tamtych, „W urzędzie celnym“ dla każdego innego |
-| `Out for Delivery` | W doręczeniu. | „W doręczeniu“ |
-| `Delivered` | Dostarczona. | „Dostarczona“ |
+| `Out for Delivery` | W doręczeniu. | „W transporcie“ |
+| `Delivered` | Dostarczona. | „W transporcie“ |
 
 Opisy mówią więcej. W kolejności, w jakiej paczka je otrzymuje:
 
@@ -52,8 +52,8 @@ Opisy mówią więcej. W kolejności, w jakiej paczka je otrzymuje:
 | `Arrival at` | Dotarła do kraju docelowego, oznaczonego kodem w nawiasach. | „W transporcie“ |
 | `邮件在该国内转运中` | Przemieszcza się wewnątrz kraju docelowego. | „W transporcie“ |
 | `Arrival at Processing Center`, `Departure from Processing Center` | W centrum przetwarzania w Twoim kraju, a potem wyjazd z niego, z Twoim miastem w nawiasach. | „W transporcie“ |
-| `Dispatching`, `出门投递` | W doręczeniu. | „W doręczeniu“ |
-| `Delivered`, `已妥投` | Dostarczona. | „Dostarczona“ |
+| `Dispatching`, `出门投递` | W doręczeniu. | „W transporcie“ |
+| `Delivered`, `已妥投` | Dostarczona. | „W transporcie“ |
 
 **Miejsca.** Etapy HYWL w Twoim kraju podają miejscowość i kod pocztowy, a pierwszy etap miasto i kod placówki. Jako miejsce każdego etapu Peek podaje tylko miejscowość, ale treść etapu zachowuje kod pocztowy i nazwisko po „signed by“ lub 签收人 tak, jak zapisuje je HYWL. Udostępniony link pokazuje doręczenie jako „Dostarczona“ i pomija pozostałe etapy, które podają Twoją miejscowość i kod pocztowy.
 
@@ -61,7 +61,7 @@ Opisy mówią więcej. W kolejności, w jakiej paczka je otrzymuje:
 
 **Godziny.** Śledzenie HYWL podaje każdą godzinę bez strefy czasowej. Etapy, których miejsce zapisano po chińsku albo w Shenzhen, Guangzhou, Dongguan, Huizhou lub Hongkongu, podawane są w czasie pekińskim: zimą 20:00 tam to południe w Londynie i 7:00 rano w Nowym Jorku.
 
-**Etapy z przyszłą datą.** Strona śledzenia HYWL informuje, że pracownicy firmy tworzą zlecenia i prowadzą ich śledzenie w wewnętrznym zapleczu. Zapis może zawierać etapy datowane później niż chwila sprawdzenia, a śledzenie HYWL mimo to je wyświetla, pod statusem, który też może wyprzedzać fakty. Peek wstrzymuje każdy taki etap ze śledzenia HYWL, dopóki nie minie jego pora: dla etapu w Chinach według czasu pekińskiego, a dla każdego innego według jego godziny odczytanej jako UTC. Peek opiera się na zachowanych etapach, nie na statusie HYWL. Etap z przyszłą datą jeszcze się nie wydarzył, nawet `Delivered`.
+**Etapy z przyszłą datą.** Strona śledzenia HYWL informuje, że pracownicy firmy tworzą zlecenia i prowadzą ich śledzenie w wewnętrznym zapleczu. Zapis może zawierać etapy datowane później niż chwila sprawdzenia, a śledzenie HYWL mimo to je wyświetla, pod statusem, który też może wyprzedzać fakty. Peek wstrzymuje każdy taki etap ze śledzenia HYWL, dopóki nie minie jego pora: dla etapu w Chinach według czasu pekińskiego, a dla każdego innego według jego godziny odczytanej jako UTC. Peek opiera się na zachowanych etapach, nie na statusie HYWL. Etap z przyszłą datą jeszcze się nie wydarzył, nawet `Delivered`. HYWL wpisuje `Dispatching` i `Delivered` według zaplanowanej trasy, więc żaden z tych etapów nie jest skanem, nawet gdy jego czas już minął. Peek nie uwzględnia ich w statusie przesyłki i nie wysyła o nich powiadomień.
 
 ## Kto doręcza paczki HYWL
 
@@ -99,8 +99,6 @@ Peek pokazuje status, każdy etap z jego miejscem oraz kraj docelowy, gdy zapis 
 
 Gdy śledzenie HYWL jest nieosiągalne, Peek pyta zamiast tego usługi śledzenia i pokazuje posiadaną przez nie historię w ich własnych słowach. Ich kopie mogą zawierać etapy z przyszłą datą, ale etap datowany ponad godzinę po sprawdzeniu Peek nigdy nie staje się statusem przesyłki. Sprawdzaj więc godzinę każdego etapu.
 
-Peek pozostaje przy śledzeniu HYWL: jeśli sprzedawca poda Ci numer firmy doręczającej, dodaj go jako osobną przesyłkę. Gdy masz paczkę otwartą albo w dniu dostawy z włączonymi powiadomieniami, Peek sprawdza nawet co 10 minut. Przy `Dispatching` lub `出门投递` przesyłka pokazuje „W doręczeniu“ i w tych samych warunkach Peek sprawdza nawet co 2 minuty, ale tylko dopóki odpowiada własne śledzenie HYWL, w dniu tego etapu i od 6:00 czasu lokalnego; gdy odpowiadają usługi śledzenia, sprawdza co godzinę, co 3 godziny po dniu bez zmian i nawet co 15 minut w tym dniu, tylko gdy masz paczkę otwartą lub włączone powiadomienia. Poza tym oraz po dwóch dniach bez wiadomości (po 12 godzinach, gdy przesyłka nadal pokazuje „Zarejestrowana“ lub „Przyjęta przez przewoźnika“) Peek sprawdza co godzinę, a po siedmiu dniach bez nowych wieści na etapie „Zarejestrowana“ – co 6 godzin. Gdy powiadomienia dla przesyłki są wyłączone i nikt od godziny nie otworzył Peek ani jej linku, Peek sprawdza ją co 6 godzin, nawet gdy jest w doręczeniu. Może powiadamiać Cię o każdym skanie, tylko ważnych etapach lub tylko doręczeniu: „Ważne etapy“ obejmują `Dispatching` i `Delivered`, nie chińską odprawę eksportową ani sortowanie HYWL. Peek nie może skontaktować się z HYWL ani ze sprzedawcą w Twoim imieniu.
-
 ## Pytania o śledzenie HYWL
 
 ### Czym jest HYWL (汇一物流)?
@@ -113,7 +111,7 @@ W polu powyżej albo w śledzeniu HYWL na szhywl.it.com, po chińsku: wpisz nume
 
 ### Co oznaczają 出门投递 i 已妥投 w śledzeniu HYWL?
 
-出门投递 oznacza w doręczeniu, czyli `Dispatching` w angielskim brzmieniu HYWL. 已妥投 oznacza dostarczona: `Delivered`. Sprawdź godzinę etapu: śledzenie HYWL pokazuje także etapy z przyszłą datą, a te jeszcze się nie wydarzyły.
+出门投递 oznacza w doręczeniu, czyli `Dispatching` w angielskim brzmieniu HYWL. 已妥投 oznacza dostarczona: `Delivered`. Sprawdź godzinę etapu: śledzenie HYWL pokazuje także etapy z przyszłą datą, a te jeszcze się nie wydarzyły. HYWL wpisuje `Dispatching` i `Delivered` według zaplanowanej trasy, więc żaden z tych etapów nie jest skanem, nawet gdy jego czas już minął.
 
 ### Kto doręcza paczki HYWL w moim kraju?
 

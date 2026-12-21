@@ -3,7 +3,7 @@ title: Urmărire HYWL: numere TRK și scanări Huiyi Logistics
 description: Urmărește un colet HYWL (Huiyi Logistics, 汇一物流) din China: cum arată numerele TRK, ce înseamnă scanările în engleză și chineză și pe cine întrebi.
 slug: hywl-urmarire-colet
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) este 深圳市汇一物流有限公司, o companie de logistică din Shenzhen, China, care expediază colete în străinătate pentru comercianții online. Dacă un magazin a trimis comanda ta cu HYWL, numărul tău este format din TRK și încă douăsprezece caractere, sau din patru litere, două cifre, D, patru cifre și patru litere: lipește-l în caseta de mai sus. Sistemul propriu de urmărire al HYWL se află pe site-ul său, în chineză, iar etapele apar în engleză, chineză sau ambele. HYWL nu numește compania care livrează în țara ta.
@@ -33,8 +33,8 @@ Niciun alt transportator din catalogul Peek nu folosește vreunul dintre aceste 
 | `Picked Up` | HYWL are coletul. | „Received by carrier” |
 | `In Transit` | Orice de la plecarea din punctul de preluare HYWL din China până la transportul în interiorul țării tale. | „In transit” |
 | `Customs` | O etapă vamală. Cele din codul Peek arată că vama de export a Chinei s-a încheiat. | „In transit” pentru acelea, „At customs” pentru oricare alta |
-| `Out for Delivery` | Ieșit la livrare. | „Out for delivery” |
-| `Delivered` | Livrat. | „Delivered” |
+| `Out for Delivery` | Ieșit la livrare. | „In transit” |
+| `Delivered` | Livrat. | „In transit” |
 
 Formulările spun mai mult. În ordinea în care le primește un colet:
 
@@ -52,8 +52,8 @@ Formulările spun mai mult. În ordinea în care le primește un colet:
 | `Arrival at` | A ajuns în țara de destinație, numită prin codul său între paranteze. | „In transit” |
 | `邮件在该国内转运中` | Se deplasează în interiorul țării de destinație. | „In transit” |
 | `Arrival at Processing Center`, `Departure from Processing Center` | Într-un centru de procesare din țara ta, apoi plecarea din el, cu orașul tău între paranteze. | „In transit” |
-| `Dispatching`, `出门投递` | Ieșit la livrare. | „Out for delivery” |
-| `Delivered`, `已妥投` | Livrat. | „Delivered” |
+| `Dispatching`, `出门投递` | Ieșit la livrare. | „In transit” |
+| `Delivered`, `已妥投` | Livrat. | „In transit” |
 
 **Locuri.** Pașii HYWL din țara ta numesc orașul și codul tău poștal, iar primul pas un oraș și un cod de birou. Peek dă fiecărui pas doar orașul ca loc, dar formularea pasului păstrează codul poștal și orice nume aflat după „signed by” sau 签收人, așa cum le scrie HYWL. Un link partajat arată livrarea ca „Delivered” și omite ceilalți pași care numesc orașul și codul tău poștal.
 
@@ -61,7 +61,7 @@ Formulările spun mai mult. În ordinea în care le primește un colet:
 
 **Ore.** Sistemul de urmărire HYWL tipărește fiecare oră fără fus orar. Pașii al căror loc este în chineză, sau în Shenzhen, Guangzhou, Dongguan, Huizhou ori Hong Kong, sunt după ora Beijingului: iarna, ora 20:00 acolo înseamnă prânzul la Londra și 7 dimineața la New York.
 
-**Pași datați în viitor.** Pagina de urmărire HYWL spune că angajații săi creează comenzile și întrețin urmărirea într-un sistem intern de back-office. Înregistrarea sa poate conține pași datați mai târziu decât momentul în care te uiți, iar pagina HYWL îi afișează oricum, sub un status care poate fi și el înainte. Peek reține fiecare astfel de pas de pe pagina HYWL până când ora lui a trecut: un pas din China după ora Beijingului, oricare altul citit ca UTC. Peek se bazează pe pașii pe care îi păstrează, nu pe statusul HYWL. Un pas datat în viitor nu s-a întâmplat încă, nici măcar `Delivered`.
+**Pași datați în viitor.** Pagina de urmărire HYWL spune că angajații săi creează comenzile și întrețin urmărirea într-un sistem intern de back-office. Înregistrarea sa poate conține pași datați mai târziu decât momentul în care te uiți, iar pagina HYWL îi afișează oricum, sub un status care poate fi și el înainte. Peek reține fiecare astfel de pas de pe pagina HYWL până când ora lui a trecut: un pas din China după ora Beijingului, oricare altul citit ca UTC. Peek se bazează pe pașii pe care îi păstrează, nu pe statusul HYWL. Un pas datat în viitor nu s-a întâmplat încă, nici măcar `Delivered`. HYWL scrie `Dispatching` și `Delivered` după ruta planificată, așa că niciunul dintre acești pași nu este o scanare, nici după ce i-a trecut ora. Peek nu îi ia în calcul la starea coletului și nu trimite notificări pentru ei.
 
 ## Cine livrează coletele HYWL
 
@@ -99,8 +99,6 @@ Peek afișează statusul, fiecare pas cu locul lui și țara de destinație cân
 
 Când sistemul de urmărire HYWL nu poate fi accesat, Peek întreabă în schimb servicii de urmărire și afișează istoricul pe care acestea îl păstrează, în cuvintele lor. Copiile lor pot arăta pași datați în viitor, dar un pas datat cu mai mult de o oră după verificarea Peek nu devine niciodată statusul coletului. Așa că verifică ora fiecărui pas.
 
-Peek rămâne pe sistemul de urmărire HYWL: dacă vânzătorul îți dă numărul companiei de livrare, adaugă-l ca un colet separat. Cât timp ai coletul deschis, sau în ziua livrării cu notificările pornite, Peek verifică până la fiecare 10 minute. Cu `Dispatching` sau `出门投递`, coletul afișează „Out for delivery” și, în aceleași condiții, Peek verifică până la fiecare 2 minute, dar numai cât timp propriul sistem HYWL răspunde, în ziua acelui pas și de la ora 6:00 locală; cât timp răspund servicii de urmărire, verifică din oră în oră, la fiecare 3 ore după o zi fără noutăți și în acea zi până la fiecare 15 minute doar cât timp ai coletul deschis sau notificările pornite. Altfel, și după două zile fără noutăți (12 ore cât timp coletul încă arată „Label created” sau „Received by carrier”), Peek verifică din oră în oră, și la fiecare 6 ore după șapte zile fără noutăți la „Label created”. Când notificările coletului sunt oprite și nimeni nu a deschis Peek sau linkul coletului în ultima oră, Peek îl verifică la fiecare 6 ore, chiar și când coletul este ieșit la livrare. Te poate notifica la fiecare scanare, doar la etapele importante sau doar la livrare: „Important steps” acoperă `Dispatching` și `Delivered`, nu vama de export sau sortarea HYWL. Peek nu poate contacta HYWL sau vânzătorul în locul tău.
-
 ## Întrebări despre urmărirea HYWL
 
 ### Ce este HYWL (汇一物流)?
@@ -113,7 +111,7 @@ Peek rămâne pe sistemul de urmărire HYWL: dacă vânzătorul îți dă număr
 
 ### Ce înseamnă 出门投递 și 已妥投 în urmărirea HYWL?
 
-出门投递 înseamnă ieșit la livrare, `Dispatching` în formularea în engleză a HYWL. 已妥投 înseamnă livrat: `Delivered`. Verifică ora pasului: pagina de urmărire HYWL arată și pași datați în viitor, iar aceștia nu s-au întâmplat încă.
+出门投递 înseamnă ieșit la livrare, `Dispatching` în formularea în engleză a HYWL. 已妥投 înseamnă livrat: `Delivered`. Verifică ora pasului: pagina de urmărire HYWL arată și pași datați în viitor, iar aceștia nu s-au întâmplat încă. HYWL scrie `Dispatching` și `Delivered` după ruta planificată, așa că niciunul dintre acești pași nu este o scanare, nici după ce i-a trecut ora.
 
 ### Cine livrează coletele HYWL în țara mea?
 

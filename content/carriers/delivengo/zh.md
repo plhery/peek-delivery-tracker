@@ -3,7 +3,7 @@ title: Delivengo 物流查询：追踪法国邮政出口国际小包
 description: 查询法国邮政（La Poste）Delivengo 出口小包：了解 FR 结尾单号、状态阶段、目的国邮政派送以及物流停滞时的求助渠道。
 slug: delivengo-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-21
 ---
 
 Delivengo 是 [法国邮政（La Poste）](carrier:la-poste) 面向小型国际包裹的出口寄递服务。如果法国商家选用了 Delivengo，你的包裹会由法国邮政运离法国，再由你所在国家的邮政完成末端派送。你可以使用商家提供的单号在法国邮政的追踪页 laposte.fr 上查询，或直接粘贴到上方输入框中。
@@ -60,7 +60,7 @@ Delivengo 单号采用国际邮政标准格式：2 位字母、9 位数字加 `F
 ## Delivengo 联系方式
 
 - **先联系商家：** 由商家通过其 Delivengo 账户安排发货。
-- **向法国邮政投诉：** 法国邮政监管机构 Arcep 指出，向法国邮政投诉可致电 36 31（周一至周五 8:30–19:00、周六 8:30–13:00）或 +33 810 821 821（周一至周五 8:00–19:00），也可通过其网站、信函或邮政网点提交。Arcep 同时提示寄件人与收件人权利略有区别，且未说明这些渠道是否受理 Delivengo 包裹。
+- **向法国邮政投诉：** 据[法国邮政包裹联系页面](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception)（2026 年 12 月 21 日查阅），在法国境内请拨打 36 31（周一至周五 8:30–19:00、周六 8:30–13:00），从国外请拨打 +33 810 821 821（法国时间周一至周五 8:30–19:00，法语或英语服务，每分钟 0.06 欧元，另加通话费）。法国邮政监管机构 Arcep 指出，也可通过法国邮政的网站、信函或邮政网点投诉；Arcep 同时提示寄件人与收件人权利略有区别，且未说明这些渠道是否受理 Delivengo 包裹。
 - **联系你所在国家邮政：** 包裹进入你所在国家后，可凭同一单号向当地邮政查询。
 
 ## 使用 Peek 追踪 Delivengo 包裹
@@ -92,6 +92,7 @@ Peek 展示法国邮政公开的数据：当前状态、附带每次扫描国家
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – 共用追踪系统、单号格式与校验位、各扫描节点含义
 - [European Union: EU customs union in action](https://european-union.europa.eu/priorities-and-actions/actions-topic/customs_en) – 欧盟成员国间免征关税
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – 交付前破损归责商家、逾期未达处理
-- [Arcep: La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – 向法国邮政投诉的电话、时段、网站、信函、网点及寄收件人权利差异
+- [Arcep: La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – 向法国邮政投诉：网站、信函、邮政网点及寄件人与收件人权利
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – 36 31 与国外拨打的号码、服务时间和费用
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – Peek 读取的数据
 :::

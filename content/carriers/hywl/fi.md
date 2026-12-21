@@ -3,7 +3,7 @@ title: HYWL-seuranta: Huiyi Logistics TRK-numerot ja skannaukset
 description: Seuraa HYWL-pakettia (Huiyi Logistics, 汇一物流) Kiinasta: miltä TRK-numerot näyttävät, mitä englannin- ja kiinankieliset skannaukset tarkoittavat.
 slug: hywl-paketin-seuranta
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) on 深圳市汇一物流有限公司, Shenzhenissä Kiinassa toimiva logistiikkayhtiö, joka kuljettaa verkkokauppiaiden paketteja ulkomaille. Jos kauppa lähetti tilauksesi HYWL:llä, numerosi on TRK ja kaksitoista lisämerkkiä, tai neljä kirjainta, kaksi numeroa, D, neljä numeroa ja neljä kirjainta: liitä se yllä olevaan kenttään. HYWL:n oma seuranta on sen kiinankielisellä sivustolla, ja vaiheet tulevat englanniksi, kiinaksi tai molemmilla kielillä. HYWL ei kerro, mikä yhtiö toimittaa paketin kotimaassasi.
@@ -33,8 +33,8 @@ HYWL:n kirjaus antaa jokaiselle vaiheelle tilan ja sanamuodon. Sen seuranta näy
 | `Picked Up` | Paketti on HYWL:llä. | "Received by carrier" |
 | `In Transit` | Kaikki HYWL:n Kiinan noutopisteestä lähdöstä kotimaasi sisäiseen kuljetukseen asti. | "In transit" |
 | `Customs` | Tullivaihe. Peekin koodissa olevat tarkoittavat Kiinan vientitullauksen valmistumista. | "In transit" näille, "At customs" kaikille muille |
-| `Out for Delivery` | Jakelussa. | "Out for delivery" |
-| `Delivered` | Toimitettu. | "Delivered" |
+| `Out for Delivery` | Jakelussa. | "In transit" |
+| `Delivered` | Toimitettu. | "In transit" |
 
 Sanamuodot kertovat enemmän. Siinä järjestyksessä kuin paketti ne saa:
 
@@ -52,8 +52,8 @@ Sanamuodot kertovat enemmän. Siinä järjestyksessä kuin paketti ne saa:
 | `Arrival at` | Saapunut kohdemaahan, joka on merkitty maakoodilla suluissa. | "In transit" |
 | `邮件在该国内转运中` | Liikkuu kohdemaan sisällä. | "In transit" |
 | `Arrival at Processing Center`, `Departure from Processing Center` | Käsittelykeskuksessa kotimaassasi ja lähtenyt sieltä, paikkakuntasi suluissa. | "In transit" |
-| `Dispatching`, `出门投递` | Jakelussa. | "Out for delivery" |
-| `Delivered`, `已妥投` | Toimitettu. | "Delivered" |
+| `Dispatching`, `出门投递` | Jakelussa. | "In transit" |
+| `Delivered`, `已妥投` | Toimitettu. | "In transit" |
 
 **Paikat.** HYWL:n vaiheet kotimaassasi mainitsevat paikkakuntasi ja postinumerosi, ja ensimmäinen vaihe paikkakunnan ja toimistokoodin. Peek antaa kunkin vaiheen paikaksi vain paikkakunnan, mutta vaiheen teksti säilyttää postinumeron ja nimen sanojen "signed by" tai 签收人 perässä sellaisina kuin HYWL ne kirjoittaa. Jaettu linkki näyttää toimituksen muodossa "Delivered" ja jättää pois muut vaiheet, joissa mainitaan paikkakuntasi ja postinumerosi.
 
@@ -61,7 +61,7 @@ Sanamuodot kertovat enemmän. Siinä järjestyksessä kuin paketti ne saa:
 
 **Ajat.** HYWL:n seuranta tulostaa jokaisen ajan ilman aikavyöhykettä. Vaiheet, joiden paikka on kiinaksi tai Shenzhenissä, Guangzhoussa, Dongguanissa, Huizhoussa tai Hongkongissa, ovat Pekingin ajassa: talvella klo 20:00 siellä on keskipäivä Lontoossa ja klo 7 aamulla New Yorkissa.
 
-**Eteenpäin päivätyt vaiheet.** HYWL:n seurantasivu kertoo henkilöstön luovan tilaukset ja ylläpitävän seurantaa sisäisessä taustajärjestelmässä. Kirjaus voi sisältää vaiheita, jotka on päivätty tarkistushetkeä myöhemmäksi, ja HYWL:n seuranta näyttää ne silti tilassa, joka voi myös olla edellä. Peek pidättelee kutakin tällaista vaihetta HYWL:n seurannasta, kunnes sen aika on kulunut: Kiinassa olevan vaiheen Pekingin ajan mukaan, muun UTC-aikana luettuna. Peek nojaa säilyttämiinsä vaiheisiin, ei HYWL:n tilaan. Eteenpäin päivätty vaihe ei ole vielä tapahtunut, ei edes `Delivered`.
+**Eteenpäin päivätyt vaiheet.** HYWL:n seurantasivu kertoo henkilöstön luovan tilaukset ja ylläpitävän seurantaa sisäisessä taustajärjestelmässä. Kirjaus voi sisältää vaiheita, jotka on päivätty tarkistushetkeä myöhemmäksi, ja HYWL:n seuranta näyttää ne silti tilassa, joka voi myös olla edellä. Peek pidättelee kutakin tällaista vaihetta HYWL:n seurannasta, kunnes sen aika on kulunut: Kiinassa olevan vaiheen Pekingin ajan mukaan, muun UTC-aikana luettuna. Peek nojaa säilyttämiinsä vaiheisiin, ei HYWL:n tilaan. Eteenpäin päivätty vaihe ei ole vielä tapahtunut, ei edes `Delivered`. HYWL kirjoittaa vaiheet `Dispatching` ja `Delivered` suunnitellun reitin mukaan, joten kumpikaan ei ole skannaus, vaikka sen aika olisi jo mennyt. Peek ei laske niitä paketin tilaan eikä lähetä niistä ilmoitusta.
 
 ## Kuka toimittaa HYWL-paketit
 
@@ -99,8 +99,6 @@ Peek näyttää tilan, jokaisen vaiheen paikkakuntineen sekä kohdemaan, kun HYW
 
 Kun HYWL:n seurantaan ei saada yhteyttä, Peek kysyy sen sijaan seurantapalveluilta ja näyttää niiden tallentaman historian niiden omin sanoin. Niiden kopioissa voi olla eteenpäin päivättyjä vaiheita, mutta yli tuntia Peekin tarkistushetken jälkeiseksi päivätty vaihe ei koskaan muutu paketin tilaksi. Tarkista siis jokaisen vaiheen aika.
 
-Peek pysyy HYWL:n seurannassa: jos myyjä antaa sinulle toimitusyhtiön numeron, lisää se omaksi paketikseen. Kun paketti on sinulla auki tai toimituspäivänä ilmoitusten ollessa päällä, Peek tarkistaa tilan jopa 10 minuutin välein. Vaiheella `Dispatching` tai `出门投递` paketti näyttää tilan "Out for delivery", ja samoilla ehdoilla Peek tarkistaa jopa 2 minuutin välein, mutta vain kun HYWL:n oma seuranta vastaa, kyseisen vaiheen päivänä ja klo 6:00 paikallista aikaa alkaen; seurantapalveluiden vastatessa tahti on kerran tunnissa, hiljaisen vuorokauden jälkeen 3 tunnin välein ja sinä päivänä jopa 15 minuutin välein vain, kun paketti on sinulla auki tai ilmoitukset päällä. Muulloin ja kahden päivän hiljaisuuden jälkeen (12 tunnin jälkeen, kun paketti näyttää yhä tilaa "Label created" tai "Received by carrier") Peek tarkistaa tunnin välein, ja 6 tunnin välein seitsemän päivän jälkeen ilman uutisia tilassa "Label created". Kun paketin ilmoitukset ovat pois päältä eikä kukaan ole avannut Peekiä tai paketin linkkiä viimeisen tunnin aikana, Peek tarkistaa sen 6 tunnin välein, myös silloin kun paketti on jakelussa. Se voi ilmoittaa sinulle jokaisesta skannauksesta, vain tärkeistä vaiheista tai vain toimituksesta: "Important steps" kattaa kohdat `Dispatching` ja `Delivered`, ei HYWL:n vientitullausta tai lajittelua. Peek ei voi ottaa puolestasi yhteyttä HYWL:ään tai myyjään.
-
 ## Kysymyksiä HYWL-seurannasta
 
 ### Mikä on HYWL (汇一物流)?
@@ -113,7 +111,7 @@ Yllä olevassa kentässä tai HYWL:n kiinankielisessä seurannassa osoitteessa s
 
 ### Mitä 出门投递 ja 已妥投 tarkoittavat HYWL-seurannassa?
 
-出门投递 tarkoittaa jakelussa, HYWL:n englanninkielisellä ilmaisulla `Dispatching`. 已妥投 tarkoittaa toimitettua: `Delivered`. Tarkista vaiheen aika: HYWL:n seuranta näyttää myös eteenpäin päivättyjä vaiheita, eivätkä ne ole vielä tapahtuneet.
+出门投递 tarkoittaa jakelussa, HYWL:n englanninkielisellä ilmaisulla `Dispatching`. 已妥投 tarkoittaa toimitettua: `Delivered`. Tarkista vaiheen aika: HYWL:n seuranta näyttää myös eteenpäin päivättyjä vaiheita, eivätkä ne ole vielä tapahtuneet. HYWL kirjoittaa vaiheet `Dispatching` ja `Delivered` suunnitellun reitin mukaan, joten kumpikaan ei ole skannaus, vaikka sen aika olisi jo mennyt.
 
 ### Kuka toimittaa HYWL-paketit maassani?
 

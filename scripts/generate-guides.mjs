@@ -21,11 +21,10 @@ const claimsOutputPath = path.join(root, 'src', 'generated', 'carrierClaims.ts')
 /** What a search result shows before it cuts the text, and how much a page holds to be worth finding. */
 const LIMITS = { title: 60, description: [110, 165], words: 600, translated: [.6, 1.6], questions: [3, 5] };
 /**
- * Carriers whose English page was rewritten leaner, on trial against similar pages left as they were: their
- * translations keep the longer text until the trial ends, so only a translation too short for its English page
- * stops the build.
+ * Carriers whose English page was rewritten leaner while their translations keep the longer text, some on trial against
+ * similar pages left as they were: only a translation too short for its English page stops the build.
  */
-const LEANER_ENGLISH = new Set(['china-post', 'gofo', 'xinghe-freight', 'ywe']);
+const LEANER_ENGLISH = new Set(['a-tu-hora-express', 'china-post', 'fsqh', 'gofo', 'hywl', 'mayiyinfu', 'ozon-logistics', 'pengyou', 'posta-srbije', 'qlgj', 'xinghe-freight', 'ywe']);
 /** Chinese characters are about twice as wide as Latin letters: a search result shows about half as many. */
 const CHINESE_DESCRIPTION = [60, 85];
 

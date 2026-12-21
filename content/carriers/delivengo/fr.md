@@ -3,7 +3,7 @@ title: Delivengo suivi : ton colis La Poste envoyé de France
 description: Suivi colis Delivengo (La Poste) : format du numéro en FR, sens des statuts, poste qui livre en Belgique, Suisse ou Canada et qui contacter en cas de retard.
 slug: delivengo-suivi
 published: 2026-10-12
-updated: 2026-11-27
+updated: 2026-12-21
 ---
 
 Delivengo est le service d'export de [La Poste](carrier:la-poste) dédié aux petits colis internationaux expédiés depuis la France. Une fois le colis sorti de France, la poste de ton pays prend le relais pour le dernier kilomètre : bpost en Belgique, la Poste suisse ou [Postes Canada](carrier:canada-post) au Canada. Colle le numéro en `…FR` transmis par la boutique dans la case ci-dessus, ou suis-le sur laposte.fr.
@@ -62,7 +62,7 @@ La boutique a envoyé le colis depuis son compte Delivengo : commence par elle.
 ## Delivengo contact : à qui s'adresser
 
 - **La boutique d'abord.** C'est elle qui a envoyé le colis et qui a le compte Delivengo.
-- **La Poste, pour une réclamation.** Selon l'Arcep, le régulateur postal, tu peux joindre La Poste au 3631 (du lundi au vendredi de 8 h 30 à 19 h, le samedi de 8 h 30 à 13 h) ou au +33 810 821 821 (du lundi au vendredi de 8 h à 19 h), sur son site, par courrier ou dans un point de contact postal. L'Arcep précise que les droits de l'expéditeur et du destinataire ne sont pas tout à fait les mêmes, et ne dit pas si ces canaux traitent les colis Delivengo.
+- **La Poste, pour une réclamation.** D'après [sa page de contact pour les colis](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception), lue le 21 décembre 2026, appelle le 3631 depuis la France (du lundi au vendredi de 8 h 30 à 19 h, le samedi de 8 h 30 à 13 h) ou le +33 810 821 821 depuis l'étranger (du lundi au vendredi de 8 h 30 à 19 h, heure française, en français ou en anglais, 0,06 € la minute plus le prix de l'appel). Selon l'Arcep, le régulateur postal, tu peux aussi réclamer sur le site de La Poste, par courrier ou dans un point de contact postal. L'Arcep précise que les droits de l'expéditeur et du destinataire ne sont pas tout à fait les mêmes, et ne dit pas si ces canaux traitent les colis Delivengo.
 - **Ta poste locale** une fois le colis dans ton pays, avec le même numéro.
 
 ## Suivre un colis Delivengo avec Peek
@@ -91,13 +91,14 @@ C'est la poste de ton pays qui assure la livraison finale avec le même numéro 
 
 ### Qui contacter si mon colis Delivengo est en retard ou perdu ?
 
-Contacte d'abord la boutique, qui a expédié le colis depuis son compte Delivengo. Pour une réclamation auprès de La Poste, l'Arcep indique le 3631 ou le +33 810 821 821 (ainsi que son site, le courrier ou un point de contact postal), sans dire si ces canaux traitent les colis Delivengo. Une fois le colis dans ton pays, tu peux aussi interroger ta poste locale avec le même numéro.
+Contacte d'abord la boutique, qui a expédié le colis depuis son compte Delivengo. Pour joindre La Poste, compose le 3631 depuis la France ou le +33 810 821 821 depuis l'étranger ; l'Arcep ne dit pas si ces canaux traitent les colis Delivengo. Une fois le colis dans ton pays, tu peux aussi interroger ta poste locale avec le même numéro.
 
 :::sources
 - [Universal Parcel Scraper : Delivengo](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/delivengo) – service d'export de La Poste, dernier kilomètre par la poste du pays, historique muet après l'export, espace client de la boutique, pas de règle de numéro propre
 - [Universal Parcel Scraper : La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – suivi partagé, forme du numéro et clé de contrôle, sens de chaque scan
 - [Union européenne : L’union douanière de l’UE en action](https://european-union.europa.eu/priorities-and-actions/actions-topic/customs_fr) – pas de droits de douane entre pays de l'UE
 - [Your Europe : Expédition et livraison](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_fr.htm) – commerçant responsable des dommages jusqu'à la réception, livraison non effectuée
-- [Arcep : La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – réclamation à La Poste : 3631, +33 810 821 821, horaires, site, courrier, point de contact postal, droits de l'expéditeur et du destinataire
+- [Arcep : La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – réclamation à La Poste : site, courrier, point de contact postal, droits de l'expéditeur et du destinataire
+- [La Poste : Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – 3631 et numéro depuis l'étranger, horaires et prix
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – ce que Peek lit et affiche
 :::

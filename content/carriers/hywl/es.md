@@ -3,7 +3,7 @@ title: Seguimiento HYWL: números TRK de Huiyi Logistics y escaneos
 description: Sigue un paquete HYWL (Huiyi Logistics, 汇一物流) desde China: cómo son sus números TRK, qué significan sus escaneos en inglés y chino y a quién preguntar.
 slug: seguimiento-hywl
 published: 2026-11-29
-updated: 2026-11-29
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) es 深圳市汇一物流有限公司, una empresa de logística en Shenzhen, China, que envía paquetes al extranjero para vendedores en línea. Si una tienda envió tu pedido con HYWL, tu número es TRK y doce caracteres más, o cuatro letras, dos dígitos, D, cuatro dígitos y cuatro letras: pégalo en el cuadro de arriba. El propio rastreador de HYWL está en su sitio web, en chino, y sus pasos aparecen en inglés, en chino o en ambos idiomas. HYWL no indica el nombre de la empresa que entrega en tu país.
@@ -33,8 +33,8 @@ El registro de HYWL asigna a cada paso un estado y una descripción. Su rastread
 | `Picked Up` | HYWL tiene el paquete. | "Admitido por el transportista" |
 | `In Transit` | Cualquier etapa desde que sale del punto de recogida de HYWL en China hasta el trayecto dentro de tu país. | "En tránsito" |
 | `Customs` | Un paso aduanero. Los que figuran en el código de Peek indican que terminó la aduana de exportación en China. | "En tránsito" para esos, "En aduanas" para cualquier otro |
-| `Out for Delivery` | En reparto. | "En reparto" |
-| `Delivered` | Entregado. | "Entregado" |
+| `Out for Delivery` | En reparto. | "En tránsito" |
+| `Delivered` | Entregado. | "En tránsito" |
 
 Las descripciones aportan más detalle. En el orden en que un paquete las recibe:
 
@@ -52,8 +52,8 @@ Las descripciones aportan más detalle. En el orden en que un paquete las recibe
 | `Arrival at` | Llegó al país de destino, indicado por su código entre paréntesis. | "En tránsito" |
 | `邮件在该国内转运中` | Circulando dentro del país de destino. | "En tránsito" |
 | `Arrival at Processing Center`, `Departure from Processing Center` | En un centro de procesamiento de tu país y luego saliendo de él, con tu ciudad entre paréntesis. | "En tránsito" |
-| `Dispatching`, `出门投递` | En reparto. | "En reparto" |
-| `Delivered`, `已妥投` | Entregado. | "Entregado" |
+| `Dispatching`, `出门投递` | En reparto. | "En tránsito" |
+| `Delivered`, `已妥投` | Entregado. | "En tránsito" |
 
 **Lugares.** Los pasos de HYWL en tu país indican tu localidad y código postal, y su primer paso una ciudad y un código de oficina. Peek da a cada paso solo la localidad como lugar, pero el texto del paso conserva el código postal y cualquier nombre tras "signed by" o 签收人, tal como los escribe HYWL. Un enlace compartido muestra la entrega como "Entregado" y omite los demás pasos que nombran tu localidad y código postal.
 
@@ -61,7 +61,7 @@ Las descripciones aportan más detalle. En el orden en que un paquete las recibe
 
 **Horas.** El rastreador de HYWL imprime cada hora sin zona horaria. Los pasos cuyo lugar aparece en chino, o en Shenzhen, Guangzhou, Dongguan, Huizhou o Hong Kong, están en hora de Pekín: en invierno, las 20:00 allí son las 12:00 en Londres y las 7:00 en Nueva York.
 
-**Pasos fechados en el futuro.** La página de seguimiento de HYWL indica que su personal crea los pedidos y mantiene su seguimiento en un sistema interno. Su registro puede incluir pasos fechados más allá del momento en que consultas, y el rastreador de HYWL los muestra igualmente, bajo un estado que también puede ir adelantado. Peek retiene cada uno de esos pasos del rastreador de HYWL hasta que haya pasado su hora: un paso en China según la hora de Pekín, cualquier otro según su hora leída como UTC. Peek se guía por los pasos que conserva, no por el estado de HYWL. Un paso con fecha futura aún no ha ocurrido, ni siquiera `Delivered`.
+**Pasos fechados en el futuro.** La página de seguimiento de HYWL indica que su personal crea los pedidos y mantiene su seguimiento en un sistema interno. Su registro puede incluir pasos fechados más allá del momento en que consultas, y el rastreador de HYWL los muestra igualmente, bajo un estado que también puede ir adelantado. Peek retiene cada uno de esos pasos del rastreador de HYWL hasta que haya pasado su hora: un paso en China según la hora de Pekín, cualquier otro según su hora leída como UTC. Peek se guía por los pasos que conserva, no por el estado de HYWL. Un paso con fecha futura aún no ha ocurrido, ni siquiera `Delivered`. HYWL escribe `Dispatching` y `Delivered` a partir de la ruta prevista, así que ninguno es un escaneo, aunque su hora ya haya pasado. Peek no los cuenta en el estado del paquete ni envía avisos por ellos.
 
 ## Quién entrega los paquetes de HYWL
 
@@ -99,8 +99,6 @@ Peek muestra el estado, cada paso con su lugar y el país de destino cuando el r
 
 Cuando no se puede contactar con el rastreador de HYWL, Peek pregunta en su lugar a servicios de seguimiento y muestra el historial que tienen, con sus propias palabras. Sus copias pueden mostrar pasos fechados en el futuro, pero un paso fechado más de una hora después de la comprobación de Peek nunca pasa a ser el estado del paquete. Así que revisa la hora de cada paso.
 
-Peek se mantiene en el rastreador de HYWL: si el vendedor te da el número de la empresa que entrega, añádelo como un paquete aparte. Mientras tienes el paquete abierto, o el día de entrega con las notificaciones activadas, Peek comprueba hasta cada 10 minutos. Con `Dispatching` o `出门投递`, el paquete muestra "En reparto" y, bajo las mismas condiciones, Peek comprueba hasta cada 2 minutos, pero solo mientras responda el propio rastreador de HYWL, el día de ese paso y desde las 6:00 hora local; mientras respondan los servicios de seguimiento, es cada hora, cada 3 horas tras un día sin cambios, y hasta cada 15 minutos ese día, solo mientras tengas el paquete abierto o las notificaciones activadas. De otro modo, y tras dos días sin novedades (12 horas mientras el paquete siga mostrando "Etiqueta creada" o "Admitido por el transportista"), Peek comprueba cada hora, y cada 6 horas tras siete días sin novedades en "Etiqueta creada". Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Puede avisarte de cada escaneo, solo pasos importantes o solo la entrega: "Pasos importantes" cubre `Dispatching` y `Delivered`, no la aduana de exportación ni la clasificación de HYWL. Peek no puede contactar con HYWL ni con el vendedor por ti.
-
 ## Preguntas sobre el seguimiento de HYWL
 
 ### ¿Qué es HYWL (汇一物流)?
@@ -113,7 +111,7 @@ En el cuadro de arriba, o en el rastreador de HYWL en szhywl.it.com, en chino: e
 
 ### ¿Qué significan 出门投递 y 已妥投 en el seguimiento de HYWL?
 
-出门投递 es en reparto, `Dispatching` en la redacción en inglés de HYWL. 已妥投 es entregado: `Delivered`. Comprueba la hora del paso: el rastreador de HYWL también muestra pasos fechados en el futuro, y esos aún no han ocurrido.
+出门投递 es en reparto, `Dispatching` en la redacción en inglés de HYWL. 已妥投 es entregado: `Delivered`. Comprueba la hora del paso: el rastreador de HYWL también muestra pasos fechados en el futuro, y esos aún no han ocurrido. HYWL escribe `Dispatching` y `Delivered` a partir de la ruta prevista, así que ninguno es un escaneo, aunque su hora ya haya pasado.
 
 ### ¿Quién entrega los paquetes de HYWL en mi país?
 

@@ -3,7 +3,7 @@ title: Suivi colis HYWL (Huiyi Logistics) : numéro TRK et statuts
 description: Suivre un colis HYWL (Huiyi Logistics, 汇一物流) venu de Chine : le numéro TRK, ce que veulent dire ses étapes en anglais et en chinois, et qui contacter.
 slug: hywl-suivi-colis
 published: 2026-11-03
-updated: 2026-11-20
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) est 深圳市汇一物流有限公司, une société de logistique de Shenzhen, en Chine, qui expédie à l'étranger les colis de vendeurs en ligne. Si une boutique chinoise a confié ta commande à HYWL, ton numéro de suivi commence par TRK, suivi de douze caractères, ou bien se compose de quatre lettres, deux chiffres, un D, quatre chiffres et quatre lettres : colle-le dans le champ ci-dessus. Sur le suivi de HYWL, le colis passe en général par cinq statuts : `Picked Up` (pris en charge en Chine), `In Transit` (en route), `Customs` (le plus souvent le dédouanement à l'export, en Chine), `Out for Delivery` (en livraison), puis `Delivered` (livré). HYWL a son propre suivi en ligne, en chinois, où ses étapes sont rédigées en anglais, en chinois ou dans les deux langues. HYWL ne dit pas quelle société livre le colis en France, en Belgique ou en Suisse.
@@ -33,8 +33,8 @@ Dans la fiche d'un colis, HYWL donne à chaque étape un statut et un libellé. 
 | `Picked Up` | HYWL a le colis. | « Pris en charge » |
 | `In Transit` | Tout le trajet, du départ du point de collecte de HYWL en Chine jusqu'à l'acheminement dans ton pays. | « En transit » |
 | `Customs` | Une étape de douane. Celles que connaît le code de Peek disent que le dédouanement à l'export, en Chine, est terminé. | « En transit » pour celles-là, « À la douane » pour les autres |
-| `Out for Delivery` | En cours de livraison. | « En livraison » |
-| `Delivered` | Livré. | « Livré » |
+| `Out for Delivery` | En cours de livraison. | « En transit » |
+| `Delivered` | Livré. | « En transit » |
 
 Les libellés en disent plus. Dans l'ordre où ils apparaissent :
 
@@ -52,8 +52,8 @@ Les libellés en disent plus. Dans l'ordre où ils apparaissent :
 | `Arrival at` | Arrivé dans le pays de destination, indiqué par son code entre crochets. | « En transit » |
 | `邮件在该国内转运中` | Le colis circule dans le pays de destination. | « En transit » |
 | `Arrival at Processing Center`, `Departure from Processing Center` | Arrivé dans un centre de traitement de ton pays, puis reparti, avec ta ville entre crochets. | « En transit » |
-| `Dispatching`, `出门投递` | En cours de livraison. | « En livraison » |
-| `Delivered`, `已妥投` | Livré. | « Livré » |
+| `Dispatching`, `出门投递` | En cours de livraison. | « En transit » |
+| `Delivered`, `已妥投` | Livré. | « En transit » |
 
 **Étapes en deux langues.** Quand HYWL écrit une étape en anglais puis en chinois, avec le même lieu (`Dispatching` puis `出门投递`, par exemple), Peek n'en garde que la partie anglaise, avec le lieu entre crochets.
 
@@ -61,7 +61,7 @@ Les libellés en disent plus. Dans l'ordre où ils apparaissent :
 
 **Heures.** Le suivi de HYWL affiche ses heures sans fuseau horaire. Les étapes dont le lieu est écrit en chinois, ou situées à Shenzhen, Guangzhou, Dongguan, Huizhou ou Hong Kong, sont à l'heure de Pékin : en hiver, 20 h à Pékin, c'est 13 h en France, en Belgique et en Suisse ; en été, 14 h.
 
-**Étapes datées d'avance.** D'après sa page de suivi, ce sont les employés de HYWL qui créent les commandes et mettent leur suivi à jour, dans un outil interne. Une fiche peut contenir des étapes dont l'heure n'est pas encore arrivée quand tu la consultes : le suivi de HYWL les affiche quand même, et le statut affiché en haut peut lui aussi être en avance. Quand il lit le suivi de HYWL, Peek écarte chacune de ces étapes tant que son heure n'est pas passée : à l'heure de Pékin pour une étape en Chine, en lisant l'heure comme une heure UTC pour les autres. Il se fie aux étapes qu'il garde, pas au statut donné par HYWL. Une étape datée d'avance n'a pas encore eu lieu, même `Delivered`.
+**Étapes datées d'avance.** D'après sa page de suivi, ce sont les employés de HYWL qui créent les commandes et mettent leur suivi à jour, dans un outil interne. Une fiche peut contenir des étapes dont l'heure n'est pas encore arrivée quand tu la consultes : le suivi de HYWL les affiche quand même, et le statut affiché en haut peut lui aussi être en avance. Quand il lit le suivi de HYWL, Peek écarte chacune de ces étapes tant que son heure n'est pas passée : à l'heure de Pékin pour une étape en Chine, en lisant l'heure comme une heure UTC pour les autres. Il se fie aux étapes qu'il garde, pas au statut donné par HYWL. Une étape datée d'avance n'a pas encore eu lieu, même `Delivered`. HYWL écrit `Dispatching` et `Delivered` d'après l'itinéraire prévu : aucune de ces deux étapes n'est un scan, même une fois son heure passée. Peek n'en tient pas compte dans le statut du colis et n'envoie pas de notification pour elles.
 
 ## Qui livre les colis HYWL en France, en Belgique et en Suisse
 
@@ -101,8 +101,6 @@ Peek affiche le statut, chaque étape avec son lieu et, quand la fiche de HYWL l
 
 Quand le suivi de HYWL ne répond pas, Peek interroge des services de suivi à sa place et affiche l'historique qu'ils ont, dans leur formulation. Leurs copies peuvent contenir des étapes datées d'avance, mais une étape datée de plus d'une heure après la vérification de Peek ne devient jamais le statut du colis. Regarde donc l'heure de chaque étape.
 
-Peek reste sur le suivi de HYWL : si le vendeur te donne le numéro de la société qui livre, ajoute-le comme un colis à part. Tant que tu as le colis ouvert à l'écran, ou le jour de sa livraison si tes notifications sont activées, Peek vérifie jusqu'à toutes les 10 minutes. Avec `Dispatching` ou `出门投递`, le colis passe « En livraison » : dans ces mêmes conditions, Peek vérifie alors jusqu'à toutes les 2 minutes, mais seulement tant que c'est le suivi de HYWL qui répond, le jour même de cette étape et à partir de 6 h, heure locale. Quand ce sont des services de suivi qui répondent, c'est toutes les heures, toutes les 3 heures après un jour calme, et jusqu'à toutes les 15 minutes le jour où le colis est en livraison, tant que tu l'as ouvert à l'écran ou que tes notifications sont activées. Le reste du temps, et après deux jours sans nouvelle étape (12 heures tant que le colis affiche « Étiquette créée » ou « Pris en charge »), Peek vérifie toutes les heures, et toutes les 6 heures après sept jours sans nouvelles sur « Étiquette créée ». Lorsque les notifications du colis sont désactivées et que personne n'a ouvert Peek ni son lien depuis une heure, Peek le vérifie toutes les 6 heures, même en cours de livraison. Pour les notifications, tu as le choix entre « Chaque scan », « Étapes importantes » et « Livraison seulement » : « Étapes importantes » te prévient pour `Dispatching` et `Delivered`, pas pour la douane à l'export ni pour le tri de HYWL. Peek ne peut contacter ni HYWL ni le vendeur à ta place.
-
 ## Questions sur le suivi HYWL
 
 ### C'est quoi, HYWL (汇一物流) ?
@@ -115,7 +113,7 @@ Dans le champ ci-dessus, ou sur le site de HYWL, szhywl.it.com, en chinois : sai
 
 ### Que veulent dire 出门投递 et 已妥投 dans le suivi HYWL ?
 
-出门投递 veut dire que le colis est en cours de livraison : `Dispatching` dans la version anglaise de HYWL, « En livraison » dans Peek. 已妥投 veut dire livré : `Delivered`, « Livré » dans Peek. Regarde l'heure de l'étape : le suivi de HYWL affiche aussi des étapes datées d'avance, qui n'ont pas encore eu lieu.
+出门投递 veut dire que le colis est en cours de livraison : `Dispatching` dans la version anglaise de HYWL. 已妥投 veut dire livré : `Delivered`. Regarde l'heure de l'étape : le suivi de HYWL affiche aussi des étapes datées d'avance, qui n'ont pas encore eu lieu. HYWL écrit `Dispatching` et `Delivered` d'après l'itinéraire prévu : aucune de ces deux étapes n'est un scan, même une fois son heure passée.
 
 ### Qui livre les colis HYWL en France ?
 

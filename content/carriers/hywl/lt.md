@@ -3,7 +3,7 @@ title: HYWL sekimas: Huiyi Logistics TRK numeriai ir skenavimai
 description: Sekite HYWL (Huiyi Logistics, 汇一物流) siuntą iš Kinijos: kaip atrodo TRK numeriai, ką reiškia anglų ir kinų kalbų skenavimai bei į ką kreiptis.
 slug: hywl-siuntos-sekimas
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) – tai 深圳市汇一物流有限公司, logistikos bendrovė Šendžene, Kinijoje, siunčianti siuntas į užsienį internetiniams pardavėjams. Jei parduotuvė išsiuntė Jūsų užsakymą per HYWL, Jūsų numeris susideda iš TRK ir dar dvylikos simbolių arba iš keturių raidžių, dviejų skaitmenų, D, keturių skaitmenų ir keturių raidžių: įklijuokite jį į laukelį viršuje. Pati HYWL sekimo sistema veikia jos svetainėje kinų kalba, o jos žingsniai pateikiami anglų, kinų arba abiem kalbomis. HYWL nenurodo bendrovės, kuri pristato siuntą Jūsų šalyje.
@@ -33,8 +33,8 @@ HYWL įrašas kiekvienam žingsniui priskiria būseną ir formuluotę. Jos sekim
 | `Picked Up` | Siunta yra pas HYWL. | „Received by carrier“ |
 | `In Transit` | Viskas nuo išvykimo iš HYWL surinkimo punkto Kinijoje iki kelionės Jūsų šalies viduje. | „In transit“ |
 | `Customs` | Muitinės žingsnis. Tie, kurie yra Peek kode, reiškia, kad Kinijos eksporto muitinės procedūros baigtos. | „In transit“ tiems, „At customs“ bet kuriam kitam |
-| `Out for Delivery` | Perduota pristatymui. | „Out for delivery“ |
-| `Delivered` | Pristatyta. | „Delivered“ |
+| `Out for Delivery` | Perduota pristatymui. | „In transit“ |
+| `Delivered` | Pristatyta. | „In transit“ |
 
 Formuluotės pasako daugiau. Eilės tvarka, kuria siunta jas gauna:
 
@@ -52,8 +52,8 @@ Formuluotės pasako daugiau. Eilės tvarka, kuria siunta jas gauna:
 | `Arrival at` | Atvyko į paskirties šalį, nurodytą jos kodu skliaustuose. | „In transit“ |
 | `邮件在该国内转运中` | Juda paskirties šalies viduje. | „In transit“ |
 | `Arrival at Processing Center`, `Departure from Processing Center` | Rūšiavimo centre Jūsų šalyje, vėliau – išvykimas iš jo, skliaustuose nurodant Jūsų miestą. | „In transit“ |
-| `Dispatching`, `出门投递` | Perduota pristatymui. | „Out for delivery“ |
-| `Delivered`, `已妥投` | Pristatyta. | „Delivered“ |
+| `Dispatching`, `出门投递` | Perduota pristatymui. | „In transit“ |
+| `Delivered`, `已妥投` | Pristatyta. | „In transit“ |
 
 **Vietos.** HYWL žingsniuose Jūsų šalyje nurodomas Jūsų miestas ir pašto kodas, o pirmajame žingsnyje – miestas ir skyriaus kodas. Kaip kiekvieno žingsnio vietą Peek nurodo tik miestą, tačiau žingsnio formuluotėje lieka pašto kodas ir bet koks vardas po „signed by“ arba 签收人, kaip juos rašo HYWL. Bendrinamoje nuorodoje pristatymas rodomas kaip „Delivered“, o kiti žingsniai, kuriuose nurodytas Jūsų miestas ir pašto kodas, nerodomi.
 
@@ -61,7 +61,7 @@ Formuluotės pasako daugiau. Eilės tvarka, kuria siunta jas gauna:
 
 **Laikai.** HYWL sekimo sistema rodo kiekvieną laiką be laiko juostos. Žingsniai, kurių vieta parašyta kiniškai arba yra Šendžene, Guangdžou, Dongguane, Huidžou ar Honkonge, nurodomi Pekino laiku: žiemą 20:00 ten atitinka 12:00 Londone ir 7:00 Niujorke.
 
-**Žingsniai su ateities data.** HYWL sekimo puslapyje teigiama, kad jos darbuotojai kuria užsakymus ir prižiūri jų sekimą vidinėje sistemoje. Įraše gali būti žingsnių, datuotų vėliau nei akimirka, kai žiūrite, ir HYWL sekimo sistema vis tiek juos rodo po būsena, kuri taip pat gali skubėti į priekį. Peek sulaiko kiekvieną tokį žingsnį iš HYWL sekimo sistemos, kol jo laikas dar neatėjo: žingsniams Kinijoje – pagal Pekino laiką, visiems kitiems – skaitant jų laiką kaip UTC. Peek vadovaujasi žingsniais, kuriuos pasilieka, o ne HYWL rodoma būsena. Žingsnis su ateities data dar neįvyko, net jei tai `Delivered`.
+**Žingsniai su ateities data.** HYWL sekimo puslapyje teigiama, kad jos darbuotojai kuria užsakymus ir prižiūri jų sekimą vidinėje sistemoje. Įraše gali būti žingsnių, datuotų vėliau nei akimirka, kai žiūrite, ir HYWL sekimo sistema vis tiek juos rodo po būsena, kuri taip pat gali skubėti į priekį. Peek sulaiko kiekvieną tokį žingsnį iš HYWL sekimo sistemos, kol jo laikas dar neatėjo: žingsniams Kinijoje – pagal Pekino laiką, visiems kitiems – skaitant jų laiką kaip UTC. Peek vadovaujasi žingsniais, kuriuos pasilieka, o ne HYWL rodoma būsena. Žingsnis su ateities data dar neįvyko, net jei tai `Delivered`. HYWL žingsnius `Dispatching` ir `Delivered` įrašo pagal suplanuotą maršrutą, todėl nė vienas jų nėra nuskaitymas, net jei jo laikas jau praėjo. Peek jų neįskaičiuoja į siuntos būseną ir nesiunčia apie juos pranešimų.
 
 ## Kas pristato HYWL siuntas
 
@@ -99,8 +99,6 @@ Peek rodo būseną, kiekvieną žingsnį su jo vieta ir paskirties šalį, kai H
 
 Kai HYWL sekimo sistema nepasiekiama, Peek vietoj jos tikrina sekimo tarnybose ir rodo jų turimą istoriją jų pačių žodžiais. Jų kopijose gali būti žingsnių su ateities data, tačiau žingsnis, datuotas daugiau nei valanda vėliau už Peek patikrinimą, niekada netampa siuntos būsena. Todėl patikrinkite kiekvieno žingsnio laiką.
 
-Peek lieka prie HYWL sekimo sistemos: jei pardavėjas duoda Jums pristatančios bendrovės numerį, pridėkite jį kaip atskirą siuntą. Kol siuntą laikote atidarytą arba jos pristatymo dieną su įjungtais pranešimais, Peek tikrina iki kas 10 minučių. Gavus `Dispatching` arba `出门投递`, siunta rodo „Out for delivery“, ir tomis pačiomis sąlygomis Peek tikrina iki kas 2 minutes, bet tik kol atsako pati HYWL sekimo sistema, tą žingsnio dieną ir nuo 6:00 vietos laiku; kol atsako sekimo tarnybos – kas valandą, po ramios dienos kas 3 valandas ir iki kas 15 minučių tą dieną, tik kol siuntą laikote atidarytą arba įjungti pranešimai. Kitais atvejais ir po dviejų dienų be naujienų (po 12 valandų, kol siunta vis dar rodo „Label created“ arba „Received by carrier“) Peek tikrina kas valandą, o po septynių dienų be naujienų ties „Label created“ – kas 6 valandas. Kai siuntos pranešimai išjungti ir per pastarąją valandą niekas neatidarė Peek ar siuntos nuorodos, Peek ją tikrina kas 6 valandas, net kai siunta išvežta pristatyti. Jis gali pranešti apie kiekvieną skenavimą, tik svarbius žingsnius arba tik apie pristatymą: „Important steps“ apima `Dispatching` ir `Delivered`, bet ne HYWL eksporto muitinę ar rūšiavimą. Peek negali už Jus susisiekti su HYWL ar pardavėju.
-
 ## Klausimai apie HYWL sekimą
 
 ### Kas yra HYWL (汇一物流)?
@@ -113,7 +111,7 @@ Laukelyje viršuje arba HYWL sekimo sistemoje adresu szhywl.it.com kinų kalba: 
 
 ### Ką HYWL sekime reiškia 出门投递 ir 已妥投?
 
-出门投递 reiškia perduota pristatymui – HYWL angliškoje formuluotėje `Dispatching`. 已妥投 reiškia pristatyta: `Delivered`. Patikrinkite žingsnio laiką: HYWL sekimo sistema rodo ir žingsnius su ateities data, o jie dar neįvyko.
+出门投递 reiškia perduota pristatymui – HYWL angliškoje formuluotėje `Dispatching`. 已妥投 reiškia pristatyta: `Delivered`. Patikrinkite žingsnio laiką: HYWL sekimo sistema rodo ir žingsnius su ateities data, o jie dar neįvyko. HYWL žingsnius `Dispatching` ir `Delivered` įrašo pagal suplanuotą maršrutą, todėl nė vienas jų nėra nuskaitymas, net jei jo laikas jau praėjo.
 
 ### Kas pristato HYWL siuntas mano šalyje?
 

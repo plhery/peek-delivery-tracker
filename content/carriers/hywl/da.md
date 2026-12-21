@@ -3,7 +3,7 @@ title: HYWL sporing: Huiyi Logistics TRK-numre og scanninger
 description: Spor en HYWL-pakke (Huiyi Logistics, 汇一物流) fra Kina: hvordan TRK-numre ser ud, hvad engelske og kinesiske scanninger betyder og hvem du spørger.
 slug: hywl-sporing
 published: 2026-12-03
-updated: 2026-12-03
+updated: 2026-12-21
 ---
 
 Huiyi Logistics (HYWL, 汇一物流) er 深圳市汇一物流有限公司, et logistikselskab i Shenzhen, Kina, som sender pakker til udlandet for onlinesælgere. Hvis en butik sendte din ordre med HYWL, består dit nummer af TRK og tolv tegn mere, eller fire bogstaver, to cifre, D, fire cifre og fire bogstaver: indsæt det i feltet ovenfor. HYWL's egen sporing ligger på dets hjemmeside på kinesisk, og trinene kommer på engelsk, kinesisk eller begge dele. HYWL nævner ikke det selskab, der leverer i dit land.
@@ -33,8 +33,8 @@ HYWL's historik giver hvert trin en status og en formulering. Sporingen viser pa
 | `Picked Up` | HYWL har pakken. | "Received by carrier" |
 | `In Transit` | Alt fra afgang fra HYWL's indleveringssted i Kina til turen inde i dit land. | "In transit" |
 | `Customs` | Et toldtrin. Dem i Peeks kode angiver, at Kinas eksporttold er afsluttet. | "In transit" for dem, "At customs" for ethvert andet |
-| `Out for Delivery` | Ude til levering. | "Out for delivery" |
-| `Delivered` | Leveret. | "Delivered" |
+| `Out for Delivery` | Ude til levering. | "In transit" |
+| `Delivered` | Leveret. | "In transit" |
 
 Formuleringerne siger mere. I den rækkefølge en pakke får dem:
 
@@ -52,8 +52,8 @@ Formuleringerne siger mere. I den rækkefølge en pakke får dem:
 | `Arrival at` | Ankommet til destinationslandet, nævnt med sin landekode i parentes. | "In transit" |
 | `邮件在该国内转运中` | Undervejs inden for destinationslandet. | "In transit" |
 | `Arrival at Processing Center`, `Departure from Processing Center` | På et behandlingscenter i dit land og derefter forladt det, med din by i parentes. | "In transit" |
-| `Dispatching`, `出门投递` | Ude til levering. | "Out for delivery" |
-| `Delivered`, `已妥投` | Leveret. | "Delivered" |
+| `Dispatching`, `出门投递` | Ude til levering. | "In transit" |
+| `Delivered`, `已妥投` | Leveret. | "In transit" |
 
 **Steder.** HYWL's trin i dit land nævner din by og dit postnummer, og første trin en by og en kontorkode. Som sted for hvert trin bruger Peek kun byen, men trinnets tekst beholder postnummeret og ethvert navn efter "signed by" eller 签收人, sådan som HYWL skriver dem. Et delt link viser leveringen som "Delivered" og udelader de andre trin, der nævner din by og dit postnummer.
 
@@ -61,7 +61,7 @@ Formuleringerne siger mere. I den rækkefølge en pakke får dem:
 
 **Tider.** HYWL's sporing udskriver hver tid uden tidszone. Trin hvis sted står på kinesisk, eller ligger i Shenzhen, Guangzhou, Dongguan, Huizhou eller Hongkong, står i Beijing-tid: om vinteren er 20:00 dér middag i London og kl. 7 om morgenen i New York.
 
-**Fremdaterede trin.** HYWL's sporingsside oplyser, at medarbejderne opretter ordrerne og vedligeholder sporingen i et internt backoffice. Dens historik kan rumme trin dateret senere end det øjeblik, du kigger, og HYWL's sporing viser dem alligevel under en status, der også kan være forud. Peek tilbageholder hvert sådant trin fra HYWL's sporing, indtil dets tidspunkt er passeret: et trin i Kina efter Beijing-tid, alle andre læst som UTC. Peek retter sig efter de trin, det beholder, ikke efter HYWL's status. Et fremdateret trin er endnu ikke sket, heller ikke `Delivered`.
+**Fremdaterede trin.** HYWL's sporingsside oplyser, at medarbejderne opretter ordrerne og vedligeholder sporingen i et internt backoffice. Dens historik kan rumme trin dateret senere end det øjeblik, du kigger, og HYWL's sporing viser dem alligevel under en status, der også kan være forud. Peek tilbageholder hvert sådant trin fra HYWL's sporing, indtil dets tidspunkt er passeret: et trin i Kina efter Beijing-tid, alle andre læst som UTC. Peek retter sig efter de trin, det beholder, ikke efter HYWL's status. Et fremdateret trin er endnu ikke sket, heller ikke `Delivered`. HYWL skriver `Dispatching` og `Delivered` ud fra den planlagte rute, så ingen af dem er en scanning, heller ikke når tidspunktet er passeret. Peek medregner dem ikke i pakkens status og sender ingen notifikationer om dem.
 
 ## Hvem leverer HYWL-pakker
 
@@ -99,8 +99,6 @@ Peek viser status, hvert trin med dets sted og destinationslandet, når HYWL's p
 
 Når HYWL's sporing ikke kan nås, spørger Peek sporingstjenester i stedet og viser den historik, de rummer, med deres ord. Deres kopier kan vise fremdaterede trin, men et trin dateret mere end en time efter Peeks tjek bliver aldrig pakkens status. Tjek derfor hvert trins tidspunkt.
 
-Peek bliver hos HYWL's sporing: hvis sælgeren giver dig det leverende selskabs nummer, så tilføj det som en pakke for sig. Mens du har pakken åben, eller på leveringsdagen med notifikationer slået til, tjekker Peek op til hvert 10. minut. Med `Dispatching` eller `出门投递` viser pakken "Out for delivery", og under samme betingelser tjekker Peek op til hvert 2. minut, men kun mens HYWL's egen sporing svarer, på det trins dag og fra kl. 6:00 lokal tid; mens sporingstjenester svarer, er det hver time, hver 3. time efter en stille dag, og op til hvert 15. minut den dag, kun mens du har pakken åben eller notifikationer på. Ellers, og efter to dage uden nyt (12 timer mens pakken stadig viser "Label created" eller "Received by carrier"), tjekker Peek hver time, og hver 6. time efter syv dage uden nyt på "Label created". Når pakkens notifikationer er slået fra, og ingen har åbnet Peek eller pakkens link inden for den seneste time, tjekker Peek den hver 6. time, også når den er ude til levering. Den kan give besked ved hver scanning, kun vigtige trin eller kun leveringen: "Important steps" dækker `Dispatching` og `Delivered`, ikke HYWL's eksporttold eller sortering. Peek kan ikke kontakte HYWL eller sælgeren for dig.
-
 ## Spørgsmål om HYWL sporing
 
 ### Hvad er HYWL (汇一物流)?
@@ -113,7 +111,7 @@ I feltet ovenfor, eller på HYWL's sporing på szhywl.it.com på kinesisk: skriv
 
 ### Hvad betyder 出门投递 og 已妥投 i HYWL-sporingen?
 
-出门投递 er ude til levering, `Dispatching` i HYWL's engelske ordlyd. 已妥投 er leveret: `Delivered`. Tjek trinnets tidspunkt: HYWL's sporing viser også fremdaterede trin, og de er endnu ikke sket.
+出门投递 er ude til levering, `Dispatching` i HYWL's engelske ordlyd. 已妥投 er leveret: `Delivered`. Tjek trinnets tidspunkt: HYWL's sporing viser også fremdaterede trin, og de er endnu ikke sket. HYWL skriver `Dispatching` og `Delivered` ud fra den planlagte rute, så ingen af dem er en scanning, heller ikke når tidspunktet er passeret.
 
 ### Hvem leverer HYWL-pakker i mit land?
 

@@ -3,7 +3,7 @@ title: Rastreio Delivengo: acompanhe encomendas La Poste da França
 description: Rastreie encomendas Delivengo enviadas da França: código FR, mensagens da La Poste, quem entrega no seu país e o que fazer se o rastreio parar.
 slug: delivengo-tracking
 published: 2026-11-27
-updated: 2026-11-27
+updated: 2026-12-21
 ---
 
 O Delivengo é o serviço de exportação da [La Poste](carrier:la-poste) voltado a pequenas encomendas internacionais. Se uma loja francesa o escolheu, seu pacote deixa a França pela La Poste e o correio do seu país realiza a entrega final. Rastreie no portal da La Poste em laposte.fr com o código fornecido pela loja, ou cole-o na caixa acima.
@@ -60,7 +60,7 @@ A loja despachou pela conta Delivengo dela, então comece falando com a loja.
 ## Contato Delivengo
 
 - **Primeiro, a loja:** foi ela quem postou e detém a conta Delivengo.
-- **La Poste, para reclamação:** a Arcep (reguladora postal francesa) informa que reclamações à La Poste podem ser feitas pelo telefone 36 31 (segunda a sexta das 8h30 às 19h, sábado das 8h30 às 13h) ou +33 810 821 821 (segunda a sexta das 8h às 19h), pelo site, por carta ou em um ponto postal. A Arcep lembra que os direitos de remetente e destinatário diferem e não especifica se esses canais atendem pacotes Delivengo.
+- **La Poste, para reclamação:** segundo [a página de contato da La Poste para encomendas](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception), lida em 21 de dezembro de 2026, ligue para 36 31 na França (segunda a sexta das 8h30 às 19h, sábado das 8h30 às 13h) ou para +33 810 821 821 do exterior (segunda a sexta das 8h30 às 19h no horário da França, em francês ou inglês, € 0,06 por minuto mais a ligação). A Arcep, reguladora postal francesa, informa que a reclamação também pode ser feita pelo site da La Poste, por carta ou em um ponto postal. A Arcep lembra que os direitos de remetente e destinatário diferem e não especifica se esses canais atendem pacotes Delivengo.
 - **Seu correio local**, assim que o pacote chegar ao seu país, usando o mesmo código.
 
 ## Como acompanhar encomendas Delivengo no Peek
@@ -92,6 +92,7 @@ Sim, com o mesmo código `…FR` no rastreamento da La Poste. Assim que a La Pos
 - [Universal Parcel Scraper: La Poste](https://github.com/plhery/universal-parcel-scraper/tree/main/carriers/la-poste) – rastreamento compartilhado, formato e dígito verificador, significado de cada leitura
 - [European Union: EU customs union in action](https://european-union.europa.eu/priorities-and-actions/actions-topic/customs_en) – ausência de tarifas alfandegárias entre países da UE
 - [Your Europe: Shipping and delivery](https://europa.eu/youreurope/citizens/consumers/shopping/shipping-delivery/index_en.htm) – responsabilidade do vendedor por danos até a entrega, entrega não realizada
-- [Arcep: La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – reclamações à La Poste: telefones, horários, site, carta, ponto postal, direitos de remetente e destinatário
+- [Arcep: La résolution des litiges postaux](https://www.arcep.fr/mes-demarches-et-services/consommateurs/fiches-pratiques/la-resolution-des-litiges-postaux.html) – reclamações à La Poste: site, carta, ponto postal e direitos
+- [La Poste: Besoin d'aide pour l'envoi ou la réception d'un courrier colis ?](https://aide.laposte.fr/kb/fr/page/nous-contacter/l-envoi-ou-la-reception) – 36 31 e o número do exterior, horários e custo
 - [Universal Parcel Scraper](https://github.com/plhery/universal-parcel-scraper) – o que o Peek lê
 :::

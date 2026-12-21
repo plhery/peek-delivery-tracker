@@ -4230,7 +4230,14 @@ export class TrackingSyncService {
       // copy of the history looks: the parcel is filed under it and keeps the newer summary.
       const identifiedOnOlderCopy = preserveSummary && olderSnapshot && !keepSaved && !unprovenUpuSummary
         && !unprovenLocalSummary && providerIdentification(parcel, result, fetched.correction, routing, persistedEvents, stored, this.now());
-      if (fetched.correction && (!preserveSummary || identifiedOnOlderCopy)) {
+      // Nor does one whose only movement is a stored scan the provider misdates (Ship24's copy hours off the
+      // stored one, kept out as a copy): a correction confirmed for none of the number's answers files the
+      // parcel only as the database's guard accepts a provider's identification, and the parcel stays unfiled.
+      const refusedIdentification = fetched.correction && !preserveSummary
+        && !(routing?.confirmed_carrier === fetched.correction.carrier && routing.confirmed_number === parcel.tracking_number)
+        && !providerIdentification(parcel, result, fetched.correction, routing, persistedEvents, stored, this.now(),
+          isRecord(values.carrier_data) ? values.carrier_data : undefined);
+      if (fetched.correction && !refusedIdentification && (!preserveSummary || identifiedOnOlderCopy)) {
         values.carrier = fetched.correction.carrier;
         values.tracking_url = fetched.correction.trackingUrl;
         values.dpd_postcode = fetched.correction.postcode;
@@ -4905,19 +4912,21 @@ const IDENTIFYING_PROVIDERS = new Set(['Ship24', 'ParcelsApp', '17TRACK', 'Posta
 /**
  * Whether a correction files an unknown parcel under the carrier a provider names, as the
  * database's guard accepts it beside a saved summary: the saved summary is a provider's, and
- * this check brings movement, or the movement it keeps is a stored scan.
+ * this check brings movement, or the movement it keeps is a stored scan. With the summary this
+ * check saves (`sent`), its provider and the carriers it names are the ones the guard reads.
  */
 function providerIdentification(
   parcel: JsonObject, result: CarrierResult, correction: RoutedResult['correction'], routing: JsonObject | null,
-  events: readonly JsonObject[], stored: readonly JsonObject[], now: Date,
+  events: readonly JsonObject[], stored: readonly JsonObject[], now: Date, sent?: JsonObject,
 ): boolean {
   const saved = isRecord(parcel.carrier_data) ? parcel.carrier_data : {};
-  const names = result.reported_carriers;
+  const names = sent ? sent.reported_carriers : result.reported_carriers;
   if (!correction || !routing || parcel.carrier !== 'unknown' || correction.trackingUrl !== null || correction.postcode !== null
-    || result.discovered_carrier !== correction.carrier || routing.discovered_carrier !== correction.carrier
+    || (sent ? sent.discovered_carrier : result.discovered_carrier) !== correction.carrier || routing.discovered_carrier !== correction.carrier
     || routing.preferred_number !== parcel.tracking_number || routing.confirmed_carrier != null
     || (isRecord(saved.routing) && saved.routing.confirmed_carrier != null) || saved.original_carrier != null
-    || !IDENTIFYING_PROVIDERS.has(String(saved.tracking_provider))
+    || (sent?.original_carrier ?? null) !== null
+    || !IDENTIFYING_PROVIDERS.has(String((sent ?? saved).tracking_provider))
     || !Array.isArray(names) || names.length < 1 || names.length > 4 || names.some((name) => typeof name !== 'string')) return false;
   const progress = (event: JsonObject) => !['pending', 'registered'].includes(String(event.stage)) && typeof event.occurred_at === 'string';
   const watermark = Date.parse(String(routing.last_event_at ?? ''));

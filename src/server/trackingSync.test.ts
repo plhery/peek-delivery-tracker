@@ -3304,6 +3304,34 @@ describe('TrackingSyncService', () => {
     expect(kept.carrier_data.routing.configured_carrier).toBe('unknown');
   });
 
+  it('leaves an unknown parcel unfiled when the only movement a provider names its carrier by is a misdated copy', async () => {
+    const client = { ...fakeClient(),
+      acquireTrackingProvider: vi.fn().mockResolvedValue({ token: 'lease', retry_at: '' }),
+      finishTrackingProvider: vi.fn().mockResolvedValue(undefined) };
+    // The carrier the provider names lists the number without a scan; the provider dates the stored acceptance
+    // seven hours earlier, on the origin's clock.
+    const adapter = { fetch: vi.fn().mockRejectedValue(new Error('listed without a scan')),
+      fetchUniversal: vi.fn().mockResolvedValue({ status: 'in_transit', current_stage: 'accepted', last_update: '2026-12-10T09:02:23.000Z',
+        discovered_carrier: 'dpd-cn', reported_carriers: ['DPD'],
+        events: [{ time: '2026-12-10T09:02:23.000Z', time_zone: 'Asia/Shanghai', description: 'Parcel accepted', stage: 'accepted' }] }) };
+    const service = new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null,
+      () => new Date('2026-12-21T05:13:38Z'));
+    await service.syncPackage({ id: 'misdated-copy', carrier: 'unknown', tracking_number: '84159902468135', current_stage: 'accepted',
+      one_off: true, last_synced_at: '2026-12-20T05:51:30.981Z',
+      carrier_data: { tracking_provider: '17TRACK', reported_carriers: ['DPD (BE)'], status: 'in_transit', current_stage: 'accepted',
+        routing: { version: 1, configured_carrier: 'unknown', preferred_number: '84159902468135',
+          last_event_at: '2026-12-10T16:02:23.000Z', last_success_at: '2026-12-20T05:51:30.981Z' } },
+      [STORED_EVENT_IDENTITIES]: [{ provider_event_id: 'unknown:accepted', occurred_at: '2026-12-10T16:02:23+00:00', stage: 'accepted',
+        description: 'Parcel accepted', time: '2026-12-10T16:02:23.000Z', universal_provider: '17TRACK' }] });
+    // The database files a parcel on a provider's word only with movement the check brings or a stored scan at
+    // its watermark: the copy is kept out and the watermark follows it, so the check saves the parcel unfiled.
+    const [, values, sent] = client.applyTrackingSync.mock.calls.at(-1)!;
+    expect(values).not.toHaveProperty('carrier');
+    expect(values).not.toHaveProperty('tracking_url');
+    expect(values).toMatchObject({ carrier_data: { routing: { configured_carrier: 'unknown', discovered_carrier: 'dpd-cn' } } });
+    expect(sent).toEqual([]);
+  });
+
   it('atomically persists a verified correction and retains its timestamp on later syncs', async () => {
     const report = vi.spyOn(observability, 'reportRoutingEvent').mockImplementation(() => undefined);
     const client = fakeClient();

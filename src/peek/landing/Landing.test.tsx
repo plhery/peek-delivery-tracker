@@ -550,11 +550,17 @@ describe('Landing', () => {
     french.unmount();
 
     // ScootRadar has no Polish: its English page is linked, at its bare domain.
-    renderOnPeek(<I18nProvider initialLocale="pl" initialMessages={await loadMessages('pl')}><LandingFooter /></I18nProvider>);
+    const polish = renderOnPeek(<I18nProvider initialLocale="pl" initialMessages={await loadMessages('pl')}><LandingFooter /></I18nProvider>);
     expect(maker()).toHaveTextContent(/^Od twórcy X Horoscope, UnfollowMonkey i ScootRadar$/);
     expect(sites().map((link) => link.getAttribute('href'))).toEqual([
       'https://x-horoscope.com/pl/x', 'https://unfollow-monkey.com/pl', 'https://scootradar.com',
     ]);
+    polish.unmount();
+
+    // Chinese writes no space between the first two names: each is still a link of its own.
+    renderOnPeek(<I18nProvider initialLocale="zh" initialMessages={await loadMessages('zh')}><LandingFooter /></I18nProvider>);
+    expect(maker()).toHaveTextContent(/^由 X Horoscope、UnfollowMonkey 和 ScootRadar 的作者打造$/);
+    expect(sites().map((link) => link.parentElement?.textContent)).toEqual(['X Horoscope、', 'UnfollowMonkey', 'ScootRadar']);
   });
 
   it('names no author, no documents and no app on a site whose settings set none, and links the code where it comes from', () => {

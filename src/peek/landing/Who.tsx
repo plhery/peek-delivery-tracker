@@ -81,9 +81,10 @@ export function LandingFooter() {
     <a href={site.source} target="_blank" rel="noopener noreferrer"><LandingIcon name="github" />GitHub</a>
     <LanguageControl englishAddress={englishAddress} />
     {/* The sentence is cut around the three names, which are the links. What touches a name, a comma or the "d’" before it, stays on
-        its line. No `noreferrer`: each site may see that the visit came from Peek. */}
+        its line, up to the next name where a language writes no space between them. No `noreferrer`: each site may see that the visit
+        came from Peek. */}
     {site.author && <p className="landing-footer__maker">
-      {t('landing.footer.maker').split(/(\S*\{\{(?:horoscope|monkey|scootradar)\}\}\S*)/).map((part, index) => {
+      {t('landing.footer.maker').split(/([^\s{}]*\{\{(?:horoscope|monkey|scootradar)\}\}[^\s{}]*)/).map((part, index) => {
         if (index % 2 === 0) return part;
         const [, before, name, after] = /^(\S*)\{\{(\w+)\}\}(\S*)$/.exec(part) ?? [];
         const site = OTHER_SITES[name as keyof typeof OTHER_SITES];

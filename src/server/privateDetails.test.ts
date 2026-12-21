@@ -21,6 +21,15 @@ describe('a scan as a viewer reads it', () => {
     expect(viewerScan(sorted, values)).toBe(sorted);
   });
 
+  it('replaces a delivery\'s words without the common scan they were, which a reader of another language reads instead', () => {
+    const template = { id: 'delivered_mailbox', language: 'de' };
+    const reworded = viewerScan({ ...scan('delivered', 'Paket wurde hinterlegt in: Briefkasten'), template });
+    expect(reworded).toStrictEqual(scan('delivered', VIEWER_DELIVERY_DESCRIPTION));
+    const sorted = { ...scan('in_transit', 'Sorted'), template: { id: 'arrived_facility', language: 'en' } };
+    expect(viewerScan(sorted)).toBe(sorted);
+    expect(redactedScans([{ ...scan('ready_for_pickup', 'Bereit, Abholcode 123456'), template }], () => 'Ready')[0]).not.toHaveProperty('template');
+  });
+
   it('leaves out a place that names a door or the recipient\'s address, with its point', () => {
     expect(viewerScan(scan('in_transit', 'Sorted', 'House number 4, Example Street')))
       .toEqual({ stage: 'in_transit', description: 'Sorted', location: null, place: null });

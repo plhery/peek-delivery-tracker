@@ -29,7 +29,7 @@ import type { LookupVerification } from './lookupVerification';
 import {
   type AllowanceHolder, allowanceForecast, captureOverallAllowance, captureSharedAllowance, logOperationalEvent, type SharedAllowanceSign,
 } from './observability';
-import { privateValues, viewerScans, viewerStatusText } from './privateDetails';
+import { privateValues, viewerScans, viewerStatusText, withoutTemplate } from './privateDetails';
 import { pushServices } from './push';
 import { legacyHosts } from './siteHosts';
 import type { PublicAllowance, StoredParcelLink, SupabaseServiceClient } from './supabase';
@@ -456,7 +456,7 @@ function countryPlace(country: string): ApiTrackingEventRow['place'] {
  *   `accepted` scans are blurred: the rest is the way to the recipient.
  *
  * A blurred scan keeps its time and stage. Its description becomes
- * GIFT_ORIGIN_DESCRIPTION, its location the origin country's code and its
+ * GIFT_ORIGIN_DESCRIPTION, without the common scan it was, its location the origin country's code and its
  * place that country, without a town or the carrier's point.
  */
 export function giftEvents(
@@ -480,7 +480,7 @@ export function giftEvents(
   return events
     .filter((event) => event.stage !== 'registered' && (event.stage !== 'pending' || (taken !== -1 && position.get(event)! > taken)))
     .map((event) => blurred(event)
-      ? { ...event, description: GIFT_ORIGIN_DESCRIPTION, location: origin, place }
+      ? { ...withoutTemplate(event), description: GIFT_ORIGIN_DESCRIPTION, location: origin, place }
       : event);
 }
 

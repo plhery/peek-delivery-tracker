@@ -1,8 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import contractFixture from '../../contracts/fixtures/delivery-api.json';
 import contract from '../../contracts/openapi.json';
+import de from '../../shared/locales/de.json';
 import trackingMessages from '../../shared/tracking-messages.json';
 import type { ApiTrackingEventRow } from '../generated/apiContract';
+import { localizedScanWording, translateMessage, type Messages, type Translate } from '../lib/messages';
 import * as observability from './observability';
 import {
   GIFT_ORIGIN_DESCRIPTION,
@@ -892,6 +894,22 @@ describe('a gift on its way', () => {
     expect(hidden.written_ahead_events?.[0]?.description).toBe('Out for delivery, waybill ••• 6789');
     expect(publicParcelResponse({ ...gift, link: { ...gift.link, owner: true } }, alerts).package.written_ahead_by).toBe('gzyl');
     expect(JSON.stringify(publicParcelResponse({ ...gift, link: { ...gift.link, owner: true } }, alerts))).not.toContain('2026-10-04T08');
+  });
+
+  it('leaves no carrier\'s common scan beside words it replaced, so a reader of another language reads no more', () => {
+    const german: Translate = (key, variables) => translateMessage('de', key, variables, de as Messages);
+    const read = (stage: string, events: JsonObject[], link: JsonObject = {}) => {
+      const scans = events.map((event, index) => ({ id: `scan-${index}`, package_id: 'parcel', provider_event_id: `usps:${index}`, point: null, ...event }));
+      const found = stored(scans, { carrier: 'usps', current_stage: stage, carrier_data: { destination_country: 'DE' } });
+      return publicParcelResponse({ ...found, link: { ...found.link, ...link } }, alerts).package.tracking_events
+        .map((event) => localizedScanWording(event as never, german, 'de'));
+    };
+    const facility = { stage: 'in_transit', description: 'Arrived at USPS Facility', location: 'AUSTIN, TX', occurred_at: '2026-10-02T08:00:00Z' };
+    const mailbox = { stage: 'delivered', description: 'Delivered, In/At Mailbox', location: 'Berlin, DE', occurred_at: '2026-10-04T08:00:00Z' };
+    // A gift's scans in the country it comes from say that it left the sender, and nothing more.
+    expect(read('in_transit', [facility])).toEqual(['Hat den Absender verlassen']);
+    // Whoever follows a link reads that the parcel was delivered, not where it was left. Its other scans keep their words.
+    expect(read('delivered', [mailbox, facility], { gift: false })).toEqual(['Zugestellt', 'In einem Paketzentrum angekommen']);
   });
 
   it('blurs with the description the clients translate', () => {

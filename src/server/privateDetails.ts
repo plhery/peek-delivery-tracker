@@ -13,6 +13,8 @@ interface Scan {
   description: string;
   location: string | null;
   place?: unknown;
+  /** The common scan a carrier's words are, whose words a reader of another language reads instead of the description. */
+  template?: unknown;
 }
 
 /**
@@ -33,11 +35,19 @@ export function namesRecipient(text: string, values: readonly string[]): boolean
   return values.some((value) => lower.includes(value));
 }
 
+/** A scan whose words are replaced, without the common scan the carrier's words were: its words would be read instead. */
+export function withoutTemplate<T extends { template?: unknown }>(scan: T): T {
+  const kept = { ...scan };
+  delete kept.template;
+  return kept;
+}
+
 /**
  * A scan as someone other than the parcel's owner reads it, as a shared link's viewers do. A delivery reads
  * VIEWER_DELIVERY_DESCRIPTION, since carriers word it with who took the parcel, where it was left or the
- * code it took. Any other scan that names the recipient or such a detail (`namesRecipient`) is left out, and
- * so is a place that does, with the point it was found at. The owner reads every scan as the carrier wrote it.
+ * code it took; the common scan its words were (`template`) goes with them. Any other scan that names the recipient
+ * or such a detail (`namesRecipient`) is left out, and so is a place that does, with the point it was found at. The
+ * owner reads every scan as the carrier wrote it.
  */
 export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = []): T | null {
   const delivered = scan.stage === 'delivered';
@@ -46,7 +56,7 @@ export function viewerScan<T extends Scan>(scan: T, values: readonly string[] = 
   const reworded = delivered && scan.description !== VIEWER_DELIVERY_DESCRIPTION;
   if (!reworded && !privatePlace) return scan;
   return {
-    ...scan,
+    ...(reworded ? withoutTemplate(scan) : scan),
     ...(reworded ? { description: VIEWER_DELIVERY_DESCRIPTION } : {}),
     ...(privatePlace ? { location: null, ...('place' in scan ? { place: null } : {}) } : {}),
   };
@@ -64,7 +74,7 @@ export function viewerScans<T extends Scan>(scans: readonly T[], values: readonl
  */
 export function redactedScans<T extends Scan>(scans: readonly T[], stageWords: (stage: string) => string, values: readonly string[] = []): T[] {
   return scans.map((scan) => viewerScan(scan, values)
-    ?? { ...scan, description: stageWords(scan.stage), location: null, ...('place' in scan ? { place: null } : {}) });
+    ?? { ...withoutTemplate(scan), description: stageWords(scan.stage), location: null, ...('place' in scan ? { place: null } : {}) });
 }
 
 /** A carrier's status line as a viewer reads it: none for a delivered parcel, or one that names the recipient. */

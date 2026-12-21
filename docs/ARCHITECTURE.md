@@ -614,7 +614,9 @@ Key server modules:
     fewer also names one of the couriers it fits, in words or a link, or the number stays unread: a shop's own shipment
     or order number is that short. A line or a sentence that names the carrier ("Transporteur : Mondial Relay", "Carrier:
     DHL eCommerce", "expédiée par Mondial Relay") files a number under it when its shape fits that carrier among others
-    and the line names no other carrier and no group ("GLS", "DPD"); a carrier's own email keeps its own. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
+    and the line names no other carrier and no group ("GLS", "DPD"); a carrier's own email keeps its own. A number of
+    letters and digits right after a carrier's name ("View details on Speedaf PK482917305164") is read without a label
+    when it fits that carrier's shape, whatever the line says before the name. A number holds a digit, so no word is ever one. A number read out of a link stands whole in
     it and in one case, so no run cut out of a mailing tool's encoded value is one, and a host name after a tracking
     word (a mailing tool's click domain) is none, nor is a help page's name at a link's end ("track-your-parcel-2"), in a
     text the server reads. A link whose number is part of a number the text prints, or holds

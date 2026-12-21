@@ -70,6 +70,23 @@ describe('the numbers a text names, by how far its sender is trusted', () => {
     expect(read(notice('par Mondial Relay.'), ['colisweb'])).toEqual(['48371926 colisweb']);
   });
 
+  it('reads a number right after a carrier\'s name in that carrier\'s shape, though an order\'s words open the line', () => {
+    // Letters and digits in Speedaf's shape, which proves no carrier.
+    const number = 'PK482917305164';
+    for (const text of [
+      `Track your order   View details on Speedaf ${number}   Total: 25.00`, `Speedaf Express: ${number}`, `Speedaf (${number})`,
+      `Your parcel is with *Speedaf* ${number}.`, `Carrier\n\nSpeedaf\n${number}`,
+    ]) expect(read(text), text).toEqual([`${number} speedaf`]);
+    // A label's number the name stands before too is read once, under the name's carrier.
+    expect(read(`Tracking number: ${number}\nSpeedaf ${number}`)).toEqual([`${number} speedaf`]);
+    for (const text of [
+      // No name right before the number, another carrier's name, and a group's.
+      `Track your order ${number}`, `Speedaf order ${number}`, `Yodel ${number}`, `DHL ${number}`,
+      // Digits alone, a shape that isn't the carrier's, a part of a longer code, and a link.
+      'Speedaf 482917305164', 'Mondial Relay 48371926', 'Speedaf XY482917305164', `Speedaf ${number}-2`, `https://www.example.com/speedaf/${number}`,
+    ]) expect(read(text), text).toEqual([]);
+  });
+
   it('reads a label alone on its line above its number, as a shop\'s table prints one', () => {
     expect(read('Livraison\n\nExpress \n\nVotre numéro de colis\n\n1234567899 \n\nPaiement')).toEqual(['1234567899 unknown']);
     expect(read('Tracking number\n1234567899')).toEqual(['1234567899 unknown']);

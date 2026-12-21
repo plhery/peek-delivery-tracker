@@ -1,7 +1,7 @@
 import 'server-only';
 
 import { isAmazonTrackingNumber } from '../lib/amazon';
-import { carrierRequirements, detectCarrierMatch } from '../lib/carriers';
+import { carrierRequirements, detectCarrierMatch, normalizeTrackingNumber } from '../lib/carriers';
 import {
   carrierNumberInText, fromCarrier, labelledCodesInText, labelledNumbersInText, nonTrackingShape, numberAlone, numbersInText,
   type LabelledCode, type NumberInText, type TextTrust,
@@ -100,7 +100,8 @@ const LABEL_LINE_ABOVE_NUMBER = /^([ \t]*\p{L}[^\n\d:]{2,58}?)(?<![.!?])[ \t]*(?
  *
  * `carriers` are those the text's writer is, when it is a carrier's own email: a number whose shape proved no
  * carrier is then theirs (`fromCarrier`), and when no number was read, the one that stands without a label in
- * their shape is taken (`carrierNumberInText`). Any other text's line or sentence that names the carrier ("Transporteur :
+ * their shape is taken (`carrierNumberInText`). In any other text, a number right after a carrier's name in that
+ * carrier's shape is that carrier's (`numbersAfterNames`), and a line or sentence that names the carrier ("Transporteur :
  * Mondial Relay", "expédiée par Mondial Relay") names it for a number whose shape fits it and others (`fromCarrierLine`).
  *
  * `trust` is for a text someone chose to send, as an assistant does (`TextTrust`). A shop's email that labels a number
@@ -111,9 +112,15 @@ export function trackingNumbersInText(text: string, carriers: readonly CarrierId
   const certain = numbersInText(read)
     .filter(({ normalized, match }) => nonTrackingShape(normalized)?.kind !== 'order' && !PAGE_NAME.test(match.trackingNumber));
   const named = new Set(certain.map(({ normalized }) => normalized));
-  const labelled = labelledNumbersInText(labelsJoined(read), trust)
+  const joined = labelsJoined(read);
+  const labelled = labelledNumbersInText(joined, trust)
     .filter((number) => trust || carriers.length || !unnamedShortNumber(number, read));
-  const numbers = [...certain, ...labelled.filter(({ normalized }) => !named.has(normalized))];
+  const numbers = [...certain];
+  for (const number of [...carriers.length ? [] : numbersAfterNames(joined), ...labelled]) {
+    if (named.has(number.normalized)) continue;
+    named.add(number.normalized);
+    numbers.push(number);
+  }
   if (!numbers.length) {
     const bare = carrierNumberInText(read, carriers) ?? (trust ? numberAlone(read, trust === 'named') : null);
     if (bare) numbers.push(bare);
@@ -142,8 +149,32 @@ const SHIPPED_BY = new RegExp(String.raw`(?<![\p{L}])(?:${[
   'wysłan\\p{L}*', 'dostarczon\\p{L}*', 'nadan\\p{L}*',
 ].join('|')})\s+(?:by|with|via|through|par|avec|mit|durch|con|tramite|por|com|pela|pelo|met|door|przez)\s+([^\n.!?,;:()]{2,40})`, 'giu');
 
-/** A carrier's name or alias, by its first word: the carrier, or a group's name ("GLS") that stands for several. */
-let carrierNames: Map<string, { carrier: CarrierId | null; name: RegExp }[]> | undefined;
+type CarrierName = { carrier: CarrierId | null; name: RegExp };
+
+/** The carriers' names and aliases by their first word: each its carrier's, or a group's name ("GLS") that stands for several. */
+let namesByFirstWord: Map<string, CarrierName[]> | undefined;
+
+/** The names and aliases that open with a word (namesByFirstWord). */
+function carrierNames(firstWord: string): readonly CarrierName[] {
+  if (!namesByFirstWord) {
+    namesByFirstWord = new Map();
+    for (const [id, definition] of Object.entries(CARRIER_DEFINITIONS)) {
+      if (id === 'unknown') continue;
+      const names = [definition.displayName, ...(definition.aliases ?? []), ...Object.values(definition.displayNames ?? {})];
+      for (const written of new Set(names.filter((each): each is string => Boolean(each)))) {
+        const words = written.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+        if (!words.length) continue;
+        const named = namesByFirstWord.get(words[0]!) ?? [];
+        named.push({
+          carrier: compact(written) === carrierBrand(id) ? null : id as CarrierId,
+          name: new RegExp(String.raw`^${words.join(String.raw`[\s.-]?`)}(?![\p{L}\p{N}])`, 'iu'),
+        });
+        namesByFirstWord.set(words[0]!, named);
+      }
+    }
+  }
+  return namesByFirstWord.get(firstWord.toLowerCase()) ?? [];
+}
 
 /**
  * The carrier a carrier line's name stands for: the one carrier its words name, each by its longest name or alias
@@ -151,23 +182,6 @@ let carrierNames: Map<string, { carrier: CarrierId | null; name: RegExp }[]> | u
  * "DPD" and "DHL" stand for several countries' units, "DHL eCommerce" for one).
  */
 function carrierOfLine(value: string): CarrierId | null {
-  if (!carrierNames) {
-    carrierNames = new Map();
-    for (const [id, definition] of Object.entries(CARRIER_DEFINITIONS)) {
-      if (id === 'unknown') continue;
-      const names = [definition.displayName, ...(definition.aliases ?? []), ...Object.values(definition.displayNames ?? {})];
-      for (const written of new Set(names.filter((each): each is string => Boolean(each)))) {
-        const words = written.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-        if (!words.length) continue;
-        const named = carrierNames.get(words[0]!) ?? [];
-        named.push({
-          carrier: compact(written) === carrierBrand(id) ? null : id as CarrierId,
-          name: new RegExp(String.raw`^${words.join(String.raw`[\s.-]?`)}(?![\p{L}\p{N}])`, 'iu'),
-        });
-        carrierNames.set(words[0]!, named);
-      }
-    }
-  }
   const named = new Set<CarrierId | null>();
   let end = 0;
   for (const word of value.matchAll(/[\p{L}\p{N}]+/gu)) {
@@ -175,7 +189,7 @@ function carrierOfLine(value: string): CarrierId | null {
     const rest = value.slice(word.index);
     let longest = '';
     const carriers = new Set<CarrierId | null>();
-    for (const { carrier, name } of carrierNames.get(word[0].toLowerCase()) ?? []) {
+    for (const { carrier, name } of carrierNames(word[0])) {
       const found = name.exec(rest)?.[0] ?? '';
       if (!found || found.length < longest.length) continue;
       if (found.length > longest.length) carriers.clear();
@@ -208,6 +222,43 @@ function fromCarrierLine(number: NumberInText, carriers: readonly CarrierId[]): 
   if (number.match.confidence === 'high' || number.match.carrier !== 'unknown' || !carriers.length) return number;
   const named = number.match.candidates.filter((candidate) => carriers.includes(candidate));
   return named.length === 1 ? { ...number, match: { ...number.match, carrier: named[0]! } } : number;
+}
+
+/** A number of capitals and digits, both, after a space, a colon, "#" or an opening bracket, and no part of a longer code. */
+const NUMBER_AFTER_WORDS = /(?<![^\s:#(])(?=\d*[A-Z])(?=[A-Z]*\d)[A-Z0-9]{8,40}(?![\p{L}\p{N}_/-])/gu;
+/** The most of a line before a number that is read for a carrier's name. */
+const MOST_NAME_LENGTH = 60;
+
+/**
+ * The numbers that stand right after a carrier's name and fit its shape, though the shape alone proves no carrier: "Track
+ * your order", then "View details on Speedaf PK482917305164". The name says whose the number is, so it needs no label,
+ * and an order's words earlier on the line don't make it an order's. Only a number of letters and digits: digits alone
+ * after a name can be a phone's, an order's or a postcode. A group's name ("GLS") names no carrier.
+ */
+function numbersAfterNames(text: string): NumberInText[] {
+  const numbers: NumberInText[] = [];
+  for (const line of text.split(/\r?\n/)) {
+    for (const hit of line.matchAll(NUMBER_AFTER_WORDS)) {
+      const carrier = carrierEnding(line.slice(Math.max(0, hit.index - MOST_NAME_LENGTH), hit.index).replace(/\s*[:#(–-]?\s*$/, ''));
+      const normalized = carrier && normalizeTrackingNumber(hit[0]);
+      if (!normalized || nonTrackingShape(normalized)) continue;
+      const detection = detectCarrierMatch(hit[0], { inText: true });
+      if (detection.confidence !== 'low' || !detection.candidates.includes(carrier)) continue;
+      numbers.push({ normalized, match: { trackingNumber: hit[0], source: 'text', ...detection, carrier } });
+    }
+  }
+  return numbers;
+}
+
+/** The one carrier whose name or alias ends a text, by the longest that does ("DHL eCommerce", not "eCommerce"). */
+function carrierEnding(text: string): CarrierId | null {
+  for (const word of text.matchAll(/[\p{L}\p{N}]+/gu)) {
+    const rest = text.slice(word.index);
+    const named = new Set(carrierNames(word[0]).filter(({ name }) => name.exec(rest)?.[0] === rest).map(({ carrier }) => carrier));
+    const [carrier, ...others] = named;
+    if (named.size) return others.length ? null : carrier!;
+  }
+  return null;
 }
 
 /**

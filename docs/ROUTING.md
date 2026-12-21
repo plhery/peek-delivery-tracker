@@ -620,7 +620,7 @@ and providers scan parcels across every time zone.
 | Without an account, filed under no carrier or one with no adapter of its own, newest scan over 14 days old, no link opened for an hour and no alert on | daily; opening a link queues a check at once |
 | A carrier waits for the delivery postcode (`routing.input_needed`): one that knows the number, whether the parcel is filed under it yet or not, or its own; or its own refuses the one stored (`routing.postcode_refused`); or a provider asks for it (`routing.provider_input_needed`); and nothing has answered for the parcel for a day since it was added | daily; adding or changing the postcode checks it at once |
 | Its own carrier, which answered for its number, says at its last check that it holds no such parcel, nothing else answering either, 7 days or more after its newest scan: carriers drop a parcel some days after it stops moving, as SEUR does for one left at its pickup point (`droppedByCarrier`) | daily around the clock; opening a link checks it at its own cadence; manual refresh still allowed. Such a check's refresh sample is healthy, `not_found`, as the carrier's own not-found is: it got its answer. Within the week, the carrier fails the refresh |
-| Number no carrier or provider has seen (no carrier identified, no history, no input asked), or whose own carrier has not known or shown it for two days (`carrier:number_unknown`, `carrier:tracking_withheld`) | hourly for 6 h after it was added, then every 6 h, daily after 48 h, weekly after 7 days, around the clock; manual refresh still allowed. An account's parcel, with its rechecks on: 1, 3 and 7 days after it was added, then no more after 14 days (below). An account's parcel whose number points to a carrier (`routing.likely_carrier`, Carrier recognition, below): hourly, as a parcel waiting for its carrier's first scan, for 30 days after it was added |
+| Number no carrier or provider has seen (no carrier identified, no history, no input asked), or whose own carrier has not known or shown it for two days (`carrier:number_unknown`, `carrier:tracking_withheld`) | hourly for 6 h after it was added, then every 6 h, daily after 48 h, weekly after 7 days, around the clock; manual refresh still allowed. An account's parcel, with its rechecks on, as in production: 1, 3 and 7 days after it was added, then no more after 14 days (below). An account's parcel whose number points to a carrier (`routing.likely_carrier`, Carrier recognition, below): hourly, as a parcel waiting for its carrier's first scan, for 30 days after it was added |
 | Archived, with a new event in the last 30 days (from when it was added), and no alert on a link shared with someone | daily around the clock; manual refresh still allowed |
 | Delivered on a provider's word alone, which the parcel's carrier did not show (below) | daily around the clock for 3 days |
 | Delivered on its carrier's own word (below) | daily around the clock until 7 days after the delivery's scan |
@@ -818,8 +818,8 @@ else in the carrier's catalog zone. A catalog zone of UTC stands for none (USPS 
 several): the slot is then read on the offset the newest scan states, the delivering office's.
 A window given as two timestamps with their offsets (Royal Mail's and Parcelforce's, from
 `expected_delivery_from` to `expected_delivery`) opens at the first. A single time, or a slot
-with no known clock, is not waited for. FedEx gives windows only through its Track API, which
-FedEx never approved for Peek's production, so Peek's FedEx parcels have none.
+with no known clock, is not waited for. FedEx's page gives a window once it has planned the
+delivery day.
 
 **Archived parcels** stay on the schedule until they have gone 30 days without a new
 carrier event, so one put away while it waits at a pickup point still shows its collection.
@@ -872,9 +872,9 @@ delivery only a provider reported and a return read lately (above); opening a li
 lately (`delivery_followed_until`) checks it daily.
 
 **An account's parcel whose number nobody has seen for a day**, with
-`TRACKING_ENABLE_UNSEEN_RECHECKS=true` (off by default), leaves that cadence for three
-rechecks: once 1, 3 and 7 days after it was added, archived or not, and none from
-14 days. Any check since the latest of these stands in for it. A scheduled run rechecks
+`TRACKING_ENABLE_UNSEEN_RECHECKS=true` (off by default, on in production), leaves that
+cadence for three rechecks: once 1, 3 and 7 days after it was added, archived or not, and
+none from 14 days. Any check since the latest of these stands in for it. A scheduled run rechecks
 after every other parcel and lookup, within the account's five, three at most, and skips a
 parcel checked since the run listed it ([`unseenLookup.ts`](../src/server/unseenLookup.ts)).
 A recheck, like a release's re-check of such a parcel, asks the carriers as any check does

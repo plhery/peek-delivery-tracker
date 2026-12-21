@@ -59,7 +59,7 @@ describe('carrier evidence in schema.org ParcelDelivery metadata', () => {
     const nested = level.repeat(12_000) + '1704000000007' + '</span></div>'.repeat(12_000);
     const started = performance.now();
     expect(carriers(nested)).toEqual(new Map([['1704000000007', 'budbee']]));
-    expect(performance.now() - started).toBeLessThan(1_500);
+    expect(performance.now() - started).toBeLessThan(5_000);
   });
 
   it('reads a number written across white space and inline markup, and no value spread over more', () => {

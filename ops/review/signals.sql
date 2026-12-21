@@ -539,6 +539,8 @@ order by parcels desc, could_take, provider;
 \echo '   One whose scheduled checks Peek stopped, 30 days past a delivery its carrier wrote in advance with no real scan'
 \echo '   since (card 718), is left out here and below: a refresh or an opened link still checks it. So is one its owner'
 \echo '   marked as delivered (marked_delivered_at), which only a check of that parcel alone reads again.'
+\echo '   Listed at 26 h: a parcel checked once a day falls due 24 h after its last check, and a busy run takes it'
+\echo '   up to an hour later (the runs falling behind are the next section''s).'
 select case when package.user_id is not null then 'account' else 'lookup' end as kind, package.carrier,
        package.carrier_data->>'tracking_provider' as provider, package.sync_status,
        count(*) filter (where package.created_at >= :since and package.created_at < :upto) as new, count(*) as parcels,
@@ -546,7 +548,8 @@ select case when package.user_id is not null then 'account' else 'lookup' end as
 from public.packages as package
 where package.archived_at is null
   and (package.current_stage not in ('pending', 'delivered', 'returned') or package.carrier_data->>'return_held' = 'true')
-  and package.last_synced_at < now() - interval '24 hours' and package.sync_status is distinct from 'unsupported'
+  -- A parcel checked once a day is due at 24 h, and a run busy with the lookups due takes it up to an hour late.
+  and package.last_synced_at < now() - interval '26 hours' and package.sync_status is distinct from 'unsupported'
   -- A parcel its owner marked as delivered leaves the schedule (activePackages, supabase.ts) until it is archived.
   and package.marked_delivered_at is null
   and not coalesce(case when pg_input_is_valid(package.carrier_data->'routing'->>'next_check_at', 'timestamptz')

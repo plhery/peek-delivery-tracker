@@ -670,7 +670,8 @@ or more while the check still answered (no alert reads these; the weekly review 
 samples are kept a week), the hours with ten FedEx checks or more and none that FedEx itself answered (its browser
 step refused or not asked, so providers served them or nothing did), the unfinished parcels a provider tracks, grouped by type, carrier and
 provider, with `why` they stay with it, followed parcels not checked for 24 h (a scheduler fault: an
-account's parcel with a scan, or a lookup with an alert or a link opened in 24 h; one whose check was queued in the last
+account's parcel with a scan, or a lookup with an alert or a link opened in 24 h, listed at 26 h since one checked once a
+day falls due at 24 h and a busy run takes it up to an hour late; one whose check was queued in the last
 hour, as reopening a dormant lookup's link queues one, waits unlisted for it, and so does a delivered one that a hand fix
 reopened in the last hour with its old check, as the stored-scan replay does when it reads a delivery as a shop arrival,
 until the schedule checks it; one its owner marked as delivered has left the schedule and is not listed), lookups behind schedule (every scheduled run of the last 30 minutes found a followed

@@ -21,7 +21,13 @@ values
     'in_transit', 'ok', now() - interval '2 days'),
   -- Its written delivery passed 40 days ago too, but a real scan came five days ago: still on the schedule, listed.
   ('19000000-0000-0000-0000-000000006205', '19000000-0000-0000-0000-000000000062', 'EXAMPLEREOPEN05', 'speedx',
-    'in_transit', 'ok', now() - interval '2 days');
+    'in_transit', 'ok', now() - interval '2 days'),
+  -- Checked once a day, its check due an hour ago and still waiting for a busy run: not listed.
+  ('19000000-0000-0000-0000-000000006206', '19000000-0000-0000-0000-000000000062', 'EXAMPLEREOPEN06', 'speedx',
+    'in_transit', 'ok', now() - interval '25 hours'),
+  -- Its daily check three hours late: listed.
+  ('19000000-0000-0000-0000-000000006207', '19000000-0000-0000-0000-000000000062', 'EXAMPLEREOPEN07', 'speedx',
+    'in_transit', 'ok', now() - interval '27 hours');
 
 update public.packages set carrier_data = jsonb_build_object('routing', jsonb_build_object(
     'planned', jsonb_build_object('number', tracking_number, 'carriers', jsonb_build_object('speedx', jsonb_build_array(

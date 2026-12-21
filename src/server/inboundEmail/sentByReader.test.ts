@@ -155,6 +155,16 @@ const RETURN_RULES: [string, string][] = [
   ['Ваш заказ отправлен', 'Ваша посылка в пути. Как только ваш возврат получен, мы вернём деньги.'],
   ['Ваше замовлення відправлено', 'Ваша посилка в дорозі. Як тільки ваше повернення отримано, ми повернемо гроші.'],
   ['Ваше замовлення відправлено', 'Коли повернення отримано, ми повернемо кошти.'],
+  // The rules may speak of the return the reader would send, as "once you've sent it".
+  ['Your order has shipped', "Changed your mind? Once you've sent your return, we refund you within 5 days."],
+  ['Votre commande a été expédiée', 'Une fois que vous avez envoyé votre retour, nous vous remboursons.'],
+  ['Il tuo ordine è stato spedito', 'Una volta che hai spedito il reso, ti rimborseremo.'],
+  ['Tu pedido ha sido enviado', 'Cuando has enviado la devolución, te reembolsamos.'],
+  ['A sua encomenda foi enviada', 'Assim que você enviou a devolução, reembolsamos o valor.'],
+  ['Twoja paczka jest w drodze', 'Gdy wysłałeś zwrot, zwrócimy pieniądze.'],
+  ['Je bestelling is verzonden', 'Zodra je hebt de retour verzonden, betalen we je terug.'],
+  ['Ваш заказ отправлен', 'Когда вы отправили возврат, мы вернём деньги.'],
+  ['Ваше замовлення відправлено', 'Коли ви відправили повернення, ми повернемо кошти.'],
 ];
 
 describe('sentByReader', () => {

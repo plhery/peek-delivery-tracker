@@ -3,6 +3,21 @@ import 'server-only';
 import type { Locale } from '../../lib/locale';
 
 /**
+ * Not "once your return is received" nor "once you've sent it back", which a shop's rules say before any return: the
+ * words that open such a clause in each language, then the article some put before "your".
+ */
+const notYet = (words: string, article = '') => String.raw`(?<!(?:${words})\s+${article})`;
+const NOT_YET = notYet('once|when|after|until|if|as');
+const NOT_YET_FR = notYet(String.raw`des\s+que|lorsque|quand|une\s+fois(?:\s+que)?|apres\s+que|si|tant\s+que`);
+const NOT_YET_ES = notYet(String.raw`una\s+vez(?:\s+que)?|cuando|en\s+cuanto|tan\s+pronto\s+como|despues\s+de\s+que|si`);
+const NOT_YET_IT = notYet(String.raw`una\s+volta\s+che|quando|non\s+appena|appena|dopo\s+che|se`, String.raw`(?:il\s+)?`);
+const NOT_YET_PT = notYet(String.raw`assim\s+que|quando|logo\s+que|depois\s+que|uma\s+vez\s+que|se`, String.raw`(?:a\s+)?`);
+const NOT_YET_PL = notYet(String.raw`gdy(?:\s+tylko)?|kiedy|jak\s+tylko|po\s+tym\s+jak|jesli|jezeli`, String.raw`(?:twoj\s+)?`);
+const NOT_YET_RU = notYet(String.raw`как\s+только|когда|после\s+того\s+как|если`, String.raw`(?:ваш\s+)?`);
+const NOT_YET_UK = notYet(String.raw`як\s+тільки|коли|після\s+того\s+як|якщо`, String.raw`(?:ваше\s+)?`);
+const NOT_YET_NL = notYet('zodra|als|wanneer|nadat|indien|tot');
+
+/**
  * Whether an email tells its reader of a parcel they sent: a marketplace's or a parcel shop's notice to a seller
  * ("on its way to the buyer", "thanks for dropping off your parcel", "you sold an item", "your shipping label is
  * attached"), or a shop's or a carrier's notice of a return the reader sends back ("your return has been received",
@@ -20,7 +35,7 @@ const PHRASES: readonly string[] = [
   // en
   String.raw`to\s+(?:the|your)\s+buyer|(?:for\s+)?your\s+buyer`,
   String.raw`thanks?\s+(?:you\s+)?for\s+dropping\s+(?:it\s+)?off`,
-  String.raw`you(?:'ve|\s+have)?\s+(?:just\s+)?(?:dropped\s+(?:it\s+)?off|sent|shipped|sold)`,
+  String.raw`${NOT_YET}you(?:'ve|\s+have)?\s+(?:just\s+)?(?:dropped\s+(?:it\s+)?off|sent|shipped|sold)`,
   String.raw`your\s+outgoing\s+(?:parcel|package|shipment)`,
   // A marketplace's label for the seller to send with: "Your shipping label is attached", "Here's your postage label".
   String.raw`your\s+(?:shipping|postage|prepaid(?:\s+shipping)?)\s+label\s+(?:is|has\s+been|was)\s+(?:attached|ready|below|created|purchased)`,
@@ -28,7 +43,7 @@ const PHRASES: readonly string[] = [
   // fr
   String.raw`(?:a|vers|chez)\s+(?:l'|ton\s+|votre\s+)acheteu(?:r|se)`,
   String.raw`(?:ton|votre)\s+acheteu(?:r|se)`,
-  String.raw`(?:tu\s+as|vous\s+avez)\s+(?:bien\s+)?(?:envoye|expedie|depose|vendu)`,
+  String.raw`${NOT_YET_FR}(?:tu\s+as|vous\s+avez)\s+(?:bien\s+)?(?:envoye|expedie|depose|vendu)`,
   String.raw`d'avoir\s+(?:depose|envoye|expedie)`,
   // A carrier's receipt for a parcel handed in: "Preuve de dépôt de votre colis". Not a bare "preuve de dépôt", which
   // a buyer's email asks of the seller.
@@ -44,46 +59,32 @@ const PHRASES: readonly string[] = [
   // es
   String.raw`(?:enviad[oa]|entregad[oa]|camino)\s+(?:al|a\s+tu|a\s+su|hacia\s+(?:el|tu))\s+comprador(?:a)?`,
   String.raw`tu\s+comprador(?:a)?`,
-  String.raw`has\s+(?:enviado|depositado|vendido)`,
+  String.raw`${NOT_YET_ES}has\s+(?:enviado|depositado|vendido)`,
   // it
   String.raw`(?:all'\s*|al\s+(?:tuo|suo)\s+|verso\s+l'\s*)acquirente`,
   String.raw`(?:il\s+)?tuo\s+acquirente`,
-  String.raw`hai\s+(?:spedito|inviato|venduto)`,
+  String.raw`${NOT_YET_IT}hai\s+(?:spedito|inviato|venduto)`,
   // pt
   String.raw`(?:enviad[oa]|entregue|caminho)\s+(?:ao|para\s+o|do)\s+comprador(?:a)?`,
   String.raw`(?:teu|seu)\s+comprador(?:a)?`,
-  String.raw`enviaste|vendeste|voce\s+(?:enviou|vendeu)`,
+  String.raw`${NOT_YET_PT}(?:enviaste|vendeste|voce\s+(?:enviou|vendeu))`,
   // pl
   String.raw`do\s+kupujac(?:ego|ej)`,
   String.raw`twoje(?:go|mu)?\s+kupujac(?:ego|ej|emu)?|twoj\s+kupujacy`,
-  String.raw`(?:wysłał|nadał|sprzedał)(?:es|as)`,
+  String.raw`${NOT_YET_PL}(?:wysłał|nadał|sprzedał)(?:es|as)`,
   // ru
   String.raw`покупателю`,
   String.raw`ваш\s+покупатель`,
-  String.raw`вы\s+(?:отправили|продали)`,
+  String.raw`${NOT_YET_RU}вы\s+(?:отправили|продали)`,
   // uk
   String.raw`покупцеві|покупцю|до\s+(?:вашого\s+)?покупця`,
   String.raw`ваш\s+покупець`,
-  String.raw`ви\s+(?:відправили|продали)`,
+  String.raw`${NOT_YET_UK}ви\s+(?:відправили|продали)`,
   // nl
   String.raw`(?:naar|aan)\s+(?:de|je|uw)\s+koper`,
   String.raw`(?:je|uw)\s+koper`,
-  String.raw`je\s+hebt\s+(?:\S+\s+){0,4}?(?:verzonden|verstuurd|verkocht|afgegeven)`,
+  String.raw`${NOT_YET_NL}je\s+hebt\s+(?:\S+\s+){0,4}?(?:verzonden|verstuurd|verkocht|afgegeven)`,
 ];
-/**
- * Not "once your return is received", which a shop's rules say before any return: the words that open such a clause in
- * each language, then the article some put before "your".
- */
-const notYet = (words: string, article = '') => String.raw`(?<!(?:${words})\s+${article})`;
-const NOT_YET = notYet('once|when|after|until|if|as');
-const NOT_YET_FR = notYet(String.raw`des\s+que|lorsque|quand|une\s+fois(?:\s+que)?|apres\s+que|si|tant\s+que`);
-const NOT_YET_ES = notYet(String.raw`una\s+vez(?:\s+que)?|cuando|en\s+cuanto|tan\s+pronto\s+como|despues\s+de\s+que|si`);
-const NOT_YET_IT = notYet(String.raw`una\s+volta\s+che|quando|non\s+appena|appena|dopo\s+che|se`, String.raw`(?:il\s+)?`);
-const NOT_YET_PT = notYet(String.raw`assim\s+que|quando|logo\s+que|depois\s+que|uma\s+vez\s+que|se`, String.raw`(?:a\s+)?`);
-const NOT_YET_PL = notYet(String.raw`gdy(?:\s+tylko)?|kiedy|jak\s+tylko|po\s+tym\s+jak|jesli|jezeli`, String.raw`(?:twoj\s+)?`);
-const NOT_YET_RU = notYet(String.raw`как\s+только|когда|после\s+того\s+как|если`, String.raw`(?:ваш\s+)?`);
-const NOT_YET_UK = notYet(String.raw`як\s+тільки|коли|після\s+того\s+як|якщо`, String.raw`(?:ваше\s+)?`);
-const NOT_YET_NL = notYet('zodra|als|wanneer|nadat|indien|tot');
 /** German puts the verb second: "Nach Eingang Ihrer Rücksendung erhalten Sie den Kaufpreis zurück" is no return received. */
 const NO_VERB_AFTER = String.raw`(?!\s+(?:sie|du|ihr|wir|ist|sind|wurde|worden|wird|werden|hat|haben)(?![\p{L}\p{N}]))`;
 /** A return the reader sends back, once the email says what became of it: registered, dropped off, on its way, received. */

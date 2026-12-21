@@ -120,6 +120,16 @@ function withoutBankAccounts(line: string): string {
   }
   return out;
 }
+/** The two-letter codes a US address writes before its ZIP code: the states, DC, the territories and military mail. */
+const US_STATES = 'AL|AK|AZ|AR|CA|CO|CT|DE|FL|GA|HI|ID|IL|IN|IA|KS|KY|LA|ME|MD|MA|MI|MN|MS|MO|MT|NE|NV|NH|NJ|NM|NY|NC|ND|OH|OK'
+  + '|OR|PA|RI|SC|SD|TN|TX|UT|VT|VA|WA|WV|WI|WY|DC|PR|VI|GU|AS|MP|AA|AE|AP';
+/**
+ * A US address's state and ZIP+4 ("Springfield, IL 62704-1234 US"): with the country after it, its letters and nine
+ * digits read as a UPU number ("IL627041234US") whenever the ninth digit happens to be the check digit.
+ */
+const US_STATE_ZIP = new RegExp(String.raw`(?<![\p{L}\p{N}])(?:${US_STATES})[ \t]+\d{5}-\d{4}(?![\p{L}\p{N}-])`, 'gu');
+/** A line without its bank accounts (withoutBankAccounts) and US states with their ZIP+4, no part of a parcel's number. */
+const withoutAccounts = (line: string) => withoutBankAccounts(line).replace(US_STATE_ZIP, (zip) => ' '.repeat(zip.length));
 /**
  * Whether a number read out of a link's own text stands in it once its percent escapes are set apart: whole, with no
  * letter or digit either side, and written in one case. A run cut out of a mailing tool's encoded value, after a
@@ -394,8 +404,9 @@ const CANDIDATE_PATTERNS = TRACKING_CANDIDATE_PATTERNS.map((pattern) => new RegE
  * rest of one an email's text wrapped onto the next line. A number after a
  * tax or company-number label ("VAT: BE0123456789") or inside a bank
  * account's IBAN is a business's, which Amazon's shape also fits, one
- * after an order's label is the shop's order number, and one after a
- * phone's label ("T: 0421/38475926") is the phone's.
+ * after an order's label is the shop's order number, one after a
+ * phone's label ("T: 0421/38475926") is the phone's, and a US state with
+ * its ZIP+4 ("IL 62704-1234 US") is an address.
  */
 export function numbersInText(text: string): NumberInText[] {
   const found = new Map<string, NumberInText>();
@@ -422,7 +433,7 @@ export function numbersInText(text: string): NumberInText[] {
       if (!match.trackingNumber) continue;
       if (match.source === 'link' || (standsInLink(link, match.trackingNumber) && !HOST_NAME.test(match.trackingNumber))) keep(match);
     }
-    const prose = withoutBankAccounts(lineWords(line)).replace(SHIPPING_DATE, ' ').replace(PERCENT_ESCAPE, ' ');
+    const prose = withoutAccounts(lineWords(line)).replace(SHIPPING_DATE, ' ').replace(PERCENT_ESCAPE, ' ');
     const candidates: { index: number; end: number; text: string; detection: CarrierDetection }[] = [];
     for (const pattern of CANDIDATE_PATTERNS) {
       for (const hit of prose.matchAll(pattern)) {
@@ -463,7 +474,7 @@ const NUMBER_WORDS = new RegExp(rules.numberWords, 'i');
 function uncertainNumberInText(text: string): TrackingInputMatch | null {
   const candidates = new Map<string, { match: TrackingInputMatch; introduced: boolean }>();
   for (const line of text.split(/\r?\n/)) {
-    const prose = withoutOrders(withoutBankAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
+    const prose = withoutOrders(withoutAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
     for (const pattern of TRACKING_CANDIDATE_PATTERNS) {
       for (const hit of prose.matchAll(new RegExp(pattern.source, pattern.flags))) {
         const candidate = hit[0].trim();
@@ -520,7 +531,7 @@ interface LabelRead {
  */
 function* labelReads(text: string): Generator<LabelRead> {
   for (const line of text.split(/\r?\n/)) {
-    let prose = withoutOrders(withoutBankAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
+    let prose = withoutOrders(withoutAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
     for (let label = 0; label < MOST_LABELS_PER_LINE; label += 1) {
       const match = keywordNumberMatchInText(prose);
       if (!match) break;
@@ -674,7 +685,7 @@ export function carrierNumberInText(text: string, carriers: readonly CarrierId[]
   const found = new Map<string, NumberInText>();
   for (const line of text.split(/\r?\n/)) {
     if (PHONE_LINE.test(line)) continue;
-    const prose = withoutOrders(withoutBankAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
+    const prose = withoutOrders(withoutAccounts(lineWords(line)).replace(SHIPPING_DATE, ' '));
     for (const pattern of CANDIDATE_PATTERNS) {
       for (const hit of prose.matchAll(pattern)) {
         const candidate = hit[0].trim();

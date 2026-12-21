@@ -158,6 +158,17 @@ describe('reading the field', () => {
     expect(labelledNumbersInText('Example Bank: BE68 5390 0754 7034')).toEqual([]);
   });
 
+  it('reads no number out of a US address\'s state and ZIP+4', () => {
+    const read = (text: string) => numbersInText(text).map(({ normalized, match }) => [normalized, match.carrier]);
+    // A made-up address whose state, ZIP+4 and country join into a UPU number with a check digit that holds.
+    expect(read('Springfield, IL 62704-1124 US')).toEqual([]);
+    expect(read('Jane Example\n12 Example Street\nSpringfield, IL 62704-1124 US\nTrack your shipment: 1Z999AA10123456784'))
+      .toEqual([['1Z999AA10123456784', 'ups']]);
+    // The same number written as a carrier writes it is still read.
+    expect(read('Your parcel IL627041124US is on its way')).toEqual([['IL627041124US', 'intl-post']]);
+    expect(read('Your parcel IL 627 041 124 US is on its way')).toEqual([['IL627041124US', 'intl-post']]);
+  });
+
   it('lists the numbers a label calls tracking numbers though their shape proves no carrier', () => {
     const labelled = (text: string) => labelledNumbersInText(text).map(({ normalized, match }) => `${normalized} ${match.confidence}`);
     expect(labelled('Sendungsnummer 1234567899\nVotre colis 01234567890123 sera livré demain\nTracking: 1234567899'))

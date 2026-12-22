@@ -2043,6 +2043,24 @@ final class CarrierCatalogTests: XCTestCase {
         XCTAssertFalse(CarrierCatalog.isValidS10("EH000000006MY"))
     }
 
+    /// Made-up air waybills: an airline's three digits, seven digits, then the remainder of the seven divided by seven.
+    func testAirWaybillsCheckTheirSerialAndNotTheirPrefix() {
+        // 1 234 567 leaves 5, 9 999 999 leaves 2 and 0 000 001 leaves 1, under any prefix.
+        for number in ["99912345675", "00012345675", "99999999992", "99900000011"] {
+            XCTAssertTrue(CarrierCatalog.isValidAirWaybill(number), number)
+            XCTAssertEqual(CarrierCatalog.checksumPasses("air-waybill", number), true, number)
+        }
+        for number in [
+            "99912345676", "99912345679", "99912345672",
+            // The serial alone, a twelfth digit and a printed dash are not a whole compact waybill.
+            "12345675", "999123456750", "999-12345675",
+            "99912345675\n", "\u{0669}9912345675",
+        ] {
+            XCTAssertFalse(CarrierCatalog.isValidAirWaybill(number), number)
+            XCTAssertEqual(CarrierCatalog.checksumPasses("air-waybill", number), false, number)
+        }
+    }
+
     /// Made-up Saia PROs: ten digits, a 0, then the remainder of the ten divided by seven.
     func testSaiaProsCheckTheirTwelfthDigitAgainstTheFirstTen() {
         // 9 000 000 000 leaves 5 and 9 999 999 999 leaves 3.

@@ -38,6 +38,7 @@ fun CarrierCatalog.Companion.checksumPasses(checksum: String, number: String): B
     "identcode" -> isValidDhlIdentcode(number)
     "fedex-ground-economy" -> isValidFedExGroundEconomyNumber(number)
     "pos-laju" -> isValidPosLajuConsignment(number)
+    "air-waybill" -> isValidAirWaybill(number)
     "saia" -> isValidSaiaPro(number)
     "magyar-posta" -> isValidMagyarPostaNumber(number)
     "poste-italiane" -> isValidPosteItalianeRegisteredNumber(number)
@@ -138,6 +139,16 @@ fun CarrierCatalog.Companion.isValidUkrposhtaBarcode(value: String): Boolean {
 fun CarrierCatalog.Companion.hasMod7CheckDigit(value: String): Boolean {
     if (!matches(value, "^[0-9]{2,15}$")) return false
     val serial = value.dropLast(1).toLongOrNull() ?: return false
+    return serial % 7 == (value.last() - '0').toLong()
+}
+
+/**
+ * An air waybill: the airline's three digits, then a serial of seven and its remainder by seven. The prefix is
+ * outside the check.
+ */
+fun CarrierCatalog.Companion.isValidAirWaybill(value: String): Boolean {
+    if (!matches(value, "^[0-9]{10}[0-6]$")) return false
+    val serial = value.substring(3, 10).toLongOrNull() ?: return false
     return serial % 7 == (value.last() - '0').toLong()
 }
 

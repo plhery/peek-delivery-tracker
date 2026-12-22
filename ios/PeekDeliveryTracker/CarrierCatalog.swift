@@ -3232,6 +3232,7 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
         case "identcode": isValidDhlIdentcode(number)
         case "fedex-ground-economy": isValidFedExGroundEconomyNumber(number)
         case "pos-laju": isValidPosLajuConsignment(number)
+        case "air-waybill": isValidAirWaybill(number)
         case "saia": isValidSaiaPro(number)
         case "magyar-posta": isValidMagyarPostaNumber(number)
         case "poste-italiane": isValidPosteItalianeRegisteredNumber(number)
@@ -3321,6 +3322,14 @@ final class CarrierCatalog: ObservableObject, @unchecked Sendable {
     static func hasMod7CheckDigit(_ value: String) -> Bool {
         guard matches(value, pattern: "^[0-9]{2,15}$"),
               let serial = Int(value.dropLast()), let check = value.last?.wholeNumberValue else { return false }
+        return serial % 7 == check
+    }
+
+    /// An air waybill: the airline's three digits, then a serial of seven and its remainder by seven.
+    /// The prefix is outside the check.
+    static func isValidAirWaybill(_ value: String) -> Bool {
+        guard matches(value, pattern: "^[0-9]{10}[0-6]$"),
+              let serial = Int(value.dropFirst(3).prefix(7)), let check = value.last?.wholeNumberValue else { return false }
         return serial % 7 == check
     }
 

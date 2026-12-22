@@ -1960,6 +1960,25 @@ class CarrierCatalogTests {
         assertFalse(CarrierCatalog.isValidS10("EH000000006MY"))
     }
 
+    /** Made-up air waybills: an airline's three digits, seven digits, then the remainder of the seven divided by seven. */
+    @Test
+    fun airWaybillsCheckTheirSerialAndNotTheirPrefix() {
+        // 1 234 567 leaves 5, 9 999 999 leaves 2 and 0 000 001 leaves 1, under any prefix.
+        for (number in listOf("99912345675", "00012345675", "99999999992", "99900000011")) {
+            assertTrue(number, CarrierCatalog.isValidAirWaybill(number))
+            assertEquals(number, true, CarrierCatalog.checksumPasses("air-waybill", number))
+        }
+        for (number in listOf(
+            "99912345676", "99912345679", "99912345672",
+            // The serial alone, a twelfth digit and a printed dash are not a whole compact waybill.
+            "12345675", "999123456750", "999-12345675",
+            "99912345675\n", "٩9912345675",
+        )) {
+            assertFalse(number, CarrierCatalog.isValidAirWaybill(number))
+            assertEquals(number, false, CarrierCatalog.checksumPasses("air-waybill", number))
+        }
+    }
+
     /** Made-up Saia PROs: ten digits, a 0, then the remainder of the ten divided by seven. */
     @Test
     fun saiaProsCheckTheirTwelfthDigitAgainstTheFirstTen() {

@@ -2474,8 +2474,10 @@ describe('TrackingSyncService', () => {
         finishTrackingProvider: vi.fn().mockResolvedValue(undefined) });
       let saved: JsonObject = { id: 'sent-back', carrier: 'poste-italiane', tracking_number: `RA${s10('20481357')}IT`,
         current_stage: 'pending', created_at: '2026-09-29T09:00:00Z' };
-      return async (at: string, carrier: CarrierResult) => {
-        const adapter = { fetch: vi.fn().mockResolvedValue(carrier), fetchUniversal: vi.fn().mockRejectedValue(new Error('not asked')) };
+      return async (at: string, told: CarrierResult) => {
+        const answers = vi.fn().mockResolvedValue(told);
+        const none = vi.fn().mockRejectedValue(new Error('down'));
+        const adapter = told.tracking_provider ? { fetch: none, fetchUniversal: answers } : { fetch: answers, fetchUniversal: none };
         await new TrackingSyncService(client as unknown as SupabaseServiceClient, adapter, null, () => new Date(at))
           .syncPackage({ ...saved, [STORED_EVENT_IDENTITIES]: store.identities() });
         saved = { ...saved, ...client.applyTrackingSync.mock.calls.at(-1)![1] };
@@ -2518,6 +2520,21 @@ describe('TrackingSyncService', () => {
         { time: '2026-10-03T08:00:00+02:00', description: 'In restituzione al mittente', stage: 'returned' }));
       expect(sentBack).toMatchObject({ current_stage: 'returned', carrier_data: { return_followed_until: '2026-10-06T18:00:00.000Z' } });
       expect(sentBack.carrier_data).not.toHaveProperty('delivery_followed_until');
+    });
+
+    it('follows a delivery a provider told first once the carrier confirms it, for the same week', async () => {
+      vi.spyOn(scraper, 'universalPlan').mockReturnValue({ sources: ['17TRACK'], carrier: null, tier: () => 'unknown', rank: () => 0 });
+      const check = parcel();
+      // The carrier does not answer: the provider's delivery has its own, shorter follow-up.
+      const told = await check('2026-10-01T18:00:00Z', { ...delivered, tracking_provider: '17TRACK' });
+      expect(told).toMatchObject({ current_stage: 'delivered', carrier_data: { unconfirmed_delivery_until: '2026-10-04T18:00:00.000Z' } });
+      const confirmed = await check('2026-10-02T18:10:00Z', delivered);
+      expect(confirmed).toMatchObject({ current_stage: 'delivered', carrier_data: { delivery_followed_until: '2026-10-08T09:40:00.000Z' } });
+      expect(confirmed.carrier_data).not.toHaveProperty('unconfirmed_delivery_until');
+      // The checks after it keep the date, and nothing starts the week again once it is over.
+      const last = await check('2026-10-07T18:20:00Z', delivered);
+      expect(last.carrier_data).toMatchObject({ delivery_followed_until: '2026-10-08T09:40:00.000Z' });
+      expect((await check('2026-10-09T18:20:00Z', delivered)).carrier_data).not.toHaveProperty('delivery_followed_until');
     });
 
     it('stores once a delivery its carrier tells with its place in one answer and without it in another', async () => {

@@ -856,10 +856,11 @@ delivery only a provider reported that the parcel's carrier did not show, checke
 (daily once archived) for 3 days after the check, or the replay of stored scans, that first
 read it (`return_followed_until`): a return read in error, or one its carrier calls off, would
 otherwise end the checks of a parcel someone waits for. A guest can turn a link's alert on
-until then. A delivery its carrier reported is checked daily too, until 7 days after the
-delivery's scan (`delivery_followed_until`): a carrier can scan the parcel again after it, as
-USPS does a mailbox delivery whose forwarding order expired, then the parcel's return to its
-sender, which replaces the delivery (Older or regressing result, below). One it reported without
+until then. A delivery its carrier reported, or confirmed once a provider had told it, is
+checked daily too, until 7 days after the delivery's scan (`delivery_followed_until`): a
+carrier can scan the parcel again after it, as USPS does a mailbox delivery whose forwarding
+order expired, then the parcel's return to its sender, which replaces the delivery (Older or
+regressing result, below). One it reported without
 a time, as GOFO's summary does minutes before its scan, is first checked hourly until an answer is
 saved, for 3 hours at most (`delivery_untimed_at`): the scan's time replaces the check's. A delivery over 7 days
 old when a check first reads it is not followed, and a link's alerts still end at the delivery.

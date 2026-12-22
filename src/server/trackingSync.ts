@@ -4399,7 +4399,10 @@ export class TrackingSyncService {
         }
         // A delivery the parcel's own carrier reported keeps it checked daily for a while after the delivery's scan
         // (`followedDelivery`): the carrier can scan a return or a problem after it. A provider's has its own follow-up.
-        const deliveryFollowed = previousStage === 'delivered' ? previousData.delivery_followed_until
+        // The carrier confirming a delivery a provider told first starts it.
+        const confirmed = previousStage === 'delivered' && previousData.delivery_followed_until === undefined
+          && typeof previousData.unconfirmed_delivery_until === 'string' && showsDelivery(result);
+        const deliveryFollowed = previousStage === 'delivered' && !confirmed ? previousData.delivery_followed_until
           : typeof result.tracking_provider === 'string' ? undefined : deliveryFollowedUntil(rowsOnceSaved(), now);
         if ((values.current_stage ?? previousStage) === 'delivered' && typeof deliveryFollowed === 'string'
           && Date.parse(deliveryFollowed) > now.getTime()) {

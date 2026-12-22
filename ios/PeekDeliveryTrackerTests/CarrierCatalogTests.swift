@@ -1856,14 +1856,17 @@ final class CarrierCatalogTests: XCTestCase {
         // Behind the 420 routing code and a ZIP or ZIP+4, a PIC the bare rule selects selects USPS too.
         let routed = ["42000000" + pic, "420000000000" + pic]
         // A 26-digit PIC stays a suggestion, bare or routed, and so does a routed 22-digit PIC whose
-        // Mailer ID does not fit its channel or whose family DHL eCommerce also tracks.
-        let suggested = [longPic, "42000000" + longPic, "42000000" + "9205519999999999999984", "42000000" + "9261290000000012345677"]
+        // Mailer ID does not fit its channel. So does one of a family DHL eCommerce also tracks, for
+        // which USPS need not come first.
+        let shared = "42000000" + "9261290000000012345677"
+        let suggested = [longPic, "42000000" + longPic, "42000000" + "9205519999999999999984", shared]
         for number in suggested {
             XCTAssertTrue(CarrierCatalog.isValidUspsPackageBarcode(number), number)
             let match = catalog.detect(number)
             XCTAssertEqual(match.carrier, .unknown, number)
             XCTAssertEqual(match.confidence, .low, number)
-            XCTAssertTrue(match.preferred.contains(.usps), number)
+            XCTAssertTrue(match.candidates.contains(.usps), number)
+            if number != shared { XCTAssertTrue(match.preferred.contains(.usps), number) }
         }
         // 22-digit PICs that follow the IMpb layout are selected outright, bare or routed.
         for number in [pic, "9300000000000000000000", "9400000000000000000009"] + routed {

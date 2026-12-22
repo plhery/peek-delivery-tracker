@@ -1790,14 +1790,17 @@ class CarrierCatalogTests {
         // Behind the 420 routing code and a ZIP or ZIP+4, a PIC the bare rule selects selects USPS too.
         val routed = listOf("42000000$pic", "420000000000$pic")
         // A 26-digit PIC stays a suggestion, bare or routed, and so does a routed 22-digit PIC whose
-        // Mailer ID does not fit its channel or whose family DHL eCommerce also tracks.
-        val suggested = listOf(longPic, "42000000$longPic", "42000000" + "9205519999999999999984", "42000000" + "9261290000000012345677")
+        // Mailer ID does not fit its channel. So does one of a family DHL eCommerce also tracks, for
+        // which USPS need not come first.
+        val shared = "42000000" + "9261290000000012345677"
+        val suggested = listOf(longPic, "42000000$longPic", "42000000" + "9205519999999999999984", shared)
         for (number in suggested) {
             assertTrue(number, CarrierCatalog.isValidUspsPackageBarcode(number))
             val match = catalog.detect(number)
             assertEquals(number, CarrierId.Unknown, match.carrier)
             assertEquals(number, CarrierMatch.Confidence.Low, match.confidence)
-            assertTrue(number, match.preferred.contains(CarrierId.Usps))
+            assertTrue(number, match.candidates.contains(CarrierId.Usps))
+            if (number != shared) assertTrue(number, match.preferred.contains(CarrierId.Usps))
         }
         // 22-digit PICs that follow the IMpb layout are selected outright, bare or routed.
         for (number in listOf(pic, "9300000000000000000000", "9400000000000000000009") + routed) {

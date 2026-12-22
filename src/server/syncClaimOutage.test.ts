@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi, type MockInstance } from 'vitest';
-import { startBackgroundServices, SyncJobWorker, type BackgroundState } from './background';
+import { drainBackgroundServices, startBackgroundServices, SyncJobWorker, type BackgroundState } from './background';
 import * as monitoring from './observability';
 import { SupabaseError, SupabaseServiceClient } from './supabase';
 import { TrackingSyncService } from './trackingSync';
@@ -48,6 +48,8 @@ function background(): Runtime {
   vi.spyOn(runtime.client, 'claimFriendshipPush').mockResolvedValue([]);
   vi.spyOn(runtime.client, 'claimEmailAddedPush').mockResolvedValue([]);
   vi.spyOn(runtime.client, 'claimAssistantAddedPush').mockResolvedValue([]);
+  // The watch over a day's emails looks a minute in.
+  vi.spyOn(runtime.client, 'outgoingEmailsToday').mockResolvedValue({ deliverySent: 0, signInCodes: 0, passedAt: null });
   // The review replay starts a minute in, and finds this version's done.
   vi.spyOn(runtime.client, 'claimTrackingReviewRun').mockResolvedValue('done');
   return runtime;
@@ -292,6 +294,23 @@ describe('a failed enqueue of the scheduled sync', () => {
     expect(report).toHaveBeenCalledExactlyOnceWith(failure, {
       component: 'sync-scheduler', operation: 'enqueue_scheduled_job', trigger: 'scheduled',
     });
+  });
+});
+
+describe('a server shutting down', () => {
+  it('takes no notice from the database that it may not live to send', async () => {
+    vi.useFakeTimers();
+    monitor();
+    const { client } = background();
+    vi.spyOn(client, 'lastScheduledRunFinishedAt').mockResolvedValue(null);
+    vi.spyOn(client, 'enqueueSyncJob').mockResolvedValue({ row: {}, queued: true });
+    const claims = [client.claimFriendshipPush, client.claimEmailAddedPush, client.claimAssistantAddedPush].map((claim) => vi.mocked(claim));
+    await vi.advanceTimersByTimeAsync(40_000);
+    for (const claim of claims) expect(claim).toHaveBeenCalled();
+    await drainBackgroundServices();
+    for (const claim of claims) claim.mockClear();
+    await vi.advanceTimersByTimeAsync(40_000);
+    for (const claim of claims) expect(claim).not.toHaveBeenCalled();
   });
 });
 

@@ -853,6 +853,7 @@ export async function drainBackgroundServices(): Promise<void> {
   runtime.scheduler.stop();
   runtime.friendshipWorker.stop();
   runtime.emailAddedWorker.stop();
+  runtime.assistantAddedWorker.stop();
   runtime.reviews.stop();
   stopShopWaits();
   stopOutgoingEmailWatch();

@@ -156839,6 +156839,9 @@
           "404": {
             "$ref": "#/components/responses/ApiError"
           },
+          "409": {
+            "$ref": "#/components/responses/ApiError"
+          },
           "502": {
             "$ref": "#/components/responses/ApiError"
           }
@@ -170251,7 +170254,7 @@
           },
           "shareCountries": {
             "type": "boolean",
-            "description": "save_profile only. Left out, a new profile shares its countries and a saved one keeps its choice."
+            "description": "save_profile only. Left out, a new profile keeps its countries private and a saved one keeps its choice."
           }
         }
       },

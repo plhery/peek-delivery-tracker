@@ -2872,6 +2872,8 @@ final class ParcelStore: ObservableObject {
     }
 
     private func publishDeliveryWidget() {
+        // The widgets are the new server's store's to fill once the app has left this one.
+        guard !retired else { return }
         let snapshot: DeliveryWidgetSnapshot?
         if session.isAuthenticated || isGuest {
             // A copy no longer updated of a parcel on its way says nothing true about today.
@@ -2975,7 +2977,7 @@ final class ParcelStore: ObservableObject {
         var trouble: Error?
         var contacted = false
         do { contacted = try await device.refresh(all: serverDown != nil, only: id, read: hidden ? .hidden : .shown) } catch { trouble = error }
-        guard generation == session.generation, isGuest else { return }
+        guard generation == session.generation, isGuest, !retired else { return }
         // A round the service answered nothing says nothing of it; one that failed for it says it is down.
         if let down = trouble as? ServerDown { noteDown(down) } else if trouble == nil, contacted { noteUp() }
         listReadAt = device.lastCheckedAt

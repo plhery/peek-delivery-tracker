@@ -3950,6 +3950,41 @@ final class DeviceParcelTests: XCTestCase {
         XCTAssertEqual(calls.all.last, "unalert 33333333333A token1")
     }
 
+    /// Leaving the server while it is slow to answer: the read of the list it was asked for, ending once the app is on
+    /// another server, leaves the widget to that one.
+    func testAServerLeftWhileItAnswersNoLongerFillsTheWidget() async throws {
+        let transport = PostcodeTestURLProtocol.transport()
+        defer { transport.invalidateAndCancel() }
+        PostcodeTestURLProtocol.handler = { _ in (404, Data()) }
+        let configuration = PostcodeTestURLProtocol.configuration
+        let shown = PublicParcelResponse(link: link("22222222222A"), package: package(UUID()))
+        let storage = Memory()
+        storage.keys = ["22222222222A": key]
+        storage.parcels = [DeviceParcel(linkID: "22222222222A", label: "Moon lamp", archivedAt: nil,
+                                        parcel: Parcel(shared: shown.package), checkedAt: .distantPast)]
+        let gate = AlertGate()
+        var slow = client(Calls())
+        slow.read = { _, _, _ in
+            await gate.pass("read")
+            return shown
+        }
+        let session = SessionStore(configuration: configuration, persistence: PostcodeTestSessionPersistence(), transport: transport)
+        defer { session.forceSignOut() }
+        let store = ParcelStore(configuration: configuration, session: session, localizer: Localizer(), transport: transport,
+                                device: DeviceParcels(client: slow, storage: storage), deviceNotifications: quietNotifications())
+        let widget = try XCTUnwrap(DeliveryWidgetSharedStore(appGroupIdentifier: configuration.appGroupIdentifier, fallbackToStandard: true))
+        defer { widget.clearSnapshot() }
+        session.showWelcome()
+        let reading = Task { await store.load() }
+        await gate.arrived("read")
+
+        try await store.leaveServer()
+        XCTAssertNil(widget.snapshot)
+        await gate.release("read")
+        await reading.value
+        XCTAssertNil(widget.snapshot, "The widget shows a parcel of the server the app has left")
+    }
+
     /// The switch and the preset on a guest's Notifications page in Settings.
     func testAGuestsSwitchTurnsEveryParcelOffAndBackOnWithThePresetChosen() async throws {
         let defaults = UserDefaults.standard

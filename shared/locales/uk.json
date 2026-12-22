@@ -1117,6 +1117,8 @@
   "friends.onlyFriend": "Лише в друга ({{name}})",
   "friends.onlyYou": "Лише у вас",
   "friends.yourProgress": "У вас {{count}} з {{total}}",
+  "friends.firstExplanation": "Перша доставлена посилка. З неї починається паспорт.",
+  "friends.pickupExplanation": "Посилка, забрана особисто.",
   "friends.countriesBoth": "У вас обох: {{count}}",
   "friends.countryCount": "{{count}} країн",
   "arrival.welcomeSubtitle": "Усі ваші доставки в одному місці.",

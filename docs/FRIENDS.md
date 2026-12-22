@@ -27,8 +27,9 @@ places finer than a country, emails, photos, active shipments or ids.
 
 It puts the friend's stamps beside the reader's: those they both have, those only the
 friend has (with how far the reader is from each), and those only the reader has; then the
-friend's countries, and how many of them the reader has too. The reader's side is worked out
-on the device from their own parcels, as their Passport is.
+friend's countries, and how many of them the reader has too. A tap on a stamp opens what it
+stands for, in words that fit whoever has it, and no date or parcel of either side. The
+reader's side is worked out on the device from their own parcels, as their Passport is.
 
 ## Invitations
 

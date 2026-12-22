@@ -268,10 +268,10 @@ val FriendStamp.titleKey: String
         FriendStamp.HomeForHolidays -> "passport.homeForHolidays"
     }
 
-/** `FriendStamp.explanationKey`: how the stamp is earned, the passport's words. */
+/** `FriendStamp.explanationKey`: how the stamp is earned, in words that never say "you", as it may be the friend's alone. */
 val FriendStamp.explanationKey: String
     get() = when (this) {
-        FriendStamp.First -> "passport.firstExplanation"
+        FriendStamp.First -> "friends.firstExplanation"
         FriendStamp.Ten -> "passport.tenExplanation"
         FriendStamp.Connected -> "passport.carrierExplanation"
         FriendStamp.Express -> "passport.expressExplanation"
@@ -281,7 +281,7 @@ val FriendStamp.explanationKey: String
         FriendStamp.RightNextDoor -> "passport.domesticExplanation"
         FriendStamp.WorthTheWait -> "passport.waitExplanation"
         FriendStamp.BusyDoorstep -> "passport.busyExplanation"
-        FriendStamp.PickedUp -> "passport.pickupExplanation"
+        FriendStamp.PickedUp -> "friends.pickupExplanation"
         FriendStamp.HomeForHolidays -> "passport.holidayExplanation"
     }
 

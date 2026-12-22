@@ -48,6 +48,32 @@ test('The compact circle opens a friend\'s Passport beside the reader\'s', async
   expect(errors).toEqual([]);
 });
 
+test('A tap on a stamp beside the reader\'s opens what it stands for, over the friend\'s page', async ({ page }) => {
+  await page.getByRole('button', { name: /^Mila/ }).click();
+  const details = page.locator('.friends-sheet');
+  await atRest(details);
+  for (const heading of ['You both have 4', 'Only you 5']) {
+    const group = details.locator('.friend-compare__group').filter({ has: page.getByRole('heading', { name: heading }) });
+    const stamp = group.getByRole('button').last();
+    await stamp.click();
+    await expect(stamp).toHaveAttribute('aria-expanded', 'true');
+    const bubble = page.getByRole('dialog', { name: (await stamp.getAttribute('aria-label'))!, exact: true });
+    await expect(bubble).toBeFocused();
+    await expect(bubble.locator('p')).toHaveText(/\S.*\.$/);
+    // Escape closes the bubble alone, and the stamp can be opened again from the keyboard.
+    await page.keyboard.press('Escape');
+    await expect(bubble).toBeHidden();
+    await expect(details).toBeVisible();
+    await expect(stamp).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(bubble).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(stamp).toHaveAttribute('aria-expanded', 'false');
+  }
+  await page.keyboard.press('Escape');
+  await expect(details).toHaveCount(0);
+});
+
 test('Sharing controls stay in place and preserve saved privacy preferences', async ({ page }) => {
   await page.getByRole('button', { name: 'Sharing preferences', exact: true }).click();
   const sheet = page.locator('.friends-sheet');

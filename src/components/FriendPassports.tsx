@@ -2,11 +2,12 @@ import { useMemo, type CSSProperties } from 'react';
 import { countryFlag, countryName } from 'universal-parcel-scraper/app';
 import type { ApiFriendCard, ApiFriendStamp, ApiFriendStats } from '../generated/apiContract';
 import { useI18n } from '../i18n';
+import { friendStamps } from '../lib/friends';
 import { passportBook, SHARED_STAMPS, STAMPS, type StampProgress } from '../lib/passport';
 import type { ParcelWithEvents } from '../types';
 import { FriendStampCollection } from './FriendStampCollection';
+import { StampBubble } from './StampBubble';
 import { CountryInk } from './passport/CountryInk';
-import { STAMP_COPY } from './passport/copy';
 import { PassportSeal } from './passport/PassportSeal';
 
 const stampOf = (key: string) => STAMPS.find((stamp) => stamp.key === key)!;
@@ -31,8 +32,8 @@ export function FriendsSample() {
 
 /**
  * A friend's Passport beside the reader's: the stamps they both have, those only the friend has with how far the reader
- * is, and those only the reader has; then the friend's countries, when they share them. The reader's side is worked out
- * on the device from their own parcels, as their Passport is.
+ * is, and those only the reader has; then the friend's countries, when they share them. Each stamp opens what it stands
+ * for. The reader's side is worked out on the device from their own parcels, as their Passport is.
  */
 export function FriendPassportCompare({ friend, stats, parcels }: { friend: ApiFriendCard; stats: ApiFriendStats; parcels: readonly ParcelWithEvents[] }) {
   const { t, languageTag } = useI18n();
@@ -57,10 +58,13 @@ export function FriendPassportCompare({ friend, stats, parcels }: { friend: ApiF
       <ul className="friend-compare__grid">{group.keys.map((key) => {
         const stamp = mine.get(key)!;
         const progress = group.progress && stamp.total > 1 ? t('friends.yourProgress', { count: Math.min(stamp.count, stamp.total), total: stamp.total }) : null;
+        const { title, explanation } = friendStamps[key];
         return <li key={key} className="friend-compare__stamp" style={rise()}>
-          <PassportSeal stamp={stamp} postmark={false} />
-          <span className="stamp-card__name">{t(STAMP_COPY[key].title)}</span>
-          {progress && <span className="friend-compare__progress">{progress}</span>}
+          <StampBubble title={t(title)} explanation={t(explanation)} progress={progress} className="stamp-card--earned">
+            <PassportSeal stamp={stamp} postmark={false} />
+            <span className="stamp-card__name">{t(title)}</span>
+            {progress && <span className="friend-compare__progress">{progress}</span>}
+          </StampBubble>
         </li>;
       })}</ul>
     </section>) : <FriendStampCollection stats={stats} />}

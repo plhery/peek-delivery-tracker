@@ -32,8 +32,8 @@ describe('Friends', () => {
     // With no parcels of the reader's, each of Mila's stamps is hers alone, with how far the reader is.
     expect(within(sheet).getByRole('heading', { name: 'Only Mila 4' })).toBeVisible();
     expect(within(sheet).queryByRole('heading', { name: /^You both have|^Only you/ })).toBeNull();
-    expect(within(sheet).getByText('Express arrival')).toBeVisible();
-    expect(within(sheet).getByText('You’re at 0 of 10')).toBeVisible();
+    expect(within(sheet).getByRole('button', { name: 'Express arrival' })).toBeVisible();
+    expect(within(sheet).getByRole('button', { name: 'Double digits, You’re at 0 of 10' })).toBeVisible();
     // Her countries, with how many went there and no days.
     expect(within(sheet).getByRole('heading', { name: 'Countries 4' })).toBeVisible();
     expect(within(sheet).getByText('9 parcels')).toBeVisible();
@@ -63,9 +63,39 @@ describe('Friends', () => {
     const both = within(sheet).getByRole('heading', { name: 'You both have 2' }).closest('section')!;
     expect([...both.querySelectorAll('.stamp-card__name')].map((name) => name.textContent)).toEqual(['First arrival', 'Express arrival']);
     const hers = within(sheet).getByRole('heading', { name: 'Only Mila 2' }).closest('section')!;
-    expect(within(hers).getByText('You’re at 1 of 10')).toBeVisible();
-    expect(within(hers).getByText('You’re at 1 of 3')).toBeVisible();
+    expect([...hers.querySelectorAll('.friend-compare__progress')].map((line) => line.textContent)).toEqual(['You’re at 1 of 10', 'You’re at 1 of 3']);
     expect(within(sheet).queryByRole('heading', { name: /^Only you/ })).toBeNull();
+  });
+  it('opens what each stamp beside the reader\'s stands for, in words that fit whoever has it', async () => {
+    const parcel = (id: string, day: string, carrier: ParcelWithEvents['carrier']): ParcelWithEvents => ({
+      id, label: `Parcel ${id}`, carrier, trackingNumber: `T${id}`, syncStatus: 'ok', createdAt: '2026-09-01T00:00:00Z',
+      events: [
+        { id: `${id}-1`, parcelId: id, stage: 'in_transit', occurredAt: `${day}T08:00:00Z`, description: 'In transit' },
+        { id: `${id}-2`, parcelId: id, stage: 'delivered', occurredAt: `${day}T12:00:00Z`, description: 'Delivered' },
+      ],
+    });
+    const user = userEvent.setup();
+    // Three on one day: the reader alone has "Busy doorstep".
+    render(<Friends client={createFriendsClient(true)} parcels={['a', 'b', 'c'].map((id) => parcel(id, '2026-09-03', 'dhl'))} demo />);
+    await user.click(await screen.findByRole('button', { name: /^Mila/ }));
+    const sheet = screen.getByRole('dialog', { name: 'Passport' });
+    const stamps = (heading: string) => [...within(sheet).getByRole('heading', { name: heading }).closest('section')!.querySelectorAll('li')].map((cell) => {
+      const stamp = within(cell).getByRole('button');
+      const bubble = document.getElementById(stamp.getAttribute('popovertarget')!)!;
+      expect(cell).toContainElement(bubble);
+      expect(bubble).toHaveAttribute('popover', 'auto');
+      expect(bubble.querySelector('h3')!.textContent).toBe(cell.querySelector('.stamp-card__name')!.textContent);
+      return [stamp.getAttribute('aria-label'), bubble.querySelector('p')!.textContent];
+    });
+    expect(stamps('You both have 2')).toEqual([
+      ['First arrival', 'The first parcel delivered. The start of a passport.'],
+      ['Express arrival', 'A parcel delivered within 48 hours of its first scan.'],
+    ]);
+    expect(stamps('Only Mila 2')).toEqual([
+      ['Double digits, You’re at 3 of 10', 'Ten delivered parcels, archived ones included.\nYou’re at 3 of 10'],
+      ['Well connected, You’re at 1 of 3', 'Delivered parcels from three different carriers.\nYou’re at 1 of 3'],
+    ]);
+    expect(stamps('Only you 1')).toEqual([['A busy doorstep', 'Three parcels delivered on the same day.']]);
   });
   it('keeps privacy choices mounted, saves them, and omits removed entry points', async () => {
     const { user } = await show();

@@ -1117,6 +1117,8 @@
   "friends.onlyFriend": "Tylko {{name}}",
   "friends.onlyYou": "Tylko ty",
   "friends.yourProgress": "Masz {{count}} z {{total}}",
+  "friends.firstExplanation": "Pierwsza dostarczona przesyłka. Początek paszportu.",
+  "friends.pickupExplanation": "Przesyłka odebrana w punkcie odbioru lub automacie.",
   "friends.countriesBoth": "Wspólne: {{count}}",
   "friends.countryCount": "{{count}} krajów",
   "arrival.welcomeSubtitle": "Wszystkie dostawy w jednym miejscu.",

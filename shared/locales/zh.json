@@ -1117,6 +1117,8 @@
   "friends.onlyFriend": "只有 {{name}} 有",
   "friends.onlyYou": "只有你有",
   "friends.yourProgress": "你已完成 {{count}}/{{total}}",
+  "friends.firstExplanation": "签收的第一个包裹，护照从这里开始。",
+  "friends.pickupExplanation": "亲自去取的包裹。",
   "friends.countriesBoth": "你们都有的：{{count}} 个",
   "friends.countryCount": "{{count}} 个国家/地区",
   "arrival.welcomeSubtitle": "所有包裹，集中一处。",

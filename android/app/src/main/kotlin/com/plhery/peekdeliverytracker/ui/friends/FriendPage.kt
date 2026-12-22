@@ -85,7 +85,6 @@ import com.plhery.peekdeliverytracker.ui.passport.StampGrid
 import com.plhery.peekdeliverytracker.ui.passport.StampSeal
 import com.plhery.peekdeliverytracker.ui.passport.phase
 import com.plhery.peekdeliverytracker.ui.passport.popoverAnchor
-import com.plhery.peekdeliverytracker.ui.passport.stampTitle
 import com.plhery.peekdeliverytracker.ui.sheet.BAR_ROW
 import com.plhery.peekdeliverytracker.ui.tabs.tabContentPadding
 import com.plhery.peekdeliverytracker.ui.theme.DynamicTypeSize
@@ -347,7 +346,8 @@ internal fun yourProgress(stamp: StampProgress, localizer: Localizer): String? =
  * inks with the code alone, as the Countries page lays them out, the most parcels first, then by name.
  *
  * Each stamp and country rises in, one after the other, 160 ms in and 45 ms apart up to the thirteenth, over 320 ms on
- * the passport's settle; under Reduce Motion they are there. Nothing on it opens a popover.
+ * the passport's settle; under Reduce Motion they are there. A stamp opens its popover, what it stands for, and each
+ * change of the stamp open, to another or to none, plays a light impact at 0.6; a country opens nothing.
  */
 @Composable
 private fun FriendCompare(friend: FriendCard, stats: FriendStats, book: PassportBook) {
@@ -374,6 +374,8 @@ private fun FriendCompare(friend: FriendCard, stats: FriendStats, book: Passport
     // One count through the stamps, then the countries: where each starts.
     val firsts = groups.runningFold(0) { first, group -> first + group.second.size }
     val cells = firsts.last() + countries.size
+    var open by rememberSaveable { mutableStateOf<FriendStamp?>(null) }
+    SensoryFeedbackEffect(SensoryFeedback.Impact(SensoryFeedback.Impact.Weight.Light, 0.6), open)
     val reduceMotion = PeekTheme.reduceMotion
     val clock = remember(reduceMotion) { if (reduceMotion) null else Animatable(0f) }
     if (clock != null) {
@@ -398,8 +400,11 @@ private fun FriendCompare(friend: FriendCard, stats: FriendStats, book: Passport
                 StampGrid(columns, gap = 8.dp, rowGap = 14.dp) {
                     stamps.forEachIndexed { at, stamp ->
                         key(stamp.key) {
+                            val value = FriendStamp.entries.first { it.rawValue == stamp.key }
                             val progress = if (group == StampGroup.Friend) yourProgress(stamp, localizer) else null
-                            CompareStamp(stamp, progress, rise(firsts[index] + at))
+                            CompareStamp(value, stamp, progress, rise(firsts[index] + at), open == value, { open = value }) {
+                                if (open == value) open = null
+                            }
                         }
                     }
                 }
@@ -457,29 +462,35 @@ private fun CompareHeading(title: String, count: Int) {
 }
 
 /**
- * A stamp in a group: the reader's seal, earned or not, without its postmark; its title in caption2 in ink under it, 6
- * apart, and the [progress] in 10 in the secondary grey under that. TalkBack reads its words as one.
+ * A stamp in a group (`PassportPressStyle`): the reader's seal, earned or not, without its postmark; its title in
+ * caption2 in ink under it, 6 apart, and the [progress] in 10 in the secondary grey under that. TalkBack reads its words
+ * as one button. A tap opens its popover over it ([open]): the title, how it is earned and the [progress], with no day
+ * and no parcel of either side; a tap outside it or the back closes it ([onDismiss]).
  */
 @Composable
-private fun CompareStamp(stamp: StampProgress, progress: String?, modifier: Modifier) {
+private fun CompareStamp(value: FriendStamp, stamp: StampProgress, progress: String?, rise: Modifier, open: Boolean, onOpen: () -> Unit, onDismiss: () -> Unit) {
     val colors = PeekTheme.colors
     val type = PeekTheme.type
-    val localizer = LocalLocalizer.current
-    val value = FriendStamp.entries.firstOrNull { it.rawValue == stamp.key }
+    val title = localized(value.titleKey)
+    var anchor by remember { mutableStateOf(Rect.Zero) }
     Column(
-        modifier
+        // Measured outside the rise, whose layer moves the stamp without placing it again.
+        Modifier
             .fillMaxWidth()
-            .then(if (value != null) Modifier.testTag(friendCompareTag(value)) else Modifier)
-            .semantics(mergeDescendants = true) {},
+            .popoverAnchor { anchor = it }
+            .then(rise)
+            .testTag(friendCompareTag(value))
+            .button(interactionSource = null, indication = PressStyle.Passport, role = Role.Button, onClick = onOpen),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(6.dp),
     ) {
         StampSeal(stamp.definition, stamp.earned, postmark = false)
-        Text(stampTitle(stamp.key, localizer), color = colors.ink, style = type.caption2.sfLines(), textAlign = TextAlign.Center)
+        Text(title, color = colors.ink, style = type.caption2.sfLines(), textAlign = TextAlign.Center)
         if (progress != null) {
             Text(progress, color = colors.secondaryText, style = type.fixed(type.scaled(10f, IosTextStyle.Caption2)).sfLines(), textAlign = TextAlign.Center)
         }
     }
+    ExplanationPopover(open, anchor, onDismiss, title, listOfNotNull(localized(value.explanationKey), progress).joinToString("\n"), FRIENDS_POPOVER)
 }
 
 /**

@@ -301,14 +301,41 @@ class FriendPageTest {
         )
         assertFalse(exists(friendGroupTag(StampGroup.Reader)))
         compose.onNode(hasText(heading(StampGroup.Friend, 2, "Mila")) and SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)).assertExists()
-        // Side by side, no stamp opens a popover, and the stamps on their own don't show.
-        assertFalse(SemanticsActions.OnClick in semantics(friendCompareTag(FriendStamp.Ten)))
-        assertNull(semantics(friendCompareTag(FriendStamp.Ten)).getOrNull(SemanticsProperties.Role))
-        press(friendCompareTag(FriendStamp.Ten))
-        assertNull(popover())
+        // Side by side, the stamps on their own don't show.
         assertEquals(emptyList<FriendStamp>(), stamps())
         assertFalse(exists(FRIENDS_SHOW_ALL))
         assertFalse(exists(FRIENDS_COUNTRIES))
+    }
+
+    @Test
+    fun aStampBesideTheReadersOpensWhatItStandsForWhoeverHasIt() {
+        // The reader has every stamp; Mila has two of them.
+        show(parcels = PassportFixtures.everyStamp()) {
+            snapshot = FriendFixtures.circle(listOf(mila.copy(stats = FriendStats(12, 3, listOf(FriendStamp.First, FriendStamp.Ten)))))
+        }
+        open(mila)
+        // TalkBack reads a stamp as one button.
+        assertEquals(Role.Button, semantics(friendCompareTag(FriendStamp.First))[SemanticsProperties.Role])
+        assertTrue(SemanticsActions.OnClick in semantics(friendCompareTag(FriendStamp.First)))
+        assertNull(popover())
+        tap(friendCompareTag(FriendStamp.First))
+        assertEquals(listOf(title(FriendStamp.First), "The first parcel delivered. The start of a passport."), popover())
+        // The back closes the popover and leaves the page.
+        back()
+        assertNull(popover())
+        assertTrue(exists(FRIENDS_PAGE))
+        // One only the reader has: what earns it, with none of their days or parcels.
+        assertTrue(exists(friendGroupTag(StampGroup.Reader)))
+        tap(friendCompareTag(FriendStamp.PickedUp))
+        assertEquals(listOf(title(FriendStamp.PickedUp), "A parcel picked up in person."), popover())
+    }
+
+    @Test
+    fun aStampOnlyTheFriendHasSaysHowFarTheReaderIs() {
+        show(parcels = firstAndExpress) { snapshot = FriendFixtures.circle(listOf(mila)) }
+        open(mila)
+        tap(friendCompareTag(FriendStamp.Ten))
+        assertEquals(listOf(title(FriendStamp.Ten), text(FriendStamp.Ten.explanationKey) + "\nYou’re at 1 of 10"), popover())
     }
 
     @Test

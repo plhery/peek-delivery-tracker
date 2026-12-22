@@ -8,8 +8,9 @@ import { FriendsError } from './friendsError';
 import { currentStage } from './stages';
 import { sharedPassport } from './passport';
 
+/** Each shared stamp's look and words on a friend's page. What earns it never says "you": the stamp may be the friend's alone. */
 export const friendStamps: Record<ApiFriendStamp, { title: MessageKey; explanation: MessageKey; icon: IconName; tone: string; numeral?: string }> = {
-  first: { title: 'passport.firstArrival', explanation: 'passport.firstExplanation', icon: 'parcel', tone: 'green' },
+  first: { title: 'passport.firstArrival', explanation: 'friends.firstExplanation', icon: 'parcel', tone: 'green' },
   ten: { title: 'passport.doubleDigits', explanation: 'passport.tenExplanation', icon: 'stamp', tone: 'lilac' },
   connected: { title: 'passport.wellConnected', explanation: 'passport.carrierExplanation', icon: 'globe', tone: 'blue' },
   express: { title: 'passport.expressArrival', explanation: 'passport.expressExplanation', icon: 'express', tone: 'peach' },
@@ -19,7 +20,7 @@ export const friendStamps: Record<ApiFriendStamp, { title: MessageKey; explanati
   rightNextDoor: { title: 'passport.rightNextDoor', explanation: 'passport.domesticExplanation', icon: 'houses', tone: 'green' },
   worthTheWait: { title: 'passport.worthTheWait', explanation: 'passport.waitExplanation', icon: 'hourglass', tone: 'ochre' },
   busyDoorstep: { title: 'passport.busyDoorstep', explanation: 'passport.busyExplanation', icon: 'parcels', tone: 'peach' },
-  pickedUp: { title: 'passport.pickedUp', explanation: 'passport.pickupExplanation', icon: 'storefront', tone: 'blue' },
+  pickedUp: { title: 'passport.pickedUp', explanation: 'friends.pickupExplanation', icon: 'storefront', tone: 'blue' },
   homeForHolidays: { title: 'passport.homeForHolidays', explanation: 'passport.holidayExplanation', icon: 'gift', tone: 'green' },
 };
 export const friendTone = (id: string) => ['blue', 'lilac', 'peach', 'green'][parseInt(id.replaceAll('-', '').slice(0, 2), 16) % 4 || 0];

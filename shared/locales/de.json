@@ -1117,6 +1117,8 @@
   "friends.onlyFriend": "Nur {{name}}",
   "friends.onlyYou": "Nur du",
   "friends.yourProgress": "Du bist bei {{count}} von {{total}}",
+  "friends.firstExplanation": "Das erste zugestellte Paket. Der Anfang eines Reisepasses.",
+  "friends.pickupExplanation": "Ein persönlich abgeholtes Paket.",
   "friends.countriesBoth": "{{count}} davon habt ihr beide",
   "friends.countryCount": "{{count}} Länder",
   "arrival.welcomeSubtitle": "Alle deine Lieferungen an einem Ort.",

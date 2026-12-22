@@ -722,11 +722,10 @@ private struct SharedParcelCard: View {
 }
 
 extension Localizer {
-    /// Where a shared parcel waits and when it is expected, or the day it arrived. It is a line of its own, so it starts with a capital.
+    /// Where a shared parcel waits and until when, when it is expected, or the day it arrived.
     func sharedParcelDetail(_ parcel: Parcel, now: Date = Date()) -> String? {
-        let line = [parcel.pickupPlace, parcelCompletionDate(parcel, now: now) ?? parcelExpectedDay(parcel, now: now)]
-            .compactMap { $0 }.joined(separator: " · ")
-        return (line.prefix(1).uppercased(with: language.locale) + line.dropFirst()).nonEmpty
+        let day = parcelCompletionDate(parcel, now: now) ?? parcelExpectedDay(parcel, now: now) ?? parcelCollectBy(parcel, now: now)
+        return capitalized([parcel.pickupPlace, day].compactMap { $0 }.joined(separator: " · ")).nonEmpty
     }
 
     /// "Arrives today, 13:00–17:00" while a gift is on its way; "Delivered today at 14:12" once it is there.

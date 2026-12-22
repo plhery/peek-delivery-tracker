@@ -1316,6 +1316,25 @@ final class Localizer: ObservableObject {
         return text("parcel.wasExpected", ["date": shortDate(day, now: now)])
     }
 
+    /// Until when a parcel waiting at its pickup point can be collected, where its carrier says (`pickupDeadline`):
+    /// "collect by Mon 28 Dec", "collect by tomorrow", "last day to collect", and nothing once that day has passed.
+    func parcelCollectBy(_ parcel: Parcel, now: Date = Date()) -> String? {
+        guard let value = parcel.pickupDeadline, !parcel.isArchived, parcel.currentStage == .readyForPickup,
+              let date = DateParser.deliveryDate(value) else { return nil }
+        let calendar = Calendar.current
+        let day = calendar.startOfDay(for: date)
+        let today = calendar.startOfDay(for: now)
+        guard day >= today else { return nil }
+        if day == today { return text("parcel.collectToday") }
+        if day == calendar.date(byAdding: .day, value: 1, to: today) { return text("parcel.collectTomorrow") }
+        return text("parcel.collectBy", ["date": shortDate(day, now: now)])
+    }
+
+    /// Words that stand on a line of their own, which starts with a capital.
+    func capitalized(_ words: String) -> String {
+        words.prefix(1).uppercased(with: language.locale) + words.dropFirst()
+    }
+
     /// The carrier's estimate while the parcel is on its way and the estimate's last day has not passed.
     private func liveEstimate(_ parcel: Parcel, now: Date) -> (value: String, date: Date)? {
         guard let value = parcel.expectedDelivery,

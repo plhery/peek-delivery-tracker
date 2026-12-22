@@ -2643,14 +2643,54 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertNil(localizer.parcelPassedEstimate(parcel, now: now))
     }
 
-    func testAParcelReadThroughALinkKeepsTheDayItWasExpected() {
+    /// As src/lib/parcelStatus.ts `parcelCollectBy`: until when a parcel waiting at its pickup point can be collected.
+    @MainActor
+    func testAParcelAtItsPickupPointSaysUntilWhenItCanBeCollected() throws {
+        let localizer = Localizer()
+        localizer.language = .en
+        let noon = { (day: String) in
+            try XCTUnwrap(Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: try XCTUnwrap(DateParser.deliveryDate(day))))
+        }
+        let id = UUID()
+        var parcel = makeParcel(id: id, events: [event(id, .readyForPickup, "2026-12-21T10:00:00Z")])
+        XCTAssertNil(localizer.parcelCollectBy(parcel, now: try noon("2026-12-22")), "Its carrier names no last day")
+        parcel.pickupDeadline = "2026-12-28"
+        XCTAssertEqual(localizer.parcelCollectBy(parcel, now: try noon("2026-12-22")), "collect by Mon 28 Dec")
+        XCTAssertEqual(localizer.parcelCollectBy(parcel, now: try noon("2026-12-27")), "collect by tomorrow")
+        XCTAssertEqual(localizer.parcelCollectBy(parcel, now: try noon("2026-12-28")), "last day to collect")
+        XCTAssertNil(localizer.parcelCollectBy(parcel, now: try noon("2026-12-29")), "The day has passed")
+
+        // Through a link, on a line of its own under the pickup point's name.
+        XCTAssertEqual(localizer.sharedParcelDetail(parcel, now: try noon("2026-12-22")), "Collect by Mon 28 Dec")
+        XCTAssertNil(localizer.giftDetail(parcel, opened: false, now: try noon("2026-12-22")))
+        // No date it is expected on, nor one it ended on.
+        XCTAssertNil(localizer.parcelPageDate(parcel, frozen: false, now: try noon("2026-12-22")))
+
+        localizer.language = .de
+        XCTAssertEqual(localizer.parcelCollectBy(parcel, now: try noon("2026-12-27")), "bis morgen abholen")
+        XCTAssertEqual(localizer.capitalized("à retirer jusqu’à demain"), "À retirer jusqu’à demain")
+        localizer.language = .en
+
+        // Collected, on its way again or archived, it says nothing of it.
+        var moved = parcel
+        moved.trackingEvents.append(event(id, .delivered, "2026-12-22T09:00:00Z"))
+        XCTAssertNil(localizer.parcelCollectBy(moved, now: try noon("2026-12-22")))
+        parcel.archivedAt = "2026-12-22T09:00:00Z"
+        XCTAssertNil(localizer.parcelCollectBy(parcel, now: try noon("2026-12-22")))
+
+        XCTAssertEqual(CollectByShown.action, "parcel-collect-by-shown")
+        XCTAssertTrue(try XCTUnwrap(AnalyticsCatalog.bundled).actions.contains(CollectByShown.action))
+    }
+
+    func testAParcelReadThroughALinkKeepsTheDayItWasExpectedAndTheLastDayToCollectIt() {
         let id = UUID()
         let shared = Parcel(shared: PublicPackage(
             id: id, trackingNumber: "TESTPARCEL123789", label: "", carrier: .dhl, createdAt: "2026-11-10T08:00:00Z",
-            expectedDeliveryPassed: "2026-11-17", syncStatus: .ok, carrierData: PublicPackageCarrierData(), notificationsMuted: false,
+            expectedDeliveryPassed: "2026-11-17", pickupDeadline: "2026-11-24", syncStatus: .ok, carrierData: PublicPackageCarrierData(), notificationsMuted: false,
             trackingEvents: [TrackingEvent(id: UUID(), packageID: id, stage: .inTransit, description: "", occurredAt: "2026-11-15T08:00:00Z")]
         ))
         XCTAssertEqual(shared.expectedDeliveryPassed, "2026-11-17")
+        XCTAssertEqual(shared.pickupDeadline, "2026-11-24")
     }
 
     /// As parcelPriority.test.ts: a parcel out for delivery is flagged once its round is over on the parcel's clock,

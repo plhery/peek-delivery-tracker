@@ -673,10 +673,15 @@ struct ParcelDetailView: View {
                                     .checkSweep(sweeping)
                             }
                         }
+                        if !frozen, let collectBy = localizer.parcelCollectBy(parcel) {
+                            Text(localizer.capitalized(collectBy)).font(.caption).checkSweep(sweeping)
+                                .accessibilityIdentifier("parcel.collectBy")
+                        }
                     }
                     .foregroundStyle(branding.ink)
                     .fixedSize(horizontal: false, vertical: true)
                     .countsRoundOver(parcel)
+                    .countsCollectBy(parcel, shown: !frozen && localizer.parcelCollectBy(parcel) != nil)
                     .countsWrittenAhead(parcel, shown: frozen ? nil : parcel.writtenAheadLine)
                     .countsPeekAiDoubt(parcel, shown: doubted)
                     // A label a day old or more: the sender still has the parcel, and the carrier can tell nothing until they hand it over;

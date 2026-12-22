@@ -2387,6 +2387,7 @@ private struct ExperimentalNextDeliveryPass: View {
                 .accessibilityHint(localizer.text("detail.label"))
                 .accessibilityAddTraits(selected ? .isSelected : [])
                 .countsRoundOver(parcel)
+                .countsCollectBy(parcel, shown: localizer.parcelCollectBy(parcel) != nil)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi))
                 .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi))
                 .countsShopBadge(parcel, shop: shop)
@@ -2494,6 +2495,15 @@ private struct ExperimentalNextDeliveryPass: View {
                 .font(.caption)
                 .foregroundStyle(identity.ink)
                 .fixedSize(horizontal: false, vertical: true)
+            // One that waits at a pickup point: until when, under where.
+            if let collectBy = localizer.parcelCollectBy(parcel, now: now) {
+                Text(localizer.capitalized(collectBy))
+                    .font(.caption)
+                    .foregroundStyle(identity.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .checkSweep(check?.sweeping == true)
+                    .padding(.top, 4)
+            }
             if let outage = parcel.shownCarrierOutage {
                 ParcelFlag(text: localizer.text("attention.carrier_outage",
                                                 ["carrier": catalog.info(for: outage.carrier, language: localizer.language).displayName]),
@@ -2585,7 +2595,7 @@ private struct ExperimentalParcelPassCard: View {
     /// A copy no longer updated of a parcel still on its way says so in place of its estimate; one that arrived needs no mark.
     private var date: String? {
         if frozen, parcel.currentStage?.isFinal != true { return localizer.text("link.frozen.label") }
-        return localizer.parcelExpectedDay(parcel) ?? localizer.parcelCompletionDate(parcel)
+        return localizer.parcelExpectedDay(parcel) ?? localizer.parcelCompletionDate(parcel) ?? localizer.parcelCollectBy(parcel)
     }
     /// Peek AI's own estimate, under the carrier's date or in its place; none on a copy no longer updated.
     private func peekAi(at now: Date) -> String? { frozen ? nil : localizer.parcelPeekAiWords(parcel, shown: showsPeekAi, now: now) }
@@ -2645,6 +2655,7 @@ private struct ExperimentalParcelPassCard: View {
                 .accessibilityAddTraits(selected ? [.isButton, .isSelected] : .isButton)
                 .cardMenu(menu, shape: RoundedRectangle(cornerRadius: 16, style: .continuous))
                 .countsRoundOver(parcel)
+                .countsCollectBy(parcel, shown: !frozen && localizer.parcelCollectBy(parcel) != nil)
                 .countsPeekAiLikely(parcel, shown: localizer.parcelPeekAiLikelyShown(parcel, shown: showsPeekAi && !frozen))
                 .countsPeekAiDoubt(parcel, shown: localizer.parcelPeekAiDoubts(parcel, shown: showsPeekAi && !frozen))
                 // Its flag names the carrier's plan, the step its pre-written route reaches and its day, or says it posts a
@@ -4444,6 +4455,13 @@ extension View {
         let roundOver = parcel.roundOver()
         return onAppear { RoundOverShown.count(parcel.id, roundOver) }
             .onChange(of: roundOver) { _, now in RoundOverShown.count(parcel.id, now) }
+    }
+
+    /// Counts a card or a parcel's page naming the last day to collect it (`Localizer.parcelCollectBy`): once a day for
+    /// each parcel (`CollectByShown`), as the web counts its cards and pages.
+    func countsCollectBy(_ parcel: Parcel, shown: Bool) -> some View {
+        onAppear { CollectByShown.count(parcel.id, shown) }
+            .onChange(of: shown) { _, now in CollectByShown.count(parcel.id, now) }
     }
 
     /// Counts a card's flag or a parcel's page saying of a carrier that writes its route ahead the line `shown`

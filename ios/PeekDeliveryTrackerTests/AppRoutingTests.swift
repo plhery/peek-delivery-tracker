@@ -133,7 +133,8 @@ final class AppRoutingTests: XCTestCase {
 
     func testANotificationNamesItsKindForItsTapToBeCounted() {
         let kinds: [(String, PushKind)] = [("delivery", .delivery), ("link", .link), ("email-added", .emailAdded),
-                                           ("assistant-added", .assistantAdded), ("friend", .friend)]
+                                           ("assistant-added", .assistantAdded), ("friend", .friend),
+                                           ("pickup-reminder", .pickupReminder)]
         for (raw, kind) in kinds {
             XCTAssertEqual(PushKind(remoteNotification: ["parcel_id": UUID().uuidString, "push_kind": raw]), kind)
         }

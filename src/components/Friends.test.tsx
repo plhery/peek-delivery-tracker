@@ -235,6 +235,18 @@ describe('Friends', () => {
     await user.click(screen.getByRole('button', { name: 'Retry' }));
     expect(await screen.findByRole('button', { name: /^Mila/ })).toBeVisible();
   });
+  it('shows the invitation though the reader\'s parcels change while it is made', async () => {
+    const client = realClient(); let resolve: (value: ApiFriendsActionResponse) => void = () => undefined;
+    vi.mocked(client.action).mockReturnValue(new Promise((done) => { resolve = done; }));
+    const user = userEvent.setup();
+    const view = render(<Friends client={client} parcels={[]} demo={false} />);
+    await user.click(await screen.findByRole('button', { name: 'Invite a friend' }));
+    view.rerender(<Friends client={client} parcels={[]} demo={false} />);
+    await waitFor(() => expect(client.load).toHaveBeenCalledTimes(2));
+    await act(async () => { resolve({ inviteCode: 'a'.repeat(32), previewId, previousInviteCount: 0 } as ApiFriendsActionResponse); });
+    expect(await screen.findByRole('textbox', { name: 'Invitation link' })).toHaveValue(sharedLink);
+    expect(client.load).toHaveBeenCalledTimes(3);
+  });
   it('prevents duplicate mutations and ignores an in-flight action after backgrounding', async () => {
     const client = realClient(); let resolve: (value: ApiFriendsActionResponse) => void = () => undefined;
     vi.mocked(client.action).mockReturnValue(new Promise((done) => { resolve = done; }));

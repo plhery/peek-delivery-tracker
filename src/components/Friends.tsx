@@ -31,6 +31,8 @@ export function Friends({ client, parcels, demo, onExitDemo }: { client: Friends
   const [invite, setInvite] = useState<{ code: string; previewId?: string; previousInviteCount?: number } | null>(null);
   const [notice, setNotice] = useState<MessageKey | null>(null);
   const generation = useRef(0);
+  /** Moves on as the page is put away or shows another account's friends: an action asked for before then says nothing. */
+  const shown = useRef(0);
   const working = useRef(false);
   const focusId = activity?.arrival?.friendId ?? featuredId;
   const focusReady = data?.friends.some((friend) => friend.id === focusId);
@@ -65,11 +67,14 @@ export function Friends({ client, parcels, demo, onExitDemo }: { client: Friends
       }
     } catch { if (current === generation.current) { setData(null); setPanel(null); setError('friends.unavailable'); } }
   }, [client, parcels, focusId]);
+  const latestLoad = useRef(load);
+  useEffect(() => { latestLoad.current = load; }, [load]);
+  useEffect(() => () => { shown.current++; }, [client]);
   useEffect(() => {
     const current = generation.current;
     void Promise.resolve().then(() => { if (current === generation.current) void load(); });
     const visibility = () => {
-      if (document.hidden) { generation.current++; setData(null); setPanel(null); }
+      if (document.hidden) { generation.current++; shown.current++; setData(null); setPanel(null); }
       else void load();
     };
     document.addEventListener('visibilitychange', visibility);
@@ -80,13 +85,16 @@ export function Friends({ client, parcels, demo, onExitDemo }: { client: Friends
     if (working.current) return null;
     working.current = true; setBusy(true); setError(null); setNotice(null);
     const current = ++generation.current;
+    const page = shown.current;
     try {
       const result = await client.action(action, parcels);
-      if (generation.current !== current) return null;
+      if (shown.current !== page) return null;
       if (result.snapshot) setData(result.snapshot);
+      // The parcels changed meanwhile: a read that began before the action was done may not hold it.
+      if (generation.current !== current) void latestLoad.current();
       return result;
     } catch (reason) {
-      if (generation.current === current) setError(reason instanceof FriendsError ? reason.key : 'friends.actionFailed');
+      if (shown.current === page) setError(reason instanceof FriendsError ? reason.key : 'friends.actionFailed');
       return null;
     } finally { working.current = false; setBusy(false); }
   }

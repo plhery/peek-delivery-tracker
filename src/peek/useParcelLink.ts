@@ -101,8 +101,11 @@ export interface ParcelLinkState {
   unseen: number;
   /** The delivery estimate before the carrier changed it, as far as this device saw. */
   previousEstimate: string | null;
-  /** Checks now, and says whether that brought a new scan. In the device demo this also moves the parcel's story one step on. */
-  refresh(): Promise<boolean>;
+  /**
+   * Checks now, and says whether that brought a new scan, or why it failed. In the device demo this also moves the
+   * parcel's story one step on.
+   */
+  refresh(): Promise<boolean | ParcelLinkError>;
   /** The news has been told. */
   dismissNews(): void;
   /** Takes an answer the page got itself, as after changing what the link shows. */
@@ -147,8 +150,8 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   const language = useRef(locale);
   const [refreshing, setRefreshing] = useState(false);
   const [catchingUp, setCatchingUp] = useState(!initial);
-  // Whether the read brought a new scan; null when it failed.
-  const reader = useRef<(advance: boolean) => Promise<boolean | null>>(async () => false);
+  // Whether the read brought a new scan, or why it failed.
+  const reader = useRef<(advance: boolean) => Promise<boolean | ParcelLinkError>>(async () => false);
   const first = useRef(initial);
   // Nothing is left to follow: no later answer brings the link back.
   const ended = useRef(false);
@@ -196,7 +199,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
       else if (!waiting) schedule(cadence());
     };
 
-    async function read(advance: boolean): Promise<boolean | null> {
+    async function read(advance: boolean): Promise<boolean | ParcelLinkError> {
       stop();
       askedAt = Date.now();
       reading = true;
@@ -257,7 +260,7 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
         setAnswer((previous) => ({ ...previous, trouble }));
         const asked = (trouble.retryAfterSeconds ?? 0) * 1_000;
         schedule(trouble.down ? quietRetryDelay(downs++, asked) : Math.max(cadence(), asked));
-        return null;
+        return trouble;
       } finally {
         if (controller === current) reading = false;
       }
@@ -301,9 +304,9 @@ export function useParcelLink(linkId: string, initial?: ParcelLinkView): ParcelL
   const refresh = useCallback(async () => {
     setRefreshing(true);
     try {
-      const news = await reader.current(true);
-      trackAction('parcel-refresh', news === null ? 'error' : 'success');
-      return !!news;
+      const found = await reader.current(true);
+      trackAction('parcel-refresh', found instanceof ParcelLinkError ? 'error' : 'success');
+      return found;
     } finally { setRefreshing(false); }
   }, []);
   const dismissNews = useCallback(() => setTold((previous) => previous.news ? { ...previous, news: null } : previous), []);

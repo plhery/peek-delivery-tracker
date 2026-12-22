@@ -36,7 +36,7 @@ import { awaitingHandover, currentEvent, heldReturn, isFinal, linkAlertsOver, so
 import { useTabTitle } from '../lib/tabTitle';
 import { deviceAlert } from './alerts';
 import { linkNote, noteLink, useLinkNote } from './deviceNotes';
-import { collapseGiftRows, isWrappedGift, maskedNumber, parcelLinkErrorKey, sendLinkFeedback, type ParcelLinkView } from './links';
+import { collapseGiftRows, isWrappedGift, maskedNumber, ParcelLinkError, parcelLinkErrorKey, sendLinkFeedback, type ParcelLinkView } from './links';
 import { Actions, type PingAction } from './parcel/Actions';
 import { AlertsSheet } from './parcel/AlertsSheet';
 import { deliveryCalendar, deliverySlot, downloadCalendar } from './parcel/calendar';
@@ -412,7 +412,8 @@ function Parcel({ linkId, entrance, state, view, onHome }: {
   const [checked, setChecked] = useState('');
   async function check() {
     setChecked(t('app.refreshing'));
-    setChecked(t(await refresh() ? 'app.refreshComplete' : 'app.refreshUnchanged'));
+    const found = await refresh();
+    setChecked(t(found instanceof ParcelLinkError ? parcelLinkErrorKey(found) : found ? 'app.refreshComplete' : 'app.refreshUnchanged'));
   }
 
   // Keeping: a visitor signs in first; someone signed in adds the parcel with one tap.

@@ -353,6 +353,16 @@ describe('ParcelPage', () => {
     expect(screen.queryByText('New update')).toBeNull();
   });
 
+  it('says why a check failed, not “No new updates”', async () => {
+    mocks.read.mockResolvedValueOnce(view(journey)).mockRejectedValue(new ParcelLinkError('server'));
+    const user = userEvent.setup();
+    open();
+    await user.click(await screen.findByRole('button', { name: /Check now/ }));
+    const status = await screen.findByText('Something went wrong. Please try again.', { selector: '[role=status]' });
+    expect(status).toBeInTheDocument();
+    expect(screen.queryByText('No new updates')).toBeNull();
+  });
+
   it('returns home from the name and from “Track another parcel”', async () => {
     mocks.read.mockResolvedValue(testView());
     const user = userEvent.setup();

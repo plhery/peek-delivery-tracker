@@ -375,7 +375,7 @@ describe('useParcelLink', () => {
     const delivered = testView({ stages: ['registered', 'in_transit', 'delivered'] });
     let answer: (view: ParcelLinkRead) => void = () => undefined;
     mocks.read.mockReturnValueOnce(new Promise((resolve) => { answer = resolve; }));
-    let refreshed: Promise<boolean> = Promise.resolve(false);
+    let refreshed: ReturnType<typeof hook.result.current.refresh> = Promise.resolve(false);
     act(() => { refreshed = hook.result.current.refresh(); });
     expect(hook.result.current.refreshing).toBe(true);
     expect(mocks.read).toHaveBeenLastCalledWith(LINK_ID, expect.objectContaining({ advance: true }));

@@ -77,6 +77,7 @@ import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DateParser
 import com.plhery.peekdeliverytracker.core.DeliveriesArrangement
+import com.plhery.peekdeliverytracker.core.DeliveryAddressShown
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.ParcelAttention
 import com.plhery.peekdeliverytracker.core.ParcelCheck
@@ -84,6 +85,7 @@ import com.plhery.peekdeliverytracker.core.ParcelFeedbackModel
 import com.plhery.peekdeliverytracker.core.ParcelFeedbackSubject
 import com.plhery.peekdeliverytracker.core.ParcelMenuItem
 import com.plhery.peekdeliverytracker.core.ParcelPageColumns
+import com.plhery.peekdeliverytracker.core.ReceivedByShown
 import com.plhery.peekdeliverytracker.core.ShopShown
 import com.plhery.peekdeliverytracker.core.activeTrackingCarrier
 import com.plhery.peekdeliverytracker.core.answeredAt
@@ -92,6 +94,7 @@ import com.plhery.peekdeliverytracker.core.api.Parcel
 import com.plhery.peekdeliverytracker.core.attention
 import com.plhery.peekdeliverytracker.core.awaitingHandover
 import com.plhery.peekdeliverytracker.core.badgeShop
+import com.plhery.peekdeliverytracker.core.deliveryAddress
 import com.plhery.peekdeliverytracker.core.displayedCarrier
 import com.plhery.peekdeliverytracker.core.hasCarrierUpdate
 import com.plhery.peekdeliverytracker.core.hasNewUpdate
@@ -99,6 +102,7 @@ import com.plhery.peekdeliverytracker.core.isArchived
 import com.plhery.peekdeliverytracker.core.marksDelivered
 import com.plhery.peekdeliverytracker.core.parcelPeekAiDoubt
 import com.plhery.peekdeliverytracker.core.quotedWords
+import com.plhery.peekdeliverytracker.core.receivedBy
 import com.plhery.peekdeliverytracker.core.shipmentFacts
 import com.plhery.peekdeliverytracker.core.shopPageReason
 import com.plhery.peekdeliverytracker.core.waitingAt
@@ -608,6 +612,7 @@ private fun ShipmentIdentity(state: DeliveriesState, parcel: Parcel, pageId: UUI
 private fun ShipmentDetails(state: DeliveriesState, parcel: Parcel, pageId: UUID) {
     val localizer = LocalLocalizer.current
     localizer.shipmentFacts(parcel, LocalWeightUnit.current)?.let { ShipmentFacts(it, Modifier.testTag(PAGE_FACTS)) }
+    DeliveryFactsCounted(parcel.id, receivedBy = localizer.receivedBy(parcel) != null, address = parcel.deliveryAddress != null) { state.source.action(it) }
     val identity = shownCarrierIdentity(parcel, localizer, LocalLanguage.current) ?: return
     val sample = state.sample(pageId) != null
     TrackingNotes(
@@ -621,6 +626,19 @@ private fun ShipmentDetails(state: DeliveriesState, parcel: Parcel, pageId: UUID
         },
         amazonGuideUrl = if (guidePages()) CarrierCatalog.amazonGuideUrl(state.source.linkBaseUrl, LocalLanguage.current) else null,
     )
+}
+
+/**
+ * Counts a delivered parcel's page naming who took it ([ReceivedByShown]) and where it was addressed to
+ * ([DeliveryAddressShown]) while it does, each once a day for each parcel, as the web counts its page.
+ */
+@Composable
+private fun DeliveryFactsCounted(parcelId: UUID, receivedBy: Boolean, address: Boolean, action: (String) -> Unit) {
+    val now = LocalNow.current
+    LaunchedEffect(parcelId, receivedBy, address) {
+        if (receivedBy && ReceivedByShown.take(parcelId, now())) action(ReceivedByShown.action)
+        if (address && DeliveryAddressShown.take(parcelId, now())) action(DeliveryAddressShown.action)
+    }
 }
 
 /**

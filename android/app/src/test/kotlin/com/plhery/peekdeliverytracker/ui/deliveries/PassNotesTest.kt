@@ -41,9 +41,11 @@ import com.plhery.peekdeliverytracker.core.AppLanguage
 import com.plhery.peekdeliverytracker.core.AuthenticationState
 import com.plhery.peekdeliverytracker.core.CarrierCatalog
 import com.plhery.peekdeliverytracker.core.DateParser
+import com.plhery.peekdeliverytracker.core.DeliveryAddressShown
 import com.plhery.peekdeliverytracker.core.DeliveryAnalytics
 import com.plhery.peekdeliverytracker.core.Localizer
 import com.plhery.peekdeliverytracker.core.ParcelAttention
+import com.plhery.peekdeliverytracker.core.ReceivedByShown
 import com.plhery.peekdeliverytracker.core.SharedResources
 import com.plhery.peekdeliverytracker.core.api.CarrierData
 import com.plhery.peekdeliverytracker.core.api.CarrierDataRouting
@@ -798,6 +800,30 @@ class PassNotesTest {
         // Each label above its value, and each fact under the one before.
         for (index in labels.indices) assertTrue("${labels[index]} above its value", tops[index] < tops[labels.size + index])
         assertEquals(tops.take(labels.size), tops.take(labels.size).sorted())
+    }
+
+    // As ParcelDetail.shipment.test.tsx: each line counted once that day, however often the page opens.
+    @Test
+    fun aDeliveredParcelNamesWhoTookItAndWhereItWasAddressedToCountedOnce() {
+        ReceivedByShown.reset()
+        DeliveryAddressShown.reset()
+        fun counts() = listOf("parcel-received-by-shown", "parcel-delivery-address-shown").map { action -> source.actions.count { it == action } }
+        show(demo("Moon lamp") {
+            it.copy(
+                carrierData = CarrierData(receiverAddress = "Sample Street 1\n9999 Sampletown", signedBy = "N. Example"),
+                trackingEvents = it.trackingEvents.map { event -> event.copy(stage = TrackingStage.Delivered) },
+            )
+        })
+        open(id("Kind of Blue"))
+        assertEquals(listOf(0, 0), counts())
+        repeat(2) {
+            open(id("Moon lamp"))
+            for (text in listOf("Received by", "N. Example", "Delivery address", "Sample Street 1\n9999 Sampletown")) assertTrue(text, textExists(text))
+            assertEquals(listOf(1, 1), counts())
+            open(id("Kind of Blue"))
+        }
+        ReceivedByShown.reset()
+        DeliveryAddressShown.reset()
     }
 
     @Test

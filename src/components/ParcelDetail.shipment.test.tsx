@@ -5,6 +5,7 @@ import { describe, expect, it, onTestFinished, vi } from 'vitest';
 import { ParcelDetail } from './ParcelDetail';
 import * as analytics from '../lib/analytics';
 import { carrierInfo, parcelTrackingLinks } from '../lib/carriers';
+import { resetDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import type { ParcelWithEvents } from '../types';
 
 // GZYL stands for a carrier that writes its route ahead and has no help page, YunExpress for one with none, whatever the
@@ -217,6 +218,34 @@ describe('shipment details', () => {
     show({ weightKg: -1 });
     expect(screen.queryByText('Weight')).not.toBeInTheDocument();
     expect(screen.queryByText('Pickup point')).not.toBeInTheDocument();
+  });
+
+  it('names who took a delivered parcel and where it was addressed to, and counts each once a day', () => {
+    resetDeliveryFactsShown();
+    const tracked = vi.spyOn(analytics, 'trackAction');
+    onTestFinished(() => tracked.mockRestore());
+    const counts = () => ['parcel-received-by-shown', 'parcel-delivery-address-shown']
+      .map((action) => tracked.mock.calls.filter(([name]) => name === action).length);
+    const told = { receiverName: 'Alex Example', receiverAddress: '1 Sample Street\n9999 Sampletown', signedBy: 'N. Example' };
+    const delivered = [{ id: 'end', parcelId: 'parcel', stage: 'delivered' as const, description: 'Delivered', occurredAt: '2026-09-11T12:00:00Z' }];
+    let view = show(told);
+    expect(screen.queryByText('Received by')).not.toBeInTheDocument();
+    expect(screen.queryByText('Delivery address')).not.toBeInTheDocument();
+    expect(counts()).toEqual([0, 0]);
+    view.unmount();
+
+    view = show({ ...told, events: delivered });
+    const facts = screen.getByText('Received by').closest('dl')!;
+    expect(within(facts).getAllByRole('term').map((term) => term.textContent)).toEqual(['Received by', 'Recipient', 'Delivery address']);
+    expect(within(facts).getAllByRole('definition').map((value) => value.textContent)).toEqual(['N. Example', 'Alex Example', '1 Sample Street\n9999 Sampletown']);
+    view.unmount();
+    show({ ...told, events: delivered }).unmount();
+    expect(counts()).toEqual([1, 1]);
+
+    // The carrier says the recipient took it, without a name.
+    show({ id: 'another', signedByRecipient: true, events: delivered });
+    expect(screen.getByText('Received by').nextElementSibling).toHaveTextContent(/^Recipient$/);
+    expect(counts()).toEqual([2, 1]);
   });
 
   it('lists the import charges first, with their online price while they can be paid online', () => {

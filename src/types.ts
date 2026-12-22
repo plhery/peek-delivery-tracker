@@ -115,6 +115,12 @@ export interface Parcel {
   peekAi?: PeekAi;
   pickupPoint?: string;
   receiverName?: string;
+  /** Where the carrier says the parcel is addressed to, one part a line, or its town or postcode alone. */
+  receiverAddress?: string;
+  /** Who took the delivery, as the carrier wrote it. */
+  signedBy?: string;
+  /** The carrier says the recipient took it in person, without a name. */
+  signedByRecipient?: boolean;
   weightKg?: number;
   dimensionsText?: string;
   importCharges?: ImportCharges;

@@ -24,6 +24,7 @@ import { checkedAt } from './checkedAt';
 import { destinationPlace } from './destinationPlace';
 import { servedPlannedSteps, servedWrittenAhead, servedWrittenSteps, writtenDeliveryChecksStop } from './plannedSteps';
 import { PLACEHOLDER_NUMBER, placeholderNumber } from './trackingFailure';
+import { withReceivedBy } from './receivedBy';
 import { withShopReading } from './shopImport/served';
 import { isRecord, type JsonObject } from './types';
 
@@ -653,13 +654,14 @@ function placeLenders(row: JsonObject): Map<string, JsonObject[]> {
  * come (`peek_ai`, peekAi.ts), unless its carrier has planned the delivery among its steps or writes the timeline
  * ahead, or the caller shows no estimate (`peekAi: false`: emails, friends' passports, a link's preview). The owner's own routes also name the town
  * the parcel is addressed to (`destination: true`, `destination_place`, destinationPlace.ts), which no one else reads.
- * A parcel an app added from a shop says so (`shop`) and shows the updates the phone read beside the server's
- * (shopImport/served.ts). One its owner marked as delivered is served with the mark while nothing its carrier said
- * overtook it (`marked_delivered_at`, `servedMark`), and with no passed day, delivery round or Peek AI estimate.
+ * Who took the parcel is named where the carrier's words name someone (`withReceivedBy`). A parcel an app added from a
+ * shop says so (`shop`) and shows the updates the phone read beside the server's (shopImport/served.ts). One its owner
+ * marked as delivered is served with the mark while nothing its carrier said overtook it (`marked_delivered_at`,
+ * `servedMark`), and with no passed day, delivery round or Peek AI estimate.
  */
 export function withEventPlaces(row: JsonObject, { peekAi: withPeekAi = true, destination: withDestination = false, storedLink = true }:
   { peekAi?: boolean; destination?: boolean; storedLink?: boolean } = {}): JsonObject {
-  row = withShopReading(row);
+  row = withReceivedBy(withShopReading(row));
   const shown = shownEvents(row);
   const placed = placedEvents(row);
   const news = newsAt(shown, storedAsCopies(row), shownUnder(placed));

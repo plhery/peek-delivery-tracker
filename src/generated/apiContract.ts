@@ -162919,6 +162919,9 @@ export interface ApiPackageRow {
   "expected_delivery_from"?: string | null;
   "pickup_point"?: string | null;
   "receiver_name"?: string | null;
+  "receiver_address"?: string | null;
+  "signed_by"?: string | null;
+  "signed_by_recipient"?: boolean | null;
   "dimensions_text"?: string | null;
   "weight_kg"?: number | null;
   "import_charges"?: ApiImportCharges | null;

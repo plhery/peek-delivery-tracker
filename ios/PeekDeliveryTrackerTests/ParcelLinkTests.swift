@@ -169,6 +169,9 @@ final class ParcelLinkTests: XCTestCase {
             "import_charges": { "currency": "EUR", "customs": 23.41, "carrier_fee": 11, "carrier_fee_online": 8.09 },
             "destination_country": "CH",
             "receiver_name": "Never shared",
+            "receiver_address": "Never shared",
+            "signed_by": "Never shared",
+            "signed_by_recipient": true,
             "routing": { "input_needed": { "carrier": "dpd", "field": "dpdPostcode" } }
           },
           "archived_at": null,
@@ -208,6 +211,9 @@ final class ParcelLinkTests: XCTestCase {
         XCTAssertEqual(data.destinationCountry, "CH")
         // Whatever else a response carried, the parcel shows only what a link shares.
         XCTAssertNil(data.receiverName)
+        XCTAssertNil(data.receiverAddress)
+        XCTAssertNil(data.signedBy)
+        XCTAssertNil(data.signedByRecipient)
         XCTAssertNil(data.routing)
         XCTAssertNil(data.originalPackageID)
         XCTAssertNil(data.originalTrackingURL)

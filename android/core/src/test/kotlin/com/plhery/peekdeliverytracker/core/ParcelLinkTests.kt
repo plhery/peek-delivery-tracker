@@ -196,6 +196,9 @@ class ParcelLinkTests {
                 "import_charges": { "currency": "EUR", "customs": 23.41, "carrier_fee": 11, "carrier_fee_online": 8.09 },
                 "destination_country": "CH",
                 "receiver_name": "Never shared",
+                "receiver_address": "Never shared",
+                "signed_by": "Never shared",
+                "signed_by_recipient": true,
                 "routing": { "input_needed": { "carrier": "dpd", "field": "dpdPostcode" } }
               },
               "archived_at": null,
@@ -235,6 +238,9 @@ class ParcelLinkTests {
         assertEquals("CH", data.destinationCountry)
         // Whatever else a response carried, the parcel shows only what a link shares.
         assertNull(data.receiverName)
+        assertNull(data.receiverAddress)
+        assertNull(data.signedBy)
+        assertNull(data.signedByRecipient)
         assertNull(data.routing)
         assertNull(data.originalPackageId)
         assertNull(data.originalTrackingUrl)

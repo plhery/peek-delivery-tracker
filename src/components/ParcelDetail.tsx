@@ -7,6 +7,7 @@ import { SameParcelNotice } from './SameParcelNotice';
 import { ShopStoppedNotice } from './ShopStoppedNotice';
 import { trackAction } from '../lib/analytics';
 import { useCollectByShown } from '../lib/collectByShown';
+import { useDeliveryFactsShown } from '../lib/deliveryFactsShown';
 import { useRoundOverShown } from '../lib/roundOverShown';
 import { useWrittenAheadShown } from '../lib/writtenAheadShown';
 import { userErrorMessage } from '../lib/userMessages';
@@ -343,6 +344,10 @@ export function ParcelDetail({
   const [notificationError, setNotificationError] = useState<string | null>(null);
   const [switchingCarrier, setSwitchingCarrier] = useState(false);
   const delivered = current?.stage === 'delivered';
+  // Once delivered, who the carrier says took the parcel, and where it was addressed to.
+  const receivedBy = delivered ? parcel.signedBy ?? (parcel.signedByRecipient ? t('detail.recipient') : undefined) : undefined;
+  const deliveryAddress = delivered ? parcel.receiverAddress : undefined;
+  useDeliveryFactsShown(parcel.id, { receivedBy: Boolean(receivedBy), deliveryAddress: Boolean(deliveryAddress) });
   const importCharges = importChargesLine(parcel.importCharges, delivered, t, languageTag);
   // While the account's delivery email is on, a parcel still on its way has two alerts: the bell opens them. A held
   // return is still on its way back, and keeps both, as the server keeps sending them.
@@ -936,11 +941,13 @@ export function ParcelDetail({
       />}
       {delivered && apiAuth && accountEmail && <EmailOffer apiAuth={apiAuth} email={accountEmail} />}
       <section className="detail__information">
-        {(importCharges || pickupFact || parcel.receiverName || parcel.dimensionsText || (Number.isFinite(parcel.weightKg) && parcel.weightKg! > 0)) && (
+        {(importCharges || pickupFact || receivedBy || parcel.receiverName || deliveryAddress || parcel.dimensionsText || (Number.isFinite(parcel.weightKg) && parcel.weightKg! > 0)) && (
           <dl className="detail__shipment-facts">
             {importCharges && <div><dt>{t('detail.importCharges')}</dt><dd>{importCharges.text}</dd></div>}
             {pickupFact && <div><dt>{t(current?.stage === 'delivered' ? 'detail.collectedAt' : 'detail.pickupPoint')}</dt><dd>{pickupFact}</dd></div>}
+            {receivedBy && <div><dt>{t('detail.receivedBy')}</dt><dd>{receivedBy}</dd></div>}
             {parcel.receiverName && <div><dt>{t('detail.recipient')}</dt><dd>{parcel.receiverName}</dd></div>}
+            {deliveryAddress && <div><dt>{t('detail.deliveryAddress')}</dt><dd>{deliveryAddress}</dd></div>}
             {Number.isFinite(parcel.weightKg) && parcel.weightKg! > 0 && <div><dt>{t('detail.weight')}</dt><dd>{formatWeight(parcel.weightKg!, weightUnit, languageTag)}</dd></div>}
             {parcel.dimensionsText && <div><dt>{t('detail.dimensions')}</dt><dd>{formatDimensions(parcel.dimensionsText, weightUnit, languageTag)}</dd></div>}
           </dl>

@@ -96,6 +96,27 @@ class ParcelDetailViewTests {
     }
 
     @Test
+    fun aDeliveredParcelSaysWhoTookItAndWhereItWasAddressedTo() {
+        val localizer = Localizer(AppLanguage.De)
+        val data = CarrierData(receiverName = "A. Reader", receiverAddress = " Sample Street 1\n9999 Sampletown ", signedBy = " N. Example ")
+        assertEquals(
+            listOf(
+                ShipmentFact("detail.receivedBy", "N. Example"),
+                ShipmentFact("detail.recipient", "A. Reader"),
+                ShipmentFact("detail.deliveryAddress", "Sample Street 1\n9999 Sampletown"),
+            ),
+            localizer.shipmentFacts(parcel(TrackingStage.Delivered, data)),
+        )
+        // Neither before it is delivered.
+        assertEquals(listOf("detail.recipient"), localizer.shipmentFacts(parcel(TrackingStage.OutForDelivery, data))!!.map { it.key })
+        // The recipient, in the reader's language, where the carrier gives no name; nobody, or a blank name, says nothing.
+        assertEquals("Empfänger", localizer.receivedBy(parcel(TrackingStage.Delivered, CarrierData(signedByRecipient = true))))
+        assertNull(localizer.receivedBy(parcel(TrackingStage.Delivered, CarrierData(signedBy = " "))))
+        assertNull(parcel(TrackingStage.Delivered, CarrierData(receiverAddress = "\n")).deliveryAddress)
+        assertNull(localizer.receivedBy(parcel(TrackingStage.Delivered, null)))
+    }
+
+    @Test
     fun aPhoneThatMeasuresInUSUnitsWeighsInPoundsAndAWeightChosenBeatsIt() {
         val weighed = parcel(TrackingStage.InTransit, CarrierData(weightKg = 1.2, dimensionsText = "40 × 30 × 20 cm"))
         fun facts(localizer: Localizer) = localizer.shipmentFacts(weighed)!!.map { it.value }

@@ -168985,6 +168985,27 @@
                   "null"
                 ]
               },
+              "receiver_address": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Where the parcel is addressed to as its carrier gives it: the street first when it does, the postcode and town last, one part a line, or the town or postcode alone. For the parcel's owner only."
+              },
+              "signed_by": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Who took the delivery, as the carrier wrote it: a name, whole or in part, or where it was handed in, such as a front desk. Left out where the carrier's words name nobody. For the parcel's owner only."
+              },
+              "signed_by_recipient": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "The carrier says the recipient took the delivery in person, without a name (`signed_by`)."
+              },
               "dimensions_text": {
                 "type": [
                   "string",

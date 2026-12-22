@@ -39,7 +39,7 @@ function parcels(): ParcelWithEvents[] {
   return [
     parcel(SOON, {
       label: 'Running shoes', expectedDelivery: '2026-12-12', note: 'Gift for Anneliese', senderName: 'Sender Shopkeeper',
-      receiverName: 'Recipient Rosalind', dpdPostcode: '80331', phoneDigits: '4321',
+      receiverName: 'Recipient Rosalind', receiverAddress: 'Street Rosalind', signedBy: 'Signer Rosalind', dpdPostcode: '80331', phoneDigits: '4321',
       files: [{
         id: 'file-1', name: 'invoice-private.pdf', contentType: 'application/pdf', size: 1, createdAt: '2026-12-01T08:00:00.000Z',
         url: 'https://files.example/invoice-private.pdf', thumbnailUrl: null, expiresAt: '2026-12-31T08:00:00.000Z',

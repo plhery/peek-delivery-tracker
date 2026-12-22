@@ -1782,6 +1782,22 @@ class ParcelLogicTests {
         WrittenAheadShown.reset()
     }
 
+    /** Who took a parcel and where it was addressed to count apart, each once a day for each parcel. */
+    @Test
+    fun whoTookAParcelAndItsAddressCountApartOnceADay() {
+        ReceivedByShown.reset()
+        DeliveryAddressShown.reset()
+        val parcel = UUID.randomUUID()
+        val now = Instant.parse("2026-12-11T09:00:00Z")
+        assertEquals(listOf("parcel-received-by-shown", "parcel-delivery-address-shown"), listOf(ReceivedByShown.action, DeliveryAddressShown.action))
+        assertTrue(ReceivedByShown.take(parcel, now))
+        assertFalse(ReceivedByShown.take(parcel, now))
+        assertTrue(DeliveryAddressShown.take(parcel, now))
+        assertTrue(ReceivedByShown.take(parcel, now.plusSeconds(86_400)))
+        ReceivedByShown.reset()
+        DeliveryAddressShown.reset()
+    }
+
     // As src/peek/ParcelPage.test.tsx: three weeks after the current scan, the quiet note says to ask the seller.
     @Test
     fun theQuietNoteSaysToAskTheSellerFrom21DaysAfterTheCurrentScan() {

@@ -266,7 +266,7 @@ describe('what a link shows', () => {
     expect(JSON.stringify(shown({ owner: true }))).not.toContain('9999');
     expect(Object.keys(shown({ owner: false }).carrier_data).sort())
       .toEqual(listed.filter((key) => !key.endsWith('_tracking_number')));
-    for (const hidden of ['routing', 'receiver_name', 'original_tracking_url', 'original_package_id',
+    for (const hidden of ['routing', 'receiver_name', 'receiver_address', 'signed_by', 'signed_by_recipient', 'original_tracking_url', 'original_package_id',
       'dpd_postcode_verified', 'delivery_probe', 'upu_history', 'pickup_code']) {
       expect(listed).not.toContain(hidden);
     }

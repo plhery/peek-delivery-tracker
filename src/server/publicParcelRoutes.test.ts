@@ -71,6 +71,8 @@ function storedPackage(overrides: JsonObject = {}): JsonObject {
       original_tracking_url: 'https://trackandtrace.planzergroup.com/shared/sendungen/SECRET-ORIGINAL',
       original_package_id: '51000000-0000-4000-a000-000000000007',
       receiver_name: 'Private Recipient',
+      receiver_address: 'Private Street 7\n9999 Sampletown',
+      signed_by: 'Private Signatory',
       dpd_postcode_verified: false,
       pickup_code: 'PIN-4711',
       routing: {
@@ -152,7 +154,7 @@ function remove(id = linkId, key?: string, ip = nextIp()) {
  */
 function expectNothingPrivate(text: string, { owner = false }: { owner?: boolean } = {}) {
   for (const secret of ['SECRET', ...owner ? [] : [postcode], 'Private', 'PIN-4711', 'TESTPROBE', 'routing', 'candidate_probes',
-    'receiver_name', 'original_package_id', 'tracking_generation', 'provider_event_id', 'private-identity',
+    'receiver_name', 'receiver_address', 'signed_by', 'original_package_id', 'tracking_generation', 'provider_event_id', 'private-identity',
     'A name that stays', 'user_id', 'one_off', '"point"', keyHash, ownerKey]) {
     expect(text).not.toContain(secret);
   }

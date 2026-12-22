@@ -798,6 +798,7 @@ struct ParcelDetailView: View {
             AnyView(Group {
                 shipmentIdentity(parcel, links: trackingLinks, tint: branding.ink)
                 if let details = parcel.carrierData {
+                    let receivedBy = localizer.receivedBy(parcel), address = parcel.deliveryAddress
                     VStack(alignment: .leading, spacing: 10) {
                         if let charges = localizer.importCharges(parcel) {
                             shipmentFact("detail.importCharges", value: charges.text)
@@ -805,9 +806,11 @@ struct ParcelDetailView: View {
                         if waitingAt == nil, let value = details.pickupPoint?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
                             shipmentFact(parcel.currentStage == .delivered ? "detail.collectedAt" : "detail.pickupPoint", value: value)
                         }
+                        if let receivedBy { shipmentFact("detail.receivedBy", value: receivedBy) }
                         if let value = details.receiverName?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty {
                             shipmentFact("detail.recipient", value: value)
                         }
+                        if let address { shipmentFact("detail.deliveryAddress", value: address) }
                         if let weight = details.weightKg, weight.isFinite, weight > 0 {
                             shipmentFact("detail.weight", value: localizer.weight(kilograms: weight))
                         }
@@ -815,6 +818,7 @@ struct ParcelDetailView: View {
                             shipmentFact("detail.dimensions", value: localizer.dimensions(value))
                         }
                     }
+                    .countsDeliveryFacts(parcel, receivedBy: receivedBy != nil, address: address != nil)
                 }
                 if catalog.tracksAutomatically(parcel.activeTrackingCarrier), !parcel.amazonShippingHistoryExpired,
                    let served = parcel.servedElsewhere {

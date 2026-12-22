@@ -391,7 +391,8 @@ export function createDemoLinks(
         const link: DemoLink = {
           ...(live?.[1] ?? { key: null, createdAt, openedAt: createdAt, account: parcel.id }),
           // The link shows the parcel as the deliveries have it now; its name stays with them.
-          parcel: { ...parcel, label: '', dpdPostcode: undefined, receiverName: undefined },
+          parcel: { ...parcel, label: '', dpdPostcode: undefined, receiverName: undefined,
+            receiverAddress: undefined, signedBy: undefined, signedByRecipient: undefined },
           ...(typeof changes.showNumber === 'boolean' ? { showNumber: changes.showNumber } : {}),
           ...(typeof changes.gift === 'boolean' ? { gift: changes.gift } : {}),
         ...(changes.giftWords ? { giftWords: changes.giftWords } : {}),

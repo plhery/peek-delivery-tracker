@@ -2793,6 +2793,41 @@ final class ParcelLogicTests: XCTestCase {
         XCTAssertTrue(RoundOverShown.take(first, now: morning, calendar: calendar))
     }
 
+    /// A delivered parcel's page says who took it and where it was addressed to, as its carrier gives them, and nothing before.
+    @MainActor
+    func testADeliveredParcelSaysWhoTookItAndWhereItWasAddressedTo() throws {
+        let localizer = Localizer()
+        localizer.language = .de
+        func parcel(_ stage: TrackingStage, _ data: CarrierData?) -> Parcel {
+            let id = UUID()
+            var parcel = makeParcel(id: id, events: [event(id, stage, "2026-12-11T08:00:00Z")])
+            parcel.carrierData = data
+            return parcel
+        }
+        let data = CarrierData(receiverAddress: " Sample Street 1\n9999 Sampletown ", signedBy: " N. Example ")
+        XCTAssertEqual(localizer.receivedBy(parcel(.delivered, data)), "N. Example")
+        XCTAssertEqual(parcel(.delivered, data).deliveryAddress, "Sample Street 1\n9999 Sampletown")
+        XCTAssertNil(localizer.receivedBy(parcel(.outForDelivery, data)))
+        XCTAssertNil(parcel(.outForDelivery, data).deliveryAddress)
+        // The recipient, in the reader's language, where the carrier gives no name; a blank name says nothing.
+        XCTAssertEqual(localizer.receivedBy(parcel(.delivered, CarrierData(signedByRecipient: true))), "Empfänger")
+        XCTAssertNil(localizer.receivedBy(parcel(.delivered, CarrierData(signedBy: " "))))
+        XCTAssertNil(localizer.receivedBy(parcel(.delivered, nil)))
+
+        ReceivedByShown.reset()
+        DeliveryAddressShown.reset()
+        defer { ReceivedByShown.reset(); DeliveryAddressShown.reset() }
+        let actions = try XCTUnwrap(AnalyticsCatalog.bundled).actions
+        let morning = try XCTUnwrap(DateParser.date("2026-12-11T08:00:00Z"))
+        let id = UUID()
+        for (shown, action) in [(ReceivedByShown, "parcel-received-by-shown"), (DeliveryAddressShown, "parcel-delivery-address-shown")] {
+            XCTAssertEqual(shown.action, action)
+            XCTAssertTrue(actions.contains(action))
+            XCTAssertTrue(shown.take(id, now: morning))
+            XCTAssertFalse(shown.take(id, now: morning))
+        }
+    }
+
     /// The rail's steps as the web's test writes its progress track: filled (#), dashed (~) or empty (.).
     @MainActor private func rail(_ parcel: Parcel) -> String {
         ExperimentalJourneyRail.steps(stage: parcel.currentStage, written: parcel.writtenAheadStep?.stage)

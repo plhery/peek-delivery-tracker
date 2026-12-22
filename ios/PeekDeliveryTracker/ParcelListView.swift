@@ -4455,6 +4455,17 @@ extension View {
             .onChange(of: shown) { _, now in now?.shown.count(parcel.id, true) }
     }
 
+    /// Counts a delivered parcel's page naming who took it (`ReceivedByShown`) and where it was addressed to
+    /// (`DeliveryAddressShown`) while it does; each once a day for each parcel, as the web counts its page.
+    func countsDeliveryFacts(_ parcel: Parcel, receivedBy: Bool, address: Bool) -> some View {
+        onAppear {
+            ReceivedByShown.count(parcel.id, receivedBy)
+            DeliveryAddressShown.count(parcel.id, address)
+        }
+        .onChange(of: receivedBy) { _, now in ReceivedByShown.count(parcel.id, now) }
+        .onChange(of: address) { _, now in DeliveryAddressShown.count(parcel.id, now) }
+    }
+
     /// Counts a card showing the pill of the shop its parcel was bought from (`shop-badge-shown`), or a parcel's page
     /// showing it (`shop-badge-page-shown`), once for each parcel while the app runs (`ShopShown`).
     func countsShopBadge(_ parcel: Parcel, shop: FromShop?, action: String = "shop-badge-shown") -> some View {

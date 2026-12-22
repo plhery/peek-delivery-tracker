@@ -924,6 +924,32 @@ enum WrittenAheadLine: Sendable {
     @MainActor var shown: ShownOnceADay { self == .step ? WrittenAheadStepShown : WrittenAheadShown }
 }
 
+/// Counts `parcel-received-by-shown` as a delivered parcel's page names who took it (`Localizer.receivedBy`): at most once
+/// a day for each parcel while the app runs, as the web counts it on a page load and Android while it runs.
+@MainActor let ReceivedByShown = ShownOnceADay("parcel-received-by-shown")
+
+/// Counts `parcel-delivery-address-shown` as that page says where the parcel was addressed to (`Parcel.deliveryAddress`),
+/// as `ReceivedByShown`.
+@MainActor let DeliveryAddressShown = ShownOnceADay("parcel-delivery-address-shown")
+
+extension Localizer {
+    /// Who the carrier says took a delivered parcel: the name or place as it writes it, or "Recipient" where it says only
+    /// that the recipient did (`signed_by_recipient`). Nil before delivery and where the carrier names nobody.
+    func receivedBy(_ parcel: Parcel) -> String? {
+        guard parcel.currentStage == .delivered, let details = parcel.carrierData else { return nil }
+        return details.signedBy?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+            ?? (details.signedByRecipient == true ? text("detail.recipient") : nil)
+    }
+}
+
+extension Parcel {
+    /// Where a delivered parcel was addressed to, as its carrier gives it: often a town or a postcode alone.
+    var deliveryAddress: String? {
+        guard currentStage == .delivered else { return nil }
+        return carrierData?.receiverAddress?.trimmingCharacters(in: .whitespacesAndNewlines).nonEmpty
+    }
+}
+
 /// Counts `peek-ai-likely-shown` as a card or a parcel's page adds Peek AI's likeliest day to its words ("by end of next
 /// week, most likely Thu 3 Dec"): at most once a day for each parcel while the app runs, as the web counts it on a page
 /// load.

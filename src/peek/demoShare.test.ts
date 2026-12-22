@@ -149,7 +149,8 @@ describe('sharing in the device demo', () => {
 });
 
 describe('sharing a parcel of the demo deliveries', () => {
-  const parcel = testParcel({ id: 'demo-parcel-1', label: 'New sneakers', receiverName: 'A private name', dpdPostcode: '9999' }, ['accepted', 'in_transit']);
+  const parcel = testParcel({ id: 'demo-parcel-1', label: 'New sneakers', receiverName: 'A private name', dpdPostcode: '9999',
+    receiverAddress: '7 Private Road', signedBy: 'A private signer', signedByRecipient: true }, ['accepted', 'in_transit']);
 
   it('makes the link on the first share, changes it afterwards, and shows it to anyone as a viewer of a shared link', async () => {
     const { links } = demo();
@@ -163,7 +164,7 @@ describe('sharing a parcel of the demo deliveries', () => {
     expect(view.link).toMatchObject({ role: 'viewer', kind: 'shared', forgetAt: null, numberShown: true, canKeep: true });
     // The name, the recipient and the postcode stay with the deliveries.
     expect(view.parcel).toMatchObject({ trackingNumber: '1234567899', label: '' });
-    expect(JSON.stringify(view)).not.toMatch(/sneakers|private name|9999/);
+    expect(JSON.stringify(view)).not.toMatch(/sneakers|private|9999|signedBy/i);
     // Nobody holds a key to a link from an account: it cannot be changed or forgotten from outside.
     expect(await failed(links.updateParcelLink(made.id, 'A'.repeat(43), { shared: false }))).toBe('unavailable');
     expect(await failed(links.forgetParcelLink(made.id, 'A'.repeat(43)))).toBe('unavailable');

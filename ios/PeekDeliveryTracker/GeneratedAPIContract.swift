@@ -13007,6 +13007,9 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
     var expectedDeliveryFrom: String? = nil
     var pickupPoint: String? = nil
     var receiverName: String? = nil
+    var receiverAddress: String? = nil
+    var signedBy: String? = nil
+    var signedByRecipient: Bool? = nil
     var dimensionsText: String? = nil
     var weightKg: Double? = nil
     var importCharges: ImportCharges? = nil
@@ -13048,6 +13051,9 @@ struct CarrierData: Codable, Equatable, Hashable, Sendable {
         case expectedDeliveryFrom
         case pickupPoint
         case receiverName
+        case receiverAddress
+        case signedBy
+        case signedByRecipient
         case dimensionsText
         case weightKg
         case importCharges

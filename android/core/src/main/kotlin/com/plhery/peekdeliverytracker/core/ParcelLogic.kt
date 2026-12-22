@@ -646,6 +646,15 @@ object WrittenAheadStepShown : ShownOnceADay("parcel-written-ahead-step-shown")
  */
 object PeekAiLikelyShown : ShownOnceADay("peek-ai-likely-shown")
 
+/**
+ * Counts `parcel-received-by-shown` as a delivered parcel's page names who took it ([receivedBy]): at most once a day
+ * for each parcel while the app runs, as the web counts it on a page load (`useDeliveryFactsShown`).
+ */
+object ReceivedByShown : ShownOnceADay("parcel-received-by-shown")
+
+/** Counts `parcel-delivery-address-shown` as that page says where the parcel was addressed to ([deliveryAddress]), as [ReceivedByShown]. */
+object DeliveryAddressShown : ShownOnceADay("parcel-delivery-address-shown")
+
 /** A line counted as shown (`action`) at most once a day for each parcel while the app runs. */
 open class ShownOnceADay(val action: String) {
     private val counted = mutableSetOf<String>()

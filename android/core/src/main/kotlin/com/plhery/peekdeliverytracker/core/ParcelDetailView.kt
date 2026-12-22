@@ -108,7 +108,8 @@ enum class WeightUnit(val code: String) {
 /**
  * The facts of the shipment the parcel's page lists under its numbers, in `liveParcelPass`'s order: what importing it
  * costs (`importCharges`); its pickup point, or where it was picked up once delivered, unless a card shows it
- * ([waitingAt]); who receives it; its weight in [weightUnit] ([WeightUnit.format]); and its dimensions, in inches with
+ * ([waitingAt]); once delivered, who the carrier says took it ([receivedBy]); who receives it; once delivered, where it was
+ * addressed to ([deliveryAddress]); its weight in [weightUnit] ([WeightUnit.format]); and its dimensions, in inches with
  * pounds ([WeightUnit.dimensions]), each trimmed and left out when empty. Null without carrier data, where the page lists nothing.
  */
 fun Localizer.shipmentFacts(parcel: Parcel, weightUnit: WeightUnit = this.weightUnit): List<ShipmentFact>? {
@@ -120,7 +121,9 @@ fun Localizer.shipmentFacts(parcel: Parcel, weightUnit: WeightUnit = this.weight
     if (parcel.waitingAt == null && pickup != null) {
         facts += ShipmentFact(if (parcel.currentStage == TrackingStage.Delivered) "detail.collectedAt" else "detail.pickupPoint", pickup)
     }
+    receivedBy(parcel)?.let { facts += ShipmentFact("detail.receivedBy", it) }
     trimmed(details.receiverName)?.let { facts += ShipmentFact("detail.recipient", it) }
+    parcel.deliveryAddress?.let { facts += ShipmentFact("detail.deliveryAddress", it) }
     val weight = details.weightKg
     if (weight != null && weight.isFinite() && weight > 0) {
         facts += ShipmentFact("detail.weight", weightUnit.format(weight, language))
@@ -128,6 +131,20 @@ fun Localizer.shipmentFacts(parcel: Parcel, weightUnit: WeightUnit = this.weight
     trimmed(details.dimensionsText)?.let { facts += ShipmentFact("detail.dimensions", weightUnit.dimensions(it, language)) }
     return facts
 }
+
+/**
+ * Who the carrier says took a delivered parcel: the name or place as it writes it, or "Recipient" where it says only
+ * that the recipient did (`signed_by_recipient`). Null before delivery and where the carrier names nobody.
+ */
+fun Localizer.receivedBy(parcel: Parcel): String? {
+    val details = parcel.carrierData?.takeIf { parcel.currentStage == TrackingStage.Delivered } ?: return null
+    return details.signedBy?.trimmingWhitespacesAndNewlines()?.nonEmpty
+        ?: if (details.signedByRecipient == true) text("detail.recipient") else null
+}
+
+/** Where a delivered parcel was addressed to, as its carrier gives it: often a town or a postcode alone. */
+val Parcel.deliveryAddress: String?
+    get() = carrierData?.receiverAddress?.takeIf { currentStage == TrackingStage.Delivered }?.trimmingWhitespacesAndNewlines()?.nonEmpty
 
 /** A day of the parcel's journal (`JournalDay`): what heads it, when it starts, and its rows. */
 data class JournalDay(

@@ -10156,6 +10156,80 @@
           "fields": ""
         }
       }
+    },
+    {
+      "type": "table",
+      "id": 162,
+      "title": "Received by and Delivery address on a delivered parcel: shown, per week and platform",
+      "description": "A delivered parcel's page says who the carrier says took it (\"Received by\") and where it was addressed to (\"Delivery address\"), to its owner only. Per week (from Monday, UTC), line and platform (the web, the iPhone, iPad and Mac app, the Android app): sessions it showed in (each session once a week), the parcels shown (each parcel at most once a day per page load or app launch), and the share of those sessions that told Peek, after it showed, that the parcel never came. The lines only inform, with nothing to tap, so there is no use to count. The apps count from their release that shows them. From Umami's parcel-received-by-shown, parcel-delivery-address-shown and parcel-feedback-not-received events.",
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "${umami}"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 635,
+        "w": 24,
+        "h": 8
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "${umami}"
+          },
+          "refId": "A",
+          "editorMode": "code",
+          "rawQuery": true,
+          "format": "table",
+          "rawSql": "with sites(website_id, platform) as (values\n  ('1802c52e-466b-47e6-ac7f-f5a497655b1b'::uuid, '1 Web'),\n  ('ef8ea2c1-b395-41c1-ab00-b10fd719fb15'::uuid, '2 iPhone, iPad and Mac'),\n  ('799a2e1c-f13f-488f-8b79-60a4a53abdef'::uuid, '3 Android')\n), events as (\n  select s.platform, e.session_id, e.event_name, e.created_at\n  from website_event e\n  join sites s on s.website_id = e.website_id\n  where $__timeFilter(e.created_at) and e.event_type = 2\n    and e.event_name in ('parcel-received-by-shown', 'parcel-delivery-address-shown', 'parcel-feedback-not-received')\n), shown as (\n  select date_trunc('week', created_at)::date as week, platform, event_name, session_id, min(created_at) as first_shown, count(*) as parcels\n  from events\n  where event_name <> 'parcel-feedback-not-received'\n  group by 1, 2, 3, 4\n), next as (\n  select sh.*, exists (\n    select 1 from events e\n    where e.session_id = sh.session_id and e.event_name = 'parcel-feedback-not-received'\n      and e.created_at >= sh.first_shown and e.created_at < sh.week + interval '7 days'\n  ) as not_received\n  from shown sh\n)\nselect week as \"Week\",\n  case event_name when 'parcel-received-by-shown' then 'Received by' else 'Delivery address' end as \"Line\",\n  substr(platform, 3) as \"Platform\",\n  count(*) as \"Sessions shown\",\n  sum(parcels) as \"Parcels shown\",\n  round(100.0 * count(*) filter (where not_received) / count(*), 1) as \"Then never came\"\nfrom next\ngroup by week, event_name, platform\norder by week desc, \"Line\" desc, platform"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Week"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "time:YYYY-MM-DD"
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Then never came"
+            },
+            "properties": [
+              {
+                "id": "unit",
+                "value": "percent"
+              },
+              {
+                "id": "decimals",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "options": {
+        "showHeader": true,
+        "cellHeight": "sm",
+        "footer": {
+          "show": false,
+          "reducer": [
+            "sum"
+          ],
+          "countRows": false,
+          "fields": ""
+        }
+      }
     }
   ]
 }

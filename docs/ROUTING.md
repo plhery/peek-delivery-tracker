@@ -698,7 +698,9 @@ off ([DEPLOYMENT.md](DEPLOYMENT.md)). Such a check holds what the run's checks h
 holds the same, and the run starts no check that needs what a waiting one needs. A check of a number another check is
 asking about waits for it and takes its answers rather than asking again; one of the same parcel takes that check as its
 own. The run checks a parcel a reader's check took meanwhile only if the parcel was not checked since the run listed it.
-The other worker still takes any job, a reader's too, between runs.
+The other worker still takes any job, a reader's too, between runs. A job of an account waits in the queue while another
+of the account's is under way (`private.accounts_under_way`): a worker takes the next job, or starts the run, rather than
+stand waiting for the account.
 
 A check queued meanwhile that the readers' lane does not take, such as a carrier change, or with the lane off an
 account's or a lookup's check of any kind, goes ahead of the run: once the run has checked a parcel, it starts only the checks it took of parcels out for

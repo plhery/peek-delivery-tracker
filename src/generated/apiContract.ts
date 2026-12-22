@@ -1021,7 +1021,7 @@ export const CARRIER_CAPABILITIES = {
     ],
     "detectionRules": [
       {
-        "pattern": "^(?:(?:FR|DE|BE|UK|IT|ES|NL|AT|IE|PL|SE|PT|LU|DK|FI|CZ|SK|HU|RO|HR|SI|EE|LV|LT|GR|CY|MT|CH|NO|IS|LI|TR)[0-9]{10}|TB[ACM][0-9]{12}|TBAU[0-9]{9}|TBR[0-9]{9})$",
+        "pattern": "^(?:(?:FR|DE|BE|UK|IT|ES|NL|AT|IE|PL|SE|PT|LU|FI|CZ|SK|HU|RO|HR|SI|EE|LV|LT|GR|CY|MT|CH|NO|IS|LI|TR)[0-9]{10}|TB[ACM][0-9]{12}|TBAU[0-9]{9}|TBR[0-9]{9})$",
         "confidence": "high"
       }
     ],
@@ -27875,7 +27875,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^EWED\\d{12}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.ewe.com.au/pages/tracking-order",
     "helpUrl": "https://www.ewe.com.au/pages/contact"
   },
@@ -74339,7 +74344,12 @@ export const CARRIER_CAPABILITIES = {
         ]
       }
     ],
-    "detectionRules": [],
+    "detectionRules": [
+      {
+        "pattern": "^TMW\\d{2}(?:0[1-9]|1[0-2])(?:0[1-9]|[12]\\d|3[01])\\d{4}$",
+        "confidence": "high"
+      }
+    ],
     "trackingSearchUrl": "https://www.tmw-express.com.au/"
   },
   "daraii": {
@@ -83992,7 +84002,12 @@ export const CARRIER_CAPABILITIES = {
       "adapter": "dekun-logistics"
     },
     "linkRules": [],
-    "detectionRules": []
+    "detectionRules": [
+      {
+        "pattern": "^DK\\d{10}$",
+        "confidence": "high"
+      }
+    ]
   },
   "shengfeng-logistics": {
     "displayName": "Shengfeng Logistics",

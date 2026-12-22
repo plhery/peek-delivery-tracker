@@ -23628,6 +23628,14 @@
     ]
   },
   {
+    "input": "1234359",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "seur"
+    ]
+  },
+  {
     "input": "123456-123",
     "carrier": "unknown",
     "confidence": "low",
@@ -60106,6 +60114,39 @@
     ]
   },
   {
+    "input": "426532107991",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "gls-de",
+      "gls-ch",
+      "mondial-relay",
+      "gls-fr",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "gls-at",
+      "gls-nl",
+      "gls-pl",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "gls-fr",
+      "gls-de",
+      "gls-ch",
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
     "input": "4274023",
     "carrier": "unknown",
     "confidence": "low",
@@ -81925,6 +81966,30 @@
     ]
   },
   {
+    "input": "704001695219",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
     "input": "704010007970926",
     "carrier": "unknown",
     "confidence": "low",
@@ -82260,6 +82325,32 @@
     ],
     "asked": [
       "packeta"
+    ]
+  },
+  {
+    "input": "710115948320",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "poste-italiane",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "poste-italiane",
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -84394,6 +84485,61 @@
     ],
     "asked": [
       "brt"
+    ]
+  },
+  {
+    "input": "760260571906",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "sf-express",
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "japan-post",
+      "sto",
+      "zto",
+      "yamato",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sagawa",
+      "sending"
+    ],
+    "preferred": [
+      "sf-express"
+    ],
+    "asked": [
+      "japan-post",
+      "brt",
+      "colis-prive"
+    ]
+  },
+  {
+    "input": "760260646281",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "mondial-relay",
+      "colis-prive",
+      "mrw",
+      "brt",
+      "sf-express",
+      "sto",
+      "zto",
+      "j-and-t",
+      "chilexpress",
+      "interrapidisimo",
+      "lbc-express",
+      "paquetexpress",
+      "sending"
+    ],
+    "asked": [
+      "brt",
+      "colis-prive"
     ]
   },
   {
@@ -111499,6 +111645,22 @@
     "candidates": []
   },
   {
+    "input": "DK4340818230",
+    "carrier": "dekun-logistics",
+    "confidence": "high",
+    "candidates": [
+      "dekun-logistics"
+    ]
+  },
+  {
+    "input": "DK5221239966",
+    "carrier": "dekun-logistics",
+    "confidence": "high",
+    "candidates": [
+      "dekun-logistics"
+    ]
+  },
+  {
     "input": "DL121224VS8TTJ",
     "carrier": "pathao-courier",
     "confidence": "high",
@@ -111766,7 +111928,31 @@
     ]
   },
   {
+    "input": "DPK202870211304",
+    "carrier": "deppon",
+    "confidence": "high",
+    "candidates": [
+      "deppon"
+    ]
+  },
+  {
     "input": "DPK212604897303",
+    "carrier": "deppon",
+    "confidence": "high",
+    "candidates": [
+      "deppon"
+    ]
+  },
+  {
+    "input": "DPK301967235665",
+    "carrier": "deppon",
+    "confidence": "high",
+    "candidates": [
+      "deppon"
+    ]
+  },
+  {
+    "input": "DPK365161667078",
     "carrier": "deppon",
     "confidence": "high",
     "candidates": [
@@ -115179,6 +115365,22 @@
     "confidence": "high",
     "candidates": [
       "la-poste"
+    ]
+  },
+  {
+    "input": "EWED000030935664",
+    "carrier": "ewe",
+    "confidence": "high",
+    "candidates": [
+      "ewe"
+    ]
+  },
+  {
+    "input": "EWED000030971807",
+    "carrier": "ewe",
+    "confidence": "high",
+    "candidates": [
+      "ewe"
     ]
   },
   {
@@ -130835,6 +131037,17 @@
     ]
   },
   {
+    "input": "NZ7500730",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "rl-carriers"
+    ],
+    "asked": [
+      "rl-carriers"
+    ]
+  },
+  {
     "input": "NZC008714112",
     "carrier": "unknown",
     "confidence": "low",
@@ -130959,6 +131172,14 @@
     "carrier": "unknown",
     "confidence": "none",
     "candidates": []
+  },
+  {
+    "input": "NZX1115888",
+    "carrier": "unknown",
+    "confidence": "low",
+    "candidates": [
+      "australia-post"
+    ]
   },
   {
     "input": "O2599999980",
@@ -134082,6 +134303,12 @@
     "candidates": [
       "bulgarian-posts"
     ]
+  },
+  {
+    "input": "PSBA00003542463",
+    "carrier": "unknown",
+    "confidence": "none",
+    "candidates": []
   },
   {
     "input": "PSEAPNYC26083038",
@@ -144025,6 +144252,14 @@
     ]
   },
   {
+    "input": "TMW2609030145",
+    "carrier": "tmw-express",
+    "confidence": "high",
+    "candidates": [
+      "tmw-express"
+    ]
+  },
+  {
     "input": "TMYLE003782555",
     "carrier": "unknown",
     "confidence": "low",
@@ -151327,6 +151562,14 @@
   },
   {
     "input": "ZHPHD260101999980ML",
+    "carrier": "techlink",
+    "confidence": "high",
+    "candidates": [
+      "techlink"
+    ]
+  },
+  {
+    "input": "ZHPHD261220297404ML",
     "carrier": "techlink",
     "confidence": "high",
     "candidates": [

@@ -74,10 +74,10 @@ rastrear,rastreo,rastreador,localizar,seguir,paquete,envíos,pedido,pedidos,entr
 ## What's new
 
 ```text
-• Un paquete de Amazon que «Importar desde tiendas» ha añadido con su enlace para compartir ahora muestra las novedades de la propia Amazon, como «El paquete ha llegado a la estación de entrega final», y el ID de seguimiento que Amazon le asigna.
-• Un pedido guardado por ChatGPT o en otro dispositivo ahora pasa a ser el paquete correspondiente en cuanto «Importar desde tiendas» ve que se ha enviado, en lugar de aparecer dos veces.
-• Si escribes en «Añadir un paquete» un número que ya sigues, Peek ahora te lo indica y abre ese paquete.
-• Actualizar el seguimiento ahora tarda 10 segundos como máximo: los paquetes que aún se están comprobando lo indican en su propia tarjeta.
-• Un paquete entregado ahora sigue como entregado cuando el transportista registra justo después otro escaneo en ruta, como el de la estantería del punto de recogida.
-• Con un número que el transportista aún no reconoce, Peek ahora avisa de que un paquete del extranjero puede tardar días en aparecer.
+• Un paquete entregado ahora sigue como entregado en todas partes: un escaneo tardío ya no hace que vuelva a aparecer en camino en «Pasaporte» ni en su mapa. Los que marcas tú como entregados también cuentan.
+• Al tocar una notificación o un widget, ahora se abre el paquete correspondiente, estés en la pestaña que estés.
+• «Importar desde tiendas» ahora muestra las novedades de la propia Temu en los paquetes de Temu hasta el primer escaneo del transportista que los entrega.
+• A partir de la segunda vez, «Importar desde tiendas» ahora lee tus pedidos de Amazon más rápido y empieza por los paquetes que aún están en camino.
+• La búsqueda y los filtros de «Entregas» ahora también incluyen tus pedidos.
+• Las diez traducciones de Peek, incluida la española, ahora se leen mejor.
 ```

@@ -74,10 +74,10 @@ rastrear,rastreamento,entrega,entregas,objeto,pedido,frete,envio,código,correio
 ## What's new
 
 ```text
-• Uma encomenda da Amazon adicionada por “Importar de lojas” pelo link de compartilhamento agora mostra as atualizações da própria Amazon, como “O pacote chegou à estação de entrega final”, e o ID de rastreamento que a Amazon dá a ela.
-• Um pedido salvo pelo ChatGPT ou em outro dispositivo agora vira a encomenda correspondente assim que “Importar de lojas” vê que ele foi enviado, em vez de aparecer duas vezes.
-• Ao digitar em “Adicionar encomenda” um código que você já está rastreando, o Peek agora avisa e abre essa encomenda.
-• A atualização do rastreamento agora leva no máximo 10 segundos: as encomendas que ainda estão sendo verificadas mostram isso no próprio cartão.
-• Uma encomenda entregue agora continua entregue quando a transportadora registra logo depois mais uma movimentação no caminho, como a da prateleira do ponto de retirada.
-• Para um código que a transportadora ainda não reconhece, o Peek agora avisa que uma encomenda do exterior pode levar dias para aparecer.
+• Uma encomenda entregue agora continua entregue em todo lugar: uma movimentação tardia não a faz mais voltar a aparecer a caminho no “Passaporte” nem no mapa. As encomendas que você marca como entregues também contam.
+• Tocar em uma notificação ou em um widget agora abre a encomenda correspondente, não importa em que aba você esteja.
+• “Importar de lojas” agora mostra as atualizações da própria Temu nas encomendas da Temu, até a primeira movimentação da transportadora que faz a entrega.
+• A partir da segunda vez, “Importar de lojas” agora lê seus pedidos da Amazon mais rápido e começa pelas encomendas que ainda estão a caminho.
+• A busca e os filtros em “Entregas” agora também incluem seus pedidos.
+• As dez traduções do Peek, incluindo a brasileira, agora estão mais naturais.
 ```

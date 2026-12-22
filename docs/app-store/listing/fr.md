@@ -76,10 +76,10 @@ suivre,paquet,commande,poste,courrier,envoi,tracking,tracker,relais,lettre,numé
 ## What's new
 
 ```text
-• Un colis Amazon ajouté par « Importer depuis les boutiques » via son lien de partage affiche désormais les mises à jour d’Amazon, comme « Le colis est arrivé à la station de livraison finale », et l’ID de suivi qu’Amazon lui attribue.
-• Une commande enregistrée par ChatGPT ou sur un autre appareil devient désormais le colis correspondant dès que « Importer depuis les boutiques » la voit expédiée, au lieu d’apparaître deux fois.
-• Si tu saisis dans « Ajouter un colis » un numéro que tu suis déjà, Peek te le dit désormais et ouvre ce colis.
-• Une actualisation prend désormais 10 secondes au plus : les colis encore en cours de vérification l’indiquent alors sur leur propre carte.
-• Un colis livré reste désormais livré quand le transporteur enregistre juste après un scan de plus en cours d’acheminement, comme la mise en rayon au point relais.
-• Pour un numéro que le transporteur ne connaît pas encore, Peek précise désormais qu’un colis venant de l’étranger peut mettre plusieurs jours à apparaître.
+• Un colis livré reste désormais livré partout : un scan tardif ne le fait plus repasser en route ni dans « Passeport » ni sur la carte de son trajet, et les colis que tu marques toi-même comme livrés comptent aussi.
+• Toucher une notification ou un widget ouvre désormais le colis concerné, quel que soit l’onglet affiché.
+• Pour un colis Temu, « Importer depuis les boutiques » affiche désormais les mises à jour de Temu, jusqu’au premier scan du transporteur chargé de la livraison.
+• Dès la deuxième fois, « Importer depuis les boutiques » lit désormais tes commandes Amazon plus vite et commence par les colis encore en route.
+• Dans « Livraisons », la recherche et les filtres prennent désormais aussi en compte tes commandes.
+• Les dix traductions de Peek, y compris la française, se lisent mieux.
 ```

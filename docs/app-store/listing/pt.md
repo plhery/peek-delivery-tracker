@@ -74,10 +74,10 @@ seguir,rastrear,rastreio,tracking,localizar,entrega,entregas,envio,envios,correi
 ## What's new
 
 ```text
-• Uma encomenda da Amazon adicionada por «Importar de lojas» através da ligação de partilha mostra agora as atualizações da própria Amazon, como «A encomenda chegou à estação de entrega final», e o ID de seguimento que a Amazon lhe atribui.
-• Um pedido guardado pelo ChatGPT ou noutro dispositivo passa agora a ser a respetiva encomenda assim que «Importar de lojas» vê que foi enviado, em vez de aparecer duas vezes.
-• Se escreveres em «Adicionar uma encomenda» um número que já estás a seguir, o Peek avisa agora e abre essa encomenda.
-• A atualização do seguimento demora agora 10 segundos no máximo: as encomendas que ainda estão a ser verificadas indicam-no no próprio cartão.
-• Uma encomenda entregue fica agora como entregue, mesmo que a transportadora faça logo a seguir mais um registo em trânsito, como o da prateleira do ponto de levantamento.
-• Para um número que a transportadora ainda não reconhece, o Peek diz agora que uma encomenda do estrangeiro pode demorar dias a aparecer.
+• Uma encomenda entregue continua agora entregue em todo o lado: um registo tardio já não a faz voltar a aparecer a caminho no «Passaporte» nem no mapa. As encomendas que tu marcas como entregues também contam.
+• Tocar numa notificação ou num widget abre agora a encomenda correspondente, seja qual for o separador aberto.
+• «Importar de lojas» mostra agora as atualizações da própria Temu nas encomendas da Temu, até ao primeiro registo da transportadora que faz a entrega.
+• A partir da segunda vez, «Importar de lojas» lê agora os teus pedidos da Amazon mais depressa e começa pelas encomendas que ainda estão a caminho.
+• A pesquisa e os filtros em «Entregas» incluem agora também os teus pedidos.
+• As dez traduções do Peek, incluindo a portuguesa, leem-se agora melhor.
 ```

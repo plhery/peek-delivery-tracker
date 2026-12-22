@@ -76,10 +76,10 @@ package,tracking,shipment,shipping,courier,carrier,mail,post,postal,number,where
 ## What's new
 
 ```text
-• An Amazon parcel that Import from shops added by its share link now shows Amazon’s own updates, such as “Package arrived at the final delivery station”, and the tracking ID Amazon gives it.
-• An order kept by ChatGPT or on another device now becomes its parcel once Import from shops sees it shipped, instead of showing twice.
-• Typing a number you’re already tracking in Add now says so and opens that parcel.
-• A refresh now takes 10 seconds at most: parcels still being checked then show it on their own card.
-• A delivered parcel now stays delivered when the carrier logs one more scan on the way right after, such as the pickup point’s shelf.
-• A number the carrier doesn’t know yet now says that a parcel from abroad can take days to show up.
+• A delivered parcel now stays delivered everywhere: a late scan no longer puts it back on its way in Passport or on its map, and a parcel you marked as delivered yourself counts too.
+• Tapping a notification or a widget now opens its parcel, whichever tab you were on.
+• Import from shops now shows Temu’s own updates for a Temu parcel until the delivery carrier’s first scan.
+• After the first time, Import from shops reads Amazon faster, and starts with the parcels still on their way.
+• Search and filters in Deliveries now include your orders.
+• Peek’s ten translations read better.
 ```

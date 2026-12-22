@@ -24,7 +24,7 @@ Oui. Peek déduit le transporteur du numéro, ou interroge les transporteurs aux
 
 Un numéro dont le format prouve son transporteur, comme un numéro UPS qui commence par `1Z`, le désigne tout de suite : la ligne du transporteur affiche « Transporteur détecté ». Sinon, Peek interroge les transporteurs les plus probables, cinq à la fois, en faisant passer d'abord ceux qui desservent ton pays, pendant que la ligne affiche « Vérification des services de suivi… ». Seule compte la réponse sur un colis récent, car les transporteurs réutilisent les anciens numéros. Les formats sont expliqués dans [les formats de numéros de suivi](guide:tracking-number-formats), et le fonctionnement des trackers dans [le suivi de colis universel](guide:universal-tracker).
 
-Sans compte, le site recherche quelques colis par jour pour chaque réseau, puis affiche « Plus de recherches pour aujourd’hui », avec « Se connecter » pour continuer.
+Sans compte, le site recherche quelques colis par jour pour chaque réseau, puis affiche « Plus aucune recherche possible aujourd’hui », avec « Se connecter » pour continuer.
 
 ## Peut-on coller tout l'e-mail d'expédition ou un lien de suivi ?
 

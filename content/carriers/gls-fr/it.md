@@ -36,7 +36,7 @@ Il sito di tracciamento di GLS France si apre in francese e offre il selettore E
 | `Your parcel is delivered` | Consegnato: la riga della cronologia spiega come. |
 | `Your parcel will be available shortly at the Relais GLS` | In viaggio verso un punto di ritiro. |
 | `Your parcel is now available at the Relais GLS` | Pronto per il ritiro al Relais GLS. |
-| `Your parcel is now available at the Locker GLS` | Pronto per il ritiro in un armadietto GLS. |
+| `Your parcel is now available at the Locker GLS` | Pronto per il ritiro in un locker GLS. |
 | `Your parcel is waiting for you at the GLS Depot` | Puoi ritirarlo presso il deposito GLS. |
 | `Delivery of your parcel has been delayed` | Nuovo giorno di consegna o dati di indirizzo mancanti. |
 | `Your parcel cannot be delivered due to an address problem` | Un problema di indirizzo ha fermato la consegna. |

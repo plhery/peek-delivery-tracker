@@ -53,8 +53,8 @@ Nie zawsze, i Peek AI mówi o tym w trzech przypadkach: „może wcześniej”, 
 
 „Może później” to wątpliwość, nie prognoza: data przewoźnika zostaje, z małym „✦ ?” po niej na karcie przesyłki, na karcie „Najbliższa dostawa” i na stronie przesyłki, a Peek AI nie podaje własnego dnia. Pojawia się, gdy przesyłki podobne do twojej docierały po dacie przewoźnika co najmniej co drugi raz, w dwóch przypadkach:
 
-- przewoźnik ma etykietę, ale nie zeskanował jeszcze samej przesyłki: „Przewoźnik DPD na razie tylko zarejestrował przesyłkę. Na tym etapie przesyłki docierały po dacie przewoźnika 6 razy na 10.”;
-- data to najbliższy dzień doręczeń przewoźnika, a przesyłka wygląda na opóźnioną: „Przewoźnik DPD podaje pt 27 lis. Przesyłki z podobnymi aktualizacjami docierały po dacie przewoźnika 5 razy na 10.”
+- przewoźnik ma etykietę, ale nie zeskanował jeszcze samej przesyłki: „Przewoźnik DPD na razie tylko zarejestrował przesyłkę. Na tym etapie przesyłki docierały później, niż podał przewoźnik, 6 razy na 10.”;
+- data to najbliższy dzień doręczeń przewoźnika, a przesyłka wygląda na opóźnioną: „Przewoźnik DPD podaje pt 27 lis. Przesyłki z podobnymi aktualizacjami docierały później, niż podał przewoźnik, 5 razy na 10.”
 
 „Może wcześniej” może podać pierwszy prawdopodobny dzień („może wcześniej, już od jutra”, „może wcześniej, od czw 26 lis”) i nigdy się nie pojawia, gdy przewoźnik podaje przedział dni.
 
@@ -78,7 +78,7 @@ Model, klasyfikator gradient boosting złożony z drzew decyzyjnych, podaje, z j
 
 Serwer wylicza prognozę za każdym razem, gdy wysyła dane przesyłki do twojego telefonu lub przeglądarki, i nie korzysta przy tym z żadnej zewnętrznej usługi; one tylko ją pokazują. Model ma wyłącznie serwer Peeka: ani model, ani kod, który go trenuje, nie są częścią [otwartego kodu Peeka](guide:developers). To nie jest chatbot.
 
-„Pewność” mówi „Przy podobnych przesyłkach trafia 7 razy na 10.”, a przy „dziś raczej nie” – „O tej porze trafia 7 razy na 10.” Liczba to 7, 8 albo 9: Peek AI nie pokazuje niczego poniżej 7 na 10, nigdy nie podaje więcej niż 9 i zaokrągla w dół. Wyjątkiem jest „może później”, pokazywane już od 5 na 10: jego „Pewność” mówi, jak często data przewoźnika się nie sprawdzała, na przykład „Podobne przesyłki docierały po dacie przewoźnika 6 razy na 10.”
+„Pewność” mówi „Przy podobnych przesyłkach trafia 7 razy na 10.”, a przy „dziś raczej nie” – „O tej porze trafia 7 razy na 10.” Liczba to 7, 8 albo 9: Peek AI nie pokazuje niczego poniżej 7 na 10, nigdy nie podaje więcej niż 9 i zaokrągla w dół. Wyjątkiem jest „może później”, pokazywane już od 5 na 10: jego „Pewność” mówi, jak często data przewoźnika się nie sprawdzała, na przykład „Podobne przesyłki docierały później, niż podał przewoźnik, 6 razy na 10.”
 
 ## Jak wyłączyć Peek AI?
 

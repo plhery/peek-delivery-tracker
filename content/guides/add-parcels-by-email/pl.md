@@ -21,7 +21,7 @@ Potrzebujesz konta Peek: goście, którzy śledzą przesyłki bez konta, nie dos
 
 Każda przesyłka dostaje nazwę sklepu, który wysłał e-mail, uporządkowaną („EXAMPLE® SHOP AG” zmienia się w „Example Shop”), a gdy e-mail jest od przewoźnika, nazwę sklepu, dla którego według tego e-maila przewoźnik wiezie paczkę. Jeśli nadawca nie podaje nazwy albo podaje tylko swój adres, przesyłka dostaje nazwę od jego domeny, chyba że e-mail dziękuje ci za zamówienie w sklepie, który wymienia z nazwy. Peek oznacza przesyłkę na liście jako nową i wysyła jedno powiadomienie, „Dodano z e-maila”, z jej nazwą i przewoźnikiem.
 
-Gdy e-mail wymienia jedną twoją przesyłkę i żadnej innej, Peek wpisuje też to, co wylicza, na przykład produkty, numer zamówienia albo kod odbioru, na górze notatki tej przesyłki, pod „Z twojego e-maila”, widoczne tylko dla ciebie i asystenta, któremu pozwalasz widzieć twoje przesyłki: „Zachowaj w mojej notatce” kopiuje to do twojej notatki, „Usuń” usuwa to na dobre, a „Dodawaj do notatki przesyłki to, co mówi e-mail” na tej samej stronie to wyłącza.
+Gdy e-mail wymienia jedną twoją przesyłkę i żadnej innej, Peek wpisuje też to, co wylicza, na przykład produkty, numer zamówienia albo kod odbioru, na górze notatki tej przesyłki, pod „Z twojego e-maila”, widoczne tylko dla ciebie i asystenta, któremu pozwalasz widzieć twoje przesyłki: „Zachowaj w mojej notatce” kopiuje to do twojej notatki, „Usuń” usuwa to na dobre, a „Dodawaj informacje z e-maila do notatki przesyłki” na tej samej stronie to wyłącza.
 
 ## Czy mogę automatycznie śledzić przesyłki z e-maila?
 
@@ -74,8 +74,8 @@ Zajrzyj do sekcji „Ostatnie e-maile”: przy każdym e-mailu widać, z jakim s
 | „Numer śledzenia widać tylko na twoim koncie Amazon” | E-mail o wysyłce od Amazona, w którym zwykle go nie ma |
 | „Już w twoich dostawach” | Już śledzisz tę przesyłkę: nigdy nie jest dodawana dwa razy |
 | „Już w twoich dostawach: dodano nazwę sklepu” | To samo, a przesyłka bez nazwy dostała nazwę sklepu. Nazwa nadana przez ciebie zostaje |
-| „Już doręczona: nie dodano” | Temat mówi, że przesyłka została doręczona. Nieudane doręczenie albo doręczenie do punktu odbioru czy automatu paczkowego liczy się jako przesyłka w drodze |
-| „Czekamy, aż sklep wyśle paczkę” | Link do strony śledzenia sklepu nie wymienia jeszcze żadnej przesyłki. Peek doda przesyłkę, gdy sklep ją wyśle |
+| „Już dostarczona: nie dodano” | Temat mówi, że przesyłka została doręczona. Nieudane doręczenie albo doręczenie do punktu odbioru czy automatu paczkowego liczy się jako przesyłka w drodze |
+| „Oczekiwanie na wysyłkę ze sklepu” | Link do strony śledzenia sklepu nie wymienia jeszcze żadnej przesyłki. Peek doda przesyłkę, gdy sklep ją wyśle |
 | „To nie e-mail o wysyłce: nie przeczytano” | Temat nie ma słowa o wysyłce w żadnym języku, e-mail nie pochodzi od przewoźnika i żaden link w nim nie wskazuje przesyłki: newsletter, rachunek. Peek czyta tylko jego linki i niczego z niego nie przechowuje. Kilka z rzędu zajmuje jeden wiersz |
 | „Nie przeczytano: dzisiejszy limit wyczerpany” | Osiągnięto dzienny limit: e-maili na twój adres (według doby UTC) albo przesyłek dodawanych przez twoje konto, e-mailem lub ręcznie. Od połowy limitu e-maili strona pokazuje, ile już wykorzystano |
 | „Nie dodano: lista dostaw jest pełna” | Twoje konto ma 100 aktywnych przesyłek, 500 razem z zarchiwizowanymi |

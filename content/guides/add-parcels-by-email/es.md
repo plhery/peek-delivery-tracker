@@ -78,7 +78,7 @@ Mira en «Últimos correos»: cada correo dice qué hizo.
 | «Esperando a que la tienda lo envíe» | Su enlace a la página de seguimiento de la tienda aún no nombra ningún paquete. Peek añade el paquete en cuanto la tienda lo envía |
 | «No es un correo de envío: no leído» | El asunto no tiene ninguna palabra de envío en ningún idioma, no viene de un transportista y ningún enlace suyo nombra un paquete: un boletín, una factura. Peek solo lee sus enlaces y no guarda nada de él. Varios seguidos ocupan una sola línea |
 | «No leído: límite de hoy alcanzado» | Se alcanzó un límite diario: el de correos a tu dirección (por día UTC) o el de paquetes que añade tu cuenta, por correo o a mano. A partir de la mitad del límite de correos, la página muestra cuántos has usado |
-| «No añadido: tus entregas están llenas» | Tu cuenta tiene 100 paquetes activos, 500 contando los archivados |
+| «No añadido: tu lista de entregas está llena» | Tu cuenta tiene 100 paquetes activos, 500 contando los archivados |
 
 Dos casos no dejan ninguna línea: un correo de más de 1 MB se rechaza, y te llega de vuelta, en inglés, «This email is too large for Peek. Forward the shipping email alone» (este correo es demasiado grande para Peek; reenvía solo el correo de envío); el correo enviado a una dirección antigua o desactivada se descarta sin avisar.
 

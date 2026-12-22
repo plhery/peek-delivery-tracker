@@ -16,7 +16,7 @@ Was du bekommst, hängt davon ab, wo du Peek nutzt:
 | „Reisepass“ | Sobald du angemeldet bist | Mit oder ohne Konto; ohne Konto zählt er die Pakete auf diesem Gerät |
 | „Freunde“ | Sobald du angemeldet bist | Nur mit Konto: Ohne Konto zeigt der Tab „Leg deinen Reisepass neben den eines Freundes. Er sieht die Briefmarken, Zahlen und Länder, die du teilst, nie deine Pakete.“ und bietet „Anmelden“ an |
 
-Innen funktioniert der Reisepass auf der Website und in den Apps gleich. Auf der Website ohne Konto zeigt ein zugestelltes Paket, das eine Grenze überquert hat, „Über Grenzen hinweg“ und „Reisepass starten“, was zur Anmeldung führt. Wie die Anmeldung funktioniert, steht in [Peek ohne Konto nutzen](guide:account-or-guest).
+Innen funktioniert der Reisepass auf der Website und in den Apps gleich. Auf der Website ohne Konto zeigt ein zugestelltes Paket, das eine Grenze überquert hat, „Über Grenzen hinweg“ und „Reisepass anlegen“, was zur Anmeldung führt. Wie die Anmeldung funktioniert, steht in [Peek ohne Konto nutzen](guide:account-or-guest).
 
 :::steps
 - Öffne „Reisepass“ | Das ist der Tab neben deinen Lieferungen.
@@ -79,7 +79,7 @@ Beide Zeiten stehen auf „Zahlen“. Tippe auf eine, um zu sehen, aus wie viele
 
 ## Wie teile ich mein Jahr in Paketen?
 
-Im Dezember, sobald dir in diesem Jahr ein Paket zugestellt wurde, endet „Zahlen“ mit einem Knopf wie „Dein 2026 in Paketen“. Er erstellt auf deinem Gerät ein Bild mit den Lieferungen des Jahres, bis zu sechs Ländern, durch die sie gekommen sind, den Briefmarken, die sie gebracht haben, und der schnellsten Zeit; keine Paketnamen, Shops, Paketdienste, Sendungsnummern oder Orte, die kleiner als ein Land sind. In den Apps öffnet „Teilen“ das Teilen-Menü; auf der Website erscheint „Teilen“, wo der Browser Bilder teilen kann, neben „Bild sichern“.
+Im Dezember, sobald dir in diesem Jahr ein Paket zugestellt wurde, endet „Zahlen“ mit einem Knopf wie „Dein 2026 in Paketen“. Er erstellt auf deinem Gerät ein Bild mit den Lieferungen des Jahres, bis zu sechs Ländern, durch die sie gekommen sind, den Briefmarken, die sie gebracht haben, und der schnellsten Zeit; keine Paketnamen, Shops, Paketdienste, Sendungsnummern oder Orte, die kleiner als ein Land sind. In den Apps öffnet „Teilen“ das Teilen-Menü; auf der Website erscheint „Teilen“, wo der Browser Bilder teilen kann, neben „Bild speichern“.
 
 ## Wie füge ich in Peek einen Freund hinzu?
 
@@ -126,7 +126,7 @@ Wenn du dein Konto löschst, werden dein Profil bei „Freunde“, deine Verbind
 - [Peek: der Bildschirm Freunde](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/Friends.tsx) – Profil, Schalter, Einladen, dein Kreis, Entfernen
 - [Peek: die Einladungsseite](https://github.com/plhery/peek-delivery-tracker/blob/main/src/components/FriendInvitation.tsx) – Annehmen, Anmelden, die iOS-App
 - [Peek: die Tabs der Website](https://github.com/plhery/peek-delivery-tracker/blob/main/src/App.tsx) – Reisepass und Freunde nach der Anmeldung, die Zeile „Neue Briefmarke“
-- [Peek: die Seite eines Pakets ohne Konto](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/ParcelPage.tsx) – „Reisepass starten“
+- [Peek: die Seite eines Pakets ohne Konto](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/ParcelPage.tsx) – „Reisepass anlegen“
 - [Peek: die Tabs auf dem iPhone](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/PeekDeliveryTracker/ParcelListView.swift) – Reisepass mit oder ohne Konto, Freunde mit Konto
 - [Peek: Reisepass auf Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/passport/PassportTab.kt) – der Reisepass ohne Konto, seine Seiten
 - [Peek: Freunde auf Android](https://github.com/plhery/peek-delivery-tracker/blob/main/android/app/src/main/kotlin/com/plhery/peekdeliverytracker/ui/friends/FriendsTab.kt) – Anmelden für Freunde

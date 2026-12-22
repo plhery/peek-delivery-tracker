@@ -41,7 +41,7 @@ Caso contrário, o Peek diz «O Peek não encontrou nenhum número de seguimento
 
 O Peek mostra-os numa lista, e segues um de cada vez. Os números cuja transportadora é certa aparecem por baixo de, por exemplo, «3 números de seguimento neste texto», cada um uma só vez, com a sua transportadora, pela ordem em que estão escritos; um número cujo dígito de controlo não bate certo fica de fora. O primeiro fica selecionado: escolhe outro se quiseres e depois «Seguir este», que nas apps substitui «Adicionar encomenda».
 
-Sem conta, a lista termina com «Segues todas?» e um botão «Inicia sessão e o Peek mantém-nas juntas». Com conta, podes antes reencaminhar o e-mail de envio, e o Peek adiciona todas as encomendas que ele contém: vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email). O painel do site com sessão iniciada não mostra nenhuma lista, por isso cola lá só o número que queres.
+Sem conta, a lista termina com «Vais seguir todas?» e um botão «Inicia sessão e o Peek mantém-nas juntas». Com conta, podes antes reencaminhar o e-mail de envio, e o Peek adiciona todas as encomendas que ele contém: vê [como adicionar encomendas por e-mail](guide:add-parcels-by-email). O painel do site com sessão iniciada não mostra nenhuma lista, por isso cola lá só o número que queres.
 
 ## E se mais do que uma transportadora conhecer o meu número?
 

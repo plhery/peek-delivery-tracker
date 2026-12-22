@@ -115,7 +115,7 @@ Zwrot to zwykła paczka z własnym numerem: [śledzenie zwrotu i zwrot pieniędz
 
 Tak. W [Peek](/) wklejasz numer przesyłki przewoźnika, jak dla każdej innej paczki. Gdy przewoźnik umieści paczkę w automacie, Peek pokazuje etap „Do odbioru”.
 
-Jeśli przewoźnik podaje punkt, karta paczki pokazuje go jako Punkt odbioru, z przyciskami Wyznacz trasę, Pokaż na mapie i Kopiuj adres. Po odbiorze pojawia się „Odebrano w” i nazwa miejsca. Większość przewoźników podaje punkt tylko wtedy, gdy paczka tam czeka.
+Jeśli przewoźnik podaje punkt, karta paczki pokazuje go jako Punkt odbioru, z przyciskami Wyznacz trasę, Pokaż na mapie i Kopiuj adres. Po odbiorze pojawia się „Miejsce odbioru” i nazwa miejsca. Większość przewoźników podaje punkt tylko wtedy, gdy paczka tam czeka.
 
 Powiadomienia informują cię, gdy paczka czeka na odbiór. Jest też opcjonalny mail, wyłączony, dopóki go nie włączysz: przychodzi raz, gdy paczka czeka na odbiór, i raz, gdy zostanie doręczona.
 

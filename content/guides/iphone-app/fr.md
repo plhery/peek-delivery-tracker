@@ -96,7 +96,7 @@ Oui. Peek a sa propre app Mac, nommée « Peek », pour macOS 15 ou plus récent
 
 Son icône dans la barre des menus liste jusqu'à cinq colis sous « En route », ceux en cours de livraison d'abord, et son menu propose « Coller un numéro de suivi » (⌘V), « Ajouter un colis » (⌘N) et « Ouvrir Peek ». Dans n'importe quelle app Mac, sélectionne un numéro ou un lien de suivi et choisis **Services** › « Suivre avec Peek » pour l'ouvrir dans « Ajouter un colis » de Peek.
 
-Dans la fenêtre « Réglages » de Peek, « Général » propose « Afficher dans la barre des menus », qui garde Peek ouvert quand tu fermes sa fenêtre : il attend alors dans la barre des menus, hors du Dock, jusqu'à ce que tu le rouvres. Quand il est activé, « Ouvrir à l’ouverture de session » lance aussi Peek là, sans fenêtre.
+Dans la fenêtre « Réglages » de Peek, « Général » propose « Afficher dans la barre des menus », qui garde Peek ouvert quand tu fermes sa fenêtre : il attend alors dans la barre des menus, hors du Dock, jusqu'à ce que tu le rouvres. Quand il est activé, « Ouvrir avec la session » lance aussi Peek là, sans fenêtre.
 
 :::sources
 - [Peek : app iPhone, iPad et Mac (en anglais)](https://github.com/plhery/peek-delivery-tracker/blob/main/ios/README.md) – liens de colis, contenu et mise à jour du widget, réponses de Siri, raccourcis clavier, glisser-déposer

@@ -19,7 +19,7 @@ Das alles ändert sich, wenn du dich anmeldest:
 | Neue Pakete pro Tag | Auf der Website ein paar Abfragen pro Tag und Netzwerk, dann „Für heute sind die Abfragen aufgebraucht“ | Ein Tageskontingent zum Hinzufügen von Paketen |
 | [Benachrichtigungen](guide:parcel-notifications) | Auf der Website „Sag mir Bescheid“ auf der Seite eines Pakets, danach auf Wunsch für jedes Paket in diesem Browser. In den Apps legt Einstellungen › „Mitteilungen“ fest, welche Aktualisierungen jedes Paket auf dem Gerät bekommt, und die Glocke eines Pakets schaltet seine eigenen ab | Einstellungen › „Mitteilungen“ gilt für jedes Paket und kann dir eine E-Mail schicken, wenn eines ankommt |
 | [Pakete per E-Mail hinzufügen](guide:add-parcels-by-email), [KI-Assistenten](guide:ai-assistants) | Nicht verfügbar | Einstellungen › „Pakete per E-Mail hinzufügen“; „Assistenten“, nur auf der Website |
-| [Reisepass und Freunde](guide:delivery-passport) | Website: keine Tabs, aber ein zugestelltes Paket aus dem Ausland bietet „Reisepass starten“ an. Apps: beide Tabs; der Reisepass zählt die Pakete auf diesem Gerät, Freunde bittet dich, dich anzumelden | Beide Tabs, auf der Website und in jeder App |
+| [Reisepass und Freunde](guide:delivery-passport) | Website: keine Tabs, aber ein zugestelltes Paket aus dem Ausland bietet „Reisepass anlegen“ an. Apps: beide Tabs; der Reisepass zählt die Pakete auf diesem Gerät, Freunde bittet dich, dich anzumelden | Beide Tabs, auf der Website und in jeder App |
 | Einstellungen | Website: Der Zahnrad-Knopf „Einstellungen“ enthält „Präferenzen“, mit „Sprache“ auf der Seite eines Pakets; auf der Startseite steht die Sprache im Menü ganz unten. Apps: „Sendungen“ (mit „Mitteilungen“), „Präferenzen“ und „Auf diesem Gerät“ | „Sendungen“, „Präferenzen“ (mit „Sprache“) und „Konto & Daten“. Auf der Website folgen dir nur „Punkt bei aktualisierten Paketen“ und „Peek AI“ auf deine anderen Geräte |
 | Deine Daten | „Jetzt vergessen“ auf der Seite eines Pakets oder „Alle vergessen“; die Apps haben auch „Meine Daten herunterladen“ | „Meine Daten herunterladen“, „Abmelden“, „Konto löschen“ |
 
@@ -54,7 +54,7 @@ Wähle auf der Website unter deiner Liste „Auf diesem Gerät“ den Eintrag �
 - Dort öffnen | Das andere Gerät fügt die Pakete hinzu, für die es Platz hat, und sagt, wie viele angekommen sind. Öffne den Link noch einmal für den Rest.
 :::
 
-> „Wer diesen Link hat, kann diese Pakete verfolgen und vergessen: Behalte ihn für dich.“
+> „Wer diesen Link hat, kann diese Pakete verfolgen und aus Peek löschen: Behalte ihn für dich.“
 
 Die Apps öffnen diese Links nicht: Auf einem Handy öffnet sich der Link im Browser. Um dieselben Pakete in den Apps und auf der Website zu haben, melde dich überall an.
 
@@ -62,7 +62,7 @@ Die Apps öffnen diese Links nicht: Auf einem Handy öffnet sich der Link im Bro
 
 Sie kommen mit. Auf der Website bietet die Seite eines Pakets „Anmelden und behalten“ an: Das Paket kommt mit Namen, deiner Notiz und Verlauf in dein Konto, und die Kopie auf dem Gerät wird vergessen.
 
-Sobald du angemeldet bist, fragt die Website „Diese Pakete auch mitnehmen?“ mit einem Knopf wie „4 Pakete hinzufügen“, für die Pakete, die dieser Browser abgefragt hat. Ist dein Konto voll, bleibt der Rest auf dem Gerät: „Archiviere oder lösche ein paar, dann bietet Peek sie dir wieder an.“
+Sobald du angemeldet bist, fragt die Website „Diese Pakete auch mitnehmen?“ mit einem Knopf wie „4 Pakete hinzufügen“, für die Pakete, die dieser Browser abgefragt hat. Ist dein Konto voll, bleibt der Rest auf dem Gerät: „Archiviere oder lösche ein paar Pakete, dann bietet Peek sie dir wieder an.“
 
 Die Apps übernehmen ihre Pakete beim Anmelden von selbst ins Konto; Pakete, die ein volles Konto ablehnt, bleiben auf dem Gerät, und die Liste sagt, wie viele. Auf der Website und in den Apps bleibt ein Paket, das du auf dem Gerät archiviert oder dessen Glocke du ausgeschaltet hast, auch im Konto so, außer das Konto hatte es schon. Meldest du dich später ab, wird die Kopie des Kontos von diesem Gerät gelöscht.
 

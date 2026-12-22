@@ -33,7 +33,7 @@ Por dentro, o passaporte funciona da mesma forma no site e nas apps. No site sem
 - «Selos»: cada selo que ganhaste, com um carimbo dos correios e o dia em que o ganhaste.
 - «Números»: os teus tempos de entrega, o teu «Mês com mais encomendas» (o mês em que adicionaste mais encomendas) e as «Transportadoras que usaste».
 
-«Conta cada encomenda entregue, incluindo as arquivadas.» O passaporte é calculado a partir das encomendas da tua lista sempre que o abres, por isso apagar uma encomenda de vez pode tirar-te um selo ou um país.
+«Todas as encomendas entregues contam, incluindo as arquivadas.» O passaporte é calculado a partir das encomendas da tua lista sempre que o abres, por isso apagar uma encomenda de vez pode tirar-te um selo ou um país.
 
 ## Como ganho cada selo?
 

@@ -95,7 +95,7 @@ Numa encomenda já adicionada usa «Alterar transportadora». Sem transportadora
 
 **Quando a CDEK não responde.** Os sites da CDEK podem bloquear pedidos automáticos. O Peek recorre então a ParcelsApp, Ship24 e 17TRACK (a cópia da ParcelsApp resume por vezes troços sem hora exata) e regressa à CDEK assim que volta a responder.
 
-**Número de outra transportadora.** Se um código de 11 dígitos guardado em CDEK permanecer desconhecido, o Peek pergunta a outras transportadoras compatíveis nos primeiros 30 dias e muda automaticamente («Alterado automaticamente de CDEK») se outra mostrar movimento.
+**Número de outra transportadora.** Se um código de 11 dígitos guardado em CDEK permanecer desconhecido, o Peek pergunta a outras transportadoras compatíveis nos primeiros 30 dias e muda automaticamente («Alterada automaticamente (antes: CDEK)») se outra mostrar movimento.
 
 **Encomendas entregues à CDEK.** A Qwintry entrega algumas encomendas à CDEK: quando indica a CDEK e o respetivo número, aparece «Entrega: CDEK» (ou «Anunciada a CDEK, ainda não recebida» antes do primeiro registo CDEK) e o Peek muda para a CDEK assim que tiver um passo pelo menos tão recente. A DobroPost mostra os passos da CDEK no seu seguimento (`DBRPST`). Para códigos postais estrangeiros sob CDEK, o Peek também pode consultar os correios do país de onde pesquisas, como a Belpost a partir da Bielorrússia ou os CTT a partir de Portugal (não a partir da Rússia nem do Cazaquistão).
 

@@ -105,7 +105,7 @@ O [Peek](/) segue um número Ozon apenas com o número: sem conta, telefone nem 
 
 **A ligação na página da encomenda.** «Abrir o site de Ozon» abre o número em tracking.ozon.ru. Se tiver respondido um serviço de seguimento, a ligação abre esse serviço, como «Abrir o site de ParcelsApp».
 
-**Encomenda de outra transportadora.** O Peek guarda o número Ozon sem hífenes. Enquanto o rastreio da Ozon não tiver mostrado a encomenda, uma verificação sem resposta consulta também nos primeiros 30 dias, antes dos serviços de seguimento, algumas transportadoras com o mesmo número de algarismos (como Ukrposhta e Delhivery para 13, ou Hermes Germany e BRT para 15). Se uma delas mostrar movimento, o Peek muda a encomenda para lá e indica «Alterado automaticamente de Ozon».
+**Encomenda de outra transportadora.** O Peek guarda o número Ozon sem hífenes. Enquanto o rastreio da Ozon não tiver mostrado a encomenda, uma verificação sem resposta consulta também nos primeiros 30 dias, antes dos serviços de seguimento, algumas transportadoras com o mesmo número de algarismos (como Ukrposhta e Delhivery para 13, ou Hermes Germany e BRT para 15). Se uma delas mostrar movimento, o Peek muda a encomenda para lá e indica «Alterada automaticamente (antes: Ozon)».
 
 **Entrega por outra transportadora.** Se um serviço de seguimento indicar outra transportadora com o respetivo número e o Peek ler o rastreio direto dela, consulta-a também; assim que mostrar um registo pelo menos tão recente como o do serviço, passa a segui-la lá.
 

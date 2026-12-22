@@ -78,7 +78,7 @@ Guarda in «Ultime e-mail»: per ogni e-mail c'è l'esito.
 | «In attesa che il negozio spedisca» | Il suo link alla pagina di tracciamento del negozio non nomina ancora nessun pacco. Peek aggiunge il pacco appena il negozio spedisce |
 | «Non è un’e-mail di spedizione: non letta» | L'oggetto non ha parole di spedizione in nessuna lingua, non arriva da un corriere e nessun suo link nomina un pacco: una newsletter, una fattura. Peek ne legge solo i link e non ne conserva nulla. Più e-mail di fila stanno su una riga |
 | «Non letta: limite di oggi raggiunto» | È stato raggiunto un limite giornaliero: sulle e-mail al tuo indirizzo (per giorno UTC) o sui pacchi che il tuo account aggiunge, via e-mail o a mano. Da metà del limite di e-mail, la pagina mostra quante ne hai usate |
-| «Non aggiunto: le tue consegne sono al completo» | Il tuo account ha 100 pacchi attivi, 500 contando quelli archiviati |
+| «Non aggiunto: l’elenco delle consegne è pieno» | Il tuo account ha 100 pacchi attivi, 500 contando quelli archiviati |
 
 Due casi non lasciano nessuna riga: un'e-mail oltre 1 MB viene rifiutata e ti torna indietro, in inglese, «This email is too large for Peek. Forward the shipping email alone.» (questa e-mail è troppo grande per Peek: inoltra solo l'e-mail di spedizione); e la posta inviata a un indirizzo vecchio o disattivato viene scartata senza avviso.
 

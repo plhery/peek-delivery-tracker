@@ -31,7 +31,7 @@ To strona, która podsumowuje twoje dostawy: okładka pokazuje licznik z podpise
 
 - „Kraje”: pieczątka za każdy kraj, przez który przeszły twoje dostarczone przesyłki, także tranzytem, ponumerowana w kolejności dotarcia i opatrzona datą pierwszego przybycia. Stuknij jedną, żeby zobaczyć „Pierwszy raz” z datą i przesyłką.
 - „Znaczki”: każdy zdobyty znaczek, ze stemplem pocztowym i dniem zdobycia.
-- „Liczby”: twoje czasy dostawy, twój „Najbardziej ruchliwy miesiąc” (miesiąc z największą liczbą dodanych przesyłek) i „Twoi przewoźnicy”.
+- „Liczby”: twoje czasy dostawy, twój „Rekordowy miesiąc” (miesiąc z największą liczbą dodanych przesyłek) i „Twoi przewoźnicy”.
 
 „Liczy się każda dostarczona przesyłka, także z archiwum.” Paszport jest wyliczany z przesyłek na twojej liście przy każdym otwarciu, więc usunięcie przesyłki na dobre może zabrać ci znaczek albo kraj.
 
@@ -108,7 +108,7 @@ Znajomi nigdy nie widzą nazw ani zawartości przesyłek, numerów przesyłek, p
 
 Żeby zmienić, co udostępniasz, wybierz „Co udostępniasz” u góry zakładki Znajomi, zmień przełączniki w oknie „Ustawienia udostępniania”, a potem wybierz „Zapisz”. Znajomi zobaczą zmianę przy następnym odświeżeniu, w ciągu mniej więcej minuty, gdy mają otwartą zakładkę Znajomi, a karty znajomych nigdy nie są zapisywane do przeglądania offline. Ktoś, kto już widział twoją kartę, mógł zrobić zrzut ekranu, na co zwraca uwagę [informacja o prywatności](https://peektracker.com/privacy.html) Peeka.
 
-„Twój krąg” pokazuje listę twoich znajomych, każda karta z pseudonimem i liczbą znaczków albo z napisem „Statystyki są prywatne”. Stuknij kartę, żeby położyć paszport znajomego obok swojego: jego licznik „Dostarczonych” i „Średni czas dostawy”, znaczki, które „Oboje macie”, te, które ma tylko on (z twoim postępem, na przykład „Masz 3 z 10”), i te, które ma „Tylko ty”, a potem jego kraje i to, do ilu z nich dotarły też twoje przesyłki.
+„Twój krąg” pokazuje listę twoich znajomych, każda karta z pseudonimem i liczbą znaczków albo z napisem „Statystyki są prywatne”. Stuknij kartę, żeby położyć paszport znajomego obok swojego: jego licznik „Dostarczonych” i „Średni czas dostawy”, znaczki „Wspólne”, te, które ma tylko on (z twoim postępem, na przykład „Masz 3 z 10”), i te, które ma „Tylko ty”, a potem jego kraje i to, do ilu z nich dotarły też twoje przesyłki.
 
 ## Jak usunąć znajomego?
 

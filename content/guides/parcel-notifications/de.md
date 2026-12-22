@@ -27,7 +27,7 @@ Schalte die Benachrichtigungen wie oben ein: Alle drei Optionen enthalten die Zu
 
 Wie schnell du davon erfährst, hängt davon ab, wann Peek das nächste Mal nachsieht. In Peeks eigenen Worten: „Mit aktivierten Mitteilungen werden Pakete Tag und Nacht stündlich geprüft, am Zustelltag bis zu alle 10 Minuten. Sonst alle paar Stunden. Wenn du Peek öffnest, werden sie erneut geprüft, dann bis zu alle 10 Minuten, solange du sie ansiehst.“ [Uhrzeit der Paketzustellung](guide:delivery-times) und [warum sich die Sendungsverfolgung nicht aktualisiert](guide:tracking-not-updating) erklären das genauer.
 
-Unter Android braucht die Version aus Google Play für Benachrichtigungen die Google-Play-Dienste. Die F-Droid-Version nutzt eine UnifiedPush-App wie ntfy, wenn du eine hast; sonst gilt: „Peek sieht etwa alle 15 Minuten nach Neuigkeiten, daher kann eine Benachrichtigung etwas später kommen.“ Die Android-App findest du unter [peektracker.com/android](https://peektracker.com/android).
+Unter Android braucht die Version aus Google Play für Benachrichtigungen die Google-Play-Dienste. Die F-Droid-Version nutzt eine UnifiedPush-App wie ntfy, wenn du eine hast; sonst gilt: „Peek sieht etwa alle 15 Minuten nach Neuigkeiten, daher kann eine Mitteilung etwas später kommen.“ Die Android-App findest du unter [peektracker.com/android](https://peektracker.com/android).
 
 ## Über welche Sendungsupdates kann Peek mich benachrichtigen?
 
@@ -45,7 +45,7 @@ Was jeder Schritt bedeutet: [Sendungsstatus erklärt](guide:tracking-statuses). 
 
 ## Bekomme ich Benachrichtigungen auch ohne Konto?
 
-Ja, Paket für Paket. Auf der Website hat die Seite eines Pakets einen Knopf „Sag mir Bescheid“: Bevor sich das Paket bewegt hat, steht dort „Sag mir Bescheid, wenn es sich bewegt“, und solange der Paketdienst noch unbekannt ist, „Sag mir Bescheid, wenn es gefunden ist“. Wähle unter „Mitteilungen für“ zwischen „Jeden Scan“, „Wichtige Schritte“ und „Nur die Zustellung“, dann „Einschalten“. Es „Funktioniert auch, wenn diese Seite geschlossen ist. Endet mit der Zustellung.“ Ist es an, gibt „Für jedes Paket in diesem Browser“ den Paketen, die du dort verfolgst, dieselben Benachrichtigungen.
+Ja, Paket für Paket. Auf der Website hat die Seite eines Pakets einen Knopf „Sag mir Bescheid“: Bevor sich das Paket bewegt hat, steht dort „Sag mir Bescheid, wenn sich etwas tut“, und solange der Paketdienst noch unbekannt ist, „Sag mir Bescheid, wenn es gefunden ist“. Wähle unter „Mitteilungen für“ zwischen „Jeden Scan“, „Wichtige Schritte“ und „Nur die Zustellung“, dann „Einschalten“. Es „Funktioniert auch, wenn diese Seite geschlossen ist. Endet mit der Zustellung.“ Ist es an, gibt „Für jedes Paket in diesem Browser“ den Paketen, die du dort verfolgst, dieselben Benachrichtigungen.
 
 In den Apps ohne Konto bietet Einstellungen › „Mitteilungen“ unter „Welche Aktualisierungen?“ dieselben drei Möglichkeiten, gespeichert auf dem Gerät für jedes Paket, das es verfolgt. Bis du wählst, bekommt jedes Paket, das noch unterwegs ist, jeden Scan, bis es sich bewegt, danach die wichtigen Schritte. Der Schalter der Seite schaltet alle ab, die Glocke eines Pakets nur seine. Die iPhone-App fragt nach der Erlaubnis, sobald zum ersten Mal ein Paket aufs Handy kommt; die Android-App lädt dich mit „Lieferupdates erhalten“ in deiner Liste ein, solange ein Paket unterwegs ist. Auf dem Mac ist es der Tab „Mitteilungen“ im Fenster „Einstellungen“.
 

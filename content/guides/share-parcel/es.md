@@ -54,7 +54,7 @@ Activa «Envolver como regalo» en el panel de compartir antes de enviar el enla
 :::steps
 - Activa «Envolver como regalo» | El texto sobre la vista previa pasa a ser «Lo que muestra el enlace hasta la entrega».
 - Escribe una nota | Rellena «Una nota, visible cuando se entregue», de hasta 280 caracteres, y «De parte de», de hasta 60. Para desvelar qué hay dentro al entregarse, activa también «Mostrar su nombre». Con «Mostrarla antes de la entrega» activado, el campo de la nota dice «Una nota, visible desde ya».
-- Comparte el enlace | Con «Compartir…» o «Copiar». Tus palabras nunca van en la dirección del enlace: «Guardado de forma segura por Peek; compartido solo tras la entrega.» Con «Mostrarla antes de la entrega» activado, esa línea dice «Guardado de forma segura por Peek. Qué hay dentro sigue oculto hasta la entrega.»
+- Comparte el enlace | Con «Compartir…» o «Copiar». Tus palabras nunca van en la dirección del enlace: «Peek guarda la nota de forma segura y solo la comparte tras la entrega.» Con «Mostrarla antes de la entrega» activado, esa línea dice «Peek guarda la nota de forma segura. Lo que hay dentro sigue oculto hasta la entrega.»
 :::
 
 Esto es lo que ve la otra persona:

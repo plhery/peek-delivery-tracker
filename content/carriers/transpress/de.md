@@ -37,7 +37,7 @@ Peek fragt den Transpress-Tracker nicht direkt ab und kennt daher keine eigenen 
 | „Zurück an Absender“ | Das Paket ist an den Absender zurückgegangen. |
 | „Handlungsbedarf“ | Der Tracking-Dienst meldet eine Störung. Lies die Zeile darunter. |
 
-Solange noch kein Dienst einen Eintrag liefert, zeigt Peek während der Abfrage „Aktualisierungen werden geprüft“ und anschließend „Warten auf Transpress“. Scheitern zwei Abfragen hintereinander, bleibt es bei „Warten auf Transpress“, und auf der Detailseite steht „Transpress war noch nicht erreichbar. Peek versucht es weiter.“. Überlässt du Peek die Wahl des Paketdienstes, steht dort meist „Noch kein Sendungsverlauf“, und „Aktualisierung nicht verfügbar“ bedeutet zwei fehlgeschlagene Prüfungen in Folge; Peek versucht es weiter. Mehr in [Sendungsstatus erklärt](guide:tracking-statuses).
+Solange noch kein Dienst einen Eintrag liefert, zeigt Peek während der Abfrage „Suche nach Aktualisierungen“ und anschließend „Warten auf Transpress“. Scheitern zwei Abfragen hintereinander, bleibt es bei „Warten auf Transpress“, und auf der Detailseite steht „Transpress war noch nicht erreichbar. Peek versucht es weiter.“. Überlässt du Peek die Wahl des Paketdienstes, steht dort meist „Noch kein Sendungsverlauf“, und „Aktualisierung nicht verfügbar“ bedeutet zwei fehlgeschlagene Prüfungen in Folge; Peek versucht es weiter. Mehr in [Sendungsstatus erklärt](guide:tracking-statuses).
 
 ## Transpress-Zustellung in Bulgarien
 

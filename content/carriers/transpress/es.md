@@ -99,7 +99,7 @@ Si dejas el transportista a cargo de Peek, consulta los servicios de seguimiento
 
 **Qué verás.** El estado y cada línea del servicio de seguimiento con su fecha y lugar cuando el servicio los aporta. Hasta que un servicio tenga el paquete, «Abrir la web de Transpress» en la ficha del paquete abre el número en el rastreador de Transpress en búlgaro; la web también tiene versión en inglés. En cuanto un servicio muestre historial, ese enlace abrirá la página del servicio.
 
-**Otro transportista.** Durante los primeros 30 días del paquete, Peek también pregunta a los transportistas cuyo formato encaja con tu número. Si uno de ellos muestra el paquete en movimiento con ese número, Peek lo traslada allí e indica «Cambiado automáticamente desde Transpress».
+**Otro transportista.** Durante los primeros 30 días del paquete, Peek también pregunta a los transportistas cuyo formato encaja con tu número. Si uno de ellos muestra el paquete en movimiento con ese número, Peek lo traslada allí e indica «Cambiado automáticamente; antes, Transpress».
 
 **Con qué frecuencia comprueba.** Peek consulta el paquete cada hora, cada 3 horas cuando pasa un día sin novedades, y tras siete días sin novedades en «Etiqueta creada», cada 6 horas. El día en que sale a reparto, Peek comprueba hasta cada 15 minutos mientras lo tengas abierto o las notificaciones estén activadas. Cuando las notificaciones del paquete están desactivadas y nadie ha abierto Peek ni su enlace durante una hora, Peek lo comprueba cada 6 horas, incluso en reparto. Las notificaciones pueden cubrir «Cada escaneo», «Pasos importantes» o «Solo la entrega».
 

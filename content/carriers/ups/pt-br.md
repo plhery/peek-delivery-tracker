@@ -48,7 +48,7 @@ Quando a encomenda vai para um UPS Access Point, surgem `Delivered to UPS Access
 
 Encomendas internacionais podem exigir pagamento de tributos antes da entrega: o rastreamento mostra `Duties or taxes are due on this package.` e `Your package is being held until duties and taxes are paid. Awaiting customer action.`, e o Peek exibe "Na alfândega" com o aviso "Taxas ou impostos de importação a pagar".
 
-Se a alfândega exigir seu número fiscal (como CPF ou CNPJ), a UPS exibe `Importer's consumer or business Identification number is required for clearance. Awaiting information from the customer.`, e o Peek exibe "Na alfândega" com "A alfândega precisa do seu número fiscal".
+Se a alfândega exigir seu número fiscal (como CPF ou CNPJ), a UPS exibe `Importer's consumer or business Identification number is required for clearance. Awaiting information from the customer.`, e o Peek exibe "Na alfândega" com "A alfândega precisa do seu CPF ou número fiscal".
 
 - **Brasil:** a Receita Federal explica no [Programa Remessa Conforme](https://www.gov.br/receitafederal/pt-br/assuntos/aduana-e-comercio-exterior/manuais/remessas-postal-e-expressa/programa-remessa-conforme-o-que-e-como-funciona) como os tributos de compras internacionais são cobrados: em sites certificados, o Imposto de Importação e o ICMS são cobrados na compra; quando o site não os cobra, eles são cobrados na chegada ao Brasil.
 - **Reino Unido:** segundo o GOV.UK, a transportadora envia a cobrança de VAT/impostos e costuma guardar o pacote por cerca de 3 semanas antes de devolvê-lo se não houver pagamento.

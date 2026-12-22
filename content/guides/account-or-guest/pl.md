@@ -16,7 +16,7 @@ Oto wszystko, co zmienia się po zalogowaniu:
 | Gdzie są twoje przesyłki | Na urządzeniu, które je wyszukało („Zapisane tylko w tej przeglądarce.” na stronie internetowej) | Na stronie internetowej, iPhonie, iPadzie, Macu i Androidzie, wszędzie tam, gdzie się zalogujesz |
 | Jak długo zostaje przesyłka | 30 dni po doręczeniu lub zwrocie albo 90 dni bez nowych informacji | Dopóki nie usuniesz jej albo konta; archiwizacja tylko ją ukrywa |
 | Ile przesyłek | 100 na liście w przeglądarce | 100 aktywnych i 500 łącznie |
-| Nowe przesyłki dziennie | Na stronie internetowej kilka wyszukiwań dziennie na każdą sieć, potem „Na dziś nie ma już wyszukiwań” | Dzienny limit dodawania przesyłek |
+| Nowe przesyłki dziennie | Na stronie internetowej kilka wyszukiwań dziennie na każdą sieć, potem „Dzisiejszy limit wyszukiwań się wyczerpał” | Dzienny limit dodawania przesyłek |
 | [Powiadomienia](guide:parcel-notifications) | Na stronie internetowej „Powiadom mnie” na stronie przesyłki, a potem, jeśli chcesz, wszystkie przesyłki w tej przeglądarce. W aplikacjach Ustawienia › „Powiadomienia” ustalają, jakie aktualizacje dostaje każda przesyłka na urządzeniu, a dzwonek przesyłki wyłącza jej własne | Ustawienia › „Powiadomienia” obejmują wszystkie przesyłki i mogą wysłać ci e-maila, gdy któraś dotrze |
 | [Dodawanie przesyłek e-mailem](guide:add-parcels-by-email), [asystenci AI](guide:ai-assistants) | Niedostępne | Ustawienia › „Dodawaj przesyłki e-mailem”; „Asystenci”, tylko na stronie internetowej |
 | [Paszport i Znajomi](guide:delivery-passport) | Strona internetowa: bez tych zakładek, ale doręczona przesyłka z zagranicy proponuje „Załóż paszport”. Aplikacje: obie zakładki; Paszport liczy przesyłki na tym urządzeniu, a Znajomi proszą o zalogowanie | Obie zakładki, na stronie internetowej i we wszystkich aplikacjach |
@@ -54,7 +54,7 @@ Na stronie internetowej wybierz „Otwórz je na innym urządzeniu” pod listą
 - Otwórz tam | Drugie urządzenie dodaje tyle przesyłek, na ile ma miejsca, i podaje, ile dotarło. Otwórz link ponownie, żeby przenieść resztę.
 :::
 
-> „Każdy, kto ma ten link, może śledzić te przesyłki i je zapomnieć: zachowaj go dla siebie.”
+> „Każdy, kto ma ten link, może śledzić te przesyłki i je usunąć: zachowaj go dla siebie.”
 
 Aplikacje nie otwierają tych linków: na telefonie link otwiera się w przeglądarce. Żeby mieć te same przesyłki w aplikacjach i na stronie internetowej, zaloguj się w każdym z tych miejsc.
 

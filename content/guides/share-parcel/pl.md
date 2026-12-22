@@ -7,17 +7,17 @@ published: 2026-11-19
 updated: 2026-11-30
 ---
 
-Żeby udostępnić śledzenie przesyłki w [Peeku](/), otwórz przesyłkę, stuknij jej przycisk udostępniania i wyślij link, który utworzy Peek: osoba, która go dostanie, otworzy stronę przesyłki bez konta. Jeśli najpierw włączysz „Zapakuj jako prezent”, strona do czasu doręczenia zachowa w tajemnicy, co jest w środku i kto to wysłał, a potem pokaże twój liścik.
+Żeby udostępnić śledzenie przesyłki w [Peeku](/), otwórz przesyłkę, stuknij jej przycisk udostępniania i wyślij link, który utworzy Peek: osoba, która go dostanie, otworzy stronę przesyłki bez konta. Jeśli najpierw włączysz „Zapakuj na prezent”, strona do czasu doręczenia zachowa w tajemnicy, co jest w środku i kto to wysłał, a potem pokaże twój liścik.
 
 Udostępnianie działa tak samo na stronie internetowej i w aplikacjach na iPhone’a, iPada, Maca i Androida.
 
 :::steps
 - Otwórz okno udostępniania | Na stronie przesyłki stuknij przycisk udostępniania („Udostępnij tę przesyłkę”).
-- Wybierz, co pokaże link | Trzy przełączniki, na początku wszystkie wyłączone: „Pokaż cały numer”, „Pokaż nazwę” (tylko jeśli przesyłka ma nazwę) i „Zapakuj jako prezent”. Karta nad nimi, „Co pokazuje link”, przedstawia stronę tak, jak zobaczy ją druga osoba.
+- Wybierz, co pokaże link | Trzy przełączniki, na początku wszystkie wyłączone: „Pokaż cały numer”, „Pokaż nazwę” (tylko jeśli przesyłka ma nazwę) i „Zapakuj na prezent”. Karta nad nimi, „Co pokazuje link”, przedstawia stronę tak, jak zobaczy ją druga osoba.
 - Wyślij link | „Udostępnij…” otwiera systemowe menu udostępniania telefonu lub komputera, np. do Wiadomości, WhatsAppa albo poczty. Możesz też stuknąć „Kopiuj” obok linku.
 :::
 
-Peek niczego nie wysyła sam: link trafia tylko tam, gdzie go wyślesz. Jeśli później włączysz lub wyłączysz „Pokaż cały numer” albo „Zapakuj jako prezent”, wysłany już link od razu pokaże zmianę. „Pokaż nazwę” liczy się dopiero od następnego stuknięcia „Udostępnij…” lub „Kopiuj”.
+Peek niczego nie wysyła sam: link trafia tylko tam, gdzie go wyślesz. Jeśli później włączysz lub wyłączysz „Pokaż cały numer” albo „Zapakuj na prezent”, wysłany już link od razu pokaże zmianę. „Pokaż nazwę” liczy się dopiero od następnego stuknięcia „Udostępnij…” lub „Kopiuj”.
 
 ## Jak udostępnić komuś śledzenie przesyłki?
 
@@ -49,10 +49,10 @@ Może też użyć „Dodaj do kalendarza”, gdy jest przewidywana data. Jeśli 
 
 ## Jak udostępnić przesyłkę jako prezent i nie zepsuć niespodzianki?
 
-Przed wysłaniem linku włącz w oknie udostępniania „Zapakuj jako prezent”. Do czasu doręczenia strona ukrywa, co jest w środku, kto to wysłał i z jakiej miejscowości; po doręczeniu pokazuje twój liścik i od kogo jest. Żeby od razu pokazać liścik i od kogo jest, włącz „Pokaż przed doręczeniem”: co jest w środku, pozostaje niespodzianką aż do doręczenia.
+Przed wysłaniem linku włącz w oknie udostępniania „Zapakuj na prezent”. Do czasu doręczenia strona ukrywa, co jest w środku, kto to wysłał i z jakiej miejscowości; po doręczeniu pokazuje twój liścik i od kogo jest. Żeby od razu pokazać liścik i od kogo jest, włącz „Pokaż przed doręczeniem”: co jest w środku, pozostaje niespodzianką aż do doręczenia.
 
 :::steps
-- Włącz „Zapakuj jako prezent” | Podpis nad podglądem zmienia się na „Co pokazuje link do czasu doręczenia”.
+- Włącz „Zapakuj na prezent” | Podpis nad podglądem zmienia się na „Co pokazuje link do czasu doręczenia”.
 - Napisz liścik | Wypełnij „Liścik, widoczny po doręczeniu”, do 280 znaków, i „Od”, do 60. Żeby po doręczeniu zdradzić, co jest w środku, włącz też „Pokaż nazwę”. Przy włączonym „Pokaż przed doręczeniem” pole liściku nazywa się „Liścik, widoczny od razu”.
 - Udostępnij link | Przez „Udostępnij…” albo „Kopiuj”. Twoje słowa nigdy nie trafiają do adresu linku: „Bezpiecznie przechowywane przez Peek; udostępniane dopiero po doręczeniu.” Przy włączonym „Pokaż przed doręczeniem” ta linijka brzmi „Bezpiecznie przechowywane przez Peek. Co jest w środku, pozostaje ukryte aż do doręczenia.”
 :::
@@ -65,7 +65,7 @@ Oto, co widzi druga osoba:
 - home | Doręczona | „Już jest”, twój liścik, od kogo jest, nazwa przesyłki po „W środku:” i cała trasa
 :::
 
-Przed doręczeniem strona nie pokazuje nadawcy, wagi, wymiarów, punktu odbioru, numeru przesyłki (niezależnie od przełącznika numeru), linii statusu przewoźnika ani linku do jego strony. Przy przesyłce z zagranicy skany z kraju nadania łączą się w jeden wiersz, „Opuściła nadawcę”, z nazwą tego kraju i bez miejscowości; gdy przesyłka nie opuszcza kraju, do tego wiersza trafiają tylko skany przyjęcia przez przewoźnika. Opłaty importowe nadal są widoczne, bo zwykle płaci je odbiorca przy doręczeniu: zobacz [paczki zatrzymane przez urząd celny](guide:customs).
+Przed doręczeniem strona nie pokazuje nadawcy, wagi, wymiarów, punktu odbioru, numeru przesyłki (niezależnie od przełącznika numeru), linii statusu przewoźnika ani linku do jego strony. Przy przesyłce z zagranicy skany z kraju nadania łączą się w jeden wiersz, „Wyruszyła od nadawcy”, z nazwą tego kraju i bez miejscowości; gdy przesyłka nie opuszcza kraju, do tego wiersza trafiają tylko skany przyjęcia przez przewoźnika. Opłaty importowe nadal są widoczne, bo zwykle płaci je odbiorca przy doręczeniu: zobacz [paczki zatrzymane przez urząd celny](guide:customs).
 
 Odbiorca może włączyć powiadomienia dzwonkiem na karcie prezentu; nie mówią one, gdzie jest przesyłka, zanim dotrze. Do czasu doręczenia nie może zachować prezentu na koncie ani śledzić go w aplikacjach. Twoja własna strona pokazuje całą przesyłkę, z małym oznaczeniem „Prezent”.
 
@@ -94,7 +94,7 @@ Zapomniany link pokazuje „Ta przesyłka została zapomniana”, tak samo jak l
 :::sources
 - [Peek: okno udostępniania](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/parcel/ShareSheet.tsx) – przełączniki i to, kiedy każdy z nich jest zapisywany, „Udostępnij…” i „Kopiuj”, pola prezentu, „Działa do”, „Zakończ udostępnianie”
 - [Peek: strona przesyłki](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/ParcelPage.tsx) – udostępnianie bez konta, zwykły link, brak przycisku udostępniania przy prezencie, link, którego już nie udostępniasz, dzwonek prezentu
-- [Peek: co pokazuje link](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/publicParcels.ts) – pomijane dane prywatne, ukryty numer, prezent przed doręczeniem i jego wiersz „Opuściła nadawcę”
+- [Peek: co pokazuje link](https://github.com/plhery/peek-delivery-tracker/blob/main/src/server/publicParcels.ts) – pomijane dane prywatne, ukryty numer, prezent przed doręczeniem i jego wiersz „Wyruszyła od nadawcy”
 - [Peek: strona prezentu](https://github.com/plhery/peek-delivery-tracker/blob/main/src/peek/parcel/Gift.tsx) – przed doręczeniem i po nim
 - [Peek: architektura, udostępniane linki](https://github.com/plhery/peek-delivery-tracker/blob/main/docs/ARCHITECTURE.md) – prezenty, opłaty importowe, zachowanie kopii, zakończenie udostępniania, dziesięć zapisów
 - [Peek: Privacy notice](https://peektracker.com/privacy.html) – „Sharing a parcel and notifications for a link”, kiedy Peek zapomina o przesyłce śledzonej bez konta

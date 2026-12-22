@@ -105,7 +105,7 @@ Si compraste en Ozon, contacta con Ozon. Si compraste en otra tienda, habla prim
 
 **El enlace de la página del paquete.** «Abrir la web de Ozon» abre el número en tracking.ozon.ru. Si respondió un servicio de seguimiento, el enlace abre ese servicio, por ejemplo «Abrir la web de ParcelsApp».
 
-**Un paquete de otro transportista.** Peek guarda el número de Ozon sin guiones. Mientras el rastreador de Ozon no haya mostrado el paquete, una comprobación sin respuesta pregunta también en los primeros 30 días, antes de los servicios de seguimiento, a ciertos transportistas con la misma cantidad de cifras (como Ukrposhta y Delhivery para 13, o Hermes Germany y BRT para 15). Si uno muestra movimiento, Peek cambia el paquete allí y muestra «Cambiado automáticamente desde Ozon».
+**Un paquete de otro transportista.** Peek guarda el número de Ozon sin guiones. Mientras el rastreador de Ozon no haya mostrado el paquete, una comprobación sin respuesta pregunta también en los primeros 30 días, antes de los servicios de seguimiento, a ciertos transportistas con la misma cantidad de cifras (como Ukrposhta y Delhivery para 13, o Hermes Germany y BRT para 15). Si uno muestra movimiento, Peek cambia el paquete allí y muestra «Cambiado automáticamente; antes, Ozon».
 
 **Otro transportista en el reparto.** Si un servicio de seguimiento nombra otro transportista con su número y Peek lee su rastreador directo, Peek le pregunta también; en cuanto tenga un escaneo al menos igual de reciente que el del servicio, Peek continúa allí.
 

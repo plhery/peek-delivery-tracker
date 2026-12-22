@@ -1,3 +1,4 @@
+import { standInForAbortSignalAny } from './src/lib/abortSignalStandIn';
 import { watchBrowserErrors } from './src/lib/errorReports';
 import { holdInstallPrompt } from './src/lib/installPrompt';
 import { toleratePageTranslation } from './src/lib/pageTranslation';
@@ -11,6 +12,8 @@ holdTrackLink();
 
 // Before React loads: its scheduler reads `performance` as it starts.
 standInForPerformance();
+// Before the first request, which goes out with a time limit and its page's cancellation in one signal.
+standInForAbortSignalAny();
 // Runs before the app renders, so an error its first render throws is reported too.
 if (process.env.NODE_ENV === 'production') watchBrowserErrors();
 toleratePageTranslation();

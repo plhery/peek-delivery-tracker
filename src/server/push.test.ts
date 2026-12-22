@@ -278,13 +278,13 @@ describe('friendly parcel notifications', () => {
     ['en', 'arriving by tomorrow', 'arriving by 11 September', 'arriving between 9 September and 11 September'],
     ['de', 'kommt bis morgen', 'kommt bis zum 11. September', 'kommt zwischen dem 9. September und dem 11. September'],
     ['fr', 'arrive d’ici demain', 'arrive d’ici le 11 septembre', 'arrive entre le 9 septembre et le 11 septembre'],
-    ['it', 'arriva entro domani', 'arriva entro 11 settembre', 'arrivo previsto: 9 settembre – 11 settembre'],
+    ['it', 'arriva entro domani', 'arriva entro il giorno 11 settembre', 'arrivo previsto: 9 settembre – 11 settembre'],
     ['es', 'llega para mañana', 'llega para el 11 de septiembre', 'llega entre el 9 de septiembre y el 11 de septiembre'],
     ['pt', 'chega até amanhã', 'chega até 11 de setembro', 'chega entre 9 de setembro e 11 de setembro'],
     ['pt-br', 'chega até amanhã', 'chega até 11 de setembro', 'chega entre 9 de setembro e 11 de setembro'],
     ['pl', 'dotrze najpóźniej jutro', 'dotrze najpóźniej 11 września', 'dotrze w dniach 9 września – 11 września'],
     ['ru', 'прибудет до завтра', 'прибудет до 11 сентября', 'прибудет с 9 сентября по 11 сентября'],
-    ['zh', '预计明天前送达', '预计9月11日前送达', '预计9月9日至9月11日送达'],
+    ['zh', '预计最晚明天送达', '预计9月11日前送达', '预计9月9日至9月11日送达'],
   ])('fits a window of days into a %s sentence', (locale, byTomorrow, byDate, ahead) => {
     const row = { ...delivered, locale, stage: 'in_transit', expected_delivery_changed: false };
     const body = (expected_delivery_from: string, expected_delivery: string, changed = false) =>
